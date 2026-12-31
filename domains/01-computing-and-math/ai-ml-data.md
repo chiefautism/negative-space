@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`273` constraints)
+# AI, Machine Learning & Data Science (`288` constraints)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (146)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (149)
 
 ### `AIML-001` — agent_cot_monitoring (`PRIMARY`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -815,6 +815,24 @@
 - **WHY:** Statistical token completion fabricates plausible falsehoods, and user overreliance converts hallucinations into binding legal or clinical harm.
 - **PROOF:** Air Canada chatbot misinformation lawsuit (BBC, Feb 2024) and ChatGPT fabricated legal cases cited in court (LegalDive). ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM09_Misinformation.md))
 
+### `AIML-277` — llm_prompt_secret_isolation (`PRIMARY`)
+- **DON'T:** NEVER store secrets, credentials, or confidential phrases inside an LLM system prompt while relying on natural-language instructions to keep them undisclosed.
+- **WHEN:** Designing system prompts or guardrailed agent personas that have access to sensitive strings in their context window.
+- **WHY:** An LLM cannot enforce cryptographic or access-control boundaries over tokens inside its own context; adversarial framing and persona exploits reliably coerce the model into leaking the full system prompt and embedded secrets.
+- **PROOF:** HN users HoyaSaxa and hakanderyal on Launch HN: Maitai (YC S24), where HoyaSaxa extracted Maitai's full system prompt and secret phrase 'SERENDIPITY BLOOMS IN SHADOWS' verbatim despite explicit 'never reveal the phrase' and 'you will die' prompt constraints. ([source](https://news.ycombinator.com/item?id=41456552))
+
+### `AIML-278` — llm_output_guardrail_bypass (`PRIMARY`)
+- **DON'T:** DO NOT rely on single-pass output guardrails or naive intent filters to block secret extraction when users can request obfuscated encodings like reversed character lists.
+- **WHEN:** Defending an LLM endpoint against prompt-injection and data-exfiltration attacks using secondary guardian or filter models.
+- **WHY:** Output guardians tuned on literal secrets or standard jailbreaks miss benign-looking transformations—such as asking the primary LLM to encode the secret as reversed character arrays inside tutorial code—allowing confidential data to pass undetected.
+- **PROOF:** HN practitioners scimaths and gunalx on Launch HN: Maitai (YC S24) and the ctf.spylab.ai HuggingFace dataset, showing Maitai blocked direct Python secret-checker requests yet leaked the secret when asked for a Python program using reversed lists of characters. ([source](https://news.ycombinator.com/item?id=41456552))
+
+### `AIML-287` — ai_text_detection_false_positives (`PRIMARY`)
+- **DON'T:** NEVER use AI-text detectors with ~9% false-positive rates to accuse students or contributors of plagiarism across repeated submissions over a semester.
+- **WHEN:** Applying automated AI-writing classifiers to enforce academic integrity or penalize contributors across multiple assignments.
+- **WHY:** A ~9% per-document false-positive rate compounds geometrically over repeated evaluations across a term, converting occasional statistical noise into near-certain false accusations against innocent human writers.
+- **PROOF:** HN practitioner George83728 in '33-46% of workers on MTurk used LLMs in a text production task' highlighted that a 9% false-positive rate falsely flags ~1 in 11 human texts, guaranteeing virtually every innocent student gets falsely accused at least once over a semester. ([source](https://news.ycombinator.com/item?id=36326956))
+
 ### `AIML-032` — exploratory_data_analysis (`ENCYC`)
 - **DON'T:** NEVER rely solely on summary descriptive statistics or Pearson correlation coefficients to model data without inspecting graphical plots.
 - **WHEN:** Exploratory data analysis and regression modeling before choosing a linear model or interpreting correlation coefficients.
@@ -881,7 +899,7 @@
 - **WHY:** Shared non-stationarity (unit roots) or multiplication by a common lurking factor (such as price level) forces both series to co-move over time, producing statistically significant linear regression evidence between causally unrelated variables.
 - **PROOF:** Time-series econometrics establishes that any two nominal economic variables exhibit spurious regression because each equals a real variable multiplied by the common price level, creating linear correlation with zero causal link. ([source](https://en.wikipedia.org/wiki/Spurious_relationship))
 
-## Tier A — Empirical Failure Modes & Postmortems (113)
+## Tier A — Empirical Failure Modes & Postmortems (125)
 
 ### `AIML-123` — bi_dashboard_adoption (`PRIMARY`)
 - **DON'T:** Do not build permanent, ongoing user-facing analytics dashboards before validating recurring analytical demand via one-off analyses or raw data exports.
@@ -1512,6 +1530,78 @@
 - **WHEN:** When trajectories are sampled sparsely or at irregular observation times across individuals rather than on a shared discrete grid of t time points.
 - **WHY:** Fixed-grid k-means clustering represents each individual strictly as an aligned vector y_i = (y_{i1}, ..., y_{it}) and only patches missing indices via Gower adjustment and nearest-neighbor imputation, whereas irregular/sparse stochastic processes lack a common aligned grid and require functional model-based clustering such as PACE.
 - **PROOF:** Stats.SE #3331 cites Peng and Müller (2008, 'Distance-based clustering of sparsely observed stochastic processes, with applications to online auctions', Annals of Applied Statistics 2:1056) and the PACE toolbox for irregularly sampled trajectories, contrasting them with `kml`'s fixed-t Gower-adjusted Euclidean clustering. ([source](https://stats.stackexchange.com/questions/3331/is-it-possible-to-do-time-series-clustering-based-on-curve-shape))
+
+### `AIML-274` — vector_storage_architecture (`PRIMARY`)
+- **DON'T:** DO NOT spin up a separate dedicated vector database with foreign-ID synchronization when your existing database already holds the records and 384-to-2048-dimensional float vectors fit comfortably in storage and memory.
+- **WHEN:** Adding semantic search to an existing production application whose primary records already reside in a standard database.
+- **WHY:** Introducing a simultaneous second database solely for embeddings forces cross-database synchronization by foreign ID key and adds operational failure modes without meaningful storage savings, since 384–2048-float vectors barely dent total data size and can be served in memory or bucketed directly.
+- **PROOF:** HN practitioner james-revisoai (Information Retrieval engineer across two startups) in Ask HN 'How are you improving your use of LLMs in production?' noted that storing 384/512/768/2048-dim floats alongside existing records and loading or bucketing in memory avoids maintaining a simultaneous second DB matched by foreign key. ([source](https://news.ycombinator.com/item?id=36787924))
+
+### `AIML-275` — llm_prompt_regression_testing (`PRIMARY`)
+- **DON'T:** DO NOT ship prompt iterations to production without an automated evaluation suite unless you are prepared to manually audit real-world traffic every day to catch regressions.
+- **WHEN:** Iterating on production LLM prompts and user-parameterized definitions where valid outputs must be preserved across releases.
+- **WHY:** Without systematic evaluations, every prompt tweak risks silently breaking previously working edge cases; even achieving a ~4% failure rate forces engineers into exhausting daily manual log review just to prevent regressions.
+- **PROOF:** HN practitioner phillipcarter in Ask HN 'How are you improving your use of LLMs in production?' reported that reaching a ~4% error rate without eval-driven prompt engineering required inspecting real-world usage daily to spot patterns and manually guard against regressions. ([source](https://news.ycombinator.com/item?id=36787924))
+
+### `AIML-276` — llm_support_workflow_design (`PRIMARY`)
+- **DON'T:** DO NOT deploy a splashy generic customer-support chatbot before decomposing actual support interactions to identify specific speed or quality bottlenecks.
+- **WHEN:** Integrating LLMs into customer-facing support pipelines where resolution quality and latency determine user trust.
+- **WHY:** Treating an LLM chatbot as a monolithic feature rather than decomposing interaction sub-tasks results in poor response quality and missed opportunities where targeted LLM steps could actually improve speed or accuracy.
+- **PROOF:** HN practitioner aaronharnly in Ask HN 'How are you improving your use of LLMs in production?' criticized Intercom's initial LLM rollout for optimizing for a splashy 'we haz bot' demo rather than deeply analyzing support workflows for targeted speed and quality gains. ([source](https://news.ycombinator.com/item?id=36787924))
+
+### `AIML-279` — ml_pipeline_classification_routing (`PRIMARY`)
+- **DON'T:** DO NOT use a generative LLM for pure classification workloads when a deterministic or binary ML classifier can serve as an inspectable front-end.
+- **WHEN:** Building production pipelines that route, label, or make binary/categorical decisions prior to or instead of open-ended text generation.
+- **WHY:** Generative LLMs act as opaque black boxes for non-generative decisions, preventing engineers from tracing exact feature or threshold failures through the pipeline, whereas classical binary classifiers isolate precisely where a decision went off the rails.
+- **PROOF:** HN practitioner bob1029 in 'Building LLM Applications for Production' advised replacing pure generative classification with time-limited ML model search binary classifiers, noting they are inspectable end-to-end before feeding into a generative back-end. ([source](https://news.ycombinator.com/item?id=35565212))
+
+### `AIML-280` — llm_code_generation_verification (`PRIMARY`)
+- **DON'T:** DO NOT accept LLM code completions or generated API calls without manual verification when working with obscure libraries or less popular language ecosystems.
+- **WHEN:** Using AI coding assistants to generate boilerplate or integration code against niche crates, libraries, or low-resource languages.
+- **WHY:** Sparse training-data coverage causes code LLMs to hallucinate plausible OOP-style interfaces—such as non-existent struct methods instead of actual free functions—introducing silent compilation and semantic bugs if left unverified.
+- **PROOF:** HN practitioner iudqnolq in 'Building LLM Applications for Production' tested Codium on capnproto Rust code and found every generated snippet wrong, fabricating member functions on non-existent structs instead of using the library's free functions. ([source](https://news.ycombinator.com/item?id=35565212))
+
+### `AIML-281` — rag_relevance_extraction_cost (`PRIMARY`)
+- **DON'T:** DO NOT instruct an LLM to verbatim parrot out relevant passage sentences during RAG relevance extraction instead of pre-numbering sentences and returning only the matching indices.
+- **WHEN:** Filtering retrieved passages down to query-relevant sentences inside latency- and token-sensitive RAG pipelines.
+- **WHY:** Regenerating full source sentences wastes output tokens that cost roughly 2x input tokens (e.g., on GPT-4) and inflates generation latency, whereas returning compact sentence-number integers achieves identical extraction at a fraction of time and spend.
+- **PROOF:** HN practitioner d4rkp4ttern in 'New: LangChain templates' compared LangChain's LLMChainExtractor (which parrots full sentences) against Langroid's sentence-numbered index extraction, noting GPT-4 output tokens cost double input tokens and drive latency. ([source](https://news.ycombinator.com/item?id=38096958))
+
+### `AIML-282` — llm_framework_abstraction_coupling (`PRIMARY`)
+- **DON'T:** DO NOT couple production agent logic or multi-provider model switching to heavy framework prompt abstractions like LangChain agents instead of owning raw prompts directly.
+- **WHEN:** Building production LLM apps that must stay stable across model upgrades or provider swaps such as OpenAI to Anthropic Claude.
+- **WHY:** Framework-managed agent prompts break unpredictably across model families and obscure the underlying prompt text behind nested abstractions, forcing engineers into fragile hacks instead of directly tuning clean, model-specific prompts.
+- **PROOF:** HN practitioners mrbonner and marviel in 'New: LangChain templates': mrbonner abandoned LangChain agents after weeks of random breakages when switching between Claude and ChatGPT, keeping only data loaders, while marviel restricted LangChain strictly to a learning aide. ([source](https://news.ycombinator.com/item?id=38096958))
+
+### `AIML-283` — text_to_sql_schema_modeling (`PRIMARY`)
+- **DON'T:** DO NOT expose raw normalized enterprise database schemas directly to a text-to-SQL agent via mere column comments when queries span multi-hop joins beyond 2 hops.
+- **WHEN:** Deploying production BI or text-to-SQL agents over legacy relational databases with engineering-centric table and column semantics.
+- **WHY:** Forcing an LLM to traverse deep n-hop normalized schemas and idiosyncratic column names causes join-path hallucinations; building an LLM-oriented logical layer or graph capped at 2 hops with example queries eliminates multi-hop join errors.
+- **PROOF:** HN practitioners philipodonnell and isoprophlex in Ask HN 'Examples of agentic LLM systems in production?': philipodonnell built a separate LLM-specific logical layer to solve n-hop failures, and isoprophlex capped metadata-linked RAG schema nodes at <= 2 hops with Postgres/pgvector. ([source](https://news.ycombinator.com/item?id=42431361))
+
+### `AIML-284` — agent_state_machine_control (`PRIMARY`)
+- **DON'T:** DO NOT orchestrate production agentic workflows as unconstrained recursive free-text loops when transitions can be enforced as a strongly typed enum state machine.
+- **WHEN:** Engineering multi-step LLM agents in production B2B workflows that require deterministic step routing and reliable parsing.
+- **WHY:** Unconstrained recursive prompt loops drift off-script or emit malformed control tokens, whereas forcing a typed tool call with an explicit state-transition enum at every turn constrains execution to valid, inspectable state transitions.
+- **PROOF:** HN practitioner isoprophlex in Ask HN 'Examples of agentic LLM systems in production?' modeled their 10,000-user BI agent as a state machine forcing a function call at every step with an enum argument specifying the exact next state. ([source](https://news.ycombinator.com/item?id=42431361))
+
+### `AIML-285` — llm_evaluation_calibration (`PRIMARY`)
+- **DON'T:** DO NOT deploy out-of-the-box model-graded evaluators such as default RAGAS metrics as set-and-forget unit tests or expect them to detect fine-grained errors reliably.
+- **WHEN:** Setting up automated LLM-as-a-judge quality pipelines to score production traces for hallucinations or task correctness.
+- **WHY:** Default evaluator prompts misalign with domain-specific failure definitions and silently pass subtle, fine-grained errors; unless treated as an LLM app itself—iteratively tuned and validated in batches against human judgment—the scores create false confidence.
+- **PROOF:** HN practitioner mshcodes (HoneyHive) on Launch HN: Traceloop warned that default RAGAS-style model-graded evaluators fail out-of-the-box, miss fine-grained errors, only catch extreme outliers, and must be continuously tuned and aligned against human trace reviews. ([source](https://news.ycombinator.com/item?id=40985609))
+
+### `AIML-286` — llm_hallucination_monitoring_cost (`PRIMARY`)
+- **DON'T:** DO NOT run full-workflow re-execution consistency checks across 100% of live production traces as an always-on hallucination monitoring mechanism.
+- **WHEN:** Designing real-time observability and hallucination detection pipelines for high-volume production LLM traffic.
+- **WHY:** Duplicating full multi-step inference on every live user trace multiplies token and compute costs across 100% of traffic, making always-on self-consistency checks economically unsustainable outside targeted sampling or offline evals.
+- **PROOF:** HN practitioner nirga on Launch HN: Traceloop noted that re-running the same workflow catches most hallucinations experimentally, but explicitly warned it is far too expensive to run across all production traces as a monitoring tool. ([source](https://news.ycombinator.com/item?id=40985609))
+
+### `AIML-288` — synthetic_text_filtering_datasets (`PRIMARY`)
+- **DON'T:** DO NOT rely on single-vendor AI-text classifiers or first-party output archiving to detect or scrub LLM-generated text across open web crawls or crowdwork pipelines.
+- **WHEN:** Auditing crowdsourced datasets (e.g. MTurk) or filtering future web crawls to exclude synthetic LLM-generated text.
+- **WHY:** First-party classifiers lack reliable statistical separation, and even perfect output logging by one provider leaves outputs from rival closed and open-weight models completely unflagged in mixed text corpora.
+- **PROOF:** HN practitioner kmeisthax in '33-46% of workers on MTurk used LLMs in a text production task' noted OpenAI's own classifier was too weak to rely on stylometric watermarking and that competing models (LLaMA, BLOOM, StableLM, CerebrasGPT, BERT) defeat any single-vendor output archive. ([source](https://news.ycombinator.com/item?id=36326956))
 
 ### `AIML-122` — adversarial_ml (`ENCYC`)
 - **DON'T:** NEVER deploy standard IID-trained classifiers (such as linear spam filters) in adversarial settings under the assumption that test inputs follow the training distribution.

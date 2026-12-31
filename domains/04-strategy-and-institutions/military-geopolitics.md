@@ -1,4 +1,4 @@
-# Military Strategy & History (`96` constraints)
+# Military Strategy & History (`118` constraints)
 
 > Victory disease, mission creep, overextension & historical collapses  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -107,7 +107,7 @@
 - **WHY:** Compromised ciphers expose exact timing and coordinates to enemy cryptanalysts, allowing the defender to pre-stage strike forces at the intended point of surprise and turn the planned trap into a counter-ambush.
 - **PROOF:** Prior to the Battle of Midway (4–7 June 1942), U.S. code breakers determined the date and location of Yamamoto's planned attack, enabling Chester Nimitz to pre-position Frank Jack Fletcher's carrier force near Midway and ambush the Japanese fleet. ([source](https://en.wikipedia.org/wiki/Battle_of_Midway))
 
-## Tier A — Empirical Failure Modes & Postmortems (72)
+## Tier A — Empirical Failure Modes & Postmortems (90)
 
 ### `STRAT-034` — uncontained_fortress_bypass (`PRIMARY`)
 - **DON'T:** NEVER march a field army past an enemy castle or fortified strongpoint without detaching a siege or containment force.
@@ -379,6 +379,114 @@
 - **WHY:** Claiming zero refusals occurred erases documented cases of non-compliance (typically punished by demotion or transfer rather than execution) and obscures why those isolated acts remained too infrequent and invisible to alter collective behavior.
 - **PROOF:** David H. Kitterman, "Those Who Said 'No!': Germans Who Refused to Execute Civilians during World War II" (German Studies Review, May 1988), documenting multiple Wehrmacht refusers of civilian and PoW executions. ([source](https://history.stackexchange.com/questions/46455/why-didnt-wehrmacht-soldiers-refuse-to-kill-civilians))
 
+### `STRAT-098` — military_capability_intelligence_assessment (`PRIMARY`)
+- **DON'T:** DO NOT evaluate a military's battlefield performance solely from hard hardware specs (like a T-72's 125mm gun) and troop headcounts without auditing corruption and internal lying.
+- **WHEN:** When analyzing or forecasting the combat effectiveness of an armed force prior to or during conventional warfare.
+- **WHY:** Hard-factor spreadsheets mask systemic rot in equipment repair, training standards, and command honesty; units look potent on paper while failing in battle for organizational rather than technical-spec reasons.
+- **PROOF:** Perun ('How lies destroy armies - Lies, coverups, and Russian failures in Ukraine [part 1]') noting that Russian units and commentators do not blame T-72 125mm gun specs for Ukraine failures, but instead blame corruption and commanders lying at every level. ([source](https://www.youtube.com/watch?v=Fz59GWeTIik))
+
+### `STRAT-099` — military_logistics_and_sustainment (`PRIMARY`)
+- **DON'T:** NEVER fund showcase prestige platforms (T-14 tanks, Ratnik kits, 5th-gen jets) while letting basic consumables—tires, fuel, rations, and rudimentary training—rot or be replaced with unmaintained knock-offs.
+- **WHEN:** When allocating defense budgets and managing readiness across an armed force preparing for or deploying into conventional operations.
+- **WHY:** An army projecting modern parity collapses in the field when tanks run out of fuel, vehicles fail on unmaintained knock-off tires, troops eat rations 6 to 7 years out of date, and soldiers lack rudimentary combat training and gear.
+- **PROOF:** Perun ('How Corruption Destroys Armies - Theft, Graft, and Russian failure in Ukraine [part 1]') contrasting Russia's pre-war T-14/Ratnik/5th-gen jet image with the reality in Ukraine of 6–7 year expired rations, unmaintained knock-off tires, fuel-starved tanks, and untrained troops. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
+
+### `STRAT-100` — defense_economics_ppp_benchmarking (`PRIMARY`)
+- **DON'T:** DO NOT assume Purchasing Power Parity (PPP) advantages—cheap domestic inputs and low troop pay—will automatically yield a capable military in a high-corruption state.
+- **WHEN:** When estimating real-world military output from a nation's defense spending and domestic cost structure.
+- **WHY:** Even when labor and hardware are domestically cheap and budgets appear ample on a PPP basis, entrenched theft and misallocation siphon funds out of maintenance, fuel, and training before capability reaches field units.
+- **PROOF:** Perun ('How Corruption Destroys Armies - Theft, Graft, and Russian failure in Ukraine [part 1]') analyzing why Russia's PPP advantages and low troop pay failed to produce the capable force its budget should have bought in late February. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
+
+### `STRAT-101` — defense_ministry_procurement_governance (`PRIMARY`)
+- **DON'T:** NEVER tolerate unexplained senior defense leadership wealth (e.g., an $18 million mansion on a $120,000 official salary) under the assumption that top-level graft does not degrade frontline combat power.
+- **WHEN:** When overseeing defense ministry leadership, procurement contracts, and military anti-corruption enforcement.
+- **WHY:** Permitting high-level graft normalizes theft down the procurement chain, compounding over time until equipment maintenance, supplies, and training hollow out so severely that adversaries openly thank your leadership for weakening your own army.
+- **PROOF:** Perun ('How Corruption Destroys Armies - Theft, Graft, and Russian failure in Ukraine [part 1]') citing Russian Defence Minister Sergei's ~$120,000 official salary versus an alleged $18 million mansion bought via his 18-year-old daughter, and Ukrainian anti-corruption authorities thanking him for diminishing Russian combat effectiveness. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
+
+### `STRAT-102` — wartime_industrial_mobilization (`PRIMARY`)
+- **DON'T:** DO NOT treat war-economy mobilization as a binary switch where peacetime consumer plants (fridges, electronics, cars) can instantaneously convert to cranking out tanks and munitions on day one of a war.
+- **WHEN:** When planning industrial base readiness or forecasting how quickly a civilian manufacturing economy can scale wartime military output.
+- **WHY:** Unprepared peacetime-to-wartime industrial transitions seize up under real demand, reliably producing artillery shell crises, critical input supply-chain squeezes, skilled labor bottlenecks, and broken procurement pipelines while trying to fix capacity on the fly.
+- **PROOF:** Perun ('Mobilising For Failure - The Economic Transition to War and how Nations get it Wrong [part 1]') dissecting the 'binary war economy' myth of car factories instantly building Shermans versus historical shell crises, input squeezes, and procurement lockups. ([source](https://www.youtube.com/watch?v=LqyDWT0pUsU))
+
+### `STRAT-103` — wartime_emergency_procurement_vetting (`PRIMARY`)
+- **DON'T:** NEVER relax technical verification and vendor anti-fraud checks when wartime urgency dumps large amounts of cash into desperate defense procurement channels.
+- **WHEN:** During rapid wartime mobilization or urgent off-the-shelf military purchasing under acute battlefield shortages.
+- **WHY:** Urgency mixed with loose oversight attracts con artists and corrupt brokers who sell militaries non-functional fraud—such as fake magic-powered bomb detectors or bulletproof vests missing ballistic inserts—wasting war funds and endangering troops.
+- **PROOF:** Perun ('Mobilising For Failure - The Economic Transition to War and how Nations get it Wrong [part 1]') documenting how wartime procurement surges attract con artists selling desperate cashed-up militaries fake bomb detectors and bulletproof vests missing the bulletproof parts. ([source](https://www.youtube.com/watch?v=LqyDWT0pUsU))
+
+### `STRAT-104` — military_acquisition_capability_alignment (`PRIMARY`)
+- **DON'T:** DO NOT judge conventional war odds solely from headline 5:1 or 10:1 force-size and spending ratios without verifying whether the larger military's pre-war acquisitions actually built capabilities for that specific conflict.
+- **WHEN:** When assessing strategic overmatch between two militaries prior to or at the outbreak of a conventional war.
+- **WHY:** Raw numerical or budget ratios conceal capability mismatches; a heavily funded force built for the wrong doctrine or mission underperforms violently against a smaller defender and cannot improvise missing capabilities mid-war without paying a steep premium in blood and treasure.
+- **PROOF:** Perun ('All Bling, no Basics - Why Ukraine has embarrassed the Russian Military [part 1]') critiquing media 5:1 and 10:1 underdog graphics by pointing out from an acquisition perspective that the Russian military was simply not built for the conflict it entered. ([source](https://www.youtube.com/watch?v=KJkmcNjh_bg))
+
+### `STRAT-105` — small_nation_force_design_economics (`PRIMARY`)
+- **DON'T:** NEVER design a small or budget-constrained nation's defense posture around superpower-style "best of everything" procurement or reactive multi-billion-dollar arms races triggered by rumored adversary platforms.
+- **WHEN:** When formulating national defense strategy, force design, and acquisition priorities for a small or fiscally constrained country.
+- **WHY:** Only superpowers like the US or China can afford comprehensive domain dominance or multi-billion-dollar reactions like building the F-15 over MiG-25 fears; small nations trying to match every high-end kit bankrupt their budgets without achieving viable deterrence or defense.
+- **PROOF:** Perun ('Defence strategy for small nations - force design, friends, and deterrence on a budget [part 1]') contrasting Cold War US F-15 development over MiG-25 suspicions with the fiscal reality that small nations cannot afford the best of everything and must use targeted strategies like area denial, total defense, or allied integration. ([source](https://www.youtube.com/watch?v=EVqGEtPj0M0))
+
+### `STRAT-106` — military_capability_corruption_auditing (`PRIMARY`)
+- **DON'T:** NEVER omit systemic corruption from military capability assessments simply because graft is hard to quantify in force-balance models.
+- **WHEN:** Evaluating a state military's combat effectiveness before conflict using official budgets, order-of-battle counts, and platform inventories.
+- **WHY:** Leaving unquantified graft out of capability estimates hides systemic theft that hollows out logistics, maintenance, and training—causing an ostensibly modern army to collapse in the field despite adequate headline funding.
+- **PROOF:** Perun ('How Corruption Destroys Armies [part 1]') admitting he previously avoided analyzing corruption because it is hard to quantify, before showing it is indispensable to explaining Russia's 2022 battlefield failures. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
+
+### `STRAT-107` — defense_economics_ppp_illusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on Purchasing Power Parity (PPP) multipliers and low troop pay to project superior combat power for kleptocratic militaries.
+- **WHEN:** Comparing defense spending power across states where domestic wages and manufacturing costs are significantly lower than Western benchmarks.
+- **WHY:** Even when PPP adjustments suggest a defense budget buys more hardware and manpower, pervasive procurement graft siphons away funds before they reach operational units, yielding far less combat capability than economic math predicts.
+- **PROOF:** Perun ('How Corruption Destroys Armies [part 1]') noting Russia's PPP cost advantages and low soldier pay should have produced a far more capable military than the force that rolled into Ukraine in late February 2022. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
+
+### `STRAT-108` — combat_readiness_sustainment_verification (`PRIMARY`)
+- **DON'T:** NEVER equate headline showcase platforms (5th-gen jets, next-gen MBTs, modern infantry kits) with field readiness without auditing basic sustainment.
+- **WHEN:** Assessing a purported near-peer military whose public messaging highlights advanced flagship systems and modernization programs.
+- **WHY:** Prestige platforms mask rot in unglamorous essentials—such as 6–7 year out-of-date rations, unmaintained counterfeit tyres, fuel shortages, and missing basic troop gear and training—which stall advances immediately under real operational stress.
+- **PROOF:** Perun ('How Corruption Destroys Armies [part 1]') contrasting Russia's pre-war image of T-14 tanks, Ratnik kits, and 5th-gen fighters against Ukraine-invasion realities of 6–7 year expired rations, unmaintained knock-off tyres, and unfueled tanks. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
+
+### `STRAT-110` — war_economy_industrial_mobilization (`PRIMARY`)
+- **DON'T:** NEVER model a nation's transition to a war economy as a binary switch where civilian factories rapidly start cranking out tanks and munitions.
+- **WHEN:** Forecasting wartime industrial surge capacity or relying on peacetime consumer/automotive manufacturing as latent military production depth.
+- **WHY:** Re-tooling civilian production is slow and fragile; sudden war demands trigger shell crises, critical input supply-chain squeezes, labor shortages, and bureaucratic procurement lockups that turn hasty mobilization into a crunching train wreck.
+- **PROOF:** Perun ('Mobilising For Failure [part 1]') debunking the binary peace-vs-war factory conversion myth and noting that industrial wars repeatedly trigger shell crises, critical input squeezes, labor bottlenecks, and seizing procurement systems. ([source](https://www.youtube.com/watch?v=LqyDWT0pUsU))
+
+### `STRAT-111` — wartime_emergency_procurement_fraud (`PRIMARY`)
+- **DON'T:** DO NOT waive physical inspection and technical vetting during urgent, cash-flush wartime procurement drives.
+- **WHEN:** Rapidly scaling emergency defense acquisition under wartime urgency to equip expanding forces with protective or specialized gear.
+- **WHY:** Desperate buyers flush with emergency funds attract fraudsters and con artists who offload non-functional equipment—such as bogus bomb detectors or plate-less ballistic vests—clogging procurement and exposing troops to lethal risk.
+- **PROOF:** Perun ('Mobilising For Failure [part 1]') documenting how desperate, cash-up militaries attract con artists selling fake bomb detectors powered by magic and bulletproof vests missing the bulletproof parts. ([source](https://www.youtube.com/watch?v=LqyDWT0pUsU))
+
+### `STRAT-112` — small_nation_force_design (`PRIMARY`)
+- **DON'T:** NEVER copy superpower 'best of everything' capability wishlists when designing force structure for a small or budget-constrained nation.
+- **WHEN:** Formulating national defense strategy, force design, and acquisition priorities for countries lacking US- or China-scale defense budgets.
+- **WHY:** War is pay-to-win and small states cannot afford diverse top-tier platforms in meaningful numbers; chasing full-spectrum parity wastes scarce funds without achieving deterrence, risking invasion and national defeat.
+- **PROOF:** Perun ('Defence strategy for small nations [part 1]') contrasting US/China ability to answer 'yes' to every capability with the pay-to-win budget reality facing smaller states like hypothetical 'Kiwiland'. ([source](https://www.youtube.com/watch?v=EVqGEtPj0M0))
+
+### `STRAT-114` — precision_munitions_ew_resilience (`PRIMARY`)
+- **DON'T:** NEVER rely on precision-guided munitions that lack jam resistance for high-intensity conflicts against peer electronic warfare.
+- **WHEN:** Procuring long-range strike stockpiles or forecasting precision weapon effectiveness in a heavily contested electromagnetic environment.
+- **WHY:** Dense adversarial jamming degrades unhardened guidance systems so that expensive precision munitions miss their targets, stripping away their cost-effectiveness and operational value.
+- **PROOF:** Perun ('Disappointing Systems in Ukraine [part 1]') highlighting 'precision weapons that are not jam resistant' ('imprecise precision munitions') as key underperformers over 2.5+ years in Ukraine. ([source](https://www.youtube.com/watch?v=eWE1h0GA5fk))
+
+### `STRAT-115` — armored_vehicle_survivability_drones (`PRIMARY`)
+- **DON'T:** DO NOT deploy thinly armored specialist IFVs or expensive attack helicopters assuming legacy survivability holds on drone-saturated battlefields.
+- **WHEN:** Committing mechanized infantry vehicles or complex rotary-wing gunships into high-intensity environments dominated by small reconnaissance and attack drones.
+- **WHY:** Proliferated cheap recon and strike drones expose poorly armored specialist IFVs and high-cost attack helicopters to severe attrition, turning prestige platforms into vulnerable liabilities of dubious utility.
+- **PROOF:** Perun ('Disappointing Systems in Ukraine [part 1]') pointing to 'explosive IFVs' (specialist armoured vehicles not particularly armoured) and complex attack helicopters as vulnerable, dubious-utility systems in Ukraine alongside ubiquitous small recon and attack drones. ([source](https://www.youtube.com/watch?v=eWE1h0GA5fk))
+
+### `STRAT-117` — defense_procurement_budget_fallacy (`PRIMARY`)
+- **DON'T:** DO NOT assume a large defense budget or a massive one-off special fund (e.g., 100 billion EUR) will fix readiness without procurement reform.
+- **WHEN:** Evaluating rearmament pledges or injecting emergency multi-billion-euro funds into a military with chronically broken acquisition and maintenance pipelines.
+- **WHY:** Dysfunctional procurement can leave even one of the world's best-funded forces short on radios, tents, and underwear while most vehicles sit non-functional—turning massive cash infusions into wasted spending rather than combat power.
+- **PROOF:** Perun ('Why 100 billion Euro may not fix the German military [part 1]') noting the well-funded Bundeswehr struggled to provide radios, tents, and underwear with most gear in repair, warning Chancellor Scholz's 100B EUR fund risks a procurement train wreck. ([source](https://www.youtube.com/watch?v=8jDUVtUA7rg))
+
+### `STRAT-118` — reserve_hardware_ammunition_audit (`PRIMARY`)
+- **DON'T:** NEVER count stored or Cold War-era weapon platforms as deployable capability without first verifying matching ammunition stockpiles on hand.
+- **WHEN:** Auditing reserve readiness or pledging legacy air-defense and armored systems from national stocks for urgent wartime transfer.
+- **WHY:** Mothballed platforms frequently lack active ammunition reserves—as Germany discovered when offering 50 Gepards to Ukraine with no ammo available—leaving transferred hardware unusable until munitions production is rebuilt.
+- **PROOF:** Perun ('Why 100 billion Euro may not fix the German military [part 1]') citing Germany's decision to transfer 50 Cold War-era Flakpanzer Gepards to Ukraine before realizing it lacked ammunition reserves for them. ([source](https://www.youtube.com/watch?v=8jDUVtUA7rg))
+
 ### `STRAT-003` — airborne_armored_operations (`ENCYC`)
 - **DON'T:** DO NOT route an entire armored and motorized relief column along a single exposed road flanked by floodplains to relieve distant airborne bridgeheads on a compressed timetable.
 - **WHEN:** Deep combined airborne-armored penetrations (62-mile / 100-km salient across 9 bridges) constrained to a single axis of advance with a 48-hour linkup requirement.
@@ -541,7 +649,7 @@
 - **WHY:** Classifying jungle as impassable leaves landward avenues lightly guarded and forces unprepared for flanking, allowing a smaller, mobile attacker to bypass fixed frontages and roll up defensive lines in rapid succession.
 - **PROOF:** British planners erroneously considered the Malayan jungle impassable, enabling Japanese General Tomoyuki Yamashita's ~30,000-man force to advance rapidly down the Malayan Peninsula and repeatedly outflank Allied defenses before capturing Singapore. ([source](https://en.wikipedia.org/wiki/Fall_of_Singapore))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (7)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
 
 ### `STRAT-033` — encirclement_flank_collapse (`PRIMARY`)
 - **DON'T:** DO NOT assume close-order linear or phalanx infantry can neutralize a double envelopment simply by turning outward into a defensive circle.
@@ -566,6 +674,30 @@
 - **WHEN:** Analyzing why rank-and-file soldiers carry out mass executions of civilians and children under coercive military justice.
 - **WHY:** When refusal cases are rare and unknown to troops while capital punishment for insubordination is pervasive (~50,000 executions), soldiers frame refusal not as refusing a pointless killing but as trading their own life for the victim's, suppressing disobedience.
 - **PROOF:** Kitterman (1988) finding that documented Wehrmacht refusal cases were too rare to be well-known at the time alongside ~50,000 WW2 German military executions for insubordination. ([source](https://history.stackexchange.com/questions/46455/why-didnt-wehrmacht-soldiers-refuse-to-kill-civilians))
+
+### `STRAT-097` — military_command_readiness_reporting (`PRIMARY`)
+- **DON'T:** NEVER permit a command culture of self-protective lying (vranyo) where officers file combat-ready reports while half their armor is lost and troops are looting.
+- **WHEN:** During active military operations when subordinate commanders face pressure from higher command or peers to show everything is under control.
+- **WHY:** False readiness reports deceive higher command and civilian leadership rather than the enemy, causing plans to rely on phantom armor and undisciplined units, which leads to operational retreats like Kherson and gets soldiers killed.
+- **PROOF:** Perun ('How lies destroy armies - Lies, coverups, and Russian failures in Ukraine [part 1]') citing letters from elite Russian units, Solovyev's complaints over the Kherson withdrawal, and commanders reporting combat readiness while half their armor sits at the bottom of a river. ([source](https://www.youtube.com/watch?v=Fz59GWeTIik))
+
+### `STRAT-109` — kleptocratic_procurement_red_flags (`PRIMARY`)
+- **DON'T:** DO NOT dismiss unexplained luxury real estate owned by defense officials or their young relatives when auditing military procurement risk.
+- **WHEN:** Conducting institutional corruption or OSINT readiness reviews on defense ministries whose official leadership salaries appear modest.
+- **WHY:** Gross mismatches between official pay (e.g., ~$120,000) and multi-million-dollar mansions or land holdings registered to 18-to-25-year-old relatives signal entrenched procurement diversion that directly degrades combat effectiveness.
+- **PROOF:** Perun ('How Corruption Destroys Armies [part 1]') highlighting Russian Defence Minister Sergei's ~$120,000 official salary alongside an alleged $18M Moscow mansion, massive land bought by his 18-year-old daughter, and 25-year-olds owning sprawling estates. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
+
+### `STRAT-113` — threat_driven_procurement_mirroring (`PRIMARY`)
+- **DON'T:** DO NOT launch multi-billion-dollar bespoke R&D programs on mere suspicion of an adversary super-weapon unless you have superpower fiscal depth.
+- **WHEN:** Responding to intelligence estimates or media fears that an adversary is about to field an overmatching platform.
+- **WHY:** Reactive technological mirror-imaging locks defense budgets into massive, bespoke development programs that only superpowers can bankroll, starving smaller nations of affordable asymmetric or allied-integrated capabilities.
+- **PROOF:** Perun ('Defence strategy for small nations [part 1]') citing how US fear of a Soviet MiG-25 'super fighter' spurred multi-billion-dollar F-15 development—a luxury unaffordable for smaller countries. ([source](https://www.youtube.com/watch?v=EVqGEtPj0M0))
+
+### `STRAT-116` — wunderwaffe_capability_hype_bias (`PRIMARY`)
+- **DON'T:** NEVER judge new military platforms as standalone 'game-changers' without stress-testing how evolving adversary tactics erode their niche.
+- **WHEN:** Forecasting war outcomes from newly fielded weapon deliveries or locking long-term defense budgets into legacy prestige categories.
+- **WHY:** As the character of conflict adapts (such as cheap drone saturation), systems hyped as war-winners rapidly lose tactical relevance, leading planners to over-invest in complex, underperforming assets.
+- **PROOF:** Perun ('Disappointing Systems in Ukraine [part 1]') contrasting 2.5+ years of 'game-changer' media hype against empirical criteria showing how shifting drone/EW warfare pressures expensive, complex systems. ([source](https://www.youtube.com/watch?v=eWE1h0GA5fk))
 
 ### `STRAT-030` — command_psychology (`ENCYC`)
 - **DON'T:** DO NOT reuse tactics that succeeded in prior campaigns against a new adversary while dismissing military intelligence that indicates changed enemy capabilities or methods.

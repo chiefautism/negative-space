@@ -1,9 +1,9 @@
-# Real Estate & Construction (`229` constraints)
+# Real Estate & Construction (`286` constraints)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (217)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (242)
 
 ### `REAL-007` — electrical_code (`PRIMARY`)
 - **DON'T:** DO NOT run exposed Romex (NM/NMC/NMS) cable through floors or locations subject to physical damage without enclosing it in approved conduit or raceway.
@@ -1211,6 +1211,156 @@
 - **WHY:** Mechanically maneuvering a rigid, uninsulated metallic busbar near live terminals leaves zero clearance margin; incidental contact creates a direct low-resistance phase-to-phase or phase-to-ground fault, vaporizing metal into an expanding plasma arc flash that burns every worker within the panel blast radius.
 - **PROOF:** OSHA ConstructCIE ID 101452.015 (OSHA Construction Causal #439): two electrical workers installing a busbar at a multifamily residential site with power turned on triggered an arc flash when one touched the busbar, injuring both and hospitalizing one for electrical burns. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
 
+### `REAL-231` — earthfill_dam_spillway_hydraulics (`PRIMARY`)
+- **DON'T:** NEVER leave an earthfill embankment dam operating with inadequate spillway capacity even when regulatory disputes or hydropower license revocations stall repairs.
+- **WHEN:** Managing aging earthfill embankment dams whose spillway discharge capacity fails federal or state storm-routing standards upstream of populated areas and downstream dams.
+- **WHY:** An extreme rainfall event drives reservoir levels above the embankment crest, overtopping and breaching the earthfill dam and unleashing a flood wave that overwhelms downstream dams, impacting over 2,500 structures.
+- **PROOF:** Grady Hillhouse (Practical Engineering) analyzing the May 2020 Edenville and Sanford Dams forensic investigation along Michigan's Tittabawassee River. ([source](https://www.youtube.com/watch?v=sKeQe7oc2gk))
+
+### `REAL-233` — cantilever_retaining_wall_design (`PRIMARY`)
+- **DON'T:** DO NOT extend the main footing of a cantilever retaining wall outward away from the slope like a crane outrigger instead of extending it inward beneath the retained backfill.
+- **WHEN:** Designing or pouring the horizontal base footing of a cantilever retaining wall resisting sideways lateral earth pressure.
+- **WHY:** Extending the footing inward lets the weight of the retained soil sit directly on top of the footing as a stabilizing counterweight lever; omitting that inward heel sacrifices the backfill's dead weight against overturning.
+- **PROOF:** Grady Hillhouse (Practical Engineering) garage dowel-model demonstration in "Why Retaining Walls Collapse" on gravity and cantilever retaining wall mechanics. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-236` — tieback_anchor_grouting (`PRIMARY`)
+- **DON'T:** NEVER grout the entire length of a post-tensioned tieback anchor; keep the near-wall unbonded section inside a grease-filled sleeve before curing and hydraulic jacking.
+- **WHEN:** Installing active tensioned tieback anchors through drilled retaining wall holes before stressing with a hydraulic jack and locking off at walers or bearing plates.
+- **WHY:** Grouting the full borehole bonds the tendon near the wall face so the unbonded length cannot stretch like a rubber band during hydraulic jacking, preventing elastic tension storage against the lock-off nut and wedge washer.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse" explaining bonded vs. unbonded tieback anchor construction and lock-off tensioning. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-239` — retaining_wall_drainage_frost (`PRIMARY`)
+- **DON'T:** NEVER build a retaining wall without positive subsurface drainage such as weepholes or collector pipes to prevent groundwater buildup behind the face.
+- **WHEN:** Constructing earth-retaining walls in sites subject to rainfall infiltration, groundwater flow, or freezing winter temperatures.
+- **WHY:** Trapped water adds substantial hydrostatic pressure on top of soil pressure, and in cold climates freezing water expands with forces nearly impossible to restrain against the wall face.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse" explaining hydrostatic and freeze-thaw pressures on retaining structures. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-240` — retaining_wall_global_stability (`PRIMARY`)
+- **DON'T:** NEVER omit global stability analysis when designing tall retaining walls, multi-tiered walls, or walls on poor soils and high-groundwater slopes.
+- **WHEN:** Engineering tall, multi-tiered, or groundwater-exposed retaining walls in weak soils where internal wall overturning and sliding checks alone are insufficient.
+- **WHY:** Even if the wall itself is structurally sound, the surrounding soil mass can shear along a deep failure plane behind and beneath the wall, carrying the entire wall downslope intact.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse" detailing deep shear planes that bypass retaining walls entirely. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-241` — dam_spillway_hydraulic_modeling (`PRIMARY`)
+- **DON'T:** NEVER commit to routing peak spillway discharges through an armored natural scour hole or erosion channel without first verifying flow behavior in a physical hydraulic scale model.
+- **WHEN:** Evaluating rapid post-failure spillway reconstruction alternatives under tight flood-season deadlines where reusing a 100-foot scoured chasm looks faster and cheaper than rebuilding a concrete chute.
+- **WHY:** When tested at Utah State University, armoring and routing peak flows through Oroville's modified scour hole produced enormous standing waves that rendered the alignment hydraulically infeasible and unsafe.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Rebuilding the Oroville Dam Spillways" describing Utah State University scale-model testing of the discarded "Use the Hole" option. ([source](https://www.youtube.com/watch?v=ekUROM87vTA))
+
+### `REAL-242` — dam_spillway_mass_concrete (`PRIMARY`)
+- **DON'T:** DO NOT place massive deep scour-hole fills on an aggressive emergency schedule using conventional high-water flowable concrete instead of low-water roller-compacted concrete (RCC).
+- **WHEN:** Filling large, deep hydraulic scour voids under a spillway chute on a compressed multi-month construction schedule
+- **WHY:** High-water conventional concrete generates excessive heat of hydration and cures too slowly in massive pours, causing severe internal thermal gradients that crack the backfill apart under rapid placement.
+- **PROOF:** Practical Engineering (Grady Hillhouse) on Rebuilding the Oroville Dam Spillways (part 3): engineers filled the scoured spillway holes with low-water RCC placed by paving equipment and vibratory rollers so massive volumes could cure rapidly without thermal cracking. ([source](https://www.youtube.com/watch?v=ekUROM87vTA))
+
+### `REAL-244` — spillway_emergency_remediation (`PRIMARY`)
+- **DON'T:** DO NOT leave vulnerable hillside soils immediately downstream of an emergency spillway weir unarmored without an erosion-resistant apron and an upstream cutoff wall.
+- **WHEN:** Designing or retrofitting an emergency overflow weir situated above erodible natural hillside soils and weathered rock
+- **WHY:** Spillway overflow scours unprotected hillside soil rapidly, allowing headcut erosion to march upstream toward the concrete weir, undermining its foundation and threatening catastrophic breach.
+- **PROOF:** Practical Engineering on Rebuilding the Oroville Dam Spillways (part 4): engineers remediated the Oroville emergency spillway by adding a weir buttress, an RCC apron over vulnerable hillside soils, and a cutoff wall to halt upstream erosion. ([source](https://www.youtube.com/watch?v=ekUROM87vTA))
+
+### `REAL-248` — driven_concrete_pile_design (`PRIMARY`)
+- **DON'T:** DO NOT size or reinforce driven concrete piles solely for the static service loads of the finished bridge without designing for higher dynamic hammer-driving forces.
+- **WHEN:** Specifying cross-sectional dimensions and structural capacity for precast concrete piles driven by impact hammers
+- **WHY:** Repeated impact blows from the pile driver subject the concrete shaft to transient stresses far exceeding the finished bridge's dead and live loads, causing undersized piles to crack or shatter during installation before reaching target depth.
+- **PROOF:** Practical Engineering (Grady Hillhouse) on Why Bridges Don't Sink (parts 1 & 3): concrete piles must reach up to 30 inches (75 cm) wide because installation hammer forces are much higher than the final superstructure loads they support. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-249` — deep_foundation_geology_bearing (`PRIMARY`)
+- **DON'T:** DO NOT rely on a simplified assumption of uniform shallow 'bedrock' across a foundation footprint without accounting for complex geology and shaft skin friction.
+- **WHEN:** Designing deep bridge or building foundations in variable alluvial, marine, or riverine subsurface profiles
+- **WHY:** Firm bearing strata frequently lie at uneven or uneconomical depths; failing to account for skin friction and variable geology leads to unexpected pile lengths, premature refusal on false layers, or differential settlement.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 2): Grady notes that textbook 'bedrock' is an oversimplification of real subsurface geology and demonstrates via backyard pipe-pile blow-count tests how soil densification and skin friction build capacity to refusal. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-250` — bridge_scour_foundation_design (`PRIMARY`)
+- **DON'T:** DO NOT count on post-construction streambed soil elevation for permanent bridge pile skin friction or lateral restraint without designing for long-term hydraulic scour.
+- **WHEN:** Designing river or coastal bridge piers, pile caps, and deep foundations exposed to flood currents
+- **WHY:** Natural channel migration and turbulence around bridge piers strip away upper streambed soils during floods, eliminating assumed upper-shaft friction and lateral soil support and causing unbraced pile buckling or collapse.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 3): floodwaters and bridge-induced flow changes scour away streambed soil over time, so bridge foundations must be engineered for the post-scour soil profile rather than initial grade. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-251` — lateral_pile_group_design (`PRIMARY`)
+- **DON'T:** DO NOT specify an exclusively vertical pile group under a bridge pier or structure that will experience major lateral loads from water flow, ice, vessels, or wind.
+- **WHEN:** Designing pile caps and substructures subjected to high horizontal river, ice, boat-impact, or wind loads
+- **WHY:** Purely vertical piles cannot mobilize axial shaft resistance against horizontal forces and are forced to resist lateral shear through bending alone, leading to excessive lateral deflection or pile-head failure under impact or flood loads.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 3): when engineers expect serious lateral loads on bridge piers, they incline a subset of piles (battered piles) so axial shaft resistance helps carry horizontal forces. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-253` — driven_pile_obstruction_geology (`PRIMARY`)
+- **DON'T:** DO NOT expect blind impact-driven piles to advance straight along design alignment through cobble beds, boulders, or hard subsurface rock lenses.
+- **WHEN:** Installing driven foundation piles in glacial till, river alluvium, or strata containing cobbles, boulders, or cemented layers
+- **WHY:** Because the pile tip advances blind underground, striking oblique cobbles or boulders deflects the shaft off plumb or stalls driving prematurely, placing the pile outside the pile cap's design eccentricity and reducing axial capacity.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 3): driven piles cannot easily penetrate hard geological layers, cobbles, or boulders and can wander off path underground because operators cannot see where the tip is going. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-254` — drilled_shaft_borehole_stabilization (`PRIMARY`)
+- **DON'T:** DO NOT auger an uncased drilled shaft in soft, loose, or water-saturated soils and expect the borehole walls to remain open for rebar and concrete placement.
+- **WHEN:** Excavating drilled shafts in soft, cohesionless, or submerged soils beneath rivers or high water tables
+- **WHY:** Without a structural casing advanced with or ahead of the auger, saturated soft soils immediately cave inward, collapsing the shaft wall, trapping drilling tools, and fouling the reinforcement zone.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 4): using a transparent saturated polymer-bead soil simulator, Grady demonstrates an uncased augered hole immediately collapsing on itself, requiring a steel casing to hold the walls open. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-255` — underwater_shaft_dewatering (`PRIMARY`)
+- **DON'T:** DO NOT assume pumping out a cased underwater drilled shaft extending above the waterline will yield a dry hole safe for free-fall concrete placement.
+- **WHEN:** Preparing a cased drilled shaft installed underwater or below a high groundwater table for concreting
+- **WHY:** Imperfect bottom seals between the casing toe and surrounding soil allow hydrostatic pressure to force groundwater back into the shaft, creating upward seepage that washes out cement paste if poured as a dry shaft.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 4): Grady shows that even when a casing extends above water and is pumped out, water still leaks in from the bottom around the casing-to-soil seal. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-256` — underwater_tremie_concrete_placement (`PRIMARY`)
+- **DON'T:** NEVER drop fresh concrete freely through standing water or pull the tremie pipe discharge end above the rising concrete surface during an underwater shaft pour.
+- **WHEN:** Placing structural concrete inside a water-filled drilled shaft or submerged bridge foundation form
+- **WHY:** Any exposure of falling or jetting concrete to standing water mixes extra water into the paste, destroying the critical water-to-cement ratio, segregating aggregate, and leaving weak, honeycombed rubble instead of a load-bearing shaft.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 4): pumping bentonite concrete simulant via syringe, Grady shows free-falling mix dilutes and ruins the water-cement ratio, whereas keeping the tremie tip buried displaces lighter water upward cleanly. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-271` — bridge_structural_span_selection (`PRIMARY`)
+- **DON'T:** DO NOT specify solid steel or concrete beam/plate-girder bridges for long spans where girder self-weight consumes structural capacity instead of switching to a truss.
+- **WHEN:** Selecting the primary structural form for a bridge crossing a wide gap that must support both dead load and roadway or railway traffic.
+- **WHY:** As span length increases, solid girders must grow disproportionately deep and massive to resist bending, until their own dead weight uses up nearly all structural capacity and leaves inadequate margin for deck and traffic loads.
+- **PROOF:** Practical Engineering ('Every Kind of Bridge Explained in 15 Minutes', part 1) explains that solid beam girders grow so heavy over long spans they can barely hold their own weight, whereas trusses carry load axially in tension and compression. ([source](https://www.youtube.com/watch?v=DX_zkaK5PaI))
+
+### `REAL-272` — embankment_dam_spillway_capacity (`PRIMARY`)
+- **DON'T:** NEVER allow an earthfill embankment dam to keep operating with known spillway capacity below severe-storm requirements while owner-regulator disputes stall remediation.
+- **WHEN:** Operating an aging earthfill embankment dam during prolonged regulatory disputes or jurisdictional handoffs between federal and state oversight agencies.
+- **WHY:** When an extreme rainfall event exceeds the undersized spillway's discharge rate, reservoir water climbs above the dam crest, overtopping the earthen embankment and triggering rapid erosion and catastrophic breach.
+- **PROOF:** Practical Engineering ('What Really Happened At Edenville and Sanford Dams?', part 1) details how FERC revoked Edenville Dam's license in 2018 over inadequate spillway capacity; in May 2020 heavy rain overtopped Wixom Lake and breached the dam, causing >$200M damage across 2,500+ structures. ([source](https://www.youtube.com/watch?v=sKeQe7oc2gk))
+
+### `REAL-273` — cascade_dam_flood_routing (`PRIMARY`)
+- **DON'T:** DO NOT size or certify a downstream dam's gated and emergency spillways for normal storm inflow alone without accounting for a potential upstream dam breach wave.
+- **WHEN:** Evaluating spillway and flood-handling adequacy for dams built in series along the same river basin, such as the Tittabawassee River system.
+- **WHY:** An upstream embankment failure releases a concentrated wall of impounded water far larger than natural watershed runoff, overwhelming downstream spillways and causing a cascading multi-dam collapse.
+- **PROOF:** Practical Engineering ('What Really Happened At Edenville and Sanford Dams?', part 1) reports that when upstream Edenville Dam failed in May 2020, the resulting flood wave traveled down the Tittabawassee River and quickly overpowered downstream Sanford Dam's gated and emergency spillways. ([source](https://www.youtube.com/watch?v=sKeQe7oc2gk))
+
+### `REAL-275` — fracture_critical_bridge_emergency_shutdown (`PRIMARY`)
+- **DON'T:** NEVER delay an immediate 911 emergency shutdown of both highway traffic above and vessel traffic below upon discovering a near-through crack with offset in a primary bridge box beam.
+- **WHEN:** Conducting structural inspections on major freight-corridor bridges crossing active navigable waterways.
+- **WHY:** A crack extending through nearly an entire primary steel box beam with visible displacement between sides indicates imminent loss of load-carrying integrity, risking sudden collapse onto both vehicles above and ships below.
+- **PROOF:** Practical Engineering ('What Really Happened at the Hernando de Soto Bridge?', part 1) recounts how climbing inspectors on May 11, 2021 immediately called 911 to close I-40 (50,000 vehicles/day) and halt hundreds of Mississippi River barges after spotting a near-through box-beam crack with offset. ([source](https://www.youtube.com/watch?v=e8PodEM4Y8g))
+
+### `REAL-277` — arch_bridge_compression_load_path (`PRIMARY`)
+- **DON'T:** DO NOT load primary arch-bridge members through perpendicular bending forces instead of channeling dead and live weight axially in compression along the arch curve.
+- **WHEN:** Designing curved arch bridge elements, especially with materials whose tensile strength is substantially lower than their compressive strength.
+- **WHY:** Perpendicular bending loads introduce tensile stresses into members that perform far better under pure axial compression, creating vulnerability to cracking and structural failure.
+- **PROOF:** Practical Engineering ('What Really Happened at the Hernando de Soto Bridge?', part 1) explains that materials are stronger along their axis than against right-angle bending forces that introduce tension, which is why arch bridges transfer weight almost entirely through axial compression. ([source](https://www.youtube.com/watch?v=e8PodEM4Y8g))
+
+### `REAL-278` — suspension_bridge_deck_stiffening (`PRIMARY`)
+- **DON'T:** NEVER substitute narrow solid plate girders for open stiffening trusses on a long-span suspension bridge just to reduce construction cost or create a slender ribbon profile.
+- **WHEN:** Value-engineering the deck stiffening system of a flexible, long-span suspension bridge across a wind-exposed crossing.
+- **WHY:** Removing the open truss cuts torsional stiffness while solid vertical side plates block airflow, generating asymmetric low-pressure vortices whenever the deck twists that amplify oscillations until the suspension cables fail.
+- **PROOF:** Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', parts 1 & 2) documents how financing constraints led designers to swap open trusses for two narrow plate girders on the 1940 Tacoma Narrows Bridge, triggering fatal torsional flutter four months after opening. ([source](https://www.youtube.com/watch?v=mXTSnZgrfxM))
+
+### `REAL-279` — aeroelastic_flutter_vs_resonance (`PRIMARY`)
+- **DON'T:** DO NOT verify long-span bridge wind safety solely against periodic vortex-shedding resonance while overlooking self-induced aeroelastic torsional flutter.
+- **WHEN:** Analyzing aerodynamic stability of lightweight, slender suspension bridges exposed to steady crosswinds.
+- **WHY:** Unlike external vortex-shedding resonance, aeroelastic flutter is self-induced by an aerodynamically unstable deck cross-section: every slight twist shifts low-pressure vortices to drive an even larger opposite twist until structural failure occurs.
+- **PROOF:** Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', part 2) shows that although Tacoma Narrows first exhibited vertical vortex-shedding undulations, its collapse 45 minutes later was driven by self-induced torsional aeroelastic flutter that overstressed the cables. ([source](https://www.youtube.com/watch?v=mXTSnZgrfxM))
+
+### `REAL-280` — bridge_deck_pressure_equalization (`PRIMARY`)
+- **DON'T:** NEVER construct a wide, bluff-sided suspension bridge deck without either an aerodynamic profile or longitudinal center gaps to equalize wind pressure across both sides.
+- **WHEN:** Detailing the cross-sectional geometry of modern wind-exposed suspension decks to prevent torsional aeroelastic instability.
+- **WHY:** A continuous, non-aerodynamic deck traps pressure differentials between windward and leeward edges during small deflections, feeding cyclic lift and torque that sustain violent torsional flutter.
+- **PROOF:** Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', part 2) demonstrates on a physical scale model that cutting a longitudinal slot down the middle of the deck equalized air pressure on both sides and almost completely stopped flutter vibrations. ([source](https://www.youtube.com/watch?v=mXTSnZgrfxM))
+
+### `REAL-282` — slender_structure_wind_damping (`PRIMARY`)
+- **DON'T:** NEVER omit vortex-disrupting geometry or dynamic damping hardware on slender wind-exposed structures such as tall chimneys, high-voltage cables, signs, or skyscrapers.
+- **WHEN:** Designing slender vertical or cable-supported civil structures where reduced mass and stiffness make wind loads govern dynamic response.
+- **WHY:** Without helical strakes, Stockbridge dampers, or tuned mass dampers to break up vortices or absorb energy, periodic wind forces matching the structure's natural frequency build into damaging large-amplitude oscillations.
+- **PROOF:** Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', part 2) cites helical vanes on chimneys to break up vortex shedding, Stockbridge dampers near insulators on power lines and signs, and tuned mass dampers for wind-induced motion in skyscrapers. ([source](https://www.youtube.com/watch?v=mXTSnZgrfxM))
+
 ### `REAL-001` — building_diagnostics (`ENCYC`)
 - **DON'T:** DO NOT dismiss a sulfuric ("rotten egg") odor or blackened, powdery copper on AC coils, plumbing pipes, or electrical wiring as harmless tarnish or routine component wear.
 - **WHEN:** Inspecting or servicing HVAC, electrical, or plumbing failures in homes built or renovated with suspect drywall.
@@ -1307,7 +1457,7 @@
 - **WHY:** Persistent water infiltration through concrete slabs penetrates to the internal reinforcing steel, corroding the rebar and causing progressive long-term structural degradation of primary basement supports until sudden collapse occurs.
 - **PROOF:** Investigation of the June 24, 2021 partial collapse of Champlain Towers South (12-story Surfside beachfront condo, 98 deaths) identified long-term degradation of reinforced concrete structural support in the basement parking garage under the pool deck from water penetration and reinforcing steel corrosion. ([source](https://en.wikipedia.org/wiki/Surfside_condominium_collapse))
 
-## Tier A — Empirical Failure Modes & Postmortems (12)
+## Tier A — Empirical Failure Modes & Postmortems (40)
 
 ### `REAL-038` — capital_allocation_hold_vs_sell (`PRIMARY`)
 - **DON'T:** Do not sell a modestly negative-cash-flow property in an appreciating market solely to fund a business or alternative deal unless that venture can out-earn both the monthly cash deficit and the property's combined equity appreciation, principal paydown, and rent growth.
@@ -1357,6 +1507,174 @@
 - **WHY:** A crack penetrating nearly the full box-beam section with measurable offset between sides signals imminent structural failure of a primary load-bearing member, risking sudden collapse onto highway freight above and commercial vessels below.
 - **PROOF:** May 11, 2021 Hernando de Soto Bridge (I-40, Memphis, TN / West Memphis, AR) emergency shutdown: outside climbing inspectors found a crack through nearly an entire below-deck steel box beam with significant offset and called 911 to halt I-40 and Mississippi River barge traffic. ([source](https://www.youtube.com/watch?v=e8PodEM4Y8g))
 
+### `REAL-230` — geotechnical_ground_improvement (`PRIMARY`)
+- **DON'T:** DO NOT build heavy industrial pavements or crane yards directly over unstabilized, water-logged dredged ocean silt without either excavating the muck or confining it inside a 3D geocell network.
+- **WHEN:** Reclaiming low-lying marine terminals or industrial yards using weak, saturated dredged spoils under 100-ton cranes, forklifts, and stacked containers.
+- **WHY:** Saturated dredged silt behaves like a wet cake under concentrated machine and stack loads, causing severe bearing failure and rutting unless either replaced at massive cost or laterally confined with 3D geocells.
+- **PROOF:** Grady Hillhouse (Practical Engineering) on the Port of Long Beach Pier T Marine Terminal expansion over an old dry dock filled with soft dredged ocean silt. ([source](https://www.youtube.com/watch?v=stQfGfUSLQg))
+
+### `REAL-232` — earthwork_slope_stability (`PRIMARY`)
+- **DON'T:** NEVER trust an unretained earth cut or fill slope steeper than 25 degrees for long-term stability just because the soil stands vertically during excavation.
+- **WHEN:** Grading cuts or fills adjacent to buildings, roadways, or rail corridors where temporary vertical faces hold their shape during active earthwork.
+- **WHY:** Granular and cohesive soils only hold steep or vertical faces temporarily; over time internal stresses relax and cause the oversteepened slope to slump and settle toward a flatter equilibrium angle.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse", explaining temporary vertical excavation behavior versus long-term slope angles. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-234` — mse_and_soil_nail_facings (`PRIMARY`)
+- **DON'T:** NEVER treat the shotcrete or interlocking concrete panel facing of a soil-nailed or mechanically stabilized earth wall as the primary load-bearing structure, nor seal its joints against movement and drainage.
+- **WHEN:** Specifying or inspecting concrete facings (shotcrete or precast interlocking panels) over mechanically stabilized earth or soil-nailed slopes.
+- **WHY:** In MSE and soil-nail walls the buried inclusions carry the earth loads while the facing only prevents wind and water erosion; rigid load assumptions or sealed panel joints trap water and crack under normal wall movement.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse" detailing MSE and soil-nail wall facing functions on highway projects. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-235` — soil_nail_ground_movement (`PRIMARY`)
+- **DON'T:** DO NOT specify passive soil nails where zero ground movement can be tolerated, because soil nails require initial soil settlement before their tensile resistance engages.
+- **WHEN:** Selecting top-down excavation support adjacent to settlement-sensitive utilities, foundations, or roadways where active restraint is needed immediately.
+- **WHY:** Unlike pre-tensioned tieback anchors, soil nails are passive reinforcements that cannot mobilize their holding strength until the retained earth mass settles and strains slightly outward.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse", contrasting passive soil nails against active post-tensioned tieback anchors. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-237` — retaining_wall_lateral_pressure (`PRIMARY`)
+- **DON'T:** NEVER construct a retaining wall taller than 4 feet (1.5 meters) without professional engineering design for lateral earth pressure, even if the cut slope holds itself up during construction.
+- **WHEN:** Building residential, commercial, or roadway retaining walls exceeding roughly 4 feet (1.5 meters) in height where unretained soil appears self-supporting during digging.
+- **WHY:** Lateral earth pressure is counterintuitively large and builds gradually after backfilling; walls built without soil-mechanics design may look stable at completion and then fail catastrophically years later.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse", citing municipal 4 ft / 1.5 m PE thresholds and delayed retaining wall failures. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-238` — retaining_wall_surcharge_loads (`PRIMARY`)
+- **DON'T:** NEVER introduce new surcharge loads—such as cranes, heavy vehicles driving near the crest, new buildings, or swimming pools—behind an existing retaining wall without prior engineering review.
+- **WHEN:** Operating heavy equipment near a wall edge or adding pools, structures, or traffic lanes on top of the retained backfill zone.
+- **WHY:** Surface weights above the backfill convert vertical gravity loads into additional horizontal lateral thrust against the wall face, pushing an already loaded retaining structure past its design capacity.
+- **PROOF:** Grady Hillhouse (Practical Engineering) in "Why Retaining Walls Collapse" warning against unanticipated surcharge loads behind built walls. ([source](https://www.youtube.com/watch?v=--DKkzWVh-E))
+
+### `REAL-243` — reservoir_flood_construction_phasing (`PRIMARY`)
+- **DON'T:** DO NOT schedule a full spillway reconstruction assuming you can completely drain a multi-purpose reservoir or defer operational readiness past the start of winter flood season.
+- **WHEN:** Rebuilding a catastrophically damaged dam spillway while operating a multi-purpose reservoir ahead of seasonal flood inflows
+- **WHY:** Downstream water rights, environmental flow mandates, hydropower, and flood-control duties prohibit emptying the lake, so winter storms can still fill the reservoir and force releases over an unfinished spillway if Phase 1 operational readiness is missed.
+- **PROOF:** Practical Engineering on Rebuilding the Oroville Dam Spillways (part 4): California DWR could not empty Lake Oroville due to downstream water rights, hydropower, and environmental flows, so they phased construction to restore functional spillway capacity before November 2017. ([source](https://www.youtube.com/watch?v=ekUROM87vTA))
+
+### `REAL-245` — geotechnical_foundation_investigation (`PRIMARY`)
+- **DON'T:** DO NOT design structural spillway replacements on top of a failed foundation without extensive multi-boring geotechnical drilling and laboratory testing of the underlying soil and rock.
+- **WHEN:** Engineering repairs for hydraulic structures whose original failure involved foundation erosion or weak subsurface strata
+- **WHY:** Pouring a new chute over poorly characterized soil and weathered rock repeats the original failure mechanism, exposing the rebuilt concrete slab to subsurface piping, uplift, and structural collapse under high-velocity flows.
+- **PROOF:** Practical Engineering on Rebuilding the Oroville Dam Spillways (part 3): because poor underlying soil and rock caused the original spillway problems, DWR deployed up to ten drill rigs taking foundation borings for lab testing before finalizing replacement designs. ([source](https://www.youtube.com/watch?v=ekUROM87vTA))
+
+### `REAL-246` — excavation_slope_stabilization (`PRIMARY`)
+- **DON'T:** DO NOT mobilize main reconstruction crews into freshly scoured spillway canyons before blasting, excavating, and stabilizing the steep erosion-cut slopes above the work zone.
+- **WHEN:** Opening access and staging areas inside steep canyons carved out by catastrophic hydraulic erosion
+- **WHY:** Rapid hydraulic scour leaves over-steepened, fractured rock and soil walls above the work floor; sending crews and equipment underneath unstabilized slopes exposes them to fatal landslides and rockfalls.
+- **PROOF:** Practical Engineering on Rebuilding the Oroville Dam Spillways (parts 3 & 4): DWR brought a contractor on early to stabilize steep erosion-created slopes via blasting and excavation before mobilizing main crews into the spillway chute. ([source](https://www.youtube.com/watch?v=ekUROM87vTA))
+
+### `REAL-247` — emergency_dam_regulatory_review (`PRIMARY`)
+- **DON'T:** DO NOT rely on standard sequential, off-site regulatory submittal-and-review cycles when executing emergency dam or spillway repairs against an imminent flood-season deadline.
+- **WHEN:** Fast-tracking critical public-safety dam repairs with roughly six months between contractor award and flood season
+- **WHY:** Conventional off-site regulatory review cycles consume months per design package, exhausting the dry-season construction window and leaving the spillway incomplete when winter flood inflows arrive.
+- **PROOF:** Practical Engineering on Rebuilding the Oroville Dam Spillways (part 4): DSOD and FERC embedded full-time staff in the engineers' on-site trailers alongside an independent board of consultants to avoid multi-month normal approval delays. ([source](https://www.youtube.com/watch?v=ekUROM87vTA))
+
+### `REAL-252` — urban_displacement_pile_installation (`PRIMARY`)
+- **DON'T:** DO NOT drive full-displacement piles in dense urban corridors adjacent to existing utilities or sensitive structures without mitigating ground heave and driving vibrations.
+- **WHEN:** Installing deep foundations in built-up city sites near buried pipelines, adjacent building foundations, or noise-sensitive neighborhoods
+- **WHY:** Forcing solid or closed-end piles into the ground without excavation displaces soil upward and outward, heaving pavements and cracking neighboring utilities while impact vibrations damage nearby structures and trigger work stoppages.
+- **PROOF:** Practical Engineering on Why Bridges Don't Sink (part 3): Grady explains that driven piles remove no soil as they advance—causing ground heave—and generate intense noise and vibrations that disrupt surrounding urban infrastructure. ([source](https://www.youtube.com/watch?v=XpTs1V2NQ24))
+
+### `REAL-257` — multifamily_value_add_capex (`PRIMARY`)
+- **DON'T:** NEVER underwrite value-add unit renovation budgets using historical per-unit cost comps from exited deals (such as 3-year-old $18,000 benchmarks) without live contractor bids.
+- **WHEN:** Acquiring or underwriting a value-add multifamily apartment complex with planned unit-by-unit interior renovations.
+- **WHY:** Material and labor inflation renders multi-year-old cost receipts obsolete, and any per-unit underwriting error scales linearly across every apartment in the complex, creating an immediate capex deficit on day one.
+- **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') notes that a standard kitchen and bath renovation costing $18,000 per unit in 2021 easily runs $26,000 for the identical scope today, baking a day-one capital shortfall into the deal. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-258` — multifamily_rent_comp_underwriting (`PRIMARY`)
+- **DON'T:** DO NOT project top-of-market unit rents solely from upgraded interior finishes like quartz countertops or stainless appliances without verifying submarket demand, unit mix, property reputation, and competing supply.
+- **WHEN:** Setting post-renovation rent targets in a multifamily value-add business plan based on an upgraded finish package.
+- **WHY:** Market rent ceilings are dictated by submarket economics, unit mix, asset reputation, and nearby competing supply rather than finish quality alone, causing finish-driven projections to miss achievable rents by hundreds of dollars per unit.
+- **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') demonstrates that two identical renovations with the same cabinets, floors, and stainless appliances in different submarkets can still exhibit a $400/month gap in achievable rent. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-259` — multifamily_submarket_lease_comps (`PRIMARY`)
+- **DON'T:** NEVER benchmark post-renovation rent projections against asking rents on newer properties or highway-adjacent new builds instead of currently signed leases in the exact target submarket.
+- **WHEN:** Verifying achievable post-renovation rent comps during value-add multifamily acquisition due diligence.
+- **WHY:** Asking rents on newer competing product reflect unvalidated landlord aspirations and superior vintage/location premiums, leading sponsors to overstate effective rents that existing-vintage units cannot clear upon lease-up.
+- **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') specifies that disciplined sponsors underwrite rent projections strictly from currently signed leases in the exact submarket rather than asking rents on brand-new builds down the highway. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-260` — value_add_sensitivity_modeling (`PRIMARY`)
+- **DON'T:** DO NOT commit equity to a value-add multifamily deal on an un-stressed base case without modeling a combined 10% capex overrun and $100 monthly rent shortfall.
+- **WHEN:** Evaluating a sponsor's value-add renovation pitch deck and projected return on renovation capital prior to wiring investor funds.
+- **WHY:** Renovation ROI margins are razor-thin; a modest 10% cost creep paired with a $100/month lease-up miss cuts annual lift from $3,600 to $2,400 and slashes return on renovation capital by nearly 40% before downtime is even counted.
+- **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') walks through an $1,100-to-$1,400 rent plan with a $22,000 renovation (16.4% base ROI) that collapses to a 9.9% return on capital when capex rises 10% to $24,200 and rent misses by $100 to $1,300. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-261` — value_add_revenue_vs_capex_risk (`PRIMARY`)
+- **DON'T:** NEVER treat a projected monthly rent shortfall as equivalent in risk to a one-time renovation cost overrun in value-add sensitivity underwriting.
+- **WHEN:** Prioritizing downside risk mitigation and stress-testing cost versus revenue assumptions on a long-term multifamily hold.
+- **WHY:** While a one-time construction cost overrun is absorbed once at completion, even a $100/month rent miss persists across every unit for every month of the entire hold period, permanently eroding NOI and exit valuation.
+- **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') contrasts a survivable one-time 10% renovation overrun ($2,200) against a $100/month rent miss, which compounds year after year over the hold and is frequently fatal to the deal. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-262` — value_add_roi_net_drag (`PRIMARY`)
+- **DON'T:** DO NOT calculate return on renovation capital using only gross monthly rent lift divided by hard capex without deducting unit vacancy downtime, turnover expenses, and below-top-range leasing variance.
+- **WHEN:** Underwriting the unit-turn cadence and net yield on capital for an occupied apartment repositioning program.
+- **WHY:** Every turn incurs offline vacant days and make-ready turnover expenses while mixed unit desirability prevents 100% of units from hitting peak rent, causing gross rent-lift math to systematically overstate realized cash returns.
+- **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') warns that even a stressed 9.9% return calculation overstates reality because it excludes empty-unit downtime, turnover costs, and units that fail to lease at the top of the projected range. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-264` — construction_loan_rate_hedging (`PRIMARY`)
+- **DON'T:** NEVER underwrite construction-period debt service assuming a fixed interest rate on a prime-indexed commercial construction loan that reprices monthly.
+- **WHEN:** Modeling interest carry costs over a 6-to-18-month ground-up, spec, or tenant-improvement construction schedule.
+- **WHY:** Because construction facilities carry floating rates tied to Prime with monthly resets, mid-build Federal Reserve rate hikes immediately inflate monthly interest-only draws and rapidly erode budgeted interest reserves on zero-income projects.
+- **PROOF:** Ben Record and Matt Russell on Advice from the Deal Room ('Construction Loans: Draws & Why Your Budget Never Matches the Lender's') explain that commercial construction loans are typically floating interest-only at Prime plus a margin and adjust monthly whenever the Fed moves Prime. ([source](https://www.youtube.com/watch?v=Jx2iju5hKrI))
+
+### `REAL-265` — construction_loan_stabilization_reserves (`PRIMARY`)
+- **DON'T:** DO NOT size a construction loan interest reserve solely for the physical construction duration without adding a post-completion buffer for asset stabilization.
+- **WHEN:** Structuring interest reserves on a ground-up commercial or spec construction facility before closing.
+- **WHY:** Substantial completion does not immediately produce stabilized operating cash flow; without carry coverage bridging the post-construction lease-up period, the borrower must fund debt service out of pocket before revenue starts.
+- **PROOF:** Advice from the Deal Room ('Construction Loans: Draws & Why Your Budget Never Matches the Lender's') highlights that there is zero income coming in on day one while costs accrue continuously, requiring interest reserves sized for both the 6–18 month build and post-completion stabilization time. ([source](https://www.youtube.com/watch?v=Jx2iju5hKrI))
+
+### `REAL-266` — construction_loan_ltc_overruns (`PRIMARY`)
+- **DON'T:** NEVER assume a construction lender will finance mid-project cost overruns at the original loan-to-cost ratio; 100% of any budget overrun must be funded out of pocket by borrower equity.
+- **WHEN:** Budgeting capital requirements and contingency liquidity on a 60% to 70% LTC commercial construction loan.
+- **WHY:** Construction loans are capped upfront against a fixed-budget LTC constraint, so lenders refuse to upsize debt for mid-build inflation or change orders, squeezing the capital stack and triggering an immediate out-of-pocket cash call on the sponsor.
+- **PROOF:** Bill Rapp, CCIM (Medallion Funds) illustrates a $2.0M project at 65% LTC ($1.3M loan / $700k equity) where a 10% ($200k) cost overrun pushes total cost to $2.2M and forces the borrower's required equity up dollar-for-dollar to $900k. ([source](https://www.youtube.com/watch?v=7WqLYvJJ70A))
+
+### `REAL-267` — construction_budget_contingency (`PRIMARY`)
+- **DON'T:** DO NOT submit a construction budget with less than a 5% to 10% contingency reserve, nor treat that minimum lender buffer as sufficient for combined change orders and project delays.
+- **WHEN:** Structuring hard-cost contingency reserves for ground-up development or renovation in volatile labor and material markets.
+- **WHY:** Change orders, unforeseen site conditions, and schedule slippage consume a 5–10% contingency faster than anticipated while simultaneously extending interest carry, leaving the project unfunded mid-construction and exposed to lender default risk.
+- **PROOF:** Bill Rapp, CCIM (Medallion Funds) notes that lenders require a minimum 5% to 10% contingency reserve, yet that entire buffer vanishes rapidly when mid-project change orders, site issues, and schedule delays compound with rising interest expense. ([source](https://www.youtube.com/watch?v=7WqLYvJJ70A))
+
+### `REAL-268` — construction_interest_reserve_burn (`PRIMARY`)
+- **DON'T:** NEVER rely on a 3-to-12-month construction interest reserve without stress-testing schedule delays that accelerate reserve burn and trigger mid-build cash injections.
+- **WHEN:** Managing construction timelines and liquidity buffers when permit delays, labor shortages, or supply bottlenecks threaten schedule slippage.
+- **WHY:** Every month a build slips extends the non-income-producing carry period while interest accrues on drawn principal; once the capped 3–12 month interest reserve is exhausted, the borrower must fund debt payments out of pocket to avoid default.
+- **PROOF:** Bill Rapp, CCIM (Medallion Funds) warns that construction loans typically carry only 3 to 12 months of interest reserves (and some carry none), so permit or construction delays burn through the reserve early and force additional borrower equity injections. ([source](https://www.youtube.com/watch?v=7WqLYvJJ70A))
+
+### `REAL-269` — construction_takeout_refinance_risk (`PRIMARY`)
+- **DON'T:** DO NOT close a construction loan without underwriting the permanent takeout refinance at today's market rates against an inflated cost basis and flat rents.
+- **WHEN:** Structuring exit financing and permanent takeout assumptions prior to closing a commercial construction loan.
+- **WHY:** Higher development basis coupled with unyielding market rents compresses Debt Service Coverage Ratio (DSCR) below permanent lender thresholds at prevailing rates, trapping the borrower in an un-refinanceable high-rate bridge or construction loan at maturity.
+- **PROOF:** Bill Rapp, CCIM (Medallion Funds) identifies exit risk as the #1 mistake borrowers make: rising construction costs raise loan basis while flat rents compress debt coverage (DSCR), eliminating viable refinance options before the project can stabilize. ([source](https://www.youtube.com/watch?v=7WqLYvJJ70A))
+
+### `REAL-274` — post_collapse_traffic_barricade (`PRIMARY`)
+- **DON'T:** DO NOT leave roadway approaches unbarricaded after a bridge span collapses, especially during pre-dawn darkness or low-visibility conditions.
+- **WHEN:** Executing immediate emergency traffic control at a collapsed bridge site before daylight or permanent detours are established.
+- **WHY:** In darkness or without physical barriers well ahead of the abutment, approaching motorists cannot perceive that the roadway deck has vanished across the gap and drive directly off the edge into the void.
+- **PROOF:** Practical Engineering ('This Bridge Should Have Been Closed Years Before It Collapsed', part 1) notes that about an hour before dawn on Jan 28, 2022, a car drove straight off the Fern Hollow Bridge abutment after the collapse because the driver did not realize the span was gone. ([source](https://www.youtube.com/watch?v=4mn0mC0cbi8))
+
+### `REAL-276` — bridge_inspection_hands_on_access (`PRIMARY`)
+- **DON'T:** DO NOT skip detailed hands-on climbing inspections of sub-deck steel members simply because a bridge recently completed multi-year seismic retrofits.
+- **WHEN:** Scheduling superstructure inspections on 1970s-era steel arch bridges designated as post-earthquake lifeline routes.
+- **WHY:** Seismic retrofits address earthquake demands without preventing localized cracking or fatigue in existing sub-deck box beams, and remote observation cannot reliably detect severe member cracks without close-range physical access.
+- **PROOF:** Practical Engineering ('What Really Happened at the Hernando de Soto Bridge?', part 1) notes that despite extensive New Madrid Seismic Zone retrofits performed from 2000 to 2015, the near-through box-beam crack on the 1973 Hernando de Soto Bridge was only uncovered during a 2021 climbing inspection. ([source](https://www.youtube.com/watch?v=e8PodEM4Y8g))
+
+### `REAL-281` — construction_stage_oscillation_warnings (`PRIMARY`)
+- **DON'T:** NEVER ignore excessive deck flexibility and wind-driven galloping observed by construction crews by opening a slender suspension bridge to traffic without aerodynamic stabilization.
+- **WHEN:** Commissioning a newly erected long-span suspension bridge that already exhibits pronounced motion under moderate construction-phase winds.
+- **WHY:** Substantial motion under moderate winds during construction proves the deck's stiffness and aerodynamic damping are inadequate, leaving the open bridge exposed to destructive flutter once sustained winds hit.
+- **PROOF:** Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', part 1) reports that construction workers nicknamed the Tacoma Narrows Bridge 'Galloping Gertie' because it was visibly too flexible even under moderate winds prior to opening in July 1940—four months before collapsing. ([source](https://www.youtube.com/watch?v=mXTSnZgrfxM))
+
+### `REAL-283` — hoa_maintenance_reserve_funding (`PRIMARY`)
+- **DON'T:** DO NOT defer required building structural maintenance or omit a dedicated, age-adjusted monthly reserve fund separated from general operating HOA fees.
+- **WHEN:** When budgeting multi-decade upkeep for shared residential buildings or condominium HOAs where major structural repairs will eventually arise.
+- **WHY:** Pushing off required maintenance allows structural damage to worsen while repair costs nearly double, turning an affordable ongoing monthly contribution (such as ~1 EUR/month/sqm) into an unmanageable lump-sum bill that owners resist funding.
+- **PROOF:** HN Veteran Xylakant in "Miami building collapse: Letter in April warned of worsening damage" comparing the deferred Miami condo maintenance (where costs nearly doubled) against Germany's mandatory Instandhaltungsrücklage reserve model. ([source](https://news.ycombinator.com/item?id=27686670))
+
+### `REAL-284` — saltwater_structure_replacement_reserves (`PRIMARY`)
+- **DON'T:** DO NOT assume code-compliant construction and routine maintenance eliminate full replacement costs for saltwater-exposed structures; start saving 10+ years ahead.
+- **WHEN:** When an HOA or property association owns coastal or saltwater-exposed infrastructure such as docks that are built to code and regularly maintained.
+- **WHY:** Even properly built and maintained saltwater structures degrade over a predictable service life until most of the structure must be replaced; failing to raise fees incrementally (e.g., ~10%) a decade in advance forces sudden, punitive special assessments.
+- **PROOF:** HN Veteran matwood in "Miami building collapse: Letter in April warned of worsening damage" describing a neighborhood HOA with three saltwater docks that raised fees by ~10% and began saving over a decade in advance for inevitable replacement. ([source](https://news.ycombinator.com/item?id=27686670))
+
 ### `REAL-037` — building_operations_and_safety (`ENCYC`)
 - **DON'T:** DO NOT continue occupying or operating upper floors of a building once large structural cracks appear.
 - **WHEN:** Immediately after large structural cracks are discovered in a loaded multi-story commercial/industrial building.
@@ -1380,3 +1698,29 @@
 - **WHEN:** Late-cycle housing bubbles where high-risk subprime borrowers face elevated or rising interest rates.
 - **WHY:** High interest rates combined with a collapsing housing bubble push unprecedented numbers of subprime borrowers into missed repayments and delinquency, setting off mass foreclosures that destroy collateral recovery and devalue mortgage-linked securities.
 - **PROOF:** The collapse of the 2000s United States housing bubble and high interest rates led to unprecedented numbers of borrowers missing mortgage repayments and becoming delinquent. This ultimately led to mass foreclosures and the devaluation of housing-related securities. ([source](https://en.wikipedia.org/wiki/Subprime_mortgage_crisis))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+
+### `REAL-263` — sponsor_underwriting_audit (`PRIMARY`)
+- **DON'T:** NEVER assume a sponsor who guessed renovation costs without contractor bids used conservative leasing assumptions elsewhere in the pro forma.
+- **WHEN:** Auditing a syndicator or sponsor's value-add underwriting model when one side of the budget relies on unverified estimates.
+- **WHY:** Unverified capex guesses and aggressive rent assumptions stem from the same behavioral root cause—wishful spreadsheet underwriting—meaning unvetted cost lines signal correlated overstatement across revenue and return projections.
+- **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') observes that the exact deals running wildly over budget are frequently the same deals leasing below range because spreadsheet optimism in budgeting almost always guarantees optimism in leasing projections. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-270` — commercial_construction_underwriting (`PRIMARY`)
+- **DON'T:** DO NOT underwrite or pitch commercial construction financing like a residential A-lender borrower-income box; commercial lenders qualify the asset's structure rather than binary borrower checklists.
+- **WHEN:** Transitioning from residential mortgage brokering or borrowing into commercial construction and CMHC MLI Select takeout financing.
+- **WHY:** Treating commercial construction as a rigid personal-income approval leads brokers and sponsors to misprice asset-level cash flow, capital structure, and non-traditional structuring levers needed to get complex construction-to-permanent deals approved.
+- **PROOF:** Hardik Sohi (Peak Hill Capital, formerly Merix and CMI) on Clover Mortgage's 'Mortgages Uncensored' explains that residential A-lending is a black-and-white borrower-qualification box, whereas commercial and construction lending shifts focus to qualifying the asset and creatively structuring variable-heavy deals. ([source](https://www.youtube.com/watch?v=2D59omqS2sI))
+
+### `REAL-285` — joint_ownership_repair_governance (`PRIMARY`)
+- **DON'T:** DO NOT enter joint-ownership real estate without protections against a co-owner majority voting down or stalling critical structural repair assessments.
+- **WHEN:** When evaluating or holding an individual unit in a jointly owned condominium or HOA building where major capital repairs require a majority vote.
+- **WHY:** A cost-averse majority can hold safety-conscious minority owners hostage by delaying urgent remediation; if structural decay escalates toward collapse, the minority owner is trapped between staying in an unsafe building or selling a lethal defect to an unwitting buyer.
+- **PROOF:** HN Veteran themaninthedark in "Miami building collapse: Letter in April warned of worsening damage" analyzing how joint-ownership voting traps minority condo owners when majorities block repairs. ([source](https://news.ycombinator.com/item?id=27686670))
+
+### `REAL-286` — structural_warning_normalization (`PRIMARY`)
+- **DON'T:** DO NOT discount repeated structural damage warnings simply because earlier engineering reports passed without immediate visible failure.
+- **WHEN:** When reviewing sequential structural engineering inspection reports or letters warning of worsening building damage over multiple years.
+- **WHY:** When earlier warnings produce no immediate catastrophe, boards and owners normalize the risk and defer action even as deterioration accelerates (as with the 2018 report and April warning letter preceding the Miami condo collapse).
+- **PROOF:** HN Veteran themaninthedark and the BBC report cited in "Miami building collapse: Letter in April warned of worsening damage" discussing how earlier warnings (2018 report and April letter) can lull stakeholders into inaction when no immediate consequence occurs. ([source](https://news.ycombinator.com/item?id=27686670))

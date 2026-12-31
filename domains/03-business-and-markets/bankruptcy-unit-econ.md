@@ -1,4 +1,4 @@
-# Business & Chapter 11 Bankruptcies (`121` constraints)
+# Business & Chapter 11 Bankruptcies (`182` constraints)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -485,7 +485,7 @@
 - **WHY:** Because each ticket is funded at full retail cost on a prepaid debit card against a fixed $9.95/month fee, aggressive growth among heavy users scales negative gross margins linearly with utilization until cash reserves collapse into insolvency.
 - **PROOF:** After Helios and Matheson Analytics acquired MoviePass in 2017 and cut pricing to $9.95/month for up to a ticket a day loaded onto a prepaid debit card, membership ballooned past 3 million by June 2018, causing financial distress, shutdown in September 2019, and Chapter 7 bankruptcy on January 28, 2020. ([source](https://en.wikipedia.org/wiki/MoviePass))
 
-## Tier A — Empirical Failure Modes & Postmortems (36)
+## Tier A — Empirical Failure Modes & Postmortems (71)
 
 ### `BIZ-051` — asset_liquidation (`PRIMARY`)
 - **DON'T:** DO NOT assume standalone source code is your highest-value liquidation asset in a shutdown or expect a high sale price without bundling integration labor.
@@ -625,6 +625,216 @@
 - **WHY:** Smart founders can brute-force top-line ARR by spending $1 to extract $0.20 in revenue, creating an illusion of product-market fit that collapses once funding tightens because unit economics cannot scale to profitability or $100M-$1B revenue.
 - **PROOF:** Michael Seibel (Y Combinator Managing Director) warned on Summation that given $25M-$50M, smart founders can push a weak business to $10M ARR simply by spending a dollar to extract 20 cents, without ever reaching profitability or $100M+ revenue. ([source](https://www.youtube.com/watch?v=ZLLPW2Z2cCg))
 
+### `BIZ-123` — startup_geographic_hubs (`PRIMARY`)
+- **DON'T:** DO NOT headquarter a startup outside established startup hubs in cities with negligible startup density.
+- **WHEN:** Choosing a city in which to build, hire for, and operate a new technology startup.
+- **WHY:** Outside major hubs you lose access to dense pools of industry experts, lower your internal quality bar due to weaker local standards, and lack sympathetic peers and investors who understand how startups actually operate.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" notes that Silicon Valley dominates, followed by Boston, Seattle, Austin, Denver, and New York (already ~1/20th Silicon Valley's startups per capita), while Houston, Chicago, and Detroit are too small to measure. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-125` — startup_ideation_problem_discovery (`PRIMARY`)
+- **DON'T:** DO NOT base a startup on imitating an existing successful company with minor feature variations.
+- **WHEN:** Generating and validating the core thesis for a new startup product.
+- **WHY:** Starting from an existing company and working backward yields shallow variations incumbents easily ignore, whereas durable startups start from specific unsolved problems observed firsthand and work forward to the software needed.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" contrasts copycat Facebook variations with Viaweb (born because online stores were hand-coded), Apple (Wozniak wanting a computer), Google (search frustration), and Hotmail (webmail at work). ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-126` — startup_pivot_discipline (`PRIMARY`)
+- **DON'T:** DO NOT cling rigidly to your initial startup plan when evidence contradicts it, nor pivot erratically every week.
+- **WHEN:** Reassessing product direction after initial user feedback contradicts your founding hypothesis.
+- **WHY:** Startups operate by empirical discovery rather than fixed-goal execution like winning an Olympic medal; obstinately refusing to discard a flawed initial thesis starves the real opportunity, while unlinked weekly pivots prevent any direction from compounding.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" notes that most successful startups end up doing something unrecognizable from their original plan, and recommends testing whether pivots form a coherent progression. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-127` — startup_technical_hiring (`PRIMARY`)
+- **DON'T:** DO NOT found a software startup with purely non-technical business founders intending to hire programmers to build it.
+- **WHEN:** Assembling the founding team and early engineering hires for a software-centric startup.
+- **WHY:** Non-programmers cannot evaluate engineering talent (not even to hire a technical evaluator), and top engineers refuse to act as mere implementers of a business person's vision, leaving the company stuck with slow, low-caliber developers who lose to technical rivals.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" cites 1990s e-commerce startups killed when business founders hired weak developers based on credentials like "Microsoft Certified Developer" and lumbered like WWII bombers against technical jet-fighter competitors. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-128` — startup_platform_selection (`PRIMARY`)
+- **DON'T:** DO NOT build server-side startup products on platforms chosen from mainstream enterprise hype rather than proven technical scalability.
+- **WHEN:** Selecting the operating system, runtime, language, or application delivery framework for a new software startup.
+- **WHY:** Platforms that look safe and respectable to outsiders can impose fatal throughput limits or dead-end delivery mechanisms under real production load, crippling scalability or wiping out the product when the underlying stack fails.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" cites Max Levchin proving PayPal's code scaled only 1% as well on Windows as Unix (forcing a CEO switch after merging with X.com), Hotmail staying on FreeBSD for years post-Microsoft acquisition, and Java applets killing ~100% of startups that bet on them. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-129` — startup_launch_cadence (`PRIMARY`)
+- **DON'T:** DO NOT delay your initial product launch chasing 100% completion, perfection, or fear of user judgment.
+- **WHEN:** Building the first release of a software product and debating whether to ship or keep polishing features.
+- **WHY:** Waiting until software feels finished guarantees indefinite delay because 85% completion persists forever, depriving you of the user contact required to actually understand the problem and expose mistaken assumptions before burning runway.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" observes that software is perpetually "85% done" and estimates launching too slowly has killed roughly 100x more startups than launching too fast. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-130` — startup_mvp_scoping (`PRIMARY`)
+- **DON'T:** DO NOT launch a barebones release that fails to do anything useful on its own just to ship quickly.
+- **WHEN:** Scoping the minimum feature set required before opening a newly built product to early adopters.
+- **WHY:** While early adopters tolerate missing features, they reject products with zero functional utility; shipping a broken or useless first version permanently burns your reputation with early adopters who try it once and never return.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" advises shipping the smallest subset that is both useful on its own and incrementally expandable, warning that early adopters abandon products that do nothing useful. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-131` — startup_user_discovery (`PRIMARY`)
+- **DON'T:** DO NOT rely on personal intuition when building for vague user groups you do not belong to, such as teenagers or generic business users.
+- **WHEN:** Designing product features for a target market whose problems the founders do not personally experience.
+- **WHY:** Without firsthand experience of the user's pain, founder intuition produces ungrounded guesses; unless you recruit specific target users to talk to and empirically measure their responses, you build into an invisible void.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" calls "people interested in local events" a perennial tarpit and warns that building for non-self users (like gas stations or movie studios) requires "flying on instruments" via direct user measurement. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-133` — startup_pmf_iteration (`PRIMARY`)
+- **DON'T:** DO NOT quit when your initial launch meets user indifference, nor sit idle without iterating toward a small core of ecstatic users.
+- **WHEN:** Evaluating a flat initial product launch where broad user adoption fails to materialize.
+- **WHY:** Startups rarely nail product-market fit on launch day; interpreting initial silence as terminal failure forfeits viable permutations in the problem space, while failing to isolate and double down on what even a handful of users love starves both growth and morale.
+- **PROOF:** Paul Graham in "How Not to Die" cites Blogger, Delicious, and Wufoo—all of which took years to succeed by starting with a tiny core of fanatically devoted users and incrementally expanding what that core loved. ([source](https://paulgraham.com/die.html))
+
+### `BIZ-139` — startup_runway_and_burn_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT run a startup past 8 to 9 months without calculating whether constant expenses and recent revenue growth reach profitability on remaining cash.
+- **WHEN:** When a startup exits its earliest infancy (past 8–9 months of operating) and begins burning cash against a finite bank balance.
+- **WHY:** Founders who wait too long to check whether they are default alive or default dead drift unknowingly into the 'fatal pinch'—default dead plus slow growth plus too little runway left to fix it—when investors will refuse to rescue them.
+- **PROOF:** Paul Graham in 'Default Alive or Default Dead?', noting half of founders he talks to do not know their status and pointing to Trevor Blackwell's calculator so founders check early before hitting the fatal pinch. ([source](https://paulgraham.com/aord.html))
+
+### `BIZ-140` — startup_cash_flow_contingency (`PRIMARY`)
+- **DON'T:** DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
+- **WHEN:** When a default-dead startup counts on external capital to survive, even when revenue or usage growth looks steep.
+- **WHY:** The more you depend on raising money, the harder raising becomes; investors are fickle and can still be spooked by specific flaws in your business despite 5x growth, leaving you insolvent without a written survival Plan B.
+- **PROOF:** Paul Graham in 'Default Alive or Default Dead?', urging founders to separate facts from hopes ('We're default dead, but we're counting on investors to save us') and always write down a concrete Plan B. ([source](https://paulgraham.com/aord.html))
+
+### `BIZ-141` — startup_headcount_and_burn_management (`PRIMARY`)
+- **DON'T:** DO NOT hire rapidly right after raising your first round to force growth on a moderately appealing product or satisfy VC growth pressure.
+- **WHEN:** When a startup with decent initial traction closes a seed round, faces heavy workload, and sees mediocre growth while investors urge scaling headcount.
+- **WHY:** Adding employees rarely fixes weak product appeal—it impedes founder-led product evolution while inflating burn; when growth stalls, high expenses plus slow growth make the startup uninvestable and kill it, while VCs remain protected by portfolio diversification.
+- **PROOF:** Paul Graham and Sam Altman in 'Default Alive or Default Dead?', noting Airbnb waited 4 months after Y Combinator funding to hire employee #1 and YC's top companies were never the fastest to hire. ([source](https://paulgraham.com/aord.html))
+
+### `BIZ-142` — unit_economics_and_scaling (`PRIMARY`)
+- **DON'T:** DO NOT scale up an early-stage business that still has bad unit economics just to manufacture impressive top-line growth metrics.
+- **WHEN:** When a young company has initial traction with flawed unit economics and considers pouring capital into expansion.
+- **WHY:** Scaling a business with broken unit economics accelerates cash burn dramatically while adding organizational rigidity, making the core model far harder to fix once large and driving rapid cash exhaustion.
+- **PROOF:** Paul Buchheit in 'Default Alive or Default Dead?', warning against premature scaling when founders take a small business with bad unit economics and scale it up for impressive growth numbers. ([source](https://paulgraham.com/aord.html))
+
+### `BIZ-143` — startup_fundraising_timing (`PRIMARY`)
+- **DON'T:** DO NOT attempt to raise outside funding before you can convince investors, or when outside capital will not actually accelerate your growth.
+- **WHEN:** When considering phase 2 fundraising before achieving convincing product or growth proof, or running a business that does not benefit from rapid expansion.
+- **WHY:** Launching a fundraise before you are convincing does not merely waste weeks of execution time—it permanently burns your reputation with those investors so they dismiss you even if you return later.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', warning founders against trying to raise money before they can convince investors because it wastes time and damages future credibility. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-144` — founder_attention_and_fundraising_mode (`PRIMARY`)
+- **DON'T:** DO NOT fundraise part-time while running operations, and DO NOT attend investor pitch or partner meetings when you are not in fundraising mode.
+- **WHEN:** When an investor offers to 'just meet and chat' or requests one partner meeting while your startup is focused on building rather than fundraising.
+- **WHY:** Fundraising hijacks the top idea in a founder's mind and grinds product and growth execution to a halt; early-stage growth collapses without founder attention, and casual chats drag you down a slippery slope into premature fundraising.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', instructing founders to tell non-mode investors 'no' even to a single partner meeting unless they invest with zero convincing and zero negotiation on standard uncapped or well-capped convertible notes. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-146` — investor_sourcing_and_social_proof (`PRIMARY`)
+- **DON'T:** DO NOT rely on cold business-plan submissions or raise first on AngelList, FundersClub, or WeFunder before securing self-sourced lead investors.
+- **WHEN:** When initiating a phase 2 seed fundraise and choosing how to source initial investors and sequence fundraising platforms.
+- **WHY:** Phase 2 investors ignore unsolicited cold business plans, and crowdfunding or syndicate platforms yield weaker investors and stall unless you can already cite commitments from well-known investors who backed you first.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', advising startups to treat AngelList, FundersClub, and WeFunder strictly as auxiliary money raised after getting warm-intro commitments from reputable investors. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-148` — fundraising_pipeline_execution (`PRIMARY`)
+- **DON'T:** DO NOT talk to investors serially one at a time or spend equal attention on low-probability, slow-deciding investors.
+- **WHEN:** When scheduling and prioritizing investor conversations across an active phase 2 fundraising round.
+- **WHY:** Serial pitching drags fundraising out over months of runway and eliminates competitive FOMO pressure between investors, while unweighted attention lets flaky or slow-deciding firms waste your calendar instead of dropping off naturally.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', prescribing EV-weighted breadth-first search so parallel conversations create urgency and unresponsive investors drop in priority like failed processors in a distributed algorithm. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-151` — investor_social_proof_signaling (`PRIMARY`)
+- **DON'T:** DO NOT treat friends-and-family checks of any dollar size as a credible first commitment that signals momentum to outside investors.
+- **WHEN:** When trying to secure an initial anchor commitment to unlock follow-on investor interest during a seed raise.
+- **WHY:** Most investors base their conviction heavily on other investors' opinions; friends-and-family checks carry zero market validation regardless of amount, failing to catalyze the momentum needed to close institutional or angel follow-ons.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', explaining that friends-and-family money does not count as a substantial offer regardless of amount, whereas $50k from a well-known VC firm or angel usually starts the snowball. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-152` — fundraising_closing_mechanics (`PRIMARY`)
+- **DON'T:** DO NOT consider a fundraising commitment closed or report it as money raised until the cash is physically wired into your bank account.
+- **WHEN:** When investors have verbally committed or started paperwork and you are counting available runway or round completion.
+- **WHY:** Investors oscillate between fear of missing out and fear of backing a flop; until funds actually hit your bank account, commitments can evaporate if sentiment shifts, leaving founders who counted un-wired pledges abruptly out of cash.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', noting inexperienced founders claim '$800,000 raised' when zero is in the bank and warning that 'it's not a deal till the money's in the bank.' ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-153` — startup_prelaunch_cash_burn (`PRIMARY`)
+- **DON'T:** DO NOT spend pre-launch startup cash printing business cards before development is finished unless you are actively attending conferences.
+- **WHEN:** Running a cash-constrained, pre-revenue startup while product development is still unfinished.
+- **WHY:** Buying printed business cards before shipping drains scarce runway on premature vanity collateral that cannot convert into revenue, unlike essential working tools such as a whiteboard.
+- **PROOF:** HN practitioner bmelton in "Ask HN: My Startup is Going to Die Because I Messed Up" states as a personal rule not allowing the luxury of business cards until finished with development or attending conferences, while defending a whiteboard as necessary. ([source](https://news.ycombinator.com/item?id=2622238))
+
+### `BIZ-154` — startup_wind_down_team_retention (`PRIMARY`)
+- **DON'T:** DO NOT lay off and scatter a proven startup team when a venture fails if you have the ability to keep the group intact for a new company.
+- **WHEN:** Winding down a failing early-stage startup when you still have a cohesive, high-performing core team or co-founder group.
+- **WHY:** Releasing a proven team destroys hard-won working chemistry and forces you to rebuild trust and recruiting from scratch on your next venture, forfeiting the main salvageable asset from the failed business.
+- **PROOF:** HN practitioner patrickyeon citing Ottawa telecom investor Terry Matthews in "Ask HN: My Startup is Going to Die Because I Messed Up": "if you've got a good team, don't lay them off and lose them. Keep them together and start another company with that team." ([source](https://news.ycombinator.com/item?id=2622238))
+
+### `BIZ-155` — startup_runway_triage (`PRIMARY`)
+- **DON'T:** DO NOT divert a final 60-day startup runway into rebranding or panic instead of testing whether you can acquire customers with materials already on hand.
+- **WHEN:** Facing an external trademark or operational crisis when your startup only has 60 days of planned runway remaining.
+- **WHY:** Spending your last 60 days on a rebrand or administrative overhaul burns through the remaining window without answering the only survival question—whether customers will actually pay—guaranteeing an unvalidated failure.
+- **PROOF:** HN practitioner trevelyan advising founder Caleb in "Ask HN: My Startup is Going to Die Because I Messed Up" notes that with only 60 days planned, the only question that matters is getting customers in that timeframe using materials on hand. ([source](https://news.ycombinator.com/item?id=2622238))
+
+### `BIZ-159` — venture_term_sheet_economics (`PRIMARY`)
+- **DON'T:** DO NOT concede jargon-filled investor rights like participating preferred or super pro rata just to secure a higher headline valuation or press-release raise amount.
+- **WHEN:** Negotiating an equity term sheet when investors offer to meet your target valuation or raise size in exchange for non-standard rights.
+- **WHY:** Investors exploit founders' desire for high valuation optics by embedding punitive economic and follow-on clauses that severely damage founder outcomes even though the headline price looks flattering.
+- **PROOF:** Y Combinator partners Dalton Caldwell and Michael Seibel ("Understanding Investor Terms & Incentives || Rookie Mistakes", part 1) recount YC founders giving up participating preferred and super pro rata terms they did not understand in exchange for headline valuation asks. ([source](https://www.youtube.com/watch?v=wnyI7ZM_Mrk))
+
+### `BIZ-160` — startup_board_governance (`PRIMARY`)
+- **DON'T:** NEVER surrender majority control of your startup's board of directors in order to close an early $1M financing round.
+- **WHEN:** Structuring governance terms during a seed or early-stage raise around the $1M check size.
+- **WHY:** Once investors hold majority board control, they possess the legal authority to terminate the founders, resulting in founders actually getting fired from the company they started.
+- **PROOF:** Y Combinator ("Understanding Investor Terms & Incentives || Rookie Mistakes", part 1) describes founders who gave up board control to raise $1M and were subsequently fired from their own companies. ([source](https://www.youtube.com/watch?v=wnyI7ZM_Mrk))
+
+### `BIZ-162` — investor_incentive_alignment (`PRIMARY`)
+- **DON'T:** NEVER take venture capital from investors lacking billion-dollar exit experience without verifying their documents do not optimize for forced $10M-$20M sales.
+- **WHEN:** Evaluating term sheets from local, international, or smaller funds pitched on local expertise rather than a track record of public-scale companies.
+- **WHY:** Investors who have never experienced a billion-dollar outcome structure legal terms to protect their fund against dying on small deals, misaligning incentives toward premature $10M-$20M exits instead of building a massive company.
+- **PROOF:** Y Combinator ("Understanding Investor Terms & Incentives || Rookie Mistakes", part 1) highlights international and local investors who have never seen a $1B deal and structure documents to protect their fund via $10M-$20M base-hit exits. ([source](https://www.youtube.com/watch?v=wnyI7ZM_Mrk))
+
+### `BIZ-163` — venture_round_syndication (`PRIMARY`)
+- **DON'T:** DO NOT treat a partial-commitment term sheet (such as $1M committed on a $3M round requiring you to raise $2M elsewhere) as a closed or guaranteed round.
+- **WHEN:** Receiving a high-valuation term sheet where the lead investor commits only a fraction of the stated round size.
+- **WHY:** Despite looking like a signed $3M financing at a flattering valuation, the funding is unclosed and leaves the founder stuck scrambling to syndicate the missing $2M before any deal can actually close.
+- **PROOF:** Y Combinator ("Understanding Investor Terms & Incentives || Rookie Mistakes", part 1) flags the trap where an investor gives a $3M term sheet at a great valuation while only committing $1M and forcing founders to hunt for the remaining $2M. ([source](https://www.youtube.com/watch?v=wnyI7ZM_Mrk))
+
+### `BIZ-165` — product_audience_focus (`PRIMARY`)
+- **DON'T:** DO NOT keep building a broad horizontal product for a user base your founding team dislikes or lacks genuine affinity for after early growth appears.
+- **WHEN:** Observing real users adopt an early platform whose demographics or use cases do not match who the founders actually care about serving.
+- **WHY:** General excitement about a technology (like democratizing live video) cannot sustain product intuition when you do not love the actual users; refocusing on a user group a founder genuinely loves (like Emmett with gamers at Twitch) is required to unlock real product execution.
+- **PROOF:** Michael Seibel (Y Combinator, "The Biggest Mistakes First-Time Founders Make", part 1) cites early Justin.tv struggling because the founders were not in love with the users adopting general live video until Emmett Shear refocused the company around gamers to create Twitch. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `BIZ-168` — startup_exit_horizon (`PRIMARY`)
+- **DON'T:** DO NOT plan your startup's timeline or personal commitment around outlier 6-month exits like Socialcam instead of an 8-to-12-year exit horizon.
+- **WHEN:** Setting career expectations, personal runway, and staying power as an early-stage founder in year one.
+- **WHY:** Anchor bias from rare rapid spin-outs like Socialcam creates a false get-rich-quick illusion; when founders hit multi-year pivots (like Twitch's 5 years to find direction) and an 8-to-12-year path to exit, unprepared founders get disillusioned and quit prematurely.
+- **PROOF:** Dalton Caldwell and Michael Seibel ("How Startup Founders Actually Get Rich (Quick?)", part 1) cite a Wilson Sonsini lawyer's startup study showing 8 to 12 years to exit—matching Dalton's own 8-year exit and Twitch taking 5 years just to figure out what to build before later selling. ([source](https://www.youtube.com/watch?v=rtSDhpBWw7E))
+
+### `BIZ-169` — equity_and_contractor_agreements (`PRIMARY`)
+- **DON'T:** NEVER work for free as a contractor on a verbal promise of future cash or holding-company shares, even for friends of decades.
+- **WHEN:** Helping build a new venture or joint holding structure where cash flow stalls before formal equity paperwork is executed.
+- **WHY:** Without executed shares in the new legal entity, your unpaid labor builds the venture's value while the formal owners retain full legal power to push you out before any promised payout materializes.
+- **PROOF:** HN veteran JeanMarcS in the Postmortem Samsamia thread, who worked unpaid for a decade-long friend on a verbal promise of holding-company shares and cash only to be kicked out at the end. ([source](https://news.ycombinator.com/item?id=17169080))
+
+### `BIZ-172` — early_stage_idea_validation (`PRIMARY`)
+- **DON'T:** DO NOT launch a venture around an idea that only works on paper without delivering measurable utility over what users already do.
+- **WHEN:** Evaluating a consumer or e-commerce startup concept before raising venture funding or scaling fulfillment.
+- **WHY:** Like Pets.com in 1999, an offering that creates neither monetary nor social value leaves target buyers no better off than ignoring it, starving the business of organic demand and unit economics.
+- **PROOF:** HN veteran derefr in the Postmortem of Venture-Backed Startup, Sonar thread, contrasting utility-driven adoption with Pets.com failing in 1999 because nobody was better served using it than ignoring it. ([source](https://news.ycombinator.com/item?id=9420991))
+
+### `BIZ-177` — web3_tokenomics_securities_compliance (`PRIMARY`)
+- **DON'T:** NEVER assume a crypto project is safe from securities enforcement just because the base token itself avoids security classification.
+- **WHEN:** Designing Web3 tokenomics and smart contracts where platform fees route through a primary staking contract or centralized custodians.
+- **WHY:** Regulators can bypass the token itself and sanction the fee-linked staking smart contract as an unregistered securities vending machine or target centralized custodians like Coinbase, Binance, or Gemini, cutting off user access.
+- **PROOF:** HN veteran yieldcrv in the Web3 startup postmortem thread, detailing how even an unproblematic token leaves a project exposed when regulators sanction its fee-linked staking contract or centralized custodians. ([source](https://news.ycombinator.com/item?id=36672447))
+
+### `BIZ-178` — technical_hiring_process_design (`PRIMARY`)
+- **DON'T:** DO NOT substitute preferred certifications or generic interviews for work-sample testing when hiring technical staff.
+- **WHEN:** Building an engineering hiring pipeline for a growing technology company or developer-tools organization.
+- **WHY:** Certifications assume standardized exam prep maps onto your unique organization and grant real operational insight, while skipping work-sample tests produces messy hiring loops that fail to measure actual on-the-job capability.
+- **PROOF:** Starfighter co-founder Thomas Ptacek (elptacek) in the Ask HN: Starfighter postmortem thread, critiquing artificial certification filters and the lack of work-sample testing. ([source](https://news.ycombinator.com/item?id=37985450))
+
+### `BIZ-180` — consumer_hardware_appliance_strategy (`PRIMARY`)
+- **DON'T:** DO NOT ship a locked-down, crippled-PC consumer hardware appliance whose main differentiator is a shiny UI over restricted capability.
+- **WHEN:** Designing a living-room hardware product (such as a set-top box) that competes against general-purpose laptops or HTPCs connected via HDMI.
+- **WHY:** Walled-garden restrictions on codecs, apps, and sources frustrate real users; customers repeatedly choose an ugly, unconstrained PC that plays everything reliably over a polished appliance that limits utility.
+- **PROOF:** HN veteran ChrisNorstrom in the Bye-bye Boxee postmortem thread, explaining why set-top boxes like Boxee, GoogleTV, and AppleTV fail against a standard HDMI-connected PC. ([source](https://news.ycombinator.com/item?id=5990342))
+
+### `BIZ-181` — open_source_commercialization_hardware (`PRIMARY`)
+- **DON'T:** NEVER fork an active open-source project, close the source, and shut down third-party addons unless you can fund ongoing maintenance alone.
+- **WHEN:** Commercializing an open-source media or software stack onto dedicated consumer hardware with an OEM partner like D-Link.
+- **WHY:** Closing the source severs upstream community fixes and kills the addon ecosystem; when your company or OEM partner inevitably fails to keep up with updates, users abandon your hardware for cheap open boards like Raspberry Pi running upstream code.
+- **PROOF:** HN veteran buster in the Bye-bye Boxee postmortem thread, noting Boxee's management killed a strong product by forking XBMC, closing the source, shutting down addons, and failing to ship updates via D-Link. ([source](https://news.ycombinator.com/item?id=5990342))
+
+### `BIZ-182` — consumer_hardware_firmware_maintenance (`PRIMARY`)
+- **DON'T:** DO NOT halt firmware bug-fix releases on shipped always-on hardware while network-scan crashes and uptime lockups remain unresolved.
+- **WHEN:** Supporting an installed base of networked consumer appliances (such as living-room media boxes) after pivoting or winding down development.
+- **WHY:** Unpatched defects—such as SMB share scanning causing 30-second reboot loops, 24-hour connectivity lockups, and frozen shutdown menus—make shipped hardware unusable in daily life and permanently destroy customer trust.
+- **PROOF:** HN veteran engtech in the Bye-bye Boxee postmortem thread, detailing 30-second reboot loops from Windows network share scanning, daily lockups, and shutdown freezes left unpatched after updates stopped. ([source](https://news.ycombinator.com/item?id=5990342))
+
 ### `BIZ-052` — banking_liquidity (`ENCYC`)
 - **DON'T:** NEVER allow an investment bank and brokerage reliant on customer funding to accumulate concentrated subprime mortgage exposure.
 - **WHEN:** Operating a large investment bank and brokerage firm exposed to systemic housing-credit deterioration (e.g., Bear Stearns in 2007–2008).
@@ -703,7 +913,7 @@
 - **WHY:** Legacy basic-economy products erode the ULCC's price advantage while thin base-fare margins cannot absorb simultaneous spikes in labor, fleet, and fuel costs, exhausting cash and forcing shutdown when financing dries up.
 - **PROOF:** Spirit Airlines' ultra-low-cost unbundled model left it sensitive to cost and demand shifts; as legacy carriers expanded basic economy offerings and labor, aircraft, operating, and oil costs rose, Spirit filed Chapter 11 twice (Nov 2024, Aug 2025) and ceased all flights on May 2, 2026. ([source](https://en.wikipedia.org/wiki/Spirit_Airlines))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (31)
 
 ### `BIZ-090` — sunk_cost_governance (`PRIMARY`)
 - **DON'T:** NEVER wait until after a product is built and launched to decide what success metrics justify continuing the company.
@@ -734,3 +944,159 @@
 - **WHEN:** First-time founders entering high-intensity accelerators or early company building without a co-founder.
 - **WHY:** Underestimating extreme startup emotional stress leaves solo founders isolated, driving them to lean on investors or accelerator partners as pseudo-cofounders—degrading advisory boundaries while failing to share real execution load.
 - **PROOF:** Michael Seibel (Y Combinator) cited lack of a co-founder as a major driver of YC startup failure, noting that solo first-time founders routinely try to adopt their YC group partner as a surrogate co-founder. ([source](https://www.youtube.com/watch?v=ZLLPW2Z2cCg))
+
+### `BIZ-122` — startup_cofounder_formation (`PRIMARY`)
+- **DON'T:** DO NOT launch a startup as a solo founder without at least one committed cofounder alongside you.
+- **WHEN:** Founding a new startup venture and deciding whether to incorporate solo or recruit partners.
+- **WHY:** Going solo signals a vote of no confidence—suggesting even friends who know you best refused to join—and leaves you without peers to sanity-check bad decisions or sustain morale during severe lows where mutual obligation keeps cofounders from quitting.
+- **PROOF:** Paul Graham (Y Combinator) in "The 18 Mistakes That Kill Startups" observes that almost no successful startups had a single founder—even companies perceived as solo-founded like Oracle actually had cofounders. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-124` — startup_market_selection (`PRIMARY`)
+- **DON'T:** DO NOT deliberately pick a tiny, marginal market niche solely to avoid facing competitors.
+- **WHEN:** Evaluating and narrowing down target markets or product scopes during early startup ideation.
+- **WHY:** Any genuinely valuable product inevitably attracts competition; the only reliable way to avoid competitors is to build something unimportant, so optimizing against competition unconsciously traps you in marginal, low-upside problems.
+- **PROOF:** Paul Graham in "The 18 Mistakes That Kill Startups" compares shrinking from big problems to an eight-year-old closing his eyes and holding up his glove to avoid being hit by a fly ball rather than trying to catch it. ([source](https://paulgraham.com/startupmistakes.html))
+
+### `BIZ-132` — startup_founder_accountability (`PRIMARY`)
+- **DON'T:** DO NOT go silent for months or ignore check-in messages and regular demo checkpoints when your startup is struggling.
+- **WHEN:** Experiencing slow progress or setbacks after funding while operating under investor or accelerator check-in cadences.
+- **WHY:** Withdrawal removes external forcing functions—such as weekly mini-Demo-Day accountability that compels deals and releases to avoid embarrassment—allowing demoralized teams to quietly stall and crawl off to die without intervention.
+- **PROOF:** Paul Graham (Y Combinator) in "How Not to Die" reports across ~10 failed YC startups that not hearing from a startup for a couple of months—and founders failing to reply to check-in emails—was a 100% accurate predictor of startup death. ([source](https://paulgraham.com/die.html))
+
+### `BIZ-134` — startup_founder_commitment (`PRIMARY`)
+- **DON'T:** DO NOT hedge your startup with parallel life commitments—such as staying in grad school, moving home, or taking consulting work—while claiming you will keep building it.
+- **WHEN:** Deciding whether to commit full-time to a startup versus keeping an academic, geographic, or consulting fallback active.
+- **WHY:** Parallel commitments create a socially acceptable escape hatch ("we had a startup on the side that didn't go anywhere"), undermining the all-in resolve and fear of visible failure needed to survive inevitable existential crises.
+- **PROOF:** Paul Graham in "How Not to Die" warns that any sentence ending with "but we're going to keep working on the startup" signals big trouble, contrasting part-time grad-school founders with Octopart dropping out and committing completely. ([source](https://paulgraham.com/die.html))
+
+### `BIZ-135` — startup_corp_dev_ma (`PRIMARY`)
+- **DON'T:** DO NOT take meetings with corporate development when your fast-growing startup is under a year old or in a mid-stage growth phase and you do not want to sell immediately.
+- **WHEN:** Receiving inbound meeting requests from a larger company's Corporate Development ("corp dev") team while growing an early-stage startup.
+- **WHY:** Corp dev exists strictly to acquire companies; engaging mid-stage when you lack mature valuation leverage consumes scarce executive attention in a grueling process that typically ends in a surprisingly low offer or wasted months.
+- **PROOF:** Paul Graham in "Don't Talk to Corp Dev" states it is usually a mistake for promising startups under a year old to even speak with corp dev, noting exceptions only when doing terribly (about to die) or really well (commanding high prices). ([source](https://paulgraham.com/corpdev.html))
+
+### `BIZ-136` — startup_ma_negotiation_psychology (`PRIMARY`)
+- **DON'T:** DO NOT agree to corp dev meetings out of flattery, curiosity to "see their offer," or fear of offending a big company by declining.
+- **WHEN:** Drafting a response to an inbound corp dev inquiry when you have no intention of selling the company right now.
+- **WHY:** Corp dev never emails an instant buyout number; entering talks out of politeness or curiosity plants an imaginary windfall in your head that shatters operating flow and erodes morale while dragging you through a months-long distraction.
+- **PROOF:** Paul Graham in "Don't Talk to Corp Dev" explains that declining with "Sorry, we're focusing on growing the company" earns Big Company founders' respect, whereas taking the meeting disrupts startup flow like asking a marathoner at mile 20 if they want to rest. ([source](https://paulgraham.com/corpdev.html))
+
+### `BIZ-137` — ma_corp_dev_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT take even an initial exploratory meeting with corporate development if you are not ready to sell your company right now.
+- **WHEN:** When an acquirer's corp dev team invites your startup for a casual introductory chat while you are still mid-game and not actively seeking an immediate exit.
+- **WHY:** Corp dev is measured solely on how cheaply they buy you; taking the first meeting exposes you to demoralizing lowball offers, triggers mid-game fatigue like hearing a final whistle, and pulls you down a manipulative acquisition slope.
+- **PROOF:** Paul Graham in 'Don't Talk to Corp Dev', comparing abstaining from the first M&A meeting to John D. Rockefeller avoiding alcoholism by never taking the first drink. ([source](https://paulgraham.com/corpdev.html))
+
+### `BIZ-138` — ma_corp_dev_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT treat an agreed acquisition price with corporate development as a locked-in deal or rely on the acquirer's benevolent company reputation.
+- **WHEN:** When negotiating an M&A exit with an acquirer's corporate development team after both sides appear to have agreed on a purchase price.
+- **WHY:** Corp dev teams routinely return after a seemingly done deal claiming a superior vetoed the price and slashing the offer by more than half, magnified by large-company indecisiveness whose flakiness is indistinguishable from dishonesty.
+- **PROOF:** Paul Graham in 'Don't Talk to Corp Dev', recounting nasty M&A tricks pulled by Google corp dev on a YC startup ('I don't think corp dev got the memo' on Don't be Evil) and noting post-agreement 50% price cuts happen all the time. ([source](https://paulgraham.com/corpdev.html))
+
+### `BIZ-145` — venture_investor_filtering (`PRIMARY`)
+- **DON'T:** DO NOT take meetings from cold emails sent by VC associates, even when your startup is actively in fundraising mode.
+- **WHEN:** When an associate at a venture capital firm sends a cold email asking to meet and learn more about your company.
+- **WHY:** Actual venture deals do not originate from VC associate cold outreach; taking those meetings drains scarce founder attention during a concentrated raise with practically zero probability of closing capital.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', stating flatly that founders should not meet off cold emails from VC associates even while fundraising because 'deals don't happen that way.' ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-147` — investor_commitment_verification (`PRIMARY`)
+- **DON'T:** DO NOT treat encouraging investor language as a yes; NEVER count a commitment unless it is an unequivocal written offer with no contingencies.
+- **WHEN:** When an investor uses warm, positive phrasing that sounds like an imminent commitment after a pitch or diligence meeting.
+- **WHY:** Investors stall or silently stop replying to emails to preserve a free option on your round; combining their ambiguous phrasing with founder wishful thinking wastes weeks of runway unless you immediately test reality in writing.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', describing the YC protocol requiring founders to request written confirmation of any perceived commitment to flush out investor sketchiness or founder wishful thinking. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-149` — fundraising_pipeline_execution (`PRIMARY`)
+- **DON'T:** DO NOT let how much you want a specific investor influence your estimate of how likely they are to invest in you.
+- **WHEN:** When assigning expected-value priorities to prospective investors in a parallel fundraising pipeline.
+- **WHY:** Inflating probabilities for prestigious investors you admire breaks expected-value prioritization, causing you to over-allocate founder time to firms that are stalling while starving investors ready to close.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', warning that EV-weighted breadth-first search fails unless founders stay disciplined about probabilities and exclude their own desire from the estimate. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-150` — investor_diligence_tracking (`PRIMARY`)
+- **DON'T:** DO NOT leave an investor meeting without asking what exact steps remain before wiring money, or judge standing by words instead of actions.
+- **WHEN:** When concluding any meeting with a prospective investor during active fundraising and assessing how close you are to a check.
+- **WHY:** Investors habitually project more enthusiasm than they feel; failing to pin down partner meetings, open issues, and timelines leaves you blind to stalling, whereas genuinely interested investors willingly walk through their internal approval track.
+- **PROOF:** Paul Graham in 'Fundraising Survival Guide', advising inexperienced founders to confess they are fundraising noobs and explicitly ask how the investor's internal process works and where they stand on it. ([source](https://paulgraham.com/fr.html))
+
+### `BIZ-156` — trademark_dispute_insolvency_leverage (`PRIMARY`)
+- **DON'T:** DO NOT surrender an exact-match domain or settle a trademark threat for free when you can offer to sell the domain and LLC or dissolve as planned.
+- **WHEN:** Receiving a hostile trademark lawsuit threat while operating an exact-match domain and already planning to wind down within two months.
+- **WHY:** Capitulating for free forfeits your only salvageable assets to offset losses, whereas offering to sell the domain and LLC—or taking two months for paperwork and shutting down if sued—forces an unreasonable claimant to waste legal fees suing a dissolved entity while alienating the domain owner.
+- **PROOF:** HN practitioner trevelyan in "Ask HN: My Startup is Going to Die Because I Messed Up" recommends offering to sell the domain and LLC to cut losses, buying two months for paperwork, and shutting down if sued so the claimant wastes legal fees on a defunct company and alienates the exact-match domain holder. ([source](https://news.ycombinator.com/item?id=2622238))
+
+### `BIZ-157` — trademark_dispute_founder_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT fold passively to a trademark claim via remote messages when you lack cash to rebrand without flying out to pitch an equity-and-link accommodation.
+- **WHEN:** Confronting a late-stage trademark infringement complaint from another business owner when your startup has no cash left to rebrand.
+- **WHY:** Handling an existential trademark conflict remotely leaves the claimant no reason to cooperate; showing up in person with company materials to explain the cash constraint and offer ~5% equity plus a homepage link for a covenant not to sue turns a fatal legal threat into a structured deal.
+- **PROOF:** HN practitioner turbojerry in "Ask HN: My Startup is Going to Die Because I Messed Up" advises researching the owner, flying to their offices with company materials, taking them to lunch or dinner, and offering ~5% equity plus a homepage link for an agreement not to sue. ([source](https://news.ycombinator.com/item?id=2622238))
+
+### `BIZ-158` — founder_settlement_negotiation_batna (`PRIMARY`)
+- **DON'T:** NEVER negotiate an equity-for-trademark-release settlement without preparing a counteroffer pairing lower equity with capital investment, a hard walk-away point, and an employment fallback.
+- **WHEN:** Negotiating in person with a rival business owner in the same industry who counters your initial trademark-accommodation equity offer.
+- **WHY:** Entering settlement talks after admitting you cannot afford a rebrand without a capital-investment counteroffer, a walk-away threshold, or an employee pitch leaves you with zero leverage and forces either a predatory deal or immediate shutdown.
+- **PROOF:** HN practitioner turbojerry in "Ask HN: My Startup is Going to Die Because I Messed Up" specifies countering the owner's counteroffer with less equity plus a capital investment, being prepared to walk away if no deal works, and pitching yourself as an employee if both companies share the same line of business. ([source](https://news.ycombinator.com/item?id=2622238))
+
+### `BIZ-161` — startup_legal_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT negotiate custom fundraising paperwork solo against repeat-player investors without standard startup documents and an experienced startup lawyer.
+- **WHEN:** First-time founders reviewing or negotiating a financing term sheet and closing documents with professional investors.
+- **WHY:** Professional investors negotiate deals daily across many companies while first-time founders do it rarely, so asymmetric experience lets unfavorable jargon-laden clauses slip in unless standardized documents and startup-savvy counsel enforce market norms.
+- **PROOF:** Dalton Caldwell and Michael Seibel (Y Combinator, "Understanding Investor Terms & Incentives || Rookie Mistakes", part 1) warn that first-time founders lose negotiating against investors who run the process daily unless protected by standard paperwork and startup-specialized counsel. ([source](https://www.youtube.com/watch?v=wnyI7ZM_Mrk))
+
+### `BIZ-164` — startup_problem_selection (`PRIMARY`)
+- **DON'T:** DO NOT start a company around a problem you picked purely because it seemed cool or fast-growing if you are unwilling to spend 5+ years solving it.
+- **WHEN:** Choosing an initial startup idea during company formation or the first year of operation.
+- **WHY:** Startups require sustained multi-year effort (5+ years), so without a deep connection to the problem, founders burn through initial excitement, lose motivation to keep grinding, and let the company fail.
+- **PROOF:** Michael Seibel (Y Combinator, "The Biggest Mistakes First-Time Founders Make", part 1) notes that many startups fail simply because founders lose motivation when working on problems they had no deep personal connection to. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `BIZ-166` — cofounder_team_formation (`PRIMARY`)
+- **DON'T:** NEVER co-found a startup with someone you just met who has zero pre-existing context as a friend, coworker, or school project partner.
+- **WHEN:** Recruiting or committing equity to a co-founder prior to incorporation or early product development.
+- **WHY:** Startups are punishingly difficult, and without prior shared context from friendship, work, or school projects, you have no evidence of whether the partnership can survive hard times and high-stress conflict without breaking apart.
+- **PROOF:** Michael Seibel (Y Combinator, "The Biggest Mistakes First-Time Founders Make", part 1) warns against choosing co-founders "off the street yesterday" without prior shared history to gauge resilience under stress. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `BIZ-167` — cofounder_operating_alignment (`PRIMARY`)
+- **DON'T:** DO NOT leave co-founder alignment on effort parity, shared goals, and explicit ownership of engineering, product, and customer outreach unspoken.
+- **WHEN:** Managing day-to-day co-founder dynamics during the first year and whenever workload, direction, or role ambiguity emerges.
+- **WHY:** Avoiding structured, transparent conversations about who works how hard, what goal the company targets, and who owns engineering, product, and customer talks causes resentment to compound silently until delayed confrontation erupts into a company-harming fight.
+- **PROOF:** Michael Seibel (Y Combinator, "The Biggest Mistakes First-Time Founders Make", part 1) identifies unspoken disagreements over work ethic, goals, and functional roles as the trigger that turns quiet resentment into destructive co-founder fights. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `BIZ-170` — startup_hiring_personal_network (`PRIMARY`)
+- **DON'T:** DO NOT hire a pre-existing best friend into an operational startup role expecting standard employee accountability.
+- **WHEN:** Recruiting for a dedicated role at an early-stage company (around 2.5 years in) where execution discipline is critical.
+- **WHY:** Pre-existing friendship creates an implicit belief that normal workplace rules do not apply, leading the friend to cherry-pick interesting tasks, flake, or complain while stunting growth and forcing founders into exhausting micromanagement.
+- **PROOF:** HN veteran testcase_delta in the Postmortem Samsamia thread, who brought a best friend into a 2.5-year-old startup and lost a year of growth before concluding it is far better to make friends through work. ([source](https://news.ycombinator.com/item?id=17169080))
+
+### `BIZ-171` — cofounder_vetting_stress_testing (`PRIMARY`)
+- **DON'T:** NEVER launch a high-pressure startup with a close friend unless you have already survived a severe mutual crisis together.
+- **WHEN:** Selecting a co-founder or core partner from your personal circle before committing to multi-year startup stress.
+- **WHY:** Normal social friendship conceals how someone reacts under acute financial or operational strain; startup pressure exposes their true crisis character for the first time, causing partners to bolt when things get ugly.
+- **PROOF:** HN veteran plinkplonk in the Postmortem Samsamia thread, warning that startup pressure reveals true character even in best friends unless they have already proven they stay when going through hell. ([source](https://news.ycombinator.com/item?id=17169080))
+
+### `BIZ-173` — founder_strategy_case_study_analysis (`PRIMARY`)
+- **DON'T:** DO NOT model your startup playbook on survivor-biased origin stories that spotlight one winning deal while hiding 100 near-death mistakes.
+- **WHEN:** Studying famous tech company histories (such as Google or Facebook) to make early-stage strategic decisions.
+- **WHY:** Survivor-biased narratives omit the roughly 100 critical failures that nearly killed those companies, giving founders false confidence and leaving them blind to avoidable traps that burn scarce time and runway.
+- **PROOF:** HN veteran allendoerfer in the Postmortem of Venture-Backed Startup, Sonar thread, noting that Google and Facebook origin stories hide the 100 near-death cases where knowing what not to do saves fatal mistakes. ([source](https://news.ycombinator.com/item?id=9420991))
+
+### `BIZ-174` — b2b_founder_market_fit (`PRIMARY`)
+- **DON'T:** NEVER co-found or commit to building a B2B startup in a domain you have zero genuine interest in.
+- **WHEN:** Choosing a B2B vertical (such as enterprise data integration) or evaluating whether to co-found a niche software company.
+- **WHY:** B2B products demand relentless persistence through dry customer integration and domain minutiae; founders who lack genuine passion for the field cannot sustain the grind and consistently fail by every metric.
+- **PROOF:** HN veteran siva7 in the Web3 startup postmortem thread, observing that successful B2B data-integration founders are deeply passionate about their field while disinterested founders fail by every metric. ([source](https://news.ycombinator.com/item?id=36672447))
+
+### `BIZ-175` — engineering_leadership_product_ethics (`PRIMARY`)
+- **DON'T:** DO NOT take a senior engineering or tech-lead role on a product where acting in the user's best interest means telling them to uninstall.
+- **WHEN:** Considering or staying in a product-heavy engineering role that requires modeling user personas to improve retention and growth.
+- **WHY:** Good tech leads must think from the customer's perspective to ship useful features; if your honest persona check says users should quit the app, you either waste time on a doomed business or suffer burnout pushing harmful retention.
+- **PROOF:** HN veteran nine_k in the Web3 startup postmortem thread, explaining why a tech lead cannot build retention features when the honest answer to a user's best interest is to discontinue and uninstall. ([source](https://news.ycombinator.com/item?id=36672447))
+
+### `BIZ-176` — regulatory_compliance_incentive_bias (`PRIMARY`)
+- **DON'T:** NEVER bet a startup's survival on outsmarting laws with creative terminology while your salary depends on ignoring the legal risk.
+- **WHEN:** Operating or joining a startup in a legally gray domain where business viability hinges on avoiding regulatory classification.
+- **WHY:** Financial dependence blinds teams into believing clever phrasing or technicalities will shield them from enforcement, causing founders to ignore obvious legal defects until regulators shut down or sanction the business.
+- **PROOF:** HN veteran tredre3 in the Web3 startup postmortem thread, warning against teams betting on creative terms to skirt laws when their salaries depend on not understanding the risk. ([source](https://news.ycombinator.com/item?id=36672447))
+
+### `BIZ-179` — candidate_due_diligence_interviews (`PRIMARY`)
+- **DON'T:** NEVER accept an engineering offer if interviewers cannot name the hiring manager, the exact position, or the first 5 things you will work on.
+- **WHEN:** Evaluating a prospective employer during technical interviews to gauge internal operational clarity before joining.
+- **WHY:** Interviewers who do not know the hiring manager, role name, or immediate 5 deliverables expose a chaotic, uncoordinated organization with no coherent onboarding or execution plan for your seat.
+- **PROOF:** Starfighter co-founder Thomas Ptacek (elptacek) in the Ask HN: Starfighter postmortem thread, recounting interview loops where nobody could answer "What are the first 5 things you'll have me work on?" or name the hiring manager. ([source](https://news.ycombinator.com/item?id=37985450))

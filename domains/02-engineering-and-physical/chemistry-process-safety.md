@@ -1,9 +1,9 @@
-# Chemistry & Industrial Process Safety (`86` constraints)
+# Chemistry & Industrial Process Safety (`136` constraints)
 
 > US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (101)
 
 ### `CHEM-002` — banned_toxicant_adulteration (`PRIMARY`)
 - **DON'T:** Do not incorporate 2,4-dinitrophenol (DNP) into any ingestible capsule, tablet, or nighttime fat-burner formulation under any dosing schedule.
@@ -215,6 +215,216 @@
 - **WHY:** Pure NH4NO3 decomposes exothermically into N2O, H2O, and toxic red-brown NOx fumes at 230-260 °C; fire-driven self-heating past 280 °C triggers rapid self-accelerating thermal decomposition and full detonation (2NH4NO3 -> 2N2 + O2 + 4H2O) without any external fuel mixture.
 - **PROOF:** August 4, 2020 Beirut port detonation of 2,750 tons of stored ammonium nitrate and thermal decomposition studies citing 230-260 °C and >280 °C transition thresholds. ([source](https://chemistry.stackexchange.com/questions/138440/how-does-ammonium-nitrate-explode-on-its-own))
 
+### `CHEM-087` — static_electricity_solvent_transfer (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on standard equipment bonding and grounding without inerting, anti-static additives, or reduced flow rates when transferring nonconductive flammable liquids.
+- **WHEN:** When pumping low-conductivity flammable solvents (such as VM&P naphtha) into bulk storage tanks.
+- **WHY:** Nonconductive liquids accumulate static electricity faster than it can dissipate through grounded tank walls, allowing a static spark discharge from the liquid or internals to ignite the explosive headspace vapor-air mixture.
+- **PROOF:** USCSB investigation of the July 17, 2007 Barton Solvents explosion in Valley Center, Kansas (McClure, Holmstrom, Wark), where bonded and grounded transfer equipment still exploded while pumping VM&P naphtha. ([source](https://www.youtube.com/watch?v=tVZzdtnZaJk))
+
+### `CHEM-088` — tank_level_float_grounding (`PRIMARY`)
+- **DON'T:** NEVER use tank-level measuring floats attached via loose, flexible linkage assemblies to a grounded metal tape inside tanks holding flammable vapors.
+- **WHEN:** During filling or turbulent liquid transfer inside a storage tank equipped with a tape-and-float level gauge.
+- **WHY:** Swirling turbulent liquid causes the float to drift and rock, creating slack in the metal tape that breaks continuity across the loose linkage; the ungrounded float accumulates static charge and sparks across the gap to ignite vapors.
+- **PROOF:** USCSB investigation of the Barton Solvents explosion (July 17, 2007), where turbulent filling inside a 15,000-gallon VM&P naphtha tank slackened the metal tape and intermittently broke grounding across the float linkage. ([source](https://www.youtube.com/watch?v=tVZzdtnZaJk))
+
+### `CHEM-089` — nonconductive_fluid_pumping (`PRIMARY`)
+- **DON'T:** DO NOT repeatedly cycle transfer pumps on and off or draw air, water, or sediment into lines when pumping nonconductive flammable solvents.
+- **WHEN:** When switching hoses between tank trailer compartments or transferring low-conductivity hydrocarbons into storage tanks.
+- **WHY:** Switching compartments draws air bubbles into the line while water, sediment, and repeated pump starting and stopping create multi-phase turbulence that generates static charge far faster than the liquid can relax it.
+- **PROOF:** USCSB investigator Holmstrom on the Barton Solvents VM&P naphtha explosion, identifying hose switching across three trailer compartments, air entrainment, pump start-stop cycling, and tank water/sediment as static accelerators. ([source](https://www.youtube.com/watch?v=tVZzdtnZaJk))
+
+### `CHEM-090` — flammable_headspace_volatility (`PRIMARY`)
+- **DON'T:** DO NOT treat less-volatile solvents like VM&P naphtha, hexane, heptane, toluene, xylene, or benzene as lower tank-explosion hazards than gasoline.
+- **WHEN:** When storing or transferring intermediate-volatility flammable liquids at normal ambient storage tank temperatures.
+- **WHY:** Unlike highly volatile gasoline—which typically makes tank headspaces too rich to burn—less-volatile solvents form vapor-air mixtures right inside the explosive flammable range at normal tank temperatures.
+- **PROOF:** USCSB investigator Holmstrom and case study on the Barton Solvents Valley Center explosion contrasting gasoline (headspace normally too rich) against intermediate-volatility solvents. ([source](https://www.youtube.com/watch?v=tVZzdtnZaJk))
+
+### `CHEM-092` — bleve_firefighting_standoff (`PRIMARY`)
+- **DON'T:** NEVER assume firefighters or responders are safe beside a flame-impinged liquefied-gas tank simply by staying away from the ends of the vessel.
+- **WHEN:** When fire engulfs a pressurized liquefied-gas storage vessel (such as a propane tank) and responders approach to cool nearby structures.
+- **WHY:** Flames heating the unwetted upper tank wall above the liquid level overheat and weaken the steel until the tank ruptures in a BLEVE, rocketing lethal metal fragments in all directions—not just from the tank ends.
+- **PROOF:** USCSB emergency preparedness investigation (Horowitz) of the April 9, 1998 Herrig Brothers Poultry Farm 42-foot propane tank BLEVE in Albert City, Iowa, which killed two volunteer firefighters and injured seven. ([source](https://www.youtube.com/watch?v=R2Ez7lkjg1Y))
+
+### `CHEM-093` — uncontained_vapor_cloud_evacuation (`PRIMARY`)
+- **DON'T:** DO NOT allow employees, technicians, or occupants to remain inside adjacent buildings or stand beside a leaking propane tank while an uncontrolled vapor cloud forms.
+- **WHEN:** When a pressurized propane transfer fails and releases an uncontained liquid or vapor geyser near occupied buildings.
+- **WHY:** Invisible flammable propane vapor spreads outdoors and infiltrates adjacent structures through roof vents or openings until the entire interior becomes a confined explosive fuel-air mixture that kills both lingering staff and arriving responders.
+- **PROOF:** USCSB investigation of the January 30, 2007 Ghent, West Virginia convenience store propane explosion, where a 30-minute leak entered roof vents and killed two technicians and two emergency responders. ([source](https://www.youtube.com/watch?v=R2Ez7lkjg1Y))
+
+### `CHEM-094` — lpg_piping_ignition_siting (`PRIMARY`)
+- **DON'T:** DO NOT rely on an excess flow valve alone as impact protection on propane piping, or site hot vaporizers within vapor-drift distance of storage tank lines.
+- **WHEN:** When designing or guarding liquefied petroleum gas (propane) storage piping near vehicle paths and fired vaporizers.
+- **WHY:** External mechanical impact can shear piping in a flow regime where the excess flow valve fails to seat and shut off flow, letting heavy gas drift across tens of feet to a hot vaporizer and ignite a tank-engulfing fire.
+- **PROOF:** USCSB investigation of the April 9, 1998 Herrig Brothers Poultry Farm incident in Albert City, Iowa, where an ATV sheared tank piping, the excess flow valve failed to stop the leak, and propane ignited at a vaporizer 37 feet away. ([source](https://www.youtube.com/watch?v=R2Ez7lkjg1Y))
+
+### `CHEM-095` — fcc_shutdown_slide_valve_isolation (`PRIMARY`)
+- **DON'T:** NEVER rely on closed catalyst slide valves alone to isolate regenerator air from reactor hydrocarbons during an FCC unit shutdown.
+- **WHEN:** During shutdown or startup transient states of a Fluid Catalytic Cracker (FCC) when catalyst circulation stops and operating pressure balances are lost.
+- **WHY:** Catalyst erodes slide valves over normal runs; once circulation stops during shutdown, catalyst falls through the eroded valve, opening an unsealed gas path that lets regenerator air flow backward into hydrocarbon-filled downstream vessels and detonate.
+- **PROOF:** USCSB investigation (Owens) of the April 26, 2018 Husky Superior Refinery FCC explosion in Wisconsin, where catalyst dropped out of an eroded slide valve and let regenerator air backflow into hydrocarbons, injuring 36 workers and causing $550M in damage. ([source](https://www.youtube.com/watch?v=sFhkzK7jkKg))
+
+### `CHEM-096` — refinery_transient_hazard_siting (`PRIMARY`)
+- **DON'T:** DO NOT skip transient isolation safeguards during refinery shutdowns near large above-ground flammable or toxic storage tanks such as hot asphalt or hydrofluoric acid (HF).
+- **WHEN:** During maintenance shutdowns and startups of high-energy process units located within fragment-throw range of bulk chemical or hot-hydrocarbon storage.
+- **WHY:** Transient air-hydrocarbon explosions launch heavy vessel debris hundreds of feet, puncturing adjacent storage tanks, spilling burning material over containment berms across operating units, and threatening catastrophic toxic HF releases.
+- **PROOF:** USCSB investigation of the April 26, 2018 Husky Superior Refinery explosion, where vessel debris flew ~200 feet to puncture a hot asphalt tank (overflowing its containment berm) and caused a serious near-miss on an adjacent HF tank. ([source](https://www.youtube.com/watch?v=sFhkzK7jkKg))
+
+### `CHEM-097` — sodium_hydrosulfide_acid_segregation (`PRIMARY`)
+- **DON'T:** NEVER allow sodium hydrosulfide (NaHS / Nash) solutions or flakes to be heated or inadvertently mixed with any acid.
+- **WHEN:** During transfer, storage, line flushing, or chemical handling of NaHS in pulp and paper mills, leather tanning, mining, or chemical transport.
+- **WHY:** Heating NaHS or contacting it with acid instantaneously liberates massive volumes of colorless, flammable, and acutely toxic hydrogen sulfide (H2S) gas; improper mixing or transfer caused roughly one-third of all recorded US NaHS incidents.
+- **PROOF:** CSB Video Safety Bulletin on Sodium Hydrosulfide by investigator Randy McClure (45 US incidents 1971–2004, 32 deaths, 176 injuries, including the January 2002 Alabama pulp mill incident killing 2 workers). ([source](https://www.youtube.com/watch?v=Roc6wLH1rfo))
+
+### `CHEM-098` — h2s_olfactory_fatigue_detection (`PRIMARY`)
+- **DON'T:** NEVER rely on your sense of smell (the "rotten egg" odor) to judge whether hydrogen sulfide (H2S) gas is present or at safe levels.
+- **WHEN:** Whenever working around NaHS, acid-sulfide reactions, or any process capable of releasing H2S gas.
+- **WHY:** Although H2S smells like rotten eggs at low concentrations, rising concentrations rapidly deaden the olfactory nerve (olfactory fatigue), tricking workers into thinking the gas dissipated right before respiratory paralysis and death.
+- **PROOF:** CSB Sodium Hydrosulfide Video Safety Bulletin (Randy McClure), warning workers against relying on odor rather than engineering ventilation, H2S gas detectors, and PPE. ([source](https://www.youtube.com/watch?v=Roc6wLH1rfo))
+
+### `CHEM-099` — distillation_startup_level_instrumentation (`PRIMARY`)
+- **DON'T:** NEVER deliberately overfill a distillation or splitter tower above the upper measurement limit of its level transmitter during unit startup.
+- **WHEN:** During startup of hydrocarbon distillation towers (such as a raffinate splitter) to avoid running low level and damaging downstream furnaces.
+- **WHY:** Once liquid exceeds the level transmitter's maximum span (e.g., 9 feet), control-room operators become completely blind to actual tower inventory; if a redundant high-level alarm fails, continued feed and furnace firing overfill and erupt the column.
+- **PROOF:** USCSB investigation (Don Holmstrom) of the March 23, 2005 BP Texas City ISOM Unit explosion (15 killed, 180 injured), where operators routinely filled a 170-ft raffinate splitter past its 9-ft level indicator to ~13 feet. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-100` — turnaround_trailer_blast_siting (`PRIMARY`)
+- **DON'T:** NEVER site portable contractor or worker trailers close to active hazardous process units, especially during maintenance turnarounds and startups.
+- **WHEN:** When staging temporary office, break, or contractor trailers for plant turnarounds near operating hydrocarbon units.
+- **WHY:** Process units experience their highest explosion risk during shutdown and startup transients; locating unhardened portable trailers within the blast radius converts a process upset into mass casualties among maintenance and contractor personnel.
+- **PROOF:** USCSB investigation of the March 23, 2005 BP Texas City Refinery disaster, where BP placed ten portable trailers near the ISOM unit, turning the unit explosion into 15 fatalities and 180 injuries. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-103` — process_tower_level_instrumentation (`PRIMARY`)
+- **DON'T:** NEVER rely on a single uncalibrated tower level indicator without cross-checking inflow, outflow, and total inventory on one control screen.
+- **WHEN:** Starting up or filling a tall distillation or isomerization (ISOM) tower where liquid level can exceed normal operating range.
+- **WHY:** An improperly calibrated transmitter reports a safe, falling level while actual liquid rises past 15 times normal height, blinding operators until liquid floods the overhead vapor line and causes catastrophic overpressure.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): an improperly calibrated level indicator reported 8.4 feet and falling while liquid inside the tower actually rose above 15 times normal height. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-104` — control_room_hmi_mass_balance (`PRIMARY`)
+- **DON'T:** DO NOT configure a process tower control panel without displaying inflows, outflows, and calculated total liquid volume on the same screen.
+- **WHEN:** Designing or operating distributed control system (DCS) graphics for hydrocarbon towers during startup or abnormal fills.
+- **WHY:** Separating feed and rundown flow indications and omitting a real-time inventory calculation prevents control room operators from recognizing net liquid accumulation when a level indicator drifts or fails.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): the ISOM control panel neither displayed flows into and out of the tower on the same screen nor calculated total liquid inside the tower. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-105` — emergency_relief_blowdown_design (`PRIMARY`)
+- **DON'T:** NEVER vent flammable hydrocarbon emergency relief streams through an open-stack atmospheric blow-down drum instead of a flare or closed system.
+- **WHEN:** Operating legacy refining or chemical units equipped with atmospheric knockout vessels (such as 1950s-era blow-down drums).
+- **WHY:** When a major relief discharge overfills an atmospheric blow-down drum, hot liquid and vapor erupt directly from the top of the stack onto the ground, rapidly generating an unconfined, ground-hugging flammable vapor cloud.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): three relief valves sent nearly 52,000 gallons of flammable liquid into a 1950s-era atmospheric blow-down drum, erupting as a geyser and forming a vapor cloud in 90 seconds. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-106` — heat_exchanger_thermal_swell (`PRIMARY`)
+- **DON'T:** DO NOT route hot tower bottoms through a feed heat exchanger during an overpressure upset without accounting for feed preheat thermal swell.
+- **WHEN:** Relieving high tower pressure or lack of outflow by opening bottom-to-storage rundown valves coupled to a feed/bottoms heat exchanger.
+- **WHY:** Hot bottom liquid flowing through the exchanger suddenly spikes incoming upper-tower feed temperature (e.g., by 141 degrees F), causing liquid inside the tower to boil and swell into the overhead vapor line and pop emergency relief valves.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): opening bottom rundown to storage sent hot liquid through the heat exchanger, jumping upper-tower feed temperature by 141 degrees Fahrenheit and boiling the tower over. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-107` — distillation_upset_thermodynamics (`PRIMARY`)
+- **DON'T:** NEVER assume turning off furnace burners will arrest tower overpressure while hot rundown continues preheating incoming tower feed.
+- **WHEN:** Responding to a high-pressure alarm on a liquid-packed hydrocarbon tower by cutting furnace firing while manipulating rundown flows.
+- **WHY:** Turning off burners does not eliminate heat transfer across a bottoms-to-feed exchanger; once hot bottoms flow starts, the 141-degree-F feed temperature surge boils and swells the trapped inventory faster than furnace cooldown acts.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): operators shut off two furnace burners to lower pressure, yet opening hot bottoms rundown still spiked feed temperature by 141 degrees F and triggered three relief valves 150 feet below. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-108` — safety_instrumented_alarm_integrity (`PRIMARY`)
+- **DON'T:** DO NOT operate an emergency blow-down drum without a verified, working high-level alarm independent of downstream process sewer alarms.
+- **WHEN:** Operating any hydrocarbon unit whose emergency relief valves discharge into a blow-down or knockout drum drained to a process sewer.
+- **WHY:** If the blow-down drum high-level alarm fails to activate during a relief discharge, operators only receive indirect sewer alarms and fail to realize flammable liquid is about to erupt out of the stack.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): nearly 52,000 gallons overflowed the blow-down drum into a process sewer, but the drum's high-level alarm failed to sound, leaving operators unaware of the unfolding geyser. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-109` — plant_facility_trailer_siting (`PRIMARY`)
+- **DON'T:** NEVER site occupied wood-and-metal-frame contractor trailers adjacent to active hydrocarbon process units or atmospheric blow-down drums.
+- **WHEN:** Placing temporary maintenance offices, break rooms, or meeting trailers inside an active refinery or chemical manufacturing site.
+- **WHY:** An unconfined vapor cloud from a relief stack can engulf nearby trailers within 90 seconds, and light wood-and-metal-frame structures shatter under blast overpressure, killing or severely injuring non-operational occupants.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): workers gathered in a double-wide wood-and-metal-frame trailer right near the blow-down drum, which was engulfed in 90 seconds and blown apart by the blasts. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-111` — vapor_cloud_ignition_control (`PRIMARY`)
+- **DON'T:** NEVER park or idle diesel vehicles within vapor-cloud reach of hydrocarbon blow-down drums, vents, or emergency relief stacks.
+- **WHEN:** Operating pickup trucks or diesel mobile equipment near hydrocarbon process units during startups, upsets, or potential releases.
+- **WHY:** Flammable vapor drawn into a diesel air intake fuels uncontrollable engine overspeed that operators cannot shut off with the ignition switch, followed by an engine backfire that detonates the surrounding vapor cloud.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): two workers idled a pickup truck about 25 feet from the blow-down drum; flammable vapor entered the diesel intake, caused uncontrollable racing, and a backfire ignited the cloud. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-115` — reactor_mechanical_integrity (`PRIMARY`)
+- **DON'T:** NEVER put an operating batch reactor back into service after installing a new manway or seal without verifying its pressure design rating and completing a formal pressure test.
+- **WHEN:** When commissioning a newly installed or modified manway assembly on a closed chemical reactor handling heated flammable solvents.
+- **WHY:** An under-rated manway seal that has not been pressure-tested fails below expected containment pressure, venting pressurized solvent vapors and hot resin liquid into enclosed rooms where the flammable vapor cloud finds an ignition source within minutes.
+- **PROOF:** USCSB ("Low Pressure, Fatal Consequence: Explosion at Yenkin-Majestic"): a newly installed manway seal on Kettle 3 failed under internal pressure without prior pressure testing, releasing solvent vapors and hot resin that ignited within 2 minutes, killing 1 worker, injuring 8, and causing over $90M in damage. ([source](https://www.youtube.com/watch?v=35FkCArjLU0))
+
+### `CHEM-116` — batch_reactor_agitator_interlocks (`PRIMARY`)
+- **DON'T:** NEVER charge a flammable cooling solvent such as VM&P naphtha into a hot resin kettle (~455°F) without positively verifying the agitator is running and equipping agitator trips with audible alarms.
+- **WHEN:** When adding volatile flammable solvents at the end of a high-temperature batch resin reaction to cool the reactor contents.
+- **WHY:** If the agitator shuts down silently while the operator is away running lab samples, the operator can charge solvent over tens of minutes into unmixed 455°F resin, driving hazardous pressurization and vapor release that overwhelms vessel seals.
+- **PROOF:** USCSB ("Low Pressure, Fatal Consequence: Explosion at Yenkin-Majestic"): Kettle 3's agitator stopped unexpectedly with no audible alarm while the operator was testing a sample in the lab; believing it was still running, the operator added flammable VM&P naphtha to 455°F resin over 26 minutes prior to the catastrophic vapor release. ([source](https://www.youtube.com/watch?v=35FkCArjLU0))
+
+### `CHEM-117` — refinery_unit_siting_containment (`PRIMARY`)
+- **DON'T:** DO NOT assume an earthen or concrete tank containment berm will hold hot hydrocarbons if high-pressure process vessels nearby can fail and launch shrapnel into tank walls.
+- **WHEN:** When evaluating separation distances, blast-debris trajectories, and dike containment around large above-ground storage tanks adjacent to FCC or high-energy process units.
+- **WHY:** Explosion shrapnel flying hundreds of feet can puncture the side of an above-ground tank above grade, causing hot liquid such as asphalt to surge over the containment berm into live operating units and ignite hours later.
+- **PROOF:** USCSB ("Transient Hazards: Explosion at the Husky Superior Refinery"): flying vessel debris traveled ~200 feet and punctured an asphalt storage tank; hot asphalt poured over the containment berm into operating units and ignited two hours later, nearly compromising a nearby HF tank. ([source](https://www.youtube.com/watch?v=sFhkzK7jkKg))
+
+### `CHEM-120` — sds_thermal_stability_limits (`PRIMARY`)
+- **DON'T:** NEVER rely on the decomposition temperature printed on a Safety Data Sheet (SDS) as a safe thermal operating limit without running reactive hazard screening such as DSC or ARC.
+- **WHEN:** When heating, drying, or holding thermally unstable solids or chlorinating agents under vacuum or steam-jacketed conditions.
+- **WHY:** An SDS can report a high rapid-decomposition figure (e.g., 240–250°C) while self-accelerating decomposition begins over 150°C lower under prolonged bulk heating, silently initiating an unstoppable exothermic runaway inside an uncooled vessel.
+- **PROOF:** USCSB ("Outsourcing Responsibility: Explosion at Optima Belle"): Clearon's SDS listed CDB56 decomposition at 240–250°C, but post-incident testing proved CDB56 begins runaway decomposition at just 81°C, causing a steam-heated dryer to explode and kill 1 worker. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-122` — process_scaleup_and_equipment_selection (`PRIMARY`)
+- **DON'T:** NEVER test an unproven chemical dehydration or reaction procedure directly at full production scale inside existing equipment that has never been qualified for that chemistry.
+- **WHEN:** When adapting a legacy batch process to a different vessel geometry, such as a rotary double cone dryer, that neither client nor toller has used before for that compound.
+- **WHY:** Full-scale bulk solids have far worse surface-to-volume heat dissipation than lab samples, and skipping laboratory or pilot-scale trials prevents you from observing slow exothermic onset before large batches trap heat and overpressurize the vessel.
+- **PROOF:** USCSB ("Outsourcing Responsibility: Explosion at Optima Belle"): Clearon had never used a rotary double cone dryer to dehydrate CDB56; both companies ran an unvetted dehydration method directly at full production scale without prior lab testing, ending in a catastrophic dryer detonation. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-123` — pressure_vessel_relief_and_cooling (`PRIMARY`)
+- **DON'T:** DO NOT process thermally decomposable materials in a closed vessel that lacks both rapid emergency cooling capacity and pressure relief sized for decomposition gas generation.
+- **WHEN:** When repurposing existing batch dryers or pressure vessels for reactive chemicals that evolve toxic or pressurized gases upon overheating.
+- **WHY:** Once decomposition starts, shutting off external steam does not stop internal self-heating; without rapid cooling or properly sized relief devices, gas generation spikes pressure until the vessel ruptures catastrophically, launching debris up to half a mile.
+- **PROOF:** USCSB ("Outsourcing Responsibility: Explosion at Optima Belle"): Optima Belle used an existing rotary double cone dryer that was not designed or sized to rapidly cool overheated CDB56 or relieve decomposition pressure, resulting in vessel fragmentation up to 0.5 miles away and a ruptured methanol line. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-124` — runaway_reaction_troubleshooting (`PRIMARY`)
+- **DON'T:** NEVER stop troubleshooting and leave a batch vessel unattended overnight when internal temperature keeps climbing after steam is shut off or when contents turn yellow, form dark specks, and smell of decomposition gas.
+- **WHEN:** When troubleshooting stalled drying or off-spec batches showing unexpected color changes, lumping, gas odors, and persistent temperature rise without external heating.
+- **WHY:** Self-heating after external steam isolation is a textbook signature of an active exothermic runaway reaction—not harmless equipment corrosion—and pausing the batch accelerates thermal buildup until pressure spikes and ruptures the vessel within minutes.
+- **PROOF:** USCSB ("Outsourcing Responsibility: Explosion at Optima Belle"): workers saw dark specks, yellowish lumpy powder, chlorine odor, and rising internal temperature with steam off; assuming corrosion, they paused operations at 9:30 p.m. for the night, and the dryer exploded ~10 minutes later at 9:40 p.m. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-125` — batch_dryer_upset_recovery (`PRIMARY`)
+- **DON'T:** DO NOT reintroduce steam heating to a batch dryer after an unexplained operational stop without first ruling out thermal decomposition when moisture targets are failing to drop.
+- **WHEN:** When restarting a stalled thermal drying cycle after troubleshooting operational abnormalities on a heat-sensitive or oxidizing powder.
+- **WHY:** Reapplying jacket steam to material that has already suffered thermal stress pushes decomposing solids deeper into self-accelerating exotherm, turning a stalled batch into an uncontrollable runaway pressure spike.
+- **PROOF:** USCSB ("Outsourcing Responsibility: Explosion at Optima Belle"): after stopping the rotary dryer for an hour to troubleshoot late-afternoon problems, workers restarted rotation and reintroduced steam; within hours the CDB56 showed dark specks, self-heated after steam shutoff, and detonated. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-126` — reactive_chemical_process_scaleup (`PRIMARY`)
+- **DON'T:** DO NOT repurpose existing drying equipment like a rotary dryer for a reactive chemical without lab-scale and pilot-scale thermal stability studies
+- **WHEN:** When adapting an existing chemical plant's available dryer or vessel to dehydrate a new reactive compound
+- **WHY:** Substituting dryer technology without empirical thermal characterization hides self-accelerating decomposition thresholds, causing runaway heating, catastrophic explosion, fire, and toxic release.
+- **PROOF:** USCSB investigation "Outsourcing Responsibility: Explosion at Optima Belle (part 4)": Clearon and Optima Belle dehydrated CDB56 using Optima Belle's existing rotary dryer without conducting pilot/lab studies or evaluating the technology change from the typical dryer type, resulting in self-accelerating decomposition and a fatal explosion. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-129` — heat_exchanger_overpressure_protection (`PRIMARY`)
+- **DON'T:** NEVER install isolation block valves between a shell-and-tube reboiler and its column-mounted pressure relief valve without adding dedicated vessel relief
+- **WHEN:** When adding valves to parallel distillation column reboilers so one unit can be isolated for cleaning while the fractionator keeps running
+- **WHY:** Closing the process block valves completely severs the standby reboiler shell from the fractionator's overhead relief valve, leaving the vessel with zero overpressure protection if liquid inside is heated.
+- **PROOF:** USCSB case study "Blocked In (part 1 & 2)" on the June 13, 2013 Williams Geismar Olefins Plant explosion: valves installed in 2001 to isolate each propylene fractionator reboiler for cleaning severed the standby reboiler from the relief valve atop the column, leading to a rupture that killed 2 and injured 167. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
+### `CHEM-130` — heat_exchanger_startup_operations (`PRIMARY`)
+- **DON'T:** NEVER open the hot-side heating medium into a standby shell-and-tube heat exchanger while its cold process side remains blocked in from pressure relief
+- **WHEN:** When bringing an idle or standby reboiler online during plant operations to restore heat duty after fouling degrades the active unit
+- **WHY:** Hot-side flow rapidly heats trapped cold-side liquid, causing hydraulic thermal expansion that completely fills the confined shell and violently ruptures the vessel within minutes.
+- **PROOF:** USCSB case study "Blocked In (part 2)" on Williams Geismar: an operations supervisor opened hot water valves to a standby reboiler while its shell remained blocked from the relief valve; trapped liquid propane heated, expanded, and violently ruptured the shell in 3 minutes, killing 2 workers. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
+### `CHEM-131` — idle_process_vessel_isolation (`PRIMARY`)
+- **DON'T:** DO NOT assume a standby process vessel isolated behind closed block valves for months is empty of flammable liquid before introducing heat
+- **WHEN:** When returning an out-of-service heat exchanger or process vessel to service after prolonged standby isolation from a hydrocarbon unit
+- **WHY:** During months offline, leaking block valves or a mistakenly opened valve silently accumulate liquid hydrocarbon inside the closed shell, creating an explosive thermal-expansion bomb once heated.
+- **PROOF:** USCSB case study "Blocked In (part 2)" on Williams Geismar: during 16 months out of service behind closed block valves, liquid propane entered the standby reboiler shell through a leaking or mistakenly opened valve, fueling the fatal explosion when hot water was turned on. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
+### `CHEM-134` — process_hazard_analysis_safeguards (`PRIMARY`)
+- **DON'T:** NEVER mark a PHA lock-open valve safeguard complete until every parallel operating and standby vessel has a verified locked-open relief path
+- **WHEN:** When closing out Process Hazard Analysis (PHA) action items requiring locked-open manual valves on dual or standby reboilers
+- **WHY:** Locking open only the currently operating unit while leaving the standby unit's valve unlocked and shut creates a false paper sign-off that leaves the standby vessel unvented during switchover.
+- **PROOF:** USCSB case study "Blocked In (part 3)" on Williams Geismar: a 2006 PHA recommended locking open at least one manual valve on each propylene fractionator reboiler and was marked complete, yet only the operating reboiler valve was locked open while the standby reboiler remained blocked. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
+### `CHEM-136` — heat_exchanger_relief_sizing (`PRIMARY`)
+- **DON'T:** NEVER omit the blocked-in cold-side with active hot-side heating scenario when evaluating heat exchanger overpressure protection requirements
+- **WHEN:** When engineers conduct hazard analyses or size pressure-relief systems for shell-and-tube heat exchangers with isolation valves
+- **WHY:** Ignoring thermal expansion of trapped cold-side liquid under active hot-side heating leaves exchangers without dedicated relief devices capable of preventing rapid hydraulic shell rupture.
+- **PROOF:** USCSB investigator Grim in "Blocked In (part 2)" on Williams Geismar: CSB highlighted that engineers evaluating heat exchanger overpressure protection must explicitly analyze operating the hot side while the cold side is blocked in, which a dedicated relief valve would have mitigated. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
 ### `CHEM-001` — aquatic_effluent_bioaccumulation (`ENCYC`)
 - **DON'T:** NEVER discharge methylmercury-containing industrial wastewater into coastal bays, estuaries, or food-producing waters.
 - **WHEN:** Operating chemical plants discharging organomercury effluent into marine bays or fisheries.
@@ -401,7 +611,7 @@
 - **WHY:** Sediment bacteria metabolize inorganic mercury sulfate into neurotoxic methylmercury, initiating the same aquatic food-chain bioaccumulation and biomagnification pathway as direct methylmercury release.
 - **PROOF:** Minamata disease investigations found that mercury sulfate in Chisso Corporation's wastewater was metabolized to methylmercury by bacteria in Minamata Bay sediment, feeding into shellfish and fish biomagnification. ([source](https://en.wikipedia.org/wiki/Minamata_disease))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+## Tier A — Empirical Failure Modes & Postmortems (32)
 
 ### `CHEM-071` — hra_skos_ontology_omission (`PRIMARY`)
 - **DON'T:** NEVER rely on a standard SKOS export alone to represent negative coverage or unmapped PIFs in an HRA crosswalk
@@ -487,6 +697,90 @@
 - **WHY:** Direct water contact causes combustion and generates caustic, hazardous potassium hydroxide (KOH), while discarding a sealed glass vial in regular trash risks breakage at a garbage facility followed by uncontrolled reaction with rainwater. Quenching in ~100 cm3 of propan-2-ol dissolves the alkali metal via controlled fizzing (H2 gas evolution) into an alkaline solution suitable for sink flushing with plenty of water only after bubbling ceases.
 - **PROOF:** Chemistry StackExchange Q&A "How to dispose of pure potassium" (+15 top answer citing RSC suggested lab protocol using ~100 cm3 propan-2-ol for unused potassium/sodium) ([source](https://chemistry.stackexchange.com/questions/34149/how-to-dispose-of-pure-potassium))
 
+### `CHEM-091` — msds_static_hazard_verification (`PRIMARY`)
+- **DON'T:** NEVER assume a supplier Material Safety Data Sheet (MSDS) provides complete static-accumulation warnings, conductivity data, or tank-headspace ignition precautions.
+- **WHEN:** When writing operating procedures, grounding specs, or inerting requirements for bulk nonconductive flammable liquids.
+- **WHY:** Most chemical MSDSs omit electrical conductivity values, tank-headspace flammability warnings, and precautions beyond basic bonding and grounding, leaving crews unaware of internal spark ignition hazards.
+- **PROOF:** USCSB audit of 62 MSDSs for widely used nonconductive liquids (Wark and McClure) following the Barton Solvents explosion, finding only 3 listed conductivity test data and only 1 warned of ignitable tank vapor-air mixtures. ([source](https://www.youtube.com/watch?v=tVZzdtnZaJk))
+
+### `CHEM-101` — process_startup_shift_handover_fatigue (`PRIMARY`)
+- **DON'T:** DO NOT resume a complex process unit startup with vague one-line logbooks, missed shift briefings, operators on 30 straight 12-hour shifts, or no qualified supervisor on site.
+- **WHEN:** During multi-shift startup of a hazardous hydrocarbon unit when liquid inventory and valve routing carry across shifts.
+- **WHY:** Cryptic logbooks and skipped handovers leave conflicting routing instructions that keep outlet level-control valves shut for hours while feed pumps and furnace burners run, and an exhausted, unsupervised operator cannot catch the mounting overfill in time.
+- **PROOF:** USCSB investigation of the BP Texas City Refinery explosion (March 23, 2005), documenting a 1-line log entry, a late dayshift supervisor leaving early without replacement, an operator on his 30th consecutive 12-hour shift, and a closed level-control valve during burner firing. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-110` — startup_exclusion_zone_management (`PRIMARY`)
+- **DON'T:** DO NOT execute a hazardous process unit startup without notifying and clearing non-essential maintenance contractors from adjacent site trailers.
+- **WHEN:** Starting up a high-hazard refining or chemical unit while unrelated maintenance contractors occupy nearby trailers or return from off-unit breaks.
+- **WHY:** Contractors outside the operations loop have no visibility into startup upsets and enter blast-zone trailers right as overfill or relief events escalate, eliminating any chance of preemptive evacuation.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): maintenance contractors not involved in ISOM operations returned from a safety lunch to a trailer next to the blow-down drum, completely unaware of the startup and looming danger. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-112` — process_safety_budget_governance (`PRIMARY`)
+- **DON'T:** NEVER mandate across-the-board fixed-cost cuts (such as a 25 percent reduction) across refineries without assessing process-safety impacts.
+- **WHEN:** Executing post-merger cost reductions or corporate operating-expense targets across major-hazard refining or chemical plants.
+- **WHY:** Unassessed across-the-board cuts strip staffing, operator training, and mechanical integrity simultaneously, leaving critical safety barriers degraded and high-energy units vulnerable to catastrophic accidents.
+- **PROOF:** USCSB / Holmstrom (Anatomy of a Disaster, BP Texas City Refinery): after acquiring Amoco, BP ordered a 25 percent fixed-cost cut across all refineries without assessing process safety, degrading staffing, training, and mechanical integrity. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-113` — mechanical_integrity_maintenance_funding (`PRIMARY`)
+- **DON'T:** DO NOT cap refinery maintenance spending with a fixed "checkbook mentality" or cut reliability improvements when hydrocarbon releases recur.
+- **WHEN:** Managing aging process infrastructure that already exhibits declining asset condition or recurring loss-of-containment incidents.
+- **WHY:** Limiting repairs strictly to cash on hand forces teams to cancel reliability improvements, accelerating physical asset decay and driving repeated hydrocarbon leaks (80+ in two years) until a major release ignites.
+- **PROOF:** USCSB (Anatomy of a Disaster, BP Texas City Refinery): 2002-2003 internal BP studies and audits linked >80 hydrocarbon releases in two years and "poor" infrastructure to a decade of reduced maintenance spend and a "checkbook mentality." ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-114` — process_safety_audit_remediation (`PRIMARY`)
+- **DON'T:** NEVER tolerate widespread HSE rule non-compliance or leave board-level audit warnings of infrastructure decline unaddressed across sites.
+- **WHEN:** Internal corporate audits or executive studies report systemic safety-management failures, weak leadership competence, and recurring major incidents.
+- **WHY:** Normalizing non-compliance with basic HSE rules and failing to act on urgent executive warnings leaves known mechanical and procedural failure pathways open, leading directly to repeat fires and fatal explosions.
+- **PROOF:** USCSB / Holmstrom (Anatomy of a Disaster, BP Texas City Refinery): March 2004 London audits across 35 business units flagged widespread HSE non-compliance and weak safety leadership, yet 3 major accidents occurred in 2004 before the 2005 explosion. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
+
+### `CHEM-118` — drum_chemical_compatibility_staging (`PRIMARY`)
+- **DON'T:** NEVER leave leftover drums of strong pH-adjustment caustics (such as 10% potassium hydroxide) staged in the same production bay alongside visually identical drums of reactive polymers.
+- **WHEN:** When manually charging batch tanks across shift changes using drummed raw materials and ad-hoc QC pH correction reagents.
+- **WHY:** When multiple nearly identical drums of incompatible reagents sit together in the batch area, a subsequent-shift operator following a batch ticket can misidentify a drum and pump an incompatible chemical into the reactor, triggering rapid flammable hydrogen gas evolution.
+- **PROOF:** USCSB ("Incompatible Chemicals: Explosion at AB Specialty Silicones"): 2–3 leftover drums of 10% potassium hydroxide sat alongside 8 nearly identical drums of Andisil XL-10 polymer across shift change; a second-shift operator misidentified a drum, generating hydrogen gas that exploded, killing 4 workers. ([source](https://www.youtube.com/watch?v=8j8EprZP4IE))
+
+### `CHEM-119` — reactive_chemistry_hazard_management (`PRIMARY`)
+- **DON'T:** NEVER treat the absence of mandatory process-safety regulations for a reactive mixture as proof that standard batch controls are sufficient to prevent runaway or gas-generating reactions.
+- **WHEN:** When designing or operating manual batch blending processes involving polymers, caustics, or other chemicals outside standard PSM regulatory thresholds.
+- **WHY:** Reactive chemical hazards are harder to anticipate than simple flammability or toxicity; without formal reactivity screening and engineered drum-verification controls, inadvertent mixing produces sudden flammable gas or exotherms that destroy entire production bays.
+- **PROOF:** USCSB ("Incompatible Chemicals: Explosion at AB Specialty Silicones"): CSB noted that companies are often not legally required to implement basic reactive-hazard management systems, leaving AB Specialty unprotected against an inadvertent XL-10 and KOH mix that killed 4 workers. ([source](https://www.youtube.com/watch?v=8j8EprZP4IE))
+
+### `CHEM-121` — toll_manufacturing_tech_transfer (`PRIMARY`)
+- **DON'T:** NEVER transfer a hazardous chemical process to a toll manufacturer without auditing archival internal test reports and including all known low-temperature decomposition data in the technology package.
+- **WHEN:** When contracting a third-party toller to run batch chemical processing, dehydration, or drying operations on your company's feedstock.
+- **WHY:** If the client omits legacy internal studies documenting low-temperature instability and provides only an inaccurate SDS, the toller assumes its jacket temperatures are safely below decomposition onset and unknowingly drives the batch into runaway.
+- **PROOF:** USCSB ("Outsourcing Responsibility: Explosion at Optima Belle"): Clearon possessed 1970s–1980s predecessor reports showing CDB56 decomposed far below its 240–250°C SDS value, yet omitted those reports from the technology package sent to Optima Belle. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-127` — chemical_tolling_hazard_management (`PRIMARY`)
+- **DON'T:** NEVER outsource hazardous chemical processing through tolling brokers without mutual PHA participation and full process-knowledge transfer to the toll manufacturer
+- **WHEN:** When a chemical producer augments in-house capacity via a tolling broker or third-party contract manufacturer for reactive chemical processing
+- **WHY:** Layering tolling brokers fragments hazard communication so the toll facility runs unfamiliar reactive materials on unvetted equipment without recognizing runaway decomposition hazards, causing fatal explosions.
+- **PROOF:** USCSB investigation "Outsourcing Responsibility: Explosion at Optima Belle (part 4)": Clearon contracted through tolling broker Richmond Chemical to Optima Belle without CCPS-guided process knowledge exchange, hazard characterization, or mutual PHA involvement, leading to the fatal CDB56 explosion. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-128` — reactive_chemical_psm_compliance (`PRIMARY`)
+- **DON'T:** NEVER treat exemption from OSHA PSM or EPA RMP regulated chemical lists as proof that a reactive material needs no formal process safety controls
+- **WHEN:** When screening a reactive chemical process to determine whether to apply formal hazard analysis and risk mitigation systems
+- **WHY:** Many reactive chemicals capable of violent self-accelerating decomposition fall outside OSHA PSM and EPA RMP coverage, leaving facilities unprotected against fatal thermal runaway explosions if they rely solely on regulatory triggers.
+- **PROOF:** USCSB investigation "Outsourcing Responsibility: Explosion at Optima Belle (part 4)": CDB56 underwent fatal self-accelerating decomposition and exploded at Optima Belle despite not being regulated under OSHA's Process Safety Management standard or the EPA's Risk Management Program rule. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-132` — process_safety_management_of_change (`PRIMARY`)
+- **DON'T:** NEVER defer a Management of Change review until after equipment modifications are already installed and operating in the process
+- **WHEN:** When adding new isolation valves, bypasses, or piping modifications to an operating chemical or petrochemical unit
+- **WHY:** Post-startup MOC degenerates into retroactive regulatory paperwork rather than pre-startup hazard identification, allowing newly introduced blocked-in overpressure hazards to sit armed for years until a fatal rupture.
+- **PROOF:** USCSB case study "Blocked In (part 2 & 3)" on Williams Geismar: Williams performed the MOC for the 2001 reboiler isolation valves after the process was already operating with them, turning it into a compliance formality that missed the blocked-in relief hazard until it exploded 12 years later. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
+### `CHEM-133` — pre_startup_safety_review (`PRIMARY`)
+- **DON'T:** DO NOT approve equipment startup when any pressure-relief or safeguard verification question on the Pre-Startup Safety Review form is left blank
+- **WHEN:** When conducting and signing off a Pre-Startup Safety Review (PSSR) after piping or valve modifications prior to commissioning
+- **WHY:** Leaving safety review questions unanswered bypasses the final commissioning check, allowing modified vessels to enter service with unverified or blocked pressure-relief paths.
+- **PROOF:** USCSB case study "Blocked In (part 2)" on Williams Geismar: after the 2001 reboiler valve installation, reviewers left the PSSR form question "Are pressure release systems in place and operational?" blank, allowing the unprotected reboiler configuration to enter service. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
+### `CHEM-135` — fouling_equipment_operating_procedures (`PRIMARY`)
+- **DON'T:** DO NOT run fouling-prone heat exchangers and field switchovers without a written switchover procedure and routine preventive tube-cleaning schedule
+- **WHEN:** When operating shell-and-tube reboilers on tar- or contaminant-bearing water streams that gradually lose flow due to tube fouling
+- **WHY:** Lacking preventive cleaning and written switchover procedures forces operators to improvise under declining flow conditions, skipping critical draining, venting, and relief-valve verification steps.
+- **PROOF:** USCSB case study "Blocked In (part 1 & 3)" on Williams Geismar: oily tar in quench water gradually fouled the operating reboiler tubes, and lacking a routine cleaning schedule or written procedure to assess fouling and switch reboilers, personnel improvised the switchover that caused the explosion. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
 ### `CHEM-066` — academic_lab_safety_governance (`ENCYC`)
 - **DON'T:** NEVER leave prior laboratory safety violations uncorrected or dismiss safety accidents in peer academic labs as non-binding.
 - **WHEN:** Operating academic research laboratories handling hazardous reagents under occupational safety enforcement (e.g., Cal/OSHA).
@@ -511,13 +805,19 @@
 - **WHY:** Corporate and regulatory inaction prolongs toxic loading for decades, multiplying human fatalities and congenital injuries, enabling repeat regional outbreaks, and locking in multi-decade compensation and remediation liabilities.
 - **PROOF:** Chisso Corporation and the Kumamoto prefectural government did little to stop effluent release while 'dancing cat fever' and human poisonings continued for 36 years (1932–1968), accompanied by a second Niigata outbreak (1965) and victim compensation settlements extending to 2010. ([source](https://en.wikipedia.org/wiki/Minamata_disease))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `CHEM-083` — food_grade_reagent_bench_exposure (`PRIMARY`)
 - **DON'T:** NEVER handle pure concentrated food-flavoring reagents on an open lab bench without a fume hood on the assumption that food ingredients are inherently safe.
 - **WHEN:** When opening, weighing, or formulating pure neat flavoring or aroma chemicals (e.g., diacetyl, allyl hexanoate, cinnamaldehyde) during 8-hour/5-day lab shifts.
 - **WHY:** Consumer safety applies only to ppm-to-ppb trace levels in finished food; opening pure reagent bottles on a benchtop—especially in older rooms with inadequate air turnover—exposes workers to high-concentration chronic inhalation of severe irritants and toxicants (such as diacetyl and allyl hexanoate) that require SDS-mandated fume hood containment.
 - **PROOF:** Formulation lab exposure report contrasting ppm-ppb food concentrations against 8-hour/5-day unventilated bench exposure to pure benzaldehyde, cinnamaldehyde, limonene, diacetyl, and allyl hexanoate. ([source](https://chemistry.stackexchange.com/questions/139930/is-this-poor-laboratory-safety))
+
+### `CHEM-102` — process_safety_normalization_of_deviance (`PRIMARY`)
+- **DON'T:** DO NOT normalize recurring startup deviations, failed alarms, or near-misses as acceptable routine under the belief that a catastrophic disaster "couldn't happen here."
+- **WHEN:** When auditing or managing high-hazard chemical facilities where operators routinely deviate from written startup procedures or tolerate degraded alarms.
+- **WHY:** Management complacency and normalization of deviance let multiple degraded barriers (broken alarms, out-of-range gauges, poor handovers, fatigue, close-in trailers) stack silently until a routine startup triggers a multi-fatality blast.
+- **PROOF:** USCSB BP Texas City report speakers (Wright, Hopkins, Erwin) citing years of management-overlooked warning signs and warning that sites assuming "it couldn't happen to me" are the exact ones set up for catastrophic failure. ([source](https://www.youtube.com/watch?v=XuJtdQOU_Z4))
 
 ### `CHEM-070` — toxic_gas_detection_human_factors (`ENCYC`)
 - **DON'T:** NEVER rely on odor perception or dismiss a faint musty 'freshly cut hay or grass' smell near chlorinated processes as benign.

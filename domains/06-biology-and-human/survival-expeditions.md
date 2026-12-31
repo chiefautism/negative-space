@@ -1,9 +1,9 @@
-# Survival & Extreme Environments (`129` constraints)
+# Survival & Extreme Environments (`183` constraints)
 
 > Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (108)
 
 ### `SURV-001` — alpine_mountaineering (`PRIMARY`)
 - **DON'T:** NEVER rope climbers together without intermediate snow pickets or ice screws on steep, hard-packed solid ice
@@ -323,6 +323,180 @@
 - **WHY:** UK airside transit exemptions strictly condition acceptance of a USA I-551 Temporary Immigrant visa on it having a wet-ink stamp/endorsement; temporary immigrant paperwork lacking that wet-ink validation fails UK transit checks.
 - **PROOF:** GOV.UK check-uk-visa DATV exemption list (as of 29 September 2023) cited in Travel.SE Q34106: "a valid USA I-551 Temporary Immigrant visa issued by the USA (a wet-ink s...". ([source](https://travel.stackexchange.com/questions/34106/is-there-a-way-to-find-out-if-i-need-a-transit-visa-for-a-layover-in-the-uk))
 
+### `SURV-130` — cave_diving_deep_rescue_abort (`PRIMARY`)
+- **DON'T:** NEVER descend back into extreme depth (~492 ft) during a cave dive ascent to chase an unconscious, rapidly sinking diver.
+- **WHEN:** When a teammate suffers a suspected deep-water blackout and sinks fast during the ascent from a deep freshwater cave dive (e.g., 492 ft in a 900 ft cave).
+- **WHY:** Turning around to swim down after a rapidly sinking body exhausts your remaining breathing gas and exposes you to deep-water blackout at depth, turning a single loss into a fatal suicide mission for the rescuer.
+- **PROOF:** MrBallen ('TOP 4 Bingeable SCARY STORIES • CLAUSTROPHOBIC Diving Stories [part 1]') recounting the 1994 Bushman's Hole dive where a diver ascending 30 ft above Dion Dryer had to abort his rescue descent after realizing chasing Dion's sinking light would cause him to pass out or run out of air. ([source](https://www.youtube.com/watch?v=apKGvtv5xi4))
+
+### `SURV-134` — foundry_molten_metal_ppe_and_footing (`PRIMARY`)
+- **DON'T:** NEVER work within splash or slip range of molten metal vats (~2,600°F) in casual footwear (such as flip-flops) or without heat-repellent protective gear.
+- **WHEN:** When handling metal bars, dousing, or standing within ~5 ft of open molten metal cauldrons on an active foundry floor.
+- **WHY:** Molten iron at ~2,600°F is hotter than lava and pops or explodes unpredictably; unguarded footing and non-protective clothing let a single slip or splash obliterate human flesh instantly with zero rescue margin.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 1]') discussing metal factory workers in flip-flops around molten bars and the Mapleton Foundry worker operating near a 2,600°F vat without heat-repellent suits. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-135` — sawmill_jam_clearing_lockout (`PRIMARY`)
+- **DON'T:** NEVER attempt to unjam a stalled industrial wood chipper or geared machine by pulling on lines around its gears without shutting power off first.
+- **WHEN:** When clearing a mechanical jam inside a heavy powered wood-chipping machine whose drive system has not been turned off and isolated.
+- **WHY:** While the machine remains powered, freeing the jam or pulling a cable wrapped around its gears lets drive energy suddenly pull the line tight, yanking an operator into the chipper or overloading the rigging.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 2]') detailing the Witworth sawmill incident in East Texas where four men tried to free a jammed wood chipper with a heavy steel cable without turning the machine off. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-136` — rigging_steel_cable_snapback (`PRIMARY`)
+- **DON'T:** NEVER stretch a heavy steel cable under tension around jammed gears or pull on a taut cable that has already tightened onto a trapped worker.
+- **WHEN:** When using a steel cable to break loose a jammed machine or attempting to pull a tensioned, bow-stretched steel line off a caught coworker.
+- **WHY:** A heavy steel cable stores lethal elastic energy as it stretches like a bow; parting under excess tension releases that energy with bullet speed and guillotine force, whipping across the work area and decapitating or maiming everyone in reach.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 2]') recounting the Witworth sawmill tragedy where stretching a steel cable to free a trapped coworker caused it to snap, decapitating four men instantly and shattering the fifth man's leg. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-138` — machining_lathe_loose_clothing_ban (`PRIMARY`)
+- **DON'T:** NEVER wear loose sleeves, sweaters, or unrestrained long-sleeve clothing within reach of a rotating horizontal metal lathe.
+- **WHEN:** When operating, closely inspecting, or walking past an unguarded rotating horizontal lathe built to carve metal.
+- **WHY:** Unlike light fabric that might rip under a minor tug, sturdy sweaters or work sleeves bind onto the spinning cylinder and drag the wearer's entire body between the cylinder and lathe base with unstoppable rotational force.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 3]') quoting safety experts on the Russian horizontal lathe fatality and noting a sweater/sleeve fails to tear free once snagged by the rotating cylinder. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-139` — industrial_rollers_ladder_nip_point (`PRIMARY`)
+- **DON'T:** NEVER position or climb a ladder directly adjacent to unguarded, powered crushing rollers with narrow nip gaps (e.g., 12 cm entry space).
+- **WHEN:** When working near active plastic-recycling or industrial crushing rollers that continuously churn material through a tight ~12 cm throat.
+- **WHY:** Falling off a ladder puts a hand directly into the roller nip point; trying to yank a pinched finger free fails against roller torque, pulling the hand, arm, head, and torso into the 12 cm gap before coworkers can hit the stop.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 4]') covering the August 8, 2016 Montreal (Saint-Laurent) plastic recycling plant accident where a 56-year-old worker fell off a ladder, got his finger pinched, and had his torso crushed into a 12 cm roller gap. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-140` — industrial_rollers_e_stop_latency (`PRIMARY`)
+- **DON'T:** DO NOT rely on coworkers manually hitting a machine stop button as your primary protection against powered crushing roller pinch points.
+- **WHEN:** When operating around continuous high-force crushing rollers where a single finger pinch initiates full-body feed into a narrow entry gap.
+- **WHY:** Human reaction and run-time to reach an emergency stop lags far behind continuous roller feed speed; in the Montreal accident, the rollers had already dragged in the worker's hand, arm, head, and torso to a 12 cm compression before coworkers halted the machine.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 4]') on the Montreal plastic recycling fatality, where coworkers rushed to stop the rollers only after the victim's body was already wedged in the 12 cm entry space, leading to fatal crush injuries. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-144` — dynamic_vs_static_rigging (`PRIMARY`)
+- **DON'T:** NEVER use static industrial round slings or zero-stretch rigging in place of dynamic rope in a climbing fall-arrest system.
+- **WHEN:** Rigging tethers, drop lines, or personal safety connections that could arrest a climber or heavy load in free fall.
+- **WHY:** Static industrial slings lack rope elongation to dissipate kinetic energy, transmitting peak shock loads above 20 kN (compared to under 4 kN on dynamic climbing rope) directly into the climber, carabiners, and bolt hangers, shattering rated hardware.
+- **PROOF:** HowNOT2 (sport route destruction test) showed dynamic climbing falls rarely exceed 4 kN, whereas dropping oak dummies on a static industrial round sling generated over 20 kN and snapped 20 kN and 24 kN Black Diamond carabiners while deforming hangers. ([source](https://www.youtube.com/watch?v=-Ea2jwZoOtw))
+
+### `SURV-146` — carabiner_orientation_control (`PRIMARY`)
+- **DON'T:** NEVER trust a steel carabiner's major-axis strength rating to survive a shock load if it is unrestrained and free to cross-load across the gate.
+- **WHEN:** Rigging steel or aluminum carabiners in personal tethers, anchors, or test rigs where slack or bounce can rotate the carabiner off its spine.
+- **WHY:** Carabiners only achieve their rated strength along the spine; when slack and rebound shift the load onto the gate, even heavy steel carabiners fail catastrophically by snapping the gate well below major-axis expectations.
+- **PROOF:** HowNOT2 (caving cow's tail drop tests and sport route tests) snapped a steel carabiner gate in the drop tower at roughly 17.5–19 kN on a cross-loaded semi-static cow's tail and taped carabiners on bolt tests specifically to prevent gate-explosion cross-loading. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-147` — personal_anchor_fall_factors (`PRIMARY`)
+- **DON'T:** NEVER climb above your anchor while relying on a personal anchor or caving cow's tail (even dynamic rope) in a Fall Factor 2 configuration.
+- **WHEN:** Tethered to a bolt or rebelay at foot level near a cliff edge, belay stance, or vertical pitch lip.
+- **WHY:** With too little rope in the system, falling twice the tether length generates 6.59–9.54 kN even on brand-new dynamic rope knots, delivering spinal-fracture forces (~7 kN+) straight to the harness instead of cushioning the fall.
+- **PROOF:** HowNOT2 (drop-tower tests with a 300 lb steel weight at ~Fall Factor 2) recorded 6.59 kN on a fresh short dynamic cow's tail and 9.44–9.54 kN on a fresh long dynamic cow's tail—exceeding the ~7 kN threshold cited as sufficient to break a human back. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-148` — caving_cows_tail_maintenance (`PRIMARY`)
+- **DON'T:** NEVER reuse a knotted dynamic or semi-static cow's tail after a prior fall has cinched its knots rock-hard and permanently elongated the rope.
+- **WHEN:** Inspecting or continuing to climb on any knotted rope lanyard or cow's tail that has already arrested a heavy shock load.
+- **WHY:** Most energy absorption in a short cow's tail comes from the knots tightening and doubling tether length; once knots weld rock-hard and nylon fibers yield, a second drop spikes force to 10.43–17.04 kN and can sever the rope outright.
+- **PROOF:** HowNOT2 drop-tower tests showed peak force jumped from 6.59 kN (fresh) to 10.43 kN (rock-hard knots) on a short dynamic cow's tail, from 9.44 kN to 12.49 kN then full rope rupture at 12.87 kN on a long dynamic tail, and from 8.92 kN to 17.04 kN on a short semi-static tail. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-149` — caving_cows_tail_materials (`PRIMARY`)
+- **DON'T:** NEVER tie a caving cow's tail or personal positioning tether out of ultra-static 100% polyester rope with under 1% stretch.
+- **WHEN:** Selecting cordage to construct caving cow's tails, lanyards, or personal anchor tethers where any slip is possible.
+- **WHY:** With less than 1% stretch, polyester rope cannot absorb short-drop kinetic energy even through fresh knots, spiking impact loads to ~13 kN and snapping the tether completely on the very first Factor 2 slip.
+- **PROOF:** HowNOT2 drop-tested a 100% polyester (<1% stretch) cow's tail with a 300 lb weight at Fall Factor 2 and severed the rope completely three times out of three—even with brand-new fresh knots—matching its ~13.31 kN slow-pull break strength. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-150` — caving_cows_tail_materials (`PRIMARY`)
+- **DON'T:** NEVER use semi-static rope to build a cow's tail or personal anchor where a fall onto the tether could occur.
+- **WHEN:** Rigging personal tethers for caving rebelays, anchor transfers, or ledge positioning where dynamic energy absorption might be needed.
+- **WHY:** Semi-static rope lacks sufficient elongation over short lengths, producing unsurvivable 12.61–17.04 kN peak loads on the body and up to ~19 kN once knots cinch hard—enough to fracture a steel carabiner gate.
+- **PROOF:** HowNOT2 drop-tested 10.0 mm semi-static cow's tails at 300 lb, recording 12.61 kN on fresh knots (long), 17.04 kN on rock-hard knots (short), and ~17.5–19 kN on a rock-hard long tail that snapped a steel carabiner gate. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-151` — sewn_tether_energy_absorption (`PRIMARY`)
+- **DON'T:** NEVER mistake the structural stitching on a sewn static caving lanyard (such as a Petzl Spelegyca-style sling) for a 4 kN shock absorber.
+- **WHEN:** Using sewn multi-leg caving slings or static personal tethers around exposed anchor points or rebelays.
+- **WHY:** Unlike certified tear-webbing shock absorbers designed to deploy around 4 kN, sewn static caving slings spike to lethal 12.38 kN loads before tearing and then fail catastrophically at 17.38 kN once converted into a single leg.
+- **PROOF:** HowNOT2 drop-tested Jon's sewn Petzl caving sling at 300 lb and measured 12.38 kN before the stitching unzipped, followed by full breakage of the remaining long leg at 17.38 kN on the next drop. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-153` — personal_anchor_fall_factors (`PRIMARY`)
+- **DON'T:** DO NOT assume lengthening a dynamic cow's tail reduces or neutralizes peak force in a Fall Factor 2 drop just because the fall factor remains 2.
+- **WHEN:** Choosing longer personal anchor lengths while working near or above an anchor under the belief that extra rope length softens a Factor 2 fall.
+- **WHY:** A longer tether hangs with more slack belly and lets a fallen body drop straight down without lateral swing damping, increasing acceleration and producing higher straight-line shock loads (9.44–9.54 kN) than a short swinging tether.
+- **PROOF:** HowNOT2 drop tests at 300 lb measured higher forces on a fresh long dynamic cow's tail (9.44–9.54 kN) than on a fresh short dynamic cow's tail (6.59 kN), and still recorded 8.3 kN on an extra-long tail even after reducing the drop weight to 200 lb. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-155` — rope_break_testing_methodology (`PRIMARY`)
+- **DON'T:** NEVER evaluate a knotted dynamic or ultra-static tether's drop survival margin assuming dynamic shock loading breaks ropes significantly higher or lower than slow-pull testing.
+- **WHEN:** Estimating real-world rupture limits of knotted personal tethers or interpreting slow-pull vs drop-test rigging data.
+- **WHY:** Knots cap both dynamic and static rope ultimate tensile strength around 13 kN regardless of pull speed, so assuming slow-pull tests misrepresent dynamic tether rupture can falsely justify margins on shock-loaded personal anchors.
+- **PROOF:** HowNOT2 demonstrated across both dynamic rope (12.87 kN drop-tower break vs 13.18 kN slow-pull) and ultra-static polyester rope (~13 kN drop breaks vs 13.31 kN slow-pull) that knotted ropes fail at virtually identical forces in dynamic drops and slow pulls. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-156` — climbing_soft_goods_degradation (`PRIMARY`)
+- **DON'T:** NEVER climb or take lead falls on a nylon climbing rope that has been left continuously outdoors in sun and weather (such as 3 years as a fixed outdoor or dog-run line).
+- **WHEN:** Inspecting or reusing retired, fixed, or second-hand nylon climbing ropes with unknown or prolonged outdoor UV and weather exposure.
+- **WHY:** Continuous UV radiation, moisture cycling, and contamination embrittle nylon fibers and stiffen the sheath and core, slashing knot-break strength roughly in half to ~11.9 kN where a standard climbing fall can sever the rope.
+- **PROOF:** HowNOT2 ("30 Year Old Climbing Gear Tested"): A 20-year-old climbing rope left outside continuously for 3 years as a dog-run rope turned stiff and broke at only 11.9 kN inside the knot, whereas indoors-stored 30-year-old nylon slings and dogbones still held 22.90–26.65 kN. ([source](https://www.youtube.com/watch?v=k9yZ7-aO6jE))
+
+### `SURV-157` — rigging_pull_test_hardware (`PRIMARY`)
+- **DON'T:** DO NOT use standard 18–22 kN aluminum climbing carabiners to rig samples in a destructive pull-test or high-tension rigging machine expected to approach or exceed 20 kN.
+- **WHEN:** Setting up destructive break tests or heavy highline/rigging tension systems loading soft goods to full MBS.
+- **WHY:** Standard climbing carabiners have minimum breaking strengths of 18–22 kN, whereas even 30-year-old nylon slings and dogbones break at 22.9–26.65 kN, causing the connector carabiner to shatter first and turn into high-speed shrapnel.
+- **PROOF:** HowNOT2 ("30 Year Old Climbing Gear Tested"): Ryan Jenks explicitly switched to 45 kN steel carabiners and soft shackles on the pull rig because normal climbing carabiners fail at 18–22 kN before older 22.9–26.65 kN slings break. ([source](https://www.youtube.com/watch?v=k9yZ7-aO6jE))
+
+### `SURV-158` — rigging_recoil_containment (`PRIMARY`)
+- **DON'T:** DO NOT tension or break-test elastic nylon ropes or long slings without a rug/dampener and a backup catcher rope sized for more than 2x sample elongation.
+- **WHEN:** Pull-testing or heavily tensioning dynamic nylon ropes, long slings, or hardware assemblies on a winch or pulley multiplier.
+- **WHY:** Dynamic ropes stretch past 2x their initial length and store massive elastic energy; when a sample or knot fails at 23+ kN, the recoil launches carabiners and shackles violently backward unless arrested by a long catcher line and heavy fabric cover.
+- **PROOF:** HowNOT2 ("30 Year Old Climbing Gear Tested"): A 1991 climbing rope stretched more than double its length before breaking, and during dogbone tests the orange catcher rope intercepted a flying carabiner before it smashed into surrounding gear. ([source](https://www.youtube.com/watch?v=k9yZ7-aO6jE))
+
+### `SURV-159` — climbing_knot_mechanics (`PRIMARY`)
+- **DON'T:** DO NOT assume a tightly dressed figure-eight knot will remain dressed or retain full rope strength under multi-kilonewton loads as low as 1.6 kN.
+- **WHEN:** Tying figure-eight knots in dynamic nylon ropes expected to sustain heavy fall forces or high-tension rigging loads.
+- **WHY:** Under tension starting around 1.6 kN, differential stretch between the loaded strand and untensioned tail pulls strands out of alignment, undressing the knot and concentrating bend stress so the rope fails prematurely inside the knot.
+- **PROOF:** HowNOT2 ("30 Year Old Climbing Gear Tested"): On a 1991 climbing rope tied with tight figure-eights, the untensioned tail began deforming and undressing the knot by 1.6 kN, and the rope ultimately broke inside the deformed knot. ([source](https://www.youtube.com/watch?v=k9yZ7-aO6jE))
+
+### `SURV-163` — trad_anchor_extension (`PRIMARY`)
+- **DON'T:** DO NOT extend your first low trad protection piece (e.g., ~6 feet above the deck) with a long 240 cm triple-length sling.
+- **WHEN:** Clipping the first piece of trad protection within the initial body-length or ~6 feet above the ground or belay ledge.
+- **WHY:** Adding a 240 cm sling drop onto a piece only ~6 feet off the ground consumes the entire vertical clearance before rope stretch even begins, guaranteeing the climber hits the ground before the belay system engages.
+- **PROOF:** HowNOT2 ("How NOT to use cams for climbing trad gear", Ryan Jenks): Points out that putting a 240 cm triple-length sling on a first piece six feet up lets the rope touch the ground and leaves the climber unprotected against decking. ([source](https://www.youtube.com/watch?v=08qJJ4RBZho))
+
+### `SURV-167` — ice_climbing_screw_angles (`PRIMARY`)
+- **DON'T:** DO NOT angle an ice screw 10–20 degrees backward against the direction of pull ("tent-stake" leverage) in glacier or waterfall ice.
+- **WHEN:** Driving ice screws into vertical or horizontal glacier/waterfall ice where climbers are tempted to tilt screws back like tent stakes in case surface threads melt.
+- **WHY:** Tilting the screw backward against the pull concentrates lateral bearing stress on the thin front ice lip; once that small lip fractures, the screw rotates and levers straight out of the hole while its threads contribute zero holding strength.
+- **PROOF:** HowNOT2 ("How did this happen?!?"): A full-depth ice screw placed 20 degrees in the "wrong direction" for extra leverage broke at just 4.65 kN in clean glacier ice because the shaft crushed the front lip and levered straight out. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-168` — ice_climbing_stubby_tieoffs (`PRIMARY`)
+- **DON'T:** DO NOT load the hanger of a partially inserted (~8-thread / halfway) ice screw in shear without tying it off flush against the ice with a clove hitch.
+- **WHEN:** Climbing thin waterfall ice where rock or thin veneer prevents seating an ice screw to full depth and only ~8 threads engage.
+- **WHY:** Pulling on the outer hanger of a protruding screw creates a long lever arm that torques the shallow threads and cones out the ice at 2.26 kN; moving the load flush to the ice surface eliminates bending leverage and triples holding capacity.
+- **PROOF:** HowNOT2 ("How did this happen?!?"): An untied halfway ice screw (~8 threads) loaded in shear broke at just 2.26 kN (and 3.96 kN in tension), whereas tying the exact same depth off flush against the ice with a clove hitch jumped strength to 6.98 kN. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-173` — ice_screw_placement_geometry (`PRIMARY`)
+- **DON'T:** DO NOT load an ice screw in a direction that levers the shaft outward against the surface ice instead of angling the screw 10 to 20 degrees toward the pull direction or aligning the anchor pull perpendicular.
+- **WHEN:** Setting ice screw anchors or top-rope directional placements where the anticipated load pulls down or outward across the ice face.
+- **WHY:** Misaligned pull geometry concentrates leverage at the collar against the surface ice, blowing out a cone of ice ("conage") and bending the screw tube before the threads engage in tension.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 3]"): a 5:1 pull test caused severe ice coning and bent the screw shaft when angled poorly, leading practitioners to angle 10-20 degrees toward the pull so threads take the load. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-174` — ice_anchor_failure_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT ignore fine ice particles drizzling from a loaded ice screw hole or slight shaft movement while tensioning an anchor.
+- **WHEN:** Tensioning or inspecting a loaded ice screw placement in the field or during mechanical advantage pulls.
+- **WHY:** Ice drizzle and micro-motion at the collar signal active subsurface fracture and cone formation, which immediately precedes sudden ice blowout and complete screw pullout.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 3]"): just before the ice screw blew out during the 5:1 pull test, practitioners observed ice drizzling down and slight shaft motion. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-175` — ice_screw_hanger_metallurgy (`PRIMARY`)
+- **DON'T:** DO NOT pair a long 21 cm ice screw with an aluminum hanger when you need deeper ice placement to increase holding strength.
+- **WHEN:** Placing a long 21 cm ice screw perpendicular into deep ice to prevent surface coning under heavy anchor loads.
+- **WHY:** The weaker aluminum hanger shears at ~14.32 kN before the deep threads or steel tube reach their limit, completely wasting the added holding strength of the deeper ice embedment.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 4]"): pulling a 21 cm Petzl screw with an aluminum hanger broke the hanger at 14.32 kN—less than a shorter steel-hanger Black Diamond screw that exceeded 16 kN. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-176` — ice_screw_embedment_depth (`PRIMARY`)
+- **DON'T:** DO NOT rely on shallow near-surface screw thread embedment when deep solid ice is available to resist blowout under heavy perpendicular pulls.
+- **WHEN:** Rigging high-load anchors in solid glacier or thick ice where perpendicular pull vectors risk surface blowout.
+- **WHY:** Short placements leave the thread zone near the unrestrained surface where ice fails by blowing out a cone, whereas pushing the same thread length deeper surrounds it with confining ice that prevents coning.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 4]"): practitioners switched to a 21 cm screw because shorter screws cone and blow out the surface ice, whereas deeper threads are backed by surrounding ice mass. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-177` — ice_screw_post_load_recovery (`PRIMARY`)
+- **DON'T:** DO NOT assume an ice screw shaft remains straight or removable after surviving a near-limit pull or losing its hanger head.
+- **WHEN:** Inspecting or attempting to extract an ice screw after a high-force fall, anchor overload, or hanger failure around 26 kN.
+- **WHY:** High shear and bending loads plastically deform the hollow steel tube inside the bore, jamming the threads against the ice walls so the screw binds and cannot be unscrewed.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 4]"): after pushing a screw to 26.34 kN and snapping the head off, the buried shaft was so badly bent inside the ice that it could not unspin. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-178` — ice_climbing_hardware_ratings (`PRIMARY`)
+- **DON'T:** DO NOT expect an aluminum hanger to match the capacity of the ice screw body or assume a 10 kN hanger stamp defines the screw tube limit.
+- **WHEN:** Evaluating whether the hanger, steel tube, or surrounding ice will act as the weak link in a high-load ice anchor.
+- **WHY:** The screw body can sustain ~26 kN (nearly double the aluminum hanger failure load of 14.32 kN), so aluminum-hanger screws fail prematurely at the head while steel-hanger screws transfer failure into shaft bending or ice coning.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 3 & 4]"): a Black Diamond steel hanger rated at 10 kN passed 16 kN without visible stress while the screw body held 26.34 kN, whereas a Petzl aluminum hanger snapped at 14.32 kN. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
 ### `SURV-003` — avalanche_terrain_assessment (`ENCYC`)
 - **DON'T:** DO NOT assume tightly packed, firm snow on a slope is stable against avalanches or treat avalanche risk as confined to winter and spring.
 - **WHEN:** Traversing slopes with an enduring snowpack in any season, especially when dense snow overlies a weak snowpack layer under precipitation or external triggers (human, animal, or seismic).
@@ -479,7 +653,7 @@
 - **WHY:** Giardia duodenalis cysts survive for nearly three months in cold water; once ingested, they cause steatorrhea, abdominal pain, malabsorption, dehydration, and weight loss lasting 2–6+ weeks after a 1–3 week incubation.
 - **PROOF:** Global epidemiological records reporting ~280 million symptomatic giardiasis cases in 2013 (up to 7% infection rates in developed and 30% in developing regions) driven by fecal-oral contamination and ~3-month cyst persistence in cold water. ([source](https://en.wikipedia.org/wiki/Giardiasis))
 
-## Tier A — Empirical Failure Modes & Postmortems (39)
+## Tier A — Empirical Failure Modes & Postmortems (62)
 
 ### `SURV-044` — backcountry_water_treatment (`PRIMARY`)
 - **DON'T:** DO NOT boil cloudy or sediment-laden water without pre-filtering particulates through tightly-woven fabric or a pump filter
@@ -697,6 +871,144 @@
 - **WHY:** An immobilized, hypothermic climber abandoned without active shelter or partner support in sub-freezing ridge winds rapidly loses remaining core heat and dies before external rescue can arrive, while exposing the departing partner to criminal negligence scrutiny and trial.
 - **PROOF:** Death of Kerstin Gurtner on Großglockner (January 2025) and subsequent Austrian criminal investigation and trial of Thomas P. after leaving her alone below the summit. ([source](https://www.youtube.com/watch?v=yihs_k-0G1c))
 
+### `SURV-131` — cave_diving_team_experience_gating (`PRIMARY`)
+- **DON'T:** DO NOT fill a last-minute slot on an extreme-depth (~492 ft) overhead cave dive with a low-experience (~200 dives) adrenaline-seeking diver.
+- **WHEN:** When assembling a dive team for a deep technical overhead cave descent (such as 492 ft into a 900 ft cave with a tight claustrophobic entrance).
+- **WHY:** A diver with ~200 total dives and an adrenaline-junkie profile lacks deep-cave failure margin; on a normal-looking ascent after giving the OK signal, sudden deep-water blackout can strike within a 30-foot interval with zero opportunity for recovery.
+- **PROOF:** MrBallen ('TOP 4 Bingeable SCARY STORIES • CLAUSTROPHOBIC Diving Stories [part 1]') on 20-year-old Dion Dryer, who had logged ~200 dives and raced cars/motorcycles before being invited as the extra diver on a Christmas 1994 492-ft Bushman's Hole dive where he blacked out and drowned. ([source](https://www.youtube.com/watch?v=apKGvtv5xi4))
+
+### `SURV-133` — foundry_molten_metal_onboarding (`PRIMARY`)
+- **DON'T:** DO NOT assign an untrained new hire (e.g., fifth day on the job) to manually sample or stand adjacent to an open 2,600°F molten iron vat.
+- **WHEN:** When staffing manual molten-metal sampling operations where a worker must turn valves and stand or lean near an open 2,600°F foundry cauldron.
+- **WHY:** Inexperienced workers lack hazard muscle memory and protective barriers; a single slip on the elevated stage drops the worker directly into 2,600°F molten iron, consuming them instantly before emergency crews can intervene.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 1]') citing the Caterpillar Mapleton Foundry (Illinois) incident where a 39-year-old worker on his fifth day retrieved a 2,600°F molten iron sample, slipped on the stage, and fell half-in to his death. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-137` — machining_lathe_live_inspection_distraction (`PRIMARY`)
+- **DON'T:** NEVER lean in close to inspect a spinning horizontal lathe or turn away to address a secondary issue (like a ceiling leak) while leaving the spindle running.
+- **WHEN:** When troubleshooting an anomaly on or above an active, high-torque horizontal metal lathe (such as water dripping onto the machine).
+- **WHY:** Inspecting a machine symptom and shifting focus to an overhead ceiling leak breaks situational awareness of clothing clearance; once a sleeve catches the rotating steel cylinder, the lathe yanks the operator in faster than anyone can react.
+- **PROOF:** Joe Bartolozzi ('The Worst Construction Deaths Of All Time [part 3]') describing the Russian factory machinist who leaned in to inspect a horizontal lathe, noticed a ceiling leak dripping onto it, and got his sleeve caught as he turned to fetch repair items. ([source](https://www.youtube.com/watch?v=PjzvuN50Mrk))
+
+### `SURV-141` — fixed_anchor_bolt_inspection (`PRIMARY`)
+- **DON'T:** NEVER climb on or trust legacy 5/16-inch button-head split-shaft expansion bolts without replacing them.
+- **WHEN:** Evaluating or climbing on older sport or trad routes equipped with 5/16-inch button-head split-shaft bolts.
+- **WHY:** Split-shaft button-head bolts can fracture internally during original installation and lose expansion purchase inside the hole, allowing minor lateral taps or loading on the hanger to eject the entire bolt from the wall without warning.
+- **PROOF:** HowNOT2 (sport route destruction test) notes that button-head split-shaft bolts have caused fatal failures and that tapping a hanger just to orient it has caused such bolts to pop straight out of the rock wall during removal. ([source](https://www.youtube.com/watch?v=-Ea2jwZoOtw))
+
+### `SURV-142` — fixed_anchor_bolt_inspection (`PRIMARY`)
+- **DON'T:** DO NOT assume an aged expansion bolt is structurally sound inside the rock simply because its exterior stud and nut look uncorroded.
+- **WHEN:** Visually assessing decades-old climbing bolts in situ from the surface before committing bodyweight or anchor loads.
+- **WHY:** Moisture and rock chemistry attack the embedded shaft inside the bore even when exposed hardware looks acceptable, causing hidden flaking and cross-section loss that remains invisible until the bolt is extracted or fails.
+- **PROOF:** HowNOT2 (sport route destruction test of ~30-year-old wedge bolts) warns that bolts can look clean externally while actively flaking away inside the drilled hole, which cannot be seen until removal. ([source](https://www.youtube.com/watch?v=-Ea2jwZoOtw))
+
+### `SURV-143` — fixed_anchor_bolt_inspection (`PRIMARY`)
+- **DON'T:** DO NOT treat a corrosion-free stainless steel hanger as proof that the bolt underneath it is stainless or free of contact corrosion.
+- **WHEN:** Inspecting mixed-metal fixed anchors where stainless steel hangers are installed over older steel bolts.
+- **WHY:** The stainless hanger resists surface rust and masks deterioration at the bolt-to-hanger interface, where contact and galvanic corrosion concentrates silently on the underlying bolt and inside the rock bore.
+- **PROOF:** HowNOT2 (sport route destruction test) observed on removed hardware that a stainless steel hanger had almost no corrosion across its body except directly where the bolt contacted it. ([source](https://www.youtube.com/watch?v=-Ea2jwZoOtw))
+
+### `SURV-145` — rigging_release_hardware (`PRIMARY`)
+- **DON'T:** NEVER haul suspended loads or test weights on an unbacked snapshackle without an independent secondary carabiner or quickdraw backup.
+- **WHEN:** Using a snapshackle to suspend or hoist heavy rigging loads before release or tensioning.
+- **WHY:** Snapshackle release triggers and lanyards can snag or open prematurely while hauling or repositioning loads, dropping the entire suspended mass unless a redundant quickdraw or carabiner captures the line.
+- **PROOF:** HowNOT2 (sport route destruction test) explicitly backed up the wire-rope snapshackle with a quickdraw during hauling in case the snapshackle opened inadvertently under movement. ([source](https://www.youtube.com/watch?v=-Ea2jwZoOtw))
+
+### `SURV-152` — caving_srt_ergonomics (`PRIMARY`)
+- **DON'T:** NEVER rely on a fixed-length, non-adjustable sewn cow's tail like a Petzl Spelegyca instead of sizing dynamic rope tails to your own reach and stride.
+- **WHEN:** Setting up single-rope technique (SRT) caving harnesses with a chest ascender (Croll) and hand ascender on the long cow's tail.
+- **WHY:** A fixed factory length forces climbers with shorter or longer arm reach and leg stride into inefficient, awkward ascender spacing when passing rebelays and climbing rope, compounding the static-tether hazard.
+- **PROOF:** HowNOT2 caving practitioner Jon explained that Spelegyca-style fixed sewn slings are a bad design because they offer zero adjustability and cannot match differences in individual caver stride between the chest Croll and hand ascender. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-160` — rigging_winch_operations (`PRIMARY`)
+- **DON'T:** DO NOT start a double-spooled winch pull on stretchy samples with excess line pre-wound on the drum; start with only 3–4 wraps per side.
+- **WHEN:** Resetting a motorized or hand-cranked double-spooled winch before tensioning elastic ropes or double-length slings.
+- **WHY:** Starting with extra line already stacked on the drum leaves insufficient spool capacity for 2x sample elongation, causing wraps to pile up toward the center, bunch unevenly, and bind or jam under load.
+- **PROOF:** HowNOT2 ("30 Year Old Climbing Gear Tested"): Ryan Jenks resets his double-spooled winch tails before every pull to leave only 3–4 wraps on either side because long stretchy samples pull to the center and double back across the spool. ([source](https://www.youtube.com/watch?v=k9yZ7-aO6jE))
+
+### `SURV-161` — trad_cam_placement (`PRIMARY`)
+- **DON'T:** DO NOT retract cam lobes past ~90% until the lobes cross over each other when placing a spring-loaded camming device in a crack.
+- **WHEN:** Selecting and seating spring-loaded camming devices into parallel or irregular rock cracks on a trad lead.
+- **WHY:** Over-retracting a cam until its lobes cross over leaves zero outward expansion margin and maximum trigger friction, causing the unit to weld permanently in the crack on slight movement or lose proper camming geometry under load.
+- **PROOF:** HowNOT2 ("How NOT to use cams for climbing trad gear", Ryan Jenks): Explicitly warns that squeezing cams all the way causes them to get stuck, advising 50–90% retraction because crossing the lobes enters dangerous territory. ([source](https://www.youtube.com/watch?v=08qJJ4RBZho))
+
+### `SURV-162` — trad_cam_placement (`PRIMARY`)
+- **DON'T:** DO NOT push a cam so deep into a crack that the trigger bar sits behind the rock lip or constriction.
+- **WHEN:** Seating active camming protection inside deep cracks or behind flared constrictions while leading.
+- **WHY:** Once the trigger bar passes behind a tight lip or beyond finger reach, neither the leader nor the follower can pull the trigger wires to retract the lobes, leaving the cam irreversibly stuck in the rock.
+- **PROOF:** HowNOT2 ("How NOT to use cams for climbing trad gear", Ryan Jenks): Demonstrates that shoving a cam until the trigger is behind the crack prevents the second climber from reaching the trigger to extract it, turning it into lost gear. ([source](https://www.youtube.com/watch?v=08qJJ4RBZho))
+
+### `SURV-164` — trad_rope_management (`PRIMARY`)
+- **DON'T:** DO NOT clip the rope directly into a cam's thumb loop without an extension sling or face the carabiner gate toward your travel direction right before a traverse.
+- **WHEN:** Placing directional cam protection immediately before traversing horizontally away from the vertical crack line.
+- **WHY:** Without an extension sling, sideways rope movement bends sharply through the cam carabiner, spiking rope drag on the leader and transmitting upward-and-downward tug cycles that walk the cam out of its placement or too deep to clean.
+- **PROOF:** HowNOT2 ("How NOT to use cams for climbing trad gear", Ryan Jenks): Explains that direct-clipping before heading sideways with the gate facing the travel direction maximizes rope drag and makes unextended cams walk deeper into the crack. ([source](https://www.youtube.com/watch?v=08qJJ4RBZho))
+
+### `SURV-165` — trad_gear_racking (`PRIMARY`)
+- **DON'T:** DO NOT rack your high-frequency cams on the rear loops of your non-dominant side or carry 3–4x more cams than fit the crack.
+- **WHEN:** Organizing a trad harness rack prior to leading strenuous or sustained crack pitches.
+- **WHY:** Reaching behind the opposite hip with a pumped arm while carrying unnecessary metal forces prolonged one-arm lockoffs and wasted selection time, accelerating forearm failure before a crux piece can be placed.
+- **PROOF:** HowNOT2 ("How NOT to use cams for climbing trad gear", Ryan Jenks): Shows how placing right-hand-needed cams on the back left and carrying 3–4x excess gear forces cross-body fumbling that pumps out the climber's holding arm. ([source](https://www.youtube.com/watch?v=08qJJ4RBZho))
+
+### `SURV-166` — trad_cam_placement (`PRIMARY`)
+- **DON'T:** DO NOT place an overhead cam inside the exact crack section you need to use for your next hand jam or hold.
+- **WHEN:** Placing protection while moving through thin or single-crack sequences with limited handhold options.
+- **WHY:** Filling the target crack segment with cam lobes and stem blocks the handhold you need to pull through, stranding you below the piece and forcing extra energy expenditure to climb around or re-place it.
+- **PROOF:** HowNOT2 ("How NOT to use cams for climbing trad gear", Ryan Jenks): Warns against placing cams above your head right where you want to put your hand, forcing awkward stances around your own protection. ([source](https://www.youtube.com/watch?v=08qJJ4RBZho))
+
+### `SURV-169` — ice_climbing_anchor_rigging (`PRIMARY`)
+- **DON'T:** DO NOT place ice screws only halfway deep when guiding or building multi-client top-rope anchors in thick ice where full-length screws fit.
+- **WHEN:** Rigging top-rope or guided belay anchors on glaciers or thick ice pitches subjected to repeated loading or sun melt.
+- **WHY:** Halfway screws lose over half their strength (2.26–3.96 kN vs 6.98+ kN) and sit inside the shallowest surface layer most vulnerable to melt-out and levering under repeated client lowering or top-rope weight.
+- **PROOF:** HowNOT2 ("How did this happen?!?"): After measuring 2.26 kN untied and 3.96 kN tension breaks on halfway screws, the team explicitly advised placing screws straight in to full depth whenever top-roping clients all day rather than leaving halfway screws. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-170` — ice_climbing_ice_quality (`PRIMARY`)
+- **DON'T:** DO NOT trust an ice screw placed only in shallow sun-crusted surface ice or where the hollow tube ejects air instead of solid ice shavings.
+- **WHEN:** Driving ice screws on sun-exposed glaciers or waterfall surfaces with aerated snow/ice crust overlaying solid blue ice.
+- **WHY:** Because every ice screw carries the same short thread length at its tip, a short screw or one ejecting air pockets seats its threads entirely in porous, fractured sun crust that shears cleanly before reaching rated load.
+- **PROOF:** HowNOT2 ("How did this happen?!?"): Testing glacier ice showed all ice screws share the same thread length while longer shafts exist specifically to penetrate past crumbly sun crust into clean blue ice, warning that "pooping air" indicates weak aerated ice. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-171` — ice_climbing_placement_technique (`PRIMARY`)
+- **DON'T:** DO NOT release your grip on an ice screw or flip open its crank handle until the front teeth bite and 2–3 threads are seated in solid ice.
+- **WHEN:** Starting an ice screw one-handed or on steep ice before deploying the fold-out crank handle.
+- **WHY:** Before at least 2–3 full threads engage the ice wall, the shallow teeth cannot support the lever weight of the shaft or cranking torque, causing the screw to wobble out of its starter divot and drop down the pitch.
+- **PROOF:** HowNOT2 ("How did this happen?!?"): While placing a test screw in glacier ice, the practitioner cautions not to let go or open the handle until the teeth grab and 2–3 threads are driven in, otherwise a loose screw falls out. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-172` — ice_screw_surface_preparation (`PRIMARY`)
+- **DON'T:** DO NOT drive an ice screw directly through uncleaned aerated surface ice without first clearing down to solid ice.
+- **WHEN:** Placing ice screws on waterfall ice or surfaces with an aerated outer crust before building an anchor.
+- **WHY:** Aerated surface ice lacks shear and bearing strength, so when the screw shaft loads against the outer crust it fractures and blows out prematurely instead of transferring load into dense ice.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 3]"): practitioners contrast solid glacier terminus ice with waterfall ice and note that associations teach climbers to clean aerated surface ice before placing screws. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-179` — glacier_highline_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT rig highlines on single ice-screw anchors whose ~14 kN capacity is only sufficient for standard ice climbing falls.
+- **WHEN:** Building main anchors for highlines on glacier or thick ice terrain rather than standard lead or top-rope ice climbing.
+- **WHY:** Highlines subject anchors to sustained static tension and dynamic bounce loads far exceeding typical climbing falls, risking hanger shear (~14 kN) or surface ice coning on single-screw setups.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 4]"): after an aluminum-hanger screw broke at 14.32 kN, practitioners noted 14 kN is enough for ice climbing but recommended V-threads instead if rigging highlines. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-180` — v_thread_ice_anchor_longevity (`PRIMARY`)
+- **DON'T:** DO NOT leave V-thread ice anchors in service across multiple days without rebuilding or verifying them for multi-day highlines.
+- **WHEN:** Leaving V-thread (Abalakov) ice anchors rigged in place for multi-day highlines, fixed lines, or expedition camps.
+- **WHY:** Solar heating, sublimation, and pressure/water melt enlarge and erode the internal ice tunnel over a couple of days, causing the V-thread bridge to vanish or collapse under load.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 4]"): practitioners recommend V-threads for ice highlines while explicitly warning that "even those will go away after a couple days." ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-181` — natural_anchor_reliability_calibration (`PRIMARY`)
+- **DON'T:** DO NOT trust natural ice or rock placements more than rated textile slings and steel climbing hardware when building critical anchors.
+- **WHEN:** Assessing anchor redundancy and failure margins between certified soft/hard goods and natural glacier ice or rock features.
+- **WHY:** Certified climbing gear performs predictably above its rated strength (e.g., 22 kN sling surviving 26 kN), whereas natural ice and rock contain hidden fractures and thermal/structural variability that cause abrupt blowout.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 4]"): after testing real rock and good non-waterfall glacier ice, the host observed he trusts gear far more than rock and ice—a 22 kN sling survived 26 kN in inspectable shape while ice and hangers failed. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-182` — sling_abrasion_ice_screw_rigging (`PRIMARY`)
+- **DON'T:** DO NOT allow textile slings—even abrasion-resistant 22 kN slings—to contact or bear against the sharp cutting teeth of an ice screw during rigging.
+- **WHEN:** Connecting slings or master points around ice screws or handling racked screws alongside load-bearing textiles.
+- **WHY:** Razor-sharp ice screw teeth concentrate shear and snagging forces onto individual load-bearing fibers under tension, creating localized nicks that compromise sling integrity.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 4]"): inspecting a 22 kN abrasion-resistant sling pulled to 26 kN on an ice screw revealed a localized wear point caused by contact with the screw teeth. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-183` — ice_anchor_load_testing_validity (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate a peak kilonewton pull-test figure from cold, solid glacier terminus ice to warmer or aerated waterfall ice without examining the failure mechanism.
+- **WHEN:** Interpreting field pull-test numbers on ice screws across different ice types, temperatures, and hanger materials.
+- **WHY:** Cold glacier terminus ice resists coning far better than warmer or aerated waterfall ice, so quoting a single kN figure masks whether the anchor failed by ice blowout, shaft bending, or hanger shear.
+- **PROOF:** HowNOT2 ("How did this happen?!? [part 3 & 4]"): practitioners note that "seeing just how it breaks is almost more important than the number" and warn that ice temperature and waterfall aeration change test validity. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
 ### `SURV-047` — mountaineering_route_rigging (`ENCYC`)
 - **DON'T:** DO NOT commit a high-altitude summit push reliant solely on fixed rope lines anchored through an overhead serac or ice-avalanche choke point for the return descent.
 - **WHEN:** Ascending above a narrow overhead-ice constriction (such as K2's Bottleneck) where fixed lines serve as the descent corridor.
@@ -715,7 +1027,7 @@
 - **WHY:** Multi-year ice entrapment turns micronutrient gaps and container contamination into slow, compounding physiological failure—scurvy, zinc deficiency/lead toxicity, and inadequate thermal insulation—leaving survivors physically depleted before an overland evacuation march even begins.
 - **PROOF:** Franklin's lost expedition (1845–1848): HMS Erebus and HMS Terror became icebound in Victoria Strait for over a year; inadequate clothing/nutrition, scurvy, hypothermia, starvation, and lead poisoning or zinc deficiency killed all 129 officers and men. ([source](https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (11)
+## Tier B — Behavioral, Cognitive & Social Mechanics (13)
 
 ### `SURV-053` — urban_travel_safety (`PRIMARY`)
 - **DON'T:** DO NOT walk barefoot on sun-heated pavement or urban streets expecting foot toughening alone to prevent injury
@@ -782,3 +1094,15 @@
 - **WHEN:** Mixed-experience pairs (an experienced but uncertified climber and a fit partner with limited high-altitude winter experience) undertake severe winter climbs after prior joint successes.
 - **WHY:** Physical fitness and earlier shared climbs breed mutual overconfidence while the habitual leader's informal authority suppresses risk checks, exposing the less-experienced climber to unrecoverable winter conditions and placing legal/moral responsibility on the de-facto leader in subsequent proceedings.
 - **PROOF:** Trial statements in the 2025 Großglockner Kerstin Gurtner case regarding uncertified climber Thomas P.'s habitual take-charge role over less winter-experienced partner Kerstin G. ([source](https://www.youtube.com/watch?v=yihs_k-0G1c))
+
+### `SURV-132` — cave_diving_buddy_visual_continuity (`PRIMARY`)
+- **DON'T:** DO NOT assume an OK hand signal during a deep cave ascent guarantees a diver remains safe even 30 feet of vertical travel later.
+- **WHEN:** When leading a team ascent out of a deep overhead freshwater cave around 492 ft where deep-water blackout can onset abruptly.
+- **WHY:** At Bushman's Hole, Dion Dryer signaled everything was great with his flashlight out, yet within just 30 feet of ascent he had already lost consciousness and was sinking rapidly out of reach.
+- **PROOF:** MrBallen ('TOP 4 Bingeable SCARY STORIES • CLAUSTROPHOBIC Diving Stories [part 1]') describing the diver ahead of Dion Dryer checking back, seeing an OK signal, and finding Dion already sinking fast just 30 ft higher. ([source](https://www.youtube.com/watch?v=apKGvtv5xi4))
+
+### `SURV-154` — anchor_risk_calibration (`PRIMARY`)
+- **DON'T:** NEVER let being clipped into a foot-level personal anchor create a false sense of security that treats an exposed ledge as fall-safe.
+- **WHEN:** Standing or moving on narrow ledges, cliff edges, or caving rebelays while clipped into an anchor below waist height.
+- **WHY:** Psychologically treating "clipped in" as equivalent to "safe from falling" causes climbers to step above foot-level bolts, turning a routine slip into an unarrested-feel 7–17 kN shock load capable of breaking backs, carabiners, or tethers.
+- **PROOF:** HowNOT2 warned after recording 6.59–17.38 kN drop forces that being clipped in gives a dangerous false sense of security, stressing that if your anchor is near your feet you must treat it seriously and use personal anchors only for positioning. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))

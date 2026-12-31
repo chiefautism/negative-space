@@ -1,9 +1,9 @@
-# Cloud Infrastructure & SRE Outages (`120` constraints)
+# Cloud Infrastructure & SRE Outages (`165` constraints)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (83)
 
 ### `SRE-004` — container_cluster_networking (`PRIMARY`)
 - **DON'T:** Do NOT deploy Redis Cluster across multiple hosts inside Docker containers using default node self-advertisement without `announce-ip` and `announce-port` (or externally routable address overrides).
@@ -275,6 +275,168 @@
 - **WHY:** Unneutralized operator keys rewrite query predicates at execution time, bypassing tenant isolation or altering control-plane state.
 - **PROOF:** CWE-943; CVE-2020-35666 (NoSQL injection in a PaaS platform using a MongoDB operator). ([source](https://cwe.mitre.org/data/definitions/943.html))
 
+### `SRE-122` — socket_timeout_implementation (`PRIMARY`)
+- **DON'T:** DO NOT rely on Linux SO_RCVTIMEO or socket options that exclude DNS lookups and TLS handshakes as an end-to-end client timeout.
+- **WHEN:** Implementing custom HTTP or RPC client timeouts in languages like Java that expose raw OS socket controls directly.
+- **WHY:** SO_RCVTIMEO only bounds socket receive waits and omits DNS resolution, TCP setup, and TLS handshakes, allowing calls to hang well past the intended budget or fail unpredictably whenever new connections are opened.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), warning against Linux SO_RCVTIMEO exposure in Java compared to Go's end-to-end timeout mechanisms. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-123` — deployment_connection_warmup (`PRIMARY`)
+- **DON'T:** DO NOT serve live traffic behind tight (~20 ms) RPC timeouts without pre-establishing secure downstream connections at process startup.
+- **WHEN:** Deploying new application instances into service with aggressive low-millisecond downstream call timeouts.
+- **WHY:** If the client timeout timer covers connection setup, establishing a new secure TLS connection on the first requests to a fresh backend exceeds 20 ms, causing immediate post-deployment timeouts and spurious retries until connections are pooled.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), recounting an Amazon production system hitting ~20 ms deployment timeouts cured by pre-establishing connections before taking traffic. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-124` — overload_retry_amplification (`PRIMARY`)
+- **DON'T:** DO NOT keep retrying timed-out requests against an overloaded dependency without verifying health or throttling retry volume.
+- **WHEN:** A downstream service begins timing out or returning errors because it is approaching or experiencing capacity saturation.
+- **WHY:** Retries are selfish—each retry spends additional server capacity during overload, multiplying total offered load (up to 1+N times) and keeping the backend pinned in saturation long after the original trigger clears.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library) and "Fixing retries with token buckets and circuit breakers", showing N retries multiply work by 1+N at 100% failure. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-126` — multilayer_retry_storms (`PRIMARY`)
+- **DON'T:** DO NOT enable independent retries at multiple layers of a distributed call stack; retry at only a single layer.
+- **WHEN:** Designing multi-tier service-oriented architectures (e.g., 5 services deep) ending in a shared database or leaf dependency.
+- **WHY:** Retries multiply geometrically across layers—three retries per layer across a five-deep stack amplify failing database load by 3^5 = 243x, creating a self-inflicted retry storm that prevents the database from ever recovering.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), calculating 243x database load amplification in a 5-layer stack with 3 retries per layer. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-128` — idempotent_retry_safety (`PRIMARY`)
+- **DON'T:** DO NOT retry resource-creation or side-effecting APIs after timeouts or failures unless the API provides explicit token-based idempotency.
+- **WHEN:** Implementing client retry loops for mutating control-plane or data-plane operations such as provisioning instances.
+- **WHY:** A client timeout or transport failure does not prove the server failed to execute the mutation; retrying without an idempotency token silently executes the side effect multiple times, creating duplicate resources or corrupted state.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), citing Amazon EC2 RunInstances explicit token-based idempotency to make retries safe. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-130` — correlated_retry_backoff (`PRIMARY`)
+- **DON'T:** DO NOT implement exponential backoff without random jitter across distributed clients.
+- **WHEN:** Multiple clients experience correlated failures or timeouts against the same shared backend service.
+- **WHY:** Deterministic backoff schedules wake all failed clients at the exact same future timestamps, re-synchronizing their retry bursts and slamming the backend with periodic contention waves.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), explaining why unjittered backoff fails under correlated client failures. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-131` — periodic_fleet_jitter (`PRIMARY`)
+- **DON'T:** NEVER schedule periodic fleet jobs or timers at unjittered wall-clock boundaries such as minute starts or midnight.
+- **WHEN:** Running recurring background tasks (e.g., once-per-minute heartbeats or daily jobs) across many client hosts.
+- **WHY:** Fleet hosts align on the first few seconds of each minute or after midnight, producing severe per-second traffic spikes that are hidden in aggregated metrics and force massive server over-provisioning.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), citing operational findings on Amazon EBS and AWS Lambda where jittering periodic client jobs cut required server capacity. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-133` — circuit_breaker_partial_outage (`PRIMARY`)
+- **DON'T:** DO NOT let client-side circuit breakers block first-attempt requests instead of breaking only retries.
+- **WHEN:** Adding circuit breakers to protect a service experiencing partial failures across independent clients.
+- **WHY:** Tripping a full circuit breaker drops normal first-attempt traffic, converting a partial outage where most requests could still succeed into a total self-inflicted client-side blackout.
+- **PROOF:** Marc Brooker, "Fixing retries with token buckets and circuit breakers", contrasting full circuit breakers that worsen partial outages with retry-only circuit breakers. ([source](https://brooker.co.za/blog/2022/02/28/retries.html))
+
+### `SRE-134` — serverless_retry_circuit_breaker (`PRIMARY`)
+- **DON'T:** DO NOT use per-client retry circuit breakers in architectures with hundreds or thousands of short-lived, low-volume clients.
+- **WHEN:** Running serverless functions or ephemeral containers that each send small request volumes to a shared backend.
+- **WHY:** With few requests per client, local failure-rate estimates have high variance, causing retry circuit breakers to trip prematurely at roughly half the configured failure threshold and collapse availability down to zero-retry levels.
+- **PROOF:** Marc Brooker, "Fixing retries with token buckets and circuit breakers", demonstrating via 10/100/1000-client simulations that retry circuit breakers trip early around half the expected rate as client count scales. ([source](https://brooker.co.za/blog/2022/02/28/retries.html))
+
+### `SRE-135` — ephemeral_client_token_bucket (`PRIMARY`)
+- **DON'T:** DO NOT rely on full-initialized local retry token buckets to throttle retries across thousands of short-lived clients.
+- **WHEN:** Splitting aggregate traffic across numerous ephemeral serverless or container workers that each maintain independent token buckets.
+- **WHY:** Because each short-lived client starts with a full token bucket and handles too few requests to drain it quickly during an outage, the fleet collectively fails to throttle and converges back to full N-retry load amplification.
+- **PROOF:** Marc Brooker, "Fixing retries with token buckets and circuit breakers", showing in 10/100/1000-client simulations that per-client token buckets fail to deplete fast enough at 1000 clients and converge toward N retries. ([source](https://brooker.co.za/blog/2022/02/28/retries.html))
+
+### `SRE-136` — metastable_queue_goodput (`PRIMARY`)
+- **DON'T:** NEVER assume a system is healthy based on high server throughput or completed requests after a transient queue spike.
+- **WHEN:** Evaluating system health after a brief outage, deployment, or load spike backs up internal request queues past client timeouts.
+- **WHY:** When queued latency exceeds client timeouts, clients abandon results before completion while continuing to send new work; the server burns 100% capacity achieving zero useful goodput, locking into a self-sustaining metastable failure even after the trigger vanishes.
+- **PROOF:** Marc Brooker, "Metastability and Distributed Systems", citing Bronson et al. ("Metastable Failures in Distributed Systems") on hyperscale outages where throughput stays high while goodput drops to zero indefinitely. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-137` — metastable_efficiency_features (`PRIMARY`)
+- **DON'T:** DO NOT assume bug-free code, valid configs, and healthy hardware prevent hours-long outages from efficiency features in open systems.
+- **WHEN:** Operating open distributed systems under uncontrolled load that use retries, caching, slow error paths, or adaptive load balancing.
+- **WHY:** Reliability and efficiency mechanisms create hidden positive-feedback loops under transient perturbations, allowing a temporary spike to push the system into a stable bad state that persists for minutes or hours without any hardware fault or software bug.
+- **PROOF:** Marc Brooker, "Metastability and Distributed Systems", quoting Bronson et al.'s decade-long hyperscale postmortem finding that retries, caching, slow error paths, and load-balancing algorithms trigger metastable outages. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-138` — distributed_systems_retry_storms (`PRIMARY`)
+- **DON'T:** NEVER add or increase client/service retries solely because weekly day-to-day error rate metrics drop during normal traffic.
+- **WHEN:** When tuning retry policies on distributed RPC or service calls and evaluating changes via aggregate day-to-day error-rate metrics.
+- **WHY:** Retries mask transient failures during normal load while amplifying request volume under degradation, converting small outages into sudden, self-sustaining metastable internal retry storms that hold the system down after the initial fault clears.
+- **PROOF:** Marc Brooker ("Metastability and Distributed Systems", drawing on AWS experience) explaining how optimizing weekly error-rate metrics with additional retries converts small outages into sudden, metastable internal retry storms. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-146` — error_handling_verification (`PRIMARY`)
+- **DON'T:** NEVER leave non-fatal error-handling paths, exception catches, or error-path TODOs untested by statement coverage and static analysis.
+- **WHEN:** When building, testing, and reviewing distributed data-intensive systems where an error handler runs after an initial fault.
+- **WHY:** Buggy error handlers turn single faults into sequential cascading failures; Ding Yuan et al. found 92% of critical cluster outages or corruptions stemmed from mishandled errors (25% ignored, 8% wrong exception, 2% incomplete TODOs, and 23% trivially catchable via statement coverage).
+- **PROOF:** Dan Luu ("Reading postmortems") citing Google/Microsoft postmortems and Ding Yuan et al. ("Simple Testing Can Prevent Most Critical Failures") analyzing 48 critical bugs across Cassandra, HBase, HDFS, MapReduce, and Redis. ([source](https://danluu.com/postmortem-lessons/))
+
+### `SRE-147` — distributed_fault_reproduction (`PRIMARY`)
+- **DON'T:** DO NOT skip small-cluster fault-injection testing (such as 3-node Jepsen runs) on the assumption that production bugs only manifest at full cluster scale.
+- **WHEN:** When designing fault-injection and integration test suites for distributed storage, consensus, or cluster-computing systems.
+- **WHY:** Deferring distributed failure testing to large-scale environments leaves catastrophic data-corruption and cluster-down bugs unexposed, even though 98% of critical failures can already be reproduced deterministically on a 3-node cluster.
+- **PROOF:** Dan Luu ("Reading postmortems") highlighting "the unreasonable effectiveness of Jepsen" backed by Ding Yuan et al.'s finding that 98% of critical distributed failures reproduce in a 3-node cluster. ([source](https://danluu.com/postmortem-lessons/))
+
+### `SRE-148` — production_config_rollout (`PRIMARY`)
+- **DON'T:** NEVER deploy seemingly benign configuration changes directly to production without validating them in a staging/QA environment that mirrors production.
+- **WHEN:** When rolling out service, routing, or infrastructure configuration updates across production cloud environments, especially in startups lacking prod-like QA.
+- **WHY:** Configuration changes—not code bugs—are the leading driver of global outages (~50% of public global outage postmortems) because an untested, seemingly benign config edit bypasses code checks and propagates company-wide immediately.
+- **PROOF:** Dan Luu ("Reading postmortems") citing the November 2014 global Azure outage, Jim Gray (1985: 42% operator/config failures), Rabkin & Katz (2013), and ~50% of public global outage postmortems caused by config changes. ([source](https://danluu.com/postmortem-lessons/))
+
+### `SRE-149` — hardware_silent_corruption (`PRIMARY`)
+- **DON'T:** NEVER rely on non-ECC DRAM, advertised hardware reliability specs, or link-layer Ethernet checksums alone to prevent silent data corruption at scale.
+- **WHEN:** When architecting large-scale storage, compute, or high-volume networking fleets that depend on end-to-end data integrity.
+- **WHY:** Real-world DRAM error rates exceed vendor specifications by over an order of magnitude, and Ethernet checksums pass malformed packets as valid, causing silent data corruption to accumulate across fleets when end-to-end application/ECC checks are omitted.
+- **PROOF:** Dan Luu ("Reading postmortems") citing Schroeder, Pinheiro, & Weber's DRAM study (>10x worse than advertised), Google's pre-ECC RAM corruption issues, and Dan Luu's own observation of malformed packets passing Ethernet checksums. ([source](https://danluu.com/postmortem-lessons/))
+
+### `SRE-150` — failover_load_testing (`PRIMARY`)
+- **DON'T:** DO NOT assume periodic routine failover tests prove backup power or failover systems will hold when subjected to real production load.
+- **WHEN:** When validating datacenter backup generators, disaster-recovery power paths, or secondary failover capacity in cloud regions.
+- **WHY:** Routine unloaded or synthetic failover drills miss failure modes that only emerge under real-world emergency load, causing the backup power or failover path itself to collapse when primary power is actually lost.
+- **PROOF:** Dan Luu ("Reading postmortems") citing the AWS US-East outage postmortem where backup generators failed to properly supply power under storm load despite regular failover testing. ([source](https://danluu.com/postmortem-lessons/))
+
+### `SRE-152` — oncall_escalation_alerting (`PRIMARY`)
+- **DON'T:** NEVER run a production system without a clearly routed escalation path for every failure class and a backup on-call rotation.
+- **WHEN:** When operating 24/7 production services or critical infrastructure where delayed human response allows data corruption or cascading failure.
+- **WHY:** Unclear escalation paths cause the wrong team to debug an incident for half a day, and missing backup on-call coverage lets silent data loss or missed alerts go unnoticed for hours until a minor degradation escalates into a major catastrophe.
+- **PROOF:** Dan Luu ("Reading postmortems") citing industry near-disaster interviews and the 2003 Northeast blackout, where missed alerts turned a minor degradation into one of the worst power outages in history. ([source](https://danluu.com/postmortem-lessons/))
+
+### `SRE-154` — cpu_speculative_execution_mitigation (`PRIMARY`)
+- **DON'T:** DO NOT assume a CPU microcode update alone is sufficient to mitigate speculative-execution processor vulnerabilities like Meltdown and Spectre.
+- **WHEN:** When patching and remediating production Linux hosts and hardware against speculative-execution vulnerabilities such as Meltdown and Spectre.
+- **WHY:** Speculative-execution vulnerabilities stem from low-level processor architecture details that cannot be fully closed by a simple CPU microcode update alone; shipping only microcode leaves workloads exposed because both hardware and every layer of the software stack had to be modified to achieve mitigation.
+- **PROOF:** Brendan Gregg at Percona Live 2018 ('#Linux Performance 2018', part 1): calls Meltdown and Spectre the worst issue of his career and notes that Intel could not simply release a microcode update to fix everything, forcing changes across every piece of software and hardware to mitigate them. ([source](https://www.youtube.com/watch?v=3jhl0v8MuDg))
+
+### `SRE-155` — waf_regex_engine_deployment (`PRIMARY`)
+- **DON'T:** NEVER deploy an unguarded regular expression with exponential backtracking potential globally to inline HTTP/HTTPS WAF rule engines.
+- **WHEN:** When rapidly pushing managed WAF rules across edge PoPs to mitigate emerging application vulnerabilities.
+- **WHY:** Catastrophic regex backtracking pins every CPU core handling HTTP/HTTPS serving near 100% simultaneously across all PoPs, starving core proxying, CDN, and WAF processes so front-line web servers return global 502 errors.
+- **PROOF:** John Graham-Cumming (Cloudflare July 2, 2019 outage postmortem) detailing a WAF Managed Rules update whose backtracking regex exhausted HTTP/HTTPS serving CPU cores worldwide and caused global 502 errors. ([source](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/))
+
+### `SRE-156` — bgp_routing_policy_configuration (`PRIMARY`)
+- **DON'T:** NEVER insert or reorder BGP prefix advertisement terms after a catch-all explicit reject term (such as REJECT-THE-REST) in sequentially evaluated policy statements.
+- **WHEN:** When modifying BGP policy-statement configurations to attach communities to site-local prefixes on spine or edge routers.
+- **WHY:** Because BGP policy terms evaluate sequentially top-to-bottom, any advertisement term placed after an explicit reject term is unreachable, immediately withdrawing critical site-local prefixes and severing both customer origin connectivity and engineer access.
+- **PROOF:** Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) showing AGGREGATES-OUT terms 4-ADV-SITE-LOCALS and 6-ADV-SITE-LOCALS placed after REJECT-THE-REST withdrew site-local prefixes across 19 data centers. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `SRE-157` — network_change_rollout_staggering (`PRIMARY`)
+- **DON'T:** NEVER exclude high-traffic core architectural tiers (such as Multi-Colo PoP spine topologies) from early canary stages of a staggered network rollout.
+- **WHEN:** When deploying network configuration changes across heterogeneous data centers where a small fraction of sites carries disproportionate global traffic.
+- **WHY:** Omitting the core topology until the final rollout step prevents early canaries from catching spine-specific regressions; when the change finally hits all spines together, 4% of locations can knock out 50% of global HTTP requests.
+- **PROOF:** Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) noting the stagger policy omitted Multi-Colo PoP (MCP) data centers until the final step, impacting 19 sites carrying 50% of global HTTP requests. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `SRE-158` — clos_network_internal_load_balancing (`PRIMARY`)
+- **DON'T:** DO NOT assume internal PoP load balancers will maintain cluster-proportional traffic distribution if BGP site-local prefix advertisements are withdrawn.
+- **WHEN:** When operating Multi-Colo PoP Clos networks with unequally sized compute clusters behind BGP-dependent internal load balancers.
+- **WHY:** Withdrawing site-local prefixes prevents the internal load balancer (e.g., Multimog) from forwarding requests between servers inside the PoP, forcing small compute clusters to absorb the same request volume as the largest clusters and overload.
+- **PROOF:** Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) explaining how site-local prefix withdrawal disabled Multimog inter-server forwarding in MCPs and overloaded smaller compute clusters. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `SRE-162` — clock_monotonicity_and_leap_seconds (`PRIMARY`)
+- **DON'T:** NEVER subtract two calls to a non-monotonic wall-clock API (such as Go's pre-monotonic time.Now()) to measure request RTT or elapsed intervals.
+- **WHEN:** When timing fast sub-second operations such as internal recursive DNS lookups across leap seconds or backward NTP adjustments.
+- **WHY:** If the wall clock rewinds by 1 second during a leap second while an upstream resolver answers in milliseconds, end minus start produces a negative duration, breaking any code that assumes elapsed time is at worst zero.
+- **PROOF:** John Graham-Cumming (Cloudflare Jan 1, 2017 leap second postmortem) showing RRDNS computed negative rtt values from Go's time.Now() during the New Year's Day leap second. ([source](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/))
+
+### `SRE-163` — weighted_upstream_selection_panics (`PRIMARY`)
+- **DON'T:** NEVER pass unvalidated or smoothed latency metrics into selection functions that panic on negative inputs (such as Go's rand.Int63n()).
+- **WHEN:** When performing weighted upstream server selection using rolling or smoothed RTT measurements in production request paths.
+- **WHY:** Although smoothing absorbs a single negative sample, several consecutive negative timestamps during a clock rewind pull the smoothed value below zero, causing rand.Int63n() to panic and fail CNAME DNS resolutions before contacting upstreams.
+- **PROOF:** John Graham-Cumming (Cloudflare Jan 1, 2017 leap second postmortem) detailing how smoothed negative RTTs in RRDNS were passed to Go's rand.Int63n(), causing panics across 102 data centers. ([source](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/))
+
+### `SRE-164` — non_monotonic_clock_defensive_guards (`PRIMARY`)
+- **DON'T:** DO NOT record or retain negative timestamp deltas in performance-tracking state when forced to measure intervals with a non-monotonic clock.
+- **WHEN:** When maintaining rolling server latency or health statistics in runtimes without a guaranteed monotonic clock source.
+- **WHY:** Once a negative interval poisons smoothed state, the corrupted negative value persists across subsequent requests until the clock finishes rewinding or processes are restarted, continuously triggering selection errors.
+- **PROOF:** John Graham-Cumming (Cloudflare Jan 1, 2017 leap second postmortem) explaining the patch where RRDNS checks for negative deltas and forgets current upstream performance until the clock stops rewinding. ([source](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/))
+
 ### `SRE-001` — blast_radius_and_rollouts (`ENCYC`)
 - **DON'T:** DO NOT distribute an unvalidated update across an entire fleet of hosts running endpoint security software simultaneously.
 - **WHEN:** Deploying security software updates (such as Falcon Sensor) to Microsoft Windows endpoints across enterprise and critical-infrastructure fleets.
@@ -341,7 +503,7 @@
 - **WHY:** Empirical network research shows single zombie machines flood in excess of 20 HTTP GET requests per second while legitimate user rates are much lower, so permissive limits fail to separate floods from normal traffic; moreover, omitting a complementary throttling pattern increases throttling errors.
 - **PROOF:** Network interface controller HTTP GET rate-limiting research (>20 req/s zombie machine flood rate) ([source](https://en.wikipedia.org/wiki/Rate_limiting))
 
-## Tier A — Empirical Failure Modes & Postmortems (64)
+## Tier A — Empirical Failure Modes & Postmortems (80)
 
 ### `SRE-021` — cloud_api_control_plane (`PRIMARY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.
@@ -715,6 +877,102 @@
 - **WHY:** Unlike --clean (which enforces configured age limits) and --remove (which only clears D/R/r-marked paths lacking flock(2) locks), --purge unconditionally deletes every file and directory created by any tmpfiles.d/ entry, wiping persistent autocreated trees like /home.
 - **PROOF:** systemd/systemd#33349: user skimmed systemd-tmpfiles(8) in systemd 256 and ran --purge instead of --clean or --remove to clear /var/tmp, triggering deletion of /home configuration and data directories. ([source](https://github.com/systemd/systemd/issues/33349))
 
+### `SRE-121` — distributed_rpc_timeouts (`PRIMARY`)
+- **DON'T:** DO NOT set RPC timeouts directly to downstream p99.9 latency when p99.9 sits close to p50 or clients span the internet.
+- **WHEN:** Choosing client timeout thresholds for intra-region or internet-facing service calls using downstream percentile metrics.
+- **WHY:** When a service has tight latency bounds (p99.9 close to p50) or variable internet latency, any minor backend slowdown or network jitter pushes large request volumes past the timeout simultaneously, triggering retry waves that escalate into a complete outage.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), analyzing timeout pitfalls for tight-bound AWS services and global internet clients. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-125` — backoff_retry_bounding (`PRIMARY`)
+- **DON'T:** DO NOT deploy capped exponential backoff without also enforcing a strict maximum retry count per request.
+- **WHEN:** Configuring client retry policies on calls that already sit under an outer caller timeout.
+- **WHY:** Once exponential delays hit the configured backoff cap, all failing clients stop backing off and hammer the downstream service continuously at the capped rate while wasting work after the caller's own timeout is likely to expire.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), explaining how capped exponential backoff causes sustained steady-rate pounding unless bounded by retry limits. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-127` — circuit_breaker_recovery (`PRIMARY`)
+- **DON'T:** DO NOT rely on coarse client-side circuit breakers that add hard modal cutoffs when local token-bucket retry throttling can be used.
+- **WHEN:** Protecting downstream services from retry amplification during partial or transient error spikes.
+- **WHY:** Traditional circuit breakers introduce hard-to-test modal state transitions and significantly prolong outage recovery times, whereas a local retry token bucket smoothly throttles retries down to a fixed rate once tokens deplete.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), noting AWS adopted local token-bucket retry throttling in the AWS SDK in 2016 to avoid circuit-breaker modal recovery delays. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-129` — eventual_consistency_error_classification (`PRIMARY`)
+- **DON'T:** NEVER assume every HTTP 4xx client error is permanently non-retryable in eventually consistent distributed systems.
+- **WHEN:** Building retry classification logic around HTTP status codes for APIs backed by asynchronously propagating state.
+- **WHY:** Eventual consistency blurs the boundary between client and server errors—a request rejected as a 4xx client error before state finishes propagating can succeed moments later on retry once the state converges.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), noting eventual consistency causes apparent 4xx client errors to become valid successes after state propagation. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-132` — deterministic_scheduled_jitter (`PRIMARY`)
+- **DON'T:** DO NOT use purely random per-run jitter on scheduled periodic host tasks when consistent host-keyed jitter is possible.
+- **WHEN:** Adding jitter to recurring host-level cron or timer workloads to smooth downstream load spikes.
+- **WHY:** Fresh random offsets on every run make overload events and race conditions appear at random times, destroying the repeatable temporal patterns engineers rely on to diagnose and isolate root causes.
+- **PROOF:** Marc Brooker, "Timeouts, retries, and backoff with jitter" (AWS Builders' Library), explaining Amazon's practice of using consistent per-host jitter on scheduled work so overload patterns remain debuggable. ([source](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/))
+
+### `SRE-139` — overload_policy_stability (`PRIMARY`)
+- **DON'T:** DO NOT switch to a different request-handling or scheduling policy dynamically only when a distributed system enters overload.
+- **WHEN:** When designing overload mitigation and backpressure policies for distributed services handling complex interdependent request graphs.
+- **WHY:** Changing policy only under overload introduces modal behavior whose state transitions are hard to reason about, creating abrupt regime shifts rather than predictable, smooth degradation.
+- **PROOF:** Marc Brooker ("Metastability and Distributed Systems") warning against changing policy during overload because "modes are bad" and introduce modal behavior that is hard to reason about. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-141` — metastable_failure_observability (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on aggregate throughput or error-rate dashboards without tracking a characteristic metric of the internal feedback loop.
+- **WHEN:** When building observability and alerting to predict or detect impending metastable failures in production distributed systems.
+- **WHY:** Aggregate metrics conceal the internal feedback loop holding a degraded system down until the stability boundary is already crossed, leaving operators able only to explain the last metastable failure instead of predicting the next one.
+- **PROOF:** Marc Brooker ("Metastability and Distributed Systems") recommending a characteristic metric that exposes the feedback loop holding the system down, applying control theory and dynamical systems thinking. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-142` — formal_verification_scope (`PRIMARY`)
+- **DON'T:** NEVER treat passing TLA+ or P model-checking of safety and liveness properties as sufficient validation of a distributed system design.
+- **WHEN:** When validating distributed protocols, storage nodes, and database architectures prior to production commitment.
+- **WHY:** Safety and liveness verification catches data corruption and deadlocks but cannot predict average or tail latency, operational cost scaling across load dimensions, sensitivity to packet loss, or system behavior under overload.
+- **PROOF:** Marc Brooker ("Formal Methods Only Solve Half My Problems", HPTS'22 submission drawing on AWS S3, EBS, and database design) detailing how TLA+ and P leave latency, cost scaling, packet loss, and overload unanswered. ([source](https://brooker.co.za/blog/2022/06/02/formal.html))
+
+### `SRE-143` — architecture_design_exploration (`PRIMARY`)
+- **DON'T:** DO NOT build and benchmark full working prototypes during early distributed-system design-space exploration.
+- **WHEN:** When exploring and comparing candidate distributed-system architectures before locking down the core design.
+- **WHY:** Developing and benchmarking full prototypes is slow and expensive, and prototypes inevitably conflate core architectural design decisions with less-critical implementation choices that distort early comparisons.
+- **PROOF:** Marc Brooker ("Formal Methods Only Solve Half My Problems") explaining why prototyping and benchmarking are poorly suited to the design exploration stage compared to modeling and simulation. ([source](https://brooker.co.za/blog/2022/06/02/formal.html))
+
+### `SRE-144` — simulation_sensitivity_analysis (`PRIMARY`)
+- **DON'T:** NEVER trust closed-form performance models or Monte Carlo / MCMC simulations without running sensitivity analyses across varying inputs and modeling assumptions.
+- **WHEN:** When predicting distributed-system latency, durability, or scalability from analytical equations or stochastic simulations.
+- **WHY:** Complex systems force simplifying assumptions in closed-form models that undermine validity, and Monte Carlo or MCMC simulation results shift sharply with modeling assumptions, hiding workloads that perform surprisingly poorly.
+- **PROOF:** Marc Brooker ("Formal Methods Only Solve Half My Problems") noting that closed-form assumptions reduce validity on complex systems and simulation outputs are sensitive to modeling assumptions without sensitivity analysis. ([source](https://brooker.co.za/blog/2022/06/02/formal.html))
+
+### `SRE-151` — manual_runbook_automation (`PRIMARY`)
+- **DON'T:** NEVER leave humans responsible for flawlessly executing multi-step operational runbooks or repetitive manual error checks in production.
+- **WHEN:** When operating production datacenters or cloud services that rely on manual procedures for deployments, failovers, or verification checks.
+- **WHY:** Humans are far more error-prone than software at executing ordered instructions; repeatedly placing operators in a position where one mistake triggers catastrophe is a process bug that guarantees an eventual outage.
+- **PROOF:** Dan Luu ("Reading postmortems") analyzing Google and Microsoft postmortem patterns alongside an IDC survey ranking human error as the most troublesome datacenter failure cause. ([source](https://danluu.com/postmortem-lessons/))
+
+### `SRE-153` — linux_kernel_engineering_workflow (`PRIMARY`)
+- **DON'T:** DO NOT subscribe to and attempt to read the full Linux Kernel Mailing List (LKML) unfiltered (~400 emails/day) unless you are doing kernel engineering.
+- **WHEN:** When tracking Linux kernel and performance updates as a systems, SRE, or performance engineer without needing raw upstream kernel-maintainer traffic.
+- **WHY:** LKML averages around 400 emails per day across all subsystems, so attempting to read the unfiltered feed consumes your entire day and prevents getting actual engineering work done; practitioners instead filter strictly by relevant subsystem (e.g., performance or BPF) or read curated summaries like LWN and Kernel Newbies.
+- **PROOF:** Brendan Gregg at Percona Live 2018 ('#Linux Performance 2018', part 1): explicitly warns against subscribing to LKML unless doing kernel engineering, noting its ~400 emails/day volume leaves you unable to get anything else done unless you filter by subsystem (such as performance or BPF updates). ([source](https://www.youtube.com/watch?v=3jhl0v8MuDg))
+
+### `SRE-159` — router_automation_and_recovery (`PRIMARY`)
+- **DON'T:** NEVER deploy reachability-critical BGP or spine router configuration changes remotely without an automated commit-confirm rollback mechanism.
+- **WHEN:** When automating policy updates on routers that govern management-plane reachability or site-local prefix announcements.
+- **WHY:** A faulty policy withdraws the exact routes engineers need to reach the affected locations, locking out normal revert paths and forcing slow backup access procedures that substantially extend Time-to-Resolve.
+- **PROOF:** Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) reporting engineers had difficulty reaching impacted MCPs after prefix withdrawal and prioritizing automated commit-confirm rollback to cut Time-to-Resolve. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `SRE-160` — incident_response_change_coordination (`PRIMARY`)
+- **DON'T:** DO NOT allow multiple engineers to execute uncoordinated reverts concurrently during a multi-location network outage.
+- **WHEN:** When rolling back a broken configuration change across multiple spine routers or data centers under active incident pressure.
+- **WHY:** Engineers walk over each other's commits and inadvertently revert already-applied reverts, causing outage symptoms to reappear sporadically and delaying full restoration (stretching Cloudflare's revert phase to 44 minutes).
+- **PROOF:** Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) documenting that revert completion from 06:58 to 07:42 UTC was delayed as engineers walked over each other's changes and re-triggered the outage. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `SRE-161` — network_config_change_review (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on router dry-runs and visual diff peer reviews to detect semantic regressions in sequentially ordered policy statements.
+- **WHEN:** When reviewing infrastructure-standardization changes that appear to make harmless attribute edits such as adding BGP community tags.
+- **WHY:** Standardized config changes can silently reorder terms while presenting an innocent-looking diff of community additions, passing dry-run checks and multiple human peer reviews before triggering a widespread routing outage.
+- **PROOF:** Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) noting the Change Request included a dry-run and multiple peer reviews yet missed the fatal term reordering in AGGREGATES-OUT. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `SRE-165` — incident_mitigation_rollout_ordering (`PRIMARY`)
+- **DON'T:** DO NOT roll out a validated emergency mitigation uniformly across all locations when error telemetry shows concentrated impact in specific PoPs.
+- **WHEN:** When deploying a production hotfix across globally distributed data centers that exhibit uneven error rates.
+- **WHY:** Uniform or arbitrary rollout order leaves the highest-volume failing data centers broken longer, whereas canary-verifying first and immediately targeting the highest-error PoPs sharply cuts peak customer errors.
+- **PROOF:** John Graham-Cumming (Cloudflare Jan 1, 2017 leap second postmortem) documenting canary verification followed by prioritized rollout to the most impacted data centers first, patching worst-hit machines in 90 minutes. ([source](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/))
+
 ### `SRE-027` — sla_and_maintenance_contracts (`ENCYC`)
 - **DON'T:** DO NOT treat a contractual Mean Time to Recovery (MTTR) target (such as 24 hours or 7 days) as a guaranteed worst-case recovery deadline for individual outages
 - **WHEN:** When procuring or enforcing vendor maintenance contracts whose SLA metric is specified as Mean Time to Recovery rather than Maximum Time to Recovery
@@ -726,3 +984,17 @@
 - **WHEN:** When negotiating third-party support or hardware maintenance agreements governed by an MTTR clause
 - **WHY:** Suppliers interpret "MTTR" inconsistently: defining it as "mean time to respond" legally obligates the vendor only to acknowledge the incident and initiate mitigation within the timeframe, not to complete replacement, repair, or service restoration.
 - **PROOF:** Vendor maintenance agreements exploiting "mean time to respond" vs. "mean time to recover/resolve" ambiguity ([source](https://en.wikipedia.org/wiki/Mean_time_to_recovery))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+
+### `SRE-140` — capacity_headroom_economics (`PRIMARY`)
+- **DON'T:** NEVER optimize a system solely for the common/happy case or strip excess capacity down to the minimum required for steady-state traffic.
+- **WHEN:** When tuning resource utilization, cost efficiency, and capacity margins in large-scale distributed services or operational systems.
+- **WHY:** Common-case optimizations shrink the error margin and push the system to operate at a larger multiple of the threshold between stable and vulnerable states, exacerbating feedback loops when even minor load spikes or efficiency drops occur.
+- **PROOF:** Marc Brooker ("Metastability and Distributed Systems") citing AWS experience, Jens Rasmussen's "error margin" in "Risk Management in a Dynamic Society", and pandemic supply-side mask shortages. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-145` — quantitative_architecture_decisions (`PRIMARY`)
+- **DON'T:** DO NOT make distributed-system latency or scalability design decisions based on practitioner intuition, trendy "best practices", or 1970s dogma.
+- **WHEN:** When evaluating latency, scalability, and infrastructure investment tradeoffs (such as network latency vs. customer-perceived latency) in distributed systems.
+- **WHY:** Opinion-driven and fashionable design choices prevent teams from crisply specifying requirements or quantitatively evaluating the design space, masking infrastructure bottlenecks until systems fail to meet latency or cost targets in production.
+- **PROOF:** Marc Brooker ("Formal Methods Only Solve Half My Problems") critiquing industry reliance on "experience and opinion", à la mode best-practices, or "that's how it was in the 70s" curmudgeonliness instead of quantitative design. ([source](https://brooker.co.za/blog/2022/06/02/formal.html))

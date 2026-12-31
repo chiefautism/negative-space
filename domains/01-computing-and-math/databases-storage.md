@@ -1,9 +1,9 @@
-# Database Internals & Storage (`239` constraints)
+# Database Internals & Storage (`315` constraints)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (146)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (206)
 
 ### `DB-002` — agentic_filesystem_crash_testing (`PRIMARY`)
 - **DON'T:** Do not apply traditional file-system crash-consistency checkers blindly to LLM agent workloads without mapping system calls to agent runtime tool-call semantics.
@@ -623,6 +623,366 @@
 - **WHY:** Instead of raising a catchable SQLSTATE 42501 permission-denied error, the PL/pgSQL DO/exception frame combined with SET LOCAL ROLE and a denied SECURITY DEFINER call triggers a deterministic NULL-pointer dereference in `.postgres-wrapped`, crashing the backend and forcing postmaster crash-recovery that resets all active sessions.
 - **PROOF:** supabase/postgres#2279: Two production occurrences on supabase/postgres:17.6.1.109 x86_64 hit identical segfault at 0 (error 4, offset ip - base ≈ 0x5013d7) inside .postgres-wrapped when testing `set local role anon` + `perform public.f()` inside `exception when insufficient_privilege`. ([source](https://github.com/supabase/postgres/issues/2279))
 
+### `DB-240` — etcd_distributed_locks_mutual_exclusion (`PRIMARY`)
+- **DON'T:** NEVER rely on etcd distributed locks (or any consensus-backed lock) alone to guarantee strict mutual exclusion across concurrent workers.
+- **WHEN:** When guarding critical state mutations or concurrent updates behind an etcd lock in a distributed cluster.
+- **WHY:** Consensus only guarantees one leader per term, not one leader at any wall-clock instant; an old leader or lock holder can keep issuing operations before hearing of a higher term, causing concurrent writers to overwrite each other even when KV operations pass consistency checks.
+- **PROOF:** Sigmoid Vedanta Technologies (ARC-402-M2-Lesson-04) citing the January 2020 Jepsen report on etcd 3.4.3, where etcd key-value operations passed every consistency check yet locks built on top lost nearly a fifth of updates. ([source](https://www.youtube.com/watch?v=24SWdeRHHf0))
+
+### `DB-241` — raft_old_leader_stepdown_lag (`PRIMARY`)
+- **DON'T:** NEVER design Raft-backed leader workflows assuming an old leader stops executing the instant a new leader wins a majority vote.
+- **WHEN:** During network partitions, asymmetric link drops, or delayed heartbeats when a follower bumps the term and wins an election.
+- **WHY:** Raft enforces at most one leader per term rather than at any real-time instant; an isolated or partitioned old leader will not step down until it receives a higher term number, leaving a window where two leaders concurrently believe they are active.
+- **PROOF:** Sigmoid Vedanta Technologies (ARC-402-M2-Lesson-04) breakdown of Raft leader election mechanics: "One leader per term. Not one leader at any moment. An old leader only steps down when it hears of a higher term." ([source](https://www.youtube.com/watch?v=24SWdeRHHf0))
+
+### `DB-242` — raft_election_timeout_randomization (`PRIMARY`)
+- **DON'T:** NEVER configure identical, unrandomized election timeouts across Raft consensus nodes.
+- **WHEN:** When configuring heartbeat and election timers on a Raft cluster that must elect a new leader quickly after leader loss.
+- **WHY:** Without randomized jitter, followers time out simultaneously, bump the term, vote for themselves, and repeatedly split the vote so no candidate reaches a majority, stalling cluster leader election for over 10 seconds instead of a few hundred milliseconds.
+- **PROOF:** Sigmoid Vedanta Technologies (ARC-402-M2-Lesson-04) quoting page 15 of the Raft paper: without randomness, elections consistently took longer than 10 seconds due to split votes, whereas adding 5 milliseconds of randomness cut median downtime to 287 milliseconds. ([source](https://www.youtube.com/watch?v=24SWdeRHHf0))
+
+### `DB-243` — raft_even_voter_quorum_sizing (`PRIMARY`)
+- **DON'T:** NEVER deploy an even number of consensus voting members (such as 4 voters instead of 3) expecting higher fault tolerance.
+- **WHEN:** When sizing or scaling voter counts in a Raft or etcd cluster to improve availability against node failures.
+- **WHY:** Because a Raft majority requires floor(N/2) + 1 votes, scaling from 3 to 4 voters raises the quorum from 2 to 3 while still surviving only 1 node loss, increasing both failure surface and coordination overhead with zero gain in fault tolerance.
+- **PROOF:** Sigmoid Vedanta Technologies (ARC-402-M2-Lesson-04) citing etcd's odd-member guidance: 3 voters require 2 and survive 1 loss, 4 voters require 3 and still survive only 1 loss, and 5 voters are needed to survive 2 losses. ([source](https://www.youtube.com/watch?v=24SWdeRHHf0))
+
+### `DB-244` — cross_region_orchestrator_failover (`PRIMARY`)
+- **DON'T:** NEVER span an automated Raft failover quorum across geographic regions when the application tier cannot handle cross-region primary shifts.
+- **WHEN:** When placing Raft-based database failover managers like MySQL Orchestrator across multiple data centers and public cloud sites.
+- **WHY:** A brief WAN or optical link interruption isolating one site allows the remaining two sites to form a majority quorum and promote new primaries in another region; when the link recovers, applications immediately route writes to the remote primaries and break.
+- **PROOF:** Sigmoid Vedanta Technologies (ARC-402-M2-Lesson-04) citing GitHub's October 21, 2018 outage: a 43-second optical cut isolated the main East DC, allowing US West Coast and East public cloud Orchestrator nodes to form a 2-of-3 quorum, fail over MySQL primaries to West Coast, and disrupt write traffic on reconnect. ([source](https://www.youtube.com/watch?v=24SWdeRHHf0))
+
+### `DB-245` — couchbase_durability_none_linearizability (`PRIMARY`)
+- **DON'T:** DO NOT rely on Couchbase's none durability level (the pre-6.5.0 default for KV operations) when workloads require real-time linearizability.
+- **WHEN:** When configuring durability levels or migrating legacy Couchbase key-value workloads that assume strong real-time consistency.
+- **WHY:** The none durability level trades real-time guarantees for high availability, scalability, and low latency, providing only sequential consistency; under concurrency or faults, operations are not bound to real-time ordering across clients.
+- **PROOF:** Couchbase engineering (Richard Dimelo and Assad, CBConnect21) explaining that prior to Couchbase Server 6.5.0 all KV operations used the none durability level, which provides sequential consistency rather than linearizability. ([source](https://www.youtube.com/watch?v=QZsM7M9hIhY))
+
+### `DB-247` — jepsen_single_client_blindspot (`PRIMARY`)
+- **DON'T:** NEVER validate distributed database consistency guarantees using single-client sequential tests or fault-free clusters.
+- **WHEN:** When testing whether a distributed database upholds its advertised consistency contract under production-like stress.
+- **WHY:** Single-threaded tests reinforce false variable-like intuition and mask replication races; consistency violations only emerge under concurrent multi-client workloads combined with nemesis-induced faults such as network partitions and disk or node failures.
+- **PROOF:** Couchbase engineering (Assad, CBConnect21) on Jepsen testing methodology: firing highly concurrent randomized KV/CAS workloads across logically single-threaded clients while a nemesis injects network partitions and node/disk failures. ([source](https://www.youtube.com/watch?v=QZsM7M9hIhY))
+
+### `DB-248` — jepsen_checker_rval_realtime_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT verify a consistency history without enforcing both real-time ordering and single-threaded datatype laws (Rval) via checkers like Knossos or Elle.
+- **WHEN:** When analyzing recorded concurrent read, write, compare-and-swap (CAS), or transactional histories in Jepsen tests.
+- **WHY:** Using a weaker sequential checker or omitting Rval datatype validation lets illegal state transitions—such as a CAS(2, 4) succeeding on value 5—or backward-in-time linearization points pass verification as seemingly valid histories.
+- **PROOF:** Couchbase engineering (Assad, CBConnect21) contrasting Knossos (linearizability: Single Order + Real-Time + Rval) and Elle (transactional consistency) against the per-register seq checker, illustrating how David's CAS(2, 4) after reading 5 violates Rval. ([source](https://www.youtube.com/watch?v=QZsM7M9hIhY))
+
+### `DB-251` — mongodb_write_durability (`PRIMARY`)
+- **DON'T:** DO NOT rely on MongoDB's default write concern (`w: 1`) for any data that must survive a primary failover.
+- **WHEN:** Writing to a MongoDB replica set or sharded cluster where primary stepdowns or network partitions can occur.
+- **WHY:** With the default single-node acknowledgement (`w: 1`), MongoDB acknowledges writes to clients before replicating them to secondaries; if the primary steps down or is partitioned before replication completes, those acknowledged writes are rolled back and permanently lost.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (and 3.6.4) by Kyle Kingsbury, citing MongoDB's rollback documentation and test runs showing committed updates lost under any write concern weaker than `majority`. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-252` — mongodb_read_isolation (`PRIMARY`)
+- **DON'T:** DO NOT assume MongoDB's default read concern prevents applications from reading uncommitted or later-aborted state.
+- **WHEN:** Querying MongoDB documents without explicitly setting `readConcern` to `"majority"` or `"linearizable"`.
+- **WHY:** MongoDB's default isolation level is read uncommitted, so readers can observe writes that have not been committed to a majority of nodes and will later be discarded or rolled back during a primary stepdown.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 by Kyle Kingsbury, quoting MongoDB's read isolation consistency docs ("Read uncommitted is the default isolation level") and observing aborted reads during partitions. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-253` — mongodb_causal_consistency (`PRIMARY`)
+- **DON'T:** DO NOT enable MongoDB causal client sessions and expect causal consistency without setting both `readConcern: "majority"` and `writeConcern: "majority"`.
+- **WHEN:** Using MongoDB client sessions to enforce causal ordering across sequences of reads and writes.
+- **WHY:** Because MongoDB defaults to single-node writes (`w: 1`) and read-uncommitted reads, causal sessions fail to preserve causal consistency by default unless users explicitly configure `majority` (or higher) for both read and write concern.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (referencing the 3.6.4 evaluation and MongoDB's updated isolation documentation) by Kyle Kingsbury. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-254` — mongodb_linearizability (`PRIMARY`)
+- **DON'T:** DO NOT expect single-document linearizability in a sharded MongoDB cluster unless both `readConcern: "linearizable"` and `writeConcern: "majority"` are enabled.
+- **WHEN:** Executing single-document reads, writes, and compare-and-set operations against sharded MongoDB collections across failovers or partitions.
+- **WHY:** Any write concern weaker than `majority` allows acknowledged writes to be rolled back on primary stepdown, while any read concern weaker than `linearizable` permits stale reads from partitioned or lagging primaries, breaking linearizability.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (Section 2 & 4.1, summarizing sharded collection tests from 3.6.4) by Kyle Kingsbury. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-255` — mongodb_transaction_safety (`PRIMARY`)
+- **DON'T:** NEVER assume database-level or collection-level `readConcern` settings carry over into MongoDB multi-document transactions.
+- **WHEN:** Wrapping operations in MongoDB's session/transaction API on a database or collection handle that already specifies `readConcern: "linearizable"` or `"majority"`.
+- **WHY:** MongoDB transaction operations use the transaction-level read concern and silently ignore read concerns configured at the database or collection level, downgrading safety inside the transaction and exposing rolled-back or non-linearizable writes under network partitions.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (Section 4.1) by Kyle Kingsbury: wrapping single operations in transactions on a client handle configured with `readConcern: "linearizable"` and `writeConcern: "majority"` caused document 555's list `[1 2 3 5 4 6 7]` to reset to `[]` and lose acknowledged writes during a network partition. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-256` — mongodb_snapshot_isolation (`PRIMARY`)
+- **DON'T:** NEVER configure `readConcern: "snapshot"` on a MongoDB transaction without also setting `writeConcern: "majority"` at commit.
+- **WHEN:** Running MongoDB multi-document transactions where transaction-level and session-level write concerns are left unset (defaulting to client `w: 1`).
+- **WHY:** If a transaction does not commit with `writeConcern: "majority"`, MongoDB's `readConcern: "snapshot"` provides no guarantee that reads came from a snapshot of majority-committed data, allowing divergent timelines and aborted reads during network partitions.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (Section 4.1) by Kyle Kingsbury, citing MongoDB's transactions documentation and test runs where omitted transaction/session write concerns fell back to `w: 1`. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-257` — mongodb_snapshot_isolation (`PRIMARY`)
+- **DON'T:** DO NOT omit `writeConcern: "majority"` on read-only MongoDB transactions that specify `readConcern: "snapshot"`.
+- **WHEN:** Executing read-only multi-operation transactions or consistent reporting queries in MongoDB with `readConcern: "snapshot"`.
+- **WHY:** MongoDB's `readConcern: "snapshot"` only guarantees reading a majority-committed snapshot if the transaction commits with `writeConcern: "majority"`—even when the transaction performs zero writes; omitting it exposes reads to aborted writes and divergent timelines under partitions.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (Section 4.1) by Kyle Kingsbury: single-operation read transactions using only `readConcern: "snapshot"` observed divergent timelines (`[1 5 6]` followed by `[]` then `[3 7]`) and aborted reads on document 77 during a network partition. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-258` — mongodb_transaction_retries (`PRIMARY`)
+- **DON'T:** DO NOT run MongoDB 4.2.6 in production expecting snapshot isolation—even with `readConcern: "snapshot"` and `writeConcern: "majority"`—without patching to 4.2.8+.
+- **WHEN:** Deploying sharded MongoDB 4.2.6 clusters with multi-document transactions configured at the strongest read (`snapshot`) and write (`majority`) concern levels.
+- **WHY:** A bug in MongoDB 4.2.6's transaction retry mechanism violated snapshot isolation even under `readConcern: "snapshot"` and `writeConcern: "majority"`, causing read skew, cyclic information flow, duplicate writes, and internal consistency failures.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (Summary and 2020-05-26 update) by Kyle Kingsbury, observing read skew, cyclic information flow, duplicate writes, and internal consistency violations traced by MongoDB to a transaction retry bug patched in 4.2.8. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-259` — snapshot_isolation_anomalies (`PRIMARY`)
+- **DON'T:** NEVER equate Snapshot Isolation ("full ACID" transactions) with serializability or assume it prevents write skew across disjoint records.
+- **WHEN:** Enforcing cross-document or multi-row application invariants in databases whose strongest transactional model is Snapshot Isolation (such as MongoDB or PostgreSQL `REPEATABLE READ`).
+- **WHY:** Under Snapshot Isolation, concurrent transactions with non-intersecting write sets can commit without observing each other's modifications (write skew), and read-only transactions can observe nonserializable state, breaking application integrity constraints even without faults.
+- **PROOF:** Jepsen analysis of MongoDB 4.2.6 (Section 2.1 & 4.2) by Kyle Kingsbury, citing Berenson et al. (1995) on application integrity violations via write skew and Fekete, O'Neil, & O'Neil (2004) on nonserializable read-only transactions under snapshot isolation. ([source](https://jepsen.io/analyses/mongodb-4.2.6))
+
+### `DB-260` — postgresql_isolation_levels (`PRIMARY`)
+- **DON'T:** DO NOT rely on PostgreSQL's `REPEATABLE READ` isolation level to prevent anti-dependency cycles (`G2-item`) or write skew anomalies.
+- **WHEN:** Running concurrent PostgreSQL transactions at `REPEATABLE READ` that read one row/key and write another with disjoint write sets.
+- **WHY:** PostgreSQL implements `REPEATABLE READ` as Snapshot Isolation rather than true serializability or formal Adya repeatable read; while it stops dirty/aborted/stale reads, transactions with disjoint write sets generate frequent `G2-item` anti-dependency cycles (`rw` + `wr` + `rw`).
+- **PROOF:** Jepsen analysis of PostgreSQL 12.3 (Section 3.1) by Kyle Kingsbury using Elle, measuring roughly 140 `G2-item` anti-dependency cycles per minute under PostgreSQL `REPEATABLE READ`. ([source](https://jepsen.io/analyses/postgresql-12.3))
+
+### `DB-261` — postgresql_ssi_conflict_detection (`PRIMARY`)
+- **DON'T:** NEVER trust PostgreSQL `SERIALIZABLE` on unpatched versions 9.5.22, 10.13, 11.8, 12.3, or 13 when transactions insert and concurrently update rows.
+- **WHEN:** Running `SERIALIZABLE` workloads on unpatched PostgreSQL (pre-August 13, 2020 minor release) involving three concurrent transactions where at least one newly inserted row is involved in a read-write conflict.
+- **WHY:** PostgreSQL's SSI conflict detection could attribute both the original and updated tuple versions to the updating transaction's XID instead of the creator XID, missing the dangerous `rw` structure and allowing non-serializable `G2-item` cycles (Simple Write Skew and Batch Processing) to commit.
+- **PROOF:** Jepsen analysis of PostgreSQL 12.3 (Section 3.2) by Kyle Kingsbury and root-cause patch by Peter Geoghegan, showing a 9-year-old SSI XID conflict-tracking bug reproducing `G2-item` cycles under normal operation without crashes across PostgreSQL 9.5.22–13. ([source](https://jepsen.io/analyses/postgresql-12.3))
+
+### `DB-262` — transactional_isolation_analysis (`PRIMARY`)
+- **DON'T:** DO NOT exclude read-only transactions when analyzing or testing whether a workload is serializable under Snapshot Isolation or SSI.
+- **WHEN:** Verifying transactional correctness or designing concurrency tests for OLTP read-write queries running alongside reporting or batch read-only transactions.
+- **WHY:** Even when all read-write transactions are serializable on their own, a concurrent read-only transaction can observe the effects of some logically prior transactions while missing others across two adjacent `rw` anti-dependencies, completing a non-serializable `G2-item` cycle.
+- **PROOF:** Jepsen analysis of PostgreSQL 12.3 (Section 3.2, "Batch Processing" cycle) by Kyle Kingsbury, where read-write transactions were serializable alone and a concurrent read-only transaction was required to form the `G2-item` cycle. ([source](https://jepsen.io/analyses/postgresql-12.3))
+
+### `DB-264` — raft_linearizable_reads (`PRIMARY`)
+- **DON'T:** NEVER serve Raft leader read requests locally without threading them through consensus or verifying leadership via a quorum check.
+- **WHEN:** Implementing or configuring read paths on a Raft-backed key-value store like etcd where linearizable reads are required.
+- **WHY:** An isolated or deposed leader that has not yet detected a newer leader election will answer reads from stale local state, returning values from the past and silently violating linearizability.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of etcd 3.4.3 (referencing etcd 0.4.1), where local leader reads without consensus checks caused stale reads by default until quorum reads and linearizable-by-default v3 API behavior were added. ([source](https://jepsen.io/analyses/etcd-3.4.3))
+
+### `DB-265` — distributed_locking_fencing (`PRIMARY`)
+- **DON'T:** DO NOT use etcd distributed locks alone to guard external or uncoupled state without a fencing token or storage-level transaction check.
+- **WHEN:** Coordinating concurrent read-modify-write updates across multiple processes when the target resource is not atomically coupled to the etcd lock key.
+- **WHY:** Asynchronous systems must expire lock leases for liveness; a paused or slow client loses its lease while still running, letting a second client acquire the lock or causing delayed in-flight messages to overwrite newer writes—losing ~18% of acknowledged updates in Jepsen tests.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of etcd 3.4.3 ('Locks Aren't Real'), where 5 concurrent processes using 2-second etcd lease TTLs with process pauses every 5 seconds lost ~18% of acknowledged updates to an in-memory set. ([source](https://jepsen.io/analyses/etcd-3.4.3))
+
+### `DB-266` — lease_based_lock_implementation (`PRIMARY`)
+- **DON'T:** NEVER grant lock ownership to a waiting client after the previous holder releases without re-checking that the waiter's lease is still valid.
+- **WHEN:** Implementing lease-backed distributed lock queues in coordination services like etcd where clients block waiting for an existing lock to be released.
+- **WHY:** If the waiting client's lease expires while it is blocked waiting for release, failing to re-verify lease validity upon release notifies the client that it holds the lock even though its lease is dead, allowing another client to acquire the same lock simultaneously.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of etcd 3.4.3, documenting an internal etcd server bug where a client that lost its lease while waiting for lock release was still told it held the lock. ([source](https://jepsen.io/analyses/etcd-3.4.3))
+
+### `DB-267` — etcd_lease_ttl_tuning (`PRIMARY`)
+- **DON'T:** DO NOT rely on 1-, 2-, or 3-second lease TTLs for etcd locks to maintain mutual exclusion even in healthy clusters.
+- **WHEN:** Configuring lease lifetimes for etcd distributed mutexes across concurrent clients in production clusters, even without network partitions or crashes.
+- **WHY:** With 1-, 2-, or 3-second TTLs, normal client heartbeat/keepalive timing variance causes leases to expire prematurely while clients continue executing, reliably producing concurrent lock ownership and mutex violations within minutes even in fault-free clusters.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of etcd 3.4.3, demonstrating that 1-, 2-, and 3-second lease TTLs consistently failed to provide mutual exclusion after only a few minutes of testing even in healthy clusters. ([source](https://jepsen.io/analyses/etcd-3.4.3))
+
+### `DB-268` — etcd_watch_revision_indexing (`PRIMARY`)
+- **DON'T:** NEVER pass start_revision=0 to an etcd 3.x watch expecting to stream a key's history from the very first revision.
+- **WHEN:** Initiating an etcd key watch intended to observe every historical update to a key starting from cluster initialization.
+- **WHY:** etcd revisions begin at 1 rather than 0, and passing revision 0 undocumentedly instructs the server to begin streaming from its current revision plus one, silently skipping all earlier revisions instead of replaying from the start.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of etcd 3.4.3 ('Watching With Revision 0'), showing that requesting revision 0 begins watching at current server revision + 1 whereas revision 1 yields all changes. ([source](https://jepsen.io/analyses/etcd-3.4.3))
+
+### `DB-271` — redis_async_replication_durability (`PRIMARY`)
+- **DON'T:** NEVER treat Redis Sentinel, Redis Cluster, or Redis WAIT as strongly consistent or safe against losing acknowledged writes during partitions.
+- **WHEN:** Deploying Redis as a system of record where acknowledged client writes must survive network partitions or automatic primary failovers.
+- **WHY:** Sentinel and Redis Cluster replicate asynchronously and resolve split-brains via last-failover-wins, overwriting old primary state and discarding acknowledged writes (especially from clients in minority partitions), while WAIT does not provide overall strong consistency.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 ('Existing Replication Mechanisms'), documenting acknowledged write loss in Sentinel and Cluster and citing Redis-Raft docs that WAIT does not make the system strongly consistent. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-272` — redis_enterprise_acid_limits (`PRIMARY`)
+- **DON'T:** DO NOT rely on Redis Enterprise's 'full ACID' claim while replication is enabled, per-write fsync is disabled, or transaction rollback is needed.
+- **WHEN:** Evaluating Redis Enterprise with MULTI/EXEC/WAIT/WATCH for transactional workloads requiring strict durability and failure atomicity.
+- **WHY:** Redis Labs clarified that ACID properties only hold when replication is disabled and the write-ahead log is set to fsync on every write, and there is no rollback mechanism when transactions fail—leaving replicated or un-fsynced setups exposed to lost updates.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 (Section 1.1), reporting Redis Labs' undocumented limitations on Redis Enterprise's 'full ACID' claim. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-273` — raft_command_interception (`PRIMARY`)
+- **DON'T:** NEVER unwrap and apply committed Raft commands back through the same command interception path without an explicit re-entrancy guard.
+- **WHEN:** Implementing a consensus wrapper layer (such as Redis-Raft) that intercepts client commands, wraps them as Raft log entries, and unwraps them to apply locally.
+- **WHY:** Without a re-entrancy check, an unwrapped committed command is re-intercepted as a new client command—causing infinite Raft log replication loops in follower-proxy mode, or causing non-proxy followers to reject committed log entries so newly elected leaders come online empty and lose all committed data on any failover.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 (Issues #13 and #14), where missing re-entrancy checks caused infinite log-ballooning loops under follower-proxy=yes and total data loss on any failover without follower proxies. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-274` — raft_membership_joint_consensus (`PRIMARY`)
+- **DON'T:** NEVER exclude any membership-change log type (such as RAFT_LOGTYPE_REMOVE_NODE) from the set of Raft voting configuration changes.
+- **WHEN:** Implementing online dynamic cluster membership changes (adding or removing nodes) via joint consensus in a Raft consensus library.
+- **WHY:** If node-removal log entries bypass joint-consensus quorum confirmation, an isolated leader during a partition or pause can unilaterally remove every peer, become a single-node cluster, and accept divergent writes—splitting an n-node cluster into n independent split-brain clusters.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 (Issue #17), where omitting RAFT_LOGTYPE_REMOVE_NODE from voting configuration changes allowed isolated leaders to evict all peers and split into n diverging clusters. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-275` — raft_leader_election_noop (`PRIMARY`)
+- **DON'T:** DO NOT allow a newly elected Raft leader to serve operations without first appending and committing a leader no-op log entry.
+- **WHEN:** Implementing or integrating a Raft consensus library to back a linearizable state machine like Redis-Raft.
+- **WHY:** Without a no-op log entry upon election to establish what prior entries are committed across the cluster, newly started nodes can return empty reads ([]) for populated keys and healthy fault-free clusters can return stale reads seconds after a completed write.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 (Issues #18 and #19), where missing leader no-op entries caused freshly started nodes to read `[]` and healthy clusters to return stale reads 3.25 seconds after an append completed. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-276` — raft_follower_proxy_scheduling (`PRIMARY`)
+- **DON'T:** NEVER let unbounded follower-proxied client commands share an un-timed blocking path with Raft protocol messages alongside aggressive election timeouts.
+- **WHEN:** Running a Raft-replicated server with follower-to-leader request proxying enabled under normal production latency jitter.
+- **WHY:** After a leadership change, proxied commands cause head-of-line blocking that stalls internal Raft messages indefinitely while aggressive timeouts trigger frequent spurious elections, causing healthy sub-millisecond clusters to return NOLEADER or hang new connections for hundreds of seconds.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 (Issue #21), where healthy clusters under sub-millisecond latencies returned spurious NOLEADER for hundreds of seconds until proxy command timeouts and relaxed election timeouts were added. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-277` — raft_error_semantics_aborted_reads (`PRIMARY`)
+- **DON'T:** NEVER return a definite-failure error code like NOLEADER for a write that may already be replicated or pending in the Raft log.
+- **WHEN:** Handling leadership transitions, network partitions, or node crashes while client writes are in flight in a Raft datastore.
+- **WHY:** Callers treat NOLEADER as proof that the operation did not take effect; if the entry survives in the Raft log and commits under a subsequent leader, later transactions observe the supposedly failed write, producing aborted reads that break retry safety.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 (Issue #23, 'Aborted Reads With NOLEADER'), where append transaction T1 failed with NOLEADER yet later read T2 observed T1's appended value committed. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-279` — distributed_sql_strict_serializability (`PRIMARY`)
+- **DON'T:** DO NOT assume single-key Raft linearizability or "no stale reads" marketing claims guarantee global strict serializability across multi-key transactions.
+- **WHEN:** When executing causally unrelated transactions across disjoint keys or multiple Raft consensus groups in an HLC-based distributed SQL database like CockroachDB.
+- **WHY:** Reads bypass Raft via time-based leader leases and HLC timestamps only enforce real-time ordering on overlapping keys, so a concurrent reader (T3) can observe a later comment C2 while missing an earlier completed insert C1 on another key.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Sections 1 & 2.5 ("Comments" test interleaving T1, T2, and T3). ([source](https://jepsen.io/analyses/cockroachdb-beta-20160829))
+
+### `DB-280` — distributed_sql_client_routing (`PRIMARY`)
+- **DON'T:** DO NOT route a single client's sequential multi-key writes through stateless load balancers to different nodes if readers expect real-time causal visibility.
+- **WHEN:** When an application relies on sequential consistency in an HLC-based database where sequential ordering across tables holds only for sticky client connections.
+- **WHY:** CockroachDB only guarantees sequential consistency when clients remain sticky to the same server; load-balancing consecutive transactions (e.g., posting comment C1 then correction C2) to different nodes lets readers observe C2 without C1.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Sections 2.3 ("Sequential") and 2.5 ("Comments"). ([source](https://jepsen.io/analyses/cockroachdb-beta-20160829))
+
+### `DB-281` — hybrid_logical_clock_synchronization (`PRIMARY`)
+- **DON'T:** NEVER allow inter-node clock skew to exceed CockroachDB's 250 ms clock-offset threshold in production clusters.
+- **WHEN:** When operating a hybrid-logical-clock distributed SQL cluster on commodity hardware with semi-synchronized wall clocks.
+- **WHY:** When clock offset exceeds the 250 ms threshold, nodes suffer stale reads and transactional consistency anomalies before the internal clock synchronization estimator detects the drift and shuts affected nodes down.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Sections 2 & 2.1 ("Register" test showing linearizability violations and stale reads above the 250 ms threshold). ([source](https://jepsen.io/analyses/cockroachdb-beta-20160829))
+
+### `DB-282` — distributed_sql_timestamp_layering (`PRIMARY`)
+- **DON'T:** DO NOT generate SQL-layer transaction timestamps independently of the underlying transactional KV layer's HLC timestamps.
+- **WHEN:** When implementing or layering a distributed SQL query engine over a Raft-backed key-value transaction protocol.
+- **WHY:** Decoupling SQL transaction timestamps from underlying KV timestamps breaks causal timestamp ordering across reads and writes, producing consistency anomalies until SQL timestamps are derived directly from KV timestamps.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Section 2 ("Tests"), noting Cockroach Labs' own Jepsen finding on SQL vs. KV timestamp derivation. ([source](https://jepsen.io/analyses/cockroachdb-beta-20160829))
+
+### `DB-283` — hybrid_logical_clock_synchronization (`PRIMARY`)
+- **DON'T:** DO NOT rely on a passive or insufficiently aggressive clock-offset detection algorithm to guard HLC transaction safety.
+- **WHEN:** When running distributed transactions whose isolation and single-key linearizability depend on bounded wall-clock drift across nodes.
+- **WHY:** If nodes fail to detect and halt rapidly once clock skew approaches unsafe bounds, they continue serving leader-leased reads and committing transactions with invalid timestamps, permitting stale reads and serializability violations.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Section 2 ("Tests"), reporting that Cockroach Labs' initial clock-offset detector was insufficiently aggressive. ([source](https://jepsen.io/analyses/cockroachdb-beta-20160829))
+
+### `DB-284` — jepsen_snapshot_isolation (`PRIMARY`)
+- **DON'T:** DO NOT deploy MariaDB with Galera or Percona XtraDB Cluster assuming it enforces snapshot isolation on concurrent read/write balance transfers.
+- **WHEN:** When running multi-row account transfers concurrently with full-table read transactions that require conservation of aggregate sums.
+- **WHY:** Jepsen's bank test (random transfers paired with concurrent full-table balance reads) proved that neither MariaDB with Galera nor Percona XtraDB Cluster actually provides snapshot isolation, breaking total balance invariants.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Section 2.2 ("Bank"), referencing the Galera and Percona XtraDB Cluster snapshot isolation test failures. ([source](https://jepsen.io/analyses/cockroachdb-beta-20160829))
+
+### `DB-285` — distributed_systems_verification (`PRIMARY`)
+- **DON'T:** NEVER treat passing bank, sequential, or single-pattern G2 anti-dependency tests as proof of general serializability.
+- **WHEN:** When validating a distributed database's transactional isolation guarantees using targeted Jepsen test suites.
+- **WHY:** CockroachDB beta-20160829 passed register, bank, sequential, and predicate-G2 anti-dependency tests while still failing the closely related monotonic workload with double-applied transactions and a serializability violation.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Sections 2, 2.3, and 2.4 (register, bank, sequential, and predicate G2 passed while monotonic exposed double-apply and serializability bugs). ([source](https://jepsen.io/analyses/cockroachdb-beta-20160829))
+
+### `DB-286` — percolator_optimistic_concurrency (`PRIMARY`)
+- **DON'T:** NEVER leave TiDB's transaction auto-retry mechanisms enabled in versions 2.1.7 through 3.0.0-beta.1-40.
+- **WHEN:** When running concurrent read-write transactions expecting snapshot isolation in TiDB clusters prior to 3.0.0-rc.2.
+- **WHY:** When a transaction conflicts, TiDB's two auto-retry mechanisms blindly re-apply updates against newer state without re-evaluating prior reads, breaking snapshot isolation and causing read skew and lost updates by default.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Summary (auto-retry caused read skew and lost updates by default until disabled in 2.1.8 and 3.0.0-rc.2). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-287` — jepsen_snapshot_isolation (`PRIMARY`)
+- **DON'T:** DO NOT rely on TiDB's SELECT ... FOR UPDATE statement alone to completely eliminate all write skew anomalies.
+- **WHEN:** When enforcing multi-row invariants via explicit row locking under TiDB's snapshot isolation model.
+- **WHY:** Jepsen analysis showed that TiDB's SELECT ... FOR UPDATE only mostly, not entirely, prevents write skew, leaving concurrent transactions still able to violate multi-key invariants under certain interleavings.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Summary ("TiDB also supports a select ... for update statement which mostly, but not entirely, prevents write skew"). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-288` — sql_isolation_semantics (`PRIMARY`)
+- **DON'T:** DO NOT assume "REPEATABLE READ" in MySQL or TiDB prevents all phantoms or provides identical isolation semantics across both engines.
+- **WHEN:** When migrating MySQL workloads to TiDB or relying on documentation equating Repeatable Read with phantom-free Snapshot Isolation.
+- **WHY:** MySQL's Repeatable Read is actually Monotonic Atomic View (allowing lost updates, read skew, and predicate-many-preceders), while TiDB's Snapshot Isolation only blocks ANSI anomaly A3 phantoms and still allows preventative P3 phantoms.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 1.1 ("Consistency"), citing Berenson et al. and PingCAP engineers confirming TiDB allows some phantoms. ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-290` — distributed_sql_startup_sequencing (`PRIMARY`)
+- **DON'T:** NEVER restart TiDB, TiKV, and Placement Driver (PD) processes simultaneously or out of dependency order, nor let init supervisors tight-loop restart TiKV.
+- **WHEN:** When bootstrapping a fresh TiDB cluster or recovering nodes after an outage or network partition.
+- **WHY:** Unlike running TiKV nodes that retry PD indefinitely, newly started TiKV nodes only retry PD a finite number of times before crashing—and TiDB crashes if TiKV regions or binlog pumps aren't registered—causing init systems to mark services broken and leaving clusters unusable.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 3.1 ("Crashes on Startup", issues #4500, #10495, #10240, and won't-fix #10470). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-291` — distributed_sql_ddl_propagation (`PRIMARY`)
+- **DON'T:** DO NOT assume a successful CREATE TABLE statement in a newly bootstrapped TiDB cluster guarantees immediate table existence for subsequent inserts.
+- **WHEN:** When executing automated schema DDL followed immediately by inserts shortly after bootstrapping TiDB 2.1.7 through 3.0.0-beta.1.
+- **WHY:** A bootstrap race condition (bug #10410) allows CREATE TABLE to return success while immediate INSERT queries fail with "table ... doesn't exist" before schema metadata finishes propagating.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 3.2 ("Created Tables May Not Exist", bug #10410 on `create table cats`). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-292` — distributed_storage_replication_bootstrap (`PRIMARY`)
+- **DON'T:** DO NOT assume data acknowledged immediately after spinning up a fresh TiDB cluster is stored at the configured multi-node replication factor.
+- **WHEN:** When writing data to a newly initialized TiDB cluster (including 3.0.0-rc.2) before Placement Driver finishes expanding replicas.
+- **WHY:** By design, TiDB initializes the starting region (and regions split from it) with only a single replica regardless of target replica configuration, so early acknowledged writes exist on only one node and are vulnerable to single-node loss until PD expands them.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 3.3 ("Under-Replicated Regions") and Summary ("reduced durability & fault tolerance in fresh clusters"). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-293` — percolator_timestamp_oracle (`PRIMARY`)
+- **DON'T:** DO NOT allow Placement Driver (PD) nodes to allocate pre-reserved TSO timestamp batches without CLOCK_MONOTONIC_RAW leader leases.
+- **WHEN:** When batching Timestamp Oracle (TSO) allocations in Raft to avoid per-transaction Raft round-trips in Percolator-style distributed databases.
+- **WHY:** Because a PD node reserves a batch of timestamps in one Raft operation and allocates them locally, a network partition producing two concurrent leaders would issue non-monotonic timestamps unless bounded by CLOCK_MONOTONIC_RAW leader leases.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 1 ("Background": PD timestamp batch reservation and CLOCK_MONOTONIC_RAW leader leases). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-294` — jepsen_history_recording (`PRIMARY`)
+- **DON'T:** NEVER treat a timed-out or indeterminate database response as a failed operation or close its invocation window in concurrency history recording.
+- **WHEN:** When recording concurrent client histories or building verification models for distributed database operations over unreliable networks.
+- **WHY:** A timed-out or indeterminate operation may have already committed or may still sit queued in the network and execute arbitrarily later, so closing its window or assuming failure hides real anomalies and corrupts dependency analysis.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' explains that when a client receives a timeout or indeterminate response, Jepsen must leave the invocation open for all time because the write may already have happened or execute later from a network queue. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-295` — transactional_cycle_detection (`PRIMARY`)
+- **DON'T:** DO NOT run concurrency-exponential O(n!) serializability checkers on long fault-injection histories that retain crashed or timed-out invocations.
+- **WHEN:** When checking transactional histories where crashed or timed-out operations remain open indefinitely and overlap with all subsequent client requests.
+- **WHY:** Open crashed invocations stay concurrent with every later operation, stacking up unbounded combinations so O(n!) search explodes or stalls, whereas append-list cycle analysis (Elle) runs in O(n) linear time independent of concurrency.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' contrasts O(n!) general serializability search—which stacks up combinations whenever processes crash and leave invocations lasting forever—with Elle's linear-time analysis that does not depend on concurrency. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-296` — transactional_cycle_detection (`PRIMARY`)
+- **DON'T:** DO NOT use opaque scalar overwrites (such as plain numbers) as the test data model when verifying transactional isolation via dependency graphs.
+- **WHEN:** When building black-box consistency workloads to infer write-write, write-read, and read-write dependency cycles across concurrent transactions.
+- **WHY:** Reading back scalar values like 5 and then 3 gives no way to determine which version came first, hiding the total version order needed to infer ww and rw edges and forcing checkers back into combinatorial O(n!) search.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' demonstrates that plain numbers (observing 5 then 3) hide version order, whereas Elle's append-only lists let a single read recover the entire version order and all ww/wr/rw edges up to that read. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-297` — transactional_cycle_detection (`PRIMARY`)
+- **DON'T:** DO NOT append non-unique or reused values to test lists when using append-list workloads to reconstruct database version order.
+- **WHEN:** When generating list-append operations in Elle-style consistency tests that infer transaction dependencies directly from observed list elements.
+- **WHY:** Version-order recovery from a single read relies on each element mapping uniquely to the single append operation that placed it at the end of the list; duplicate elements break that bijection and make dependency attribution ambiguous.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' specifies that Elle defines objects as lists modifiable only by appending a unique number to the end, because uniqueness plus tail-append allows exact backward reconstruction of which transaction produced each version. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-298` — linearizability_verification (`PRIMARY`)
+- **DON'T:** DO NOT declare a concurrent operation history linearizable solely because a valid sequential ordering exists if that ordering moves backwards in real time.
+- **WHEN:** When evaluating concurrent read/write histories at the client-system boundary for real-time coherence (linearizability / strict serializability).
+- **WHY:** A history can admit a causally valid sequential path that still violates real-time order by placing an operation before an earlier completed one; moving backwards in real time proves the system fails linearizability.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' explains that checking real-time coherence requires finding a valid sequence that moves strictly forward in time—if the trace has to go backwards in time, the system may not be linearizable. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-299` — distributed_database_guarantees (`PRIMARY`)
+- **DON'T:** DO NOT assume distributed databases, queues, or coordination services preserve foreign-key referential integrity or monotonic read-your-writes visibility.
+- **WHEN:** When building applications atop distributed storage, queues, or discovery/coordination primitives under concurrent access and network failures.
+- **WHY:** Under common production faults, distributed systems fall into split-brain where nodes believe conflicting truths, break foreign-key constraints so referenced keys fail lookups, and exhibit transient anomalies where a written value cannot be read back until it later reappears.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' cites real distributed database, queue, and discovery-service failures observed over seven years of Jepsen testing: split-brain divergence, broken foreign-key lookups, and writes that vanish on immediate read before later showing up. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-300` — distributed_systems_fault_testing (`PRIMARY`)
+- **DON'T:** DO NOT validate distributed database isolation or queue invariants solely on healthy, unperturbed clusters without active fault injection.
+- **WHEN:** When testing whether a distributed database or coordination service upholds its advertised consistency guarantees under real-world operating conditions.
+- **WHY:** Critical split-brain, stale-read, and cycle anomalies frequently remain dormant on quiet networks and only trigger when network partitions occur, node clocks shift, or processes are killed and paused mid-transaction.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' describes pairing randomized Elle history generation with active chaos faults—cutting the network into partitions, skewing node clocks, killing processes, and pausing processes—to surface production-grade breaks. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-301` — database_anomaly_auditing (`PRIMARY`)
+- **DON'T:** DO NOT limit database correctness audits to textbook SQL anomalies while neglecting garbage reads, duplicate writes, non-total version orders, and intra-transaction causality checks.
+- **WHEN:** When inspecting transactional histories or designing test oracles for real-world SQL and distributed databases.
+- **WHY:** Real storage engines exhibit severe corruption modes absent from typical formalisms—including reading fabricated values nobody ever wrote, materializing a single write five or six times, diverging version histories with no total order, and transactions violating their own thread of causality.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' details real anomalies caught by Elle outside standard formalisms: garbage reads, non-total version-order inconsistencies, single-transaction internal causality violations, and single writes showing up 5–6 times. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-302` — single_node_sql_isolation (`PRIMARY`)
+- **DON'T:** DO NOT skip isolation-level verification on a single-node SQL database on the assumption that concurrency anomalies require multi-node distribution.
+- **WHEN:** When qualifying a single-node relational database installation (such as PostgreSQL) for strong transactional isolation under concurrent client workloads.
+- **WHY:** Transaction-manager and lock/conflict-tracking bugs inside a single-node engine produce full anti-dependency cycles (G2-item) even on the simplest single-process installation with zero network partitioning.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' ran Elle against the simplest possible single-node PostgreSQL 12.3 installation and still uncovered G2-item serializability violations. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-304` — postgresql_isolation_levels (`PRIMARY`)
+- **DON'T:** DO NOT rely on PostgreSQL REPEATABLE READ to prevent G2-item anti-dependency cycles (write skew) across concurrent transactions.
+- **WHEN:** When enforcing multi-row or cross-object invariants in PostgreSQL using REPEATABLE READ isolation.
+- **WHY:** PostgreSQL implements REPEATABLE READ as Snapshot Isolation; concurrent transactions can each read state predating the other's appends and commit a cycle of two rw anti-dependency edges (G2-item), violating Adya-Liskov repeatable read and breaking cross-key invariants.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' demonstrates an Elle trace on PostgreSQL 12.3 REPEATABLE READ where one transaction reads y=[1,2] and appends x=8 while a concurrent transaction reads x=[4,5] and appends y=4,5, forming an illegal G2-item cycle. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-305` — postgresql_serializable_ssi (`PRIMARY`)
+- **DON'T:** NEVER assume PostgreSQL 12.3 SERIALIZABLE guarantees true serializability or prevents G2-item anti-dependency cycles without empirical cycle testing.
+- **WHEN:** When running PostgreSQL 12.3 at SERIALIZABLE isolation expecting Serializable Snapshot Isolation (SSI) to enforce total transaction order.
+- **WHY:** In Jepsen's testing of PostgreSQL 12.3 at SERIALIZABLE, SSI failed to abort dangerous-structure cycles and permitted G2-item anti-dependency cycles—meaning PostgreSQL delivered Strong Snapshot Isolation (Snapshot Isolation plus real-time order) rather than even repeatable read.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' shows live PostgreSQL 12.3 SERIALIZABLE histories containing G2-item cycles (e.g., mutual empty reads before writes on X and Y), proving it behaved as Strong Snapshot Isolation rather than true serializability. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-306` — serializable_snapshot_isolation (`PRIMARY`)
+- **DON'T:** DO NOT test Serializable Snapshot Isolation (SSI) engines exclusively with direct two-transaction rw-rw write-skew pairs; include indirect cycles mixing wr and adjacent rw edges.
+- **WHEN:** When verifying whether an SSI dangerous-structure detector properly aborts non-serializable transaction schedules.
+- **WHY:** SSI works by detecting dangerous structures of two adjacent rw anti-dependency edges across concurrent transactions, and buggy conflict tracking can miss indirect multi-transaction cycles containing a wr edge plus two rw edges that violate serializability identically to direct G2-item.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' highlights both direct two-edge rw G2-item cycles and indirect cycles containing one wr edge and two rw edges escaping PostgreSQL 12.3 SERIALIZABLE despite matching the exact dangerous-structure shape SSI is meant to abort. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-313` — cluster_failover_convergence (`PRIMARY`)
+- **DON'T:** NEVER assume centralized configuration stores (ZooKeeper or etcd) or floating-IP failovers provide an atomic configuration switchover without transient request failures.
+- **WHEN:** Designing failover switching logic and client error handling using ZooKeeper, etcd, or floating IPs for database routing.
+- **WHY:** Message propagation through ZooKeeper or etcd takes finite time, and floating-IP shifts still fail in-flight or early requests until network routing tables converge; treating either switch as atomic leaves clients unprepared for transient connection failures during failover.
+- **PROOF:** HN practitioner majidazimi in the GoCardless PostgreSQL HA post-mortem thread on Hacker News, explaining that ZooKeeper/etcd propagation takes time and floating-IP routing table convergence still drops a couple of requests. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-315` — consensus_leader_lock_fencing (`PRIMARY`)
+- **DON'T:** NEVER continue accessing or writing to a database node when it cannot contact the consensus store (etcd or Consul) to verify or update its leader lock.
+- **WHEN:** Operating a consensus-coordinated PostgreSQL cluster (such as Patroni backed by etcd or Consul) during a network partition or consensus outage.
+- **WHY:** If a node continues accepting database traffic after losing contact with etcd or Consul, it can no longer confirm it holds the exclusive leader lock and may serve unsafe split-brain writes while another node is promoted elsewhere.
+- **PROOF:** HN practitioner CyberDem0n in the GoCardless PostgreSQL HA post-mortem thread on Hacker News, referencing Patroni leader-lock updates in etcd and stopping DB access when etcd/Consul is unreachable. ([source](https://news.ycombinator.com/item?id=15861952))
+
 ### `DB-001` — acid_vs_base_architecture (`ENCYC`)
 - **DON'T:** DO NOT expect immediate consistency from BASE NoSQL stores or partial-state availability from ACID SQL databases.
 - **WHEN:** When querying or failing transactions across ACID SQL engines versus BASE NoSQL engines.
@@ -881,7 +1241,7 @@
 - **WHY:** Crash and transaction recovery depend on the append-only auxiliary log already residing on stable storage; if database files are altered prior to durable log writes, a crash before log flush leaves unrecoverable partial or lost updates.
 - **PROOF:** Write-ahead logging (WAL) ordering invariant: changes are first recorded in an append-only disk-resident log on stable storage before database writes. ([source](https://en.wikipedia.org/wiki/Write-ahead_logging))
 
-## Tier A — Empirical Failure Modes & Postmortems (93)
+## Tier A — Empirical Failure Modes & Postmortems (109)
 
 ### `DB-084` — consensus_cluster_sizing (`PRIMARY`)
 - **DON'T:** Do not deploy an even number of nodes (such as 4 nodes) in a majority-quorum consensus cluster like etcd or ZooKeeper.
@@ -1440,3 +1800,99 @@
 - **WHEN:** Deploying `supabase/postgres` Docker images (observed on `17.4.1.036` and across versions) with `-e PGDATA=/custom/path` or a `/pgdata` subdirectory under `/var/lib/postgresql/data`, expecting upstream `postgres:latest` behavior.
 - **WHY:** The `supabase/postgres` container entrypoint ignores user-supplied `PGDATA` environment overrides and hardcodes `/var/lib/postgresql/data` as the data directory, causing immediate `FATAL` initialization/startup failures whenever the cluster is expected at another path or nested subdirectory.
 - **PROOF:** supabase/postgres#1611: Running `supabase/postgres:17.4.1.036` with `-e PGDATA=/data` fails with `FATAL: data directory "/var/lib/postgresql/data" does not exist`, and `-e PGDATA=/var/lib/postgresql/data/pgdata` fails with `FATAL: "/var/lib/postgresql/data" is not a valid data directory`. ([source](https://github.com/supabase/postgres/issues/1611))
+
+### `DB-246` — sequential_consistency_cache_staleness (`PRIMARY`)
+- **DON'T:** DO NOT assume sequential consistency or PRAM session guarantees (read-your-writes, monotonic reads/writes) prevent cross-client stale reads.
+- **WHEN:** When reading from multi-layer caches or sequentially consistent databases while other clients perform concurrent updates.
+- **WHY:** Sequential consistency relaxes real-time ordering to client order (PRAM), allowing operations to take effect logically outside their start-to-end window—so a client can read stale cached state even after another client's write has already returned in real time.
+- **PROOF:** Couchbase engineering (Assad, CBConnect21) demonstrating how Charlie's read of 4 can logically linearize before Bob's already-returned write of 5 in sequentially consistent cache systems while still satisfying PRAM session guarantees. ([source](https://www.youtube.com/watch?v=QZsM7M9hIhY))
+
+### `DB-249` — strong_consistency_availability_cost (`PRIMARY`)
+- **DON'T:** DO NOT enable real-time linearizable consistency across every operation without budgeting for inter-node communication latency and availability loss.
+- **WHEN:** When choosing consistency tiers for latency-sensitive or partition-tolerant distributed database operations.
+- **WHY:** Enforcing real-time linearizability restricts valid operation interleavings across replicas, forcing synchronous cross-node communication that raises tail latency, limits throughput scaling, and reduces availability during network partitions.
+- **PROOF:** Couchbase engineering (Assad, CBConnect21) explaining that enforcing the real-time constraint restricts legal interleavings and incurs communication overhead, whereas relaxing to PRAM/sequential consistency restores scalability and low latency. ([source](https://www.youtube.com/watch?v=QZsM7M9hIhY))
+
+### `DB-250` — event_driven_protocol_spaghetti (`PRIMARY`)
+- **DON'T:** DO NOT build complex event-driven distributed protocols as unstructured callbacks without explicit state-machine states and testable specifications.
+- **WHEN:** When implementing asynchronous message-passing distributed systems where many event types drive state transitions.
+- **WHY:** As the number of events grows, ad-hoc event handlers obscure which protocol state is active and create untestable spaghetti code; unifying explicit state machines with formal specifications (as in P/P#/Coyote) catches protocol bugs before deployment.
+- **PROOF:** DistSys Reading Group (Paper #34: Compositional Programming and Testing of Dynamic Distributed Systems) explaining how raw event-driven code loses state invariants into spaghetti code unless modeled as state machines with integrated specs in P, P#, or Coyote. ([source](https://www.youtube.com/watch?v=-dzJGsyUeGo))
+
+### `DB-263` — distributed_db_isolation_testing (`PRIMARY`)
+- **DON'T:** DO NOT treat hand-picked concurrency test suites (like `isolationtester` or Hermitage) as sufficient proof that an isolation implementation is free of serializability bugs.
+- **WHEN:** Validating a database engine's Serializable Snapshot Isolation or transactional concurrency control implementation.
+- **WHY:** Static, hand-crafted example suites only exercise anticipated 2-transaction patterns and miss subtle multi-transaction interleavings (such as 3 concurrent transactions mixing inserts, updates, and reads) that randomized generative history testing with dependency-graph cycle detection (`Elle`) immediately uncovers.
+- **PROOF:** Jepsen analysis of PostgreSQL 12.3 (Section 3.2 & 4 Discussion) by Kyle Kingsbury, showing how PostgreSQL's `isolationtester` and Martin Kleppmann's Hermitage passed while Jepsen's generative `Elle` checker immediately exposed a 9-year-old SSI bug from 2011. ([source](https://jepsen.io/analyses/postgresql-12.3))
+
+### `DB-269` — distributed_consistency_modeling (`PRIMARY`)
+- **DON'T:** DO NOT define linearizability in terms of a loosely synchronized global clock or claim sequential consistency or serializability is the strongest guarantee.
+- **WHEN:** Specifying or documenting consistency guarantees for distributed datastores and consensus-backed systems like etcd.
+- **WHY:** Sequential consistency is strictly weaker than linearizability and serializability is weaker than strict serializability; defining linearizability via loosely synchronized wall clocks implies causality violations where fast-clock nodes would have to read operations that have not yet begun.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of etcd 3.4.3 ('Consistency Documentation'), flagging etcd's October 2019 documentation errors on sequential consistency, serializability, and Herlihy & Wing linearizability. ([source](https://jepsen.io/analyses/etcd-3.4.3))
+
+### `DB-270` — etcd_transaction_constraints (`PRIMARY`)
+- **DON'T:** DO NOT issue multiple writes to the same key within a single etcd 3.0 conditional transaction.
+- **WHEN:** Constructing atomic multi-operation updates inside etcd 3.0's predicate/true-branch/false-branch transaction API.
+- **WHY:** etcd prohibits transactions from writing to the same key more than once in a single transaction, forcing workloads that append or mutate a key multiple times in one atomic unit to fail or restructure to at most one write per key.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of etcd 3.4.3 (Section 2.3 Append), noting etcd's restriction prohibiting transactions from writing the same key multiple times. ([source](https://jepsen.io/analyses/etcd-3.4.3))
+
+### `DB-278` — redis_multi_transaction_model (`PRIMARY`)
+- **DON'T:** DO NOT structure Redis MULTI blocks expecting interactive reads whose results control subsequent commands within the same transaction.
+- **WHEN:** Authoring multi-command atomic transactions in Redis or Redis-Raft using MULTI/EXEC rather than optimistic WATCH retries.
+- **WHY:** Redis MULTI does not support interactive transactions; all queued operations only execute and realize their results at commit time (EXEC), so any application logic assuming mid-transaction read values are available prior to commit will fail.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of Redis-Raft 1b3fbf6 (Section 1 Background), explaining that Redis MULTI executes operations as a non-interactive atomic batch whose results are only realized after commit. ([source](https://jepsen.io/analyses/redis-raft-1b3fbf6))
+
+### `DB-289` — distributed_sql_schema_constraints (`PRIMARY`)
+- **DON'T:** DO NOT rely on declared SQL FOREIGN KEY constraints in TiDB to enforce referential integrity at runtime.
+- **WHEN:** When designing relational schemas or migrating MySQL applications with parent-child foreign key constraints to TiDB.
+- **WHY:** Although TiDB accepts foreign key syntax in table definitions without failing, the database does not enforce foreign key constraints on writes or deletes, silently allowing orphaned or inconsistent child rows.
+- **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 1.1 ("Consistency": "although TiDB supports foreign key constraints, the database does not actually enforce them"). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-303` — sql_isolation_standards (`PRIMARY`)
+- **DON'T:** NEVER treat ANSI SQL isolation level names or vendor claims of being stronger than the standard as unambiguous protection against write-skew cycles.
+- **WHEN:** When selecting or porting isolation levels across SQL databases based on documentation or ANSI SQL standard compliance claims.
+- **WHY:** The ANSI SQL standard admits at least two incompatible interpretations (broad Adya/Liskov vs. strict Berenson et al.), letting vendors claim stronger-than-ANSI Repeatable Read while using the strict reading that legally allows Snapshot Isolation anomalies like G2-item.
+- **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' contrasts Adya & Liskov's broad formalism with Berenson et al.'s strict interpretation to explain how PostgreSQL defensively claims Repeatable Read is stronger than ANSI SQL while permitting G2-item. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-307` — storage_controller_raid_isolation (`PRIMARY`)
+- **DON'T:** DO NOT place both halves of a RAID 1 mirror on the same disk controller or rely on hardware RAID instead of cross-controller software RAID 1 in JBOD mode.
+- **WHEN:** Designing local disk redundancy for database servers using multiple HDDs and RAID 1 mirrors.
+- **WHY:** If both drives of a RAID 1 mirror sit behind a single controller, a single controller failure takes down the entire mirrored array; running two separate controllers in JBOD mode and building software RAID 1 across controllers ensures one controller failure only drops half the mirror.
+- **PROOF:** HN practitioner majidazimi in the GoCardless PostgreSQL HA cluster failure post-mortem discussion on Hacker News, detailing splitting HDDs across two separate controllers in JBOD mode for cross-controller software RAID 1. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-308` — storage_drive_vendor_diversity (`PRIMARY`)
+- **DON'T:** DO NOT populate a cross-controller RAID 1 mirror with HDDs from the same disk vendor across both controllers.
+- **WHEN:** Selecting physical HDDs to pair into cross-controller software RAID 1 mirrors for database storage.
+- **WHY:** Using identical drives from the same vendor across mirror pairs exposes both halves of the RAID 1 array to correlated firmware or manufacturing-batch failures, defeating controller-level redundancy when multiple drives fail around the same time.
+- **PROOF:** HN practitioner majidazimi in the GoCardless PostgreSQL HA cluster failure post-mortem thread on Hacker News, specifying that all HDDs are mixed from different vendors across the two controllers. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-309` — postgres_ha_failover_drills (`PRIMARY`)
+- **DON'T:** NEVER run a PostgreSQL HA cluster (such as a Pacemaker-managed stack) in production for years without executing frequent scheduled daytime failover drills (e.g., 100+ over two years).
+- **WHEN:** Operating a high-availability PostgreSQL cluster (such as Pacemaker) in production over multi-year lifespans.
+- **WHY:** Untested HA orchestration accumulates latent configuration and failover bugs (such as broken Pacemaker behaviors) that only surface during an unscheduled production outage; frequent scheduled daytime drills during low-traffic windows expose and eliminate broken HA tooling before customers are impacted.
+- **PROOF:** HN practitioner ncmncm responding to the GoCardless two-year PostgreSQL HA cluster outage post-mortem on Hacker News, noting 100+ scheduled daytime drills would have flushed out Pacemaker failure behaviors. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-310` — ha_testbed_traffic_mirroring (`PRIMARY`)
+- **DON'T:** DO NOT skip failover drills out of fear of touching production without building a full-scale production testbed replaying mirrored production traffic.
+- **WHEN:** Managing a critical database HA cluster where running live failover drills on production hardware is deemed too risky.
+- **WHY:** Avoiding production drills without an equivalent production-scale testbed receiving mirrored traffic leaves failover paths completely unverified under realistic load, guaranteeing that your first real test of failover mechanics happens during an uncontrolled live outage.
+- **PROOF:** HN practitioner ncmncm in the GoCardless PostgreSQL HA post-mortem thread on Hacker News, recommending a full-scale production testbed with mirrored traffic to run thousands of risk-free failovers over two years. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-311` — managed_database_vendor_evaluation (`PRIMARY`)
+- **DON'T:** NEVER blindly adopt a hosted or pre-baked cloud database HA solution without understanding the underlying cluster internals well enough to verify fit.
+- **WHEN:** Evaluating whether to migrate self-managed database HA infrastructure onto a hosted third-party cloud provider.
+- **WHY:** Blindly outsourcing database operations locks you into an expensive third party over which you have no control, adds hidden operational complexity, and frequently restricts access to patches, features, configuration options, and upgrades you would otherwise control.
+- **PROOF:** HN practitioner cookiecaper in the GoCardless PostgreSQL HA post-mortem discussion on Hacker News, warning against blindly trusting hosted cloud solutions without understanding how the underlying systems work. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-312` — distributed_gossip_propagation (`PRIMARY`)
+- **DON'T:** DO NOT send cluster topology or membership updates over a gossip protocol as single-shot messages without multi-delivery redundancy.
+- **WHEN:** Implementing or configuring gossip-based state and membership propagation across database cluster nodes.
+- **WHY:** Because gossip protocols lack strict precision, a single-shot broadcast can miss nodes and leave the cluster with inconsistent views of leadership or membership; repeating delivery so each node receives messages multiple times is required to ensure cluster-wide visibility.
+- **PROOF:** HN practitioner majidazimi in the GoCardless PostgreSQL HA post-mortem thread on Hacker News, noting there is no precise gossip protocol and each node should receive a message multiple times to ensure everyone sees changes. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-314` — network_vs_software_failover_design (`PRIMARY`)
+- **DON'T:** DO NOT choose floating-IP database failover under the assumption that it is easier to deploy or operate than pure software cluster discovery.
+- **WHEN:** Selecting between network-level floating IPs and software-level consensus/gossip routing for database failover architecture.
+- **WHY:** Floating-IP failover does not eliminate operational difficulty; it merely trades the need for an experienced distributed-systems designer for the equally demanding need for experienced network engineers to manage routing convergence and network failure modes.
+- **PROOF:** HN practitioner majidazimi in the GoCardless PostgreSQL HA post-mortem thread on Hacker News, comparing floating-IP vs. software coordination complexity and expertise requirements. ([source](https://news.ycombinator.com/item?id=15861952))

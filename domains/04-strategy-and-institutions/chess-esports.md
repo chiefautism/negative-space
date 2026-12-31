@@ -1,4 +1,4 @@
-# Chess, Esports & Competitive Play (`92` constraints)
+# Chess, Esports & Competitive Play (`98` constraints)
 
 > Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -95,7 +95,7 @@
 - **WHY:** Writing the move down first to take a final look violates FIDE and USCF Rule 15A regulations, which mandate executing the move on the board prior to recording it on the score sheet, exposing the player to tournament rule penalties.
 - **PROOF:** FIDE 2005 rules revision and US Chess Federation Rule 15A change effective January 1, 2007 prohibiting recording a move prior to making it. ([source](https://en.wikipedia.org/wiki/Blunder_%28chess%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (47)
+## Tier A — Empirical Failure Modes & Postmortems (51)
 
 ### `CHESS-033` — fide_two_handed_castling_ban (`PRIMARY`)
 - **DON'T:** NEVER castle using both hands simultaneously, promote a pawn with two hands, or move a piece with one hand while pressing the clock with the other.
@@ -355,6 +355,30 @@
 - **WHY:** Lack of board sight makes players unaware they weakened their king at the moment they play the move, leaving open diagonals that intersect with undefended pieces for decisive opponent checks.
 - **PROOF:** GM Ben Finegold ("The Reason People Don't Get Better At Chess") describing students who lack board sight, weaken their king without knowing the move is bad at the moment they play it, and get shocked by immediate tactical punishment like Qe5+. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
 
+### `CHESS-093` — chess_tactical_calculation_threat_scanning (`PRIMARY`)
+- **DON'T:** DO NOT calculate only your own intended moves without scanning your opponent's immediate winning responses before moving.
+- **WHEN:** During any live chess game when evaluating a candidate move, especially at club or sub-1500 rating levels.
+- **WHY:** Focusing exclusively on your own plan blinds you to one-move tactical refutations, causing you to walk directly into forced material losses that end the game regardless of your strategic ideas.
+- **PROOF:** GM Ben Finegold (GMBenjaminFinegold, "The Reason People Don't Get Better At Chess") explaining why low-rated players hang pieces every game: they think only about their own moves and never see when the opponent has a winning reply. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
+
+### `CHESS-094` — chess_king_safety_tactical_geometry (`PRIMARY`)
+- **DON'T:** NEVER weaken your king's shelter while leaving a rook undefended on an open diagonal that intersects the king's open lines.
+- **WHEN:** In the opening or middlegame whenever you push pawns near your king or place a rook on an unguarded square along an open diagonal.
+- **WHY:** The intersection of an exposed king and an undefended rook on an open diagonal creates an immediate double-attack target—such as Qe5+ checking the king and capturing the rook on the next move.
+- **PROOF:** GM Ben Finegold (GMBenjaminFinegold) citing players who unconsciously weaken their king while leaving a rook on an open diagonal, allowing the opponent to play Qe5+ check and take the rook at the intersecting line. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
+
+### `CHESS-095` — chess_postgame_tactical_remediation (`PRIMARY`)
+- **DON'T:** DO NOT move past a missed tactic or blunder after a game without memorizing the exact pattern so you stop repeating it.
+- **WHEN:** During post-game review after losing material to a tactical motif you failed to spot, particularly for players plateaued between 500 and 1500.
+- **WHY:** Simply finishing the game without locking the tactical pattern into memory guarantees you will fall into the exact same blunder in future games—and fail to weaponize it against opponents—locking you at 500–1500 indefinitely.
+- **PROOF:** GM Ben Finegold (GMBenjaminFinegold) stating that players stuck between 500 and 1500 their whole life fail to remember missed tactics after blundering, so they commit the exact same tactical blunder every game. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
+
+### `CHESS-098` — chess_opening_tactical_vigilance (`PRIMARY`)
+- **DON'T:** DO NOT relax tactical blunder checks simply because you are in a well-known early opening tabiya where you play familiar moves.
+- **WHEN:** During early opening theory lines such as the Sicilian Wing Gambit (around Bb2 or Nf3) even for titled or experienced players.
+- **WHY:** Autopilot execution in familiar opening positions lets a single oversight slip through, resulting in an immediate uncompensated rook hang and forced resignation before the real game even starts.
+- **PROOF:** GM Ben Finegold (GMBenjaminFinegold) citing IM Kamran Shirazi vs. IM Jack Peters in a well-known ~1983 Wing Gambit position (Bb2 / Nf3), where Shirazi immediately hung a rook early and had to resign. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
+
 ### `CHESS-009` — Chess Endgames & Combinatorial Game Theory (`ENCYC`)
 - **DON'T:** NEVER enter a reciprocal zugzwang configuration on the side compelled to move in king-and-pawn or elementary endgames where passing is prohibited.
 - **WHEN:** Turn-based chess endgames (especially king-and-pawn endgames and elementary checkmates such as rook and king against a lone king) where passing the turn is illegal.
@@ -379,7 +403,7 @@
 - **WHY:** Tilt induces mental and emotional confusion that shifts decision-making into a suboptimal, overly aggressive strategy, bleeding expected value to observant opponents.
 - **PROOF:** Documented poker failure mode ("tilt" / "steam", named after pinball machines flashing "TILT" and freezing flippers) routinely exploited by opponents. ([source](https://en.wikipedia.org/wiki/Tilt_%28poker%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (30)
+## Tier B — Behavioral, Cognitive & Social Mechanics (32)
 
 ### `CHESS-032` — opening_otb_defensive_complexity (`PRIMARY`)
 - **DON'T:** DO NOT play into the Fried Liver Attack (5...Nxd5 6.Nxf7!? Kxf7 7.Qf3+ Ke6 8.Nc3) over the board assuming theoretical advantage guarantees an easy hold.
@@ -446,6 +470,18 @@
 - **WHEN:** During competitive or rating-climb games in the 500 to 1500 rating bracket
 - **WHY:** Chasing an adrenaline rush by sacrificing material recklessly reinforces poor board sight and substitutes hope-chess swindles for blunder elimination, keeping players trapped between 500 and 1500.
 - **PROOF:** GM Ben Finegold ("The Reason People Don't Get Better At Chess") calling out players stuck in the 500–1500 bracket who play crazy on purpose and sacrifice material chasing an adrenaline rush to win. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
+
+### `CHESS-096` — chess_practical_decision_making_discipline (`PRIMARY`)
+- **DON'T:** DO NOT intentionally play "crazy" speculative piece sacrifices just to chase an adrenaline rush or avoid grinding a dry endgame.
+- **WHEN:** In competitive or training games when tempted to give away material on vague "compensation" instead of playing a sound, patient endgame.
+- **WHY:** Purposely giving pieces away for illusory compensation or flashy two-piece-sac thrills trains unsound habits that collapse against accurate defense, while leaving your endgame and blunder-prevention fundamentals undeveloped.
+- **PROOF:** GM Ben Finegold (GMBenjaminFinegold) identifying deliberate "crazy" play—sacrificing two pieces for an adrenaline rush and claiming vague compensation rather than patiently playing endgames—as a primary reason weaker players never improve. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
+
+### `CHESS-097` — chess_coaching_and_study_prioritization (`PRIMARY`)
+- **DON'T:** NEVER prioritize studying opening theory, positional strategy, or slight-advantage evaluation while you are still hanging queens and pieces.
+- **WHEN:** When structuring chess coaching or self-study for developing players who regularly blunder full pieces or queens.
+- **WHY:** Positional nuances, opening preparation, and slight-advantage concepts have zero causal impact on the game outcome when basic one-move blunders instantly swing a queen or rook; coaching strategy prematurely wastes effort on irrelevant details.
+- **PROOF:** GM Ben Finegold (GMBenjaminFinegold) critiquing chess coaches who teach strategy, opening knowledge, and slight advantages to students who still hang their queen every move, calling those lessons irrelevant at lower levels. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
 
 ### `CHESS-013` — Chess Endgame Composition & Analysis (`ENCYC`)
 - **DON'T:** DO NOT prune candidate winning or drawing lines using a fixed move-count horizon when solving a composed chess endgame study.

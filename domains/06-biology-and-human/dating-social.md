@@ -1,4 +1,4 @@
-# Social Dynamics, Dating & Relations (`161` constraints)
+# Social Dynamics, Dating & Relations (`172` constraints)
 
 > Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
@@ -101,7 +101,7 @@
 - **WHY:** In White v. White, the Tenth Court of Appeals of Texas reversed the 255th District Court's declaratory judgment holding a pre-marriage agreement unenforceable for lacking an exchange of community interests and rendered judgment for the enforcing spouse.
 - **PROOF:** Charles Clinton White v. Lynda White, No. 10-94-094-CV (Tex. App.—Waco Mar. 8, 1995) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (11)
+## Tier A — Empirical Failure Modes & Postmortems (17)
 
 ### `SOCIAL-110` — conversational_reactance (`PRIMARY`)
 - **DON'T:** NEVER deliver directive behavior-change feedback in a blunt 'Direct' conversational style when user autonomy is salient.
@@ -151,6 +151,42 @@
 - **WHY:** Fighting to persuade a partner and win the argument is a broken conflict system that prevents mutual understanding and turns conflict into alienation rather than a source of closeness and intimacy.
 - **PROOF:** John & Julie Gottman conflict research cited on mbg Podcast (critiquing the broken fighting system where people fight to persuade their partner they're right and win the argument). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
 
+### `SOCIAL-162` — couples_therapy_intake_alliance (`PRIMARY`)
+- **DON'T:** DO NOT step into a referee role to decide who is right or "who to nail" when distressed partners appeal directly to you.
+- **WHEN:** During initial couples therapy sessions when partners avoid looking at each other and direct their complaints toward the clinician.
+- **WHY:** Distressed couples attempt to recruit the therapist as a judge to prove one partner is vastly superior and the other is making all the mistakes, which derails therapy into adversarial blame rather than repairing partner-to-partner engagement.
+- **PROOF:** John and Julie Gottman (Big Think Clips, "Happy couples don't solve their problems") describing distressed couples who refuse to look at each other and look to the therapist "hoping that I'll serve as a referee for who to nail." ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-163` — couples_therapy_proxemic_assessment (`PRIMARY`)
+- **DON'T:** DO NOT overlook seating placement and mutual gaze behavior at intake when a couple vaguely claims they "lost something."
+- **WHEN:** The moment a distressed couple enters the therapy office and chooses seats on the couch before verbal questioning begins.
+- **WHY:** Whether partners sit shoulder-to-shoulder or cling to the far ends of a long couch while refusing eye contact reveals the depth of relational alienation and stonewalled avoidance far more reliably than vague initial complaints.
+- **PROOF:** Julie Gottman (Big Think Clips, "Happy couples don't solve their problems") detailing how she assesses distress immediately by observing whether a couple sits shoulder-to-shoulder or clings to opposite ends of her long couch without looking at each other. ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-164` — conflict_physiological_flooding (`PRIMARY`)
+- **DON'T:** NEVER continue problem-solving conversations or demand active listening once either partner becomes physiologically flooded.
+- **WHEN:** During an escalating couple disagreement when addressing or listening to a partner triggers a fight-or-flight stress response.
+- **WHY:** Physiological flooding locks the nervous system into fight-or-flight, rendering the flooded partner unable to hear or process what their spouse is actually saying and turning further discussion into unproductive escalation.
+- **PROOF:** John and Julie Gottman (Big Think Clips, "Happy couples don't solve their problems") explaining that "getting flooded" puts partners into fight-or-flight so "they're not going to be able to hear what their partner is really saying." ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-165` — devitalized_relationship_triage (`PRIMARY`)
+- **DON'T:** DO NOT treat complete silence or the absence of open arguments as relational health when partners stop discussing problems.
+- **WHEN:** When evaluating a quiet, conflict-free relationship where partners remain distant and never raise grievances with each other.
+- **WHY:** Avoiding conflict through total silence produces a "devitalized relationship" stripped of life energy and emotional connection, causing the partnership to dissolve quietly "with a whimper, not a bang" rather than from explosive fights.
+- **PROOF:** John and Julie Gottman (Big Think Clips, "Happy couples don't solve their problems") identifying distant, silent couples who never talk about problems as a "devitalized relationship" that ends with a whimper rather than a bang. ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-166` — dual_career_parallel_lives (`PRIMARY`)
+- **DON'T:** DO NOT allow dual-career daily routines to drift into parallel schedules where partners share under 10% of an evening in the same room.
+- **WHEN:** In dual-career households managing demanding workdays where partners coexist under one roof without intentional overlap.
+- **WHY:** Spending less than 10% of a typical evening together turns partners into "two railroad tracks, never crossing one another," starving daily connection until the relationship quietly erodes and ends with a whimper.
+- **PROOF:** John and Julie Gottman (Big Think Clips, "Happy couples don't solve their problems") citing the Sloan study of dual-career couples spending less than 10% of typical evenings in the same room and living parallel lives. ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-171` — identity_marriage_expectation_load (`PRIMARY`)
+- **DON'T:** DO NOT treat the Maslow-top "identity marriage"—expecting one partner to power your self-actualization—as an easily sustainable baseline.
+- **WHEN:** When couples feel chronically unfulfilled despite stable lives while expecting one spouse to be lover, co-parent, equal, and growth coach.
+- **WHY:** Marriage evolved from survival production to pleasure service to an identity-fulfillment peak ("top of Mount Olympus") where the air is thin and very few succeed, making everyday life feel like failure under unrealistic demands.
+- **PROOF:** Esther Perel (Greatness Clips - Lewis Howes) citing marriage researcher Eli Finkel's "top of the Olympus" analogy and tracing marriage's shift from production to service to Maslow-ladder identity fulfillment. ([source](https://www.youtube.com/watch?v=LZSGXjMnpsU))
+
 ### `SOCIAL-001` — group_collaboration (`ENCYC`)
 - **DON'T:** NEVER assign a new or complex task to a group—especially online or distributed teams—without visible individual accountability.
 - **WHEN:** Structuring new, complex, or distributed/online group work where individual outputs are merged without personal visibility.
@@ -169,7 +205,7 @@
 - **WHY:** Indirect non-active resistance degrades execution and breeds chronic worker frustration, destroys team unity and productivity, and—when practiced by managers—actively stifles team creativity.
 - **PROOF:** "passive measures, such as pouting, stubbornness, procrastination, inefficiency, and passive obstructionism... resistance is exhibited by indirect behaviors such as procrastination, forgetfulness, and purposeful inefficiency, especially in reaction to demands by authority figures... Passive-aggressive behavior in the workplace can lead to conflict and damage team unity and productivity. If ignored, it could result in decreased efficiency and frustration among workers. If managers are passive-aggressive, it can end up stifling team creativity." ([source](https://en.wikipedia.org/wiki/Passive-aggressive_behavior))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (134)
+## Tier B — Behavioral, Cognitive & Social Mechanics (139)
 
 ### `SOCIAL-006` — apologies (`PRIMARY`)
 - **DON'T:** DO NOT reply "It's OK" when accepting an apology for an avoidable minor offense that you do not actually consider acceptable.
@@ -698,6 +734,36 @@
 - **WHEN:** When unresolved disagreements recur and create emotional distance or mutual incomprehension between partners.
 - **WHY:** Casting a partner as a stranger during conflict entrenches estrangement and forfeits conflict's primary function in stable, happy couples: generating mutual understanding, closeness, and intimacy.
 - **PROOF:** John & Julie Gottman book thesis discussed on mbg Podcast (moving couples away from fighting that casts the partner as a stranger and toward mutual understanding for closeness and intimacy). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
+
+### `SOCIAL-167` — intimacy_vs_erotic_desire (`PRIMARY`)
+- **DON'T:** DO NOT assume that building high emotional intimacy, safety, and closeness will automatically generate or preserve erotic desire.
+- **WHEN:** In long-term committed relationships where partners deeply love and trust each other yet experience declining sexual desire.
+- **WHY:** Security, predictability, and familiarity ("home") conflict with the adventure, mystery, risk, and surprise ("journey") that fuel desire; optimizing purely for closeness can unintentionally extinguish erotic tension.
+- **PROOF:** Esther Perel (TED, "The secret to desire in a long-term relationship") challenging the belief that good intimacy guarantees good sex and framing desire as the tension between security and mystery. ([source](https://www.youtube.com/watch?v=sa0RUmGTCYY))
+
+### `SOCIAL-168` — erotic_vitality_interventions (`PRIMARY`)
+- **DON'T:** DO NOT rely on surface novelty props like toys and lingerie to rescue a relationship suffering from a structural crisis of desire.
+- **WHEN:** When a long-term couple tries to reignite fading sexual passion without addressing the balance between predictability and mystery.
+- **WHY:** Treating desire as an automatic given solvable by props ignores the core existential tension between comfort and edge, leaving couples frustrated when toys and lingerie fail to create genuine surprise, risk, or awe.
+- **PROOF:** Esther Perel (TED, "The secret to desire in a long-term relationship") warning against assuming desire is a given that "toys and lingerie are going to save us with." ([source](https://www.youtube.com/watch?v=sa0RUmGTCYY))
+
+### `SOCIAL-169` — paradoxical_partner_expectations (`PRIMARY`)
+- **DON'T:** DO NOT demand that a single partner simultaneously provide total predictability and total surprise, replacing an entire village.
+- **WHEN:** In modern long-lifespan committed partnerships attempting to combine domestic partnership, friendship, and lifelong erotic passion.
+- **WHY:** Asking one person to supply belonging, continuity, best-friendship, comfort, and transcendent mystery all at once forces contradictory demands onto one bond, producing chronic disappointment and a modern crisis of desire.
+- **PROOF:** Esther Perel (TED, "The secret to desire in a long-term relationship") describing how modern couples live twice as long and demand from one partner what once an entire village provided—comfort and edge, predictability and surprise. ([source](https://www.youtube.com/watch?v=sa0RUmGTCYY))
+
+### `SOCIAL-170` — cross_cultural_relationship_assessment (`PRIMARY`)
+- **DON'T:** DO NOT judge whether a marriage is happy or thriving solely by modern Western norms of couch-side emotional sharing and passion.
+- **WHEN:** When assessing or counseling couples from diverse cultural or generational backgrounds whose parents defined marriage around stability.
+- **WHY:** Across many cultures and older generations, thriving means health, food security, children, good jobs, and community respect; imposing hyper-individualistic emotional-confession metrics misdiagnoses functional bonds and overlooks inherited expectations.
+- **PROOF:** Esther Perel (Greatness Clips - Lewis Howes, "The SECRET To DESIRE In A Long-Term Relationship") contrasting cross-cultural definitions of thriving (health, children, community respect) with modern couch-side emotional validation. ([source](https://www.youtube.com/watch?v=LZSGXjMnpsU))
+
+### `SOCIAL-172` — creative_couple_vitality (`PRIMARY`)
+- **DON'T:** DO NOT optimize a long-term relationship exclusively for stability and solidness at the expense of relational creativity and spark.
+- **WHEN:** When evaluating or guiding long-term couples who appear stable and secure on the surface yet feel stagnant and uninspiring.
+- **WHY:** Long-term couples who actually sustain vitality and inspire others are "creative" rather than merely "stable" or "solid"; equating a good partnership solely with solidity extinguishes the generative spark that keeps desire alive.
+- **PROOF:** Esther Perel (Greatness Clips - Lewis Howes) explaining her 10–15 year inquiry into "creative couples," explicitly distinguishing relational creativity and spark from merely being "stable" and "solid." ([source](https://www.youtube.com/watch?v=LZSGXjMnpsU))
 
 ### `SOCIAL-004` — abuse_and_agency (`ENCYC`)
 - **DON'T:** DO NOT treat an abuse victim's emotional attachment to or return to a perpetrator as evidence of consent or lack of severe harm.

@@ -1,4 +1,4 @@
-# Parenting & Child Development (`97` constraints)
+# Parenting & Child Development (`112` constraints)
 
 > Whole-language failures, learned helplessness, fixed-mindset praise & SIDS  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
@@ -155,7 +155,7 @@
 - **WHY:** The triad can arise from non-abusive mechanisms—including respiratory abnormalities causing hypoxia and brain swelling, naturally occurring retinal hemorrhage, or non-specific intracranial pathology—while independent-witness shaking cases show lower triad rates and retinal hemorrhage odds (78–85% AHT vs. 5% non-AHT) rely on contested methodology.
 - **PROOF:** 2023 evidence-based medicine review of SBS/AHT finding the diagnostic triad insufficient to infer shaking or abuse. ([source](https://en.wikipedia.org/wiki/Shaken_baby_syndrome))
 
-## Tier A — Empirical Failure Modes & Postmortems (32)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `PED-052` — crisis_youth_stress_psychology (`PRIMARY`)
 - **DON'T:** DO NOT model or triage learner stress in humanitarian crises as purely emotional symptoms without addressing structural barriers.
@@ -259,6 +259,60 @@
 - **WHY:** Unlike discretionary privileges such as television or bedtime stories, food and water are essential physiological needs; making sustenance contingent on behavior crosses basic care boundaries.
 - **PROOF:** Parenting.SE Q51 +32 answer on privilege removal explicitly draws the hard boundary: "No food at all is going too far - they still need food and water!" ([source](https://parenting.stackexchange.com/questions/51/what-are-some-suggestions-for-punishing-a-child))
 
+### `PED-099` — prenatal_and_infant_stimulation (`PRIMARY`)
+- **DON'T:** DO NOT pile on prenatal or infant enrichment—such as playing classical music in utero ("Mozart effect") or crowding a crib with toys—expecting linear gains in IQ or math brilliance.
+- **WHEN:** When designing sensory and cognitive environments for a fetus or infant in a typical non-deprived household.
+- **WHY:** Brain development follows a threshold model rather than a linear dose-response curve; roughly 98% of families already clear the minimum stimulation threshold over deprivation, so escalating enrichment ("if a little is good, a ton is better") yields zero extra trait or intelligence gains while fueling parental anxiety.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") explicitly debunking the Mozart effect and crib-toy over-stimulation by noting that 98% of families already exceed the brain's developmental stimulation threshold. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-100` — pediatric_disability_attribution (`PRIMARY`)
+- **DON'T:** NEVER blame your personal brand or style of parenting when a child presents with a developmental disability or difficult innate trait.
+- **WHEN:** When a child is diagnosed with a developmental disability or exhibits persistent behavioral or neurodevelopmental challenges.
+- **WHY:** Neuroimaging, behavioral genetics, and neuropsychology show that innate traits and disabilities do not stem from ordinary parenting variation; self-blame drives parents into clinics with severe guilt and diverts effort into futile self-punishment instead of appropriate environmental accommodation.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") reporting from clinical practice that modern parents arrive with severe guilt believing they caused a child's disability when behavioral genetics proves otherwise. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-101` — family_neighborhood_and_peer_selection (`PRIMARY`)
+- **DON'T:** NEVER prioritize micro-optimizing inside-the-home parenting tactics over selecting the neighborhood, school, peer group, and community resources available to your child.
+- **WHEN:** When making major family decisions about where to live, which schools to choose, and which community or adult networks surround your child.
+- **WHY:** Out-of-home influences—specifically peer groups, other adults, neighborhoods, schools, and broader community resources—shape a child's life course far more powerfully than inside-the-home parenting practices once basic care is met.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") citing Judith Rich Harris's 1996 book The Nurture Assumption on why where a family chooses to live outweighs anything done inside the home. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-102` — adolescent_and_young_adult_parenting (`PRIMARY`)
+- **DON'T:** DO NOT attempt to engineer or overhaul a teenager's (age 15+) or adult child's (age 21+) core psychological traits and personality through in-home parenting.
+- **WHEN:** When parenting adolescents aged 15 and older or young adults past age 21 whose innate temperament or habits clash with parental expectations.
+- **WHY:** Replicated twin studies show within-family parenting accounts for only 6% of behavioral variation after age 15 and 0% of any psychological trait after age 21; attempting trait-level control at these ages fails against genetic emergence and damages the parent-child relationship.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") citing replicated twin follow-up studies showing within-family parenting explains 6% of behavioral variance after age 15 and 0% of any psychological trait after age 21. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-103` — developmental_influence_calibration (`PRIMARY`)
+- **DON'T:** NEVER assume the parental behavioral leverage you had before age 7 persists at the same strength during ages 7–12 and adolescence.
+- **WHEN:** When transitioning parenting strategies from early childhood (under age 7) into middle childhood (ages 7–12) and the teen years.
+- **WHY:** Twin-study data shows parental influence peaks below age 7, drops dramatically between ages 7 and 12, and shrinks to 6% after 15; refusing to recalibrate expectations leads parents to mistake normal developmental autonomy for parenting failure.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") detailing twin-study variance trajectories: peak influence below age 7, sharp drop from 7 to 12, and 6% after age 15. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-104` — cognitive_knowledge_vs_trait_training (`PRIMARY`)
+- **DON'T:** DO NOT conflate teaching your child specific knowledge through environmental exposure with reshaping their innate traits, abilities, makeup, or personality.
+- **WHEN:** When structuring academic tutoring, enrichment activities, or skill exposure for a developing child.
+- **WHY:** Environmental exposure reliably determines what knowledge a child acquires, but it does not alter their underlying traits, abilities, or personality; conflating knowledge acquisition with trait engineering sets unrealistic expectations that instruction can rewrite innate temperament.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") concluding with the explicit boundary between environmental exposure (what a child knows) and non-malleable genetic makeup (traits, abilities, personality). ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-105` — child_welfare_baseline_threshold (`PRIMARY`)
+- **DON'T:** DO NOT treat behavioral-genetics limits as an excuse to neglect basic shepherd duties of adequate nutrition, physical safety, and non-abusive, non-deprived "pastures."
+- **WHEN:** When interpreting behavioral-genetics findings about the limits of parenting influence on child outcomes.
+- **WHY:** While stylistic variation above baseline is trivial, abuse, neglect, malnutrition, and severe deprivation fall below the developmental threshold and genuinely harm children; failing to secure nourishment, safety, and healthy environments undermines normal brain development.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") framing the shepherd model and citing Judith Rich Harris's explicit caveat ("Short of abuse, neglect, or malnutrition"). ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-108` — adhd_performance_vs_information_framing (`PRIMARY`)
+- **DON'T:** DO NOT lecture, explain, or pile on more knowledge when an ADHD child or teen fails to complete tasks or keep promises.
+- **WHEN:** When a child or teen with ADHD knows what is expected of them yet repeatedly fails to execute tasks or follow through on commitments.
+- **WHY:** ADHD is a performance disorder (a deficit in doing what you know) rather than an information deficit disorder, so throwing more knowledge or nagging at the child fails to trigger action and leaves tasks unfinished.
+- **PROOF:** Russell Barkley, PhD ('Parenting the Child or Teen with ADHD - Talk Less, Touch More (part 1)') explains from family-interaction research that ADHD is a performance disorder, not an information deficit, so throwing more knowledge or lecturing does not get kids moving on commitments. ([source](https://www.youtube.com/watch?v=LolLVSFdm7g))
+
+### `PED-109` — adhd_verbal_working_memory_directives (`PRIMARY`)
+- **DON'T:** NEVER deliver lengthy, multi-clause verbal instructions expecting a child or teen with ADHD to hold them in mind and comply.
+- **WHEN:** When giving behavioral commands or multi-step expectations to a child or teen with ADHD during everyday household routines.
+- **WHY:** Executive function impairments in ADHD include a verbal working memory deficit that limits language's power to control behavior; flooding the child with long verbiage forces directives through their weakest cognitive channel and causes compliance breakdown.
+- **PROOF:** Russell Barkley, PhD ('Parenting the Child or Teen with ADHD - Talk Less, Touch More (part 1)') highlights that ADHD carries a verbal working memory deficit, making extended verbiage ineffective for controlling behavior compared to brief, abbreviated statements. ([source](https://www.youtube.com/watch?v=LolLVSFdm7g))
+
 ### `PED-008` — assessment_cognitive_load (`ENCYC`)
 - **DON'T:** NEVER make negative group stereotypes salient while framing difficult, high-stakes tasks as diagnostic of innate ability.
 - **WHEN:** Difficult academic tasks where examinees value success, identify strongly with a negatively stereotyped group, or expect discrimination.
@@ -349,7 +403,7 @@
 - **WHY:** Although targets may internalize positive labels, subsequent researchers have repeatedly failed to replicate Rosenthal and Jacobson's original finding of a strong, statistically significant Pygmalion effect, making expectation-only interventions unreliable.
 - **PROOF:** Failed social-psychology replications of Robert Rosenthal and Lenore Jacobson's "Pygmalion in the Classroom". ([source](https://en.wikipedia.org/wiki/Pygmalion_effect))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (40)
+## Tier B — Behavioral, Cognitive & Social Mechanics (46)
 
 ### `PED-023` — adolescent_discipline (`PRIMARY`)
 - **DON'T:** DO NOT punish an adolescent for prior lying at the moment they voluntarily confess it to bring you into the situation honestly.
@@ -560,6 +614,42 @@
 - **WHEN:** When a nearly 3-year-old escalates to hitting, throwing, or deliberately soiling pants whenever exhausted parents disengage or talk to each other.
 - **WHY:** Deliberate provocation like pooping in pants signals attachment panic and an inability to self-regulate or name emotions; sudden withdrawal confirms fears of losing the parent, whereas micro-departures (stepping away while talking and returning within seconds to minutes) build confidence to play alone.
 - **PROOF:** Parenting.SE #20490: Nearly 3-year-old boy played with parents for hours until they tired or spoke to each other, then hit, threw objects, and deliberately pooped in his underpants when disengaged or put in his room. ([source](https://parenting.stackexchange.com/questions/20490/3-year-old-boy-wants-constant-attention-hits-and-deliberately-poops-in-underpan))
+
+### `PED-098` — parenting_mindset_clinical_guilt (`PRIMARY`)
+- **DON'T:** DO NOT adopt an "engineering" or blank-slate model of parenting that assumes you can design your child's personality, IQ, or academic achievement traits.
+- **WHEN:** When raising children or planning developmental goals from infancy through adolescence.
+- **WHY:** Children are born with over 400 emerging psychological traits rather than as blank slates; treating yourself as an engineer makes you feel personally responsible for everything that goes right or wrong, generating intense, unwarranted clinical guilt.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") citing 20 years of behavioral genetics, neuroimaging, and Steven Pinker's The Blank Slate: parents who view themselves as engineers rather than shepherds carry unprecedented clinical guilt when outcomes diverge from their plans. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-106` — extended_family_trait_expectations (`PRIMARY`)
+- **DON'T:** DO NOT expect your child's emerging personality and traits to mirror only the two parents rather than recombining traits from across your extended family line.
+- **WHEN:** When a child displays temperament, abilities, or quirks that neither parent personally exhibits.
+- **WHY:** A child is a unique genetic mosaic of the extended family line rather than a direct copy of the parents or moldable clay; expecting parental replication causes bewilderment, misattribution, and friction when unfamiliar family-line traits emerge.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") describing a child as a "genetic mosaic of your extended family" with 400+ emerging traits rather than a blank slate written by parents. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-107` — home_parenting_style_overoptimization (`PRIMARY`)
+- **DON'T:** DO NOT agonize over minor stylistic differences in non-abusive, non-neglectful home parenting as if small in-home tweaks determine your child's life course.
+- **WHEN:** When choosing between mainstream, non-deprived parenting philosophies or second-guessing everyday household routines.
+- **WHY:** Short of abuse, neglect, or malnutrition, within-home parenting differences represent trivial variation compared to out-of-home peer/community ecosystems and genetics; obsessing over minor home techniques burns out parents without shifting long-term psychological traits.
+- **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") citing Judith Rich Harris's finding that beyond abuse, neglect, or malnutrition, within-home parenting differences are "just trivial variation." ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-110` — adhd_parent_proximity_enforcement (`PRIMARY`)
+- **DON'T:** DO NOT stand stationary across the room and yell, scream, nag, remind, or cajole an ADHD child or teen to get them moving.
+- **WHEN:** When a parent tries to initiate task compliance from across a room because getting up and walking over feels harder than calling out.
+- **WHY:** Relying on remote yelling and nagging is a parental convenience trap that substitutes volume for physical presence; without getting up to go to the child and enforce action effectively, the executive-function-impaired child tunes out the noise and stays immobile.
+- **PROOF:** Russell Barkley, PhD ('Parenting the Child or Teen with ADHD - Talk Less, Touch More (part 1)') identifies parental inertia—standing still to yell, scream, nag, remind, and cajole rather than getting up to go to the child—as a key reason parents over-talk ineffectively. ([source](https://www.youtube.com/watch?v=LolLVSFdm7g))
+
+### `PED-111` — adhd_tactile_attention_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT rely on speech alone without pairing abbreviated statements with physical contact when redirecting a child or teen with ADHD.
+- **WHEN:** When you need to break through inattention and get an important behavioral point across to a child or teen with ADHD.
+- **WHY:** An ADHD child's attention system filters out pure verbal verbiage; skipping physical touch removes the immediate sensory connection needed to anchor attention, reducing the influence of your message and lowering compliance.
+- **PROOF:** Russell Barkley, PhD ('Parenting the Child or Teen with ADHD - Talk Less, Touch More (part 1)') advises parents to 'talk less and touch more,' pairing shortened messages with physical contact to establish connection and make directives influential. ([source](https://www.youtube.com/watch?v=LolLVSFdm7g))
+
+### `PED-112` — adhd_parental_excess_talking (`PRIMARY`)
+- **DON'T:** NEVER allow your own unmonitored verbal output—especially if you also have ADHD—to turn behavioral redirection into a monologue.
+- **WHEN:** When a parent who shares ADHD traits such as excessive talking attempts to correct, remind, or negotiate with an ADHD child or teen.
+- **WHY:** Excessive talking is a common adult ADHD symptom presentation; when an over-verbalizing parent talks at length to an attention- and verbal-working-memory-impaired child, the parent's symptom collides with the child's deficit and guarantees tuned-out non-compliance.
+- **PROOF:** Russell Barkley, PhD ('Parenting the Child or Teen with ADHD - Talk Less, Touch More (part 1)') notes that parents often talk excessively because they share the same ADHD disorder as their child, where excessive talking is part of the symptom presentation. ([source](https://www.youtube.com/watch?v=LolLVSFdm7g))
 
 ### `PED-040` — family_systems_parentification (`ENCYC`)
 - **DON'T:** NEVER require a young child to provide and prepare family meals alone or shoulder adult household maintenance burdens.

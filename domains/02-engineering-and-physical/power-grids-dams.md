@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`86` constraints)
+# Power Grids, Blackouts & Dams (`100` constraints)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
 
 ### `GRID-001` — backup_power_flood_resilience (`PRIMARY`)
 - **DON'T:** Do NOT mount emergency backup power generators on low concrete foundations (such as 2 feet above grade) at sites with a history of repeated flooding.
@@ -197,6 +197,66 @@
 - **WHY:** Under Natural Gas Act Section 5 review in the D.C. Circuit, wholesale importation of discounting rules from other pipelines' orders without an adequate explanation for why the target pipeline's selective discounting is discriminatory, unjust, and unreasonable fails judicial review and results in vacatur of the orders.
 - **PROOF:** Williston Basin Interstate Pipeline Co. v. FERC, 358 F.3d 45 (D.C. Cir. 2004-02-20): D.C. Circuit granted Williston's petition and vacated two FERC NGA § 5 orders for failing to provide an adequate explanation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `GRID-087` — under_frequency_load_shedding (`PRIMARY`)
+- **DON'T:** DO NOT delay manual or automatic load shedding once grid frequency falls below 59.4 Hz on a 60 Hz system
+- **WHEN:** During an extreme generation-demand deficit when remaining online generators are bogged down by excess system load
+- **WHY:** Once frequency drops below 59.4 Hz (1% below nominal 60 Hz), power plant protective relays start a countdown and trip generators offline if frequency does not recover within 9 minutes, triggering a cascading frequency drop that disconnects every generator on the grid.
+- **PROOF:** Practical Engineering ("How Long Would Society Last During a Total Grid Collapse?") citing the February 2021 Texas winter storm, where grid frequency stayed below 59.4 Hz for over 4 minutes—less than five minutes short of the 9-minute relay trip threshold that would have caused total collapse. ([source](https://www.youtube.com/watch?v=_OpC4fH3mEk))
+
+### `GRID-088` — generation_winterization_reliability (`PRIMARY`)
+- **DON'T:** NEVER leave power plants and their supporting fuel or auxiliary infrastructure unweatherized against freezing temperatures
+- **WHEN:** Operating power generation fleets and fuel/auxiliary supply chains in regions exposed to severe winter storms and cold snaps
+- **WHY:** Freezing weather simultaneously drives massive residential heating demand while knocking unprotected plants and supporting infrastructure offline, creating an unmanageable supply shortfall that forces widespread customer disconnections and pushes the grid toward total collapse.
+- **PROOF:** Practical Engineering ("How Long Would Society Last During a Total Grid Collapse?") analyzing the February 2021 Texas power crisis, where unweatherized power plants and supporting infrastructure failed simultaneously during extreme cold. ([source](https://www.youtube.com/watch?v=_OpC4fH3mEk))
+
+### `GRID-089` — geomagnetic_induced_current_protection (`PRIMARY`)
+- **DON'T:** DO NOT assume high-voltage transmission lines and static compensators are immune to earth-surface currents over hard-rock geology
+- **WHEN:** Operating bulk AC transmission networks across poorly conductive bedrock shields during solar flares and coronal mass ejections
+- **WHY:** Rapidly compressed geomagnetic fields induce surface electric currents that cannot dissipate into resistive hard rock, forcing them onto transmission lines where they first trip static compensators offline and trigger cascading regional blackouts.
+- **PROOF:** Practical Engineering ("The Most Confusing Part of the Power Grid") citing the March 1989 geomagnetic storm over Quebec's hard-rock shield, where induced currents tripped seven static compensators first and blacked out much of Hydro-Quebec for nine hours. ([source](https://www.youtube.com/watch?v=ZwkNTwWJP5k))
+
+### `GRID-091` — grid_black_start_restoration (`PRIMARY`)
+- **DON'T:** NEVER re-energize transmission lines, substations, and consumer loads in an arbitrary order after a widespread grid collapse
+- **WHEN:** Restoring bulk electricity service following a total blackout or loss of major interconnected sections of the transmission grid
+- **WHY:** A de-energized grid is acutely sensitive to demand steps during restoration; reconnecting loads or lines out of sequence overwhelms the fragile initial generation before frequency and voltage stabilize, collapsing the recovering system back into a blackout.
+- **PROOF:** The Electric Brit ("How to Restart the Grid after total collapse") explaining why massive grid failures require strict black start sequencing rather than switching sections back on in any order. ([source](https://www.youtube.com/watch?v=22T9-oknmLM))
+
+### `GRID-092` — inverter_black_start_and_islanding (`PRIMARY`)
+- **DON'T:** DO NOT rely on grid-following solar, wind, or battery inverters to anchor an islanded microgrid or initiate a black start
+- **WHEN:** Restarting a blacked-out grid section or operating an isolated electrical island without an online synchronous generator or grid-forming unit
+- **WHY:** Grid-following inverters have no spinning mass and require a pre-existing stable grid frequency and voltage signal to latch onto; without a synchronous turbine or grid-forming inverter acting as the reference locomotive, they cannot export power at all.
+- **PROOF:** The Electric Brit ("How to Restart the Grid after total collapse") contrasting grid-following DC-to-AC inverters (which need an external reference like train carriages needing a locomotive) against grid-forming inverters and synchronous turbines that set their own 50 Hz reference. ([source](https://www.youtube.com/watch?v=22T9-oknmLM))
+
+### `GRID-093` — grid_frequency_inertia_planning (`PRIMARY`)
+- **DON'T:** NEVER displace synchronous spinning generation with zero-inertia inverter resources without maintaining adequate physical or synthetic inertia
+- **WHEN:** Operating an AC power grid with high inverter-based penetration exposed to sudden generator trips or rapid demand surges
+- **WHY:** Physical inertia in spinning turbines resists instantaneous speed changes and buys crucial seconds for grid controls to respond; without sufficient real or synthetic inertia, a sudden supply-demand imbalance swings frequency too fast and too far, triggering a blackout.
+- **PROOF:** The Electric Brit ("How to Restart the Grid after total collapse") explaining how spinning turbine mass buys critical seconds during sudden imbalances, whereas battery, solar, and most wind systems lack moving parts and inertia. ([source](https://www.youtube.com/watch?v=22T9-oknmLM))
+
+### `GRID-094` — grid_protection_relay_configuration (`PRIMARY`)
+- **DON'T:** NEVER leave protection relays or grid control equipment deployed with unverified or improperly configured trip settings
+- **WHEN:** Commissioning, maintaining, or modifying protection and control equipment on bulk transmission and urban distribution networks
+- **WHY:** Incorrectly set protection equipment misclassifies routine transients or local events and trips healthy transmission or generation assets offline prematurely, escalating localized anomalies into widespread urban blackouts.
+- **PROOF:** The Electric Brit ("How to Restart the Grid after total collapse") citing the 2003 London blackout caused by incorrectly set grid equipment. ([source](https://www.youtube.com/watch?v=22T9-oknmLM))
+
+### `GRID-095` — inverter_ride_through_configuration (`PRIMARY`)
+- **DON'T:** NEVER allow utility-scale solar and inverter-based resources to run uncoordinated power-conversion trip algorithms across a transmission grid
+- **WHEN:** Operating grids where inverter-based solar and battery plants supply substantial peak share (16% to over 33% of generation) during routine line or plant faults
+- **WHY:** Even without physical damage at the solar plants, disparate inverter algorithms and configuration settings react unexpectedly to a single localized grid disturbance and trip en masse, magnifying a minor 300 MW fault into a multi-gigawatt generation loss within seconds.
+- **PROOF:** Practical Engineering ("Connecting Solar to the Grid is Harder Than You Think") detailing the June 4, 2022 Odessa, Texas disturbance, where a single 300 MW lightning arrestor fault caused distant solar inverters to trip simultaneously, losing 2,500 MW and dropping frequency to 59.7 Hz. ([source](https://www.youtube.com/watch?v=7G4ipM2qjfw))
+
+### `GRID-097` — transmission_voltage_transformation (`PRIMARY`)
+- **DON'T:** DO NOT feed steady direct current into standard electromagnetic transformers expecting voltage step-up or step-down transformation
+- **WHEN:** Stepping generation voltage up for low-loss long-distance transmission or stepping it down at substations for safe distribution
+- **WHY:** Transformers operate via electromagnetic induction between adjacent coils driven by continuously alternating current; if current does not vary as in steady DC, no secondary voltage is induced and voltage cannot be stepped up or down across the AC grid.
+- **PROOF:** Practical Engineering ("How Does the Power Grid Work?") explaining why bulk grids use 60 Hz AC rather than DC: a transformer relies on varying voltage in one coil to induce voltage in the other, which fails with steady DC. ([source](https://www.youtube.com/watch?v=v1BMWczn7JM))
+
+### `GRID-099` — grid_power_quality_and_regulation (`PRIMARY`)
+- **DON'T:** DO NOT allow substation voltage or AC grid frequency to drift outside tight nominal parameters under fluctuating demand
+- **WHEN:** Regulating substation output voltage and generator frequency for interconnected industrial, commercial, and residential loads
+- **WHY:** Connected equipment is engineered around strict nominal voltage and 60 Hz/50 Hz frequency tolerances; voltage excursions cause destructive brownouts or surges, while frequency deviations corrupt oscillation-counting timing hardware and destabilize connected loads.
+- **PROOF:** Practical Engineering ("How Does the Power Grid Work?") detailing the grid's power-quality mandate, noting that voltage swings cause damaging brownouts or surges and many devices count AC oscillations to keep time. ([source](https://www.youtube.com/watch?v=v1BMWczn7JM))
+
 ### `GRID-007` — grid_communications_resilience (`ENCYC`)
 - **DON'T:** DO NOT depend on short-wave (HF) radio as an unbacked emergency communication link for daylight-side grid or remote energy operations during active solar cycles.
 - **WHEN:** Solar flare electromagnetic bursts irradiating the daylight side of Earth's upper atmosphere with extreme ultraviolet (EUV) and X-ray radiation.
@@ -347,7 +407,7 @@
 - **WHY:** Geomagnetically induced currents energize long metallic conductors directly to hazardous potentials and currents, igniting facility fires and electrocuting operators at terminals.
 - **PROOF:** Carrington Event (September 1859), which disabled parts of the US telegraph network, started fires, and electrically shocked telegraph operators. ([source](https://en.wikipedia.org/wiki/Geomagnetic_storm))
 
-## Tier A — Empirical Failure Modes & Postmortems (29)
+## Tier A — Empirical Failure Modes & Postmortems (33)
 
 ### `GRID-056` — adversarial_substation_hardening (`PRIMARY`)
 - **DON'T:** NEVER rely on deterministic load-based (DLB) station hardening against adaptive adversaries even when it matches minimax performance on average.
@@ -450,6 +510,30 @@
 - **WHEN:** Following large perturbations that cause a node failure in a high-voltage transmission grid (such as the Italian high-voltage power grid) equipped with line protection mechanisms.
 - **WHY:** When a node fails, power flow redistributes immediately across surviving transmission lines; if control ignores overflow constraints, the redistributed flow activates per-line protection relays and triggers a cascading sequence of line failures alongside loss of synchrony.
 - **PROOF:** Multilayer control of synchronization and cascading failures in power grids (arXiv:2312.16508v1): study of the Italian high-voltage power grid shows post-node-failure flow redistribution activates per-line protection mechanisms, requiring an overflow-aware multilayer proportional-integral control formulation. ([source](http://arxiv.org/abs/2312.16508v1))
+
+### `GRID-090` — ac_reactive_power_management (`PRIMARY`)
+- **DON'T:** NEVER size or operate AC transmission capacity assuming only devices that actively consume real energy drive current flow on the grid
+- **WHEN:** Managing alternating-current power flow and equipment loading across transmission lines serving diverse end-user devices
+- **WHY:** Specific grid-connected devices force generators and transmission lines to produce and shuttle power through the system without actually consuming it, consuming grid capacity and causing unexpected system behavior under disturbance.
+- **PROOF:** Practical Engineering ("The Most Confusing Part of the Power Grid") demonstrating on a shop grid model that certain AC-connected devices force the grid to produce and move power back and forth even without consuming it. ([source](https://www.youtube.com/watch?v=ZwkNTwWJP5k))
+
+### `GRID-096` — contingency_reserve_and_loss_protection (`PRIMARY`)
+- **DON'T:** DO NOT size system redundancy and Resource Loss Protection Criteria solely around the capacity of the single largest physical plant fault
+- **WHEN:** Calculating contingency reserves and N-1 protection margins in grids with high penetrations of inverter-based generation
+- **WHY:** Correlated inverter-control responses across geographically dispersed solar plants can multiply a single localized fault by more than 8x within seconds, exhausting conventional single-contingency reserves and forcing emergency customer load shedding if a second fault occurs.
+- **PROOF:** Practical Engineering ("Connecting Solar to the Grid is Harder Than You Think") showing how the 300 MW Odessa lightning arrestor failure multiplied into a 2,500 MW loss (~5% of Texas demand) that nearly breached ERCOT's Resource Loss Protection Criteria. ([source](https://www.youtube.com/watch?v=7G4ipM2qjfw))
+
+### `GRID-098` — generation_dispatch_and_ramping (`PRIMARY`)
+- **DON'T:** NEVER treat large baseload thermal power plants as rapid-response peaking units to balance sudden load or renewable fluctuations
+- **WHEN:** Dispatching real-time generation across mixed portfolios of slow baseload plants, peaking plants, and intermittent wind or solar resources
+- **WHY:** Large baseload units require hours, days, or weeks to start up and shut down; relying on them to chase rapid demand changes or unpredictable wind and solar sloshes creates severe real-time supply-demand mismatches that destabilize grid frequency.
+- **PROOF:** Practical Engineering ("How Does the Power Grid Work?") noting that large power plants take hours, days, or even weeks to start up and shut down while wind and solar create irregular power sloshes. ([source](https://www.youtube.com/watch?v=v1BMWczn7JM))
+
+### `GRID-100` — real_time_grid_balancing (`PRIMARY`)
+- **DON'T:** NEVER design real-time grid operations assuming electricity can be stored natively on AC lines or that users will give advance notice before drawing load
+- **WHEN:** Forecasting and dispatching generation across wide-area AC interconnections serving uncoordinated consumer loads
+- **WHY:** Unlike water or gas utilities, an AC grid cannot buffer electricity in pipes for later use; unannounced consumer load changes must be matched instantaneously by online dispatch and spinning reserves, or voltage and frequency immediately degrade.
+- **PROOF:** Practical Engineering ("How Does the Power Grid Work?") emphasizing that electricity is consumed the microsecond it is generated and utilities receive zero prior warning when consumers turn on devices. ([source](https://www.youtube.com/watch?v=v1BMWczn7JM))
 
 ### `GRID-044` — energy_infrastructure_governance (`ENCYC`)
 - **DON'T:** DO NOT conceal adverse geological appraisals or dismiss danger signals to avoid halting hydroelectric reservoir filling.

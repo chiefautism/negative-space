@@ -1,9 +1,9 @@
-# Embedded Systems, RTOS & IoT (`62` constraints)
+# Embedded Systems, RTOS & IoT (`78` constraints)
 
 > Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `FW-001` — automotive_rearview_display_compliance (`PRIMARY`)
 - **DON'T:** Do not ship vehicle software updates without regression-verifying rearview camera image rendering during reverse operation against FMVSS 111 ('Rear Visibility') requirements.
@@ -227,6 +227,48 @@
 - **WHY:** Propagating an incomplete write without enforcing timely data arrival allows a single stalled or malicious manager to hang the entire shared bus.
 - **PROOF:** CWE-1476; REF-1586 (commercial AXI interconnect IPs susceptible to bus stalls caused by manager write propagation) ([source](https://cwe.mitre.org/data/definitions/1476.html))
 
+### `FW-067` — rtos_isr_api_safety (`PRIMARY`)
+- **DON'T:** NEVER call arbitrary task-context FreeRTOS API functions inside an Interrupt Service Routine (ISR); restrict ISR calls strictly to the designated ISR-safe FreeRTOS functions.
+- **WHEN:** Writing Interrupt Service Routines in FreeRTOS that interact with kernel primitives, queues, or synchronization mechanisms.
+- **WHY:** Standard FreeRTOS API functions assume a schedulable task context and can attempt to block or mutate kernel structures unsafely during an interrupt, corrupting RTOS state or crashing the firmware inside the ISR.
+- **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") explicitly warns that developers should only use certain designated FreeRTOS function calls inside interrupt service routines. ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
+
+### `FW-068` — rtos_interrupt_priority_scheduling (`PRIMARY`)
+- **DON'T:** NEVER assume a high-priority FreeRTOS task can prevent or outrank a hardware interrupt from preempting it immediately.
+- **WHEN:** Designing real-time task priority hierarchies and worst-case latency budgets in FreeRTOS alongside active hardware interrupts.
+- **WHY:** Any unmasked hardware interrupt immediately pauses execution of whatever RTOS task is running—no matter how high that task's configured priority—and forces the CPU to execute the ISR, violating timing assumptions if ISR overhead is ignored.
+- **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") emphasizes that in FreeRTOS and most RTOSes, a hardware interrupt always has higher priority than any running task regardless of that task's priority. ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
+
+### `FW-069` — rtos_isr_context_switch (`PRIMARY`)
+- **DON'T:** DO NOT assume that when a hardware Interrupt Service Routine (ISR) finishes executing, the RTOS will automatically return control to the exact same task it interrupted.
+- **WHEN:** Writing preemptive RTOS tasks on systems where asynchronous hardware interrupts fire during task execution.
+- **WHY:** Upon ISR exit, the RTOS scheduler re-evaluates ready tasks and may context-switch to a different task instead of resuming the preempted one, breaking any logic that assumes uninterrupted linear execution across an interrupt boundary.
+- **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") explicitly states that when an ISR finishes, execution returns to a task that "may or may not be the previously running task." ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
+
+### `FW-070` — rtos_critical_section_interrupt_masking (`PRIMARY`)
+- **DON'T:** DO NOT disable hardware interrupts broadly or for extended durations inside RTOS tasks; mask interrupts only sparingly to protect minimal critical shared resources.
+- **WHEN:** Protecting shared memory or peripheral state accessed concurrently by RTOS tasks and Interrupt Service Routines.
+- **WHY:** Disabling interrupts prevents the CPU from responding to asynchronous hardware signals—such as expiring timers, filling serial receive buffers, or pin-change inputs—causing dropped peripheral events and missed real-time deadlines.
+- **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") notes that disabling some or all interrupts inside tasks to protect a critical shared resource "should be done sparingly." ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
+
+### `FW-072` — esp32_hardware_timer_configuration (`PRIMARY`)
+- **DON'T:** DO NOT configure an ESP32 hardware timer prescaler divider that exceeds a 16-bit integer (65,535) or an alarm max count that exceeds a 64-bit integer.
+- **WHEN:** Calculating prescaler dividers and timer match counts from the 80 MHz base clock on ESP32 hardware timers.
+- **WHY:** ESP32 timer hardware enforces a 16-bit prescaler and 64-bit counter; passing a divider or target count exceeding those register widths silently truncates or overflows the configuration, causing wildly wrong interrupt frequencies.
+- **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") notes each of the ESP32's four timers has a 16-bit prescaler and 64-bit counter on an 80 MHz base clock, warning to verify the divider fits 16 bits and the max count fits 64 bits. ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
+
+### `FW-074` — spi_bus_chip_select_arbitration (`PRIMARY`)
+- **DON'T:** NEVER assert multiple SPI chip-select (CS) lines active simultaneously on a shared SPI bus; only one SPI slave device may be active at any time.
+- **WHEN:** Connecting and addressing multiple SPI peripheral devices sharing MISO, MOSI, and clock lines from a microcontroller.
+- **WHY:** Because SPI is fully synchronous—shifting one bit in while shifting one bit out on shared data lines—activating more than one device via chip select causes multiple slaves to drive MISO simultaneously, corrupting bus data and risking electrical contention.
+- **PROOF:** Greidi Ajalik ("Embedded Software Engineering Interview Questions & Answers [part 1]") explains that while multiple SPI devices can share a bus via GPIO chip-select pins, "for the chip select line you can only have one active device." ([source](https://www.youtube.com/watch?v=-7pfWTp_FsU))
+
+### `FW-075` — rtos_mutex_vs_semaphore_ownership (`PRIMARY`)
+- **DON'T:** NEVER substitute a semaphore where strict single-thread ownership is required, and NEVER attempt to unlock a mutex from a different thread than the one that locked it.
+- **WHEN:** Synchronizing shared memory or hardware peripherals across multiple threads or tasks in an embedded RTOS.
+- **WHY:** Semaphores have no ownership and allow any thread to unlock/signal them or multiple threads to enter depending on count, whereas a mutex binds ownership strictly to the locking thread so cross-thread unlocks fail and break synchronization.
+- **PROOF:** Greidi Ajalik ("Embedded Software Engineering Interview Questions & Answers [part 1]") distinguishes mutexes from semaphores, stating that a mutex enforces ownership ("if one thread locks the mutex then other threads can't unlock it") and limits access to one process, whereas semaphores lack ownership. ([source](https://www.youtube.com/watch?v=-7pfWTp_FsU))
+
 ### `FW-002` — clocks_and_security (`ENCYC`)
 - **DON'T:** DO NOT use computer clock drift as the basis for random number generators without protection against timing observation.
 - **WHEN:** Random number generation on computing systems relying on local oscillator/clock drift.
@@ -311,7 +353,7 @@
 - **WHY:** All physical clocks run at slightly different rates from a reference clock; cumulative ppm drift (86.4 ms/day per ppm) causes clocks to gradually diverge and desynchronize unless resynchronized.
 - **PROOF:** Quantitative drift specification in Wikipedia "Clock drift": 1 ppm equals 86.4 ms of drift per day, with common crystal watches ranging from ±1 to ±100 ppm (no specific failure incident is named in the provided excerpt). ([source](https://en.wikipedia.org/wiki/Clock_drift))
 
-## Tier A — Empirical Failure Modes & Postmortems (11)
+## Tier A — Empirical Failure Modes & Postmortems (18)
 
 ### `FW-025` — networking_protocol_commoditization (`PRIMARY`)
 - **DON'T:** Do not build proprietary high-speed local area networking hardware differentiated on QoS guarantees to compete against an open, rapidly commoditizing standard like Ethernet.
@@ -373,8 +415,64 @@
 - **WHY:** All key-value pairs passed to lg2 are natively stored as discrete, queryable systemd-journald structured fields even if omitted from MESSAGE; packing machine-parsed KEY={VAL} blobs into MESSAGE degrades human journalctl readability and couples tooling to brittle regexes over unstructured text.
 - **PROOF:** OpenBMC anti-patterns.md ("Ill-defined data structuring in lg2 message strings") cites error("Error getting time, PATH={BMC_TIME_PATH} TIME INTERFACE={TIME_INTF} ERROR={ERR_EXCEP}", ...) vs phosphor-time-manager's structured lg2 usage. ([source](https://github.com/openbmc/docs/blob/master/anti-patterns.md))
 
+### `FW-063` — mcu_clock_and_peripheral_bringup (`PRIMARY`)
+- **DON'T:** DO NOT write or finalize I2C and hardware timer drivers before setting the microcontroller's final main system clock frequency (e.g., scaling from 1 MHz to 16 MHz).
+- **WHEN:** During initial bare-metal microcontroller bring-up prior to implementing timing-sensitive peripheral drivers.
+- **WHY:** Peripherals such as I2C and hardware timers derive their operating clocks from the main system clock, so altering the main clock frequency later invalidates timing dividers and breaks every dependent peripheral driver.
+- **PROOF:** Artful Bytes ("Microcontroller Interrupts | Embedded System Project Series #17 [part 1]") explicitly changes the MCU clock from 1 MHz to 16 MHz before building the remaining drivers because peripherals like I2C and timers derive their own clocks from the main clock. ([source](https://www.youtube.com/watch?v=S-daLDfkoyY))
+
+### `FW-066` — register_level_firmware_debugging (`PRIMARY`)
+- **DON'T:** DO NOT rule out single-register value mistakes during multi-day system-level debugging; audit exact register writes before assuming higher-level firmware logic is at fault.
+- **WHEN:** Investigating stubborn, hard-to-reproduce system-level failures in low-level embedded firmware.
+- **WHY:** In register-level firmware, a single wrong value written to one control or peripheral register can trigger subtle, seemingly unrelated system failures that burn days of debugging if low-level register state is not checked directly.
+- **PROOF:** Greidi Ajalik ("Pros and Cons of Embedded Software Engineering [part 2]") recounts spending days tracking down an elusive system-wide bug that was ultimately caused by a single incorrect value written to one hardware register. ([source](https://www.youtube.com/watch?v=dh46nqa9GWw))
+
+### `FW-071` — rtos_hardware_timer_sampling (`PRIMARY`)
+- **DON'T:** DO NOT rely on the RTOS tick timer for fixed-interval analog sampling when tighter timing precision than the OS tick is required; drive sampling with a dedicated hardware timer interrupt.
+- **WHEN:** Implementing periodic analog/ADC sampling at deterministic intervals on an RTOS-based microcontroller such as an ESP32.
+- **WHY:** The RTOS tick timer operates at coarse scheduler intervals subject to OS jitter, whereas a dedicated hardware timer interrupt derived from an 80 MHz clock with a prescaler delivers deterministic microsecond-accurate sampling intervals.
+- **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") configures a dedicated ESP32 hardware timer interrupt on an 80 MHz base clock specifically to sample an analog value at a set interval with greater precision than the RTOS tick timer provides. ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
+
+### `FW-073` — mcu_nested_interrupts (`PRIMARY`)
+- **DON'T:** DO NOT enable or assume nested hardware interrupts (interrupts preempting other active ISRs) across microcontrollers without verifying chip-specific interrupt controller behavior.
+- **WHEN:** Designing multi-interrupt firmware or porting interrupt handlers across different microcontroller architectures.
+- **WHY:** Hardware interrupt nesting differs by MCU architecture—some chips serialize interrupts while others allow preemption—and enabling nested interrupts introduces complex reentrancy, priority inversion, and stack-overflow hazards inside ISRs.
+- **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") contrasts MCUs that allow only one hardware interrupt at a time with those allowing nested interrupts, calling nested interrupts "a whole bag of worms." ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
+
+### `FW-076` — embedded_career_learning_path (`PRIMARY`)
+- **DON'T:** DO NOT mistake grinding hobbyist Arduino tutorials (Instructables, Adafruit, YouTube builds) for industry-grade embedded systems engineering preparation.
+- **WHEN:** Building skills or a portfolio to transition from hobby electronics into professional embedded firmware engineering.
+- **WHY:** Arduino hides low-level hardware registers, multi-chip PCB bus sharing, electronic signaling, and ecosystem integration behind hobbyist abstractions, leaving engineers unprepared for production debugging and real hardware constraints.
+- **PROOF:** hoff._world ("COMPLETE EMBEDDED SYSTEMS Roadmap - What Arduino Won't Teach You [part 1]") delivers the blunt warning that grinding Arduino projects on Instructables, YouTube, or Adafruit "will not make you a good embedded systems engineer." ([source](https://www.youtube.com/watch?v=Dzn0woX-WW0))
+
+### `FW-077` — pcb_shared_bus_resource_budgeting (`PRIMARY`)
+- **DON'T:** DO NOT design firmware polling or bus traffic around a single sensor or IC in isolation on a multi-chip PCB without budgeting shared communication bus bandwidth across all onboard devices.
+- **WHEN:** Developing firmware for a circuit board containing multiple sensors and integrated circuits sharing communication buses alongside external links (Wi-Fi, BLE, cellular).
+- **WHY:** Hyper-fixating on one peripheral's polling rate or bus transactions starves other chips sharing the same PCB buses and CPU time, causing missed sensor reads, resource starvation, and failures when integrating into the broader system.
+- **PROOF:** hoff._world ("COMPLETE EMBEDDED SYSTEMS Roadmap - What Arduino Won't Teach You [part 1]") warns that on a PCB where multiple sensors and chips share communication buses, if you hyper-fixate on one component "you might starve the others of resources or polling." ([source](https://www.youtube.com/watch?v=Dzn0woX-WW0))
+
+### `FW-078` — embedded_hardware_signal_debugging (`PRIMARY`)
+- **DON'T:** DO NOT rely on high-level OS-style debugger assumptions when troubleshooting embedded failures without explicitly tracing CPU code paths, data flow, and multi-chip electronic signaling.
+- **WHEN:** Diagnosing cryptic, intermittent faults spanning microcontroller firmware and physical board-level hardware.
+- **WHY:** Embedded failures arise at low level across multiple integrated circuits and physical electronic signals where debuggers offer far less visibility than full operating systems; without tracing execution and data flow across chips, root causes remain hidden.
+- **PROOF:** hoff._world ("COMPLETE EMBEDDED SYSTEMS Roadmap - What Arduino Won't Teach You [part 1]") warns that embedded debug tools lack full-OS sophistication while failures span multiple chips and electronic signaling, requiring engineers to trace code paths and data flow across hardware. ([source](https://www.youtube.com/watch?v=Dzn0woX-WW0))
+
 ### `FW-024` — iot_security (`ENCYC`)
 - **DON'T:** DO NOT expose consumer Linux devices (such as IP cameras and home routers) to networks without hardening against remote botnet takeover, especially after public malware source releases.
 - **WHEN:** Online consumer devices running Linux (e.g., IP cameras and home routers) exposed to networked environments after Mirai's source code became publicly available.
 - **WHY:** Malware compromises exposed Linux consumer devices to enroll them into remotely controlled botnets for large-scale DDoS attacks, and open-sourced attack code enables derivative malware to reuse the techniques (note: the specific initial compromise vector is omitted from the provided excerpt).
 - **PROOF:** August 2016 Mirai botnet discovery by MalwareMustDie, DDoS attacks on Brian Krebs' website (20 September 2016), OVH, and Dyn (October 2016), and subsequent source-code publication on Hack Forums. ([source](https://en.wikipedia.org/wiki/Mirai_%28malware%29))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+
+### `FW-064` — embedded_career_hardware_access (`PRIMARY`)
+- **DON'T:** DO NOT accept an embedded software engineering job assuming you will work on physical hardware or lab benches without confirming the role is not strictly simulator-only.
+- **WHEN:** Evaluating embedded software engineering job offers in industrial, transit, or large-system domains.
+- **WHY:** Many embedded teams isolate firmware engineers on hardware- and software-built simulations; developers can spend an entire tenure writing code against simulated targets without ever touching physical boards or observing live hardware behavior.
+- **PROOF:** Greidi Ajalik ("Pros and Cons of Embedded Software Engineering [part 1]") recounts working an embedded role for a train system where he never once accessed or saw the physical train or a blinking LED, working exclusively on hardware simulations. ([source](https://www.youtube.com/watch?v=dh46nqa9GWw))
+
+### `FW-065` — embedded_career_job_eligibility (`PRIMARY`)
+- **DON'T:** DO NOT target US embedded software roles as a non-citizen or non-permanent-resident without screening for residency requirements, and DO NOT assume fully remote work is typical in embedded.
+- **WHEN:** Job searching for embedded software engineering roles in the United States, especially early in a career.
+- **WHY:** Embedded openings are much scarcer than general software jobs, many US positions tie to government work requiring citizenship or permanent residency, and physical hardware dependencies force the vast majority of roles to be on-site.
+- **PROOF:** Greidi Ajalik ("Pros and Cons of Embedded Software Engineering [part 1]") explains he could not get an embedded role right after college before gaining residency due to US government-related job restrictions, and notes that most embedded positions are on-site. ([source](https://www.youtube.com/watch?v=dh46nqa9GWw))

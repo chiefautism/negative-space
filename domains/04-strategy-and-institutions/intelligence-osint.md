@@ -1,4 +1,4 @@
-# Intelligence, OSINT & Counterintel (`109` constraints)
+# Intelligence, OSINT & Counterintel (`110` constraints)
 
 > Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -359,7 +359,7 @@
 - **WHY:** Observable external events expose likely message semantics; correlating traffic bursts with operational context supplies known-plaintext cribs that compromise the underlying encryption system.
 - **PROOF:** In historical cryptanalysis, traffic analysis paired with specific operational context enables analysts to make an inspired guess establishing a short "crib" that seeds a known-plaintext attack against encrypted communications. ([source](https://en.wikipedia.org/wiki/Traffic_analysis))
 
-## Tier A — Empirical Failure Modes & Postmortems (41)
+## Tier A — Empirical Failure Modes & Postmortems (42)
 
 ### `INTEL-046` — osint_query_suggestion_forensics (`PRIMARY`)
 - **DON'T:** DO NOT audit person-related search query suggestions using standard full-text bias metrics that ignore brief user perception.
@@ -558,6 +558,12 @@
 - **WHEN:** Proving simulation-based security for device-independent bit commitment and coin tossing with abort under bidirectional quantum leakage
 - **WHY:** Any extractor that perturbs quantum device execution changes the adaptive bidirectional leakage distribution seen by the adversary, breaking simulator indistinguishability; extraction must act purely by shifting a classical code coset
 - **PROOF:** Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — commitment extractor shifts a classical code coset while leaving device execution and its leakage unchanged ([source](http://arxiv.org/abs/2610.01421v3))
+
+### `INTEL-110` — law_enforcement_osint_backgrounding (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on internal law enforcement databases when backgrounding a suspected trafficker or victim without investigating their public social media footprint.
+- **WHEN:** When compiling background intelligence on suspects or victims in human trafficking or criminal investigations for field investigators.
+- **WHY:** Law enforcement databases omit real-time behavioral and location indicators—such as live location check-ins, vehicle photographs, active communications, and social associates—leaving investigators blind to current movements and additional unidentified victims.
+- **PROOF:** Christine Talley (My OSINT Training, part 1), certified crime and intelligence analyst on a sheriff's department human trafficking task force, explained that backgrounding suspects and victims solely in law enforcement sources caused her to completely ignore their digital footprint and miss real-time social media check-ins, photos, and communications. ([source](https://www.youtube.com/watch?v=CpxfgmCEYew))
 
 ### `INTEL-028` — counterintelligence_mole_hunt (`ENCYC`)
 - **DON'T:** NEVER assume classified strategic weapons R&D or allied intelligence services are secure against deep penetration without sustained SIGINT monitoring.

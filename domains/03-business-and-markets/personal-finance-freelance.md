@@ -1,9 +1,9 @@
-# Personal Finance, Scams & Freelancing (`80` constraints)
+# Personal Finance, Scams & Freelancing (`106` constraints)
 
 > Predatory debt, scams, scope creep, non-payment & sequence-of-returns  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
 
 ### `PERS-001` — credit-card (`PRIMARY`)
 - **DON'T:** DO NOT treat a "0% promotional financing" offer as zero-cost credit without factoring upfront setup or administrative fees into the effective interest rate.
@@ -209,6 +209,12 @@
 - **WHY:** Joint-and-several liability allows the creditor to skip the primary debtor entirely and sue the co-signer alone, forcing the co-signer to reconstruct and prove hidden usury across underlying settlements and third-party debt markups they did not negotiate.
 - **PROOF:** Smythe v. Allen (Mississippi Supreme Court, 1889-10-15): creditor sued co-maker Allen alone on a joint-and-several note covering Houston's settlement balance, including a $125 Leake County note settled at $180. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `PERS-090` — freelance_platform_transport_security (`PRIMARY`)
+- **DON'T:** NEVER launch a freelance marketplace or client portal that accepts sign-ups, logins, passwords, or banking details over unencrypted HTTP without SSL.
+- **WHEN:** When shipping an initial MVP or beta web platform for freelancers and clients that collects emails, credentials, and payment or banking information.
+- **WHY:** Skipping SSL/TLS to reduce perceived setup overhead exposes user passwords, emails, and banking details in plaintext over the network, immediately destroying user trust and making any security-conscious client or developer refuse to sign up.
+- **PROOF:** HN thread "Show HN: Betatype" (commenter eauden) auditing Betatype's launch and flagging the absence of SSL on sign-up and sign-in pages handling user credentials and banking info. ([source](https://news.ycombinator.com/item?id=7664240))
+
 ### `PERS-005` — fraud_scams (`ENCYC`)
 - **DON'T:** DO NOT treat apparent profits paid to earlier investors as proof of legitimate underlying business cash flow.
 - **WHEN:** Evaluating investment offerings whose payouts depend on continued capital inflows rather than independently verified operating cash flows.
@@ -257,7 +263,7 @@
 - **WHY:** Despite 'vacation ownership' framing, a 'right to use' contract grants only an allotted period of accommodation access and legally conveys zero ownership claim to the underlying real estate.
 - **PROOF:** Wikipedia's Timeshare article notes that while some timeshares are sold as partial ownership or lease, units sold as 'right to use' hold 'no claim to ownership of the property.' ([source](https://en.wikipedia.org/wiki/Timeshare))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (47)
 
 ### `PERS-021` — credential_vs_continuity (`PRIMARY`)
 - **DON'T:** Do not leave an already well-performing applied technical career for a multi-year Ph.D. expecting academic credentials alone to put you ahead in industry.
@@ -415,6 +421,108 @@
 - **WHY:** Management evaluates contribution through observable presence during active trading hours rather than unseen off-hours work, so grinding alone at nights and weekends yields zero political credit, accelerates burnout, and leads to termination.
 - **PROOF:** Ask HN thread "What huge mistake did you make early in your career?" (id=27548204), comment by [busterarm] on working off-hours as an hourly employee at a toxic hedge fund before getting burned out and fired within a year. ([source](https://news.ycombinator.com/item?id=27548204))
 
+### `PERS-081` — freelance_system_maintenance_handoff (`PRIMARY`)
+- **DON'T:** NEVER deploy or hand off a production system for a freelance client without either a monthly maintenance fee or admin documentation.
+- **WHEN:** When finishing and deploying custom websites, apps, or infrastructure for freelance clients who lack in-house operations staff.
+- **WHY:** Without an ongoing monthly retainer or written administration documentation, you remain the uncompensated default operator whenever the system needs updates or breaks, turning one-off builds into unpaid open-ended support.
+- **PROOF:** HN practitioner `swah` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' admitted launching client systems without planning maintenance, realizing he needed a monthly fee or client admin documentation. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-083` — freelance_communication_overhead_pricing (`PRIMARY`)
+- **DON'T:** DO NOT underprice freelance engagements out of fear of losing the bid to competitors without accounting for client meetings and back-and-forth overhead.
+- **WHEN:** When scoping and quoting custom client projects that involve ongoing stakeholder feedback, revisions, and coordination.
+- **WHY:** Pricing only for raw execution hours while discounting to win the deal leaves you donating unbilled time to meetings, scope churn, and endless back-and-forth communication that erodes your effective hourly rate.
+- **PROOF:** HN practitioner `mattbgates` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' noted undervaluing his work out of fear of losing clients while giving away large amounts of free time to meetings and back-and-forth. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-085` — freelance_accounting_vendor_selection (`PRIMARY`)
+- **DON'T:** DO NOT hire a cheap, less-experienced accountant to save on hourly fees when setting up and running a solo consultancy (e.g., skipping a €120/hour specialist).
+- **WHEN:** When selecting tax and accounting representation for a newly launched independent consultancy or freelance practice.
+- **WHY:** A budget or passive accountant misses jurisdiction-specific tax exemptions and optimal entity structures, costing you multiples of the higher €120/hour fee in preventable tax overpayment and administrative errors.
+- **PROOF:** HN practitioner `kffcc` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' warned against being the cheap client on accounting in France, paying €120/hour for an experienced freelance accountant and refusing to go back to cheaper ones. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-086` — freelance_tax_exemption_registration (`PRIMARY`)
+- **DON'T:** DO NOT incorporate or launch a one-person freelance business without checking and explicitly applying for first-year tax relief programs (such as France's 0% first-year tax program).
+- **WHEN:** At company formation when registering a solo consultancy in jurisdictions with time-bounded startup or first-year tax incentives.
+- **WHY:** First-year tax exemptions are not always granted automatically; failing to discover the program and submit the application on time forfeits a 0% first-year tax rate and forces full tax liability from day one.
+- **PROOF:** HN practitioner `kffcc` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' highlighted a French one-person business program granting a 0% first-year tax rate that you only receive if you know it exists and apply. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-087` — freelance_corporate_tax_structuring (`PRIMARY`)
+- **DON'T:** NEVER default to employing yourself or choosing an arbitrary corporate structure in high-tax jurisdictions without modeling tax rates at your starting revenue tier.
+- **WHEN:** When choosing a legal and payroll structure for a new freelance business while initial billing rates are still modest (e.g., in France).
+- **WHY:** Employing yourself directly can trigger up to 70% in combined taxes, and an ill-fitted corporate structure can tax low early earnings at up to 45% instead of roughly 25%, wiping out early cash runway.
+- **PROOF:** HN practitioner `kffcc` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' reported that in France employing yourself can cost 70% taxes and picking the right corporate structure at low initial rates cuts taxes from up to 45% down to ~25%. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-089` — freelance_pricing_global_arbitrage (`PRIMARY`)
+- **DON'T:** DO NOT try to win $200/hour standalone hourly rates on a global remote marketplace against worldwide developer competition.
+- **WHEN:** When pitching freelance software development or prototype builds on open worldwide platforms where buyers compare hourly rates across regions.
+- **WHY:** Developers with equivalent technical skills in lower-cost economic climates view $50/hour as a better living than $200/hour is in Silicon Valley, making $200/hour impossible to justify unless you charge fixed project prices like $3,500 and deliver in a fraction of the hours.
+- **PROOF:** HN thread "Show HN: Betatype" (commenter lugg) on why $200/hr hourly billing loses to global $50/hr parity unless fixed-price prototypes ($3,500) let fast builders finish in 1/10th the time. ([source](https://news.ycombinator.com/item?id=7664240))
+
+### `PERS-091` — remote_client_channel_selection (`PRIMARY`)
+- **DON'T:** DO NOT build your remote freelance pipeline on commodity platforms like Upwork when higher-tier vetted networks like Gigster or Toptal are accessible.
+- **WHEN:** When transitioning to remote-only software freelancing without an existing local or personal client network.
+- **WHY:** Open marketplaces compress project quality, client sophistication, and pay into a commodity race, whereas vetted networks like Toptal (long-term hourly) and Gigster (multi-gig scope and reputation pricing) place you in a completely higher tier of clients, resume-building projects, and peer collaborators.
+- **PROOF:** HN thread "Ask HN: How do you find clients when you have no network and can only do remote?" (commenter gameproducer) contrasting Gigster and Toptal client quality, project variety, and compensation against Upwork. ([source](https://news.ycombinator.com/item?id=14842684))
+
+### `PERS-092` — freelance_marketplace_rate_floor (`PRIMARY`)
+- **DON'T:** DO NOT benchmark your consulting hourly rate against open-bidding Upwork listings where developers accept $15/hour.
+- **WHEN:** When validating realistic market hourly rates ($70-$150+/hour) before leaving full-time employment for independent remote consulting.
+- **WHY:** Anchoring your expectations to Upwork's $15/hour floor causes you to underprice senior engineering work by 5x-10x, whereas vetted networks like Toptal enforce a ~$70/hour minimum floor and allow independent rates of $100+/hour.
+- **PROOF:** HN thread "Ask HN: When to make the jump to freelance/consultant?" (commenter pastacacioepepe) comparing Toptal's $70/hour lowest developer rate against Upwork's $15/hour floor. ([source](https://news.ycombinator.com/item?id=34400435))
+
+### `PERS-094` — freelance_pipeline_continuity (`PRIMARY`)
+- **DON'T:** NEVER wait until an active freelance contract ends to start reconnecting with previous clients and tracking relationship notes.
+- **WHEN:** When you are fully booked on a current contract and tempted to ignore outreach and past-client follow-ups until the engagement wraps up.
+- **WHY:** Allowing client relationships to go cold while you are busy leaves you with zero warm leads when the contract finishes, causing long unbilled gaps between gigs; using a lightweight CRM instead of an unwieldy spreadsheet keeps notes actionable while you are still billing.
+- **PROOF:** HN thread "Ask HN: How do you find clients when you have no network and can only do remote?" (commenter tixocloud) explaining why they replaced cumbersome spreadsheets with a custom CRM app to nurture past clients mid-contract and eliminate unbilled downtime. ([source](https://news.ycombinator.com/item?id=14842684))
+
+### `PERS-095` — freelance_platform_dependency_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume a promising new freelance platform will reliably feed you deals just because its founders and design look professional.
+- **WHEN:** When banking your remote client pipeline on newly launched, well-designed developer marketplaces (like Moonlight) instead of direct outreach.
+- **WHY:** Even well-run platforms with competent founders face structural market headwinds and developer oversupply that leave individual freelancers wasting time waiting for scarce inbound deals that the platform cannot consistently supply.
+- **PROOF:** HN thread "Ask HN: How do you find clients when you have no network and can only do remote?" (commenter atleta) warning that market dynamics align against two-sided freelance platforms regardless of founder professionalism. ([source](https://news.ycombinator.com/item?id=14842684))
+
+### `PERS-098` — technical_advisory_scoping (`PRIMARY`)
+- **DON'T:** DO NOT treat every "build X for me" inquiry from a non-technical founder or struggling team as a pure code-writing contract.
+- **WHEN:** When approached by non-technical business owners hiring outside devs or startups whose existing internal or external developers are stuck.
+- **WHY:** Defaulting to hands-on coding overlooks what the client actually lacks—independent verification that another contractor delivered real value, diagnostic recovery/training for stalled teams, or strategic tech guidance—costing you higher-leverage advisory retainers.
+- **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter IceCreamYou) breaking down three recurring non-coding client engagements: contractor verification, dev-team rescue/training, and startup tech strategy. ([source](https://news.ycombinator.com/item?id=4471030))
+
+### `PERS-100` — trigger_based_cold_outreach (`PRIMARY`)
+- **DON'T:** NEVER send unresearched cold pitches to random local businesses without tying your outreach to a recent funding windfall or grant.
+- **WHEN:** When cold-calling or emailing local businesses in your geographic market to land long-term website or software contracts.
+- **WHY:** Businesses without fresh capital rarely have spare budget or urgency for web revamps, whereas scanning local news for recent grant recipients or funding windfalls targets owners actively looking to spend new cash on upgrading their online presence.
+- **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter CowboyRobot) landing long-term contracts by monitoring local news for businesses that recently won grants or windfall funding before cold calling. ([source](https://news.ycombinator.com/item?id=4471030))
+
+### `PERS-102` — consulting_rate_calculation (`PRIMARY`)
+- **DON'T:** NEVER set your independent consulting hourly rate equal to 1x your full-time employee salary hourly equivalent.
+- **WHEN:** When calculating your freelance or consulting hourly rate while transitioning out of a salaried tech role (such as a $200K-$300K FAANG package).
+- **WHY:** Full-time employment hides massive non-salary compensation, benefits, taxes, and paid non-billable hours; billing at 1x salary ($100-$150/hr instead of the 2x benchmark of $200-$300/hr) leaves you earning far less per real hour after unbilled gaps and self-employment overhead.
+- **PROOF:** HN thread "Ask HN: When to make the jump to freelance/consultant?" (commenter throwaway81523) establishing the 2x FTE hourly rule ($300/hr for $300K total comp, or $200/hr on $200K base salary). ([source](https://news.ycombinator.com/item?id=34400435))
+
+### `PERS-103` — freelance_transition_runway (`PRIMARY`)
+- **DON'T:** NEVER quit your full-time employment to go freelance or launch a side software project without at least one paying customer lined up in advance.
+- **WHEN:** When planning the leap from a salaried job into independent consulting or turning a personal side software project into a business.
+- **WHY:** Leaving steady income on the hope of finding your first client or monetizing an unvalidated software project after you quit exposes you to immediate cash-flow starvation and desperate underpricing before your sales pipeline even starts.
+- **PROOF:** HN thread "Ask HN: When to make the jump to freelance/consultant?" (veterans johnea and token8791) warning that securing a paying customer before resigning is the #1 prerequisite even for side-project founders. ([source](https://news.ycombinator.com/item?id=34400435))
+
+### `PERS-104` — freelance_personal_burn_rate (`PRIMARY`)
+- **DON'T:** DO NOT expand your personal living expenses to match freelance revenue before building a multi-year financial runway.
+- **WHEN:** When running an independent consulting practice where client demand fluctuates across contracts and market cycles.
+- **WHY:** High personal overhead forces you to accept bad clients or panic during dry spells, whereas living frugally even at slightly below-market rates builds a deep financial cushion (15+ years of runway in extreme cases) that gives you complete leverage over which projects to take.
+- **PROOF:** HN thread "Ask HN: When to make the jump to freelance/consultant?" (commenter token8791) explaining how frugal living despite below-market rates funded a 15-year financial cushion against work disruptions. ([source](https://news.ycombinator.com/item?id=34400435))
+
+### `PERS-105` — enterprise_consulting_macro_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume enterprise backlog for new-product consulting guarantees steady demand during an economic downturn.
+- **WHEN:** When forecasting consulting demand from large enterprise clients or deciding whether to rely on new product builds versus ongoing support retainers.
+- **WHY:** Enterprise budgets split into new product development (which requires upfront investment and gets cut first in recessions) and existing-system support (which stays nearly flat with ~5% annual attrition), so pure new-build consultants face abrupt freezes while support contracts endure.
+- **PROOF:** HN thread "Ask HN: When to make the jump to freelance/consultant?" (commenter simne) dissecting enterprise economics into new-product investment vs steady existing-product support (~5%/year US enterprise decline). ([source](https://news.ycombinator.com/item?id=34400435))
+
+### `PERS-106` — client_website_handover_maintainability (`PRIMARY`)
+- **DON'T:** NEVER ship an undocumented, overly bespoke client website that requires hunting down a specialized full-stack developer just to maintain or migrate it.
+- **WHEN:** When building and handing off marketing sites, web apps, or custom integrations for freelance clients over a 5-year lifecycle.
+- **WHY:** Delivering opaque custom code without migration docs or mainstream tooling ("the bus factor heist") traps the client in vendor lock-in if you become unavailable or if future software requires a standard platform, destroying long-term client trust and referrals.
+- **PROOF:** HN thread "Ask HN: Freelance website builders/maintainers, what's in your 2024 toolkit?" (commenters 6510 and oooyay) warning against the "bus factor heist" and advocating pragmatic stacks (e.g. OpenAPI SDKs, SvelteKit/Django Ninja) plus migration docs for future hires. ([source](https://news.ycombinator.com/item?id=39893160))
+
 ### `PERS-024` — fraud_scams (`ENCYC`)
 - **DON'T:** DO NOT pay an upfront fee in anticipation of receiving a larger promised loan, contract, investment payout, or gift.
 - **WHEN:** Any offer—especially via email or online messaging—promising a large sum or financing gated behind a smaller upfront payment claimed to be necessary to obtain it.
@@ -439,7 +547,7 @@
 - **WHY:** Indexing to the lender's internal funding cost is designed to preserve a steady margin for the lender, passing changes in that lender's own borrowing costs directly into your required payments or loan duration.
 - **PROOF:** Wikipedia's Adjustable-rate mortgage entry states that lenders using their own cost of funds as an index do so 'to ensure a steady margin for the lender,' causing borrower payments or loan terms to shift accordingly. ([source](https://en.wikipedia.org/wiki/Adjustable-rate_mortgage))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (8)
+## Tier B — Behavioral, Cognitive & Social Mechanics (16)
 
 ### `PERS-051` — debt (`PRIMARY`)
 - **DON'T:** NEVER take out a loan or pay off a relative's consumer debt without first auditing and fixing their monthly income-to-expense deficit.
@@ -482,6 +590,54 @@
 - **WHEN:** When controlling shareholders sign a personal commission memorandum for corporate fundraising while the cash-strapped corporation itself is not a signatory.
 - **WHY:** Phrasing that signers will "see that" the finder is paid—rather than directly promising to pay—creates structural ambiguity over whether the individuals assumed primary personal liability or merely undertook to procure corporate payment once stock placement fails.
 - **PROOF:** Scudder v. Hoyt (NY Appellate Division, 1926-06-04): July 24, 1917 memorandum signed by J. M. Hoyt and C. B. Little without the corporation stated "the undersigned agree to see that he is paid his commission" after treasury stock failed to sell. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERS-082` — freelance_unpaid_spec_work (`PRIMARY`)
+- **DON'T:** NEVER build a working demo site or half-populated pages (even with lorem ipsum) for a prospective freelance client before taking payment.
+- **WHEN:** During early sales pitches with inbound web design or development leads who ask to see something before signing or paying a deposit.
+- **WHY:** Doing uncompensated speculative setup shifts all commitment risk onto you; prospects routinely stall with 'I'll get back to you' or drag out delivery indefinitely after extracting free prototype labor.
+- **PROOF:** HN practitioner `mattbgates` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' built half-page lorem-ipsum demo websites without payment, only for prospects to vanish or stall indefinitely. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-084` — freelance_client_self_inflicted_fixes (`PRIMARY`)
+- **DON'T:** NEVER rush to fix client-inflicted website or system mistakes for free outside your scope when the client broke things themselves.
+- **WHEN:** After handing over CMS, admin, or website edit access to a freelance client who subsequently modifies content or settings and breaks the site.
+- **WHY:** Immediately rescuing self-inflicted client errors without billing or pushback trains the client to treat your time as an unlimited free warranty for their own operational mistakes.
+- **PROOF:** HN practitioner `mattbgates` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' recounted clients going into their websites, making mistakes unrelated to his work, and him rushing to fix everything for them. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-088` — freelance_skill_positioning_specialization (`PRIMARY`)
+- **DON'T:** DO NOT market yourself as merely workplace-competent across 10 to 50 languages or frameworks instead of becoming world-class in one core stack.
+- **WHEN:** When positioning a solo consulting or freelancing practice to attract inbound client work and command premium rates.
+- **WHY:** Clients hire specialists to solve one specific stack problem reliably; generalist breadth across dozens of technologies creates zero inbound pull compared to deep reputation in a single niche.
+- **PROOF:** HN practitioner `AlchemistCamp` in 'Ask HN: What mistakes did you make when starting as a consultant/freelancer?' noted clients only care that you know their one stack, and nobody chases generalist competence in 10–50 frameworks while clients beat a path to someone world-class in one. ([source](https://news.ycombinator.com/item?id=21728436))
+
+### `PERS-093` — initial_client_rate_discounting (`PRIMARY`)
+- **DON'T:** DO NOT slash your freelance rate down to dirt-cheap levels just to win a first contract and build client goodwill.
+- **WHEN:** When bidding on early remote contract postings with zero existing client relationships to establish initial trust and portfolio proof.
+- **WHY:** While a modest strategic discount can reduce buyer friction on a first engagement so you can later raise rates, dropping to dirt-cheap pricing traps you with low-margin work and destroys the anchor needed to step up to sustainable rates.
+- **PROOF:** HN thread "Ask HN: How do you find clients when you have no network and can only do remote?" (commenter tixocloud) advising modest initial rate flexibility to build trust while warning explicitly against going dirt-cheap. ([source](https://news.ycombinator.com/item?id=14842684))
+
+### `PERS-096` — freelance_portfolio_curation (`PRIMARY`)
+- **DON'T:** DO NOT leave amateur-looking client deliverables in your public portfolio just because your personal portfolio site itself looks clean.
+- **WHEN:** When curating live links and screenshots on your freelancer portfolio website to convert inbound prospects.
+- **WHY:** Prospective clients evaluate your craft based on the visual quality of the actual shipped client screenshots; a single amateur-looking project image undermines the credibility of your entire portfolio wrapper and signals low-tier execution.
+- **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter dmak) critiquing Bill Patrianakos's portfolio where the main site looked nice but an amateur client screenshot (ydt.png) damaged credibility. ([source](https://news.ycombinator.com/item?id=4471030))
+
+### `PERS-097` — social_outbound_prospecting (`PRIMARY`)
+- **DON'T:** DO NOT send a cold sales pitch to a prospective client on social media before earning rapport through 3 to 4 intelligent replies.
+- **WHEN:** When building a curated list of target businesses (such as a themed Twitter List) and spending 20-30 minutes daily engaging prospects.
+- **WHY:** Pitching strangers immediately triggers defensive sales-spam rejection, whereas leaving 3-4 genuinely thoughtful replies on their posts shifts you into the "online friend" category so interested buyers check your bio and initiate inbound calls or emails themselves.
+- **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter betaout) detailing a 20-30 min/day Twitter List workflow where 3-4 intelligent replies converted prospects into inbound inquiries with zero pitching. ([source](https://news.ycombinator.com/item?id=4471030))
+
+### `PERS-099` — offline_referral_networking (`PRIMARY`)
+- **DON'T:** DO NOT neglect salespeople and former coworkers from unglamorous cubicle jobs or rely solely on pure technical skill to win freelance gigs.
+- **WHEN:** When trying to source reliable, repeat freelance clients outside of cold online job boards.
+- **WHY:** Salespeople constantly meet decision-makers who actually hold budgets for software work, and clients routinely hire freelancers they perceive as likable, trustworthy "good guys" over marginally more skilled strangers you cannot reach without warm social access.
+- **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter CowboyRobot) sharing that their most reliable clients came from past cubicle-job contacts and attending social events frequented by salespeople. ([source](https://news.ycombinator.com/item?id=4471030))
+
+### `PERS-101` — value_based_pricing_qualification (`PRIMARY`)
+- **DON'T:** DO NOT quote value-based project fees to a prospective client who does not understand or buy into value-based pricing.
+- **WHEN:** When presenting a high-margin fixed fee anchored to client business value rather than estimated hours worked.
+- **WHY:** If the buyer does not grasp value-based economics—common among budget-constrained buyers compared to wealthier, ROI-oriented clients—they mentally divide your fee by your visible hours and reject the proposal as outrageously overpriced.
+- **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter Schwolop) noting that value pricing fails whenever the payee does not grok the concept and simply perceives the quote as too high. ([source](https://news.ycombinator.com/item?id=4471030))
 
 ### `PERS-052` — fraud_scams (`ENCYC`)
 - **DON'T:** DO NOT follow cryptocurrency or investment pitches from romantic or social contacts met on dating apps or social media.

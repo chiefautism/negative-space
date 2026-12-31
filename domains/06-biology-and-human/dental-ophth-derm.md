@@ -1,9 +1,9 @@
-# Dentistry, Ophthalmology & Derm (`103` constraints)
+# Dentistry, Ophthalmology & Derm (`146` constraints)
 
 > Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
 
 ### `CLIN-055` — strabismus_wrong_eye_hospital_liability (`PRIMARY`)
 - **DON'T:** NEVER rely on a hospital's lack of an eye-marking protocol alone to hold the hospital liable when a retained surgeon operates on the contralateral eye for strabismus
@@ -299,6 +299,120 @@
 - **WHY:** Fair oral hygiene sustains elevated peri-incisional biofilm burden; when paired with diminished vascularity and compromised volume in a previously augmented ridge, early bacterial ingress overwhelms local healing defenses and produces acute peri-implantitis, infection, mobility, and non-osseointegration in under 1 month.
 - **PROOF:** FDA MAUDE 3008261720-2020-02171 (JJGC S.A. endosseous dental implant): placed in ADA #20 in a patient with fair oral hygiene, inadequate bone quality/quantity, and prior bone augmentation; acute peri-implantitis, infection, mobility, and non-osseointegration were verified within ~1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002529))
 
+### `CLIN-108` — contact_lens_packaging_handling (`PRIMARY`)
+- **DON'T:** NEVER use your fingernails to pick a soft contact lens out of its blister pack or glass vial; lift it with the pad of your dominant index finger and trim long nails.
+- **WHEN:** Extracting a soft contact lens from a factory blister pack or glass vial prior to placing it on the eye.
+- **WHY:** Contacting the lens with a fingernail nicks or damages the delicate lens material, while long fingernails increase the likelihood of scratching or injuring your eye during insertion.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in 'Contact Lenses for Beginners | How to Put in Contacts [part 1]' instructs wearers to use only the pointer finger pad and clip long fingernails to avoid damaging lenses or hurting the eye. ([source](https://www.youtube.com/watch?v=wlPyYkq3LnY))
+
+### `CLIN-109` — contact_lens_defect_inspection (`PRIMARY`)
+- **DON'T:** NEVER insert a contact lens that has any edge chipping, wrinkled edges, or tearing; discard it immediately and open a new lens.
+- **WHEN:** Inspecting a soft contact lens balanced on your pointer finger immediately before placing it onto the ocular surface.
+- **WHY:** A chipped, wrinkled, or torn lens edge fails to sit smoothly on the eye, causing mechanical irritation and risking ocular injury until the damaged lens is removed and replaced.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in 'Contact Lenses for Beginners | How to Put in Contacts [part 1]' demonstrates inspecting the lens on the fingertip for chipping, wrinkled edges, or tears and discarding any defective lens. ([source](https://www.youtube.com/watch?v=wlPyYkq3LnY))
+
+### `CLIN-112` — stuck_contact_lens_removal (`PRIMARY`)
+- **DON'T:** NEVER keep aggressively grabbing or reaching at a stuck contact lens after repeated failed attempts leave the eye red and irritated; pause, blink, and add lubrication first.
+- **WHEN:** A contact lens adheres tightly to the eye surface and multiple consecutive removal tries have already left the eye angry, red, and irritated.
+- **WHY:** Continuing to force removal on a dry, agitated eye causes you to poke or scratch the eye directly, turning a stuck lens into an acute ocular emergency.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in 'How to Remove a STUCK Contact Lens from the Eye [part 1]' warns that aggressively going after a stuck lens risks poking or scratching the eye into a true emergency. ([source](https://www.youtube.com/watch?v=-PP7OGkrs_g))
+
+### `CLIN-113` — ocular_surface_asepsis (`PRIMARY`)
+- **DON'T:** NEVER touch your eye or attempt to extract a stuck contact lens with unwashed hands, even when panicked about a lens stuck on the eye or under the eyelid.
+- **WHEN:** Attempting to locate, slide, or remove a stuck or displaced contact lens from the eye surface or beneath the eyelid.
+- **WHY:** Unwashed hands carry microorganisms, bacteria, grease, and germs that transfer directly onto an already irritated ocular surface, compounding mechanical irritation with infection risk.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in 'How to Remove a STUCK Contact Lens from the Eye [part 1]' emphasizes washing hands before touching the eye because dirty hands make a stuck-lens situation worse. ([source](https://www.youtube.com/watch?v=-PP7OGkrs_g))
+
+### `CLIN-114` — contact_lens_overnight_wear (`PRIMARY`)
+- **DON'T:** DO NOT sleep in contact lenses—even FDA-approved extended-wear lenses—unless specifically prescribed as a monitored bandage lens with antibiotics or high-breathability Ortho-K lenses.
+- **WHEN:** Routine overnight wear or napping in soft contact lenses outside supervised post-trauma, post-surgical, or Ortho-K clinical protocols.
+- **WHY:** Sleeping in lenses restricts oxygen delivery to the eye and drastically increases the rate of corneal infections and ulcers, which can result in permanent vision loss.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Contact Lens Myths You Should NOT Believe [part 2]' reports that clinicians routinely see higher ulcer and infection rates and permanent vision loss in patients who sleep in or over-wear lenses. ([source](https://www.youtube.com/watch?v=leXYEj0NqXA))
+
+### `CLIN-115` — contact_lens_solution_disinfection (`PRIMARY`)
+- **DON'T:** NEVER substitute tap water or bottled water for an approved contact lens disinfectant solution to store, rinse, or re-wet soft contact lenses.
+- **WHEN:** Running out of contact lens disinfecting solution overnight, during travel, or away from home.
+- **WHY:** All forms of tap and bottled water contain high loads of microorganisms that contaminate soft lenses and trigger extremely painful corneal infections capable of causing permanent visual disability.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Contact Lens Myths You Should NOT Believe [part 2 & 3]' recounts using tap water as a junior high wearer and calls it one of the biggest mistakes possible, noting he was lucky to avoid permanent disability. ([source](https://www.youtube.com/watch?v=leXYEj0NqXA))
+
+### `CLIN-116` — contact_lens_saliva_contamination (`PRIMARY`)
+- **DON'T:** NEVER put a dropped contact lens into your mouth or use saliva to re-wet it before reinserting it into your eye; carry a travel bottle of disinfectant solution instead.
+- **WHEN:** A contact lens falls out during sports or daily activities when standard lens care supplies are not nearby.
+- **WHY:** Human saliva acts like unsterile water loaded with massive amounts of oral bacteria, transferring pathogens directly onto the eye upon reinsertion and sharply raising infection risk.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Contact Lens Myths You Should NOT Believe [part 3]' cites athletes putting fallen lenses in their mouths and warns teenage athletes to carry travel disinfectant solution instead. ([source](https://www.youtube.com/watch?v=leXYEj0NqXA))
+
+### `CLIN-117` — contact_lens_water_exposure (`PRIMARY`)
+- **DON'T:** NEVER wear contact lenses while swimming in pools or lakes, showering, or bathing in a bathtub; use prescription swim goggles for water activities instead.
+- **WHEN:** Swimming, showering, bathing, or engaging in water sports while needing vision correction.
+- **WHY:** Pool, lake, shower, and bath water carry high amounts of microorganisms that contact lenses trap against the eye, dramatically increasing the risk of contact-lens-related eye infections.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Contact Lens Myths You Should NOT Believe [part 3]' warns against all water exposure in contacts—admitting he made this mistake growing up—and recommends prescription swim goggles. ([source](https://www.youtube.com/watch?v=leXYEj0NqXA))
+
+### `CLIN-121` — intraocular_pressure_tonometry (`PRIMARY`)
+- **DON'T:** NEVER hold your breath or tense up during intraocular pressure testing with a Goldmann tonometer, iCare tonometer, or air-puff tonometer.
+- **WHEN:** Measuring eye pressure in the clinic to screen for or monitor glaucoma.
+- **WHY:** Holding your breath and tensing artificially spikes intraocular pressure, producing a false-high reading that forces your doctor to repeat the uncomfortable test to verify true eye pressure.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Eye Exam Tips for Better Vision, Glasses and Overall Experience [part 1]' explains that breath-holding during Goldmann, iCare, or air-puff tonometry spikes eye pressure and forces repeat testing. ([source](https://www.youtube.com/watch?v=UfG6lmMUQUg))
+
+### `CLIN-123` — skin_barrier_exfoliation_recovery (`PRIMARY`)
+- **DON'T:** DO NOT use mechanical exfoliants, exfoliating pads, or chemical exfoliating acids (salicylic, lactic, glycolic, or mandelic acid) to remove dryness and peeling when the moisture barrier is impaired.
+- **WHEN:** When skin exhibits dryness, flaking, peeling, itching, and stinging upon product application.
+- **WHY:** Peeling is a manifestation of an already disrupted lipid barrier rather than dead-skin buildup; exfoliating strips away remaining ceramides, lipids, and fatty acids of the acid mantle, driving greater transepidermal water loss and worsening acne, rosacea, or eczema flares.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', parts 1 and 4) warns that patients experiencing peeling from an impaired moisture barrier often try to remedy it by exfoliating, which peels away remaining protective lipids instead of pausing salicylic acid and AHAs (lactic, glycolic, mandelic). ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-124` — compromised_barrier_cleansing_protocol (`PRIMARY`)
+- **DON'T:** NEVER cleanse barrier-impaired skin multiple times a day, NEVER use scalding-hot or ice-cold water, and NEVER scrub with exfoliating pads or leave un-rinsed cleanser residue on the skin.
+- **WHEN:** During daily cleansing of facial or body skin experiencing barrier impairment, stinging, and dehydration.
+- **WHY:** Frequent washing, extreme water temperatures, alkaline soaps, mechanical friction, and leftover surfactant residue strip natural surface lipids and disrupt the acidic pH of the acid mantle, accelerating water loss and prolonging irritation.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', parts 1–3) instructs cutting cleansing to once daily using gentle circular motion with cool-to-lukewarm water and rinsing thoroughly, noting that any cleanser left on the skin further impairs the moisture barrier. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-128` — occlusion_moisture_irritant_dermatitis (`PRIMARY`)
+- **DON'T:** DO NOT allow prolonged skin contact with saliva, sweat, or water trapped under occlusion and mechanical friction without barrier protection.
+- **WHEN:** In anatomical areas exposed to pooled bodily fluids, occlusion, and friction, such as teething infants' mouths or occluded skin folds and diaper regions.
+- **WHY:** Prolonged wet contact with irritating fluids under occlusion combined with friction degrades the lipid moisture barrier, creating raw irritant dermatitis whose compromised shield allows secondary colonization by Candida yeast or bacterial impetigo.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', parts 1–2) cites teething infants developing perioral irritation from drool and diaper dermatitis progressing to secondary Candida yeast colonization and bacterial impetigo once the antimicrobial shield breaks down. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-129` — minimalist_regimen_acid_mantle_recovery (`PRIMARY`)
+- **DON'T:** DO NOT layer multiple serums, toners, and multi-step skincare products onto skin exhibiting barrier sensitivity, stinging, or dehydration.
+- **WHEN:** During acute moisture-barrier impairment marked by burning or stinging upon topical application.
+- **WHY:** Every extra product introduces potential exfoliating effects and pH shifts onto a permeabilized stratum corneum, compounding acid mantle disruption, escalating transepidermal water loss, and preventing self-repair.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', parts 1 and 3) instructs cutting all serums and toners and simplifying temporarily to just a gentle cleanser, moisturizer/balm, and sunscreen until the barrier recovers in a few days. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-130` — occupational_hand_dermatitis_prevention (`PRIMARY`)
+- **DON'T:** NEVER wash dishes, perform household cleaning chores, or do viral 'laundry stripping' with bare hands, and DO NOT skip applying moisturizer immediately after washing hands.
+- **WHEN:** During daily dishwashing, household cleaning, handling harsh laundry-stripping compounds, or immediately following routine hand washing.
+- **WHY:** Repeated exposure to detergents, harsh laundry-stripping compounds, water, UV, and paper inks strips hand lipids and disrupts the acid mantle more frequently than on the face, rapidly triggering dry, irritated hand dermatitis unless gloved and sealed immediately after washing.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', parts 2 and 4) warns that hands suffer barrier damage more often than faces, specifically calling out the terrifying TikTok 'laundry stripping' trend done bare-handed and urging gloves plus immediate post-wash moisturizing. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-132` — periorbital_irritant_contact_dermatitis (`PRIMARY`)
+- **DON'T:** DO NOT apply acidic vitamin C serums or exfoliating acids onto the delicate skin around the eyelids.
+- **WHEN:** When applying leave-on actives such as low-pH vitamin C serums or chemical exfoliants across the face.
+- **WHY:** Periorbital and eyelid skin is far more susceptible to irritation than cheek skin and cannot tolerate the low acidity of vitamin C serums or keratolytic exfoliating acids, leading to burning and irritant eyelid dermatitis.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 1) explicitly cautions against applying acidic vitamin C serums or exfoliating acids around the eyelids because eyelid skin cannot tolerate them and is prone to irritation. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-134` — facial_mist_transepidermal_evaporation (`PRIMARY`)
+- **DON'T:** DO NOT mist plain water or rosewater facial sprays onto bare skin and let them air-dry without immediately sealing them beneath a moisturizer.
+- **WHEN:** When using facial mist sprays or rosewater mists onto the face for perceived hydration or refreshment.
+- **WHY:** As sprayed water evaporates from the skin surface, it draws additional moisture out of the stratum corneum—making skin drier and more irritated—while rosewater leaves behind non-evidence-based fragrance components that frequently provoke contact irritation.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 1) explains that sprayed water evaporates and draws water out of the skin while rosewater acts like irritating perfume, warning that even moisturizing active sprays must be locked under a moisturizer. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-138` — contact_allergy_cleansing_wipes (`PRIMARY`)
+- **DON'T:** DO NOT wipe facial or body skin routinely with preservative-laden water wipes or cleansing wipes.
+- **WHEN:** When using disposable pre-moistened water or facial wipes for repeated daily skin cleansing.
+- **WHY:** Water wipes leave an un-rinsed film containing preservatives such as methyl isothiocyanate on the skin surface, making repeated wipe use a major trigger for allergic contact dermatitis.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 3]') identifying water wipes containing preservatives like methyl isothiocyanate as a major clinical driver of allergic skin reactions. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-141` — cosmetic_lash_serum_efficacy (`PRIMARY`)
+- **DON'T:** DO NOT buy or recommend over-the-counter cosmetic lash serums to regrow thin or sparse eyelashes.
+- **WHEN:** When treating thin or sparse eyelashes instead of using evidence-based prescription bimatoprost (Latisse).
+- **WHY:** Cosmetic lash serums lack clinical evidence showing they regrow lashes and carry poorly disclosed eyelid irritation risks that prompted FTC enforcement and lawsuits, wasting money while risking ocular-area reactions.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 3 & 4]') contrasting unproven OTC cosmetic lash serums—which drew FTC/lawsuit action over undisclosed irritation risks—with prescription bimatoprost (Latisse). ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-145` — plant_oil_photo_oxidation (`PRIMARY`)
+- **DON'T:** DO NOT apply impure plant-derived facial oils as leave-on treatments exposed to air and light.
+- **WHEN:** When using botanical facial oils as leave-on skincare in oxygen- and light-exposed routines.
+- **WHY:** Because plant oils are multi-compound mixtures rather than pure single substances, exposure to ambient air and light causes their constituents to oxidize and degrade into potent skin irritants.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 4]') noting that plant oils are impure mixtures whose compounds oxidize on exposure to air and light and degrade into irritants. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
 ### `CLIN-001` — Aesthetic Dermatology & Facial Injections (`ENCYC`)
 - **DON'T:** NEVER inject hydrogel or pulverized-graft dermal fillers intravascularly or with pressure driving retrograde arterial flow in facial vascular territories.
 - **WHEN:** Cosmetic dermal filler injection for facial wrinkles, facial volume, or feature augmentation.
@@ -431,7 +545,7 @@
 - **WHY:** Unchecked bacterial or fungal proliferation inside the interior cavity of the eye rapidly destroys intraocular structures, resulting in permanent loss of vision or loss of the eye itself without immediate vitreous biopsy and injected antibiotics.
 - **PROOF:** Exogenous endophthalmitis vision- and globe-loss emergency. ([source](https://en.wikipedia.org/wiki/Endophthalmitis))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (46)
 
 ### `CLIN-044` — vitrectomy_floater_risk (`PRIMARY`)
 - **DON'T:** NEVER perform surgical vitrectomy to treat routine or benign age-related eye floaters outside extreme, disabling cases.
@@ -498,6 +612,150 @@
 - **WHEN:** Sustained short-distance screen reading in individuals at risk of myopia onset or progression.
 - **WHY:** Predominantly light surfaces with dark text asymmetrically overstimulate specific retinal pathways compared to balanced natural scenes, driving front-to-back axial elongation of the eyeball and myopic misfocusing, whereas light-on-dark ("dark mode") polarity substantially reduces retinal overstimulation.
 - **PROOF:** "Reading and Myopia: Contrast Polarity Matters" cited in MedicalSciences.SE #26217 ("sitting close to a screen regularly can cause short-sightedness"). ([source](https://medicalsciences.stackexchange.com/questions/26217/is-the-common-saying-that-sitting-close-to-a-screen-regularly-can-cause-short-si))
+
+### `CLIN-104` — periorbital_tear_trough_filler (`PRIMARY`)
+- **DON'T:** DO NOT rely on tear trough filler as a stable long-term fix for under-eye hollowing even if results look good for the first 6 to 12 months.
+- **WHEN:** When treating sunken or hollow under-eyes with injectable filler, even when placed by an experienced oculoplastic surgeon.
+- **WHY:** According to Dr. Stefani Kappel, under-eye filler can look good initially for 6 to 12 months and then change consistency over time, causing persistent swelling and puffiness under the eyes that alters facial appearance until dissolved.
+- **PROOF:** Dr. Stefani Kappel ('Stop Filling Your Tear Troughs! (Do This Instead) [part 1]'): received under-eye filler from an esteemed oculoplastic surgeon for hollowness; it looked great for 6-12 months, then changed consistency and made her under-eyes very swollen and puffy until she dissolved it. ([source](https://www.youtube.com/watch?v=blENhfibAEs))
+
+### `CLIN-105` — periorbital_filler_dissolution (`PRIMARY`)
+- **DON'T:** DO NOT leave swollen or puffy under-eye filler in place out of fear that dissolving it will deflate the tissue worse than baseline.
+- **WHEN:** When previously injected tear trough filler has changed consistency, become chronically puffy, or distorted natural eye proportions.
+- **WHY:** Fearing a deflated balloon effect traps patients with persistent periorbital puffiness and an unnatural look; in Dr. Kappel's experience, dissolving the filler removed the excess volume and restored her eyes to their normal pre-filler size rather than leaving them worse than before.
+- **PROOF:** Dr. Stefani Kappel ('Stop Filling Your Tear Troughs! (Do This Instead) [part 1]'): noted patients often fear dissolving filler will 'deflate the balloon' worse than before, but dissolving her own puffy under-eye filler decreased the excess volume and returned her eyes to their normal size. ([source](https://www.youtube.com/watch?v=blENhfibAEs))
+
+### `CLIN-106` — periorbital_collagen_banking (`PRIMARY`)
+- **DON'T:** DO NOT delay pro-collagen stimulation and collagen banking on the under-eye skin until visible hollowing and sunkenness appear.
+- **WHEN:** When planning preventive skin maintenance from the 20s onward or resuming care after multi-year treatment gaps (such as back-to-back pregnancies and 18-month breastfeeding periods).
+- **WHY:** Under-eye skin is the thinnest skin on the body and the first area to lose collagen and show aging; neglecting biostimulatory lasers and radiofrequency (such as Fraxel and Thermage) over multi-year stretches leads to noticeable under-eye hollowing that often pushes patients toward problematic tear trough filler.
+- **PROOF:** Dr. Stefani Kappel ('Stop Filling Your Tear Troughs! (Do This Instead) [part 1]'): started Fraxel collagen banking under her eyes in her 20s, then paused Thermage and Fraxel during two back-to-back pregnancies and 18-month nursing periods, leading an oculoplastic surgeon to note her eyes looked hollow and sunken. ([source](https://www.youtube.com/watch?v=blENhfibAEs))
+
+### `CLIN-107` — contact_lens_insertion_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT dry washed hands with a standard towel before handling contact lenses; use a lint-free cloth or towel.
+- **WHEN:** Immediately after washing hands with soap and water and before touching or picking up a contact lens for insertion.
+- **WHY:** Standard towels shed tiny lint fibers onto damp fingertips, which transfer onto the contact lens surface and get trapped against the eye upon insertion, causing persistent discomfort.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in 'Contact Lenses for Beginners | How to Put in Contacts [part 1]' warns that lint fibers stick from regular towels to fingers, transfer onto the lens, and make the lens uncomfortable in the eye. ([source](https://www.youtube.com/watch?v=wlPyYkq3LnY))
+
+### `CLIN-110` — contact_lens_orientation_check (`PRIMARY`)
+- **DON'T:** DO NOT place a soft contact lens onto your eye without checking that it is right-side-out rather than inside-out.
+- **WHEN:** Holding a soft contact lens on your dominant pointer finger right before insertion onto the eye.
+- **WHY:** An inside-out soft lens does not conform properly to the cornea, causing it to slide around during blinking, feel persistently uncomfortable, and produce variable, fluctuating vision.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in 'Contact Lenses for Beginners | How to Put in Contacts [part 1]' explains that inserting a soft lens inside-out causes sliding, discomfort, and fluctuating vision. ([source](https://www.youtube.com/watch?v=wlPyYkq3LnY))
+
+### `CLIN-111` — contact_lens_laterality_routine (`PRIMARY`)
+- **DON'T:** DO NOT vary which eye you insert a contact lens into first from day to day; verify your prescriptions and always start with the exact same eye.
+- **WHEN:** Beginning daily contact lens insertion when handling separate left and right blister packs or vials.
+- **WHY:** Inconsistent insertion order after opening lenses increases the chance of swapping left and right prescriptions between eyes, degrading visual acuity and comfort throughout the day.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in 'Contact Lenses for Beginners | How to Put in Contacts [part 1]' notes he always verifies prescriptions and puts his right lens in first using his dominant hand. ([source](https://www.youtube.com/watch?v=wlPyYkq3LnY))
+
+### `CLIN-118` — pediatric_contact_lens_candidacy (`PRIMARY`)
+- **DON'T:** DO NOT prescribe self-managed contact lenses to young children who are not mature enough to keep their own bedrooms clean unless parents handle insertion and removal.
+- **WHEN:** Evaluating pediatric patients (e.g., age 8+ for FDA-approved myopia-control lenses) for independent daily contact lens wear.
+- **WHY:** Children lacking the baseline discipline to keep personal spaces clean reliably cut corners on handwashing and lens disinfection, raising contamination and ocular infection risk without parental handling.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Contact Lens Myths You Should NOT Believe [part 2]' shares the clinical rule of thumb that kids unable to keep their bedrooms clean are not mature enough to keep contact lenses clean. ([source](https://www.youtube.com/watch?v=leXYEj0NqXA))
+
+### `CLIN-119` — visual_acuity_chart_testing (`PRIMARY`)
+- **DON'T:** NEVER squint or lean forward to read smaller letters on the eye chart during a vision exam.
+- **WHEN:** Reading visual acuity lines during a clinical eye examination used to establish a baseline or prescribe glasses.
+- **WHY:** Squinting and leaning forward artificially sharpen the image during testing, biasing the exam measurement so you are prescribed lenses that still require you to squint when wearing your glasses.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Eye Exam Tips for Better Vision, Glasses and Overall Experience [part 1]' warns that squinting to cheat the eye exam leads directly to squinting with the resulting glasses. ([source](https://www.youtube.com/watch?v=UfG6lmMUQUg))
+
+### `CLIN-120` — subjective_phoropter_refraction (`PRIMARY`)
+- **DON'T:** DO NOT stay silent during the 'better one or two' refraction test if lens choices make the letters look smaller and darker; report that perceptual shift immediately.
+- **WHEN:** Undergoing subjective phoropter refraction where the clinician compares lens options ('better one or two') to finalize glasses power.
+- **WHY:** Letters appearing smaller and darker indicates the clinician is giving you too much lens power; failing to speak up results in an over-powered glasses prescription when less power was actually needed.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Eye Exam Tips for Better Vision, Glasses and Overall Experience [part 1]' calls this an insider refraction pro tip because smaller, darker letters signal excess power. ([source](https://www.youtube.com/watch?v=UfG6lmMUQUg))
+
+### `CLIN-122` — eye_clinic_insurance_intake (`PRIMARY`)
+- **DON'T:** DO NOT bring only your vision benefit card to an eye clinic appointment without also bringing your medical insurance card.
+- **WHEN:** Checking in for an eye examination where medical eye health or diagnostic eye exam services may be billed.
+- **WHY:** Many medical insurance plans cover eye examination services that standalone vision plans exclude or limit; omitting medical coverage causes avoidable out-of-pocket charges or billing delays.
+- **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Eye Exam Tips for Better Vision, Glasses and Overall Experience [part 1]' advises patients to always bring both vision benefit cards and medical insurance cards to eye exams. ([source](https://www.youtube.com/watch?v=UfG6lmMUQUg))
+
+### `CLIN-125` — oily_skin_barrier_repair (`PRIMARY`)
+- **DON'T:** DO NOT use cleansers formulated for oily skin when recovering from an impaired moisture barrier, even if the patient has oily skin at baseline.
+- **WHEN:** When a patient with oily baseline skin presents with barrier-damage signs such as stinging, tightness, dehydration wrinkles, or worsening acne.
+- **WHY:** Oily-skin cleansers are overly stripping and extract intercellular lipids from an already compromised acid mantle; the resulting barrier inflammation and dehydration trigger aggravated acne flares rather than controlling breakouts.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', part 2) explicitly advises oily-skinned individuals with an impaired barrier to temporarily abandon oily-skin cleansers and switch to a very gentle, creamy mild cleanser. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-126` — retinoid_pause_barrier_triage (`PRIMARY`)
+- **DON'T:** DO NOT keep applying over-the-counter retinol or prescription retinoids through active barrier damage out of fear that pausing will make acne rebound 10x worse or cause re-purging.
+- **WHEN:** When ongoing retinol or prescription retinoid use coincides with burning, stinging, peeling, and dehydration from a damaged moisture barrier.
+- **WHY:** Pushing retinoids onto a disrupted barrier compounds irritation and inflammation—directly aggravating acne, rosacea, and eczema—whereas a brief few-day pause lets the stratum corneum heal without triggering severe relapse or renewed purging.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', part 4) notes patients unnecessarily fear pausing retinoids, explaining that taking a short few-day break allows the barrier to turn a corner without causing a 10x acne rebound or purging upon slow resumption. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-127` — occlusive_balm_vs_botanical_oil_repair (`PRIMARY`)
+- **DON'T:** DO NOT substitute botanical or facial oils for petrolatum-based ointments, and DO NOT withhold heavy occlusives like Vaseline on acne-prone skin during acute barrier repair.
+- **WHEN:** When ordinary lotions or creams fail to stop stinging and water loss on an acutely impaired facial or body moisture barrier.
+- **WHY:** Oils fail to sufficiently arrest transepidermal water loss to get damaged skin over the recovery hump, while avoiding petrolatum out of fear of breakouts leaves the barrier dehydrated and inflamed, causing acne to flare regardless.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', parts 3–4) advises ignoring oils and temporarily applying heavy occlusives like petrolatum (Vaseline), healing ointments, or La Roche-Posay Cicaplast Baume B5 (with madecassoside) even on acne-prone faces. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-131` — petrolatum_glove_wrap_therapy (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on un-occluded daytime lotions for severely dry, barrier-damaged hands when prolonged occlusive wrap therapy is feasible.
+- **WHEN:** When managing stubbornly dry, chapped hands that fail to improve adequately with standard un-occluded moisturizers alone.
+- **WHY:** Standard moisturizers evaporate and rub off rapidly on high-exposure hands before lipid repair completes; occluding petrolatum beneath cotton gloves traps moisture and drives significantly faster barrier restoration.
+- **PROOF:** Dr Dray ('How to tell when your SKIN BARRIER IS DAMAGED', part 4) recommends wrap therapy—coating dry hands with petrolatum (Vaseline) and covering them with white cotton gloves overnight or as long as tolerated—for faster recovery. ([source](https://www.youtube.com/watch?v=30yogUkbdFc))
+
+### `CLIN-133` — eyelid_moisturizer_migration_formulation (`PRIMARY`)
+- **DON'T:** DO NOT rely on separate dedicated eye creams as a safety boundary against facial moisturizer migration, and DO NOT use overly complex multi-ingredient facial moisturizers if prone to eyelid irritation.
+- **WHEN:** When selecting moisturizers for the cheeks and periorbital area in a daily skincare regimen.
+- **WHY:** Topical products do not respect anatomical boundaries between the cheek and eye—they migrate onto the eyelids—so a separate eye cream is redundant, while a heavy multi-ingredient facial moisturizer will transfer and irritate sensitive eyelid skin.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 1) calls dedicated eye creams a gimmick because facial moisturizer does not stay glued in place and transfers onto eyelids anyway, making a minimal-ingredient facial moisturizer sufficient. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-135` — modern_cleanser_toner_obsolescence (`PRIMARY`)
+- **DON'T:** DO NOT use traditional alcohol-containing astringent toners after cleansing non-acneic skin when washing with modern pH-balanced cleansers.
+- **WHEN:** After cleansing intact, non-acne-prone skin with contemporary pH-balanced facial cleansers.
+- **WHY:** Modern cleansers are already pH-balanced and leave no alkaline soap-scum film to neutralize; applying traditional alcohol-containing toners therefore serves no corrective purpose and instead dehydrates and irritates the skin.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 2) explains that toners originally removed alkaline lye soap scum and balanced harsh pH, making traditional alcohol toners obsolete and drying today outside of targeted active liquids like salicylic acid toners for acne. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-136` — evidence_based_active_ingredient_selection (`PRIMARY`)
+- **DON'T:** DO NOT incorporate heavily marketed fad ingredients—such as turmeric, charcoal, rosewater, CBD, or unstandardized topical probiotics—into a healthy skincare routine based on isolated pilot studies.
+- **WHEN:** When evaluating trending retail skincare launches for baseline healthy skin lacking targeted inflammatory dermatoses.
+- **WHY:** Manufacturers extrapolate aggressively from tiny, heterogeneous studies with conflicting strains and endpoints (or difficult-to-formulate extracts like turmeric) that lack clinical validation in healthy skin, adding formulation-instability and irritation risk without proven benefit.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 2) points out that topical probiotic studies vary wildly in strains and endpoints (and only explore acne, eczema, or seborrheic dermatitis) while turmeric is notoriously difficult to formulate, leaving healthy skin with hype rather than clinical proof. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-137` — facial_cleansing_wipes_removal (`PRIMARY`)
+- **DON'T:** DO NOT use makeup wipes or cleansing wipes as a facial cleanser to remove makeup, dirt, or sebum.
+- **WHEN:** During daily facial cleansing when removing cosmetics, accumulated sebum, oil, or surface dirt.
+- **WHY:** Cleansing wipes do not emulsify or break up oil, sebum, and makeup, so they smear residue across the face while depositing a film of surfactants and additives that irritates the skin barrier.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 3]') explaining that cleansing and makeup wipes fail to break up cosmetics, dirt, or sebum and merely smear debris around while leaving an irritating film. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-139` — pediatric_diaper_dermatitis_wipes (`PRIMARY`)
+- **DON'T:** DO NOT use water wipes or baby wipes routinely on an infant's occluded diaper-area skin.
+- **WHEN:** During routine diaper changes on young children or infants with sensitive perineal skin.
+- **WHY:** Because baby wipes leave residual ingredients sitting on the skin without rinsing, occlusion inside a diaper amplifies chemical irritation and directly precipitates diaper dermatitis.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 3]') warning parents that baby water wipes leave behind an irritating residue that triggers diaper dermatitis in young children. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-140` — mechanical_exfoliation_scrubs (`PRIMARY`)
+- **DON'T:** DO NOT use mechanical exfoliating scrubs containing sand, kukui seed, or crushed nut shells on face or body skin.
+- **WHEN:** When attempting to clear dead superficial skin cells from the face or body during bathing or washing.
+- **WHY:** Daily gentle facial washing and bathing already exfoliate dead superficial corneocytes, whereas rough particulate scrubs mechanically abrade the outer skin layer and cause irritation without clinical benefit.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 3]') rejecting scrub masks, body scrubs, and particulate exfoliants in favor of daily washing alone. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-142` — periorbital_lash_loss_irritation (`PRIMARY`)
+- **DON'T:** DO NOT apply irritating cosmetic lash formulations along the eyelid margin to improve eyelash health.
+- **WHEN:** When applying leave-on cosmetic serums near the lash line to strengthen or thicken eyelashes.
+- **WHY:** Irritating ingredients applied to delicate eyelid skin trigger periorbital rashes and follicular inflammation, which directly weakens lash shafts and causes eyelash breakage and paradoxical lash loss.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 3]') warning that OTC lash serums cause eyelid rashes and irritation that lead to eyelash breakage and lash loss. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-143` — leave_on_facial_oil_redundancy (`PRIMARY`)
+- **DON'T:** DO NOT buy standalone leave-on facial oils such as squalane, rosehip, hemp seed, or CBD oil when using a moisturizer.
+- **WHEN:** When maintaining a daily facial skincare routine with a standard formulated moisturizer.
+- **WHY:** Standard moisturizers already contain emollients that smooth surface skin cells and lock in hydration, so adding separate leave-on facial oils duplicates that function while increasing cost and irritation risk.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 4]') explaining why formulated moisturizers already deliver the emollient smoothing and hydration-locking effects marketed for leave-on facial oils. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-144` — facial_oil_efficacy_marketing (`PRIMARY`)
+- **DON'T:** DO NOT purchase exotic botanical or CBD facial oils assuming antioxidant pore-shrinking or superiority over mineral oil.
+- **WHEN:** When selecting topical facial lipids to reduce pore appearance or match skin-type marketing claims.
+- **WHY:** No clinical studies show exotic plant or hemp seed oils outperform plain mineral oil on skin, and marketing claims that oil-borne antioxidants shrink pores or uniquely suit specific skin types are unsubstantiated.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 4]') calling out skincare marketing claims on exotic oils, antioxidants, and pore size as lacking any comparative studies against mineral oil. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-146` — acne_prone_facial_oil_aggravation (`PRIMARY`)
+- **DON'T:** DO NOT rely on 'acne-safe' facial oil classifications when selecting leave-on products for acne-prone skin.
+- **WHEN:** When managing acne-prone skin or evaluating oils marketed as universally safe for breakouts.
+- **WHY:** Susceptibility to oil-induced acne flares cannot be reliably predicted by oil type, so trusting fabricated marketing claims that specific oils are universally acne-safe routinely aggravates breakouts.
+- **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 4]') explaining that acne aggravation from facial oils is unpredictable per person and that 'acne-safe' oil marketing lists are fabricated. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
 
 ### `CLIN-023` — Connective-Tissue Filler Biocompatibility (`ENCYC`)
 - **DON'T:** DO NOT inject dermal or connective-tissue fillers into patients with unexcluded hypersensitivity to the hydrogel or graft formulation.

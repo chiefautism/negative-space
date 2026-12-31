@@ -1,4 +1,4 @@
-# Hiring, Management & Org Design (`115` constraints)
+# Hiring, Management & Org Design (`171` constraints)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -155,7 +155,7 @@
 - **WHY:** To defend itself against a trade-secret misappropriation claim, a competing corporate defendant can obtain court-approved disclosure of the plaintiff's protected trade-secret information to its own high-level employees.
 - **PROOF:** In re Jon S. Wilson (Cook Group, Inc. v. C.R. Bard, Inc.), 149 F.3d 249 (4th Cir. June 26, 1998) (affirming Bankruptcy Court order allowing disclosure of protected trade-secret information to two high-level C.R. Bard employees so Bard could defend against Cook's misappropriation suit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (76)
+## Tier A — Empirical Failure Modes & Postmortems (113)
 
 ### `ORG-002` — co-founder conflict & governance (`PRIMARY`)
 - **DON'T:** Do NOT treat co-founder harmony as surface concordance—never suppress product disagreements or capitulate on core pivots simply because you hold the CTO title or a minority equity split (e.g., 40/60).
@@ -571,6 +571,228 @@
 - **WHY:** Unbounded consensus debates consume sprint capacity without resolving ambiguity in the underlying requirement; Planning Poker relies on strict time-boxing and escalation to the Product Owner to clarify scope, decompose the story, or swap it out before estimation resumes.
 - **PROOF:** Project Management StackExchange Q8664 (+23 answer): Planning Poker requires strict time-boxing so consensus-building does not take infinite time, escalating stalled stories to the Product Owner to clarify, decompose, or swap out. ([source](https://pm.stackexchange.com/questions/8664/how-can-developers-and-testers-agree-on-story-point-estimates))
 
+### `ORG-116` — em_interview_storytelling (`PRIMARY`)
+- **DON'T:** DO NOT tell an engineer promotion story in a people management interview where the report was already a motivated self-learner without isolating your causal delta.
+- **WHEN:** Answering behavioral interview prompts such as 'tell me about a time you helped an engineer grow in their career' in senior EM loops.
+- **WHY:** Interviewers apply a counterfactual test—asking whether the engineer would have been promoted just as quickly without you—so claiming credit for a self-starter's natural trajectory makes your managerial contribution look negligible and fails to prove leverage.
+- **PROOF:** Gilad (ex-Meta and Amazon EM) on Hello Interview ('The Art of People Manager Interviews') compares taking credit for a self-motivated engineer's promotion to telling someone who already exercises and counts calories to 'drink lemon juice twice a day' before showing a before-and-after weight-loss photo. ([source](https://www.youtube.com/watch?v=dYrMSHZnqw0))
+
+### `ORG-117` — em_impact_framing (`PRIMARY`)
+- **DON'T:** DO NOT frame your management track record around your organization's steady-state output instead of the measurable performance delta you created.
+- **WHEN:** Presenting your engineering leadership impact during Meta or Amazon style people-manager interviews.
+- **WHY:** Presenting static team output fails to separate inherited momentum or strong individual contributors from your own interventions; interviewers specifically evaluate the derivative—a positive, sustainable change in organizational performance caused by you.
+- **PROOF:** Gilad (ex-Meta and Amazon EM) on Hello Interview refines Andy Grove's 'manager's output is the output of the organization' framing, explaining that current org output is uninteresting compared to the derivative or lift the manager created. ([source](https://www.youtube.com/watch?v=dYrMSHZnqw0))
+
+### `ORG-120` — em_goal_optimization (`PRIMARY`)
+- **DON'T:** DO NOT allow engineering managers to optimize simultaneously for multiple objectives instead of optimizing solely for growing their reports to replace them subject to delivery constraints.
+- **WHEN:** Setting expectations, coaching engineering managers, or evaluating EM leadership candidates across an engineering org.
+- **WHY:** Because a manager can optimize only one objective at a time, splitting optimization across competing goals prevents them from systematically developing a successor on their team over a couple of years—blocking both team advancement and their own move into larger scope.
+- **PROOF:** Dave Renson (SVP of Engineering at Pendo, ex-Director at Google and Amazon) on Aced/Exponent states that you can only ever optimize for one thing at a time subject to constraints, and he explicitly instructs his managers to optimize for working themselves out of a job subject to keeping delivery promises. ([source](https://www.youtube.com/watch?v=Yk5XC6ZMsf8))
+
+### `ORG-121` — em_hiring_bar_calibration (`PRIMARY`)
+- **DON'T:** DO NOT hire or invest in an engineering manager as 'great' solely because their team ships on time and avoids attrition.
+- **WHEN:** Calibrating external EM interview rubrics or deciding which existing engineering managers warrant high-leverage investment.
+- **WHY:** Hitting delivery commitments and retaining staff only meets the baseline for an acceptable manager; hiring or promoting managers who do not actively build their own replacements starves the organization of leadership succession and stalls upward mobility.
+- **PROOF:** Dave Renson (SVP of Engineering at Pendo, ex-Google/Amazon Director) on Aced/Exponent distinguishes an acceptable manager (roughly keeping promises and not losing people) from a great manager he wants to hire and invest in (actively growing someone to take over their job). ([source](https://www.youtube.com/watch?v=Yk5XC6ZMsf8))
+
+### `ORG-122` — em_performance_tradeoffs (`PRIMARY`)
+- **DON'T:** DO NOT excuse an engineering manager's consistent attrition because they hit delivery dates, or excuse missed team commitments because retention is high.
+- **WHEN:** Evaluating EM performance reviews or vetting engineering manager track records during executive hiring loops.
+- **WHY:** Treating strong delivery as a counterweight to chronic attrition—or high retention as an excuse for repeatedly broken team promises—masks a failing manager, because breaking down on either axis alone disqualifies them from acceptable management.
+- **PROOF:** Dave Renson (SVP of Engineering at Pendo, ex-Google/Amazon Director) on Aced/Exponent defines a bad engineering manager as one who either consistently fails to fulfill team delivery promises or is consistently losing people—explicitly stating that 'one or both' makes a bad manager. ([source](https://www.youtube.com/watch?v=Yk5XC6ZMsf8))
+
+### `ORG-123` — em_situational_leadership (`PRIMARY`)
+- **DON'T:** DO NOT lock yourself into a single rigid leadership style across hiring, layoffs, 1-on-1 coaching, and day-to-day technical execution.
+- **WHEN:** Answering leadership-style prompts in EM interviews or managing engineering teams across shifting operational phases.
+- **WHY:** Applying a single static style across all contexts creates predictable failures: day-to-day architectural and tech-debt trade-offs lose buy-in without democratic input, 1-on-1 growth stalls without coaching frameworks, and teams lose direction during crises without visionary framing.
+- **PROOF:** An eBay Engineering Manager on Aced/Exponent ('What is your leadership style?') demonstrates switching between Visionary (project kickoff and layoffs/reorgs), Coaching (1-on-1s, reviews, delegation with SBI/WWW-EBI), and Democratic (architecture, tech debt, retros) styles depending on the situation and org needs. ([source](https://www.youtube.com/watch?v=wWPSz7o2RJs))
+
+### `ORG-125` — engineering_task_delegation (`PRIMARY`)
+- **DON'T:** DO NOT delegate engineering tasks based solely on an engineer's existing skills and project timeline while ignoring their personal career interests.
+- **WHEN:** Assigning project scopes, feature ownership, or growth tasks to direct reports during sprint planning and 1-on-1s.
+- **WHY:** Routing work strictly by current skill proficiency and immediate delivery timelines turns delegation into short-term extraction rather than career coaching, starving engineers of stretch paths aligned with their destination and eroding motivation.
+- **PROOF:** An eBay Engineering Manager on Aced/Exponent specifies that when delegating tasks in a coaching style, assignment must factor in the engineer's interests—'not just their skills and timeline'—acting as a GPS toward where they want to go. ([source](https://www.youtube.com/watch?v=wWPSz7o2RJs))
+
+### `ORG-126` — technical_decision_governance (`PRIMARY`)
+- **DON'T:** DO NOT dictate architecture decisions, tech debt prioritization, or sprint retrospective actions unilaterally without giving engineers a voice.
+- **WHEN:** Running day-to-day execution ceremonies including architecture reviews, tech-debt backlog grooming, and sprint retrospectives.
+- **WHY:** Making unilateral top-down calls on technical trade-offs and sprint process lessons strips engineers of decision ownership, undermining team collaboration and shutting down continuous learning from prior sprints.
+- **PROOF:** An eBay Engineering Manager on Aced/Exponent explains using a democratic leadership style for architecture decisions, tech debt prioritization, sprint demos, and sprint retrospectives so team members have a say in decision-making and continuous learning. ([source](https://www.youtube.com/watch?v=wWPSz7o2RJs))
+
+### `ORG-128` — underperformance_root_cause (`PRIMARY`)
+- **DON'T:** DO NOT jump to conclusions or react with frustration when an engineer misses deadlines before holding a 1-on-1 to diagnose the root cause.
+- **WHEN:** Handling a direct report who is slipping on deadlines or presenting a performance-management story in an EM loop.
+- **WHY:** Acting on assumptions or frustration misses the actual underlying blocker behind missed deadlines and, in interview evaluations, fails the hiring manager's explicit check for root-cause diagnosis before intervention.
+- **PROOF:** Doug Howard (Leadership Training for Engineering Managers) contrasts getting frustrated over missed deadlines with scheduling a 1-on-1 open discussion to uncover the root cause first, noting interviewers specifically check whether you understood the root cause versus jumping to conclusions. ([source](https://www.youtube.com/watch?v=WKwsEkMLPLM))
+
+### `ORG-129` — em_interview_preparation (`PRIMARY`)
+- **DON'T:** DO NOT rely on showcasing your technical engineering skills to carry an engineering manager interview.
+- **WHEN:** Preparing for engineering manager interviews whether transitioning from senior IC or interviewing as an experienced EM.
+- **WHY:** Because technical competence is assumed as baseline table stakes in EM loops, leaning on technical depth leaves candidates unprepared for deep probing on conflict resolution, coaching, and people leadership—resulting in failed loops even for seasoned managers.
+- **PROOF:** Doug Howard (Leadership Training for Engineering Managers) warns both transitioning ICs and experienced managers that in EM interview rooms 'the technical skills are given,' which is why management loops dig deep into leadership and people skills instead. ([source](https://www.youtube.com/watch?v=WKwsEkMLPLM))
+
+### `ORG-131` — engineering_hiring_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT use a developer's primary language like PHP as a derogatory hiring filter or scapegoat for company failure.
+- **WHEN:** When conducting engineering hiring postmortems or evaluating technical talent after a product growth stall or major redesign failure.
+- **WHY:** Blaming programming-language stereotypes blinds leadership to actual product-direction blunders like Digg's site overhaul and needlessly disqualifies capable engineers.
+- **PROOF:** HN veteran jakejake in 'Kevin Rose: We Made Lots of Hiring Mistakes at Digg', noting Digg's decline came from its major site update fiasco rather than PHP developers. ([source](https://news.ycombinator.com/item?id=3323363))
+
+### `ORG-132` — contractor_spec_management (`PRIMARY`)
+- **DON'T:** DO NOT hire external software consultants on pure spec-completion contracts expecting maintainable production code without staff oversight.
+- **WHEN:** When engaging external software consultants to deliver features or systems that internal full-time developers will later maintain.
+- **WHY:** Because software is never 'done,' payment tied strictly to spec completion forces consultants to stop at the contract boundary rather than work indefinitely, leaving messes for staff engineers.
+- **PROOF:** HN veteran jakejake (former staff developer and multi-year consultant) on the Digg hiring mistakes thread, warning how spec-driven incentives leave huge messes for clients. ([source](https://news.ycombinator.com/item?id=3323363))
+
+### `ORG-133` — engineering_knowledge_retention (`PRIMARY`)
+- **DON'T:** DO NOT outsource core product engineering to rotating contractors on the assumption that handoff documents replace experienced employees.
+- **WHEN:** When deciding whether to staff ongoing core product engineering with external contractors instead of building experienced full-time staff.
+- **WHY:** Replacing experienced employees with contractor-written docs forces incoming contractors to decipher static artifacts without lived system context, hollowing out engineering management and adaptability.
+- **PROOF:** HN veteran dextorious in the Digg hiring mistakes thread, arguing against moving core experience outside and relying on contractor documents for new contractors to decipher. ([source](https://news.ycombinator.com/item?id=3323363))
+
+### `ORG-134` — engineering_process_documentation (`PRIMARY`)
+- **DON'T:** DO NOT rely on full-time employment status to retain product expertise while leaving engineering processes and tribal knowledge undocumented.
+- **WHEN:** When scaling an engineering organization and assuming full-time hires automatically preserve institutional product knowledge inside the company.
+- **WHY:** Undocumented operational and architectural expertise walks out the door whenever an employee or contractor resigns, preventing new hires from onboarding quickly or adapting to changing needs.
+- **PROOF:** HN veteran mgkimsal in the Digg hiring mistakes thread, observing that 'expertise' is often undocumented knowledge that leaves equally when employees or contractors depart. ([source](https://news.ycombinator.com/item?id=3323363))
+
+### `ORG-135` — headcount_scaling_contracts (`PRIMARY`)
+- **DON'T:** DO NOT lock in permanent full-time hires for uncertain growth workloads when 6-to-12-month contractor trials can validate demand first.
+- **WHEN:** When expanding headcount rapidly during a traffic or growth surge before long-term role demand and organizational structure are proven.
+- **WHY:** Committing immediately to permanent full-time payroll during peak hype locks in excess headcount and organizational bloat instead of allowing leadership to reassess fit after 6 to 12 months.
+- **PROOF:** HN veteran mgkimsal analyzing Kevin Rose's admission that Digg hired too many people, stating some roles should have been contractors revisited after 6 or 12 months. ([source](https://news.ycombinator.com/item?id=3323363))
+
+### `ORG-137` — early_stage_design_hiring (`PRIMARY`)
+- **DON'T:** DO NOT hire a full-time visual designer for an early launch when targeted UX wireframes for your n most common workflows suffice.
+- **WHEN:** When launching an early-stage product with technical builders and deciding whether to hire a full-time designer before product-market fit.
+- **WHY:** Over-hiring full-time visual design early burns runway and irritates engineers who want to roll their own UI, whereas targeted UX wireframes yield concrete research data for investors and unblocked builds.
+- **PROOF:** HN veteran gopher_space on 'Launch HN: Parade (YC S20)', recommending hiring a UX pro only for wireframes of the n most common workflows and building the UI in-house. ([source](https://news.ycombinator.com/item?id=29382127))
+
+### `ORG-139` — design_agency_cost_control (`PRIMARY`)
+- **DON'T:** DO NOT pay a brand studio for multi-hour manual style-guide deck assembly at launch when automated tools reach 85% studio quality.
+- **WHEN:** When budgeting initial brand collateral for a seed or pre-launch startup that needs a presentable style guide deck on limited capital.
+- **WHY:** Commissioning full manual studio decks spends substantial cash and weeks of billable hours on commodity layout assembly that automated style-guide generators replicate at roughly 85% quality.
+- **PROOF:** HN veteran habosa and his former top-agency brand-strategist wife on 'Launch HN: Parade (YC S20)', noting Parade's auto-generated deck hits ~85% of expensive manual studio decks. ([source](https://news.ycombinator.com/item?id=29382127))
+
+### `ORG-140` — automated_branding_qa (`PRIMARY`)
+- **DON'T:** DO NOT accept algorithmically generated brand color palettes into production without human design-strategist review.
+- **WHEN:** When using automated branding software instead of hiring a brand designer to generate launch fonts, decks, and color schemes.
+- **WHY:** While automated tools reliably structure decks and select usable fonts, algorithmic color pickers frequently output weak or disharmonious palettes that fail basic brand-quality standards.
+- **PROOF:** HN veteran habosa and his brand-strategist spouse on 'Launch HN: Parade (YC S20)', praising the fonts and deck structure while rejecting the color-picking algorithm's outputs. ([source](https://news.ycombinator.com/item?id=29382127))
+
+### `ORG-141` — template_brand_integration (`PRIMARY`)
+- **DON'T:** DO NOT select and build on a rigid frontend UI template like Bootstrap before defining your brand aesthetic and typography guidelines.
+- **WHEN:** When launching without a designer by pairing an off-the-shelf frontend template with external or automated brand guidelines.
+- **WHY:** Locking into a UI template first forces painful manual reconciliation with mismatched brand guidelines later, whereas finalizing aesthetic guidelines first lets you pick a matching template and simply override colors and fonts.
+- **PROOF:** HN veterans kareemm and alexray on 'Launch HN: Parade (YC S20)', contrasting the integration friction of retrofitting brand assets into a pre-picked Bootstrap template versus picking templates after aesthetic guidelines. ([source](https://news.ycombinator.com/item?id=29382127))
+
+### `ORG-142` — technical_interview_panel_design (`PRIMARY`)
+- **DON'T:** NEVER allow a single manager or fewer than six interviewers (including at least five engineering peers) to approve a programmer hire.
+- **WHEN:** When designing the on-site or final interview loop for a software engineering candidate.
+- **WHY:** One interviewer—especially a non-programmer manager—is far too easy for a candidate to charm or bluff through, causing companies relying on single-manager decisions to accumulate weak engineers who pass superficial checks.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", warning against companies where "some salty old manager" makes the sole hiring decision and prescribing at least six interviewers with five peers. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-143` — technical_interview_debrief (`PRIMARY`)
+- **DON'T:** DO NOT hire a candidate if two or more of the six interviewers vote No Hire, and do not force remaining rounds once two rejections land.
+- **WHEN:** When collecting interview feedback across a six-person engineering interview loop.
+- **WHY:** Once two interviewers conclude a candidate is not worth hiring, continuing the loop wastes four engineers' time on a doomed hire, whereas overriding those rejections lets a weak hire slip through who costs months to fire and demoralizes the team.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", stating that if even two of six interviewers reject a candidate you should end the interview day early without disclosing total round count upfront. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-146` — technical_interview_format (`PRIMARY`)
+- **DON'T:** DO NOT schedule technical 1-on-1 interviews for less than one full hour per interviewer.
+- **WHEN:** When setting session durations on an engineering interview schedule.
+- **WHY:** Shorter slots do not provide enough time to separate true superstars from plausible "maybes," forcing interviewers either to guess with incomplete signal or pass borderline candidates by default.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", stating from extensive experience that "if you spend less than one hour on an interview you're not going to be able to make a decision." ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-148` — hiring_bar_calibration (`PRIMARY`)
+- **DON'T:** DO NOT hire "maybe" candidates or record hedged verdicts like "I can't tell" or "Hire, with concerns"—mechanically translate all waffling to No Hire.
+- **WHEN:** When an interviewer finishes a technical session feeling uncertain or on the fence about a candidate.
+- **WHY:** A bad hire drains engineering salaries, consumes peers' time fixing bugs, demoralizes strong performers, and takes months or litigation risk to fire—especially when the person is likable—far outweighing the cost of a false-negative rejection.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", arguing that rejecting a good candidate merely sends them to other offers, whereas hiring a "maybe" creates nightmarishly difficult firing scenarios. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-152` — engineering_migration_execution (`PRIMARY`)
+- **DON'T:** NEVER pilot a cross-team technical migration with the easiest teams first; embed directly with the one or two hardest edge-case teams instead.
+- **WHEN:** When derisking a new platform or infrastructure architecture after drafting and shopping the initial design doc.
+- **WHY:** Starting with simple teams creates a false sense of security that hides fatal design flaws until broad rollout, forcing teams to revert or abandon half-finished migrations and destroying organizational trust for future migrations.
+- **PROOF:** Will Larson in "Migrations: the sole scalable fix to tech debt", drawing on Uber's Puppet-to-self-service migration to warn that leaving one migration partially finished makes teams "exceedingly suspicious" of the next. ([source](https://lethain.com/migrations/))
+
+### `ORG-153` — engineering_migration_execution (`PRIMARY`)
+- **DON'T:** DO NOT kick off a broad engineering migration by generating manual tracking tickets for product teams before building tooling to programmatically migrate the easy 90%.
+- **WHEN:** When entering the Enable phase of a company-wide infrastructure or codebase migration after initial derisking.
+- **WHY:** Dumping raw tracking tickets onto every team balloons the organization-wide engineering cost of the migration, causing product teams to deprioritize or stall the effort and killing migration throughput.
+- **PROOF:** Will Larson in "Migrations: the sole scalable fix to tech debt", noting that slowing down to programmatically migrate the "easy ninety-percent" radically lowers org cost and boosts completion rates. ([source](https://lethain.com/migrations/))
+
+### `ORG-154` — engineering_migration_tooling (`PRIMARY`)
+- **DON'T:** NEVER ship non-incremental or irreversible migration tooling, and do not publish self-service migration docs without watching real teams follow them live.
+- **WHEN:** When building self-service migration scripts, workflows, and documentation for the remaining 10% of teams.
+- **WHY:** If teams cannot incrementally test and immediately roll back on failure, or hit undocumented snags in instructions, they stall indefinitely; skipping two days of live user observation wastes engineering years across a large org.
+- **PROOF:** Will Larson in "Migrations: the sole scalable fix to tech debt", treating docs and tooling as products where sitting beside two teams to watch and iterate saves years in large migrations. ([source](https://lethain.com/migrations/))
+
+### `ORG-155` — engineering_migration_execution (`PRIMARY`)
+- **DON'T:** DO NOT start pushing tracking tickets for final legacy deprecation without first installing linter ratchets or guardrails that stop new code from using the old pattern.
+- **WHEN:** When transitioning from enabling self-service adoption into the Finish phase of deprecating a legacy system.
+- **WHY:** Without a ratchet blocking newly written legacy code, product teams continuously create fresh migration debt faster than your finish push can retire it, forcing the migration team to run to stand still.
+- **PROOF:** Will Larson in "Migrations: the sole scalable fix to tech debt", emphasizing "stopping the bleeding" with linter ratchets first so time works for you by default instead of falling further behind. ([source](https://lethain.com/migrations/))
+
+### `ORG-157` — engineering_org_sizing (`PRIMARY`)
+- **DON'T:** NEVER leave an engineering manager supporting fewer than four engineers or more than eight to nine engineers as a steady-state team configuration.
+- **WHEN:** When designing engineering team boundaries, hiring plans, or reorganizations for front-line engineering managers.
+- **WHY:** Managers with under four reports slip into Tech Lead Manager (TLM) work that starves both management growth and staff-level technical depth, while managers above eight or nine become pure reactive coaches unable to invest proactively in strategy or their domain.
+- **PROOF:** Will Larson in "Sizing engineering teams", setting steady-state front-line manager span at 6-8 engineers and diagnosing <4 as career-limiting TLMs and >8-9 as overloaded safety-net coaches. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-159` — engineering_org_sizing (`PRIMARY`)
+- **DON'T:** DO NOT require an engineering team with fewer than eight engineers to staff an independent two-tier 24/7 production on-call rotation.
+- **WHEN:** When sizing teams that hold their own production pagers and operational responsibilities.
+- **WHY:** Two-tier 24/7 production support requires at least eight engineers to stay sustainable; under-sized teams holding their own pagers face excessive rotation frequency, operational overload, and staffing fragility.
+- **PROOF:** Will Larson in "Sizing engineering teams", stating as a hard sizing constraint that "two-tier 24/7 support requires eight folks" when teams hold their own pagers. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-160` — engineering_team_sizing (`PRIMARY`)
+- **DON'T:** NEVER size an engineering team below 4 engineers; keep steady-state teams at 6 to 8 engineers.
+- **WHEN:** When forming, staffing, or reorganizing an engineering team that owns product delivery and oncall.
+- **WHY:** Teams with fewer than four engineers are a leaky abstraction that behaves indistinguishably from individuals: leadership must track every oncall shift, vacation, and interruption to forecast delivery, and a single departure easily knocks the team out of innovation work and back into maintaining technical debt.
+- **PROOF:** Will Larson in 'Sizing engineering teams [part 2]' warns that sub-4-person teams fail as an abstraction, require tracking individual vacations and oncall shifts, and collapse back into tech-debt toil after one departure. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-161` — engineering_team_splitting (`PRIMARY`)
+- **DON'T:** DO NOT bud a new engineering team until an existing team has grown to 8 to 10 engineers, then split into two teams of 4 or 5.
+- **WHEN:** When organizational growth requires spinning up a new engineering team to take on additional scope.
+- **WHY:** Splitting a team prematurely before it hits 8 to 10 people leaves at least one resulting team below the 4-person floor, creating fragile delivery, high interruption sensitivity, and immediate regression into maintenance toil if anyone leaves.
+- **PROOF:** Will Larson's sizing playbook in 'Sizing engineering teams [part 2]' prescribes growing to 8–10 and budding into teams of 4–5 rather than creating small splinter teams early. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-162` — engineering_team_sizing (`PRIMARY`)
+- **DON'T:** NEVER create empty engineering teams as organizational placeholders before staffing them via team budding.
+- **WHEN:** When planning new engineering org charts, charters, or headcount allocations ahead of hiring.
+- **WHY:** Empty teams lack an established working abstraction and bypass the steady-state 6–8 / bud-at-8–10 growth model; Will Larson explicitly notes he has regretted creating empty teams every single time because the long-term operational cost outweighs perceived short-term clarity.
+- **PROOF:** Will Larson in 'Sizing engineering teams [part 2]' explicitly states 'Never create empty teams' and notes he has regretted doing so every single time. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-163` — org_design_innovation_allocation (`PRIMARY`)
+- **DON'T:** DO NOT spin up a separate greenfield team to innovate while leaving existing teams bogged down in maintenance.
+- **WHEN:** When launching new strategic initiatives or greenfield projects inside an organization with legacy maintenance load.
+- **WHY:** Isolating innovation in a newly created team establishes a two-tiered class system of 'innovators' and 'maintainers', which degrades morale across existing teams and prevents building a shared culture of learning compared to innovating inside existing teams.
+- **PROOF:** Will Larson in 'Sizing engineering teams [part 2]' recounts moving away from his own past practice of spinning up separate innovation teams toward innovating inside existing teams. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-164` — engineering_manager_span_of_control (`PRIMARY`)
+- **DON'T:** NEVER leave an engineering manager supporting more than 8 direct reports.
+- **WHEN:** When assigning team reporting lines, absorbing headcount growth, or delaying team splits under management capacity constraints.
+- **WHY:** Extending a manager's span of control beyond 8 engineers breaks the steady-state 6–8 team structure and overloads managerial support capacity; Larson notes that the long-term organizational cost of such sizing exceptions consistently outweighs their short-term convenience.
+- **PROOF:** Will Larson in 'Sizing engineering teams [part 2]' sets 'Never leave managers supporting more than eight folks' as a hard boundary in his org-sizing playbook. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-166` — frontline_manager_technical_currency (`PRIMARY`)
+- **DON'T:** NEVER trap engineers or managers in a single permanent career lane, and DO NOT keep frontline engineering managers more than 2 to 3 years away from full-time hands-on work.
+- **WHEN:** When planning multi-year career development or staffing frontline engineering managers in technical organizations.
+- **WHY:** Frontline managers removed more than 2–3 years from hands-on trench work suffer decaying technical skills and context-sharpness, while career ICs who never do time in management remain leaf nodes reverse-engineering company and people dynamics with minimal information.
+- **PROOF:** Charity Majors in 'The Engineer/Manager Pendulum' documents swinging serially between early infra IC work and management, noting the best frontline managers are within 2–3 years of full-time trench work. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
+
+### `ORG-167` — hybrid_manager_tech_lead_roles (`PRIMARY`)
+- **DON'T:** NEVER attempt to run a hybrid manager-plus-tech-lead role permanently or try to improve at hands-on engineering and people management simultaneously.
+- **WHEN:** When promoting the engineer who built a system to manage the team, or staffing combined tech-lead and people-manager ownership.
+- **WHY:** Management is highly interruptive because you must stay available to your team, whereas deep engineering requires blocking out interruptions for sustained focus; doing both at once is unstable, decays engineering context-sharpness, and prevents growing in either craft.
+- **PROOF:** Charity Majors and Sarah Mei in 'The Engineer/Manager Pendulum' warn that hybrid manager+tech lead is only temporary and unstable because code and people require opposing interruption profiles. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
+
+### `ORG-170` — tech_lead_time_allocation (`PRIMARY`)
+- **DON'T:** DO NOT optimize for personal coding time as a tech lead when the project requires aligning business objectives, breaking down work, and guiding contributors.
+- **WHEN:** When serving as tech lead over a larger group (such as 20 contributors), onboarding junior engineers, or restarting a stalled, dreaded project.
+- **WHY:** In multi-contributor leadership, technology is the easy part and herding humans is the bottleneck; prioritizing personal code over meetings, component breakdown, and calibrating stretch assignments for junior engineers leaves business and technical goals disconnected and projects stalled.
+- **PROOF:** Charity Majors in 'The Engineer/Manager Pendulum [part 2]' notes effective tech leads spend more time in meetings than building things because writing code is not the best use of their time across ~20 contributors. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
+
 ### `ORG-020` — headcount_and_bureaucracy (`ENCYC`)
 - **DON'T:** DO NOT allow administrative departments to grow headcount without tying staffing strictly to external workload.
 - **WHEN:** Public administration and hierarchical bureaucracies where managers add subordinates and internal administrative processes.
@@ -613,7 +835,7 @@
 - **WHY:** Work expands so as to fill the time available for its completion, causing the task to consume the entire time budget without increasing output.
 - **PROOF:** C. Northcote Parkinson's 1955 The Economist essay 'Parkinson's Law' and 1957 book Parkinson's Law or The Pursuit of Progress. ([source](https://en.wikipedia.org/wiki/Parkinson%27s_Law))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (14)
+## Tier B — Behavioral, Cognitive & Social Mechanics (33)
 
 ### `ORG-048` — firing (`PRIMARY`)
 - **DON'T:** DO NOT rely on "good company culture" to sustain your job performance when you lack interest in both the business domain and the technology stack.
@@ -686,6 +908,120 @@
 - **WHEN:** Presenting initial effort or delivery timelines to clients and executives for novel, incompletely specified software work
 - **WHY:** Spurious precision anchors non-technical stakeholders to treat an expert's approximation as a hard contractual deadline, converting a normal two-week variance into a perceived breach of trust, whereas explicit likelihood windows keep slips inside pre-agreed bounds
 - **PROOF:** Client-anchoring case contrasting exact date 'November 6th' (triggering outrage on slip to Nov 20) vs 'Oct–Nov, 75% first week of Nov' range framing ([source](https://pm.stackexchange.com/questions/12403/why-are-estimates-treated-like-deadlines))
+
+### `ORG-118` — interview_candidate_qa (`PRIMARY`)
+- **DON'T:** DO NOT skip or rush the candidate Q&A block at the end of an engineering interview even when you are exhausted after 30 minutes of cross-examination.
+- **WHEN:** Reaching the final Q&A portion of an engineering or management interview after sustained technical or behavioral cross-examination.
+- **WHY:** Bailing out of end-of-interview questions forfeits your only opportunity to steer the conversation, establish personal connection with the interviewer, and demonstrate engagement—frequently costing candidates the final offer decision.
+- **PROOF:** Doug Howard (EM who interviewed over 100 engineers, Leadership Training for Engineering Managers) notes that most candidates waste the end-of-interview Q&A because they are exhausted from 30 minutes of questioning and just want to leave, even though the questions asked often dictate whether you get an offer. ([source](https://www.youtube.com/watch?v=MV4Cy9V2guc))
+
+### `ORG-119` — interview_bidirectional_vetting (`PRIMARY`)
+- **DON'T:** DO NOT treat an engineering job interview as a one-way tryout where you only hustle to prove your skills without vetting your future manager and team.
+- **WHEN:** Preparing for and conducting interviews with a hiring manager and prospective engineering teammates.
+- **WHY:** Operating purely in tryout mode blinds you to mismatched team culture and poor manager fit—since the interview is your only pre-hire window into the people you will work for—while also underperforming the active inquiry interviewers look for.
+- **PROOF:** Doug Howard (Leadership Training for Engineering Managers, '8 Questions You MUST ASK in EVERY Interview') warns against treating interviews like a tryout instead of a two-way street to evaluate company culture and whether you would enjoy working for the interviewer. ([source](https://www.youtube.com/watch?v=MV4Cy9V2guc))
+
+### `ORG-124` — reorg_layoff_communication (`PRIMARY`)
+- **DON'T:** DO NOT dwell on past events or what was lost when leading an engineering team through layoffs or reorganizations.
+- **WHEN:** Leading and re-aligning an engineering team immediately during or after company layoffs or organizational restructurings.
+- **WHY:** Focusing backward on what happened keeps surviving engineers anchored in morale loss and uncertainty instead of mobilizing them around forward-looking opportunities, customer impact, and solvable blockers.
+- **PROOF:** An eBay Engineering Manager on Aced/Exponent explains that during layoffs or reorgs, a visionary style is critical specifically to inspire the team toward the opportunities in front of them 'rather than looking back of what happened.' ([source](https://www.youtube.com/watch?v=wWPSz7o2RJs))
+
+### `ORG-127` — behavioral_conflict_framing (`PRIMARY`)
+- **DON'T:** DO NOT badmouth a former colleague or direct report in an EM interview even when they were legitimately wrong or objectively a poor performer.
+- **WHEN:** Answering conflict-resolution and difficult-teammate behavioral questions in an engineering manager interview.
+- **WHY:** Interviewers evaluate your conflict process, communication, and ability to drive positive outcomes; speaking negatively about an ex-colleague—even when factually justified—alienates the interviewer and signals immature leadership judgment.
+- **PROOF:** Doug Howard (Leadership Training for Engineering Managers, '10 Most Common Questions') explicitly warns candidates answering 'tell me about a time you had to deal with a difficult team member' never to badmouth a former colleague, even if they were legitimately wrong or a poor performer. ([source](https://www.youtube.com/watch?v=WKwsEkMLPLM))
+
+### `ORG-130` — conflict_resolution_storytelling (`PRIMARY`)
+- **DON'T:** DO NOT dwell on the negative details of a team conflict without pivoting to the specific steps taken and the growth achieved by both you and the report.
+- **WHEN:** Structuring behavioral answers about interpersonal friction or performance issues in engineering management interviews.
+- **WHY:** Over-indexing on the interpersonal drama crowds out the three signals hiring managers score—your resolution process, your communication mechanics, and your ability to convert conflict into a constructive outcome with mutual growth.
+- **PROOF:** Doug Howard (Leadership Training for Engineering Managers) instructs candidates not to dwell on the negative side of a difficult-teammate situation, and instead briefly state the situation, detail communication steps, and emphasize the solution and growth for both the manager and team member. ([source](https://www.youtube.com/watch?v=WKwsEkMLPLM))
+
+### `ORG-136` — consultant_business_context (`PRIMARY`)
+- **DON'T:** DO NOT isolate hired technical consultants from your underlying business model and industry context during onboarding.
+- **WHEN:** When onboarding external technical consultants or fractional engineers onto product work that touches core customer or revenue flows.
+- **WHY:** Withholding business and industry context reduces consultants to mechanical spec-checkers who cannot make informed architectural trade-offs aligned with how the company actually makes money.
+- **PROOF:** HN veteran mgkimsal in the Digg hiring mistakes thread, contrasting clients who help consultants dive deep into the business and industry against those who block it. ([source](https://news.ycombinator.com/item?id=3323363))
+
+### `ORG-138` — brand_brief_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT start a branding or design-contractor brief by picking colors and symbols before locking down company adjectives and attributes.
+- **WHEN:** When kicking off a brand-identity engagement with a freelance strategist, studio, or automated branding workflow before launch.
+- **WHY:** Jumping straight to visual tokens like logos and palettes produces arbitrary aesthetics untethered from what the company wants to stand for, forcing costly creative restarts later.
+- **PROOF:** HN veteran habosa (engineer married to a former top-agency brand strategist) on 'Launch HN: Parade (YC S20)', praising starting with adjectives and attributes over colors and symbols. ([source](https://news.ycombinator.com/item?id=29382127))
+
+### `ORG-144` — technical_interview_governance (`PRIMARY`)
+- **DON'T:** DO NOT reject an engineering candidate solely because a single junior interviewer disliked them without a second or senior vote.
+- **WHEN:** When calibrating veto power across mixed-seniority engineering interviewers on a hiring panel.
+- **WHY:** Granting unilateral single-person veto power to junior interviewers makes the funnel overly aggressive and discards strong candidates due to a single uncalibrated evaluator's personal friction or misjudgment.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", noting that while any senior person can reject a candidate, rejecting solely because "one junior person didn't like them" is too aggressive. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-145` — technical_interview_format (`PRIMARY`)
+- **DON'T:** NEVER interview multiple candidates simultaneously or conduct technical interviews outside a closed-door room equipped with a whiteboard.
+- **WHEN:** When scheduling and setting up physical spaces for in-person software engineering interviews.
+- **WHY:** Group interviews distort individual signal and are unfair to candidates, while open spaces without a closable door and whiteboard prevent focused 1-on-1 problem-solving and candid technical evaluation.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", specifying that each session must be strictly 1-on-1 in a room with a door that closes and a whiteboard. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-147` — hiring_bar_calibration (`PRIMARY`)
+- **DON'T:** NEVER submit a "Hire, but not for my team" verdict on an interview debrief; convert it directly into No Hire.
+- **WHEN:** When an interviewer feels a candidate is weak for their own team but suggests placing them on another team.
+- **WHY:** Passing a sub-bar candidate to a sibling team insults both the candidate and the other team, trading short-term discomfort in saying no for long-term organizational drag, bugs, and painful performance termination.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", explaining that "Hire, but not for my team" implies the other team are "losers" and trades short-term pain for long-term pain. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-149` — hiring_bar_calibration (`PRIMARY`)
+- **DON'T:** NEVER lower your hiring standards inside an interview out of fear that rejecting too many candidates will leave headcount unfilled.
+- **WHEN:** When hiring in a tight market or under pressure to fill urgent open engineering roles.
+- **WHY:** Worrying about recruiting funnel volume during the evaluation biases interviewers into accepting mediocre "maybes," locking in permanent talent dilution to solve temporary staffing anxiety.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", advising interviewers to pretend "900 more people [are] lined up outside the door" during every interview regardless of sourcing difficulty. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-150` — technical_interview_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT spend 1-hour technical interviews evaluating "airport test" likability or testing whether candidates memorized specific APIs like ATL or COM.
+- **WHEN:** When choosing what questions and signals to prioritize inside a time-boxed engineering interview.
+- **WHY:** A single hour leaves no margin for non-predictive signals; optimizing for pleasant chat or easily faked framework trivia lets plausible candidates pass while failing to screen for "Smart and Gets Things Done."
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", warning interviewers not to waste limited time on whether someone is "pleasant to be stuck in an airport with" or knows ATL/COM trivia. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-151` — technical_interview_evaluation (`PRIMARY`)
+- **DON'T:** NEVER hire candidates who exhibit high theoretical abstraction ("Smart") without demonstrated practicality and drive to ship on schedule ("Gets Things Done").
+- **WHEN:** When evaluating articulate, academically credentialed candidates (such as PhDs from large companies) during engineering interviews.
+- **WHY:** Engineers who are smart without shipping bias waste beta-launch days debating esoteric abstractions (like Java introspection vs. COM type libraries) or writing theoretical whitepapers instead of delivering working software on time.
+- **PROOF:** Joel Spolsky in "The Guerrilla Guide to Interviewing (version 3.0)", describing "Smart, but not useful" engineers who argue spreadsheets are programming languages or debate type libraries on beta ship day. ([source](https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/))
+
+### `ORG-156` — engineering_incentives_management (`PRIMARY`)
+- **DON'T:** NEVER grant promotion credit or organizational recognition for initiating a migration before it reaches 100% completion and legacy deprecation.
+- **WHEN:** When structuring performance incentives, recognition, and project milestones for multi-team technical migrations.
+- **WHY:** Rewarding launches rather than deprecation creates a perverse incentive to spin up shiny new platforms and abandon them at 80%, saddling the company with two parallel systems and permanent technical debt.
+- **PROOF:** Will Larson in "Migrations: the sole scalable fix to tech debt", warning that starting without finishing incurs significant tech debt and "recognition should be reserved for its successful completion." ([source](https://lethain.com/migrations/))
+
+### `ORG-158` — engineering_org_sizing (`PRIMARY`)
+- **DON'T:** DO NOT assign a manager-of-managers fewer than four or more than six reporting managers in steady state.
+- **WHEN:** When structuring middle-management layers or transitioning engineering managers into supporting other managers.
+- **WHY:** Supporting fewer than four managers in steady state leaves leaders underutilized and tempted to meddle in daily operations or invent unnecessary work, whereas exceeding six managers strips away time to coach, align stakeholders, and invest in the org.
+- **PROOF:** Will Larson in "Sizing engineering teams", specifying an optimal span of 4-6 managers and noting that <4 in steady state causes underutilization and operational meddling. ([source](https://lethain.com/sizing-engineering-teams/))
+
+### `ORG-165` — engineering_career_ladders (`PRIMARY`)
+- **DON'T:** DO NOT structure or message the move from senior individual contributor to engineering manager as a promotion.
+- **WHEN:** When designing engineering career ladders or advising senior engineers seeking growth beyond solving repeated technical problems.
+- **WHY:** Treating management as a promotion—rather than a lateral move onto a parallel track where you start back at junior level—pushes people who hate managing into leadership for progression or ego, leaving reports managed by someone miserable and starving the senior IC pool of elder mentors.
+- **PROOF:** Charity Majors and Sarah Mei in 'The Engineer/Manager Pendulum' call 'management is a promotion' an insidious myth, emphasizing it is a lateral move onto a parallel track back at junior level. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
+
+### `ORG-168` — new_manager_task_delegation (`PRIMARY`)
+- **DON'T:** DO NOT cling to challenging hands-on coding assignments after transitioning into an engineering manager role.
+- **WHEN:** When a newly transitioned engineering manager allocates complex or high-visibility technical work across their team.
+- **WHY:** Hoarding tough technical tasks to chase the dopamine hit of fixing things blocks engineers from getting the stretch assignments needed to level up, makes the manager unavailable for interruptions, and stalls the manager's own growth at a junior-level craft.
+- **PROOF:** Charity Majors in 'The Engineer/Manager Pendulum' instructs new managers not to cling to former IC glory and to deliberately hand off challenging assignments so engineers grow. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
+
+### `ORG-169` — engineering_management_motivation (`PRIMARY`)
+- **DON'T:** DO NOT enter or stay in engineering management to feed your ego or while refusing to admit you are bad at the job early on.
+- **WHEN:** When deciding whether to become a manager or self-assessing during the first months or years in a management role.
+- **WHY:** Management is a full change of profession where new practitioners are incompetent at key skills for a long time; refusing to confront that discomfort or managing for ego produces a miserable, resentful manager who should still be writing code and harms everyone reporting to them.
+- **PROOF:** Charity Majors in 'The Engineer/Manager Pendulum' warns that new managers are bad at management for a long time and managing for ego produces miserable, resentful managers. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
+
+### `ORG-171` — engineering_conflict_management (`PRIMARY`)
+- **DON'T:** DO NOT avoid straightforward conflict or uncomfortable conversations with engineers who are irritated, resentful, or hostile.
+- **WHEN:** When managing interpersonal friction, alignment disputes, or strained working relationships within an engineering team.
+- **WHY:** Ducking uncomfortable conversations lets resentment fester into unspoken, passive, or political dysfunction that is far worse than direct conflict and prevents a manager from still getting good work out of strained team members.
+- **PROOF:** Charity Majors in 'The Engineer/Manager Pendulum [part 2]' emphasizes managers learn to yearn for straightforward conflict because every alternative is worse when getting good work out of resentful people. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
 
 ### `ORG-050` — group_decision_making (`ENCYC`)
 - **DON'T:** NEVER suppress objections or express false agreement in a group decision merely to avoid 'rocking the boat' when assuming others want the proposal.

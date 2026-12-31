@@ -1,9 +1,9 @@
-# Programming & Distributed Systems (`310` constraints)
+# Programming & Distributed Systems (`404` constraints)
 
 > Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (159)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (198)
 
 ### `PROG-001` — architecture/state-management (`PRIMARY`)
 - **DON'T:** DO NOT implement the Singleton design pattern (global static field, private constructor, no explicit teardown) merely because an application requires a single long-lived instance.
@@ -821,6 +821,240 @@
 - **WHY:** Per ECMA-262 Section 21.1.1, string literals and `String("str")` calls return primitive strings where `typeof` is `'string'` but `instanceof String` is `false`, whereas `new String("str")` creates a `String` wrapper object whose `typeof` evaluates to `'object'` rather than `'string'`.
 - **PROOF:** ECMA-262 Section 21.1.1 (The String Constructor): `"str" instanceof String === false`, `typeof "str" === 'string'`, and `typeof new String("str") === 'object'` ([source](https://github.com/denysdovhan/wtfjs))
 
+### `PROG-311` — posix_file_atomicity (`PRIMARY`)
+- **DON'T:** DO NOT update an existing file in-place with pwrite() without a crash-recovery undo log or copy-on-write mechanism.
+- **WHEN:** Modifying existing multi-byte or multi-sector records in a file that must remain consistent across unexpected crashes or power loss.
+- **WHY:** pwrite() is not guaranteed to be atomic across sectors or blocks, so crashing mid-write leaves a torn update (e.g., turning 'a foo' into 'a boo' or 'a far') and silently corrupts the file.
+- **PROOF:** Dan Luu ('Files are hard' and Deconstruct 2019 talk 'Files are fraught with peril') demonstrating non-atomic pwrite(fd, 'bar', 3, 2) over 'a foo' leaving 'a boo', 'a bor', or 'a far' on crash. ([source](https://danluu.com/file-consistency/))
+
+### `PROG-312` — crash_consistent_undo_logging (`PRIMARY`)
+- **DON'T:** NEVER issue pwrite() on the target file before calling fsync() on your undo log file descriptor when running on ext3 or ext4.
+- **WHEN:** Implementing undo-log crash recovery on Linux ext3 or ext4 filesystems mounted in the default data=ordered mode.
+- **WHY:** Under data=ordered, the kernel can reorder the write() to the undo log after the pwrite() to the target file; a crash in between leaves the target file half-modified ('a boo') while the undo log is still empty or incomplete ('2,3,fo').
+- **PROOF:** Dan Luu (Deconstruct 2019 'Files are fraught with peril') showing creat(/d/log) + write(/d/log) + pwrite(/d/orig) without fsync(/d/log) reordering on ext3/ext4 data=ordered. ([source](https://danluu.com/deconstruct-files/))
+
+### `PROG-313` — wal_checksum_verification (`PRIMARY`)
+- **DON'T:** NEVER trust an undo log or recovery file on disk based solely on header length or format without verifying an embedded checksum.
+- **WHEN:** Recovering from an undo log on ext3 or ext4 mounted with data=writeback (or any mode that decouples metadata size updates from data blocks).
+- **WHY:** In data=writeback mode, the filesystem can commit the increased file-size metadata to the journal before writing the log's data blocks; after a crash, recovery reads uninitialized disk garbage ('2,3,WAT') as valid undo instructions and corrupts the original file.
+- **PROOF:** Dan Luu ('Files are hard' and Deconstruct 2019 talk) showing data=writeback leaving d/log as '2,3,WAT' and d/orig as 'a boo' unless a checksum guards the log payload. ([source](https://danluu.com/deconstruct-files/))
+
+### `PROG-314` — directory_durability_fsync (`PRIMARY`)
+- **DON'T:** NEVER assume a newly created file is durable after a crash just because you called fsync() on the new file's descriptor.
+- **WHEN:** Creating a new undo log, WAL segment, or replacement file via creat() or open(O_CREAT) that recovery code must locate after a crash.
+- **WHY:** Calling fsync() on the file descriptor flushes the file's data and inode, not the parent directory entry; without fsync() on the parent directory, a crash can lose the filename-to-inode link so the recovery routine sees no log file while the target file is already torn.
+- **PROOF:** Dan Luu ('Files are hard' and Deconstruct 2019 talk) showing d/orig left as 'a boo' with a missing d/log until fsync(/dir) is issued after fsync(/dir/log). ([source](https://danluu.com/file-consistency/))
+
+### `PROG-315` — directory_durability_fsync (`PRIMARY`)
+- **DON'T:** DO NOT consider a crash-safe file update or undo-log unlink complete until you call fsync() on the parent directory at the very end.
+- **WHEN:** Finalizing a multi-step file update by calling fsync() on the modified target file and unlink() on the temporary undo log.
+- **WHY:** Without a final fsync() on the parent directory after unlink(/dir/log), the directory entry removal is not forced to disk, so a crash can resurrect the unlinked log or leave the operation unpersisted even though the target file contents were written.
+- **PROOF:** Dan Luu ('Files are hard') adding a trailing fsync(/dir) after unlink(/dir/log) to guarantee both consistency and post-completion visibility of 'bar'. ([source](https://danluu.com/file-consistency/))
+
+### `PROG-316` — macos_disk_flush_semantics (`PRIMARY`)
+- **DON'T:** NEVER rely on standard fsync() on OS X / macOS to flush writes to physical storage; call fcntl(fd, F_FULLFSYNC) instead.
+- **WHEN:** Writing crash-consistent databases, logs, or durable state files on Apple OS X / macOS.
+- **WHY:** OS X deliberately avoids issuing a full disk-cache flush on standard fsync() in order to score higher in benchmarks, leaving acknowledged writes sitting in volatile disk caches where power loss wipes or corrupts committed state.
+- **PROOF:** Dan Luu ('Files are hard') contrasting OS X fsync() behavior against fcntl(F_FULLFSYNC) and debunking 2005-era claims that OS X fsync matches Linux. ([source](https://danluu.com/file-consistency/))
+
+### `PROG-317` — filesystem_flush_hardware_lies (`PRIMARY`)
+- **DON'T:** DO NOT assume fsync() physically flushes every write on older ext3 kernels or on commodity drives that ignore flush directives.
+- **WHEN:** Running durable storage workloads on older ext3 deployments or unverified consumer/enterprise disks without testing power-loss flush compliance.
+- **WHY:** Some ext3 versions skip flushing if the inode did not change (limiting flushes to once per second due to 1-second mtime granularity), and many disks silently ignore flush commands to win benchmarks, causing silent data loss on power failure.
+- **PROOF:** Dan Luu ('Files are hard') citing ext3 inode-mtime flush skipping and Rajimwale et al. (DSN '11) on disks ignoring flush directives. ([source](https://danluu.com/file-consistency/))
+
+### `PROG-318` — cross_filesystem_reordering (`PRIMARY`)
+- **DON'T:** NEVER assume directory operations cannot be reordered with other filesystem operations just because your code works on ext3 or ext4.
+- **WHEN:** Shipping software that relies on ordering between file writes, creates, renames, and unlinks across Linux filesystems such as btrfs, ext2, or byte-level NVRAM.
+- **WHY:** Unlike ext3 and ext4, btrfs and ext2 permit directory operations to be reordered relative to other operations; applications coded against ext3/ext4's stricter ordering routinely corrupt data when deployed on btrfs.
+- **PROOF:** Dan Luu ('Files are hard' and Deconstruct 2019 talk) citing Pillai et al. (OSDI '14) trace matrix showing btrfs and ext2 directory-op reordering causing widespread app corruption. ([source](https://danluu.com/file-consistency/))
+
+### `PROG-319` — filesystem_append_atomicity (`PRIMARY`)
+- **DON'T:** NEVER assume file appends are crash-atomic across Linux filesystems, especially on ext2 or on ext3/ext4 mounted with data=writeback.
+- **WHEN:** Writing append-only logs or event streams where recovery assumes each append either fully lands or does not appear at all.
+- **WHY:** While appends happen to be atomic in common ext3/ext4 default modes, ext2 (in any mode) and ext3/ext4 with data=writeback do not make appends atomic, allowing torn records or uninitialized disk data to appear in the log after a crash.
+- **PROOF:** Dan Luu (Deconstruct 2019 'Files are fraught with peril') listing exact filesystem/mode exceptions where append atomicity breaks. ([source](https://danluu.com/deconstruct-files/))
+
+### `PROG-323` — filesystem_disk_fault_handling (`PRIMARY`)
+- **DON'T:** NEVER assume the filesystem safely detects or propagates disk I/O errors; ext3 ignores most write errors and remounts read-only on transient read errors.
+- **WHEN:** Running stateful applications on ext3, NTFS, or reiserfs under real hardware where transient read faults or disk write failures occur.
+- **WHY:** Prabhakaran et al. (SOSP '05) fault injection showed ext3 ignored write failures in most paths (causing silent data corruption), remounted read-only on transient read errors, and skipped consistency checks; even error-focused reiserfs leaked space and committed corrupt journal transactions on specific faults.
+- **PROOF:** Dan Luu ('Files are hard') citing Prabhakaran et al. (SOSP '05) disk-fault injection across ext3, reiserfs, and NTFS (including ext3 comments like 'I really hope a write error doesn't happen here'). ([source](https://danluu.com/file-consistency/))
+
+### `PROG-324` — silent_disk_corruption_detection (`PRIMARY`)
+- **DON'T:** DO NOT omit application-level end-to-end checksums on stored data based on vendor datasheet bit-error rates.
+- **WHEN:** Designing long-lived storage or stateful file formats where silent data corruption on disk cannot be tolerated.
+- **WHY:** Real-world disks can silently corrupt data at rates roughly five million times higher than claimed in vendor datasheets, and mainstream filesystems like ext3 perform minimal consistency checking, leaving bit-rot undetected until data is already lost.
+- **PROOF:** Dan Luu (Deconstruct 2019 'Files are fraught with peril') citing empirical disk corruption rates 5,000,000x above datasheet specs alongside weak filesystem checks. ([source](https://danluu.com/deconstruct-files/))
+
+### `PROG-325` — ci_flaky_test_retries (`PRIMARY`)
+- **DON'T:** DO NOT configure `@flaky` or CI test-retry decorators to pass a test suite if any single retry succeeds.
+- **WHEN:** When handling intermittent or nondeterministic test failures in Python or large-scale infrastructure CI pipelines.
+- **WHY:** Marking a test green whenever one of multiple retries passes masks real race conditions and regressions, lulling engineers into trusting a suite that ships broken storage and infrastructure code.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) documents Python-using SF Bay Area unicorns and storage infrastructure companies using `@flaky` in pass-if-any-passes mode while co-workers falsely assumed it failed if any run failed. ([source](https://danluu.com/wat/))
+
+### `PROG-326` — trunk_precommit_testing (`PRIMARY`)
+- **DON'T:** NEVER allow developers to check in code to a shared branch without running a build and tests first.
+- **WHEN:** When multiple engineers commit concurrently to a shared repository or mainline codebase.
+- **WHY:** Unvalidated check-ins break the shared build multiple times daily, destroying collective engineering velocity even when developers rationalize the breakage because it slows everyone down equally.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) describes losing the fight to get teammates to run a build or tests before checking in, resulting in the shared build breaking multiple times per day. ([source](https://danluu.com/wat/))
+
+### `PROG-327` — security_endpoint_obscurity (`PRIMARY`)
+- **DON'T:** DO NOT rely on obscure URL suffixes (such as appending `z` like `/somenamez`) to protect internal monitoring endpoints.
+- **WHEN:** When exposing service metrics, diagnostics, or internal monitoring data over HTTP or shared networks.
+- **WHY:** Security by obscurity provides zero access control; once the suffix convention is guessed or leaked, sensitive internal telemetry is exposed until embarrassing incidents force real authentication and authorization.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) recounts early Google exposing monitoring endpoints at `google.com/somenamez` for 'security' before repeated embarrassments forced proper security engineering practices. ([source](https://danluu.com/wat/))
+
+### `PROG-328` — alert_fatigue_alarm_suppression (`PRIMARY`)
+- **DON'T:** NEVER configure operational alarms or monitoring alerts to 'suspend indefinite' or silence them permanently to stop noisy beeping.
+- **WHEN:** When operating safety-critical or production systems where frequent irritating alerts tempt operators to mute notifications.
+- **WHY:** Disabling noisy monitoring instrumentation removes the last automated safeguard against human slips; when an operator forgets to undo a manual action, the failure goes completely undetected until catastrophe hits.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/, citing Banja 2005, pp. 87-101) details an OR fatality where anesthesia alarms were programmed to 'suspend indefinite' due to irritating beeping, leaving the team unalerted when a ventilator stayed off. ([source](https://danluu.com/wat/))
+
+### `PROG-329` — manual_safety_override_verification (`PRIMARY`)
+- **DON'T:** DO NOT rely on human memory to restore a safety-critical system after temporarily disabling it for a 'few seconds' manual operation.
+- **WHEN:** When manually toggling off live safeguards, monitors, or critical subsystems during brief maintenance or inspection.
+- **WHY:** Under routine distraction or time pressure, operators frequently forget to re-enable the safeguard or falsely recall having done so, turning a brief pause into an unrecovered prolonged outage or fatal failure.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/, citing Banja 2005) notes an anesthesiologist turned off a ventilator for a few seconds for an x-ray and forgot or thought he turned it back on, causing fatal global anoxia—a direct parallel to tech postmortems. ([source](https://danluu.com/wat/))
+
+### `PROG-342` — financial_ledger_monetary_types (`PRIMARY`)
+- **DON'T:** NEVER store or compute monetary amounts using floats or separated integer dollars and pennies; use fixed decimal types or parse strings into typed money representations.
+- **WHEN:** When designing or refactoring billing, coupon, postage, or accounting software that ingests, converts, or settles currency amounts.
+- **WHY:** Floating-point inaccuracy or splitting dollars and cents across separate fields invites decimal-point shifts during serialization or arithmetic, silently multiplying charges or credits by 100x in production ledgers.
+- **PROOF:** Etsy's accounting system postmortem (100x postage over-charges from a missing decimal point) and Rachel By The Bay's 'Twenty five thousand dollars of funny money' on Google Ads turning $250 internal coupons into $25,000 when separating pennies from dollars. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-344` — legal_entity_name_sanitization (`PRIMARY`)
+- **DON'T:** NEVER treat registered company or legal entity names as safe plain text; always HTML-escape output and parameterize SQL queries against them.
+- **WHEN:** When ingesting, storing, indexing, or rendering official corporate names from government business registries such as UK Companies House.
+- **WHY:** Jurisdictions such as the UK permit characters like '<', '>', ';', quotes, and ampersands in legal company names, allowing adversaries to inject persistent XSS and SQL injection payloads through legitimate registry records.
+- **PROOF:** AWS forum XSS disclosure and UK Companies House registrations where an attacker legally registered '\"><SCRIPT SRC=MJT.XSS.HT></SCRIPT> LTD', '; DROP TABLE \"COMPANIES\";-- LTD', 'BETTS &AMP; TWINE LTD', and 'SAFDASD & SFSAF \\' SFDAASF\\\" LTD'. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-348` — web3_token_decimal_scaling (`PRIMARY`)
+- **DON'T:** NEVER misalign token decimal places or hardcode fixed decimal exponents when calculating smart-contract swaps or refund amounts.
+- **WHEN:** When writing DeFi swap, settlement, or refund logic for tokens and stablecoins that have heterogeneous decimal precision.
+- **WHY:** A single misplaced decimal scaling factor in irreversible on-chain refund arithmetic inflates a routine $5 refund by 12 orders of magnitude into $5 trillion per execution, draining or bricking protocol liquidity.
+- **PROOF:** Web3 Is Going Just Great incident report ('User trying to swap $5 in stablecoins via Decentral Bank ends up with \"$10 trillion\"') where a refund with a misplaced decimal point returned $5 trillion instead of $5 twice. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-349` — unix_time_leap_seconds (`PRIMARY`)
+- **DON'T:** NEVER assume Unix timestamps advance monotonically without leap-second discontinuities or that every UTC day equals exactly 86,400 Unix seconds.
+- **WHEN:** When computing exact elapsed durations, monotonic ordering, or day boundaries directly from Unix epoch seconds in distributed or timing-critical systems.
+- **WHY:** Because Unix time steps or smears across leap seconds rather than tracking pure SI seconds, naive 86,400-second day math or monotonicity assumptions produce off-by-one-second errors, duplicate timestamps, or broken ordering during leap-second events.
+- **PROOF:** Alex Chan's 'Falsehoods about Unix Time' ('Mind the leap second!') detailing how Unix time interacts with leap seconds. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-350` — iso8601_date_string_formatting (`PRIMARY`)
+- **DON'T:** NEVER use the week-numbering year token `YYYY` instead of the calendar year token `yyyy` in ISO-8601 date formatting strings.
+- **WHEN:** When formatting or serializing calendar dates into human-readable strings or filenames using standard date-format pattern tokens.
+- **WHY:** `YYYY` formats the ISO week-based year rather than the calendar year `yyyy`, causing dates around late December and early January to silently print the wrong year while passing tests run mid-year.
+- **PROOF:** Erica Sadun's 'ISO-8601, YYYY, yyyy, and why your year may be wrong' highlighting how date format strings silently produce the wrong year. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-353` — historical_timezone_offset_arithmetic (`PRIMARY`)
+- **DON'T:** NEVER subtract epoch millisecond timestamps across distant historical dates assuming modern or constant local timezone offsets.
+- **WHEN:** When parsing historical dates (such as early 20th-century timestamps) into local timezones and subtracting their epoch milliseconds.
+- **WHY:** Historical tzdb transitions include mid-year political standardizations and non-hour-aligned local mean time adjustments, causing two consecutive local timestamps in 1927 to differ by unexpected seconds or minutes instead of the apparent wall-clock delta.
+- **PROOF:** StackOverflow postmortem (ID 6841333, 'Why is subtracting these two times (in 1927) giving a strange result?') and the IANA Time Zone Database historical offset records. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-354` — calendar_payroll_rounding_accounting (`PRIMARY`)
+- **DON'T:** NEVER rely on unverified rounding or approximate calendar-period math in payroll, benefit, or statutory tax accounting code.
+- **WHEN:** When implementing government, labor, tax, or payroll collection schedules across calendar periods and fractional rates.
+- **WHY:** Subtle rounding discrepancies and calendar-accounting shortcuts compound across every affected contributor and billing cycle, creating systemic statutory overcollections and costly public-sector remediation.
+- **PROOF:** Vermont Public Radio report '$26,000 Overcollection by Labor Department' documenting how a rounding and calendar-accounting error in code led to $26,000 in overcollections. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-355` — rfc_email_address_validation (`PRIMARY`)
+- **DON'T:** NEVER use custom regular expressions to validate or parse email addresses; use an RFC-compliant parser or live confirmation delivery instead.
+- **WHEN:** When validating user sign-up emails, parsing address headers, or enforcing email syntax rules in frontend and backend forms.
+- **WHY:** RFC-822 and subsequent email standards permit intricate constructs (quoted local parts, comments, unusual characters) that naive regexes falsely reject, locking out legitimate users while still failing to verify actual deliverability.
+- **PROOF:** FOSDEM 2018 talk 'So you think you can validate email addresses', Phil Haack's 'I Knew How to Validate an Email Address Until I Read the RFC', `netmeister.org` 'Your E-Mail Validation Logic is Wrong', and `libvldmail`. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-359` — biometric_identity_uniqueness (`PRIMARY`)
+- **DON'T:** NEVER treat fingerprints or single biometric scans as globally unique, collision-free primary identifiers for human identity.
+- **WHEN:** Designing authentication, deduplication, or identity-keying systems backed by fingerprint biometric data.
+- **WHY:** Fingerprints are not strictly unique across human populations, so keying identity records or uniqueness constraints on a fingerprint causes false collisions, account lockouts, and misattributed user records.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Human Identity section citing Terence Eden's "Falsehoods about Biometrics" (shkspr.mobi) proving fingerprints are not unique. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-361` — input_sanitization_personal_names (`PRIMARY`)
+- **DON'T:** NEVER assume personal name fields contain only harmless alphabetic characters and omit parameterized SQL queries or output escaping.
+- **WHEN:** Storing, querying, or interpolating user-supplied personal names in database statements or web templates.
+- **WHY:** Relying on naive name-character assumptions instead of parameterized queries allows punctuation and SQL payloads inside real or malicious name strings to execute arbitrary database commands.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Human Identity section citing XKCD #327 ("Exploits of a Mom") on how naive name assumptions lead to injection vulnerabilities. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-362` — sentinel_string_name_handling (`PRIMARY`)
+- **DON'T:** NEVER conflate the literal surname string "Null" (or other sentinel tokens) in a personal name field with an empty or missing database value.
+- **WHEN:** Parsing CSV/JSON payloads, validating web forms, or serializing personal names across APIs and database layers.
+- **WHY:** Real people carry the legal surname "Null", and systems that coerce unquoted `"Null"` strings into database `NULL` or empty values erase their records, crash validation, or block them from essential services.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Human Identity section citing Wired's "Hello, I'm Mr. Null. My Name Makes Me Invisible to Computers" real-world case study. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-363` — unicode_grapheme_substring_slicing (`PRIMARY`)
+- **DON'T:** NEVER slice, index, or measure string lengths by raw code units or code points when manipulating internationalized Unicode text.
+- **WHEN:** Truncating, indexing, calculating display widths, or running substring operations on user-facing Unicode text.
+- **WHY:** Unicode text involves normalization forms, ligatures, surrogate pairs, variable character widths, and multi-code-point grapheme clusters, so slicing by raw code units or code points splits characters mid-cluster and corrupts rendering.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Internationalization section citing "Falsehoods about text" (wiesmann.codiferes.net) on surrogate pairs, ligatures, and grapheme clusters. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-364` — unicode_non_latin_assumptions (`PRIMARY`)
+- **DON'T:** NEVER extrapolate Latin-1 assumptions about case mapping, code-point semantics, or character-count parity to non-Latin scripts.
+- **WHEN:** Implementing case folding, length validation, sorting, or text normalization across multilingual Unicode inputs.
+- **WHY:** Non-Latin scripts violate Latin-1 assumptions regarding 1:1 code-point-to-character mapping, reversible case changes, and byte-length bounds, causing broken comparisons, truncated strings, and mojibake.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Internationalization section citing Manish Goregaokar ("Breaking Our Latin-1 Assumptions", "Let's Stop Ascribing Meaning to Code Points") and "Unicode misconceptions". ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-365` — i18n_temperature_delta_conversion (`PRIMARY`)
+- **DON'T:** NEVER convert relative temperature differences or deltas using the same affine offset formula (such as +32 for °C to °F) used for absolute temperatures.
+- **WHEN:** Localizing temperature changes, tolerances, or forecast deltas between Celsius and Fahrenheit in UI or telemetry pipelines.
+- **WHY:** Absolute scale conversions add a zero-point offset (`+32`), so applying an absolute temperature formula to a relative temperature difference introduces a systematic 32-degree error instead of multiplying purely by `9/5`.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Internationalization section citing Bruce Dawson (randomascii.wordpress.com) in "Localization Failure: Temperature is Hard". ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-367` — ip_address_parsing_and_ssrf_filtering (`PRIMARY`)
+- **DON'T:** NEVER validate, parse, or blocklist IPv4/IPv6 addresses using naive dot-splitting or strict dotted-quad decimal string matching.
+- **WHEN:** Building URL validators, SSRF protections, IP allowlists/blocklists, or network parsers accepting user-supplied host strings.
+- **WHY:** IPv4 addresses allow omitted octets, single integer decimal forms, and octal notations alongside varied IPv6 encodings, enabling non-canonical IP representations to evade naive regex or string-based security filters.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Networks section citing Mattias Geniar ("There's more than one way to write an IP address", ma.ttias.be) on omitted parts, decimal/octal notations, and IPv6. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-368` — idn_homograph_spoofing_defense (`PRIMARY`)
+- **DON'T:** NEVER compare or display Internationalized Domain Names (IDNs) as raw Unicode strings without accounting for homograph and heterograph spoofing.
+- **WHEN:** Rendering URLs in security-critical UI or matching hostnames against allowlists in network clients and auth flows.
+- **WHY:** International characters in domain names introduce visually indistinguishable homographs and heterographs across scripts, allowing attackers to spoof trusted domains or bypass naive hostname comparisons.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Networks section citing Daniel Stenberg ("IDN is crazy", daniel.haxx.se) on homographs and heterographs in domain names. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-377` — cross_platform_file_paths (`PRIMARY`)
+- **DON'T:** DO NOT assume that a file path starting with a forward slash / is a valid or standard path on Windows.
+- **WHEN:** When writing cross-platform path validation, parsing, or normalization logic targeting both Unix-derived OSes and Windows.
+- **WHY:** While a path starting with / is unambiguously a path on Unix-derived systems, Windows does not follow that rule, causing Unix-centric slash-prefix assumptions to misclassify or break Windows file paths.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Software Engineering section quoting "The weird world of Windows file paths" (fileside.app): on Unix-derived systems a path starting with / is simple, which is not true on Windows. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-378` — undefined_behavior_semantics (`PRIMARY`)
+- **DON'T:** DO NOT invoke undefined behavior assuming its runtime effects will remain localized, predictable, or benign.
+- **WHEN:** When writing, refactoring, or optimizing code in languages where constructs can trigger undefined behavior.
+- **WHY:** Invoking undefined behavior can cause anything to happen—for a much broader definition of "anything" than most developers expect—invalidating assumptions about program state or failure modes.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Software Engineering section citing "Falsehoods about Undefined Behavior" (predr.ag): invoking undefined behavior can cause anything to happen, for a much broader definition of "anything" than one might think. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-387` — tcp_network_reliability (`PRIMARY`)
+- **DON'T:** DO NOT assume TCP guarantees message delivery or bounded latency without handling dead links and severe packet-loss stalls at the application layer.
+- **WHEN:** When building networked applications over TCP/IP across physical cables, switches, and hubs that can drop packets or lose connectivity.
+- **WHY:** TCP is a leaky abstraction over unreliable IP: if a physical link is severed so no IP packets pass, TCP cannot deliver anything; if an overloaded hub drops most IP packets, TCP retries keep running but application throughput collapses into extreme slowdowns.
+- **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', demonstrating that TCP cannot deliver anything if a pet snake chews through the network cable and slows to a crawl through an overloaded hub. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
+
+### `PROG-388` — sql_query_optimizer_leaks (`PRIMARY`)
+- **DON'T:** NEVER assume logically equivalent SQL WHERE clauses execute at the same speed without verifying the execution plan in the query plan analyzer.
+- **WHEN:** When writing multi-table or transitive SQL queries and relying on SQL's declarative syntax to choose an optimal retrieval procedure.
+- **WHY:** SQL's declarative abstraction leaks into the optimizer: omitting seemingly redundant transitive predicates (writing 'where a=b and b=c' instead of 'where a=b and b=c and a=c') can cause some SQL engines to pick a plan thousands of times slower for the exact same result set.
+- **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', citing SQL servers running thousands of times faster on 'where a=b and b=c and a=c' than on 'where a=b and b=c', forcing developers to inspect the query plan analyzer. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
+
+### `PROG-389` — nfs_remote_filesystem_reliability (`PRIMARY`)
+- **DON'T:** DO NOT treat NFS- or SMB-mounted remote files as interchangeable with local files for critical daemon lookups like per-user '.forward' mail files.
+- **WHEN:** When placing user home directories on NFS/SMB shares while automated services such as mail delivery daemons read user configuration files on arrival.
+- **WHY:** The remote-as-local file abstraction leaks whenever the network lags or the NFS server goes down; during an outage, the mail daemon cannot find the '.forward' file and silently drops incoming messages on the floor instead of forwarding them.
+- **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', describing Unix sysadmins mounting home directories over NFS where an NFS outage hides users' '.forward' files and causes incoming email messages to be dropped on the floor. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
+
+### `PROG-390` — cpp_string_abstraction_leaks (`PRIMARY`)
+- **DON'T:** DO NOT expect C++ string class operator+ overloading to work on two adjacent string literals such as '"foo" + "bar"'.
+- **WHEN:** When writing C++ string concatenation expressions using standard or custom string wrapper classes alongside raw string literals.
+- **WHY:** C++ string classes only overload operator+ when at least one operand is already a string object; string literals remain raw 'char*' pointers, so the abstraction leaks and '"foo" + "bar"' fails because C++ does not support adding two pointers.
+- **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', noting that no C++ string class lets you write '"foo" + "bar"' because string literals in C++ are always raw char* pointers rather than string objects. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
+
+### `PROG-391` — memory_cache_locality (`PRIMARY`)
+- **DON'T:** DO NOT assume uniform element access time when iterating across large two-dimensional arrays without considering memory traversal order.
+- **WHEN:** When scanning large 2D arrays in latency-sensitive loops where CPU cache and memory paging effects become visible.
+- **WHY:** The flat-memory abstraction leaks through hardware memory hierarchies, causing non-contiguous memory fetches to take significantly more nanoseconds than sequential fetches and silently wrecking loop performance.
+- **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', observing that iterating over a large 2D array exposes leaky memory abstractions where certain memory fetches take far more nanoseconds than others. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
+
 ### `PROG-004` — caching_systems (`ENCYC`)
 - **DON'T:** NEVER allow concurrent requests on a high-traffic expired cache key to independently recompute the missing value without coordination or request coalescing.
 - **WHEN:** Parallel server farms caching expensive-to-render resources (e.g., via memcached) under sustained high request concurrency.
@@ -959,7 +1193,7 @@
 - **WHY:** A single intermediate conversion to a signed 32-bit integer truncates or overflows timestamps past 19 January 2038 back into negative values regardless of the host architecture's 64-bit native word size.
 - **PROOF:** Year 2038 persistence finding: software on 64-bit systems remains vulnerable if it converts a timestamp to a signed 32-bit integer at any point, and such truncation paths are hard to locate. ([source](https://en.wikipedia.org/wiki/Year_2038_problem))
 
-## Tier A — Empirical Failure Modes & Postmortems (149)
+## Tier A — Empirical Failure Modes & Postmortems (196)
 
 ### `PROG-115` — api-design (`PRIMARY`)
 - **DON'T:** NEVER break backward compatibility or alter existing fields in a producer's published DTO contract when downstream microservices consume it independently.
@@ -1849,13 +2083,295 @@
 - **WHY:** An imperative name like `startHttpServer` signals to callers that each invocation spawns a new server—prompting redundant external state-tracking—while hiding that the operation may return before asynchronous startup has fully stabilized.
 - **PROOF:** SoftwareEngineering.SE 'Term (or pattern?) for Do something if it's not already done' (+128): colleague dispute over `startHttpServer` silently no-oping when a server is already running. ([source](https://softwareengineering.stackexchange.com/questions/356347/term-or-pattern-for-do-something-if-its-not-already-done))
 
+### `PROG-320` — filesystem_documentation_and_lore (`PRIMARY`)
+- **DON'T:** DO NOT trust Linux filesystem manpages, outdated mailing-list posts, or folk beliefs about POSIX to determine crash-ordering guarantees.
+- **WHEN:** Designing file persistence protocols or debugging crash-consistency edge cases using manpages or web-archived kernel discussions.
+- **WHY:** The ext manpage literally cites 'rumour' for data=writeback and omits required fsync barriers, kernel behavior shifts over time (e.g., Linux 2.4 vs 2.6+ fsync around 2008), and developers routinely assert false 'POSIX forbids that' claims without spec backing.
+- **PROOF:** Dan Luu ('Files are hard') quoting the ext manpage ('rumoured to be the highest-throughput option'), 2005 OS X vs Linux fsync myths, and OSDI '14 developer pushback. ([source](https://danluu.com/file-consistency/))
+
+### `PROG-321` — crash_consistency_testing (`PRIMARY`)
+- **DON'T:** DO NOT treat clean unit/integration tests or the absence of violations in trace runs as proof that your file persistence code is crash-safe.
+- **WHEN:** Validating databases, version control, or stateful services that rely on POSIX file APIs for durability across crashes.
+- **WHY:** Crash-consistency failures are infrequent and non-deterministic like concurrency races, and block-trace checkers can only falsify properties rather than prove them; Pillai et al. (OSDI '14) found crash bugs in LevelDB, HDFS, ZooKeeper, and Git despite heavy testing.
+- **PROOF:** Dan Luu ('Files are hard' and Deconstruct 2019 talk) citing Pillai et al. (OSDI '14) finding crash-consistency bugs in LevelDB, HDFS, ZooKeeper, LMDB, and Git (with only SQLite in one mode passing). ([source](https://danluu.com/deconstruct-files/))
+
+### `PROG-322` — storage_abstraction_portability (`PRIMARY`)
+- **DON'T:** NEVER assume the OS kernel's file API hides behavioral differences across filesystems for storage or file-syncing applications.
+- **WHEN:** Choosing which filesystems to officially support for data-critical desktop, sync, or storage software on Linux.
+- **WHY:** File API semantics are a leaky abstraction with radically different atomicity, ordering, and error behaviors across ext2, ext3, ext4, btrfs, and xfs; supporting arbitrary filesystems multiplies silent corruption modes, forcing teams like Dropbox to restrict Linux support to ext4.
+- **PROOF:** Dan Luu (Deconstruct 2019 'Files are fraught with peril') analyzing Dropbox dropping support for all Linux filesystems except ext4. ([source](https://danluu.com/deconstruct-files/))
+
+### `PROG-330` — high_friction_compliance_bypass (`PRIMARY`)
+- **DON'T:** DO NOT design deployment or safety-compliance gates around tedious, inefficient manual steps that engineers can easily circumvent.
+- **WHEN:** When enforcing operational controls such as config pushes, code deploys, or multi-person verification procedures.
+- **WHY:** Rules perceived as stupid and slow are routinely skipped under pressure (e.g., force-pushing bad configs), causing minor rule violations and latent discrepancies to accumulate unnoticed until multiple lapses coalesce into an outage.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) connects Banja's newborn-medication two-nurse password bypasses to technical postmortems starting with a programmer force-pushing a bad config or code because the required workflow was inefficient. ([source](https://danluu.com/wat/))
+
+### `PROG-331` — hardware_vendor_bug_hoarding (`PRIMARY`)
+- **DON'T:** DO NOT withhold hardware bug reports from vendors and maintain private firmware forks to prevent competitors from getting the fixes.
+- **WHEN:** When discovering hardware or firmware defects in vendor-supplied infrastructure components.
+- **WHY:** Avoiding upstream vendor bug reports forces your team to pull raw firmware and maintain private, out-of-tree patches indefinitely, multiplying maintenance complexity and operational risk for negligible competitive protection.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) cites an infrastructure team so secretive they refused to report hardware bugs to their vendor—requesting the firmware to patch bugs themselves—so competitors could not use upstream fixes. ([source](https://danluu.com/wat/))
+
+### `PROG-332` — research_paper_omitted_tweaks (`PRIMARY`)
+- **DON'T:** DO NOT omit essential stabilizing parameters or implementation 'tweaks' from published technical papers to protect proprietary advantages.
+- **WHEN:** When publishing algorithms, systems designs, or empirical results to the broader engineering or academic community.
+- **WHY:** Withholding the stabilizing tweaks turns a published technique into an unstable, unreproducible artifact, wasting external practitioners' time and eroding trust in the organization's technical publications.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) describes external engineers trying to reproduce a company's published algorithm and encountering unusual instability, only to be told by an author that undisclosed 'tweaks' were left out of the paper. ([source](https://danluu.com/wat/))
+
+### `PROG-333` — b2b_infrastructure_reliability_debt (`PRIMARY`)
+- **DON'T:** DO NOT keep startup-era product-growth-only reliability shortcuts (yielding ~2 9s availability) once customers depend on your platform.
+- **WHEN:** When an engineering organization scales past initial product growth into a platform where customer operations halt during downtime.
+- **WHY:** Early growth-first shortcuts leave infrastructure stuck at 99% ('2 9s') availability long after reaching billion-dollar scale, halting dependent customer businesses during outages and burning out experienced ops hires who leave when they cannot reform the culture.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) observes multiple $1B+ infrastructure-selling companies stuck at 2 9s of reliability from lingering early-growth habits, forcing dependent customers to pause operations during outages and driving veteran ops hires from Google/Amazon to quit. ([source](https://danluu.com/wat/))
+
+### `PROG-334` — penny_wise_tooling_bottlenecks (`PRIMARY`)
+- **DON'T:** DO NOT subject hundred-dollar equipment or tooling requests from high-leverage engineering teams to months-long procurement denials.
+- **WHEN:** When small, high-leverage engineering teams manage multi-hundred-million-dollar budgets or billion-dollar business impact.
+- **WHY:** Blocking or delaying trivial hundred-dollar purchases creates severe friction and slows down teams whose time is worth orders of magnitude more, turning penny-pinching approval bureaucracy into a massive opportunity-cost drain.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) reports working on a four-person effort with a multi-hundred-million-dollar budget and $1B/year impact where requests costing hundreds of dollars routinely took months or were denied. ([source](https://danluu.com/wat/))
+
+### `PROG-335` — passive_process_enforcement (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on reminders, speeches, or documentation to enforce reliability and security practices that guard against rare catastrophes.
+- **WHEN:** When rolling out security, testing, or operational hygiene standards to protect against low-probability, high-severity failures.
+- **WHY:** Humans consistently rationalize taking shortcuts against rare catastrophic events; passive reminders and essays are easily ignored, whereas structural enforcement gates like mandatory code review compel compliance and measurably reduce incidents.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) compares hospital hand-washing interventions—where signs help slightly but stationed observers forcing compliance save far more lives—to enforcing better engineering practices via mandatory code review. ([source](https://danluu.com/wat/))
+
+### `PROG-336` — legacy_success_bias_against_security (`PRIMARY`)
+- **DON'T:** DO NOT reject security or operational process reforms on the grounds that the company grew successfully without them.
+- **WHEN:** When introducing security or reliability rigor into an established company that achieved early success with lax practices.
+- **WHY:** Survivorship bias ('why change what worked?') fuels fierce political resistance to foundational safeguards, leaving growing systems exposed until catastrophic public security exploits or outages force a brutal, reactive overhaul.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) notes Microsoft circa 2003 faced vicious internal political pushback against top-down security mandates from people arguing the company reached its size without wasting time on security, until disastrous exploits forced change. ([source](https://danluu.com/wat/))
+
+### `PROG-343` — erp_compensation_field_limits (`PRIMARY`)
+- **DON'T:** NEVER hardcode narrow numeric precision or sub-billion upper bounds on ERP compensation, payroll, or financial ledger schemas.
+- **WHEN:** When configuring database column widths, integer/decimal precision, or validation ceilings in HR, payroll, and ERP platforms.
+- **WHY:** Assuming executive or specialist compensation cannot reach $1,000,000,000 causes fixed-width numeric fields and legacy ERP workflows to overflow or reject legitimate compensation entries during market spikes.
+- **PROOF:** Twitter/X practitioner report ('The system can't handle a billion dollars') documenting how nine-to-ten-figure AI-boom compensation packages at Meta broke enterprise ERP systems. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-345` — corporate_entity_name_validation (`PRIMARY`)
+- **DON'T:** DO NOT assume corporate naming validation rules or formatting constraints are consistent between state incorporation registries and federal tax authorities.
+- **WHEN:** When building business onboarding, KYC, or tax-filing integrations that validate or sync legal company names across state and federal agencies.
+- **WHY:** Validation logic calibrated to one authority (such as Delaware state filings) rejects or corrupts valid legal names required by another (such as the IRS), causing automated filings and entity matching to fail.
+- **PROOF:** Nathan Smith's 'Minutiae of company names' thread demonstrating how the company naming rules of the State of Delaware and the IRS do not intersect cleanly. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-346` — cross_border_payment_iban_routing (`PRIMARY`)
+- **DON'T:** DO NOT assume International Bank Account Numbers (IBAN) are universally issued or accepted across all countries in global payment pipelines.
+- **WHEN:** When designing bank account collection forms, payout schemas, or validation gates for international B2B or consumer payments.
+- **WHY:** Requiring an IBAN field or assuming global IBAN coverage blocks users and payouts in major jurisdictions outside the IBAN system, forcing manual workarounds or broken checkout flows.
+- **PROOF:** The php-iban project's 'Falsehoods about IBANs' documentation ('International Bank Account Numbers are not international'). ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-347` — cldr_currency_date_ranges (`PRIMARY`)
+- **DON'T:** NEVER assume a country's or territory's currency validity date ranges are mutually exclusive and non-overlapping in historical or current lookups.
+- **WHEN:** When mapping a country code and transaction timestamp to a single active ISO currency via CLDR or financial reference tables.
+- **WHY:** Revolts, invasions, constitutional changes, and phased currency transitions create overlapping legal tender windows, causing single-currency uniqueness assumptions or date-range lookups to crash or pick the wrong currency.
+- **PROOF:** Unicode CLDR `supplementalData.xml` currency definitions showing overlapping currency validity date ranges caused by revolts, invasions, new constitutions, and slow planned adoption. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-351` — civil_time_utc_storage (`PRIMARY`)
+- **DON'T:** DO NOT blindly store all timestamps exclusively in UTC as a universal solution for civil, recurring, or future scheduled events.
+- **WHEN:** When persisting future appointments, recurring local schedules, or civil dates across regions whose governments may alter DST or timezone rules.
+- **WHY:** If a country changes its UTC offset or DST schedule after an event is persisted only in UTC, converting that stored instant back to local time shifts the appointment by an hour or more relative to the user's intended wall-clock time.
+- **PROOF:** Jon Skeet's 'Storing UTC is not a silver bullet' and Zach Holman's 'UTC is Enough for everyone, right?' detailing production edge cases where UTC-only storage fails. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-352` — astronomical_and_atomic_time_standards (`PRIMARY`)
+- **DON'T:** DO NOT default to UTC when your system requires strict leap-second-free SI seconds or direct alignment with Earth's rotation; explicitly choose TAI, UT1, or UTC.
+- **WHEN:** When architecting telemetry, scientific instrumentation, satellite/astronomy pipelines, or distributed clocks with strict physical time invariants.
+- **WHY:** UTC compromises between atomic SI seconds and Earth rotation by inserting leap seconds; using UTC where continuous SI seconds (TAI) or true solar/Earth orientation (UT1) is needed introduces step discontinuities or angular drift.
+- **PROOF:** Hacker News engineering breakdown 'How to choose between UT1, TAI and UTC' contrasting SI seconds, Earth rotation sync, and leap-second avoidance. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-356` — dst_transition_edge_cases (`PRIMARY`)
+- **DON'T:** NEVER write custom timezone or DST transition logic assuming local wall-clock times map 1-to-1 to instants or that timezones can be simplified away.
+- **WHEN:** When scheduling jobs, billing windows, or UI date pickers across local Daylight Saving Time spring-forward or fall-back transitions.
+- **WHY:** During DST transitions, some local wall-clock times never exist (skipped hour) while others occur twice (ambiguous repeated hour), causing custom offset math without IANA tzdb rules to crash, misbill, or double-fire scheduled jobs.
+- **PROOF:** Zain Rizvi's 'Falsehoods about Time Zones' on DST transition edge cases, qntm's 'So You Want to Abolish Time Zones', and Erik Naggum's 'The Long, Painful History of Time'. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-357` — geospatial_country_code_modeling (`PRIMARY`)
+- **DON'T:** DO NOT derive currency, customs/import rules, utility/health eligibility, or passage rights solely from a location's country code.
+- **WHEN:** Modeling regional billing, shipping/customs logic, or service eligibility from country-code lookups in international software.
+- **WHY:** Enclaves and exclaves reside inside another country's borders, so currency, importing goods, utilities, health services, and passage rights depend on local host-nation arrangements rather than the sovereign country code.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Geography section documenting enclave and exclave realities where host-nation cooperation overrides parent country attributes. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-358` — japanese_place_name_transliteration (`PRIMARY`)
+- **DON'T:** DO NOT assume native speakers or automated kanji transliteration rules can reliably parse or predict Japanese place-name readings.
+- **WHEN:** Building phonetic search, furigana generation, or address validation for Japanese geographic and municipal names.
+- **WHY:** Japanese place names use specialized, irregular kanji readings that even native Japanese speakers struggle to read, causing naive dictionary or phonetic transliteration pipelines to misread or reject valid locations.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Geography section citing SoraNews24 ("Top 5 most insane kanji place names in Japan") on place-name kanji stumping Japanese natives. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-360` — identity_family_schema_design (`PRIMARY`)
+- **DON'T:** DO NOT enforce rigid binary gender, fixed parent counts, or single-household constraints when modeling human families and marriages in a database.
+- **WHEN:** Designing relational schemas, HR/benefits workflows, or legal relationship tables for marriages and family units.
+- **WHY:** Real-world families and marriages violate strict rules on gender pairing, parent count, naming, and household structure, causing rigid schemas to reject valid users or corrupt relationship records.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Human Identity section citing "Falsehoods about Families" (shkspr.mobi) and "Gay Marriage: The Database Engineering Perspective" (qntm.org). ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-366` — multilayer_character_encoding_pipelines (`PRIMARY`)
+- **DON'T:** DO NOT pass text across chained ingestion, storage, and printing layers without enforcing explicit character-encoding contracts at every boundary.
+- **WHEN:** Routing user-entered names or addresses through web forms, databases, APIs, and physical label/PDF printers.
+- **WHY:** Each intermediate layer that guesses or re-encodes strings under a mismatched charset compounds corruption on top of earlier mis-decodings, producing irreversible multi-layered mojibake on downstream outputs like shipping labels.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Internationalization section citing "Ode to a shipping label" showing compounded multi-layer encoding corruption. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-369` — international_phone_number_validation (`PRIMARY`)
+- **DON'T:** DO NOT roll custom regexes or fixed-length validators to parse, format, or validate international phone numbers instead of using libphonenumber.
+- **WHEN:** Implementing signup forms, SMS/2FA verification, or contact normalization for international phone numbers.
+- **WHY:** International phone numbers defy static assumptions about length, delimiters, country prefixes, and subscriber semantics, causing custom regexes to block legitimate users or corrupt dialing formats that require `libphonenumber`'s maintained rule tables.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Phone Numbers section citing Google's `libphonenumber` and `FALSEHOODS.md` across Java, C++, JS, Python, PHP, C#, and Obj-C. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-370` — postal_address_regex_antipattern (`PRIMARY`)
+- **DON'T:** NEVER use regular expressions to parse, validate, or enforce structure on street and postal addresses.
+- **WHEN:** Validating shipping forms, splitting street lines into components, or normalizing user-entered postal addresses.
+- **WHY:** Street addresses do not follow a regular grammar and vary widely in format and component ordering, so regex patterns reject valid addresses or mis-extract street fields where locale-aware libraries like `libaddressinput` are needed.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Postal Addresses section citing SmartyStreets ("Regex and Postal Addresses") and Google's `libaddressinput`. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-371` — international_address_schema_flexibility (`PRIMARY`)
+- **DON'T:** NEVER require every deliverable physical destination to have a standard street name, house number, or postal code on global forms.
+- **WHEN:** Designing global checkout, delivery, or KYC onboarding forms expecting structured street numbers and street names.
+- **WHY:** Regions like Costa Rica rely on landmark- and history-based descriptions instead of numbered streets, and rural mail (such as an Icelandic farm reached via a hand-drawn map) can be delivered with no street address at all, so rigid field requirements lock out real users.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Postal Addresses section citing Boing Boing's documented Icelandic farm letter delivered with no name and no address, plus Costa Rica Daily on landmark addresses. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-372` — postal_code_geocoding_assumptions (`PRIMARY`)
+- **DON'T:** NEVER assume a postal or ZIP code maps uniquely to a geographic neighborhood, street polygon, or municipal area.
+- **WHEN:** Using ZIP or postal codes to geocode locations, infer municipal boundaries, or validate residential street membership.
+- **WHY:** High-volume non-geographic recipients such as Smokey Bear (`20252`) receive dedicated ZIP codes based on mail volume rather than residential geography, breaking geographic lookup and boundary-mapping assumptions.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Postal Addresses section citing Kottke ("The Bear with Its Own ZIP Code": Smokey Bear's dedicated ZIP `20252`). ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-373` — person_residence_data_modeling (`PRIMARY`)
+- **DON'T:** DO NOT model a person's residence as a static 1:1 attribute or immutable link to a single postal address.
+- **WHEN:** Designing CRM, billing, identity, or shipping schemas linking users to residential postal addresses.
+- **WHY:** The relationship between a person and a residence is temporal and non-exclusive (people have multiple, shared, changing, or zero fixed residences), causing 1:1 residential address schemas to break real-world user lifecycles.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Postal Addresses section citing Sam Phippen ("Falsehoods about Residence"). ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-374` — national_postal_dataset_ingestion (`PRIMARY`)
+- **DON'T:** DO NOT assume official national postal datasets (such as Japan Post's CSV) conform to standard CSV syntax or uniform single-country address patterns.
+- **WHEN:** Ingesting official postal-code CSVs or historical property address datasets for autocomplete, geocoding, or validation.
+- **WHY:** Authoritative datasets like Japan's postal CSV contain bizarre formatting choices that break standard CSV parsers, while single-country property records like England and Wales sales since 1995 exhibit structural oddities that defeat uniform parsing rules.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Postal Addresses section citing dampfkraft.com ("Parsing the Infamous Japanese Postal CSV") and Paul Plowman ("UK Address Oddities" since 1995). ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-375` — airline_reservation_name_parsing (`PRIMARY`)
+- **DON'T:** DO NOT strip or treat trailing MR or MRS suffixes in passenger names as honorific titles during reservation parsing.
+- **WHEN:** When parsing, normalizing, or validating passenger names for airline booking and reservation systems.
+- **WHY:** Old airline reservation systems interpret a trailing MR suffix as the honorific Mister and silently drop it from the name, causing booking failures for passengers whose actual names end with MR.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Transportation section citing Travel StackExchange ("My name causes an issue with any booking!"): old airline reservation systems consider the MR suffix as Mister and drop it. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-376` — csv_parsing_and_ingestion (`PRIMARY`)
+- **DON'T:** DO NOT assume external CSV files conform to RFC 4180 or treat RFC 4180 as a definitive specification.
+- **WHEN:** When building CSV parsers, importers, or data pipelines that ingest CSV files from external producers.
+- **WHY:** Although RFC 4180 exists, it is far from definitive and goes largely ignored in practice, so parsers built around strict RFC 4180 compliance fail when ingesting real-world CSV inputs.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Software Engineering section citing "Falsehoods about CSVs" (donatstudios.com): RFC 4180 exists, yet is far from definitive and goes largely ignored. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-379` — airline_seat_map_modeling (`PRIMARY`)
+- **DON'T:** DO NOT model airline seat maps as a uniform 2D grid of neat rows and columns of seats.
+- **WHEN:** When designing data models, parsers, or UI layouts for airline cabin seating and seat selection.
+- **WHY:** Airline seat maps are far more complex than just neat rows and columns of seats, so rigid row-and-column grid abstractions fail to accurately represent real aircraft seating layouts.
+- **PROOF:** Kevin Deldycke's awesome-falsehood Transportation section citing "Falsehoods about Airline Seat Maps" (duffel.com): airline seat maps are far more complex than just neat rows and columns of seats. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-380` — legacy_codebase_rewrites (`PRIMARY`)
+- **DON'T:** NEVER throw away a working commercial codebase to rewrite it from scratch just because the legacy code looks messy to read.
+- **WHEN:** When maintaining or modernizing a shipped commercial product whose functions have accumulated dense, hard-to-read legacy logic.
+- **WHY:** Because reading code is harder than writing it, teams mistake battle-tested fixes for junk, discard years of production bug fixes, freeze shipping for 2-3 years, hand market share to competitors, and end up maintaining an obsolete release unable to respond strategically.
+- **PROOF:** Joel Spolsky in 'Things You Should Never Do, Part I', citing Netscape 6.0 (nearly 3-year gap after 4.0 while market share plummeted), Borland's dBase for Windows / Quattro Pro rewrites (losing to MS Access and shipping stripped-down features), and Microsoft's canceled Word Pyramid rewrite. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
+
+### `PROG-381` — greenfield_rewrite_team_fallacy (`PRIMARY`)
+- **DON'T:** DO NOT apply 'build one to throw away' to an entire commercial product under the assumption that the rewrite team has learned from v1 and will do better.
+- **WHEN:** When deciding whether to scrap a whole large-scale commercial application rather than limiting throwaway rewrites to an individual function or class.
+- **WHY:** Large-scale rewrites rarely retain the original version-one programming team, meaning the rewrite team lacks the original contextual experience and ends up repeating most of the old mistakes while introducing brand-new regressions across previously stable features.
+- **PROOF:** Joel Spolsky in 'Things You Should Never Do, Part I', warning that throwing away a whole large-scale commercial program fails when v1's programmers have moved on, leaving the new team no more experienced than the first. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
+
+### `PROG-382` — legacy_code_maintenance (`PRIMARY`)
+- **DON'T:** NEVER delete unexplained branches, extra checks, or old API calls (like LoadLibrary) inside a multi-page legacy function without tracing which bug they fixed.
+- **WHEN:** When cleaning up a long production routine (such as a two-page window-display function) cluttered with seemingly unrelated defensive code.
+- **WHY:** Those ugly 'little hairs' are often hard-won fixes—sometimes just one line or two characters—for rare field bugs that took weeks to surface and days to reproduce, such as missing Internet Explorer dependencies, low memory, ejected floppy disks mid-write, or Windows 95 compatibility.
+- **PROOF:** Joel Spolsky in 'Things You Should Never Do, Part I', explaining how a two-page window-display function's 'little hairs' were fixes for missing Internet Explorer, low memory, ejected floppy disks, and Windows 95 LoadLibrary compatibility. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
+
+### `PROG-383` — performance_optimization_scope (`PRIMARY`)
+- **DON'T:** NEVER rewrite an entire codebase from scratch to fix slow execution when the bottleneck lives inside a single isolatable subsystem.
+- **WHEN:** When an application suffers from speed issues concentrated in one component, such as a sluggish rendering engine.
+- **WHY:** Performance tuning follows extreme leverage where optimizing or rewriting just 1% of the hot path delivers 99% of the speed gain; scrapping the entire working codebase wastes years of effort and destabilizes unrelated subsystems that were never slow.
+- **PROOF:** Joel Spolsky in 'Things You Should Never Do, Part I', citing Netscape's slow rendering code and noting that optimizing or rewriting only the slow part yields 99% of the speed gain from 1% of the work. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
+
+### `PROG-384` — codebase_style_remediation (`PRIMARY`)
+- **DON'T:** DO NOT discard and rewrite working modules solely because of inconsistent variable prefixes (such as mixed '_' and 'm_') or ugly internal type names.
+- **WHEN:** When inheriting a production codebase whose naming conventions drifted mid-project or contain embarrassing internal identifiers.
+- **WHY:** Cosmetic inconsistency carries zero runtime defect risk and can be normalized across the codebase in five minutes with an automated editor macro (such as an Emacs macro), whereas a full rewrite sacrifices proven stability for purely aesthetic cleanup.
+- **PROOF:** Joel Spolsky in 'Things You Should Never Do, Part I', citing a codebase with a 'FuckedString' type and another mixing '_' and 'm_' member prefixes, fixable in five minutes with an Emacs macro rather than a rewrite. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
+
+### `PROG-385` — incremental_rearchitecting (`PRIMARY`)
+- **DON'T:** DO NOT fix tangled module boundaries (like networking code popping up UI dialogs) via a parallel rewrite instead of cohesive, single-commit refactoring on the live codebase.
+- **WHEN:** When an active multi-developer codebase suffers from architectural violations across layers that need cleaner separation and base classes.
+- **WHY:** Even major architectural repairs can be done on the existing codebase by one careful programmer moving code, extracting base classes, and sharpening interfaces in atomic check-ins without disrupting teammates or introducing regressions, whereas a rewrite halts progress and breaks working code.
+- **PROOF:** Joel Spolsky in 'Things You Should Never Do, Part I', detailing the Juno project spending several months carefully rearchitecting base classes and sharp module interfaces on the existing codebase without introducing new bugs. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
+
+### `PROG-392` — mime_charset_parsing (`PRIMARY`)
+- **DON'T:** NEVER trust a third-party MIME email parsing component to handle non-ASCII character sets (such as Japanese or Cyrillic) without testing its raw decoded output.
+- **WHEN:** When integrating a commercial or third-party MIME parser (such as an ActiveX email control) into software that ingests international emails.
+- **WHY:** Faulty parsers silently apply incorrect character-set conversions—turning subjects into '????' or corrupting Japanese messages—forcing engineers to write complex, heroic workaround code just to undo the component's wrong conversion and redo it properly.
+- **PROOF:** Joel Spolsky in 'The Absolute Minimum Every Software Developer Must Know About Unicode', recounting how FogBUGZ's commercial ActiveX MIME parser broke Japanese email by doing the exact wrong charset conversion, forcing heroic code to undo and redo it. ([source](https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/))
+
+### `PROG-393` — distributed_systems_architecture (`PRIMARY`)
+- **DON'T:** DO NOT adopt a microservice architecture unless your system is already too complex to manage as a monolith.
+- **WHEN:** Evaluating architecture for a new or growing software project before hitting monolith size, multi-tenancy, or team-scaling limits.
+- **WHY:** Microservices impose a high distributed-systems premium—requiring automated deployment, monitoring, partial-failure handling, and eventual consistency—which adds cost, risk, and slows development far more than the monolith pain it tries to avoid.
+- **PROOF:** Martin Fowler in 'Microservice Premium' citing ThoughtWorks Radar ('Microservice Envy') and teams running 200 services with just 4 developers. ([source](https://martinfowler.com/bliki/MicroservicePremium.html))
+
+### `PROG-394` — monolith_modularization (`PRIMARY`)
+- **DON'T:** DO NOT split a system across separate network services solely to achieve code modularity when internal monolith boundaries suffice.
+- **WHEN:** Structuring domain boundaries in a single-application codebase where teams are tempted to enforce decoupling via service boundaries.
+- **WHY:** Turning internal modules into network-separated microservices replaces cheap in-process calls with distributed failure modes, eventual consistency, and operational overhead without solving underlying design coupling.
+- **PROOF:** Martin Fowler in 'Microservice Premium': 'The majority of software systems should be built as a single monolithic application. Do pay attention to good modularity within that monolith, but don't try to separate it into separate services.' ([source](https://martinfowler.com/bliki/MicroservicePremium.html))
+
+### `PROG-395` — continuous_delivery_architecture (`PRIMARY`)
+- **DON'T:** DO NOT migrate from a monolith to microservices under the false premise that Continuous Delivery is impossible on a monolith.
+- **WHEN:** Diagnosing slow release cycles or deployment bottlenecks in a monolithic application where teams propose breaking up the codebase to ship faster.
+- **WHY:** Adopting microservices to fix deployment friction piles distributed-system complexity (monitoring, failure recovery, eventual consistency) onto an already-struggling release process, whereas cookie-cutter monolith deployment works even at massive scale.
+- **PROOF:** Martin Fowler in 'Microservice Premium' refuting the Continuous Delivery monolith myth by citing Facebook and Etsy succeeding with cookie-cutter monolith deployments. ([source](https://martinfowler.com/bliki/MicroservicePremium.html))
+
+### `PROG-397` — evolutionary_feature_scheduling (`PRIMARY`)
+- **DON'T:** DO NOT build a presumptive feature months before it is actually usable; delay implementation until its build duration aligns with the launch window.
+- **WHEN:** Working on an upstream component (such as a pricing engine) where a downstream capability (such as piracy-risk pricing) will not be needed for six months.
+- **WHY:** Building a two-month feature four months early delays current revenue-generating features (like storm insurance) by two months, wastes build/test effort if market realities change before launch, and forces every intervening feature to pay a complexity tax.
+- **PROOF:** Martin Fowler in 'Yagni' using the Minas Tirith shipping-insurance example (deferring a 2-month piracy pricing feature for 4 months when needed in 6, avoiding wasted work if Gondor Navy wipes out pirates). ([source](https://martinfowler.com/bliki/Yagni.html))
+
+### `PROG-398` — feature_roi_estimation (`PRIMARY`)
+- **DON'T:** DO NOT justify building speculative features early on 'it is cheaper now' claims without pricing in delay cost and the >= 2/3 odds the feature fails.
+- **WHEN:** Debating whether to bundle a future capability into an active component refactor to supposedly save duplicate engineering effort later.
+- **WHY:** Empirical product data shows at least two-thirds of carefully planned features fail to improve target metrics; ignoring that failure probability plus the lost revenue from delaying today's release makes speculative 'build now' math systematically wrong.
+- **PROOF:** Martin Fowler in 'Yagni' citing Kohavi et al.'s Microsoft study finding that even with careful up-front analysis, only 1/3 of deployed features improved the metrics they were designed to improve. ([source](https://martinfowler.com/bliki/Yagni.html))
+
+### `PROG-399` — codebase_complexity_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT add unused fields, methods, regex capture branches, or extensibility hooks in anticipation of a use case you do not have yet.
+- **WHEN:** Writing everyday implementation code (such as a regex line-highlighter) where a developer is tempted to spend an extra hour adding support for an unrequested edge case.
+- **WHY:** Every unused extensibility point imposes a recurring cost of carry—making the code harder to read, modify, and debug on every subsequent task—and requires further cleanup cost to delete if the anticipated case never materializes.
+- **PROOF:** Martin Fowler in 'Yagni' quoting Jeremy Miller ('any extensibility point that's never used isn't just wasted effort, it's likely to also get in your way as well') and Fowler's own refusal to add regex-group highlighting until needed. ([source](https://martinfowler.com/bliki/Yagni.html))
+
+### `PROG-400` — speculative_feature_debt (`PRIMARY`)
+- **DON'T:** DO NOT build future-dated features early on the assumption that your current design matches how the system and tools will work six months later.
+- **WHEN:** Implementing capabilities slated for future quarters in an actively evolving codebase where user understanding and dependencies continue shifting.
+- **WHY:** Teams continuously learn about users, codebase interactions, and upgraded tools; coding early frequently yields the 'right feature built wrong,' creating technical debt that requires expensive rework or permanent workarounds when the feature finally ships.
+- **PROOF:** Martin Fowler in 'Yagni' describing the third outcome on the presumptive-feature spectrum: 'the right feature built wrong', where 6 months of learning and tool upgrades turn early code into Technical Debt. ([source](https://martinfowler.com/bliki/Yagni.html))
+
+### `PROG-401` — abstraction_design (`PRIMARY`)
+- **DON'T:** DO NOT introduce speculative abstractions that make the code harder to understand for current requirements; treat such abstractions as guilty until proven useful.
+- **WHEN:** Designing interfaces or generalizing pricing/domain functions around anticipated future variants rather than only existing requirements.
+- **WHY:** Current guesses about future abstractions rarely align with the realities discovered when the second or third use case actually arrives, while immediately slowing down comprehension and increasing change friction for current work.
+- **PROOF:** Martin Fowler in 'Yagni': 'any abstraction that makes it harder to understand the code for current requirements is presumed guilty.' ([source](https://martinfowler.com/bliki/Yagni.html))
+
+### `PROG-402` — evolutionary_design_prerequisites (`PRIMARY`)
+- **DON'T:** NEVER invoke YAGNI as an excuse to skip refactoring, SelfTestingCode, or ContinuousDelivery while deferring features.
+- **WHEN:** Practicing incremental delivery under schedule pressure where developers consider neglecting code health, tests, or refactoring under the banner of YAGNI.
+- **WHY:** YAGNI relies on the codebase remaining malleable so deferred features are cheap to add later; without continuous refactoring, automated tests, and continuous delivery, the codebase rigidifies and YAGNI turns from a benefit into a curse.
+- **PROOF:** Martin Fowler in 'Yagni': 'without [refactoring, SelfTestingCode, and ContinuousDelivery] yagni turns from a beneficial practice into a curse. Yagni is not a justification for neglecting the health of your code base.' ([source](https://martinfowler.com/bliki/Yagni.html))
+
+### `PROG-404` — low_cost_extensibility (`PRIMARY`)
+- **DON'T:** DO NOT apply YAGNI to block trivial, near-zero-complexity groundwork such as storing error messages in lookup tables instead of inline literals.
+- **WHEN:** Mentoring developers on simple structural choices that reduce future change costs (like localization) without complicating current code.
+- **WHY:** Misapplying YAGNI to patterns that add virtually no complexity forfeits cheap future flexibility (such as later message translation) for zero savings in build time, delay cost, or comprehension.
+- **PROOF:** Martin Fowler in 'Yagni' noting that 'Using lookup tables for error messages rather than inline literals are an example that are simple yet make later translations easier to support' and do not violate YAGNI. ([source](https://martinfowler.com/bliki/Yagni.html))
+
 ### `PROG-142` — payment_disbursement_validation (`ENCYC`)
 - **DON'T:** DO NOT execute automated benefit or payment disbursement runs without validating destination account numbers before sending payments.
 - **WHEN:** When building or operating automated social-service or financial disbursement software (such as Germany's A2LL system).
 - **WHY:** Disbursing funds without strict pre-execution account-number validation sends real payment batches to invalid accounts, producing large-scale administrative and payment errors.
 - **PROOF:** A2LL system (Germany, 2004): software for handling unemployment and social services presented errors with large-scale consequences, including sending payments to invalid account numbers. ([source](https://en.wikipedia.org/wiki/List_of_software_bugs))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `PROG-287` — python_dynamic_attributes (`PRIMARY`)
 - **DON'T:** NEVER populate Python object attributes dynamically by looping over input dictionaries with setattr(self, key, value).
@@ -1868,3 +2384,51 @@
 - **WHEN:** When ingesting dictionaries that contain unexpected keys outside an expected allowlist such as data_list.
 - **WHY:** Concatenating a runtime counter onto a string prefix creates opaque, order-dependent attributes (unknown0, unknown1) whose mapping to input keys depends on dict iteration order and cannot be statically traced or audited later instead of keeping data in a dict or list.
 - **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/dynamically_creating_names.rst (unknown0/unknown1 counter-indexed setattr example) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/dynamically_creating_names.rst))
+
+### `PROG-337` — stack_ranking_externality_blindness (`PRIMARY`)
+- **DON'T:** NEVER incentivize engineers solely via individual stack-ranked productivity metrics without penalizing shared-infrastructure breakage.
+- **WHEN:** When designing performance evaluation and stack-ranking systems for engineers sharing a codebase and build pipeline.
+- **WHY:** When relative individual output is all that counts, engineers treat shared-build breakage as a uniform tax affecting everyone equally, removing any personal incentive to keep the build green and locking in chronic team-wide slowdowns.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) was told daily broken builds were fine because they affected everyone equally and only individual stack-ranked productivity mattered, so collective build breakage was dismissed as no cause for concern. ([source](https://danluu.com/wat/))
+
+### `PROG-338` — recruiter_screen_jargon_gatekeeping (`PRIMARY`)
+- **DON'T:** DO NOT let non-technical recruiter screens override strong engineering referrals with arbitrary jargon questions.
+- **WHEN:** When screening referred engineering candidates or executing large-scale technical and diversity recruiting pipelines.
+- **WHY:** Non-technical screeners using contrived gatekeeping questions like 'algorithms vs. just coding' filter out qualified engineers before technical interviews, directly nullifying strong internal referrals and undermining hiring initiatives.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) recounts a company with massive initiatives to hire women engineers still rejecting women in recruiter screens—despite his very strong referral—after asking 'was your experience with algorithms or just coding?'. ([source](https://danluu.com/wat/))
+
+### `PROG-339` — unstructured_freedom_attrition (`PRIMARY`)
+- **DON'T:** DO NOT adopt an unstructured 'near total freedom' engineering culture without onboarding guardrails or clear expectations.
+- **WHEN:** When designing onboarding and autonomy norms for a high-freedom engineering organization modeled on Valve or Netflix.
+- **WHY:** Granting near-total unstructured freedom without explicit expectations causes roughly half of new hires to wash out or leave within their first year, creating constant churn and institutional instability even in a pleasant workplace.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) describes the nicest Valve-and-Netflix-style company he worked at—offering near total freedom to do whatever you want—routinely losing roughly half of all new hires in their first year, both voluntarily and involuntarily. ([source](https://danluu.com/wat/))
+
+### `PROG-340` — draconian_leak_intimidation (`PRIMARY`)
+- **DON'T:** NEVER enforce corporate secrecy by publicly announcing firings for minor leaks during orientation and company all-hands meetings.
+- **WHEN:** When communicating information-security rules and leak enforcement policies to employees across an organization.
+- **WHY:** Intimidating staff with public firings for trivial leaks induces paranoia over routine emails like health insurance updates, driving employees to photograph screens on personal phones or retype messages on external computers—creating unmonitored shadow data flows.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) describes a secretive company touting the firing of someone who leaked an office concert at orientation and all-hands, making employees too terrified to forward health-insurance emails to spouses without retyping or photographing them. ([source](https://danluu.com/wat/))
+
+### `PROG-341` — manager_feud_tolerance (`PRIMARY`)
+- **DON'T:** NEVER tolerate an active personal feud between co-located engineering managers where they refuse to occupy the same room.
+- **WHEN:** When two managers oversee the core or adjacent teams operating out of the same physical office.
+- **WHY:** Allowing a multi-year personal feud to persist at the leadership level fractures cross-team collaboration into isolated silos and normalizes extreme interpersonal dysfunction across the entire local office.
+- **PROOF:** Dan Luu ('Normalization of Deviance in Software', danluu.com/wat/) recounts an office where the two managers of the office's only two teams maintained a decade-long feud so severe that for years they literally could not be in the same room without risking an outburst. ([source](https://danluu.com/wat/))
+
+### `PROG-386` — code_reuse_psychology (`PRIMARY`)
+- **DON'T:** DO NOT let engineers write duplicate utility functions (such as custom string-splitting helpers) simply because reading the existing helper feels harder than writing a new one.
+- **WHEN:** When team members encounter unfamiliar shared helpers and propose reimplementing them from scratch rather than reading the existing code.
+- **WHY:** Because reading code is inherently harder than writing it, developers confuse unfamiliarity with bad code and duplicate trivial helpers across the codebase, destroying code reuse and multiplying subtle behavioral inconsistencies.
+- **PROOF:** Joel Spolsky in 'Things You Should Never Do, Part I', citing the cardinal law 'It's harder to read code than to write it' as the reason every teammate writes a different function for splitting strings into arrays. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
+
+### `PROG-396` — architecture_hype_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT let conference hype or Microservice Envy push a small team into splitting a simple domain into dozens of services.
+- **WHEN:** Planning service topology after industry conferences or peer case studies where teams feel pressured to look modern with microservices.
+- **WHY:** Mimicking big-company service counts without their organizational or scaling complexity—such as a 4-person team owning 200 services—saddles a small engineering group with an unsustainable distributed operations tax that stalls feature delivery.
+- **PROOF:** Martin Fowler in 'Microservice Premium' recounting O'Reilly Software Architecture Conference hype, ThoughtWorks Radar's 'Microservice Envy', and a 4-person team running 200 services. ([source](https://martinfowler.com/bliki/MicroservicePremium.html))
+
+### `PROG-403` — engineering_cognitive_bias (`PRIMARY`)
+- **DON'T:** DO NOT abandon YAGNI simply because past cases where a deferred change proved expensive stick vividly in your memory.
+- **WHEN:** Conducting architecture postmortems or up-front design reviews after encountering a painful late-stage change that would have been cheaper upfront.
+- **WHY:** Availability bias makes rare, painful YAGNI failures far easier to recall than the numerous silent wins where YAGNI prevented wasted build cost, delayed releases, and ongoing complexity—leading teams back into costly speculative over-engineering.
+- **PROOF:** Martin Fowler in 'Yagni' warning that 'yagni-failures are relatively rare and their costs are easily outweighed by when yagni succeeds', noting the recall distortion as availability bias. ([source](https://martinfowler.com/bliki/Yagni.html))

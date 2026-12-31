@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`119` constraints)
+# Investing, Trading & Financial Risk (`151` constraints)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (77)
 
 ### `FIN-001` — backtest_overfitting_correction (`PRIMARY`)
 - **DON'T:** Do not evaluate or select parameterized systematic portfolio strategies using unpenalized historical risk/return metrics without applying a degrees-of-freedom penalty (such as Covariance-Penalty Correction) for parameter count and sample size.
@@ -383,6 +383,54 @@
 - **WHY:** When apparent fund success is sustained by paying fictitious profits out of new investor capital rather than trading gains, a slowdown in inflow momentum collapses the pool, triggering CFTC enforcement and an Equity Receiver empowered to sue earlier investors to recover transferred assets for the claimant pool.
 - **PROOF:** Johnson v. Studholme, 619 F. Supp. 1347 (D. Colo. Oct. 15, 1985) (CFTC No. 81-F-999 Equity Receiver James P. Johnson suing Joseph and Renabelle B. Studholme following collapse of Thomas D. Chilcott's Chilcott Futures Fund Ponzi scheme) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `FIN-121` — backtest_multiple_testing (`PRIMARY`)
+- **DON'T:** NEVER run millions or billions of backtest simulations to pick the highest-performing historical strategy without correcting for selection and multiple-testing bias.
+- **WHEN:** Searching historical market datasets across large parameter grids or strategy populations to select a trading model.
+- **WHY:** Exhaustive historical simulation guarantees finding noise patterns that fit past data by chance, creating a false illusion of predictive skill that tells you nothing about future market draws and loses money live.
+- **PROOF:** A Human in the Loop summary of Marcos Lopez de Prado's 'Advances in Financial Machine Learning' on 'the backtest illusion'—warning that massive simulation searches merely find a lottery ticket that already won. ([source](https://www.youtube.com/watch?v=BrVwYJ8oo4Q))
+
+### `FIN-126` — multiple_testing_false_discovery (`PRIMARY`)
+- **DON'T:** NEVER evaluate or present the winning strategy from an untracked search over dozens of iterations without accounting for the ~45-trial pure-luck threshold.
+- **WHEN:** Iterating through strategy hypotheses, parameter tweaks, or candidate rule variations on multi-year daily price histories.
+- **WHY:** With 5 years of daily data, testing just ~45 completely uninformed coin-toss variants is mathematically enough for the best survivor to climb like a genuine alpha signal, causing honest researchers who only inspect the winner to fund pure noise.
+- **PROOF:** Ancient Alpha ('Why Your Perfect Backtest May Fail') citing mathematical proof that trying ~45 random coin-toss strategies over 5 years of daily data yields one winner that looks professionally impressive by luck alone. ([source](https://www.youtube.com/watch?v=A5ALW6dFmjA))
+
+### `FIN-129` — out_of_sample_hygiene (`PRIMARY`)
+- **DON'T:** NEVER repeatedly reopen, adjust parameters against, and re-run a strategy on your locked out-of-sample holdout dataset.
+- **WHEN:** Validating a finalized trading rule on reserved historical out-of-sample data prior to live deployment.
+- **WHY:** Every time you inspect holdout failures and go back to tweak the strategy, information from the holdout set leaks into model selection, turning your validation test into an overfitted extension of the training set.
+- **PROOF:** Ancient Alpha ('Why Your Perfect Backtest May Fail', part 2) instructing quants to keep part of historical data locked away and open it strictly once at the end, otherwise it ceases to be a test. ([source](https://www.youtube.com/watch?v=A5ALW6dFmjA))
+
+### `FIN-131` — corporate_action_price_adjustment (`PRIMARY`)
+- **DON'T:** DO NOT run historical equity backtests or benchmark comparisons against buy-and-hold using unadjusted raw closing prices instead of split- and dividend-adjusted closes.
+- **WHEN:** Computing daily returns and long-horizon equity curves for stocks or ETFs like SPY across multi-year histories.
+- **WHY:** Raw closing prices omit dividend payouts and create artificial downward price cliffs on stock splits, systematically distorting signal triggers, understating buy-and-hold benchmarks, and manufacturing fake losses or gains.
+- **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') showing that SPY backtests from 2000-2025 must use adjusted closing prices or buy-and-hold appears artificially weak. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
+
+### `FIN-132` — market_data_quality_assurance (`PRIMARY`)
+- **DON'T:** NEVER run backtest signals on free historical data sources like yfinance before plotting prices for gaps or absurd jumps and counting trading days per year.
+- **WHEN:** Ingesting free daily OHLCV price feeds for systematic strategy simulation before computing indicators.
+- **WHY:** Unverified free feeds frequently contain missing sessions, bad ticks, or unadjusted spikes; a single corrupted price print can trigger a massive fictional profit in simulation that completely misleads strategy evaluation.
+- **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') warning that free market data contains errors where a single bad price creates a completely fictional fantastic trade. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
+
+### `FIN-133` — equity_universe_survivorship_bias (`PRIMARY`)
+- **DON'T:** NEVER backtest an equity trading universe composed solely of companies that survived to the end of the historical sample period.
+- **WHEN:** Constructing historical stock universes or index constituent lists for cross-sectional or single-stock backtests.
+- **WHY:** Excluding delisted, bankrupt, or acquired companies removes the worst left-tail losers from the historical sample, artificially inflating returns and win rates compared to trading the actual point-in-time universe.
+- **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') highlighting survivorship bias—stock lists containing only surviving companies—as one of the three classic backtest killers. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
+
+### `FIN-134` — transaction_cost_modeling (`PRIMARY`)
+- **DON'T:** NEVER treat a gross-return backtest as viable without deducting commissions, bid-ask spreads, slippage, and taxes.
+- **WHEN:** Evaluating the net profitability of high-turnover or modest-edge trading strategies prior to live execution.
+- **WHY:** Real-world execution frictions compound across frequent rebalances and can easily exceed gross per-trade alpha, turning a smooth simulated $10k-to-$2M curve into a net losing strategy in live markets.
+- **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') demonstrating how adding commissions, spreads, slippage, and taxes makes 'miracle' strategies evaporate. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
+
+### `FIN-135` — look_ahead_bias_prevention (`PRIMARY`)
+- **DON'T:** NEVER compute trading signals or portfolio positions using future price information not strictly available at the moment the trade executes.
+- **WHEN:** Aligning historical price bars, technical indicators like 50/200-day SMAs, and next-period return vectors in backtest code.
+- **WHY:** Even a one-bar indexing slip lets a strategy act on future closes before they occur, injecting impossible foresight that fabricates smooth upward equity curves which fail immediately in live trading.
+- **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') identifying tiny look-ahead bugs that peek into the future as a primary reason $10,000-to-$2M backtest charts fail in reality. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
+
 ### `FIN-004` — bankroll_management (`ENCYC`)
 - **DON'T:** DO NOT play repeated zero-expected-value or negative-expected-value wagers against an opponent or market with effectively infinite capital, regardless of staking system.
 - **WHEN:** Repeated sequential trading or wagering with finite capital when per-bet expected value is <= 0 against a deep-pocketed market or house.
@@ -419,7 +467,7 @@
 - **WHY:** Compliance alumni understand exact surveillance thresholds and computer-access blind spots; when unauthorized or unhedged positions implode, the bank's own established control failures can legally strip it of civil recourse against the trader.
 - **PROOF:** Jérôme Kerviel worked in Société Générale's middle-office compliance department from 2000 before being promoted to its Paris Delta One trading team in 2005; after a €4.9 billion trading loss in January 2008 involving breach-of-trust and illegal computer-access charges, a French jurisdiction established Société Générale's own control wrongs, leading the Cour de cassation to cancel the €4.9 billion sanction on Kerviel. ([source](https://en.wikipedia.org/wiki/2008_Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale_trading_loss))
 
-## Tier A — Empirical Failure Modes & Postmortems (50)
+## Tier A — Empirical Failure Modes & Postmortems (68)
 
 ### `FIN-055` — corporate_finance (`PRIMARY`)
 - **DON'T:** DO NOT repeatedly issue large amounts of overvalued company stock to finance acquisitions of other companies.
@@ -685,6 +733,114 @@
 - **WHY:** Equities cannot fall below $0, capping naked put losses at roughly 100% of strike value, whereas stocks can rally 100% to 1000%+ above strike, exposing naked call sellers and their clearing brokers to unbounded losses.
 - **PROOF:** INO $10 naked call unlimited upside loss profile contrasted with $10 naked put loss bounded at zero equity value ([source](https://money.stackexchange.com/questions/124650/why-do-some-brokers-allow-selling-naked-put-options-but-not-naked-call-options))
 
+### `FIN-122` — financial_ml_data_engineering (`PRIMARY`)
+- **DON'T:** DO NOT treat messy, interconnected financial market data as a clean, independent textbook machine learning problem.
+- **WHEN:** Applying standard off-the-shelf supervised ML pipelines and statistical assumptions to financial time series.
+- **WHY:** Financial observations are noisy, non-stationary, and deeply interconnected rather than clean i.i.d. textbook samples, causing standard ML training and cross-validation pipelines to overfit artifacts and fail to earn a dollar in live production.
+- **PROOF:** A Human in the Loop summary of Marcos Lopez de Prado's 'Advances in Financial Machine Learning' identifying 'mistaken identity' as one of the three core sins causing multi-million dollar quant ML projects to fail. ([source](https://www.youtube.com/watch?v=BrVwYJ8oo4Q))
+
+### `FIN-123` — alternative_data_alpha (`PRIMARY`)
+- **DON'T:** DO NOT expect durable predictive alpha from clean, off-the-shelf market data that every competing quant team already possesses.
+- **WHEN:** Sourcing datasets for systematic alpha generation in crowded quantitative markets.
+- **WHY:** Clean standardized datasets are universally accessible and already priced in by competitors, whereas genuine predictive edge typically resides in messy alternative datasets whose ingestion and cleaning make data teams miserable.
+- **PROOF:** A Human in the Loop summary of Marcos Lopez de Prado's 'Advances in Financial Machine Learning' noting that easy clean data is commoditized while real edge hides in messy satellite images, shipping manifests, and web searches. ([source](https://www.youtube.com/watch?v=BrVwYJ8oo4Q))
+
+### `FIN-124` — strategy_parameter_overfitting (`PRIMARY`)
+- **DON'T:** DO NOT keep stacking ad-hoc rule parameters—such as shifting a 20-day high to 23 days, adding a 4% stop, and skipping Mondays except in March—to bend a backtest upward.
+- **WHEN:** Refining entry triggers, stop-loss thresholds, and calendar filters while inspecting historical equity curves.
+- **WHY:** Each added degree of freedom bends the simulated equity curve closer to past noise just like adding epicycles draws an arbitrary shape, producing a fragile historical fit that immediately diverges on the next out-of-sample data point.
+- **PROOF:** Ancient Alpha ('Why Your Perfect Backtest May Fail') comparing extra trading rules and filter settings to Ptolemy's epicycles that can eventually draw an owl while learning nothing about the underlying market. ([source](https://www.youtube.com/watch?v=A5ALW6dFmjA))
+
+### `FIN-125` — backtest_regime_selection (`PRIMARY`)
+- **DON'T:** NEVER evaluate or compare style strategies like momentum versus defensive stocks over a hand-picked historical date window that favors a single market regime.
+- **WHEN:** Selecting start and end dates for backtesting or benchmarking factor and style-based trading strategies.
+- **WHY:** Choosing the evaluation dates effectively pre-selects the winning strategy by regime rather than measuring true edge, fooling the researcher into deploying a regime-dependent bet that breaks when market weather shifts.
+- **PROOF:** Ancient Alpha ('Why Your Perfect Backtest May Fail') demonstrating that testing momentum on a good year makes it look like a genius while testing defensive stocks on a bad year makes defensive look superior. ([source](https://www.youtube.com/watch?v=A5ALW6dFmjA))
+
+### `FIN-127` — alpha_decay_crowding (`PRIMARY`)
+- **DON'T:** DO NOT assume pre-publication backtest returns of an academic factor or return-predicting anomaly will persist unchanged once published.
+- **WHEN:** Implementing or sizing capital for trading strategies derived from published financial papers or known anomalies.
+- **WHY:** Unlike planets, market participants read research and crowd into published signals while initial statistical luck mean-reverts, cutting average out-of-sample returns by over 50% after publication.
+- **PROOF:** Ancient Alpha ('Why Your Perfect Backtest May Fail', part 2) citing research tracking 97 published return-predicting patterns whose average return dropped by more than half post-publication. ([source](https://www.youtube.com/watch?v=A5ALW6dFmjA))
+
+### `FIN-128` — backtest_sanity_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER deploy a systematic strategy whose multi-year backtest shows zero losing years without treating its smoothness as an overfitting red flag.
+- **WHEN:** Auditing an equity curve that climbs smoothly like a staircase with no significant annual drawdowns before committing live capital.
+- **WHY:** Genuine market edges experience unfavorable regimes and losing years; a spotless backtest almost always indicates excessive curve-fitting or data leakage that collapses as soon as live market data arrives.
+- **PROOF:** Ancient Alpha ('Why Your Perfect Backtest May Fail', part 2) warning that almost every real strategy has bad years and a backtest with none likely found 'an owl' rather than real edge. ([source](https://www.youtube.com/watch?v=A5ALW6dFmjA))
+
+### `FIN-130` — backtest_code_architecture (`PRIMARY`)
+- **DON'T:** NEVER collapse data loading, signal generation, position sizing, cost-adjusted return calculation, and evaluation into clever one-line expressions in backtest code.
+- **WHEN:** Implementing vectorized or script-based backtesting engines in Python, NumPy, or Pandas.
+- **WHY:** Entangling pipeline stages obscures subtle alignment and indexing bugs—especially optimistic look-ahead errors—that survive researcher selection precisely because they make the equity curve look attractive.
+- **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') warning that mixing the five backtest building blocks into one clever line hides optimistic bugs. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
+
+### `FIN-136` — value_portfolio_construction (`PRIMARY`)
+- **DON'T:** DO NOT structure a portfolio solely to maximize upside participation without stress-testing for survival through severe downside scenarios.
+- **WHEN:** When sizing positions and allocating capital across an investment portfolio before late-cycle drawdowns arrive.
+- **WHY:** Concentrating purely on upside narratives leaves the portfolio unable to survive cyclical contractions, wiping out compounding capital during inevitable downturns instead of preserving survival to capture recovery upside.
+- **PROOF:** Mr.Multibagger (Ryan and Taezun, Ep. 10 on Howard Marks) emphasizing that portfolio architecture must survive downside scenarios while preserving upside participation. ([source](https://www.youtube.com/watch?v=h5oxjj6m2pA))
+
+### `FIN-138` — investment_time_horizon_arbitrage (`PRIMARY`)
+- **DON'T:** DO NOT anchor an investment thesis on the 3-to-6-month short-term narrative that market sentiment is already trading on.
+- **WHEN:** When evaluating a crowded equity whose near-term catalysts are heavily debated across consensus commentary.
+- **WHY:** Market sentiment clusters heavily inside a 3-to-6-month window, meaning near-term narratives are rapidly priced in; failing to separate current sentiment from longer-term outcomes eliminates your edge and leaves you with crowd returns.
+- **PROOF:** Mr.Multibagger (Taezun and Ryan, Ep. 10 on Howard Marks) observing that market sentiment concentrates in a 3-to-6-month span and edge requires looking past what the crowd focuses on in the moment. ([source](https://www.youtube.com/watch?v=h5oxjj6m2pA))
+
+### `FIN-139` — market_cycle_forecasting (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate current boom or bust conditions linearly as permanent regimes rather than cyclical phases.
+- **WHEN:** When underwriting businesses or sectors during prolonged expansions or contractions and gauging cycle positioning.
+- **WHY:** Because most economic and market trends prove cyclical, treating late-stage peak earnings or trough distress as permanent causes investors to overpay at cycle tops and capitulate near cycle bottoms.
+- **PROOF:** Mr.Multibagger (Ryan, Ep. 10 on Howard Marks) citing Marks' Rule #1 that most things prove to be cyclical and stressing diagnosis of early, mid, and late stages. ([source](https://www.youtube.com/watch?v=h5oxjj6m2pA))
+
+### `FIN-140` — macro_and_crisis_risk_modeling (`PRIMARY`)
+- **DON'T:** NEVER rely on Efficient Market Hypothesis or rational-actor mathematical models to assume market prices remain smoothly calibrated under stress.
+- **WHEN:** When building risk assumptions or evaluating asset mispricings under the premise that markets price all known information accurately.
+- **WHY:** Smooth equilibrium models assume rational behavior, but real-world markets are driven by emotional human beings; during crises like the dot-com bust or Lehman collapse, rational curves shatter violently into chaotic panic and extreme mispricing.
+- **PROOF:** Alpha Byte analysis of Howard Marks contrasting Chicago School Efficient Market Hypothesis models against the dot-com bubble burst and Lehman Brothers collapse. ([source](https://www.youtube.com/watch?v=Sat4rP2kza4))
+
+### `FIN-142` — value_investing_process_architecture (`PRIMARY`)
+- **DON'T:** DO NOT rely on a single magic formula or isolated screen to produce repeatable risk-adjusted outperformance across market cycles.
+- **WHEN:** When designing a repeatable investment framework intended to outperform across booms, busts, and bear markets.
+- **WHY:** No single shortcut survives shifting cycle psychology and valuation regimes; escaping median returns without relying on luck requires an interconnected architecture of principles spanning risk, psychology, and price.
+- **PROOF:** Alpha Byte breakdown of Howard Marks' four-decade track record explaining he rejected any single magic formula in favor of 21 interconnected philosophical principles. ([source](https://www.youtube.com/watch?v=Sat4rP2kza4))
+
+### `FIN-143` — consensus_expectation_investing (`PRIMARY`)
+- **DON'T:** NEVER buy a stock solely because the company has surging profits and a great product without checking what the stock price already reflects.
+- **WHEN:** When analyzing widely admired market leaders whose strong profit growth and product quality are obvious to the consensus.
+- **WHY:** When everyone already knows a company is great, the stock price is bid up to reflect that greatness; matching surface-level consensus logic mathematically caps expected returns at strictly average or worse.
+- **PROOF:** Alpha Byte breakdown of Howard Marks' first-level vs. second-level thinking trap on companies with surging profits and great products. ([source](https://www.youtube.com/watch?v=Sat4rP2kza4))
+
+### `FIN-147` — contrarian_expectation_arbitrage (`PRIMARY`)
+- **DON'T:** DO NOT bet against or avoid a stock solely because an upcoming or reported quarter is objectively weak without first quantifying consensus expectations.
+- **WHEN:** When evaluating an out-of-favor stock where widespread consensus expects severe fundamental deterioration or a terrible quarter.
+- **WHY:** Asset prices move on actual outcomes relative to priced-in consensus expectations rather than absolute quality; if the market already prices in a terrible quarter and results are merely mildly bad, the positive surprise drives the stock higher.
+- **PROOF:** AlphaBrief Daily demonstrating how determining consensus reveals why a "mildly bad" quarter lifts a stock when everyone expected a "terrible" quarter. ([source](https://www.youtube.com/watch?v=-Lrz7yxzv1k))
+
+### `FIN-148` — institutional_cash_vs_repo_collateral (`PRIMARY`)
+- **DON'T:** DO NOT leave large institutional cash pools in unsecured bank deposits when government bonds and repo funding are available.
+- **WHEN:** Managing large institutional cash reserves where bank solvency risk and idle deposit opportunity cost are material.
+- **WHY:** Keeping large sums on deposit forces you to forfeit bond yield and trust the bank not to go bust, whereas holding government bonds as repo collateral preserves bond yield while avoiding unsecured deposit credit exposure.
+- **PROOF:** HN veteran wcoenen in "Repo Blowup Was Fueled by Big Banks and Hedge Funds, BIS Says" (#21742702), explaining that borrowers hold government bonds instead of bank deposits to earn bond yield and avoid trusting a bank not to go bust. ([source](https://news.ycombinator.com/item?id=21742702))
+
+### `FIN-149` — sovereign_bond_repo_liquidity (`PRIMARY`)
+- **DON'T:** DO NOT assume a shutdown in the multi-trillion-dollar repo market will remain isolated from government bond prices.
+- **WHEN:** Assessing sovereign bond liquidity and Treasury funding risk during periods of severe repo market stress.
+- **WHY:** Because borrowers hold government bonds largely to pledge as repo collateral, a repo market shutdown eliminates their collateral utility, triggering widespread bond dumping across trillions in contracts and causing a catastrophic surge in government borrowing costs.
+- **PROOF:** HN veteran wcoenen in "Repo Blowup Was Fueled by Big Banks and Hedge Funds, BIS Says" (#21742702), noting that trillions in outstanding repo contracts link a repo shutdown directly to mass government bond dumping and borrowing-cost spikes. ([source](https://news.ycombinator.com/item?id=21742702))
+
+### `FIN-150` — money_market_rate_spike_lending (`PRIMARY`)
+- **DON'T:** DO NOT count on capturing sustained windfall yields from short-term repo rate spikes by sitting on the sidelines in cash.
+- **WHEN:** Holding uninvested liquidity on the sidelines to profit from acute money-market funding squeezes.
+- **WHY:** When short-term funding rates spike above policy targets, the Fed intervenes directly with overnight and term repo lending to tamp down short-term rates, eliminating the profit opportunity for private institutions waiting on the sidelines.
+- **PROOF:** HN commentators undersuit and NovemberWhiskey in "Repo Blowup Was Fueled by Big Banks and Hedge Funds, BIS Says" (#21742702), describing how Fed overnight and term repo lending tamps down short-term rate spikes that sideline lenders hoped to monetize. ([source](https://news.ycombinator.com/item?id=21742702))
+
+### `FIN-151` — fed_liquidity_balance_sheet_analysis (`PRIMARY`)
+- **DON'T:** DO NOT conflate Fed overnight and term repo operations with Treasury-bill reserve management operations when projecting balance-sheet growth.
+- **WHEN:** Analyzing Federal Reserve money-market interventions to gauge bank reserve expansion and central-bank balance-sheet growth.
+- **WHY:** Overnight and term repo operations are short-term tools to hit policy target rates and do not cause significant balance-sheet growth, whereas reserve management operations buy Treasury bills and roll them at maturity, persistently expanding reserves and the Fed balance sheet.
+- **PROOF:** HN practitioner NovemberWhiskey in "Repo Blowup Was Fueled by Big Banks and Hedge Funds, BIS Says" (#21742702), citing NY Fed operating policy to distinguish rolling T-bill reserve management from non-expansionary short-term repo operations. ([source](https://news.ycombinator.com/item?id=21742702))
+
 ### `FIN-053` — asset_liability_management (`ENCYC`)
 - **DON'T:** NEVER fund surging, flight-risk commercial deposits with long-term fixed-rate securities parked in hold-to-maturity (HTM) accounting to chase yield during a low-rate cycle.
 - **WHEN:** A commercial bank experiencing rapid deposit inflows during low interest rates while serving clients whose cash burn and liquidity needs rise when monetary policy tightens.
@@ -720,3 +876,41 @@
 - **WHEN:** Operating a quantitative or arbitrage hedge fund after 2–3 years of high model-backed returns when portfolios retain leveraged exposure to emerging-market or sovereign crisis contagion.
 - **WHY:** Extreme leverage compresses the equity buffer against correlated crisis shocks; a single macro regime break wipes out years of compounded returns within months and forces systemic counterparty contagion across lending banks.
 - **PROOF:** Long-Term Capital Management, whose board included Black–Scholes Nobel laureates Myron Scholes and Robert C. Merton, posted ~21%, 43%, and 41% annual returns in its first three years before losing $4.6 billion in under four months in 1998 from high leverage combined with exposure to the 1997 Asian and 1998 Russian financial crises, requiring a $3.6 billion bailout from 14 banks brokered by the Federal Reserve Bank of New York. ([source](https://en.wikipedia.org/wiki/Long-Term_Capital_Management))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+
+### `FIN-120` — quant_research_org_design (`PRIMARY`)
+- **DON'T:** DO NOT organize quantitative machine learning research into isolated, secretive lone-PM silos where researchers hide failures and pursue intuition-led ideas alone.
+- **WHEN:** Structuring quantitative alpha or financial ML research teams inside a fund or trading desk.
+- **WHY:** Secrecy prevents researchers from learning from peers' failed experiments, causing teams to repeatedly waste compute and talent pushing doomed intuition-led ideas uphill like Sisyphus without generating live profit.
+- **PROOF:** A Human in the Loop summary of Marcos Lopez de Prado's 'Advances in Financial Machine Learning' describing the 'Sisyphus paradigm' where isolated PhDs push strategies alone in secret and nobody learns from others' mistakes. ([source](https://www.youtube.com/watch?v=BrVwYJ8oo4Q))
+
+### `FIN-137` — market_cycle_risk_assessment (`PRIMARY`)
+- **DON'T:** DO NOT treat calm, widespread investor comfort and optimism as a low-risk environment for deploying capital.
+- **WHEN:** When taking the temperature of a market cycle across early, mid, or late stages while consensus optimism dominates.
+- **WHY:** Market swings oscillate between extreme optimism and pessimism; risk is actually highest when investors feel safest at late-stage peaks and lowest when fear is widespread, so buying into perceived safety maximizes drawdown exposure.
+- **PROOF:** Mr.Multibagger (Ryan and Taezun, Ep. 10 on Howard Marks) noting that risk is highest when investors feel safest and lowest when fear is widespread. ([source](https://www.youtube.com/watch?v=h5oxjj6m2pA))
+
+### `FIN-141` — behavioral_asset_mispricing (`PRIMARY`)
+- **DON'T:** DO NOT equate a market's speed at processing new information with accuracy in pricing that information into intrinsic value.
+- **WHEN:** When deciding whether the prevailing quote immediately following a news event reflects fair intrinsic value.
+- **WHY:** Markets react instantaneously to headlines, but investors act as a herd swinging between euphoric greed and paralyzing fear, distorting quoted asset prices well above or below true intrinsic value.
+- **PROOF:** Alpha Byte on Howard Marks' core distinction that markets process information quickly yet systematically fail to price it accurately due to human herd psychology. ([source](https://www.youtube.com/watch?v=Sat4rP2kza4))
+
+### `FIN-144` — valuation_anchoring_bias (`PRIMARY`)
+- **DON'T:** NEVER buy an asset just because it is trading at a steep percentage discount such as 50% off a prior price without verifying its intrinsic value.
+- **WHEN:** When evaluating beaten-down stocks or post-selloff prices that look optically cheap relative to historical quotes.
+- **WHY:** A large percentage drop only compares the current quote to an arbitrary past price—not to intrinsic worth—so anchoring on the discount percentage leads to buying overpriced or value-impaired assets.
+- **PROOF:** AlphaBrief Daily ("Howard Marks on Market Cycles & Risk Control") using the "50% off" shop-window analogy distinguishing "is this a good deal?" from "is it trading below its true value?". ([source](https://www.youtube.com/watch?v=-Lrz7yxzv1k))
+
+### `FIN-145` — market_volatility_signal_filtering (`PRIMARY`)
+- **DON'T:** DO NOT infer that underlying corporate fundamentals changed overnight from violent back-to-back index or price swings.
+- **WHEN:** When observing sharp consecutive-day market reversals such as a +1.6% rally followed immediately by a -4.36% drop.
+- **WHY:** Corporate fundamental health does not radically reverse in 24 hours; violent session-to-session swings reflect abrupt shifts in prevailing market mood and assumptions, causing traders who treat price noise as fundamentals to get whipsawed.
+- **PROOF:** AlphaBrief Daily citing the November 2026 S&P 500 session surging 1.6% (best day in three months) then plunging 4.36% the next session without overnight fundamental change. ([source](https://www.youtube.com/watch?v=-Lrz7yxzv1k))
+
+### `FIN-146` — earnings_and_news_expectations (`PRIMARY`)
+- **DON'T:** NEVER judge corporate news or earnings on a consensus darling (such as Nvidia) by asking "is this news good?" instead of comparing it to what is priced in.
+- **WHEN:** When reacting to earnings releases, guidance, or major news catalysts on heavily watched equities.
+- **WHY:** Through Kahneman's attribute substitution, the brain quietly swaps the grueling question ("is this better than what the price already assumes?") for a one-second headline check ("is this news good?"), creating an illusion of analysis while ignoring cost.
+- **PROOF:** AlphaBrief Daily applying Daniel Kahneman's attribute substitution and Howard Marks' second-level thinking to Nvidia headline and earnings reactions. ([source](https://www.youtube.com/watch?v=-Lrz7yxzv1k))

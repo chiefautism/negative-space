@@ -1,4 +1,4 @@
-# PR Crises & Reputation Warfare (`115` constraints)
+# PR Crises & Reputation Warfare (`125` constraints)
 
 > Streisand traps, non-apologies, SLAPP backfires & fabrication scandals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -335,7 +335,7 @@
 - **WHY:** Pilots encountering repeated automated nosedives lack system awareness to diagnose the malfunction; withholding the system's identity even after an initial crash destroys regulatory and operator trust, leading to repeat fatalities, global fleet grounding, and FAA authority revocation.
 - **PROOF:** Boeing's 2016 FAA-approved omission of MCAS from the 737 MAX aircrew flight manual and post-Lion Air Flight 610 (October 2018) failure to reveal MCAS until pilots demanded explanation, culminating in 346 deaths across two crashes and global grounding. ([source](https://en.wikipedia.org/wiki/Boeing_737_MAX_groundings))
 
-## Tier A — Empirical Failure Modes & Postmortems (50)
+## Tier A — Empirical Failure Modes & Postmortems (56)
 
 ### `PR-039` — disclosure_intake_noreply_loop (`PRIMARY`)
 - **DON'T:** NEVER send security or incident disclosure auto-responses from a noreply@ address while instructing the reporter to reply to the email.
@@ -474,6 +474,42 @@
 - **WHEN:** When a company responds publicly after fleet-wide groundings and regulatory scrutiny over rushed certification and missing handbook procedures
 - **WHY:** Downplaying an undisclosed flight-control hazard as merely needing a "less aggressive" patch and belated training reinforces the public and regulatory narrative that competitive speed was prioritized over transparency, deepening FAA certification scrutiny rather than restoring trust.
 - **PROOF:** Boeing's post-grounding response promising a software update to make MCAS "less aggressive" and added pilot training after Lion Air 610 and Ethiopian Airlines 302 killed 346 people combined ([source](https://www.youtube.com/watch?v=H2tuKiiznsY))
+
+### `PR-116` — crisis_vs_publicity_role_separation (`PRIMARY`)
+- **DON'T:** NEVER hire or rely on a traditional publicity publicist to manage an active reputation crisis.
+- **WHEN:** When a breaking scandal, public backlash, or hostile media narrative threatens a public figure or business owner.
+- **WHY:** Publicists maximize visibility by pitching and planting stories, which expands the attack surface and drives more coverage—the exact opposite of crisis management, which shrinks surface area, kills stories, and optimizes for damage avoided.
+- **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') analyzing how Blake Lively's team confused publicity with crisis management during the August 2024 'It Ends With Us' backlash. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-117` — trade_press_narrative_planting (`PRIMARY`)
+- **DON'T:** DO NOT plant conflicting or visibly orchestrated spin stories simultaneously across competing trade and entertainment outlets like People, Deadline, and Variety.
+- **WHEN:** When attempting to counter negative press or shift blame across entertainment or industry media during an ongoing public feud.
+- **WHY:** Divergent leaks across competing publications expose the underlying PR machinery ('all the strings showing'), signaling calculated manipulation rather than truth and turning the PR tactics themselves into the story.
+- **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') noting how People, Deadline, and Variety published divergent angles during the Lively-Baldoni fallout, making all the PR strings show. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-121` — news_cycle_timing_risk (`PRIMARY`)
+- **DON'T:** DO NOT trigger an unforced press-tour misstep or public tone-deafness backlash during a slow August news cycle.
+- **WHEN:** When launching major press tours or making polarizing public appearances during low-news summer windows lacking competing headlines.
+- **WHY:** With few major stories competing for oxygen, media outlets and content creators mine archives, resurfacing years-old interviews to amplify and sustain a viral reputational pile-on.
+- **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') describing how a resurfaced 2016 Blake Lively interview went viral mid-August 2024 during a slow news cycle and compounded her press-tour crisis. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-122` — litigation_pr_alignment (`PRIMARY`)
+- **DON'T:** DO NOT treat a public reputation meltdown solely as a legal dispute managed by lawyers parsing filings, settlements, and depositions.
+- **WHEN:** When a high-profile dispute enters litigation while simultaneously playing out across mainstream press and social media.
+- **WHY:** Court filings lag public sentiment and omit reputational dynamics; focusing exclusively on legal strategy leaves the court of public opinion unguarded, where lasting brand and career damage occurs.
+- **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') warning that lawyers and commentators dissecting filings and depositions miss that the real Lively-Baldoni story is the PR failure. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-123` — emergency_workforce_crisis_comms (`PRIMARY`)
+- **DON'T:** DO NOT pressure employees to work on-site through an approaching hurricane—or tell them to bring kids and pets—to protect end-of-quarter revenue targets.
+- **WHEN:** When a severe natural disaster or physical emergency threatens a workplace and triggers emergency management protocols.
+- **WHY:** Subordinating worker and family safety to quarterly revenue outrages staff, guarantees internal messages leak to Reddit and the press, and converts a manageable weather incident into a self-inflicted PR crisis.
+- **PROOF:** Molly McPherson ('209: PostcardMania CEO Speaks Out After Hurricane Ian Backlash [part 1]') analyzing PostcardMania CEO Joy Gendusa urging Clearwater, Florida staff to work through Hurricane Ian with kids and pets to save end-of-quarter results. ([source](https://www.youtube.com/watch?v=_Pwv7zp5nOM))
+
+### `PR-124` — internal_communications_leak_risk (`PRIMARY`)
+- **DON'T:** NEVER send dismissive internal directives (calling a major storm a 'nothing burger' or 'overhyped by the media') or handle high-stakes workforce decisions assuming internal texts will stay private.
+- **WHEN:** When executives communicate with staff during an approaching disaster, layoff, or other emotionally charged company event.
+- **WHY:** Upset employees screenshot and leak internal texts or messages to platforms like Reddit, where verbatim quotes strip away context and instantly ignite external press and social media condemnation.
+- **PROOF:** Molly McPherson ('209: PostcardMania CEO Speaks Out After Hurricane Ian Backlash [part 1]') detailing how Joy Gendusa's 'nothing burger' and 'overhyped' hurricane messages leaked to Reddit and triggered national press backlash. ([source](https://www.youtube.com/watch?v=_Pwv7zp5nOM))
 
 ### `PR-009` — airline_customer_crisis_management (`ENCYC`)
 - **DON'T:** NEVER summon airport security to physically and involuntarily remove an already-boarded, seated passenger to make room for deadheading airline employees.
@@ -637,7 +673,7 @@
 - **WHY:** Reframing via competitor attacks and category-wide risk functions as deceptive spin to divert public attention rather than remediating the defect, branding the company as disingenuous and manipulative once exposed.
 - **PROOF:** PR "spin" reframing tactic documented in *Spin (propaganda)*, where companies whose top-selling product has a significant safety problem attack competitors' safety or category-wide risks using catchy slogans or sound bites. ([source](https://en.wikipedia.org/wiki/Spin_%28propaganda%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (10)
+## Tier B — Behavioral, Cognitive & Social Mechanics (14)
 
 ### `PR-040` — streisand_suppression_backlash (`PRIMARY`)
 - **DON'T:** NEVER initiate legal suppression or public takedown demands against obscure, legally published material whose visibility you want minimized.
@@ -680,6 +716,30 @@
 - **WHEN:** When a celebrity or executive enters an active PR war where adversaries and online audiences scrutinize past media appearances
 - **WHY:** Once a crisis punctures the rehearsed facade, online audiences mine archival press junkets for hypocrisy; resurfaced clips of past aggression gain viral confirmation bias ("it doesn't have to be true, it just has to stick"), destroying the synthetic "down-to-earth" narrative.
 - **PROOF:** Old prickly and aggressive interviews of Blake Lively resurfacing during the It Ends With Us backlash alongside scrutiny of her 2012 marriage at a former slave plantation ([source](https://www.youtube.com/watch?v=zkjn-FaOEzs))
+
+### `PR-118` — press_tour_brand_cross_promotion (`PRIMARY`)
+- **DON'T:** NEVER cross-promote an alcohol or lifestyle brand during the press tour of a project centered on domestic violence or trauma.
+- **WHEN:** When marketing a film, campaign, or product whose core subject matter involves abuse, addiction, or serious human harm.
+- **WHY:** Pairing commercial self-promotion—especially a product statistically connected to the underlying harm, like alcohol mixers alongside domestic abuse—triggers immediate audience revulsion and frames the talent as exploitative.
+- **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') citing Blake Lively's promotion of her Betty Buzz alcohol mixer brand during the August 2024 press tour for 'It Ends With Us'. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-119` — press_tour_tonal_calibration (`PRIMARY`)
+- **DON'T:** DO NOT frame marketing calls-to-action with lighthearted party slogans ('grab your friends, wear your florals') for a work depicting domestic abuse.
+- **WHEN:** When scripting promotional talking points and audience outreach for a film or media release tackling heavy themes like spousal abuse.
+- **WHY:** Jarring tonal dissonance between cheerful consumer packaging and grave subject matter alienates audiences and survivors, creating viral clip fodder in week one that overshadows the work and invites deeper scrutiny.
+- **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') highlighting Blake Lively's 'Grab your friends, wear your florals' press tour quote for 'It Ends With Us' as a week-one PR disaster. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-120` — live_event_optics_management (`PRIMARY`)
+- **DON'T:** NEVER banish or visibly sideline a co-star, director, or key stakeholder (such as confining them to a basement) at a public premiere where cameras and guests are present.
+- **WHEN:** When managing interpersonal conflict or talent separation during a live red-carpet event, premiere, or high-visibility launch.
+- **WHY:** Photos and videos of the exclusion leak immediately, converting private behind-the-scenes friction into verifiable visual proof of hostility that fuels public sympathy for the sidelined party.
+- **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') pointing to photos and video confirming director and co-star Justin Baldoni and his family were sent to the basement at the 'It Ends With Us' premiere. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-125` — executive_ego_crisis_escalation (`PRIMARY`)
+- **DON'T:** DO NOT let executive ego override your formal crisis communication plan during an external emergency-management incident.
+- **WHEN:** When an external physical incident (such as a hurricane or operational disruption) collides with a founder or CEO's personal skepticism or revenue pressure.
+- **WHY:** An external incident only requires disciplined emergency crisis communications, whereas ego-driven dismissal of the threat manufactures an unforced internal-to-external PR crisis far worse than the incident itself.
+- **PROOF:** Molly McPherson ('209: PostcardMania CEO Speaks Out After Hurricane Ian Backlash [part 1]') contrasting Hurricane Ian as a standard emergency-management incident against CEO Joy Gendusa's ego-driven self-made PR crisis. ([source](https://www.youtube.com/watch?v=_Pwv7zp5nOM))
 
 ### `PR-036` — crisis_apology_rhetoric (`ENCYC`)
 - **DON'T:** NEVER use receiver-blaming conditional phrasing such as "I'm sorry you feel that way" in a public apology.

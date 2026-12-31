@@ -1,4 +1,4 @@
-# Public Speaking & Rhetoric (`79` constraints)
+# Public Speaking & Rhetoric (`89` constraints)
 
 > Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -143,7 +143,7 @@
 - **WHY:** Even though the licensed firm itself performs legitimate audit and attest work, regulators evaluate the public impression created across the entire shared brand prefix and reject the name if consumers could infer unlicensed affiliates are licensed.
 - **PROOF:** McGladrey & Pullen v. Bd. of Certified (N.C. Ct. App. 2005-07-19): Despite McGladrey & Pullen, LLP being a licensed NC CPA firm and including 'Certified Public Accountants' in the proposed name, the Board, Superior Court, and Court of Appeals barred the 'RSM' prefix under N.C. Admin. Code Tit. 21, 8N.0307. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `SPEAK-036` — persuasion_propagation_evaluation (`PRIMARY`)
 - **DON'T:** DO NOT rely on conversational persuasion-susceptibility scores to predict or bound downstream task-execution drift after persuasive dialogue.
@@ -229,6 +229,18 @@
 - **WHY:** Even though reference dictionaries have begun noting singular "dice," actual edited-print usage overwhelmingly rejects it (5,540 Google Books hits for "roll one die" vs. 139 mostly self-published or false-positive hits for "roll one dice," and zero Ngram hits), causing formally trained audiences to perceive a grammatical error.
 - **PROOF:** Google Books and Ngram corpus verification in English.SE "Singular of 'dice'" comparing 5,540 results for "roll one die" against 139 mostly false-positive results for "roll one dice". ([source](https://english.stackexchange.com/questions/167104/singular-of-dice))
 
+### `SPEAK-080` — stage_choreography_wardrobe_check (`PRIMARY`)
+- **DON'T:** DO NOT execute high-range physical stunts or kicks on stage without verifying your clothing has stretch room for that exact motion.
+- **WHEN:** When opening a live presentation with a planned physical hook (such as a martial arts kick) after experiencing pre-stage anxiety.
+- **WHY:** Pre-performance anxiety causes you to skip routine wardrobe prep; executing an expansive movement in restrictive street trousers tears the seam from belt loop to zipper within the first 10 seconds and derails the entire talk.
+- **PROOF:** Matt Abrahams (TEDxPaloAlto, 'Speaking Up Without Freaking Out') ripped his pants from belt loop to zipper in the first 10 seconds of a 10-minute high school speech contest presentation because anxiety made him forget to wear his special karate pants before doing an opening karate kick. ([source](https://www.youtube.com/watch?v=XIXvKKEQQJo))
+
+### `SPEAK-083` — teleprompter_failure_recovery (`PRIMARY`)
+- **DON'T:** DO NOT depend solely on a live teleprompter feed without a memorized fallback when presenting a high-stakes keynote.
+- **WHEN:** When delivering a scripted stage keynote or startup launch where the teleprompter text can desync or stop advancing.
+- **WHY:** When the teleprompter loses sync, an unprepared speaker loses sight of the flow, visibly struggles, turns away from the audience, cannot regain composure, and can end up abandoning the stage mid-talk.
+- **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') breaks down director Michael Bay's onstage teleprompter desync, where losing sync caused visible panic, loss of composure, and an abrupt stage exit. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
+
 ### `SPEAK-001` — audience_calibration (`ENCYC`)
 - **DON'T:** NEVER calibrate slide density and pacing solely to peer experts when presenting to mixed cohorts containing students, children, or elderly participants.
 - **WHEN:** Cross-generational, educational, or public briefings where elderly listeners, students, or children must process new declarative information in real time.
@@ -295,7 +307,7 @@
 - **WHY:** Middle-position items receive neither the cumulative rehearsal advantage that encodes opening items into long-term memory (primacy effect) nor the active working-memory persistence and immediate temporal-context cueing that preserve closing items (recency effect), yielding the lowest recall accuracy in the sequence.
 - **PROOF:** Hermann Ebbinghaus's self-experimental free-recall serial-position studies establishing the U-shaped primacy and recency recall curve. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (31)
+## Tier B — Behavioral, Cognitive & Social Mechanics (39)
 
 ### `SPEAK-048` — cross_cultural_qa_interpretation (`PRIMARY`)
 - **DON'T:** DO NOT interpret "doubt" as skepticism or distrust—or ask "any doubts?" to US/UK rooms—during international Q&A.
@@ -338,6 +350,54 @@
 - **WHEN:** When quoting classical texts, scripting spoken dialogue, or speaking rapidly where pause placement alters syntactic grouping.
 - **WHY:** Elliptical archaic phrasing like "What would you with the king?" already sounds to modern ears as if a verb is missing, and shifting only the pause/punctuation breaks ("What? Would you? With the king?") flips an innocent request into unintended sexual innuendo, hijacking audience comprehension.
 - **PROOF:** Lynne Truss's "Eats, Shoots and Leaves" transformation of Christopher Marlowe's Edward II line ("What would you with the king?" vs. "What? Would you? With the king?") analyzed in English.SE. ([source](https://english.stackexchange.com/questions/485212/what-would-you-with-the-king-from-the-book-eats-shoots-and-leaves))
+
+### `SPEAK-081` — speaking_anxiety_regulation (`PRIMARY`)
+- **DON'T:** DO NOT attempt to completely eliminate speaking anxiety or leave visible nervousness unmanaged during a high-stakes talk.
+- **WHEN:** When delivering a presentation, spontaneous feedback, or pitch in front of an audience that can read your nervous cues.
+- **WHY:** Trying to eliminate anxiety discards the energy and focus it provides, while leaving outward anxiety unmanaged induces 'secondhand anxiety' in listeners—making the audience feel uncomfortable, awkward, and too distracted to absorb your message.
+- **PROOF:** Matt Abrahams (TEDxPaloAlto, 'Speaking Up Without Freaking Out') cites research that 85% of people feel anxious in high-stakes speaking and explains that unmanaged communicator nerves create 'secondhand anxiety' that prevents the audience from paying attention to the message. ([source](https://www.youtube.com/watch?v=XIXvKKEQQJo))
+
+### `SPEAK-082` — spontaneous_speaking_preparation (`PRIMARY`)
+- **DON'T:** DO NOT rely on advance-scripted keynote or slide-deck preparation habits when responding to spontaneous cold calls or off-the-cuff prompts.
+- **WHEN:** When called on unexpectedly in a meeting, Q&A, or classroom cold call with zero time to draft slides or rehearse remarks.
+- **WHY:** Spontaneous speaking operates on real-time approach and practice rather than pre-planned scripting; speakers who only prepare for formal talks freeze into panic and silence when forced to respond immediately in the moment.
+- **PROOF:** Matt Abrahams (Stanford Graduate School of Business, 'Think Fast, Talk Smart') built the GSB workshop after a student survey revealed cold-calling ('what do you think?') caused widespread 'panic and a lot of Silence' among otherwise capable MBA students. ([source](https://www.youtube.com/watch?v=HAnw168huqA))
+
+### `SPEAK-084` — speaker_hand_fidgeting (`PRIMARY`)
+- **DON'T:** DO NOT mesh, clasp, or wring your hands in front of your torso while speaking or trying to recover after losing your place.
+- **WHEN:** When standing exposed before an audience during a pitch, presentation, or live Q&A—especially under sudden stress.
+- **WHY:** Meshing, clasping, and wringing your hands visibly broadcast panic; once body language turns into a nervous tell, the audience stops processing your ideas and fixates exclusively on your physical discomfort.
+- **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') gives color commentary on Michael Bay's onstage collapse, flagging his hand-meshing, clasping, and hand-wringing as cues that made his body language take over from the message. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
+
+### `SPEAK-085` — stage_orientation_and_visuals (`PRIMARY`)
+- **DON'T:** DO NOT turn your back to the audience to face your projection visuals or spin away toward the rear of the stage.
+- **WHEN:** When referencing slide visuals on screen or trying to collect yourself after a stumble during a live presentation.
+- **WHY:** Facing your visuals or spinning to show your back severs eye contact and vocal connection with listeners; once you turn away, you lose audience rapport and struggle to regain composure.
+- **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') warns via presenter Colin against standing facing visuals with your back to the audience, and highlights Michael Bay spinning to show his back and failing to regain composure. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
+
+### `SPEAK-086` — presenter_gaze_direction (`PRIMARY`)
+- **DON'T:** DO NOT drop your eyes downward to the floor or stare toward the back of the stage when losing composure in front of an audience.
+- **WHEN:** When presenting live to a room or stage audience, particularly during a moment of hesitation or teleprompter disruption.
+- **WHY:** Looking down or toward the back of the stage directs your focus to the exact opposite place from your listeners, broadcasting extreme nervousness and preventing the speaker-audience connection needed for persuasion.
+- **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') critiques Michael Bay looking down and then staring at the back of the stage, calling it 'the exact opposite place from where you want to actually look'. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
+
+### `SPEAK-087` — stance_stability_swaying (`PRIMARY`)
+- **DON'T:** DO NOT sway back and forth or move aimlessly around the stage when delivering remarks or recovering from nerves.
+- **WHEN:** When standing in front of an audience during a startup pitch, meeting, or keynote without a fixed lectern.
+- **WHY:** Uncontrolled swaying and restless shifting exude nervousness; as soon as your body starts moving aimlessly, all the audience can pay attention to is the motion itself, drowning out your actual message.
+- **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') notes during the Michael Bay clip analysis that swaying back and forth and aimless body movement caused viewers to focus solely on his body instead of his content. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
+
+### `SPEAK-088` — stage_blocking_and_positioning (`PRIMARY`)
+- **DON'T:** DO NOT stand off in a corner of the room or position yourself directly in front of visual distractions while presenting.
+- **WHEN:** When choosing your standing zone and movement area in a classroom, boardroom, or presentation hall.
+- **WHY:** Positioning yourself outside the central zone reads as cowering in the corner, while standing in front of distractions splits audience focus and undermines authority compared to holding the center box.
+- **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') presenter Colin defines the 'Center box' as the position of strength and explicitly warns not to stand 'off in the corner cowering or especially in front of any distractions'. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
+
+### `SPEAK-089` — pre_speech_impression_window (`PRIMARY`)
+- **DON'T:** DO NOT neglect your posture and room position before you speak your first word on stage or in a meeting.
+- **WHEN:** When taking your place in front of an audience immediately prior to opening a presentation or pitch.
+- **WHY:** Communication starts before you open your mouth because the audience forms its first impression from your posture and stance; starting with weak posture damages credibility before your first sentence lands.
+- **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') presenter Colin states that 'communication begins before you even open your mouth to speak' because posture and position establish the audience's first impression. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
 
 ### `SPEAK-012` — Agenda Setting & Strategic Framing (`ENCYC`)
 - **DON'T:** DO NOT reflexively brand every comparative counter-example as "whataboutism" to silence context that challenges selectively framed talking points.

@@ -1,9 +1,9 @@
-# Marketing, Branding & Growth (`85` constraints)
+# Marketing, Branding & Growth (`126` constraints)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `MKT-050` — search_ad_government_impersonation (`PRIMARY`)
 - **DON'T:** NEVER incorporate federal assistance program names or official government website addresses into search engine ads that route clicks to private lead-generation sites.
@@ -221,6 +221,12 @@
 - **WHY:** Even though the Eleventh Circuit ultimately held 16 CFR § 436.1 does not apply extraterritorially, the Southern District of Florida initially ruled it did apply and entered summary judgment ordering full refund of the $50,000 deposit, forcing four years of federal litigation (1995–1999) to obtain reversal.
 - **PROOF:** Nieman v. Dryclean U.S.A. Franchise Co., No. 97-4745 (11th Cir. June 21, 1999), reversing S.D. Fla. No. 95-1390-CIV-WDF (March 26, 1997 summary judgment ordering return of $50,000 nonrefundable deposit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `MKT-123` — display_network_bot_verification (`PRIMARY`)
+- **DON'T:** DO NOT scale Google Ads Content/Display Network campaigns based on ad-platform click counts without verifying real-browser server telemetry (such as favicon.ico loads) and signup conversion rates.
+- **WHEN:** When launching or auditing Google Ads Display/Content Network campaigns alongside Search campaigns for SaaS or web signups.
+- **WHY:** Automated bots and low-intent display placements generate billable clicks and page hits without executing normal browser asset fetches or user signups, silently burning budget while Search ads deliver real converting visitors.
+- **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran z3t4), documenting a 1,000-visitor AdWords Content Campaign test where 0/1,000 visitors loaded favicon.ico and 0/1,000 signed up, whereas Search ads worked. ([source](https://news.ycombinator.com/item?id=9628967))
+
 ### `MKT-001` — growth-metrics-optimization (`ENCYC`)
 - **DON'T:** DO NOT elevate an observational correlational marketing or growth KPI into a rigid control target or incentive benchmark.
 - **WHEN:** When evaluating complex, subtle, or multi-step acquisition and retention outcomes where teams or optimization loops are pressured or rewarded to maximize the metric directly.
@@ -239,7 +245,7 @@
 - **WHY:** Disproportionate spend on green marketing over real environmental action triggers regulatory fines and criminal liability in stricter jurisdictions and destroys consumer trust in environmental claims market-wide, even deterring legitimate firms from publishing true sustainability efforts ("greenhushing").
 - **PROOF:** A standard rule of thumb identifies greenwashing when an organization spends significantly more on advertising a green image than on environmentally sound practices; rules on misleading environmental claims vary by country from voluntary FTC Green Guides up to fines and criminal liability, while greenwashing erodes overall consumer confidence and pushes companies into "greenhushing." ([source](https://en.wikipedia.org/wiki/Greenwashing))
 
-## Tier A — Empirical Failure Modes & Postmortems (40)
+## Tier A — Empirical Failure Modes & Postmortems (67)
 
 ### `MKT-006` — b2b_product_positioning (`PRIMARY`)
 - **DON'T:** Do not assume that interviewing prospective customers beforehand about what features they want guarantees market adoption, pricing power, or product-market fit at launch.
@@ -348,6 +354,168 @@
 - **WHEN:** Computing unit economics and channel payback in consumer products with steep early-week onboarding churn.
 - **WHY:** With 80–90% drop-off in the first week, dividing spend by raw sign-ups understates the true cost of acquiring a retaining, revenue-generating user by 5x–10x and masks unprofitable growth.
 - **PROOF:** Former Monzo & Grouper operator, YC Startup School 'Consumer Startup Metrics (Part 3)'—notes consumer apps can see 80–90% week-1 drop-off and explains Monzo measured CAC to a Weekly Active User rather than sign-up. ([source](https://www.youtube.com/watch?v=fdD4y4Civp4))
+
+### `MKT-088` — market_trend_forecasting (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate a dominant consumer or media trend linearly without accounting for the opposing countertrend it provokes.
+- **WHEN:** When building multi-year brand, media, or category strategies based on headline industry shifts or futurologist forecasts.
+- **WHY:** Markets move in vectors rather than one-way trends—every major cultural or media swing generates an opposing behavioral countermovement, so betting linearly on a single trend leaves brands exposed and blind to lucrative counter-positioning.
+- **PROOF:** Rory Sutherland on We Have a Meeting Podcast ('20 Minutes of Rory Sutherland Making You Question Reality [part 1]'), citing the futurologist principle that there are not trends, there are vectors with countertrends. ([source](https://www.youtube.com/watch?v=rli_6qU-5b0))
+
+### `MKT-090` — marketing_measurement_analytics (`PRIMARY`)
+- **DON'T:** NEVER optimize marketing around pseudo-scientific metrics designed to prove you 'inarguably right' instead of solving the customer problem.
+- **WHEN:** When selecting attribution KPIs, defending campaigns to leadership, or scaling analytics-driven marketing in larger organizations.
+- **WHY:** Metrics that look scientific and logical but miss the real human problem misdirect effort toward short-term optimizations that soon get gamed and create severe organizational distortions, leaving incumbents vulnerable to entrepreneurs who exploit those metric traps.
+- **PROOF:** Rory Sutherland on We Have a Meeting Podcast ('This Forgotten Book Is Better Than Harvard Business School'), explaining how big companies get trapped by gamed, pseudo-scientific metrics while entrepreneurs wait to exploit those distortions. ([source](https://www.youtube.com/watch?v=ErlsW9TAFaM))
+
+### `MKT-095` — brand_experience_optimization (`PRIMARY`)
+- **DON'T:** DO NOT pour all marketing effort into adding positive features and front-end polish while neglecting the removal of customer negatives.
+- **WHEN:** When launching or scaling a consumer product, direct-to-consumer apparel line, or e-commerce brand.
+- **WHY:** Unresolved negative friction points destroy customer trust and retention far faster than incremental positive bells and whistles build value, causing front-end marketing investment to leak away post-purchase.
+- **PROOF:** Rory Sutherland on The Diary Of A CEO Clips ('Ad Expert Reveals The Worst Mistakes In Marketing'), advising Steven Bartlett on launching the DOAC apparel brand. ([source](https://www.youtube.com/watch?v=-g4mTQuaBrI))
+
+### `MKT-096` — ecommerce_customer_support (`PRIMARY`)
+- **DON'T:** NEVER hide your customer service phone number or let incoming buyer calls go unanswered to suppress e-commerce support volume.
+- **WHEN:** When setting up contact pages, customer service channels, and support deflection policies on an e-commerce store.
+- **WHY:** Buyers with unusual pre-purchase questions or urgent order issues cannot fit into rigid self-serve forms; hiding a live phone number converts easily recoverable inquiries into severe frustration and lost sales.
+- **PROOF:** Rory Sutherland on The Diary Of A CEO Clips ('Ad Expert Reveals The Worst Mistakes In Marketing'), naming 'answer the phone and do not hide your phone number' as primary e-tail advice. ([source](https://www.youtube.com/watch?v=-g4mTQuaBrI))
+
+### `MKT-097` — ecommerce_funnel_exception_handling (`PRIMARY`)
+- **DON'T:** DO NOT build a slick pre-purchase sales funnel while leaving cancellations, unusual questions, and delivery exceptions in an underbuilt 'world of pain'.
+- **WHEN:** When designing e-commerce checkout journeys, order cancellation flows, and post-purchase exception handling.
+- **WHY:** Every dollar spent making the happy-path purchase funnel glamorous backfires the moment a real buyer needs to cancel or resolve an edge-case problem, dropping them into an inflexible dead end that destroys brand goodwill.
+- **PROOF:** Rory Sutherland on The Diary Of A CEO Clips ('Ad Expert Reveals The Worst Mistakes In Marketing'), contrasting the glorious pre-purchase sales area against what happens the moment a buyer deviates from the narrow purchase funnel. ([source](https://www.youtube.com/watch?v=-g4mTQuaBrI))
+
+### `MKT-098` — ecommerce_post_purchase_org_incentives (`PRIMARY`)
+- **DON'T:** NEVER hand post-purchase customer responsibility to operations teams measured purely on cost reduction, call deflection, and handle-time minimization.
+- **WHEN:** When structuring organizational handoffs and KPIs between acquisition marketing, fulfillment, and customer support after checkout.
+- **WHY:** Once marketing's job ends at the 'buy' click, cost-reduction KPIs incentivize support and logistics teams to dodge calls, rush callers off the phone, and cheap out on delivery—actively destroying the customer satisfaction marketing paid to win.
+- **PROOF:** Rory Sutherland on The Diary Of A CEO Clips ('Ad Expert Reveals The Worst Mistakes In Marketing'), detailing how post-purchase customer ownership shifts after clicking 'buy' to teams incentivized to stop calls, shorten calls, and slash delivery costs. ([source](https://www.youtube.com/watch?v=-g4mTQuaBrI))
+
+### `MKT-099` — ecommerce_delivery_courier_choice (`PRIMARY`)
+- **DON'T:** DO NOT force all e-commerce orders through a single delivery courier just to maximize volume rebates instead of letting the paying buyer choose.
+- **WHEN:** When negotiating single-carrier fulfillment contracts and configuring shipping options at e-commerce checkout.
+- **WHY:** Locking out courier choice causes buyers to blame your company 100% when parcels go missing instead of blaming the carrier they picked (like Royal Mail), and ignores huge postcode-level driver reliability swings (such as Evri/Hermes depending on whether the local driver is off sick).
+- **PROOF:** Rory Sutherland on The Diary Of A CEO Clips ('Ad Expert Reveals The Worst Mistakes In Marketing'), explaining Royal Mail blame attribution versus forced-courier blame and Evri (formerly Hermes) driver quality swings across postcode districts. ([source](https://www.youtube.com/watch?v=-g4mTQuaBrI))
+
+### `MKT-100` — b2b_saas_gtm_positioning (`PRIMARY`)
+- **DON'T:** DO NOT apply a sales-led enterprise positioning and messaging playbook directly to a growth-stage product-led growth (PLG) SaaS motion.
+- **WHEN:** When diagnosing and fixing positioning or messaging bottlenecks at a smaller growth-stage B2B SaaS company running a self-serve PLG funnel.
+- **WHY:** Solving positioning and messaging problems differs fundamentally depending on whether the company is sales-led or product-led, so importing enterprise sales-led tactics breaks self-serve conversion and growth levers.
+- **PROOF:** Gia Laudi (Forget The Funnel) and April Dunford contrasting their practices on 'Positioning vs. Messaging: The Costly Mistake SaaS Founders Keep Making', noting that sales-led B2B tech vs. smaller PLG SaaS motions fundamentally change how positioning and messaging issues are solved. ([source](https://www.youtube.com/watch?v=64BfRPcSN9M))
+
+### `MKT-101` — b2b_budget_channel_allocation (`PRIMARY`)
+- **DON'T:** DO NOT peanut-butter a small B2B marketing budget thinly across too many acquisition channels at the same time.
+- **WHEN:** When an early-stage or resource-constrained B2B tech marketing team is allocating a limited demand-generation budget.
+- **WHY:** Sub-scale spend diluted across too many channels prevents any single channel from reaching momentum, causing teams to falsely conclude that nothing works while exhausting their budget.
+- **PROOF:** April Dunford on DER AKTIONÄR TV ('The Positioning Expert: Positioning Comes Before Marketing Tactics'), describing early teams that spread tiny budgets across too many channels and mistakenly conclude nothing works. ([source](https://www.youtube.com/watch?v=_-cbLfVDSVA))
+
+### `MKT-102` — b2b_trade_show_attribution (`PRIMARY`)
+- **DON'T:** NEVER continue funding recurring trade show budgets without verifying whether individual events actually drive closed pipeline.
+- **WHEN:** When auditing a large B2B tech marketing budget heavily weighted toward legacy industry trade shows.
+- **WHY:** Events that look mandatory by industry habit often generate zero actual pipeline; continuing to fund unattributed shows burns major budget that yields zero revenue loss when cut.
+- **PROOF:** April Dunford on DER AKTIONÄR TV recounting how auditing a large VP-of-Marketing trade show budget showed most events drove zero business, allowing them to cancel the shows and reclaim 'free money' with zero pipeline loss. ([source](https://www.youtube.com/watch?v=_-cbLfVDSVA))
+
+### `MKT-103` — b2b_channel_scaling (`PRIMARY`)
+- **DON'T:** DO NOT keep splitting marketing spend across side channels once you discover one acquisition channel that measurably works.
+- **WHEN:** When a B2B tech marketing team identifies a single channel that is actively generating qualified business.
+- **WHY:** Continuing to fund distracting experiments starves the proven growth engine; failing to stop everything else and triple down leaves high-ROI demand untapped before the channel is exhausted.
+- **PROOF:** April Dunford on DER AKTIONÄR TV advising B2B teams that once they find one channel that works, they must stop everything else and triple down on that channel until it is exhausted. ([source](https://www.youtube.com/watch?v=_-cbLfVDSVA))
+
+### `MKT-104` — b2b_ai_discovery_positioning (`PRIMARY`)
+- **DON'T:** DO NOT determine product positioning 'by vibes' instead of running a structured positioning process.
+- **WHEN:** When defining market positioning for a B2B technology product expected to surface in buyer evaluations or AI recommendations.
+- **WHY:** Ad-hoc positioning leaves the product's category and value ambiguous so neither human buyers nor tools like ChatGPT can figure out what the company does, keeping it off recommended-solution lists.
+- **PROOF:** April Dunford on DER AKTIONÄR TV warning that doing positioning 'by vibes' leaves companies with unclear positioning so nobody—including ChatGPT—can figure out what they do or include them on recommended lists. ([source](https://www.youtube.com/watch?v=_-cbLfVDSVA))
+
+### `MKT-106` — b2b_beachhead_market_segmentation (`PRIMARY`)
+- **DON'T:** NEVER position a new B2B technology product for a broad horizontal market before dominating an underserved subsegment.
+- **WHEN:** When launching or repositioning a B2B tech product into a crowded market where buyers already have established options.
+- **WHY:** Trying to appeal to the broad market forces head-to-head comparison with entrenched giants, whereas winning companies dominate an underserved subsegment first and only push outward afterward.
+- **PROOF:** April Dunford on The Knowledge Project Podcast observing that the most common way tech companies successfully position is by finding an underserved market subsegment, dominating it, and pushing out from there. ([source](https://www.youtube.com/watch?v=vM_1G1LCotU))
+
+### `MKT-107` — b2b_positioning_vs_messaging (`PRIMARY`)
+- **DON'T:** NEVER treat positioning as synonymous with messaging or taglines, or write copy before locking down positioning as the upstream input.
+- **WHEN:** When founders or marketing teams try to fix stagnant B2B growth by rewriting website headlines, taglines, or sales copy.
+- **WHY:** Messaging and taglines are downstream outputs built on top of positioning; rewriting surface copy without first establishing the positioning foundation yields hollow claims that fail to differentiate the product.
+- **PROOF:** April Dunford on The Knowledge Project Podcast (and with Gia Laudi on Forget The Funnel) explaining that messaging and taglines are downstream outputs we do after positioning, which is the foundational input of the marketing and sales house. ([source](https://www.youtube.com/watch?v=vM_1G1LCotU))
+
+### `MKT-108` — b2b_positioning_vs_branding (`PRIMARY`)
+- **DON'T:** DO NOT conflate positioning and branding under the hybrid label 'brand positioning' when setting B2B product strategy.
+- **WHEN:** When tech founders and marketers scope a positioning initiative for a B2B software product.
+- **WHY:** Positioning defines how a product is best at delivering specific value to target buyers, whereas branding is a separate discipline; merging them blurs product context-setting into generic brand identity work.
+- **PROOF:** April Dunford on The Knowledge Project Podcast calling 'brand positioning' her personal pet peeve because positioning and branding are completely separate disciplines. ([source](https://www.youtube.com/watch?v=vM_1G1LCotU))
+
+### `MKT-110` — b2b_positioning_market_reaction (`PRIMARY`)
+- **DON'T:** DO NOT overhaul your B2B positioning purely because external technology or market narratives are shifting quickly.
+- **WHEN:** When operating in a fast-moving hype cycle where industry commentators and competitors appear to pivot rapidly.
+- **WHY:** Reacting to headline market speed without verifying how your actual customers perceive the shift disconnects your positioning from real buyer demand and undermines existing differentiation.
+- **PROOF:** April Dunford on Bulldozer ('The Positioning Mistakes That Kill B2B Deals') warning that rapid market change does not automatically mean you should change positioning without checking actual customer perception. ([source](https://www.youtube.com/watch?v=SHB2Ols_YdY))
+
+### `MKT-113` — competitive_messaging_intelligence (`PRIMARY`)
+- **DON'T:** DO NOT reactively copy or counter a competitor's new marketing campaign based solely on seeing their public messaging changes.
+- **WHEN:** When a rival B2B vendor launches a loud campaign or rewrites its positioning across ads and landing pages.
+- **WHY:** Most B2B marketing campaigns fail to resonate, so reacting to unvalidated messaging wastes resources; only seeing that competitor suddenly appear in live sales deals proves their message is actually working.
+- **PROOF:** April Dunford on Bulldozer noting there is 'a lot of bad marketing out there' and advising teams to watch whether competitors suddenly start showing up in live sales deals rather than reacting to campaigns alone. ([source](https://www.youtube.com/watch?v=SHB2Ols_YdY))
+
+### `MKT-114` — paid_acquisition_roas_measurement (`PRIMARY`)
+- **DON'T:** DO NOT run branding ad campaigns or evaluate paid channels by platform vanity metrics without tracking downstream ROAS and visitor country-of-origin.
+- **WHEN:** When allocating paid media budgets on Google Ads, YouTube, or LinkedIn and choosing between Direct Response and brand-awareness measurement.
+- **WHY:** Without Direct Response ROAS accountability tying clicks to real leads or sales, ad networks can route traffic from the wrong countries while inflating vanity metrics, masking total budget waste behind healthy-looking dashboard numbers.
+- **PROOF:** HN thread "Ad Fraud on LinkedIn" (Veteran 35mm), contrasting Direct Response solar-installer lead-gen campaigns (which halt spend when ROAS drops) against branding campaigns that miss wrong-country Google traffic. ([source](https://news.ycombinator.com/item?id=24407432))
+
+### `MKT-115` — display_network_placement_control (`PRIMARY`)
+- **DON'T:** DO NOT leave third-party Audience Network or Display Network placements enabled when buying ads on Google or Facebook if you expect Owned-and-Operated (O&O) inventory quality.
+- **WHEN:** When configuring display or video campaigns on Google Ads/AdMob or Facebook Ads where both O&O properties and third-party publisher networks are available.
+- **WHY:** Third-party display and audience networks bundle unvetted external apps and sites—including Android apps running hidden in-banner video ad fraud—causing spend to flow outside O&O properties where fraud and hidden placements proliferate.
+- **PROOF:** HN thread "Ad Fraud Scheme Drained Users’ Batteries By Running Hidden Video Ads In Android" (Veterans product50 and radium3d) on separating Google/Facebook O&O inventory from third-party display and audience networks. ([source](https://news.ycombinator.com/item?id=19459604))
+
+### `MKT-116` — adtech_video_delivery_architecture (`PRIMARY`)
+- **DON'T:** DO NOT serve mobile video ads inside arbitrary third-party webviews and untrusted JavaScript wrappers when native VAST/JSON delivery from verifiable publishers is feasible.
+- **WHEN:** When designing or buying mobile in-app video ad formats across third-party Android or iOS publisher SDKs.
+- **WHY:** Executing untrusted webviews and JavaScript bloat inside banner slots lets malicious apps secretly play hidden video ads in the background, draining user device batteries and stealing advertiser video budgets without genuine human views.
+- **PROOF:** HN thread "Ad Fraud Scheme Drained Users’ Batteries By Running Hidden Video Ads In Android" (Veteran dillondoyle), advocating native VAST/JSON video delivery with trusted publishers instead of webviews and JS bloat. ([source](https://news.ycombinator.com/item?id=19459604))
+
+### `MKT-117` — adtech_fraud_counterparty_risk (`PRIMARY`)
+- **DON'T:** NEVER rely solely on automated ad-fraud detection tools while continuing to buy from or partner with known bad-actor publishers and intermediaries.
+- **WHEN:** When managing programmatic ad supply, publisher relationships, or ad-exchange partnerships after fraud reports surface.
+- **WHY:** Detection only treats symptoms because bad actors preserve plausible deniability by spinning up new companies, accounts, and domains, allowing the same operators to keep draining ad budgets indefinitely unless severed.
+- **PROOF:** HN thread "Ad Fraud Scheme Drained Users’ Batteries By Running Hidden Video Ads In Android" (Veteran manigandham), citing BuzzFeed's Newsweek/IBTimes ad-fraud expose that was already an open secret in adtech. ([source](https://news.ycombinator.com/item?id=19459604))
+
+### `MKT-120` — dark_social_retargeting_attribution (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on on-page share-button JavaScript click events to attribute viral shares or build Facebook retargeting audiences of sharers.
+- **WHEN:** When building viral-loop attribution or retargeting custom audiences for content, ecommerce, or lead-gen sites where users copy-paste URLs or share via messaging apps.
+- **WHY:** Users frequently copy URLs directly from the browser location bar or share via iMessage, Telegram, Skype, or Gmail, bypassing on-page share-button listeners completely; unless you rewrite the location-bar URL to a unique trackable ID paired with the Facebook pixel extern_id (and inspect link-preview crawlers), dark-social sharers remain invisible.
+- **PROOF:** HN thread "How a Massive Ad Fraud Scheme Exploited Android Phones to Steal Millions" (Veterans downandout and DeGi), detailing JS location-bar URL rewriting, link-preview crawler tracking, and retroactive Facebook pixel extern_id custom audiences. ([source](https://news.ycombinator.com/item?id=18285275))
+
+### `MKT-121` — paid_vs_organic_attribution (`PRIMARY`)
+- **DON'T:** DO NOT treat share-tree retargeting or conversion attribution graphs as proof of paid-ad causality when organic traffic makes up a substantial share of visits.
+- **WHEN:** When analyzing multi-touch share graphs or retargeting lift on properties that receive meaningful organic search, direct, or word-of-mouth traffic.
+- **WHY:** Attribution graphs track correlation across unique query-parameter parent IDs; unless organic baseline traffic is near zero or isolated in a controlled test, organic users who would have shared or converted anyway get misattributed to paid retargeting.
+- **PROOF:** HN thread "How a Massive Ad Fraud Scheme Exploited Android Phones to Steal Millions" (Veteran DeGi), noting that correlation vs. causality only ceases to confound share-graph attribution when organic traffic is close to zero. ([source](https://news.ycombinator.com/item?id=18285275))
+
+### `MKT-122` — rtb_exchange_fraud_filtering (`PRIMARY`)
+- **DON'T:** DO NOT buy programmatic display inventory across non-AdX ad exchanges without running your own independent traffic-quality and click/conversion filters.
+- **WHEN:** When expanding programmatic RTB ad buying beyond Google AdX onto third-party ad exchanges.
+- **WHY:** Third-party exchanges often fail to scrub invalid traffic before delivery; practitioners running identical detection filters across exchanges see significant traffic rejected on other exchanges that Google AdX already filters upstream.
+- **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran sprw121), reporting that identical fraud filters trigger heavily on other exchanges while rarely triggering on AdX due to Google's upstream filtering. ([source](https://news.ycombinator.com/item?id=9628967))
+
+### `MKT-124` — search_vs_display_monetization (`PRIMARY`)
+- **DON'T:** DO NOT sell user behavioral data to targeting brokers or trade search-ad economics for display-ad monetization expecting comparable revenue.
+- **WHEN:** When evaluating publisher or search-engine monetization strategies and considering offers from third-party data-targeting buyers.
+- **WHY:** Search ads command roughly 25x the value of display ads; third-party targeting companies typically offer less than 1% of search-ad revenue, making user-data resale financially negligible compared to core search monetization.
+- **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran greglindahl, Blekko), stating search ads are worth 25x display ads and targeting brokers offered Blekko less than 1% of its search revenue for user info. ([source](https://news.ycombinator.com/item?id=9628967))
+
+### `MKT-125` — search_ads_personalization_roi (`PRIMARY`)
+- **DON'T:** DO NOT expect personal demographic or behavioral profiling to deliver the same performance boost to search ads that it provides to display ads.
+- **WHEN:** When allocating data-engineering or audience-targeting budget between intent-driven search advertising and display advertising.
+- **WHY:** Search queries already express explicit real-time user intent, so adding personal user info yields minimal incremental lift, whereas display ads lack query intent and rely heavily on personal targeting data to perform.
+- **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran greglindahl, Blekko), explaining from search-engine monetization experience that display ads get a significant boost from personal info while search ads do not. ([source](https://news.ycombinator.com/item?id=9628967))
+
+### `MKT-126` — click_fraud_sinkhole_mitigation (`PRIMARY`)
+- **DON'T:** DO NOT immediately hard-block or return errors to coordinated click-fraud IPs exhibiting patterned behavior (such as multi-country IPs searching identical English queries and clicking fixed ad positions).
+- **WHEN:** When building ad-fraud defenses against distributed botnets or click farms that target specific search queries and ad slot ranks.
+- **WHY:** Hard-blocking alerts fraud operators that their IP pool or script signature was detected, prompting rapid rotation; silently routing them to a sinkhole ("virtual kingdom") lets clicks appear successful while neutralizing billing impact and offloading wasted latency onto the fraudster.
+- **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran cpeterso), discussing Google's "virtual kingdom" trap for IPs in Europe, Brazil, Mexico, and Ukraine searching identical English strings and always clicking the third ad down. ([source](https://news.ycombinator.com/item?id=9628967))
 
 ### `MKT-004` — ad_fraud_attribution (`ENCYC`)
 - **DON'T:** NEVER treat raw impression, click, conversion, cookie, or brand-named publisher signals as proof of genuine user engagement in digital ad attribution.
@@ -481,7 +649,7 @@
 - **WHY:** Treating virality as magic free organic reach ignores that viral hits still require sponsor-paid seeding and transmission hooks engineered for high-SNP sharers and engagement algorithms; without a transmission vehicle, campaigns stall instead of propagating.
 - **PROOF:** Viral marketing is frequently misused for any successful story; most well-known online viral ads are paid for by a sponsor company on owned platforms or YouTube, and successful viral programs target individuals with high social networking potential (SNP) so messages spread rapidly peer-to-peer or via algorithmic engagement boosts. ([source](https://en.wikipedia.org/wiki/Viral_marketing))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (19)
 
 ### `MKT-044` — authority_symbol_exploitation (`PRIMARY`)
 - **DON'T:** Do NOT defer to persuasive claims based solely on surface symbols of authority (titles, uniforms, or lab coats) without verifying domain-specific credentials.
@@ -500,6 +668,84 @@
 - **WHEN:** Choosing products, services, or actions based on visible peer adoption or online reviews.
 - **WHY:** Social proof activates an automatic 'follow the herd' shortcut that fails when signals are artificially seeded (salted tip jars, fake reviews) or reflect buyers whose situation is incomparable to yours.
 - **PROOF:** Robert Cialdini, 'The 7 Secrets of Persuasion' (Part 2), citing bartenders 'salting' tip jars with bills and marketers deploying customer testimonials, likes, and bestseller lists under Social Proof. ([source](https://www.youtube.com/watch?v=2442_EHlDw4))
+
+### `MKT-086` — content_format_attention_strategy (`PRIMARY`)
+- **DON'T:** DO NOT assume consumer attention spans are universally shrinking and force all brand content into uniform short-form clips.
+- **WHEN:** When planning content length, channel mix, and creative formats across short-form and long-form media channels.
+- **WHY:** Attention is polarizing rather than dwindling—audiences consume rapid info snacks like YouTube Shorts and TikTok while sustaining deep, long-duration concentration on subjects that genuinely interest them, so short-only mandates forfeit high-intent engagement.
+- **PROOF:** Rory Sutherland on We Have a Meeting Podcast ('20 Minutes of Rory Sutherland Making You Question Reality [part 1]'), comparing modern attention polarization to ADHD hyperfocus versus the artificial 1955-2005 fixed TV-length norm. ([source](https://www.youtube.com/watch?v=rli_6qU-5b0))
+
+### `MKT-087` — consumer_research_product_discovery (`PRIMARY`)
+- **DON'T:** DO NOT limit product and marketing discovery to what consumers explicitly say they want in surveys or focus groups.
+- **WHEN:** When conducting customer research, defining value propositions, or prioritizing new product and messaging initiatives.
+- **WHY:** Consumers frequently lack the imagination or vocabulary to ask for innovations they will passionately value once offered, causing teams anchored strictly to literal stated demand to miss the highest-value marketing breakthroughs.
+- **PROOF:** Rory Sutherland on We Have a Meeting Podcast ('20 Minutes of Rory Sutherland Making You Question Reality [part 1]'), contrasting stated consumer wants against discovering what consumers want without knowing how to ask. ([source](https://www.youtube.com/watch?v=rli_6qU-5b0))
+
+### `MKT-089` — luxury_scarcity_allocation_gating (`PRIMARY`)
+- **DON'T:** DO NOT gate flagship or scarce luxury products behind mandatory prerequisite purchases of unwanted filler items.
+- **WHEN:** When designing allocation hoops, VIP access requirements, or scarcity rules for high-end collector or luxury goods.
+- **WHY:** Forcing affluent, principled buyers to splurge on non-resellable or run-of-the-mill models just to unlock rare items breeds contempt for the purchase process and causes high-profile collectors to walk away from the brand entirely.
+- **PROOF:** Rory Sutherland on We Have a Meeting Podcast ('20 Minutes of Rory Sutherland Making You Question Reality [part 1]'), citing Jay Leno's 'Why I Don't Own a Ferrari' refusal to buy Ferraris or French handbag (crocodile Kelly bag) filler prerequisites. ([source](https://www.youtube.com/watch?v=rli_6qU-5b0))
+
+### `MKT-091` — advertising_creative_foundations (`PRIMARY`)
+- **DON'T:** DO NOT discard foundational pre-digital advertising principles in favor of modern tech models of how humans rationally decide and act.
+- **WHEN:** When training marketers, diagnosing weak persuasion, or designing messaging strategies on modern digital platforms.
+- **WHY:** Fanciful tech models describe how humans theoretically ought to decide, whereas classic practitioners uncovered enduring universal truths about how people actually react to communication, causing teams who ignore them to relearn costly lessons.
+- **PROOF:** Rory Sutherland on We Have a Meeting Podcast ('This Forgotten Book Is Better Than Harvard Business School'), citing Robert Updegraff's 1916 'Obvious Adams', David Ogilvy, Claude Hopkins, and James Webb Young. ([source](https://www.youtube.com/watch?v=ErlsW9TAFaM))
+
+### `MKT-092` — marketing_problem_diagnosis (`PRIMARY`)
+- **DON'T:** DO NOT overlook plain, obvious observations in a marketing problem merely because peers consider them too simple to discuss.
+- **WHEN:** When auditing stalled campaigns, positioning bottlenecks, or growth briefs in agency and executive strategy reviews.
+- **WHY:** Experienced professionals socially filter out obvious remedies that feel beneath their sophistication, leaving high-leverage, straightforward fixes ignored until a pragmatic problem-solver acts on what everyone else overlooked.
+- **PROOF:** Rory Sutherland on We Have a Meeting Podcast ('This Forgotten Book Is Better Than Harvard Business School'), explaining how the protagonist of 'Obvious Adams' succeeds by noticing things too obvious for other people to talk about. ([source](https://www.youtube.com/watch?v=ErlsW9TAFaM))
+
+### `MKT-093` — behavioral_economics_problem_solving (`PRIMARY`)
+- **DON'T:** DO NOT default to expensive engineering, hardware, or physical 'stuff' solutions before testing low-cost psychological and framing fixes.
+- **WHEN:** When scoping budgets to improve perceived product value, customer happiness, or operational experience.
+- **WHY:** Institutional bias toward tangible engineering and high-energy physical interventions overlooks perceptual and placebo-like reframing levers that often achieve comparable or better subjective outcomes at negligible cost and zero material side effects.
+- **PROOF:** Rory Sutherland at Thinking Digital Conference ('Behavioural Economics, Humans and Advertising [part 1]'), critiquing institutional bias toward solving problems with stuff, technology, and gadgetry while treating psychological solutions as a last resort. ([source](https://www.youtube.com/watch?v=zUeJoS3cTu8))
+
+### `MKT-094` — public_persuasion_behavior_change (`PRIMARY`)
+- **DON'T:** NEVER reach for compulsory mandates or coercive enforcement to change behavior before trying voluntary persuasion.
+- **WHEN:** When designing customer compliance programs, behavioral nudges, or public-interest behavior change campaigns.
+- **WHY:** Coercion imposes heavy enforcement friction and provokes unnecessary resistance by interfering with autonomy, whereas voluntary persuasion and psychological framing shift behavior cleanly without coercive backlash.
+- **PROOF:** Rory Sutherland at Thinking Digital Conference ('Behavioural Economics, Humans and Advertising [part 1]'), noting how institutions default to compulsory solutions involving coercion before attempting persuasion. ([source](https://www.youtube.com/watch?v=zUeJoS3cTu8))
+
+### `MKT-105` — b2b_positioning_copy_review (`PRIMARY`)
+- **DON'T:** DO NOT evaluate specialized B2B positioning or messaging using the 'grandmother test' of whether a layperson understands it.
+- **WHEN:** When reviewing technical or domain-specific positioning and copy for a product sold to specialized B2B buyers.
+- **WHY:** Dumbing down specialized positioning so an outside layperson understands it strips out the exact domain signals and value framing that target buyers require, weakening resonance with actual decision-makers.
+- **PROOF:** April Dunford on The Knowledge Project Podcast ('Sell Anything with this Trick') explicitly rejecting the 'grandmother test', explaining that specialized products only need to resonate with specialized buyers. ([source](https://www.youtube.com/watch?v=vM_1G1LCotU))
+
+### `MKT-109` — executive_positioning_facilitation (`PRIMARY`)
+- **DON'T:** DO NOT use adjacent tech-company examples (such as database case studies) to explain positioning to non-marketing tech CEOs.
+- **WHEN:** When teaching positioning principles or facilitating positioning alignment with technical B2B founders who lack marketing backgrounds.
+- **WHY:** Technical CEOs immediately reject the analogy on architectural details ('we're not like a database'), derailing the session into product comparisons before they grasp context-setting.
+- **PROOF:** April Dunford on The Knowledge Project Podcast recounting how using tech examples with tech CEOs triggered immediate pushback ('we're not like a database'), forcing her to switch to non-tech examples like a Tim Hortons muffin. ([source](https://www.youtube.com/watch?v=vM_1G1LCotU))
+
+### `MKT-111` — enterprise_deal_indecision_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER diagnose post-verbal-selection buyer ghosting ('no decision') as solely a sales execution failure rather than a positioning failure.
+- **WHEN:** When enterprise B2B software deals stall and go silent after the buyer verbally says 'yes, we picked you'.
+- **WHY:** When competing products look indistinguishable, buyers lack the confidence that they picked the best fit for their needs, triggering risk-averse indecision that kills the deal even after verbal selection.
+- **PROOF:** April Dunford on Bulldozer explaining that enterprise software's worst competitor is winning a verbal 'yes, we picked you' and getting ghosted—caused by positioning failure making all products look the same. ([source](https://www.youtube.com/watch?v=SHB2Ols_YdY))
+
+### `MKT-112` — b2b_investor_vs_buyer_positioning (`PRIMARY`)
+- **DON'T:** DO NOT build customer-facing product positioning around investor anxieties about 10-year existential threats like future 'vibe coding'.
+- **WHEN:** When crafting B2B positioning and sales narratives while facing VC or investor skepticism about long-term product defensibility.
+- **WHY:** Customers spend today's dollars strictly to solve urgent problems they have right now rather than 10-year hypotheticals, so investor-driven positioning misses immediate buyer urgency.
+- **PROOF:** April Dunford on Bulldozer contrasting investors worried people will 'vibe code' your product in 10 years against customers who pay today's dollar strictly to solve today's problem. ([source](https://www.youtube.com/watch?v=SHB2Ols_YdY))
+
+### `MKT-118` — adtech_vendor_incentive_alignment (`PRIMARY`)
+- **DON'T:** DO NOT assume adtech networks, exchanges, or intermediaries will self-police and eliminate ad fraud on your behalf.
+- **WHEN:** When evaluating fraud-prevention guarantees from adtech vendors or assuming market forces will cleanse fraudulent supply.
+- **WHY:** Many adtech intermediaries and publishers depend directly on fraudulent traffic for revenue and face minimal regulatory prosecution; eliminating fraud would put those businesses under, so they lack financial incentive to fix it without external enforcement.
+- **PROOF:** HN thread "Ad Fraud Scheme Drained Users’ Batteries By Running Hidden Video Ads In Android" (Veteran manigandham), noting founders of exposed adtech companies would go out of business if fraud were eliminated. ([source](https://news.ycombinator.com/item?id=19459604))
+
+### `MKT-119` — mobile_app_store_aso_compliance (`PRIMARY`)
+- **DON'T:** DO NOT assume app store policy enforcement or ranking algorithms will keep policy-violating competitors below compliant apps in store search results.
+- **WHEN:** When competing in Google Play store rankings or projecting organic install share against aggressive, ad-heavy competitors.
+- **WHY:** Platform owners often prioritize major business partners over end users and leave high-ranking apps with clear policy violations (such as lock-screen ads) outranking honest apps until press or EU regulatory pressure forces removal.
+- **PROOF:** HN thread "Popular Google Play store apps are abusing permissions and committing ad fraud" (Veteran yccheok), observing high-ranking Google Play apps placing ads on user lock screens outranking compliant apps. ([source](https://news.ycombinator.com/item?id=19686622))
 
 ### `MKT-045` — consumer_psychology_feedback (`ENCYC`)
 - **DON'T:** NEVER treat post-purchase customer comparisons between your product and rejected competitors as objective, uncorrupted feature feedback.

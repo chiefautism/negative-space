@@ -1,4 +1,4 @@
-# Robotics, Control & Autonomous Vehicles (`81` constraints)
+# Robotics, Control & Autonomous Vehicles (`83` constraints)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -365,7 +365,7 @@
 - **WHY:** The restricted linear model cannot capture the underlying nonlinear structure (underfitting), producing systematic error and poor predictive performance.
 - **PROOF:** Underfitting of linear models applied to nonlinear data. ([source](https://en.wikipedia.org/wiki/Overfitting))
 
-## Tier A — Empirical Failure Modes & Postmortems (19)
+## Tier A — Empirical Failure Modes & Postmortems (21)
 
 ### `ROBO-051` — damage_aware_simulation (`PRIMARY`)
 - **DON'T:** NEVER train, collect demonstrations for, or benchmark household manipulation policies in damage-blind simulators that omit mechanical, thermal, and fluid damage physics.
@@ -480,6 +480,18 @@
 - **WHEN:** When benchmarking or red-teaming end-to-end vision-based autonomous driving models in simulation or real-world scenarios for adversarial resilience.
 - **WHY:** Static open-loop attacks induce transient perception or control errors that fail across changing viewpoints, lighting, weather, and victim replanning; testing only for acute failures misses closed-loop adversaries that convert patches into feedback-selected steering primitives based on observed victim behavior to achieve long-horizon route-integrity compromise.
 - **PROOF:** Beyond Crash: Hijacking Your Autonomous Vehicle for Fun and Profit (JackZebra interactive patch-selection attack on end-to-end vision driving stacks) ([source](http://arxiv.org/abs/2602.07249v2))
+
+### `ROBO-082` — pid_manual_tuning (`PRIMARY`)
+- **DON'T:** DO NOT tune Ki or Kd before zeroing both constants and raising Kp enough to reach near the setpoint.
+- **WHEN:** Manually tuning a PID controller from scratch on an unstable or unmodeled plant like an inverted pendulum.
+- **WHY:** Keeping Kp too low prevents the plant from ever approaching the setpoint, and leaving nonzero Ki or Kd active from the start prevents isolating proportional behavior before tuning integral oscillation and derivative overshoot.
+- **PROOF:** DigiKey talk 'How to Tune a PID Controller for an Inverted Pendulum | DigiKey (part 1)' demonstrates setting Ki and Kd to zero first, raising Kp from a low initial guess until the output approaches the 180-degree setpoint, and only then tuning Ki and Kd. ([source](https://www.youtube.com/watch?v=hRnofMxEf3Q))
+
+### `ROBO-083` — pid_manual_tuning (`PRIMARY`)
+- **DON'T:** DO NOT increase integral gain (Ki) beyond controlled setpoint oscillation into closed-loop instability.
+- **WHEN:** Adjusting the integral gain Ki after proportional gain Kp has brought the system near the target setpoint.
+- **WHY:** Adding excessive integral gain while tuning around the setpoint drives the feedback loop unstable rather than producing steady oscillation that derivative gain (Kd) can subsequently damp to remove overshoot.
+- **PROOF:** DigiKey talk 'How to Tune a PID Controller for an Inverted Pendulum | DigiKey (part 1)' states to tune Ki 'so that we oscillate around the set point without causing the system to become unstable' before tuning Kd to remove overshoot. ([source](https://www.youtube.com/watch?v=hRnofMxEf3Q))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

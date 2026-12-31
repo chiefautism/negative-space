@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`84` constraints)
+# Venture Capital, Boards & M&A (`132` constraints)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
 
 ### `VC-001` — bankruptcy_asset_carveouts (`PRIMARY`)
 - **DON'T:** Do not assume a day-one Chapter 11 stalking-horse Asset Purchase Agreement will absorb every subsidiary in the filing debtor group.
@@ -239,6 +239,36 @@
 - **WHY:** Appellate review under Demoulas v. Demoulas Super Mkts., Inc. bars setting aside bench-trial findings unless clearly erroneous, placing the burden on the appellant; whenever the evidentiary record supports two permissible views, the factfinder's choice cannot be clearly erroneous.
 - **PROOF:** Pointer v. Castellani (Mass. SJC) (affirming 47-page decision after 23-day bench trial and 750+ exhibits under Demoulas v. Demoulas Super Mkts., Inc., 424 Mass. 501, 509–510 (1997)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `VC-098` — term_sheet_legal_fees (`PRIMARY`)
+- **DON'T:** DO NOT assume that reimbursing the investor's legal fees under a term sheet grants you attorney-client privilege with their counsel.
+- **WHEN:** When negotiating a Series A term sheet clause requiring the company to reimburse the lead VC's legal expenses at closing.
+- **WHY:** You are not retaining the lawyer as your own client; you are reimbursing invoices billed to the VC. As a result, your startup's cash effectively pays to establish and protect the VC's attorney-client privilege while giving the company zero privilege protection.
+- **PROOF:** HN Veteran the_watcher in 'A Standard and Clean Series A Term Sheet' (HN id=19019017), pointing out that reimbursing VC legal bills pays for the VC's attorney-client privilege rather than creating privilege for the startup. ([source](https://news.ycombinator.com/item?id=19019017))
+
+### `VC-099` — founder_equity_tax_structuring (`PRIMARY`)
+- **DON'T:** NEVER disguise a taxable equity or stock-option grant (such as $100k of stock triggering $40k in tax) as a loan to dodge upfront income tax.
+- **WHEN:** When structuring founder or early-employee stock grants that trigger immediate income tax obligations before a liquidity event.
+- **WHY:** Attempting to label compensation equity as a loan crosses the IRS line between bona fide debt and taxable income, inviting recharacterization risk. Conversely, recognizing the grant as income establishes your basis so that even if you leave at 50% vesting and the company buys back $50k of clawed-back stock, you still come out $10k ahead net of the $40k tax.
+- **PROOF:** HN Veteran nlh in 'A Standard and Clean Series A Term Sheet' (HN id=19019017), analyzing a $100k stock grant with $40k income tax and a $50k buyback on unvested shares at 50% departure. ([source](https://news.ycombinator.com/item?id=19019017))
+
+### `VC-102` — cap_table_share_pricing (`PRIMARY`)
+- **DON'T:** DO NOT treat price per share as an arbitrary variable or allow circular formulas in your cap-table model once founder shares exist in a pre-funding C Corp.
+- **WHEN:** When modeling a priced equity round for a startup that incorporated as a C Corp and issued founder shares well before taking VC funding.
+- **WHY:** Unlike un-incorporated or LLC teams whose founder share count is created at closing alongside a token $0.01 purchase price (making 3.5M shares at $1 equivalent to 35M shares at $0.10), an existing C Corp already has a fixed pre-funding founder share count. Treating share price as arbitrary or mixing pre- and post-money share counts introduces broken math and circular references into cap-table models.
+- **PROOF:** HN Veteran harryh in 'A founder-friendly term sheet' (HN id=5820785), contrasting pre-funding C Corp incorporation (where founder share count fixes price per share) against at-investment share issuance at token prices like $0.01 and circular-reference-free spreadsheets. ([source](https://news.ycombinator.com/item?id=5820785))
+
+### `VC-103` — liquidation_preference_waterfall (`PRIMARY`)
+- **DON'T:** NEVER model 1x non-participating preferred shareholders as converting to common (or diluting common) when the exit price is below the deal's post-money valuation.
+- **WHEN:** When building exit waterfall models or evaluating M&A sale payouts under a 1x non-participating preferred stock term sheet.
+- **WHY:** Non-participating preferred stock does not convert to common if the liquidation preference is exercised: investors only convert to common and take pro-rata proceeds when the sale price exceeds the post-money valuation. Below that valuation, they keep their preferred shares, collect 100 cents on the dollar up to 1x their investment, and leave the remainder to common holders without dilution from those preferred shares.
+- **PROOF:** HN Veteran shimms in 'A founder-friendly term sheet' (HN id=5820785), explaining the exact post-money valuation threshold separating 1x preference exercise from pro-rata common conversion. ([source](https://news.ycombinator.com/item?id=5820785))
+
+### `VC-108` — ma_open_source_platform_risk (`PRIMARY`)
+- **DON'T:** NEVER assume open-source software usage rights entitle a commercial business to ongoing updates, security fixes, or un-firewalled maintainer services without a contract.
+- **WHEN:** When building, valuing, or conducting VC/M&A due diligence on a commercial business (e.g., LAMP + WordPress hosting) that depends on free upstream update servers or maintainer infrastructure.
+- **WHY:** The open-source right to download, install, and run code generates no legal obligation for maintainers or free-service operators to supply future updates, security patches, or server access. Without a signed commercial contract guaranteeing service, the upstream operator is legally free to firewall your business off at any time.
+- **PROOF:** HN Veteran Arnt in 'Automattic–WP Engine Term Sheet' (HN id=41718485), explaining that WP Engine's right to download and run WordPress creates zero legal duty for upstream maintainers or free-service operators to supply security updates or refrain from firewalling them off absent a contract. ([source](https://news.ycombinator.com/item?id=41718485))
+
 ### `VC-002` — board_governance (`ENCYC`)
 - **DON'T:** DO NOT profit from a fiduciary role or enter a transaction with a conflict of duty without explicit informed consent from the principal.
 - **WHEN:** Serving as a corporate director, trustee, asset/pension manager, or financial adviser holding entrusted control over beneficiaries' assets or interests.
@@ -359,7 +389,7 @@
 - **WHY:** Liquidation preferences create a senior payout queue requiring preferred investors' invested capital to be returned first; common holders receive distributions only from residual proceeds remaining after senior preference claims are satisfied.
 - **PROOF:** Venture finance liquidation preferences queue investor claims so preferred investors receive their investment money back first before other company owners in a sale, public offering, dividend, or liquidation event. ([source](https://en.wikipedia.org/wiki/Liquidation_preference))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (52)
 
 ### `VC-032` — board_governance (`PRIMARY`)
 - **DON'T:** DO NOT raise institutional VC funding expecting to keep 100% of your CEO time focused on building the product and company.
@@ -457,6 +487,192 @@
 - **WHY:** Survivorship-bias anecdotes mask base-rate probabilities just like lottery-winner stories; treating outliers as an operating strategy displaces statistical decision-making and accountability.
 - **PROOF:** Dalton Caldwell (Y Combinator partner), "All About Pivoting", likening 5-year persistence anecdotes to someone winning the lottery after playing daily for 5 years—true stories that are statistically non-actionable. ([source](https://www.youtube.com/watch?v=8pNxKX1SUGE))
 
+### `VC-086` — ma_corporate_strategy (`PRIMARY`)
+- **DON'T:** DO NOT use M&A as a recurring substitute for organic growth without maintaining the capability to expand organically.
+- **WHEN:** A management team or CFO begins relying on serial acquisitions to sustain top-line corporate growth targets.
+- **WHY:** Acquisitions act like a corporate addiction: once a company starts growing through M&A, it becomes very difficult to return to growing the old-fashioned organic way, trapping the firm in escalating deal dependence where acquisitions routinely destroy value.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" recounts titling his serial-acquirer CFO seminar "Acquirers Anonymous: Seven Steps to Sobriety" because more value is destroyed through acquisitions than any other corporate action and serial acquirers struggle to return to organic growth. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-087` — ma_deal_structuring (`PRIMARY`)
+- **DON'T:** NEVER let deal-structuring and execution mechanics substitute for proving standalone economic rationale before committing to an acquisition.
+- **WHEN:** Running an M&A transaction where internal deal teams and advisors spend most of their bandwidth on deal structure and execution logistics.
+- **WHY:** The valuation component of M&A is minimal compared to deal-structuring mechanics, so transaction momentum routinely drives heavy deal-making with very little scrutiny of whether the acquisition makes economic sense, locking the buyer into an uneconomic deal.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" notes he declined to teach a full M&A course because valuation takes one session while the rest is deal-making, and most acquisitions feature intense deal-making with very little thought to whether the deal makes sense. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-088` — ma_deal_confidentiality (`PRIMARY`)
+- **DON'T:** DO NOT treat target stock price increases during the 15 to 20 days prior to an M&A announcement as clean unaffected market valuation.
+- **WHEN:** Benchmarking an acquisition offer price or takeover premium for a public target immediately ahead of deal announcement.
+- **WHY:** Target share prices exhibit a systematic upward drift over the 15 to 20 days before announcement because information leaks allow outsiders to trade ahead of the ~20% announcement pop, distorting the unaffected baseline and inflating premium calculations.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" presents event-study evidence showing target share prices jump ~20% on announcement day after drifting upward over the preceding 15 to 20 days, attributing that pre-announcement drift to information leaks. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-089` — ma_acquisition_pricing (`PRIMARY`)
+- **DON'T:** NEVER assume M&A creates net market value just because target shareholders earn a ~20% announcement-day windfall.
+- **WHEN:** Pricing a public-company acquisition where the acquiring firm is roughly 10x larger than the target company.
+- **WHY:** While target shares jump ~20% on announcement, acquiring company shares fall ~2% on average; because the typical bidder is roughly 10 times larger than the target, the 2% acquirer decline offsets the target gain, revealing a zero-sum value transfer driven by systematic overpayment.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" compares announcement-day returns (targets +20%, acquirers -2% at ~10x target size) to show M&A acts collectively as a zero-sum wealth transfer from acquirer shareholders to target shareholders because bidders overpay. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-091` — ma_post_merger_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT declare an acquisition value-accretive unless its post-deal return on capital exceeds cost of capital AND the acquirer outperforms its peer group.
+- **WHEN:** Auditing completed acquisitions over a 5-year post-merger window to verify whether projected synergy and control value actually materialized.
+- **WHY:** Ignoring either the absolute NPV hurdle (ROIC > cost of capital including synergies) or relative margin and return gains versus peers conceals value destruction; across five decades of 5-year post-merger audits, most acquirers fail one or both tests.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" cites McKinsey 5-year post-M&A studies repeated over five decades using two tests—ROIC vs. cost of capital and margin/return performance vs. peers—finding that most acquisitions fail at least one test and many fail both. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-092` — ma_synergy_underwriting (`PRIMARY`)
+- **DON'T:** NEVER build an acquisition valuation that relies on higher margins or lower costs without accounting for a ~50% probability of zero synergy and ~33% risk of reverse synergy.
+- **WHEN:** Underwriting synergy assumptions to justify paying a control or strategic acquisition premium over standalone target value.
+- **WHY:** Empirical post-merger audits show higher margins or lower costs materialize in only ~16% of mergers, half of all deals produce zero margin or growth improvement, and roughly one-third actively degrade performance via reverse synergy.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" cites the KPMG late-1990s merger study finding higher margins or lower costs in only ~16% of mergers, zero margin or growth effect in 50%, and reverse synergy in roughly one-third. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-093` — ma_post_merger_integration (`PRIMARY`)
+- **DON'T:** DO NOT project combined post-merger growth as an uninterrupted continuation of each standalone company's growth rate when merging two growing firms.
+- **WHEN:** Combining two growing companies (e.g., two businesses each growing at 10%) where organizational and cultural integration is required.
+- **WHY:** Cultural clashes and operational friction inside the combined entity trigger reverse synergy in roughly one-third of mergers, causing two 10%-growth companies to decelerate to 7% combined growth after merging.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" illustrates KPMG's reverse-synergy finding (~1/3 of mergers) with two 10%-growth companies merging and slowing to a 7% combined growth rate due to cultural clashes or operational integration problems. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-094` — ma_capital_allocation_risk (`PRIMARY`)
+- **DON'T:** DO NOT underwrite an acquisition on the assumption that the combined business will remain intact indefinitely without pricing in the ~50% 10-year divestiture rate.
+- **WHEN:** Modeling long-term capital allocation and terminal value for strategic corporate acquisitions.
+- **WHY:** Half of all acquisitions are reversed and sold off within 10 years of closing (often around year 7), representing an explicit admission by the acquirer that the transaction failed and forcing capital losses after years of integration drag.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" highlights that half of all acquisitions are reversed within 10 years (for example, buying a company and selling it 7 years later), calling it the ultimate admission that the deal did not work out. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-095` — ma_cross_border_valuation (`PRIMARY`)
+- **DON'T:** NEVER treat a positive acquirer stock reaction at announcement or through month 2 as proof that an emerging-market or cross-border acquirer avoided overpayment.
+- **WHEN:** Evaluating cross-border acquisitions by emerging-market buyers (such as Indian corporates acquiring US or European targets) in the first two months post-announcement.
+- **WHY:** Overpayment and overstated synergy/control benefits cut across geographies: emerging-market acquirers often see an initial stock rally peaking around month 2 before sliding below pre-acquisition levels by month 12 and reaching -3% by month 20 as promised benefits fail to appear.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" cites a study of Indian acquirers (alongside Tata Group deals like Tata Steel/Corus and Tata Tea) showing acquirer stock gains peaking at ~2 months, turning negative by ~1 year, and falling 3% below pre-deal levels by month 20. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-096` — corporate_finance_real_options (`PRIMARY`)
+- **DON'T:** DO NOT price corporate bonds with interest-rate caps, floors, floating rates, or conversion features using plain coupon-and-maturity present value alone.
+- **WHEN:** Valuing non-vanilla debt instruments within a company's capital structure rather than simple fixed-coupon bonds.
+- **WHY:** Only basic bonds can be priced by taking the present value of coupons and maturity; interest-rate caps, floors, floating-rate provisions, and conversion rights embed option applications whose asymmetric payoffs are mispriced by static bond cash-flow discounting.
+- **PROOF:** Aswath Damodaran in "Session 24: Distressed Equity as an Option and Acquisition Valuation (part 1)" contrasts simple bonds valued via coupon/maturity present value against floating-rate bonds with caps/floors and convertibles, noting those embedded features are option applications. ([source](https://www.youtube.com/watch?v=7oUgHVSn5Y0))
+
+### `VC-097` — capital_budgeting_real_options (`PRIMARY`)
+- **DON'T:** DO NOT model the real option to abandon an investment as a call option or omit exit flexibility when valuing uncertain capital projects.
+- **WHEN:** Applying real-options valuation to capital budgeting projects where management can exit early if performance disappoints.
+- **WHY:** Unlike delay and expansion real options, abandonment is uniquely a put option; omitting or misclassifying it ignores the downside loss-truncation value created by retaining the flexibility to get out of a failed investment.
+- **PROOF:** Aswath Damodaran in "Session 24: Distressed Equity as an Option and Acquisition Valuation (part 1)" explains that among delay, expand, and abandon real options, abandonment is uniquely a put option that adds project value by limiting losses and giving flexibility to exit if an investment fails. ([source](https://www.youtube.com/watch?v=7oUgHVSn5Y0))
+
+### `VC-100` — term_sheet_dispute_resolution (`PRIMARY`)
+- **DON'T:** DO NOT reject judge-ruled bench-trial clauses in favor of jury trials when negotiating dispute-resolution terms in financing documents.
+- **WHEN:** When reviewing governing-law and jury-waiver provisions in Series A term sheets and investment agreements.
+- **WHY:** Jury trials leave complex corporate disputes to a random group of laypeople, creating an unpredictable wild card that prevents your lawyers from forecasting outcomes. Judge-ruled proceedings follow established legal precedent, allowing counsel to study past rulings and give actionable advice that keeps you on the right side of the law.
+- **PROOF:** HN Veteran dkoston in 'A Standard and Clean Series A Term Sheet' (HN id=19019017), contrasting judicial precedent predictability against the random 'wild card' risk of jury trials. ([source](https://news.ycombinator.com/item?id=19019017))
+
+### `VC-101` — liquidation_preference_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT argue that the threat of breach-of-fiduciary-duty lawsuits replaces the need for liquidation preferences in a term sheet.
+- **WHEN:** When negotiating Series A downside protections and debating investor anti-fraud safeguards in early-stage financings.
+- **WHY:** Investors will not rely on post-hoc fiduciary duty litigation as a substitute for hard contractual liquidation preferences against fraud or bad-faith exits. If you want protection against founders bearing all downside risk in a good-faith downturn, negotiate a mechanism allowing the board—including the investor board member—to waive the preference rather than trying to eliminate it.
+- **PROOF:** HN Veteran siegel in 'A Standard and Clean Series A Term Sheet' (HN id=19019017), noting fiduciary-duty lawsuits are not a reasonable substitute for liquidation preferences and proposing board-level waivers (with investor director approval) instead. ([source](https://news.ycombinator.com/item?id=19019017))
+
+### `VC-105` — valuation_pacing_down_round (`PRIMARY`)
+- **DON'T:** NEVER maximize your current round's valuation (such as raising $10M for 20%) unless you are confident you can grow into or maintain that valuation by your next raise.
+- **WHEN:** When pricing a venture round and negotiating maximum cash at the highest possible valuation ahead of future funding rounds.
+- **WHY:** Clawing maximum dollars at an unsustainable valuation—like taking $10M for 20%—sets a high benchmark for the next round; if you later must sell the next 20% for less than $10M, you explicitly tell investors that their investment has devalued, turning your earlier valuation victory into a painful down-round trap.
+- **PROOF:** HN Veteran teclordphrack2 in 'SoftBank has walked away from startups, months after submitting term sheets' (HN id=21969240), illustrating how selling 20% for $10M and later selling 20% for less than $10M signals devaluation. ([source](https://news.ycombinator.com/item?id=21969240))
+
+### `VC-106` — capital_allocation_burn_rate (`PRIMARY`)
+- **DON'T:** DO NOT raise a large $10M+ round without concrete, tangible deployment milestones already defined for the capital.
+- **WHEN:** When sizing a venture financing round and evaluating large term sheets that exceed immediate operational requirements.
+- **WHY:** Excess cash without clear, tangible uses acts as a resource curse that gets absorbed into non-productive overhead—hiring PR staff, leasing over-expensive office space, and bloating headcount—inflating burn while eroding the operational discipline of running lean.
+- **PROOF:** HN Veteran Barrin92 in 'SoftBank has walked away from startups, months after submitting term sheets' (HN id=21969240), warning that raising $10M without tangible uses becomes a 'resource curse' of PR hires, pricey offices, and bloated headcount. ([source](https://news.ycombinator.com/item?id=21969240))
+
+### `VC-107` — vc_market_fit_selection (`PRIMARY`)
+- **DON'T:** DO NOT raise venture capital to enter an established, crowded industry weighed down by complex legal entanglements without a truly transformative advantage.
+- **WHEN:** When deciding whether to pursue institutional VC funding (especially mega-round term sheets) for an operational or traditional-industry business.
+- **WHY:** Businesses operating like traditional players inside saturated, legally entangled markets lack the step-change transformation required to sustain venture-scale return expectations; forcing VC capital onto that model leads to fragile later-stage financings where large backers walk away even after issuing term sheets.
+- **PROOF:** HN Veteran grumple in 'SoftBank has walked away from startups, months after submitting term sheets' (HN id=21969240), questioning why VC is involved in Honor given existing competitors and complex legal entanglements in an established industry. ([source](https://news.ycombinator.com/item?id=21969240))
+
+### `VC-109` — trademark_brand_dependency_risk (`PRIMARY`)
+- **DON'T:** DO NOT aggressively market a commercial product under an upstream open-source project's trademarked brand without a formal trademark license.
+- **WHEN:** When scaling commercial go-to-market positioning or auditing IP/litigation risk for an ecosystem-dependent startup during fundraising or M&A diligence.
+- **WHY:** Even when the underlying code is open source, marketing heavily with the upstream trademark exposes the company to brand-piggybacking claims, punitive commercial term sheets (such as Automattic's 8% demand), and existential trademark litigation that the brand owner can win in court.
+- **PROOF:** HN Veteran wouldbecouldbe in 'Automattic–WP Engine Term Sheet' (HN id=41718485), noting WP Engine's heavy WordPress brand marketing and exposure to trademark litigation over piggybacking on the brand rather than just the software. ([source](https://news.ycombinator.com/item?id=41718485))
+
+### `VC-110` — founder_engineering_time_management (`PRIMARY`)
+- **DON'T:** NEVER schedule a single 1-hour meeting in the middle of a maker's morning or afternoon work block.
+- **WHEN:** When managing or collaborating with programmers, writers, or technical founders operating on half-day maker blocks.
+- **WHY:** A single mid-block meeting splits a half-day chunk into two fragments too small for deep work, acts like throwing an exception that forces a mode switch, and lowers morale enough beforehand to deter starting ambitious projects all day.
+- **PROOF:** Paul Graham in "Maker's Schedule, Manager's Schedule" explaining how one meeting splits a half-day programming or writing block into two unusable fragments and deters starting ambitious work all day. ([source](https://paulgraham.com/makersschedule.html))
+
+### `VC-112` — founder_office_hours_scheduling (`PRIMARY`)
+- **DON'T:** DO NOT scatter office hours or external appointments across the workday instead of clustering them strictly at the end of the day.
+- **WHEN:** When a maker-schedule investor or technical founder must accommodate regular meetings with external parties.
+- **WHY:** Unclustered meetings fracture multiple half-day maker blocks into unusable fragments; clustering office hours at the end of the day (or partitioning business hours from 11am-dinner and coding from dinner-3am) ensures meetings only compress the day rather than interrupting deep work.
+- **PROOF:** Paul Graham in "Maker's Schedule, Manager's Schedule" describing Y Combinator clustering office hours at the end of the day and his 1990s startup split of business stuff from 11am-dinner and coding from dinner-3am. ([source](https://paulgraham.com/makersschedule.html))
+
+### `VC-117` — early_stage_user_acquisition (`PRIMARY`)
+- **DON'T:** DO NOT launch a product and wait passively for users to arrive on the assumption that great products take off on their own.
+- **WHEN:** When launching an early-stage startup product, even when it solves an urgent, widespread problem.
+- **WHY:** Startups do not self-ignite; like pre-electric car engines needing a manual hand-crank, failing to go out and manually recruit initial users leaves even urgent products stalled and tricks founders into falsely concluding the market does not exist.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" noting that even Stripe—solving an urgent problem for other startups—did not wait for users and instead became famous inside YC for aggressive manual user acquisition. ([source](https://paulgraham.com/ds.html))
+
+### `VC-118` — b2b_early_user_onboarding (`PRIMARY`)
+- **DON'T:** DO NOT let a prospect who agrees to try your beta leave with a polite promise to 'send you a link' later.
+- **WHEN:** When recruiting early beta users face-to-face at demos, meetings, or peer startup environments.
+- **WHY:** Diffident follow-up emails let initial interest decay and setup friction kill activation before the prospect ever logs in; taking their laptop and installing them on the spot converts verbal agreement into immediate live usage.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" describing the Collison brothers' "Collison installation" at YC, where they said "Right then, give me your laptop" and set up Stripe on the spot. ([source](https://paulgraham.com/ds.html))
+
+### `VC-119` — startup_growth_metrics_compounding (`PRIMARY`)
+- **DON'T:** DO NOT abandon manual, one-by-one user acquisition just because adding 10 users a week looks tiny in absolute terms.
+- **WHEN:** When an early-stage startup sits around 100 users and founders are tempted to seek premature mass-scale channels.
+- **WHY:** Focusing on small absolute counts instead of weekly compound growth rate hides exponential math: growing 10% weekly from 100 users yields 14,000 users in 1 year and 2 million in 2 years, long after manual recruiting has served as the crank-start.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" showing YC's weekly growth rate math where adding 10 users to 100 (10% weekly growth) compounds to 14,000 users in 1 year and 2 million users in 2 years. ([source](https://paulgraham.com/ds.html))
+
+### `VC-121` — early_customer_segmentation (`PRIMARY`)
+- **DON'T:** DO NOT continue broad, untargeted user outreach after launch without identifying your most enthusiastic early-user niche and hunting for peers like them.
+- **WHEN:** When a startup is not solving the founders' own personal problem and has completed an initial untargeted launch.
+- **WHY:** Pouring effort into generic outreach wastes scarce founder time on lukewarm prospects, whereas spotting which subgroup exhibits genuine enthusiasm unlocks a concentrated high-conversion vein of similar adopters.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" citing Ben Silbermann noticing early Pinterest users were into design and recruiting directly at a design bloggers conference. ([source](https://paulgraham.com/ds.html))
+
+### `VC-122` — marketplace_cold_start_operations (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on software features to kickstart a two-sided marketplace without heroic, door-to-door manual supply curation.
+- **WHEN:** When launching an early-stage marketplace facing cold-start liquidity and low-quality initial supply.
+- **WHY:** Marketplaces are uniquely hard to get rolling; skipping physical door-to-door user recruitment and hands-on listing upgrades leaves supply sparse and unappealing, preventing buyer demand and marketplace momentum from ever forming.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" detailing Airbnb founders Brian Chesky and Joe Gebbia going door-to-door in New York recruiting users and personally taking "professional" photos of hosts' apartments. ([source](https://paulgraham.com/ds.html))
+
+### `VC-123` — early_stage_customer_success (`PRIMARY`)
+- **DON'T:** DO NOT withhold lavish, unscalable personal attention from early users out of engineering disdain for salesy handholding or fear it will not scale.
+- **WHEN:** When technical founders onboard and support their earliest batch of customers.
+- **WHY:** Benchmarking service against big companies wastes a startup's unique small-scale advantage, forfeits intense customer delight and word-of-mouth, and cuts off the tight user feedback loop needed to fix the product, whereas outgrowing manual delight only creates a desirable high-volume problem.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" noting Wufoo sent hand-written thank-you notes to new users and stating he has never once seen a startup lured into a blind alley by trying too hard to make initial users happy. ([source](https://paulgraham.com/ds.html))
+
+### `VC-124` — early_product_iteration_shipping (`PRIMARY`)
+- **DON'T:** DO NOT delay putting an early software product in front of users to chase standalone perfection instead of compensating with obsessive personal attentiveness.
+- **WHEN:** When shipping initial software in the first couple months of a startup outside domains with severe error penalties.
+- **WHY:** Building a better mousetrap is never an atomic one-shot operation and the first version is never quite right; waiting for standalone product perfection delays the real-world feedback loop that actually makes the product good, whereas attentive founders can deliver an insanely great user experience even atop an incomplete, buggy build.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" contrasting Apple's established-company "insanely great" Mac packaging with a larval startup delivering an insanely great user experience atop an incomplete, buggy product. ([source](https://paulgraham.com/ds.html))
+
+### `VC-127` — pre_traction_financing_signaling (`PRIMARY`)
+- **DON'T:** DO NOT spend pre-product time mastering intricate startup legal and financing mechanics like convertible notes, employee agreements, or class FF stock.
+- **WHEN:** Preparing to start a company or pitching early-stage investors before you have built a product and validated real user demand.
+- **WHY:** Over-indexing on legal and cap-table minutiae distracts from making something people want and signals to seasoned investors that the founder is imitating superficial startup mechanics rather than solving a real user problem.
+- **PROOF:** Paul Graham ('Before the Startup') states that meeting an undergrad who knows all about convertible notes, employee agreements, and class FF stock sets off alarms for Y Combinator partners rather than impressing them. ([source](https://paulgraham.com/before.html))
+
+### `VC-128` — post_raise_premature_scaling (`PRIMARY`)
+- **DON'T:** NEVER raise a round on a plausible-sounding idea and immediately rent a cool office or hire a team before proving users want your product.
+- **WHEN:** Operating immediately after closing an early funding round based on a plausible narrative rather than demonstrated product-market traction.
+- **WHY:** Leasing office space and expanding headcount mimics outward startup appearances while locking in burn rate, leaving the team stranded and out of runway once they realize they neglected making something users actually want.
+- **PROOF:** Paul Graham ('Before the Startup') documents the recurring YC failure pattern called 'playing house,' where founders raise at a good valuation, rent an office, hire staff, and then gradually realize they are completely screwed without user demand. ([source](https://paulgraham.com/before.html))
+
+### `VC-129` — fundraising_success_metric_trap (`PRIMARY`)
+- **DON'T:** DO NOT treat closing a fundraising round or achieving a high valuation as the measure of startup success.
+- **WHEN:** Setting founder milestones or evaluating company progress during early-stage startup building and seed-stage fundraising.
+- **WHY:** Optimizing for fundraising as the scoreboard causes founders to substitute investor persuasion and outward appearances for real user value, leaving the business hollow once capital is raised.
+- **PROOF:** Paul Graham ('Before the Startup') explicitly flags treating fundraising as the measure of success as a classic noob mistake driven by college-style game optimization. ([source](https://paulgraham.com/before.html))
+
+### `VC-130` — investor_pitch_vs_growth (`PRIMARY`)
+- **DON'T:** DO NOT hunt for rhetorical tricks to convince investors when your startup lacks fast growth; build something users love that grows fast and report those numbers.
+- **WHEN:** Preparing pitch decks and investor narratives when usage metrics are stagnant or before achieving strong organic growth.
+- **WHY:** Searching for persuasion hacks diverts effort from fixing the underlying product, whereas fast growth and intense user love do the heavy lifting with investors without sophisticated pitch tricks.
+- **PROOF:** Paul Graham ('Before the Startup') contrasts founders who know every fundraising trick with a flat usage graph against founders who know nothing about fundraising but have made something users love, noting the latter raise capital far more easily. ([source](https://paulgraham.com/before.html))
+
+### `VC-131` — flat_traction_round_raising (`PRIMARY`)
+- **DON'T:** NEVER fake competence or use pitch polish to talk investors into funding one or two rounds while your usage graph remains flat.
+- **WHEN:** Raising a first or second institutional funding round where charismatic storytelling can temporarily mask weak usage or flat retention curves.
+- **WHY:** Because faking can actually succeed in closing 1–2 rounds, the founder gets locked into burning years of their own time riding an unviable company down to eventual collapse instead of fixing or pivoting early.
+- **PROOF:** Paul Graham ('Before the Startup') warns that persuasive founders can fool investors for one or even two funding rounds despite a flat usage graph, but doing so only traps them into wasting years riding a doomed company down. ([source](https://paulgraham.com/before.html))
+
 ### `VC-034` — Bridge Financing (`ENCYC`)
 - **DON'T:** DO NOT enter a fast-close, light-documentation bridge loan carrying cross-collateralization and a lower loan-to-value (LTV) ratio unless the follow-on 'take-out' financing is highly certain.
 - **WHEN:** Interim borrowing prior to permanent capitalization where the lender imposes cross-collateralization and reduced LTV thresholds.
@@ -487,7 +703,7 @@
 - **WHY:** Technological substitution of the core distribution channel (broadband replacing dial-up) rapidly shrinks the acquirer's subscriber base and operating relevance after closing, destroying the equity currency used to justify the merger.
 - **PROOF:** AOL (over 20 million dial-up consumers in 2000) purchased Time Warner for stock in 2001 in the largest merger in US history, then shrank rapidly as dial-up declined and broadband rose, leading to a 2009 spin-off. ([source](https://en.wikipedia.org/wiki/AOL))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (16)
 
 ### `VC-053` — board_governance (`PRIMARY`)
 - **DON'T:** DO NOT design corporate governance so the CEO faces zero board-level accountability or termination threat.
@@ -512,3 +728,75 @@
 - **WHEN:** Deciding whether to bootstrap or raise an early angel round when hiring a dedicated CFO is uneconomic.
 - **WHY:** External capital is structurally deployed to make investors money rather than serve the founder; raising buys time while converting you into an agent working for outside stakeholders and introduces cap-table/ownership overhead you cannot afford a CFO to manage.
 - **PROOF:** Early-stage funding incentive and CFO-overhead breakdown by `naltroc` in HN "Show HN: Startup funding simulator". ([source](https://news.ycombinator.com/item?id=39120647))
+
+### `VC-085` — ma_advisory_incentives (`PRIMARY`)
+- **DON'T:** NEVER rely on M&A investment bankers or strategy consultants to validate whether an acquisition makes strategic or economic sense.
+- **WHEN:** Evaluating a potential M&A transaction when external dealmakers or strategy consultants pitch "acquire your way to growth."
+- **WHY:** Bankers earn fees on transaction volume and consultants profit from encouraging acquisitions regardless of post-close performance, creating an incentive ecosystem biased toward deal-making over capital discipline that leads acquirers to destroy shareholder value.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" warns CFOs of serial acquirers ("Acquirers Anonymous") that investment bankers seeking transaction fees and consultants pitching "acquire your way to grow" form an ecosystem that feeds M&A activity regardless of value creation. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-090` — ma_market_signaling (`PRIMARY`)
+- **DON'T:** NEVER dismiss an announcement-day drop in the acquirer's stock price by claiming public shareholders "do not see the synergies" inside internal projections.
+- **WHEN:** An acquiring company's share price declines at deal announcement and management defends the purchase price using internal synergy and control forecasts.
+- **WHY:** Multi-year follow-up studies waiting five years after close validate the market's initial skepticism rather than management's projections: most deals fail to deliver enough synergy or control value to earn their cost of capital or outperform peers.
+- **PROOF:** Aswath Damodaran in "Session 25: Acquisition Valuation" recounts acquiring-company CFOs dismissing announcement drops by saying "they don't see what we do" regarding projected synergy and control value, then cites 5-year McKinsey studies proving the promised gains rarely materialize. ([source](https://www.youtube.com/watch?v=ovCrsa7SFK8))
+
+### `VC-104` — vc_negotiation_leverage (`PRIMARY`)
+- **DON'T:** DO NOT negotiate a venture term sheet assuming VCs need to invest in your startup as urgently as you need their capital.
+- **WHEN:** When setting negotiation posture and deciding how aggressively to push back on investor terms while actively seeking venture funding.
+- **WHY:** Although both sides expect upside, a startup actively raising VC funding needs the cash to operate or scale, whereas a VC firm can always pass and deploy capital elsewhere. Misreading that asymmetry causes founders to overplay weak leverage and stall or lose deals.
+- **PROOF:** HN Veteran Domenic_S in 'A founder-friendly term sheet' (HN id=5820785), rebutting the 'investing in my company is a privilege' framing with the asymmetry that founders seeking VC money need the cash while VCs do not need to invest. ([source](https://news.ycombinator.com/item?id=5820785))
+
+### `VC-111` — founder_investor_calendar_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT accept speculative 'grab coffee' networking meetings into open calendar slots when running on a maker's schedule.
+- **WHEN:** When investors, peers, or business contacts on a 1-hour manager's schedule propose exploratory intro meetings to a building founder.
+- **WHY:** While speculative meetings are effectively free on a manager's 1-hour appointment calendar, each one destroys at least half a day of deep output for a maker and creates a lose-lose bind between blowing a workday or offending the referrer.
+- **PROOF:** Paul Graham in "Maker's Schedule, Manager's Schedule" on Silicon Valley "grab coffee" intros creating a bind for Y Combinator partners who run on the maker's schedule unlike other VCs. ([source](https://paulgraham.com/makersschedule.html))
+
+### `VC-113` — engineering_org_schedule_alignment (`PRIMARY`)
+- **DON'T:** NEVER force makers working under you to resonate at a manager's 1-hour meeting cadence just because you hold organizational power.
+- **WHEN:** When executives, VCs, or managers on 1-hour appointment books coordinate with engineers, writers, or technical founders.
+- **WHY:** Ambitious builds sit close to the limits of a maker's capacity, so imposing manager-frequency interruptions causes a small drop in morale and fragmented focus that is enough to kill off ambitious projects entirely.
+- **PROOF:** Paul Graham in "Maker's Schedule, Manager's Schedule" warning that powerful people on manager schedules can force everyone to resonate at their frequency unless the smarter ones restrain themselves. ([source](https://paulgraham.com/makersschedule.html))
+
+### `VC-114` — startup_idea_selection_schleps (`PRIMARY`)
+- **DON'T:** DO NOT try to build a software startup by only writing clever server code while avoiding user conversations, external negotiations, and operational schleps.
+- **WHEN:** When technical founders evaluate startup ideas or try to operate an early-stage software company.
+- **WHY:** Schleps are not incidental chores to avoid—business consists of them, and shirking user outreach, third-party negotiations, and messy broken code leads founders to avoid high-value problems like payments in favor of low-demand toy ideas like recipe sites.
+- **PROOF:** Paul Graham in "Schlep Blindness" recounting his 1995 startup realization and how YC teaches hackers that schleps like negotiating deals, handling fraud, and fixing broken code are what business consists of. ([source](https://paulgraham.com/schlep.html))
+
+### `VC-115` — startup_ideation_cognitive_bias (`PRIMARY`)
+- **DON'T:** DO NOT choose a startup idea by asking 'what problem should I solve?' when major operational, regulatory, or fraud schleps are involved.
+- **WHEN:** When technical or experienced founders brainstorm startup opportunities in complex, regulated, or trust-heavy markets.
+- **WHY:** Your unconscious mind shrinks from intimidating complications like bank deals, fraud, security breaches, and compliance before you consciously compare options, causing schlep blindness unless you reframe to 'what problem do I wish someone else would solve for me?'.
+- **PROOF:** Paul Graham in "Schlep Blindness" contrasting thousands of hackers who avoided fixing online payments (Stripe's market) for over a decade and instead applied to YC with recipe sites or local event aggregators. ([source](https://paulgraham.com/schlep.html))
+
+### `VC-116` — founder_problem_sizing (`PRIMARY`)
+- **DON'T:** NEVER disqualify an ambitious, schlep-heavy startup idea based on your day-zero inability to handle its non-technical complications.
+- **WHEN:** When older or more experienced founders assess whether they can execute on intimidating operational or regulatory infrastructure problems.
+- **WHY:** Founders grow alongside the problems they take on, yet experienced founders reliably underestimate their own future growth rate; letting current limitations rule out hard schleps surrenders undervalued, low-competition markets to younger founders whose twin blind spots cancel out.
+- **PROOF:** Paul Graham in "Schlep Blindness" explaining why young founders dominate big startups: older founders underestimate their own ability to grow with problems, whereas younger founders underestimate both difficulty and growth. ([source](https://paulgraham.com/schlep.html))
+
+### `VC-120` — early_stage_market_sizing (`PRIMARY`)
+- **DON'T:** NEVER judge your own larval startup by the scale of established incumbents or dismiss a tiny initial beachhead market as inconsequential.
+- **WHEN:** When an early-stage startup serves a small niche (like a few thousand hobbyists) or relies on unscalable manual hustle.
+- **WHY:** Evaluating a newborn startup by mature-company standards causes founders to dismiss their own company's potential prematurely (as Bill Gates almost did returning to Harvard after founding Microsoft), abandoning the optimal stepping stone to a huge market.
+- **PROOF:** Paul Graham in "Do Things that Don't Scale" citing Bill Gates returning to Harvard after starting Microsoft and writing Basic interpreters for a few thousand hobbyists in Albuquerque. ([source](https://paulgraham.com/ds.html))
+
+### `VC-125` — founder_advisor_calibration (`PRIMARY`)
+- **DON'T:** DO NOT disregard counterintuitive startup warnings from experienced advisors or investors like Y Combinator partners simply because their advice contradicts your instincts.
+- **WHEN:** Making early operational or strategic startup decisions where guidance from veteran practitioners conflicts with a first-time founder's gut intuition.
+- **WHY:** Startups operate counterintuitively—like leaning forward instead of back on skis—so following untrained instincts causes founders to ignore proven warnings and suffer predictable operational blowups within a year.
+- **PROOF:** Paul Graham ('Before the Startup') reports that batch after batch, Y Combinator partners warn founders about impending mistakes, founders ignore the warnings because they feel wrong, and return a year later saying 'I wish we'd listened.' ([source](https://paulgraham.com/before.html))
+
+### `VC-126` — cofounder_investor_acquirer_vetting (`PRIMARY`)
+- **DON'T:** DO NOT suppress personal misgivings to partner with a cofounder, employee, investor, or acquirer who seems slippery, bogus, or a jerk just because they appear impressive.
+- **WHEN:** Evaluating or committing to a prospective cofounder, early hire, investor, or M&A acquirer whose credentials or status look strong despite personal doubts.
+- **WHY:** External impressiveness masks character flaws that inevitably trigger relationship blowups or toxic deal dynamics under pressure, leaving founders stuck with people they knew were off from the start.
+- **PROOF:** Paul Graham ('Before the Startup') notes that young founders frequently ignore red flags about impressive-looking people and later admit after a blowup, 'I knew there was something off about him, but I ignored it because he seemed so impressive.' ([source](https://paulgraham.com/before.html))
+
+### `VC-132` — founder_long_horizon_commitment (`PRIMARY`)
+- **DON'T:** DO NOT start a company assuming that achieving major scale will lower CEO stress, reduce your workload, or let you take multi-week breaks without crises piling up.
+- **WHEN:** Weighing the personal opportunity cost of founding a startup or planning executive capacity beyond initial product-market fit.
+- **WHY:** Success locks the founder into an all-consuming multi-year or decade-long commitment where problems only change scale—from broken apartment air conditioners to London office construction delays—while escalating CEO-only crises never stop arriving.
+- **PROOF:** Paul Graham ('Before the Startup') cites founders of Y Combinator's biggest successes and Google CEO Larry Page—where even a one-week vacation accumulates a week-long backlog of CEO-only crises—concluding that the total volume of worry never decreases and often increases. ([source](https://paulgraham.com/before.html))

@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`88` constraints)
+# Naval Architecture & Shipping (`106` constraints)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
 
 ### `SHIP-041` — maritime_wrongful_death_damages (`PRIMARY`)
 - **DON'T:** NEVER rely on loss-of-society damages for surviving nondependent parents or siblings in a maritime wrongful-death suit on state territorial waters.
@@ -221,6 +221,42 @@
 - **WHY:** Intermittent general medical visits can fail to arrest or detect ruptured intervertebral discs for years until complete duty incapacity occurs, worsening permanent spinal injury while simultaneously eroding state-court filing windows for unseaworthiness claims.
 - **PROOF:** McAllister v. Magnolia Petroleum Co. (U.S. 1958) — crewman fell Oct 19, 1950 on logged wet stairs and received intermittent medical attention for over two years before an orthopedic specialist diagnosed ruptured vertebral discs in Mar 1953 and he entered a Marine Hospital in Jul 1953. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `SHIP-091` — pot_fishing_topside_icing (`PRIMARY`)
+- **DON'T:** DO NOT underestimate ice buildup on crab pot vessels carrying high deck stacks in freezing temperatures and high seas.
+- **WHEN:** When operating pot-fishing vessels with crab pots stacked up to bridge height in freezing Alaskan waters and heavy seas.
+- **WHY:** Topside ice accumulation adds uncompensated weight onto an already high center of gravity from bridge-high crab pot stacks, eroding vessel stability with deadly speed even under veteran captains.
+- **PROOF:** Brick Immortar on FV Scandies Rose (130-ft crabber lost Dec 2019 under 45-year veteran Captain Gary Cobban Jr.), identifying ice buildup as an often underestimated silent killer on pot-fishing decks. ([source](https://www.youtube.com/watch?v=KFevuP5ua_8))
+
+### `SHIP-094` — successive_hull_conversions (`PRIMARY`)
+- **DON'T:** DO NOT stack successive capacity-expanding hull conversions and thousands of tons of fixed iron-ore ballast onto an aging Ro-Ro hull.
+- **WHEN:** When repeatedly reconfiguring an older trailership across decades—first with mid-body inserts and spar decks, then with reinforced LO-LO container decks.
+- **WHY:** Each conversion adds heavy structural foundations and higher cargo weight, requiring ever-larger amounts of fixed bottom ballast (1,830 tons then another 4,875 tons) that increases draft, shrinks freeboard, and degrades righting behavior.
+- **PROOF:** Brick Immortar on SS El Faro: converted in 1992 with a mid-body insert, spar deck, and 1,830 tons of iron-ore ballast, then converted again in 2006 for LO-LO containers with another 4,875 tons of iron ore. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-096` — tender_ship_heavy_weather_handling (`PRIMARY`)
+- **DON'T:** DO NOT operate a tender, high-center-of-gravity Ro-Con vessel in heavy swells as if it handles like a stiff ship.
+- **WHEN:** When carrying stacked containers on upper decks and observing slow roll recovery or noticeable listing from rudder commands alone.
+- **WHY:** Raised container loads make the vessel tender with sluggish righting force, so routine rudder inputs or heavy swells push it into deep, slow-returning heels with real risk that the ship will fail to right itself adequately.
+- **PROOF:** Brick Immortar on SS El Faro, quoting a 25-year Ponce Class Master's testimony that heavily loaded Ro-Cons turned tender, listed on rudder commands alone, and returned slowly in heavy swell. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-097` — fixed_ballast_freeboard_erosion (`PRIMARY`)
+- **DON'T:** DO NOT rely on massive fixed bottom ballast to offset heavy upper-deck container foundations without accounting for lost freeboard.
+- **WHEN:** When reinforcing a Ro-Ro main deck for stacked LO-LO and electric-refrigerated containers while adding thousands of tons of iron-ore ballast.
+- **WHY:** Adding 4,875 tons of fixed bottom ballast alongside heavy main-deck steel foundations drives the hull deeper into the water, increasing maximum draft by over 2 feet, cutting freeboard, and bringing hull openings closer to the waterline.
+- **PROOF:** Brick Immortar on SS El Faro's 2006 Atlantic Marine conversion, where adding main-deck container foundations and 4,875 tons of iron-ore ballast increased draft over 2 ft and lowered hull openings closer to the waterline. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-104` — osv_to_bering_trawler_conversion (`PRIMARY`)
+- **DON'T:** DO NOT convert a Gulf-of-Mexico-engineered offshore supply vessel hull into a multi-deck enclosed factory trawler for Bering Sea service.
+- **WHEN:** When razing an offshore supply vessel to the main deck to enclose factory spaces and add two-deck-higher shell plating and wider accommodations.
+- **WHY:** Supply ship hulls built for low-profile Gulf of Mexico oilfield support are engineered for vastly milder conditions and open aft decks, creating severe structural and environmental mismatch when rebuilt top-heavy for Bering Sea trawling.
+- **PROOF:** Brick Immortar on FV Alaska Ranger (USCG/NTSB reports): built in 1973 in Louisiana for Gulf of Mexico supply work and converted in 1989 with enclosed factory decks, wider house, and 2-deck-higher shell plating for Bering Sea fishing. ([source](https://www.youtube.com/watch?v=ZK6fs-F--pk))
+
+### `SHIP-106` — controllable_pitch_propeller_hydraulics (`PRIMARY`)
+- **DON'T:** DO NOT replace a main-engine-driven mechanical standby hydraulic pump on a controllable-pitch propeller (CPP) with a second electric pump.
+- **WHEN:** When repairing or modifying an electrohydraulic controllable-pitch propeller system originally designed with one electric main pump and one engine-driven standby pump.
+- **WHY:** Replacing the mechanically driven standby pump with an electric pump due to part availability or repair expense puts both primary and backup hydraulic pressure on shipboard electrical power; any loss of electrical power causes both pumps to fail and drives the propellers into full reverse pitch.
+- **PROOF:** Brick Immortar ('DEADLY DISREPAIR: The Loss of FV Alaska Ranger', part 4), citing the NTSB and a marine surveyor's report on Transmarine Propulsion Systems replacing the vessel's damaged mechanically driven standby pumps with dual electric pumps per propeller in late 1989. ([source](https://www.youtube.com/watch?v=ZK6fs-F--pk))
+
 ### `SHIP-001` — ballast_water_biosecurity (`ENCYC`)
 - **DON'T:** DO NOT discharge untreated coastal ballast water taken from one region into a different port of call during cargo loading.
 - **WHEN:** Cruise ships, large tankers, and bulk cargo carriers taking on coastal ballast after unloading cargo or discharging wastewater in one region and deballasting while loading cargo at the next port of call.
@@ -395,7 +431,7 @@
 - **WHY:** Dual-use war cargo strips practical immunity in submarine warfare zones; an unarmored passenger liner struck by a single torpedo suffers catastrophic rapid flooding, massive civilian death tolls, and geopolitical escalation.
 - **PROOF:** RMS Lusitania continued transatlantic passenger service while sometimes carrying war materials in cargo and was torpedoed by German submarine U-20 on 7 May 1915 off Kinsale, Ireland, killing 1,197 of 1,960 aboard (including 128 US citizens). ([source](https://en.wikipedia.org/wiki/RMS_Lusitania))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `SHIP-058` — stochastic_capsize_modeling (`PRIMARY`)
 - **DON'T:** DO NOT use classical autonomous deterministic transition state theory unmodified to estimate ship capsize rates in stochastic sea states.
@@ -457,6 +493,54 @@
 - **WHY:** Even when both ships initially stay afloat with little or no compartment flooding and the struck vessel holds an apparently benign 5-degree list, unresolved external collision forces or mechanical entanglement can suddenly pull the hull over and capsize it faster than onboard personnel believe possible.
 - **PROOF:** Loss of USCGC Blackthorn (WAGL-391) after colliding with Tankship Capricorn on January 28, 1980 in Tampa Bay: held only a 5-degree port list with minimal initial flooding before instantaneously rolling over and sinking. ([source](https://www.youtube.com/watch?v=II7jld-SS84))
 
+### `SHIP-089` — vessel_damage_port_routing (`PRIMARY`)
+- **DON'T:** DO NOT assume a vessel with hull or grounding damage that passes canal transit inspection will be granted entry at every scheduled destination port.
+- **WHEN:** Routing a damaged ultra-large container ship to scheduled discharge ports after initial refloating, anchorage release, and canal inspection clearance.
+- **WHY:** Destination port authorities can unilaterally refuse entry over vessel damage—as Hamburg barred the Ever Given—forcing emergency schedule changes and cargo transshipment onto smaller feeder ships like the Ever Utile at an earlier hub such as Rotterdam.
+- **PROOF:** What's Going on With Shipping? ('EVER GIVEN is Heading Into The Suez Canal...AGAIN!') noting that after passing northern Suez inspection and unloading at Rotterdam, Ever Given was refused entry by Hamburg due to her damage and had to transship Hamburg-bound cargo onto the smaller Ever Utile. ([source](https://www.youtube.com/watch?v=vun59YvPjkg))
+
+### `SHIP-090` — ulcv_light_ship_handling (`PRIMARY`)
+- **DON'T:** DO NOT underestimate wind drift and violent rolling on an empty ultra-large container ship riding high enough to expose its red lower-hull paint and rudder bearing gap.
+- **WHEN:** Transiting open sea passages or preparing to enter confined waterways like the Suez Canal with zero container cargo onboard (light-ship condition).
+- **WHY:** With no cargo weight immersing the hull, almost the entire bow and red waterline sit above the water and a white gap shows between the rudder feather and thrust bearing, leaving the vessel in a very unstable position where it rocks very strongly and can be blown away by the wind.
+- **PROOF:** What's Going on With Shipping? ('EVER GIVEN is Heading Into The Suez Canal...AGAIN!') analyzing footage of the empty Ever Given leaving Felixstowe toward the Suez Canal, pointing out the exposed bow, red waterline, and white line between rudder feather and rudder thrust bearing as signs of an unstable position where the ship rocks very strongly and can be blown away by the wind. ([source](https://www.youtube.com/watch?v=vun59YvPjkg))
+
+### `SHIP-093` — roro_vessel_risk_stacking (`PRIMARY`)
+- **DON'T:** DO NOT combine deferred maintenance, under-trained crews, and structural modifications on Roll-On/Roll-Off (Ro-Ro) vessels.
+- **WHEN:** When operating or modifying Ro-Ro trailerships carrying semi-trailers and vehicles across expansive open cargo decks.
+- **WHY:** Ro-Ro designs already carry acute capsize vulnerability—earning the industry nickname 'Roll-On Roll-Over'—so pairing stability-altering modifications with poor maintenance and weak seafaring knowledge rapidly eliminates survival margins.
+- **PROOF:** Brick Immortar on SS El Faro (part 1), detailing why Ro-Ro vessels earned the 'Roll-On Roll-Over' nickname through crew seafaring gaps, lacking maintenance, and instability from modifications. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-095` — major_conversion_regulatory_waiver (`PRIMARY`)
+- **DON'T:** DO NOT petition regulators to waive a 'Major Conversion' determination after structural modifications that increase draft and reduce freeboard.
+- **WHEN:** When converting an older ship for heavier upper-deck container stacks, increasing maximum allowable draft by over 2 feet, and lowering the load line.
+- **WHY:** Avoiding the 'Major Conversion' classification exempts the modified ship from being brought into compliance with current safety and stability standards, leaving an altered hull operating with lower hull openings and reduced freeboard.
+- **PROOF:** Brick Immortar on SS El Faro (citing USCG Marine Safety Center): TOTE's VP of Marine Operations urged MSC to drop its 2006 Major Conversion determination despite >2 ft draft increase, reduced freeboard, and major stability changes. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-098` — fleet_transition_oversight_drain (`PRIMARY`)
+- **DON'T:** DO NOT strip dedicated onshore safety and engineering personnel from aging legacy vessels to staff new flagship fleet launches.
+- **WHEN:** When running older steamships on weekly commercial schedules during a corporate reorganization or rollout of new flagship vessels.
+- **WHY:** Reassigning directors of safety and engineering staff off legacy ships creates critical shortages in onshore operational oversight, leaving aging vessels with unattended maintenance, training, and compliance decay.
+- **PROOF:** Brick Immortar on SS El Faro / TOTE Maritime: TOTE reassigned the Ponce fleet's Director of Safety and Services and office/engineering staff to the new LNG Marlin class, leaving critical onshore shortages for Ponce operations. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-101` — legacy_fleet_safety_drill_deferral (`PRIMARY`)
+- **DON'T:** DO NOT keep aging 'rust bucket' vessels on routine commercial runs while safety equipment, drills, and maintenance are severely lacking.
+- **WHEN:** When an older vessel class is treated as second-tier behind newer ships and accumulates deficient safety gear, drills, and mechanical fatigue.
+- **WHY:** Running tired hulls with neglected maintenance, lax crew evaluations, and severely deficient safety equipment and drills strips away emergency readiness when severe weather or mechanical failure hits.
+- **PROOF:** Brick Immortar on SS El Faro (part 4), noting the Ponce fleet's 'rust buckets' reputation, lax maintenance/training, and severely lacking safety equipment and drills before El Morro's scrapping and El Faro's loss. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-102` — underway_riding_crew_conversions (`PRIMARY`)
+- **DON'T:** DO NOT perform multi-trade deck, electrical, and piping conversion work with riding crews aboard a loaded liner vessel underway.
+- **WHEN:** When preparing an active cargo ship for a future route conversion while continuing routine commercial voyages with a near-full load.
+- **WHY:** Embedding a separate contractor riding crew (e.g., 5 technicians plus an engineering rep) to modify deck, electrical, and piping systems underway complicates shipboard operations and increases non-watchstanding personnel aboard during hurricane season.
+- **PROOF:** Brick Immortar on SS El Faro's Sept 28, 2015 Jacksonville departure, carrying a near-full cargo load and 27 crew plus a 5-person Polish riding crew and TOTE engineer performing Alaska-conversion prep underway. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-105` — vessel_conversion_ice_class_certification (`PRIMARY`)
+- **DON'T:** NEVER assume a converted vessel is ice-classed or certified for ice operations based solely on thick sheer-strake waterline plating without formal ice-class verification.
+- **WHEN:** When operating or converting a non-ice-classed vessel (such as a supply vessel converted into a factory trawler) for remote icy waters like the Bering Sea.
+- **WHY:** A thick sheer-strake plate extending 4 feet below the factory deck at the waterline does not mean the rest of the hull is reinforced or ice-certified; presuming ice-class leads operators to push through sea ice in remote waters far from search and rescue support.
+- **PROOF:** Brick Immortar ('DEADLY DISREPAIR: The Loss of FV Alaska Ranger', part 3), citing NTSB/USCG findings that owners FCA presumed the converted Supply Vessel Ranger was ice-classed solely due to a thick sheer-strake plate extending 4 feet below the factory deck. ([source](https://www.youtube.com/watch?v=ZK6fs-F--pk))
+
 ### `SHIP-030` — evacuation_and_lifesaving (`ENCYC`)
 - **DON'T:** NEVER size ocean-liner lifeboat capacity to outdated statutory minimums instead of total souls aboard, even if slightly exceeding regulatory counts.
 - **WHEN:** Certifying large passenger liners (2,200+ souls aboard) under legacy tonnage-based lifeboat rules like the 1912 British Board of Trade schedule.
@@ -505,7 +589,7 @@
 - **WHY:** Sending an unseaworthy tanker to sea without a licensed watch, qualified master, or dedicated lookout strips collision-avoidance vigilance and command competence, causing direct high-energy impact with passenger traffic.
 - **PROOF:** Official investigation of the 20 December 1987 Doña Paz collision placed blame on the oil tanker MT Vector, which was found to be unseaworthy and operating without a license, a lookout, or a qualified master, causing 4,363 fatalities. ([source](https://en.wikipedia.org/wiki/Do%C3%B1a_Paz))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (9)
 
 ### `SHIP-063` — maritime_regulatory_compliance (`PRIMARY`)
 - **DON'T:** NEVER lobby maritime safety regulators to rescind or withhold a "Major Conversion" determination to exempt a capacity-expanded legacy hull from current-date safety standards.
@@ -518,6 +602,30 @@
 - **WHEN:** Running a multi-year subsidiary absorption alongside the rollout of high-profile newbuilds (such as world-first LNG-powered container ships) while an aging 40-year-old fleet remains in active weekly service.
 - **WHY:** Redirecting executive focus and technical staff to new flagships leaves aging, heavily modified, post-lay-up vessels in an operational backseat; reduced engineering oversight allows compounding maintenance, stability, and operational hazards on the older fleet to go unchallenged.
 - **PROOF:** TOTE Maritime / Sea Star Line 2015 corporate reorganization: leadership and reassigned office/engineering staff focused on new LNG Marlin-class ships Isla Bella and Perla Del Caribe while the 1975-era Ponce-class fleet took a backseat. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-092` — vessel_reputation_complacency (`PRIMARY`)
+- **DON'T:** DO NOT treat decades of incident-free service or a rugged 'tank' reputation as proof of unlimited stability margin in winter pot-fishing.
+- **WHEN:** When loading full deck stacks of crab pots to bridge height on a storied vessel under experienced leadership in freezing weather.
+- **WHY:** Past survival in brutal seas breeds false confidence in a hull's invulnerability, causing crews to underestimate unpredictable weather and topside icing that can overwhelm even heavily built, safety-conscious boats.
+- **PROOF:** Brick Immortar on FV Scandies Rose: nicknamed 'The Battleship' and 'The Tank' with no major prior incidents and a 'Surprisingly Safety Conscious' 45-year veteran captain, yet lost in Dec 2019. ([source](https://www.youtube.com/watch?v=KFevuP5ua_8))
+
+### `SHIP-099` — stateroom_captain_command_detachment (`PRIMARY`)
+- **DON'T:** DO NOT command a vessel as a 'stateroom captain' detached from day-to-day operational details, safety drills, and watchstanding.
+- **WHEN:** When serving as Master aboard an older cargo vessel facing mechanical wear, crew turnover, and ongoing deck work.
+- **WHY:** Arm's-length command prevents the Master from catching and correcting eroding shipboard standards, allowing lax training, poorly maintained safety gear, and watchstanders sleeping on the bridge to go unchecked.
+- **PROOF:** Brick Immortar on SS El Faro, describing Captain Michael Davidson as a 'stateroom captain' with little interest in minute ship details amid widespread bridge-watch, training, and drill failures. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-100` — officer_churn_watchstanding_signals (`PRIMARY`)
+- **DON'T:** DO NOT dismiss sudden Master resignations or bridge-watch sleeping incidents as isolated drama without auditing fleet safety culture.
+- **WHEN:** When alternating Masters abruptly resign citing onboard drama, officers are suddenly terminated, or chief mates are caught sleeping on watch.
+- **WHY:** Sudden senior-officer churn and sleeping watchstanders are lagging indicators of systemic crew breakdown, lax evaluation, and collapsing drill and maintenance discipline across the entire vessel class.
+- **PROOF:** Brick Immortar on SS El Faro (part 4): in summer 2015 two Ponce masters suddenly resigned (one citing 'all the drama' on El Faro) alongside El Morro officer terminations and chief mates caught sleeping on the bridge. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-103` — schedule_pressure_storm_diversion (`PRIMARY`)
+- **DON'T:** DO NOT skip a 160-nautical-mile sheltered storm diversion out of assumed schedule pressure from an 'On time, Every time' motto.
+- **WHEN:** When a tropical storm develops along the normal offshore route and a sheltered alternate passage like the Old Bahama Channel is available.
+- **WHY:** Prioritizing perceived schedule expectations over storm avoidance drives the vessel directly toward severe tropical weather, whereas proactively requesting a safer diversion secures management backing despite delivery delays.
+- **PROOF:** Brick Immortar on SS El Faro (part 4): during Tropical Storm Erika in Aug 2015, Captain Davidson took the 160-nm-longer Old Bahama Channel route and TOTE management immediately approved the delay despite 'On time, Every time'. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
 
 ### `SHIP-038` — damage_stability_complacency (`ENCYC`)
 - **DON'T:** NEVER treat watertight compartments and remotely activated watertight doors as grounds to deem a passenger ship "unsinkable".

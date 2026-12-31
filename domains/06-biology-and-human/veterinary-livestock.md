@@ -1,9 +1,9 @@
-# Veterinary, Pets & Livestock (`159` constraints)
+# Veterinary, Pets & Livestock (`207` constraints)
 
 > Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (81)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (109)
 
 ### `VET-057` — livestock_interstate_transit (`PRIMARY`)
 - **DON'T:** DO NOT assume the delivering rail carrier escapes liability for initial-carrier negligence—or sue as a beneficial owner without written bill-of-lading assignment—in interstate livestock shipments.
@@ -353,6 +353,174 @@
 - **WHY:** Hospital staff can negligently mix toxic substances into food-waste streams and cross-species exposure lets cattle ingest hog-intended swill, killing high-value cattle while enabling the seller to invoke exculpatory contract-of-sale clauses, assumption of risk, and contributory negligence to resist liability.
 - **PROOF:** United States v. William H. Kelly, 236 F.2d 233 (8th Cir. 1956): Veterans Administration Hospital employees in Hot Springs, S.D. placed poisonous substances in "edible garbage" sold under bid contract as hog feed, killing seven of Kelly's cattle ($2,130 FTCA trial judgment appealed on contract-bar, assumption-of-risk, and contributory-negligence defenses). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `VET-160` — canine_analgesia_toxicology (`PRIMARY`)
+- **DON'T:** DO NOT give a dog human over-the-counter pain medications such as Aleve (naproxen), even as a single dose, without asking a veterinarian first.
+- **WHEN:** Managing acute or chronic pain in a dog at home using household human pain pills.
+- **WHY:** Dogs cannot safely tolerate human pain medications; even a single dose can shut down the liver, kidneys, or stomach, and any unapproved human drug already in the system forces the veterinarian to delay prescribing proper veterinary pain relief until washout completes.
+- **PROOF:** Dr. Christian K. (30-year practicing veterinarian, "10 Mistakes Dog Owners Make") recounted an owner who gave his painful dog Aleve once, causing fatal liver shutdown. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-161` — canine_food_toxicology (`PRIMARY`)
+- **DON'T:** DO NOT feed dogs sugar-free gum or human peanut butter without first verifying the ingredient label contains zero xylitol.
+- **WHEN:** Using peanut butter to hide pills, stuff enrichment toys, or share pantry treats with dogs.
+- **WHY:** Xylitol hidden in sugar-free gum and some peanut butter brands is rapidly toxic to dogs even in small amounts, turning a routine owner treat into an acute poisoning emergency.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #6) warning that sugar-free gum and certain commercial peanut butters contain toxic xylitol. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-162` — canine_food_toxicology (`PRIMARY`)
+- **DON'T:** DO NOT feed dogs grapes, raisins, onions, garlic, or chocolate, even in small table-scrap quantities.
+- **WHEN:** Sharing kitchen prep scraps, fruit/vegetable snacks, or cooked human leftovers with dogs.
+- **WHY:** Grapes and raisins cause acute kidney failure while onions and garlic trigger hemolytic anemia by destroying red blood cells, creating severe organ or hematologic toxicity from small everyday kitchen foods.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #6) detailing acute kidney failure from grapes/raisins and hemolytic anemia from onions/garlic versus safe snacks like carrots or plain blueberries. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-163` — canine_nutrition_pancreatitis (`PRIMARY`)
+- **DON'T:** DO NOT feed dogs fatty table scraps or rich, buttered human foods (including buttered popcorn).
+- **WHEN:** Giving dogs mealtime leftovers, meat trimmings, or rich human snacks as rewards.
+- **WHY:** Rich, high-fat human scraps acutely inflame the canine pancreas, precipitating pancreatitis marked by severe vomiting, diarrhea, and abdominal pain.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #6) advising plain air-popped unbuttered popcorn while banning fatty scraps and rich foods due to pancreatitis. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-166` — veterinary_pharmacology_compliance (`PRIMARY`)
+- **DON'T:** DO NOT stop a dog's prescribed antibiotics or abruptly discontinue steroids early just because clinical symptoms look better.
+- **WHEN:** Administering multi-day antibiotic or corticosteroid prescriptions once a dog appears clinically normal mid-course.
+- **WHY:** Halting antibiotics before full eradication lets surviving bacteria rebound as an antibiotic-resistant infection that is much harder to treat later, while suddenly stopping steroids causes severe physiological side effects.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #3) warning that incomplete antibiotic courses breed resistant bacteria and sudden steroid cessation causes major side effects. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-170` — emergency_veterinary_triage (`PRIMARY`)
+- **DON'T:** DO NOT adopt a 'wait and see' approach when a dog develops coughing, experiences collapse, or ingests a potential toxin.
+- **WHEN:** Triaging acute coughing, collapse, or suspected poisoning at home before deciding whether to seek emergency veterinary care.
+- **WHY:** Waiting on acute cardiopulmonary or toxic signs lets life-threatening deterioration advance unchecked, jeopardizing the dog's survival and making subsequent treatment far harder, slower, and costlier.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #1) highlighting coughing, collapse, and toxin ingestion as urgent red flags where delaying care jeopardizes life and multiplies cost. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-172` — veterinary_emergency_toxicology (`PRIMARY`)
+- **DON'T:** DO NOT delay aggressive antidote therapy (fomepizole or ethanol) to wait for gold-standard gas chromatography results when ethylene glycol exposure is suspected but unwitnessed.
+- **WHEN:** Managing a dog or cat with suspected, unwitnessed exposure to antifreeze or other ethylene glycol liquids in emergency care.
+- **WHY:** Ethylene glycol is rapidly absorbed from the GI tract and metabolized in the liver by alcohol dehydrogenase within 2–4 hours into glycoaldehyde, glycolic acid, glyoxylic acid, and calcium oxalate—causing metabolic acidosis, ionized hypocalcemia, and renal tubule obstruction—whereas gas chromatography takes days, costing the patient's life if antidotes are withheld.
+- **PROOF:** VetEmCRIT ("Ethylene glycol toxicity in dogs and cats") explaining that reference-lab gas chromatography takes several days while hepatic metabolism begins in 2–4 hours, making hesitation fatal. ([source](https://www.youtube.com/watch?v=7fJ7Vx3lP_s))
+
+### `VET-173` — veterinary_emergency_toxicology (`PRIMARY`)
+- **DON'T:** DO NOT leave even teaspoon-sized spills of antifreeze, windshield fluid, brake fluid, solvents, paint, or wood stain accessible, or assume pets will avoid them by odor.
+- **WHEN:** Storing automotive or workshop fluids or evaluating small unguarded chemical spills around dogs and cats.
+- **WHY:** Ethylene glycol is sweet-tasting and odorless so dogs and cats actively lick it off the ground, and the lethal dose is only ~4.5 mL/kg in dogs and ~1.5 mL/kg in cats—meaning a single teaspoon can fatally poison a cat via oxalate renal failure.
+- **PROOF:** VetEmCRIT ("Ethylene glycol toxicity in dogs and cats") citing lethal doses of 4.5 mL/kg in dogs and 1.5 mL/kg (a single teaspoon) in cats alongside its sweet, odorless palatability. ([source](https://www.youtube.com/watch?v=7fJ7Vx3lP_s))
+
+### `VET-174` — veterinary_toxin_envenomation (`PRIMARY`)
+- **DON'T:** DO NOT assume pulling a single visible paralysis tick off a dog ends the danger without spraying or thoroughly searching the entire coat for hidden ticks.
+- **WHEN:** Managing a dog with hind-leg weakness after the owner already removed one tick at home.
+- **WHY:** Unseen paralysis ticks remaining in the fur continue injecting neurotoxin straight into the bloodstream, driving progressive ascending paralysis even while anti-toxin treatment is underway.
+- **PROOF:** Bondi Vet (Dr. Chris Brown treating Luku) identifying a paralysis tick by its two lighter-colored, shorter middle legs and spraying the entire coat even after the owner had already pulled off a tick. ([source](https://www.youtube.com/watch?v=VZ_gqoXPK6M))
+
+### `VET-175` — veterinary_toxin_envenomation (`PRIMARY`)
+- **DON'T:** DO NOT relax breathing and throat-clearance monitoring immediately after administering tick anti-toxin, or underestimate gagging once hind-leg weakness appears.
+- **WHEN:** Monitoring a tick-paralysis patient showing ascending hind-limb weakness, gagging, or retching after anti-toxin administration.
+- **WHY:** Tick paralysis ascends from the hind legs to the chest and throat while anti-toxin takes several hours to halt progression; dogs die not from weak back legs, but when throat paralysis prevents airway clearance and an attempted vomit followed by a deep breath pulls vomit into the lungs, causing fatal aspiration pneumonia.
+- **PROOF:** Bondi Vet (Dr. Chris Brown on Luku's emergency tick paralysis) noting anti-toxin takes several hours to work, gagging signals throat toxin progression, and aspiration pneumonia is the #1 killer in tick paralysis. ([source](https://www.youtube.com/watch?v=VZ_gqoXPK6M))
+
+### `VET-176` — canine_thermal_injury_prevention (`PRIMARY`)
+- **DON'T:** DO NOT let dogs curl up directly next to fireplaces, radiators, or space heaters without maintaining a physical buffer zone.
+- **WHEN:** Using indoor fireplaces, radiators, or space heaters during winter in homes with dogs.
+- **WHY:** A dog's fur insulates the outer coat enough that slow-developing thermal burns are not felt immediately; by the time the dog registers heat pain, deep tissue burns have already occurred alongside dry-heat cracking of paw pads and noses.
+- **PROOF:** Paw Pulse ("Vets Are WARNING Dog Owners About This Deadly Winter Mistake") reporting veterinarians treating severe heater burns every winter because fur insulates against early pain perception. ([source](https://www.youtube.com/watch?v=YtQuXZCDoZM))
+
+### `VET-180` — blunt_trauma_delayed_decompensation (`PRIMARY`)
+- **DON'T:** DO NOT wait a day or two to seek veterinary evaluation after witnessed trauma just because the pet is walking normally and has no external bleeding.
+- **WHEN:** Immediately after a dog or cat survives a car strike, fall, or blunt trauma and appears outwardly pain-free.
+- **WHY:** Acute adrenaline masks severe pain while internal injuries progress silently—most critically a full bladder rupturing into a surgical emergency, internal hemorrhage, neurological head trauma, or delayed pulmonary contusions that can put the pet an hour from collapse.
+- **PROOF:** Dr. Theodora on Modern Vet ('The Truth About Pet Emergencies'), warning that non-bleeding accidents hide full urinary bladder bursts, head trauma neuro damage, and delayed lung contusions even when owners think the pet looks fine. ([source](https://www.youtube.com/watch?v=KVwflaNu8JE))
+
+### `VET-181` — feline_shock_hiding_mask (`PRIMARY`)
+- **DON'T:** DO NOT assume an injured or post-accident cat is unharmed simply because it stops vocalizing, runs away, and hides under furniture.
+- **WHEN:** After a cat experiences an accident, altercation, or acute illness and retreats under a couch or away from the scene.
+- **WHY:** Unlike humans who vocalize distress, cats instinctively suppress pain vocalization and hide for up to 24 hours to conserve energy and restore homeostasis, masking advancing shock and lethal internal trauma until intervention is too late.
+- **PROOF:** Dr. Theodora on Modern Vet ('The Truth About Pet Emergencies'), detailing how cats flee trauma scenes, hide under couches for 24 hours without vocalizing, and arrive near systemic collapse. ([source](https://www.youtube.com/watch?v=KVwflaNu8JE))
+
+### `VET-184` — human_and_leftover_meds_toxicity (`PRIMARY`)
+- **DON'T:** DO NOT administer human medications—such as paracetamol to cats, aspirin, or ibuprofen—or leftover veterinary prescriptions from a prior illness.
+- **WHEN:** When a pet appears painful or unwell at home and human OTC pills or leftover veterinary drugs are in the cabinet.
+- **WHY:** Pets cannot safely metabolize human painkillers (paracetamol is acutely toxic to cats, and aspirin/ibuprofen cause severe toxicity), and a drug prescribed for an earlier condition can be contraindicated for the current pathology, causing acute overdose.
+- **PROOF:** Dr. Theodora on Modern Vet ('The Truth About Pet Emergencies'), citing ER overdoses from owners giving paracetamol to cats, aspirin, ibuprofen, or reusing older vet-prescribed medications. ([source](https://www.youtube.com/watch?v=KVwflaNu8JE))
+
+### `VET-186` — small_dog_caloric_overshoot (`PRIMARY`)
+- **DON'T:** DO NOT feed high-calorie human table food or unmeasured treats to small dogs without budgeting against their ~200 kcal daily requirement.
+- **WHEN:** When sharing table food or treats with toy or small-breed dogs whose total daily caloric budget is roughly 200 kcal.
+- **WHY:** A single casual treat or table scrap massively overshoots a 200 kcal/day budget, driving obesity that increases the incidence and lethality of liver disease, kidney disease, diabetes, pancreatitis, heart disease, and arthritis.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make'), equating casual treats or table food for a small dog needing ~200 calories/day to giving a human two giant candy bars a day. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-187` — periodontal_systemic_bacteremia (`PRIMARY`)
+- **DON'T:** DO NOT dismiss bad breath in a dog as normal or abandon tooth brushing because cleaning the inside surfaces of the teeth is too hard.
+- **WHEN:** During routine canine oral care or whenever foul breath is noticed in a dog.
+- **WHY:** Halitosis reflects active dental infection and pain whose bacteria enter the bloodstream and damage the heart, liver, lungs, and kidneys, whereas brushing just the outer surfaces of the upper teeth captures roughly 80% of preventive value.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make'), warning that bad breath signals infection seeding heart, liver, lung, and kidney disease via the bloodstream, and advising 10 strokes per side on the upper outer teeth for 80% of the benefit. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-188` — canine_naproxen_liver_failure (`PRIMARY`)
+- **DON'T:** NEVER give human OTC pain medications—especially naproxen (Aleve)—to a dog, even as a single one-time dose.
+- **WHEN:** When a dog appears in acute pain and human over-the-counter pain relievers are available at home.
+- **WHY:** Canine livers, kidneys, and stomachs cannot tolerate human pain pills; even a single dose of a human NSAID like naproxen (Aleve) can trigger acute, fatal liver shutdown.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make'), recounting an owner who gave a painful dog Aleve once and killed the dog via acute liver shutdown ('gave his dog Aleve and it killed him'). ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-189` — pre_vet_analgesic_washout_trap (`PRIMARY`)
+- **DON'T:** DO NOT dose a painful dog with unprescribed pain medication right before taking it to the veterinarian.
+- **WHEN:** When managing acute pain in a dog prior to a scheduled or urgent veterinary consultation.
+- **WHY:** Having an incompatible medication already on board forces the veterinarian to delay prescribing safe, effective pain relief until the unapproved drug washes out of the dog's system.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make'), explaining that when owners pre-administer inappropriate pain meds, vets cannot prescribe proper therapy until the first drug clears the system. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-190` — winter_heartworm_prophylaxis_gap (`PRIMARY`)
+- **DON'T:** DO NOT pause monthly heartworm prevention during winter months on the assumption that cold weather eliminates mosquito transmission.
+- **WHEN:** During winter months (such as January) when owners consider suspending routine monthly heartworm prophylaxis.
+- **WHY:** Mosquitoes still appear on unseasonably warm winter days, and owners routinely forget to resume dosing in spring, creating a 1-to-2-month unprotected gap while mosquitoes are already active and infecting dogs with heartworms.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make'), noting that warm winter days still bring out mosquitoes and owners who stop in winter often forget to restart in spring for 1–2 months, resulting in heartworm infection. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-192` — canine_corticosteroid_tapering (`PRIMARY`)
+- **DON'T:** NEVER abruptly discontinue a dog's prescribed steroid medication simply because symptoms appear resolved.
+- **WHEN:** When administering a prescribed corticosteroid course to a dog whose outward clinical signs improve before the scheduled end of therapy.
+- **WHY:** Sudden cessation of exogenous steroids causes severe physiological side effects and systemic rebound because endocrine regulation requires gradual tapering rather than abrupt withdrawal.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make', part 3) warns that suddenly stopping steroids early when a dog looks better triggers major medical side effects. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-193` — canine_antibiotic_stewardship (`PRIMARY`)
+- **DON'T:** DO NOT stop a dog's prescribed antibiotics early once clinical signs improve before finishing the full course.
+- **WHEN:** When treating a bacterial infection in a dog that starts acting normal partway through a prescribed antibiotic regimen.
+- **WHY:** Symptom relief occurs before the entire bacterial population is eradicated; halting therapy early selects for surviving pathogens that rebound as an antibiotic-resistant infection far harder to treat later.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make', part 3) explains that stopping antibiotics when a dog feels better lets surviving bacteria return resistant to that antibiotic. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-194` — canine_emergency_triage (`PRIMARY`)
+- **DON'T:** NEVER adopt a 'wait and see' approach when a dog is coughing, collapses, or ingests a potentially toxic substance.
+- **WHEN:** When a dog develops acute coughing, experiences sudden collapse, or consumes any known or suspected toxin.
+- **WHY:** Waiting out acute cardiopulmonary or toxic emergencies allows rapid physiological decompensation, endangering the dog's life and turning manageable early interventions into far harder, costlier, and riskier critical care.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make', part 4) explicitly identifies coughing, collapse, and eating something toxic as situations you never wait on because delaying jeopardizes survival and multiplies treatment cost and difficulty. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-198` — feline_lily_nephrotoxicity (`PRIMARY`)
+- **DON'T:** NEVER keep lilies anywhere in a home with cats—including leaves, flowers, pollen, or vase water—and NEVER delay calling a vet after exposure.
+- **WHEN:** When bringing floral arrangements or potted plants into a household with cats, or upon any suspected feline contact with lily parts or vase water.
+- **WHY:** Every component of true lilies—petals, leaves, pollen, and even vase water—is severely nephrotoxic to cats, triggering acute kidney failure that becomes irreversible and fatal if owners wait for outward symptoms before seeking care.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2) warns that every part of a lily, including pollen and vase water, causes feline kidney failure and urges owners to ban lilies from the house and never wait if exposed. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-199` — feline_ectoparasiticide_toxicology (`PRIMARY`)
+- **DON'T:** NEVER apply dog-labeled flea or tick products to a cat under any dosing adjustment.
+- **WHEN:** When treating a cat for fleas or ticks in a household or clinic where canine-labeled topical or systemic flea products are on hand.
+- **WHY:** Canine flea formulations contain compounds and concentrations cats cannot metabolize, inducing severe neurotoxicity with uncontrollable tremors and seizures for which no specific antidote exists beyond supportive care.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2) recalls dog flea products on cats as a catastrophic, antidote-free emergency causing horrific tremors, seizures, and death if the label says dogs rather than cats. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-200` — feline_analgesic_toxicology (`PRIMARY`)
+- **DON'T:** NEVER administer human over-the-counter pain medications—including Tylenol, ibuprofen, or aspirin—to a cat.
+- **WHEN:** When a cat appears painful, febrile, or lethargic and an owner considers dosing household human medications prior to veterinary consultation.
+- **WHY:** Cats lack the drug-metabolizing pathways of humans and dogs; acetaminophen (Tylenol) and ibuprofen cause fatal acute toxicity in cats, and even short courses of aspirin carry severe toxic risks.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2 & part 3) explicitly states that Tylenol and ibuprofen kill cats and warns never to give aspirin or any unprescribed human medication to a cat. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-202` — feline_diet_transition_hepatic_lipidosis (`PRIMARY`)
+- **DON'T:** NEVER abruptly switch a cat's food overnight or allow skipped meals to persist unaddressed.
+- **WHEN:** When transitioning a cat onto a new diet formulation or when a cat skips meals due to food aversion or underlying illness.
+- **WHY:** Cats are highly neophobic eaters; sudden diet swaps frequently induce complete food refusal, and fasting in cats triggers hepatic lipidosis (fatty liver damage/failure), compounding any primary illness.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2 & part 3) warns that slamming down a new diet causes finicky cats to refuse food, risking liver failure or liver damage from hepatic lipidosis. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-205` — feline_urethral_obstruction_emergency (`PRIMARY`)
+- **DON'T:** NEVER wait to seek emergency veterinary care if a cat—especially a male—strains, cries, or repeatedly visits the litter box passing only small drops.
+- **WHEN:** When any cat, and particularly an adult male cat, repeatedly enters the litter box, strains unproductively or passes tiny amounts of urine, and vocalizes in distress—even overnight.
+- **WHY:** Unproductive straining in male cats indicates a high likelihood of urethral obstruction ('blocked cat'), which rapidly causes fatal urinary toxin buildup and death within 24 to 48 hours if emergency decompression is delayed.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 3) makes a straining male cat his #1 emergency warning, stating that blocked male cats can be dead within 24 to 48 hours without immediate ER intervention. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-206` — feline_lactose_intolerance (`PRIMARY`)
+- **DON'T:** DO NOT give adult or post-weaning cats cow's milk as a drink or treat.
+- **WHEN:** When offering liquid treats or supplemental fluids to weaned kittens or adult domestic cats.
+- **WHY:** Post-weaning cats lose intestinal lactase activity needed to break down milk sugar (lactose), so cow's milk ferments in the digestive tract and induces gastrointestinal cramping, gas, and diarrhea.
+- **PROOF:** WonderPaws ('10 Things You're Doing That Secretly Hurt Your Cat', part 1) explains that most cats lose lactose-digesting ability after weaning, causing cow's milk to trigger upset stomach, gas, and diarrhea. ([source](https://www.youtube.com/watch?v=OQTCKShlul8))
+
 ### `VET-001` — aquaculture_and_aquatic_ecotoxicology (`ENCYC`)
 - **DON'T:** NEVER spray, apply, or discharge permethrin near fish, shrimp, or aquatic aquaculture systems.
 - **WHEN:** Using permethrin sprays, nets, or agricultural treatments adjacent to fish ponds, tanks, waterways, or shrimp habitats.
@@ -491,7 +659,7 @@
 - **WHY:** Although animal influenza viruses rarely transmit efficiently to or among humans on their own, avian and swine influenza viruses carry high zoonotic potential and can recombine with human flu strains to generate pandemic viruses.
 - **PROOF:** 2009 swine flu pandemic triggered by influenza strain recombination ([source](https://en.wikipedia.org/wiki/Zoonosis))
 
-## Tier A — Empirical Failure Modes & Postmortems (51)
+## Tier A — Empirical Failure Modes & Postmortems (70)
 
 ### `VET-044` — feline_purring_pathology_triage (`PRIMARY`)
 - **DON'T:** DO NOT assume persistent feline purring indicates contentment or rule out fatal illness based solely on a playful demeanor
@@ -733,6 +901,120 @@
 - **WHY:** Until a blind puppy maps its surroundings via consistent sound cues and scent, passive floor bowls trigger disorientation and stress circling rather than self-feeding, requiring mouth-level presentation first.
 - **PROOF:** StackExchange Pets Q&A ("One month old puppy pacing in circles and crying", 70-vote recovery case) transitioning a blind pup from syringe-feeding to mouth-held bowls and sound cues before independent bowl feeding. ([source](https://pets.stackexchange.com/questions/29900/one-month-old-puppy-pacing-in-circles-and-crying))
 
+### `VET-164` — canine_weight_nutrition_management (`PRIMARY`)
+- **DON'T:** DO NOT eyeball treats or table food portions for small dogs by human standards when a small dog may need only ~200 calories per day.
+- **WHEN:** Feeding daily treats or high-calorie table food to small-breed dogs alongside regular meals.
+- **WHY:** Because a small dog's daily budget can be only ~200 kcal, one human-sized treat acts like two giant candy bars, rapidly causing obesity that increases the incidence and lethality of liver disease, kidney disease, diabetes, pancreatitis, heart disease, and arthritis.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #9) comparing a human treat for a 200-calorie small dog to two giant candy bars and advising ribs palpable-not-visible with a visible waistline from above. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-165` — preventive_geriatric_veterinary_care (`PRIMARY`)
+- **DON'T:** DO NOT skip annual veterinary checkups and annual blood work—or leave dogs over 7–8 years old on once-a-year exams—just because the dog seems fine.
+- **WHEN:** Scheduling preventive wellness exams and lab screening for adult dogs and senior dogs aged 7–8 years or older.
+- **WHY:** Dogs mask illness well and age much faster than humans, allowing major organ deterioration within a single year; waiting until outward signs appear turns early, cheaper-to-manage kidney disease or diabetes into advanced crises.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #10) recommending twice-yearly exams for dogs over 7–8 and at least annual blood work to catch kidney disease and diabetes early. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-167` — parasite_vector_prophylaxis (`PRIMARY`)
+- **DON'T:** DO NOT stop monthly heartworm and tick prevention during winter months such as January.
+- **WHEN:** Managing year-round heartworm and tick preventative dosing schedules in regions with winter weather.
+- **WHY:** Warm winter days (such as 60°F days in January) reactivate ticks and mosquitoes, and owners who pause dosing routinely forget to restart on time in spring—missing 1–2 months while mosquitoes are already transmitting heartworms.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #5) noting active ticks on 60°F January days and owners forgetting spring restarts for 1–2 months, resulting in heartworm infections. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-168` — canine_immunization_protocols (`PRIMARY`)
+- **DON'T:** DO NOT skip core puppy vaccinations—especially against parvovirus—or decline adult vaccines outright without reviewing lifestyle-based 3-year options with your veterinarian.
+- **WHEN:** Deciding vaccination schedules for puppies and adult dogs with varying exposure risks or medical histories.
+- **WHY:** Unvaccinated puppies face high-mortality parvovirus infection, while blanket-skipping adult vaccines based on misconceptions foregoes low-frequency protection (such as 3-year vaccines) calibrated to the dog's actual lifestyle and health status.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #4) stressing puppy parvovirus vulnerability and 3-year adult vaccine options tailored to lifestyle and health conditions. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-169` — geriatric_clinical_triage (`PRIMARY`)
+- **DON'T:** DO NOT dismiss slowing down, increased drinking, nighttime disorientation into corners, or weight loss in an older dog as 'just getting old'.
+- **WHEN:** Observing gradual mobility decline, polydipsia, nocturnal confusion, or weight loss in a senior dog.
+- **WHY:** Old is an age, not a disease; each sign indicates a distinct medical condition—arthritis for slowing down, diabetes or kidney/liver disease for increased thirst, canine dementia for walking into corners at night, and active pathology for weight loss—that worsens untreated.
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #2) mapping "just getting old" signs directly to arthritis, diabetes/kidney/liver disease, doggy dementia, and wasting pathology. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-171` — canine_preventive_dentistry (`PRIMARY`)
+- **DON'T:** DO NOT dismiss bad breath in a dog as normal or skip home dental brushing because cleaning the inside surfaces of the teeth is too difficult.
+- **WHEN:** Assessing canine halitosis and establishing a daily at-home tooth-brushing routine.
+- **WHY:** Bad breath reflects active oral pain and infection that enters the bloodstream to damage the heart, liver, lungs, and kidneys; abandoning brushing over inner tooth surfaces forfeits ~80% of the preventive benefit achieved by brushing just the outside of the upper teeth (10 strokes per side and front).
+- **PROOF:** Dr. Christian K. ("10 Mistakes Dog Owners Make", Mistake #8) detailing bloodstream seeding of heart, liver, lungs, and kidneys from oral infection and the 10-10-10 outside-upper-teeth brushing method. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-177` — canine_winter_hydration_nephrology (`PRIMARY`)
+- **DON'T:** DO NOT assume indoor winter warmth prevents canine dehydration or leave dogs with only icy water when indoor heating is running.
+- **WHEN:** Caring for dogs indoors during winter while home heating lowers ambient humidity and water bowls sit cold.
+- **WHY:** Dry heated indoor air strips moisture while dogs naturally drink less cold water in winter, causing subtle hemoconcentration that strains kidneys, irritates the urinary tract, and drives peak winter urinary blockages and renal complications.
+- **PROOF:** Paw Pulse ("Vets Are WARNING Dog Owners About This Deadly Winter Mistake") linking dry indoor winter heating and suppressed cold-water thirst to peak winter urinary blockages and kidney complications. ([source](https://www.youtube.com/watch?v=YtQuXZCDoZM))
+
+### `VET-178` — er_triage_diagnostic_framing (`PRIMARY`)
+- **DON'T:** DO NOT spend the opening minutes of an acute pet emergency investigating the root cause of why the animal is sick before stabilizing immediate life threats.
+- **WHEN:** During the critical 20-to-40-minute initial triage and stabilization window of a veterinary emergency.
+- **WHY:** Everyday general-practice diagnostic thinking delays intervention while clinicians hunt for an underlying etiology, whereas an emergency patient can die within seconds or minutes from acute physiological failure before a definitive cause is identified.
+- **PROOF:** Dr. Theodora, emergency and critical care specialist on Modern Vet ('The Truth About Pet Emergencies'), explaining that emergency medicine requires switching from 'why is this animal sick' to 'how this animal is sick' during a 20-to-40-minute life-or-death window. ([source](https://www.youtube.com/watch?v=KVwflaNu8JE))
+
+### `VET-179` — er_facility_triage_routing (`PRIMARY`)
+- **DON'T:** DO NOT drive a critically ill or injured pet to a 5-minute neighborhood general clinic instead of going 20 minutes to a dedicated emergency hospital.
+- **WHEN:** When a pet suffers an acute emergency and a general vet clinic is closer than a veterinary hospital.
+- **WHY:** A general clinic lacks both the specialized emergency equipment and the critical-care mindset required to stabilize an unstable animal, so it will end up referring the case to the emergency hospital anyway while wasting critical minutes.
+- **PROOF:** Dr. Theodora on Modern Vet ('The Truth About Pet Emergencies'), comparing a nearby regular vet to a pediatrician and advising owners to 'run to the hospital. Don't go to the closest, go to the hospital.' ([source](https://www.youtube.com/watch?v=KVwflaNu8JE))
+
+### `VET-182` — chocolate_toxicity_calculator_trap (`PRIMARY`)
+- **DON'T:** DO NOT skip veterinary decontamination after a dog ingests chocolate solely because an online toxicity calculator indicates the dose is safe.
+- **WHEN:** After a dog eats chocolate and an online dose calculator suggests emesis or emergency care is unnecessary.
+- **WHY:** Even when inducing vomiting is not required, relying solely on a calculator leaves unabsorbed chocolate in the intestinal tract to absorb downstream rather than binding it early with veterinary adsorbent paste.
+- **PROOF:** Dr. Theodora on Modern Vet ('The Truth About Pet Emergencies'), stating she would not risk skipping the vet even if a chocolate calculator says it is okay because dogs still need adsorbent paste to block intestinal absorption. ([source](https://www.youtube.com/watch?v=KVwflaNu8JE))
+
+### `VET-183` — home_poison_remedy_interference (`PRIMARY`)
+- **DON'T:** DO NOT administer household charcoal tablets or unprescribed remedies to a poisoned pet before an emergency veterinarian evaluates the exposure.
+- **WHEN:** When a pet ingests a toxin or poison and household activated charcoal or DIY remedies are available at home.
+- **WHY:** Adding unguided substances into the GI tract without knowing how the toxin damages the animal delays targeted veterinary detoxification, enabling preventable kidney damage, liver disease, or weeks of severe diarrhea.
+- **PROOF:** Dr. Theodora on Modern Vet ('The Truth About Pet Emergencies'), advising owners against giving home charcoal tablets ('I'd rather you didn't start adding more stuff to the mix') instead of immediate veterinary detoxification. ([source](https://www.youtube.com/watch?v=KVwflaNu8JE))
+
+### `VET-185` — senior_canine_preventive_screening (`PRIMARY`)
+- **DON'T:** DO NOT skip annual bloodwork or limit senior dogs over age 7–8 to once-yearly checkups just because they look healthy at home.
+- **WHEN:** During routine preventive care planning for adult dogs, especially seniors aged 7 to 8 years and older.
+- **WHY:** Dogs mask disease well and age rapidly within a single year, so waiting for outward clinical symptoms allows silent kidney failure or diabetes to advance until treatment is far harder and more expensive.
+- **PROOF:** Dr. Christian K. (30-year practicing veterinarian, '10 Mistakes Dog Owners Make'), recommending biannual exams for dogs over 7–8 and at least annual bloodwork to catch kidney disease and diabetes early. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-191` — canine_parasite_prophylaxis (`PRIMARY`)
+- **DON'T:** DO NOT stop heartworm and tick prevention during winter months based on cold-season assumptions.
+- **WHEN:** When managing year-round canine heartworm and ectoparasite prevention in regions with occasional warm winter days (e.g., 60°F days in January).
+- **WHY:** Mid-winter warm spells reactivate ticks even in January, and interrupting preventive dosing creates protection gaps that allow heartworm and vector-borne infections to establish before owners notice symptoms.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Dog Owners Make', part 3) reports routinely seeing active ticks in mid-January during 60-degree days and warns against pausing year-round heartworm prevention. ([source](https://www.youtube.com/watch?v=Xrh4cT966Ko))
+
+### `VET-195` — feline_preventive_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT skip routine veterinary exams and annual bloodwork for strictly indoor cats, especially those over 7 to 8 years old.
+- **WHEN:** When caring for an indoor-only cat—particularly over 7 to 8 years of age—that has no outdoor trauma or parasite risks and looks healthy at home.
+- **WHY:** Cats conceal illness far better than dogs and age roughly seven times faster than humans; skipping annual bloodwork and senior exams lets renal disease, dental disease, weight shifts, and cancer advance past early treatable windows.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 1), drawing on nearly 30 years in practice, recommends annual blood panels for all cats and biannual exams over age 7–8 because indoor cats hide illness while aging rapidly. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-196` — feline_nutritional_husbandry (`PRIMARY`)
+- **DON'T:** DO NOT free-feed indoor cats by keeping an always-full bowl of food available throughout the day.
+- **WHEN:** When managing daily feeding for low-activity indoor cats that have continuous access to kibble or bowls.
+- **WHY:** Continuous grazing drives obesity in about half of indoor cats—elevating diabetes, arthritis, bladder, heart, and liver disease risks—while hiding early anorexia so owners fail to notice when a sick cat stops eating.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 1) notes that roughly half of cats seen at the clinic are overweight from free-feeding grazing and that measured meal feedings let owners spot appetite loss immediately. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-201` — feline_emesis_differential (`PRIMARY`)
+- **DON'T:** DO NOT assume repeated vomiting in a cat is just hairballs, especially when no hair is expelled.
+- **WHEN:** When a cat vomits repeatedly without producing hairballs, or shows concurrent appetite decline, weight loss, increased thirst, or increased urination.
+- **WHY:** Dismissing chronic emesis as routine grooming hairballs delays diagnosis of underlying gastrointestinal, renal, endocrine, or systemic diseases until weight loss and dehydration become severe.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2) warns that vomiting without bringing up hair—or paired with poor appetite, weight loss, polydipsia, or polyuria—is often 'the tip of the medical iceberg.' ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-203` — feline_dental_pathology (`PRIMARY`)
+- **DON'T:** DO NOT assume a cat's teeth and mouth are healthy simply because the cat continues eating.
+- **WHEN:** When evaluating oral health in cats over 4 years old based on preserved appetite rather than oral exam, bad breath, drooling, or dropping food.
+- **WHY:** Half to 90% of cats over age four develop painful periodontal infections yet keep eating slowly; untreated oral infections seed bacteria into the bloodstream, causing systemic organ complications alongside chronic pain.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 3) notes that 50–90% of cats over four have dental disease yet keep eating despite severe pain, with owners stunned post-cleaning by how much happier and better their cat eats. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-204` — feline_geriatric_osteoarthritis (`PRIMARY`)
+- **DON'T:** DO NOT dismiss reduced jumping or missing the litter box in cats over 12 years old as harmless normal aging.
+- **WHEN:** When a senior cat (over 12 years old) stops jumping onto furniture, avoids stairs, or urinates/defecates just outside the litter box.
+- **WHY:** Roughly 90% of cats over 12 have osteoarthritis; unlike dogs, they mask pain by quietly altering movement and missing high-sided litter boxes, leaving chronic orthopedic pain untreated if blamed on old age.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 3) reports that 90% of cats over 12 have arthritis, presenting subtly through avoiding stairs/jumping or missing the litter box rather than overt lameness. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
+
+### `VET-207` — feline_hydration_husbandry (`PRIMARY`)
+- **DON'T:** DO NOT place a cat's water bowl directly next to its food bowl.
+- **WHEN:** When setting up feeding and water stations for indoor house cats, which naturally have low thirst drive due to desert-adapted ancestry.
+- **WHY:** Feline instinct treats water adjacent to food as potentially contaminated prey-site water; combined with naturally weak thirst drive, side-by-side placement suppresses drinking and promotes chronic kidney and bladder stress over time.
+- **PROOF:** WonderPaws ('10 Things You're Doing That Secretly Hurt Your Cat', part 1) highlights that cats instinctively avoid water placed beside food as potentially contaminated, worsening chronic low water intake and kidney/bladder strain. ([source](https://www.youtube.com/watch?v=OQTCKShlul8))
+
 ### `VET-024` — animal_breeding_genetics (`ENCYC`)
 - **DON'T:** DO NOT mate closely related individuals repeatedly within a small or bottlenecked animal breeding population without introducing genetic diversity.
 - **WHEN:** Small captive, livestock, or conservation breeding populations recovering from a population bottleneck.
@@ -799,7 +1081,7 @@
 - **WHY:** Required combinations of mutations can arise randomly inside the natural animal reservoir, enabling sudden viral replication in human cells.
 - **PROOF:** Zoonotic spillover from natural viral reservoirs (61% of 1,415 known human pathogens are zoonotic) ([source](https://en.wikipedia.org/wiki/Zoonosis))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (27)
+## Tier B — Behavioral, Cognitive & Social Mechanics (28)
 
 ### `VET-043` — feline_trauma_rehabilitation (`PRIMARY`)
 - **DON'T:** DO NOT approach or force physical interaction on a previously abused kitten during trust rehabilitation, even after rehoming
@@ -914,6 +1196,12 @@
 - **WHEN:** During initial outdoor spatial toilet training when accidents occur outside the target area of a garden.
 - **WHY:** Early-stage punishment confuses the dog into linking the aversive correction with the act of going to the bathroom rather than the wrong location, severely complicating housebreaking.
 - **PROOF:** StackExchange Pets Q&A ("How to train a dog to poo in a particular part of the garden?", 17-vote answer) warning that early punishment makes the dog associate punishment with toileting itself. ([source](https://pets.stackexchange.com/questions/94/how-to-train-a-dog-to-poo-in-a-particular-part-of-the-garden))
+
+### `VET-197` — feline_litter_box_husbandry (`PRIMARY`)
+- **DON'T:** DO NOT provide fewer than N+1 litter boxes for N cats or place any litter box directly next to the cat's food.
+- **WHEN:** When configuring elimination and feeding areas in single- or multi-cat indoor homes (e.g., keeping one box for two cats or placing food beside the box).
+- **WHY:** Too few boxes or locating toilets beside food triggers elimination aversion, causing cats to defecate on carpets or urinate behind couches while obscuring whether inappropriate urination stems from behavioral stress or urinary disease.
+- **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2) specifies one more litter box than the number of cats (e.g., three boxes for two cats), scooped daily in a quiet spot separate from feeding bowls. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
 
 ### `VET-035` — canine_cardiopulmonary (`ENCYC`)
 - **DON'T:** DO NOT evaluate heartworm disease pathology exclusively within the cardiac chambers while neglecting the pulmonary arterial vasculature.

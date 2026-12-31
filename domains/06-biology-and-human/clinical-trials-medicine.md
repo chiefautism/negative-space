@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`125` constraints)
+# Clinical Trials & Medicine (`139` constraints)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (92)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (102)
 
 ### `BIO-001` — adulterated_supplements_toxicology (`PRIMARY`)
 - **DON'T:** Do not market, distribute, or consume unapproved "dietary supplement" capsules that contain undeclared prescription PDE-5 inhibitors (sildenafil) or OTC analgesics (acetaminophen) outside NDA/ANDA and GMP controls.
@@ -527,6 +527,66 @@
 - **WHY:** In Demahy v. Actavis, Inc., the Fifth Circuit extended Wyeth v. Levine's non-preemption principle to generic manufacturers, ruling that federal pharmaceutical regulations do not preempt state failure-to-warn claims even when the generic metoclopramide label matched Reglan's 1985 tardive dyskinesia warning.
 - **PROOF:** Demahy v. Actavis, Inc., 593 F.3d 428, 430 (5th Cir. 2010), rejecting federal preemption for generic manufacturer Actavis even though its metoclopramide label comported with Reglan's 1985 tardive dyskinesia warning. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `BIO-126` — agrochemical_container_management (`PRIMARY`)
+- **DON'T:** NEVER decant herbicides or agricultural chemicals into empty or partially consumed sports drink or food bottles, even if you apply a handwritten label.
+- **WHEN:** When consolidating leftover pesticides or herbicides for barn storage or carrying refill liquid alongside hydration drinks during hot fieldwork.
+- **WHY:** Clear herbicides look identical to sports drinks, labels get swapped onto the wrong bottle during transfer, and a dehydrated worker unscrewing a bottle without inspecting it will swallow a large gulp of toxic herbicide before taste stops them.
+- **PROOF:** Chubbyemu ('A Farmer Mistakenly Drank His Own Herbicide'): farmer GW poured leftover herbicide into sports drink bottles in his barn, mislabeled them, carried both into the field, and swallowed a full gulp of herbicide thinking it was his sports drink. ([source](https://www.youtube.com/watch?v=0VtUGoGZtI8))
+
+### `BIO-127` — acute_toxic_ingestion_decontamination (`PRIMARY`)
+- **DON'T:** DO NOT induce vomiting at home after swallowing a burning or caustic herbicide to try to empty your stomach.
+- **WHEN:** Immediately after realizing an accidental ingestion of an agricultural herbicide that causes esophageal or abdominal burning.
+- **WHY:** Self-induced emesis fails to reliably verify or complete gastric clearance while re-exposing the esophageal mucosa to the irritating chemical, compounding esophageal burns and delaying hospital airway and organ support.
+- **PROOF:** Chubbyemu ('A Farmer Mistakenly Drank His Own Herbicide'): after swallowing herbicide, farmer GW ran to his bathroom to force himself to vomit, resulting in a burning sensation lining his esophagus, heat in his abdomen, and only unclear liquid coming up without knowing if any toxin was removed. ([source](https://www.youtube.com/watch?v=0VtUGoGZtI8))
+
+### `BIO-129` — neuro_ophthalmology_toxic_nutritional_workup (`PRIMARY`)
+- **DON'T:** NEVER rule out optic nerve neurodegeneration or discharge a patient with progressive visual blind spots solely because brain MRI and slit-lamp exams appear normal.
+- **WHEN:** When evaluating a patient reporting spots in front of their eyes or progressive visual darkening whose structural brain MRI and slit-lamp optic nerve appearance show no abnormalities.
+- **WHY:** Nutritional and metabolic optic neuropathies such as chronic vitamin B12 deficiency cause bilateral nerve fiber layer loss and central scotomas progressing to 20/200 legal blindness before producing visible optic disc abnormalities on slit-lamp exam or lesions on brain MRI.
+- **PROOF:** Chubbyemu ('A Boy Ate Only Chips And French Fries For 10 Years'): patient DA had a normal brain MRI and two normal slit-lamp exams while his sight degraded to 20/200 legal blindness, which was only detected when neuro-ophthalmology testing found bilateral central visual field defects and nerve fiber loss. ([source](https://www.youtube.com/watch?v=VINtwoyaF_8))
+
+### `BIO-132` — supplement_compounding_and_dosing_safety (`PRIMARY`)
+- **DON'T:** NEVER resume scooping or mixing bulk white supplement powders after stepping away or when container labels become obscured without re-verifying identity and weight.
+- **WHEN:** When formulating personal pre-workout mixes from wholesale raw powders containing potent alkaloids like yohimbine alongside high-gram bulk ingredients.
+- **WHY:** Bulk bodybuilding powders and potent adrenergic alkaloids like yohimbine are visually indistinguishable white powders whose safe doses differ by orders of magnitude; mixing across obscured labels causes >300x overdoses, triggering sympathetic storm, respiratory distress, and recurrent seizures.
+- **PROOF:** Chubbyemu ('A Bodybuilder Mistook An Aphrodisiac for Pre-Workout Supplement'): bodybuilder JC stepped away for a phone call while mixing wholesale powders, returned to obscured labels, dumped over 300 times the normal yohimbine dose into his pre-workout bottle, and suffered multiple ambulance seizures and coma. ([source](https://www.youtube.com/watch?v=wmT7njYx3MY))
+
+### `BIO-133` — sports_toxicology_and_sympathomimetic_overdose (`PRIMARY`)
+- **DON'T:** DO NOT continue strenuous resistance training after ingesting a suspect supplement mix or developing acute tremor, tachycardia, jaw tightness, dyspnea, and impending doom.
+- **WHEN:** Within minutes of consuming an unverified pre- or peri-workout drink when initial ingestion felt benign but adrenergic warning signs begin during gym sets.
+- **WHY:** Orally ingested sympathomimetic toxins like high-dose yohimbine exhibit a brief absorption lag of minutes before peak systemic surge; continuing physical exertion compounds endogenous catecholamine demand with severe adrenergic toxicity, accelerating cardiopulmonary collapse and generalized seizures.
+- **PROOF:** Chubbyemu ('A Bodybuilder Mistook An Aphrodisiac for Pre-Workout Supplement'): JC felt nothing immediately after drinking his >300x yohimbine mix and kept lifting, then tried to push through sets despite uncontrollable shaking, racing heart, jaw discomfort, dyspnea, and impending doom before seizing in the ambulance. ([source](https://www.youtube.com/watch?v=wmT7njYx3MY))
+
+### `BIO-134` — organomercury_laboratory_biosafety (`PRIMARY`)
+- **DON'T:** NEVER assume standard disposable laboratory gloves protect against liquid dimethylmercury or treat a 2-drop spill onto a gloved hand as harmless after routine cleanup.
+- **WHEN:** When pipetting or transferring liquid organic mercury compounds (dimethylmercury), especially when hands have been sweating inside gloves during extended bench work.
+- **WHY:** Liquid dimethylmercury penetrates standard laboratory gloves and absorbs through intact skin—compounded by prolonged glove wear and sweat—allowing even 2 drops without bare-skin contact to produce lethal blood mercury levels exceeding 4,000 mcg/L (4,000x the upper limit of normal).
+- **PROOF:** Chubbyemu / NEJM 1998; 338:1672-1676 ('A Scientist Spilled 2 Drops Organic Mercury On Her Hand'): Dartmouth chemistry professor Dr. Karen Wetterhahn spilled 2 drops of dimethylmercury onto the back of her gloved hand while sweating inside gloves, cleaned up per protocol, and developed blood mercury over 4,000 mcg/L. ([source](https://www.youtube.com/watch?v=NJ7M01jV058))
+
+### `BIO-135` — heavy_metal_neurotoxicology_diagnosis (`PRIMARY`)
+- **DON'T:** DO NOT exclude organomercury poisoning or dismiss progressive ataxia, dysmetria, and constricted vision because the patient looks healthy externally or the exposure occurred up to 5 months earlier.
+- **WHEN:** When evaluating unexplained 15-lb weight loss, GI discomfort, walking into walls, near-miss driving errors, slurred speech, finger paresthesias, visual flashes, and background-noise hearing loss.
+- **WHY:** Organic mercury has a deceptive multi-month silent latency (~5 months) before overt cerebellar and sensory neurodegeneration appears; patients look externally healthy early on and attributing initial balance slips to fatigue misses the critical link to remote laboratory exposures.
+- **PROOF:** Chubbyemu / NEJM 1998 ('A Scientist Spilled 2 Drops Organic Mercury On Her Hand'): Dr. Karen Wetterhahn had to actively recall a 5-month-old 2-drop dimethylmercury spill after presenting looking "skin-deep healthy" with 15-lb weight loss, upper-extremity dysmetria, ataxic gait, slurred speech, visual tunneling, and >4,000 mcg/L blood mercury. ([source](https://www.youtube.com/watch?v=NJ7M01jV058))
+
+### `BIO-136` — cosmetic_dermal_heavy_metal_toxicology (`PRIMARY`)
+- **DON'T:** NEVER apply unregulated, privately imported, or "special-channel" skin-lightening creams twice daily without verified ingredient disclosure and heavy-metal screening.
+- **WHEN:** When treating facial dark spots, aging blemishes, or sun damage using informal import creams marketed as inactivating pigment enzymes.
+- **WHY:** Unregulated skin-lightening creams often achieve potent pigment-enzyme inactivation by incorporating toxic mercury compounds, which absorb steadily through facial skin and accumulate in the central and peripheral nervous systems to cause rapid neurotoxicity.
+- **PROOF:** Chubbyemu ('A Woman Put Mercury Skin Cream On Her Face'): patient B.D. applied a friend-sourced imported skin-lightening cream to her face twice daily for blemishes and developed severe systemic mercury neurotoxicity with hand numbness, ataxia, slurred speech, and blurred vision. ([source](https://www.youtube.com/watch?v=E680urg4EiY))
+
+### `BIO-138` — emergency_neurotoxicology_disposition (`PRIMARY`)
+- **DON'T:** DO NOT discharge a patient with progressive hand weakness and nocturnal pins-and-needles paresthesias for a 2-week outpatient follow-up solely because acute vitals are not immediately life-threatening.
+- **WHEN:** In the emergency department when a patient presents with new object-dropping weakness and intense nocturnal hand numbness without an exposure or cosmetic history having been obtained.
+- **WHY:** Subacute mercury neurotoxicity accelerates rapidly once peripheral sensory-motor threshold is crossed; deferring evaluation to a routine 2-week specialist visit allows progression within 14 days from distal paresthesias to pan-neurological failure with dysarthria, blurred vision, and ataxia.
+- **PROOF:** Chubbyemu ('A Woman Put Mercury Skin Cream On Her Face'): B.D. was sent home from the ER with hand weakness and nocturnal pins-and-needles for a 2-week outpatient follow-up because nothing looked immediately life-threatening, and returned 2 weeks later unable to drive, walk steadily, see clearly, or speak intelligibly. ([source](https://www.youtube.com/watch?v=E680urg4EiY))
+
+### `BIO-139` — neuroimaging_limitations_in_toxic_encephalopathy (`PRIMARY`)
+- **DON'T:** DO NOT rule out central nervous system toxic encephalopathy when a patient has pan-sensory and motor deficits (slurred speech, blurred vision, ataxia, neuropathy) just because a brain MRI is normal.
+- **WHEN:** During emergency neurological workup of rapid 2-week progression from distal limb paresthesias to bulbar, visual, and cerebellar dysfunction.
+- **WHY:** Toxic heavy-metal neuropathies such as mercury poisoning produce whole-body motor and sensory failure spanning peripheral nerves and central pathways without necessarily generating acute structural lesions visible on standard brain MRI, falsely reassuring clinicians if used to exclude CNS toxicity.
+- **PROOF:** Chubbyemu ('A Woman Put Mercury Skin Cream On Her Face'): when B.D. returned to the ER with slurred speech, blurred vision, unsteady gait, and limb numbness indicating brain involvement, a brain MRI revealed nothing wrong despite severe ongoing mercury neurotoxicity. ([source](https://www.youtube.com/watch?v=E680urg4EiY))
+
 ### `BIO-002` — biostatistics (`ENCYC`)
 - **DON'T:** NEVER run multiple hypothesis tests across variable combinations or subgroups on a single dataset and report only the statistically significant results.
 - **WHEN:** Analyzing an empirical dataset under conventional significance testing (e.g., alpha = 0.05) without adjusting for the total number of tests performed.
@@ -557,7 +617,7 @@
 - **WHY:** Base rate neglect (extension neglect) breaks Bayes' theorem by conflating P(evidence | innocent) with P(innocent | evidence), ignoring general prevalence in favor of case-specific match statistics and producing invalid imputations of guilt or liability.
 - **PROOF:** William C. Thompson and Edward Schumann (1987) analysis of the prosecutor's fallacy and defense attorney's fallacy in DNA statistical evidence in court proceedings. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `BIO-030` — clinical_trial_design (`PRIMARY`)
 - **DON'T:** DO NOT lock a multi-year Phase 3 interventional trial into a rigid protocol without pre-planned adaptive governance to revise comparator or design assumptions when clinical science shifts.
@@ -691,6 +751,24 @@
 - **WHY:** Compromised peer review and defective referencing/attributions in non-clinical computing venues allow unvetted drug-recommendation models to remain indexed for years before publisher investigations expose unreliable conclusions and retract the work.
 - **PROOF:** "Drug-based recommendation system based on deep learning approach for data optimization" (Soft Computing, 7/12/2023 -> Retracted 1/20/2026) was retracted for "Compromised Peer Review;Concerns/Issues about Peer Review;Concerns/Issues about Referencing/Attributions;Investigation by Journal/Publisher;Unreliable Results and/or Conclusions;". ([source](https://doi.org/10.1007/s00500-023-08742-4))
 
+### `BIO-128` — emergency_toxicology_triage (`PRIMARY`)
+- **DON'T:** DO NOT wait until after sedating or intubating a severely poisoned patient to establish advance directives and goals of care.
+- **WHEN:** Upon emergency department admission of an alert, panicked patient with confirmed acute herbicide ingestion requiring imminent sedation and physiological control.
+- **WHY:** Severe systemic herbicide toxicity forces clinicians to sedate the patient and assume full respiratory and physiological control immediately, meaning the initial admission window may be the patient's final opportunity to express directives while conscious.
+- **PROOF:** Chubbyemu ('A Farmer Mistakenly Drank His Own Herbicide'): once a rapid urine chemical test confirmed herbicide ingestion in farmer GW, the ER team immediately asked for advance directives before sedating him to take control of his body in case it was the last time he was conscious. ([source](https://www.youtube.com/watch?v=0VtUGoGZtI8))
+
+### `BIO-130` — pediatric_nutritional_deficiency_management (`PRIMARY`)
+- **DON'T:** DO NOT treat severe macrocytic anemia and vitamin B12 deficiency from a texture-restricted diet with a single course of injections and generic dietary advice without structured follow-up.
+- **WHEN:** When managing an adolescent or patient whose diet consists exclusively of B12-devoid processed carbohydrates (fries, chips, white bread) due to sensory texture preference.
+- **WHY:** Deeply ingrained texture aversions prevent patients from adopting B12-containing foods (eggs, beef, yogurt, fortified cereals) on verbal advice alone; once initial injection stores deplete, unmonitored deficiency progresses to irreversible optic nerve fiber loss and bilateral hearing loss.
+- **PROOF:** Chubbyemu ('A Boy Ate Only Chips And French Fries For 10 Years'): 14-year-old DA received B12 injections and advice to diversify his diet after macrocytic anemia diagnosis, continued eating only french fries, potato chips, and white bread, and returned at age 17 legally blind (20/200) with severe hearing loss. ([source](https://www.youtube.com/watch?v=VINtwoyaF_8))
+
+### `BIO-137` — heavy_metal_prodromal_symptom_recognition (`PRIMARY`)
+- **DON'T:** DO NOT continue twice-daily application of a topical skin cream after experiencing unexplained vomiting and diarrhea accompanied by a piercing metallic taste and tongue burning.
+- **WHEN:** When a user of chronic facial skin-lightening products develops sudden bidirectional GI distress paired with transient, painless metallic taste and oral burning.
+- **WHY:** Acute GI emptying paired with metallic taste and tongue burning is a classic prodromal sign of systemic heavy-metal absorption; because these mucocutaneous warnings come and go without persistent pain, continued topical application drives cumulative dosing into severe peripheral and central neuropathy.
+- **PROOF:** Chubbyemu ('A Woman Put Mercury Skin Cream On Her Face'): B.D. suddenly emptied her stomach from both ends with a piercing metallic taste and tongue burning, dismissed it because it was painless and intermittent, kept applying the cream twice daily, and progressed to dropping her phone and severe neuropathy. ([source](https://www.youtube.com/watch?v=E680urg4EiY))
+
 ### `BIO-029` — clinical_research_publishing (`ENCYC`)
 - **DON'T:** NEVER filter scientific publication or evidence synthesis toward statistically significant findings while excluding comparable-quality null studies.
 - **WHEN:** Making editorial, submission, or literature-review decisions across completed clinical or experimental studies of similar design and execution quality.
@@ -715,7 +793,7 @@
 - **WHY:** Unwashed hands physically transfer infectious contaminants ('cadaverous particles') from cadavers or prior patients into vulnerable patients, driving severe nosocomial childbed fever outbreaks and an order-of-magnitude increase in maternal mortality.
 - **PROOF:** Ignaz Semmelweis's 1847 university maternity ward intervention, where mandatory chlorine hand disinfection after autopsies and between patients reduced childbed fever mortality ten-fold. ([source](https://en.wikipedia.org/wiki/Semmelweis_reflex))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (7)
+## Tier B — Behavioral, Cognitive & Social Mechanics (8)
 
 ### `BIO-040` — circadian_oncology_epidemiology (`PRIMARY`)
 - **DON'T:** Do not treat chronic nighttime shift work or habitual short sleep ("sleep when you're dead") as benign to cancer risk or longevity.
@@ -746,6 +824,12 @@
 - **WHEN:** Sustaining 6 hours of sleep per night across seven consecutive days in otherwise healthy adults.
 - **WHY:** Week-long mild sleep restriction alters and erodes the baseline gene activity profile relative to full sleep in the same individuals, disrupting downstream biological regulation.
 - **PROOF:** Matthew Walker ("Sleep Is Your Superpower" TED talk) cites a within-subject human study limiting healthy adults to 6 hours of sleep per night for one week and measuring significant changes in their gene activity profiles compared to adequate sleep. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `BIO-131` — adolescent_neurosensory_triage (`PRIMARY`)
+- **DON'T:** DO NOT attribute progressive bilateral central visual field loss and bilateral tinnitus in an outwardly healthy adolescent to excessive screen time or loud headphones.
+- **WHEN:** When a teenager with normal motor and cognitive function develops worsening visual blind spots and ringing in the ears requiring maximum headphone volume.
+- **WHY:** Simultaneous progressive bilateral central vision loss and bilateral auditory decline in a healthy-appearing teen points to systemic toxic or nutritional neurodegeneration rather than benign behavioral overuse, delaying specialized visual field testing until legal blindness sets in.
+- **PROOF:** Chubbyemu ('A Boy Ate Only Chips And French Fries For 10 Years'): DA blamed darkened vision on screen time and deafness on loud meme videos while appearing "skin-deep healthy," delaying neuro-ophthalmology workup until bilateral nerve fiber loss reached 20/200 legal blindness. ([source](https://www.youtube.com/watch?v=VINtwoyaF_8))
 
 ### `BIO-041` — clinical_research_publishing (`ENCYC`)
 - **DON'T:** NEVER withhold a well-executed study from submission merely because a null result contradicts an established finding or seems unnewsworthy.

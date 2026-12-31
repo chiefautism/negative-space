@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`124` constraints)
+# Game Theory & Mechanism Design (`171` constraints)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (92)
 
 ### `GAME-002` — algorithmic_game_theory (`PRIMARY`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -419,6 +419,12 @@
 - **WHY:** When an option lacks definite terms, the same fatal uncertainty defeats both direct enforcement of the option and any fallback claim that the clause creates a binding agreement to negotiate, leaving the counterparty with an unconstrained walk-away.
 - **PROOF:** Alaska Fur Gallery, Inc. v. Tok Hwang, Supreme Court No. S-16132, Opinion No. 7164 (Alaska Mar. 31, 2017) — Superior court held and the Alaska Supreme Court affirmed that the sublessee's purchase option provision was 'too uncertain to enforce either as an option or as an agreement to negotiate.' ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `GAME-165` — salary_history_tax_verification (`PRIMARY`)
+- **DON'T:** NEVER fabricate or inflate your previous salary in jurisdictions where employers can inspect tax records (such as outside US at-will employment regimes).
+- **WHEN:** When asked about prior earnings during interviews or onboarding in non-US or non-at-will jurisdictions where tax documents expose historical pay.
+- **WHY:** Once the employer sees your tax details and catches the interview lie, they gain cause to fire you immediately whenever you displease your boss, forfeiting all the statutory employment protections you would otherwise hold outside at-will regimes.
+- **PROOF:** HN veteran rmc in Salary negotiations for techies (2011): warns that lying about prior pay is exposed by tax details in non-US, non-at-will countries, stripping away statutory job protections and allowing immediate dismissal if you ever displease your boss. ([source](https://news.ycombinator.com/item?id=8908301))
+
 ### `GAME-001` — agency_theory (`ENCYC`)
 - **DON'T:** DO NOT grant unchecked operational discretion to an agent whose interests conflict with the principal's when the agent holds private information about its actions and intentions.
 - **WHEN:** Principal-agent delegations where goals diverge and the principal cannot monitor the agent's true effort, actions, or risk intentions.
@@ -551,7 +557,7 @@
 - **WHY:** Hunting the high-value target alone fails completely while the solo fallback yields guaranteed value with less effort and time; uncertainty about the partner's cooperation pits safety against social cooperation and induces retreat to the inferior solo option.
 - **PROOF:** In the Stag Hunt (assurance game), two hunters decide independently without communication; because one hunter cannot catch a stag alone, rational players retreat to hunting a hare solo despite its far lower payoff. ([source](https://en.wikipedia.org/wiki/Stag_hunt))
 
-## Tier A — Empirical Failure Modes & Postmortems (16)
+## Tier A — Empirical Failure Modes & Postmortems (38)
 
 ### `GAME-088` — signaling_equilibrium_refinement (`PRIMARY`)
 - **DON'T:** NEVER treat an arbitrary Perfect Bayesian Equilibrium in a signaling game as credible without filtering off-path beliefs via the Intuitive Criterion.
@@ -613,6 +619,138 @@
 - **WHY:** Indefinite publication of old misconduct permanently degrades tarnished agents' future returns from effort, destroying forward-looking incentives; stopping disclosure of sufficiently old misconduct restores recovery incentives and improves overall rating-system performance.
 - **PROOF:** Ekmekciy (2011) demonstrating that a rating system works better when it stops publicizing misconducts once they are old enough. ([source](https://economics.stackexchange.com/questions/5284/economics-of-forgetting))
 
+### `GAME-125` — stakeholder_mapping (`PRIMARY`)
+- **DON'T:** DO NOT negotiate as if the transaction is strictly between two isolated individuals, even in personal or consumer deals where only one person is speaking.
+- **WHEN:** When negotiating across the table with a single counterparty representative who handles all the talking in a seemingly bilateral deal.
+- **WHY:** There is always a hidden team influencing the speaker on the other side, so an apparent agreement with the lone person in the room breaks down afterward when off-table family members, partners, or advisors intervene.
+- **PROOF:** Chris Voss (former FBI lead international hostage negotiator) on International Spy Museum's SpyCast, citing a home-sale example where a husband does all the talking but cannot buy the house without later alignment from his wife, father-in-law, or neighbors. ([source](https://www.youtube.com/watch?v=8YiZlXVStsw))
+
+### `GAME-126` — decision_maker_authority (`PRIMARY`)
+- **DON'T:** NEVER assume the vocal speaker across the table is the final decision maker or that all deal killers are present at the negotiating table.
+- **WHEN:** When a persuasive or talkative counterparty representative appears ready to transact and no dissenting voices are physically in the room.
+- **WHY:** Deal killers rarely attend negotiations and the speaker is usually only the most influenced person on their team, leaving unseen veto holders free to overturn whatever terms you closed at the table.
+- **PROOF:** Chris Voss on International Spy Museum's SpyCast warning that the speaker is rarely the decision maker (often just the most influenced person on that side) and that deal killers rarely come to the table. ([source](https://www.youtube.com/watch?v=8YiZlXVStsw))
+
+### `GAME-127` — concession_strategy (`PRIMARY`)
+- **DON'T:** NEVER split the difference or pursue a 50/50 'fair' middle-ground compromise between competing positions or specifications.
+- **WHEN:** When two negotiating parties hold divergent demands and feel social or intuitive pressure to 'meet in the middle' to appear fair.
+- **WHY:** Compromising 50/50 instead of finding the proper asymmetric blend destroys functional viability—just as a 50/50 iron-carbon mix cannot form steel—producing an unworkable deal that fails both sides.
+- **PROOF:** Chris Voss on International Spy Museum's SpyCast using the steel metallurgy analogy: steel requires 98% iron and 2% carbon, whereas a 'fair' 50/50 split between an iron union and carbon union yields an unusable, unworkable product. ([source](https://www.youtube.com/watch?v=8YiZlXVStsw))
+
+### `GAME-133` — deal_formalization (`PRIMARY`)
+- **DON'T:** NEVER treat multi-day informal verbal 'alignment' in a bundled deal as settled agreement on concrete budgets or scope before formalization.
+- **WHEN:** When transitioning from days of rapport-heavy informal alignment to formalizing written terms in a multi-part deal (such as investment paired with a service contract).
+- **WHY:** Warm verbal alignment often masks unverified assumptions on core numbers; when the contract is formalized, critical line items like the actual marketing budget can diverge drastically from what you believed was agreed.
+- **PROOF:** Live case study in Chris Voss's Genius Network Highlights session where a week of seemingly aligned talks on an investment plus agency-of-record marketing contract produced a sharply different actual marketing budget at formalization. ([source](https://www.youtube.com/watch?v=P6ZXv8ES4SE))
+
+### `GAME-136` — vc_institutional_due_diligence (`PRIMARY`)
+- **DON'T:** DO NOT expect an investment from a formal VC fund to skip full due diligence regardless of early stage or deal size.
+- **WHEN:** When negotiating an investment coming from an institutional venture fund rather than an individual angel investor.
+- **WHY:** Fund managers face liability exposure if a backed company implodes after closing without documented diligence, structurally forcing every fund-backed deal through the full diligence process regardless of stage or momentum.
+- **PROOF:** Practitioner jacquesm in HN thread "Tell HN: Dealing with VCs, my experience", explaining that anything coming from a fund triggers "the whole show" because managers could be held liable if the company implodes post-deal. ([source](https://news.ycombinator.com/item?id=866299))
+
+### `GAME-137` — angel_investment_due_diligence (`PRIMARY`)
+- **DON'T:** DO NOT assume an angel deal above $250K will remain lightweight or bypass substantial due diligence without longstanding mutual ties.
+- **WHEN:** When raising an angel round exceeding $250K from investors who do not share a longstanding prior relationship with all parties.
+- **WHY:** While small personal angel checks can be informal, deals above $250K without deep pre-existing trust trigger significant due diligence that stalls closing if founders have not prepared thorough documentation and verification.
+- **PROOF:** Practitioner jacquesm in HN thread "Tell HN: Dealing with VCs, my experience", noting that even an angel deal over $250K involves considerable due diligence unless there is a longstanding relationship between all parties. ([source](https://news.ycombinator.com/item?id=866299))
+
+### `GAME-138` — angel_backchannel_vetting (`PRIMARY`)
+- **DON'T:** DO NOT underestimate small-time angel investors or assume they lack the technical or domain depth to verify your pitch claims.
+- **WHEN:** When pitching smaller or individual investors during early-stage fundraising and assuming informal diligence means superficial checks.
+- **WHY:** Savvy small-time investors maintain an informal network ("small army") of domain specialists they call on to audit claims, exposing overstated metrics, technical gaps, or misrepresentations that founders expected to slip past.
+- **PROOF:** Practitioner jacquesm in HN thread "Tell HN: Dealing with VCs, my experience", noting that some small-time investors are quite savvy and maintain their own small army of people to call on during vetting. ([source](https://news.ycombinator.com/item?id=866299))
+
+### `GAME-145` — enterprise_sales_discovery (`PRIMARY`)
+- **DON'T:** NEVER explain your offer, pitch product features, or argue to convince a prospect before surfacing their hidden deal-closing constraints ("Black Swans").
+- **WHEN:** Running a sales call or commercial pitch with a prospect whose real pressures, cost targets, and decision criteria are not yet known.
+- **WHY:** Talking at the buyer with premature feature pitches triggers defensive resistance and leaves you blind to the hidden "Black Swan" information required to tailor a winning offer, causing otherwise winnable deals to stall and die.
+- **PROOF:** Chris Voss & The Black Swan Group ("How To UNFCK Your Sales In 15 Minutes or Less! [part 1]"): states "Most sales fail because you're talking at your customer, not with them. If you're explaining, you're losing. Pitching features instead of finding the hidden information, the black swans that actually close the deal." ([source](https://www.youtube.com/watch?v=yTF3qQUXiDE))
+
+### `GAME-146` — sales_discovery_questioning (`PRIMARY`)
+- **DON'T:** NEVER ask a prospect or counterpart the open-ended question "How can I help you?" during a sales or discovery conversation.
+- **WHEN:** Opening a discovery call or qualifying a busy prospect's needs at the start of a commercial conversation.
+- **WHY:** Asking "How can I help you?" signals cluelessness about the buyer's reality, forces the buyer to do the mental work of figuring out where to start, and immediately frames you as a time-wasting commodity salesperson.
+- **PROOF:** Chris Voss & The Black Swan Group ("How To UNFCK Your Sales In 15 Minutes or Less! [part 1]"): singles out "How can I help you?" as "the dreaded and most common robot question you could ask, which makes you sound like every other dumb salesperson," noting the buyer thinks "If you don't know how you might help me, why should I waste my time with you?" ([source](https://www.youtube.com/watch?v=yTF3qQUXiDE))
+
+### `GAME-149` — sales_objection_handling (`PRIMARY`)
+- **DON'T:** DO NOT accept a surface objection like "we just don't have the budget right now" at face value by conceding or defending price; mirror the last few words instead.
+- **WHEN:** Hearing a reflex budget or timing pushback during commercial negotiations before knowing whether funds exist under different terms or quarters.
+- **WHY:** Taking a stated lack of budget at face value cuts off discovery prematurely or triggers needless discounting, when a simple mirror would get the buyer to reveal next-quarter budget availability or ROI thresholds.
+- **PROOF:** Chris Voss & The Black Swan Group ("How To UNFCK Your Sales In 15 Minutes or Less! [part 1]"): shows that mirroring "The budget right now?" unlocks the true story behind the objection—such as budget opening next quarter or being available for the right ROI. ([source](https://www.youtube.com/watch?v=yTF3qQUXiDE))
+
+### `GAME-150` — high_stakes_deal_structuring (`PRIMARY`)
+- **DON'T:** NEVER pursue a business-school "win-win" compromise or split the difference in high-stakes commercial, founder, equity, or crisis negotiations.
+- **WHEN:** Negotiating capital raises, executive hires, stock/equity deals, enterprise contracts, or co-CEO strategic disagreements under pressure.
+- **WHY:** Splitting the difference forces both sides to forfeit something essential just to preserve superficial emotional comfort and avoid loss, locking in a guaranteed lose-lose outcome and destroying leverage instead of solving for true collaboration.
+- **PROOF:** Chris Voss on Foundr ("FBI Negotiator Explains How to Win Any Deal (Without Compromise) [part 1]"): explains that "compromise is guaranteed lose-lose. I have to lose something and you have to lose something," comparing it to compromising integrity or values and warning it destroys leverage while costing millions. ([source](https://www.youtube.com/watch?v=awJUQ-ucNP8))
+
+### `GAME-156` — total_compensation_structure (`PRIMARY`)
+- **DON'T:** NEVER equate base salary with total compensation or negotiate base alone without breaking out annual equity grants, bonuses, and leveling.
+- **WHEN:** When evaluating or countering a multi-component tech offer (such as Google new-grad or senior compensation packages).
+- **WHY:** Treating total comp (e.g., $160k) as base salary misprices the offer and leaves money on the table: Google new-grad $160k comprises $110k base + $35k/yr GSU + $15k bonus, while senior packages ($140k base + $90k/yr GSU + $20k bonus) scale sharply via extra $15k-$20k/yr GSU negotiation, leveling, and years 2-4 stock top-ups.
+- **PROOF:** HN veteran phamilton on Kalzumeus Salary Negotiation: breaks down Google L4 vs Senior offers ($110k/$140k base vs $160k/$250k total comp with GSU/yr, annual bonus, signing bonus, and years 2-4 stock top-ups). ([source](https://news.ycombinator.com/item?id=11830598))
+
+### `GAME-158` — startup_equity_upside_asymmetry (`PRIMARY`)
+- **DON'T:** DO NOT accept below-market cash compensation paired with capped employee upside at a for-profit startup where the founder retains uncapped equity upside.
+- **WHEN:** When negotiating compensation at a founder-owned, for-profit startup that imposes compensation caps below market rate.
+- **WHY:** Startups are inherently risky for employees; if the company caps employee pay below market while the founder retains unlimited salary, dividend, and exit upside, employees subsidize startup risk without receiving market salaries or risk-adjusted equity.
+- **PROOF:** HN veteran shostack challenging a 'for-profit, founder-owned' employer in the Kalzumeus Salary Negotiation thread: highlights the hypocrisy of imposing below-market employee compensation caps when founder exit, dividend, and equity upside has no cap. ([source](https://news.ycombinator.com/item?id=11830598))
+
+### `GAME-159` — compensation_cost_vs_turnover (`PRIMARY`)
+- **DON'T:** DO NOT treat minimizing employee salaries as pure cost reduction without factoring in the inverse rise in turnover, recruiting, and replacement training costs.
+- **WHEN:** When an employer sets compensation budgets or negotiates aggressively downward to minimize payroll expenses.
+- **WHY:** There is an inverse relationship between employee pay and attrition; payroll saved by underpaying is offset by higher turnover, repeated hiring expenses, and the heavy cost of training replacement hires.
+- **PROOF:** HN veteran davidcuddeback in Salary Negotiation: Make More Money, Be More Valued: counters the 'spend as little as possible' rule by citing the inverse relationship between salary levels and turnover/replacement-training costs. ([source](https://news.ycombinator.com/item?id=3501366))
+
+### `GAME-161` — counterparty_incentive_mispricing (`PRIMARY`)
+- **DON'T:** NEVER anchor your bid or counteroffer solely on estimated average market value without checking whether the counterparty's private quota incentives let them accept a loss.
+- **WHEN:** When negotiating price with an agent or salesperson whose personal bonus or KPI (such as a quarterly sales target) diverges from their employer's unit profit.
+- **WHY:** Because an agent may happily take a loss for the business to hit a quarterly number their boss rewards, anchoring on expected average market value risks setting your offer higher than the agent's true reservation price at that moment.
+- **PROOF:** HN veteran vidarh in patio11's Salary Negotiation thread: notes that a car salesman chasing a quarterly quota reward from his boss may take a loss to the business, so bidding at average market value sets the price higher than what he would accept. ([source](https://news.ycombinator.com/item?id=3501366))
+
+### `GAME-162` — competing_offer_match_assumption (`PRIMARY`)
+- **DON'T:** DO NOT assume a preferred large company will match a competing offer just because they have deep pockets and HR or the hiring manager verbally begs you to join.
+- **WHEN:** When juggling two offers where a preferred large employer offers slightly less than a rival offer and tries to persuade you without raising pay.
+- **WHY:** Even when a big company can easily afford to match and both HR and the hiring manager actively call to recruit you—even after you start elsewhere—they may still flatly refuse to budge, leaving you underpaid if you fold on verbal enthusiasm alone.
+- **PROOF:** HN veteran user5994461 in the 2020 Salary Negotiation thread: received a slightly lower offer from a preferred big company whose HR and manager kept calling even after he started at the rival firm, yet they still refused to match £XYZ. ([source](https://news.ycombinator.com/item?id=24588379))
+
+### `GAME-163` — after_tax_hours_tradeoff (`PRIMARY`)
+- **DON'T:** DO NOT evaluate a part-time or reduced-days pay cut in pre-tax gross percentages without calculating your after-tax net income under progressive tax brackets.
+- **WHEN:** When negotiating non-cash schedule concessions such as dropping from a 5-day to a 4-day workweek in a progressive income-tax jurisdiction.
+- **WHY:** Progressive tax brackets absorb a larger share of your marginal top-end pay, so a 25% gross cut for a 4-day week at ~$160k/year in the UK produces only a 12.5% reduction in net take-home pay—making time concessions twice as cheap in net terms as gross math implies.
+- **PROOF:** HN veteran etothepii in the 2020 Salary Negotiation thread: calculates that under the UK progressive income tax system, dropping from 5 days to 4 days at ~$160k/yr (a 25% gross pay cut) reduces net income by only 12.5%. ([source](https://news.ycombinator.com/item?id=24588379))
+
+### `GAME-164` — internal_raise_vs_job_hop (`PRIMARY`)
+- **DON'T:** DO NOT expect internal raises at an underpaying first employer to correct a botched initial salary negotiation; switch employers externally instead.
+- **WHEN:** When you under-negotiated your starting salary early in your career and are deciding whether to wait for internal raises or change companies.
+- **WHY:** A low initial salary anchors you far below market; switching jobs externally—combined with solid delivery and communicating business value to non-technical stakeholders—allowed roughly tripling a botched ~$50k starting salary across two job changes.
+- **PROOF:** HN veteran eru in Salary negotiations for techies (2011): botched his first salary negotiation at ~$50k USD in 2009 and roughly tripled his salary by changing jobs twice, aided by talking convincingly to non-technical people. ([source](https://news.ycombinator.com/item?id=8908301))
+
+### `GAME-166` — deferred_raise_promise_amnesia (`PRIMARY`)
+- **DON'T:** DO NOT accept a below-market starting offer on a verbal promise that your compensation will be trued up in 6 months after proving yourself.
+- **WHEN:** When a hiring manager or recruiter asks you to start below your target with an informal pledge to revisit pay after a 6-month ramp-up.
+- **WHY:** Companies rarely have the organizational continuity to execute deferred promises: within 6 months you will likely be on a different project with a different manager or office, and HR turnover will have erased anyone committed to honoring it.
+- **PROOF:** HN veteran gaius in Salary negotiations for techies: debunks promises of future adjustments, noting that within 6 months you will likely have a different project, manager, or office alongside HR turnover. ([source](https://news.ycombinator.com/item?id=2309317))
+
+### `GAME-167` — post_merger_scapegoat_loyalty (`PRIMARY`)
+- **DON'T:** DO NOT accept a demoted, pay-cut scapegoat role after an outsourcing or merger out of long-term loyalty, nor remain where wage talks trigger outsourcing searches.
+- **WHEN:** When a long-tenured employer merges, outsources your team, or reacts to constructive criticism and wage requests by exploring outsourcing or recruiters.
+- **WHY:** Blind tenure loyalty leaves you pressured to absorb blame for management's bad outsourcing decisions at reduced pay—or sidelined downstairs into 'Storage B'—whereas only employers who engage wage requests without seeking replacements actually value your work.
+- **PROOF:** HN veteran mncolinlee in Salary negotiations for techies: recounts his father turning down a pay-cut scapegoat role after 40+ years and two mergers when his IT staff was outsourced, warning against bosses who google 'outsourcing' or 'recruiters' at wage requests. ([source](https://news.ycombinator.com/item?id=2309317))
+
+### `GAME-168` — dual_recruiter_no_poach_collision (`PRIMARY`)
+- **DON'T:** NEVER let a second third-party recruiter submit you to another company (Company Y) while you are near offer stage at Company X through a first recruiter without checking investor overlap.
+- **WHEN:** When working with multiple recruiting agencies simultaneously and nearing an offer at one company while a second recruiter pitches another startup.
+- **WHY:** If Company X and Company Y share founders or funders with a no-compete agreement on candidates—even a potentially illegal one—simply interviewing with Company Y at the second recruiter's urging can cause Company X to drop you right at the offer stage.
+- **PROOF:** HN veteran metageek in Salary negotiations for techies: was near offer stage at Company X via recruiter A when recruiter B pushed him to talk to Company Y; X and Y shared founders/funders with a non-compete agreement, and X dropped him. ([source](https://news.ycombinator.com/item?id=2309317))
+
+### `GAME-171` — insolvent_employer_pay_excuse (`PRIMARY`)
+- **DON'T:** DO NOT accept a for-profit employer's claim that 'there is no money for market-rate pay' as benign frugality without auditing the company's solvency.
+- **WHEN:** When a commercial, for-profit employer claims during compensation talks that they genuinely lack the money to pay market rates.
+- **WHY:** Unlike mission-driven nonprofits, a for-profit company that cannot afford market-rate compensation lacks viable unit economics and will likely fail before long, exposing you to sudden insolvency or wasted career equity.
+- **PROOF:** HN veteran droithomme in Salary Negotiations: What is Possible When There's no More Money: argues that a commercial business unable to afford market-rate pay cannot afford to stay in business for long, making the excuse a financial health red flag. ([source](https://news.ycombinator.com/item?id=5337641))
+
 ### `GAME-040` — asymmetric_signaling (`ENCYC`)
 - **DON'T:** DO NOT deploy targeted signals or unguarded observable actions in open channels without accounting for unintended signals and third-party reaction costs.
 - **WHEN:** Asymmetric-information environments where actions or signals aimed at a target receiver are observable by unintended third-party audiences.
@@ -649,7 +787,7 @@
 - **WHY:** At the market-clearing equilibrium wage, losing a job carries minimal financial penalty, stripping the threat of firing of its sting and giving workers a rational incentive to shirk rather than deliver full effort.
 - **PROOF:** Efficiency wage theory establishes that when effort quantity or quality is unobservable and piece rates or commissions are impossible, managers must pay above-market wages to create a sufficient cost of job loss. ([source](https://en.wikipedia.org/wiki/Efficiency_wage))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (17)
+## Tier B — Behavioral, Cognitive & Social Mechanics (41)
 
 ### `GAME-046` — alignment_signals (`PRIMARY`)
 - **DON'T:** Do not treat "You're right" from a counterparty, executive, or partner as agreement and walk away satisfied instead of stopping to find where you are off track.
@@ -704,6 +842,150 @@
 - **WHEN:** Signaling commitment or valuation in bilateral matching markets where counterparties can exploit unconditional availability or extract transfers without genuine match intent.
 - **WHY:** Valuable gifts attract opportunistic types ("gold-diggers") who feign interest solely for the transfer, while conveying unconditional availability lets the counterparty bank you as a guaranteed fallback and safely search for higher-value matches; screening opportunists requires signals that are costly to the sender yet worthless to the recipient.
 - **PROOF:** Paul Oyer (Everything I Ever Needed to Know About Economics I Learned from Online Dating) and costly-signaling theory on worthless costly signals screening out gold-diggers vs. unconditional availability enabling upward search. ([source](https://economics.stackexchange.com/questions/6176/game-theory-for-showing-interest-and-availability-when-dating))
+
+### `GAME-128` — loss_aversion_calibration (`PRIMARY`)
+- **DON'T:** DO NOT calibrate your persuasion strategy assuming the counterparty weighs losses equally with gains, or even at the textbook 2x prospect-theory ratio.
+- **WHEN:** When modeling how a counterparty will react to risk, concessions, or status-quo trade-offs during high-stakes deal negotiations.
+- **WHY:** Because perceived loss distorts a person's view of reality by 5 to 7 times rather than 1x or 2x, underestimating loss sensitivity leaves you blind to the primary force blocking their decision.
+- **PROOF:** Chris Voss on Genius Network Highlights citing Daniel Kahneman's interview clarification that perceived loss actually outweighs equivalent gain by 5 to 7 times (Kahneman and Tversky lowered it to 2x only to reduce colleague pushback). ([source](https://www.youtube.com/watch?v=P6ZXv8ES4SE))
+
+### `GAME-129` — deal_opening_framing (`PRIMARY`)
+- **DON'T:** NEVER open a negotiation or deal conversation by pitching positive value or upside gains such as a 20% profitability increase.
+- **WHEN:** When initiating a deal or persuasion conversation with a decision maker (such as a CEO) to overcome inertia and trigger a buy decision.
+- **WHY:** 70% of buy decisions are made to avoid losses rather than capture upside; opening with a value pitch fails to activate the 5–7x loss-aversion bias that keeps decision makers up at night and skips diagnosing their real fear.
+- **PROOF:** Chris Voss on Genius Network Highlights contrasting a '20% increase in profitability' pitch against 'lose 20% year over year each day you don't change,' noting that 70% of buy decisions are made to avoid losses. ([source](https://www.youtube.com/watch?v=P6ZXv8ES4SE))
+
+### `GAME-130` — diagnostic_discovery (`PRIMARY`)
+- **DON'T:** DO NOT launch into your own talking points or proposals before getting the counterparty talking to reveal what loss they perceive and how they see it.
+- **WHEN:** At the start of a negotiation when you have not yet identified the specific downside or threat occupying the counterparty's mind.
+- **WHY:** Since the counterparty's view of loss bends their perception of reality by five times, speaking before surfacing their exact perceived loss and mental framing guarantees your arguments miss the real driver of the deal.
+- **PROOF:** Chris Voss on Genius Network Highlights explaining that negotiators must start by getting the counterparty talking to uncover what they think the loss is and how they view it before trying to shift it. ([source](https://www.youtube.com/watch?v=P6ZXv8ES4SE))
+
+### `GAME-131` — tactical_empathy (`PRIMARY`)
+- **DON'T:** DO NOT try to override a counterparty's loss fears with direct argument instead of listening for specific cues and using tactical empathy for guided discovery.
+- **WHEN:** After a counterparty reveals a perceived loss that is distorting their view of reality and stalling movement toward an agreement.
+- **WHY:** Direct persuasion fails against deeply held loss calculations; without targeting specific cues via tactical empathy and guided discovery, the counterparty never shifts their own framing of the loss.
+- **PROOF:** Chris Voss on Genius Network Highlights explaining that neuroscience-informed tactical empathy looks for very specific loss cues and uses therapist-style guided discovery so the counterparty sees the loss differently. ([source](https://www.youtube.com/watch?v=P6ZXv8ES4SE))
+
+### `GAME-132` — rapport_calibration (`PRIMARY`)
+- **DON'T:** DO NOT overextend concessions during negotiations out of a personal default of wanting to be liked by the counterparty.
+- **WHEN:** When negotiating deal terms with a counterparty with whom you already share strong personal rapport and social warmth.
+- **WHY:** Seeking likeability pushes you to concede value early without reciprocal protections, leaving you resentful and holding the short end of the stick once terms harden.
+- **PROOF:** Live case study in Chris Voss's Genius Network Highlights session where a founder/agency negotiator admits wanting to be liked caused him to overextend himself and end up with 'the short end of the stick' in an investment-plus-marketing deal. ([source](https://www.youtube.com/watch?v=P6ZXv8ES4SE))
+
+### `GAME-134` — impasse_communication (`PRIMARY`)
+- **DON'T:** DO NOT go silent for days out of discomfort or fear of hurting rapport when formalized contract numbers diverge from earlier verbal discussions.
+- **WHEN:** When written or formalized terms arrive showing an unexpected gap (such as a lower budget) in a high-rapport deal and you feel stuck on how to respond.
+- **WHY:** Going dark for days abandons momentum and leaves you paralyzed without uncovering what loss or constraint caused the counterparty to change the formalized numbers.
+- **PROOF:** Live case study in Chris Voss's Genius Network Highlights session where a negotiator froze and went silent for two days after seeing the formalized marketing budget drop, stalling the deal because he feared damaging rapport. ([source](https://www.youtube.com/watch?v=P6ZXv8ES4SE))
+
+### `GAME-135` — vc_fundraising_pipeline_management (`PRIMARY`)
+- **DON'T:** DO NOT treat a VC's "maybe", soft deferral, or polite non-denial as live interest or wait for an explicit "no".
+- **WHEN:** When pitching venture capitalists and receiving ambiguous follow-ups or hedged interest instead of a clear rejection or term sheet.
+- **WHY:** VCs systematically use indirect phrasing to avoid saying "no" and preserve optionality; treating a "maybe" as an active prospect drains founder time, runway, and momentum far more expensively than an outright rejection.
+- **PROOF:** Thomas Ptacek (tptacek) in HN thread "Tell HN: Dealing with VCs, my experience", warning that VCs have many ways to avoid using the word "no" and that "'Maybe' is so much more expensive than 'no'". ([source](https://news.ycombinator.com/item?id=866299))
+
+### `GAME-139` — vc_confidentiality_counterparty_selection (`PRIMARY`)
+- **DON'T:** NEVER do repeat business with or trust a VC who deliberately leaks competing startups' pitches to you after investing.
+- **WHEN:** When an existing or prospective VC investor offers you confidential pitch materials from rival companies currently pitching their fund.
+- **WHY:** A VC who feeds competitor pitches to a portfolio company demonstrates zero confidentiality discipline and cannot be trusted, meaning your own sensitive strategy, metrics, and pitch materials are equally exposed to future rivals.
+- **PROOF:** Practitioner jacquesm in HN thread "Tell HN: Dealing with VCs, my experience", recounting a VC who fed them pitches of competing companies after investing and concluding that such a VC cannot be trusted or dealt with again. ([source](https://news.ycombinator.com/item?id=866299))
+
+### `GAME-140` — accusations_audit_defusal (`PRIMARY`)
+- **DON'T:** DO NOT avoid voicing the worst negative assumptions or criticisms your counterpart holds about you out of fear of how they will react.
+- **WHEN:** Opening or resetting a tense negotiation where the counterpart is guarded, stalled on price, or silently harboring skepticism toward your motives.
+- **WHY:** Leaving the counterpart's negative assumptions unspoken allows those suspicions to control the interaction—making you the hostage to their unspoken fears—whereas calling them out first neutralizes the threat and lowers their defensive guard.
+- **PROOF:** Chris Voss & The Black Swan Group ("How to Get The Truth Without Asking for it Directly! [part 1]"): demonstrates an Accusations Audit when buying a car from a salesman who refuses to budge on price by preemptively stating "You probably think I'm here to either get a cheap deal or I'm just shopping around. It will waste your time." ([source](https://www.youtube.com/watch?v=ZG0S-4oNNuI))
+
+### `GAME-141` — tactical_empathy_tonality (`PRIMARY`)
+- **DON'T:** DO NOT deliver an accusations audit in a stiff, defensive, or deadly serious tone when calling out a counterpart's negative assumptions.
+- **WHEN:** Delivering an accusations audit to defuse suspicion at the start of a price or commercial negotiation.
+- **WHY:** A tense or confrontational delivery makes the negative statements sound like accusations or hostility rather than disarming acknowledgment, keeping threat defenses elevated instead of removing you as a threat.
+- **PROOF:** Chris Voss & The Black Swan Group ("How to Get The Truth Without Asking for it Directly! [part 1]"): explicitly instructs negotiators delivering a car-buying accusations audit to "say it like that. Be playful. Removes you as a threat when you're playful." ([source](https://www.youtube.com/watch?v=ZG0S-4oNNuI))
+
+### `GAME-142` — dynamic_silence_neurochemistry (`PRIMARY`)
+- **DON'T:** NEVER speak or fill the silence before waiting at least six full seconds (counting "thousands" silently) after delivering an accusations audit or emotional label.
+- **WHEN:** Immediately after delivering an accusations audit or labeling a counterpart's emotional pressure during discovery or price pushback.
+- **WHY:** Neurochemicals triggered by an audit or label require at least six seconds to run their course through the counterpart's brain; jumping in early rescues them from the awkward gap before that discomfort compels them to spill the real constraint.
+- **PROOF:** Chris Voss & The Black Swan Group ("How to Get The Truth Without Asking for it Directly! [part 1]"): warns negotiators to "Get a PhD in shutting up... wait six seconds. Count thousands to yourself to let the neurochemicals run their course through the brain. Takes at least six seconds for them to have full impact," citing a car-price label ("Seems like you've got some pressure on you to keep this price high") that prompts the salesperson to reveal the manager sets the floor. ([source](https://www.youtube.com/watch?v=ZG0S-4oNNuI))
+
+### `GAME-143` — discovery_correction_dynamics (`PRIMARY`)
+- **DON'T:** NEVER try to correct your counterpart's misconceptions during discovery or pushback; always set up the exchange so they correct you instead.
+- **WHEN:** Uncovering hidden constraints, internal decision-makers, or motives while a counterpart is withholding information or stalling.
+- **WHY:** Correcting the counterpart triggers adversarial ego defense and hardens their resistance, whereas letting them correct you triggers a rewarding feeling of mentoring and helping, shifting them from across the table onto your side.
+- **PROOF:** Chris Voss & The Black Swan Group ("How to Get The Truth Without Asking for it Directly! [part 1]"): emphasizes "getting corrected, not correcting them, getting corrected" and explains that when a car salesperson corrects a label ("Well, it's actually the manager that sets the floor price"), they step onto your side of the table as a mentor rather than an adversary. ([source](https://www.youtube.com/watch?v=ZG0S-4oNNuI))
+
+### `GAME-144` — emotional_labeling_discovery (`PRIMARY`)
+- **DON'T:** DO NOT withhold a well-intentioned emotional label out of fear of guessing wrong, and DO NOT abandon labeling for small talk or direct interrogation.
+- **WHEN:** Trying to extract hidden constraints or motivations when a counterpart is hiding behind polite small talk or evasive answers.
+- **WHY:** Direct questioning and polite small talk allow counterparts to keep their guard up and conceal sensitive facts, whereas a bold—even slightly inaccurate—emotional label forces them to open up and volunteer the true story to set the record straight.
+- **PROOF:** Chris Voss & The Black Swan Group ("How to Get The Truth Without Asking for it Directly! [part 1]"): notes that "secrets hide behind small talk" and that even a well-intentioned mislabel makes the counterpart lower their guard to correct you with the real story on a silver platter. ([source](https://www.youtube.com/watch?v=ZG0S-4oNNuI))
+
+### `GAME-147` — calibrated_question_design (`PRIMARY`)
+- **DON'T:** DO NOT rely on surface-level questions or recite memorized sales scripts instead of calibrated "How" and "What" questions grounded in their context.
+- **WHEN:** Probing past failures, fit criteria, or strategic alignment during a complex B2B sales or negotiation conversation.
+- **WHY:** Surface-level questions put the counterpart in uncomfortable defensive postures and memorized scripts sound robotic, failing to tap accessible memory or shift collaborative problem-solving and outcome ownership onto the buyer.
+- **PROOF:** Chris Voss & The Black Swan Group ("How To UNFCK Your Sales In 15 Minutes or Less! [part 1]"): contrasts robotic memorized scripts and surface questions—which put buyers in uncomfortable spots—with calibrated questions like "How have things failed in the past?" and "What might make this a good fit for you?" ([source](https://www.youtube.com/watch?v=yTF3qQUXiDE))
+
+### `GAME-148` — mirroring_tonal_calibration (`PRIMARY`)
+- **DON'T:** NEVER deliver a verbal mirror (repeating the counterpart's last few words) in a flat, detached, or robotic tone devoid of genuine curiosity or comprehension.
+- **WHEN:** Using repetition mirroring of the last one to three words to prompt a counterpart to elaborate on an objection or vague statement.
+- **WHY:** Without genuine curiosity or comprehension in your voice, repeating someone's last words sounds mechanical, mocking, or insincere—breaking rapport instead of buying time and making them feel heard enough to elaborate.
+- **PROOF:** Chris Voss & The Black Swan Group ("How To UNFCK Your Sales In 15 Minutes or Less! [part 1]"): warns on mirroring ("The budget right now") that "Tone is critical. It must convey either comprehension or curiosity or you're a robot. And if you neither comprehend nor are curious about what was said, you are a robot." ([source](https://www.youtube.com/watch?v=yTF3qQUXiDE))
+
+### `GAME-151` — negotiation_leverage_dynamics (`PRIMARY`)
+- **DON'T:** DO NOT rely on rational business-school bargaining models that chase premature "yes" agreements instead of inviting the counterpart to say "no".
+- **WHEN:** Dealing with aggressive or guarded counterparts in high-stakes business deals or crises where you appear to have little leverage.
+- **WHY:** Rational bargaining and "getting to yes" push counterparts into cornered defensiveness and conceal true deal-breakers, destroying your leverage when a counterpart feels pressured rather than safe to voice "no" and reveal real constraints.
+- **PROOF:** Chris Voss & Foundr ("FBI Negotiator Explains How to Win Any Deal (Without Compromise) [part 1]"): contrasts FBI hostage-tested tactical empathy against rational bargaining models taught in business schools, explaining that chasing "yes" destroys leverage and costs millions while forcing or allowing "no" unlocks real control and hidden information. ([source](https://www.youtube.com/watch?v=awJUQ-ucNP8))
+
+### `GAME-152` — negotiator_emotional_regulation (`PRIMARY`)
+- **DON'T:** NEVER frame a tense negotiation as a battle of arguments or follow the fear-driven internal voices triggered by your own amygdala.
+- **WHEN:** Feeling out of your depth, anxious, or cornered during a high-stakes workplace or personal negotiation.
+- **WHY:** Viewing the interaction as an adversarial debate activates your amygdala's fear centers, overwhelming your attention with internal anxiety-driven monologues so you react defensively instead of listening and applying tactical empathy.
+- **PROOF:** Chris Voss on Jefferson Fisher Podcast ("Chris Voss: FBI-Backed Tactics for Better Communication [part 1]"): discusses his Never Split the Difference principle that negotiators who treat talks as a battle of arguments are overwhelmed by the voices in their own head—identifying those voices as your amygdala and fear centers ("they're just not your friend"). ([source](https://www.youtube.com/watch?v=jC30mx2ozLI))
+
+### `GAME-153` — exploding_offer_pipeline_leverage (`PRIMARY`)
+- **DON'T:** DO NOT halt your active interview pipeline or accept an exploding offer on day one; wait until the final deadline day while keeping other offers in play.
+- **WHEN:** When a hiring company gives you a short-fuse exploding offer while you still have active interviews or pending pipelines elsewhere.
+- **WHY:** Capitulating early forfeits your highest-return leverage—competing options and the hiring company's sunk cost in qualifying you—locking you into a lower compensation baseline that later in-role raises and promotions rarely match.
+- **PROOF:** HN veteran sammorrowdrums on salary negotiation exploding offers: notes exploding offers often do not actually explode, waiting until the final day reveals how your rest of pipeline is progressing, and initial offer leverage beats in-role pay rises. ([source](https://news.ycombinator.com/item?id=37239747))
+
+### `GAME-154` — exploding_offer_culture_signal (`PRIMARY`)
+- **DON'T:** NEVER issue an exploding offer to force a candidate's decision, and as a candidate NEVER treat artificial hiring urgency as normal rather than a planning red flag.
+- **WHEN:** When extending a job offer to a sought-after candidate or evaluating an employer who pressures you for an immediate signature.
+- **WHY:** Forcing someone's hand with artificial deadline pressure indicates poor workforce planning and weak organizational culture, repelling strong candidates who have alternatives instead of letting confident teams wait for an uncoerced decision.
+- **PROOF:** HN veteran ohthatsnotright in Common mistakes in salary negotiation: argues teams confident in their culture can wait for their best candidate to accept or decline, whereas rushing hires in most cases indicates lack of planning. ([source](https://news.ycombinator.com/item?id=37239747))
+
+### `GAME-155` — salary_anchoring_first_number (`PRIMARY`)
+- **DON'T:** NEVER state your actual minimum or exact target salary (such as quoting $210k when you want $210k) as your opening number in a negotiation.
+- **WHEN:** When a recruiter or hiring manager asks you to name your compensation target before making an offer.
+- **WHY:** Employers treat your stated number as a ceiling to negotiate downward from rather than a floor; quoting $210k anchors $210k as the max and forecloses higher offers, whereas anchoring significantly higher (such as $250k) leaves room to settle around $225k.
+- **PROOF:** HN veteran nunez dissecting interviewing.io's salary negotiation mistakes: explains that quoting $210k sets $210k as the max the employer tries to beat down, whereas asking $250k yields ~$225k, and any number below their ceiling forecloses higher offers. ([source](https://news.ycombinator.com/item?id=37239747))
+
+### `GAME-157` — salary_range_reciprocity (`PRIMARY`)
+- **DON'T:** NEVER answer a recruiter's demand for your salary number without first requesting their compensation range, and DO NOT work for firms that refuse to share one.
+- **WHEN:** When a company asks for your salary expectations early in the process before giving full role scope and compensation bands.
+- **WHY:** Without role details you lack enough information to value the opportunity accurately, so naming a number shifts all pricing risk onto you; asking 'can you share your range' puts the data burden back on them, and firms that refuse to reciprocate expose an asymmetric culture.
+- **PROOF:** HN veteran shostack on Kalzumeus Podcast Ep. 12 with Josh Doody: recommends appending 'can you share your range' to deflect early salary questions and warns that companies demanding a number while withholding their range are places to avoid. ([source](https://news.ycombinator.com/item?id=11830598))
+
+### `GAME-160` — credential_selectivity_framing (`PRIMARY`)
+- **DON'T:** NEVER state an award, grant, or achievement by its name or dollar value alone without specifying the exact selection ratio or percentile.
+- **WHEN:** When positioning yourself on a resume or during compensation and value-framing discussions, especially when transitioning from academia to industry.
+- **WHY:** Business decision-makers dismiss small absolute sums like a $7,000 scholarship as minor in commercial terms; leading with relative selectivity (such as two best out of 10,000 graduate students or only 0.05% of applicants) immediately proves top-1% caliber and raises callbacks.
+- **PROOF:** HN veteran SatvikBeri in patio11's Salary Negotiation thread: recounts a friend whose $7,000 graduate grant looked minor until she led on line one with 'only 0.05% of applicants got the grant' (two out of 10,000), driving significantly more callbacks. ([source](https://news.ycombinator.com/item?id=3501366))
+
+### `GAME-169` — concession_decoy_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT present a completely spotless, zero-concession setup to an aggressive auditor, boss, or negotiator who expects to find and extract a flaw.
+- **WHEN:** When facing a routine inspection, review, or adversarial negotiation where the counterparty feels obligated to find and ding at least one issue.
+- **WHY:** If everything appears spotless, an aggressive reviewer will keep digging until they find genuine vulnerabilities or extract costly concessions; deliberately leaving one minor, low-cost flaw visible lets them score their expected win and move on without scrutinizing core items.
+- **PROOF:** HN veteran thejteam in Salary Negotiations: What is Possible When There's no More Money: shares how 7-Eleven store managers deliberately left one display slightly wrong on regional inspections so the boss could ding them on it and move on without scrutinizing the rest of the store. ([source](https://news.ycombinator.com/item?id=5337641))
+
+### `GAME-170` — non_monetary_concession_trade (`PRIMARY`)
+- **DON'T:** DO NOT treat compensation negotiation as strictly cash-only when negotiating with mission-driven or cash-constrained organizations like nonprofits.
+- **WHEN:** When negotiating with a shoestring nonprofit or resource-constrained organization that cannot afford market cash salaries.
+- **WHY:** Treating money as the sole currency collapses viable deals and forces understaffing; both sides can unlock surplus by trading below-market cash for high-value non-monetary terms such as flexible hours/surfing time, mission alignment, low stress, recognition, and strong benefits.
+- **PROOF:** HN veteran wpietri in Salary Negotiations: What is Possible When There's no More Money: points to kzyx.org still operating 5+ years later on shoestring pay by trading below-market cash for surfing time, mission, low stress, solid benefits, and good colleagues. ([source](https://news.ycombinator.com/item?id=5337641))
 
 ### `GAME-048` — collective_action (`ENCYC`)
 - **DON'T:** DO NOT leave free-riders unaddressed in a group of naturally cooperative contributors assuming prosocial norms alone will sustain contribution.

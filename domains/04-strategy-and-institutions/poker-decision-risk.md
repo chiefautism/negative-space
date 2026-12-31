@@ -1,4 +1,4 @@
-# Poker, Betting & Tail Risk (`114` constraints)
+# Poker, Betting & Tail Risk (`129` constraints)
 
 > Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -245,7 +245,7 @@
 - **WHY:** Fat-tailed distributions exhibit vastly larger skewness or kurtosis than normal or exponential distributions because of slow tail decay (e.g., power-law or log-normal), causing thin-tailed models to mischaracterize extreme tail behavior.
 - **PROOF:** Fat-tailed distribution characterization (power-law and log-normal empirical tail decay across physics, earth sciences, economics, and political science). ([source](https://en.wikipedia.org/wiki/Fat-tailed_distribution))
 
-## Tier A — Empirical Failure Modes & Postmortems (53)
+## Tier A — Empirical Failure Modes & Postmortems (62)
 
 ### `RISK-043` — mtt_late_registration_stack_depth (`PRIMARY`)
 - **DON'T:** DO NOT delay tournament entry until the tail end of late registration when you hold a skill edge over the field
@@ -553,6 +553,60 @@
 - **WHY:** A solver achieves suit indifference only by manipulating the defender's exact suit combinations across calls and folds (such as J9o, AJs, and AQo) in the opposite direction; human opponents fail to rebalance suit-by-suit, making trips blockers strictly superior in practice.
 - **PROOF:** GTOWizard / Uri Peleg ("How to Study Poker Like a Pro With Uri Peleg"): On T93r-Th-As, solver makes QJ bluff suits indifferent only by precisely splitting calling/folding suits on J9o, AJs, and AQo—an adjustment Peleg notes naive humans will not make. ([source](https://www.youtube.com/watch?v=Nf1u7z6FpKo))
 
+### `RISK-115` — cash_game_selection_and_rake (`PRIMARY`)
+- **DON'T:** DO NOT blame bad luck or variance for consistent cash-game losses without auditing the table rake and your skill edge.
+- **WHEN:** When you are losing consistently across live or online cash-game sessions over an extended sample.
+- **WHY:** Consistent losses rarely stem from bad luck; either the house rake is too large to overcome or your opponents hold a skill edge over you, meaning continuing to play in that lineup locks in negative hourly expectation.
+- **PROOF:** Jonathan Little (Poker Coaching, "Cash Game LEAKS & How To FIX Them!") explaining that consistent cash-game losers are almost never simply unlucky, but are facing either unbeatable rake or opponents they lack a substantial edge against. ([source](https://www.youtube.com/watch?v=lYsKx3TGQNQ))
+
+### `RISK-116` — preflop_range_chart_adjustment (`PRIMARY`)
+- **DON'T:** DO NOT apply full-ring preflop opening range charts unmodified when seated at a short-handed cash-game table.
+- **WHEN:** When playing short-handed cash games while referencing standard full-ring preflop opening range charts.
+- **WHY:** Full-ring charts include tight early-position opening ranges designed for two extra seats behind; retaining those early positions distorts your seat-relative frequencies instead of shifting cleanly to the remaining later positions.
+- **PROOF:** Jonathan Little (Poker Coaching, "Cash Game LEAKS & How To FIX Them!") instructing players adjusting 200 big blind full-ring range charts for shorter-handed tables to remove the first two spots. ([source](https://www.youtube.com/watch?v=lYsKx3TGQNQ))
+
+### `RISK-121` — draw_heavy_turn_shove_vs_call (`PRIMARY`)
+- **DON'T:** DO NOT shove the turn with a strong made hand just to avoid scary river cards when facing a big bet on a draw-heavy board.
+- **WHEN:** When facing a large turn bet on a draw-heavy board with a strong hand where flat-calling is the GTO play.
+- **WHY:** Shoving to eliminate river anxiety torches EV by forcing out your opponent's bluffs that would fire again on the river and driving away thin value hands that would otherwise value-jam or check-call the river.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") detailing how players facing a big turn bet on a draw-heavy board shove instead of flat-calling to avoid scary rivers, killing opponent bluffs and thin value. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
+
+### `RISK-122` — weak_top_pair_turn_comfort_bet (`PRIMARY`)
+- **DON'T:** DO NOT fire a turn bet with a weak top pair that is not strong enough for value solely to avoid tough decisions on scary rivers.
+- **WHEN:** When holding a weak top pair on the turn that should be checked back for pot control and bluff-catching.
+- **WHY:** Betting for comfort to shut down future decisions folds out worse hands, gets called by better ones, bloats the pot with a marginal holding, and creates an exploitable turn-betting frequency leak.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") describing players who bet weak top pair on the turn instead of checking back because they would rather get called and lose than face tough bets on scary rivers. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
+
+### `RISK-123` — flop_raise_for_information_comfort (`PRIMARY`)
+- **DON'T:** DO NOT raise flop continuation bets purely to "find out where you're at" or over-protect your hand out of discomfort with later streets.
+- **WHEN:** When facing a flop c-bet with a vulnerable or medium-strength hand and feeling anxious about navigating turns and rivers.
+- **WHY:** Raising to buy clarity forces weaker hands to fold while isolating you against stronger continuing ranges, and embeds a rigid facing-c-bet pattern that skilled opponents can read and exploit on later streets.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") identifying raising flops to find out where you're at and protect your hand as a comfort-driven leak that forms strong exploitable tendencies facing flop c-bets. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
+
+### `RISK-125` — marginal_bluff_catcher_read_threshold (`PRIMARY`)
+- **DON'T:** DO NOT wait for a "stone cold read" before calling with a near-neutral bluff catcher when you have even 10% confidence they are weaker than normal.
+- **WHEN:** When facing a bet with a marginal bluff catcher whose baseline EV between calling and folding is close to neutral.
+- **WHY:** Holding out for complete certainty before acting on small reads forfeits an immediate ~10% edge in close spots and starves you of showdown data needed to confirm or refute your hypothesis about that opponent's tendencies.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") advising that on close bluff-catcher decisions, a 10% confidence read that an opponent is weaker warrants calling both to push the edge and gather data. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
+
+### `RISK-126` — major_gto_deviation_confidence_gate (`PRIMARY`)
+- **DON'T:** DO NOT make massive exploitative deviations far off the GTO game tree based on low-confidence (~10%) reads.
+- **WHEN:** When considering an extreme non-GTO adjustment—such as folding very strong hands or over-bluffing heavily—against an opponent.
+- **WHY:** Unlike close neutral bluff-catchers where a wrong read costs little, huge off-GTO deviations carry severe EV penalties if your early hypothesis is wrong, exposing your stack to massive counter-exploitation.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") distinguishing close bluff-catchers from big adjustments way off the GTO game tree, which require high confidence before execution. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
+
+### `RISK-128` — short_stack_hu_button_open_vs_limp (`PRIMARY`)
+- **DON'T:** DO NOT open-raise a playable medium hand like Q8s from the button at ~20 big blinds heads-up when your opponent can three-bet shove all-in.
+- **WHEN:** When playing heads-up ~20 big blinds deep on the button with playable hands like Q8 suited that fare poorly against a 20bb re-shove.
+- **WHY:** Raising gives your opponent a profitable 20bb jam spot that forces you to either fold away playable equity or call off as an underdog, whereas limping lets you play in position and cleanly call if they isolate.
+- **PROOF:** Jonathan Little analyzing Charlie Carrel vs. Robin Poker at ~20bb deep heads-up ("INSANE READ By Charlie Carrel!!!!!"), explaining why Carrel limps Q8c on the button rather than open-raising and getting shoved on. ([source](https://www.youtube.com/watch?v=UiIsCD60qG4))
+
+### `RISK-129` — short_stack_turn_draw_bet_after_flop_check (`PRIMARY`)
+- **DON'T:** DO NOT bet an unimproved high-equity flush draw with an overcard on the turn after checking back a low draw-heavy flop at ~20 big blinds deep.
+- **WHEN:** When ~20bb effective on a low draw-heavy board (e.g., 9c-4c-3h-7s) with a hand like Q8c after checking behind on the flop and facing a turn check.
+- **WHY:** While betting the flop with two cards to come retains enough equity to happily call off a check-raise all-in, betting the turn with only one card left invites check-raise jams from vulnerable pairs and draws, forcing you to fold substantial equity because you lack pot odds to call.
+- **PROOF:** Jonathan Little breaking down Charlie Carrel's turn check-back with Q8c on 9c-4c-3h-7s ("INSANE READ By Charlie Carrel!!!!!"), contrasting profitable flop betting against folding equity to a turn check-raise jam. ([source](https://www.youtube.com/watch?v=UiIsCD60qG4))
+
 ### `RISK-026` — advantage_play (`ENCYC`)
 - **DON'T:** NEVER bet flat amounts or maintain invariant playing decisions in blackjack regardless of the running count of high- versus low-valued cards dealt.
 - **WHEN:** Playing multi-hand blackjack from a depleting shoe where remaining deck composition shifts player versus dealer edge.
@@ -565,7 +619,7 @@
 - **WHY:** Static payouts leave the bookmaker holding unhedged directional exposure to the event outcome instead of locking in guaranteed risk-free vigorish across balanced offsetting stakes.
 - **PROOF:** Bookmaker line-adjustment risk management practice for offsetting wagers ([source](https://en.wikipedia.org/wiki/Vigorish))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (21)
+## Tier B — Behavioral, Cognitive & Social Mechanics (27)
 
 ### `RISK-030` — bet_sizing_and_value (`PRIMARY`)
 - **DON'T:** Do not justify a poker bet by cut-and-pasting the phrase "bet for value" without verifying that worse hands will actually call and that checking does not extract higher value.
@@ -638,6 +692,42 @@
 - **WHEN:** Deciding when to end a $1/$2 NLHE session based on current session profit or deficit rather than table EV and personal focus.
 - **WHY:** Session-level profit targets have zero effect on true hourly expectation and invert optimal game selection—forcing you to leave profitable +EV lineups where you are playing well and remain trapped in -EV games where you are outplayed, tilted, or even cheated.
 - **PROOF:** $1/$2 NLHE session-cashout analysis demonstrating that win-locking / loss-chasing systematically lowers long-term hourly win rate by shrinking +EV hours and expanding -EV hours. ([source](https://poker.stackexchange.com/questions/5814/amount-to-cashout-when-building-a-bankroll))
+
+### `RISK-117` — tilt_post_bluff_tightening (`PRIMARY`)
+- **DON'T:** DO NOT swear off bluffing or abruptly tighten your range for subsequent hands immediately after getting a bluff called.
+- **WHEN:** When you run a bluff that gets looked up and called, triggering frustration or embarrassment at the table.
+- **WHY:** Emotional overcorrection into tight, passive tilt stops you from firing profitable bluffs in legitimate later spots, allowing attentive opponents to over-fold against your value bets and pressure your capped checking ranges.
+- **PROOF:** Jonathan Little (Poker Coaching, "Mastering The Fundamentals: Mental Game Strategy") warning that getting a bluff called leads players to tilt tight and decide not to bluff anytime in the near future. ([source](https://www.youtube.com/watch?v=e82QW5PEo0g))
+
+### `RISK-118` — opponent_blunder_tilt_control (`PRIMARY`)
+- **DON'T:** DO NOT tilt, feel wronged, or alter your strategy when a weak opponent makes an absurdly bad play and outdraws you.
+- **WHEN:** When an opponent makes an obvious blunder—such as chasing bad draws or value-betting bottom pair—and wins the pot anyway.
+- **WHY:** In raked poker games, if everyone played well the house would rake away all the money, so opponent blunders are your primary profit source; letting their occasional wins trigger aggressive or call-happy tilt destroys your edge against the exact players funding the game.
+- **PROOF:** Jonathan Little (Poker Coaching, "Mastering The Fundamentals: Mental Game Strategy") citing an opponent value-betting bottom pair or outdrawing after a blunder, noting you desperately need opponents to make mistakes to beat the house rake. ([source](https://www.youtube.com/watch?v=e82QW5PEo0g))
+
+### `RISK-119` — external_event_tilt_isolation (`PRIMARY`)
+- **DON'T:** DO NOT let out-of-control table incidents—such as a dealer misdeal costing you pocket aces—alter your aggression or calling frequency.
+- **WHEN:** When non-strategic disruptions occur at the table, such as a misdeal voiding a premium hand or a drink spill.
+- **WHY:** Reacting emotionally to events outside your control pushes you into suboptimal over-aggression or call-happy play where you refuse to fold, compounding an unlucky moment into sustained strategic EV losses across future hands.
+- **PROOF:** Jonathan Little (Poker Coaching, "Mastering The Fundamentals: Mental Game Strategy") illustrating how a dealer misdealing pocket aces or a cocktail waiter spilling a drink on your head triggers irrational tilt. ([source](https://www.youtube.com/watch?v=e82QW5PEo0g))
+
+### `RISK-120` — river_bluff_jam_comfort_avoidance (`PRIMARY`)
+- **DON'T:** NEVER take the comfortable route of checking back on the river with a hand that should bluff-shove merely because the spot feels close.
+- **WHEN:** When you reach the river with a clear bluff-shove candidate where checking feels close enough to rationalize avoiding stack risk.
+- **WHY:** Choosing emotional comfort over risking your stack surrenders immediate bluff EV and builds a recurring under-bluffing pattern on rivers, which observant opponents exploit by folding far more often to your river shoves.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") explaining how competent players justify checking instead of bluff-shoving the river out of discomfort rather than outright fear, creating exploitable tendencies. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
+
+### `RISK-124` — range_reading_comfort_projection (`PRIMARY`)
+- **DON'T:** DO NOT project your own emotional comfort triggers onto opponents by assuming they avoid the same betting or calling lines you dislike.
+- **WHEN:** When narrowing an opponent's range and inferring which hands they are scared, excited, or reluctant to play in a big pot.
+- **WHY:** Different players experience discomfort in opposite nodes—such as avoiding river bluffs versus avoiding flatting turns—so projecting your own leaks onto their strategy causes misreads of which hand categories are congruent with their line.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") cautioning that you cannot simply project and assume everybody is like you when translating self-awareness of discomfort into opponent hand reading. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
+
+### `RISK-127` — showdown_comfort_diagnosis (`PRIMARY`)
+- **DON'T:** DO NOT dismiss an opponent's seemingly poorly played showdown hand as mere incompetence without checking if the line felt emotionally comfortable to them.
+- **WHEN:** When an opponent shows down a hand at the end of a pot whose betting line appears strategically illogical.
+- **WHY:** Treating weird showdowns as random bad play overlooks whether the player chose an easier, low-stress shortcut or an intentional adjustment against you, costing you crucial insight into future spots where their line is incongruent with the hand they represent.
+- **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") instructing players to ask at showdown whether a poorly played hand was a perceived right play, an adjustment to you, or simply an easier, more comfortable line. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
 
 ### `RISK-028` — ambiguity_aversion (`ENCYC`)
 - **DON'T:** DO NOT choose a prospect with lower utility solely because its risk probabilities are transparent and calculable over an ambiguous alternative with unknown probabilities.

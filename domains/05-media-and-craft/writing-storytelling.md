@@ -1,4 +1,4 @@
-# Writing, Storytelling & Craft (`102` constraints)
+# Writing, Storytelling & Craft (`116` constraints)
 
 > Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -95,7 +95,7 @@
 - **WHY:** Because digital formats enforce a hard peak ceiling, driving perceived loudness higher with high-ratio DSP compression crushes dynamic range and causes waveform clipping and audible distortion, sacrificing sound quality and listener enjoyment.
 - **PROOF:** 1990s+ digital Compact Disc releases dubbed "victims of the loudness war" by fans and music press due to brickwalling, clipping, and audible distortion. ([source](https://en.wikipedia.org/wiki/Loudness_war))
 
-## Tier A — Empirical Failure Modes & Postmortems (41)
+## Tier A — Empirical Failure Modes & Postmortems (53)
 
 ### `CRAFT-004` — editorial_feedback_and_voice (`PRIMARY`)
 - **DON'T:** DO NOT rewrite a cross-gender character's voice solely on unblinded "sounds written by a man/woman" critiques without running an anonymous or pen-name blind test.
@@ -337,13 +337,85 @@
 - **WHY:** Achieving the same immediate narrative weight and awe as an iconic dragon with an unfamiliar original creature is disproportionately hard, causing the substitute to feel underpowered or contrived unless you either match that resonance or simply use dragons.
 - **PROOF:** Brandon Sanderson tried to avoid all classical fantasy creatures in early Cosmere planning, found inventing something with the weight and awesomeness of a dragon that wasn't a dragon too difficult, and bent his rule to include dragons. ([source](https://www.youtube.com/watch?v=PfzTRMFTX-s))
 
+### `CRAFT-103` — screenwriting_outlining_worldbuilding (`PRIMARY`)
+- **DON'T:** DO NOT start writing a screenplay or novel outline before spending one full week imagining the story world and character interactions with zero outlining.
+- **WHEN:** Starting a new screenplay or novel from an exciting premise before drafting an outline.
+- **WHY:** Outlining your initial premise locks characters into a superficial plot before you understand their dilemma, causing you to stall halfway through pushing characters around like chess pieces.
+- **PROOF:** Alan Watt (Founder of L.A. Writers' Lab) on Film Courage ("What Screenwriters Get Wrong About Outlines"): his 90-day novel and screenplay method mandates one full week of imagining the world with zero outlining so characters come alive before structuring. ([source](https://www.youtube.com/watch?v=r5KfTjQCD5c))
+
+### `CRAFT-104` — screenwriting_midpoint_structure (`PRIMARY`)
+- **DON'T:** NEVER generate midpoint reversals or key story beats solely from surface plot logic and stated character goals while ignoring the protagonist's underlying dilemma.
+- **WHEN:** Structuring the midpoint and major turning points of a protagonist-driven screenplay.
+- **WHY:** Pure plot logic blocks counterintuitive, emotionally true turns—such as an antagonist offering the hero a job—leaving the midpoint flat instead of testing the protagonist's core transformation and temptation.
+- **PROOF:** Alan Watt (L.A. Writers' Lab) on Film Courage: analyzing It's a Wonderful Life, he notes logical outlining would never make enemy Mr. Potter offer George Bailey a job, whereas asking the structural question "how does the protagonist experience temptation?" unlocks that midpoint. ([source](https://www.youtube.com/watch?v=r5KfTjQCD5c))
+
+### `CRAFT-105` — screenwriting_dramatic_action (`PRIMARY`)
+- **DON'T:** DO NOT write a scene or narrative sequence in which a character pursues an objective without an internal or external obstacle actively blocking or deflecting them.
+- **WHEN:** Drafting character objectives and scene-level dramatic action in a screenplay.
+- **WHY:** Without an obstacle—whether an external antagonist or an internal fear like terror of loud train-station noises—the character achieves their goal unimpeded, killing dramatic tension and reducing the scene to a short, inert report.
+- **PROOF:** Glenn Gers (Screenwriter) on Film Courage ("If You Can't Answer These 6 Questions You Don't Have A Story"): illustrates that a character simply putting a suitcase on a train is boring unless someone steals it or an internal phobia of train-station noise stands in the way. ([source](https://www.youtube.com/watch?v=uL0atQFZzL8))
+
+### `CRAFT-106` — screenwriting_stakes_and_objectives (`PRIMARY`)
+- **DON'T:** NEVER build conflict around a low-stakes or trivially replaceable object whose loss allows the protagonist to simply shrug and get another one.
+- **WHEN:** Designing the central MacGuffin, goal, or obstacle that drives a character's dramatic action.
+- **WHY:** If losing the objective carries no irreplaceable personal cost, the obstacle fails to force escalating choices and the audience stops caring because the protagonist has no compelling reason to fight through resistance.
+- **PROOF:** Glenn Gers on Film Courage: contrasts a generic stolen suitcase where the hero says "Oh, someone stole it, I'll go get another one" against a suitcase containing something vital that forces high-stakes pursuit. ([source](https://www.youtube.com/watch?v=uL0atQFZzL8))
+
+### `CRAFT-107` — screenwriting_supporting_character_agency (`PRIMARY`)
+- **DON'T:** DO NOT write minor or supporting characters (such as clerks or gatekeepers) as passive plot utilities who lack their own independent intention in the scene.
+- **WHEN:** Writing transactional or secondary interactions between the protagonist and supporting characters.
+- **WHY:** Like Newton's billiard balls, dramatic momentum only happens when moving intentions collide; a passive supporting character who merely serves the hero removes natural friction, charm-attempts, and resistance from the interchange.
+- **PROOF:** Glenn Gers on Film Courage: explains that every character—even a hotel clerk checking the hero in—thinks they are the center of the movie with their own agenda that helps, charms, or obstructs the protagonist. ([source](https://www.youtube.com/watch?v=uL0atQFZzL8))
+
+### `CRAFT-108` — screenwriting_story_vs_situation (`PRIMARY`)
+- **DON'T:** NEVER string scenes together as an episodic "this happens, and then this happens" sequence instead of a causal chain where earlier events ironically trigger later ones.
+- **WHEN:** Evaluating the narrative spine of a feature screenplay or treatment beyond formatting and dialogue.
+- **WHY:** Episodic life-like sequences present a mere situation rather than a story, leaving even well-formatted scripts with sharp dialogue feeling arbitrary and lacking the causal escalation and irony that sustain audience investment.
+- **PROOF:** Jill Chamberlain (Script Consultant/Author) on Film Courage ("This Is How 99% Of Screenwriters Write A Story"): reports that 99% of scripts she is paid to consult on have industry-standard formatting and good dialogue but fail because they present an episodic situation rather than "this leads to that, which makes it ironic when this other thing happens." ([source](https://www.youtube.com/watch?v=8aprQXvWRXU))
+
+### `CRAFT-109` — screenwriting_protagonist_uniqueness (`PRIMARY`)
+- **DON'T:** DO NOT leave a screenplay plot intact if you can swap out the protagonist for a completely different character and have the story still work with minor tweaks.
+- **WHEN:** Stress-testing whether a screenplay's plot is organically bound to its protagonist.
+- **WHY:** An interchangeable protagonist proves the plot is an arbitrary situation rather than a tailored journey designed to expose and transform a specific flaw in that character, resulting in shallow emotional payoff.
+- **PROOF:** Jill Chamberlain on Film Courage: uses the protagonist-swap diagnostic test—if replacing the protagonist with someone else only requires a couple of tweaks, the script is a situation rather than a true story built around a unique character journey. ([source](https://www.youtube.com/watch?v=8aprQXvWRXU))
+
+### `CRAFT-110` — screenwriting_one_page_prewriting (`PRIMARY`)
+- **DON'T:** DO NOT write a full-length screenplay before isolating and verifying all causal story elements on a single-page structural form.
+- **WHEN:** Moving from story concept into full 100+ page screenplay drafting.
+- **WHY:** Structural gaps that are immediately visible on a one-page overview become buried under dozens of scenes once scripted, turning a clean diagnostic fix into a messy, expensive page-one rewrite.
+- **PROOF:** Jill Chamberlain on Film Courage: explains that isolating broken story elements on a one-page form reveals what works visually upfront, whereas trying to fix situational structure after already writing the screenplay creates a much bigger mess requiring a trip back to the drawing board. ([source](https://www.youtube.com/watch?v=8aprQXvWRXU))
+
+### `CRAFT-112` — screenwriting_self_notes_pass (`PRIMARY`)
+- **DON'T:** NEVER start rewriting scenes in a second draft before doing a full cold read-through to log your own notes on unclear or confusing moments.
+- **WHEN:** Returning to a first draft after a cooling-off period to plan second-draft revisions.
+- **WHY:** Editing on the fly without first tracking where your gut flags confusion causes reactive piecemeal tinkering, leaving structural clarity issues undiagnosed across the whole draft.
+- **PROOF:** Shannan E. Johnson on Film Courage: instructs writers to reread the entire draft first before making any edits, logging self-notes wherever intuition flags "this isn't clear right here" or "this gets confusing here." ([source](https://www.youtube.com/watch?v=D6tGmn73MgY))
+
+### `CRAFT-113` — screenwriting_targeted_revision_passes (`PRIMARY`)
+- **DON'T:** DO NOT skip dedicated revision passes for proofreading, industry formatting, and trimming on-the-nose or overlong dialogue during second-draft polishing.
+- **WHEN:** Executing second-draft passes on a completed screenplay before circulating it.
+- **WHY:** Combining mechanical cleanup with creative rewriting or skipping dialogue trims leaves scripts bogged down by bloated speeches, expositional on-the-nose lines, and sloppy formatting that immediately discredit the writer.
+- **PROOF:** Shannan E. Johnson on Film Courage: specifies separate second-draft checks including a proofreading pass, a formatting pass, and a dialogue pass to catch lines that are too long or too on the nose. ([source](https://www.youtube.com/watch?v=D6tGmn73MgY))
+
+### `CRAFT-115` — screenwriting_plot_construction_preconditions (`PRIMARY`)
+- **DON'T:** DO NOT begin formal plot construction before you have the core mechanics of the story and its central dilemma reasonably figured out.
+- **WHEN:** Preparing to structure scenes and sequences using advanced plot-construction frameworks.
+- **WHY:** Plot construction stitches and generates causal links between existing dramatic mechanics; running it on an unformed story turns into hollow mechanical maneuvering with no dramatic spine to anchor the causal chain.
+- **PROOF:** Jeff Kitchen (Screenwriting Educator) on Film Courage ("Most Powerful Plot Construction Tool In Screenwriting"): explicitly warns that "you can't do plot construction until you have a story reasonably well figured out" with its basic mechanics sketched. ([source](https://www.youtube.com/watch?v=jQp0PtX_8H4))
+
+### `CRAFT-116` — screenwriting_reverse_cause_and_effect (`PRIMARY`)
+- **DON'T:** NEVER construct a plot strictly forward from the opening premise without chaining reverse cause-and-effect backward from the ending to every prior beat.
+- **WHEN:** Building or repairing the act, sequence, and scene spine of a screenplay using Sequence-Proposition-Plot.
+- **WHY:** Forward plotting frequently leaves dangling coincidences and unearned payoffs, whereas chaining backward from the ending forces every preceding action—such as a deal with a mob boss enabling a fake heist to lure a corrupt cop—to be a necessary cause.
+- **PROOF:** Jeff Kitchen on Film Courage: demonstrates William Thompson Price's Sequence-Proposition-Plot method on a trapped-protagonist thriller, tracing backward from freedom -> Mafia Don grabs corrupt cop -> cop steals loot -> fake heist lures cop -> deal with Mafia Don to forge missing causality. ([source](https://www.youtube.com/watch?v=jQp0PtX_8H4))
+
 ### `CRAFT-003` — creative_psychology_and_habits (`ENCYC`)
 - **DON'T:** NEVER bind creative or academic output to unattainable ideals of flawlessness enforced by harsh critical self-evaluation and fear of others' judgment.
 - **WHEN:** Sustained creative, academic, or high-achievement work where conscientious striving crosses into maladaptive perfectionism (clinical anankastia).
 - **WHY:** Chasing unrealistic ideals under relentless self-criticism induces depression, anxiety, OCD/OCPD, low self-esteem, and suicidal ideation, triggering cascading physical, social, and achievement impairments rather than excellence.
 - **PROOF:** Hewitt & Flett Multidimensional Perfectionism Scale data across 41,641 American, Canadian, and British college students (1989–2016) and clinical anankastia pathology. ([source](https://en.wikipedia.org/wiki/Perfectionism_%28psychology%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (46)
+## Tier B — Behavioral, Cognitive & Social Mechanics (48)
 
 ### `CRAFT-005` — character_agency_and_tropes (`PRIMARY`)
 - **DON'T:** DO NOT stack passive helplessness and romantic or sexual-reward framing onto a female captive in a rescue plot.
@@ -536,6 +608,18 @@
 - **WHEN:** When trying a one-month, 50,000-word novel challenge meant to silence the internal editor and break a writing rut.
 - **WHY:** Time-boxed volume sprints rely on turning off self-editing to force forward momentum, which breaks down when a writer's personal psychology requires deliberate pacing or ongoing revision—yielding lower-quality prose than drafting without the constraint.
 - **PROOF:** Brandon Sanderson (who drafted The Way of Kings during NaNoWriMo) explicitly advises writers to abandon the challenge if their personal writing psychology clashes with it and makes their writing worse. ([source](https://www.youtube.com/watch?v=mMeNnX1FGgg))
+
+### `CRAFT-111` — screenwriting_second_draft_cooldown (`PRIMARY`)
+- **DON'T:** DO NOT start rewriting your second draft immediately after typing fade out on the first draft without stepping away from the script for at least one full week.
+- **WHEN:** Transitioning from completing a first draft to beginning second-draft revisions.
+- **WHY:** Zero cooling-off time leaves you cognitively fused with your drafting intent and attached to scenes you struggled to write, blinding you to gaps and making objective self-evaluation impossible.
+- **PROOF:** Shannan E. Johnson (Script Consultant) on Film Courage ("3 Biggest Mistakes Writers Make With Their Second Draft"): identifies not giving the script at least a week of space as a top second-draft mistake, noting how much a writer forgets in seven days to regain objectivity. ([source](https://www.youtube.com/watch?v=D6tGmn73MgY))
+
+### `CRAFT-114` — screenwriting_external_feedback_calibration (`PRIMARY`)
+- **DON'T:** DO NOT avoid getting a second pair of eyes (such as a script consultant or trusted reader) after your first draft out of fear of critique or attachment to pet scenes.
+- **WHEN:** Finishing a first draft when you feel stuck on rewrite direction or protective of favorite scenes.
+- **WHY:** An outside reader carries none of your memory of "that one scene you really wanted to keep," whereas working in an echo chamber preserves dead-weight scenes and prevents actionable diagnosis of whether you need minor fixes or a page-one rewrite.
+- **PROOF:** Shannan E. Johnson on Film Courage: warns that writers who resist critique miss the benefit of a second pair of eyes who has zero emotional baggage from drafting and can tell a newer writer whether to tweak or rewrite from the beginning. ([source](https://www.youtube.com/watch?v=D6tGmn73MgY))
 
 ### `CRAFT-008` — character_design (`ENCYC`)
 - **DON'T:** DO NOT construct protagonists as idealized author self-insertions free of meaningful character flaws, weaknesses, or realistic capability limits.

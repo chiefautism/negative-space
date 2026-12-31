@@ -1,9 +1,9 @@
-# Sports Science & Biomechanics (`73` constraints)
+# Sports Science & Biomechanics (`112` constraints)
 
 > ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
 
 ### `SPORT-049` — cardiac_emergency_readiness (`PRIMARY`)
 - **DON'T:** NEVER omit cardiac arrest response planning or assume a young healthy intercollegiate athlete needs no arrhythmia emergency safeguards during practice.
@@ -95,6 +95,12 @@
 - **WHY:** Standard student accident policies frequently exclude varsity and B-team football altogether, leaving catastrophic paralysis treatment unfunded once school boards discontinue voluntary initial hospitalization payments and triggering breach-of-contract and fraud suits.
 - **PROOF:** Parks v. Atlanta Public School System Bd. of Educ. (Ga. Ct. App. 1983): Pilot Life Accident Policy covered all sports except varsity and B-team football; Board halted ongoing care payments after initial hospitalization. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `SPORT-105` — extreme_volume_overtraining_safety (`PRIMARY`)
+- **DON'T:** NEVER escalate weekly single-muscle set volume into absurd biological extremes (such as 200 sets per week for biceps) assuming more volume is unconditionally safe.
+- **WHEN:** When aggressively scaling up weekly per-muscle set counts in response to high-volume hypertrophy dose-response research.
+- **WHY:** Although the exact inverted-U peak has not yet been hit in controlled 10–50 set studies, crossing extreme biological recovery limits reverses adaptation into muscle tissue loss, rhabdomyolysis, and cellular necrosis.
+- **PROOF:** Dr. Milo Wolf & Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 1]" — explicitly warning that 200 weekly bicep sets causes muscle loss, rhabdomyolysis, and tissue necrosis ("people have done that a few times"). ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
 ### `SPORT-001` — acute_neurotrauma_rtp (`ENCYC`)
 - **DON'T:** NEVER allow an athlete to return to play after even the mildest concussion before every symptom of the initial head injury has completely resolved.
 - **WHEN:** Minutes, days, or weeks following an initial concussion of any severity while residual symptoms persist.
@@ -155,7 +161,7 @@
 - **WHY:** Classic heat stroke typically presents without sweating and lacks the self-limiting cramp/exhaustion stop signal of exertional heat stroke, causing continuous passive deterioration to death unless removed and rapidly cooled.
 - **PROOF:** Exertional heat stroke has <5% fatality partly because cramps/exhaustion halt exertion, whereas classic non-exertional heat stroke lacks sweating and contributes heavily to >600 US deaths/year and 21%–65% hospital mortality. ([source](https://en.wikipedia.org/wiki/Heat_stroke))
 
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (81)
 
 ### `SPORT-025` — deep_squat_meniscal_ligament_stress (`PRIMARY`)
 - **DON'T:** DO NOT default to deep squats past parallel when training for general knee health or post-injury knee stability.
@@ -361,6 +367,228 @@
 - **WHY:** Although single-leg hip-abducted deceleration and cutting form a common mechanism, bilateral stiff jump-stop landings produce a distinct high-GRF anterior-stress plus valgus rupture pathway.
 - **PROOF:** Contrast in TORN. between single-leg deceleration/cutting tears (Micah Parsons, Jameson Williams) and Derrick Rose's double-leg jump-stop tear. ([source](https://www.youtube.com/watch?v=Gwuu16Oxqf8))
 
+### `SPORT-074` — squat_lumbar_pelvic_mechanics (`PRIMARY`)
+- **DON'T:** NEVER squat by sticking your butt back into an exaggerated anterior pelvic tilt and lumbar hyperlordosis; keep a neutral slight lumbar curve stacked over the pelvis throughout the full rep.
+- **WHEN:** When setting up and descending into or ascending out of any squat variation under load or bodyweight.
+- **WHY:** Tipping the pelvis forward into excessive lumbar lordosis breaks the neutral stacked alignment of the spine, compromises torso pretension and force absorption, and places chronic overload on the lower back.
+- **PROOF:** Squat University ('Fix Anterior Pelvic Tilt for Good') using a spine model to show how athletes and Instagram models stick their butt back into lumbar hyperlordosis during squats, hurting pretension and long-term low back health. ([source](https://www.youtube.com/watch?v=XkaVLh59mkc))
+
+### `SPORT-075` — hip_flexor_psoas_mobilization (`PRIMARY`)
+- **DON'T:** DO NOT stretch tight hip flexors by jamming your hips forward while letting your low back over-arch; first tuck into a slight posterior pelvic tilt, brace your core hard, and squeeze your glute.
+- **WHEN:** When mobilizing stiff, over-facilitated hip flexors (specifically targeting the psoas) in a kneeling or upright hip-flexor stretch.
+- **WHY:** Pushing forward without locking the pelvis and core over-arches the lumbar spine, reinforces the exact anterior pelvic tilt pattern you are trying to fix, and irritates the anterior hip capsule instead of isolating the psoas.
+- **PROOF:** Squat University ('Fix Anterior Pelvic Tilt for Good', crediting physical therapist Dr. Mike Reinold / 'dr. Mike Ryan old' in transcript) demonstrating how jamming forward hits the anterior hip capsule and arches the low back unless paired with posterior tilt, core bracing, glute squeeze, and 5-10s slight leans. ([source](https://www.youtube.com/watch?v=XkaVLh59mkc))
+
+### `SPORT-076` — anterior_pelvic_tilt_rehab (`PRIMARY`)
+- **DON'T:** DO NOT attempt to fix chronic anterior pelvic tilt solely by stretching stiff hip flexors while ignoring weak glutes.
+- **WHEN:** When programming a corrective routine for an athlete who persistently defaults into anterior pelvic tilt during squatting.
+- **WHY:** Shortened, over-facilitated hip flexors are only one half of the postural default; without strengthening weak glutes (e.g., with banded hip-circle work), the athlete lacks the posterior-chain control to maintain a neutral pelvis under load.
+- **PROOF:** Squat University ('Fix Anterior Pelvic Tilt for Good') breaking correction into Step 1 (psoas stretch) and Step 2 (addressing weak glutes with a hip circle band around the knees because defaulting into APT involves multiple contributing deficits). ([source](https://www.youtube.com/watch?v=XkaVLh59mkc))
+
+### `SPORT-077` — bulgarian_split_squat_setup (`PRIMARY`)
+- **DON'T:** DO NOT elevate your rear foot on a standard ~18-inch weight bench for Bulgarian split squats when a low stack of weight plates is available.
+- **WHEN:** When setting up rear-foot elevation height for a Bulgarian split squat without a dedicated split-squat roller machine.
+- **WHY:** An 18-inch bench puts the rear free leg into an excessive, limiting hip flexor stretch that blocks full bottom depth and tempts the lifter into compensatory backward weight shifts.
+- **PROOF:** Squat University ('The PERFECT Bulgarian Split Squat') demonstrating with lifter Ed on two ~18-inch crash mats mimicking a bench that standard bench height restricts depth via rear-leg stretch, whereas a small stack of plates on the floor optimizes mechanics. ([source](https://www.youtube.com/watch?v=hPlKPjohFS0))
+
+### `SPORT-078` — bulgarian_split_squat_load_distribution (`PRIMARY`)
+- **DON'T:** NEVER shift your weight backward in a seesaw compensation or push heavily into your rear foot during Bulgarian split squats; keep roughly 90% of your bodyweight on the front foot and only 10% on the rear kickstand.
+- **WHEN:** When descending into or driving out of the bottom of a Bulgarian split squat, especially when trying to relieve tension in the rear leg.
+- **WHY:** Shifting backward onto the elevated back leg turns the movement from a single-leg squat with balance assistance into a rear-leg-dominant seesaw, stripping mechanical tension from the target front stance leg.
+- **PROOF:** Squat University ('The PERFECT Bulgarian Split Squat') warning against the backward 'seesaw effect' and coaching the 90/10 front-to-back weight split ('a single leg squat with a kickstand', not a true 50/50 split squat). ([source](https://www.youtube.com/watch?v=hPlKPjohFS0))
+
+### `SPORT-079` — bulgarian_split_squat_kinematics (`PRIMARY`)
+- **DON'T:** DO NOT settle for a Bulgarian split squat stride length where your front shin angle and torso angle diverge at the bottom; adjust foot spacing until shin and torso are aligned in parallel.
+- **WHEN:** When dialing in front-to-back stride length at full bottom depth of a Bulgarian split squat.
+- **WHY:** When the front shin and torso angles are out of parallel at bottom depth, joint load is no longer shared cleanly between the knee and hip, causing the lift to over-bias only quads or only glutes instead of recruiting both.
+- **PROOF:** Squat University ('The PERFECT Bulgarian Split Squat') instructing lifters to lengthen or shorten stride length until shin angle and torso angle match in parallel at the bottom so knee and hip share pressure across quads and glutes. ([source](https://www.youtube.com/watch?v=hPlKPjohFS0))
+
+### `SPORT-080` — achilles_tendinopathy_rehab (`PRIMARY`)
+- **DON'T:** NEVER try to fix Achilles tendinopathy by spending hours foam rolling your calves or jamming your foot against a wall to stretch them out.
+- **WHEN:** When rehabilitating painful Achilles tendinopathy that limits running or sport performance.
+- **WHY:** Achilles tendinopathy is a load-capacity strength deficit rather than simple muscle tightness, so passive foam rolling and aggressive wall stretching fail to build tendon capacity and leave the underlying weakness unresolved.
+- **PROOF:** Squat University and Graham Tuttle ('How to Fix Achilles Tendonitis') explicitly calling out endless foam rolling and wall calf stretching as ineffective because tendinopathy is a load-related strength issue. ([source](https://www.youtube.com/watch?v=zw43enZOyc8))
+
+### `SPORT-081` — tendon_load_capacity_management (`PRIMARY`)
+- **DON'T:** NEVER spike Achilles loading abruptly—such as playing a full basketball game after five months off or logging a sudden heavy walking weekend—above the tendon's current baseline capacity.
+- **WHEN:** When returning to running, court sports, or high-volume walking after months of reduced activity.
+- **WHY:** Exceeding the tendon's current capacity ceiling (e.g., imposing a 90-unit load spike on an 80-unit conditioned tendon) overwhelms tissue tolerance and triggers an acute, painful reactive tendinopathy phase.
+- **PROOF:** Squat University and Graham Tuttle ('How to Fix Achilles Tendonitis') using the tendon capacity thermometer model to show how a sudden weekend of heavy walking or a full basketball game after 5 months off sparks reactive tendinopathy. ([source](https://www.youtube.com/watch?v=zw43enZOyc8))
+
+### `SPORT-082` — calf_isometric_muscle_isolation (`PRIMARY`)
+- **DON'T:** DO NOT rehab Achilles tendinopathy with straight-knee calf holds alone; always include bent-knee heel raises to isolate and load the soleus separately from the gastrocnemius.
+- **WHEN:** When executing Stage 1 isometric calf loading for Achilles tendinopathy rehabilitation.
+- **WHY:** Knee angle dictates muscle recruitment—the gastrocnemius takes the load when the knee is straight, leaving the deeper soleus under-trained unless the knee is bent to disengage the gastrocnemius.
+- **PROOF:** Squat University and Graham Tuttle ('How to Fix Achilles Tendonitis') demonstrating both straight-knee gastrocnemius holds and bent-knee soleus holds because each muscle engages selectively based on knee flexion. ([source](https://www.youtube.com/watch?v=zw43enZOyc8))
+
+### `SPORT-083` — achilles_isometric_dosing (`PRIMARY`)
+- **DON'T:** DO NOT perform Achilles tendon isometrics as short, easy bodyweight reps once you adapt; hold maximally high heel raises for 45 seconds at a genuinely difficult intensity, scaling from two legs to single-leg and added weight.
+- **WHEN:** When dosing Stage 1 calf isometrics to reduce Achilles tendon pain and restore neuromuscular control.
+- **WHY:** Under-dosed or brief contractions fail to reach the 45-second high-effort threshold shown in research to trigger an analgesic pain-relieving response and smooth neuromuscular recruitment.
+- **PROOF:** Squat University and Graham Tuttle ('How to Fix Achilles Tendonitis') specifying 45-second hard isometric holds for the analgesic effect and laying out the progression: two-leg bodyweight -> one-leg bodyweight -> two-leg weighted -> one-leg weighted. ([source](https://www.youtube.com/watch?v=zw43enZOyc8))
+
+### `SPORT-084` — barbell_squat_spinal_setup (`PRIMARY`)
+- **DON'T:** DO NOT overextend your lower back into a big-chest arch when unracking a barbell for a squat; cue ribs down to stack your ribs over your pelvis.
+- **WHEN:** When getting under a barbell in the rack to unrack for a squat, especially when trying to puff the chest out to feel or look strong.
+- **WHY:** Hyperextending the lumbar spine moves it out of its neutral curvature, prevents proper core engagement, and leaves the spine poorly supported against heavy load instead of resting in its strongest injury-resilient posture.
+- **PROOF:** Squat University (Dr. Aaron Horschig) in 'STOP Squatting Like This! (5 Mistakes DESTROYING Your Knees & Back)' identifies the arched-spine unrack as Mistake #1 and teaches stacking ribs over pelvis for neutral spine. ([source](https://www.youtube.com/watch?v=QKKXd6celO0))
+
+### `SPORT-085` — barbell_squat_upper_back_tension (`PRIMARY`)
+- **DON'T:** DO NOT grip the barbell overly wide in your squat setup; take a grip just outside your shoulders and crush the bar as if trying to snap it in half.
+- **WHEN:** When wedging yourself underneath the barbell in the rack prior to unracking for either a high-bar or low-bar back squat.
+- **WHY:** An excessively wide grip prevents you from pinching your shoulder blades together and pulling them down to build a firm muscular shelf, causing a loose upper back, an unstable barbell, and strength-draining energy leaks.
+- **PROOF:** Squat University in 'STOP Squatting Like This! (5 Mistakes DESTROYING Your Knees & Back)' flags wide-grip upper-back looseness as Mistake #2 across both high-bar and low-bar squats. ([source](https://www.youtube.com/watch?v=QKKXd6celO0))
+
+### `SPORT-086` — barbell_squat_breathing_bracing (`PRIMARY`)
+- **DON'T:** NEVER take your pre-squat bracing breath into your chest; breathe into your stomach to expand your sides laterally before stiffening your core.
+- **WHEN:** During the breath-and-brace sequence after setting a neutral spine and before descending into any loaded barbell squat.
+- **WHY:** Chest breathing lifts the ribcage and throws the spine out of neutral alignment, weakening the abdominal brace and compromising torso stability under heavy barbell loads.
+- **PROOF:** Squat University in 'STOP Squatting Like This! (5 Mistakes DESTROYING Your Knees & Back)' names chest breathing Mistake #3 and demonstrates pressing fingers into the lateral waist to cue outward lateral expansion. ([source](https://www.youtube.com/watch?v=QKKXd6celO0))
+
+### `SPORT-087` — deadlift_bar_path_setup (`PRIMARY`)
+- **DON'T:** DO NOT position the barbell forward of your midfoot in your deadlift starting setup; center the bar directly over the middle of your foot.
+- **WHEN:** When setting your feet just inside shoulder width with toes relatively straight before initiating a heavy barbell deadlift from the floor.
+- **WHY:** If the bar begins forward of midfoot, it must travel horizontally back toward your body as it leaves the ground, and horizontal displacement wastes force and ruins mechanical efficiency on max vertical pulls.
+- **PROOF:** Squat University with Ed Coan and Dr. Stuart McGill in 'Your Deadlift Form Is Probably Wrong (Here's Why)' establish midfoot bar placement as the first pillar of a deadlift start position. ([source](https://www.youtube.com/watch?v=5_zk8YURgxQ))
+
+### `SPORT-088` — deadlift_bar_path_setup (`PRIMARY`)
+- **DON'T:** DO NOT set up with the deadlift barbell several inches away from your shins, even if you are a very tall lifter.
+- **WHEN:** When dropping down to grip the barbell in the deadlift starting position right before breaking the weight off the floor.
+- **WHY:** Leaving inches between bar and shins either breaks midfoot alignment and introduces horizontal bar drift, or forces your entire body too far backward, leaving you off-balance and unable to apply efficient vertical power.
+- **PROOF:** Squat University with Ed Coan and Dr. Stuart McGill in 'Your Deadlift Form Is Probably Wrong (Here's Why)' refute the tall-lifter shin-gap myth and require bar-to-shin contact in the start position. ([source](https://www.youtube.com/watch?v=5_zk8YURgxQ))
+
+### `SPORT-089` — deadlift_leverage_alignment (`PRIMARY`)
+- **DON'T:** DO NOT rely on the generic coaching cue 'shoulders over the bar' to set your deadlift torso position; align your posterior deltoid over the barbell.
+- **WHEN:** When establishing shoulder-to-bar horizontal alignment and arm hang angle in the deadlift starting position prior to pulling.
+- **WHY:** Because the deltoid spans anterior, middle, and posterior sections, cueing generic 'shoulders over the bar' causes inconsistent starting positions and non-vertical arms that degrade maximal force transfer from the floor.
+- **PROOF:** Squat University with Ed Coan and Dr. Stuart McGill in 'Your Deadlift Form Is Probably Wrong (Here's Why)' show that cueing 'shoulders over the bar' creates setup variance compared to posterior deltoid alignment. ([source](https://www.youtube.com/watch?v=5_zk8YURgxQ))
+
+### `SPORT-090` — deadlift_mixed_grip_mechanics (`PRIMARY`)
+- **DON'T:** NEVER pull a mixed-grip deadlift with non-vertical arms caused by failing to align the posterior deltoid directly over the barbell.
+- **WHEN:** When pulling heavy deadlifts with a mixed grip (one hand overhand, one hand underhand) rather than a double-overhand grip.
+- **WHY:** When the arms are not vertical or nearly vertical at liftoff, the barbell drifts farther away from the body on the underhand-grip side as you stand up, causing both the bar and your torso to twist asymmetrically under heavy load.
+- **PROOF:** Squat University with Ed Coan in 'Your Deadlift Form Is Probably Wrong (Here's Why)' explains that angled arms during an over-under mixed grip cause the underhand side to drift away and twist the lifter. ([source](https://www.youtube.com/watch?v=5_zk8YURgxQ))
+
+### `SPORT-091` — barbell_squat_spinal_setup (`PRIMARY`)
+- **DON'T:** DO NOT flare your chest upward into an 'open scissor' lumbar extension when bracing to squat heavy or attempt a personal-record weight.
+- **WHEN:** When getting under the barbell for a heavy set or attempting big squat weights for the first time.
+- **WHY:** Lifting the chest opens the front angle between ribcage and pelvis into hyperextension, pulling the spine out of neutral alignment and sharply reducing its capacity to support heavy compressive load safely.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' demonstrates the 'open scissor fault' on lifter Mica and corrects it with the 'ribs down' cue to stack ribs over pelvis. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-092` — barbell_squat_breathing_bracing (`PRIMARY`)
+- **DON'T:** NEVER draw your belly button inward or hollow your stomach to brace your core before a barbell squat; expand laterally and stiffen outward.
+- **WHEN:** When creating core stiffness and intra-abdominal pressure right before initiating a loaded barbell squat.
+- **WHY:** Pulling the belly button in narrows the radial base of support for the core muscles—like pulling guy-wires inward on a radio tower—which reduces spinal stability instead of creating firm bracing support.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' compares the spine to a radio tower with muscle guy-wires to show why belly-button hollowing weakens spinal support. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-093` — barbell_squat_breathing_bracing (`PRIMARY`)
+- **DON'T:** DO NOT push only your front abdomen outward into a forward 'power belly' when bracing for a squat; expand your abdominal wall laterally into your sides.
+- **WHEN:** When powerlifters or strength athletes take a pre-squat bracing breath after stacking ribs over pelvis.
+- **WHY:** Directing the breath solely forward into a power belly fails to generate full-circumference lateral abdominal tension, leaving the core brace weaker than true lateral expansion and stiffening.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' specifically warns powerlifters against pure forward 'power belly' expansion and coaches lateral finger-pushing expansion instead. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-094` — barbell_squat_foot_rooting (`PRIMARY`)
+- **DON'T:** DO NOT set your feet in an overly wide toe-out turnout when setting up your squat stance; keep feet straight forward or only slightly turned out.
+- **WHEN:** When establishing foot angle, rooting into the floor, and screwing the feet into the ground before squatting.
+- **WHY:** Excessive outward foot turnout disrupts proper foot rooting and hip-opening torque mechanics, compromising stable lower-limb alignment and spinal support as you descend.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' specifies straight-forward to slight toe turnout while grabbing the ground with the feet and explicitly forbids wide turnout. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-095` — barbell_squat_knee_tracking (`PRIMARY`)
+- **DON'T:** DO NOT cue yourself to 'drive the knees wide' in a way that rolls weight off your big toe; jam the big toe down while opening your hips.
+- **WHEN:** When initiating hip external rotation ('opening the hips') at the start of the squat descent and tracking knees over the feet.
+- **WHY:** Blindly shoving knees outward lifts or rolls the big toe off the floor onto its outer edge, breaking foot engagement, destabilizing the knees, and shifting compensatory mechanical stress into the lower back.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' (parts 1 and 2) contrasts blindly driving knees wide against anchoring the big toe down on Mica so the knees track stably without wobbling. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-096` — barbell_squat_unrack_walkout (`PRIMARY`)
+- **DON'T:** DO NOT take a long walkout of multiple steps after unracking a squat barbell; limit your walkout to one or two deliberate steps.
+- **WHEN:** Immediately after standing up with a heavy barbell from the squat rack supports prior to starting the first repetition.
+- **WHY:** Walking a long distance away from the rack dissipates pre-set torso tension and rib-over-pelvis positioning under heavy load, wasting energy and increasing instability before the first rep even begins.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' (part 2) coaches Mica to take only one to two steps back from the J-hooks before re-checking rib alignment and bracing. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-097` — barbell_squat_breathing_bracing (`PRIMARY`)
+- **DON'T:** NEVER let your held bracing breath out early before reaching full lockout at the top of a squat; hold it until 'back above water'.
+- **WHEN:** Throughout the eccentric descent, bottom reversal, and concentric ascent of any loaded high-bar or low-bar squat.
+- **WHY:** Exhaling before standing back upright collapses intra-abdominal cavity pressure mid-rep, stripping protective stiffness from the lumbar spine and immediately reducing leg power output.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' (part 2) teaches the 'chest-high water' rule with Mica, warning that early exhalation drops intra-abdominal pressure and leg power. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-098` — barbell_squat_hip_stability (`PRIMARY`)
+- **DON'T:** DO NOT squat with loose, unengaged hips or let your knees cave inward out of their tracking slot during descent or ascent.
+- **WHEN:** During the descent and upward drive of heavy high-bar or low-bar squats when maintaining hip torque and foot rooting.
+- **WHY:** When the hips disengage or the knees collapse medially, the lower body stops supporting the load cleanly, forcing the lumbar spine to compensate and absorb excessive mechanical stress.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' (part 2) explains that loose hips or inward-collapsing knees force load into the low back on heavy high-bar and low-bar squats. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-099` — barbell_squat_unrack_walkout (`PRIMARY`)
+- **DON'T:** DO NOT unrack a squat barbell unbraced with the intention of setting alignment only after walking out; stack ribs, breathe, and brace inside the rack first.
+- **WHEN:** When pulling yourself underneath a loaded barbell in the squat rack before lifting the bar off the hooks.
+- **WHY:** Unracking before stacking ribs over pelvis and pressurizing the core exposes your spine to unstabilized compressive load on lift-off, forcing you to try to recover neutral posture while already bearing max weight.
+- **PROOF:** Squat University in 'How To Squat Correctly (NO BACK PAIN)' (part 2) demonstrates on Mica that proper squat execution starts inside the rack with rib-stacking and breath-and-brace before standing up. ([source](https://www.youtube.com/watch?v=my0tLDaWyDU))
+
+### `SPORT-100` — hypertrophy_range_of_motion (`PRIMARY`)
+- **DON'T:** DO NOT perform shortened-position partial reps (such as half-squats stopping above parallel) to load heavier weights or rationalize that "partials build muscle."
+- **WHEN:** When programming or executing compound or isolation hypertrophy lifts (such as squats or bench press) aimed at maximizing muscle growth.
+- **WHY:** Shortened partials skip the deep stretched position under load, producing inferior muscle hypertrophy in most cases compared to full range of motion or lengthened partials while turning training into ego-loading that avoids stimulus-producing discomfort.
+- **PROOF:** Renaissance Periodization (Dr. Mike Israetel & Dr. Milo Wolf), "The 8 Biggest Muscle Building Mistakes [part 1]" — noting gym-goers half-squat to impress people and avoid the discomfort of going low, whereas lengthened-position partials (not shortened partials) match full-ROM hypertrophy. ([source](https://www.youtube.com/watch?v=U384dnCC2Nk))
+
+### `SPORT-101` — eccentric_tempo_injury_prevention (`PRIMARY`)
+- **DON'T:** DO NOT drop rapidly into fast (~1 second or faster) eccentric reps as working weights get heavier under the assumption that faster eccentrics yield more growth.
+- **WHEN:** When performing hypertrophy sets as a lifter gets stronger and handles heavier absolute loads on joints and connective tissues.
+- **WHY:** Literature shows 3–4 second eccentrics grow just as much muscle as 1-second eccentrics, whereas accelerating the eccentric phase substantially raises acute injury risk without adding any hypertrophy benefit.
+- **PROOF:** Renaissance Periodization (Dr. Milo Wolf & Dr. Mike Israetel), "The 8 Biggest Muscle Building Mistakes [part 1]" — citing literature showing 3–4 second eccentrics produce equal muscle growth to 1-second eccentrics while faster eccentrics increase acute injury probability. ([source](https://www.youtube.com/watch?v=U384dnCC2Nk))
+
+### `SPORT-102` — intermediate_progression_periodization (`PRIMARY`)
+- **DON'T:** NEVER force beginner weekly linear progression (such as adding 5 lb to the bar every single week across an 8-week block) once you reach intermediate status.
+- **WHEN:** When coaching or programming an intermediate lifter with 3–6 years of diligent weight-training experience over a 2-month (8-week) mesocycle before a deload.
+- **WHY:** Intermediate physiological adaptation slows down, so chasing weekly 5 lb PRs (40 lb over 8 weeks) accumulates excessive fatigue, triggers hard performance plateaus around 2 months, and forces unplanned mid-cycle deloads that derail the entire block instead of yielding sustainable progress.
+- **PROOF:** Dr. Mike Israetel (Renaissance Periodization), "How To Avoid The Biggest Mistakes Intermediate Gym-goers Make! [part 1]" — contrasting beginners adding 5 lb/week for 3–4 months against intermediates (3–6 years training) hitting mega-plateaus, ultra-fatigue, and mid-plan deloads when attempting 40 lb jumps in 8 weeks instead of 20 lb via challenge/mastery alternating weeks. ([source](https://www.youtube.com/watch?v=pteEPMEPLHE))
+
+### `SPORT-104` — hypertrophy_volume_benchmarking (`PRIMARY`)
+- **DON'T:** DO NOT equate exercise-science findings of "robust gains" at 1–3 sets per muscle per week with optimal or maximal muscle hypertrophy.
+- **WHEN:** When interpreting minimalist training studies to set weekly per-muscle set targets for clients whose goal is maximal muscle growth rather than minimal time spent.
+- **WHY:** In hypertrophy research, "robust" only means reliably detectable above baseline—not maximal; capping programming at 1–3 sets/week leaves major hypertrophy potential untapped compared to climbing the dose-response curve into higher weekly set counts.
+- **PROOF:** Dr. Mike Israetel & Dr. Milo Wolf (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 1]" — clarifying that "robust gains" at 1–3 sets/week in beginners/returners means statistically detectable growth, whereas a 35-study hypertrophy meta-analysis shows higher volumes drive substantially more growth. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
+### `SPORT-106` — hypertrophy_volume_vs_hit (`PRIMARY`)
+- **DON'T:** DO NOT prescribe low-volume High-Intensity Training (HIT) expecting maximum possible hypertrophy when a lifter has the time and recovery budget for higher volumes.
+- **WHEN:** When selecting between low-volume HIT protocols and moderate-to-high-volume hypertrophy programming for a lifter prioritizing maximum muscle size.
+- **WHY:** Aggregated dose-response data from ~5 to 35 sets/week shows doubling weekly volume produces roughly 50% more relative growth (e.g., improving a 5% annual gain to 7.5% when moving from 5 to 10 sets), so low-volume HIT chronically under-delivers relative to higher-volume plans.
+- **PROOF:** Dr. Milo Wolf & Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 2]" — concluding across ~35 hypertrophy studies (and ~8 >20-set studies) that low-volume HIT produces growth for time-limited lifters but is unlikely to produce best hypertrophy. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
+### `SPORT-107` — high_volume_diminishing_returns (`PRIMARY`)
+- **DON'T:** DO NOT expect doubling weekly volume to double muscle growth, or blindly extrapolate the "2x volume = +50% growth" rule beyond ~30–35 fractional sets per muscle per week.
+- **WHEN:** When considering escalating a lifter's weekly per-muscle workload from 10–20 sets up toward 30–50+ sets per week.
+- **WHY:** Hypertrophy exhibits clear diminishing returns as volume climbs, and experimental data above 30 sets per muscle per week is thin, meaning linear extrapolation past 30–35 sets overstates expected gains while compounding recovery and time costs.
+- **PROOF:** Dr. Milo Wolf & Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 2]" — noting diminishing returns (100% more volume gives ~50% more relative growth between 5 and 35 sets) and highlighting sparse evidence above 30 sets (only a few studies like Brigatto, Aube, and the 52-set quad study). ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
+### `SPORT-108` — fractional_volume_tracking (`PRIMARY`)
+- **DON'T:** DO NOT count only direct isolation sets (e.g., curls only) while treating compound exercises (e.g., rows, lat pulldowns, presses) as zero sets for synergist muscles.
+- **WHEN:** When auditing weekly training volume per muscle group or translating research volume targets into a full-body or upper/lower hypertrophy program.
+- **WHY:** Ignoring indirect stimulus from heavy compounds undercounts true work performed by biceps and triceps, introducing major programming errors that can push total effective volume well past what a lifter or muscle can recover from.
+- **PROOF:** Dr. Milo Wolf & Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 3]" — showing that direct-only volume counting suffers from large analytical errors compared to fractional set accounting when fitting hypertrophy meta-analysis data. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
+### `SPORT-109` — fractional_volume_tracking (`PRIMARY`)
+- **DON'T:** NEVER count compound lifts as a full 1.0 indirect set for synergist muscles (e.g., 1 set of rows = 1 full bicep set), or misread "30 fractional bicep sets" as 30 sets of curls.
+- **WHEN:** When converting meta-analytic fractional set benchmarks (such as 30 fractional sets/week) into combined compound and isolation prescriptions for arms.
+- **WHY:** Treating compounds as 1:1 full sets inflates apparent synergist volume and mispredicts hypertrophy outcomes, whereas interpreting fractional benchmarks as pure isolation causes extreme over-prescription of curls/extensions instead of realistic combinations like 20 direct + 20 compound sets.
+- **PROOF:** Dr. Milo Wolf & Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 3]" — showing 1:1 indirect counting causes large model errors while fractional counting (~0.5 set per compound, e.g., 20 direct bicep sets + 20 back sets = 30 fractional sets) minimized residuals and best predicted hypertrophy. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
+### `SPORT-110` — exercise_specific_fractional_weighting (`PRIMARY`)
+- **DON'T:** DO NOT assume a fixed 0.5 fractional multiplier applies identically to every compound exercise when movement-specific hypertrophy data shows otherwise.
+- **WHEN:** When refining fractional volume accounting across different upper-body pulling variations (such as lat pulldowns vs. dumbbell rows) for biceps hypertrophy.
+- **WHY:** Uniform 0.5 multipliers are only a first-order approximation; direct growth measurements show exercises like lat pulldowns can stimulate biceps nearly as much as curls, so blind uniform weighting misestimates true synergist stimulus across exercise selections.
+- **PROOF:** Dr. Milo Wolf (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 3]" — citing head-to-head hypertrophy studies comparing dumbbell curls to dumbbell rows and pulldowns, noting pulldowns produced similar bicep growth to direct curls. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
+### `SPORT-111` — trained_lifter_volume_requirements (`PRIMARY`)
+- **DON'T:** DO NOT cut weekly training volume for trained lifters (>6–12 months experience) under the assumption that greater effort per set reduces their volume needs.
+- **WHEN:** When adjusting weekly set volume after a lifter passes the initial 6–12 month novice phase (including lifters squatting 3+ plates).
+- **WHY:** Subgroup analysis comparing untrained and trained lifters does not support dramatically lower volume requirements with training age; meanwhile growth rates slow down over time, so prematurely slashing volume risks stalling hypertrophy unnecessarily.
+- **PROOF:** Dr. Milo Wolf (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 4]" — citing the trained-vs-untrained meta-analysis subgroup (>6 months experience, including studies averaging 3-plate+ squats) showing no dramatic reduction in volume requirements. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
+### `SPORT-112` — advanced_lifter_systemic_recovery (`PRIMARY`)
+- **DON'T:** NEVER assume a 6-year, heavily muscled, very strong lifter possesses the same systemic recovery capacity as a 6-month "trained" study participant.
+- **WHEN:** When applying "trained lifter" research benchmarks (which often classify >=6 months as trained) to veteran lifters with 6+ years of mass and strength accretion.
+- **WHY:** After 6+ years, lifters carry far greater muscle mass and move heavy absolute loads near their limits of adaptation, generating acute systemic and musculoskeletal fatigue that outstrips the rapid recovery and conditioning advantage seen in 6-month lifters.
+- **PROOF:** Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 4]" — contrasting 6-month study subjects (whose conditioning and recovery outpace their modest muscle mass) with 6-year lifters doing heavy lifts close to adaptation limits that inflict systemic fatigue that does not recover quickly. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
+
 ### `SPORT-011` — bone_fatigue_biomechanics (`ENCYC`)
 - **DON'T:** DO NOT subject weight-bearing lower-extremity bones (tibia, fibula, calcaneus, metatarsals, navicular) to uninterrupted high-repetition submaximal impact without adequate rest and multi-month gradual progression.
 - **WHEN:** During repetitive running, jumping, or heavily loaded marching where individual impacts remain below single-impact fracture force.
@@ -421,7 +649,13 @@
 - **WHY:** Failing to initiate surgical repair or structured conservative management within 4 weeks compromises tendon healing and produces worse long-term functional outcomes.
 - **PROOF:** Clinical Achilles tendon rupture outcomes degrade when appropriate treatment is delayed past 4 weeks, whereas quick return to weight bearing within 4 weeks is acceptable and often recommended. ([source](https://en.wikipedia.org/wiki/Achilles_tendon_rupture))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+
+### `SPORT-103` — intermediate_program_adherence (`PRIMARY`)
+- **DON'T:** DO NOT program-hop across routines (or detrain to "reset" sensitivity) in an effort to recapture beginner PR progression speeds after 3–6 years of lifting.
+- **WHEN:** When an intermediate lifter notices weekly PRs stalling after ~2 months and feels tempted to abandon their split or take extended time off to feel "newbie gains" again.
+- **WHY:** Beginner adaptation rates are permanently exhausted once initial muscle and strength are built; program-hopping disrupts structured overload in pursuit of an illusion, and detraining merely sacrifices existing adaptations so subsequent "fast gains" are only regaining lost ground.
+- **PROOF:** Dr. Mike Israetel (Renaissance Periodization), "How To Avoid The Biggest Mistakes Intermediate Gym-goers Make! [part 1]" — warning intermediates that beginner gains are gone forever and detraining only lets you re-earn lost gains rather than build new tissue. ([source](https://www.youtube.com/watch?v=pteEPMEPLHE))
 
 ### `SPORT-021` — knee_ligament_biomechanics (`ENCYC`)
 - **DON'T:** NEVER twist the upper body over a planted foot during rapid direction changes, sudden stops, or jump landings without neuromuscular and core conditioning.

@@ -1,9 +1,9 @@
-# Antitrust, Patents & Trademarks (`104` constraints)
+# Antitrust, Patents & Trademarks (`119` constraints)
 
 > Pre-filing disclosure destroying patents, genericide, naked licensing & GPL  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (103)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (106)
 
 ### `IP-046` — covenant_not_to_sue_fee_survival (`PRIMARY`)
 - **DON'T:** DO NOT assume that executing a stipulation of covenant not to sue and withdrawing patent infringement claims will moot an accused infringer's pending counterclaims for conspiracy to commit fraud or attorney's fees under 35 U.S.C. § 285.
@@ -359,6 +359,24 @@
 - **WHY:** An inventor has zero exclusive rights at common law; patent exclusivity exists solely by statutory grant, which explicitly disqualifies any discovery known or used by others beforehand or already in public use or on sale with the inventor's consent or allowance at the time of application.
 - **PROOF:** Morton v. New York Eye Infirmary (explaining absence of common-law exclusive rights and statutory Patent Act bar on inventions in public use or on sale with inventor's consent at application). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `IP-107` — patent_nonobviousness_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT evaluate patent validity or non-obviousness using a subjective "flash of genius" test (repealed by US Congress in 1952).
+- **WHEN:** When assessing whether an invention or an asserted patent claim satisfies US non-obviousness requirements.
+- **WHY:** Because "flash of genius" cannot be objectively quantified and was eliminated in 1952, judging validity by intuitive brilliance fails; courts look at whether printed publications can be combined by one of ordinary skill in the art, plus secondary evidence like market success and unmet need.
+- **PROOF:** HN veteran pnw_hazor in "A patent lawsuit against GNOME" detailing the 1952 repeal of the unquantifiable "flash of genius" standard in favor of printed-publication combinability. ([source](https://news.ycombinator.com/item?id=21071699))
+
+### `IP-111` — claim_construction_single_term_risk (`PRIMARY`)
+- **DON'T:** DO NOT treat ordinary, everyday technical words in a patent claim—such as "program" or "execute"—as harmless boilerplate.
+- **WHEN:** When drafting patent claims or preparing for a pretrial claim construction hearing where a judge interprets disputed terminology.
+- **WHY:** The enforceable strength of a patent often boils down to the judicial definition of individual claim terms like "program" or "execute"; an unfavorable construction at the hearing can gut infringement theories or expose the patent to pretrial invalidity.
+- **PROOF:** HN veteran foobarbazqux in "Obama moves to curb software patent lawsuits" explaining that claim construction hearings often hinge on how a judge defines single words like "program" and "execute" with far-reaching consequences. ([source](https://news.ycombinator.com/item?id=5820657))
+
+### `IP-112` — patent_claim_element_dissection (`PRIMARY`)
+- **DON'T:** DO NOT assume your codebase infringes a data-structure patent merely because it uses the same container type such as a linked list.
+- **WHEN:** When auditing an existing codebase for infringement exposure against an asserted software patent claim.
+- **WHY:** Infringement turns on practicing every specific claim mechanism—such as deleting expired objects specifically as a side-effect of searching a collection for an unrelated object via an optional callback—so generic collection implementations that omit that mechanism remain clear.
+- **PROOF:** HN veteran caf in "Court rules Linux kernel infringes on patents" dissecting a claim requiring expired-object deletion as a side-effect of searching a linked list for an unrelated object via a per-element search callback. ([source](https://news.ycombinator.com/item?id=2473553))
+
 ### `IP-001` — antitrust_inference (`ENCYC`)
 - **DON'T:** NEVER treat simultaneous, nearly identical price increases across undifferentiated commodities following a natural disaster or demand surge as automatic proof of price fixing.
 - **WHEN:** Analyzing parallel price movements in homogeneous, undifferentiated goods (e.g., wheat) during market-wide supply disruptions or consumer demand surges.
@@ -623,10 +641,84 @@
 - **WHY:** Refusing to deal with discounting resellers is an enforcement mechanism for illegal resale price maintenance, exposing the manufacturer to vertical price-restraint liability.
 - **PROOF:** Anti-RPM enforcement against manufacturers cutting off openly or covertly (grey-market) discounting resellers. ([source](https://en.wikipedia.org/wiki/Resale_price_maintenance))
 
-## Tier A — Empirical Failure Modes & Postmortems (1)
+## Tier A — Empirical Failure Modes & Postmortems (12)
+
+### `IP-105` — patent_troll_litigation_response (`PRIMARY`)
+- **DON'T:** DO NOT rush into hasty legal commitments or halt your core business operations when hit with a software patent troll lawsuit.
+- **WHEN:** When a software founder or engineering company is served with an infringement complaint by a patent troll.
+- **WHY:** Litigation timelines give you breathing room to act incrementally; putting the business on the bench destroys operating momentum while rushing forces premature settlements before evaluating invalidity defenses.
+- **PROOF:** HN practitioner jblake in "Ask HN: I was hit with a patent troll lawsuit, how do I deal with it?" advising founders to move the needle a little each day without benching the business. ([source](https://news.ycombinator.com/item?id=27579693))
+
+### `IP-106` — patent_troll_docket_intelligence (`PRIMARY`)
+- **DON'T:** DO NOT treat a patent troll lawsuit as an opaque black box without pulling the plaintiff's prior cases (~15c/page) and checking Alice (2014) Section 101 eligibility.
+- **WHEN:** During initial triage of a software patent assertion before committing to a defense or settlement strategy.
+- **WHY:** Skipping free dockets and cheap prior filings from the same entity blinds you to recurring Section 101 abstract-idea vulnerabilities under Alice (2014) and hides how the plaintiff's claims previously held up.
+- **PROOF:** HN practitioner jblake in "Ask HN: I was hit with a patent troll lawsuit, how do I deal with it?" recommending pulling free dockets, buying similar case filings at ~15c/page for the same entity, and researching Alice (2014) under Section 101. ([source](https://news.ycombinator.com/item?id=27579693))
+
+### `IP-108` — hardware_prior_art_litigation_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume that using a completely standard, textbook circuit-design technique insulates a hardware product from incumbent patent lawsuits.
+- **WHEN:** When designing and shipping connected hardware into an incumbent-dominated market such as smart thermostats.
+- **WHY:** Even routine engineering idioms—like "power stealing" by siphoning current from a control circuit—can appear in issued incumbent patents and trigger lawsuits like Honeywell v. Nest, forcing expensive invalidity battles despite being standard practice.
+- **PROOF:** HN veteran _delirium in "Honeywell Files Patent Lawsuit Against Smart Thermostat Developer Nest" citing an EE practitioner on the "Power Stealing Control Devices" patent covering routine current-siphoning from a control circuit. ([source](https://news.ycombinator.com/item?id=3557932))
+
+### `IP-109` — pharma_patent_term_development_risk (`PRIMARY`)
+- **DON'T:** DO NOT underestimate how clinical setbacks consume the fixed 25-year pharmaceutical patent window when modeling drug ROI or value-based patent fees.
+- **WHEN:** When budgeting capital-intensive pharmaceutical R&D or designing patent valuation and fee structures on newly discovered compounds.
+- **WHY:** Because drugs are patented early upon discovery, multi-million-dollar studies and back-to-square-one complications eat heavily into the tight 25-year clock, and taxing proven patents by market value cuts deeply into the payoff needed to subsidize failed candidates.
+- **PROOF:** HN veteran Pxtl in "Patent trolls now account for 67 percent of all new patent lawsuits" analyzing multi-million-dollar pharma trials, unexpected back-to-square-one setbacks inside a 25-year patent term, and value-based patent taxes. ([source](https://news.ycombinator.com/item?id=8036360))
+
+### `IP-110` — patent_claim_drafting_review (`PRIMARY`)
+- **DON'T:** DO NOT delegate patent drafting to attorneys and skip decoding the final claims, figures, and embodiments because the legal prose feels unreadable.
+- **WHEN:** When inventors review a drafted patent application prepared by patent counsel before filing.
+- **WHY:** Lawyers translate concrete inventions into abstract claims and generic digital electronic circuitry embodiments that become indecipherable even to the original inventor, leaving examiners and future litigators unable to tell what the patent actually covers.
+- **PROOF:** HN veteran thisisnotatest in "Obama moves to curb software patent lawsuits" recounting working with smart, technically literate lawyers and barely recognizing their own invention once written into claims, figures, and digital electronic circuitry embodiments. ([source](https://news.ycombinator.com/item?id=5820657))
+
+### `IP-113` — platform_target_app_liability (`PRIMARY`)
+- **DON'T:** DO NOT assume application developers owe patent damages merely because the underlying OS or platform infringes a patent beneath the hood.
+- **WHEN:** When third-party developers build platform-agnostic applications targeting an OS (such as Android or Linux) hit by an infringement ruling.
+- **WHY:** Developers whose applications are agnostic to the platform's internals do not ship the infringing OS implementation themselves, so treating OS-level verdicts as direct liability for downstream app authors misstates infringement exposure.
+- **PROOF:** HN veteran bodski in "Court rules Linux kernel infringes on patents" rebutting FUD that Android app developers face damages for kernel-level infringement deep beneath the hood. ([source](https://news.ycombinator.com/item?id=2473553))
+
+### `IP-114` — patent_litigation_venue_extrapolation (`PRIMARY`)
+- **DON'T:** NEVER extrapolate a plaintiff victory from the Eastern District of Texas as representative of nationwide patent litigation outcomes without accounting for venue bias.
+- **WHEN:** When modeling litigation risk or predicting follow-on lawsuits across an ecosystem from a single district court verdict.
+- **WHY:** Ignoring that a plaintiff-friendly judgment originated in the Eastern District of Texas treats a skewed venue outcome as the national baseline, distorting risk assessments and fueling unfounded ecosystem-wide panic.
+- **PROOF:** HN veteran bodski in "Court rules Linux kernel infringes on patents" highlighting the omission of the Eastern District of Texas venue factor when extrapolating a $5M verdict into a broader Android lawsuit avalanche. ([source](https://news.ycombinator.com/item?id=2473553))
+
+### `IP-115` — obvious_code_optimization_patent_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume that a trivial 30-minute programming optimization cannot be granted an enforceable software patent.
+- **WHEN:** When assessing patentability or freedom-to-operate around clever engineering shortcuts such as piggybacking stale-entry cleanup onto hash-bucket linked-list scans.
+- **WHY:** Because non-technical patent examiners do not perceive routine software tricks as obvious, simple optimizations that any experienced programmer would cook up in half an hour—like purging stale nodes during collision traversal—still issue as valid patents.
+- **PROOF:** HN veteran warmfuzzykitten in "Court rules Linux kernel infringes on patents" noting that purging stale data while scanning short hash-bucket collision lists is something any experienced programmer could devise in half an hour yet still gets patented. ([source](https://news.ycombinator.com/item?id=2473553))
+
+### `IP-116` — infringing_code_version_remediation (`PRIMARY`)
+- **DON'T:** DO NOT treat an infringement verdict against a fast-moving open-source codebase as active current-release exposure without checking which version infringed and whether it was patched out.
+- **WHEN:** When triaging compliance or product exposure after a court finds patent infringement in a shared kernel or open-source dependency.
+- **WHY:** Open-source maintainers frequently remove or rewrite infringing routines once flagged; treating a historical verdict on an older kernel release as live exposure on current builds leads to misallocated legal and engineering remediation.
+- **PROOF:** HN veteran Natsu in "Court rules Linux kernel infringes on patents" emphasizing that the first checks are which specific Linux version infringed and whether the offending code has already been removed. ([source](https://news.ycombinator.com/item?id=2473553))
+
+### `IP-118` — frand_cross_licensing_comparison (`PRIMARY`)
+- **DON'T:** DO NOT allege a FRAND non-discrimination violation solely because your quoted cash royalty rate exceeds what other licensees pay net after cross-licensing.
+- **WHEN:** When negotiating standard-essential patent (SEP) licenses or challenging an offered percentage rate (such as Motorola's 2.25% rate) on FRAND grounds.
+- **WHY:** Licensors routinely offer the same starting rate (e.g., 2.25%) to everyone while reducing net cash royalties via bilateral patent cross-licenses; refusing to cross-license while claiming discrimination based on net cash rates produces a weak FRAND claim.
+- **PROOF:** HN veteran fkdjs in "Federal judge tosses Apple patent lawsuit against Motorola" explaining why Apple's FRAND complaint against Motorola's 2.25% initial rate was tenuous when other licensees cross-licensed patents to lower their rate. ([source](https://news.ycombinator.com/item?id=4745544))
+
+### `IP-119` — percentage_royalty_component_bundling (`PRIMARY`)
+- **DON'T:** DO NOT bundle high-margin unpatented upgrades (such as larger flash storage tiers) into an integrated device SKU under a full-retail-price percentage royalty without pricing in the royalty surcharge.
+- **WHEN:** When setting hardware SKU tiers and pricing under percentage-of-retail-price SEP licenses (e.g., 2.25% across $35 vs $650 vs $850 devices).
+- **WHY:** Charging a premium on bundled memory under a full-device percentage royalty forces you to pay the licensor a matching percentage on that memory markup ($19.13 vs $14.63 for 64GB vs 16GB at 2.25%), unless you unbundle the component and face third-party competition.
+- **PROOF:** HN veteran atakan_gurkan in "Federal judge tosses Apple patent lawsuit against Motorola" showing how Motorola's 2.25% full-retail-price model scales from $0.79 ($35 dumbphone) to $14.63 (16GB iPhone 5) and $19.13 (64GB iPhone 5). ([source](https://news.ycombinator.com/item?id=4745544))
 
 ### `IP-045` — pharma_patent_evergreening (`ENCYC`)
 - **DON'T:** DO NOT assume a pharmaceutical product is clear for unrestricted generic entry solely because its primary patent is about to expire.
 - **WHEN:** When evaluating generic launch timing or competitive entry against expiring pharmaceutical or regulated product patents.
 - **WHY:** Producers routinely deploy evergreening—securing new secondary patents over associated delivery systems or new pharmaceutical mixtures, or buying out or frustrating competitors—to artificially extend the monopoly period and retain revenues beyond the original patent's lifespan.
 - **PROOF:** Pharmaceutical Evergreening Practices (UC Law SF Professor Robin Feldman's Exclusivity-Extension Research) ([source](https://en.wikipedia.org/wiki/Evergreening))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+
+### `IP-117` — antitrust_eee_framing_discipline (`PRIMARY`)
+- **DON'T:** DO NOT frame a dominant platform's vertical product integration as "embrace, extend, extinguish" antitrust conduct unless there is an actual mechanism to extinguish competitors.
+- **WHEN:** When evaluating or arguing antitrust claims against a platform launching integrated vertical features such as flights, tickets, or shopping results.
+- **WHY:** Dropping the "extinguish" element turns an exclusionary-conduct claim into an emotional buzzword; as long as the platform is simply offering a better integrated service without attempting to extinguish competitors, the analogy collapses under scrutiny.
+- **PROOF:** HN veteran mdwrigh2 in "Federal judge tosses Apple patent lawsuit against Motorola" correcting a comparison of Google's integrated search results (flights, tickets, shopping) to Microsoft's "embrace, extend, extinguish" strategy. ([source](https://news.ycombinator.com/item?id=4745544))

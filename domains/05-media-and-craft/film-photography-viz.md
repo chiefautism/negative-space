@@ -1,9 +1,9 @@
-# Film, Photography & Data Viz (`151` constraints)
+# Film, Photography & Data Viz (`172` constraints)
 
 > 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
 
 ### `VIS-075` — film_distribution_secondary_liability (`PRIMARY`)
 - **DON'T:** DO NOT operate a BitTorrent tracker or indexing website linking to unauthorized film or TV swarms under the assumption that never hosting video files shields you from liability.
@@ -143,6 +143,12 @@
 - **WHY:** Because Freddy Krueger is the principal copyrightable element of New Line's Nightmare on Elm Street series (Nightmare I–IV), releasing the unauthorized music video "A Nightmare on My Street" enabled New Line to secure a Rule 65 preliminary injunction barring manufacturing, advertising, distribution, sale, and broadcast/telecast exhibition during litigation.
 - **PROOF:** New Line Cinema Corp. v. Bertlesman Music Group, Inc., 693 F. Supp. 1517 (S.D.N.Y. 1988), granting a Rule 65 preliminary injunction halting Zomba and D.J. Jazzy Jeff and the Fresh Prince's "A Nightmare on My Street" video. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `VIS-154` — cinematography_interview_lighting (`PRIMARY`)
+- **DON'T:** DO NOT position a B-camera at the matching opposite angle of incidence to your key light (e.g., 45° key light opposite a 45° B-camera).
+- **WHEN:** When setting up a secondary camera angle on an interview subject lit by a directional key light.
+- **WHY:** Matching incident and reflection angles bounce direct specular glare straight into the B-camera lens, creating harsh reflections and clipping facial skin highlights that do not appear in the A-cam wide shot.
+- **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') detailing an on-set mistake from his documentary where placing the B-cam at 45° opposite a 45° light caused harsh reflections and clipped highlights on the subject. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
 ### `VIS-001` — camera_optics (`ENCYC`)
 - **DON'T:** DO NOT image sharp dark-to-bright luminance boundaries through uncorrected dispersive refractive lens elements.
 - **WHEN:** Scenes containing high-contrast edges between dark and bright regions captured with transparent refractive optics.
@@ -269,7 +275,7 @@
 - **WHY:** Flicker detectability shifts with seven distinct parameters (modulation frequency, modulation depth, mean/peak intensity, wavelength, retinal photoreceptor distribution, light/dark adaptation, and age/sex/fatigue), so a rate steady under one condition flickers under another.
 - **PROOF:** Critical flicker frequency (CFF) 7-parameter dependence ([source](https://en.wikipedia.org/wiki/Flicker_fusion_threshold))
 
-## Tier A — Empirical Failure Modes & Postmortems (102)
+## Tier A — Empirical Failure Modes & Postmortems (121)
 
 ### `VIS-041` — snow_flash_background_contrast (`PRIMARY`)
 - **DON'T:** DO NOT use on-axis camera flash to photograph falling snow when aiming downward at the ground or shooting against a close background.
@@ -787,6 +793,120 @@
 - **WHY:** Starving the sensor of physical photon flux degrades signal-to-noise ratio and compresses shadow tonal steps; shooting dark scenes bright on set with added light yields a clean, noise-free signal that holds intact when pulled down in post-production.
 - **PROOF:** Full Time Filmmaker ("Top 10 Lighting Mistakes Beginners Make", Brady Bessette): cautions against defaulting to 12,800 ISO on an FX3, noting dark moody films are actually lit brightly on set for a clean sensor exposure and darkened in post. ([source](https://www.youtube.com/watch?v=yu_pjAyW-xM))
 
+### `VIS-152` — color_grading_skin_scopes (`PRIMARY`)
+- **DON'T:** DO NOT eyeball skin tones without enabling the vectorscope's 'show skin tone indicator' blood line.
+- **WHEN:** When color grading documentary or interview footage, especially after staring at shots for multiple hours.
+- **WHY:** Colorist eye adaptation over multi-hour sessions skews color judgment, and while viewers ignore unusual backgrounds, any off-hue skin immediately triggers an uncanny reaction.
+- **PROOF:** Mark Bone and colorist Nick PKI ('perfect skin tones in davinci resolve') demonstrating DaVinci Resolve's 'show skin tone indicator' setting on the vectorscope as an objective north star during long grading sessions. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-153` — cinematography_camera_matching (`PRIMARY`)
+- **DON'T:** DO NOT assume two identical camera bodies will render white balance identically just because their in-camera WB settings match.
+- **WHEN:** When shooting multi-camera interviews or documentaries with older camera bodies (such as 5-year-old Sony FX6 units).
+- **WHY:** Sensor aging causes bodies of the same model to diverge in color rendering—such as a persistent magenta shift on the B-cam—forcing manual tint matching in post despite careful on-set white balancing.
+- **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') recounting shooting his documentary 'The Standard' with two 5-year-old Sony FX6s where the B-cam always produced a magenta shift despite manual white balancing. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-155` — cinematography_lighting_color (`PRIMARY`)
+- **DON'T:** DO NOT trust the nominal CCT or tint readout on LED lights—even high-end fixtures—to produce neutral green/magenta balance on skin.
+- **WHEN:** When lighting talent with LED fixtures and checking skin color accuracy on set or during initial color correction.
+- **WHY:** Even quality LED panels frequently exhibit subtle green or magenta spectral color shifts despite accurate-looking settings, leaving green or magenta casts on skin that must be pulled out in post.
+- **PROOF:** Nick PKI and Mark Bone ('perfect skin tones in davinci resolve') noting that even good-quality LED lights carry slight green or magenta color shifts regardless of what their fixture settings read. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-156` — color_grading_node_workflow (`PRIMARY`)
+- **DON'T:** DO NOT pull a localized key or make surgical adjustments on skin before correcting the image's global color balance.
+- **WHEN:** When starting a color correction pass in DaVinci Resolve on footage with an overall color cast or missed white balance.
+- **WHY:** Fixing finite details before establishing global balance forces aggressive selective corrections that fracture and break the image, whereas working big-to-small (global, then secondaries, then surgical) preserves image integrity.
+- **PROOF:** Colorist Nick PKI ('perfect skin tones in davinci resolve') demonstrating his big-to-small workflow by pulling the global HDR wheel away from green-yellow on FX6 S-Log3 footage before touching secondaries or keys. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-157` — color_grading_scopes (`PRIMARY`)
+- **DON'T:** DO NOT leave DaVinci Resolve's vectorscope 'Show 2x Zoom' enabled when judging overall frame color balance and saturation.
+- **WHEN:** When evaluating full-image color balance after zooming in to inspect a power-windowed skin-tone patch.
+- **WHY:** 2x vectorscope magnification exaggerates trace distance from the center, giving a false impression of how saturated the overall image actually is—reserve 2x zoom strictly for isolated single-area skin checks.
+- **PROOF:** Nick PKI and Mark Bone ('perfect skin tones in davinci resolve') warning to enable 'show two time zoom' only when isolating a small power-windowed skin area, not for overall color balancing. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-158` — color_grading_resolve_workflow (`PRIMARY`)
+- **DON'T:** DO NOT forget to turn off your temporary skin-sampling power window and Shift+H highlight preview after dialing global balance on the vectorscope.
+- **WHEN:** When using a power window around a face in DaVinci Resolve solely to isolate skin values on the vectorscope during a global HDR wheel adjustment.
+- **WHY:** Leaving the sampling window active confines your global white-balance adjustment inside that small face mask instead of correcting the entire frame, creating an uneven color patch around the subject.
+- **PROOF:** Nick PKI ('perfect skin tones in davinci resolve') explicitly exiting Shift+H preview and disabling his temporary face power window after balancing global green-yellow cast so the correction applies to the whole image. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-159` — color_grading_skin_tones (`PRIMARY`)
+- **DON'T:** NEVER use an HSL qualifier key as your primary skin-tone correction across clips when broad Hue vs. Hue secondaries can compress the skin tones.
+- **WHEN:** When smoothing red blotchiness (e.g., older Canon sensors) or green-yellow patches (e.g., older Sony sensors) across a multi-clip timeline.
+- **WHY:** Qualifier keys never transfer reliably between clips—any slight exposure change or color shift causes the mask to chatter and break into pixelation and noise, whereas a Hue vs. Hue skin compressor transfers cleanly.
+- **PROOF:** Nick PKI ('perfect skin tones in davinci resolve') demonstrating a 'pre hue vs hue' skin compressor to fix old Canon red blotchiness and Sony green-yellow casts, reserving qualifier keys strictly as a last resort. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-160` — cinematography_multi_cam_continuity (`PRIMARY`)
+- **DON'T:** DO NOT expect a cut between two camera angles of the same lit subject to render identical skin exposure and color.
+- **WHEN:** When cutting between wide and secondary camera angles shot simultaneously under the same interview lighting.
+- **WHY:** Changing the camera angle alters how light wraps and reflects off facial planes relative to the lens, shifting the perceived exposure and color of skin between the wide shot and the angled shot.
+- **PROOF:** Nick PKI and Mark Bone ('perfect skin tones in davinci resolve') explaining that changing camera angles alters perceived exposure and color between wide A-cam shots and secondary B-cam angles. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-162` — codec_transcoding_long_gop_h265 (`PRIMARY`)
+- **DON'T:** DO NOT edit or color grade Long-GOP H.265 phone or drone footage natively in DaVinci Resolve; transcode it to ProRes 422 HQ (or DNxHD on PC) first.
+- **WHEN:** Importing 8-bit Rec.709 H.265 clips from mobile phones (such as iPhone 14 Pro) or consumer drones into DaVinci Resolve, even on high-spec workstations like a 2019 Mac Pro.
+- **WHY:** Long-GOP H.265 is not Resolve-friendly because inter-frame compression forces heavy decoding overhead across frame groups, hurting responsiveness and grading workflow compared to intra-frame ProRes 422 HQ or DNxHD intermediates.
+- **PROOF:** Darren Mostyn ("Pro Colorist on 8-bit & Phone Footage - How to make it WORK! [part 1]") insists on converting iPhone 14 Pro 1080p H.265 clips to ProRes 422 HQ even though his well-specced 2019 Mac Pro can play the raw H.265 clips. ([source](https://www.youtube.com/watch?v=BZqe9jXgPLg))
+
+### `VIS-163` — resolve_proxy_resolution_settings (`PRIMARY`)
+- **DON'T:** DO NOT leave DaVinci Resolve's Proxy Media Resolution downscaled when generating proxies for color grading; set it to Original in Master Settings.
+- **WHEN:** Generating proxy media inside DaVinci Resolve for 1080p or 4K grading timelines under Master Settings > Optimize Media and Render Cache.
+- **WHY:** Leaving proxies at reduced resolutions discards native 4K or source spatial detail in the linked proxy files, whereas setting Proxy Media Resolution to Original keeps full resolution while swapping to an edit-friendly codec.
+- **PROOF:** Darren Mostyn ("Pro Colorist on 8-bit & Phone Footage - How to make it WORK! [part 1]") warns that most people mistake proxies for low-res files and demonstrates setting Proxy Media Resolution to "Original" so 4K stays 4K. ([source](https://www.youtube.com/watch?v=BZqe9jXgPLg))
+
+### `VIS-164` — resolve_proxy_generator_codec_limit (`PRIMARY`)
+- **DON'T:** DO NOT use DaVinci Resolve's standalone background Proxy Generator when your color grading workflow requires ProRes 422 HQ proxies.
+- **WHEN:** Preparing H.265 mobile or drone footage for color grading in DaVinci Resolve and choosing between the background Proxy Generator and Resolve's Media Page proxy tool.
+- **WHY:** Resolve's background Proxy Generator currently caps output at standard ProRes 422 rather than ProRes 422 HQ, forcing you to use right-click Generate Proxy Media inside Resolve's Media Page to obtain HQ-grade intermediate files.
+- **PROOF:** Darren Mostyn ("Pro Colorist on 8-bit & Phone Footage - How to make it WORK! [part 1]") flags the background Proxy Generator's ProRes 422 (non-HQ) limitation and uses the Media Page's Generate Proxy Media command to output ProRes 422 HQ. ([source](https://www.youtube.com/watch?v=BZqe9jXgPLg))
+
+### `VIS-165` — mobile_acquisition_codec_selection (`PRIMARY`)
+- **DON'T:** DO NOT shoot Long-GOP H.265 on an iPhone for color-critical projects when ProRes recording is available and storage permits.
+- **WHEN:** Capturing smartphone footage (such as on an iPhone 14 Pro) intended for downstream color grading in DaVinci Resolve.
+- **WHY:** While H.265 dramatically shrinks file sizes so you can record longer for a given storage capacity, its Long-GOP inter-frame compression delivers noticeably lower image quality for grading than native ProRes capture.
+- **PROOF:** Darren Mostyn ("Pro Colorist on 8-bit & Phone Footage - How to make it WORK! [part 1]") explicitly contrasts shooting 8-bit Long-GOP H.265 for storage savings on his iPhone 14 Pro against the higher quality achievable with native iPhone ProRes. ([source](https://www.youtube.com/watch?v=BZqe9jXgPLg))
+
+### `VIS-166` — resolve_scopes_gpu_acceleration (`PRIMARY`)
+- **DON'T:** DO NOT uncheck "Use GPU scopes" in DaVinci Resolve Preferences (System > Memory and GPU) unless a weak laptop GPU is bottlenecking performance.
+- **WHEN:** Configuring DaVinci Resolve Preferences on a workstation with capable graphics hardware for color grading with video scopes.
+- **WHY:** Disabling GPU-accelerated scopes (introduced in Resolve 16) immediately removes the CIE chromaticity graph completely and degrades both scope rendering quality and real-time responsiveness.
+- **PROOF:** Darren Mostyn ("How to use resolve SCOPES - In-depth with a Pro Colourist [part 1]") warns users to keep "Use GPU" checked in System > Memory and GPU whenever graphics capability allows, noting that unchecking it loses the CIE graph. ([source](https://www.youtube.com/watch?v=IwqucXqb2zY))
+
+### `VIS-167` — resolve_scopes_low_pass_filter (`PRIMARY`)
+- **DON'T:** DO NOT turn on the Low Pass Filter in DaVinci Resolve's scopes without also enabling "Extents" in the individual scope sub-menus.
+- **WHEN:** Monitoring noisy camera signals on DaVinci Resolve's waveform, vectorscope, or parade scopes with the Low Pass Filter engaged.
+- **WHY:** The Low Pass Filter strips out high-frequency signal noise to make traces cleaner to read, which conceals peak signal excursions unless Extents is enabled to display the full unfiltered boundary readings.
+- **PROOF:** Darren Mostyn ("How to use resolve SCOPES - In-depth with a Pro Colourist [part 1]") demonstrates toggling the top-menu Low Pass Filter to clean up scope traces and highlights the per-scope "Extents" option to show readings removed by filtering. ([source](https://www.youtube.com/watch?v=IwqucXqb2zY))
+
+### `VIS-168` — resolve_scopes_viewport_layout (`PRIMARY`)
+- **DON'T:** DO NOT restrict critical grading checks to the cramped docked single-scope view in DaVinci Resolve when you can pop scopes out with Cmd+Shift+W.
+- **WHEN:** Analyzing multiple signal attributes simultaneously (waveform, vectorscope, parade, histogram, CIE graph) in DaVinci Resolve's Color page.
+- **WHY:** Keeping scopes locked inside the small GUI corner pane limits visibility to one cramped trace at a time, whereas popping them out via Cmd+Shift+W onto a resizable window or second monitor lets you monitor up to four scopes simultaneously in Quad View.
+- **PROOF:** Darren Mostyn ("How to use resolve SCOPES - In-depth with a Pro Colourist [part 1]") demonstrates expanding scopes out of the GUI with Cmd+Shift+W, resizing or moving them full-screen onto a second monitor, and switching to Quad View. ([source](https://www.youtube.com/watch?v=IwqucXqb2zY))
+
+### `VIS-169` — resolve_color_stabilizer_node_order (`PRIMARY`)
+- **DON'T:** DO NOT place DaVinci Resolve's Color Stabilizer OpenFX as the first node on an ungraded shot with fluctuating exposure or white balance.
+- **WHEN:** Fixing mid-shot exposure or white-balance shifts caused by a camera operator adjusting settings during a take (such as a drone shot).
+- **WHY:** Color Stabilizer expects the shot to already sit in a balanced tonal and color space; applying it before primary offset, lift/gain, and printer-light grading forces the stabilizer to match uncalibrated, potentially clipped or color-cast frames.
+- **PROOF:** Darren Mostyn ("How to Fix Exposure Changes EASILY - Pro Tutorial for Beginners [part 1]") builds a primary balance node (offset, green printer lights, lift, gain, saturation) and a highlights node before adding Color Stabilizer on node 3. ([source](https://www.youtube.com/watch?v=Wr_fiAxq-sE))
+
+### `VIS-170` — resolve_color_stabilizer_highlight_clipping (`PRIMARY`)
+- **DON'T:** DO NOT feed overexposed or clipped highlights into DaVinci Resolve's Color Stabilizer; pull down offset and run Highlight Recovery upstream first.
+- **WHEN:** Using DaVinci Resolve's Color Stabilizer on daylight or drone footage where waveform traces show clipped or overexposed sky highlights.
+- **WHY:** As Resolve's own manual warns, overexposed highlights lack distinguishable luminance detail across frames, causing Color Stabilizer to misread brightness shifts unless offset reduction and Highlight Recovery restore detail beforehand.
+- **PROOF:** Darren Mostyn ("How to Fix Exposure Changes EASILY - Pro Tutorial for Beginners [part 1]") cites the Resolve manual's warning against overexposed highlights, lowers offset to stop clipping on the waveform, and adds a dedicated Highlight Recovery node before stabilization. ([source](https://www.youtube.com/watch?v=Wr_fiAxq-sE))
+
+### `VIS-171` — exposure_drift_reference_frame_grading (`PRIMARY`)
+- **DON'T:** DO NOT build your primary exposure grade on an arbitrary or blown-out frame when preparing a drifting clip for Color Stabilizer.
+- **WHEN:** Setting the initial offset, lift, gamma, gain, and highlight recovery nodes on a shot whose exposure changes dynamically over time.
+- **WHY:** Balancing primaries on a frame with blown-out highlights leaves no sky or highlight texture to anchor recovery, whereas scrubbing first to a reference frame with visible highlight detail ensures clean headroom before stabilization equalizes the rest of the clip.
+- **PROOF:** Darren Mostyn ("How to Fix Exposure Changes EASILY - Pro Tutorial for Beginners [part 1]") scrubs through his drifting drone shot to locate a reference point where sky detail begins returning before dialing offset, green printer lights, gain, lift, and highlight recovery. ([source](https://www.youtube.com/watch?v=Wr_fiAxq-sE))
+
+### `VIS-172` — drone_footage_highlight_recovery_limits (`PRIMARY`)
+- **DON'T:** DO NOT expect Highlight Recovery in DaVinci Resolve to magically reconstruct blown skies on compressed consumer drone footage.
+- **WHEN:** Applying DaVinci Resolve's Highlight Recovery tool to rescue clipped sky regions in compressed drone video prior to Color Stabilizer.
+- **WHY:** Compressed drone codecs retain minimal highlight headroom once clipped, so Highlight Recovery only pulls back modest tonal texture rather than delivering raw-like dynamic range restoration.
+- **PROOF:** Darren Mostyn ("How to Fix Exposure Changes EASILY - Pro Tutorial for Beginners [part 1]") explicitly cautions while dialing Highlight Recovery on a real broadcast drone shot that it is drone footage so you will not get amazing results, only a modest improvement in detail. ([source](https://www.youtube.com/watch?v=Wr_fiAxq-sE))
+
 ### `VIS-022` — camera_optics (`ENCYC`)
 - **DON'T:** DO NOT aim multi-element zoom lenses toward the Sun or bright light sources without a lens hood or shade.
 - **WHEN:** Outdoor or backlit photography/cinematography with the Sun or bright lights in or near the frame.
@@ -883,7 +1003,7 @@
 - **WHY:** Tracking alters spacing uniformly over all characters in a run rather than adjusting individual glyph pairs, failing to equalize the two-dimensional blank area between asymmetric character pairs.
 - **PROOF:** Tracking-vs-kerning unequal pair-area spacing error ([source](https://en.wikipedia.org/wiki/Kerning))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (6)
 
 ### `VIS-061` — chart_multilingual_localization (`PRIMARY`)
 - **DON'T:** DO NOT localize data visualizations for non-English audiences by solely translating text labels while leaving English-centric chart conventions intact.
@@ -896,6 +1016,12 @@
 - **WHEN:** Color-grading dimly lit interior scenes where metallic gold surfaces render as greenish-brown.
 - **WHY:** Gold is not a standalone RGB color; human vision perceives color and metallic sheen on a relative basis, so shifting the object's hue alone without complementary contrasting colors around it fails to read as gold.
 - **PROOF:** Low-light church/temple gold grading analysis and Archimedes Lab relative color perception optical illusion reference showing isolated RGB shifts fail without complementary contrasting surroundings. ([source](https://video.stackexchange.com/questions/16631/how-to-color-grade-gold))
+
+### `VIS-161` — color_grading_creative_tradeoffs (`PRIMARY`)
+- **DON'T:** DO NOT prioritize stylized look elements like split-toning or background hues over natural, accurate skin tones.
+- **WHEN:** When applying creative power grades, LUTs, or split-toning (such as cyan shadows) to documentary or interview footage.
+- **WHY:** Audiences readily accept an unusual blue wall or red shirt, but even minor skin-tone distortion immediately signals that something is askew and makes the shot feel uncomfortable to watch.
+- **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') explaining that viewers accept a blue wall or red shirt but reject skewed skin, alongside Nick PKI dialing split-toning cyan key output down to 20%. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
 
 ### `VIS-038` — data_visualization (`ENCYC`)
 - **DON'T:** DO NOT assume an accurately plotted statistical graph prevents viewers from deriving false conclusions.

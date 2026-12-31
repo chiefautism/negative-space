@@ -1,4 +1,4 @@
-# Restaurants, Retail & Franchising (`65` constraints)
+# Restaurants, Retail & Franchising (`95` constraints)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -221,7 +221,7 @@
 - **WHY:** Raw stock counts and top-line sales conceal over-ordering relative to actual sell-through; only dividing cost of goods sold by average inventory exposes excessive inventory buildup relative to sales velocity.
 - **PROOF:** Standard inventory turnover accounting identity (COGS / average inventory). ([source](https://en.wikipedia.org/wiki/Inventory_turnover))
 
-## Tier A — Empirical Failure Modes & Postmortems (29)
+## Tier A — Empirical Failure Modes & Postmortems (53)
 
 ### `RETAIL-043` — restaurant_survival_modeling (`PRIMARY`)
 - **DON'T:** NEVER use a single pooled Cox proportional-hazards model to rule out neighborhood covariates in early-stage restaurant survival analysis
@@ -288,6 +288,150 @@
 - **WHEN:** Setting corporate-ownership governance targets across retail-focused or cross-border international franchise networks
 - **WHY:** Boundary-condition analyses demonstrate that brand equity's dampening effect on downstream vertical integration is systematically weaker in retail-focused franchises than in service-focused systems and weaker in systems with international presence.
 - **PROOF:** The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR boundary-condition heterogeneity across retail vs. service and international franchises) ([source](http://arxiv.org/abs/2508.06824v1))
+
+### `RETAIL-066` — restaurant_lease_occupancy_cost (`PRIMARY`)
+- **DON'T:** DO NOT sign a brick-and-mortar restaurant lease where rent exceeds 7% to 9% of projected sales.
+- **WHEN:** When negotiating commercial real estate leases and unit economics before opening a new restaurant.
+- **WHY:** Rent is a rigid fixed cost due identically in slow and busy months; exceeding the 7–9% rent-to-sales threshold starves operating cash flow and forces closure when early sales lag.
+- **PROOF:** Hengam Stanfield (Making Dough Restaurant Show, "5 RESTAURANT STARTUP MISTAKES to AVOID") identifying 7–9% of sales as the healthy rent ceiling that makes or breaks new restaurants. ([source](https://www.youtube.com/watch?v=wtq4frAhvVo))
+
+### `RETAIL-067` — restaurant_startup_cash_reserve (`PRIMARY`)
+- **DON'T:** NEVER open a brick-and-mortar restaurant without 6 to 12 months of fixed costs (rent, insurance, basic bills) saved in reserve.
+- **WHEN:** When finalizing startup capitalization and launch timing for an independent brick-and-mortar restaurant.
+- **WHY:** Restaurants require heavy upfront build-out spend and face volatile first-year sales; without 6–12 months of fixed-cost runway in cash, a slow ramp immediately triggers lease default and shutdown.
+- **PROOF:** Hengam Stanfield (Making Dough Restaurant Show) warning that 60–70% of small businesses fail within their first three years when upfront capital leaves no runway for fixed obligations. ([source](https://www.youtube.com/watch?v=wtq4frAhvVo))
+
+### `RETAIL-068` — restaurant_food_cost_procurement (`PRIMARY`)
+- **DON'T:** DO NOT leave food supplier pricing static or split orders without consolidating into a prime vendor and renegotiating items monthly or quarterly.
+- **WHEN:** During first-year restaurant operations when managing variable food costs with wholesale distributors.
+- **WHY:** Unlike rent and insurance, food cost is variable; failing to leverage consolidated purchase volume with a prime vendor and routinely renegotiate items forfeits vital margin needed to offset fixed overhead.
+- **PROOF:** Hengam Stanfield (Making Dough Restaurant Show) advising first-year owners to establish a prime vendor relationship and renegotiate specific items every month or quarter. ([source](https://www.youtube.com/watch?v=wtq4frAhvVo))
+
+### `RETAIL-069` — bar_pricing_and_promotions (`PRIMARY`)
+- **DON'T:** DO NOT run two-for-one alcohol promotions (such as $6 half-price margarita nights on $12 drinks) to chase traffic during a sales slump.
+- **WHEN:** When an established restaurant faces falling sales and tries to lure price-sensitive diners with deep drink discounts.
+- **WHY:** With restaurant net margins around 10% ($10 profit per $100 sold), discounting a $12 margarita to $6 wipes out beverage margin and cannibalizes guests who would have paid full price.
+- **PROOF:** TheRestaurantConsult hidden-camera audit by Kevin Maul at La Estrellita, where two-for-one margarita nights nearly sank the family restaurant amid a $30,000/month sales drop. ([source](https://www.youtube.com/watch?v=7ma2myDMgFs))
+
+### `RETAIL-071` — kitchen_portion_control (`PRIMARY`)
+- **DON'T:** NEVER allow kitchen staff to eyeball portions or use mismatched scoops instead of calibrated portion tools (such as a standardized 4-ounce scoop).
+- **WHEN:** During daily line service and prep plating in any restaurant operating on thin food-service margins.
+- **WHY:** At a 10% net margin, every unmeasured $0.25 of over-portioned food or plate waste requires $2.50 in additional gross food sales just to recover the lost profit.
+- **PROOF:** TheRestaurantConsult kitchen inspection at La Estrellita, where consultant Kevin Maul pulled out his own 4-oz scoop to expose inconsistent refried bean portioning and showed $0.25 waste equals $2.50 in sales. ([source](https://www.youtube.com/watch?v=7ma2myDMgFs))
+
+### `RETAIL-072` — walk_in_inventory_and_spoilage (`PRIMARY`)
+- **DON'T:** DO NOT leave perishable bar or kitchen produce (such as cases of limes) unrotated or unmonitored in the walk-in cooler until it rots.
+- **WHEN:** During receiving, walk-in cooler organization, and daily bar/kitchen inventory checks in a margin-constrained restaurant.
+- **WHY:** Spoiled produce is a 100% write-off of paid inventory that directly destroys the net profit of 10x its value in top-line menu sales, accelerating cash bleed in slow periods.
+- **PROOF:** TheRestaurantConsult walk-in cooler audit at La Estrellita, where Kevin Maul found a box of rotten limes and flagged it as $20 in lost sales thrown in the trash. ([source](https://www.youtube.com/watch?v=7ma2myDMgFs))
+
+### `RETAIL-073` — restaurant_financial_tracking (`PRIMARY`)
+- **DON'T:** NEVER operate a restaurant without knowing your exact monthly profit-or-loss number offhand without having to look it up later.
+- **WHEN:** During monthly operations and management reviews, especially when cash feels tight or guest counts soften.
+- **WHY:** Owners who equate handing out a meal for $5 at the register with making money—and ignore monthly P&L numbers—fail to catch silent hemorrhaging until cumulative losses exceed $100,000+ a year.
+- **PROOF:** Restaurant Expert Witness on-site diagnostic visits where failing owners losing $8,000, $20,000, $40,000, or $100,000/month could not state their monthly loss until digging through records. ([source](https://www.youtube.com/watch?v=TpAbrOKS9RY))
+
+### `RETAIL-075` — restaurant_architecture_and_layout (`PRIMARY`)
+- **DON'T:** NEVER hire a residential or general-purpose architect who has never designed a restaurant to lay out your kitchen, bar, and dining floor plan.
+- **WHEN:** During pre-construction architectural design and permitting before pouring the foundation of a new restaurant.
+- **WHY:** Architects without hospitality experience misallocate back-of-house workflow and seat capacity, locking in permanent throughput bottlenecks for kitchen, bar, and guest entry from opening day.
+- **PROOF:** The Restaurant Boss ("The Tale of Two Mexican Restaurants") describing an owner who hired a home architect, resulting in an undersized kitchen, undersized bar, crowded entry, and too few dining seats. ([source](https://www.youtube.com/watch?v=DRJoeW-jeIg))
+
+### `RETAIL-076` — buildout_sunk_cost_remediation (`PRIMARY`)
+- **DON'T:** DO NOT push forward with a known flawed restaurant layout during early construction out of reluctance to pay for redesign changes.
+- **WHEN:** When fatal capacity or workflow flaws (undersized kitchen, bar, or dining room) are spotted during foundation or framing work.
+- **WHY:** Refusing to absorb early remediation costs cements structural capacity limits into concrete; even strong food quality cannot overcome chronic bottlenecks and low seat turnover.
+- **PROOF:** The Restaurant Boss inspecting a Mexican restaurant while concrete was drying on the foundation; owners refused to spend money fixing the cramped layout and struggled from day one until closing. ([source](https://www.youtube.com/watch?v=DRJoeW-jeIg))
+
+### `RETAIL-078` — restaurant_exit_readiness_and_advisory (`PRIMARY`)
+- **DON'T:** DO NOT expect to exit by selling a distressed restaurant after ignoring your accountant, bookkeeper, and operational advisors.
+- **WHEN:** When burned-out or inexperienced owners list a financially troubled, high-turnover restaurant for sale.
+- **WHY:** Prospective buyers walk away from chaotic operations and neglected financials during due diligence; months of zero market interest end in forced closure with unpaid rent, wages, and vendor debt.
+- **PROOF:** The Restaurant Boss detailing a Mexican restaurant whose owners ignored their consultant, accountant, and bookkeeper, got zero buyer interest for 2–3 months, and closed owing landlord and staff. ([source](https://www.youtube.com/watch?v=DRJoeW-jeIg))
+
+### `RETAIL-079` — restaurant_cash_flow_accounting (`PRIMARY`)
+- **DON'T:** DO NOT treat monthly P&L profitability or booked reservations as proof that your restaurant can cover Friday payroll and supplier invoices.
+- **WHEN:** Reviewing end-of-month financial spreadsheets or signing a first-time restaurant lease while dining room covers and guest reviews look strong.
+- **WHY:** Paper profit on a spreadsheet does not equal liquid cash in the bank; restaurants with packed Friday nights and steady Tuesday crowds still run out of cash by month 11 when timing mismatches leave them unable to pay Friday payroll and force owners to juggle which supplier gets deferred.
+- **PROOF:** Why It Costs ("The Real Reason Most Restaurants Fail Within a Year") cites profitable bistros with 4.5-star reviews and two-week booking waitlists still shutting down under "closed for renovations" signs within 11 months due to profit-versus-cash gaps. ([source](https://www.youtube.com/watch?v=dcywUs8et14))
+
+### `RETAIL-080` — restaurant_working_capital_receivables (`PRIMARY`)
+- **DON'T:** NEVER count unpaid catering receivables as available operating cash when scheduling vendor payments and weekly payroll.
+- **WHEN:** Managing weekly restaurant liquidity while fulfilling off-premise catering orders billed on delayed payment terms.
+- **WHY:** Booked catering revenue inflates monthly paper profit before funds settle in the operating account, leaving the owner without liquid dollars to pay food distributors and hourly staff due immediately.
+- **PROOF:** Why It Costs ("The Real Reason Most Restaurants Fail Within a Year") explicitly warns that money owed by a catering client is not money you can pay a supplier with today, widening the cash gap that kills profitable-on-paper restaurants. ([source](https://www.youtube.com/watch?v=dcywUs8et14))
+
+### `RETAIL-081` — walk_in_inventory_liquidity (`PRIMARY`)
+- **DON'T:** DO NOT tie up working capital in excess walk-in food stock such as 15 cases of chicken just because inventory counts as an asset on the books.
+- **WHEN:** Placing bulk wholesale protein or perishable food orders when bank balances are tight despite busy dining room volume.
+- **WHY:** Surplus walk-in stock sits on accounting sheets as an asset rather than cash, masking bank account depletion and locking up working capital needed to meet weekly payroll and supplier invoices.
+- **PROOF:** Why It Costs ("The Real Reason Most Restaurants Fail Within a Year") uses "15 cases of chicken sitting in the walk-in" as a concrete trap where inventory looks like an asset on the books while draining cash in hand. ([source](https://www.youtube.com/watch?v=dcywUs8et14))
+
+### `RETAIL-082` — bar_inventory_shrinkage_tracking (`PRIMARY`)
+- **DON'T:** NEVER run a bar or restaurant purely as a hospitality service without systematically measuring and auditing physical liquor and food inventory.
+- **WHEN:** Operating daily bar and kitchen service or diagnosing why strong top-line sales still yield unexplained cash losses.
+- **WHY:** A bar is fundamentally a retail inventory business buying and selling physical goods; without item-level measurement and follow-up monitoring against benchmarks, overpouring, pricing gaps, food quality drift, and shrinkage bleed cash unseen.
+- **PROOF:** Dave Allred (Bar Patrol, Bar/Restaurant Breakthroughs Podcast Ep. 32) reports walking into hundreds of failing bars where owners complained about losing money while doing zero inventory measuring or benchmark monitoring, ignoring that bars are inventory businesses like 7-Eleven or Walmart. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-083` — draft_beer_pour_calibration (`PRIMARY`)
+- **DON'T:** NEVER assume bartenders know how to pour draft beer properly as "common sense" without hands-on training across cold versus warm glassware.
+- **WHEN:** Onboarding bartenders or spotting draft beers leaving the bar with zero head during service.
+- **WHY:** Owners mistake bar craft mechanics for universal common sense; bartenders who do not adjust pour angles and technique for ice-cold versus warm glasses consistently serve headless, flat-looking drafts that degrade guest experience and waste keg yield.
+- **PROOF:** Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) caught his bartenders pouring beer with no head and ran a Saturday hands-on training showing how pour technique must change depending on whether the glass is really cold or warmer. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-084` — bar_owner_operational_delegation (`PRIMARY`)
+- **DON'T:** DO NOT spend your ownership hours executing daily menial bar tasks without building written standards for hiring, training, inventory, and marketing.
+- **WHEN:** Running an independent bar or restaurant during early ownership when daily labor demands tempt the owner to cover shifts themselves.
+- **WHY:** Working inside daily tasks keeps shifts afloat without fixing unit economics or repeatability; without explicit, zero-ambiguity systems for staff execution, inventory, and finances, the operation stalls and risks insolvency within its first eight months.
+- **PROOF:** Nick Fosberg and Dave Allred (Bar/Restaurant Breakthroughs Podcast Ep. 32) contrast working "in" vs. "on" the business; Fosberg notes he nearly went bankrupt 8 months into owning his first bar before putting unambiguous systems and rules in place. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-085` — floor_staff_standards_enforcement (`PRIMARY`)
+- **DON'T:** DO NOT put servers on the floor without structured menu training, upselling instruction, and explicit rules governing shift breaks.
+- **WHEN:** Staffing dining room or bar shifts without documented onboarding rules and floor service checklists.
+- **WHY:** Without explicit floor standards, servers improvise guest interactions, disappear on unscheduled smoke breaks, fumble menu questions, and skip upselling, cutting check averages and eroding repeat guest visits.
+- **PROOF:** Dave Allred (Bar/Restaurant Breakthroughs Podcast Ep. 32) warns that without a formal training system and clear standards, servers go to tables doing their own thing, take smoke breaks, lack menu knowledge, and fail to upsell, driving guest churn. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-088` — post_visit_loyalty_feedback_loop (`PRIMARY`)
+- **DON'T:** DO NOT let guests leave after paying their bill without capturing post-visit feedback via table check-ins or automated 24-hour loyalty follow-ups.
+- **WHEN:** Closing out dining tabs or redeeming monthly loyalty promotions where dissatisfied guests might otherwise walk out silently.
+- **WHY:** Unhappy guests rarely volunteer complaints unprompted; without a systematic post-payment manager touchpoint or 24-hour automated follow-up, negative food or service issues go undetected and cause permanent silent customer attrition.
+- **PROOF:** Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) attaches unique IDs to monthly loyalty offers at KC's so redemptions trigger an automated email 24 hours later asking how the food and service were, or recommends owners/managers check tables right after payment. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-089` — restaurant_marketing_roi_tracking (`PRIMARY`)
+- **DON'T:** NEVER run generic newspaper or logo-and-price ads with no redemption tracking, nor quit marketing entirely to rely solely on word-of-mouth.
+- **WHEN:** Setting restaurant or bar promotion budgets or evaluating outside advertising proposals.
+- **WHY:** Untracked logo-and-price blasts burn cash with unknown return, pushing owners to abandon marketing altogether and rely on passive word-of-mouth—starving repeat traffic instead of running trackable, positive-ROI customer offers.
+- **PROOF:** Dave Allred and Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) warn against throwing money at unvetted pitches, running generic logo/specials/price ads, or quitting marketing for word-of-mouth instead of treating marketing as a measurable ROI investment like ID-tagged monthly loyalty offers. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-090` — first_year_cash_runway_reserve (`PRIMARY`)
+- **DON'T:** DO NOT open or acquire a bar or restaurant without dedicated financial backing sized to survive early operational dips and multi-month downturns.
+- **WHEN:** Capitalizing a new bar or restaurant opening or taking over an existing venue before systems and traffic stabilize.
+- **WHY:** New hospitality venues face steep early operational learning curves and cash-flow rollercoasters; undercapitalized owners exhaust liquidity during initial setbacks and close before stabilizing systems can pay off, contributing to the one-quarter to one-third year-one failure rate.
+- **PROOF:** Dave Allred (Bar/Restaurant Breakthroughs Podcast Ep. 32) identifies insufficient financial backing to survive tough times as a primary cause of bar failure, alongside Nick Fosberg recounting how he nearly went bankrupt 8 months into owning his first bar. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-091` — robotic_restaurant_unit_economics (`PRIMARY`)
+- **DON'T:** DO NOT spend millions developing special-purpose food-assembly robots for dishes humans can trivially assemble
+- **WHEN:** Evaluating automated kitchen hardware for simple assembly menu items like grain bowls in a fast-casual concept
+- **WHY:** Capital expenditure for bespoke robotics exceeds multiple years of annual salaries for an entire human-staffed restaurant, trapping the business in Juicero-style overhead that unit margins cannot pay back.
+- **PROOF:** HN veteran gamblor956 dissecting Mezli (YC W21) robotic grain-bowl restaurants and comparing their bespoke robotics CapEx to Juicero and multi-year full-restaurant payroll. ([source](https://news.ycombinator.com/item?id=26468204))
+
+### `RETAIL-092` — automated_kitchen_labor_modeling (`PRIMARY`)
+- **DON'T:** DO NOT model robotic restaurant labor as zero-headcount savings over minimum-wage line staff
+- **WHEN:** Building pro-forma operating margins for an automated or robotic fast-food restaurant deployment
+- **WHY:** Machines still require humans to clean facilities, maintain and service equipment, stand by for failure recovery, and transport units, and those specialized technicians command higher wages than the cheap line workers they replace.
+- **PROOF:** HN veteran gamblor956 in the Mezli (YC W21) Launch HN thread detailing the maintenance, cleaning, standby failure-response, and transport labor still required. ([source](https://news.ycombinator.com/item?id=26468204))
+
+### `RETAIL-093` — central_commissary_food_prep (`PRIMARY`)
+- **DON'T:** NEVER count front-end robotic assembly as end-to-end kitchen automation while ignoring central kitchen prep
+- **WHEN:** Projecting labor reduction for pod, kiosk, or robotic fast-casual concepts fed by a central commissary
+- **WHY:** The bulk of actual ingredient preparation still shifts upstream to human workers in a central food kitchen, meaning labor costs are relocated off-site rather than eliminated from unit economics.
+- **PROOF:** HN veteran gamblor956 pointing out in the Mezli (YC W21) thread that a central food kitchen with human workers still performs the bulk of actual food prep. ([source](https://news.ycombinator.com/item?id=26468204))
+
+### `RETAIL-095` — kitchen_equipment_automation_roi (`PRIMARY`)
+- **DON'T:** DO NOT dismiss single-task kitchen machines as ineffective just because remaining staff still perform 19 of 20 tasks
+- **WHEN:** Evaluating whether automated fryers, burger flippers, ordering kiosks, or ice cream machines reduce real workload
+- **WHY:** Humans perform dozens of tasks, and once a machine absorbs an intricate multi-step job—such as an ice cream machine automating five separate human tasks—operators stop counting that eliminated work and falsely conclude human workload did not drop.
+- **PROOF:** HN veteran JohnHaugeland in the Mezli (YC W21) Launch HN thread citing automatic fry machines, auto-flipped burgers, ordering kiosks, and ice cream machines. ([source](https://news.ycombinator.com/item?id=26468204))
 
 ### `RETAIL-005` — Big-Box Retail / Cross-Border Market Expansion (`ENCYC`)
 - **DON'T:** DO NOT execute a rapid, mass-scale international store rollout by bulk-acquiring legacy store leases and opening over 100 locations within two years before validating local assortment and pricing economics.
@@ -396,3 +540,41 @@
 - **WHEN:** Turnaround or location strategy in legacy urban retail corridors such as British high streets.
 - **WHY:** Post-war urban planning created structural spatial, supply, and occupancy mismatches long before e-commerce; blaming only online shopping causes operators to misdiagnose fixed urban-layout obsolescence and misallocate capital into structurally unviable high-street footprints.
 - **PROOF:** Historical analyses of Britain's "death of the high street" (including 5,214 UK retail failures affecting 109,407 employees in 2020) tracing failures to post-war planning alongside internet competition. ([source](https://en.wikipedia.org/wiki/Retail_apocalypse))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+
+### `RETAIL-070` — menu_engineering_and_guest_perception (`PRIMARY`)
+- **DON'T:** NEVER eliminate customary visible freebies (such as complimentary chips and salsa) to cut costs; steer orders via the menu's four visual focal points instead.
+- **WHEN:** When trying to lift check averages and net margins among budget-conscious guests without hurting repeat visits.
+- **WHY:** Removing expected free table items makes diners feel shortchanged and erodes goodwill, whereas placing high-margin items in the menu's four primary eye-scan zones boosts profit invisibly.
+- **PROOF:** TheRestaurantConsult turnaround audit by Kevin Maul at La Estrellita, showing how guest eyes track menu zones 1–4 while warning against cutting chips and salsa. ([source](https://www.youtube.com/watch?v=7ma2myDMgFs))
+
+### `RETAIL-074` — turnaround_intervention_timing (`PRIMARY`)
+- **DON'T:** DO NOT defer turnaround diagnostics or corrective site visits by 3 to 4 months (e.g., May to August/September) while actively bleeding cash each month.
+- **WHEN:** When leadership recognizes ongoing heavy monthly losses (e.g., $20,000–$100,000/month) and brings in turnaround help.
+- **WHY:** Treating an active financial hemorrhage as a routine scheduling item burns an extra $300,000–$400,000 in cash over a single summer and pushes the business past the point of rescue.
+- **PROOF:** Restaurant Expert Witness recounting a CEO losing $100,000/month who called in May with his business consultant yet asked to schedule the turnaround visit for August or September. ([source](https://www.youtube.com/watch?v=TpAbrOKS9RY))
+
+### `RETAIL-077` — owner_system_enforcement_and_turnover (`PRIMARY`)
+- **DON'T:** NEVER expect food quality or handed-over checklists to run a restaurant while owners refuse to actively manage and enforce systems on the floor.
+- **WHEN:** During launch and ongoing service when newly trained restaurant staff are given operational checklists and systems.
+- **WHY:** Without daily owner accountability, checklists go unused, service breaks down, customers get angry, and constant staff walkouts strip institutional memory until strong food quality can no longer mask the collapse.
+- **PROOF:** The Restaurant Boss case study of a Mexican restaurant "killing it day one" on great food where owners would not do the management work, leading to angry guests and daily staff walkouts. ([source](https://www.youtube.com/watch?v=DRJoeW-jeIg))
+
+### `RETAIL-086` — monthly_staff_meeting_compensation (`PRIMARY`)
+- **DON'T:** DO NOT skip recurring monthly all-staff training meetings or refuse to pay hourly staff to attend just to trim short-term payroll costs.
+- **WHEN:** Managing bar and restaurant teams where drink specs, service habits, and floor alignment drift over consecutive weeks.
+- **WHY:** Optional unpaid meetings reduce turnout among staff who need calibration most, whereas paid monthly all-staff meetings ensure everyone stays aligned on standards and micro-skills, preventing far costlier guest service errors.
+- **PROOF:** Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) initially held non-mandatory meetings with free food and drinks afterward, but explicitly warns that paying employees to attend monthly meetings solves far more problems in the long run. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-087` — staff_feedback_psychological_safety (`PRIMARY`)
+- **DON'T:** NEVER open staff meetings by berating employees for mistakes or creating a climate where workers fear trouble for speaking up.
+- **WHEN:** Leading monthly team meetings or investigating recurring service and kitchen breakdowns with frontline staff.
+- **WHY:** Frontline employees know what is actually breaking on the floor better than management; if owners scold them or create fear of retaliation, staff withhold ground-truth feedback and owners remain blind to fixable operational defects.
+- **PROOF:** Nick Fosberg and Dave Allred (Bar/Restaurant Breakthroughs Podcast Ep. 32) advise owners to start monthly meetings by asking "what can I do better as the owner/leader?" rather than scolding staff, because workers in the trenches see problems owners miss. ([source](https://www.youtube.com/watch?v=uj__t_4wfZI))
+
+### `RETAIL-094` — fast_food_shift_management (`PRIMARY`)
+- **DON'T:** DO NOT build a restaurant operating model on fungible, poorly paid staff without accounting for management burnout
+- **WHEN:** Staffing quick-service operations with young workers who lack track records and keep inconsistent schedules
+- **WHY:** Coordinating disposable, high-turnover employees turns store management into an overwhelming operational burden while still barely paying managers a living wage, hollowing out retention and career viability.
+- **PROOF:** HN veteran jfengel analyzing fast-food labor models built around fungible employees with inconsistent schedules and underpaid, overwhelmed managers. ([source](https://news.ycombinator.com/item?id=26468204))

@@ -1,4 +1,4 @@
-# Product Design, UX & Human Factors (`81` constraints)
+# Product Design, UX & Human Factors (`97` constraints)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -17,7 +17,7 @@
 - **WHY:** Allergic shoppers rely on standardized ingredient and "Contains" panels to verify safety—especially given widespread gluten-free and alternative-flour tortillas—so omitting "wheat" from the ingredient block breaks the consumer safety lookup path regardless of the front title.
 - **PROOF:** FDA Food Recall H-0231-2027 (Class II): Even though the retail package was named "Tortilleria Salazar Flour Tortillas" (24 oz flexible plastic bag, UPC 7 503007 867025), Salazar Tortilleria, LLC had to recall it because the ingredient statement omitted "wheat." ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0231-2027))
 
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (65)
 
 ### `UX-003` — accessibility_forms (`PRIMARY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.
@@ -295,6 +295,66 @@
 - **WHY:** Forcing strict "." delimiters in a single text box rejects unambiguous four-octet inputs like "1-2-3-4" or "1 2 3 4" during fast entry, creating avoidable validation failures where simple separator normalization would succeed.
 - **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): single-field IPv4 entry (Option 3) should accept "1-2-3-4" or "1 2 3 4" rather than strictly rejecting non-period separators. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
 
+### `UX-082` — newsroom_product_editorial_firewall (`PRIMARY`)
+- **DON'T:** DO NOT let advertisers or people in power pay to influence editorial work or build newsroom products designed to serve their needs instead of the audience.
+- **WHEN:** When developing journalism products, revenue streams, memberships, or sponsorships where business goals and editorial work intersect.
+- **WHY:** Letting paying advertisers or powerful actors shape editorial products breaches journalistic ethics and destroys audience trust, because the organization stops acting as an independent voice that informs and empowers readers.
+- **PROOF:** Knight Center talk 'What is product thinking?' emphasizes maintaining a firm firewall between business and editorial so advertisers and people in power cannot pay to influence coverage or dictate products built for their needs. ([source](https://www.youtube.com/watch?v=489qQpADIRw))
+
+### `UX-083` — newsroom_product_monetization_ethics (`PRIMARY`)
+- **DON'T:** DO NOT treat revenue generation and product profitability as inherently unethical or avoid evaluating how editorial products sustain newsroom jobs.
+- **WHEN:** When product managers and journalists in a newsroom evaluate subscriptions, newsletters, or memberships alongside strict editorial independence norms.
+- **WHY:** Equating all business thinking with unethical interference prevents teams from designing viable products or funding mechanisms, leaving the newsroom unable to pay staff, sustain operations, or keep pace with technology.
+- **PROOF:** Knight Center talk 'What is product thinking?' notes that preserving the editorial-business line does not make it unethical to build profitable products that fund newsroom jobs and organizational survival. ([source](https://www.youtube.com/watch?v=489qQpADIRw))
+
+### `UX-084` — local_news_coverage_resource_allocation (`PRIMARY`)
+- **DON'T:** DO NOT spend 8 hours of staff reporter time writing a local meeting story that only 200 people read without redesigning distribution or coverage economics.
+- **WHEN:** When allocating scarce newsroom reporting hours to public-accountability 'stories of record' such as local school board meetings.
+- **WHY:** Pouring heavy staff hours into coverage that reaches only ~200 readers fails to empower a broad public, gives advertisers no reason to buy against the story, and fails to prove enough common good to keep donors funding the newsroom.
+- **PROOF:** Knight Center talk 'What is product thinking?' highlights the local reporter spending 8 hours at a school board meeting for 200 readers—failing advertisers and donors—contrasted with Chicago City Bureau's citizen-powered Documenters program. ([source](https://www.youtube.com/watch?v=489qQpADIRw))
+
+### `UX-085` — desktop_navigation_architecture (`PRIMARY`)
+- **DON'T:** NEVER scale a mobile-only layout or hide primary navigation behind a hamburger icon on desktop viewports.
+- **WHEN:** When building responsive web layouts served to large desktop monitors alongside mobile viewports.
+- **WHY:** A small hamburger icon in a remote corner of a large screen loses visual salience compared to a phone viewport, adding an extra click and causing out-of-sight, out-of-mind neglect that drops menu usage.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) citing NNgroup usability studies showing desktop users interact with menus much less when hidden under a hamburger icon. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-087` — progressive_page_rendering (`PRIMARY`)
+- **DON'T:** NEVER allow late-downloading page components to shift already-rendered interactive elements during progressive page load.
+- **WHEN:** When rendering multi-component web pages asynchronously where interactive targets appear before all assets finish downloading.
+- **WHY:** Impatient users click immediately upon seeing a target rather than waiting for full render; if a late component shifts the layout mid-click, the literal coordinate registers on the newly shifted element and triggers the wrong page or action.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) referencing web usability studies conducted since 1994 showing users click visible items immediately before full load. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-089` — clipboard_and_text_selection (`PRIMARY`)
+- **DON'T:** NEVER disable cursor text selection or block native cut, copy, and paste operations via JavaScript event interception.
+- **WHEN:** When rendering product specifications, text, or comparison data that users evaluate across external tools or shortlists.
+- **WHY:** Cut, copy, and paste is the primary user-driven integration mechanism across applications; blocking cursor sweep selection stops buyers from pasting your details into external comparison shortlists, costing consideration and conversions.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) explaining how JavaScript restrictions on text selection break cross-application user shortlisting workflows. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-090` — form_input_validation (`PRIMARY`)
+- **DON'T:** NEVER reject spaces, hyphens, or parentheses in form fields for 16-digit credit cards, phone numbers, SSNs, PINs, or postal codes.
+- **WHEN:** When building checkout, identity verification, or address forms where users type or paste formatted numeric identifiers.
+- **WHY:** Forcing unspaced 16-digit entry breaks psychological chunking (groups of four digits) and blocks pasting formatted values from notes, spiking user entry errors and corrupting backend fulfillment data at high operational cost.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) detailing how strict no-space validation breaks 4-digit credit card chunking and causes expensive backend fulfillment errors. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-091` — web_typography_accessibility (`PRIMARY`)
+- **DON'T:** NEVER style body copy or interface text with low color contrast or small font sizes that force squinting.
+- **WHEN:** When setting typography scales and foreground-to-background contrast across web pages for general audiences aged 40+ or younger users.
+- **WHY:** Human eyesight begins declining noticeably around age 40, and even teenagers in usability studies refuse to lean forward and squint, making small low-contrast text the single most pervasive web accessibility failure.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) citing NNgroup usability studies with both users aged 40+ and teenagers who rejected tiny or low-contrast text. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-094` — homepage_carousel_discoverability (`PRIMARY`)
+- **DON'T:** NEVER place critical business or product content inside a homepage horizontal carousel.
+- **WHEN:** When deciding where to place primary value propositions, key offerings, or essential announcements on a homepage.
+- **WHY:** Horizontal carousels create a horizontal false floor and systematically suffer low engagement past the first slide, burying critical content where most visitors never click or swipe to discover it.
+- **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") warning that carousels inherently undermine content discoverability and struggle to engage users beyond the initial screen. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
+
+### `UX-095` — carousel_scroll_signifiers (`PRIMARY`)
+- **DON'T:** NEVER rely solely on tiny, low-contrast pagination dots to signify horizontal scrolling in a carousel.
+- **WHEN:** When implementing a horizontal carousel on a homepage or landing view where additional slides must be discovered.
+- **WHY:** Small, low-contrast dots lack visual salience against the background and fail as scroll signifiers, leaving users unaware more slides exist unless adjacent content bleeds off-screen or salient controls are present.
+- **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") demonstrating a homepage carousel whose small low-contrast bottom dots caused users to miss additional slides. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
+
 ### `UX-004` — alerting_human_factors (`ENCYC`)
 - **DON'T:** DO NOT flood clinical or industrial workspaces with continuous auditory alarms across multiple co-located monitoring devices.
 - **WHEN:** Multi-device clinical or control environments (hospitals, ICUs, nursing homes) operating simultaneous blood pressure machines, ventilators, and heart monitors.
@@ -349,7 +409,7 @@
 - **WHY:** Combining high prototype pricing ($1,500) with a face-mounted camera provokes intense public backlash and criticism over potential violations of existing privacy laws, collapsing consumer acceptance and forcing product withdrawal.
 - **PROOF:** Google Glass ($1,500 Explorer prototype with a 5-megapixel still/720p video camera) launched in 2013 and was pulled in January 2015—seven months after its UK release—following backlash over price and privacy-law concerns. ([source](https://en.wikipedia.org/wiki/Google_Glass))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (24)
+## Tier B — Behavioral, Cognitive & Social Mechanics (30)
 
 ### `UX-045` — forms (`PRIMARY`)
 - **DON'T:** DO NOT split a single continuous number (such as a 16-digit credit card number) into multiple auto-advancing input boxes on desktop forms.
@@ -410,6 +470,42 @@
 - **WHEN:** When rendering promotional claim bars or deal-allocation badges without a disclosed total cap and real-time redemption ledger.
 - **WHY:** High depletion percentages without a stated denominator fabricate an illusion of an exhaustible quota ceiling, coercing rushed decisions via fear of missing out while preventing users from verifying whether offer capacity is actually finite.
 - **PROOF:** yamanalab/ec-darkpattern dataset.tsv page_id 1111 ("80% offers claimed. Hurry up!", Scarcity) ([source](https://github.com/yamanalab/ec-darkpattern/blob/master/dataset/dataset.tsv))
+
+### `UX-086` — above_the_fold_layout (`PRIMARY`)
+- **DON'T:** NEVER fill the entire initial viewport above the fold with a single full-screen hero image and a lone generic CTA button.
+- **WHEN:** When designing a website landing page or homepage meant to communicate capabilities and invite scrolling.
+- **WHY:** Filling 100% of the initial screen creates an illusion of completeness—functioning like a legacy splash screen—so visitors fail to realize the page scrolls and miss multiple site choices and offerings.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) comparing full-viewport hero images with a single "start here" button to dot-com-era splash screens. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-088` — iconography_and_action_labeling (`PRIMARY`)
+- **DON'T:** NEVER ship standalone command or feature icons without an accompanying single-word text label.
+- **WHEN:** When designing toolbar controls, commands, or ambiguous symbols across web application interfaces.
+- **WHY:** Different sites reuse identical icons for different meanings and abstract commands are hard to depict pictorially; fearing severe consequences like messaging 10,000 people or placing an expensive order, users refuse to click unlabeled icons.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) highlighting cross-site icon ambiguity (such as heart icons) and user hesitation around unlabeled actions. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-092` — hypertext_information_scent (`PRIMARY`)
+- **DON'T:** NEVER label a link so it promises one format or resource (like an article or white paper) while routing to a video, slideshow, or registration gate.
+- **WHEN:** When authoring anchor text, navigation links, and resource CTAs on content-heavy or lead-generation web pages.
+- **WHY:** Every link acts as a concrete promise to the user; substituting an unexpected media format or a surprise registration screen breaks expectations and destroys trust, causing immediate abandonment.
+- **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) on misleading links promising a white paper or article but delivering a registration wall, video, or slideshow. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
+
+### `UX-093` — homepage_scroll_affordance (`PRIMARY`)
+- **DON'T:** NEVER let a background image or animation cleanly terminate at the bottom viewport edge without peeking content below the fold.
+- **WHEN:** When designing responsive homepages tested across the most commonly used screen sizes and devices.
+- **WHY:** A visually complete initial frame creates a false floor where a bright CTA button captures user attention, causing visitors to overlook the subtle browser scrollbar and miss all content below the fold.
+- **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") citing Lemonade's homepage animation video and pink CTA button creating a false floor that hides below-the-fold content. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
+
+### `UX-096` — navigation_pattern_conventions (`PRIMARY`)
+- **DON'T:** NEVER relocate standard homepage navigation to unconventional edges like the bottom of the screen just to optimize reach or novelty.
+- **WHEN:** When designing mobile-first or cross-device homepages where teams consider experimental navigation layouts.
+- **WHY:** Under Jakob's Law, users spend most of their time on other websites and transfer those expectations; unconventional layouts force extra explanation, add unnecessary cognitive load, and slow comprehension.
+- **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") analyzing Uniqlo's mobile-first bottom navigation buttons on its homepage, which caused user confusion despite easier reach. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
+
+### `UX-097` — homepage_visual_hierarchy (`PRIMARY`)
+- **DON'T:** NEVER give multiple competing homepage blocks equal visual emphasis without a single dominant focal point.
+- **WHEN:** When composing a homepage that surfaces numerous links, content blocks, and calls to action at once.
+- **WHY:** When everything on the page is emphasized equally, nothing stands out—overwhelming visitors without a clear visual hierarchy or entry focal point and failing the screen test.
+- **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") recommending a visual hierarchy screen test because equal emphasis across competing homepage elements overwhelms users. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
 
 ### `UX-040` — affordance_communication (`ENCYC`)
 - **DON'T:** DO NOT ship objects or interfaces lacking perceptible affordances and intuitive guidance, nor blame resulting operational failures on user incompetence.

@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`222` constraints)
+# Piloting, IFR/IMC & ATC (`268` constraints)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (213)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (236)
 
 ### `AVIA-006` — aircraft_turnaround_maintenance_isolation (`PRIMARY`)
 - **DON'T:** Do NOT re-engage a tagged-out circuit breaker on a faulted dual-channel FQIS processor during an aircraft turnaround to verify an earlier diagnosis without restoring single-channel isolation (or grounding the aircraft if gauges remain blank).
@@ -1079,6 +1079,144 @@
 - **WHY:** The Indiana Supreme Court held that Indiana rejects depecage and the Restatement (Second) policy-analysis component, creating a true conflict with D.C. choice-of-law rules and preventing fragmented issue-by-issue application of D.C. law.
 - **PROOF:** Simon v. United States, 805 N.E.2d 798 (Ind. 2004) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `AVIA-223` — aircraft_heavy_maintenance_pylon_rigging (`PRIMARY`)
+- **DON'T:** NEVER remove an underwing engine pylon with the jet engine still attached using a forklift to bypass unbolting the engine first.
+- **WHEN:** During C-check structural maintenance or pylon bearing servicing on a DC-10 where hundreds of connections link engine to pylon.
+- **WHY:** Supporting and maneuvering the combined engine-pylon mass on a forklift saves roughly 200 man-hours but damages the wing flange assembly, initiating a fatigue crack that fractures under takeoff rotation loads two months later.
+- **PROOF:** Pilot Debrief (Hoover) analysis of the May 25, 1979 American Airlines Flight 191 DC-10 crash (NTSB investigation), where mechanics used a forklift during a C-check two months earlier to save ~200 man-hours instead of removing the engine from the pylon before removing the pylon from the wing. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-225` — multi_engine_takeoff_loss_of_control (`PRIMARY`)
+- **DON'T:** DO NOT blindly hold standard V2 climb pitch after a violent takeoff jolt if asymmetric wing hydraulic loss could retract the leading-edge slats.
+- **WHEN:** After takeoff rotation (145 knots) on a multi-engine jet when thrust loss and yaw follow a loud metallic crack and dead flight displays.
+- **WHY:** Bled hydraulic pressure allows the damaged wing's slats to retract, raising its stall speed from 124 knots to 159 knots—6 knots above V2 (153 knots)—causing an immediate unrecoverable roll into a 90-degree bank and ground impact.
+- **PROOF:** Pilot Debrief (Hoover) breakdown of American Airlines Flight 191, where FO James Dillard pitched to hold V2 (153 knots) per standard engine-out training after No. 1 engine separation severed left-wing hydraulics, stalling the slatless left wing at 325 ft AGL and crashing 31 seconds after liftoff. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-226` — cockpit_instrumentation_stall_warning (`PRIMARY`)
+- **DON'T:** NEVER assume the absence of a stick shaker means your wing is safely above stall speed after major structural or electrical-bus damage.
+- **WHEN:** Climbing after an airframe or pylon separation event in a cockpit where only one pilot position has a stick shaker installed.
+- **WHY:** Severed wing wiring can simultaneously kill the stall warning system and blank the captain's displays while the first officer's side lacks any stick shaker, leaving the flying pilot with zero tactile warning before stall.
+- **PROOF:** Pilot Debrief (Hoover) on American Airlines Flight 191, explaining that severed electrical wiring from the detached pylon disabled the stall warning system and blanked the captain's displays while no stick shaker was installed on the first officer's side. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-228` — multi_engine_takeoff_abort_decision (`PRIMARY`)
+- **DON'T:** NEVER abort a takeoff once V1 (139 knots) is called, and DO NOT take the Pilot Monitoring's hand off the throttles prior to V1.
+- **WHEN:** During the takeoff acceleration roll on a 10,000-foot runway between setting takeoff thrust and reaching V1 decision speed.
+- **WHY:** The Pilot Monitoring guards the throttles specifically to execute any pre-V1 abort instantaneously; once V1 passes, insufficient runway remains to stop safely, requiring the crew to take the jet airborne.
+- **PROOF:** Pilot Debrief (Hoover) detailing AA Flight 191's Runway 32R takeoff procedure where Captain Walter Lux (PM) kept his hand on the throttles after takeoff thrust was set until calling V1 at 139 knots and Rotate at 145 knots. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-231` — aircraft_structural_decompression_control (`PRIMARY`)
+- **DON'T:** DO NOT treat a survived in-flight cargo-door blowout as acceptable proof that floor-routed flight controls can survive rapid decompression.
+- **WHEN:** Evaluating fleet airworthiness after a rear cargo door opens in flight, causing rapid cabin decompression and cable damage.
+- **WHY:** Rapid decompression collapses the cabin floor onto control cables and can knock out the tail engine; surviving one close call (AA96) without eliminating the failure mode leaves the fleet exposed to a fatal repeat (THY981).
+- **PROOF:** Pilot Debrief (Hoover) citing the 1972 American Airlines Flight 96 DC-10 cargo-door blowout near Detroit (damaged flight control cables and lost No. 2 engine, safely landed) followed two years later by the fatal 1974 Turkish Airlines Flight 981 Paris crash from the same door failure. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-233` — high_altitude_jet_climb_aerodynamics (`PRIMARY`)
+- **DON'T:** DO NOT apply large, aggressive pitch inputs during climbout toward maximum operating altitude in a CRJ-200.
+- **WHEN:** Climbing an empty, lightly loaded regional jet late at night toward its maximum certified ceiling.
+- **WHY:** Large pitch excursions at high altitude bleed airspeed into a thin stall margin, driving the aircraft into a fully developed stall, over 80-degree bank angle, and dual-engine failure with healthy systems.
+- **PROOF:** Mentour Pilot breakdown of Pinnacle Airlines Flight 3701 (Bombardier CRJ-200), explaining that several large pitch inputs during climbout drove the aircraft to its maximum altitude in a fully developed stall on an over-80-degree left bank with both engines failed despite healthy aircraft systems. ([source](https://www.youtube.com/watch?v=DCMmCekKO_c))
+
+### `AVIA-235` — jet_thrust_reverser_operations (`PRIMARY`)
+- **DON'T:** NEVER initiate a go-around after deploying thrust reversers on landing rollout.
+- **WHEN:** During landing rollout on a transport-category jet once reverser levers have been actuated to deploy the thrust reversers.
+- **WHY:** Reverser mechanisms take significant time to move from deployed back to idle, stow, and lock before engines can spool up to takeoff thrust, risking runway overrun; lifting off while buckets are still open also cuts hydraulic stow power via the air/ground interlock.
+- **PROOF:** Mentour Pilot on Pacific Western Airlines Flight 314 (Boeing 737-200): Boeing's 1977 FCOM warning and industry-wide prohibition after reverser deployment because lifting off leaves reversers stuck open with high overrun risk. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-236` — thrust_reverser_lockout_design (`PRIMARY`)
+- **DON'T:** DO NOT rely on a rotating mechanical cam rather than a binary electrical solenoid to lock out forward thrust while reverser doors are open.
+- **WHEN:** Designing or operating mechanical forward-thrust interlocks on bucket-style jet thrust reversers.
+- **WHY:** Unlike a binary solenoid that strictly blocks forward thrust until doors are closed, a rotating cam creates continuous intermediate positions that progressively release the throttle lockout as doors approach stowage, permitting forward thrust before the buckets are locked shut.
+- **PROOF:** Mentour Pilot analysis of the Boeing 737-200 bucket reverser lockout flaw in PWA Flight 314, where a mechanical cam allowed proportional forward thrust as doors approached stowage. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-237` — air_ground_interlock_operations (`PRIMARY`)
+- **DON'T:** DO NOT allow the main landing gear to lift off the runway before verifying thrust reverser bucket doors are fully stowed and locked.
+- **WHEN:** Transitioning from thrust-reverser deployment back toward flight on aircraft equipped with weight-on-wheels hydraulic cutoffs.
+- **WHY:** As soon as main-gear weight-on-wheels switches sense the aircraft is airborne, the air/ground interlock cuts hydraulic power to the reverser door actuators to prevent in-flight deployment—leaving any un-stowed reverser buckets hydraulically trapped open in flight.
+- **PROOF:** Mentour Pilot on PWA Flight 314 (737-200): Boeing issued a 1977 FCOM caution that weight-on-wheels switches cut hydraulic door-actuating power upon liftoff, stranding open reversers in flight. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-238` — uncontrolled_airport_ground_separation (`PRIMARY`)
+- **DON'T:** NEVER use en-route ATC-estimated Initial Approach Fix arrival times to separate snowplows or ground vehicles from landing aircraft at uncontrolled airports.
+- **WHEN:** Coordinating runway snow removal or vehicle clearing between en-route ATC and an airport advisory station during continuous snowfall.
+- **WHY:** Without standardized ETA rules or carrier-specific profile knowledge, ATC can overpredict arrival times by 10+ minutes; because those ETAs were never built for vehicle separation, pulling a snowplow 5 minutes before ATC's inflated ETA puts the plow on the runway at touchdown.
+- **PROOF:** Mentour Pilot on PWA Flight 314 (1978): Calgary ATC predicted a 13:05 arrival instead of the actual 25-minute 12:55 arrival, causing Cranbrook Air Radio to keep a snowplow on the runway until 13:00. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-244` — pressurized_airframe_control_routing (`PRIMARY`)
+- **DON'T:** DO NOT route primary flight-control cables or critical engine controls through fuselage floors vulnerable to rapid decompression from cargo-door failure.
+- **WHEN:** Designing pressurized multi-engine airliner cargo-door latches and under-floor control-cable pathways.
+- **WHY:** When a lower cargo door blows open in flight, explosive cabin decompression collapses the cabin floor above it, simultaneously severing or jamming primary flight-control cables and disabling adjacent engine systems.
+- **PROOF:** Pilot Debrief (Hoover) citing DC-10 precursors to AA 191: American Airlines Flight 96 (1972) and Turkish Airlines Flight 981 (1974), where rear cargo doors blew open, damaging flight-control cables and knocking out engine two. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-245` — rotation_structural_anomaly_triage (`PRIMARY`)
+- **DON'T:** DO NOT assume two remaining healthy engines guarantee controlled climb at V2 after a loud metallic crack and airframe jolt at takeoff rotation.
+- **WHEN:** Experiencing an unexplained impact sound and violent jolt at takeoff rotation in a multi-engine jet where wing engines sit outside cockpit view.
+- **WHY:** Pilots cannot visually verify underwing pylon separation and may lose CVR/electrical clues instantly; relying purely on normal engine-out V2 climb assumptions can mask severe wing configuration or aerodynamic damage that overwhelms full opposite aileron and rudder within 325 feet AGL.
+- **PROOF:** Pilot Debrief (Hoover) on American Airlines Flight 191 (DC-10): left engine and pylon tore off unseen over the wing at rotation while CVR went silent; despite two normal engines at 153-kt V2, the jet rolled 90 degrees left at 325 ft AGL despite full right aileron and rudder. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-246` — engine_out_v2_climb_profile (`PRIMARY`)
+- **DON'T:** NEVER lower the nose to accelerate or reconfigure high-lift devices below engine-out acceleration altitude (800 feet AGL) while climbing at V2.
+- **WHEN:** Climbing immediately after takeoff following an engine-loss or severe thrust-anomaly event at rotation.
+- **WHY:** V2 (e.g., 153 knots) is the minimum engine-out safety climb speed; pitching down prematurely to accelerate or clean up flaps/slats below 800 feet AGL bleeds altitude and aerodynamic stall margin close to the ground.
+- **PROOF:** Pilot Debrief (Hoover) on AA Flight 191: First Officer James Dillard pitched to hold the 153-knot V2 engine-out safety speed, intending to climb to at least 800 feet AGL before lowering the nose to accelerate and reconfigure. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-247` — multi_crew_takeoff_v1_protocol (`PRIMARY`)
+- **DON'T:** NEVER attempt a rejected takeoff once V1 decision speed is reached, and DO NOT remove Pilot Monitoring throttle guard before V1 is called.
+- **WHEN:** Conducting a multi-crew jet takeoff roll on a finite runway (e.g., 10,000 feet) with assigned Pilot Flying and Pilot Monitoring abort duties.
+- **WHY:** The Pilot Monitoring must guard throttles until V1 (139 knots) to execute an immediate abort; past V1, runway stopping distance is no longer guaranteed, so aborting risks a catastrophic high-speed overrun even if an anomaly occurs at rotation.
+- **PROOF:** Pilot Debrief (Hoover) on AA Flight 191: Captain Walter Lux (PM) kept his hand on the throttles from takeoff thrust setting until calling V1 at 139 knots, after which the crew committed to takeoff and rotated at 145 knots. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-248` — heavy_maintenance_engine_pylon (`PRIMARY`)
+- **DON'T:** NEVER remove an aircraft engine and wing pylon together as one unit with a forklift when the manufacturer manual requires detaching the engine first.
+- **WHEN:** During a C-check or pylon bearing repair when disconnecting hundreds of engine-to-pylon lines tempts technicians to unbolt only three wing bolts.
+- **WHY:** Supporting the combined engine-and-pylon weight on a forklift induces unapproved stresses into the wing flange assembly, creating a hidden crack that propagates over flight cycles until the pylon breaks off on takeoff.
+- **PROOF:** Pilot Debrief breakdown of American Airlines Flight 191 (DC-10): mechanics used an unapproved forklift workaround during a C check two months prior to save ~200 man-hours, cracking the wing flange so the left engine and pylon tore off at takeoff. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-251` — flight_control_hydraulic_design (`PRIMARY`)
+- **DON'T:** DO NOT design or operate leading-edge wing slats that retract automatically upon hydraulic pressure loss without positive mechanical retention.
+- **WHEN:** During takeoff rotation at V2 speed if an engine or pylon separation severs wing hydraulic lines and bleeds pressure out.
+- **WHY:** Uncommanded retraction of one wing's slats spikes its stall speed above V2 (from 124 kt to 159 kt versus a 153 kt V2 on the DC-10), stalling that wing while the opposite slatted wing keeps lifting and rolls the aircraft.
+- **PROOF:** Pilot Debrief analysis of American Airlines Flight 191 (DC-10): pylon separation severed wing hydraulic lines, bleeding pressure so left slats retracted and raised left-wing stall speed from 124 kt to 159 kt—6 kt above the 153 kt V2. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-252` — cockpit_stall_warning_redundancy (`PRIMARY`)
+- **DON'T:** DO NOT omit a stall-warning stick shaker on the first officer's side or route all stall-warning and captain-instrument power through one pylon area.
+- **WHEN:** When certifying or flying commercial jets whose takeoff V2 climb profile has no margin if wing damage forces a slat retraction.
+- **WHY:** Severed wing wiring simultaneously blanks the captain's instruments and disables the sole stick shaker, leaving pilots pitching to V2 with zero tactile stall warning and no cue to lower the nose before rolling inverted.
+- **PROOF:** Pilot Debrief on American Airlines Flight 191: torn wiring from engine/pylon separation killed the captain's displays and stall warning while no stick shaker was installed on the first officer's side, leaving the crew flying 153 kt V2 into a 159 kt stall unwarned. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-254` — flight_control_rigging_verification (`PRIMARY`)
+- **DON'T:** NEVER clear an EICAS "Flight Controls No Dispatch" alert after cable replacement using only computer module tests without checking surface movement from the yoke.
+- **WHEN:** During post-maintenance power-up and troubleshooting after a C2 check or service bulletin that replaced primary aileron control cables.
+- **WHY:** Flight-control computer diagnostics and static physical continuity checks cannot detect reversed roll polarity; only watching aileron deflection against cockpit yoke input catches crossed mechanical rigging.
+- **PROOF:** Mentour Pilot on Air Astana Flight 1388 (Embraer 190-100LR maintained at OGMA in Portugal): after aileron cable replacement triggered "Flight Controls No Dispatch", technicians tested flight control modules and physical connections without checking how the ailerons moved when the yoke was moved. ([source](https://www.youtube.com/watch?v=5ywaMkMTwWk))
+
+### `AVIA-258` — engine_out_glide_management (`PRIMARY`)
+- **DON'T:** DO NOT intentionally reduce airspeed to near stall during an engine-out emergency instead of pitching for glide toward a reachable landing strip.
+- **WHEN:** Immediately following an in-flight engine failure while maneuvering within gliding distance of suitable landing strips or open terrain.
+- **WHY:** Slowing near stall causes the propeller to stop turning over rather than windmilling, destroys controllable glide performance toward nearby landing strips, and leaves the aircraft on the edge of an unrecoverable departure.
+- **PROOF:** HN Veteran K0balt (pilot) dissecting the engine-out sequence in 'FAA investigating controversial crash video' where the pilot slowed near stall despite nearby strips along the river. ([source](https://news.ycombinator.com/item?id=29729307))
+
+### `AVIA-260` — propeller_windmill_restart (`PRIMARY`)
+- **DON'T:** DO NOT pull the mixture back and slow down on a fixed-pitch piston single like a Cessna 150 Aerobat unless you intend to stop the propeller.
+- **WHEN:** Troubleshooting an engine issue or practicing simulated engine-out procedures in flight on a Cessna 150 Aerobat or similar light piston aircraft.
+- **WHY:** Pulling mixture while bleeding airspeed arrests windmilling completely; once the propeller stops rotating, airflow at normal glide speed cannot restart it and you must dive steeply—sacrificing critical altitude—just to get it spinning again.
+- **PROOF:** HN Veteran mannykannot reporting supervised training experience on a Cessna 150 Aerobat in 'FAA investigating controversial crash video'. ([source](https://news.ycombinator.com/item?id=29729307))
+
+### `AVIA-261` — avionics_automation_training (`PRIMARY`)
+- **DON'T:** NEVER omit dedicated crew training for an automated flight-control system or bury it in manuals on the assumption that its failure matches generic runaway-stabilizer drills.
+- **WHEN:** Certifying or qualifying flight crews on new aircraft variants (such as the 737 MAX 8 with MCAS) whose automation only activates in narrow regimes like manual flight, flaps up, and high angle of attack.
+- **WHY:** When a system activates unexpectedly outside crew mental models due to sensor faults, pilots unaware of its existence and trigger conditions cannot diagnose why generic runaway-stabilizer checklists fail to resolve repeated trim inputs, leading to loss of control.
+- **PROOF:** HN Veteran janoc analyzing MCAS documentation and runaway-stabilizer training assumptions in 'Ethiopian Max Crash Simulator Scenario Stuns Pilots'. ([source](https://news.ycombinator.com/item?id=19902068))
+
+### `AVIA-262` — fly_by_wire_reversion (`PRIMARY`)
+- **DON'T:** DO NOT assume a fly-by-wire airliner gives pilots full manual reversion control authority if the primary flight computers fail.
+- **WHEN:** Operating or designing contingency procedures for fly-by-wire commercial aircraft (such as Airbus platforms) experiencing multi-computer or flight-law failures.
+- **WHY:** Unlike mechanically linked aircraft, fly-by-wire platforms only provide minimal manual reversion when computers drop offline, making it extremely difficult for pilots to insert themselves directly back into the control loop during severe upsets.
+- **PROOF:** HN Veteran janoc on minimal Airbus manual reversion and computer failure recovery in 'Ethiopian Max Crash Simulator Scenario Stuns Pilots'. ([source](https://news.ycombinator.com/item?id=19902068))
+
+### `AVIA-268` — aerodynamic_stall_recovery (`PRIMARY`)
+- **DON'T:** NEVER pull back on the yoke or stick to pitch up when the aircraft enters an aerodynamic stall, regardless of instinctive panic.
+- **WHEN:** Experiencing a stall warning or aerodynamic stall during approach, icing, or high-stress flight-deck emergencies.
+- **WHY:** Pulling up is the natural human intuition in a crisis, and under high stress poorly conditioned pilots revert to that reflex; pitching up increases angle of attack, deepens the stall instead of unloading the wing to regain airspeed, and causes fatal loss-of-control crashes.
+- **PROOF:** HN Veteran skookumchuck in 'The Colgan Air disaster was a milestone in aviation safety' explaining stall-induced pull-up reversion at the air-carrier level. ([source](https://news.ycombinator.com/item?id=19144957))
+
 ### `AVIA-001` — aircraft_fuel_systems (`ENCYC`)
 - **DON'T:** DO NOT feed an engine from an empty fuel tank while usable fuel remains in another tank, and DO NOT equate fuel-system power loss solely with empty tanks.
 - **WHEN:** In-flight engine power loss or stoppage in multi-tank internal-combustion aircraft with fuel still aboard.
@@ -1283,7 +1421,103 @@
 - **WHY:** Radiation inversions and local terrain obstacles decouple air layers, creating steep changes in wind speed or direction over a short vertical or horizontal distance that abruptly alter aircraft control response.
 - **PROOF:** Radiation-inversion vertical wind shear under clear skies and calm winds ([source](https://en.wikipedia.org/wiki/Wind_shear))
 
-## Tier A — Empirical Failure Modes & Postmortems (4)
+## Tier A — Empirical Failure Modes & Postmortems (20)
+
+### `AVIA-224` — airline_maintenance_procedures_compliance (`PRIMARY`)
+- **DON'T:** DO NOT adopt an unapproved structural maintenance shortcut simply because competing airlines use it without incident.
+- **WHEN:** Evaluating shop-floor time-saving workarounds that deviate from the airframe manufacturer's published servicing manual.
+- **WHY:** Unapproved shortcuts bypass engineering load tolerances and propagate hidden structural damage across multiple operators' fleets until a catastrophic failure forces an emergency fleetwide FAA grounding.
+- **PROOF:** Pilot Debrief (Hoover) on American Airlines Flight 191, noting that other airlines copied the unapproved forklift engine-pylon removal procedure to save time and money until the crash forced the first FAA grounding of an entire large commercial jet fleet (138 US DC-10s). ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-227` — abnormal_procedures_situational_awareness (`PRIMARY`)
+- **DON'T:** DO NOT diagnose sudden takeoff yaw, thrust loss, and blanked instruments as a routine engine failure just because no fire is visible.
+- **WHEN:** During initial climbout on an airliner whose wing-mounted engines cannot be seen directly from the flight deck.
+- **WHY:** Because pilots cannot visually inspect underwing nacelles, physical pylon separation presents like an ordinary engine flameout while secretly severing flight-control hydraulics, slat actuators, and stall warning wires.
+- **PROOF:** Pilot Debrief (Hoover) on American Airlines Flight 191, noting the crew could not see the missing No. 1 engine from the cockpit and likely treated the yaw, lost thrust, and blanked captain's displays as a standard engine failure while left-wing hydraulics bled out. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-230` — aviation_accident_investigation_metallurgy (`PRIMARY`)
+- **DON'T:** NEVER announce a single recovered wreckage part as the probable cause of a crash before laboratory metallurgy confirms how and when it failed.
+- **WHEN:** Within the first 48 hours of an aviation crash investigation when prominent fractured hardware is found on the runway.
+- **WHY:** Premature public speculation mistakes impact damage for the root cause—the sheared titanium pylon bolt shown to the press two days after AA191 actually snapped only when the engine hit the runway, not during flight.
+- **PROOF:** Pilot Debrief (Hoover) recounting how the NTSB vice chairman held up a sheared titanium bolt at a press conference two days after AA Flight 191 crashed as the suspected cause, only for Washington DC lab testing days later to prove it snapped on runway impact. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-239` — airline_dispatch_eta_coordination (`PRIMARY`)
+- **DON'T:** DO NOT restrict accurate company-internal arrival ETAs to passenger-handling ground staff when flying into non-towered airports with active runway maintenance.
+- **WHEN:** Operating predictable short-haul sectors (such as 25-minute scheduled hops) into uncontrolled airports undergoing snow clearing.
+- **WHY:** Airline ops often know arrival times within 1 minute based on routine flight times, whereas external ATC may transmit estimates off by 10 minutes; keeping the accurate ETA siloed inside passenger handling deprives runway vehicle controllers of critical conflict timing.
+- **PROOF:** Mentour Pilot on PWA Flight 314: PWA Calgary ground staff passed Cranbrook counterparts an ETA accurate within 1 minute for passenger handling, while Cranbrook Air Radio only received Calgary ATC's 10-minute-late 13:05 estimate. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-240` — non_towered_instrument_approach_comms (`PRIMARY`)
+- **DON'T:** DO NOT omit direct flight-crew arrival time updates to an uncontrolled airport's air radio station during active snowplow operations.
+- **WHEN:** Conducting an instrument approach into a non-towered destination with advisory radio during active winter runway clearing.
+- **WHY:** Advisory air radio operators lack control-tower authority over en-route ATC estimates and default to recalling ground vehicles against whatever ETA ATC relayed—leaving the flight crew's own radio call as the only warning of an early arrival.
+- **PROOF:** Mentour Pilot on Cranbrook Air Radio in PWA Flight 314: the 5-year veteran operator knew Calgary ETAs were unreliable, yet without a crew update he only had Calgary's 13:05 ETA to recall the snowplow at 13:00. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-241` — winter_runway_clearing_procedures (`PRIMARY`)
+- **DON'T:** NEVER enforce a narrow 5-minute snowplow recall buffer from an unstandardized advisory manual without verifying upstream ATC ETA error bounds.
+- **WHEN:** Setting ground-vehicle exit margins during continuous snowfall at airports governed by advisory stations rather than regulated ATC towers.
+- **WHY:** Tight 5-minute recall windows intended to minimize snow accumulation between plow exit and touchdown collapse whenever upstream ATC calculates ETAs with informal methods that routinely drift by 10 minutes or more.
+- **PROOF:** Mentour Pilot on Cranbrook Air Radio procedures (1978): an advisory manual outside official Canadian aviation rules called for snowplow recall 5 minutes before ETA, proving incompatible with ad-hoc Calgary ATC ETA methods. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-242` — non_towered_ils_operations (`PRIMARY`)
+- **DON'T:** DO NOT assume an airport with a 6,000-foot runway, full approach lighting, and an ILS has a regulated control tower or positive runway separation.
+- **WHEN:** Planning or flying scheduled jet instrument approaches into regional mountain airports during low-visibility winter weather.
+- **WHY:** Full ILS and lighting amenities create the impression of a towered airport, masking the reality that an advisory air radio station lacks ATC authority and may manage ground vehicles under informal, non-regulatory manuals.
+- **PROOF:** Mentour Pilot on Cranbrook Airport (PWA Flight 314): despite a 6,000-ft runway, ILS, and full lighting in 3/4-mile snowfall visibility, Cranbrook had only an advisory air radio station with no tower authority. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-243` — jet_landing_deceleration_planning (`PRIMARY`)
+- **DON'T:** DO NOT treat jet thrust reversers as the primary stopping mechanism rather than a braking-assistance and brake-cooling aid.
+- **WHEN:** Evaluating landing braking performance, turnaround brake temperatures, and abnormal rollout decisions on transport-category jets.
+- **WHY:** Wheel brakes deliver the vast majority of aircraft deceleration; over-attributing stopping power to reversers or mismanaging reverser deployment versus wheel-brake stopping distance skews landing and rejected-landing risk decisions.
+- **PROOF:** Mentour Pilot debrief on 737-200 bucket reversers in PWA Flight 314: explaining that regular wheel brakes supply most real deceleration while reversers assist on slippery runways and cut brake heat for quick turnarounds. ([source](https://www.youtube.com/watch?v=h9D8iVRJn74))
+
+### `AVIA-249` — maintenance_quality_compliance (`PRIMARY`)
+- **DON'T:** NEVER copy another airline's unofficial C-check maintenance shortcut across your fleet without manufacturer approval, even to save 200 man-hours.
+- **WHEN:** When operators hear peers are bypassing time-consuming manufacturer engine-pylon disassembly procedures to cut turnaround costs.
+- **WHY:** Spreading an unapproved structural handling shortcut across competing carriers creates latent wing-flange cracking on multiple aircraft, leading to catastrophic separations and fleet-wide FAA groundings.
+- **PROOF:** Pilot Debrief on American Airlines Flight 191: investigators discovered other airlines had adopted the same unapproved forklift engine-pylon removal workaround to save time and money, prompting the FAA to ground all 138 US DC-10s. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-250` — accident_investigation_forensics (`PRIMARY`)
+- **DON'T:** NEVER publicly identify a sheared fastener found in runway crash debris as the initiating failure before lab metallurgy tests confirm it.
+- **WHEN:** During the first 24-72 hours of an on-scene crash investigation when a prominent broken bolt is recovered thousands of feet downrange.
+- **WHY:** Violent ground impact shears bolts that remained intact in flight; speculating in early media briefings misattributes the failure mode and delays identifying the true fatigue crack in the wing structure.
+- **PROOF:** Pilot Debrief on the American Airlines Flight 191 investigation: two days post-crash, the NTSB vice chairman held up a sheared titanium pylon bolt at a press conference as a possible initiator before Washington DC lab analysis proved it snapped on ground impact. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-253` — takeoff_emergency_mental_models (`PRIMARY`)
+- **DON'T:** DO NOT treat standard V2 engine-out pitch training as sufficient guarantee of lift margin when thrust loss coincides with total captain-display blackout.
+- **WHEN:** At takeoff rotation on aircraft where wing-mounted engines are invisible from the cockpit and a sudden yaw accompanies instrument loss.
+- **WHY:** Because pilots cannot visually confirm whether an engine simply flamed out or physically tore away, severed wing hydraulics and wiring can raise clean-wing stall speed above V2 while disabling stall cues.
+- **PROOF:** Pilot Debrief on American Airlines Flight 191: pilots could not see the missing #1 engine from the cockpit and pitched to 153 kt V2 as trained for engine failure while severed hydraulics caused an unwarned 159 kt stall. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-255` — service_bulletin_flight_controls (`PRIMARY`)
+- **DON'T:** DO NOT reconnect completely stripped primary flight-control cables using confusing Service Bulletins that lack clear graphic connection diagrams.
+- **WHEN:** During heavy maintenance requiring total removal of old stainless-steel aileron cables to install upgraded carbon-steel routing.
+- **WHY:** With all baseline cables removed, poorly written instructions lacking visual diagrams cause mechanics to miswire control runs, triggering prolonged, uncontrollable flight upsets upon return to service.
+- **PROOF:** Mentour Pilot on Air Astana Flight 1388 (Embraer 190 at OGMA): technicians had to remove all stainless-steel aileron cables to fit carbon-steel ones under confusing instructions lacking graphic material, culminating in nearly two hours of uncontrolled roller-coaster flight. ([source](https://www.youtube.com/watch?v=5ywaMkMTwWk))
+
+### `AVIA-257` — emergency_forced_landing (`PRIMARY`)
+- **DON'T:** DO NOT bail out and abandon an airworthy-gliding aircraft in flight when a controlled glider landing is achievable.
+- **WHEN:** During an in-flight engine failure or emergency descent over terrain when you still have flight control and glide range.
+- **WHY:** Abandoning the controls leaves an unguided aircraft to crash unpredictably, turning a survivable controlled off-field landing into reckless endangerment for people on the ground and triggering FAA enforcement.
+- **PROOF:** HN Veteran CRConrad in 'FAA investigating controversial crash video' thread analyzing the staged aircraft bailout video. ([source](https://news.ycombinator.com/item?id=29729307))
+
+### `AVIA-259` — emergency_landing_wilderness_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume remote wilderness terrain is unoccupied or consequence-free when deciding to ditch or crash an aircraft.
+- **WHEN:** Operating over mountainous or unpopulated-looking wilderness areas, particularly in dry regions like Southern California.
+- **WHY:** Hikers and bystanders can still be present in remote terrain directly or indirectly at risk from an uncontrolled descent, and an aircraft impact with hot engine components or fuel in dry mountains can ignite destructive wildfires.
+- **PROOF:** HN Veteran akiselev in 'FAA investigating controversial crash video' warning about bystanders and Southern California mountain wildfire ignition from remote crashes. ([source](https://news.ycombinator.com/item?id=29729307))
+
+### `AVIA-264` — atc_clearance_readback (`PRIMARY`)
+- **DON'T:** NEVER skip or abbreviate standard ATC clearance readbacks (callsign, assigned runway, and clearance action) even when the instruction matches what you expected.
+- **WHEN:** Receiving and acknowledging runway, takeoff, or landing clearances from Air Traffic Control during terminal area operations.
+- **WHY:** Aviation phraseology intentionally encodes low conceptual bit-rate redundancy as a distributed state-machine handshake; omitting the full readback eliminates the tower controller's ability to catch a misheard runway or clearance before the crew advances to the next flight step.
+- **PROOF:** HN Veteran VLM breaking down the Skywest 5452 San Francisco Tower 28R readback handshake in 'Asiana Airlines Boeing 777 crashes at SFO'. ([source](https://news.ycombinator.com/item?id=5999662))
+
+### `AVIA-267` — pilot_currency_economics (`PRIMARY`)
+- **DON'T:** DO NOT take on heavy flight-training debt (such as $100,000 for a 737 license) without factoring in monthly type-currency flight hours and aircraft rental costs.
+- **WHEN:** Planning commercial airline career financing and type-rating progression while trying to keep a jet license current.
+- **WHY:** Because pilots must log minimum monthly hours in the specific aircraft type to keep their license valid—and renting a 737 out-of-pocket is prohibitively expensive—indebted pilots get trapped into accepting $0/hour or sub-living-wage jobs just to retain currency.
+- **PROOF:** HN Veteran Someone detailing the 737 currency-hour and $100,000 training-debt trap in 'The Colgan Air disaster was a milestone in aviation safety'. ([source](https://news.ycombinator.com/item?id=19144957))
 
 ### `AVIA-041` — atmospheric_performance (`ENCYC`)
 - **DON'T:** DO NOT use indicated airspeed (IAS) as a direct proxy for true airspeed (TAS) margins at high density altitude.
@@ -1309,7 +1543,49 @@
 - **WHY:** Even before hydrodynamic separation occurs, surface water acts as a lubricant between tire rubber and pavement, measurably diminishing friction and directional/braking traction.
 - **PROOF:** Wet-pavement boundary lubrication traction loss ([source](https://en.wikipedia.org/wiki/Aquaplaning))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (12)
+
+### `AVIA-229` — crew_resource_management_control_transfer (`PRIMARY`)
+- **DON'T:** DO NOT allow both the Pilot Flying and Pilot Monitoring to fight the flight controls simultaneously during an unexpected roll upset.
+- **WHEN:** Recovering from a rapid, uncommanded roll at low altitude (around 325 ft AGL) while one pilot already holds full corrective input.
+- **WHY:** Both pilots pulling and rolling simultaneously without an explicit control handover splits authority and obscures control authority limits during the few seconds available before ground impact.
+- **PROOF:** Pilot Debrief (Hoover) on AA Flight 191's final seconds, noting FO James Dillard applied full right aileron and right rudder at ~325 ft AGL while Captain Walter Lux may also have intervened, with both pilots fighting to level the wings before crashing 31 seconds after takeoff. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-232` — ferry_positioning_flight_discipline (`PRIMARY`)
+- **DON'T:** NEVER treat an empty passenger-free positioning flight as a special, relaxed joyride while piling non-flight cabin duties onto pilots.
+- **WHEN:** Operating a rare empty ferry flight with no passengers or flight attendants where pilots must secure galleys and airstairs.
+- **WHY:** The absence of passengers and cabin crew creates a false sense of doing something special alongside extra ground chores, eroding standard airline cockpit discipline and enabling reckless high-altitude maneuvering.
+- **PROOF:** Mentour Pilot on Pinnacle Airlines Flight 3701 (Oct 14, 2004 CRJ-200 Little Rock–Minneapolis ferry flight), warning that rare positioning flights without cabin crew create a feeling of doing something special alongside extra chores like operating airstairs and securing galleys and trolleys. ([source](https://www.youtube.com/watch?v=DCMmCekKO_c))
+
+### `AVIA-234` — crew_pairing_ferry_operations (`PRIMARY`)
+- **DON'T:** DO NOT dispatch two pilots who have never flown together onto an unusual late-night positioning flight without extra guardrails.
+- **WHEN:** Calling in an ad-hoc standby captain and junior first officer (e.g., 222 hours on type) for an empty night ferry leg.
+- **WHY:** Pairing strangers without cabin crew on a rare empty leg strips away established crew coordination norms, allowing aggressive pitch inputs to escalate unchecked into a dual-engine stall.
+- **PROOF:** Mentour Pilot on Pinnacle Airlines Flight 3701, noting that the 31-year-old standby captain (973 hrs on CRJ-200) and 23-year-old first officer (222 hrs on CRJ-200, six months at airline) had never flown together before the late-night empty ferry flight from Little Rock to Minneapolis. ([source](https://www.youtube.com/watch?v=DCMmCekKO_c))
+
+### `AVIA-256` — positioning_flight_crew_discipline (`PRIMARY`)
+- **DON'T:** DO NOT treat an empty positioning flight without passengers or cabin crew as a relaxed "special" leg or skip pilot checks of air stairs, galleys, and trolleys.
+- **WHEN:** When a standby crew who have never flown together operates a rare empty ferry flight with no cabin crew or passengers onboard.
+- **WHY:** The novelty of an empty jet fosters casual "special flight" complacency while shifting cabin-securing duties onto pilots, eroding the standard airline crew discipline that prevents pilot-induced upsets.
+- **PROOF:** Mentour Pilot on Pinnacle Airlines Flight 3701 (CRJ-200): highlights how rare empty positioning flights with unfamiliar crew pairings create a "doing something special" mindset while adding pilot duties for air stairs, galleys, and trolleys prior to the flight's non-systems-induced double-engine-out stall. ([source](https://www.youtube.com/watch?v=DCMmCekKO_c))
+
+### `AVIA-263` — cockpit_authority_gradient (`PRIMARY`)
+- **DON'T:** NEVER obey a senior pilot's control command (such as 'pull up') out of cockpit hierarchy when your flight instruments show contradictory critical state data.
+- **WHEN:** Flying multi-crew approaches where the pilot monitoring or co-pilot observes critical energy or stall-margin decay while the captain issues an opposing command.
+- **WHY:** If the authority figure holds a false mental model (such as believing airspeed is high when the aircraft is actually near stall) and the subordinate complies instead of speaking up or intervening, the aircraft is driven directly into a stall or impact.
+- **PROOF:** HN Veteran brazzy dissecting authority-vs-information failure modes in 'Asiana Airlines Boeing 777 crashes at SFO'. ([source](https://news.ycombinator.com/item?id=5999662))
+
+### `AVIA-265` — crew_resource_management (`PRIMARY`)
+- **DON'T:** DO NOT allow flight-deck decisions to be made by unilateral deference to the captain's authority instead of Crew Resource Management (CRM) consensus.
+- **WHEN:** Resolving ambiguous operational situations, takeoff/landing decisions, or abnormal indications in any multi-pilot cockpit.
+- **WHY:** Unquestioned deference to a single authority figure removes cross-checking by the rest of the crew and allows one pilot's blind spot or misjudgment to cause catastrophic runway or approach accidents, as demonstrated at Tenerife.
+- **PROOF:** HN Veteran mseebach in 'Asiana Airlines Boeing 777 crashes at SFO' citing the Tenerife disaster and the resulting creation of Crew Resource Management. ([source](https://news.ycombinator.com/item?id=5999662))
+
+### `AVIA-266` — military_to_civilian_crm (`PRIMARY`)
+- **DON'T:** DO NOT carry over military-style unquestioning hierarchy deference or elevated military risk acceptance into civilian commercial cockpits.
+- **WHEN:** Transitioning military-trained pilots into multi-crew civilian airline operations or pairing junior first officers with authoritarian captains.
+- **WHY:** Over-strong cultural or military respect for rank conditions subordinates to comply with dangerous instructions rather than challenge errors, while higher military risk tolerance erodes conservative civilian safety margins.
+- **PROOF:** HN Veteran eshvk in 'Asiana Airlines Boeing 777 crashes at SFO' analyzing military hierarchy deference and risk acceptance in civilian crashes. ([source](https://news.ycombinator.com/item?id=5999662))
 
 ### `AVIA-045` — cockpit_automation_human_factors (`ENCYC`)
 - **DON'T:** DO NOT bind identical operator control gestures to multiple different responses governed by a system state outside the operator's current locus of attention.

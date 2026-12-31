@@ -1,9 +1,9 @@
-# Food Safety, Agriculture & Ecology (`106` constraints)
+# Food Safety, Agriculture & Ecology (`139` constraints)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `AGRI-001` — appliance-thermodynamics (`PRIMARY`)
 - **DON'T:** DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
@@ -227,6 +227,90 @@
 - **WHY:** The Federal Circuit reversed a plaintiff takings victory and required rigorous determination of actual economic impact balanced against public vs. private interests under Penn Central, leaving egg producers exposed to uncompensated diversion losses where the government establishes minimal net loss or valid public-health police-power action.
 - **PROOF:** Rose Acre Farms, Inc. v. United States, 53 Fed.Cl. 504 (2002), 55 Fed.Cl. 643 (2003), rev'd, 373 F.3d 1177 (Fed. Cir. 2004), on remand Fed. Cl. (Feb. 22, 2007) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `AGRI-107` — cacio_e_pepe_cheese_emulsion (`PRIMARY`)
+- **DON'T:** NEVER pour freshly boiled pasta water directly into grated Pecorino Romano cheese without letting the water cool in a separate cup or bowl for 1 to 2 minutes first.
+- **WHEN:** When hydrating freshly grated Pecorino Romano with starchy pasta water to build the sludgy sauce base for traditional three-ingredient Cacio e Pepe.
+- **WHY:** Excessively hot pasta water shocks the Pecorino Romano proteins into clumping into a stringy mass and drives the fat to separate out, ruining the smooth sludgy emulsion before it even hits the pasta.
+- **PROOF:** Ethan Chlebowski, 'Why traditional Cacio e Pepe is so hard to perfectly execute (part 1)': demonstrates mixing reserved pasta water into grated Pecorino Romano and toasted black pepper only after cooling the water for 1 to 2 minutes, noting that if the cheese turns stringy at this stage, the water was too hot. ([source](https://www.youtube.com/watch?v=10lXPzbRoU0))
+
+### `AGRI-109` — deep_frying_maillard_oil_temperature (`PRIMARY`)
+- **DON'T:** DO NOT deep-fry breaded, battered, or starchy foods with oil hovering near or below 250°F instead of maintaining the 300–330°F rapid Maillard browning zone within the 300–400°F (150–205°C) frying range.
+- **WHEN:** When submerging battered chicken, breaded items, or starchy fries into hot oil for crisp golden-brown crust formation.
+- **WHY:** Free water already evaporates at 212°F and oil moves in to replace that displaced moisture, so cooking near 250°F lets oil absorption and dehydration proceed while Maillard browning crawls slowly instead of rapidly setting a crisp, flavorful, golden-brown exterior matrix.
+- **PROOF:** Ethan Chlebowski, '10 Deep Frying Mistakes most home cooks make (part 1)': breaks down the five stages of deep frying (dehydration at 212°F, expansion, protein/starch coagulation, Maillard browning, and oil absorption), citing Thermoblog that Maillard browning only begins slowly at 250°F and occurs rapidly in the 300–330°F zone. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-110` — air_fryer_convection_pan_spacing (`PRIMARY`)
+- **DON'T:** NEVER crowd or pack food items tightly together in an air fryer basket or on a convection oven tray when trying to brown and crisp them.
+- **WHEN:** When arranging chicken bites, roasted vegetables, or potato wedges in an air fryer or convection oven where circulating hot air must crisp the exterior.
+- **WHY:** Crisping requires free water to convert to steam at 212°F and escape before rapid Maillard browning can occur; crowding restricts airflow and evaporation space, keeping the surface temperature lower for longer so the food fails to brown properly or may not brown at all.
+- **PROOF:** Ethan Chlebowski, 'Is an Air Fryer just a Convection Oven? Let's put it to the test. (part 1)': stresses 'do not crowd the food and I cannot stress this enough' across his chicken bites, roasted vegetables, and potato wedges comparison tests, keeping ample space between pieces throughout. ([source](https://www.youtube.com/watch?v=9sTwQ2xewIk))
+
+### `AGRI-111` — air_fryer_convection_surface_moisture (`PRIMARY`)
+- **DON'T:** DO NOT load wet cut vegetables like potatoes or bare wet chicken directly into an air fryer or convection oven without patting dry or applying a dry coating like flour or cornstarch.
+- **WHEN:** When prepping high-moisture vegetables or chicken pieces before roasting or air-frying for a golden-brown crispy crust.
+- **WHY:** Surface free water pins the food exterior near the 212°F boiling point until it fully converts to steam; unremoved moisture consumes heat energy to evaporate, delaying dehydration and stalling the high-temperature Maillard browning reaction.
+- **PROOF:** Ethan Chlebowski, 'Is an Air Fryer just a Convection Oven? Let's put it to the test. (part 1)': establishes 'drier is better' as rule one for convection crisping, advising patting wet vegetables like potatoes dry or adding a dry coating such as flour or cornstarch to chicken for better browning. ([source](https://www.youtube.com/watch?v=9sTwQ2xewIk))
+
+### `AGRI-114` — woody_breast_syndrome_inspection (`PRIMARY`)
+- **DON'T:** NEVER buy a commercial broiler chicken breast that feels rigid, hard, or swollen under a finger press, or shows weird coloring or muscle striations instead of uniform color and pliability.
+- **WHEN:** When inspecting packaged commercial broiler chicken breasts at the store before purchase to prevent unpalatable texture.
+- **WHY:** Rigidity, hardness, swelling, and abnormal striations or discoloration are physical symptoms of woody breast syndrome—a muscle abnormality in fast-growing broilers that makes the cooked breast unpleasantly woody and fibrous regardless of how carefully it is cooked.
+- **PROOF:** Ethan Chlebowski, '5 Mistakes Most People make when cooking Chicken Breast. (part 1)': explains woody breast syndrome in faster-growing commercial broilers and demonstrates pressing raw breasts with a finger to reject rigid, hard, swollen, or striated/discolored meat in favor of pliable, slightly soft, uniformly colored breasts. ([source](https://www.youtube.com/watch?v=R_uq216pA4Y))
+
+### `AGRI-115` — chicken_breast_pull_temperature_control (`PRIMARY`)
+- **DON'T:** DO NOT treat pulling chicken breast at 155°F internal temperature as a standalone guarantee of juiciness while ignoring breast thickness and total cook time.
+- **WHEN:** When cooking boneless, skinless chicken breast and relying on a target pull temperature like 155°F to prevent dry meat.
+- **WHY:** Focusing solely on a lower internal pull temperature ignores the underlying physics of moisture loss over time; as Ethan Chlebowski's side-by-side test proved, a 155°F-pulled breast can still finish noticeably drier with 10% less retained juices than a 165°F-pulled breast if cook time and thickness are not controlled.
+- **PROOF:** Ethan Chlebowski, 'Perfect Chicken Breast at home (According to Food Science) (part 1)': retracts his earlier generic 155°F pull tip after showing an experiment in which a breast pulled at 155°F turned out much drier and retained 10% less juices than a breast pulled at 165°F. ([source](https://www.youtube.com/watch?v=lAn4CXk1sQw))
+
+### `AGRI-118` — bay_leaf_thermal_extraction (`PRIMARY`)
+- **DON'T:** DO NOT steep whole bay leaves in cold or room-temperature water for 10 to 15 minutes expecting aromatic extraction; always use boiling or active cooking heat.
+- **WHEN:** Infusing brines, pickling liquids, stocks, or cooking water with whole dried bay leaves.
+- **WHY:** Heat is required to volatilize and release the bay leaf's aromatic compounds and mild bitterness; 10 to 15 minutes in unheated plain water produces virtually plain water with no flavor transfer, whereas boiling water extracts distinct aromatic and bitter notes.
+- **PROOF:** Ethan Chlebowski ("Do bay leaves actually do anything?"), demonstrating a direct side-by-side tasting of a bay leaf steeped 10–15 minutes in plain room-temperature water versus boiling water. ([source](https://www.youtube.com/watch?v=3-Iksy2CNmg))
+
+### `AGRI-120` — dried_herb_substitution (`PRIMARY`)
+- **DON'T:** DO NOT substitute dried cilantro, dried basil, or dried parsley expecting to reproduce the flavor profile of their fresh counterparts.
+- **WHEN:** Reaching for dried jarred herbs when fresh cilantro, basil, or parsley is unavailable for a recipe.
+- **WHY:** Unlike herbs native to hot, arid climates (oregano, thyme, rosemary, and bay) whose aromatic compounds persist after drying, non-arid herbs lose their volatile aromatics during dehydration so completely that dried cilantro, basil, and parsley taste nothing like the fresh herbs.
+- **PROOF:** Ethan Chlebowski ("Do bay leaves actually do anything?"), citing Harold McGee's On Food and Cooking on why hot-arid-native herbs survive drying while dried cilantro, basil, and parsley fail. ([source](https://www.youtube.com/watch?v=3-Iksy2CNmg))
+
+### `AGRI-121` — deep_frying_thermometry (`PRIMARY`)
+- **DON'T:** NEVER drop food into hot oil or manage multi-batch frying by eyeballing bubbles alone without a probe or surface thermometer monitoring oil temperature.
+- **WHEN:** Preheating oil and frying breaded chicken, battered fish, or french fries in a pot, Dutch oven, or wok.
+- **WHY:** Adding cold food causes an immediate temperature drop that cannot be judged reliably by sight; without live thermometer feedback, oil silently drops below 300°F into greasy sogginess or spikes past 400°F into violent splatter, burnt crusts, raw centers, and rapid rancidity.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), identifying a probe or surface thermometer (such as a Thermapen) as the primary safeguard against soggy food, splatter, and oil boil-overs. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-122` — deep_frying_under_temperature_stall (`PRIMARY`)
+- **DON'T:** DO NOT drop breaded or battered food into frying oil cooler than 300°F (150°C), or allow batch recovery to stall near 250°F.
+- **WHEN:** Starting a deep-fry batch or overloading cold food into oil before heat recovers into the 300–330°F browning band.
+- **WHY:** Free water evaporates at 212°F to expand the batter, but Maillard browning only creeps along at 250°F and needs 300–330°F to accelerate; below 300°F the exterior protein/starch matrix fails to dehydrate and set crisply, leaving soggy, heavily oil-soaked crusts.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), citing The Food Lab and ThermoBlog measurements on dehydration at 212°F and Maillard reaction speed at 250°F vs 300–330°F. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-123` — deep_frying_over_temperature_degradation (`PRIMARY`)
+- **DON'T:** NEVER heat deep-frying oil above 400°F (205°C) assuming hotter oil produces a faster, crisper, or less greasy fry.
+- **WHEN:** Preheating neutral frying oil or letting burner heat run unchecked between consecutive frying batches.
+- **WHY:** Above 400°F, excess oil energy drives violent moisture expansion, heavy splatter, boil-overs, burnt exterior crumbs, and undercooked interiors—while counterintuitively causing more oil to absorb into the food and accelerating thermal breakdown and rancidity of the oil.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), documenting how >400°F oil simultaneously worsens splatter, boil-overs, burnt outsides/raw insides, oil absorption, and rancidity. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-129` — cookware_metallurgy_acid_reactivity (`PRIMARY`)
+- **DON'T:** DO NOT cook tomato sauces or other acidic ingredients in a carbon steel wok or carbon steel skillet; switch to a non-reactive stainless steel sauté pan.
+- **WHEN:** Selecting between carbon steel, stainless steel, and non-stick cookware for acidic sauces or braises.
+- **WHY:** Carbon steel reacts chemically with acidic ingredients, stripping pan seasoning, degrading the cooking surface, and imparting off-flavors into the dish—requiring non-reactive stainless steel for tomato sauces and acidic braises.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), specifying his three-pan kitchen trinity where stainless steel handles acidic tomato sauces because carbon steel is reactive to acid. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-130` — frying_oil_selection (`PRIMARY`)
+- **DON'T:** DO NOT use extra virgin olive oil or low-smoke-point, low-saturated-fat oils as your default deep-frying oil when aiming for neutral flavor, maximum crunch, and multi-batch stability.
+- **WHEN:** Selecting a deep-frying fat for sustained 300–400°F cooking of chicken, fish, or french fries.
+- **WHY:** Extra virgin olive oil imparts strong extraneous flavor into delicate fried items, while oils with lower smoke points and lower saturated fat content oxidize into rancidity faster under frying heat and produce noticeably less crunchy crusts than peanut oil (440°F smoke point, 17% saturated fat).
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), citing The Food Lab oil chart contrasting peanut oil (440°F smoke point, 17% saturated fat) against extra virgin olive oil. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-132` — home_deep_frying_oil_capacity (`PRIMARY`)
+- **DON'T:** DO NOT fill even a large deep-frying pot past 2 to 3 quarts of oil when frying at home.
+- **WHEN:** When setting up a pot on a home stove for deep frying battered or moisture-rich foods.
+- **WHY:** Submerging food displaces oil volume upward and active frying causes liquid to slosh; filling beyond 2 to 3 quarts eliminates necessary headroom so hot oil spills over the pot sides.
+- **PROOF:** Ethan Chlebowski ('Deep Frying at Home is a GREAT IDEA | A response to Adam Ragusea [part 1]'): demonstrates with his large frying pot that 2–3 quarts is the maximum safe oil fill to leave room for food displacement and sloshing headroom. ([source](https://www.youtube.com/watch?v=v2pCvV8Dn60))
+
 ### `AGRI-002` — aquatic_ecology (`ENCYC`)
 - **DON'T:** DO NOT discharge uncontrolled agricultural fertilizer runoff, sewage, or industrial nutrient wastewater into watersheds draining into rivers or lakes.
 - **WHEN:** Applying crop fertilizers or discharging sewage/industrial effluent in catchments subject to rain runoff into freshwater or coastal water bodies.
@@ -287,7 +371,7 @@
 - **WHY:** Because microbial thermal death scales logarithmically with temperature, even a small drop in cooking temperature leaves orders-of-magnitude more viable bacterial cells surviving in the finished food.
 - **PROOF:** Wikipedia (Danger zone (food safety)): "A logarithmic relationship exists between microbial cell death and temperature, so a small decrease of cooking temperature can result in considerable numbers of cells surviving the process." ([source](https://en.wikipedia.org/wiki/Danger_zone_%28food_safety%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (57)
+## Tier A — Empirical Failure Modes & Postmortems (76)
 
 ### `AGRI-029` — cookware-maintenance (`PRIMARY`)
 - **DON'T:** DO NOT dry-heat a non-stick pan without adding a small amount of oil first.
@@ -522,6 +606,120 @@
 - **WHEN:** Applying organic or biological pest control to potted or garden plants with visible ant trails running to aphid colonies.
 - **WHY:** Mutualistic ants actively farm aphids for honeydew and replenish colonies wiped off stems or leaves, rendering foliar-only aphid eradication futile until the ant nest itself is destroyed.
 - **PROOF:** Gardening.SE #4166 ("Ants and aphids - which should I fight first"): distinct ant trails up an aphid-infested pot plant indicate ant farming, where tackling aphids first fails because ants immediately replace the lost aphids. ([source](https://gardening.stackexchange.com/questions/4166/ants-and-aphids-which-should-i-fight-first))
+
+### `AGRI-108` — cacio_e_pepe_skillet_heat_control (`PRIMARY`)
+- **DON'T:** DO NOT leave the skillet burner on when pouring the Pecorino cheese-and-water paste over the pasta, and NEVER raise the burner above very low heat while creaming the sauce.
+- **WHEN:** When combining slightly underdone spaghetti and the pre-mixed Pecorino Romano paste in the finishing skillet for Cacio e Pepe.
+- **WHY:** Active or medium-to-high skillet heat overheats the delicate cheese emulsion on contact, causing the cheese to stick to the pan and split its fat into a greasy, stringy mess instead of a creamy coating.
+- **PROOF:** Ethan Chlebowski, 'Why traditional Cacio e Pepe is so hard to perfectly execute (part 1)': instructs transferring slightly underdone bronze-cut spaghetti to a skillet, shutting the heat completely off before pouring in the cheese mixture to toss, and only then turning heat to very low to slowly cream the sauce with extra pasta water as needed. ([source](https://www.youtube.com/watch?v=10lXPzbRoU0))
+
+### `AGRI-112` — chicken_breast_procurement_composition (`PRIMARY`)
+- **DON'T:** DO NOT pay $9 per pound for boneless, skinless chicken breast expecting the unseasoned meat itself to taste noticeably richer than $3 per pound chicken breast.
+- **WHEN:** When sourcing boneless, skinless chicken breast at the grocery store and deciding whether premium pricing buys superior inherent meat flavor.
+- **WHY:** Boneless, skinless chicken breast contains only 1–3% fat and 74% water across price tiers, so the bare flesh does not taste radically different from bird to bird; real taste and aroma come from salt, spices, and cooking method (such as grilling or frying), not price per pound.
+- **PROOF:** Ethan Chlebowski, '5 Mistakes Most People make when cooking Chicken Breast. (part 1)': cites the 100 g composition (74% water, 23% protein, 1–3% fat, 1% minerals) and notes that whether a breast costs $3/lb or $9/lb, plain sous-vided breast with nothing added tastes equally bland and boring. ([source](https://www.youtube.com/watch?v=R_uq216pA4Y))
+
+### `AGRI-113` — chicken_breast_muscle_fiber_sizing (`PRIMARY`)
+- **DON'T:** DO NOT buy oversized, large chicken breasts from faster-grown commercial birds when you want a tender, delicate bite.
+- **WHEN:** When selecting packaged boneless, skinless chicken breasts at retail for pan-searing, grilling, or slicing where tenderness matters.
+- **WHY:** Larger breasts develop thicker, coarser, long ropey muscle fibers throughout the meat, creating a noticeably more fibrous chew compared to smaller breasts whose finer muscle fibers yield a consistently tender texture.
+- **PROOF:** Ethan Chlebowski, '5 Mistakes Most People make when cooking Chicken Breast. (part 1)': contrasts large breasts from faster-grown lower-cost birds—where long ropey muscle fibers can literally be pulled apart—against packages of smaller chicken breasts that consistently deliver a more tender, delicate bite. ([source](https://www.youtube.com/watch?v=R_uq216pA4Y))
+
+### `AGRI-116` — chicken_breast_thickness_cook_time (`PRIMARY`)
+- **DON'T:** DO NOT sear or grill whole, full-thickness chicken breasts intact without thinning them out first when aiming for fast, juicy weeknight results.
+- **WHEN:** When pan-searing or grilling boneless, skinless chicken breast over high heat without extended brining or sous-vide equipment.
+- **WHY:** Leaving the breast thick forces a much longer total cook time for heat to reach the center, increasing firmness and moisture loss instead of letting high-heat searing build crust and reach 155°F rapidly in under 10 minutes.
+- **PROOF:** Ethan Chlebowski, 'Perfect Chicken Breast at home (According to Food Science) (part 1)': puts 'first and most importantly thin out the breast' at the top of his 95%-of-the-time blueprint ahead of salting, high-heat searing, and removing at 155°F, achieving juicy chicken in under 10 minutes with no sous-vide or day-long brining. ([source](https://www.youtube.com/watch?v=lAn4CXk1sQw))
+
+### `AGRI-117` — dried_bay_leaf_freshness (`PRIMARY`)
+- **DON'T:** DO NOT cook with dried bay leaves older than 6 to 12 months—or any leaf that gives off no eucalyptus, clove, pine, or floral scent when sniffed—even if stored away from light, heat, and open air.
+- **WHEN:** Pulling dried bay leaves from a spice cabinet to season soups, stews, brines, pickles, or rice dishes.
+- **WHY:** Aromatic compounds in herbs are even more volatile than water and evaporate continuously over 6 to 12 months even under ideal dark, cool, airtight storage, leaving stale leaves devoid of aroma and contributing only flat bitterness or nothing at all.
+- **PROOF:** Ethan Chlebowski ("Do bay leaves actually do anything?"), citing Harold McGee's On Food and Cooking and advising cooks to sniff bay leaves and discard any that smell like nothing. ([source](https://www.youtube.com/watch?v=3-Iksy2CNmg))
+
+### `AGRI-119` — bay_leaf_plating_and_service (`PRIMARY`)
+- **DON'T:** NEVER leave whole cooked bay leaves inside a finished dish for diners to chew and swallow; always remove every leaf once cooking is complete.
+- **WHEN:** Plating or serving soups, stews, brines, seafood boils, or rice dishes cooked with whole bay leaves.
+- **WHY:** While whole bay leaves infuse volatile aromatics and subtle balancing bitterness into hot dishes like rice, the rigid leaf tissue does not break down into tender edible greens and is distinctly unpleasant to eat directly.
+- **PROOF:** Ethan Chlebowski ("Do bay leaves actually do anything?"), detailing post-cook bay leaf removal across rice dishes, soups, stews, brines, and seafood boils. ([source](https://www.youtube.com/watch?v=3-Iksy2CNmg))
+
+### `AGRI-124` — deep_frying_burner_responsiveness (`PRIMARY`)
+- **DON'T:** DO NOT rely blindly on a sluggish electric stove's dial settings to hold a tight 300–350°F frying recovery window without switching to a fast-responding induction or portable gas burner if swings persist.
+- **WHEN:** Managing oil temperature drops and recovery between frying batches on a standard electric range.
+- **WHY:** Thermal lag on electric elements delays heat recovery right after cold food enters the oil and then overshoots past 400°F once heated, making it far harder to stay inside the 300–400°F frying band than with responsive induction or gas heat.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), advising home cooks who struggle with electric-stove temperature lag to use a small induction or portable gas burner. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-125` — wok_deep_frying_vessel_selection (`PRIMARY`)
+- **DON'T:** DO NOT fry in a narrow or straight-sided pot lacking generous overhead rim volume when a flared carbon-steel wok gives a 9-inch frying surface with only 2 inches of oil depth.
+- **WHEN:** Choosing a home frying vessel to submerge 2–3 pieces of chicken, battered fish, or fries while controlling oil volume and boil-over risk.
+- **WHY:** Straight-sided pots require significantly more oil volume to match the same 9-inch surface area and lack a wok's wide flared rim, which acts as a critical third fail-safe to contain sudden steam-expansion bubble-overs before hot oil spills over the side.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), comparing a carbon-steel wok filled 2 inches deep (~9-inch diameter) against straight-sided pots and Dutch ovens. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-126` — frying_oil_particle_skimming (`PRIMARY`)
+- **DON'T:** NEVER leave fallen breading crumbs and food particles sitting in hot frying oil during or between batches, especially trapped along steep pot corners.
+- **WHEN:** Frying multiple batches of breaded or battered food when planning to strain and reuse the frying oil.
+- **WHY:** Unskimmed crumbs—which are particularly hard to extract from the steep vertical edges of a Dutch oven—continue cooking until they scorch, tainting subsequent batches with bitter burnt debris and ruining oil freshness for straining and reuse.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), contrasting easy debris skimming on sloped wok edges versus burnt particles trapped in steep-walled Dutch ovens. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-127` — frying_station_perimeter_clearing (`PRIMARY`)
+- **DON'T:** NEVER start heating frying oil with non-mission-critical utensils, spice jars, or appliances left sitting on the counter around the fryer.
+- **WHEN:** Staging the stove area and adjacent counter space immediately before deep-frying at 350°F.
+- **WHY:** Rapid moisture expansion during frying ejects fine oil splatters across every nearby surface; while cooks wipe down counters and walls, unwashed oil residue on surrounding clutter continues off-gassing stale fried odors throughout the kitchen.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), warning that splatter on surrounding non-essential counter clutter traps lingering frying odor in the kitchen. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-128` — frying_station_landing_zone (`PRIMARY`)
+- **DON'T:** DO NOT drop raw food into 350°F oil before setting up a complete left-to-right production line with a wire rack over a baking sheet staged right next to the fryer.
+- **WHEN:** Preparing to submerge breaded chicken, fish, or fries in hot oil and retrieve them within tight browning windows.
+- **WHY:** Realizing mid-fry that you have no landing rack forces frantic scrambling while food cooks in 350°F liquid oil—which transfers heat far faster than air and causes severe rapid scalds—leading directly to burnt food and hot-oil spill accidents.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), recounting early frying scrambles without a landing rack and prescribing a raw-left, wok-center, wire-rack-right station. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-131` — frying_oil_reuse_economics (`PRIMARY`)
+- **DON'T:** DO NOT discard neutral high-smoke-point frying oil after a single session if you kept frying temperatures below 400°F and skimmed burnt debris.
+- **WHEN:** Cleaning up after home deep-frying in peanut oil or another neutral high-smoke-point frying fat.
+- **WHY:** Throwing out temperature-controlled (<400°F), skimmed oil after one cook multiplies ingredient cost per batch and creates needless kitchen waste, whereas straining clean un-scorched oil preserves it across multiple frying sessions.
+- **PROOF:** Ethan Chlebowski ("10 Deep Frying Mistakes most home cooks make"), identifying single-use oil disposal alongside straight-sided pots as an avoidable driver of home frying cost and waste. ([source](https://www.youtube.com/watch?v=ANtMFKfV3kE))
+
+### `AGRI-133` — poultry_breast_size_muscle_fibers (`PRIMARY`)
+- **DON'T:** DO NOT buy packages of oversized chicken breasts from faster-grown, lower-cost birds when you want a tender, uniform bite.
+- **WHEN:** When selecting boneless, skinless chicken breast packages at the grocery store for seared or sliced dishes.
+- **WHY:** Larger breasts from fast-grown commercial birds contain thicker, long ropey muscle fibers that pull apart into stringy strands and vary noticeably from package to package, whereas smaller breasts have finer muscle fibers that yield a more tender, delicate bite.
+- **PROOF:** Ethan Chlebowski ('5 Mistakes Most People make when cooking Chicken Breast. [part 1]'): cites his expensive chicken breast test showing long ropey fibers you can literally pull apart in large breasts versus finer fibers and consistent texture in smaller-breast packages. ([source](https://www.youtube.com/watch?v=R_uq216pA4Y))
+
+### `AGRI-134` — woody_breast_tactile_screening (`PRIMARY`)
+- **DON'T:** NEVER buy a raw chicken breast without pressing it first—reject any fillet that feels rigid, hard, or swollen.
+- **WHEN:** When inspecting packaged commercial broiler chicken breasts at the grocery store prior to purchase.
+- **WHY:** Fast-growing commercial broilers can develop woody breast syndrome, a muscle abnormality that ruins cooked texture; unlike normal breasts that feel pliable and slightly soft, affected fillets feel rigid, hard, or swollen even when raw.
+- **PROOF:** Ethan Chlebowski ('5 Mistakes Most People make when cooking Chicken Breast. [part 1]'): demonstrates testing chicken breasts with his finger at the store to catch woody breast syndrome in fast-growing commercial broiler chickens. ([source](https://www.youtube.com/watch?v=R_uq216pA4Y))
+
+### `AGRI-135` — woody_breast_visual_inspection (`PRIMARY`)
+- **DON'T:** DO NOT purchase raw chicken breasts that display weird discoloration or striations instead of a uniform muscle color.
+- **WHEN:** When visually inspecting packaged boneless, skinless chicken breasts from commercial broilers.
+- **WHY:** Abnormal coloring and visible striations across the muscle are visual markers of woody breast syndrome and abnormal muscle structure, which yield an unpleasant woody, fibrous texture when cooked.
+- **PROOF:** Ethan Chlebowski ('5 Mistakes Most People make when cooking Chicken Breast. [part 1]'): identifies weird coloring and muscle striations alongside rigidity as key raw indicators of woody breast syndrome versus uniform normal muscle. ([source](https://www.youtube.com/watch?v=R_uq216pA4Y))
+
+### `AGRI-136` — chicken_breast_thickness_searing (`PRIMARY`)
+- **DON'T:** DO NOT cook whole unthinned chicken breasts directly over high heat; always thin out the breast before searing.
+- **WHEN:** When pan-searing or grilling boneless, skinless chicken breast at home for a sub-10-minute cook.
+- **WHY:** Leaving a chicken breast thick extends the total cook time required for the center to reach target temperature, increasing protein firmness and juice loss before the exterior finishes; thinning first minimizes total cook time.
+- **PROOF:** Ethan Chlebowski ('Perfect Chicken Breast at home (According to Food Science) [part 1]'): lists thinning out the breast as the first and most important step in his under-10-minute high-heat home blueprint. ([source](https://www.youtube.com/watch?v=lAn4CXk1sQw))
+
+### `AGRI-137` — chicken_breast_high_heat_pull_target (`PRIMARY`)
+- **DON'T:** DO NOT continue cooking thinned, high-heat-seared chicken breast past 155°F internal temperature when aiming to minimize firmness.
+- **WHEN:** When executing Ethan Chlebowski's high-heat searing workflow on thinned, salted boneless chicken breast.
+- **WHY:** Cooking a thinned breast past 155°F over high heat increases muscle firmness and prolongs thermal exposure unnecessarily, whereas pulling at 155°F minimizes firmness and keeps total cook time under 10 minutes.
+- **PROOF:** Ethan Chlebowski ('Perfect Chicken Breast at home (According to Food Science) [part 1]'): specifies removing thinned, salted, high-heat-seared chicken breast at 155°F specifically to minimize firmness and total cook time. ([source](https://www.youtube.com/watch?v=lAn4CXk1sQw))
+
+### `AGRI-138` — chicken_breast_crust_and_salting (`PRIMARY`)
+- **DON'T:** DO NOT douse plain chicken breast in heavy spice rubs or sauces just to mask blandness instead of salting and building a seared crust.
+- **WHEN:** When seasoning and cooking chicken breast that previously tasted bland without heavy sauces.
+- **WHY:** Masking unbrowned meat with heavy rubs or sauces bypasses the core flavor drivers of salting and high-heat Maillard crust formation, whereas proper salt and a browned exterior make simple grilled chicken flavorful without heavy coatings.
+- **PROOF:** Ethan Chlebowski ('Perfect Chicken Breast at home (According to Food Science) [part 1]'): recounts previously dousing plain chicken breast in spice rubs and sauces until discovering that grilled chicken with salt and a nice crust is addictive on its own. ([source](https://www.youtube.com/watch?v=lAn4CXk1sQw))
+
+### `AGRI-139` — chicken_breast_overengineered_prep (`PRIMARY`)
+- **DON'T:** DO NOT treat sous-vide equipment or day-long pre-soaking/brining as mandatory prerequisites for juicy weeknight chicken breast.
+- **WHEN:** When preparing boneless, skinless chicken breast at home in under 10 minutes without specialized immersion hardware.
+- **WHY:** Assuming sous-vide gear or day-long brining is required adds hours of prep friction and equipment overhead without solving thickness-driven cook time, whereas thinning the breast and high-heat searing to 155°F delivers juicy, crusted chicken in under 10 minutes.
+- **PROOF:** Ethan Chlebowski ('Perfect Chicken Breast at home (According to Food Science) [part 1]'): explicitly notes that his thinned, salted, high-heat-seared 155°F method needs no special equipment or day-long brining (ASR 'grinding') and finishes in under 10 minutes. ([source](https://www.youtube.com/watch?v=lAn4CXk1sQw))
 
 ### `AGRI-027` — agronomy (`ENCYC`)
 - **DON'T:** DO NOT plant a single crop species continuously on the same field without temporal crop rotation or spatial polyculture/intercropping.

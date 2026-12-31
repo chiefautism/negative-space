@@ -1,9 +1,9 @@
-# Burnout, Addiction & Habits (`125` constraints)
+# Burnout, Addiction & Habits (`179` constraints)
 
 > Allostatic load, variable-ratio loops, hyperbolic discounting & rumination  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
 
 ### `MIND-067` — nonclinical_counselor_suicide_duty (`PRIMARY`)
 - **DON'T:** NEVER assume a non-licensed veterans' services counselor owes a legal duty to prevent a client's suicide merely from regular contact or military suicide-prevention training.
@@ -359,6 +359,78 @@
 - **WHY:** Citalopram and its metabolites competitively inhibit CYP2D6 metabolism of nortriptyline while both agents block presynaptic serotonin reuptake, producing supratherapeutic tricyclic and synaptic serotonin levels that escalate into fatal serotonin syndrome.
 - **PROOF:** FDA FAERS Fatal Report #11104316 (20150511): co-administration of citalopram and nortriptyline (with senna/docusate) resulted in serotonin syndrome and death. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:11104316))
 
+### `MIND-166` — alzheimers_glymphatic_clearance (`PRIMARY`)
+- **DON'T:** DO NOT routinely sleep less than 6 hours per night or pull even a single night of total sleep deprivation.
+- **WHEN:** When managing chronic work schedules or acute deadlines where skipping sleep seems harmless.
+- **WHY:** The brain's glymphatic cleansing system (driven by glial cells) only enters high-flow volume during deep non-REM sleep; sleeping under 6 hours or depriving sleep for even one night immediately raises sticky beta-amyloid toxin in blood, CSF, and brain tissue.
+- **PROOF:** Matt Walker (TED Sleeping with Science: What's the connection between sleep and Alzheimer's disease?), citing Maiken Nedergaard's glymphatic discovery and human brain-imaging studies showing immediate beta-amyloid rises after one night of sleep loss. ([source](https://www.youtube.com/watch?v=6G3UIrqiFLw))
+
+### `MIND-167` — sleep_disorders_neurodegeneration (`PRIMARY`)
+- **DON'T:** DO NOT leave chronic insomnia, sleep apnea, or heavy snoring untreated as benign nuisances.
+- **WHEN:** When experiencing persistent fragmented sleep, loud snoring, or nighttime breathing interruptions across adulthood.
+- **WHY:** Insomnia and sleep apnea disrupt deep non-REM sleep, preventing the pulsing glymphatic mechanism from clearing beta-amyloid and tau proteins, which significantly increases the risk of developing Alzheimer's disease in late life.
+- **PROOF:** Matt Walker (TED Sleeping with Science: What's the connection between sleep and Alzheimer's disease?) linking untreated insomnia and sleep apnea/heavy snoring to significantly elevated late-life Alzheimer's risk. ([source](https://www.youtube.com/watch?v=6G3UIrqiFLw))
+
+### `MIND-168` — endocrine_reproductive_sleep_loss (`PRIMARY`)
+- **DON'T:** DO NOT routinely restrict nightly sleep to 4–5 hours instead of getting 7 or more hours.
+- **WHEN:** When operating on chronic short-sleep schedules across demanding workweeks or high-output periods.
+- **WHY:** Chronic 4–5 hour sleep restriction impairs reproductive endocrine function, dropping male testosterone to the level of someone 10 years older, reducing testicular size compared to 7+ hour sleepers, and causing equivalent female reproductive impairments.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) presenting clinical comparisons of men sleeping 4–5 hours versus 7+ hours, showing smaller testicular volume and testosterone aged by a decade. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-169` — pre_learning_sleep_deprivation (`PRIMARY`)
+- **DON'T:** DO NOT pull an all-nighter to study or cram before an exam, presentation, or heavy learning session.
+- **WHEN:** When preparing for high-cognitive-load knowledge acquisition, exams, or technical onboarding the following day.
+- **WHY:** Without sleep beforehand, the hippocampus (the brain's informational inbox) becomes waterlogged and shows no significant learning-related MRI signal, producing a 40% deficit in encoding new memories—the margin between acing and failing an exam.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) MRI experiment comparing an 8-hour sleep group against a supervised all-nighter group (no naps or caffeine), finding a 40% memory-encoding deficit and absent hippocampal signal. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-170` — pharmacological_sleep_aids (`PRIMARY`)
+- **DON'T:** DO NOT rely on sleeping pills as a substitute for naturalistic deep sleep to restore memory or cognition.
+- **WHEN:** When experiencing age-related sleep decline, insomnia, or trying to recover restorative deep non-REM sleep.
+- **WHY:** Sleeping pills act as blunt instruments that do not produce naturalistic sleep architecture—failing to generate the coupled deep-sleep slow waves and sleep spindles needed to restore memory and physiological function.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) explaining why his sleep center rejects sleeping pills in favor of direct-current deep-sleep brainwave stimulation for memory salvage. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-171` — post_learning_memory_consolidation (`PRIMARY`)
+- **DON'T:** DO NOT cut sleep duration after an intense learning session if you need those memories retained long-term.
+- **WHEN:** When concluding a day of heavy studying, training, or complex problem-solving before the next workday.
+- **WHY:** Post-learning sleep hits the save button via powerful deep-sleep brainwaves and sleep-spindle bursts that transfer memories from a vulnerable short-term reservoir to permanent long-term storage; truncating sleep prevents consolidation.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) EEG electrode research showing deep-sleep brainwaves topped by sleep spindles acting as a file-transfer mechanism into permanent cortical storage. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-172` — cardiovascular_acute_sleep_loss (`PRIMARY`)
+- **DON'T:** DO NOT dismiss a 1-hour nightly sleep loss (such as Daylight Saving Time shifts or early wakeups) as harmless.
+- **WHEN:** When adjusting schedules around clock changes, early travel, or compressed mornings that trim 1 hour of sleep.
+- **WHY:** Losing even a single hour of sleep triggers a 24% next-day spike in heart attacks alongside parallel rises in car crashes, road traffic accidents, and suicide rates, proving acute systemic fragility to minor sleep loss.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) citing data across 70 countries showing a 24% increase in heart attacks the day after losing 1 hour in spring versus a 21% reduction when gaining 1 hour in autumn. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-173` — immune_natural_killer_suppression (`PRIMARY`)
+- **DON'T:** DO NOT restrict sleep to 4 hours even for a single night if you expect intact immune surveillance.
+- **WHEN:** When pushing through a single late-night crunch assuming one 4-hour night only causes minor fatigue.
+- **WHY:** Restricting sleep to 4 hours for just one night causes a 70% drop in natural killer (NK) cell activity, creating an immediate state of immune deficiency that impairs destruction of dangerous and cancerous tumor cells.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) reporting a 70% drop in natural killer cell activity after a single night of 4-hour sleep restriction. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-174` — circadian_shift_work_carcinogenesis (`PRIMARY`)
+- **DON'T:** DO NOT treat recurring nighttime shift work and circadian sleep-wake disruption as biologically benign.
+- **WHEN:** When staffing, accepting, or scheduling overnight shifts that chronically invert the natural sleep-wake rhythm.
+- **WHY:** Disrupting sleep-wake rhythms via nighttime shift work compromises immune defenses and elevates risk for bowel, prostate, and breast cancers so strongly that the WHO classifies nighttime shift work as a probable carcinogen.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) citing links to bowel, prostate, and breast cancer and the World Health Organization classification of nighttime shift work as a probable carcinogen. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-175` — transcriptomic_gene_distortion (`PRIMARY`)
+- **DON'T:** DO NOT sustain a 6-hour-per-night sleep schedule across a full week assuming your biology adapts.
+- **WHEN:** When running a recurring 6-hour nightly sleep routine over 7 consecutive days during intense sprints or travel.
+- **WHY:** Limiting healthy adults to 6 hours of sleep for one week distorts the activity of 711 genes relative to an 8-hour baseline—switching off immune-system genes while aberrantly upregulating the other half.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) citing a 1-week sleep-restriction study comparing 6 hours versus 8 hours per night that found 711 distorted genes. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-177` — sleep_debt_recovery_myth (`PRIMARY`)
+- **DON'T:** DO NOT accumulate sleep debt on busy days assuming you can bank and pay it off later.
+- **WHEN:** When sacrificing nightly sleep during crunch periods with a plan to catch up by sleeping extra later.
+- **WHY:** Sleep is not a bank where debt can be accumulated and repaid later; because humans are the only species that deliberately deprives itself of sleep, evolution never developed a safety net, so physiological damage compounds rapidly.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower Q&A with David Biello) explicitly refuting the sleep-bank analogy and noting evolution created no safety net for deliberate sleep deprivation. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-178` — thermoregulation_bedroom_environment (`PRIMARY`)
+- **DON'T:** DO NOT sleep in a warm bedroom above roughly 65°F (18°C) when trying to initiate and maintain sleep.
+- **WHEN:** When configuring nighttime thermostat settings or bedroom environments for uninterrupted rest.
+- **WHY:** Your body must drop its core temperature by about 2 to 3 degrees Fahrenheit to initiate sleep and stay asleep; an overly warm room blocks that thermal drop, making it far harder to fall and stay asleep than in a cold room.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) explaining the 2–3°F core body temperature drop requirement and recommending ~65°F (18°C) as optimal for most people. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
 ### `MIND-001` — addiction_neurobiology (`ENCYC`)
 - **DON'T:** DO NOT treat physical substance dependence and drug addiction as mechanistically identical or attribute physical withdrawal dependence to ΔFosB transcription factor induction.
 - **WHEN:** Mechanistic modeling or clinical differentiation between withdrawal-necessitated re-consumption and compulsive addiction.
@@ -473,7 +545,7 @@
 - **WHY:** Neuroimaging shows experiential rewards produce virtually identical brain reactions to chemical drugs, and ΔFosB drives the exact same set of reward-system neural adaptations, trapping the brain in compulsion.
 - **PROOF:** Brain-scan reward equivalence and ΔFosB neural adaptation parity in Behavioral addiction. ([source](https://en.wikipedia.org/wiki/Behavioral_addiction))
 
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (32)
 
 ### `MIND-056` — workplace_sleep_tracking (`PRIMARY`)
 - **DON'T:** NEVER deploy workplace IoT sleep-tracking or actigraphy-sharing wellness programs without hard governance blocks against secondary employee evaluation.
@@ -529,6 +601,96 @@
 - **WHY:** On the HackerEarth Employee Burnout Challenge dataset evaluated via 30-fold cross-validation and paired t-tests, SVM achieved R2 = 0.84 and was statistically superior to both KNN and Random Forest, making unvalidated tree/neighbor defaults suboptimal.
 - **PROOF:** Support Vector Machine-Based Burnout Risk Prediction with an Interactive Interface for Organizational Use (arXiv:2510.25509v1) ([source](http://arxiv.org/abs/2510.25509v1))
 
+### `MIND-126` — offshore_remote_timezone_trap (`PRIMARY`)
+- **DON'T:** DO NOT assume joining a US or EU company's offshore engineering hub will protect your work-life balance from long hours.
+- **WHEN:** Evaluating a move from a high-pressure local software job to an offshore development center operated by a US or European employer.
+- **WHY:** Companies frequently open offshore hubs for lower-cost labor and then require engineers to work their own local daytime hours plus overlap with US time zones or attend daily nightly syncs, compounding fatigue instead of fixing it.
+- **PROOF:** HN practitioner crossroadsguy in "Ask HN: Post Burnout Ideas" reporting that US/EU offshore centers expect local timezone hours on top of US timezone overlap and nightly syncs. ([source](https://news.ycombinator.com/item?id=27410951))
+
+### `MIND-129` — severe_burnout_physical_hazard (`PRIMARY`)
+- **DON'T:** NEVER keep working through extreme burnout once detachment and apathy impair your spatial attention in everyday physical routines.
+- **WHEN:** Operating in a state of severe burnout marked by pervasive lack of interest in life and cognitive dissociation.
+- **WHY:** Cognitive inattention spills directly into physical safety hazards—such as missing hazards on stairs—resulting in concussions or bodily trauma that force months of medical leave and heavy prescription side effects.
+- **PROOF:** HN practitioner iamincognito in "Ask HN: What's the best way to recover from burnout?" who failed to pay attention descending stacked stairs during extreme burnout, suffered a concussion, and needed 2 months off work. ([source](https://news.ycombinator.com/item?id=16009836))
+
+### `MIND-133` — bipolar_ii_ssri_misdiagnosis (`PRIMARY`)
+- **DON'T:** NEVER accept standard unipolar depression SSRIs for recurring burnout cycles without screening for Bipolar Type II hypomanic episodes first.
+- **WHEN:** Seeking medical treatment for recurring depressive crashes interspersed with sudden surges of high productivity or elevated mood.
+- **WHY:** Bipolar Type II lacks full-blown mania, so patients mistake hypomanic drives for normal happiness or productivity and omit them during diagnosis, yet standard SSRIs can actively destabilize and worsen Bipolar Type II.
+- **PROOF:** HN practitioner samuraiseoul in "Ask HN: How to cope with burnout every 6 months?" noting from personal evaluation that unreported hypomanic bursts look like productive happiness while standard SSRIs negatively affect Bipolar Type II. ([source](https://news.ycombinator.com/item?id=21187231))
+
+### `MIND-139` — high_compensation_burnout_myth (`PRIMARY`)
+- **DON'T:** DO NOT remain in a burnout-inducing engineering role solely because compensation is high or expect a higher salary to insulate you from burnout.
+- **WHEN:** Evaluating whether generous pay offsets chronic exhaustion and loss of engagement in software engineering.
+- **WHY:** Longitudinal observation across multiple generations of developers shows well-compensated engineers suffer burnout at high rates; salary level fails to address the structural and psychological drivers of exhaustion.
+- **PROOF:** HN practitioner JohnFen in "Ask HN: Any freelancers here? I need burnout advice", reporting that across decades of observing well-compensated burnt-out devs and experiencing it himself, pay level showed zero protective effect. ([source](https://news.ycombinator.com/item?id=36988192))
+
+### `MIND-141` — statutory_sick_pay_illiquidity (`PRIMARY`)
+- **DON'T:** DO NOT count on statutory self-certified sick pay as a viable income replacement during extended burnout or stress recovery.
+- **WHEN:** Planning medical or burnout time off under UK statutory self-certified sickness provisions while carrying normal rent and living costs.
+- **WHY:** Self-certified sickness pay (under £80/week or ~£320/month in the UK) falls far below minimum living expenses and rent, forcing premature return to work unless backed by savings or employer sick benefits.
+- **PROOF:** HN practitioner semanticist in "Ask HN: 'Is that work?'" detailing that UK self-certified sick pay sits under £80/week (~£320/month), failing to cover rent or normal living costs. ([source](https://news.ycombinator.com/item?id=1842719))
+
+### `MIND-142` — away_contract_commute_margin_trap (`PRIMARY`)
+- **DON'T:** DO NOT accept short-term out-of-town contracts at £300–£400/day without subtracting hub accommodation costs or the fatigue of daily rail commutes.
+- **WHEN:** Taking 3-month contracting or training engagements in an expensive metro hub like London while based in another city.
+- **WHY:** Staying inside the expensive hub erodes daily-rate margins through housing costs, while staying outside and commuting daily by train creates unsustainable logistical headaches and physical burnout.
+- **PROOF:** HN practitioner petercooper in "Ask HN: 'Is that work?'" who gave up £400/day London training gigs because staying in London was too expensive while commuting in by train from outside was too much of a headache. ([source](https://news.ycombinator.com/item?id=1842719))
+
+### `MIND-143` — employer_arbitrage_time_logging (`PRIMARY`)
+- **DON'T:** DO NOT ignore underpayment when an employer subcontracts you out at higher market rates or mix personal breaks into unlogged work hours.
+- **WHEN:** Working at a firm that bills your labor out as a subcontractor while paying below-market wages, creating resentment and boundary blur.
+- **WHY:** Subcontracting proves management knows your market value and is exploiting the spread; without strict minute-by-minute time logging ("off the clock" for calls/breaks) and an exit plan, guilt and resentment compound.
+- **PROOF:** HN practitioner chrisbennet in "Ask HN: 'Is that work?'" advising engineers whose bosses sub them out to prepare a cordial exit while using a minute-tracking program to punch off the clock for breaks and calls. ([source](https://news.ycombinator.com/item?id=1842719))
+
+### `MIND-149` — clinical_escalation_thresholds (`PRIMARY`)
+- **DON'T:** NEVER keep trying to white-knuckle persistent rebound anxiety or depression through boredom alone if it fails to stabilize.
+- **WHEN:** After removing screen-based emotional suppressors and sitting with boredom when severe anxiety or depression does not balance out.
+- **WHY:** While transient withdrawal anxiety often equilibrates as dopaminergic receptors recover, unremitting limbic hyperactivation or underlying psychiatric illness exposed by removing the suppressor will not resolve via self-help alone and requires evaluation by a psychiatrist or therapist.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Enjoy Anything Anymore" warning patients to see a psychiatrist or therapist if rebound anxiety and depression uncovered by boredom do not balance out. ([source](https://www.youtube.com/watch?v=U0jyfgdrsmk))
+
+### `MIND-150` — end_stage_screen_addiction_diagnosis (`PRIMARY`)
+- **DON'T:** DO NOT treat chronic lack of willpower, directionlessness, or new adult focus loss as isolated traits without auditing multi-year screen use.
+- **WHEN:** Evaluating yourself or a client presenting with persistent amotivation, boredom intolerance, and "sudden ADHD" after years of heavy screen use.
+- **WHY:** Just as end-stage alcoholism causes organ damage outside the brain (like hepatomegaly or cirrhosis) that an acute-craving lens misses, multi-year screen addiction engineered to hijack multiple brain circuits manifests as downstream executive and motivational collapse that surface willpower tactics cannot fix.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Stop Scrolling (End-Stage Screen Addiction)" drawing on clinical psychiatry cases and comparing multi-year screen pathology to liver cirrhosis in end-stage alcoholism. ([source](https://www.youtube.com/watch?v=OwlXbUYDf0w))
+
+### `MIND-151` — end_stage_screen_addiction_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER assume years-long screen addiction is still a simple device-craving habit once daily routines and spaces are built around uninterrupted use.
+- **WHEN:** When screen habits have progressed from carrying a phone into the bathroom to reorganizing living routines solely to avoid leaving the screen.
+- **WHY:** Late-stage addiction transforms beyond simple "I can't put the screen away" urges into pervasive structural adaptation—literally replacing a gaming chair with a toilet to eliminate breaks—which breaks standard acute craving interventions aimed only at early-stage urges.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Stop Scrolling (End-Stage Screen Addiction)" citing the clinical progression from taking screens to the toilet to replacing a chair with a toilet to keep playing. ([source](https://www.youtube.com/watch?v=OwlXbUYDf0w))
+
+### `MIND-154` — engineering_burnout_avoidance (`PRIMARY`)
+- **DON'T:** NEVER cope with an ambiguous, under-resourced, or failing flagship feature by spending your workdays clearing minor tasks like junior code reviews.
+- **WHEN:** When facing a major technical deliverable without adequate budget, time, or stable management requirements and feeling stuck.
+- **WHY:** Faced with the psychological torture of an apparently unsolvable blocker, shifting onto small, controllable chores (like junior code reviews) drains your energy on non-critical output while leaving the impossible core mandate unresolved—a documented driver of software developer burnout.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Stop Optimizing Your Life. Start Living." citing research on software developer burnout where senior engineers procrastinate on impossible, shifting-scope features by doing junior code reviews. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-163` — procrastination_task_initiation (`PRIMARY`)
+- **DON'T:** DO NOT rely on "just get started" micro-step advice (like reading one line of a textbook) when the goal is perceived as an all-or-nothing threshold.
+- **WHEN:** When facing a high-stakes task like studying for a final exam where partial progress feels worthless unless you complete enough to succeed.
+- **WHY:** Just as digging 5 feet of a 100-foot-deep well yields zero water, your brain categorizes small starts as completely wasted effort, causing "just get started" advice to trigger resistance and worsen procrastination over time.
+- **PROOF:** HealthyGamerGG ("How To Defuse Procrastination And Be Productive (Without Using Willpower) (part 1)") uses the 100-foot well analogy to show why telling people to read one textbook line fails empirically and leaves procrastination getting worse, not better. ([source](https://www.youtube.com/watch?v=VBifDZwPiI4))
+
+### `MIND-164` — willpower_depletion_procrastination (`PRIMARY`)
+- **DON'T:** NEVER try to overcome procrastination solely by exerting willpower or forcing habits against an unresolved internal pull toward high-reward distractions.
+- **WHEN:** When you feel caught in an active tug-of-war between an obligation you dread (like studying) and an immediately gratifying activity (like gaming).
+- **WHY:** Willpower and habit exertion burn down as a finite buffer against continuous inner conflict; as soon as that effort depletes while the underlying tension remains, your behavior violently snaps back toward the rewarding escape.
+- **PROOF:** HealthyGamerGG ("How To Defuse Procrastination And Be Productive (Without Using Willpower) (part 1)") demonstrates how pushing yourself toward studying with willpower inevitably runs out and snaps you straight back to playing games like No Man's Sky or DOTA. ([source](https://www.youtube.com/watch?v=VBifDZwPiI4))
+
+### `MIND-176` — sleep_regularity_social_jetlag (`PRIMARY`)
+- **DON'T:** DO NOT vary your bedtime and wake-up time between weekdays and weekends.
+- **WHEN:** When deciding whether to stay up late or sleep in on weekends after a standard Monday–Friday schedule.
+- **WHY:** Irregular sleep-wake timing destabilizes circadian anchoring, degrading both the quantity and physiological quality of sleep across subsequent nights instead of letting the body settle into a stable rhythm.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) emphasizing that identical bedtimes and wake times across weekdays and weekends anchor both sleep quantity and quality. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
+### `MIND-179` — insomnia_daytime_napping_trap (`PRIMARY`)
+- **DON'T:** DO NOT take daytime naps if you are already struggling to sleep at night.
+- **WHEN:** When feeling daytime fatigue after tossing and turning or experiencing poor nighttime sleep.
+- **WHY:** Daytime napping undercuts nocturnal sleep drive when nighttime sleep is already fragile, worsening sleep-onset or maintenance trouble at night rather than restoring stable overnight sleep.
+- **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) specifically advising people who struggle with sleep at night to avoid daytime naps alongside avoiding alcohol and caffeine. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
+
 ### `MIND-020` — attentional_cognitive_load (`ENCYC`)
 - **DON'T:** NEVER permit smartphone or digital-technology distractions during study or problem-solving tasks that rely on working memory
 - **WHEN:** When students are actively processing instructional tasks using limited working memory capacity
@@ -577,7 +739,7 @@
 - **WHY:** Working memory is severely limited in both capacity and duration; excessive extraneous cognitive load saturates working memory before permanent schemas (germane load) can be encoded, impeding learning and task completion.
 - **PROOF:** Sweller's Cognitive Load Theory and Atkinson–Shiffrin working-memory gateway bottleneck ([source](https://en.wikipedia.org/wiki/Cognitive_load))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (30)
+## Tier B — Behavioral, Cognitive & Social Mechanics (57)
 
 ### `MIND-033` — founder burnout & somatic stress (`PRIMARY`)
 - **DON'T:** Do NOT mask unaddressed co-founder disagreement or flatlining product metrics by attempting to 'hero code' and 'hero design' 20-hour days on stimulants (e.g., modafinil).
@@ -674,6 +836,168 @@
 - **WHEN:** When designing cognitive-behavioral habit models or emotional regulation systems operating in complex environments under real-world time constraints.
 - **WHY:** Direct lifelong utility maximization is computationally infeasible under real-world time bounds, forcing reliance on emotional policies mediated by neuromodulatory diffusive control where emotional arousal directly interferes with reward signaling.
 - **PROOF:** Cognition and Emotion: Perspectives of a Closing Gap (arXiv:1002.3035v1) ([source](http://arxiv.org/abs/1002.3035v1))
+
+### `MIND-127` — burnout_self_help_delay (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on stress-management essays and online forum browsing to resolve multi-year work-and-study burnout.
+- **WHEN:** Experiencing persistent exhaustion after sustained multi-year overwork (such as two years of simultaneous full-time work and study).
+- **WHY:** Passive consumption of generic self-help posts cycles without interrupting entrenched cognitive and emotional strain, delaying effective recovery until external intervention pushes you into structured therapy.
+- **PROOF:** HN practitioner Amy_W in "Ask HN: Post Burnout Ideas" noting that after two years of simultaneous work and study, stress essays and forums failed while 3 months of psychologist sessions produced real improvement. ([source](https://news.ycombinator.com/item?id=27410951))
+
+### `MIND-128` — somatic_burnout_trauma_recovery (`PRIMARY`)
+- **DON'T:** DO NOT expect idyllic passive rest or nature retreats alone to extinguish deep autonomic burnout symptoms like pre-dawn panic or night terrors.
+- **WHEN:** Waking in panic or screaming in your sleep during pre-dawn hours despite feeling consciously calm and relaxed during waking leisure.
+- **WHY:** Conscious environmental relaxation only soothes surface mood while leaving deeper conditioned trauma responses untouched, requiring targeted trauma-informed modalities such as EMDR or IFS to untangle the core pattern.
+- **PROOF:** HN practitioners madaxe_again and taurath in "Ask HN: Post Burnout Ideas", where resting in a riverbank hammock brought conscious calm but failed to stop pre-dawn screaming, prompting recommendations for EMDR and IFS. ([source](https://news.ycombinator.com/item?id=27410951))
+
+### `MIND-130` — sabbatical_employer_economics (`PRIMARY`)
+- **DON'T:** DO NOT assume requesting a 6-week sabbatical is an unreasonable demand or resign prematurely out of guilt when your manager can afford temporary leave.
+- **WHEN:** Negotiating extended recovery time as an experienced engineer who is considering quitting due to burnout.
+- **WHY:** Backfilling an experienced developer typically requires at least a 3-month headhunt and costs more than a 6-week sabbatical, so managers are financially incentivized to grant extended leave rather than lose you outright.
+- **PROOF:** HN practitioners zapperdapper and buahahaha in "Ask HN: What's the best way to recover from burnout?", detailing that replacing a departing engineer takes at least a 3-month headhunt and costs more than a 6-week sabbatical. ([source](https://news.ycombinator.com/item?id=16009836))
+
+### `MIND-131` — burnout_exit_paralysis (`PRIMARY`)
+- **DON'T:** DO NOT stay indefinitely in a role that leaves you emotionally deadened out of fear that leaving is an irreversible leap into ruin.
+- **WHEN:** Delaying a career exit or break from a draining job despite persistent emotional numbness and zero fulfillment.
+- **WHY:** Remaining in an unsustainable environment guarantees your hand will eventually be forced by illness or collapse, whereas stepping away to regroup is largely reversible because experienced practitioners can return or pivot.
+- **PROOF:** HN practitioner zapperdapper in "Ask HN: What's the best way to recover from burnout?" warning that staying in a life that leaves you cold eventually forces your hand, while failed leaps let you back up and regroup. ([source](https://news.ycombinator.com/item?id=16009836))
+
+### `MIND-132` — burnout_autonomy_mastery_purpose (`PRIMARY`)
+- **DON'T:** DO NOT misattribute recurring 6-month burnout purely to difficult coworkers while ignoring tasks stripped of autonomy, mastery, and purpose.
+- **WHEN:** Experiencing cyclical burnout every 6 months in a job where you have little decision-making freedom or skill progression.
+- **WHY:** Even people who dislike coworkers can thrive if their work offers uncoerced decisions, visible skill growth, and meaning; lacking all three in both work and personal time makes repeated burnout virtually guaranteed.
+- **PROOF:** HN practitioner masukomi in "Ask HN: How to cope with burnout every 6 months?", drawing on two personal burnouts and research showing autonomy, mastery, and purpose—not coworker friction—govern burnout. ([source](https://news.ycombinator.com/item?id=21187231))
+
+### `MIND-134` — burnout_side_project_overcommit (`PRIMARY`)
+- **DON'T:** NEVER diagnose burnout-driven loss of motivation as mere boredom and pile on extra side projects to "keep things interesting."
+- **WHEN:** Losing the will to perform your primary job and feeling tempted to start new side projects to reignite excitement.
+- **WHY:** Adding side-project obligations onto an already depleted nervous system masks looming depression as under-stimulation, burning through remaining reserves without addressing the root exhaustion.
+- **PROOF:** HN practitioner avinoth in "Ask HN: Rest Doesn't Help with Burnout", who mistook burnout apathy for uninteresting work, took on extra side projects, and sank deeper into recurring burnout bordering on depression. ([source](https://news.ycombinator.com/item?id=36236684))
+
+### `MIND-135` — burnout_expat_isolation_escape (`PRIMARY`)
+- **DON'T:** DO NOT expect sobriety or relocating to a foreign-language country with a remote job to cure burnout when you lack local roots and friends.
+- **WHEN:** Working remotely in a country where you do not speak the language while trying to recover from burnout or newly achieved sobriety.
+- **WHY:** Sobriety is necessary but insufficient; severing local social ties while remaining in an uninteresting remote job with no path to friendships compounds underlying emotional neglect and leaves no positive counterweight.
+- **PROOF:** HN practitioners hayst4ck and TheAlchemist in "Ask HN: Rest Doesn't Help with Burnout" explaining why moving abroad without local language or friendships plus staying in a dead-end remote job stalls recovery. ([source](https://news.ycombinator.com/item?id=36236684))
+
+### `MIND-136` — wellness_checklist_blindspot (`PRIMARY`)
+- **DON'T:** DO NOT assume strict physical hygiene—regular sports, clean eating, sobriety, and full sleep—guarantees burnout recovery under structural isolation.
+- **WHEN:** Maintaining rigorous fitness, sleep, and sobriety habits after burnout leave while trapped in a slow local or remote job market.
+- **WHY:** Physical optimization cannot compensate for prolonged career stagnation, scarce local opportunities, and social isolation, leaving practitioners on the verge of breakdown despite textbook lifestyle habits.
+- **PROOF:** HN practitioner FeistySkink in "Ask HN: Rest Doesn't Help with Burnout", who practiced multiple sports, sobriety, healthy food, and proper sleep after leaving a job yet remained near breakdown amid a slow remote job market. ([source](https://news.ycombinator.com/item?id=36236684))
+
+### `MIND-137` — solo_venture_feedback_starvation (`PRIMARY`)
+- **DON'T:** DO NOT commit to a multi-year solo startup or independent build without external positive feedback loops expecting normal motivation to return afterward.
+- **WHEN:** Taking years off salaried work to build an independent product or freelance venture with minimal external validation.
+- **WHY:** Sustained solo building starves you of positive reinforcement for long stretches; even if you exit with minimal debt and quickly find employment again, your baseline drive for work can remain permanently blunted.
+- **PROOF:** HN practitioner badpun in "Ask HN: Any freelancers here? I need burnout advice", who took two years off in his late twenties to build an unvalidated idea and found his work motivation never returned to prior levels. ([source](https://news.ycombinator.com/item?id=36988192))
+
+### `MIND-138` — freelance_networking_vs_peer_support (`PRIMARY`)
+- **DON'T:** DO NOT substitute passive, one-way networking meetups for a real local face-to-face peer sounding board or group therapy during freelance burnout.
+- **WHEN:** Trying to overcome solo founder or freelance isolation burnout by attending general tech meetups.
+- **WHY:** Generic meetups often feel one-way and fail to provide mutual accountability or clinical support, whereas burnout frequently equates to depression that requires real peer dialogue, group therapy, or outsourcing execution.
+- **PROOF:** HN practitioner lakotasapa in "Ask HN: Any freelancers here? I need burnout advice", noting meetup.com felt one-way while group therapy exposed burnout as depression and writing specs to outsource coding unblocked starting. ([source](https://news.ycombinator.com/item?id=36988192))
+
+### `MIND-140` — academic_grading_expectation_trap (`PRIMARY`)
+- **DON'T:** DO NOT carry school-era "linear effort guarantees predictable reward" expectations into open-ended careers or freelancing.
+- **WHEN:** Transitioning from structured academic environments into professional or independent work where outcomes are decoupled from effort.
+- **WHY:** School grading shields students by tying effort reliably to A's; in open-ended careers, executing everything right still fails to guarantee the dream job or financial milestone, triggering acute disillusionment and depression.
+- **PROOF:** HN practitioner muzani in "Ask HN: Any freelancers here? I need burnout advice" explaining how the predictable effort-to-A grading loop shields students while decoupled career rewards trigger burnout and depression. ([source](https://news.ycombinator.com/item?id=36988192))
+
+### `MIND-144` — invisible_work_browser_distraction (`PRIMARY`)
+- **DON'T:** DO NOT default to aimless web browsing when stuck on a hard technical problem or leave your daily output undocumented to a frustrated manager.
+- **WHEN:** Hitting a cognitive block at work while reporting to a visually oriented line manager who lacks visibility into your day-to-day progress.
+- **WHY:** Company-time web browsing fragments focus and looks like slacking instead of problem-solving, while undocumented engineering effort leaves managers unable to justify your value upward—worsening friction on both sides.
+- **PROOF:** HN practitioner BillMartin in "Ask HN: 'Is that work?'" recommending switching from web browsing to whiteboards, diagrams, or printed code when thinking, and emailing a daily task summary so visual managers can quantify output. ([source](https://news.ycombinator.com/item?id=1842719))
+
+### `MIND-145` — dopamine_tolerance_and_boredom (`PRIMARY`)
+- **DON'T:** DO NOT pull out your phone or open high-stimulation apps the moment boredom or restlessness sets in.
+- **WHEN:** During downtime or low-stimulation periods when subjective boredom and restless craving first emerge.
+- **WHY:** Boredom reflects dopamine craving and withdrawal in the nucleus accumbens and VTA; feeding it with a 20-30 unit feed spike saturates the synapse and triggers tolerance by withdrawing postsynaptic receptors (e.g., from 5 down to 2), leaving low-dopamine activities like 5-unit book reading flat and worsening tomorrow's baseline boredom.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Enjoy Anything Anymore" comparing a book's 5 dopamine units against TikTok's 20-30 units and explaining synaptic receptor downregulation from 5 receptors to 2. ([source](https://www.youtube.com/watch?v=U0jyfgdrsmk))
+
+### `MIND-146` — dopamine_tolerance_and_boredom (`PRIMARY`)
+- **DON'T:** NEVER pull out your phone to scroll in the middle of a TV show, book, or leisure activity you actively chose to do.
+- **WHEN:** Halfway through a moderate-dopamine activity (such as watching a favorite TV show or reading) when mild restlessness hits.
+- **WHY:** Once dopamine tolerance has reduced synaptic receptor count, moderate activities fail to deliver enough signal, so dual-screening splits attention so you enjoy neither the show nor the phone while reinforcing the craving loop that keeps receptors downregulated.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Enjoy Anything Anymore" describing users pulling out their phone mid-TV show despite wanting to watch it, ending up half-doing and enjoying neither. ([source](https://www.youtube.com/watch?v=U0jyfgdrsmk))
+
+### `MIND-147` — dopaminergic_flexibility_recovery (`PRIMARY`)
+- **DON'T:** DO NOT try to cure anhedonia or flat mood by stacking high-dopamine outlets like TikTok, gaming, porn, or marijuana.
+- **WHEN:** When everyday activities like walking, hanging out with friends, or watching a sunset start feeling joyless and boring.
+- **WHY:** Continuing supernormal stimulation keeps postsynaptic receptors withdrawn and destroys dopaminergic flexibility so only a narrow set of intense triggers still register pleasure; only enduring sustained boredom lowers synaptic signal enough to force neurons to add receptors back.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Enjoy Anything Anymore" detailing how losing dopaminergic flexibility narrows pleasure solely to TikTok, video games, porn, or marijuana until sustained boredom upregulates receptors. ([source](https://www.youtube.com/watch?v=U0jyfgdrsmk))
+
+### `MIND-148` — emotional_suppression_withdrawal (`PRIMARY`)
+- **DON'T:** DO NOT interpret a surge of intense anxiety or negative mood during boredom as proof that quitting screens is harming you.
+- **WHEN:** In the early days of cutting out compulsive apps, drinking, or scrolling when forced boredom leaves you alone with your thoughts.
+- **WHY:** Compulsive platforms act as emotional suppressors; removing them triggers hyperactivation of the limbic system and amygdala alongside a rebound wave of dormant, stored anxiety, so retreating back to the app to numb the discomfort locks the emotional-suppression loop in place.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Enjoy Anything Anymore" explaining limbic/amygdala hyperactivation and rebound anxiety when removing emotional suppressors like TikTok or alcohol. ([source](https://www.youtube.com/watch?v=U0jyfgdrsmk))
+
+### `MIND-152` — compulsive_self_optimization (`PRIMARY`)
+- **DON'T:** DO NOT let personal optimization become an end in itself driven by "more is better" panic rather than a finite means to a defined life goal.
+- **WHEN:** When you are compulsively chaining efficiency upgrades across career, dating, fitness, and routines without knowing what concrete end state is enough.
+- **WHY:** Panic over life's finite limits turns healthy efficiency into an "optimizer bot" treadmill of progress for progress's sake, which clinically masks unresolved psychological problems and prevents you from actually living or addressing what you are running away from.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Stop Optimizing Your Life. Start Living." detailing clinical patterns across CEOs, serial entrepreneurs, and patients where endless optimization masks underlying psychiatric issues. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-153` — avoidance_via_productivity (`PRIMARY`)
+- **DON'T:** DO NOT mistake high-discipline wellness regimens (sauna, red light therapy, intermittent fasting) for progress on your real psychological or career blocker.
+- **WHEN:** While feeling impressively productive executing biohacking and self-improvement stacks despite a nagging, unresolved core problem in life or work.
+- **WHY:** One of the brain's sharpest avoidance mechanisms is running away from an intimidating problem by rigorously solving an unrelated controllable one; relentless optimization creates a false sense of mastery while the unaddressed core problem continues to worsen.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Stop Optimizing Your Life. Start Living." citing senior sales VPs and executives running sauna, red light therapy, and intermittent fasting stacks to dodge the one problem they refuse to solve. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-155` — stress_displacement_control (`PRIMARY`)
+- **DON'T:** DO NOT channel anxiety from an unsolvable work or life crisis into rigid micromanagement of trivial domestic details like shoe alignment or plate wiping.
+- **WHEN:** Coming home overwhelmed by an external crisis where you feel powerless to act and feel an urge to enforce strict order on minor surroundings.
+- **WHY:** Because facing an unsolvable problem without an action plan feels psychologically torturous, the mind displaces control onto hyper-fixating on trivial objects ("rearranging deck chairs on the Titanic"), which exhausts willpower and sparks household conflict while the primary crisis sinks.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Stop Optimizing Your Life. Start Living." illustrating the "rearranging deck chairs on the Titanic" effect with stressed parents rigidly policing how shoes sit in a cupboard or plates are wiped. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-156` — amotivation_and_hopelessness (`PRIMARY`)
+- **DON'T:** DO NOT prescribe willpower drills or motivation hype when someone insists they are "not motivated" and "there is no point" to trying.
+- **WHEN:** Coaching or troubleshooting chronic procrastination where probing why someone won't start hits the wall of "there's no point."
+- **WHY:** Tunneling underneath "there's no point" reveals clinical hopelessness and an unconcentrated mind rather than mere laziness; throwing surface-level motivation tricks at hopelessness fails to address the belief that action cannot change outcomes and deepens paralysis.
+- **PROOF:** HealthyGamerGG (Dr. K) in "Why You Can't Enjoy Anything Anymore" and "Stop Optimizing Your Life. Start Living." noting that tunneling beneath "why aren't you motivated -> there's no point" uncovers hopelessness and lack of a concentrated mind. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-157` — cognitive_dissonance_avoidance (`PRIMARY`)
+- **DON'T:** DO NOT relentlessly optimize unrelated secondary areas of your life to manufacture a sense of forward motion when one core area leaves you feeling paralyzed.
+- **WHEN:** When a major life problem feels stuck or paralyzing and you find yourself compulsively optimizing minor habits, workflows, or side goals instead.
+- **WHY:** Humans struggle with the cognitive dissonance of feeling simultaneously "progressing" and "stuck," so generating artificial momentum elsewhere masks the paralysis and turns you into an "optimizer bot" chasing progress for its own sake while the core issue festers.
+- **PROOF:** HealthyGamerGG ("Stop Optimizing Your Life. Start Living. (part 3)") describes clients becoming "optimizer bots" who repeatedly solve secondary problems to avoid answering the core therapeutic question: what paralyzing problem are you moving away from? ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-158` — dialectical_emotional_regulation (`PRIMARY`)
+- **DON'T:** DO NOT force binary either/or conclusions about a close relationship when experiencing contradictory emotions like love alongside anger or dislike.
+- **WHEN:** When a loved one is angry with you or you notice strong dislike toward a close family member whom you also love deeply.
+- **WHY:** Refusing to hold two opposing truths at once (the therapeutic dialectic) triggers acute cognitive dissonance, pushing you either to invalidate genuine affection during conflict or to flee emotional discomfort into compulsive optimization.
+- **PROOF:** HealthyGamerGG ("Stop Optimizing Your Life. Start Living. (part 3)") illustrates this dialectic using a personal example of realizing he both dislikes a very close family member and loves them immensely at the same time. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-159` — ego_status_scorekeeping (`PRIMARY`)
+- **DON'T:** NEVER use money or quantitative performance metrics as a personal scoreboard to prove you are winning at life or superior to other people.
+- **WHEN:** When evaluating your self-worth, life satisfaction, or social standing against peers using financial or productivity benchmarks.
+- **WHY:** Because happiness and health cannot be ranked objectively between people, adopting money as a comparative scoreboard turns life into an unwinnable status game that fuels perpetual optimization out of ego rather than contentment.
+- **PROOF:** HealthyGamerGG ("Stop Optimizing Your Life. Start Living. (part 3)") cites a very successful interviewee who admitted money drove him solely because "it's the best way to keep score in the game of life" and measure whether he is better than another human being. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-160` — ego_driven_self_optimization (`PRIMARY`)
+- **DON'T:** DO NOT chase becoming "number one" or the absolute best at a domain as a strategy to cure inner discontent or lack of self-understanding.
+- **WHEN:** When you feel ungrounded or not at peace with who you are and assume peak achievement will finally make you whole.
+- **WHY:** Striving to be the best out of ego only masks underlying unhappiness with yourself; because external supremacy never resolves internal discontent, stopping optimization leaves an identity vacuum ("who do you become when you are not optimizing?").
+- **PROOF:** HealthyGamerGG ("Stop Optimizing Your Life. Start Living. (part 3)") warns that wanting to be the best just to be the best stems from not being happy in who you are, trapping you in a hollow optimization loop. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-161` — status_trauma_overcompensation (`PRIMARY`)
+- **DON'T:** NEVER equate reaching the top of a hierarchy ("number one") with happiness solely because being branded at the bottom ("number 100") made you miserable.
+- **WHEN:** When past social humiliation or low status drives you to obsessively climb competence or status ladders so you can never be at the bottom again.
+- **WHY:** Linking "number 100 = sadness" to "number 1 = happiness" fuses your entire sense of meaning to constant upward progress; instead of healing the original shame, you become an optimizer bot driven by fear of slipping back.
+- **PROOF:** HealthyGamerGG ("Stop Optimizing Your Life. Start Living. (part 4)") details how a 15-year-old freshman dog-piled with a derogatory nickname vows never to be at the bottom of the totem pole again, dangerously conflating "number one" status with happiness. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-162` — emotional_processing_avoidance (`PRIMARY`)
+- **DON'T:** DO NOT attempt to achieve lasting happiness by outrunning past unhappiness through relentless self-optimization instead of doing direct emotional processing.
+- **WHEN:** When emotional pain or shame from past failures pushes you to double down on productivity and self-improvement to escape bad feelings.
+- **WHY:** Running away from unhappiness leaves the unprocessed emotional wound intact beneath your achievements, locking you into compulsive optimization for reasons you no longer even understand rather than resolving the pain.
+- **PROOF:** HealthyGamerGG ("Stop Optimizing Your Life. Start Living. (part 4)") states directly that tying top status to happiness "doesn't work like that" and that the only real path to happiness is working through unhappiness via emotional processing. ([source](https://www.youtube.com/watch?v=7P29lfYJLw0))
+
+### `MIND-165` — guilt_driven_distraction_substitution (`PRIMARY`)
+- **DON'T:** DO NOT guilt-block your primary desired distraction (like telling yourself you shouldn't play video games) while leaving the avoided task cluster unaddressed.
+- **WHEN:** When you stop yourself from doing a fun escape out of guilt over uncompleted duties like studying, taking out the trash, or updating your resume.
+- **WHY:** Suppressing the overt distraction through guilt without resolving task avoidance does not create productive work—it merely redirects you into lower-friction, stealth avoidance loops like doomscrolling or porn while multiple obligations keep piling up.
+- **PROOF:** HealthyGamerGG ("How To Defuse Procrastination And Be Productive (Without Using Willpower) (part 1)") notes that telling yourself "I shouldn't play video games because I need to study" typically results in wasting time scrolling or watching porn while chores like trash and resume updates remain undone. ([source](https://www.youtube.com/watch?v=VBifDZwPiI4))
 
 ### `MIND-028` — age_stratified_isolation_screening (`ENCYC`)
 - **DON'T:** DO NOT apply an age-invariant symptom checklist when screening for social isolation across pediatric, adult, and geriatric cohorts.

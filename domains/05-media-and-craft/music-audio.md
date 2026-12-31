@@ -1,9 +1,9 @@
-# Music Production & Audio Mastering (`98` constraints)
+# Music Production & Audio Mastering (`119` constraints)
 
 > Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
 
 ### `AUDIO-050` — floating_point_audio_distribution (`PRIMARY`)
 - **DON'T:** NEVER distribute masters with peaks above 0 dBFS in fixed-point integer PCM if downstream clipping recovery is required.
@@ -112,6 +112,66 @@
 - **WHEN:** When opposing a Federal Rule of Civil Procedure 56 partial summary judgment motion in a dispute over unpaid producer royalties on a commercial album release.
 - **WHY:** A plaintiff cannot manufacture a genuine issue of material fact precluding Rule 56 summary judgment by offering an affidavit that contradicts an earlier sworn statement, causing dismissal of the unjust-enrichment claim for producer royalties.
 - **PROOF:** McAnany v. Angel Records, Inc., 216 F. Supp. 2d 335 (S.D.N.Y. 2002) (granting partial summary judgment on producer royalties for the album "Chant"). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-105` — mixing_lcr_mono_compatibility (`PRIMARY`)
+- **DON'T:** NEVER hard-pan musically critical elements like a primary rhythm guitar in an LCR mix if mono playback balance matters.
+- **WHEN:** Building an LCR (Left-Center-Right) mix with drums/bass centered and lead harmonic or rhythmic elements panned 100% left or right.
+- **WHY:** Standard mono summing calculates (L + R) / 2, leaving center-panned drums and bass at full level while hard-panned tracks lose 6 dB ((2 + 0) / 2 = 1) and vanish behind the rhythm section.
+- **PROOF:** Dan Worrall demonstrates in Reaper with center-panned Acid Pro drums/bass and hard-panned guitar/piano loops that toggling to mono drops the guitar and piano into the background. ([source](https://www.youtube.com/watch?v=-fofVE9Q3fI))
+
+### `AUDIO-106` — mixing_pan_law_calibration (`PRIMARY`)
+- **DON'T:** NEVER switch to a -6 dB center pan law expecting it to fix LCR mono compatibility or prevent hard-panned tracks from dropping in mono.
+- **WHEN:** Attempting to cure stereo-to-mono balance shifts in an LCR mix by changing the DAW pan law from 0 dB to -6 dB center.
+- **WHY:** A -6 dB center pan law attenuates centered signals in stereo, not in the mono sum math; hard-panned signals still drop 6 dB when summed via (L + R) / 2 while center signals retain 0 dB change.
+- **PROOF:** Dan Worrall proves in Reaper using a -14 dB sine wave that switching from 0 dB to a -6 dB center pan law stabilizes stereo pan sweeps but still leaves a hard-left tone dropping 6 dB in mono while center stays unchanged. ([source](https://www.youtube.com/watch?v=-fofVE9Q3fI))
+
+### `AUDIO-107` — mixing_dsp_mono_summing (`PRIMARY`)
+- **DON'T:** DO NOT assume DAW mono summing computes simple L + R addition that makes center-panned elements jump by +6 dB.
+- **WHEN:** Estimating how center-panned versus side-panned tracks will change in gain when a stereo mix bus is collapsed to mono.
+- **WHY:** DAW and console mono summing averages channels via (L + R) / 2, so center signals stay unchanged ((2 + 2) / 2 = 2) while single-side hard-panned signals drop 6 dB ((2 + 0) / 2 = 1), inverting naive L + R predictions.
+- **PROOF:** Dan Worrall tests a -14 dB center-panned sine wave in Reaper and shows that toggling mono produces zero level change, confirming (L + R) / 2 averaging rather than L + R (+6 dB). ([source](https://www.youtube.com/watch?v=-fofVE9Q3fI))
+
+### `AUDIO-108` — mixing_pan_law_automation (`PRIMARY`)
+- **DON'T:** DO NOT expect DAW pan-law settings to fix static mono compatibility—reserve -6 dB center pan law for stabilizing automated pan sweeps.
+- **WHEN:** Selecting between 0 dB and -6 dB center pan laws in a DAW project with static LCR tracks versus automated panning moves.
+- **WHY:** A -6 dB center pan law only prevents volume swells as a track sweeps through center during pan automation; on statically panned tracks it cannot alter the 6 dB mono drop between hard-panned and center elements.
+- **PROOF:** Dan Worrall sweeps a -14 dB test tone left-to-center-to-right in Reaper under 0 dB and -6 dB center pan laws, demonstrating that pan law only flattens dynamic pan-automation level rides. ([source](https://www.youtube.com/watch?v=-fofVE9Q3fI))
+
+### `AUDIO-112` — parallel_compression_plugin_selection (`PRIMARY`)
+- **DON'T:** DO NOT trust a compressor or distortion plugin's dry/wet mix knob without verifying at 100% dry that the output/makeup gain no longer changes the dry level.
+- **WHEN:** Using an inline wet/dry mix control on a compressor or saturation plugin under audible gain reduction.
+- **WHY:** When a plugin wires its mix knob before makeup gain, gain reduction makes the wet path quieter than the dry path so every mix-knob adjustment shifts overall loudness and bunches all useful parallel blend settings into the extreme top end of the knob instead of around 12:00.
+- **PROOF:** Dan Worrall ("The Correct Way To Do Parallel Compression", parts 1-2) testing Softube VCA Compressor vs. Tube-Tech CL 1B and finding roughly 50% of tested plugins miswire the mix control before makeup gain (with VCA Compressor's sidebar output gain merely duplicating the flawed panel gain). ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-113` — audio_plugin_dsp_architecture (`PRIMARY`)
+- **DON'T:** NEVER place a dry/wet crossfade mix control before the makeup or output gain stage when implementing a compressor or distortion plugin.
+- **WHEN:** Designing or refactoring the internal signal flow of a dynamics or saturation plugin that includes a dry/wet mix knob.
+- **WHY:** Wiring the mix node upstream of makeup gain corrupts the dry path with makeup gain, forces users to re-compensate output loudness on every mix-knob move, destroys equal-loudness 12:00 calibration, and turns post-mix output trim controls into redundant gain duplicates.
+- **PROOF:** Dan Worrall ("The Correct Way To Do Parallel Compression", parts 1-2) contrasting Softube VCA Compressor's pre-gain mix wiring against Tube-Tech CL 1B's unmodified dry path and independent sidebar output trim. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-115` — parallel_eq_pass_filters (`PRIMARY`)
+- **DON'T:** NEVER substitute minimum-phase high-pass or low-pass filters for shelving cuts on a parallel path or apply them carelessly across correlated multi-mic drum tracks.
+- **WHEN:** Rolling off low- or high-frequency extremes on a parallel bus or on individual close, overhead, and room mics in a multi-mic drum kit.
+- **WHY:** Unlike bells or shelves, a minimum-phase pass filter rotates phase rapidly near and past cutoff until it reaches 180 degrees of complete polarity reversal; summing that inverted region with the dry or correlated bleed signal at matching level causes destructive cancellation and creates a deep notch filter.
+- **PROOF:** Dan Worrall ("F**k Tha Phase Police: Use Parallel EQ", parts 1 and 3) demonstrating in PluginDoctor that a Pro-Q 3 minimum-phase high-pass filter hits 180 degrees of phase wrap and carves a deep cancellation notch when summed with the dry signal. ([source](https://www.youtube.com/watch?v=RL4KDVFlkUg))
+
+### `AUDIO-117` — parallel_eq_phase_myths (`PRIMARY`)
+- **DON'T:** DO NOT switch multi-mic drum tracks or parallel compression buses to linear-phase EQ—or avoid EQing parallel compressors—solely out of fear of bell or shelf phase cancellation.
+- **WHEN:** Tone-shaping with bell or shelf filters on an existing parallel compression return or across correlated multi-mic drum channels.
+- **WHY:** Bell and shelf phase shifts depend on slope gradient, never approach 180 degrees at any gain, and bells have zero phase shift at their target frequency; forcing linear phase or refusing parallel-bus EQ adds latency-recalculation overhead and forfeits subtle dynamic EQ behavior on parallel compressors to avoid a cancellation notch that cannot occur.
+- **PROOF:** Dan Worrall ("F**k Tha Phase Police: Use Parallel EQ", parts 1-2) proving in PluginDoctor that an +18 dB minimum-phase bell has 0 degrees of phase shift at its center frequency and shelves never reach 180 degrees, so summing them in parallel yields clean curves without notches. ([source](https://www.youtube.com/watch?v=RL4KDVFlkUg))
+
+### `AUDIO-118` — parallel_eq_curve_calibration (`PRIMARY`)
+- **DON'T:** DO NOT copy an inline or linear-phase bell Q or shelf cutoff frequency onto a minimum-phase parallel EQ path expecting identical summed bandwidth and corner placement.
+- **WHEN:** Applying minimum-phase bell or shelf filters on a parallel-processed channel while targeting a specific Q width or shelf corner frequency.
+- **WHY:** Summing minimum-phase phase shift against the dry signal narrows a bell's effective bandwidth compared to linear phase, shifts a high shelf slightly higher, shifts a low shelf slightly lower, and reduces overall dB change—requiring Q, corner frequency, and gain to be tuned by ear in the summed context.
+- **PROOF:** Dan Worrall ("F**k Tha Phase Police: Use Parallel EQ", part 2) overlaying saved linear-phase vs. minimum-phase PluginDoctor plots for +6 dB 500 Hz bell, high-shelf, and low-shelf filters summed in parallel. ([source](https://www.youtube.com/watch?v=RL4KDVFlkUg))
+
+### `AUDIO-119` — allpass_filter_parallel_summing (`PRIMARY`)
+- **DON'T:** DO NOT sum or polarity-subtract an all-pass-filtered copy against the dry signal assuming its flat standalone frequency response stays flat in parallel.
+- **WHEN:** Inserting all-pass filters on parallel buses or phase-rotation chains where the unprocessed dry signal remains summed at the output.
+- **WHY:** An all-pass filter only measures flat in isolation; because it rotates phase toward 180 degrees past cutoff, summing it with the dry path yields a low-pass filter, subtracting it yields a high-pass filter, scaling it yields shelves, and cascading two all-pass stages (360-degree shift) creates bells, bandpasses, or notches.
+- **PROOF:** Dan Worrall ("EQ Doesn't Cause Phase Shift...", part 1) building low-pass, high-pass, high/low shelf, and bell/notch filters in Reaktor and PluginDoctor purely by summing, subtracting, and scaling all-pass filter outputs with the dry input. ([source](https://www.youtube.com/watch?v=1ormfTMYfv0))
 
 ### `AUDIO-001` — acoustics_and_loudspeakers (`ENCYC`)
 - **DON'T:** DO NOT combine coherent acoustic waves or loudspeaker electrical signals across shared frequency bands without controlling relative phase alignment.
@@ -239,7 +299,7 @@
 - **WHY:** Even when rumble lies below human hearing thresholds, the sub-bass mechanical energy causes intermodulation that modulates the amplitude of higher audible frequencies; weighted curves mask it, requiring unweighted measurement and a phono rumble filter.
 - **PROOF:** Unweighted rumble response curve measurement and phono pre-amplifier rumble filtering preventing infrasonic intermodulation. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (50)
+## Tier A — Empirical Failure Modes & Postmortems (61)
 
 ### `AUDIO-026` — mixing_eq_dsp (`PRIMARY`)
 - **DON'T:** Do not apply standard minimum-phase EQ cuts to carve low-end frequencies on overlapping bass and kick tracks without switching to linear-phase mode or checking post-EQ phase correlation.
@@ -498,6 +558,72 @@
 - **WHEN:** When next-day fresh-ears listening during self-mastering uncovers complex balance or frequency issues beyond a simple global tonal tilt.
 - **WHY:** Processing a summed stereo bounce affects all instruments simultaneously and forces collateral tonal compromises, wasting time on stereo workarounds when modern DAW full recall lets you fix the exact offending tracks cleanly at the source.
 - **PROOF:** Dan Worrall's DAW-recall workflow in "How to (Maybe) Master Your Own Mixes" rejecting stereo mastering patches for complex flaws and reducing his actual mastering chain to just a limiter (plus occasional high shelf). ([source](https://www.youtube.com/watch?v=vgtB1lYMbTU))
+
+### `AUDIO-099` — mixing_dynamics_high_pass_filtering (`PRIMARY`)
+- **DON'T:** NEVER compress an electric guitar without placing a high-pass filter before the compressor to cut sub-100 Hz rumble.
+- **WHEN:** Compressing electric guitar or mid-range tracks while mixing on 6- to 8-inch speakers without a subwoofer.
+- **WHY:** Barely audible sub-100 Hz continuous hum still carries substantial signal energy into the compressor detector, triggering 3–5 dB of false gain reduction that chokes clarity and focus.
+- **PROOF:** Warren Huart (Produce Like A Pro) placed a ~100 Hz high-pass filter before a compressor on electric guitar, which immediately stopped 3–5 dB of unwanted gain reduction and restored focus. ([source](https://www.youtube.com/watch?v=cJ7jfhcwkec))
+
+### `AUDIO-100` — mixing_monitoring_low_end (`PRIMARY`)
+- **DON'T:** DO NOT assume low-frequency rumble is absent from an instrument or mix just because you cannot hear it on small studio monitors.
+- **WHEN:** Mixing in a small room on 6- to 8-inch (or smaller) nearfield monitors without a dedicated subwoofer.
+- **WHY:** Small nearfield speakers cannot reproduce ultra-low frequencies accurately, leaving hidden sub-bass energy to accumulate across tracks, eat mix headroom, and overload downstream compression.
+- **PROOF:** Warren Huart (Produce Like A Pro) notes that most home/project engineers mix in small rooms on 6–8 inch speakers without a subwoofer, hiding sub-bass hum that still adds volume to tracks like guitar. ([source](https://www.youtube.com/watch?v=cJ7jfhcwkec))
+
+### `AUDIO-101` — mixing_master_bus_headroom (`PRIMARY`)
+- **DON'T:** NEVER send unfiltered sub-20 Hz ultra-low frequencies from dance drums into a mix feeding a master bus compressor.
+- **WHEN:** Mixing dance drums or low-end-heavy electronic tracks into a master bus compressor.
+- **WHY:** Ultra-low sub-20 Hz energy creates low-end mud, drains headroom and energy from the mix, and drives the master bus compressor 2–3 dB harder than necessary.
+- **PROOF:** Richard Furch (mix engineer for Usher and Prince), cited by Warren Huart on Produce Like A Pro, cuts everything below 20 Hz on dance drums, reducing master bus compression by 2–3 dB. ([source](https://www.youtube.com/watch?v=cJ7jfhcwkec))
+
+### `AUDIO-102` — mixing_eq_filtering (`PRIMARY`)
+- **DON'T:** DO NOT high-pass individual non-bass instruments up to 200–300 Hz or with harsh slopes when clearing sub-bass mud.
+- **WHEN:** Using high-pass filters on individual instruments like electric guitar to eliminate continuous low-end hum.
+- **WHY:** Cutting at 200–300 Hz removes core musical body and weight, whereas a gentle ~6 dB/octave slope rolling off toward 100 Hz removes continuous rumble cleanly without thinning the instrument.
+- **PROOF:** Warren Huart (Produce Like A Pro) explicitly rejects 200–300 Hz cutoffs on individual tracks, instead applying a gentle 6 dB/octave high-pass slope approaching 100 Hz on electric guitar. ([source](https://www.youtube.com/watch?v=cJ7jfhcwkec))
+
+### `AUDIO-103` — mixing_low_end_arrangement (`PRIMARY`)
+- **DON'T:** DO NOT leave low-end frequencies unchecked on competing instruments when building a dense mix around a fat bass guitar or bass synth.
+- **WHEN:** Mixing dense multi-track arrangements that feature multiple low-frequency instruments alongside a primary bass guitar or synth.
+- **WHY:** Accumulated low-frequency hum and dirt from secondary tracks masks the bass fundamental, preventing the low end from locking together with clarity and perceived density.
+- **PROOF:** Warren Huart (Produce Like A Pro) explains that cleaning low frequencies off individual tracks eliminates mud and gives much greater density and clarity around a fat bass guitar or bass synth. ([source](https://www.youtube.com/watch?v=cJ7jfhcwkec))
+
+### `AUDIO-104` — studio_operations_scheduling (`PRIMARY`)
+- **DON'T:** DO NOT rely on memory, verbal briefings, or assistant reminders to track client deadlines, session notes, or shoot details across projects.
+- **WHEN:** Running a commercial mixing, production, lesson, and video schedule across multiple clients and deadlines, whether solo or with assistants.
+- **WHY:** Production details and schedule constraints discussed verbally or left outside a single calendar are forgotten mid-session or mid-shoot, causing missing preparation and missed deliverables across concurrent projects.
+- **PROOF:** Warren Huart (Produce Like A Pro) recounts missing extra video-shoot details earlier that morning and establishing the rule that every detail must go into the shared iCal/Google Calendar for both teams and solo engineers. ([source](https://www.youtube.com/watch?v=zE5Tg1Ufpzs))
+
+### `AUDIO-109` — parallel_compression_loudness_matching (`PRIMARY`)
+- **DON'T:** DO NOT evaluate parallel compression by pushing up an uncompensated aux-send fader or toggling mute on the parallel channel.
+- **WHEN:** Mixing or mastering with a parallel compressor fed from an aux send before loudness-matching the wet and dry paths.
+- **WHY:** Summing an uncompensated parallel copy boosts signals below the compressor threshold by +6 dB and still adds level to peaks while lifting quieter detail, creating an all-boost bias where your ears mistake raw loudness for better compression when unmuted and mistake the loudness drop for worse tone when muted.
+- **PROOF:** Dan Worrall ("The Correct Way To Do Parallel Compression", part 1) demonstrating in PluginDoctor that summing dry and downwards-compressed signals yields a +6 dB low-level boost that tapers toward but never reaches 0 dB even when heavily smashed. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-110` — parallel_compression_fader_routing (`PRIMARY`)
+- **DON'T:** DO NOT rely on manually feathering the dry channel fader down as you push the parallel compression aux fader up to keep loudness constant.
+- **WHEN:** Trying to level-match a parallel compression aux send on a console, control surface, or mouse-and-keyboard DAW session.
+- **WHY:** Opposing dual-fader feathering cannot be executed accurately or repeatably by hand, becomes completely impractical once multiple source channels feed the same parallel compressor bus, and is physically impossible when mixing with a mouse and keyboard.
+- **PROOF:** Dan Worrall ("The Correct Way To Do Parallel Compression", part 1) explaining why console fader feathering fails for multi-channel parallel sends and in-the-box mouse/keyboard workflows. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-111` — parallel_compression_aux_calibration (`PRIMARY`)
+- **DON'T:** NEVER blend a parallel compression aux bus into a mix without first soloing the parallel channel, toggling bypass, and matching wet-to-dry loudness with makeup gain.
+- **WHEN:** Setting up an aux-send parallel compression channel in a DAW before balancing the parallel return fader into the mix.
+- **WHY:** Skipping the solo-and-bypass loudness match leaves the compressed return at an arbitrary gain relative to the dry signal, ruining repeatable blend calibration and invalidating subsequent bypass checks because level jumps mask real dynamic changes.
+- **PROOF:** Dan Worrall ("The Correct Way To Do Parallel Compression", part 2) detailing his workflow of soloing the aux compression channel, bypassing the compressor, and setting makeup gain to loudness-match dry and wet signals first. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-114` — parallel_compression_gain_staging (`PRIMARY`)
+- **DON'T:** NEVER treat a compressor's makeup gain knob as a creative balance control or adjust it to set the wet/dry ratio after dialing in parallel compression.
+- **WHEN:** Calibrating a properly wired compressor plugin's makeup gain alongside its dry/wet mix control.
+- **WHY:** Makeup gain has a single objective function—compensating loudness lost to compression at 100% wet; using it to balance wet vs. dry uncalibrates the equal-loudness 12:00 midpoint on the mix knob and forces constant level chasing instead of letting faders or the mix knob set balance.
+- **PROOF:** Dan Worrall ("The Correct Way To Do Parallel Compression", part 2) showing that setting Tube-Tech CL 1B makeup gain at 100% wet automatically calibrates the 12:00 mix setting to equal dry/wet loudness across extreme or gentle blends. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-116` — parallel_eq_routing (`PRIMARY`)
+- **DON'T:** DO NOT bus a track to a standalone parallel EQ channel with no dynamics processing expecting unique tone-shaping behavior unavailable from an inline channel EQ.
+- **WHEN:** Deciding whether to insert an EQ directly on a channel or split dry and EQ-only paths in parallel during mixing.
+- **WHY:** Unlike parallel compression, parallel EQ does not fundamentally alter dynamic transfer behavior—it only scales down boost/cut magnitude while slightly narrowing bell Q or nudging shelf corners, adding -6 dB gain compensation and routing clutter for zero sonic benefit over inline EQ.
+- **PROOF:** Dan Worrall ("F**k Tha Phase Police: Use Parallel EQ", part 2) comparing parallel summed bell and shelf curves (-6 dB compensated) against inline channel EQ and advising against standalone parallel-only EQ buses. ([source](https://www.youtube.com/watch?v=RL4KDVFlkUg))
 
 ### `AUDIO-022` — amplification_and_loudspeakers (`ENCYC`)
 - **DON'T:** DO NOT rely solely on listening by ear to verify that an amplifier is operating free of waveform clipping.

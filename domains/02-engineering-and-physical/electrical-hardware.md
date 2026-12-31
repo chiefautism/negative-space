@@ -1,9 +1,9 @@
-# Electrical Engineering & Thermal (`85` constraints)
+# Electrical Engineering & Thermal (`102` constraints)
 
 > Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (82)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (93)
 
 ### `EE-006` — emi_shielding_usb (`PRIMARY`)
 - **DON'T:** DO NOT isolate a USB connector shield or couple it to shield/logic ground through a resistor or capacitor simply to block ground loops in standard USB hardware.
@@ -317,6 +317,72 @@
 - **WHY:** Recalled lithium-ion batteries can overheat and ignite and present a substantially greater fire risk than normal spent batteries; placing them in standard trash, general recycling, or retail battery collection boxes creates an uncontrolled ignition hazard, requiring advance confirmation with a municipal household hazardous waste (HHW) collection center.
 - **PROOF:** CPSC Recall #26740 (2026-09-03): Truststone Group XO Poppy Power Trip Magnetic Wireless Power Banks (model PYPBK5M) ([source](https://cpsc.gov/Recalls/2026/Truststone-Group-Recalls-XO-Poppy-Power-Trip-Magnetic-Wireless-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-Exclusively-at-TJX-and-Marshalls-Stores))
 
+### `EE-086` — conduit_raceway_fill (`PRIMARY`)
+- **DON'T:** NEVER exceed NEC Chapter 9 Table 1 conduit fill limits—53% for 1 conductor, 31% for 2 conductors, and 40% for more than 2 conductors (e.g., max 16 #12 THHN wires in 3/4-inch EMT per Annex C Table C.1).
+- **WHEN:** Sizing EMT or other raceways and pulling bundled circuit conductors into a commercial panel or enclosure.
+- **WHY:** Overfilling a raceway eliminates the 60% free air space needed to dissipate heat from current-carrying conductors, trapping heat that destroys insulation and damages wires during pulls while failing inspector measurement checks at conduit entries.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) and Electrician U (How to Master Commercial Panel Wiring, part 1) on NEC Chapter 9 Table 1 (53-31-40 rule) and Annex C Table C.1. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-088` — conductor_ampacity_termination (`PRIMARY`)
+- **DON'T:** NEVER size THHN circuit conductors using the 90°C ampacity column; use the 60°C column for equipment rated 100A or less (or 14–1 AWG) and the 75°C column above 100A (or >1 AWG) unless terminals are listed and labeled higher.
+- **WHEN:** Selecting THHN wire gauges for branch circuits or feeders landing on breakers, disconnects, or equipment terminals.
+- **WHY:** Even though THHN insulation is rated 90°C, equipment terminals are limited to 60°C or 75°C per NEC 110.14(C); sizing from the 90°C column (valid for derating calculations only) overheats termination lugs beyond their thermal listing, creating a fire risk and failing inspection.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) detailing NEC 110.14(C) terminal temperature limits versus THHN 90°C insulation ratings. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-089` — equipment_grounding_sizing (`PRIMARY`)
+- **DON'T:** NEVER undersize an Equipment Grounding Conductor (EGC) below the minimum gauge required by NEC Table 250.122 for the circuit's overcurrent protective device rating.
+- **WHEN:** Selecting and pulling equipment grounding conductors alongside circuit conductors for panels, motors, or metal enclosures.
+- **WHY:** An undersized EGC lacks sufficient fault-current capacity to clear a ground fault rapidly; the breaker fails to trip on time, leaving metallic equipment frames dangerously energized and triggering automatic inspection rejection when compared against breaker ratings.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) explaining how undersized EGCs fail NEC Table 250.122 inspections and leave metal enclosures energized. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-090` — voltage_drop_grounding (`PRIMARY`)
+- **DON'T:** NEVER upsize ungrounded circuit conductors for voltage drop without proportionally increasing the Equipment Grounding Conductor (EGC) gauge per NEC 250.122(B).
+- **WHEN:** Increasing phase conductor wire sizes on long branch-circuit or feeder runs to compensate for voltage drop.
+- **WHY:** Keeping the EGC at the original Table 250.122 size while upsizing phase wires creates excessive fault-loop impedance over the run, preventing adequate fault current from tripping the breaker fast enough and causing NEC 250.122(B) inspection failure.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) citing NEC 250.122(B) as a commonly missed field rule that fails inspections. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-091` — enclosure_box_fill (`PRIMARY`)
+- **DON'T:** NEVER pack more conductors into a junction, outlet, or device box than permitted by the cubic-inch volume stamped inside the box under NEC 314.16.
+- **WHEN:** Making up wire splices, pigtails, and devices inside outlet or junction boxes during rough-in or trim-out.
+- **WHY:** Exceeding the box's stamped cubic-inch capacity forces conductors tightly against box walls, clamps, and device yokes, damaging wire insulation, trapping heat, creating an electrical fire hazard, and causing box rejection during inspection.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) noting inspectors count conductors against the stamped cubic-inch volume per NEC 314.16. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-093` — overcurrent_protection_sizing (`PRIMARY`)
+- **DON'T:** NEVER install an overcurrent protective device exceeding NEC 240.4(D) hard ceilings (such as the 30-amp maximum ceiling) on small copper conductors regardless of Table 310.16 ampacities.
+- **WHEN:** Selecting circuit breaker sizes for small-gauge branch-circuit copper conductors inside a panelboard.
+- **WHY:** NEC 240.4(D) sets strict maximum overcurrent ceilings regardless of higher 75°C or 90°C ampacity values in Table 310.16; oversizing the breaker relative to conductor gauge and terminal ratings permits dangerous overheating before tripping and fails panel inspection.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 2) warning that NEC 240.4(D) imposes hard breaker ceilings (30A max) that override Table 310.16 ampacity ratings. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-094` — cable_physical_protection (`PRIMARY`)
+- **DON'T:** NEVER route cables through stud penetrations or parallel to framing within 1-1/4 inches of the framing edge without installing a steel nail plate at least 1/16 inch thick.
+- **WHEN:** Boring wood or metal framing members and securing branch-circuit cables near wall faces during rough-in.
+- **WHY:** Drywall screws, trim nails, or finish fasteners driven into the framing face easily puncture unprotected cables within 1-1/4 inches of the edge, causing concealed shorts, ground faults, or arcing fires inside finished walls and failing NEC 300.4 inspection.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 2) highlighting NEC 300.4 missing nail plates at stud penetrations as a consistent inspection failure. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-095` — multiwire_branch_circuits (`PRIMARY`)
+- **DON'T:** NEVER land the two hot conductors of a Multiwire Branch Circuit (MWBC) sharing a neutral onto the same phase leg in a panelboard.
+- **WHEN:** Terminating two ungrounded conductors that share a common neutral onto breakers in a multi-phase panel.
+- **WHY:** On opposite phases, the shared neutral carries only the difference between the two hot currents; when landed on the same phase, the neutral carries the additive combined current of both circuits simultaneously, severely overheating the neutral and creating a fire hazard.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 2) explaining how landing MWBC hots on the same phase overloads the shared neutral and causes fires. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-096` — multiwire_branch_circuits (`PRIMARY`)
+- **DON'T:** NEVER terminate a Multiwire Branch Circuit (MWBC) with a shared neutral on separate single-pole breakers without a two-pole breaker or handle tie providing a common disconnecting means.
+- **WHEN:** Installing or servicing shared-neutral multiwire branch circuits inside a distribution panelboard.
+- **WHY:** Without a common disconnecting means per NEC 210.4(B), switching off one breaker leaves the companion hot energized and returning current on the shared neutral, creating an unexpected electrocution hazard when opening the neutral downstream and failing inspection.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 2) noting inspectors check every panel for shared neutrals lacking NEC 210.4(B) handle ties. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-097` — gfci_shock_protection (`PRIMARY`)
+- **DON'T:** NEVER omit GFCI protection on dishwashers (NEC 422.5) or receptacles in bathrooms, kitchens, garages, outdoors, crawl spaces, unfinished basements, laundry areas, or within 6 feet of any sink (NEC 210.8).
+- **WHEN:** Wiring branch circuits and receptacles in wet, damp, or sink-adjacent residential and commercial spaces under 2023+ NEC.
+- **WHY:** Standard breakers do not trip on small leakage currents; without GFCI devices to detect a ~5 mA hot-to-neutral imbalance and shut off power in milliseconds, users face lethal shock hazards near grounded plumbing and wet surfaces, and the circuits fail inspection.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 2) emphasizing expanded 2023 NEC 210.8 locations and NEC 422.5 dishwasher GFCI requirements. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-099` — underground_direct_burial (`PRIMARY`)
+- **DON'T:** NEVER bury a conductor or cable assembly directly in the earth unless it is explicitly listed and rated for direct burial (such as USE underground service entrance conductor).
+- **WHEN:** Installing underground branch circuits or feeders directly in a dirt trench without an approved underground conduit.
+- **WHY:** Conductors lacking a direct-burial listing are not engineered to resist soil moisture, chemicals, and ground abrasion; burying non-rated wire degrades insulation over time, causing underground ground faults, energized soil hazards, and mandatory excavation upon inspection failure.
+- **PROOF:** Electrician U (Underground Conduit Mistakes Every Electrician Should Avoid, part 1) explaining that every conductor and raceway has an environmental listing and only direct-burial-rated wire like USE can go straight into earth. ([source](https://www.youtube.com/watch?v=AGkeZOXJIQw))
+
 ### `EE-001` — aerospace_radhard_electronics (`ENCYC`)
 - **DON'T:** NEVER deploy standard un-hardened CMOS ICs in space or very high-altitude environments without radiation hardening against single-event latch-up (SEL).
 - **WHEN:** Spacecraft, high-altitude avionics, or ionizing-radiation environments containing cosmic-ray heavy ions or solar protons.
@@ -497,7 +563,7 @@
 - **WHY:** Differential thermal expansion between hot and cold regions of the same body creates internal mechanical strain; once this thermal strain exceeds the material's tensile strength, the part fractures.
 - **PROOF:** "Thermal shock is a type of thermal stress caused by a sudden change in temperature... The load is caused by the different parts of the material expanding differently at their respective temperatures, resulting in internal strain. When the strain exceeds the tensile strength of the material, it causes mechanical failure of the material, resulting in fracture" ([source](https://en.wikipedia.org/wiki/Thermal_shock))
 
-## Tier A — Empirical Failure Modes & Postmortems (3)
+## Tier A — Empirical Failure Modes & Postmortems (9)
 
 ### `EE-058` — pcb-design (`PRIMARY`)
 - **DON'T:** DO NOT rely on a single adjacent pin-to-pin measurement when identifying an unknown fine-pitch SMD IC package.
@@ -510,6 +576,42 @@
 - **WHEN:** During PCB layout of any shielded-connector device (USB, Ethernet) facing 4 kV+ ESD compliance testing or unknown upstream hosts.
 - **WHY:** Upstream hosts frequently violate the convention that only the host grounds the shield; committing solid copper prevents post-layout swapping between direct ground, RC termination, or isolation if ESD contact-discharge tests fail or ground-loop currents emerge.
 - **PROOF:** Answer cites real-world ESD test failures on a stainless-steel-housed device that only passed 4 kV contact discharge after adding an RC link and metal contact tab, and advises always placing a 0 Ω resistor on shield-to-ground because host compliance cannot be assumed. ([source](https://electronics.stackexchange.com/a/389988))
+
+### `EE-087` — mixed_gauge_conduit_fill (`PRIMARY`)
+- **DON'T:** DO NOT use NEC Chapter 9 Annex C fill tables (such as Table C.1 for EMT) to determine conduit capacity when pulling conductors of different wire gauges in the same raceway.
+- **WHEN:** Planning commercial conduit pulls that combine different conductor sizes (e.g., one #3 AWG and three #6 AWG) inside a single raceway.
+- **WHY:** Annex C tables are pre-figured solely under the assumption that every conductor in the conduit is the exact same gauge; applying them to mixed-gauge pulls yields wrong conductor limits that exceed the 40% volume allowance, risking jammed pulls, insulation damage, and overheating.
+- **PROOF:** Electrician U (How to Master Commercial Panel Wiring: Tips Electricians Swear By, part 1) warning that Annex C Table C.1 assumes uniform wire size and requires a different calculation method for mixed gauges like a #3 AWG with three #6 AWG conductors. ([source](https://www.youtube.com/watch?v=_SbQcswuzns))
+
+### `EE-092` — conduit_strapping_support (`PRIMARY`)
+- **DON'T:** NEVER install Electrical Metallic Tubing (EMT) without support within 3 feet of every box, cabinet, conduit body, or termination point and at intervals not exceeding 10 feet along the run.
+- **WHEN:** Routing and strapping EMT raceway runs between junction boxes, panels, or conduit bodies.
+- **WHY:** Unsupported EMT exerts mechanical leverage and stress on connectors, locknuts, and termination hubs, risking pulled-apart couplings or broken grounding continuity through the raceway and failing NEC 358.30 inspection checks.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) citing NEC 358.30 EMT strapping distances. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-098` — grounding_electrode_sizing (`PRIMARY`)
+- **DON'T:** DO NOT confuse the Grounding Electrode Conductor (GEC, sized per NEC Table 250.66) with the Equipment Grounding Conductor (EGC, sized per Table 250.122) when sizing service grounding.
+- **WHEN:** Sizing conductors from service equipment to earth electrodes (rods, pipes, plates) versus circuit fault-clearing conductors inside conduit.
+- **WHY:** The GEC connects the panel to earth to stabilize voltage and handle lightning surges (capped at 6 AWG copper per NEC 250.66(A) when feeding only a rod, pipe, or plate), whereas the EGC clears internal faults; applying the wrong table causes mis-sized grounding conductors that fail service inspections.
+- **PROOF:** Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 2) distinguishing Table 250.66 / 250.66(A) (6 AWG copper cap for rod/pipe/plate-only connections) from Table 250.122 EGC sizing. ([source](https://www.youtube.com/watch?v=rf7mOtcPAMQ))
+
+### `EE-100` — residential_remodel_demo (`PRIMARY`)
+- **DON'T:** DO NOT cut wires loose or remove electrical boxes, switches, and devices from hanging wiring during remodel demolition before the electrician traces and maps the existing circuits.
+- **WHEN:** Gutting drywall and framing in an existing structure where partial walls remain and circuits are still connected.
+- **WHY:** Electricians rely on intact boxes and devices to identify their knowns—home runs, 3-way travelers, switch legs, and incoming/outgoing hots; once demolition workers hack devices off, electricians cannot see through remaining walls and must spend excessive labor chasing unidentified conductors.
+- **PROOF:** Dustin Stelzer / Electrician U (5 Tips for Electricians working in Residential Remodels, part 1) recounting remodel jobs where demo crews cut boxes off hanging wires, destroying circuit identification. ([source](https://www.youtube.com/watch?v=fU5IQNMsXXQ))
+
+### `EE-101` — mixed_signal_pcb_grounding (`PRIMARY`)
+- **DON'T:** DO NOT split the ground plane between analog and digital sections on a mixed-signal PCB; use a single continuous solid ground plane instead.
+- **WHEN:** Designing or troubleshooting mixed-signal PCBs containing both analog and digital circuits, especially when trying to prevent or fix EMI failures.
+- **WHY:** Splitting the ground plane between analog and digital domains causes EMI problems on real boards; Rick Hartley eliminated EMI failures across roughly two dozen boards simply by removing their ground splits, and Robert Feranec confirmed encountering the exact same EMI failure mode.
+- **PROOF:** Rick Hartley and Robert Feranec (Fedevel Academy, 'Ground in PCB Layout - Separate or Not Separate?'): Hartley states he has never split analog and digital grounds since starting PCB design in 1977 and resolved roughly two dozen EMI cases by removing ground splits, which Feranec corroborates from his own experience. ([source](https://www.youtube.com/watch?v=vALt6Sd9vlY))
+
+### `EE-102` — mixed_signal_pcb_layout_partitioning (`PRIMARY`)
+- **DON'T:** DO NOT pack analog and digital circuits tightly together or route analog traces into the digital area (or vice versa), even over a unified solid ground plane.
+- **WHEN:** Laying out components and routing signals on a mixed-signal PCB with a single unsplit ground plane, or after removing a ground split during EMI remediation.
+- **WHY:** Placing analog and digital sections too close together with traces crossing into the opposing region allows high-frequency digital harmonic energy to couple into analog signals and make them misfire or malfunction until the circuits are separated and the crossing traces are rerouted.
+- **PROOF:** Rick Hartley (with Robert Feranec, 'Ground in PCB Layout - Separate or Not Separate?'): cites the sole case in his career where removing a ground split caused a circuit malfunction because analog and digital parts were too close together with traces crossing between domains; separating the circuits and rerouting those traces stopped the misfiring. ([source](https://www.youtube.com/watch?v=vALt6Sd9vlY))
 
 ### `EE-060` — power_grid_architecture (`ENCYC`)
 - **DON'T:** DO NOT keep a large regional electric grid electrically isolated with minimal external transmission ties to evade federal regulatory oversight.

@@ -1,9 +1,9 @@
-# Automotive Mechanics & NHTSA Recalls (`98` constraints)
+# Automotive Mechanics & NHTSA Recalls (`129` constraints)
 
 > Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (86)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (103)
 
 ### `AUTO-001` — accelerator_pedal_retention (`PRIMARY`)
 - **DON'T:** Do not attach an accelerator pedal pad in a manner that allows the pad to dislodge from the pedal under driver actuation forces.
@@ -413,6 +413,108 @@
 - **WHY:** Removing the outside entry step via a 16-inch cab floor forward of the front wheels and placing the engine behind/between the seats compresses operator legroom toward the nose, forcing elevated foot pedals directly behind the front bumper and exposing the feet at 11 inches from impact.
 - **PROOF:** Jackson v. Warrum, 535 N.E.2d 1207 (Ind. Ct. App. 1989): Crane Carrier Co.'s 1978/1981 low-entry refuse chassis achieved step-free 16-inch entry ahead of the front wheels with the engine between/behind seats, resulting in elevated pedals 11 inches behind the truck's front face. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `AUTO-099` — automotive_voltage_drop_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER attempt to diagnose high-resistance starting or charging cables with a voltmeter on an unloaded static circuit without energizing a load such as the high-beam headlights.
+- **WHEN:** When testing power or ground path integrity between under-hood jump studs and a hidden battery (such as inside a fender liner) on a slow-crank complaint.
+- **WHY:** An unloaded conductor or corroded connection shows near-zero potential difference on a voltmeter because no current is flowing; only under electrical load does circuit resistance produce a measurable voltage drop across the fault.
+- **PROOF:** South Main Auto LLC ('Another Lesson In Voltage Drop - Don't Skip The Basics!') on a 2008 Dodge Avenger 3.5L with intermittent slow crank, turning on the high beams to load the circuit while measuring voltage across the under-hood jump studs. ([source](https://www.youtube.com/watch?v=7u5KNNB5Zjc))
+
+### `AUTO-101` — ignition_coil_spark_testing (`PRIMARY`)
+- **DON'T:** NEVER hold an ignition coil boot or test lead with bare hands or metal pliers during a live cranking spark test; use plastic pliers and a grounded silicone test lead inserted into the boot.
+- **WHEN:** When verifying ignition coil output on a misfiring cylinder during engine cranking by checking for a bright blue ~0.5-inch spark jump.
+- **WHY:** Secondary ignition coils fire high-voltage sparks continuously while cranking; fingers or conductive pliers near the coil boot provide a path to ground and deliver a severe electrical shock instead of cleanly testing the ~0.5-inch air gap.
+- **PROOF:** Car Wizard ('Advanced Diagnostic Tips from the CAR WIZARD: Tips 1-5') demonstrating coil-on-plug spark testing on a 2005 Toyota RAV4 cylinder 1 misfire using plastic pliers, grounded silicone leads, and a 0.5-inch bright blue spark check. ([source](https://www.youtube.com/watch?v=a8N9nLQYqSM))
+
+### `AUTO-103` — automotive_electrical_resistance_testing (`PRIMARY`)
+- **DON'T:** NEVER pass or condemn an automotive electrical component from a raw ohmmeter resistance reading without matching the component's temperature to the repair manual's test specification.
+- **WHEN:** When measuring component resistance in ohms across automotive coils, solenoids, actuators, or sensors during electrical diagnostics.
+- **WHY:** Electrical resistance changes substantially as components heat up or cool down, so testing outside the repair manual's specified temperature yields deceptive ohm readings that cause false passes or false replacements.
+- **PROOF:** The Car Care Nut ('Learn How to Diagnose and Fix Car Electrical Problems Series | Part 1') explaining from Toyota and Lexus repair experience that resistance checks confuse mechanics because manuals specify ohms at a specific temperature. ([source](https://www.youtube.com/watch?v=CGEd3SMsoLE))
+
+### `AUTO-104` — automotive_electrical_system_architecture (`PRIMARY`)
+- **DON'T:** DO NOT assume every automotive circuit operates at a 12-to-14V battery/charging level when probing vehicle wiring, as subsystems and reference buses also run on 5V, 24V, and 48V.
+- **WHEN:** When probing reference wires, diagnosing control-module inputs, or evaluating operating voltage across unfamiliar vehicle subsystems.
+- **WHY:** Treating a 5V sensor reference as a dead 12V feed—or feeding 12V into a 5V bus—causes misdiagnosis or fries low-voltage control electronics, while 24V/48V architectures violate 12V diagnostic thresholds.
+- **PROOF:** The Car Care Nut ('Learn How to Diagnose and Fix Car Electrical Problems Series | Part 1') noting that while standard automotive circuits run at 12V (14V charging), specific vehicle systems operate at 5V, 24V, or 48V. ([source](https://www.youtube.com/watch?v=CGEd3SMsoLE))
+
+### `AUTO-105` — engine_compression_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER rely on an audible by-ear cranking cadence check to clear engine compression on a V-engine; disable all fuel injectors and run a scan-tool cranking speed variation (relative compression) test.
+- **WHEN:** When diagnosing multi-cylinder or whole-bank misfires on a V-configuration engine (such as a Honda 3.5L V6 or Ford Ranger V6) that cranks evenly without an obvious lope.
+- **WHY:** If an entire cylinder bank loses compression simultaneously on an alternating-bank firing order (every other cylinder, e.g., 4-5-6 in 1-4-2-5-3-6), the engine spins uniformly fast with no individual low-cylinder hitch, deceiving the human ear.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') recounting getting burned by ear on a dead-bank Ford Ranger and showing on a 2015 Honda Pilot 3.5L that disabling injectors and running cranking speed variation exposes bank-wide compression issues. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-106` — pcm_misfire_strategy_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER trust a live misfire counter that stops incrementing after a few seconds of rough running, or assume the sudden steady miss is permanent mechanical failure without an ignition reset.
+- **WHEN:** When monitoring live cylinder misfire PIDs after startup and noticing the engine tone abruptly change before misfire counts stop climbing.
+- **WHY:** Once misfires exceed a threshold, the PCM enters self-preservation mode, disables fuel injectors to the affected cylinders, and halts the misfire counter—making active misfires disappear from live counters while the engine runs on fewer cylinders.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') observing on a 2015 Honda Pilot 3.5L that after brief misfiring the engine abruptly changed tone, shut off fuel injectors, and froze the live misfire counter until reset. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-108` — oil_control_solenoid_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER declare an oil-control or cylinder-deactivation solenoid good just because it clicks and snaps during a scan-tool bi-directional actuation test.
+- **WHEN:** When testing a Honda Valve Pause System (VPS) or similar oil-actuated solenoid while live oil pressure switch PIDs show unintended activation at startup.
+- **WHY:** An electrical click only confirms coil continuity and armature travel, not hydraulic sealing; a distorted, loose, or ridged pintle still bleeds pressurized oil past the tiny port and falsely actuates the valvetrain circuit.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') commanding a new aftermarket VPS solenoid on a 2015 Honda Pilot 3.5L—it clicked loudly on bi-directional test yet leaked oil pressure because its loose pintle had a chewed ridge that failed to seal. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-110` — variable_cylinder_management_triage (`PRIMARY`)
+- **DON'T:** DO NOT condemn the PCM, wiring harness, or mechanical valvetrain when a rocker-arm oil pressure switch reads active at startup without unplugging the switch connector first.
+- **WHEN:** When scan-tool live data shows a front or rear rocker-arm oil pressure switch turning on the instant oil pressure builds at startup while VPS should be off.
+- **WHY:** Leaving the switch plugged in blurs electrical shorts with hydraulic leaks; unplugging it immediately proves whether the switch/wiring is shorted or whether a leaking spool solenoid is actually sending oil pressure to the switch.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') unplugging the front and rear rocker-arm oil pressure switches on a 2015 Honda Pilot 3.5L while watching live PIDs to prove the switch was seeing real unintended oil pressure rather than an electrical short. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-111` — interference_engine_road_testing (`PRIMARY`)
+- **DON'T:** NEVER aggressively rev a high-mileage interference engine past VTEC engagement during post-repair verification without confirming whether the ~100,000-mile timing belt service has been performed.
+- **WHEN:** When performing high-RPM verification on a customer interference engine past its ~100,000-mile belt interval (such as a 127k-mile Honda 3.5L V6) with unverified service records.
+- **WHY:** High-RPM snap revs stress an overdue, aged timing belt; if the belt snaps or jumps teeth on an interference engine, pistons strike open valves and destroy the cylinder heads during a routine check.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') backing off the throttle immediately upon hearing VTEC on a 127k-mile 2015 Honda Pilot 3.5L because the 100K timing belt replacement history was unknown. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-119` — fuel_pump_circuit_isolation (`PRIMARY`)
+- **DON'T:** NEVER replace an engine control module for a dead fuel pump before jumpering the relay load side and testing the control circuit with a wiring diagram and scan tool.
+- **WHEN:** A vehicle cranks without priming the fuel pump and previous parts-swappers suspect a bad ECM.
+- **WHY:** Bypassing the fuel pump relay immediately proves whether the pump, load wiring, and engine run systems work; skipping this load-vs-control isolation with a wiring diagram and bidirectional scan tool leads to condemning healthy ECMs over a missing power-side or ground-side relay command.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 1999 Chevy Suburban 5.7L where prior mechanics tried multiple brain boxes: used a rocker-switch relay bypass to start and run the engine on the original ECM, proving the load side worked and isolating the fault to the relay control circuit. ([source](https://www.youtube.com/watch?v=geuuO1Wkfcc))
+
+### `AUTO-120` — fuel_system_shop_safety (`PRIMARY`)
+- **DON'T:** NEVER run a jumpered fuel pump or start the engine inside a closed shop bay when gasoline is spraying from an unsealed fuel filter or line leak.
+- **WHEN:** Energizing a fuel pump relay bypass switch on a vehicle with a known or newly exposed undercarriage fuel leak.
+- **WHY:** A relay jumper drives the fuel pump continuously at full pressure regardless of engine rotation, spraying raw gasoline onto the shop floor; closed bay doors or cranking/starting sparks risk igniting pooling fuel and vapors.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 1999 Chevy Suburban 5.7L: after jumpering the relay revealed gas spraying under the vehicle from a prior fuel filter job, he placed a catch pan underneath, opened the shop doors, and refused to start the engine. ([source](https://www.youtube.com/watch?v=geuuO1Wkfcc))
+
+### `AUTO-121` — battery_terminal_electrical_triage (`PRIMARY`)
+- **DON'T:** DO NOT perform ECM or fuel-pump control diagnostics on a dead battery with a stripped, spinning side-post negative terminal without stabilizing voltage first.
+- **WHEN:** A no-start vehicle arrives with discharged batteries and a stripped negative cable terminal that spins without tightening.
+- **WHY:** Low battery state of charge combined with an unseated spinning negative terminal causes erratic voltage drops and poor ground reference under load, triggering misleading ECM and relay behavior that masks the primary circuit fault.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 1999 Chevy Suburban 5.7L: connected a battery maintainer and jump pack after finding dead batteries and a right-side negative terminal spinning freely in circles before plugging in his scan tool. ([source](https://www.youtube.com/watch?v=geuuO1Wkfcc))
+
+### `AUTO-122` — catalytic_converter_o2_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER pronounce a catalytic converter healthy solely because the downstream O2 sensor holds steady at 600-800 mV while idling or revving with no load in the bay.
+- **WHEN:** Evaluating P0420 or P0430 catalyst efficiency codes using live scan-tool oxygen sensor waveforms while parked in the service bay.
+- **WHY:** A borderline catalyst can retain enough residual oxygen storage to smooth out light, unloaded bay exhaust pulses and hold a flat downstream trace, only to be overwhelmed by extra fuel and airflow under road load and re-trigger P0420/P0430.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 5.7L Hemi Jeep Commander with P0430: warned viewers not to be tricked by a steady downstream O2 trace sitting in the bay with no load, noting converters frequently fail once driven down the road under extra fuel and air. ([source](https://www.youtube.com/watch?v=CflIvd5VOoA))
+
+### `AUTO-123` — catalytic_converter_poisoning (`PRIMARY`)
+- **DON'T:** DO NOT assume a catalytic converter is intact just because exhaust flow is unrestricted and the converter is not physically plugged or overheated.
+- **WHEN:** Checking P0420/P0430 codes on an engine with a history of burning antifreeze or engine oil, such as after cylinder head repairs.
+- **WHY:** Coolant and oil contamination chemically poison the catalyst washcoat without melting or clogging the substrate; the exhaust flows freely with no plugging symptoms while oxygen-storage capacity drops to zero and triggers catalyst efficiency codes.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 5.7L Hemi Jeep Commander after cylinder head replacement: showed the Bank 2 converter never plugged up at all yet was chemically trashed by prior antifreeze and oil consumption, causing downstream O2 to mirror upstream switching. ([source](https://www.youtube.com/watch?v=CflIvd5VOoA))
+
+### `AUTO-125` — starting_charging_voltage_drop (`PRIMARY`)
+- **DON'T:** NEVER replace a starter or battery—or stop at a 20 mA parasitic draw check—for an intermittent slow crank without performing a loaded voltage-drop test.
+- **WHEN:** A vehicle complains of intermittent slow cranking needing occasional jump packs despite a new battery, new starter, and low (~20 mA) parasitic draw.
+- **WHY:** Resistance in cables, fuses, relays, terminals, or grounds only produces a voltage drop when current flows; swapping healthy starters and batteries or hunting tiny overnight draws leaves the high-resistance path untouched and the slow crank unresolved.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 2008 Dodge Avenger 3.5L slow crank: after another shop replaced the starter and battery and cleaned a top ground wire, he confirmed only ~20 mA parasitic draw and diagnosed the true fault via loaded voltage-drop testing. ([source](https://www.youtube.com/watch?v=7u5KNNB5Zjc))
+
+### `AUTO-126` — electrical_circuit_testing (`PRIMARY`)
+- **DON'T:** DO NOT test for voltage drop across a battery cable, ground, or starter feed circuit with all electrical loads switched off.
+- **WHEN:** Measuring potential difference between two same-polarity points (such as negative jump post to negative battery post) to isolate hidden circuit resistance.
+- **WHY:** A voltmeter reads zero volts across even a badly corroded wire, loose terminal, or failing connection when zero current flows; an active electrical load such as high-beam headlights is mandatory to force current through the resistance and make the voltage drop measurable.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 2008 Dodge Avenger 3.5L: connected voltmeter leads across the remote battery studs and deliberately turned on the high-beam headlights as an initial load to expose the voltage loss in the circuit. ([source](https://www.youtube.com/watch?v=7u5KNNB5Zjc))
+
+### `AUTO-127` — remote_battery_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER assume a healthy 12.48 V reading across remote under-hood jump studs means full cranking voltage is available on a fender-liner battery vehicle.
+- **WHEN:** Checking battery voltage at accessible under-hood jump posts on vehicles with hidden battery locations such as a 2008 Dodge Avenger.
+- **WHY:** Open-circuit voltage at remote studs only measures static potential without current flow; it completely masks resistance along the buried positive and negative cables, connections, and terminals that collapses voltage the moment cranking load hits.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 2008 Dodge Avenger 3.5L with the battery buried in the fender liner: measured 12.48 V across the remote under-hood studs and demonstrated that hidden cables and connections between the battery and studs still drop voltage as soon as high beams draw current. ([source](https://www.youtube.com/watch?v=7u5KNNB5Zjc))
+
 ### `AUTO-005` — automotive_recall_governance (`ENCYC`)
 - **DON'T:** NEVER withhold or delay a safety recall once engineering or internal records reveal a motion-critical defect such as inadvertent engine shutoff and airbag disablement.
 - **WHEN:** Automaker post-production defect discovery involving vehicle control, propulsion, or occupant restraint systems.
@@ -521,7 +623,7 @@
 - **WHY:** Turning off the ignition switch shuts down the engine mid-drive and simultaneously de-energizes or disables the airbag deployment system, leaving occupants unshielded during the resulting crash.
 - **PROOF:** 2014 General Motors ignition switch recalls (~800,000 small cars initially, expanding to ~30 million vehicles worldwide and compensation for 124 deaths). ([source](https://en.wikipedia.org/wiki/General_Motors_ignition_switch_recalls))
 
-## Tier A — Empirical Failure Modes & Postmortems (12)
+## Tier A — Empirical Failure Modes & Postmortems (24)
 
 ### `AUTO-069` — engine_oil_starvation_thermal_breakdown (`PRIMARY`)
 - **DON'T:** NEVER keep running an engine with low oil or an illuminated oil warning light on the assumption that full coolant or synthetic oil will prevent damage.
@@ -583,6 +685,78 @@
 - **WHY:** Stationary idling leaves the tires resting on a single contact patch without rolling—failing to keep the tires circular—and fails to exercise vehicle systems and charge the battery as effectively as taking the car for a roughly 20-minute drive once per week.
 - **PROOF:** 2008 Ford Focus periodic-idling maintenance critique in Mechanics.SE #79516 (stationary idling failing to keep tires circular or substitute for a 20-minute weekly drive) ([source](https://mechanics.stackexchange.com/questions/79516/accidentally-left-car-idling-for-14-hours-what-are-possible-consequences-from-t))
 
+### `AUTO-100` — starting_system_triage (`PRIMARY`)
+- **DON'T:** NEVER condemn a starter, replace a battery, or chase an overnight parasitic draw on an intermittent slow-crank complaint before checking voltage drop across the power and ground paths.
+- **WHEN:** When a vehicle exhibits intermittent slow cranking requiring occasional jump-starts and resting parasitic draw tests normal around 20 mA.
+- **WHY:** A ~20 mA quiescent draw will not drain a battery overnight, so swapping starters or batteries and cleaning one visible ground wastes money while leaving high resistance in cables, connections, relays, or switches unresolved.
+- **PROOF:** South Main Auto LLC ('Another Lesson In Voltage Drop - Don't Skip The Basics!') where another shop replaced the starter and battery and cleaned a ground on a 2008 Dodge Avenger 3.5L, yet slow cranking persisted with only ~20 mA draw. ([source](https://www.youtube.com/watch?v=7u5KNNB5Zjc))
+
+### `AUTO-102` — obd2_scan_tool_interpretation (`PRIMARY`)
+- **DON'T:** NEVER treat three displayed OBD-II trouble codes as three separate vehicle failures without checking whether they are merely Pending, Current, and History entries of the exact same code.
+- **WHEN:** When pulling OBD-II diagnostic trouble codes on a rough-running vehicle with an illuminated check engine light.
+- **WHY:** Scan tools often display Pending, Current, and History statuses as separate line items for one single DTC (such as a single-cylinder misfire), misleading inexperienced technicians into hunting multiple non-existent faults.
+- **PROOF:** Car Wizard ('Advanced Diagnostic Tips from the CAR WIZARD: Tips 1-5') scanning a shaking 2005 Toyota RAV4 with an Autel MS-908S and pointing out that three listed codes were all the same cylinder 1 misfire across pending, current, and history. ([source](https://www.youtube.com/watch?v=a8N9nLQYqSM))
+
+### `AUTO-107` — engine_firing_order_verification (`PRIMARY`)
+- **DON'T:** NEVER guess a V-engine's firing order or bank layout from memory (such as assuming 1-2-3-4-5-6) before interpreting cranking sound or bank-level misfire patterns.
+- **WHEN:** When analyzing bank-wide misfires or compression cadence on a V6 engine such as the Honda 3.5L.
+- **WHY:** Assuming sequential numbering hides alternating-bank firing symmetry (1-4-2-5-3-6), which causes technicians to misinterpret a dead front bank (4-5-6) as uniform compression or mislocate affected cylinders.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') initially guessing 1-2-3-4-5-6 on a 2015 Honda Pilot 3.5L before checking service data, finding 1-4-2-5-3-6, and recognizing cylinders 4-5-6 fire on every other stroke. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-109` — aftermarket_vs_oem_parts_selection (`PRIMARY`)
+- **DON'T:** NEVER install cheap aftermarket spool valves, solenoids, or rocker-arm oil pressure switches on Honda Valve Pause (VPS) or VTEC oil-control assemblies; install genuine Honda OEM parts only.
+- **WHEN:** When replacing VPS/VCM or VTEC oil-control solenoids and pressure switches on Honda V6 engines experiencing intermittent check-engine lights or bank deactivation misfires.
+- **WHY:** Low-cost aftermarket solenoids suffer from loose pintle wobble, bad machining ridges, and short plunger travel, causing immediate oil bypass on startup that disables an entire cylinder bank and mimics blown engine compression.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') tracing a $6,000 engine-replacement misdiagnosis on a 2015 Honda Pilot 3.5L to a brand-new generic aftermarket VPS solenoid whose ridged pintle leaked oil pressure until smoothed with 320-grit sandpaper and flagged for OEM replacement. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-112` — body_control_lighting_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT condemn bulbs, harnesses, or a European body/footwell lighting module solely from stored 'lamp faulty' trouble codes or dead exterior switch response before running bi-directional active tests.
+- **WHEN:** When multiple lights in one tail-light assembly fail together after customer bulb swaps and the footwell/lighting module logs multiple lamp fault codes.
+- **WHY:** Data-bus lighting modules like a BMW/Mini Footwell Module log lamp faults and disable normal switched outputs while the bulbs, shared ground (proven by one working lamp in the housing), and module drivers still operate under direct scan-tool actuation.
+- **PROOF:** South Main Auto LLC ('Eric O. Makes A Pretty Embarrassing Mistake [part 1]') scanning a Mini Cooper Footwell Module that stored 'right reversing lamp faulty' and 'left side marker lamp faulty' codes yet illuminated the reverse and marker lamps when commanded via active test. ([source](https://www.youtube.com/watch?v=pi0vh2uJEsE))
+
+### `AUTO-113` — second_opinion_engine_condemnation (`PRIMARY`)
+- **DON'T:** NEVER quote a used engine replacement—or throw ignition coils first—on a Honda V6 with bank misfires and VPS codes before running relative compression, checking live VPS PIDs, and checking OEM service bulletins.
+- **WHEN:** When a vehicle presents with P0300/multi-cylinder misfires alongside Valve Pause System codes and a prior history of intermittent check-engine lights that cleared on key restarts.
+- **WHY:** Failing oil pressure switches (addressed by OEM color-coded switch and O-ring bulletins) and stuck VPS solenoids erratically drop cylinders and reset on key cycles until failing permanently, causing shops that skip basic tests to prescribe unnecessary $6,000 engine swaps.
+- **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') overturning a $6,000 engine quote on a 2015 Honda Pilot 3.5L where another shop threw ignition coils and blamed low compression instead of tracing the VPS solenoid and color-coded oil pressure switch/O-ring TSB. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
+
+### `AUTO-114` — intermittent_nostart_triage (`PRIMARY`)
+- **DON'T:** NEVER unload an intermittent crank-no-start vehicle from a tow truck before trying to start it right on the flatbed.
+- **WHEN:** A towed vehicle with an intermittent stall or crank-no-start history arrives at the shop for diagnosis.
+- **WHY:** Moving, tilting, and unloading or pushing a dead vehicle off a tow truck frequently restores a flaky connection or resets the fault temporarily, causing the car to fire up in the bay and erasing the active broken state needed for diagnosis.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 2009 Dodge Challenger intermittent stall: insisted on cranking it before unloading the tow truck because cars routinely come back to life as soon as they come off the truck. ([source](https://www.youtube.com/watch?v=bh2SVH1xmVs))
+
+### `AUTO-115` — crank_nostart_fuel_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT lock onto the fuel pump circuit just because you fail to hear the pump run when immediately re-cranking a car that stalled at idle.
+- **WHEN:** An engine shuts off abruptly at idle as if the key were turned off and fails to restart on immediate cranking.
+- **WHY:** Assuming an absent fuel-pump prime sound after an unexpected stall proves a fuel-pump circuit defect can send your diagnostics way off into the weeds, because upstream power, module command, or shutdown faults can inhibit the pump simultaneously.
+- **PROOF:** South Main Auto LLC (Eric O.) reflecting on his initial 2009 Dodge Challenger stall diagnosis six months earlier: admitted going off into the weeds chasing the fuel pump circuit simply because he did not hear the pump when cranking right after it shut off on the lift. ([source](https://www.youtube.com/watch?v=bh2SVH1xmVs))
+
+### `AUTO-117` — aftermarket_ecm_sourcing (`PRIMARY`)
+- **DON'T:** NEVER trust or install a Flagship One replacement ECM to diagnose or cure a suspected GM no-start or fuel-pump control issue.
+- **WHEN:** Troubleshooting a no-start or fuel-pump actuation failure on a GM truck or SUV such as a 1999 Chevrolet Suburban 5.7L.
+- **WHY:** Defective remanufactured ECMs arrive unable to run the vehicle at all, stacking a brand-new total no-run condition on top of the original control-circuit defect and convincing technicians the factory brain box was bad when it still starts and runs the engine.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 1999 Chevy Suburban 5.7L no-start: warned that Flagship One is "the largest scam on the internet" for electrical components after their replacement ECM prevented the truck from running at all while the original ECM on the floor started the engine. ([source](https://www.youtube.com/watch?v=geuuO1Wkfcc))
+
+### `AUTO-118` — automotive_relay_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER assume a recently replaced relay or electrical component is known-good simply because it is brand new.
+- **WHEN:** Diagnosing a persistent no-start after another technician has already installed a visibly new replacement relay or electrical part.
+- **WHY:** A defective-out-of-the-box replacement part leaves the original symptom intact, causing technicians to abandon a valid diagnosis and waste hours swapping expensive control modules.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 1999 Chevy Suburban 5.7L fuel-pump no-start: spotted a lone black aftermarket relay among factory gray relays and noted that getting a new bad part throws most technicians for a loop and makes them doubt a correct diagnosis. ([source](https://www.youtube.com/watch?v=geuuO1Wkfcc))
+
+### `AUTO-124` — emissions_repair_verification (`PRIMARY`)
+- **DON'T:** NEVER replace a catalytic converter for P0420/P0430 without confirming active 0-1 V upstream O2 switching first and re-verifying steady downstream voltage afterward.
+- **WHEN:** Diagnosing a P0420 or P0430 catalyst efficiency code on a warmed-up engine and verifying completion of a converter replacement.
+- **WHY:** Skipping pre- and post-repair live O2 sensor waveform verification risks replacing a functional converter for a dead sensor or returning the vehicle with an ineffective replacement converter that still fails to flatten the downstream signal.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 5.7L Hemi Jeep Commander P0430 repair: verified Bank 1 upstream switching vs. steady 600-800 mV downstream and Bank 2 upstream/downstream switching at the same rate before swapping parts, then checked post-install data to verify the new converter worked. ([source](https://www.youtube.com/watch?v=CflIvd5VOoA))
+
+### `AUTO-129` — vvt_cam_timing_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT overlook a stored P000A code or mistake an intermittent "big-cam" loping chug on a VVT engine for a routine ignition or fuel misfire.
+- **WHEN:** Diagnosing an intermittent heavy loping idle on cold start, in a drive-thru, or after decelerating off an exit ramp on a variable-cam-timing engine without a separate EGR valve.
+- **WHY:** Because VVT engines control internal EGR-like scavenging via intake/exhaust valve underlap and overlap, a bank 1 intake cam timing correlation fault (P000A) creates excessive overlap that mimics a stuck-open EGR valve or aggressive aftermarket cam while the other three camshafts operate normally.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 2025 Hyundai Palisade 3.8L: heard the customer's phone video of a "big cammed up LS-swapped" chugging idle on cold start and exit ramps, linked it to unintended cam overlap / EGR-like effect, and confirmed a stored P000A bank 1 intake cam correlation code. ([source](https://www.youtube.com/watch?v=xa7wvnEQq4Q))
+
 ### `AUTO-067` — combustion_diagnostics (`ENCYC`)
 - **DON'T:** NEVER conflate engine knocking (detonation) with pre-ignition during combustion diagnostics, while still guarding against pre-ignition triggering detonation.
 - **WHEN:** Troubleshooting abnormal combustion in spark-ignition internal combustion engines.
@@ -594,3 +768,17 @@
 - **WHEN:** Gasoline fuel delivery systems operating under elevated under-hood/ambient heat or reduced atmospheric pressure at high altitude.
 - **WHY:** Reduced boiling margin vaporizes liquid fuel before it reaches metering components, breaking hydraulic pump feed pressure and starving the engine of fuel.
 - **PROOF:** Vapor lock fuel-starvation stalls in carburetor and fuel-injected gasoline engines operating under high engine heat, hot climate, or high altitude. ([source](https://en.wikipedia.org/wiki/Vapor_lock))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+
+### `AUTO-116` — customer_blame_bias_triage (`PRIMARY`)
+- **DON'T:** DO NOT let a customer's "ever since you worked on it" framing push you into blaming an unrelated bolt-on mechanical job for an electrical or engine stall.
+- **WHEN:** An abrupt stall or drivability issue surfaces right after non-invasive mechanical work such as bolting on a cat-back exhaust without welding or torching.
+- **WHY:** Conflating timing with causation wastes diagnostic hours re-checking unrelated exhaust hardware instead of isolating the engine management, ignition, or fuel fault actually killing the engine.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 2009 Dodge Challenger with under 10,000 miles: recognized that simply unbolting and bolting a cat-back exhaust with no welding or cutting torch could not cause a key-off idle stall despite the customer saying it never happened prior. ([source](https://www.youtube.com/watch?v=bh2SVH1xmVs))
+
+### `AUTO-128` — intermittent_drivability_triage (`PRIMARY`)
+- **DON'T:** NEVER dismiss an intermittent rough-running and check-engine-light complaint as unfixable just because the car runs smoothly when dropped off.
+- **WHEN:** An under-warranty vehicle presents with an intermittent rough-idle or MIL event occurring a few times a month alongside customer phone video or stored codes.
+- **WHY:** Intermittent cam-timing faults frequently clear by the time the vehicle reaches the service bay; ignoring customer video evidence and failing to scan stored DTCs leaves a legitimate warranty fault undiagnosed until component failure or breakdown.
+- **PROOF:** South Main Auto LLC (Eric O.) on a 2025 Hyundai Palisade 3.8L at 30k miles: called out the dealer for telling the original owner to "kick rocks" because it wasn't acting up on arrival, even though she had phone video of the chugging and a stored P000A code. ([source](https://www.youtube.com/watch?v=xa7wvnEQq4Q))

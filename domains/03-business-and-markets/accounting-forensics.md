@@ -1,9 +1,9 @@
-# Corporate Accounting & Tax Audits (`94` constraints)
+# Corporate Accounting & Tax Audits (`121` constraints)
 
 > WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (85)
 
 ### `ACCT-040` — opex_to_capex_reclassification_fraud (`PRIMARY`)
 - **DON'T:** NEVER reclassify recurring operating costs that have historically been expensed as capital expenditures to disguise declining operating performance across fiscal quarters.
@@ -335,6 +335,48 @@
 - **WHY:** Willful failure to pay over withholding taxes and FICA contributions exposes principals to federal felony prosecution under 26 U.S.C. § 7202 and conspiracy to defraud the United States under 18 U.S.C. § 371 (alongside 26 U.S.C. § 7201 evasion), resulting in multi-year federal incarceration.
 - **PROOF:** United States v. Evangelista, 122 F.3d 112 (2d Cir. 1997), affirming 18 U.S.C. § 371 and 26 U.S.C. § 7202 convictions (plus § 7201 for Sr.) with sentences of 51 months prison for Louis Evangelista, Sr. and 46 months prison for Claude Evangelista. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `ACCT-109` — irs_filing_extension_payment (`PRIMARY`)
+- **DON'T:** DO NOT assume filing IRS Form 4868 grants you an extension of time to pay taxes owed; pay your estimated liability by the original deadline.
+- **WHEN:** When requesting an automatic six-month extension to file a US federal individual income tax return while waiting for complete records.
+- **WHY:** Form 4868 strictly extends the deadline to file the return, not the deadline to pay taxes due, leaving unpaid balances exposed to statutory interest and failure-to-pay penalties from April 15.
+- **PROOF:** HN veteran sokoloff in "IRS audits poorest families at five times the rate for everyone else" (id=32430032), explicitly warning that Form 4868 gives an automatic extension of time to file "but not to pay". ([source](https://news.ycombinator.com/item?id=32430032))
+
+### `ACCT-110` — capital_loss_ordinary_income_offset (`PRIMARY`)
+- **DON'T:** DO NOT deduct more than $3,000 of net capital losses against ordinary income in a single tax year, and DO NOT treat that deduction as a dollar-for-dollar tax credit.
+- **WHEN:** When offsetting realized net capital losses against ordinary income (such as wages) on a US individual tax return after netting capital gains.
+- **WHY:** Capital losses first cancel capital gains dollar-for-dollar, after which at most $3,000 reduces taxable ordinary income (not taxes owed directly), with any remaining excess carried forward to subsequent years.
+- **PROOF:** HN commenter danzig13 in "The IRS Tried to Take on the Ultrawealthy" (id=19582547), illustrating a $5,000 loss netting $1,000 gain, reducing $100,000 taxable income to $97,000 via the $3,000 ordinary-income limit, and carrying $1,000 forward. ([source](https://news.ycombinator.com/item?id=19582547))
+
+### `ACCT-111` — audit_evidence_hash_verification (`PRIMARY`)
+- **DON'T:** NEVER use MD5 checksums to sign, authenticate, or verify the integrity of files supplied by an external party.
+- **WHEN:** When validating third-party audit artifacts, software deliveries, or evidentiary files where adversarial tampering is possible.
+- **WHY:** An attacker can craft two distinct files with identical MD5 hashes within a reasonable computation time, allowing malicious or altered audit evidence to pass checksum verification undetected.
+- **PROOF:** HN veteran tomjen3 in "Auditor's response to 'Our security auditor is an idiot'" (id=2820567), noting that while random collisions are rare for deduplication, MD5 collisions can be generated in reasonable time for third-party signed files. ([source](https://news.ycombinator.com/item?id=2820567))
+
+### `ACCT-113` — pci_dss_auditor_credential_refusal (`PRIMARY`)
+- **DON'T:** NEVER hand over restricted system credentials or prohibited sensitive data to satisfy an auditor whose request violates PCI-DSS.
+- **WHEN:** When an external security or compliance auditor demands privileged secrets or raw sensitive artifacts outside authorized audit boundaries.
+- **WHY:** Fulfilling the demand directly breaches PCI Data Security Standard controls and exposes the organization to compromise, whereas halting and escalating proves the auditor is unqualified and protects compliance posture.
+- **PROOF:** HN veteran div in "Our security auditor is an idiot" (id=2796423), advising practitioners to stop the request, document the PCI-DSS violation to management, state they are not allowed to provide it, and replace the auditor. ([source](https://news.ycombinator.com/item?id=2796423))
+
+### `ACCT-119` — crypto_hard_fork_unsold_tax_liability (`PRIMARY`)
+- **DON'T:** DO NOT assume hard-forked cryptocurrency carries zero current-year tax liability simply because you have not sold or unloaded the new coins.
+- **WHEN:** When holding cryptocurrency across a chain split or hard fork where you gain dominion and control over the forked asset at a non-zero fair market value.
+- **WHY:** Under IRS guidance, tax is triggered at receipt of the new asset rather than at sale, leaving holders owing ordinary income tax at their marginal rate in USD even if they still hold illiquid or crashing forked coins.
+- **PROOF:** HN veteran nothanks1 in "IRS issues additional guidance on tax treatment for cryptocurrency" (id=21206142), noting holders of unsold BTG and BSV bags owe marginal income tax in USD regardless of whether they unloaded the coins. ([source](https://news.ycombinator.com/item?id=21206142))
+
+### `ACCT-120` — crypto_fork_cost_basis_double_taxation (`PRIMARY`)
+- **DON'T:** DO NOT leave the cost basis of forked cryptocurrency at $0 upon subsequent sale if you already recognized its fair market value as ordinary income at receipt.
+- **WHEN:** When calculating capital gains or losses upon selling forked coins that had an established fair market value ($X) when you gained access to them.
+- **WHY:** Failing to step up the cost basis to the $X income amount already taxed upon receipt forces you to pay tax twice on the same $X value when you later dispose of the coins.
+- **PROOF:** HN veteran gamblor956 in "IRS issues additional guidance on tax treatment for cryptocurrency" (id=21206142), explaining that if a forkcoin is worth $X at receipt, you are taxed on $X ordinary income and your cost basis is set to $X (whereas $0 FMV at instant access yields $0 income and $0 basis). ([source](https://news.ycombinator.com/item?id=21206142))
+
+### `ACCT-121` — crypto_receipt_income_classification (`PRIMARY`)
+- **DON'T:** DO NOT report the receipt of zero-cost-basis cryptocurrency from forks, airdrops, or grants as a capital gains transaction instead of ordinary income.
+- **WHEN:** When receiving cryptocurrency worth fair market value $X for which you paid $0 upon receipt or transfer.
+- **WHY:** Misclassifying an initial receipt of property as a capital transaction misstates tax rates and holding periods; receipt of $X worth of crypto with $0 paid is an ordinary income recognition event under IRS rules.
+- **PROOF:** HN veteran gamblor956 in "IRS issues additional guidance on tax treatment for cryptocurrency" (id=21206142), emphasizing that receiving $X of crypto paid $0 for is "not a capital gains transaction. It's a receipt of income transaction" incurring income tax on $X. ([source](https://news.ycombinator.com/item?id=21206142))
+
 ### `ACCT-001` — audit_cutoff_forensics (`ENCYC`)
 - **DON'T:** DO NOT rely on point-in-time published balance-sheet snapshots to verify deleveraging without auditing post-publication cash borrowings and repurchases of recently "sold" assets.
 - **WHEN:** External audits or forensic leverage reviews of financial institutions reporting asset sales and debt reductions right before financial-statement cutoff dates.
@@ -473,7 +515,91 @@
 - **WHY:** Misclassification omits mandatory payroll, Social Security, Medicare, and unemployment insurance tax remittances while breaching FLSA statutory status, creating uncollected tax exposure audited by the IRS and GAO.
 - **PROOF:** Fair Labor Standards Act (FLSA) legal classification and U.S. Government Accountability Office (GAO) report documenting millions of dollars in uncollected IRS payroll, Social Security, Medicare, and unemployment insurance taxes from contractor misclassification. ([source](https://en.wikipedia.org/wiki/Independent_contractor-employee_distinction_in_the_United_States))
 
-## Tier A — Empirical Failure Modes & Postmortems (16)
+## Tier A — Empirical Failure Modes & Postmortems (30)
+
+### `ACCT-095` — private_equity_return_audit (`PRIMARY`)
+- **DON'T:** NEVER accept private equity fund return metrics in fundraising proposals without independently auditing the underlying calculation methodology.
+- **WHEN:** Auditing or underwriting a private equity fund offering memorandum or pension allocation proposal before committing LP capital.
+- **WHY:** Fund managers can present calculated return figures that distort true economic performance; relying on unverified GP-reported numbers leads institutional allocators and pensions to lock capital into subpar funds under false return assumptions.
+- **PROOF:** Warren Buffett (via The Long-Term Investor, 'Private Equity Firms Are Typically Very Dishonest [part 1]') notes having reviewed numerous private equity fund proposals whose returns were not calculated in a manner he would regard as honest. ([source](https://www.youtube.com/watch?v=r3_41Whvr1I))
+
+### `ACCT-096` — pension_valuation_mark_to_market (`PRIMARY`)
+- **DON'T:** DO NOT allocate pension or institutional funds to illiquid alternative assets in order to avoid marking portfolios down during market panics.
+- **WHEN:** Evaluating private equity or alternative asset allocations for a public or institutional pension fund during or ahead of market downturns.
+- **WHY:** Valuation leniency only conceals economic losses on financial statements without reducing underlying asset risk, causing trustees to over-allocate to illiquid holdings for cosmetic accounting stability rather than genuine intrinsic value.
+- **PROOF:** Charlie Munger (via The Long-Term Investor, 'Private Equity Firms Are Typically Very Dishonest [part 1]') criticizes pension investments favored because managers 'don't have to mark it down as much as it should be in the middle of the panics,' calling leniency in marking a silly reason to buy. ([source](https://www.youtube.com/watch?v=r3_41Whvr1I))
+
+### `ACCT-097` — fund_fee_structure_forensics (`PRIMARY`)
+- **DON'T:** NEVER commit institutional capital to a 10-year lock-up fund paying 1% to 1.5% annual AUM fees regardless of investment performance.
+- **WHEN:** Reviewing limited partnership agreements (LPAs) for multi-billion-dollar private funds with decade-long capital lock-ups.
+- **WHY:** Guaranteed management fees on locked-up AUM decouple the general partner's compensation from actual investment outcomes, creating a one-sided contract where the manager collects tens or hundreds of millions annually even while delivering poor returns.
+- **PROOF:** Warren Buffett (via The Long-Term Investor) calculates that a 1% fee on $1B yields $10M/year and 1.5% on a $10B fund locked up for 10 years secures generational wealth for the GP even if they are 'the dumbest investor in the world.' ([source](https://www.youtube.com/watch?v=r3_41Whvr1I))
+
+### `ACCT-099` — buyout_leverage_supply_underwriting (`PRIMARY`)
+- **DON'T:** NEVER underwrite private equity buyout funds using historical 10-to-20-year-old return assumptions when $1T+ of committed capital is leveraged 2-for-1.
+- **WHEN:** Forecasting expected returns and acquisition multiples for leveraged private buyout funds in crowded capital markets.
+- **WHY:** When trillions in leveraged buying power compete for a constrained pool of businesses genuinely for sale, acquisition prices get bid up and leverage amplifies downside risk, invalidating return models extrapolated from less competitive eras.
+- **PROOF:** Warren Buffett (via The Long-Term Investor) warns that ~$1T of committed equity leveraged 2-for-1 creates ~$3T of buying power chasing the subset of a ~$30T+ U.S. market actually for sale, fundamentally worsening deal supply-demand versus 10–20 years prior. ([source](https://www.youtube.com/watch?v=r3_41Whvr1I))
+
+### `ACCT-101` — pension_style_drift_oversight (`PRIMARY`)
+- **DON'T:** NEVER rely on a pension manager's prior satisfactory track record as blanket approval when the manager pivots into a different investment direction.
+- **WHEN:** Conducting ongoing fiduciary audit and oversight of an incumbent retirement fund manager who begins shifting strategy or asset classes.
+- **WHY:** Past competence in an established mandate does not transfer to unfamiliar alternative strategies; failing to halt or re-underwrite style drift lets losses compound behind legacy goodwill until the retirement fund suffers catastrophic impairment.
+- **PROOF:** Warren Buffett (via The Long-Term Investor) notes the Omaha Public Schools retirement fund was 'doing fine' until its manager 'started going in a different direction' while trustees trusted the prior 'okay' record, resulting in a severe local failure. ([source](https://www.youtube.com/watch?v=r3_41Whvr1I))
+
+### `ACCT-102` — tax_software_upsell_avoidance (`PRIMARY`)
+- **DON'T:** DO NOT pay an online tax software W-2 import convenience upsell without first choosing manual entry to check if registered-employer auto-fetch triggers anyway.
+- **WHEN:** Filing taxes on a web-based consumer tax platform that displays popups charging an extra convenience fee to import W-2 forms.
+- **WHY:** Web tax platforms use repeated convenience popups to upsell W-2 importing even when selecting manual entry still connects to registered employers and auto-populates the exact same W-2 information, causing filers to pay unnecessarily.
+- **PROOF:** Practitioner nickpsecurity on HN ("Launch HN: Keeper Tax (YC W19)") recounting how H&R Block's free online tax filing repeatedly pushed a paid W-2 import popup, yet selecting manual entry still automatically pulled W-2 data from registered employers at no charge. ([source](https://news.ycombinator.com/item?id=19283990))
+
+### `ACCT-103` — tax_record_retention (`PRIMARY`)
+- **DON'T:** DO NOT leave filed tax returns and source documents stored only inside a free online tax-filing account without downloading local copies immediately.
+- **WHEN:** Using a free online tax-preparation tier that withholds unlimited archival access unless you pay for an upgraded plan.
+- **WHY:** Free filing tiers expire access to stored tax documents after a limited retention window, leaving taxpayers with no free copy and forcing them to either pay the vendor's storage fee or pay high IRS fees to obtain records outside that window.
+- **PROOF:** Practitioner nickpsecurity on HN ("Launch HN: Keeper Tax (YC W19)") noting that H&R Block's free online tier retains tax documents only for a limited window and warns users they will have to pay high IRS fees to retrieve them afterward. ([source](https://news.ycombinator.com/item?id=19283990))
+
+### `ACCT-104` — tax_audit_defense_liability (`PRIMARY`)
+- **DON'T:** DO NOT rely on consumer tax software audit-defense promises to cover IRS challenges against deductions or write-offs you entered yourself.
+- **WHEN:** Claiming itemized or business write-offs in self-service tax software based on vendor marketing about audit protection.
+- **WHY:** Fine print in consumer tax software limits vendor responsibility strictly to calculation bugs or math errors in the software itself; because deduction validity rests solely on what the user entered, the software will not defend disputed write-offs in an IRS audit.
+- **PROOF:** Practitioner jjeaff on HN ("Launch HN: Keeper Tax (YC W19)") warning that tax software fine print only covers audits triggered by software math errors or bugs while deductions depend entirely on user-entered data. ([source](https://news.ycombinator.com/item?id=19283990))
+
+### `ACCT-105` — financial_data_privacy_vendor_vetting (`PRIMARY`)
+- **DON'T:** DO NOT connect full bank or purchase transaction histories to a paid tax tool whose terms only say it has "no plans at the moment" to monetize data instead of explicitly banning mining or resale.
+- **WHEN:** Onboarding onto automated expense-scanning or tax-writeoff software that requests continuous access to personal purchase histories.
+- **WHY:** A non-binding statement that a vendor has no current plans leaves the door open to future data mining or resale of granular purchase histories, exposing sensitive personal financial behavior even though the customer is already paying for the service.
+- **PROOF:** Practitioner kelnos on HN ("Launch HN: Keeper Tax (YC W19)") refusing to share full purchase history with a paid tax-writeoff startup unless it explicitly commits never to mine or sell that data. ([source](https://news.ycombinator.com/item?id=19283990))
+
+### `ACCT-107` — tax_saas_cashflow_pricing (`PRIMARY`)
+- **DON'T:** DO NOT price a standalone tax-tracking SaaS solely as an annual April lump sum when you have no off-season follow-on products.
+- **WHEN:** Designing subscription billing for a tax-writeoff or filing-support product without year-round ancillary revenue streams.
+- **WHY:** Concentrating all revenue into a single April annual charge starves the company of operating cash flow for the rest of the year and forfeits revenue from customers who drop out mid-year before ever using the compiled data.
+- **PROOF:** Practitioner kelnos on HN ("Launch HN: Keeper Tax (YC W19)") explaining why $10/month beats $120/year paid in April for cash flow and keeping fees from mid-year cancellations when no follow-on products exist. ([source](https://news.ycombinator.com/item?id=19283990))
+
+### `ACCT-108` — irs_transcript_reconciliation (`PRIMARY`)
+- **DON'T:** DO NOT rely on IRS Get Transcript records pulled on or before April 15 as a complete inventory of your third-party tax filings.
+- **WHEN:** When reconciling W-2s, 1099s, and other IRS-reported income documents ahead of the April 15 US tax filing deadline.
+- **WHY:** IRS account transcripts are typically still incomplete on April 15 and only become reasonably complete by mid-summer, causing premature reliance to miss late-posted forms and trigger underreporting notices.
+- **PROOF:** HN veteran sokoloff in "IRS audits poorest families at five times the rate for everyone else" (id=32430032), noting they check irs.gov/individuals/get-transcript annually but find it incomplete on April 15 until mid-summer. ([source](https://news.ycombinator.com/item?id=32430032))
+
+### `ACCT-115` — cloud_datacenter_physical_audit_tours (`PRIMARY`)
+- **DON'T:** DO NOT promise or attempt to arrange a physical datacenter tour of a hyperscale cloud provider like AWS to satisfy a client's compliance audit.
+- **WHEN:** When a prospective enterprise client's compliance team demands physical facility inspections for workloads hosted on public cloud infrastructure.
+- **WHY:** Hyperscale providers like AWS will flatly reject physical tour requests, and failing to align expectations beforehand leads client security teams to suspect concealment and stall or jeopardize the contract.
+- **PROOF:** HN veteran oliwarner in "Our security auditor is an idiot (2011)" (id=36382456), describing bending over backwards for a client inspecting low-grade PII only to be refused by AWS and accused of hiding something until high-level meetings explained AWS's third-party certifications. ([source](https://news.ycombinator.com/item?id=36382456))
+
+### `ACCT-117` — datacenter_cable_color_segregation (`PRIMARY`)
+- **DON'T:** NEVER patch a server in a physically segregated security network using an Ethernet cable color assigned to a different network zone.
+- **WHEN:** When cabling or maintaining multi-tenant or air-gapped datacenter racks governed by strict network-isolation compliance controls.
+- **WHY:** Even if both ends of the cable terminate inside the same isolated network 1U apart, any visual inspection or audit spotting a mismatched cable color immediately triggers a formal security incident.
+- **PROOF:** HN veteran gizmo686 in "Our security auditor is an idiot (2011)" (id=36382456), describing a datacenter with non-touching networks where plugging a blue cable into a red server causes an incident even when the other end connects to another red server 1U down. ([source](https://news.ycombinator.com/item?id=36382456))
+
+### `ACCT-118` — shared_cdn_ip_allowlisting (`PRIMARY`)
+- **DON'T:** DO NOT allowlist the entire IP address range of a shared multi-tenant CDN or edge provider to satisfy a vendor's infrastructure migration request.
+- **WHEN:** When a third-party vendor moves behind a shared edge network like Cloudflare and asks your security team to whitelist all provider IPs.
+- **WHY:** Allowlisting a shared CDN's entire IP space punches a blanket hole for every unrelated tenant sharing those edge nodes, nullifying IP-based network access controls across your security platform.
+- **PROOF:** HN veteran ocdtrekkie in "Our security auditor is an idiot (2011)" (id=36382456), noting a vendor moving to Cloudflare asked to whitelist Cloudflare's entire IP set on their security platform and had to be refused. ([source](https://news.ycombinator.com/item?id=36382456))
 
 ### `ACCT-024` — auditor_tenure_risk (`ENCYC`)
 - **DON'T:** DO NOT treat decades-long audit continuity from an incumbent external auditor as proof of financial-reporting integrity when whistleblower evidence and internal document leaks indicate systemic malpractice.
@@ -570,3 +696,41 @@
 - **WHEN:** End-of-period sales pushes by management or poorly managed sales teams attempting to meet short-term quotas or inflate top-line sales.
 - **WHY:** Stuffing channels beyond true sell-through capacity artificially inflates current sales at the expense of future demand, harming long-term company performance once saturated distributors halt orders or return unsold stock.
 - **PROOF:** Corporate channel stuffing / trade loading practices documented in financial reporting enforcement. ([source](https://en.wikipedia.org/wiki/Channel_stuffing))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+
+### `ACCT-098` — fund_fee_negotiation_forensics (`PRIMARY`)
+- **DON'T:** DO NOT approve a 2-and-20 fee structure for an investment fund without concrete, auditable evidence that it will outperform lower-fee alternatives.
+- **WHEN:** Negotiating or renewing alternative investment management mandates that demand 2% management fees and 20% carried interest.
+- **WHY:** High fee schedules are often anchored purely on what the market will bear from uninformed buyers rather than demonstrable skill, permanently transferring compounding upside from beneficiaries to fund sponsors without any evidentiary basis for alpha.
+- **PROOF:** Warren Buffett (via The Long-Term Investor) recounts asking a manager why he could charge 'two and twenty' without evidence of superior future returns, and receiving the reply: 'because I can't get three and 30.' ([source](https://www.youtube.com/watch?v=r3_41Whvr1I))
+
+### `ACCT-100` — fiduciary_sales_incentive_audit (`PRIMARY`)
+- **DON'T:** DO NOT allow lay public trustees to evaluate alternative fund pitches unassisted against Wall Street salespeople compensated solely for raising AUM.
+- **WHEN:** Governing public pension boards or municipal retirement trustees who are pitched complex alternative investments by external fundraisers.
+- **WHY:** Because fund salespeople capture massive guaranteed payouts simply by closing the capital raise, an asymmetric contest arises in which non-specialist public officials are systematically outmaneuvered into one-sided, fee-heavy mandates.
+- **PROOF:** Warren Buffett (via The Long-Term Investor) highlights the Omaha Public Schools retirement fund collapse as 'not a fair fight' when decent public officials listen to salespeople motivated strictly by raising money where 'everything else is gravy after that.' ([source](https://www.youtube.com/watch?v=r3_41Whvr1I))
+
+### `ACCT-106` — tax_saas_monetization_trust (`PRIMARY`)
+- **DON'T:** DO NOT offer a year-round tax tracking service "for free" and then lock the user's accumulated tax data behind a paywall at April filing time.
+- **WHEN:** Structuring pricing and paywalls for continuous expense-tracking or tax-preparation software used across the calendar year.
+- **WHY:** Users invest months supplying sensitive financial records under the impression the tool is free; abruptly holding the compiled output hostage behind an April paywall feels deceptive, damages customer trust, and triggers backlash compared to upfront monthly billing.
+- **PROOF:** Practitioner kelnos on HN ("Launch HN: Keeper Tax (YC W19)") warning that letting users run a tax tool "for free" all year only to hold the generated data hostage behind a filing-time paywall leaves a bad taste in customers' mouths. ([source](https://news.ycombinator.com/item?id=19283990))
+
+### `ACCT-112` — password_policy_audit_compliance (`PRIMARY`)
+- **DON'T:** DO NOT enforce rigid character-class password rules (upper-case, lower-case, and digits) while blocking long passphrases or hiding rules until after submission fails.
+- **WHEN:** When designing or auditing authentication compliance policies for user-facing enterprise or consumer accounts.
+- **WHY:** Frustrated users whose strong passphrases are unexpectedly rejected after submission fall back to predictable, weak patterns like a capitalized name plus birthday, lowering real security while passing checkbox rules.
+- **PROOF:** HN veteran wisty in "Auditor's response to 'Our security auditor is an idiot'" (id=2820567), recounting how iTunes' hidden upper/lower/number rule pushed users away from strong passphrases toward capitalized names and birthdays. ([source](https://news.ycombinator.com/item?id=2820567))
+
+### `ACCT-114` — audit_social_engineering_scope_check (`PRIMARY`)
+- **DON'T:** NEVER treat an auditor's demand for sensitive access as legitimate solely because the scope requested is sweeping, blatant, and comprehensive.
+- **WHEN:** When an unvetted or questionable auditor requests broad administrative secrets, keys, or system access upfront.
+- **WHY:** Operators instinctively assume bad actors only ask for small things and mistake maximalist demands for official authority, enabling blatant social-engineering extraction of critical credentials or assets.
+- **PROOF:** HN veteran shaggyfrog in "Our security auditor is an idiot" (id=2796423), comparing oversized auditor demands to shoplifters walking out with kayaks because asking for everything looks more legitimate than asking for one small item. ([source](https://news.ycombinator.com/item?id=2796423))
+
+### `ACCT-116` — soc2_auditor_terminology_alignment (`PRIMARY`)
+- **DON'T:** DO NOT answer a checkbox compliance auditor's direct yes/no control question with technical synonyms or architectural deep dives before stating the exact control keyword.
+- **WHEN:** During SOC 2 or similar framework audit interviews when an auditor is verifying control presence against a standardized checklist.
+- **WHY:** Auditors blindly mapping answers to checklist wording (such as "MFA") can fail to recognize equivalent technical implementations (such as describing TOTP and WebAuthn as "2FA"), creating unnecessary follow-up friction or mislogged gaps.
+- **PROOF:** HN veteran atonse in "Our security auditor is an idiot (2011)" (id=36382456), recounting a SOC 2 auditor re-asking "do you have any MFA configured" after hearing a minute-long explanation of TOTP and WebAuthn referred to as "2FA". ([source](https://news.ycombinator.com/item?id=36382456))

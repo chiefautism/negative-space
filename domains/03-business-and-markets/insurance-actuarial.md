@@ -1,9 +1,9 @@
-# Insurance & Actuarial Risk (`92` constraints)
+# Insurance & Actuarial Risk (`102` constraints)
 
 > Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
 
 ### `INS-036` — mortgage_insurance_economic_loss_rule (`PRIMARY`)
 - **DON'T:** DO NOT plead tort or statutory claims to recover purely contractual losses in a mortgage insurance coverage dispute
@@ -209,6 +209,18 @@
 - **WHY:** Refusing an early $878 vandalism claim and unilaterally notifying the insured of rescission with a premium return outside Act 78 termination rules allowed the insured to seek Section 8 review, resulting in a PA Insurance Commissioner order to reinstate the policy until terminated under Act 78.
 - **PROOF:** Metropolitan Property & Liability Insurance Co. v. Commonwealth of Pennsylvania, Insurance Commissioner, 97 Pa. Commw. 219, 509 A.2d 1346 (Pa. Commw. Ct. May 13, 1986) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `INS-099` — medical_necessity_evidence_review (`PRIMARY`)
+- **DON'T:** DO NOT base medical-necessity coverage mandates solely on treating physicians' clinical intuition without randomized or sham-controlled efficacy evidence.
+- **WHEN:** When an insurer, PBM, or health technology assessment body evaluates whether an established high-cost procedure warrants routine reimbursement.
+- **WHY:** Clinicians can be genuinely convinced a widely performed intervention helps patients even when it has zero physiological benefit over placebo—as demonstrated when sham-surgery trials proved knee arthroscopy ineffective for certain patients—wasting premium pools on non-efficacious care.
+- **PROOF:** HN practitioner DanBC on evidence-based coverage oversight (HN item 20601011): cites landmark sham-surgery trials for knee arthroscopy showing doctors' certainty failed empirical placebo testing. ([source](https://news.ycombinator.com/item?id=20601011))
+
+### `INS-100` — aca_mlr_underwriting_margins (`PRIMARY`)
+- **DON'T:** DO NOT model or incentivize health-plan profitability by assuming unlimited claim denials can be retained as underwriting profit or executive performance bonuses.
+- **WHEN:** When structuring insurer financial incentives, pricing plans, or projecting underwriting margins under ACA Medical Loss Ratio (MLR) regulations.
+- **WHY:** Pre-ACA carriers could deny claims aggressively and convert the retained premium spread directly into executive bonuses, whereas ACA MLR rules mandate that a minimum percentage of collected premiums be spent on actual healthcare claims, capping pure denial-driven margin expansion.
+- **PROOF:** HN practitioner fencepost on ACA underwriting rules (HN item 20601011): explains that requiring insurers to pay a minimum percentage of premiums toward healthcare ended the pre-ACA model of denying claims to fund executive performance bonuses. ([source](https://news.ycombinator.com/item?id=20601011))
+
 ### `INS-001` — adverse_selection_and_pricing (`ENCYC`)
 - **DON'T:** NEVER offer a single pooled price for heterogeneous-quality risks or goods when only the counterparty observes true quality.
 - **WHEN:** Markets or insurance pools operating under one-sided asymmetric information where quality or risk level is private to the seller or applicant and unobservable to the buyer or underwriter.
@@ -353,7 +365,7 @@
 - **WHY:** Insurers price premiums on total-destruction exposure; under the condition of average, Sum Insured is paid in full only upon total destruction, while more frequent partial losses are reduced pro rata by (Sum Insured / Current Value), forcing the policyholder to absorb the proportional shortfall even on claims below Sum Insured.
 - **PROOF:** Condition of average / US underinsurance / Commonwealth pro rata condition of average formula: Payout = Adjusted Loss * (Sum Insured / Current Value). ([source](https://en.wikipedia.org/wiki/Condition_of_average))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `INS-047` — parisian_ruin_hjb_control (`PRIMARY`)
 - **DON'T:** DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
@@ -493,6 +505,48 @@
 - **WHY:** Point mortality projections omit tail uncertainty and fail to expose the exact shock magnitude that exhausts solvency reserves; pairing a dual uncertainty framework with reverse stress testing is necessary to calibrate tail capital metrics (e.g., Swiss ES 99.0% of +1.153 years) and identify critical buffer-exhaustion shock thresholds.
 - **PROOF:** arXiv paper "Neural-Actuarial Longevity Forecasting: Anchoring LSTMs for Explainable Risk Management" — integrates a dual uncertainty framework (calibrating Swiss ES 99.0% at +1.153 years) and a reverse stress test identifying the critical shock threshold for solvency buffer exhaustion. ([source](http://arxiv.org/abs/2605.06438v1))
 
+### `INS-094` — out_of_network_ucr_pricing (`PRIMARY`)
+- **DON'T:** DO NOT apply a single flat national reimbursement cap or assume uniform UCR rates across insurers when underwriting or auditing out-of-network claims without pre-negotiated contracts.
+- **WHEN:** When actuaries set out-of-network maximum allowable charges or providers and patients contest reimbursement for an out-of-network treatment.
+- **WHY:** Actuaries calibrate UCR ceilings to specific ZIP-code price distributions and different payers select different percentiles—commonly the 75th percentile, ranging up to the 90th—so ignoring local geography or payer-specific schedules causes severe mispricing or balance-billing disputes.
+- **PROOF:** HN practitioner bhupy dissecting UCR determination (HN item 35887281): explains UCR is calculated by actuaries per ZIP code, typically pegged at the 75th percentile and varying by payer up to the 90th percentile for unfamiliar providers. ([source](https://news.ycombinator.com/item?id=35887281))
+
+### `INS-095` — claims_denial_regulatory_escalation (`PRIMARY`)
+- **DON'T:** DO NOT escalate an urgent or questionable health insurance claim denial by writing to federal senators or congressmen instead of filing with the State Insurance Commission.
+- **WHEN:** When a private insurer stalls on or improperly denies a covered medical claim or prescription and you need a rapid operational response.
+- **WHY:** Federal legislators have no direct operational mechanism to compel a private carrier to reconsider an individual claim quickly, whereas every state maintains an insurance commission with dedicated phone and email intake that exercises direct regulatory oversight over licensed insurers.
+- **PROOF:** HN practitioner ecommerceguy on ProPublica claim-denial thread (HN item 35887281): contrasts futile appeals to Congress with contacting the State Insurance Commission via phone or email to force rapid insurer responsiveness. ([source](https://news.ycombinator.com/item?id=35887281))
+
+### `INS-096` — step_therapy_utilization_management (`PRIMARY`)
+- **DON'T:** DO NOT enforce step-therapy prior-authorization denials by forcing a patient to trial a cheaper, unrelated medication that has no reasonable clinical expectation of treating their condition.
+- **WHEN:** When designing or enforcing utilization-management step-therapy protocols before approving expensive or invasive specialty therapies.
+- **WHY:** Step therapy is only clinically and contractually defensible when testing cheaper, less invasive options with plausible efficacy for the indication; substituting unrelated low-cost drugs delays effective care without clinical justification and exposes the denial to bad-faith challenges.
+- **PROOF:** HN practitioner Volundr on Blue Cross step-therapy dispute (HN item 35887281): distinguishes valid step therapy (cheaper or less invasive options expected to help) from demanding unrelated drugs for severe illness such as cancer. ([source](https://news.ycombinator.com/item?id=35887281))
+
+### `INS-097` — claims_adjudication_rule_governance (`PRIMARY`)
+- **DON'T:** DO NOT layer incremental payout-reduction rules onto claims adjudication workflows without auditing cumulative contract compliance against promised coverage.
+- **WHEN:** When payers or PBMs continuously add new prior-authorization, formulary, or utilization rules to optimize claims payout ratios.
+- **WHY:** Even without a single explicit decision to breach policy terms, stacking narrow cost-containment rules creates constructive contract reneging—causing active policyholders with valid specialist prescriptions (such as cancer patients) to be systematically denied covered drugs.
+- **PROOF:** HN practitioner mindslight on cancer drug denials (HN item 20601011): describes how iteratively adding payout-optimizing rules constructively reneges on the insurance contract even when patients hold prescriptions and active coverage. ([source](https://news.ycombinator.com/item?id=20601011))
+
+### `INS-098` — pbm_specialty_pharmacy_steering (`PRIMARY`)
+- **DON'T:** DO NOT assume a PBM's push to steer prescriptions to its own mail-order or captive specialty pharmacy is purely an inventory or stocking necessity.
+- **WHEN:** When evaluating PBM network contracts, specialty drug fulfillment mandates, or insurer-PBM acquisitions of specialty pharmacies.
+- **WHY:** While rare specialty drugs genuinely are not stocked at every local retail branch, PBMs like CVS and competitors actively acquire specialty pharmacies and pressure patients into captive mail-order channels to capture vertical margin rather than optimize neutral access.
+- **PROOF:** HN practitioner mindslight on PBM vertical integration (HN item 20601011): observes non-CVS PBMs pushing their own mail-order pharmacies and CVS buying up specialty pharmacies beyond simple retail-stocking constraints. ([source](https://news.ycombinator.com/item?id=20601011))
+
+### `INS-101` — healthcare_trend_actuarial_benchmarking (`PRIMARY`)
+- **DON'T:** DO NOT attribute post-2010 health insurance premium increases to the ACA without comparing annual growth rates against multi-decade pre-ACA actuarial trend baselines.
+- **WHEN:** When analyzing long-term medical cost inflation, pricing multi-year premium trends, or auditing regulatory impact on health insurance rates.
+- **WHY:** Confusing rising absolute prices with regulatory causation ignores that US health insurance costs grew faster than inflation for decades—averaging ~9.9% (1983-1992) and ~6.4% (1993-2010) before slowing to ~4.3% (2010-2017) and ~5% (2019)—leading to inverted risk attribution.
+- **PROOF:** HN practitioner fencepost citing Kiplinger and historical premium series (HN item 20601011): documents 9.9% (1983-1992) and 6.4% (1993-2010) pre-ACA growth slowing to 4.3% (2010-2017) and ~5% (2019). ([source](https://news.ycombinator.com/item?id=20601011))
+
+### `INS-102` — pbm_prior_auth_clinical_scope (`PRIMARY`)
+- **DON'T:** DO NOT allow PBM utilization reviewers who have never examined the patient to dispute or override the treating physician's clinical diagnosis during drug authorization.
+- **WHEN:** When a Pharmacy Benefit Manager reviews a specialist's prescription for prior authorization or formulary exception.
+- **WHY:** A remote PBM reviewer operating without direct patient examination and with opaque clinical credentials lacks the diagnostic context to countermand an attending physician's diagnosis, turning benefit administration into unauthorized, error-prone clinical second-guessing.
+- **PROOF:** HN practitioner illumin8 on cancer-drug prior authorization (HN item 20601011): flags the breakdown when a PBM tells an attending doctor their diagnosis is wrong without ever seeing the patient. ([source](https://news.ycombinator.com/item?id=20601011))
+
 ### `INS-025` — bond_financial_guaranty (`ENCYC`)
 - **DON'T:** DO NOT underwrite bond insurance ("wraps") on sub-investment-grade securities whose underlying ("shadow") rating falls below triple-B.
 - **WHEN:** Underwriting financial guaranty credit enhancement for municipal or structured debt securities.
@@ -558,3 +612,11 @@
 - **WHEN:** Acquiring, encumbering, or financing non-freehold or partial real property interests in US or Canadian transactions.
 - **WHY:** Title defects and enforceability challenges impair easements, leases, and life estates just like fee simple titles, leaving partial-interest holders undefended and unindemnified if they skip dedicated title coverage.
 - **PROOF:** Real property title insurance scope covering fee simple ownership, mortgages, easements, leases, and life estates in US and Canadian indemnity practice. ([source](https://en.wikipedia.org/wiki/Title_insurance))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+
+### `INS-093` — ucr_fee_schedule_disclosure (`PRIMARY`)
+- **DON'T:** NEVER publicly advertise or disclose the exact ZIP-code UCR (Usual, Customary, and Reasonable) percentile threshold (e.g., 50th, 75th, or 90th percentile) used to cap out-of-network reimbursements.
+- **WHEN:** When publishing out-of-network reimbursement policies or communicating UCR pricing methodology to healthcare providers.
+- **WHY:** Providers immediately treat any disclosed percentile ceiling as a pricing anchor and raise their billed charges up to that exact threshold even when they would otherwise charge less, systematically inflating out-of-network claim payouts.
+- **PROOF:** HN practitioner bhupy on insurer UCR pricing (HN item 35887281): notes actuaries peg UCR around the 75th (or 50th-90th) ZIP-code percentile and payers deliberately hide the exact percentile so providers cannot anchor bills to it. ([source](https://news.ycombinator.com/item?id=35887281))

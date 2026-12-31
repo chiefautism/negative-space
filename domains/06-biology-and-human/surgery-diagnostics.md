@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`115` constraints)
+# Surgery, Anesthesia & Diagnostics (`142` constraints)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (93)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (105)
 
 ### `SURG-003` — clinical_protocol_implementation (`PRIMARY`)
 - **DON'T:** Do NOT assume strong clinical trial evidence alone will cause hospitals to adopt a surgical checklist into routine operating-room care.
@@ -473,6 +473,78 @@
 - **WHY:** The mechanical advantage of stapler jaw closure alone—prior to safety release or trigger firing—exerts enough focal crush and shear stress to lacerate seromuscular and full-thickness small bowel wall caught in the heel or tip of the jaws, creating an iatrogenic enterotomy before a single staple is deployed.
 - **PROOF:** FDA MAUDE 1219930-2008-00197 (North Haven - USS Disposable Surgical Stapler): during gastrectomy, even before the stapler was fired, a segment of small bowel was pinched by the closing device and torn, forcing abandonment of the stapler and conversion to manual suturing. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004924))
 
+### `SURG-116` — airway_fire_oxygen_cutoff_before_extubation (`PRIMARY`)
+- **DON'T:** NEVER pull an ignited endotracheal tube out of a patient while 100% oxygen is still flowing through the circuit.
+- **WHEN:** During an active operating room airway fire with an endotracheal tube in place under general anesthesia.
+- **WHY:** Withdrawing a burning endotracheal tube while 100% oxygen is blasting through the lumen turns the tube into a flamethrower, projecting intense fire outward and worsening thermal injury.
+- **PROOF:** Max Feinstein (Mount Sinai anesthesiology resident, 'Patient on fire - anesthesia emergency in the operating room [part 1]') warns that pulling an ETT with 100% oxygen blasting through it turns the tube into a flamethrower. ([source](https://www.youtube.com/watch?v=U3i-Fp9sAgE))
+
+### `SURG-117` — airway_fire_immediate_extubation (`PRIMARY`)
+- **DON'T:** DO NOT leave an endotracheal tube inside the airway during an airway fire once the oxygen flow has been turned down.
+- **WHEN:** Immediately after halting surgery and turning down oxygen concentration during an intraoperative airway fire.
+- **WHY:** Although extubating a patient under general anesthesia feels counterintuitive, many endotracheal tubes act as a fuel source that continues burning and can melt directly into the patient's airway, causing severe internal damage.
+- **PROOF:** Max Feinstein ('Patient on fire - anesthesia emergency in the operating room [part 1]') explains that despite feeling counterintuitive under general anesthesia, the ETT must be removed right away after dropping oxygen. ([source](https://www.youtube.com/watch?v=U3i-Fp9sAgE))
+
+### `SURG-118` — airway_fire_drape_smoke_halt (`PRIMARY`)
+- **DON'T:** NEVER keep surgery or electrocautery (such as a Bovie) running when smoke appears from under the surgical drapes.
+- **WHEN:** During any operation using electrocautery (Bovie) near surgical drapes, endotracheal tubes, and supplemental oxygen.
+- **WHY:** Smoke emerging from under drapes can signal an active mouth or airway fire sustained by the triad of Bovie ignition, drape/ETT fuel, and oxygen oxidizer; failing to stop surgery immediately allows rapid fire escalation.
+- **PROOF:** Max Feinstein ('Patient on fire - anesthesia emergency in the operating room [part 1]') cites 50-200 US airway fires per year driven by Bovie electrocautery, ETT/drape fuel, and oxygen, requiring immediate surgical halt when smoke appears. ([source](https://www.youtube.com/watch?v=U3i-Fp9sAgE))
+
+### `SURG-119` — airway_fire_extinguish_sequence (`PRIMARY`)
+- **DON'T:** DO NOT attempt to extinguish an airway fire before turning down oxygen flow and removing the burning endotracheal tube.
+- **WHEN:** When responding to an active airway fire in an intubated patient in the operating room.
+- **WHY:** Trying to extinguish the fire while leaving the oxygen-fed endotracheal tube in place leaves the active fuel source inside the patient, allowing the tube to keep burning and melt into the airway tissue.
+- **PROOF:** Max Feinstein ('Patient on fire - anesthesia emergency in the operating room [part 1]') specifies the exact sequence: stop surgery, turn down oxygen, remove the ETT fuel source, and then extinguish the fire on short notice. ([source](https://www.youtube.com/watch?v=U3i-Fp9sAgE))
+
+### `SURG-121` — or_medication_blunt_needle_syringe_safety (`PRIMARY`)
+- **DON'T:** DO NOT draw medications from operating room vials without a blunt-tip needle and an appropriately sized syringe.
+- **WHEN:** Whenever drawing anesthetic medications—particularly paralytics—from vials into syringes in the operating room.
+- **WHY:** Using needles in the OR carries an ever-present risk of inadvertent needle sticks to yourself, the patient, or staff, which can cause severe harm if paralytics or other potent anesthetic drugs are accidentally injected.
+- **PROOF:** Max Feinstein ('How Anesthesiologists Draw Medications from a Vial in the Operating Room [part 1]') instructs grabbing an appropriately sized syringe and a blunt-tip needle to prevent needle sticks involving paralytics. ([source](https://www.youtube.com/watch?v=pZkPyNjo4wA))
+
+### `SURG-124` — or_induction_baseline_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT administer intravenous relaxing or sleep induction medications before verifying blood pressure cuff, EKG, and pulse oximeter placement.
+- **WHEN:** Immediately prior to pushing any intravenous anxiolytic (10-15 second onset) or sleep induction drug in the OR.
+- **WHY:** Pushing rapid-onset intravenous sedatives or induction agents without baseline blood pressure, ECG, and pulse oximetry attached leaves sudden hemodynamic drops or hypoxia unmonitored during the critical onset window.
+- **PROOF:** Max Feinstein ('What Anesthesiologists Are Actually Thinking During Induction [part 1]') verifies the BP cuff, EKG stickers, and pulse oximeter and cycles the BP cuff before giving the 10-15 second onset relaxing medication and sleep agent. ([source](https://www.youtube.com/watch?v=0wwQ0ERX98I))
+
+### `SURG-126` — medication_dosage_calculation (`PRIMARY`)
+- **DON'T:** NEVER administer or calculate high-risk medication dosages using unchecked mental or manual arithmetic without an independent math verification step.
+- **WHEN:** When prescribing, compounding, or administering weight-based or high-alert inpatient medications under time pressure.
+- **WHY:** A single manual arithmetic or unit-conversion slip causes an avoidable fatal iatrogenic overdose, which constitutes negligence as a matter of law and can be prosecuted or classified as medical error homicide even without intent to harm.
+- **PROOF:** HN Veteran hNewsLover99 in 'Medical error is third biggest cause of death in the US' citing the fatal chemotherapy dosage miscalculation of Boston Globe journalist Betsy Lehman and its classification as negligent medical error homicide. ([source](https://news.ycombinator.com/item?id=11627213))
+
+### `SURG-128` — surgical_procedural_checklists (`PRIMARY`)
+- **DON'T:** NEVER rely on clinician memory or informal habit for multi-step manual clinical and surgical procedures instead of rigorously executing a standardized checklist.
+- **WHEN:** When performing recurring manual diagnostic, perioperative, or bedside hospital procedures across busy clinical teams.
+- **WHY:** Unlike automated software safeguards, human memory degrades under fatigue and distraction, causing the exact same omitted steps and preventable patient harm to recur indefinitely when checklists are treated as optional rather than mandatory.
+- **PROOF:** HN Veteran ncmncm in 'Study Suggests Medical Errors Now Third Leading Cause of Death in U.S. (2016)' noting that medicine relies on manual procedures that repeat the same lethal mistakes whenever proven checklists are skipped or applied inconsistently. ([source](https://news.ycombinator.com/item?id=31664748))
+
+### `SURG-129` — psychiatric_pharmacotherapy (`PRIMARY`)
+- **DON'T:** DO NOT evaluate an antidepressant as ineffective after a few days of therapy or discontinue it abruptly without a structured taper.
+- **WHEN:** When initiating, titrating, or discontinuing prescription antidepressant medications in outpatient or follow-up clinical care.
+- **WHY:** Antidepressants require weeks to accumulate to therapeutic effect, so early mood improvement over a couple of days reflects only the relief of taking action, while premature stopping or failing to taper triggers withdrawal destabilization and false treatment failure.
+- **PROOF:** HN Veteran jfoutz in 'Researchers: Medical errors now third leading cause of death in US' explaining antidepressant pharmacological build-up timelines, initial psychological relief vs. true onset, and mandatory tapering. ([source](https://news.ycombinator.com/item?id=12772943))
+
+### `SURG-131` — cardiorespiratory_sleep_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT diagnose nocturnal racing heart, adrenaline rushes, and daytime mood or concentration decline as purely psychiatric without ordering a sleep study to rule out occult sleep apnea.
+- **WHEN:** When evaluating patients presenting with unexplained nighttime tachycardia, adrenaline surges, poor daytime concentration, and mood disturbances, especially when sleeping supine.
+- **WHY:** Repeated nocturnal apnea episodes drop blood oxygen saturation and force the body into a sympathetic fight-or-flight state with adrenaline spikes and fragmented sleep, leading to misdirected psychiatric treatment while hypoxic cardiovascular strain continues undiagnosed.
+- **PROOF:** HN Veteran deftnerd in 'Researchers: Medical errors now third leading cause of death in US' detailing how undiagnosed obstructive apnea during sleep drops O2 saturation and triggers fight-or-flight adrenaline surges mimicking daytime anxiety/mood issues. ([source](https://news.ycombinator.com/item?id=12772943))
+
+### `SURG-132` — inpatient_care_coordination (`PRIMARY`)
+- **DON'T:** NEVER rely on pagers, ad-hoc phone calls, or static long-term EMR notes alone to communicate rapidly changing inpatient care plans across shift transitions.
+- **WHEN:** When updating active treatment plans, medication changes, or acute status shifts across nurses, physicians, and incoming shift teams.
+- **WHY:** EMRs are built for static long-term documentation rather than live plan evolution, while verbal calls and pagers leave zero persistent shared record, rendering critical real-time plan changes completely invisible to the next clinician taking over.
+- **PROOF:** HN Veteran ashearer (Care Thread, deployed at Partners / Brigham & Women's Hospital) in 'Medical error in hospitals is the third leading cause of death in the U.S.' explaining why real-time plan changes vanish between shifts on pagers and phones. ([source](https://news.ycombinator.com/item?id=11676174))
+
+### `SURG-140` — emergency_triage_compliance (`PRIMARY`)
+- **DON'T:** NEVER gate, delay, or condition emergency room triage and stabilization on collecting insurance or patient registration information.
+- **WHEN:** When designing emergency department intake, patient registration workflows, and back-office automation software.
+- **WHY:** Collecting insurance or registration before triage and stabilization violates emergency care law and exposes the hospital to catastrophic malpractice lawsuits and multimillion-dollar liability whenever delayed treatment worsens an acute condition.
+- **PROOF:** HN Veteran trollbridge in 'Launch HN: Cenote (YC W25) – Back Office Automation for Medical Clinics' warning that tying ER registration to patient care is blatantly illegal and creates multimillion-dollar lawsuit exposure if anything goes wrong. ([source](https://news.ycombinator.com/item?id=43280836))
+
 ### `SURG-001` — anesthesiology (`ENCYC`)
 - **DON'T:** NEVER administer triggering volatile anesthetic agents or succinylcholine to patients susceptible to malignant hyperthermia.
 - **WHEN:** During general anesthesia in individuals with MH susceptibility (at least six known genetic mutations—most commonly autosomal dominant RYR1—new mutations, or associated inherited myopathies such as central core disease).
@@ -563,13 +635,91 @@
 - **WHY:** Host antibodies rapidly bind and destroy donor red blood cells upon contact, triggering a life-threatening acute hemolytic reaction from as little as a few milliliters of incompatible blood.
 - **PROOF:** Acute hemolytic transfusion reaction (AHTR), presenting within 24 hours with maximum severity in type A-to-type O incompatibility. ([source](https://en.wikipedia.org/wiki/Acute_hemolytic_transfusion_reaction))
 
-## Tier A — Empirical Failure Modes & Postmortems (9)
+## Tier A — Empirical Failure Modes & Postmortems (22)
 
 ### `SURG-023` — surgical_safety_operations (`PRIMARY`)
 - **DON'T:** Do not deploy a surgical safety checklist across a hospital or surgical system without executive CEO-level sponsorship and a joint leadership triad of surgeon, anesthesiologist, and nurse leaders.
 - **WHEN:** Implementing a surgical checklist across a surgical system performing 3,000 to 30,000 operations per year.
 - **WHY:** Checklists depend on cross-role pre-case planning (e.g., verifying blood readiness at the start of the day), humility, and procedural discipline; without CEO-level authority clearing institutional hurdles and teaching surgeons, anesthesiologists, and nurses together with ongoing auditing, cultural resistance blocks adoption and forfeits reductions in mandatory nursing overtime and nurse turnover.
 - **PROOF:** Atul Gawande, "The Power of Checklists (Part 2)" (AHA Health Forum Leadership Summit), citing Kaiser system adoption outcomes. ([source](https://www.youtube.com/watch?v=CGwOMM896Po))
+
+### `SURG-120` — or_medication_draw_verification (`PRIMARY`)
+- **DON'T:** DO NOT prioritize drawing speed over drug and dose verification when preparing medications from vials in the operating room.
+- **WHEN:** During high-volume routine OR medication preparation (~100 draws/day, 500-600/week) or time-pressured emergencies.
+- **WHY:** High daily repetition creates false confidence and makes drawing the wrong medication or wrong dose much easier than expected, risking catastrophic harm if potent agents like paralytics are given in error.
+- **PROOF:** Max Feinstein ('How Anesthesiologists Draw Medications from a Vial in the Operating Room [part 1]') notes drawing meds ~100 times/day (500-600/week) and warns it is easier than you think to draw the wrong drug or dose, including paralytics. ([source](https://www.youtube.com/watch?v=pZkPyNjo4wA))
+
+### `SURG-122` — or_medication_aseptic_prep (`PRIMARY`)
+- **DON'T:** DO NOT handle anesthesia medication vials, syringes, or patient-care items before washing your hands and putting on gloves.
+- **WHEN:** At the start of drawing up medications or preparing syringes for administration in the operating room.
+- **WHY:** Handling vials and syringes bare-handed or unwashed contaminates medication prep prior to intravenous administration and removes barrier protection while manipulating high-risk anesthetic drugs up to 100 times a day.
+- **PROOF:** Max Feinstein ('How Anesthesiologists Draw Medications from a Vial in the Operating Room [part 1]') identifies hand washing and gloving as the mandatory very first step before touching any medications or patient-care items. ([source](https://www.youtube.com/watch?v=pZkPyNjo4wA))
+
+### `SURG-123` — or_pre_induction_resuscitation_check (`PRIMARY`)
+- **DON'T:** DO NOT approach the anesthesia machine to induce a patient before verifying emergency resuscitative equipment in the room.
+- **WHEN:** Upon entering the operating room prior to touching the anesthesia machine or starting general anesthesia induction.
+- **WHY:** Without confirming beforehand that a defibrillator and bag-valve mask are present and accessible in the room, an acute crisis during induction forces wasted seconds searching for rescue gear instead of resuscitating the patient.
+- **PROOF:** Max Feinstein ('What Anesthesiologists Are Actually Thinking During Induction [part 1]') states that before even getting to the anesthesia machine he establishes situational awareness of the defibrillator and bag-valve mask in the OR. ([source](https://www.youtube.com/watch?v=0wwQ0ERX98I))
+
+### `SURG-125` — or_induction_preoxygenation_and_warning (`PRIMARY`)
+- **DON'T:** DO NOT push the intravenous sleep induction agent before preoxygenating with deep breaths of pure oxygen and warning of IV warmth.
+- **WHEN:** During the final minute before administering the primary intravenous medication to induce unconsciousness for general anesthesia.
+- **WHY:** Inducing unconsciousness without first having the patient take deep breaths of pure oxygen sacrifices pre-induction oxygen delivery, while failing to warn of IV warmth causes unannounced discomfort right as the patient loses consciousness.
+- **PROOF:** Max Feinstein ('What Anesthesiologists Are Actually Thinking During Induction [part 1]') delivers 'just oxygen, nothing else' with deep breaths all the way in and out and warns the patient of IV warmth immediately before pushing the sleep drug. ([source](https://www.youtube.com/watch?v=0wwQ0ERX98I))
+
+### `SURG-130` — clinical_shift_handoffs (`PRIMARY`)
+- **DON'T:** DO NOT multiply clinical shift handoffs unnecessarily (such as splitting 24-hour coverage into 8-hour handoff chains) without strict structured transfer controls.
+- **WHEN:** When staffing continuous inpatient coverage and transitioning acute patient responsibility across day, evening, and night clinical teams.
+- **WHY:** Every extra handoff operates like a game of telephone in which subtle clinical details are dropped, care directions are mangled, and cumulative iatrogenic risk compounds with each transition between providers.
+- **PROOF:** HN Veteran TuringNYC in 'Researchers: Medical errors now third leading cause of death in US' comparing four sequential 8-hour shift handoffs to a game of telephone where patient details are lost and risk accrues. ([source](https://news.ycombinator.com/item?id=12772943))
+
+### `SURG-133` — clinical_mortality_review (`PRIMARY`)
+- **DON'T:** NEVER allow the hospital system or clinical entity directly exposed to liability, PR, and profitability risk to run the sole investigation into a severe or fatal medical error.
+- **WHEN:** When conducting root-cause analysis and incident investigation after an unexpected inpatient death or severe iatrogenic injury.
+- **WHY:** Entities whose financial survival, malpractice liability, and public reputation depend on the findings face overwhelming structural incentives to suppress, minimize, or misattribute systemic failures rather than exposing and fixing root causes.
+- **PROOF:** HN Veteran poof131 in 'Medical error in hospitals is the third leading cause of death in the U.S.' contrasting aviation's independent external crash investigations with hospitals self-investigating life-and-death errors. ([source](https://news.ycombinator.com/item?id=11676174))
+
+### `SURG-134` — clinical_llm_decision_support (`PRIMARY`)
+- **DON'T:** DO NOT use leading clinical prompts like 'Is it possible for symptoms X to be caused by condition Y and treated by Z?' on PubMed-trained LLMs and treat the answer as diagnostic confirmation.
+- **WHEN:** When clinicians or patients query generative AI models about symptom etiology, differential diagnoses, or speculative treatments.
+- **WHY:** PubMed and PMC contain directly contradictory studies and questionable publications, so a PubMed-trained LLM prompted with a leading hypothesis will synthesize fluent, authoritative-sounding confirmation of bad or fabricated medical claims.
+- **PROOF:** HN Veteran JPLeRouzic in 'GenAI and erroneous medical references' describing how leading prompts elicit confirmatory walls of text from LLMs trained on contradictory and ghost-authored PubMed/PMC papers. ([source](https://news.ycombinator.com/item?id=39496096))
+
+### `SURG-135` — clinical_ai_documentation (`PRIMARY`)
+- **DON'T:** DO NOT dump raw unedited AI scribe transcripts directly into a patient's permanent medical record in place of physician-reviewed clinical summaries and problem charting.
+- **WHEN:** When deploying ambient AI medical scribes to capture patient-clinician encounters inside an EHR charting workflow.
+- **WHY:** Raw ASR/LLM transcripts preserve speech-recognition hallucinations, offhand remarks, and unverified diagnostic noise directly in the legal chart, devastating patients and corrupting downstream clinical history when not curated by the physician.
+- **PROOF:** HN Veteran roosterIllusi0n in 'Error by AI scribe during medical appointment leaves patient devastated' warning against placing raw transcripts in medical records instead of physician-edited summaries and structured condition/problem entry. ([source](https://news.ycombinator.com/item?id=49294441))
+
+### `SURG-137` — ehr_integration_strategy (`PRIMARY`)
+- **DON'T:** NEVER demonstrate a novel clinical workflow or chart-auditing product in full technical detail to an incumbent EHR's technical services team (e.g., Epic TS) before securing binding customer contracts.
+- **WHEN:** When building SMART on FHIR or HL7 third-party clinical tools and engaging an incumbent hospital EHR vendor for integration guidance during active hospital sales cycles.
+- **WHY:** The incumbent's technical services staff can immediately recognize how to replicate your workflow natively using built-in flowsheets and simple rules, prompting hospital prospects to freeze your rollout and buy the cheaper native clone instead.
+- **PROOF:** HN Veteran cmiles74 in 'Launch HN: WorkDone (YC X25) – AI Audit of Medical Charts' recounting paying an Epic TS engineer who watched their SMART on FHIR demo, replicated it natively with flowsheets and logic, and undercut their pending deal. ([source](https://news.ycombinator.com/item?id=44063000))
+
+### `SURG-138` — clinical_software_procurement (`PRIMARY`)
+- **DON'T:** DO NOT pitch a new clinical platform or EHR directly to full hospital purchasing departments on superior UI or AI features before completing ONC Health IT Certification and baseline procurement checklists.
+- **WHEN:** When commercializing a new EHR, clinical charting, or diagnostic workflow system targeting US health systems.
+- **WHY:** Hospital procurement committees automatically disqualify any system missing ONC certification and hundreds of baseline regulatory checklist items regardless of UI quality, burning years of runway unless you first wedge into a niche ambulatory specialty.
+- **PROOF:** HN Veteran nradov in 'Launch HN: WorkDone (YC X25) – AI Audit of Medical Charts' explaining that hospital purchasing requires years of ONC certification and baseline checklist compliance before UI/capability improvements even matter, recommending niche ambulatory entry first. ([source](https://news.ycombinator.com/item?id=44063000))
+
+### `SURG-139` — emergency_department_charting (`PRIMARY`)
+- **DON'T:** DO NOT rely on quarterly email newsletters or unassisted physician memory in the emergency department to capture critical care time, HEART scores, and insurer-specific billing elements.
+- **WHEN:** When emergency physicians chart high-acuity encounters across heavily customized hospital EHR deployments under severe shift time pressure.
+- **WHY:** Providers lack real-time visibility into insurer-varying reimbursement rules and face overwhelming clinical load, so passive quarterly reminders fail to prevent daily omissions of critical care time and risk scores that distort both clinical records and billing.
+- **PROOF:** HN Veteran jmcgough (former ED scribe and SWE) in 'Launch HN: WorkDone (YC X25) – AI Audit of Medical Charts' observing daily missed critical care time, missing HEART scores, and blind billing errors across customized Epic instances. ([source](https://news.ycombinator.com/item?id=44063000))
+
+### `SURG-141` — clinical_revenue_cycle_ops (`PRIMARY`)
+- **DON'T:** DO NOT replace human clinic back-office billing and insurance staff wholesale with unverified AI automation without human audit loops.
+- **WHEN:** When automating medical clinic eligibility verification, claims submission, and patient billing back-office workflows.
+- **WHY:** Automated systems silently miscode or mishandle edge-case coverage rules without flagging exceptions, leaving the clinic's errors unresolved until patients are hit with surprise denials and unnavigable insurance billing nightmares.
+- **PROOF:** HN Veteran 1oooqooq in 'Launch HN: Cenote (YC W25) – Back Office Automation for Medical Clinics' warning from firsthand ER billing experience that replacing back-office staff causes silent mistakes that dump insurance nightmares onto patients. ([source](https://news.ycombinator.com/item?id=43280836))
+
+### `SURG-142` — prior_authorization_workflows (`PRIMARY`)
+- **DON'T:** DO NOT deploy automated AI prior-authorization or appointment-approval workflows without a reachable human escalation contact when insurer systems kick back an order.
+- **WHEN:** When automating diagnostic order approvals (such as sleep studies) and insurance eligibility checks between clinic portals and payer AI systems.
+- **WHY:** Payers already use automated AI to reject diagnostic requests, so removing human clinic staff eliminates the rapid manual code adjustment needed to overturn kickbacks and traps patients in an unresolvable AI-versus-AI denial loop with no human to call.
+- **PROOF:** HN Veteran jermaustin1 in 'Launch HN: Cenote (YC W25) – Back Office Automation for Medical Clinics' contrasting a sleep-study insurance kickback resolved in minutes by calling human staff against getting trapped with nobody to call when AI handles approvals on both sides. ([source](https://news.ycombinator.com/item?id=43280836))
 
 ### `SURG-018` — airway_and_critical_care (`ENCYC`)
 - **DON'T:** DO NOT leave enteral tube feeding or oral intake unprotected in patients with decreased consciousness, dysphagia, alcoholism, or poor oral health.
@@ -619,7 +769,19 @@
 - **WHY:** Small peripheral veins suffer direct chemical/physical harm from high-risk infusions and lack the caliber and central flow needed for large-volume resuscitation or accurate central venous pressure and central venous oxygen saturation measurement, necessitating 15–30 cm central catheters (internal jugular, subclavian, axillary, femoral, or PICC).
 - **PROOF:** Peripheral vascular injury and resuscitation/monitoring failure requiring 15–30 cm central venous catheters in central veins. ([source](https://en.wikipedia.org/wiki/Central_venous_catheter))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (13)
+## Tier B — Behavioral, Cognitive & Social Mechanics (15)
+
+### `SURG-127` — inpatient_safety_advocacy (`PRIMARY`)
+- **DON'T:** NEVER leave a hospitalized patient without a dedicated, alert family member or advocate actively auditing drugs, dosages, and diagnoses.
+- **WHEN:** When a patient is admitted to an inpatient ward, ICU, or hospital facility receiving multiple medications and active diagnostic workups.
+- **WHY:** Because clinical staff operate across fragmented shifts with manual workflows, prescribing errors, wrong dosages, and missed diagnoses go uncaught until a catastrophic adverse event occurs unless an external advocate watches orders like a hawk.
+- **PROOF:** HN Veteran corrral in 'Study Suggests Medical Errors Now Third Leading Cause of Death in U.S. (2016)' recounting firsthand hospital experience confirming that unmonitored patients face severe iatrogenic risk without an advocate checking prescriptions and diagnoses. ([source](https://news.ycombinator.com/item?id=31664748))
+
+### `SURG-136` — clinical_ai_documentation (`PRIMARY`)
+- **DON'T:** NEVER skip or skim end-of-encounter line-by-line review of AI-scribed clinical notes just because prior AI drafts required no edits.
+- **WHEN:** When busy clinicians use ambient AI scribes across back-to-back patient visits where most generated notes appear accurate on a quick glance.
+- **WHY:** A streak of mostly accurate AI notes lulls distracted clinicians into rubber-stamping charts without close verification, guaranteeing that sporadic fabricated diagnoses or severe transcription errors slip straight into the permanent medical record.
+- **PROOF:** HN Veteran Herodotus38 in 'Error by AI scribe during medical appointment leaves patient devastated' diagnosing the automation-complacency trap where clinicians stop reviewing AI scribe output closely after strings of clean notes. ([source](https://news.ycombinator.com/item?id=49294441))
 
 ### `SURG-027` — anesthesiology (`ENCYC`)
 - **DON'T:** DO NOT rely on bispectral index (BIS) monitoring as proven protection against accidental awareness during general anesthesia.

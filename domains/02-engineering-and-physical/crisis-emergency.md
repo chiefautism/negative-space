@@ -1,9 +1,9 @@
-# Emergency Response & Crowd Physics (`144` constraints)
+# Emergency Response & Crowd Physics (`156` constraints)
 
 > Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (100)
 
 ### `CRISIS-006` — ev_battery_fire_interim_containment (`PRIMARY`)
 - **DON'T:** Do not park an EV suspected of high-voltage battery cell electrode misalignment indoors or adjacent to buildings prior to completion of the battery assembly replacement.
@@ -407,6 +407,66 @@
 - **WHY:** A partial roadblock confined to travel lanes is defeated immediately at minimal slowdown because the fleeing driver simply steers around the blocking patrol unit onto the open shoulder, preserving wrong-way momentum toward oncoming units and civilian traffic.
 - **PROOF:** Smith v. State, Department of Public Safety (La. App., adopting trial court opinion): Trooper Norris attempted to block I-20 east of the scene after the fleeing stolen car drove east in the westbound lane, but the car went right around him on the shoulder. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `CRISIS-146` — smoke_fuel_and_explosion_hazard (`PRIMARY`)
+- **DON'T:** DO NOT treat structure-fire smoke as inert exhaust or as the target itself; treat incomplete combustion particles as ignitable fuel.
+- **WHEN:** Advancing hose lines or operating inside a smoke-filled structure where the seat of the fire is not yet visible.
+- **WHY:** Incomplete combustion leaves unburned fuel particles and gases suspended in dark smoke; at the right concentration, an ignition source lights the overhead smoke directly, causing a violent smoke explosion around crews who mistook smoke for harmless byproduct.
+- **PROOF:** Matt Hinkle (Ms firet, 'The Art of Reading Smoke') demonstrates with a blown-out candle that lighting the rising smoke trail flashes back to reignite the wick, proving smoke contains unburned fuel capable of causing a smoke explosion. ([source](https://www.youtube.com/watch?v=cLBtRwJ93aQ))
+
+### `CRISIS-148` — ventilation_limited_quiet_building_trap (`PRIMARY`)
+- **DON'T:** NEVER assume a sealed building with minimal smoke, no visible window flames, and no audible roar contains a small or dying fire.
+- **WHEN:** Arriving at a tightly sealed, well-insulated, or renovated structure where an interior fire has burned undetected and depleted oxygen.
+- **WHY:** In an airtight compartment, flames shrink or vanish as oxygen runs out while furnishings continue pyrolyzing into >10% unburned fuel gas; the building can stop pushing smoke almost completely while holding an explosive heat-and-fuel load waiting for air.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') cites the March 28, 1994 Lower Manhattan (62 West/Watt Street) apartment fire, which showed only chimney sparks and light smoke for over an hour before erupting when forced. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-149` — flashover_vs_backdraft_regime_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER apply flashover ventilation assumptions to a quiet, oxygen-starved compartment; determine whether the room is missing heat or missing air.
+- **WHEN:** Evaluating tactical ventilation and entry options on a compartment fire before forcing doors or breaking windows.
+- **WHY:** Flashover and backdraft are physical opposites: flashover already has fuel and air and waits for heat, whereas backdraft already has fuel and heat and waits solely for air—so ventilating a backdraft-primed room supplies the exact missing piece for a blast.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') contrasts US compartment burn physics and the 1994 Lower Manhattan fire to show flashover waits on heat while backdraft waits exclusively on air. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-150` — backdraft_door_control_and_pre_cooling (`PRIMARY`)
+- **DON'T:** DO NOT force open the door to a ventilation-limited fire before assigning door control and staging a charged hose line to cool the hot smoke.
+- **WHEN:** Preparing to enter an air-starved apartment or structure fire where prolonged smoldering, soot-stained glass, or energy-efficient sealing is present.
+- **WHY:** Opening an uncontrolled door lets cold air rush along the floor while superheated fuel gas pours out above; failing to inject water into the hot smoke before oxygen arrives lets the mixing layer ignite, magnifying fire output ~10x outside the unit.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') details federal computer modeling of the 1994 Watt Street fire showing the opened-door stairway fire burned ~10x stronger than inside the sealed apartment, driving coordinated door control and water-first cooling. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-151` — delayed_backdraft_gravity_current_trap (`PRIMARY`)
+- **DON'T:** NEVER treat a breached compartment as safe just because no explosion occurs in the first 10 to 50 seconds after opening the door.
+- **WHEN:** Standing in or advancing through a newly opened doorway into a dark, smoke-charged, oxygen-starved room when nothing immediately ignites.
+- **WHY:** Cold incoming air travels across the floor as a dense gravity current beneath hot smoke, mixing at the boundary; in real-furniture tests, that air river can take most of a minute to reach an ignition source hot enough to detonate a delayed backdraft.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') cites Berkeley's 28 backdraft chamber tests (4x8 ft) and full-furniture lab burns where delayed ignition took from a few seconds up to most of a minute after door opening. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-152` — stairwell_flow_path_above_sealed_fire (`PRIMARY`)
+- **DON'T:** NEVER place search crews in upper stairwells above a sealed fire unit while forcing the fire door below without water and door control.
+- **WHEN:** Performing primary search on upper floors of a multi-story building with tightly sealed doors and energy-efficient windows.
+- **WHY:** Forcing the sealed apartment door admits floor-level air and vents superheated unburned fuel gases into the stairwell exhaust path; ignition turns the stairway into a sustained blowtorch (~6.5 minutes at ~10x apartment intensity) over ascending crews.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') documents the March 28, 1994 Watt Street postmortem in which forcing a sealed steel apartment door drove flame up the stairwell for ~6.5 minutes, killing Captain John Drennan, Firefighter James Young, and Firefighter Christopher Seidenberg. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-153` — dry_ventilation_survivability_clock (`PRIMARY`)
+- **DON'T:** DO NOT open or ventilate an air-starved house fire without putting water on it, assuming full PPE buys more than ~100 to ~200 seconds.
+- **WHEN:** Opening exterior doors or windows on a ventilation-limited one-story or two-story residential fire prior to charged hose-line application.
+- **WHY:** Admitting oxygen without simultaneous water cooling rapidly accelerates combustion; full-scale house tests prove conditions exceed even full protective gear survivability in ~100 seconds (one-story) or ~200 seconds (two-story), with flashover often <10 seconds away afterward.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') reports full-size house fire tests where opening air-starved fires without water left ~100 seconds in 1-story and ~200 seconds in 2-story homes before untenable conditions and <10-second flashover. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-154` — modern_synthetic_flashover_timeline (`PRIMARY`)
+- **DON'T:** NEVER judge interior search or attack windows on legacy ~30-minute flashover timelines when modern rooms contain synthetic foam and fabric furnishings.
+- **WHEN:** Sizing up arrival elapsed time and interior tenability margins for a ventilated residential room-and-contents fire.
+- **WHY:** Modern synthetic foam and fabrics pyrolyze and stack superheated fuel layers dramatically faster than natural wood and cotton, collapsing time to ~1,800°F flashover from ~30 minutes to under 5 minutes and trapping crews who expect a slow buildup.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') cites 2020 US 12x12x8 ft living-room burns where synthetic-furniture rooms flashed over in 3:20 to 4:50 versus 29:30+ minutes for identical cotton-and-solid-wood rooms. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-155` — rollover_and_floor_radiant_flux_abort (`PRIMARY`)
+- **DON'T:** NEVER stay inside or advance uncooled once the smoke layer drops, floor-level items begin smoking, and rollover flames snake overhead.
+- **WHEN:** Working inside a ventilated compartment fire where ceiling smoke nears ~1,100°F, floor radiant heat spikes, and thin flame tongues appear above.
+- **WHY:** Once overhead smoke radiates ~20x sunny-day heat flux downward, carpets and tables begin off-gassing simultaneously and rollover sheets across the ceiling ~1 foot above helmets—signaling total ~1,800°F full-room flashover is only seconds away.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') pairs US 12x12x8 ft flashover measurements (~1,100°F ceiling gas, ~20x sun floor flux, 1,800°F flashover) with 1980s Swedish shipping-container training showing rollover 1 ft above helmets seconds before flashover. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-156` — clear_lower_layer_illusion_overhead_fuel (`PRIMARY`)
+- **DON'T:** DO NOT gauge room safety by clear air near the floor or a small localized flame on one item while thick dark smoke banks overhead.
+- **WHEN:** Looking through a doorway into an incipient-appearing room fire where flames sit on a single piece of furniture under a dark ceiling layer.
+- **WHY:** Hot unburned pyrolysis gases stack from the ceiling downward like an inverted bathtub, keeping lower air deceptively clear while concentrating the lethal fuel load overhead until downward thermal radiation ignites every surface in the room at once.
+- **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') demonstrates in 12x12x8 ft room burns that even when flames appear confined to one sofa cushion with clear air below, the overhead smoke layer holds the primary unburned fuel and radiant heat driving flashover. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
 ### `CRISIS-001` — crowd_crush_dynamics (`ENCYC`)
 - **DON'T:** NEVER allow crowd density to reach 8–10 people per square meter without immediate inflow stoppage and pressure relief
 - **WHEN:** High-density standing crowds (sporting, concert, religious, or festival spaces) transitioning past ~5 people/m² toward 8–10 people/m²
@@ -545,7 +605,7 @@
 - **WHY:** Heat or mechanical failure vents pressurized flammable gas directly into occupied rooms, turning the cooling system into a fire accelerant.
 - **PROOF:** Cocoanut Grove fire (1942): wartime Freon shortage led to methyl chloride in the AC unit, which vented and accelerated the fatal fire. ([source](https://en.wikipedia.org/wiki/Cocoanut_Grove_fire))
 
-## Tier A — Empirical Failure Modes & Postmortems (46)
+## Tier A — Empirical Failure Modes & Postmortems (48)
 
 ### `CRISIS-045` — wildfire_satellite_data_assimilation (`PRIMARY`)
 - **DON'T:** NEVER ingest VIIRS or MODIS polar-orbiting active fire detection squares as direct deterministic fire-perimeter or binary fire/no-fire state inputs into coupled atmosphere-fire models like WRF-SFIRE.
@@ -738,6 +798,18 @@
 - **WHEN:** When monitoring media framing across national news providers during the acute 72-hour post-incident window of a crowd disaster
 - **WHY:** Ideological clusters diverge onto disjoint failure frames—conservative outlets focus on suspect identity and party responses while liberal outlets focus on government liability and low-income worker spillovers—blinding single-side monitors.
 - **PROOF:** Hold the Suspect! : An Analysis on Media Framing of Itaewon Halloween Crowd Crush (10.9K-article embedding analysis contrasting conservative vs liberal coverage clusters) ([source](http://arxiv.org/abs/2304.11666v1))
+
+### `CRISIS-145` — firefighter_smoke_reading_sizeup (`PRIMARY`)
+- **DON'T:** NEVER stop reading smoke conditions after initial arrival size-up; continuously track smoke shifts throughout the entire incident.
+- **WHEN:** Operating at an active structure fire after completing initial arrival assessment and exterior size-up.
+- **WHY:** Fire location, fuel load, burning material composition, and travel paths evolve rapidly as compartments heat up or deplete air; freezing your assessment at arrival blinds crews to developing flashovers, backdrafts, or smoke explosions.
+- **PROOF:** Matt Hinkle (Ms firet, 'The Art of Reading Smoke') stresses tracking smoke continuously across the entire duration of a structure fire rather than only on arrival to read changing fire location, fire load, burning materials, and fire travel. ([source](https://www.youtube.com/watch?v=cLBtRwJ93aQ))
+
+### `CRISIS-147` — backdraft_smoke_and_glass_indicators (`PRIMARY`)
+- **DON'T:** DO NOT breach or ventilate a structure showing dark yellowish-brown pulsing smoke and soot-stained, crackling windows without backdraft control.
+- **WHEN:** Approaching a sealed compartment fire where smoke pushes and pulls around openings and glass shows heavy soot staining or heat popping.
+- **WHY:** Pushing-and-pulling smoke indicates an oxygen-starved fire with abundant trapped heat and fuel actively sucking air inward; abruptly opening a door or window without cooling supplies the missing oxygen and triggers a volatile backdraft explosion.
+- **PROOF:** Matt Hinkle (Ms firet, 'The Art of Reading Smoke') identifies dark yellowish-brown smoke pushing and pulling alongside smoke-stained, crackling, or popping windows as critical pre-backdraft signs of trapped heat and fuel fighting for oxygen. ([source](https://www.youtube.com/watch?v=cLBtRwJ93aQ))
 
 ### `CRISIS-026` — crowd_crush_dynamics (`ENCYC`)
 - **DON'T:** NEVER misclassify or manage a high-density crowd crush as a "human stampede"

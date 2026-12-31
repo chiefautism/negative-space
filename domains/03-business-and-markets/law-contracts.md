@@ -1,4 +1,4 @@
-# Law, Contracts & Corporate Governance (`98` constraints)
+# Law, Contracts & Corporate Governance (`109` constraints)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -479,7 +479,7 @@
 - **WHY:** Because trade secrets have no formal registration, protection lasts indefinitely only so long as the information remains non-public, not readily ascertainable, and actively guarded via NDAs and secrecy measures; any lapse destroys trade-secret status and forfeits misappropriation remedies.
 - **PROOF:** Legal framework for trade secret protection (e.g., Coca-Cola formula, KFC recipe, Zildjian cymbal formula), where indefinite protection persists only while secrecy and NDAs are maintained. ([source](https://en.wikipedia.org/wiki/Trade_secret))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `LAW-045` — contract_drafting (`PRIMARY`)
 - **DON'T:** DO NOT draft commercial contracts with center-embedded clauses and archaic boilerplate ("Party of the first part") solely because judges and opposing lawyers can parse them.
@@ -577,6 +577,54 @@
 - **WHY:** Firing employees who refuse to sign releases them immediately into the labor market as potential competitors; if they were already exposed to the buyer's proprietary client data or trade secrets before signing, the buyer loses the very protection it sought.
 - **PROOF:** Law Stack Exchange M&A employment analysis detailing why acquirers must gate Big Company client/trade-secret access when firing non-signing holdouts puts them into the market as competitors. ([source](https://law.stackexchange.com/a/45313))
 
+### `LAW-100` — post_hire_restrictive_covenants (`PRIMARY`)
+- **DON'T:** DO NOT blindly sign or obey a non-compete presented by an employer after you have already been hired without evaluating whether to ignore it or demand explicit contract changes.
+- **WHEN:** An existing employer presents a new non-compete or restrictive covenant to sign after you have already started employment.
+- **WHY:** Treating a post-hire restrictive demand as an unnegotiable pre-condition forfeits your ability to push back for carve-outs or walk away from a non-binding document, needlessly constraining your future job mobility.
+- **PROOF:** HN Veteran mindslight in 'Ask HN: Recruiters want people who do side projects, yet contracts forbid them?' (id=27843198) specifically notes that post-hire non-competes can often be ignored depending on context or directly modified on request. ([source](https://news.ycombinator.com/item?id=27843198))
+
+### `LAW-102` — employee_ip_side_projects (`PRIMARY`)
+- **DON'T:** NEVER build a side project that competes with your employer's product, flaunt high-upside work internally, or make internal enemies while bound by a refusal-to-remove IP assignment clause.
+- **WHEN:** Working on independent side projects under an employer whose standard contract refuses to remove side-project ownership clauses.
+- **WHY:** Although employers rarely audit routine side projects, direct product overlap, breakout revenue, or a hostile coworker tipping off management suddenly makes litigation financially and politically worth pursuing against you.
+- **PROOF:** HN Veteran aahortwwy in 'Ask HN: Recruiters want people who do side projects, yet contracts forbid them?' (id=27843198) explains that employers are neither omniscient nor omnipotent, and pursue side projects only when visibility, competition, massive success, or internal enemies make enforcement worth the effort. ([source](https://news.ycombinator.com/item?id=27843198))
+
+### `LAW-103` — exempt_oncall_shift_contracts (`PRIMARY`)
+- **DON'T:** DO NOT accept a salaried, non-hourly IT or logistics support role with a mandate that you personally own any issue arriving during your shift without strict handoff cutoffs.
+- **WHEN:** Taking a salaried operations, support, or on-call software role covering rotating 8-hour or 12-hour shifts without hourly overtime compensation.
+- **WHY:** Without hourly pay incentives or hard shift-handoff boundaries, management forces you to absorb spillover incidents past shift end, turning nominal 8- or 12-hour shifts into unpaid 20+ hour marathons with chronic sleep loss and zero off-desk autonomy.
+- **PROOF:** HN Veteran johnward in 'Ask HN: Company got acquired, new contract seems oppressive' (id=9729916) recounts how a $40k/year salaried logistics support role with 12-hour rotating shifts and mandatory issue-ownership regularly stretched into 20+ hour shifts and forced phone availability even on the toilet. ([source](https://news.ycombinator.com/item?id=9729916))
+
+### `LAW-104` — noncompete_hiring_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume a non-compete is harmless just because it would not legally hold up or apply to your next role; prospective employers routinely screen out candidates over litigation spillover risk.
+- **WHEN:** Signing a non-compete on the assumption that its narrow scope or questionable enforceability means it cannot block future job offers.
+- **WHY:** New employers do not wait for a court verdict to test validity; because any third party can be named in a suit and forced to pay defense fees to prove innocence, hiring managers reject non-compete-encumbered candidates on sight.
+- **PROOF:** HN Veterans johnward and ghaff in 'Ask HN: Company got acquired, new contract seems oppressive' (id=9729916) describe how prospective employers ask about prior non-competes during hiring and refuse to hire candidates to avoid paying legal fees just to prove non-involvement in a lawsuit. ([source](https://news.ycombinator.com/item?id=9729916))
+
+### `LAW-105` — b2b_client_nonpoach_clauses (`PRIMARY`)
+- **DON'T:** DO NOT plan a career move from a consulting or vendor role to a client organization without checking vendor-client non-poach clauses that bar hiring for multi-year windows such as 2 years.
+- **WHEN:** Working as an employee or contractor for a vendor or consultancy on a customer project while eyeing a full-time transition to that customer.
+- **WHY:** Even without an individual non-compete, upstream B2B non-poach agreements contractually forbid the client from hiring project personnel for years, killing direct job offers from the customer you impressed.
+- **PROOF:** HN Veteran johnward in 'Ask HN: Company got acquired, new contract seems oppressive' (id=9729916) notes that B2B service agreements frequently prohibit customers from poaching or hiring any worker who worked on their project within the past 2 years. ([source](https://news.ycombinator.com/item?id=9729916))
+
+### `LAW-106` — california_noncompete_disclosure (`PRIMARY`)
+- **DON'T:** DO NOT volunteer or hand over copies of legally void non-compete agreements to a future employer when your jurisdiction (such as California) strips those clauses of legal force.
+- **WHEN:** Interviewing with a new employer in a jurisdiction like California where a previously signed non-compete is legally void and unrequested.
+- **WHY:** Volunteering unenforceable paperwork triggers risk-averse HR rejections due to the chilling effect of potential litigation, turning a legally meaningless clause into a self-inflicted hiring disqualification.
+- **PROOF:** HN Veteran throwaway549328 in 'Ask HN: Company got acquired, new contract seems oppressive' (id=9729916) advises against disclosing or sharing past employment contracts containing non-competes that carry zero legal significance in California. ([source](https://news.ycombinator.com/item?id=9729916))
+
+### `LAW-107` — european_performance_termination (`PRIMARY`)
+- **DON'T:** NEVER sign an employment contract with undefined underperformance termination terms without clarifying after-hours expectations, and in Europe do not concede termination without documented cause and remediation steps.
+- **WHEN:** Evaluating performance clauses in an employment contract or facing a performance-based dismissal dispute, especially under European labor protections.
+- **WHY:** Unbounded 'performance' definitions let managers rebrand refusal of 8 pm meetings or weekend phone calls as fireable underperformance, whereas demanding documented proof and prior corrective steps blocks arbitrary dismissal where statutory protections apply.
+- **PROOF:** HN Veteran 6t6t6 in 'Ask HN: Company got acquired, new contract seems oppressive' (id=9729916) warns that employers define 'not performing' as refusing 8 pm meetings or weekend calls, while many European jurisdictions require employers to prove reasons and prior corrective steps before firing. ([source](https://news.ycombinator.com/item?id=9729916))
+
+### `LAW-108` — independent_contracting_pipeline (`PRIMARY`)
+- **DON'T:** DO NOT launch an independent contracting practice assuming technical delivery will consume most of your time; landing retainer clients takes more work than the coding itself unless you build cross-domain partnerships.
+- **WHEN:** Transitioning from salaried software engineering into solo consulting or independent contracting aimed at recurring monthly retainers.
+- **WHY:** Without an active sales channel or cross-domain referral partners, billable engineering stalls between engagements because sourcing qualified retainer clients demands more hours and effort than fulfilling the contracts themselves.
+- **PROOF:** HN Veteran pythonbase (15 years contracting) in 'Ask HN: How do you start contracting?' (id=29864014) reports that finding clients—especially monthly retainer clients—requires more work than the actual engineering task and recommends cross-selling partnerships in marketing, business dev, and finance. ([source](https://news.ycombinator.com/item?id=29864014))
+
 ### `LAW-048` — contract_risk_allocation (`ENCYC`)
 - **DON'T:** DO NOT grant a contractual indemnity without expressly defining the triggering events and capping maximum financial compensation.
 - **WHEN:** When agreeing as an indemnitor (or principal indemnifying an agent) to hold another party harmless against third-party or operational losses.
@@ -589,7 +637,25 @@
 - **WHY:** Altered or misleading records fail judicial scrutiny during discovery, creating severe legal and regulatory scandal.
 - **PROOF:** Australia & New Zealand Banking Group (ANZ) scandal involving misleading file notes in the Financial Ombudsman Service presented to the Supreme Court of Victoria. ([source](https://en.wikipedia.org/wiki/List_of_corporate_collapses_and_scandals))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+
+### `LAW-099` — employment_contract_negotiation (`PRIMARY`)
+- **DON'T:** NEVER passively sign an unreasonable contract of adhesion sprung at the last minute of hiring without calling out the late-stage disruption and demanding redlines or walking away.
+- **WHEN:** Receiving a surprise restrictive employment agreement or side-project ban right before final onboarding after verbal terms were already negotiated.
+- **WHY:** Accepting last-minute adhesion clauses rewards bad-faith negotiation tactics, locks you into sweeping IP or restrictive terms after your alternative offers have expired, and surrenders your highest-leverage moment to push back or walk.
+- **PROOF:** HN Veteran mindslight in 'Ask HN: Recruiters want people who do side projects, yet contracts forbid them?' (id=27843198) advises blaming employers who spring late-stage adhesion contracts for disrupting negotiations and looking for a better option. ([source](https://news.ycombinator.com/item?id=27843198))
+
+### `LAW-101` — employee_ip_side_projects (`PRIMARY`)
+- **DON'T:** DO NOT skip requesting the removal of blanket side-project IP ownership clauses during offer negotiation simply because you assume standard templates are non-negotiable.
+- **WHEN:** Reviewing an employment agreement that claims ownership over outside or off-hours software projects before signing an offer.
+- **WHY:** Failing to request a carve-out leaves an enforceable hook over your independent work in writing, whereas simply asking upfront removes the risk entirely at employers willing to strike the boilerplate.
+- **PROOF:** HN Veteran aahortwwy in 'Ask HN: Recruiters want people who do side projects, yet contracts forbid them?' (id=27843198) emphasizes asking for side-project ownership clauses to be removed upfront even though some employers refuse. ([source](https://news.ycombinator.com/item?id=27843198))
+
+### `LAW-109` — enterprise_contractor_renewal (`PRIMARY`)
+- **DON'T:** DO NOT treat an enterprise contracting engagement like a salaried FTE role cushioned by performance reviews, promotions, and office politics; contracts face immediate non-renewal if deliverable value slips.
+- **WHEN:** Working long-term as an embedded contractor or consultant alongside full-time employees inside a large enterprise or S&P 500 company.
+- **WHY:** Unlike FTEs insulated by internal politics and multi-cycle review processes, contractors have zero organizational buffer, so even a temporary drop in tangible output triggers silent contract non-renewal.
+- **PROOF:** HN Veteran aconsult1 (15+ years contracting at an S&P 500 company) in 'Ask HN: How do you start contracting?' (id=29864014) contrasts FTE politics and reviews against contracting's 'eat what you kill' reality where output quality is the sole measure and any failure means non-renewal. ([source](https://news.ycombinator.com/item?id=29864014))
 
 ### `LAW-063` — cognitive_biases (`ENCYC`)
 - **DON'T:** DO NOT treat uncorroborated human memory recall as a faithful record under memory bias.

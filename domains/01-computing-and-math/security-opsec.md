@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`308` constraints)
+# Cybersecurity, AppSec & OpSec (`337` constraints)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (282)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (295)
 
 ### `SEC-001` — access_control (`PRIMARY`)
 - **DON'T:** Do not conflate authentication with authorization or assume an authenticated user is permitted to invoke every reachable resource or action.
@@ -1613,6 +1613,84 @@
 - **WHY:** Initial forensic triage frequently yields no conclusive evidence during the first week of an outage, whereas statutory law-enforcement and consumer-protection notification clocks run independently and expose the company to compliance penalties if delayed.
 - **PROOF:** National Presto Industries, Inc. Form 8-K (2025-03-06): five days after its March 1, 2025 cyber outage, despite identifying no conclusive forensic evidence yet, the company had already notified law enforcement and initiated federal, state, and consumer-protection regulatory notices. ([source](https://www.sec.gov/Archives/edgar/data/80172/000143774925006475/npk20250306_8k.htm))
 
+### `SEC-309` — cpu_hardware_trust_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT blindly trust x86 processor hardware to reliably enforce OS or sandbox security boundaries without independent hardware auditing.
+- **WHEN:** When designing high-assurance software sandboxes, OS kernels, or threat models that treat the underlying CPU as an infallible root of trust.
+- **WHY:** Modern x86 CPUs exhibit the same flaw classes as software—silicon bugs causing data corruption or lockups (Haswell disabled transactional memory, Skylake hyper-threading bugs, Ryzen heavy-mode crashes), kernel privilege escalation, and cache-poisoning/memory-sinkhole attacks escalating into System Management Mode (SMM)—allowing attackers to bypass software-level isolation from below.
+- **PROOF:** Christopher Domas (Battelle Memorial Institute, Black Hat "Breaking the x86 Instruction Set") cites Intel Appendix H secret docs, Haswell TSX disablement, Skylake hyper-threading data corruption, Ryzen lockups, and SMM memory-sinkhole privilege escalation. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-310` — x86_opcode_map_completeness (`PRIMARY`)
+- **DON'T:** NEVER treat Intel Software Developer Manual (SDM Vol 2) opcode maps or vendor reference specifications as an exhaustive list of executable x86 instructions.
+- **WHEN:** When auditing x86 binaries, emulators, or hardware security boundaries where unrecognized byte sequences are assumed to be inert or unimplemented.
+- **WHY:** Vendor opcode maps intentionally omit proprietary functionality (leaving visible gaps in the SDM Vol 2 tables) and vendors/emulators have shipped undocumented privileged or backdoored instructions—such as x86's undocumented ICE breakpoint and loadall instructions or Microsoft's x86 emulator redefining ud0—leaving unmapped opcodes executable behind the specification's back.
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") shows visible gaps in Intel SDM Vol 2 opcode maps alongside undocumented ICE breakpoint, loadall, and Microsoft x86 emulator ud0 redefinition examples. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-311` — x86_isa_brute_force_fuzzing (`PRIMARY`)
+- **DON'T:** NEVER attempt exhaustive brute-force enumeration across the full 15-byte x86 instruction encoding space to discover undocumented opcodes.
+- **WHEN:** When scanning a variable-length CISC architecture like x86 (where instructions range from 1 byte like 0x40 up to 15 bytes) rather than a fixed-width RISC ISA.
+- **WHY:** Exhaustive enumeration works on small fixed-width RISC ISAs, but allowing up to 15-byte instructions creates roughly 1.3 undecillion (1.3 × 10^36) possible byte sequences, making flat brute-force execution physically impossible in any practical scan window.
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") contrasts RISC instruction scanning with x86's 1-to-15-byte variable encodings, calculating ~1.3 × 10^36 possible 15-byte instructions. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-312` — x86_isa_random_fuzzing (`PRIMARY`)
+- **DON'T:** DO NOT rely on purely random instruction generation to fuzz the x86 instruction set for undocumented hardware instructions.
+- **WHEN:** When testing live x86 silicon to achieve coverage over complex multi-byte prefixes, overrides, and opcode combinations.
+- **WHY:** Random byte generation across a 1.3 × 10^36 instruction space spends virtually its entire budget mutating non-structural register and immediate operand bytes, producing extremely poor opcode coverage and missing multi-byte hidden instructions.
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") demonstrates why random instruction fuzzing fails to cover variable-length x86 encodings before introducing Sandsifter's length-driven search. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-313` — x86_isa_doc_guided_fuzzing (`PRIMARY`)
+- **DON'T:** DO NOT guide x86 hardware instruction fuzzing or search heuristics using the manufacturer's reference documentation.
+- **WHEN:** When auditing an x86 processor specifically to uncover hidden, proprietary, or unacknowledged instructions outside the published ISA.
+- **WHY:** Manufacturer specifications intentionally exclude secret functionality and leave gaps in opcode tables; anchoring a fuzzer's search space to documented encodings guarantees you lose from the start by skipping the exact undocumented instructions you are trying to find.
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") warns that documentation-guided fuzzing fails immediately because Intel SDM and Intel Appendix H withhold secret processor behavior. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-314` — x86_opcode_gap_naive_fuzzing (`PRIMARY`)
+- **DON'T:** DO NOT limit hidden-instruction fuzzing to naive probing around the single-byte gaps visible in Intel SDM opcode map tables.
+- **WHEN:** When investigating unmapped entries in x86 opcode tables to uncover complex multi-byte undocumented instructions.
+- **WHY:** Opcode map gaps only indicate the first byte of an instruction encoding; any complex multi-byte instruction hidden inside a gap still spans up to 14 additional prefix, addressing, or immediate bytes that naive gap-targeted brute force cannot cover.
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") notes that opcode map gaps only reveal the leading byte, making naive gap-focused fuzzing ineffective for complex multi-byte instructions. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-315` — x86_isa_dfs_length_tunneling (`PRIMARY`)
+- **DON'T:** DO NOT exhaustively iterate trailing operand or immediate bytes once an x86 candidate instruction's length and exception behavior stop changing.
+- **WHEN:** When enumerating the x86 instruction set via live execution (e.g., Sandsifter) to collapse the 15-byte search space into a tractable scan.
+- **WHY:** Bytes that do not alter instruction length or exception behavior are merely register or immediate operands rather than structural decoding bytes; failing to roll over after 256 values and backtrack via depth-first tunneling leaves you trapped in 1.3 × 10^36 combinations instead of compressing the search to ~100 million structural encodings (~1 day).
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") shows Sandsifter's DFS byte-tunneling reduces 1.3 × 10^36 15-byte combinations to ~100 million instructions scannable in about a day. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-316` — x86_undocumented_disassembler_oracle (`PRIMARY`)
+- **DON'T:** DO NOT use a software disassembler as the oracle for determining candidate instruction byte lengths during x86 ISA fuzzing.
+- **WHEN:** When implementing length-feedback tunneling to detect structural opcode boundaries across arbitrary 15-byte x86 instruction buffers.
+- **WHY:** Disassemblers are built strictly from published instruction specifications and cannot decode undocumented instructions, so they fail or misclassify the exact hidden opcodes the hardware fuzzer is trying to measure and isolate.
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") explains that Sandsifter cannot use a disassembler to measure x86 instruction length because undocumented instructions are unknown to disassemblers. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-317` — x86_trap_flag_length_detection (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on the x86 Trap Flag (subtracting old IP from new IP in a single-step handler) to measure instruction length during CPU fuzzing.
+- **WHEN:** When executing arbitrary 15-byte byte sequences on an x86 processor to observe each instruction's decoded byte length.
+- **WHY:** The Trap Flag only delivers the post-instruction pointer after an instruction executes without faulting; any instruction that triggers a fault jumps to the fault handler without advancing IP/EIP/RIP, causing Trap-Flag-only measurement to fail on every faulting encoding.
+- **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") highlights the Trap Flag catch in Sandsifter: subtracting new vs. old instruction pointer fails whenever an executed instruction faults. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-319` — web_pii_html_exposure (`PRIMARY`)
+- **DON'T:** NEVER embed unmasked PII such as Social Security Numbers directly in server-rendered HTML or client-side page source.
+- **WHEN:** When serving web pages displaying or referencing user records backed by sensitive personal identifiers.
+- **WHY:** Anyone with a browser can press F12 or View Source to read the raw HTML payload in plain text, exposing the entire dataset (such as every state teacher's SSN) without needing an exploit or server compromise.
+- **PROOF:** HN practitioner mooreds in "Tell HN: Scribd Breached" citing the Missouri state website incident where pressing F12 in a browser exposed all teachers' SSNs in plain text in the HTML. ([source](https://news.ycombinator.com/item?id=50312756))
+
+### `SEC-323` — byod_home_network_prod_access (`PRIMARY`)
+- **DON'T:** DO NOT allow DevOps or engineering staff to access production infrastructure from personal devices or unmanaged home networks.
+- **WHEN:** When provisioning administrative, SSH, VPN, or cloud console access paths to production environments.
+- **WHY:** Threat actors compromise unmanaged personal machines via the home network, pivot onto the engineer's personal workstation, and ride their active production access straight into corporate cloud infrastructure, as occurred in the LastPass breach.
+- **PROOF:** HN practitioner dogman144 in "Show HN: Tracecat – Open-source security alert automation / SOAR alternative" citing the LastPass compromise where a DevOps engineer's personal device was leveraged to access production. ([source](https://news.ycombinator.com/item?id=39819458))
+
+### `SEC-324` — engineer_home_network_attack_surface (`PRIMARY`)
+- **DON'T:** NEVER run unpatched, internet-facing consumer or hobby services (such as a personal Plex server) on a home network used by privileged engineers.
+- **WHEN:** When an engineer with production cloud credentials works remotely or shares a home LAN with personal self-hosted servers.
+- **WHY:** An unpatched self-hosted server exposes a direct initial entry point into the home LAN, allowing attackers to pivot laterally onto the engineer's workstation and harvest or hijack production access.
+- **PROOF:** HN practitioner dogman144 in "Show HN: Tracecat – Open-source security alert automation / SOAR alternative" detailing how the LastPass threat actor entered via a DevOps engineer's unpatched personal Plex server and pivoted to production. ([source](https://news.ycombinator.com/item?id=39819458))
+
+### `SEC-333` — remote_access_protocol_security (`PRIMARY`)
+- **DON'T:** DO NOT rely on SSH over unauthenticated TCP for session resilience against active network attackers when single-packet connection termination is unacceptable.
+- **WHEN:** Maintaining remote administrative sessions across untrusted or adversarial network paths where availability matters.
+- **WHY:** Because SSH carries its encrypted stream over unauthenticated TCP rather than authenticating every datagram like Mosh, an attacker can terminate an entire SSH session by injecting a single forged TCP RST packet.
+- **PROOF:** HN veteran acct1771 quoting Mosh's protocol comparison in the Matrix.org security breach post-mortem thread explaining TCP RST attacks against SSH versus Mosh's per-datagram authentication. ([source](https://news.ycombinator.com/item?id=19857744))
+
 ### `SEC-008` — applied_crypto_padding (`ENCYC`)
 - **DON'T:** DO NOT expose distinguishable padding-validation feedback (explicit errors or side-channel differences) when decrypting unauthenticated ciphertext.
 - **WHEN:** Symmetric CBC-mode decryption or RSA PKCS #1 v1.5 decryption endpoints that process attacker-submitted ciphertexts.
@@ -1697,7 +1775,7 @@
 - **WHY:** Because the initial HTTP request and redirect are unauthenticated and unencrypted, an active intermediary can intercept the redirect and keep the session in cleartext.
 - **PROOF:** HTTP-to-HTTPS redirects enable SSL-stripping downgrade attacks during the unprotected initial connection. ([source](https://en.wikipedia.org/wiki/Downgrade_attack))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+## Tier A — Empirical Failure Modes & Postmortems (37)
 
 ### `SEC-126` — application_security (`PRIMARY`)
 - **DON'T:** DO NOT deploy security-by-design abstractions (such as parameter binding frameworks) to teams without developer comprehension and dedicated testing budgets.
@@ -1819,6 +1897,90 @@
 - **WHY:** If client-side private keys can execute signing operations silently on script invocation, any XSS flaw, malicious ad, or third-party widget can induce the browser to sign and submit a valid logon ticket without user awareness, while inconsistent cross-browser signing prompts condition users into approving spoofed login dialogs.
 - **PROOF:** BrowserID/Persona private-key signing and XSS/rogue-widget silent logon-ticket forgery analysis (Security StackExchange). ([source](https://security.stackexchange.com/questions/5323/what-are-the-downsides-of-browserid-persona-compared-to-openid-oauth-facebook))
 
+### `SEC-318` — mainframe_zseries_research_blindspot (`PRIMARY`)
+- **DON'T:** DO NOT assume IBM System z (zSeries) mainframes are immune to buffer overflows or exploit development just because they are legacy platforms or fully patched.
+- **WHEN:** When assessing enterprise threat models or red-team attack surfaces around modern, updated IBM System z mainframe deployments.
+- **WHY:** Because public security research on mainframes is nearly nonexistent (around two active independent researchers doing binary fuzzing and exploit work compared to Linux/Windows), core memory-corruption and binary vulnerability classes remain unexamined even on the newest, fully patched System z systems.
+- **PROOF:** Young and Rikansrud (DEF CON 23, "Security Necromancy: Further Adventures in Mainframe Hacking") conduct binary fuzzing and vulnerability research on newest-generation, fully updated and patched IBM System z mainframes after finding virtually zero public mainframe exploit research. ([source](https://www.youtube.com/watch?v=LgmqiugpVyU))
+
+### `SEC-321` — opsec_security_stack_disclosure (`PRIMARY`)
+- **DON'T:** DO NOT publish or detail your internal security stack, detection tools, or defensive controls on open-access public platforms.
+- **WHEN:** When discussing company infrastructure, incident tooling, or security posture in public forums, social threads, or open communities.
+- **WHY:** Public reconnaissance is step zero in penetration tests and targeted attacks; exposing your exact security stack gives adversaries a free blueprint of your tooling gaps and evasion targets before they even probe your perimeter.
+- **PROOF:** HN practitioner dogman144 in "Show HN: Tracecat – Open-source security alert automation / SOAR alternative" warning to obfuscate security stack details on open-access platforms because public review is step 0 in pentests. ([source](https://news.ycombinator.com/item?id=39819458))
+
+### `SEC-322` — internal_infra_obscurity_trap (`PRIMARY`)
+- **DON'T:** DO NOT rely on convoluted internal infrastructure architecture to slow down or stop an attacker via security through obscurity.
+- **WHEN:** When designing internal cloud networking, service topologies, and access boundaries as a substitute for explicit access controls.
+- **WHY:** Hoping your infrastructure is too confusing for an intruder to map after initial entry fails under real post-compromise enumeration; attackers systematically discover and traverse internal paths once inside.
+- **PROOF:** HN practitioner dogman144 in "Show HN: Tracecat – Open-source security alert automation / SOAR alternative" rejecting security via obfuscation for internal infrastructure after an attacker finds and enters it. ([source](https://news.ycombinator.com/item?id=39819458))
+
+### `SEC-325` — b2b_security_vendor_supply_chain (`PRIMARY`)
+- **DON'T:** NEVER assume a Seed or Series A security, SOAR, or identity vendor is too small to attract targeted compromise attempts.
+- **WHEN:** When defining the threat model and security budget for an early-stage startup building security automation, SOAR, or identity infrastructure.
+- **WHY:** Adversaries do not target early-stage security or identity vendors for the startup's own data; they compromise the vendor specifically to pivot into downstream client companies' security infrastructure, as happened in the JumpCloud breach and across crypto.
+- **PROOF:** HN practitioner dogman144 in "Show HN: Tracecat – Open-source security alert automation / SOAR alternative" citing the JumpCloud identity breach and heavy 24-month targeting of security, SOAR, and identity vendors to pivot into client companies. ([source](https://news.ycombinator.com/item?id=39819458))
+
+### `SEC-326` — soc2_compliance_security_theatre (`PRIMARY`)
+- **DON'T:** DO NOT treat passing a SOC 2 audit as proof of endpoint security without verifying strict MDM and EDR enforcement.
+- **WHEN:** When implementing compliance checklists and corporate endpoint security programs at a growing software or security startup.
+- **WHY:** Much of SOC 2's language is suggestive rather than strictly mandatory, allowing organizations to obtain a compliance certificate as security theatre while weak MDM and EDR implementation still leaves endpoints vulnerable to takeover.
+- **PROOF:** HN practitioner neochris in "Show HN: Tracecat – Open-source security alert automation / SOAR alternative" noting that SOC 2 can be security theatre because its language is largely suggestive and security depends on how MDM and EDR are actually implemented. ([source](https://news.ycombinator.com/item?id=39819458))
+
+### `SEC-327` — startup_siem_overengineering (`PRIMARY`)
+- **DON'T:** DO NOT deploy a full enterprise SIEM platform (such as Panther) at a small startup when lightweight API alert scripts suffice.
+- **WHEN:** When standing up initial detection and response (D&R) monitoring for a small startup with limited security engineering capacity.
+- **WHY:** Heavy SIEM platforms add high operational and maintenance overhead before a small team needs them, whereas simple Python scripts polling native GSuite, SSO, and CloudTrail boilerplate alerts via API deliver essential visibility with minimal burden.
+- **PROOF:** HN practitioner dogman144 in "Show HN: Tracecat – Open-source security alert automation / SOAR alternative" advising small startups against Panther or a full SIEM in favor of Python scripts piping GSuite, SSO, and CloudTrail API alerts. ([source](https://news.ycombinator.com/item?id=39819458))
+
+### `SEC-328` — linux_patch_management (`PRIMARY`)
+- **DON'T:** DO NOT apply OS security package upgrades without automatically restarting dependent services (via needrestart or distro hooks) and handling kernel updates via reboot or live patching.
+- **WHEN:** Operating Debian or RHEL production servers where security patches and kernel updates are deployed continuously.
+- **WHY:** Updating packages on disk leaves already-running daemons and kernels executing unpatched code in memory, keeping patched vulnerabilities exploitable until dependent processes are restarted or the kernel is rebooted or live-patched.
+- **PROOF:** HN veterans marcobarco and gnufx in the Matrix.org security breach post-mortem thread discussing needrestart, unattendedupgrades, Debian dependent-process restarts, and kernel reboots versus RHEL live kernel patching. ([source](https://news.ycombinator.com/item?id=19857744))
+
+### `SEC-329` — linux_package_management (`PRIMARY`)
+- **DON'T:** DO NOT layer a second package manager like Guix or Nix onto an RPM or dpkg base system solely for minor dependency differences when standard package backporting suffices.
+- **WHEN:** Managing production Linux hosts whose software requirements are not radically different from the base distribution.
+- **WHY:** Running two independent packaging systems forces security teams to track advisories, patching workflows, and undocumented interactions across both ecosystems simultaneously, creating blind spots where vulnerabilities go unpatched.
+- **PROOF:** HN veteran gnufx in the Matrix.org security breach post-mortem thread comparing Guix/Nix package definitions against backporting dpkg/rpm packages and warning about tracking two packaging systems. ([source](https://news.ycombinator.com/item?id=19857744))
+
+### `SEC-330` — backport_maintenance_opsec (`PRIMARY`)
+- **DON'T:** DO NOT maintain custom backported dpkg or rpm packages in production without automated checks alerting on new upstream releases.
+- **WHEN:** Backporting specific packages on Debian or RHEL servers instead of relying solely on default distribution repositories.
+- **WHY:** Custom backports sit outside standard distribution security update streams, so without automated new-release monitoring, patched upstream fixes are silently missed while operators assume the host is covered by base OS updates.
+- **PROOF:** HN veteran gnufx in the Matrix.org security breach post-mortem thread noting that Debian package backports require automated checking for new upstream releases. ([source](https://news.ycombinator.com/item?id=19857744))
+
+### `SEC-331` — cicd_infrastructure_ops (`PRIMARY`)
+- **DON'T:** DO NOT add self-hosted CI/CD infrastructure (such as a self-hosted GitLab CI instance) or churn through CI platforms when your team already operates a familiar, working runner setup.
+- **WHEN:** Evaluating build and deployment tooling for security-sensitive production services with a small operations team.
+- **WHY:** Each additional self-hosted CI service becomes another critical function and attack surface that must be hardened and patched, while frequent CI migrations trade deep team familiarity for misconfiguration risk.
+- **PROOF:** HN veteran Arathorn in the Matrix.org security breach post-mortem thread explaining why Matrix stayed on Buildkite rather than migrating Jenkins->Travis->Circle->Buildkite->GitLab and self-hosting gitlab.matrix.org for CI. ([source](https://news.ycombinator.com/item?id=19857744))
+
+### `SEC-332` — cryptographic_protocol_selection (`PRIMARY`)
+- **DON'T:** DO NOT equate a lower historical CVE count in a newer, less prevalent protocol or tool like Mosh with freedom from latent or future severe vulnerabilities compared to OpenSSH and OpenSSL.
+- **WHEN:** Selecting remote-access or cryptographic tooling based on historical vulnerability counts and perceived attack-surface simplicity.
+- **WHY:** Older, ubiquitous tools like OpenSSH and OpenSSL accumulate more disclosed CVEs primarily due to longer exposure and heavier scrutiny; newer tools can still harbor undiscovered flaws or introduce serious bugs during future development.
+- **PROOF:** HN veteran acct1771 quoting Mosh's own security assessment in the Matrix.org security breach post-mortem thread comparing Mosh's track record to OpenSSH and OpenSSL. ([source](https://news.ycombinator.com/item?id=19857744))
+
+### `SEC-334` — incident_response_containment (`PRIMARY`)
+- **DON'T:** DO NOT treat blocking or revoking compromised credentials as complete incident containment without establishing the full effective blast radius of those credentials.
+- **WHEN:** Responding to a confirmed credential compromise across production accounts, tokens, or API keys.
+- **WHY:** Revoking the leaked secret only stops future direct logins; without mapping every resource, permission, and downstream system reachable by that credential, secondary persistence, lateral movement, or prior data exposure remains unknown.
+- **PROOF:** HN veteran michaelscott in the Gitbook Breached thread recounting a client breach where blocking access had to be paired with determining the effective blast radius of compromised credentials. ([source](https://news.ycombinator.com/item?id=50354336))
+
+### `SEC-335` — forensic_logging_architecture (`PRIMARY`)
+- **DON'T:** DO NOT rely on logs coupled to the compromised host or credential boundary when investigating a security breach without independent logs to reconstruct activity.
+- **WHEN:** Designing audit logging and performing forensic scoping after credential or infrastructure compromise.
+- **WHY:** If an incident cannot be reconstructed from independent logs outside the compromised system's control, defenders cannot verify what the attacker touched, prove containment boundaries, or confirm whether logs were tampered with or incomplete.
+- **PROOF:** HN veteran michaelscott in the Gitbook Breached thread emphasizing that reconstructing activity from independent logs is critical for establishing breach boundaries both during an incident and for future events. ([source](https://news.ycombinator.com/item?id=50354336))
+
+### `SEC-337` — threat_intel_incident_tracking (`PRIMARY`)
+- **DON'T:** DO NOT rely primarily on company blog posts, news articles, or vendor PR updates as your primary feed when tracking real-world security incidents and breach patterns.
+- **WHEN:** Building an incident-tracking dataset or monitoring breach trends across organizations for threat intelligence or compliance benchmarking.
+- **WHY:** Self-published company blogs and tech news outlets introduce high noise, selective framing, and inconsistent disclosure standards compared to mandatory regulatory filings submitted to the SEC, State Attorneys General, or HHS.
+- **PROOF:** HN veteran ahoog42 in the Gitbook Breached thread explaining why their incident tracker focuses on SEC, State AG, and HHS filings because news, blogs, and company posts contain too much noise. ([source](https://news.ycombinator.com/item?id=50354336))
+
 ### `SEC-131` — input_handling_logging (`ENCYC`)
 - **DON'T:** DO NOT evaluate untrusted log strings as dynamic directory or naming lookups (such as JNDI/LDAP) inside logging frameworks.
 - **WHEN:** Application logging pipelines that record user-controlled strings using frameworks with active lookup interpolation.
@@ -1837,7 +1999,7 @@
 - **WHY:** Browsers automatically attach session cookies to cross-origin requests from hidden forms, image tags, or scripts, allowing a malicious site to abuse the server's trust in the user's browser.
 - **PROOF:** CSRF exploits force authenticated users' browsers to submit unintended state-changing or data-leaking requests without user knowledge. ([source](https://en.wikipedia.org/wiki/Cross-site_request_forgery))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 
 ### `SEC-137` — password_policy (`PRIMARY`)
 - **DON'T:** DO NOT enforce rigid password complexity and expiration policies that sacrifice human memorability for theoretical guessing resistance.
@@ -1856,3 +2018,15 @@
 - **WHEN:** Handling login attempts by registered users who submit valid credentials before clicking their email verification link.
 - **WHY:** Permitting unverified sessions to use sensitive features enables abuse of unowned email addresses, while lying with an "incorrect username or password" error after valid password entry breaks user trust without preventing enumeration (the caller already proved password knowledge); signing into a feature-locked state with a re-send activation prompt prevents both failures.
 - **PROOF:** Unverified-account state-machine and anti-enumeration trade-off analysis (Security StackExchange practitioner consensus). ([source](https://security.stackexchange.com/questions/213715/the-most-secure-way-to-handle-someone-forgetting-to-verify-their-account))
+
+### `SEC-320` — physical_social_engineering_ot_access (`PRIMARY`)
+- **DON'T:** NEVER allow unverified visitors claiming to be software vendors to enter sensitive facilities or connect personal laptops without out-of-band identity verification.
+- **WHEN:** When securing physical access and vendor entry for critical infrastructure such as power plants or water treatment facilities.
+- **WHY:** Even sites with heavily hardened cyber perimeters fall to social engineering; an operative posing as a systems software vendor with a laptop bypassed physical checks and compromised every NATO infrastructure site tested with a 100% success rate.
+- **PROOF:** HN practitioner watersb in "Tell HN: Scribd Breached" recounting a NATO critical-infrastructure red teamer whose operative posing as a systems software vendor with a laptop compromised every tested power plant and water treatment site without failing. ([source](https://news.ycombinator.com/item?id=50312756))
+
+### `SEC-336` — incident_postmortem_reporting (`PRIMARY`)
+- **DON'T:** DO NOT label opportunistic exploits, random vulnerability scanning, or basic DDoS attacks as 'sophisticated, highly targeted attacks' in incident post-mortems.
+- **WHEN:** Drafting external or internal post-incident disclosures and threat-model reviews after a breach or outage.
+- **WHY:** Blaming routine compromises on an imaginary elite adversary masks mundane defensive failures—such as missing baseline patching or exposed services—and misleads engineers and stakeholders about the actual threat model they failed against.
+- **PROOF:** HN veteran FearNotDaniel in the Gitbook Breached thread critiquing how incident reports routinely claim attacks were 'sophisticated, highly targeted' when companies are hit by script kiddies running random exploits or DDoS. ([source](https://news.ycombinator.com/item?id=50354336))

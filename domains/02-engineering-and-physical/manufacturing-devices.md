@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`131` constraints)
+# Manufacturing & Medical Devices (`159` constraints)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (109)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (113)
 
 ### `MFG-001` — aseptic_vial_fill_finish_inspection (`PRIMARY`)
 - **DON'T:** Do not release single-dose sterile injectable vials (Vancomycin HCl 1.25 g in 30 mL vials) without 100% particulate inspection and strict glass-breakage line-clearance protocols around vial washing, filling, and crimping zones.
@@ -641,6 +641,30 @@
 - **WHY:** High capture thresholds across multiple attempted cardiac locations force repeated deployment and repositioning cycles, escalating mechanical wall trauma into myocardial perforation, pericardial effusion, and cardiac tamponade requiring pericardiocentesis.
 - **PROOF:** FDA MAUDE 9612164-2020-01687 (Medtronic Micra MC1AVR1-DELSYS exhibited high thresholds in multiple locations during implant while the patient suffered cardiac perforation, pericardial effusion, and cardiac tamponade requiring drainage and device replacement). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000754))
 
+### `MFG-136` — solid_wood_cross_grain_joinery (`PRIMARY`)
+- **DON'T:** NEVER rigidly join perpendicular wood grains together across a board's width with glue, nails, screws, dowels, mortise-and-tenon, or tongue-and-groove without expansion allowance.
+- **WHEN:** Attaching cross-grain trim to hide end grain or fastening solid wood rails across the width of a solid panel or tabletop.
+- **WHY:** Solid wood stays dimensionally stable along its length but expands and contracts forcefully across its width to reach ambient moisture equilibrium; locking the moving width against a non-moving longitudinal piece builds irresistible tension until the joint fails or the wood splits.
+- **PROOF:** Rob Cosman (RobCosman.com, "Furniture Building For Beginners - How to Deal with Wood Movement") demonstrates perpendicular Douglas fir pieces and warns that any rigid cross-grain joint—glued, nailed, screwed, doweled, mortise-and-tenon, or tongue-and-groove—will eventually break under seasonal movement. ([source](https://www.youtube.com/watch?v=vHkZG-HDelQ))
+
+### `MFG-137` — hardwood_finish_moisture_control (`PRIMARY`)
+- **DON'T:** DO NOT rely on surface finishes or sealers to stop solid wood furniture components from expanding or contracting seasonally.
+- **WHEN:** Building solid wood boxes, lids, or panels (such as a 6-inch-plus solid lid) expected to remain flush across humid summer and dry winter environments.
+- **WHY:** A surface finish only slows the rate of moisture absorption or loss rather than blocking it completely; the wood still equilibrates with seasonal humidity, causing flush-built components like a 6-inch box lid to shrink visibly in winter and overhang in summer.
+- **PROOF:** Rob Cosman (RobCosman.com, "Furniture Building For Beginners - How to Deal with Wood Movement") shows a finished box with a lid just over 6 inches wide that was built flush yet visibly shrank back in dry winter air after protruding past the box edge in summer. ([source](https://www.youtube.com/watch?v=vHkZG-HDelQ))
+
+### `MFG-147` — torrefied_wood_structural_limits (`PRIMARY`)
+- **DON'T:** DO NOT use torrefied (thermally modified) wood for small pieces or thin structural segments that must bear mechanical loads.
+- **WHEN:** Choosing torrefied lumber (such as torrefied maple) for its zero-movement stability and lack of table-saw blade pinch.
+- **WHY:** Cooking wood in an oxygen-free chamber alters its cell structure so it stops absorbing moisture and stays dead flat even when ripped to 1/8-inch strips, but the thermal modification simultaneously weakens the wood fibers, leaving small segments brittle.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") verifies by ripping a 7/8-inch torrefied maple board into a 1/8-inch strip that stayed flat for months without pinching the saw, yet warns the process weakens the wood for small parts. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-149` — firmware_acpi_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT assume x86 motherboard ACPI AML tables return valid hardware initialization values to non-Windows operating systems.
+- **WHEN:** When bringing up Linux or BSD kernels and device drivers on x86 motherboards such as AMD Threadripper platforms.
+- **WHY:** Vendor ACPI AML (such as AMI0010/AMI0020) can check the OS _OSI string and unconditionally return 0 unless the OS identifies as "Windows 2015", breaking device initialization and forcing kernel-level AML overrides.
+- **PROOF:** HN practitioner contras1970 quoting FreeBSD commit 277918494930ec3fb0c7fdbd4d35060a3bc6d181 by Warner Losh (imp@FreeBSD.org) in "System76 on US Manufacturing and Open Hardware", documenting a Threadripper board's AMI00[12]0 AML returning non-zero only for "Windows 2015". ([source](https://news.ycombinator.com/item?id=18342744))
+
 ### `MFG-007` — electronic-components (`ENCYC`)
 - **DON'T:** DO NOT use non-solid aluminum electrolytic capacitors whose liquid electrolyte composition has not been chemically validated against internal corrosion and gas evolution under load.
 - **WHEN:** High-volume PC and power electronics (motherboards, video cards, power supplies) incorporating sealed, non-solid aluminum electrolytic capacitors.
@@ -659,7 +683,7 @@
 - **WHY:** Lead traditionally acts as a metallurgical inhibitor that slows whisker growth in tin-based solders; stripping lead out without compensatory mitigation restores rapid whisker growth under compressive stress, reintroducing short-circuit failures across solder pads.
 - **PROOF:** Post-2006 EU RoHS lead ban in consumer electronics forced an industry-wide re-focus on whisker formation and mitigation in lead-free solders. ([source](https://en.wikipedia.org/wiki/Whisker_%28metallurgy%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (46)
 
 ### `MFG-114` — cross_grain_fastening (`PRIMARY`)
 - **DON'T:** NEVER substitute solid lumber for plywood in a plan and screw it straight through circular pre-drilled holes into perpendicular cross rails without slotting the rail holes.
@@ -768,6 +792,150 @@
 - **WHEN:** Scheduling shop acclimation and post-rough-cut rest intervals for already-dried lumber prior to final dimensioning and joinery.
 - **WHY:** Initial shop humidity equilibration completes within roughly a week (modulated by species, cut, and assembly tolerance) and internal cutting stresses surface within a day; waiting much longer adds no stabilization and only exposes milled stock to ongoing weather-driven wood movement.
 - **PROOF:** Woodworking StackExchange ("Proper sequence of acclimating wood for building", 4-vote answer): caps pre-mill acclimation at up to ~1 week and post-rough-cut tension expression at ~1 day, noting longer waits only encounter normal weather-driven wood movement. ([source](https://woodworking.stackexchange.com/questions/629/proper-sequence-of-acclimating-wood-for-building))
+
+### `MFG-132` — injection_molding_resin_qc (`PRIMARY`)
+- **DON'T:** DO NOT use recycled plastic pellets instead of virgin resin for injection-molded production enclosures.
+- **WHEN:** When staging raw polymer pellets for quality-sensitive or structural injection molding production runs.
+- **WHY:** Recycled plastic loses mechanical integrity and becomes brittle during reprocessing, causing molded enclosures to crack or suffer quality defects off the press.
+- **PROOF:** nktbuilds Shenzhen injection molding factory walkthrough with supplier representative Coco, who explained they stage brand-new virgin plastic pellets rather than recycled plastic because recycled resin turns brittle and causes defects. ([source](https://www.youtube.com/watch?v=HQP9-Z2PS4M))
+
+### `MFG-133` — additive_to_injection_scaling (`PRIMARY`)
+- **DON'T:** DO NOT keep scaling Multi Jet Fusion (MJF) 3D printing toward 10,000 units instead of cutting injection-molding tooling.
+- **WHEN:** When hardware production volume moves past a few hundred initial units toward 10,000-unit scale.
+- **WHY:** While MJF works economically for a couple hundred units, per-part print costs do not amortize and become prohibitively expensive at 10,000 units compared to injection molding.
+- **PROOF:** nktbuilds hardware production breakdown contrasting MJF suitability at a couple hundred units against unsustainable per-part costs at 10,000 units, forcing the transition to injection molding. ([source](https://www.youtube.com/watch?v=HQP9-Z2PS4M))
+
+### `MFG-134` — injection_molding_low_volume_sourcing (`PRIMARY`)
+- **DON'T:** DO NOT skip quoting injection molding for 250-unit annual runs by assuming every molder enforces 100,000+ part minimums.
+- **WHEN:** When transitioning low-to-medium volume parts (around 250 units/year) out of 3D printing or evaluating molding partners.
+- **WHY:** Large molders enforce steep MOQs that block small runs, whereas low-volume partners profitably run 250 parts/year—assuming uniform high MOQs traps teams in expensive per-unit 3D printing.
+- **PROOF:** Zach Allen (CEO of Plastic Designs Incorporated) on Print Farm Academy explaining that while some molders impose massive volume requirements, PDI profitably runs customer orders as low as 250 parts per year. ([source](https://www.youtube.com/watch?v=VYKvrX65G_U))
+
+### `MFG-135` — injection_molding_tooling_capex (`PRIMARY`)
+- **DON'T:** DO NOT assume injection-molding tooling always costs tens or hundreds of thousands of dollars before scoping a $3,500-$5,000 entry mold.
+- **WHEN:** When budgeting initial capital expenditure to transition a 3D-printed part (e.g., $0.85/part) into production tooling.
+- **WHY:** Assuming every mold requires $50k-$100k+ causes teams to abandon injection molding prematurely or over-budget, when low-capex $3,500-$5,000 molds are viable depending on part requirements and production partner.
+- **PROOF:** Zach Allen (CEO of Plastic Designs Incorporated) on Print Farm Academy citing real production molds built as cheaply as $3,500 and ~$5,000, contrasted against Print Farm Academy's $35,000 tooling spend to replace $0.85 3D-printed parts. ([source](https://www.youtube.com/watch?v=VYKvrX65G_U))
+
+### `MFG-138` — framed_solid_panel_joinery (`PRIMARY`)
+- **DON'T:** NEVER enclose a solid wood panel on all four sides inside a tight-fitting solid hardwood frame without leaving seasonal expansion and contraction space.
+- **WHEN:** Designing framed solid wood tabletops, cabinet doors, or box panels that span across the grain of the center stock.
+- **WHY:** Because the solid center panel moves across its width while the surrounding frame stiles remain fixed in length, a tight four-sided frame alternates between leaving sunken gaps during dry winter shrinkage and buckling or splitting the frame during humid summer expansion.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") points to a sample panel and explains that trapping it inside a solid hardwood frame all the way around causes it to sit flush in some seasons, sink in during others, and risk failure as it moves. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-139` — table_saw_reaction_wood_ripping (`PRIMARY`)
+- **DON'T:** NEVER rip boards with visible wavy, swirling, or twisted grain on a table saw expecting flat stock or a stress-free cut.
+- **WHEN:** Selecting rough hardwood boards, jointing one reference edge, and ripping them to width on a table saw for flat furniture components.
+- **WHY:** Wavy and twisted grain traps substantial internal reaction stress inside the board; once the saw kerf severs the fibers after jointing, that stored tension releases and pinches the spinning blade mid-cut while warping the ripped pieces out of flat.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") holds up a wavy-grained mahogany-lookalike board and warns from shop experience that jointing an edge and ripping it on the table saw will cause the kerf to bind on the blade. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-140` — lumber_grain_orientation_selection (`PRIMARY`)
+- **DON'T:** DO NOT use flat-sawn lumber for an unsupported single-piece solid wood top when flatness stability is critical.
+- **WHEN:** Selecting stock for a wide solid wood top or lid that will not be mechanically restrained at its ends by dovetails or structural joinery.
+- **WHY:** In flat-sawn lumber, curved annual growth rings naturally attempt to straighten out as the board dries or shifts moisture content, driving pronounced cupping across the width, whereas quartersawn stock with grain perpendicular to the face resists cupping.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") contrasts flat-sawn and quartersawn sample blocks, noting that flat-sawn ring lines want to straighten and cup, making quartersawn mandatory unless end joinery like dovetails holds the piece flat. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-141` — thickness_planer_stress_balancing (`PRIMARY`)
+- **DON'T:** NEVER plane all excess thickness off a single face of a jointed board when milling 4/4 lumber down to thin stock such as 7/16-inch drawer sides.
+- **WHEN:** Dimensioning roughly 1-inch (4/4) rough-sawn lumber (such as poplar) after flattening one reference face on the jointer.
+- **WHY:** Removing material exclusively from one side leaves unbalanced internal drying stresses and differing moisture gradients between the untouched outer skin and newly exposed core, causing the thin finished board to cup or warp shortly after planing.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") demonstrates on a 4/4 poplar board that planing down to 7/16 inch requires alternating passes on both faces to isolate the center section rather than taking all waste off one side. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-142` — rough_lumber_resawing_stability (`PRIMARY`)
+- **DON'T:** NEVER resaw a 4/4 board straight down the middle to yield two final-dimension 7/16-inch parts for immediate assembly.
+- **WHEN:** Trying to split 1-inch rough lumber in half to maximize yield for thin, precision-fitted drawer sides or panels.
+- **WHY:** Opening the center of the board abruptly releases locked-in internal stresses and exposes fresh interior wood on only one face of each half, causing immediate cupping or twist unless the split halves are left oversized and allowed to sit and acclimate.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") warns against splitting 4/4 poplar down the center for two 7/16-inch drawer sides, advising instead to take a balanced center section or let split pieces sit to acclimate before final milling. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-143` — milled_stock_air_acclimation (`PRIMARY`)
+- **DON'T:** NEVER lay freshly milled boards flat directly on a workbench or stacked tight without stickers while acclimating in the shop.
+- **WHEN:** Storing rough-milled or semi-dimensioned boards between initial flattening and final planing to let internal stresses and moisture settle.
+- **WHY:** Trapping the underside of a board against a benchtop or another board blocks airflow and moisture exchange on one face while the exposed top face dries or absorbs humidity freely, creating a moisture differential that immediately cups the stock.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") demonstrates standing milled drawer stock on edge up high or stacking boards separated by uniform-thickness stickers (sometimes clamped) so air circulates evenly around all four faces. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-144` — two_stage_milling_acclimation (`PRIMARY`)
+- **DON'T:** NEVER mill rough lumber straight to final thickness and cut joinery on the same day for precision furniture components.
+- **WHEN:** Milling critical solid wood parts such as drawer sides from rough-sawn hardwood where dead-flat stability is required.
+- **WHY:** Planing away the outer shell alters the board's internal stress balance and moisture equilibrium gradually; parts dimensioned and joined immediately will warp, twist, or rock after assembly as delayed movement settles in over days or weeks.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") details a two-stage workflow: mill rough stock close to size (plus extra spare boards), let it sit stickered or on edge for a couple of weeks to acclimate, then finish-mill and cull any movers. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-145` — drawer_box_twisted_stock_culling (`PRIMARY`)
+- **DON'T:** NEVER use a twisted board that rocks corner-to-corner on a flat surface for thin drawer sides, even though mild cupping can be pulled flat.
+- **WHEN:** Inspecting milled thin drawer stock (such as 13.5 x 4.5 x 3/8-inch drawer sides) right before cutting dovetails and assembling the drawer.
+- **WHY:** Tight, glued front and back dovetails can force mild cross-width cupping flat, but diagonal corner-to-corner twist cannot be neutralized by end joinery and transmits wind directly into the assembled box, destroying squareness and drawer fit.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") contrasts a mildly cupped 3/8-inch drawer side (which tight glued dovetails hold flat) with a board that rocks corner-to-corner, stating twisted stock must stay nowhere near a precision drawer. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-146` — post_acclimation_twist_remediation (`PRIMARY`)
+- **DON'T:** DO NOT re-joint and re-plane a board that twisted after initial rough milling and trust it in a finished piece of furniture.
+- **WHEN:** Re-inspecting stickered or edge-stored boards a couple of weeks after initial rough milling prior to final dimensioning.
+- **WHY:** Although re-jointing and planing temporarily restores flat surfaces, a board that twisted once harbors persistent grain or stress defects that repeatedly reassert themselves over time, causing the twist to return and compromise finished joinery.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") advises culling any board that moved badly during acclimation—relegating twisted stock to short offcuts or shelving it rather than risking an entire piece of fine furniture. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-148` — hardwood_lumber_overage_purchasing (`PRIMARY`)
+- **DON'T:** NEVER buy close to exact project board-footage (such as 11 board feet for a 10 board-foot build); always purchase roughly 40% extra hardwood (13–14 boards for 10 needed).
+- **WHEN:** Sourcing rough hardwood lumber for a furniture build where straight grain, clean appearance, and post-milling flatness are required.
+- **WHY:** Buying minimal overage strips away your ability to cull wavy-grained boards or boards that twist during two-stage acclimation, forcing you to build critical parts out of unstable stock that binds on saws and warps finished joinery.
+- **PROOF:** Rob Cosman (RobCosman.com, "Strategies to minimize wood movement") states his shop factors roughly a 40% waste factor on hardwood builds—buying 13 or 14 boards when 10 are needed—specifically so misbehaving boards can be rejected after milling. ([source](https://www.youtube.com/watch?v=zbVs4LHMBDI))
+
+### `MFG-150` — contract_manufacturing_economics (`PRIMARY`)
+- **DON'T:** DO NOT expect standard US automated contract manufacturers to take small production runs in the hundreds of units.
+- **WHEN:** When trying to source domestic automated manufacturing for an early hardware batch of 100s of units before reaching 100k-unit scale.
+- **WHY:** Automation economics dictate running machines at ~100% or 0% capacity; running at 0% keeps capacity free for massive volume orders, whereas a 100-unit startup ties up machines, adds maintenance risk, and either goes bankrupt or moves to China next round.
+- **PROOF:** HN veteran bsder in "Hardware startups should consider local manufacturing", explaining why US factories decline runs of 100s of units because the opportunity cost of losing a 100% volume order from an occupied or maintenance-bound machine exceeds the profit. ([source](https://news.ycombinator.com/item?id=8846202))
+
+### `MFG-151` — enclosure_prototyping_materials (`PRIMARY`)
+- **DON'T:** DO NOT rely on consumer hobbyist FDM printers (MakerBot-class) to fabricate functional instrument or device enclosures.
+- **WHEN:** When producing low-volume prototype device cases that require structural engineering polymers or production-like hardness.
+- **WHY:** Hobbyist desktop printers lack durable engineering materials like nylon; outsourcing nylon prints or casting high-durometer liquid silicone rubber inside a silicone negative mold pulled from a 3D-printed positive delivers near-plastic rigidity without tooling cost.
+- **PROOF:** HN veteran bsder in "Hardware startups should consider local manufacturing", recommending outsourcing nylon 3D prints or building silicone negative molds from 3D-printed positives to cast liquid silicone rubber parts nearly as hard as plastics. ([source](https://news.ycombinator.com/item?id=8846202))
+
+### `MFG-152` — supply_chain_bom_sourcing (`PRIMARY`)
+- **DON'T:** DO NOT evaluate US vs. China manufacturing for a multi-hundred-component BOM solely on direct factory labor or unit assembly price.
+- **WHEN:** When sourcing a medium-complexity consumer hardware product containing roughly 250 distinct BOM components.
+- **WHY:** In the US, component makers sit behind multiple middleman layers that each extract margin and many specialized parts cannot be sourced locally at all, whereas Chinese manufacturing cities co-locate component suppliers in immediate proximity.
+- **PROOF:** HN veteran rebootthesystem in "Hardware startups should consider local manufacturing", contrasting sourcing a 250-component BOM in the US (distributor profit layers and unavailable components) against China's manufacturing cities. ([source](https://news.ycombinator.com/item?id=8846202))
+
+### `MFG-153` — factory_quality_assurance (`PRIMARY`)
+- **DON'T:** DO NOT accept a contract manufacturer's ISO9001 certificate or written QA sampling policy without physically inspecting execution on the line.
+- **WHEN:** When qualifying an ISO9001-certified factory before committing production volume or trusting factory-side inspection.
+- **WHY:** Having a documented random-selection and testing policy on paper does not mean operators follow it; failing to inspect the factory and observe live testing lets unscreened defects ship straight to customers.
+- **PROOF:** HN veteran kweks in "Hardware startups should consider local manufacturing", warning that even with ISO9001 factories you must inspect the plant and verify their random-selection and testing procedures in practice rather than just reading the policy. ([source](https://news.ycombinator.com/item?id=8846202))
+
+### `MFG-154` — regulatory_compliance_verification (`PRIMARY`)
+- **DON'T:** DO NOT trust a supplier's CE compliance claim or accept their PDF test report and certificate without verifying the approval number directly with the accredited lab.
+- **WHEN:** When sourcing pre-certified modules (e.g., Espressif-based boards) or OEM hardware where the supplier claims existing CE certification.
+- **WHY:** Suppliers routinely fabricate completely fake test lab reports and fake compliance certificates; without contacting the claimed accredited lab with the approval number (or having your own lab audit the accreditation and hardware), you can ship illegal, non-compliant devices.
+- **PROOF:** HN veteran asdefghyk in "Ask HN: How does one go about bringing a hardware product to market?", warning that products often come with completely fake lab reports and certificates unless you contact the accredited testing lab to confirm the approval number, company, and product match. ([source](https://news.ycombinator.com/item?id=30586175))
+
+### `MFG-155` — small_batch_enclosure_manufacturing (`PRIMARY`)
+- **DON'T:** DO NOT assume buying an off-the-shelf enclosure and CNC-machining custom cutouts ("semi-custom") is inexpensive in small production quantities.
+- **WHEN:** When designing enclosures and power architectures for low-volume hardware runs before injection-molding scale is reached.
+- **WHY:** Machining custom cutouts into stock enclosures still triggers high setup and per-part machining fees at low volumes, leaving both full-custom and semi-custom cases costly alongside small-batch off-the-shelf power supplies.
+- **PROOF:** HN veteran buescher in "Ask HN: How does one go about bringing a hardware product to market?", explaining that small-volume enclosures are expensive either as full-custom builds or as semi-custom stock cases with machined holes, and small-qty off-the-shelf power supplies are also relatively expensive. ([source](https://news.ycombinator.com/item?id=30586175))
+
+### `MFG-156` — hardware_bom_costing (`PRIMARY`)
+- **DON'T:** DO NOT conceptualize or estimate a hardware product's BOM cost without explicitly quoting every cable harness and board-to-board connector.
+- **WHEN:** When doing early-stage unit-economics estimation and mechanical/electrical packaging for multi-board or sensor-connected hardware.
+- **WHY:** Engineers mentally design systems around PCBs and enclosures while forgetting interconnects, causing severe BOM cost shock later when custom cable harnesses and industrial connectors account for a disproportionate share of assembly cost.
+- **PROOF:** HN veteran buescher in "Ask HN: How does one go about bringing a hardware product to market?", observing that builders repeatedly get hung up on cable harness and connector costs because they conceptualize the design in their mind without them. ([source](https://news.ycombinator.com/item?id=30586175))
+
+### `MFG-157` — hardware_production_engineering (`PRIMARY`)
+- **DON'T:** DO NOT rely on working at a product development consultancy to learn how to bring a hardware product all the way into volume production.
+- **WHEN:** When gaining hardware commercialization experience or choosing where to learn Design for Manufacturing and component substitution.
+- **WHY:** Consultancies rarely own sustained factory ramp, ongoing parts substitution during component shortages, and post-launch yield fixes, leaving engineers blind to critical production realities only learned inside companies that ship physical products.
+- **PROOF:** HN veteran buescher in "Ask HN: How does one go about bringing a hardware product to market?", advising builders to work at a company that actually makes products because consultancies will not teach you production bring-up or real-world parts substitution. ([source](https://news.ycombinator.com/item?id=30586175))
+
+### `MFG-158` — rapid_prototyping_3d_printing (`PRIMARY`)
+- **DON'T:** DO NOT order bulk copies of a first-revision 3D-printed snap-fit part just to amortize steep flat-rate shipping fees (such as $50 shipping on a $5 print).
+- **WHEN:** When ordering initial 3D-printed mechanical prototypes with snap-fit features from rapid-prototyping bureaus.
+- **WHY:** First-revision 3D-printed snap-fit clearances and tolerances almost never fit properly on the initial print, so buying extra units to lower per-piece shipping cost only sends more unusable plastic straight to the trash.
+- **PROOF:** HN practitioner michaelt in "Launch HN: Jiga (YC W21) – Faster custom parts for hardware products", describing bureaus quoting $5 for 5 prints plus $50 shipping and noting that ordering more copies for efficiency is futile because the first print of a snap-fit part won't fit and ends up in the trash anyway. ([source](https://news.ycombinator.com/item?id=26066276))
+
+### `MFG-159` — contract_manufacturer_vetting (`PRIMARY`)
+- **DON'T:** DO NOT commit production orders to a custom-parts manufacturer based on enterprise client references alone without running a live test order first.
+- **WHEN:** When onboarding a new CNC, sheet-metal, or custom fabrication shop for production hardware components.
+- **WHY:** Quoting, lead times, and execution fluctuate with geometry, process, material, local labor rates, and live shop-floor backlog, so skipping an initial test run leaves critical tolerances and delivery schedules unverified.
+- **PROOF:** HN practitioner grmmph in "Launch HN: Jiga (YC W21) – Faster custom parts for hardware products", explaining that even for suppliers serving enterprise firms like IAI, they vet manufacturers by working with them beforehand and taking them on a test run. ([source](https://news.ycombinator.com/item?id=26066276))
 
 ### `MFG-037` — component-manufacturing (`ENCYC`)
 - **DON'T:** NEVER manufacture or source specialty chemical components (such as electrolytic capacitor formulations) from an informally copied competitor trade-secret recipe acquired via employee defection without full analytical chemistry verification.

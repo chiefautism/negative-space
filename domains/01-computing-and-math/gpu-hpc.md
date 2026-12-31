@@ -1,9 +1,9 @@
-# GPU Kernels, HPC & ML Infra (`111` constraints)
+# GPU Kernels, HPC & ML Infra (`125` constraints)
 
 > Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (31)
 
 ### `HPC-001` — collective_communication (`PRIMARY`)
 - **DON'T:** Do NOT allow distributed deep learning workloads using non-preemptive collective libraries like NCCL to invoke multiple GPU collectives in inconsistent orders across ranks.
@@ -113,6 +113,24 @@
 - **WHY:** Unweighted row and column checksums are algebraically blind by construction to error patterns whose values sum to zero along both row and column axes, and even weighted grid codes only yield binary detection without localizing or repairing colliding errors.
 - **PROOF:** Syndrome Decoding for Silent Data Corruption in Quantized Integer GPU Arithmetic — demonstrated on H100 across 7 fault classes and 4 matrix sizes that constructed canceling error patterns bypass TR-ABFT completely while SProbe catches all of them. ([source](http://arxiv.org/abs/2609.19743v1))
 
+### `HPC-118` — monitoring_utilization_averaging_trap (`PRIMARY`)
+- **DON'T:** NEVER assume a resource has no saturation or latency bottleneck just because monitoring shows average utilization below 100% (such as <= 80% over 5-minute intervals).
+- **WHEN:** When diagnosing latency spikes or CPU/disk stalls using time-averaged monitoring dashboards.
+- **WHY:** Short bursts hitting 100% utilization for seconds at a time build up run-queue saturation and severe tail latency while averaging out to <= 80% over 5-minute reporting windows, masking the bottleneck completely.
+- **PROOF:** Brendan Gregg's "The USE Method" ("Does Low Utilization Mean No Saturation?"), citing a customer suffering CPU latency spikes whose 5-minute monitoring never exceeded 80% despite hitting 100% CPU for seconds at a time. ([source](https://www.brendangregg.com/usemethod.html))
+
+### `HPC-123` — linux_load_average_uninterruptible_io (`PRIMARY`)
+- **DON'T:** NEVER interpret Linux load averages (uptime, top, /proc/loadavg) as pure CPU demand or drive CPU autoscaling from them alone without checking runnable vs D-state task metrics.
+- **WHEN:** When diagnosing high Linux load averages or configuring cloud instance autoscaling rules based on load average thresholds.
+- **WHY:** Unlike TENEX and other OSes, Linux since 0.99 patchlevel 14 (Nov 1993) counts TASK_UNINTERRUPTIBLE ("D" state in ps/top) threads blocked on disk I/O, swap, or kernel locks via nr_uninterruptible, so slow storage or lock contention spikes load averages even when CPUs are idle.
+- **PROOF:** Brendan Gregg's "Linux Load Averages: Solving the Mystery", recovering Matthias Urlichs's Oct 29, 1993 kernel/sched.c patch from oldlinux.org archives showing uninterruptible swap/I/O tasks were intentionally folded into Linux load averages. ([source](https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html))
+
+### `HPC-124` — linux_load_average_exponential_damping (`PRIMARY`)
+- **DON'T:** DO NOT treat the 1-, 5-, and 15-minute Linux load average numbers as true arithmetic averages over 1, 5, and 15 minutes or expect a 1-thread saturation run to hit 1.0 at 60 seconds.
+- **WHEN:** When interpreting the magnitude and decay rate of Linux 1/5/15-minute load averages during transient workload spikes or benchmarks.
+- **WHY:** Kernel constants EXP_1, EXP_5, and EXP_15 in include/linux/sched/loadavg.h compute exponentially-damped moving sums of 5-second samples, so historical load lingers well beyond 1, 5, and 15 minutes and a single-threaded CPU-bound loop starting from idle reaches only ~0.62 at the 1-minute mark.
+- **PROOF:** Brendan Gregg's "Linux Load Averages: Solving the Mystery", citing include/linux/sched/loadavg.h (EXP_1=1884, EXP_5=2014, EXP_15=2037) and an empirical idle-to-1-thread experiment reaching ~0.62 after 60 seconds. ([source](https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html))
+
 ### `HPC-005` — floating_point_numerics (`ENCYC`)
 - **DON'T:** DO NOT add small floating-point increments to large-magnitude accumulators assuming uniform numeric spacing across exponents.
 - **WHEN:** Fixed-significand floating-point arithmetic combining values separated by orders of magnitude.
@@ -173,7 +191,7 @@
 - **WHY:** The memory management unit raises a page-fault exception that traps to the operating system kernel to install the virtual mapping and potentially load the page contents from disk backup.
 - **PROOF:** MMU page-fault exception kernel trap and disk-backing load latency ([source](https://en.wikipedia.org/wiki/Page_fault))
 
-## Tier A — Empirical Failure Modes & Postmortems (79)
+## Tier A — Empirical Failure Modes & Postmortems (90)
 
 ### `HPC-038` — nccl_grouped_collective_ordering (`PRIMARY`)
 - **DON'T:** DO NOT assume NCCL command group submission order determines collective execution order or share aliased buffers across concurrent CUDA streams without distinguishing matching from execution semantics.
@@ -606,6 +624,72 @@
 - **WHEN:** When lowering fused Triton kernels that load tl.int64 values, negate them (-tmp0), convert via .to(tl.float32), and apply tl.abs().
 - **WHY:** The fused sequence -tmp0 -> tmp1.to(tl.float32) -> tl.abs(tmp2) miscompiles so that tl.abs fails to clear the negative sign on x=1 (int64), silently storing [-1.0, -1.0, -1.0, -1.0] instead of [1.0, 1.0, 1.0, 1.0].
 - **PROOF:** triton-lang/triton#1337 ("Type conversion and tl.abs produces wrong result", TorchInductor triton_fused__to_copy_abs_neg_0 repro) ([source](https://github.com/triton-lang/triton/issues/1337))
+
+### `HPC-112` — benchmarking_live_verification (`PRIMARY`)
+- **DON'T:** DO NOT run benchmarks in passive "fire-and-forget" mode and present only benchmark output scores without running live OS profiling tools during execution.
+- **WHEN:** When evaluating server platforms, programming stacks, databases, or storage/application vendors via benchmarks.
+- **WHY:** Passive benchmarking frequently measures B while claiming to benchmark A and concluding C, producing impressive comparative bar charts that are wrong or misleading almost every time and drive costly architectural choices.
+- **PROOF:** Brendan Gregg's "Active Benchmarking & Benchmarking Crimes" essay, noting countless slide decks and blog posts with passive bar charts that failed under investigation because no supporting live analysis was performed. ([source](https://www.brendangregg.com/activebenchmarking.html))
+
+### `HPC-113` — benchmarking_bottleneck_attribution (`PRIMARY`)
+- **DON'T:** NEVER accept or publish a benchmark result without identifying the true limiting factor (why it scored X and not 2X) with live tool evidence such as pidstat -t 1 or prstat -mLc 1.
+- **WHEN:** When reporting or reviewing comparative performance benchmark numbers for hardware or software stacks.
+- **WHY:** Without live per-thread CPU or I/O evidence proving what saturated, teams falsely attribute single-threaded client bottlenecks or host CPU limits to the target filesystem, database, or server platform.
+- **PROOF:** Brendan Gregg's "Active Benchmarking" checklist, citing file system benchmarks actually limited by server CPU speed and single-threaded benchmark binaries, proven via Linux "pidstat -t 1" or Solaris "prstat -mLc 1". ([source](https://www.brendangregg.com/activebenchmarking.html))
+
+### `HPC-114` — benchmarking_statistical_validation (`PRIMARY`)
+- **DON'T:** NEVER perform statistical analysis (e.g., in R or CoV checks) on post-run benchmark numbers before active benchmarking with iostat and live tools confirms the target was actually tested.
+- **WHEN:** When analyzing raw benchmark numbers to build confidence intervals or validate performance test conclusions.
+- **WHY:** Applying sound statistical methods to invalid or misdirected benchmark runs makes false conclusions appear mathematically trustworthy, compounding bad decisions unless excessive CoV happens to flag the run as broken.
+- **PROOF:** Brendan Gregg's "Active Benchmarking" section on Statistical Analysis ("iostat first, R later"), warning that sound statistics frequently validate benchmarks that tested the wrong target. ([source](https://www.brendangregg.com/activebenchmarking.html))
+
+### `HPC-115` — benchmarking_steady_state_duration (`PRIMARY`)
+- **DON'T:** DO NOT judge system capacity from brief, transient benchmark executions when a steady-state workload configured to run for hours is needed to analyze all components.
+- **WHEN:** When running an active benchmark to isolate steady-state system limiters across CPUs, disks, and networks.
+- **WHY:** Short runs terminate before steady-state behavior stabilizes and leave insufficient time to run secondary OS diagnostic tools across all hardware and software layers to expose the true bottleneck.
+- **PROOF:** Brendan Gregg's "Active Benchmarking" summary, advising configuring benchmarks to run in a steady state for hours so all involved components can be analyzed live with other tools. ([source](https://www.brendangregg.com/activebenchmarking.html))
+
+### `HPC-116` — benchmarking_source_and_env_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT run a comparative benchmark without first auditing its source code, Makefiles, compiler flags, client/server version parity, resource controls, and network path.
+- **WHEN:** When setting up comparative benchmarks between systems, filesystems, or client-server architectures.
+- **WHY:** Uninspected benchmark builds and environments silently skew results via single-threaded binaries, mismatched client/server software versions, software resource throttles, client-server network bottlenecks, noisy neighbors, or testing raw disk I/O instead of file system I/O.
+- **PROOF:** Brendan Gregg's "Active Benchmarking" Problem Checklist (including his Bonnie++ analysis on SmartOS/illumos and Fedora/Linux), cataloging seven recurring benchmark invalidation traps. ([source](https://www.brendangregg.com/activebenchmarking.html))
+
+### `HPC-117` — systems_performance_triage_use_method (`PRIMARY`)
+- **DON'T:** DO NOT begin a serious server performance investigation by staring at whatever pre-collected dashboard metrics exist and trying to reason backwards.
+- **WHEN:** When triaging a production server performance issue across CPUs, memory, network, storage, controllers, and interconnects.
+- **WHY:** Working backwards from partial pre-existing metrics leaves critical blind spots on uninstrumented resources; iterating every resource for Utilization, Saturation, and Errors solves ~80% of server issues with ~5% effort and converts unknown-unknowns into known-unknowns.
+- **PROOF:** Brendan Gregg's "The USE Method" (modeled on the 1969 Boeing 707 Emergency Checklist), explaining how question-first resource checklists catch bottlenecks missed by metric-first debugging. ([source](https://www.brendangregg.com/usemethod.html))
+
+### `HPC-119` — systems_recoverable_error_blindspot (`PRIMARY`)
+- **DON'T:** DO NOT ignore recoverable hardware or device error counters (NIC late collisions, soft/hard storage errors, correctable CPU cache ECC events) just because requests eventually succeed.
+- **WHEN:** When investigating degraded throughput or latency on servers with redundant device pools or retry-capable I/O paths.
+- **WHY:** Recoverable errors trigger silent operation retries or drop failed devices out of redundant pools, severely degrading overall performance while leaving no fatal application crash to point at the failing component.
+- **PROOF:** Brendan Gregg's "The USE Method" ("Metrics" & "Harder Metrics"), detailing how fifty NIC late collisions, storage soft/hard errors, or correctable CPU cache ECC faults degrade performance invisibly via retries and degraded redundancy. ([source](https://www.brendangregg.com/usemethod.html))
+
+### `HPC-120` — systems_cache_vs_queue_ordering (`PRIMARY`)
+- **DON'T:** DO NOT start bottleneck triage by tuning hardware cache hit rates (such as CPU caches or MMU TLB/TSB) before ruling out systemic queueing resource saturation with the USE Method.
+- **WHEN:** When prioritizing performance diagnostics across CPUs, memory, storage, and hardware caches under heavy load.
+- **WHY:** Unlike service-request queueing resources that suffer severe performance degradation under high utilization and saturation, hardware caches actually improve performance under high utilization, so tuning caches early misses the real systemic bottleneck.
+- **PROOF:** Brendan Gregg's "The USE Method" ("Resource List"), explaining why MMU TLB/TSB and CPU caches are excluded from the initial USE queueing checklist and checked only after systemic bottlenecks are ruled out. ([source](https://www.brendangregg.com/usemethod.html))
+
+### `HPC-121` — systems_interconnect_and_bus_saturation (`PRIMARY`)
+- **DON'T:** DO NOT omit CPU, memory, and I/O interconnects or storage/network controllers from bottleneck checks; map maximum bus bandwidths on a Functional Block Diagram and inspect interconnect counters.
+- **WHEN:** When diagnosing elusive server bottlenecks or designing hardware architectures before physical components are fixed.
+- **WHY:** Interconnect saturation (observable via memory stall cycles, high CPI, or Intel uncore bus counters) cannot be easily fixed in software once deployed—often requiring mainboard upgrades or zero-copy rewrites—whereas annotating bus max bandwidths on a Functional Block Diagram exposes limits before any measurement.
+- **PROOF:** Brendan Gregg's "The USE Method" ("Functional Block Diagram" & "Harder Metrics"), citing Sun Fire V480 bus diagrams and custom counter scripts like "amd64htcpu" for HyperTransport. ([source](https://www.brendangregg.com/usemethod.html))
+
+### `HPC-122` — systems_dual_resource_storage_and_memory (`PRIMARY`)
+- **DON'T:** DO NOT check storage devices solely for I/O busy percent and wait queues while neglecting capacity exhaustion, and DO NOT mistake failed malloc() calls for physical RAM exhaustion.
+- **WHEN:** When auditing storage and memory resources using USE Method metrics on Unix/Linux servers.
+- **WHY:** Storage devices act as both service-request queueing resources (I/O) and population capacity resources, either of which can stall a host; meanwhile, physical memory saturation manifests as anonymous paging, thread swapping, and page scanning, whereas failed malloc() calls usually reflect virtual memory exhaustion.
+- **PROOF:** Brendan Gregg's "The USE Method" ("Resource List", "Metrics", and "Harder Metrics"), distinguishing storage I/O vs capacity bottlenecks and physical paging/swapping vs virtual malloc() errors. ([source](https://www.brendangregg.com/usemethod.html))
+
+### `HPC-125` — linux_load_average_cpu_count_heuristic (`PRIMARY`)
+- **DON'T:** DO NOT automatically diagnose a CPU performance problem simply because Linux load averages exceed the host CPU count, without corroborating with run-queue and I/O metrics.
+- **WHEN:** When triaging alerts triggered because 1/5/15-minute Linux load averages exceed logical CPU count.
+- **WHY:** Because Linux load averages conflate runnable CPU demand with uninterruptible I/O or lock waits and exponentially damp prior spikes, exceeding CPU count is ambiguous on its own and misleads operators into scaling CPUs when I/O or lock contention is the bottleneck.
+- **PROOF:** Brendan Gregg's "Linux Load Averages: Solving the Mystery", explicitly qualifying "higher than your CPU count" as "(it depends)" and noting load averages are difficult to interpret without companion metrics. ([source](https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html))
 
 ### `HPC-027` — cache_coherency (`ENCYC`)
 - **DON'T:** DO NOT place independently read-only or thread-private data inside the same cache block as data actively mutated by another processor.

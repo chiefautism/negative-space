@@ -1,9 +1,9 @@
-# Game Dev, Film & Virtual Economies (`98` constraints)
+# Game Dev, Film & Virtual Economies (`134` constraints)
 
 > Netcode cheats, virtual hyperinflation, development hell & box-office flops  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `MEDIA-001` — anti_cheat_architecture (`PRIMARY`)
 - **DON'T:** NEVER trust the client as authoritative on player movement or pathing outcomes to mask network latency.
@@ -173,6 +173,18 @@
 - **WHY:** Departures from the mandatory statutory forfeiture sequence—verified petition for rule to show cause, ex parte issuance, service on all ownership and security-interest claimants, responsive pleading with affirmative defenses, and a forfeiture hearing—render a dismissal premature and require appellate reversal of the order returning the confiscated property.
 - **PROOF:** In re Forfeiture of the Following Described Property Six Video Draw Poker Machines (Fla. 1st DCA June 9, 1989) (reversing dismissal returning six video draw poker machines, twelve slot machines, five coin-operated slot machines, jewelry, and $602.11) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `MEDIA-128` — retro_video_protocol_blanking (`PRIMARY`)
+- **DON'T:** DO NOT strip horizontal or vertical blanking intervals when implementing or bridging uncompressed video pipelines for retro hardware.
+- **WHEN:** Writing video capture, display drivers, or uncompressed signal processors targeting CRT-era or legacy broadcast video protocols.
+- **WHY:** Over decades of protocol evolution, engineers packed essential non-pixel payloads—audio, subtitles, timecode, remote-control signals, and metadata—into the blanking intervals; dropping blanking breaks downstream audio, sync, and metadata decoding.
+- **PROOF:** HN veteran simias in "Making a Game Boy game in 2017" thread warns that uncompressed video protocols still depend on CRT horizontal and vertical blanking periods to carry embedded audio, subtitles, timecode, and metadata. ([source](https://news.ycombinator.com/item?id=15884051))
+
+### `MEDIA-130` — gameboy_cartridge_boot_trademark (`PRIMARY`)
+- **DON'T:** DO NOT ship a Game Boy ROM for real hardware without the Nintendo boot-logo bytes, and NEVER sell physical carts without clearing that trademark risk.
+- **WHEN:** Building and commercially manufacturing physical homebrew cartridges intended to boot on unmodified original Game Boy consoles.
+- **WHY:** The Game Boy's internal boot ROM reads the cartridge header's Nintendo logo and compares it byte-for-byte against its stored logo, halting execution completely on mismatch—forcing physical releases to embed and distribute Nintendo's trademarked logo.
+- **PROOF:** HN veteran Lyrkan in "Making a Game Boy Game in 2017" thread details how real Game Boy hardware halts boot unless the cartridge provides an exact matching Nintendo logo, creating trademark/legal risk for commercial cart sales. ([source](https://news.ycombinator.com/item?id=20001151))
+
 ### `MEDIA-003` — entertainment_finance (`ENCYC`)
 - **DON'T:** NEVER sign film, television, music, or video profit-sharing or royalty agreements defined against "net profit" rather than gross revenue.
 - **WHEN:** Profit-participation, royalty, or co-financing contracts between entertainment studios/distributors and talent, producers, or external investors.
@@ -233,7 +245,7 @@
 - **WHY:** External cash-out markets convert randomized paid drops into de facto wagering instruments, crossing statutory definitions of gambling and triggering national gambling-law regulation and legal liability.
 - **PROOF:** Global regulatory crackdowns classifying loot boxes linked to youth exposure and gray-market skin gambling under national gambling laws. ([source](https://en.wikipedia.org/wiki/Loot_box))
 
-## Tier A — Empirical Failure Modes & Postmortems (49)
+## Tier A — Empirical Failure Modes & Postmortems (75)
 
 ### `MEDIA-021` — anti_cheat_architecture (`PRIMARY`)
 - **DON'T:** DO NOT expose an atomic REST API backend for a browser strategy/simulation game and expect client-side anti-bot defenses to stop automation.
@@ -451,6 +463,162 @@
 - **WHY:** Exposing an opponent's IP address allows malicious players to launch direct denial-of-service (DoS) attacks against their opponent's connection, knocking them offline to force a disconnect forfeit.
 - **PROOF:** Online CCG PvP production postmortem where leaked peer IP addresses enabled targeted DoS disconnect wins ([source](https://gamedev.stackexchange.com/questions/809/how-do-should-mmos-handle-disconnection-during-pvp))
 
+### `MEDIA-100` — cursed_problem_design_triage (`PRIMARY`)
+- **DON'T:** NEVER keep attempting a direct, compromise-free solution when two core player promises cannot coexist in the same design.
+- **WHEN:** When confronting a recurring design conflict where two essential player experiences are mutually incompatible ('cursed problem').
+- **WHY:** Cursed problems have no direct solution as posed; trying to satisfy both incompatible promises leaves you chasing an impossible fix instead of cutting the Gordian knot by tilting the design and giving up part of one promise.
+- **PROOF:** Alex Jaffe (Riot Games R&D / UW computational game balancing PhD), GDC talk 'Cursed Problems in Game Design', defining cursed problems as unsolvable conflicts between core player promises requiring a Gordian-knot workaround. ([source](https://www.youtube.com/watch?v=8uE6-vIi1rQ))
+
+### `MEDIA-101` — multiplayer_brawler_combat_design (`PRIMARY`)
+- **DON'T:** DO NOT combine fighting-game mechanical execution and competitive 'play-to-win' integrity inside a multiplayer free-for-all brawler.
+- **WHEN:** When designing a 3+ player free-for-all brawler where players are promised both deep combat mastery and a competitive winner-take-all outcome.
+- **WHY:** In a free-for-all, politics—identifying the best fighter, ganging up via temporary alliances, playing down your strength, and betraying allies late—is the game-theoretically optimal strategy, causing social manipulation rather than combat skill to decide the winner.
+- **PROOF:** Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design' (citing Elias, Garfield & Gutschera's 'Characteristics of Games'), analyzing why a competitive free-for-all martial arts brawler breaks combat mastery. ([source](https://www.youtube.com/watch?v=8uE6-vIi1rQ))
+
+### `MEDIA-102` — party_brawler_randomness_tuning (`PRIMARY`)
+- **DON'T:** DO NOT enforce strict deterministic 'best-skill-always-wins' rules in a 4-player brawler when you need to defuse free-for-all politics.
+- **WHEN:** When adapting a chaotic multiplayer brawler (like 4-player Super Smash Bros. party mode rather than 1v1 no-items Final Destination) to keep play fun.
+- **WHY:** Guaranteeing that pure combat skill decides a 4-player brawl invites anti-leader ganging up and unfulfillable promises; weakening both combat-control and win-guarantee promises by injecting random items, stage hazards, and Smash Balls creates a fulfillable box of constraints.
+- **PROOF:** Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design', contrasting 4-player Super Smash Bros. party mode with random items, stage hazards, and Smash Balls against 1v1 no-items Final Destination. ([source](https://www.youtube.com/watch?v=8uE6-vIi1rQ))
+
+### `MEDIA-103` — game_production_scope_leadership (`PRIMARY`)
+- **DON'T:** DO NOT keep a development team iterating for months or years on a 'perfect' fix once a conflict between core player promises is identified.
+- **WHEN:** When a game designer or lead is repeatedly failing to reconcile two core experiential goals during active team production.
+- **WHY:** Unlike solvable 'pearl diving' problems, chasing a nonexistent direct solution to a cursed problem keeps the designer wandering the desert for years and drags an entire team of teammates through wasted production cycles.
+- **PROOF:** Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design', warning against designers wandering the desert for years looking for a perfect fix while dragging a whole team of teammates along. ([source](https://www.youtube.com/watch?v=8uE6-vIi1rQ))
+
+### `MEDIA-104` — game_design_reference_analysis (`PRIMARY`)
+- **DON'T:** DO NOT treat a hit game's commercial success as proof that its underlying promise conflict was solved or safe to transplant.
+- **WHEN:** When using acclaimed, commercially successful games as design references to justify combining conflicting mechanics.
+- **WHY:** Even great, successful games can suffer heavily from a failed player promise or succeed only because of specific sacrifices they made; assuming the contradiction was solved causes you to import an unworkable conflict into a different game.
+- **PROOF:** Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design', noting that even great, successful games can suffer in a large way from a failed promise. ([source](https://www.youtube.com/watch?v=8uE6-vIi1rQ))
+
+### `MEDIA-105` — game_art_curriculum_scoping (`PRIMARY`)
+- **DON'T:** DO NOT scope an introductory 10-week 3D modeling or game-art course around maximizing finished portfolio output like photographic interiors plus two high-detail characters.
+- **WHEN:** When setting project deliverables for novice students in a 10-week introductory 3D modeling or game-art course.
+- **WHY:** Forcing production-level portfolio volume (full photographic room interiors and two high-detail characters) onto beginners inside a 10-week intro timeline causes severe scope overload that leaves students unable to sleep.
+- **PROOF:** Jason Wiser (Tufts University / Yaya Play Games, 25-year educator), GDC talk 'How to Teach 5 Semesters of Game Design in 1 Class', reflecting on how his early Art Institutes 10-week intro 3D modeling courses over-scoped portfolio deliverables and left students sleepless. ([source](https://www.youtube.com/watch?v=uoc0U-WsPa0))
+
+### `MEDIA-107` — indie_sensitive_history_launch (`PRIMARY`)
+- **DON'T:** DO NOT debut a tiny unproven studio's heavy, sensitive historical IP as a full-scale commercial flagship without first testing reception with a free short teaser.
+- **WHEN:** When a micro-studio or solo developer is preparing a large multi-system narrative game centered on difficult history such as colonial slavery.
+- **WHY:** Launching straight into a massive paid puzzle game (like Cassius) risks overwhelming or alienating players unprepared for the subject; shipping a compact free narrative teaser (like Blackhaven, modeled on Marie's Room) gently introduces the topic and validates reception.
+- **PROOF:** James Coltrane (Founder & Lead Developer at Historiated Games, History PhD) in GDC postmortem 'Blackhaven: Designing Two Centuries of Difficult History in One Free Game', explaining why Blackhaven preceded Cassius. ([source](https://www.youtube.com/watch?v=PZo5XzF-3xQ))
+
+### `MEDIA-108` — solo_dev_historical_collaboration (`PRIMARY`)
+- **DON'T:** DO NOT author a historically sensitive narrative game purely in solo isolation without bringing domain scholars into the story-crafting loop.
+- **WHEN:** When a solo developer handles all art, coding, and audio on a project depicting contested history such as slavery in 18th-century Virginia.
+- **WHY:** Working in technical isolation leaves blind spots around historical erasure—such as heritage sites obscuring the 40-50% enslaved population—so even a one-person implementation pipeline requires scholar collaborators to anchor the narrative accurately.
+- **PROOF:** James Coltrane (Historiated Games) in GDC 'Blackhaven Postmortem', noting that despite solo coding, art, and audio, crafting the story of Blackhaven and Cassius relied on a team of fellow scholars. ([source](https://www.youtube.com/watch?v=PZo5XzF-3xQ))
+
+### `MEDIA-109` — indie_environment_art_scoping (`PRIMARY`)
+- **DON'T:** DO NOT default to monumental, grand-scale museum architecture when building contemporary institutional interiors on a tight solo-dev material budget.
+- **WHEN:** When modeling present-day public buildings, regional museums, or historic sites with limited 3D art and material production capacity.
+- **WHY:** Video-game museum tropes favor monumental halls that inflate bespoke material costs and break realism for real regional sites; researching cost-effective early-1970s architecture and mundane, dated details cuts material overhead while grounding the environment.
+- **PROOF:** James Coltrane in GDC 'Blackhaven Postmortem', describing how researching cost-effective 1970s dull museum architecture avoided expensive monumental game-museum materials. ([source](https://www.youtube.com/watch?v=PZo5XzF-3xQ))
+
+### `MEDIA-111` — indie_genre_positioning (`PRIMARY`)
+- **DON'T:** DO NOT commit a small team to building a traditional RPG purely out of personal genre fandom without a distinct central mechanical differentiator.
+- **WHEN:** When greenlighting a new indie title in a crowded, mature genre already dominated by beloved classics.
+- **WHY:** Personal love for RPGs without a clear differentiating pillar—such as modeling human psychological frailty rather than bigger shoulder pads and glowing swords—leaves a small studio competing head-to-head against massive incumbents with no reason to stand out.
+- **PROOF:** Tyler Sigman (Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', recounting how he and Chris Bourassa refused to make an RPG unless a novel hook ('the sword arm, not the sword') made it stand out. ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-112` — rpg_system_scope_containment (`PRIMARY`)
+- **DON'T:** DO NOT build deep crafting or complex gear-loot progression systems in a small-team RPG that already relies on innovative core mechanics.
+- **WHEN:** When a small studio must deliver baseline 'cost of entry' RPG pillars (combat, leveling, quests, monsters) alongside novel hooks like Afflictions and torchlight.
+- **WHY:** Baseline RPG expectations already create unexpected scope; layering complex crafting and loot trees starves the signature hook of tuning time and risks 'over-seasoning the stew' until a single broken system ruins the mix, whereas linear level 1-to-5 upgrades suffice.
+- **PROOF:** Tyler Sigman (Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', explaining why Red Hook cut crafting and deep loot in favor of linear level 1-to-5 weapon/armor upgrades to protect the Affliction system. ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-113` — emergent_narrative_rpg_design (`PRIMARY`)
+- **DON'T:** DO NOT add extensive NPC dialogue trees, heavy exposition lore, or intricate scripted questlines to a game designed for emergent player stories.
+- **WHEN:** When building a roguelike-inspired RPG where players are meant to construct personal survival stories around their party across runs.
+- **WHY:** Force-feeding authored dialogue (such as talking to an Abbot before every town treatment) and dense lore bloats production scope and crowds out the player's own imagination, actively undermining emergent narrative around archetypal heroes.
+- **PROOF:** Tyler Sigman (Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', citing Chris Bourassa's strict cuts to dialogue trees (no chatting with the Abbot), heavy lore, and quest depth ('10 wolf pelts' equivalents). ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-114` — design_direction_scope_control (`PRIMARY`)
+- **DON'T:** DO NOT insert spontaneous 'shower idea' features into a multi-system game mid-production without gating them against an upfront creative direction.
+- **WHEN:** When managing a complex cloud of interconnected RPG systems and experiencing mid-development inspiration for cool new mechanics.
+- **WHY:** Unfiltered cool ideas trigger runaway feature creep that overwhelms a small team wrangling existing dependencies; without a rigid upfront creative direction acting as a gatekeeper, tempting additions destabilize the systemic balance.
+- **PROOF:** Tyler Sigman (Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', describing how an early, strong creative direction enabled resisting tempting 'wake up and have a shower' feature creep. ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-116` — psychological_mechanic_inspiration (`PRIMARY`)
+- **DON'T:** DO NOT source inspiration solely from existing video games when designing a human-behavior or psychological morale system.
+- **WHEN:** When inventing a character-driven systemic hook around panic, breakdown, or courage under extreme scarcity and danger.
+- **WHY:** Relying purely on existing video game tropes yields derivative stat mechanics rather than resonant human behavior; mining lived experience (management, relationships) and war/survival drama (like Band of Brothers' Buck Compton and Aliens' Hudson/Ripley) grounds character reactions authentically.
+- **PROOF:** Tyler Sigman (Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', noting the Affliction system came from lived experience (management, relationships) and war/sci-fi films like Band of Brothers and Aliens rather than games. ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-118` — playtesting_feedback_interpretation (`PRIMARY`)
+- **DON'T:** DO NOT treat "this isn't fun" playtest feedback as a prescription for the fix, or rely on an unrepresentative playtester sample.
+- **WHEN:** Evaluating prototype gameplay mechanics during playtesting sessions to decide what design changes to implement.
+- **WHY:** Unrepresentative testers skew signal toward personal tastes rather than your target audience, and noticing a dead spot only flags a symptom without revealing the root design fix, causing teams to thrash on the wrong mechanics.
+- **PROOF:** HN veteran ekianjo in "An Analysis of 155 Postmortems from Game Development" thread warns that playtesting requires representative sampling and never directly tells you the right solution to fix unfun mechanics. ([source](https://news.ycombinator.com/item?id=11843992))
+
+### `MEDIA-119` — game_task_effort_estimation (`PRIMARY`)
+- **DON'T:** DO NOT estimate game-programming task duration from expected code size before you have figured out the exact algorithm and instructions.
+- **WHEN:** Scoping engineering tickets or milestones for novel gameplay systems, engine features, or unsolved technical tasks.
+- **WHY:** Typing the final instructions scales linearly with code size, but discovering what the correct instructions need to be is effectively unknowable in advance like the halting problem, turning naive size-based schedules into guaranteed misses.
+- **PROOF:** HN veteran knucklesandwich in "An Analysis of 155 Postmortems from Game Development" thread explains that implementation time splits into linear typing cost plus unknowable instruction-discovery cost. ([source](https://news.ycombinator.com/item?id=11843992))
+
+### `MEDIA-121` — core_loop_playtest_pruning (`PRIMARY`)
+- **DON'T:** DO NOT keep an unfun mechanic in your build hoping polish will rescue it; playtest continuously and delete what isn't fun.
+- **WHEN:** Iterating on core gameplay loops and prototypes from initial vertical slice through production.
+- **WHY:** Leaving tedious or unrewarding interactions intact buries the core loop under dead weight and wastes production effort polishing broken systems instead of pruning them early.
+- **PROOF:** HN veteran sillysaurus3 in "An Analysis of 155 Postmortems from Game Development" thread cites Notch's continuous play-and-cut workflow: play the game, remove whatever isn't fun, and repeat from start to finish. ([source](https://news.ycombinator.com/item?id=11843992))
+
+### `MEDIA-122` — multiplayer_competitive_balance (`PRIMARY`)
+- **DON'T:** DO NOT balance or redesign a multiplayer game primarily around casual player feedback while ignoring your most competitive tournament players.
+- **WHEN:** Prioritizing balance patches, skill-ceiling changes, and post-launch tuning for any competitive or multiplayer game.
+- **WHY:** Casual players rarely feel or care deeply about granular mechanical changes, whereas high-skill competitive players forming tournaments are the lifeblood whose scene sustains the game long after its initial commercial shelf-life expires.
+- **PROOF:** HN veteran sillysaurus3 in "An Analysis of 155 Postmortems from Game Development" thread warns multiplayer devs to take feedback from tournament-forming competitive players because the competitive scene carries a game past its shelf-life. ([source](https://news.ycombinator.com/item?id=11843992))
+
+### `MEDIA-123` — digital_media_drm_distribution (`PRIMARY`)
+- **DON'T:** DO NOT ship paid digital game books, ebooks, or media assets with restrictive DRM that blocks buyers from cross-device offline use.
+- **WHEN:** Publishing technical gamedev books, digital manuals, or downloadable media products for paying customers.
+- **WHY:** When DRM blocks legitimate owners from format-shifting or reading across devices—actions that are trivial on pirated copies—paying customers either resent the friction, demand DRM-free premiums, or download pirated versions of products they already bought.
+- **PROOF:** HN veterans unkown-unknowns and taway_1212 in "Game Engine Black Book Postmortem" thread explain that restrictive DRM drives paying customers to download pirated copies just to gain basic cross-device usability. ([source](https://news.ycombinator.com/item?id=15198095))
+
+### `MEDIA-125` — timeboxed_release_scope_control (`PRIMARY`)
+- **DON'T:** DO NOT keep unbuilt post-deadline feature ideas inside your active release TODO list during a time-boxed game jam or monthly ship cycle.
+- **WHEN:** Approaching the end of a strict shipping deadline such as a 1-month One Game a Month milestone or game jam.
+- **WHY:** Mixing future ambitions into the current release list stalls execution on upfront planning when time runs out; failing to split a separate "v2 past the deadline" backlog prevents you from improvising a shippable cut in the final days.
+- **PROOF:** HN veteran dovyski in "Post mortem of my one game a month" thread kept two separate TODO lists with most items pushed to "v2 past the deadline" so he could improvise and ship before month-end. ([source](https://news.ycombinator.com/item?id=8756157))
+
+### `MEDIA-126` — multiplayer_network_engineering_scope (`PRIMARY`)
+- **DON'T:** DO NOT budget networked multiplayer game development as comparable to single-player games or standard business software.
+- **WHEN:** Estimating engineering complexity, staffing, or timelines before adding online multiplayer to an indie or commercial game.
+- **WHY:** Single-player games are already roughly 10x harder to build than normal applications, and networked applications add another ~10x multiplier in state synchronization, edge cases, and failure modes, sinking naive schedules.
+- **PROOF:** HN veteran zackmorris (25 years building indie games since Mac Plus) in "Post mortem of my one game a month" thread observes games are >=10x harder than normal apps and networked apps are >=10x harder than games. ([source](https://news.ycombinator.com/item?id=8756157))
+
+### `MEDIA-127` — platform_os_api_longevity (`PRIMARY`)
+- **DON'T:** DO NOT couple core game architecture directly to native Mac or iOS OS APIs without an isolating abstraction layer.
+- **WHEN:** Building long-lived indie games or engine foundations targeting Apple desktop or mobile operating systems.
+- **WHY:** Unlike core 3D rendering concepts that remain stable for decades, OS interfaces are a moving target; native Mac and iOS game code written directly against platform APIs before ~2010 became almost completely unusable within a few OS generations.
+- **PROOF:** HN veteran zackmorris in "Post mortem of my one game a month" thread notes that while 3D math stayed easy and stable, virtually all Mac/iOS code he wrote before ~2010 became unusable due to shifting OS APIs. ([source](https://news.ycombinator.com/item?id=8756157))
+
+### `MEDIA-129` — low_res_pixel_art_ideation (`PRIMARY`)
+- **DON'T:** DO NOT freehand-sketch 8x8 or 16x16 pixel-art sprites or UI icons on ungridded paper before moving into pixel editors.
+- **WHEN:** Designing tiny retro sprites, tilemaps, or icon assets for constrained displays like Game Boy or low-resolution pixel games.
+- **WHY:** Freehand sketching hides exact pixel quantization boundaries, leading you to invent curves and silhouettes that collapse into illegible blobs when constrained down to an 8x8 or 16x16 grid.
+- **PROOF:** HN veteran derefr in "Making a Game Boy Game in 2017" thread advises against freehand-sketching 8x8 or 16x16 sprites and recommends using graph paper sketchbooks to enforce grid constraints during ideation. ([source](https://news.ycombinator.com/item?id=20001151))
+
+### `MEDIA-131` — llm_game_state_grounding (`PRIMARY`)
+- **DON'T:** DO NOT prompt an LLM to generate postmortem commentary on a game position without injecting raw Monte Carlo or engine simulation data.
+- **WHEN:** Building AI game-analysis tools, post-game explainers, or automated coaching skills for board or strategy games.
+- **WHY:** Without concrete simulation metrics and search evaluations inside the prompt, the LLM guesses board dynamics from surface patterns and fabricates plausible-sounding but factually false tactical evaluations.
+- **PROOF:** HN veteran cdelsolar (author of Scrabble AI Macondo) in "Show HN: A Claude Code skill to analyze your chess games" thread notes his explainer avoids hallucinating only because prompts include raw Monte Carlo simulation data. ([source](https://news.ycombinator.com/item?id=49857528))
+
+### `MEDIA-133` — llm_tactical_search_delegation (`PRIMARY`)
+- **DON'T:** DO NOT force an LLM to compute or step through detailed tactical move lines itself instead of extracting themes from an external search tree.
+- **WHEN:** Engineering LLM-powered game postmortem workflows that explain why one move works in one variation and fails in another.
+- **WHY:** Directly forcing LLMs to inspect tactical lines in-context breaks down on concrete move nuances; reliable explanation requires comparing pre-computed branches from an external search tree, which also demands heavy token budgets.
+- **PROOF:** HN veteran Bootvis in "Show HN: A Claude Code skill to analyze your chess games" thread reports that forcing the model to look at lines in detail failed, requiring search-tree extraction and compare-and-contrast across variants. ([source](https://news.ycombinator.com/item?id=49857528))
+
+### `MEDIA-134` — llm_quiet_position_product_viability (`PRIMARY`)
+- **DON'T:** DO NOT build a commercial game-coaching product assuming off-the-shelf LLMs plus engine lines can accurately explain quiet positional choices.
+- **WHEN:** Validating product feasibility for AI strategy coaches where users need guidance in non-tactical, slow-burn positions.
+- **WHY:** Even when supplied with deep, accurate Stockfish evaluations, general-purpose LLMs fail to accurately articulate subtle strategic trade-offs in quiet positions, and solving it likely requires $100k to millions in custom post-training.
+- **PROOF:** HN veteran jeremyjh in "Show HN: A Claude Code skill to analyze your chess games" thread recounts trying to build a product around this idea and failing on quiet positions despite deep engine analysis, estimating $100k-$1M+ in post-training to even test viability. ([source](https://news.ycombinator.com/item?id=49857528))
+
 ### `MEDIA-025` — console_release_qa (`ENCYC`)
 - **DON'T:** DO NOT launch a multi-platform AAA game with severe bugs and glitches on baseline legacy consoles expecting post-launch patches to contain the fallout.
 - **WHEN:** Simultaneous cross-generation console launches where last-gen hardware builds (e.g., PS4, Xbox One) ship in an unverified, defect-heavy state.
@@ -529,7 +697,7 @@
 - **WHY:** Twisting progression loops to pressure box purchases creates pay-to-win competitive imbalances and degrades core game design, provoking intense backlash from players who already paid full retail price.
 - **PROOF:** Star Wars Battlefront II and mid-to-late-2010s full-priced titles whose pay-to-win loot box systems drew severe anti-consumer backlash. ([source](https://en.wikipedia.org/wiki/Loot_box))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (11)
+## Tier B — Behavioral, Cognitive & Social Mechanics (19)
 
 ### `MEDIA-047` — economy_item_design (`PRIMARY`)
 - **DON'T:** NEVER include rare, irreplaceable one-shot powerups in an RPG or action game expecting players to save them for and use them at a satisfying climax.
@@ -590,6 +758,54 @@
 - **WHEN:** Trying to avoid implementing lag compensation in real-time multiplayer via local acknowledgment feedback.
 - **WHY:** Playing an immediate click, voice line, or windup animation only hides server round-trip latency when player inputs are infrequent relative to wait time; in high-frequency continuous steering or aiming, server confirmation delay remains acutely perceptible unless mechanics are abstracted to pathing, target selection, or discrete turns.
 - **PROOF:** Perceptual latency-masking failure boundary between low-frequency command abstraction (pathing/target selection) and continuous steering/aiming ([source](https://gamedev.stackexchange.com/questions/48881/tricks-in-game-mechanics-to-avoid-dealing-with-network-lag-compensation))
+
+### `MEDIA-099` — player_promise_expectation_management (`PRIMARY`)
+- **DON'T:** DO NOT assume players only expect what you explicitly intended or marketed once you expose mechanics or systems to them.
+- **WHEN:** When introducing even a small set of simple mechanics or systems to players in a prototype or game.
+- **WHY:** Players immediately infer specific experiential obligations from a few mechanics alone and believe the game owes them that experience; ignoring these unintended implicit promises creates hidden conflicts with your intended design.
+- **PROOF:** Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design' (citing Zack McClendon's 'Welcome to the Yard Sale'), noting that even simple mechanics immediately cause players to believe the game owes them something specific whether intended or not. ([source](https://www.youtube.com/watch?v=8uE6-vIi1rQ))
+
+### `MEDIA-106` — game_design_cross_genre_hiring (`PRIMARY`)
+- **DON'T:** DO NOT restrict game design hiring filters or mechanics research to a single genre, such as demanding 15 years of RTS-only experience.
+- **WHEN:** When staffing design teams or inventing new systemic features for an established genre title like an MMORPG or MOBA.
+- **WHY:** Single-genre tunnel vision traps designers inside legacy conventions and blocks breakthrough features that originate in unrelated genres, such as World of Warcraft adapting its mailbox system from Animal Crossing.
+- **PROOF:** Tom Cadwell (VP of Game Design at Riot Games, League of Legends Design Director) in GDC talk 'Level Up Your Game: The Untapped Potential of Roguelikes', citing 15-year RTS job ads and World of Warcraft's Animal Crossing-inspired mailbox system. ([source](https://www.youtube.com/watch?v=IE19Te46kYc))
+
+### `MEDIA-110` — player_onboarding_punishing_games (`PRIMARY`)
+- **DON'T:** DO NOT rely on startup warning screens or upfront text tutorials to prepare players for punishing mechanics or permanent character loss.
+- **WHEN:** When onboarding players into a high-attrition tactical RPG where RNG, stress, and permanent hero loss are core to the experience.
+- **WHY:** Players reflexively skip startup notices ('no one reads tutorials'), so text warnings never prevent player shock or rage when a hero dies—the screen functions strictly as a developer receipt to point back to later, not as effective onboarding.
+- **PROOF:** Tyler Sigman (Co-founder & Design Director, Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', showing the game's startup warning screen alongside streamer Ezekiel_III's shocked death reaction. ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-115` — game_design_team_cognitive_split (`PRIMARY`)
+- **DON'T:** DO NOT force a systems designer actively balancing spreadsheets to simultaneously drive open-ended creative ideation in the same workflow.
+- **WHEN:** When dividing creative and detail-design responsibilities between co-leads on a systems-heavy game.
+- **WHY:** Spreadsheet modeling and parameter wrangling consume total analytical bandwidth ('cannot spreadsheet and think about anything else at the same time'), whereas visual drawing permits parallel conceptual thinking—requiring a deliberate back-and-forth handoff between ideation and detail design.
+- **PROOF:** Tyler Sigman (Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', contrasting Chris Bourassa drawing while ideating with Sigman's inability to ideate while spreadsheeting. ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-117` — stress_vs_mental_illness_framing (`PRIMARY`)
+- **DON'T:** DO NOT conflate situational human stress-response mechanics with clinical mental health or mental illness diagnoses.
+- **WHEN:** When designing, naming, and communicating RPG affliction, resolve-check, or combat-trauma systems to players.
+- **WHY:** Equating acute situational breakdown under impossible pressure (starvation, darkness, dying allies) with clinical mental illness misframes the core mechanic—turning a wargame-style morale system about human limits under stress into an inaccurate medical representation.
+- **PROOF:** Tyler Sigman (Red Hook Studios) in GDC 'Darkest Dungeon: A Design Postmortem', explicitly stating Darkest Dungeon is about the human response to stress, not mental illness, and that those are very different things. ([source](https://www.youtube.com/watch?v=0IUaGQhlPwo))
+
+### `MEDIA-120` — agile_production_scheduling (`PRIMARY`)
+- **DON'T:** DO NOT give concrete time estimates for unbuilt features under Agile workflows; track a prioritized TODO list and monitor expectations instead.
+- **WHEN:** Managing sprint commitments, producer check-ins, or milestone planning in a game studio or software team.
+- **WHY:** Any estimate given last week hardens into a binding duty: missing it damages credibility and pressures devs into rushed hacks that compound future rework, while finishing early simply increases next sprint's load, and sandbagging eventually gets exposed.
+- **PROOF:** HN veteran FatalBaboon in "An Analysis of 155 Postmortems from Game Development" thread warns that Agile estimates become rigid duties ("Agile is Fordism") and recommends TODO lists without timing estimates. ([source](https://news.ycombinator.com/item?id=11843992))
+
+### `MEDIA-124` — indie_game_completion_accountability (`PRIMARY`)
+- **DON'T:** DO NOT attempt to finish an indie or hobby game in total isolation without engaging a peer shipping community like Pyweek or 1GAM.
+- **WHEN:** Starting a solo or small-team indie game project where self-motivation and tool selection determine whether you ever ship.
+- **WHY:** Working privately removes external accountability and peer tool discovery, causing completion rates to crater—practitioner experience puts finishing odds around 1% solo versus 90% inside an active jam or monthly shipping community.
+- **PROOF:** HN veteran jseutter in "Post mortem of my one game a month" thread reports Pyweek community participation raised finishing probability from ~1% to ~90% and surfaced critical tooling like Pyglet via IRC. ([source](https://news.ycombinator.com/item?id=8756157))
+
+### `MEDIA-132` — llm_positional_commentary_verification (`PRIMARY`)
+- **DON'T:** DO NOT trust fluent LLM strategic or positional game commentary without verifying the claims against a strong engine or master-level player.
+- **WHEN:** Reviewing AI-generated plans, pawn-structure explanations, or strategic assessments in chess or complex strategy games.
+- **WHY:** LLMs produce highly convincing prose about camp plans and named structures learned from training text that mask subtle positional errors, leaving weaker players unable to spot bad strategic advice without engine verification.
+- **PROOF:** HN veteran brumar (author of chess-postmortem-skills) in "Show HN: A Claude Code skill to analyze your chess games" thread admits the model's positional plans sound convincing yet require Stockfish or a much stronger player to verify accuracy. ([source](https://news.ycombinator.com/item?id=49857528))
 
 ### `MEDIA-052` — launch_communications (`ENCYC`)
 - **DON'T:** DO NOT go radio silent on public player communication in the months immediately following a feature-deficient or controversial launch.

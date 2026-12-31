@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`85` constraints)
+# Supply Chain & Logistics Operations (`97` constraints)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
 
 ### `OPS-003` — aviation_accidents (`PRIMARY`)
 - **DON'T:** DO NOT abandon deep-ocean blackbox recovery searches solely on the assumption that multi-year saltwater immersion has rusted away the recorder data.
@@ -221,6 +221,18 @@
 - **WHY:** Losing your downstream power customer and shutting down electricity generation reduces pipeline gas flow but does not automatically extinguish your diversion commitment or entitle you to summary judgment dismissing the utility's breach complaint when peak curtailment hits.
 - **PROOF:** St. Lawrence Gas Co. v. Power City Partners, L.P. (N.Y. App. Div. 2000): New York trial court denied Power City Partners' summary judgment motion to dismiss St. Lawrence Gas's complaint after Dec 1998 peak diversion notice was unmet following June 1998 plant shutdown. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `OPS-087` — cdn_subresource_integrity (`PRIMARY`)
+- **DON'T:** DO NOT omit HTML Subresource Integrity (`integrity`) hashes on external CDN script tags merely because the CDN serves multiple feature combinations.
+- **WHEN:** When embedding third-party JavaScript bundles (such as feature-flagged polyfill services) from external CDNs in production HTML.
+- **WHY:** Without `integrity` pinning, any upstream compromise or malicious domain sale injects arbitrary JavaScript into 100K+ downstream sites; the HTML `integrity` attribute accepts multiple space-separated hashes so valid feature-combination outputs can still be pinned.
+- **PROOF:** HN Veteran tentacleuno in the Polyfill supply chain attack (100K+ sites) thread, citing MDN Subresource Integrity support for multiple hash values per feature combination. ([source](https://news.ycombinator.com/item?id=40791829))
+
+### `OPS-094` — package_manager_sandboxing (`PRIMARY`)
+- **DON'T:** DO NOT run `npm`, `pip`, or daily developer CLI tools directly on an unsandboxed host filesystem with unrestricted internet access when they only need the current working directory.
+- **WHEN:** When installing packages or executing everyday build/package-manager commands (`npm`, `pip`, etc.) inside a project repo.
+- **WHY:** Unsandboxed package installs grant arbitrary post-install scripts read/write access to home-directory secrets and outbound network exfiltration; wrapping commands in `bubblewrap` scoped to the current directory without internet access cuts off lateral host compromise.
+- **PROOF:** HN Veteran johntash in the Bitwarden CLI Checkmarx supply chain compromise thread, recommending wrapping `npm`/`pip` and daily commands in `bubblewrap` confined to the working directory and offline. ([source](https://news.ycombinator.com/item?id=47876043))
+
 ### `OPS-001` — aerospace_engineering (`ENCYC`)
 - **DON'T:** DO NOT use flammable materials in an aircraft's concealed or structural assemblies.
 - **WHEN:** Commercial aircraft structural design, material specification, and airworthiness certification.
@@ -311,7 +323,7 @@
 - **WHY:** When one component fails, its workload automatically redistributes onto adjacent nodes; without spare capacity margin, those neighbors exceed their failure thresholds and trip in turn, driving a positive-feedback cascade across the entire interconnected system.
 - **PROOF:** 'When this happens, other parts must then compensate for the failed component. This in turn overloads these nodes, causing them to fail as well, prompting additional nodes to fail one after another... a single point of failure (SPF) on a fully loaded or slightly overloaded [system].' ([source](https://en.wikipedia.org/wiki/Cascading_failure))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (40)
 
 ### `OPS-033` — aviation_accident_reconstruction (`PRIMARY`)
 - **DON'T:** DO NOT treat news-media flight-path graphics or raw single-arc satellite ping sketches as valid crash trajectory solutions.
@@ -438,6 +450,66 @@
 - **WHEN:** Designing governance, procurement, or security-remediation policies for multi-tier IoT/SOHO hardware ecosystems.
 - **WHY:** Because kernel lock-in originates in upstream SoC SDKs rather than downstream brand packaging, regulatory compliance alone fails to lift the anchor; empirical analysis of regulations, social media, and community efforts showed viable mitigation only when SoC vendors engaged with communities on kernel upgradation.
 - **PROOF:** Anchors that Don't Lift: Understanding Supply Chain Driven Kernel Lock-In and Governance-Mediated Mitigation Strategies in SOHO Devices (arXiv:2606.11175v1) — governance analysis of regulations, social media, and community efforts across 306 SOHO devices. ([source](http://arxiv.org/abs/2606.11175v1))
+
+### `OPS-086` — js_dependency_vendoring (`PRIMARY`)
+- **DON'T:** DO NOT pull dozens of microscopic third-party npm packages for small utilities when a few complete, community-backed libraries or vendored files can solve the problem.
+- **WHEN:** When selecting third-party dependencies for client-side web applications or production JavaScript builds.
+- **WHY:** Micro-package dependency sprawl multiplies unvetted external maintainers in client-side code where OS-level boundaries no longer isolate user data, turning a single compromised utility package into mass data exfiltration.
+- **PROOF:** HN Veteran skydhash in the Polyfill supply chain attack (100K+ sites) thread, contrasting vendoring small odd dependencies and using complete community-backed libraries against npm micro-package sprawl. ([source](https://news.ycombinator.com/item?id=40791829))
+
+### `OPS-088` — solo_maintainer_dependency_risk (`PRIMARY`)
+- **DON'T:** DO NOT rely on an unvetted single-developer external service at 100K+-site production scale without ownership-transfer monitoring or self-hosted fallbacks.
+- **WHEN:** When production websites or build pipelines embed critical third-party infrastructure maintained by a lone individual rather than a multi-person organization.
+- **WHY:** A solo maintainer faces personal financial pressure and lacks the organizational checks of dozens or hundreds of employees, making it far easier for a buyer or new owner to quietly weaponize the asset with malware instead of simply shutting it down.
+- **PROOF:** HN Veteran theamk in the Polyfill supply chain attack (100K+ sites) thread, noting that single-developer scale lacks the organizational friction that keeps multi-person commercial acquisitions from turning to outright malware. ([source](https://news.ycombinator.com/item?id=40791829))
+
+### `OPS-089` — commercial_vendor_continuity (`PRIMARY`)
+- **DON'T:** DO NOT assume paid, closed-source commercial software vendors are immune to sudden shutdown or client denial-of-service after an acquisition.
+- **WHEN:** When evaluating proprietary third-party software or SaaS dependencies for long-lived production systems on the assumption that commercial pricing guarantees survival.
+- **WHY:** Private does not equal profitable; when revenues miss owner expectations, private software companies get acquired and abruptly shut down by new owners, inflicting immediate denial-of-service across dependent clients.
+- **PROOF:** HN Veteran theamk in the Polyfill supply chain attack thread, noting private commercial vendors face the same economic pressures and regularly shut down post-acquisition (citing Tumblr/Our Incredible Journey). ([source](https://news.ycombinator.com/item?id=40791829))
+
+### `OPS-090` — backup_credential_bootstrapping (`PRIMARY`)
+- **DON'T:** DO NOT reuse a single password across cloud backup storage (e.g., Backblaze S3), backup encryption (`rclone`), and your password vault (`KeePass`) to avoid memorizing three secrets.
+- **WHEN:** When backing up an offline password manager database to encrypted third-party object storage using layered CLI sync tools.
+- **WHY:** Storing vault recovery layers inside the encrypted cloud backup creates a three-password bootstrap dilemma where convenience drives operators to reuse one master secret across storage, encryption, and vault layers, collapsing defense-in-depth if any single layer leaks.
+- **PROOF:** HN Veteran kelvinjps10 in the Bitwarden CLI Checkmarx supply chain compromise thread, detailing the Backblaze S3 + rclone + KeePass three-password bootstrap failure mode. ([source](https://news.ycombinator.com/item?id=47876043))
+
+### `OPS-091` — cargo_ai_dependency_sprawl (`PRIMARY`)
+- **DON'T:** DO NOT let frictionless package managers (such as Cargo) or AI coding agents (such as Claude Code) pull hundreds of unreviewed transitive dependencies into a project.
+- **WHEN:** When building applications with ergonomic package ecosystems or AI-assisted code generation under tight delivery pressure.
+- **WHY:** Zero-friction dependency installation exploits developer laziness, causing engineers and coding agents to import hundreds of third-party crates for trivial tasks and vastly expanding the codebase's exposure to upstream supply chain compromises.
+- **PROOF:** HN Veteran array_key_first in the Bitwarden CLI Checkmarx supply chain compromise thread, warning that Cargo's ergonomics and tools like Claude Code drive massive dependency bloat. ([source](https://news.ycombinator.com/item?id=47876043))
+
+### `OPS-092` — browser_vault_isolation (`PRIMARY`)
+- **DON'T:** DO NOT bridge browser extensions directly into local host password managers or sensitive device stores, creating a 'dog door' out of the browser.
+- **WHEN:** When configuring password managers and endpoint security boundaries on developer or corporate machines.
+- **WHY:** The web browser carries the single largest attack surface on any modern device; integrating a password-manager extension with host software creates a direct exploit path from compromised browser content into the rest of the password store.
+- **PROOF:** HN Veteran akimbostrawman in the Bitwarden CLI Checkmarx supply chain compromise thread, warning against bridging the browser to local password managers with extension 'dog doors'. ([source](https://news.ycombinator.com/item?id=47876043))
+
+### `OPS-093` — curl_pipe_bash_installation (`PRIMARY`)
+- **DON'T:** DO NOT install developer tools, dependency scanners, or CLI utilities by piping unverified remote URLs straight into a shell (`curl | bash`).
+- **WHEN:** When installing third-party CLI tools, security utilities, or build dependencies onto developer workstations or CI environments.
+- **WHY:** Piping remote HTTP output directly into `bash` executes uninspected, mutable payloads with full user privileges, turning any upstream CDN, repo, or maintainer compromise into immediate workstation takeover.
+- **PROOF:** HN Veteran johntash in the Bitwarden CLI Checkmarx supply chain compromise thread, highlighting the hazard of `curl | bash` install commands when evaluating depsguard.com. ([source](https://news.ycombinator.com/item?id=47876043))
+
+### `OPS-095` — cyclical_manufacturing_liquidity (`PRIMARY`)
+- **DON'T:** DO NOT maintain full production runs or heavy component commitments in cyclical big-ticket manufacturing during severe plant-shutdown uncertainty without assured credit liquidity.
+- **WHEN:** When capital-intensive manufacturers (such as automakers) face prolonged factory closures, 50% equity drops, and recession-driven demand shocks.
+- **WHY:** Big-ticket discretionary goods (like cars) are the first consumer purchases to vanish in a downturn; locking cash into factory output and parts while plants risk multi-month closures causes an unrecoverable liquidity crisis if borrowing dries up.
+- **PROOF:** HN Veteran evandijk70 in the HN supply chain bottlenecks thread, explaining why automakers slashed orders amid 50% stock-price drops, factory closures, and acute liquidity-crisis risk. ([source](https://news.ycombinator.com/item?id=29029825))
+
+### `OPS-096` — jit_panic_hoarding_squeeze (`PRIMARY`)
+- **DON'T:** DO NOT abandon small, steady Just-In-Time (JIT) order schedules for oversized defensive bulk orders during a supply disruption if you lack tier-one buyer scale.
+- **WHEN:** When smaller or mid-sized manufacturers face supply chain nervousness and consider stockpiling large safety inventories to hedge shortages.
+- **WHY:** When buyers jump off JIT into large hoarding orders, aggregate demand spikes far above capacity and suppliers prioritize the biggest buyers' giant orders, leaving smaller operators starved of stock they would have steadily received under small JIT orders.
+- **PROOF:** HN Veteran RustyConsul in the HN supply chain bottlenecks thread, detailing how jumping off JIT into oversized inventory orders allowed big buyers to capture stock at the expense of smaller firms. ([source](https://news.ycombinator.com/item?id=29029825))
+
+### `OPS-097` — intercompany_jit_border_opacity (`PRIMARY`)
+- **DON'T:** DO NOT operate cross-company Just-In-Time (JIT) supply chains with erratic, unsmoothed order flows without cross-company optimization or border-responsive flexible pricing.
+- **WHEN:** When JIT inventory flows cross corporate boundaries between independent suppliers and buyers rather than staying inside one vertically integrated firm.
+- **WHY:** Critical demand and capacity information is lost at every company border; without cross-company optimization or dynamic pricing that transmits border signals, only steady, predictable flows prevent upstream suppliers from missing sudden shifts and stalling.
+- **PROOF:** HN Veteran freemint in the HN supply chain bottlenecks thread, diagnosing how information loss at company borders breaks JIT unless flows remain steady, centrally coordinated, or dynamically priced. ([source](https://news.ycombinator.com/item?id=29029825))
 
 ### `OPS-035` — aviation_operations (`ENCYC`)
 - **DON'T:** DO NOT restrict crew resource management training and safety communication solely to pilots and flight engineers while excluding cabin crew.

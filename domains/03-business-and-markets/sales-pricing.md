@@ -1,4 +1,4 @@
-# Sales, Pricing & Negotiations (`165` constraints)
+# Sales, Pricing & Negotiations (`235` constraints)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -305,7 +305,7 @@
 - **WHY:** Extreme quota pressure decouples rep incentives from genuine customer demand, driving frontline staff to fabricate unauthorized accounts or add-ons; clients discover unexpected fees, cards, or credit lines, triggering regulatory enforcement, massive civil/criminal liability, and decade-long reputational collapse.
 - **PROOF:** Wells Fargo cross-selling scandal (2016–2018): millions of unauthorized checking/savings accounts and credit lines created under aggressive internal cross-sell goals resulted in US$185M in CFPB/regulatory fines in 2016 and an estimated $2.7B in civil and criminal suits by late 2018. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
 
-## Tier A — Empirical Failure Modes & Postmortems (92)
+## Tier A — Empirical Failure Modes & Postmortems (137)
 
 ### `SALES-010` — agency_unit_economics_pricing (`PRIMARY`)
 - **DON'T:** Do not accept performance-marketing clients on percentage-of-ad-spend pricing without a hard "greater-of" minimum retainer floor and a minimum monthly ad-spend threshold.
@@ -751,6 +751,276 @@
 - **WHY:** Relying solely on intuition leaves sales teams operating like pre-internet marketers—pushing outreach and simply hoping it works—with no granular data to diagnose which sales conversations succeed or fail.
 - **PROOF:** Chris Orlob in Revenue Summit Interview Series (part 2): comparing intuition-only sales teams to marketers 20 years ago who launched campaigns with zero granular headline or conversion data and simply hoped things worked. ([source](https://www.youtube.com/watch?v=Obq8fmnHxeM))
 
+### `SALES-166` — salary_history_disclosure (`PRIMARY`)
+- **DON'T:** NEVER disclose your prior salary history to prospective employers during hiring screens or compensation discussions.
+- **WHEN:** When transitioning between jobs or responding to recruiter intake forms and early screening questions about past pay.
+- **WHY:** Employers use your historical pay to anchor future offers and raises slightly above your old baseline rather than market value, creating a compounding multi-year earnings drag worth $100k+ over a decade.
+- **PROOF:** Patrick McKenzie (patio11) in "Salary Negotiation: Make More Money, Be More Valued" notes that allowing subsequent employers access to prior salary history compounds initial underpayment into roughly $100k gross lost over ten years for a $5,000/yr gap (or over $100k net of taxes for a $15,000/yr gap). ([source](https://www.kalzumeus.com/2012/01/23/salary-negotiation/))
+
+### `SALES-170` — cold_resume_funnel_trap (`PRIMARY`)
+- **DON'T:** NEVER rely on cold-submitting resumes through public job boards or HR portals as your primary path to desirable positions.
+- **WHEN:** When targeting high-upside engineering roles at competitive startups or major tech companies where hiring decisions originate informally.
+- **WHY:** Cold applications dump you into noisy HR queues filtered by unread resumes and rigid pay formulas, bypassing the private network channel where hiring managers agree in principle on an offer first and treat the resume solely as a post-hoc HR record.
+- **PROOF:** Patrick McKenzie (patio11) in "Salary Negotiation: Make More Money, Be More Valued" and "Don't Call Yourself A Programmer" explains that public ads get spammed by hundreds of inappropriate resumes, resumes exist so nobody has to read them, and top roles close privately via informal networks before HR formalization. ([source](https://www.kalzumeus.com/2012/01/23/salary-negotiation/))
+
+### `SALES-171` — hr_policy_and_contract_pushback (`PRIMARY`)
+- **DON'T:** DO NOT accept claims of "maximum HR salary bands" or "ironclad non-compete and IP assignment clauses" as immovable company policy.
+- **WHEN:** When HR or recruiters assert that a salary band ceiling or restrictive employment contract term cannot be altered.
+- **WHY:** Public hiring policies and HR scripts do not reflect actual decision-making authority; treating stated caps or boilerplate legal restrictions as immutable leaves massive pay (up to 2x) and intellectual property rights on the table when hiring managers want you.
+- **PROOF:** Patrick McKenzie (patio11) in "Salary Negotiation: Make More Money, Be More Valued" cites real cases where a major multinational's "ironclad" non-compete/IP clause was struck in four sentences of discussion and a candidate capped at HR's "$X max" was hired that same week at $2X. ([source](https://www.kalzumeus.com/2012/01/23/salary-negotiation/))
+
+### `SALES-173` — profit_vs_cost_center_positioning (`PRIMARY`)
+- **DON'T:** NEVER remain in an isolated Cost Center role if you can attach your work directly to a company's Profit Center.
+- **WHEN:** When choosing an employer, selecting an internal team, or engineering a transfer inside a technology or corporate organization.
+- **WHY:** Cost-center engineers are viewed as expensive overhead ripe for outsourcing and headcount optimization, whereas Profit-Center contributors directly generate or capture revenue and command superior pay, status, and job security.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" highlights how MBAs constantly look to outsource expensive Cost Centers to lower-wage countries while never outsourcing Profit Centers—citing Google engineers tied to 1% AdWords CTR gains or the engineer behind the billing code handling 97% of revenue. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-174` — technical_identity_branding (`PRIMARY`)
+- **DON'T:** NEVER introduce or brand yourself as a "programmer" instead of framing your accomplishments around increasing revenue or reducing costs.
+- **WHEN:** When writing resumes, professional bios, or pitching your background to hiring managers and business stakeholders.
+- **WHY:** Positioning yourself as a pure code-slinger invites executives to view your labor as replaceable technical overhead rather than a financial multiplier, depressing your compensation and making your role a prime target for software replacement or cuts.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" warns that calling yourself a "programmer" signals an "anomalously high-cost peon" that vendors like Salesforce ("No Software") explicitly pitch executives on firing to earn bonuses, unlike Wall Street quants who frame code as a revenue lever. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-175` — line_of_business_roi_focus (`PRIMARY`)
+- **DON'T:** DO NOT dismiss unglamorous Line-of-Business software or pitch technical complexity over measurable cost savings and revenue ROI.
+- **WHEN:** When scoping internal business projects, selecting deliverables, or justifying your engineering work to management.
+- **WHY:** Businesses fund engineering solely to raise revenue or cut operational costs, not to admire algorithmic elegance; prioritizing technical novelty over simple CRUD or workflow automation that saves six figures annually destroys your perceived business value.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" observes that 90% of programming jobs build internal Line-of-Business apps—such as a dead-simple CRUD travel expense form across 2,000 employees saving 5,000 man-hours ($250,000/yr at $50/hr loaded cost). ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-176` — tech_stack_self_limiting (`PRIMARY`)
+- **DON'T:** NEVER define your career or limit your job search to a single programming language or software stack.
+- **WHEN:** When evaluating roles outside your current language stack or encountering HR keyword screens for a target technology.
+- **WHY:** Good engineering firms hire proven revenue/cost problem-solvers regardless of stack because learning a language takes weeks and vanishes within 6–12 months; self-censoring by stack locks you out of top teams, while any missing resume buzzword can be gained via a nights-and-weekends or one-off profitable internal project.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" recounts moving from Java web development with zero Python or ASP.NET experience to firms like Matasano (Ruby) and Fog Creek (.NET), and building a $30,000 one-off Ruby deliverable inside a Java shop so his boss happily funded his transition. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-178` — early_startup_equity_title (`PRIMARY`)
+- **DON'T:** DO NOT join a nascent two-person startup as "first employee" when you can negotiate joining as the last co-founder instead.
+- **WHEN:** When negotiating an early-stage offer at a tiny pre-HR startup where your skills are foundational to getting off the ground.
+- **WHY:** Accepting "first employee" status locks you into employee-grade equity and subordinate authority while still bearing early-stage startup risk, permanently forfeiting co-founder ownership and upside.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" explicitly advises against taking the "first employee" slot at an early two-man startup, recommending becoming the last co-founder instead. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-181` — academic_credential_overreliance (`PRIMARY`)
+- **DON'T:** DO NOT rely on academic GPA as career leverage or assume it matters once you bypass cold resume screening.
+- **WHEN:** When positioning yourself for industry roles through networked introductions or after entering the workforce.
+- **WHY:** Emphasizing academic credentials rather than measurable business results (revenue raised or costs cut) signals an academic mindset that carries zero currency with hiring managers who care exclusively about commercial impact.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" states that outside one high-profile multinational advertising firm exception, GPA only affects whether a cold resume gets picked for interviews and ceases to matter in real-world networked hiring. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-182` — saas_value_based_pricing (`PRIMARY`)
+- **DON'T:** NEVER price mission-critical B2B SaaS strictly linearly per unit (e.g., $11/server stepping down to $7) when customer value scales exponentially.
+- **WHEN:** Pricing infrastructure or operations SaaS where core commercial accounts run ~7+ units protecting high-revenue systems.
+- **WHY:** Linear per-unit pricing severely undercharges serious buyers (charging Server Density's 7-server sweet spot just $79/month to page a $10,000/month on-call sysadmin preventing thousands of dollars/minute in losses) while leaving 50x+ value uncaptured.
+- **PROOF:** Patrick McKenzie (patio11) in "Doubling SaaS Revenue By Changing The Pricing Model" analyzing Server Density's shift away from $11/$8/$7-per-server + $2/website pricing. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-183` — saas_floor_pricing_segmentation (`PRIMARY`)
+- **DON'T:** NEVER offer an ultra-cheap $9-$13/month B2B SaaS entry plan out of fear of competing with free alternatives.
+- **WHEN:** Setting the minimum price floor for a B2B SaaS product accessible to hobbyists or single-unit low-cost VPS users.
+- **WHY:** Sub-$15/month tiers disproportionately attract pathological customers whose tool fee rivals their cheap VPS; they contribute negligible revenue while flooding support with hostile demands, refusing discovery calls, and complaining about price.
+- **PROOF:** Patrick McKenzie (patio11) citing Server Density's $13/month accounts ("worst possible pathological customers") and his own Appointment Reminder $9 plan mistake that hurt him for a year. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-185` — saas_usage_tier_abstraction (`PRIMARY`)
+- **DON'T:** DO NOT expose raw metered infrastructure calculators to 90% of new SaaS signups when named default tiers can wrap the exact same backend billing.
+- **WHEN:** Selling developer or cloud infrastructure platforms (such as dynos, workers, and databases) to both mainstream teams and power users.
+- **WHY:** Forcing every prospect through a "Spreadsheet Samurai" calculator slows down 90% of buyers with decision fatigue, whereas presenting four sensible-default plan tiers lets mainstream customers convert immediately while keeping granular calculators for sales and power users.
+- **PROOF:** Patrick McKenzie (patio11) critiquing Heroku's raw dyno/worker/database pricing calculator in "Doubling SaaS Revenue By Changing The Pricing Model". ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-186` — saas_enterprise_buyer_alignment (`PRIMARY`)
+- **DON'T:** DO NOT tie B2B SaaS pricing exclusively to technical counts (like number of servers) instead of named buyer-segment tiers (e.g., Enterprise).
+- **WHEN:** Selling technical SaaS into companies where non-technical executives or finance stakeholders control budget sign-off.
+- **WHY:** A single-server company can generate eight figures of revenue while paying pennies under server-count billing, and non-technical stakeholders cannot map server counts to the right package—whereas an "Enterprise" tier label makes them self-select effortlessly.
+- **PROOF:** Patrick McKenzie (patio11) on Server Density's plan naming and single-server eight-figure companies in "Doubling SaaS Revenue By Changing The Pricing Model". ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-188` — saas_feature_tier_gating (`PRIMARY`)
+- **DON'T:** NEVER include mandatory corporate service requirements like phone support in low-priced starter SaaS plans.
+- **WHEN:** Structuring feature differentiation across self-serve ($99/month) and upper-tier ($499-$500/month) B2B SaaS packages.
+- **WHY:** Phone support is a non-negotiable requirement at many established companies; bundling it into cheap tiers gives up an effortless segmentation lever that naturally pushes serious business buyers into $500/month plans.
+- **PROOF:** Patrick McKenzie (patio11) reviewing Server Density's $99/$299/$499+ pricing grid where phone support moved serious corporate buyers into the $500/month bucket. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-189` — saas_enterprise_lead_capture (`PRIMARY`)
+- **DON'T:** DO NOT bury custom Enterprise quote options in an inconspicuous corner link on your SaaS pricing page.
+- **WHEN:** Publishing self-serve pricing tiers alongside a custom-quote path (e.g., "More than 100?") for high-capacity corporate accounts.
+- **WHY:** Enterprise customers supply outsized direct revenue and crucial social proof for closing other accounts; downplaying their entry point loses high-value inbound leads who assume your highest self-serve box is the product's ceiling.
+- **PROOF:** Patrick McKenzie (patio11) critiquing Server Density's small bottom-right "More than 100?" custom Enterprise box in "Doubling SaaS Revenue By Changing The Pricing Model". ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-190` — saas_pricing_ab_testing (`PRIMARY`)
+- **DON'T:** NEVER declare a winner in a SaaS pricing A/B test based on free-trial signups or credit-card add rates before measuring cohort revenue.
+- **WHEN:** Running a split pricing experiment (e.g., via VWO) where a higher price floor reduces top-of-funnel trial volume.
+- **WHY:** Variable pricing beat fixed plans by 25% more trials (150 vs 113, >99% confidence) and slightly more cards (23 vs 18), yet generated half the monthly revenue added ($420 vs $876, or $0.19 vs $0.41/visitor)—making trial-based calls fatal to revenue.
+- **PROOF:** Patrick McKenzie (patio11) presenting Server Density's live VWO pricing split test in "Doubling SaaS Revenue By Changing The Pricing Model". ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-192` — saas_packaging_iteration (`PRIMARY`)
+- **DON'T:** DO NOT limit SaaS pricing experiments to +/- $10 tweaks on the same plan structure instead of testing radical packaging restructures.
+- **WHEN:** Iterating on an initial SaaS pricing grid where founders hesitate to change billing units, tier boundaries, or feature bundles.
+- **WHY:** Small +/- $10 adjustments preserve broken segmentation and yield marginal gains, whereas radical packaging changes (using differentiated features or consolidated offerings to move specific buyers into higher tiers) create step-function revenue lifts.
+- **PROOF:** Patrick McKenzie (patio11) contrasting +/- $10 price nudges against Server Density's +100% revenue packaging overhaul and Appointment Reminder's shift to a $199 plan. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-193` — saas_experiment_statistics (`PRIMARY`)
+- **DON'T:** DO NOT blindly trust an A/B testing tool's dashboard confidence percentage on aggregate revenue-per-visitor without verifying its statistical assumptions.
+- **WHEN:** Reading split-test revenue dashboards (e.g., VWO) computed over small counts of discrete, skewed plan prices ($99, $299, $499).
+- **WHY:** Off-the-shelf A/B dashboards compute confidence intervals for aggregate averages using distributional assumptions that break on sparse, discrete SaaS plan conversions (18-23 cards), giving unwarranted certainty unless backed by domain knowledge of account behavior.
+- **PROOF:** Patrick McKenzie (patio11) questioning VWO's reported 93% confidence interval ($0.19 +/- $0.08 vs $0.41 +/- $0.16) on Server Density's discrete plan conversion data. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-194` — saas_cohort_ltv_evaluation (`PRIMARY`)
+- **DON'T:** NEVER evaluate a SaaS pricing cohort lift using only single-month revenue without accounting for recurring retention and account expansion.
+- **WHEN:** Deciding whether to roll out a winning pricing experiment to all new accounts before multi-year cohort data finishes maturing.
+- **WHY:** Evaluating only first-month cash understates the compounding ~10x annual value of recurring revenue (+$450 MRR exceeding $4,000 over 12 months even with conservative churn) and ignores infrastructure expansion trends, delaying high-ROI rollouts.
+- **PROOF:** Patrick McKenzie (patio11) converting Server Density's +$450 monthly cohort revenue increase into >$4,000 predicted annual revenue while reasoning from incomplete data. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-196` — saas_discovery_call_pacing (`PRIMARY`)
+- **DON'T:** DO NOT cram all five discovery stages (pain, current state, root cause, negative impact, future state) into your first 30-minute discovery call.
+- **WHEN:** Running an initial 30-minute SaaS discovery call using a multi-step deal-closing discovery framework.
+- **WHY:** Forcing all five steps into Call 1 turns the meeting into a seller-oriented interrogation where the buyer gets no value in return; capping Call 1 at ~1.5–2 steps (pain/need-behind-the-need and perceived root causes) prevents buyer overload and preserves momentum.
+- **PROOF:** Caliber (Formerly pclub.io) in "Deadly Sales Mistake: Stop 'Cramming' Discovery Into Your First Call [part 1]" detailing how their PClub.io sales motion splits the 5-step SaaS Discovery Masterclass framework across Call 1 and Call 2. ([source](https://www.youtube.com/watch?v=0bDkhkkXC_4))
+
+### `SALES-197` — saas_discovery_to_demo_continuity (`PRIMARY`)
+- **DON'T:** DO NOT stop running discovery after the initial 30-minute call and treat the follow-up 45-minute demo call as purely a product walkthrough.
+- **WHEN:** Transitioning from an initial 30-minute discovery call into the second call (typically a 45-minute SaaS demo).
+- **WHY:** If you only covered business pain and perceived root causes on Call 1, dropping discovery afterward leaves negative impact and compelling future state unexplored, weakening deal urgency across the first half of the sales cycle.
+- **PROOF:** Caliber (Formerly pclub.io) in "Deadly Sales Mistake: Stop 'Cramming' Discovery Into Your First Call [part 1]" explaining how PClub.io carries unfinished discovery (negative impact and compelling future state) directly into the 45-minute demo call. ([source](https://www.youtube.com/watch?v=0bDkhkkXC_4))
+
+### `SALES-201` — saas_demo_macro_vs_micro_structure (`PRIMARY`)
+- **DON'T:** DO NOT treat a single-capability demo framework like FAVORITE as your macro 45-minute demo call outline instead of repeating it per capability.
+- **WHEN:** Planning and running a 45-minute SaaS sales demo that covers three or more product capabilities.
+- **WHY:** Applying a per-capability loop once across the entire call breaks the tight coupling between pain framing, current-state reflection, and UI walkthroughs, leaving subsequent features unanchored and turning the middle of the demo into a generic feature tour.
+- **PROOF:** Caliber (Formerly pclub.io) in "8 Sales Demo Tips That Closed $100,000,000 Worth of SaaS [part 1]", explicitly warning that FAVORITE must be repeated several times inside one 45-minute demo (e.g., 3 times for 3 features) rather than used as the macro call structure. ([source](https://www.youtube.com/watch?v=GCvGtkgqK0Q))
+
+### `SALES-205` — saas_discovery_premature_pitching (`PRIMARY`)
+- **DON'T:** NEVER spend ~90% of a discovery call talking at the prospect about your product features and "NASCAR logos" before uncovering a business problem worth solving.
+- **WHEN:** Running the middle ~20 minutes of a 30-minute SaaS discovery call.
+- **WHY:** Pitching features and customer logos before identifying a massive, high-priority problem makes you sound like a used car salesman and causes your entire pitch to fall completely flat because the buyer has no anchored pain.
+- **PROOF:** Armand Farrokh and Nick Cegelski (30 Minutes to President's Club) in "Discovery Masterclass: Everything You Need to Run a Perfect Discovery Call [part 1]", calling out the 90%-talking / NASCAR-logo pitch failure mode. ([source](https://www.youtube.com/watch?v=y0H6G7toc9s))
+
+### `SALES-207` — saas_discovery_next_step_validation (`PRIMARY`)
+- **DON'T:** DO NOT default to pushing for "next steps" in the final 5 minutes of a 30-minute discovery call without running a qualification drill to verify a next step is warranted.
+- **WHEN:** Entering the last 5 minutes (the third chapter) of a 30-minute SaaS discovery call.
+- **WHY:** Treating the final 5 minutes as an automatic scheduling step advances unqualified deals without real problem urgency; 30MPC uses a dedicated "five-minute drill" specifically to validate whether setting a next step is actually worth it.
+- **PROOF:** Armand Farrokh and Nick Cegelski (30 Minutes to President's Club) in "Discovery Masterclass: Everything You Need to Run a Perfect Discovery Call [part 1]", contrasting blind next-step booking against their "five-minute drill" validation check. ([source](https://www.youtube.com/watch?v=y0H6G7toc9s))
+
+### `SALES-208` — saas_startup_price_anchoring (`PRIMARY`)
+- **DON'T:** NEVER underprice an early-stage SaaS product drastically below incumbents to buy market share; stay within 70-80% of competitor pricing.
+- **WHEN:** When launching or pricing an early-stage SaaS product against established, higher-priced competitors to win initial customers.
+- **WHY:** Struggling buyers equate low price with low value and ignore steeply discounted products as budget toys, while depressed MRR/ARR starves sales-funded growth and forces outside investor dependency.
+- **PROOF:** Matt Wolach citing Patrick Campbell (ProfitWell) in "SaaS Pricing Mistakes", explaining startups must price at 70-80% of competitor cost to avoid budget-tier perception and ARR cash starvation. ([source](https://www.youtube.com/watch?v=NR0A2Fg9S9Y))
+
+### `SALES-209` — saas_value_metric_selection (`PRIMARY`)
+- **DON'T:** DO NOT choose a SaaS billing unit (per-seat, per-company, or usage) unless buyers directly equate that unit with product value.
+- **WHEN:** When defining or restructuring the pricing unit (value metric) for a B2B SaaS subscription product.
+- **WHY:** If the billing unit does not align with how target buyers perceive value, prospects fail to understand what they are paying for, reject the purchase, and stall revenue growth.
+- **PROOF:** Matt Wolach recounting Patrick Campbell's ProfitWell guidance in "SaaS Pricing Mistakes" on why misaligned per-person vs. per-company value metrics stall buyer conversion. ([source](https://www.youtube.com/watch?v=NR0A2Fg9S9Y))
+
+### `SALES-210` — saas_pricing_currency_localization (`PRIMARY`)
+- **DON'T:** DO NOT display a single home-country currency symbol to international pricing-page visitors instead of auto-detecting and rendering their local symbol.
+- **WHEN:** When selling SaaS across borders to web visitors in distinct currency regions such as the US, UK, or EU.
+- **WHY:** Showing a foreign currency symbol makes prospects immediately assume the product is not built for their country, forfeiting an empirical 8% sales lift achievable simply by matching the local symbol.
+- **PROOF:** Matt Wolach sharing ProfitWell international pricing findings in "SaaS Pricing Mistakes" (part 2), noting an 8% sales lift purely from matching the visitor's local currency symbol. ([source](https://www.youtube.com/watch?v=NR0A2Fg9S9Y))
+
+### `SALES-211` — saas_regional_willingness_to_pay (`PRIMARY`)
+- **DON'T:** NEVER charge uniform US-level prices globally across regions with sharply different price sensitivity and willingness to pay.
+- **WHEN:** When expanding SaaS sales into international markets with distinct price elasticity, such as Southeast Asia versus the US or the Nordics.
+- **WHY:** Flat global pricing either prices you out of sensitive markets—where Southeast Asia buyers show ~37% lower willingness to pay than US buyers—or leaves substantial revenue uncaptured in low-sensitivity Nordic/Scandinavian markets.
+- **PROOF:** Matt Wolach citing ProfitWell regional elasticity benchmarks in "SaaS Pricing Mistakes" (part 2): Southeast Asia buyers pay ~37% less than US buyers while Nordic/Scandinavian buyers pay substantially more. ([source](https://www.youtube.com/watch?v=NR0A2Fg9S9Y))
+
+### `SALES-212` — saas_annual_price_increases (`PRIMARY`)
+- **DON'T:** DO NOT leave SaaS prices frozen across multiple years; increase prices at least once every year as product value grows.
+- **WHEN:** When managing pricing for an evolving SaaS product that continuously ships new capabilities and customer value.
+- **WHY:** Stagnant multi-year pricing starves the company of the revenue needed to fund deeper product robustness, causing recurring revenue and company valuation to lag far behind top-performing SaaS peers.
+- **PROOF:** Matt Wolach detailing Patrick Campbell's ProfitWell benchmark in "SaaS Pricing Mistakes" (part 3) that the top-performing minority of SaaS companies raise prices at least yearly. ([source](https://www.youtube.com/watch?v=NR0A2Fg9S9Y))
+
+### `SALES-213` — saas_customer_grandfathering (`PRIMARY`)
+- **DON'T:** DO NOT permanently exempt existing SaaS customers from annual price increases when you are actively expanding the product's value.
+- **WHEN:** When executing annual SaaS price increases on a subscription base that includes legacy or long-tenured accounts.
+- **WHY:** Freezing rates for current customers denies you the compounding expansion revenue needed to invest in making the product more robust for them, capping long-term ARR growth and valuation.
+- **PROOF:** Matt Wolach citing Patrick Campbell (ProfitWell) in "SaaS Pricing Mistakes" (part 3) that annual price increases should include current customers already on the platform. ([source](https://www.youtube.com/watch?v=NR0A2Fg9S9Y))
+
+### `SALES-215` — saas_brand_architecture (`PRIMARY`)
+- **DON'T:** NEVER change your company name or split your product suite across two separate brand names mid-flight.
+- **WHEN:** When expanding a B2B SaaS business from an initial wedge product into a broader multi-product revenue platform.
+- **WHY:** Launching a second brand alongside the original name (such as running ProfitWell alongside Price Intelligently) creates persistent market confusion over what the company is and forces constant re-explanation.
+- **PROOF:** Patrick Campbell in Wynter ("How Patrick Campbell plans to take Profitwell to $100 million+"): "never change your name that's my most prescient advice I can give you" after running both Price Intelligently and ProfitWell. ([source](https://www.youtube.com/watch?v=iiN2cMHYxo4))
+
+### `SALES-216` — saas_monetization_process (`PRIMARY`)
+- **DON'T:** DO NOT treat SaaS pricing as a one-time single-number decision while neglecting packaging, ideal customer profiles, and ongoing optimization.
+- **WHEN:** When establishing or auditing a subscription product's monetization model from launch through scale.
+- **WHY:** Fixating on one dollar figure once leaves packaging structure and ICP alignment broken as the product and market evolve, turning pricing into a static bottleneck instead of a compounding revenue system.
+- **PROOF:** Patrick Campbell in Wynter interview noting the biggest hurdle with SaaS teams was convincing them pricing is not just "the number" or "a one-time thing" but packaging, ICPs, and continuous optimization. ([source](https://www.youtube.com/watch?v=iiN2cMHYxo4))
+
+### `SALES-217` — saas_growth_lever_allocation (`PRIMARY`)
+- **DON'T:** DO NOT rely on customer acquisition as your primary SaaS growth lever at the expense of monetization optimization and unit economics.
+- **WHEN:** When scaling a revenue-stage SaaS company (>$500k ARR), especially when VC funding tightens and capital efficiency matters.
+- **WHY:** Over-indexing on acquisition drives severe growth inefficiency across the organization and leaves substantial convertible customers and revenue uncaptured on the table compared to balanced monetization.
+- **PROOF:** Patrick Campbell (Traction keynote, drawing on ProfitWell/Price Intelligently data across ~1,000 SaaS companies, ~20% of >$500k ARR SaaS firms) warning against acquisition-first growth over monetization. ([source](https://www.youtube.com/watch?v=ysQSYBJgx78))
+
+### `SALES-219` — enterprise_cashflow_accounts_receivable (`PRIMARY`)
+- **DON'T:** DO NOT budget startup operating runway assuming enterprise invoices clear on Net-30 terms; keep cash reserves or consulting revenue for up to 9-month payment delays.
+- **WHEN:** Early-stage or bootstrapped startups closing their first corporate enterprise deals without dedicated accounts-receivable financing.
+- **WHY:** Large corporate finance and procurement processes routinely take up to 9 months longer than expected to issue a check, starving a startup of payroll cash even when the customer has signed and intends to pay.
+- **PROOF:** HN veteran beachy in "Ask HN: Describe your first enterprise sale", noting corporate checks can arrive 9 months later than expected due to process and they survived by bootstrapping off consulting revenue. ([source](https://news.ycombinator.com/item?id=11515307))
+
+### `SALES-221` — enterprise_milestone_payment_structuring (`PRIMARY`)
+- **DON'T:** DO NOT structure large enterprise contracts expecting full payment upfront or at delivery; expect final collection only after live usage and out-of-scope feature demands.
+- **WHEN:** Negotiating payment milestones and acceptance criteria for large enterprise software deployments.
+- **WHY:** Enterprise buyers hold post-signing leverage and have a vanishingly small chance of releasing full payment until the product is deployed, actively in use, and uncontracted feature demands have been satisfied.
+- **PROOF:** HN veteran statictype in "Ask HN: Describe your first enterprise sale", warning that full payment rarely clears until well after deployment, live usage, and unagreed feature demands are met. ([source](https://news.ycombinator.com/item?id=11515307))
+
+### `SALES-222` — enterprise_nda_legal_velocity (`PRIMARY`)
+- **DON'T:** DO NOT initiate enterprise discovery with a one-sided NDA or wait on the buyer to draft one when a symmetric bi-directional NDA can be signed immediately.
+- **WHEN:** Starting enterprise discovery or technical evaluation calls that require mutual confidentiality before sharing sensitive details.
+- **WHY:** Asymmetric or buyer-originated NDAs routinely trigger two weeks or more of legal redlines and back-and-forth, whereas identical mutual terms let buyers skim and sign without involving lawyers at all.
+- **PROOF:** HN veteran joshyeager in "Ask HN: Describe your first enterprise sale", reporting that offering a standard bi-directional NDA with identical terms skips two weeks of legal negotiation. ([source](https://news.ycombinator.com/item?id=11515307))
+
+### `SALES-224` — saas_land_and_expand_poc_execution (`PRIMARY`)
+- **DON'T:** DO NOT rely on executive steak dinners or relationship rapport alone to close SaaS enterprise deals without delivering measurable value in a quick POC and 6-12 month rollout.
+- **WHEN:** Running modern "land fast" SaaS enterprise sales cycles where initial contracts are small and revenue depends on multi-quarter expansion.
+- **WHY:** Modern SaaS shifted from "land big" to "land fast" with technical consultative buyers; failing to prove rapid business value during the POC and first 6-12 months kills expansion revenue.
+- **PROOF:** HN veteran briancl in "My Losing Battle with Enterprise Sales", contrasting obsolete steak-dinner closing with modern consultative SaaS requiring quick POC value and 6-12 month objective delivery. ([source](https://news.ycombinator.com/item?id=19007221))
+
+### `SALES-226` — enterprise_pricing_cac_amortization (`PRIMARY`)
+- **DON'T:** NEVER price enterprise deals using engineer-intuitive marginal cost when a single sales cycle can burn 300+ uncompensated hours with zero payout if lost.
+- **WHEN:** Setting enterprise SaaS or custom deployment pricing as technical founders transitioning from engineering or billable consulting.
+- **WHY:** Unlike billable consulting, failed enterprise cycles yield zero revenue after 300+ hours of effort; underpricing to "reasonable" engineering rates makes customer acquisition unit economics unsustainable.
+- **PROOF:** HN veteran parasubvert in "My Losing Battle with Enterprise Sales", explaining that enterprise prices must exceed engineering intuition because reps can invest 300+ hours and receive no pay. ([source](https://news.ycombinator.com/item?id=19007221))
+
+### `SALES-227` — enterprise_poc_engineering_bakeoff (`PRIMARY`)
+- **DON'T:** DO NOT expect enterprise buyers evaluating $250k+ ARR contracts to commit from slide decks without letting their engineers implement, break, and run the tech against Gartner MQ rivals.
+- **WHEN:** Selling quarter-million-dollar annual recurring revenue infrastructure or developer tools into mature engineering organizations.
+- **WHY:** Enterprise buyers cannot verify product quality or fit until their own engineers deploy, stress-test, and troubleshoot it for up to 6 months alongside competing Gartner Magic Quadrant vendors.
+- **PROOF:** HN veteran violentvinyl in "Enterprise Sales Guide: The Process of Selling Enterprise Software Demystified", noting buyers must implement, break, and troubleshoot tech for up to 6 months against competitors before committing $250k ARR. ([source](https://news.ycombinator.com/item?id=9611668))
+
+### `SALES-228` — enterprise_sales_delivery_incentive_alignment (`PRIMARY`)
+- **DON'T:** NEVER allow commissioned sales reps or account consultants to close deals or give away free scope without binding approval from the delivery team accountable for budget.
+- **WHEN:** Scoping custom enterprise implementations across separate sales, delivery, and long-term consulting teams with divergent compensation structures.
+- **WHY:** Sales reps are incentivized to close at any cost and account consultants give away free work to build relationships, leaving fixed-budget delivery teams trapped executing unprofitable or impossible commitments.
+- **PROOF:** HN veteran johnward in "Enterprise Sales Guide: The Process of Selling Enterprise Software Demystified", detailing how commission-driven sales and relationship-driven consulting push unbudgeted free work onto delivery teams. ([source](https://news.ycombinator.com/item?id=9611668))
+
+### `SALES-230` — enterprise_gtm_buyer_user_split (`PRIMARY`)
+- **DON'T:** DO NOT rely on consumer/SMB growth tactics like stripped-down MVPs and feeder landing pages when your end users cannot approve the purchase.
+- **WHEN:** Designing customer acquisition funnels for enterprise startups where daily software users are separate from budget and security approvers.
+- **WHY:** Feeder landing pages and bare MVPs only convert self-serve buyers; in enterprise deals, user interest dies at non-user approval gates unless the sales motion directly satisfies approver requirements.
+- **PROOF:** HN veteran taude in "Enterprise Sales Tips for Hackers", reporting that MVPs and feeder landing pages fail for enterprise customer acquisition because users need approval from other stakeholders. ([source](https://news.ycombinator.com/item?id=6180173))
+
+### `SALES-232` — enterprise_value_based_pricing_roi (`PRIMARY`)
+- **DON'T:** NEVER sell million-dollar enterprise contracts on bleeding-edge tech novelty or cost-plus pricing instead of value-based ROI multiples over $100k-bracket alternatives.
+- **WHEN:** Justifying seven-figure enterprise software pricing against cheaper $100k-bracket competitors or open-source builds.
+- **WHY:** Enterprise customers do not care about bleeding-edge frameworks unless they reduce bugs; they only pay enterprise prices when convinced your product yields a far larger multiple of $1M in revenue or savings than cheaper alternatives.
+- **PROOF:** HN veteran notahacker in "Enterprise Sales for Hackers", explaining that enterprise buyers ignore shiny tech stacks and require value-based pricing anchored to quantifiable gains over $100k-bracket alternatives. ([source](https://news.ycombinator.com/item?id=11680392))
+
+### `SALES-233` — public_sector_university_sales_unit_economics (`PRIMARY`)
+- **DON'T:** DO NOT sell standard low-ACV SaaS deals to bureaucratic institutions like EU universities without pricing in procurement and compliance hoops that wipe out margin.
+- **WHEN:** Early-stage or bootstrapped SaaS founders considering sales to public universities or heavily bureaucratic institutional buyers.
+- **WHY:** The administrative, legal, and compliance hoops required to onboard and support two or three EU university accounts consume more engineering and founder time than the contract revenue covers, resulting in a net financial loss.
+- **PROOF:** HN veteran jwr in "Tell HN: 19yo, bootstrapped SaaS, 250k ARR after 10 months", reporting effectively losing money selling to two or three EU universities because of all the hoops required. ([source](https://news.ycombinator.com/item?id=25883858))
+
+### `SALES-234` — b2b_saas_ai_discovery_documentation (`PRIMARY`)
+- **DON'T:** DO NOT hide B2B SaaS product documentation, API specs, or capabilities behind login walls and PDFs where AI discovery agents cannot parse them.
+- **WHEN:** Positioning enterprise or B2B SaaS products for buyer discovery as prospects increasingly shortlist tools through ChatGPT, Claude, Perplexity, and Gemini.
+- **WHY:** Audits of ~150 B2B SaaS tools show LLMs heavily favor clean, publicly parseable structured documentation; hiding specs behind auth walls or PDFs makes superior backends invisible to recommending agents, losing deals to easier-to-read alternatives.
+- **PROOF:** HN veteran 13pixels in "Tell HN: I'm a PM at a big system of record SaaS", citing an audit of ~150 B2B SaaS tools across ChatGPT, Claude, Perplexity, and Gemini showing login-walled or PDF docs lose agent recommendations. ([source](https://news.ycombinator.com/item?id=46917886))
+
+### `SALES-235` — enterprise_displacement_renewal_timing (`PRIMARY`)
+- **DON'T:** DO NOT expect enterprises to rip-and-replace an incumbent system of record mid-contract on technical merit alone; target SMBs for fast adoption and pitch enterprises around renewals.
+- **WHEN:** Selling disruptive replacement software against entrenched enterprise systems of record with existing CIO relationships and data lock-in.
+- **WHY:** Enterprises bake change-risk management into complex multi-step processes and use competing quotes primarily as leverage to extract price reductions from incumbents at renewal time rather than switching immediately.
+- **PROOF:** HN veteran bgnhackchecker in "Tell HN: I'm a PM at a big system of record SaaS", explaining that enterprises leverage new tools for price reductions at renewal while change-management risk and CIO relationships protect incumbents. ([source](https://news.ycombinator.com/item?id=46917886))
+
 ### `SALES-021` — brand_differentiation (`ENCYC`)
 - **DON'T:** NEVER allow product differentiation, brand attributes, or trademarks to erode into genericized equivalents in buyers' perception.
 - **WHEN:** Selling a branded or differentiated offering in a market shifting from monopolistic competition toward perfect competition.
@@ -859,7 +1129,7 @@
 - **WHY:** Agents rationally optimize the rewarded proxy rather than the principal's net outcome, deliberately manufacturing the underlying problem to farm payouts (the cobra effect); terminating the program then dumps accumulated inventory and leaves the problem worse than baseline.
 - **PROOF:** Wikipedia 'Perverse incentive': British Raj Delhi cobra bounty caused locals to breed cobras for income and release them once the bounty was canceled, increasing wild snakes; similarly seen in the 1902 Great Hanoi Rat Massacre 1-cent tail bounty. ([source](https://en.wikipedia.org/wiki/Perverse_incentive))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (23)
+## Tier B — Behavioral, Cognitive & Social Mechanics (48)
 
 ### `SALES-080` — closing_commitments (`PRIMARY`)
 - **DON'T:** Do not phrase an urgent, deadline-bound commitment or payment request as a "yes" question when you can flip it into a no-oriented question ("Are you against...").
@@ -968,6 +1238,156 @@
 - **WHEN:** When initiating outbound social outreach to a B2B buyer or executive immediately upon connecting on LinkedIn.
 - **WHY:** Opening with an immediate sales pitch violates the low-friction social norm of accepting a LinkedIn connection; prospects may leave the connection intact rather than disconnecting, but will refuse to respond.
 - **PROOF:** Chris Orlob in Revenue Summit Interview Series (part 3): explicitly warning viewers that he connects openly on LinkedIn unless sent an immediate sales pitch, to which he will not respond. ([source](https://www.youtube.com/watch?v=Obq8fmnHxeM))
+
+### `SALES-167` — early_salary_anchoring (`PRIMARY`)
+- **DON'T:** NEVER provide a numeric salary requirement early in an interview process before receiving a formal offer from the hiring team.
+- **WHEN:** When a recruiter or hiring screen asks for your target salary expectations before the team has committed to hiring you.
+- **WHY:** Naming a number prematurely caps your compensation at roughly your stated requirement plus 5%, preventing you from discovering what the hiring manager's budget can actually pay once they decide they want you.
+- **PROOF:** Patrick McKenzie (patio11) in "Salary Negotiation: Make More Money, Be More Valued" documents the broken standard funnel ("Get asked for salary requirements -> Get offered your salary requirement plus 5%") versus letting the hiring manager first propose a mutually fulfilling offer. ([source](https://www.kalzumeus.com/2012/01/23/salary-negotiation/))
+
+### `SALES-168` — employer_cost_modeling (`PRIMARY`)
+- **DON'T:** DO NOT evaluate your negotiation ask against base salary alone or treat $5,000–$15,000 bumps as a painful strain on the employer.
+- **WHEN:** When deciding how aggressively to counter an initial job offer at an established firm or funded startup with multi-engineer payrolls.
+- **WHY:** Because employers calculate hires in fully-loaded costs (salary plus taxes, benefits, retirement, healthcare, and overhead) and funded startups run $100,000+/month payrolls, small personal raises are rounding errors that do not threaten runway or offend HR; self-censoring forfeits risk-free pay.
+- **PROOF:** Patrick McKenzie (patio11) in "Salary Negotiation: Make More Money, Be More Valued" explains that even a modest non-profit worker costs ~$4,000/month and engineers cost $10,000–$20,000/month fully loaded, making a $5,000 raise only ~3% of annual cost or 0.07% of team hiring budget. ([source](https://www.kalzumeus.com/2012/01/23/salary-negotiation/))
+
+### `SALES-169` — hiring_manager_negotiation_dynamics (`PRIMARY`)
+- **DON'T:** DO NOT soften or skip salary negotiation out of misplaced gratitude, fear of offending the hiring manager, or fear of being blackballed.
+- **WHEN:** When receiving an offer directly from a hiring manager who controls departmental budget rather than personal funds.
+- **WHY:** Hiring managers are incentivized to expand headcount budgets and manage high-powered talent rather than pinch $5k from company coffers; conceding out of politeness leaves money behind while declining an offer simply ends with handshakes and is forgotten within hours.
+- **PROOF:** Patrick McKenzie (patio11) in "Salary Negotiation: Make More Money, Be More Valued" details how hiring manager "Bob" spends organizational budget—not personal cash—gets at best a trivial dinner for saving $5k, and actually gains higher status and next-quarter budget from hiring higher-paid staff. ([source](https://www.kalzumeus.com/2012/01/23/salary-negotiation/))
+
+### `SALES-172` — total_compensation_fungibility (`PRIMARY`)
+- **DON'T:** DO NOT restrict offer negotiations strictly to base cash while ignoring fungible perks, family time, or high-leverage task scope.
+- **WHEN:** When negotiating total offer terms after base salary hits resistance or when non-cash conditions materially affect daily output and life quality.
+- **WHY:** Narrowing the negotiation solely to base dollars wastes leverage on non-monetary concessions that cost the employer little budget but dramatically improve your autonomy, schedule, and career trajectory.
+- **PROOF:** Patrick McKenzie (patio11) in "Salary Negotiation: Make More Money, Be More Valued" notes that within the decisive ~5-minute negotiation window, compensation spans money-fungible replacements, time with family, quality-of-life perks, and fulfilling assignments. ([source](https://www.kalzumeus.com/2012/01/23/salary-negotiation/))
+
+### `SALES-177` — workplace_transactional_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT mistake affable interviewers, managers, or co-workers for personal friends during compensation, credit, or workload negotiations.
+- **WHEN:** When friendly rapport develops during job interviews, performance reviews, project credit attribution, or requests for extra work hours.
+- **WHY:** Assuming workplace camaraderie equals genuine friendship blinds you to ethical self-interest on the other side of the table, causing you to concede thousands in pay, lose ownership credit, or sacrifice personal time for colleagues advancing their own careers.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" warns that an affable 28-year-old interviewer making World of Warcraft banter is executing a commercial transaction to buy labor cheaply and will ethically talk down salary, claim project credit, or guilt-trip you into extra hours. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-179` — offline_network_conversion (`PRIMARY`)
+- **DON'T:** DO NOT keep high-value industry relationships purely online without converting key contacts into in-person meetings.
+- **WHEN:** When cultivating professional contacts discovered via blogs, online forums like Hacker News, or email exchanges.
+- **WHY:** Human psychology discounts purely digital ties compared to face-to-face trust; failing to attend meetups or conferences to shake hands caps how strongly peers and decision-makers back you for private backchannel opportunities.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" notes that even when online interactions already produced major financial wins through advice, meeting Hacker News and industry contacts in the flesh for a physical handshake creates a major step-up in the relationship. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-180` — networking_venue_selection (`PRIMARY`)
+- **DON'T:** DO NOT treat local technical user groups and industry conferences as interchangeable networking venues with the same crowd.
+- **WHEN:** When allocating networking travel and time to reach hiring decision-makers or business partners in your industry.
+- **WHY:** Showing up at user groups expecting the same budget-holding decision-maker audience found at industry conferences misallocates effort toward peers who lack hiring authority or commercial deal flow.
+- **PROOF:** Patrick McKenzie (patio11) in "Don't Call Yourself A Programmer" specifically cautions that user groups draw a very different crowd than industry conferences (where broader business contacts and decision-makers gather) and requires optimizing accordingly. ([source](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/))
+
+### `SALES-184` — saas_pricing_page_ux (`PRIMARY`)
+- **DON'T:** DO NOT force prospective B2B buyers into multi-variable pricing calculators (e.g., server count plus website count) before they can choose a plan.
+- **WHEN:** Designing self-serve SaaS pricing pages for buyers who may lack exact internal asset counts or need fast purchasing approval.
+- **WHY:** Multi-variable calculators force prospects to gather unknown internal metrics and run capacity planning before buying, stalling conversion compared to a simple grid that lets them pick a plan with one decision in 30 seconds.
+- **PROOF:** Patrick McKenzie (patio11) in "Doubling SaaS Revenue By Changing The Pricing Model", contrasting Server Density's old two-input calculator against their 30-second plan grid. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-187` — saas_billing_predictability (`PRIMARY`)
+- **DON'T:** NEVER make a B2B customer's monthly SaaS bill fluctuate unpredictably with routine day-to-day technical team activity.
+- **WHEN:** Selling recurring operations or monitoring software where sysadmins modify infrastructure independently of finance or procurement.
+- **WHY:** Variable per-resource billing creates budget uncertainty every time engineers spin resources up or down, adding ongoing purchasing friction that disappears under predictable fixed-tier monthly pricing.
+- **PROOF:** Patrick McKenzie (patio11) explaining why predictable fixed plans beat variable per-server billing for corporate buyers at Server Density. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-191` — saas_pricing_experimentation_risk (`PRIMARY`)
+- **DON'T:** DO NOT skip A/B testing SaaS pricing changes out of unfounded fear that price testing is illegal or will cause permanent customer backlash.
+- **WHEN:** Deciding whether to split-test new SaaS packaging or higher price floors on live website traffic.
+- **WHY:** Avoidance leaves 2x revenue gains untested because virtually no one prices right on the first try, whereas the rare customer who discovers a live split test can simply be offered whichever pricing model is more advantageous to them with no lasting fallout.
+- **PROOF:** Patrick McKenzie (patio11) noting Server Density resolved three customer inquiries about their live VWO price test by offering the advantageous model with zero lasting complaints. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-195` — saas_customer_discovery_support (`PRIMARY`)
+- **DON'T:** DO NOT optimize a B2B SaaS funnel for low-ARPU volume if you depend on customer conversations to guide your product and marketing roadmap.
+- **WHEN:** Weighing support workload and customer-discovery access between low-floor variable plans ($13/month) and tiered plans ($99-$499/month).
+- **WHY:** Low-price variable buyers refuse discovery conversations and clog support demanding immediate password resets, whereas paid experts on higher plans readily hop on phone calls to discuss requirements that directly inform your product and marketing roadmap.
+- **PROOF:** Patrick McKenzie (patio11) reporting Dave at Server Density's contrast between cooperative $99-$499 plan experts and hostile variable-pricing password-reset tickets. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
+
+### `SALES-198` — saas_demo_pain_framing (`PRIMARY`)
+- **DON'T:** NEVER demonstrate a SaaS capability without first spending at most 10 seconds framing the exact buyer pain it solves via a peer challenge or discovery callback.
+- **WHEN:** Introducing any individual feature or capability during a 45-minute SaaS sales demo.
+- **WHY:** When you show software without an upfront 10-second pain frame, the buyer's primary thought becomes "what problem does this solve for me?"—a failure mode that bores buyers, destroys perceived value, and drives them toward competitors.
+- **PROOF:** Caliber (Formerly pclub.io) in "8 Sales Demo Tips That Closed $100,000,000 Worth of SaaS [part 1]", teaching the "F" (Frame the pain in 10 seconds max) step of the FAVORITE framework used to close Gong's first $100M in SaaS ARR. ([source](https://www.youtube.com/watch?v=GCvGtkgqK0Q))
+
+### `SALES-199` — saas_demo_pain_amplification (`PRIMARY`)
+- **DON'T:** DO NOT transition straight from framing a pain into clicking through your product UI without first asking "how are you handling that issue today?"
+- **WHEN:** Immediately after delivering the 10-second pain frame for a capability in a live SaaS demo.
+- **WHY:** Skipping the follow-up question prevents the buyer from expanding and ruminating on their current workflow pain, leaving the problem unsolidified in their own words before you attempt to pitch the fix.
+- **PROOF:** Caliber (Formerly pclub.io) in "8 Sales Demo Tips That Closed $100,000,000 Worth of SaaS [part 1]", detailing the "A" (Ask a question) step of the FAVORITE demo framework created while scaling Gong. ([source](https://www.youtube.com/watch?v=GCvGtkgqK0Q))
+
+### `SALES-200` — saas_demo_outcome_visualization (`PRIMARY`)
+- **DON'T:** NEVER start clicking around in a "whiz-bang" feature before prompting the buyer with an "Imagine..." value statement to visualize the desired outcome.
+- **WHEN:** Right after the buyer explains how they currently handle the framed pain and immediately before showing the UI for that capability.
+- **WHY:** Jumping directly into software clicks before building a "mental movie" of the target outcome strips the feature of context and leaves buyers indifferent instead of eager to consume how the capability works.
+- **PROOF:** Caliber (Formerly pclub.io) in "8 Sales Demo Tips That Closed $100,000,000 Worth of SaaS [part 1]", presenting the "V" (Visualize the outcome) step of the FAVORITE framework used at Gong. ([source](https://www.youtube.com/watch?v=GCvGtkgqK0Q))
+
+### `SALES-202` — saas_discovery_first_five_minutes (`PRIMARY`)
+- **DON'T:** DO NOT start asking discovery questions without spending the first 5 minutes setting rules of engagement on call objective, agenda, and end-of-call decision.
+- **WHEN:** Opening the first 5 minutes of a 30-minute or 45-minute SaaS discovery or sales call.
+- **WHY:** What you do in the first 5 minutes governs the next 25–40 minutes; skipping upfront expectation management drastically raises the odds that the call derails with the buyer getting agitated by questions or interrupting with "Just show me the product."
+- **PROOF:** Caliber (Formerly pclub.io) in "The Perfect 'Script' For the First 5 Minutes of Your SaaS Sales Call [part 1]", showing how rules-of-engagement alignment prevents buyer agitation and premature product-demo demands. ([source](https://www.youtube.com/watch?v=1QGiYd1dFS8))
+
+### `SALES-203` — saas_discovery_agenda_alignment (`PRIMARY`)
+- **DON'T:** DO NOT conflate agreeing on the call's objective with aligning on the agenda; explicitly align on the specific discussion line items that serve that objective.
+- **WHEN:** Establishing rules of engagement during the first 5 minutes of a SaaS discovery call.
+- **WHY:** Even if a buyer agrees to a high-level outcome, failing to align on the concrete line items you will cover leaves them unprepared for diagnostic probing and recreates friction when you start digging into their problems.
+- **PROOF:** Caliber (Formerly pclub.io) in "The Perfect 'Script' For the First 5 Minutes of Your SaaS Sales Call [part 1]", separating Key #1 (align on the objective/outcome) from Key #2 (align on the agenda line items in service of that objective). ([source](https://www.youtube.com/watch?v=1QGiYd1dFS8))
+
+### `SALES-204` — saas_discovery_end_decision_alignment (`PRIMARY`)
+- **DON'T:** DO NOT finish your first-5-minutes alignment without getting mutual agreement on the decision you will make at the end of the call (unless already baked into the objective).
+- **WHEN:** Completing upfront expectation setting at the start of a SaaS discovery call when the objective does not already specify the exit decision.
+- **WHY:** If you omit aligning on the end-of-call decision upfront, you have no mutually agreed anchor to call back to when the clock runs down, turning the close of the call into an awkward, unproductive scramble.
+- **PROOF:** Caliber (Formerly pclub.io) in "The Perfect 'Script' For the First 5 Minutes of Your SaaS Sales Call [part 1]", detailing Key #3 (aligning on the end-of-call decision so you can call back to it at the end of the call). ([source](https://www.youtube.com/watch?v=1QGiYd1dFS8))
+
+### `SALES-206` — saas_discovery_interrogation_trap (`PRIMARY`)
+- **DON'T:** DO NOT overcorrect from pitching into interrogating the prospect with question after question without giving product context and credibility in return.
+- **WHEN:** Conducting the ~20-minute diagnostic core of a 30-minute discovery call after holding back a premature pitch.
+- **WHY:** Extracting information relentlessly without trading value or demonstrating how your product solves the pain destroys buyer trust, leaving prospects ending the call asking "what the hell do you actually do?" and refusing another meeting.
+- **PROOF:** Armand Farrokh and Nick Cegelski (30 Minutes to President's Club) in "Discovery Masterclass: Everything You Need to Run a Perfect Discovery Call [part 1]", explaining why interrogation-only discovery kills trust and next-call conversion. ([source](https://www.youtube.com/watch?v=y0H6G7toc9s))
+
+### `SALES-214` — saas_pricing_software_gtm (`PRIMARY`)
+- **DON'T:** DO NOT launch a pure self-serve algorithmic pricing software product without attaching human advisory support to close the buyer trust gap.
+- **WHEN:** When building and selling B2B SaaS tools that output willingness-to-pay data or monetization recommendations to founders and operators.
+- **WHY:** Pricing decisions carry an intense confidence and trust gap where buyers refuse to rely on software algorithms alone and demand experienced humans, stalling pure self-serve adoption until packaged as a tech-enabled service.
+- **PROOF:** Patrick Campbell (Wynter interview) explaining why ProfitWell/Price Intelligently had to evolve from pure algorithmic SaaS launched in 2013 into a tech-enabled service where customers cannot buy the software without human support. ([source](https://www.youtube.com/watch?v=iiN2cMHYxo4))
+
+### `SALES-218` — enterprise_procurement_closing_process (`PRIMARY`)
+- **DON'T:** DO NOT bluntly ask an enterprise buyer "now what" or force your default proposal/invoice sequence without deferring to their internal buying process.
+- **WHEN:** Advancing a late-stage enterprise negotiation toward paperwork or invoicing with status-conscious buyers or rigid corporate procurement teams.
+- **WHY:** Corporate buyers often expect deference in negotiations and must follow strict internal purchasing workflows; pushing your default cadence bluntly alienates them or stalls against undocumented approval gates.
+- **PROOF:** HN veteran mapster in "Ask HN: Describe your first enterprise sale", advising to ask "To move forward, I typically would send you a proposal/invoice, but I would defer to you on how your company handles this. What works for you?" ([source](https://news.ycombinator.com/item?id=11515307))
+
+### `SALES-220` — enterprise_executive_pitch_positioning (`PRIMARY`)
+- **DON'T:** NEVER fill senior enterprise pitch decks with UI walkthroughs, workflow automation demos, or time-saving features instead of one-page revenue-impact data and case studies.
+- **WHEN:** Pitching senior enterprise decision makers who do not personally use the software and hold P&L responsibility for their business unit.
+- **WHY:** Senior buyers rarely use the tool and are far less sensitive to technology costs or staff time savings than to top-line revenue growth; feature walkthroughs bore them and fail to justify budget allocation.
+- **PROOF:** HN veteran lefstathiou in "Ask HN: Describe your first enterprise sale", who ripped out UI walkthrough and time-saving slides in favor of a one-page data summary and two revenue-generating case studies. ([source](https://news.ycombinator.com/item?id=11515307))
+
+### `SALES-223` — technical_buyer_self_serve_evaluation (`PRIMARY`)
+- **DON'T:** NEVER lock technical product specifics or hands-on evaluation behind mandatory salesperson-guided demos without offering an optional self-serve inspection path.
+- **WHEN:** Selling enterprise software to busy technical evaluators or engineers who want to inspect product specifics independently before engaging sales.
+- **WHY:** Forcing a live sales gate over deep-dive documentation or trial access adds friction that causes busy technical buyers to disqualify the product entirely without ever evaluating it.
+- **PROOF:** HN veteran thirdsun in "My Losing Battle with Enterprise Sales", stating that mandatory sales guidance without an optional self-serve deep dive usually results in dropping the product from consideration. ([source](https://news.ycombinator.com/item?id=19007221))
+
+### `SALES-225` — enterprise_champion_altitude_matching (`PRIMARY`)
+- **DON'T:** NEVER try to sell an enterprise transformation that obsoletes existing internal functions through bottom-up ground champions instead of securing C-level clout.
+- **WHEN:** Proposing enterprise software that automates away or replaces established departments, job functions, or organizational workflows.
+- **WHY:** On-the-ground technical champions only suffice for opaque technical changes; proposals that threaten existing internal functions trigger organizational resistance unless backed by C-level authority.
+- **PROOF:** HN veteran KuhlMensch in "My Losing Battle with Enterprise Sales", distinguishing opaque technical changes needing ground champions from function-obsoleting transformations requiring C-level clout. ([source](https://news.ycombinator.com/item?id=19007221))
+
+### `SALES-229` — enterprise_buyer_rapport_authenticity (`PRIMARY`)
+- **DON'T:** DO NOT force contrived small talk or scripted socializing on enterprise buyers when inauthentic friendliness reinforces negative salesperson stereotypes.
+- **WHEN:** Building initial rapport on discovery calls or partner meetings with skeptical enterprise buyers.
+- **WHY:** Buyers already distrust stereotypical sales tactics, and contrived attempts to socialize or force rapport come across as insincere and creepy rather than establishing credible business partnership.
+- **PROOF:** HN veteran MrBuddyCasino in "Enterprise Sales Guide: The Process of Selling Enterprise Software Demystified", warning that salespeople are often disliked because their forced socializing efforts seem creepy. ([source](https://news.ycombinator.com/item?id=9611668))
+
+### `SALES-231` — enterprise_saas_security_trust_objection (`PRIMARY`)
+- **DON'T:** DO NOT assume technical encryption guarantees alone will overcome enterprise buyers' psychological resistance to hosting full system configurations in SaaS.
+- **WHEN:** Selling cloud SaaS products that ingest detailed internal infrastructure or entire system configuration maps from security-sensitive enterprises.
+- **WHY:** Even when all data is encrypted at all times, enterprise buyers experience a deep psychological barrier against storing sensitive system topology outside their perimeter, stalling SaaS deals regardless of crypto specs.
+- **PROOF:** HN veteran beat in "Enterprise Sales Tips for Hackers", noting that even with data encrypted at all times, storing full system configuration in SaaS triggers a psychological adoption barrier beyond PII compliance. ([source](https://news.ycombinator.com/item?id=6180173))
 
 ### `SALES-087` — negotiation_framing (`ENCYC`)
 - **DON'T:** NEVER frame a SaaS price change, renewal adjustment, or contract trade-off as a loss relative to the buyer's status quo when an equivalent gain framing is possible.

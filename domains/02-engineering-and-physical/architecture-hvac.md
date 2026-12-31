@@ -1,9 +1,165 @@
-# Building Physics, Acoustics & HVAC (`74` constraints)
+# Building Physics, Acoustics & HVAC (`123` constraints)
 
 > Thermal bridging, dew-point condensation, Legionella, room modes & fire codes  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
+
+### `ARCH-075` — hvac_commissioning_charging (`PRIMARY`)
+- **DON'T:** NEVER add or adjust refrigerant charge on an HVAC system before verifying ductwork and confirming proper airflow.
+- **WHEN:** Commissioning a new split system or charging an air handler before blower speed and duct airflow have been verified.
+- **WHY:** Insufficient airflow depresses suction pressure much like an undercharge, causing technicians to overcharge the system while masking duct or blower faults.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 1 & 3): Speaker warns that low airflow is one of several causes of low suction pressure, so technicians must validate blower airflow and ductwork before adding gas rather than charging blindly off suction readings. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-077` — hvac_24v_blower_wiring (`PRIMARY`)
+- **DON'T:** DO NOT wire a 24V thermostat to a variable-speed air handler without verifying the Y and DH dehumidification terminal connections.
+- **WHEN:** Installing a non-communicating 24V thermostat such as an Ecobee or Nest on a variable-speed air handler equipped with a DH terminal.
+- **WHY:** Landing the Y wire on the wrong terminal or misconfiguring the DH input locks the system in dehumidification mode, cutting blower airflow to half speed continuously.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 1): Speaker highlights a common field mistake on 24V variable-speed air handlers wired to Nest or Ecobee thermostats where landing the Y wire on the wrong terminal or miswiring DH locks the blower at half speed. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-078` — hvac_static_pressure_testing (`PRIMARY`)
+- **DON'T:** NEVER accept a low static pressure reading as proof of healthy ductwork without first confirming the blower is delivering target airflow.
+- **WHEN:** Measuring total external static pressure on an air handler or furnace whose blower tap, airflow setting, or thermostat wiring has not been verified.
+- **WHY:** Static pressure scales with airflow volume, so a blower stuck at half speed or wrong tonnage tap yields deceptively low static readings even on severely restricted ducts.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 2): Speaker explains that if a system is producing only half its intended airflow, static pressure will look great or low, making static readings meaningless unless target airflow is confirmed first. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-079` — hvac_communicating_controls (`PRIMARY`)
+- **DON'T:** DO NOT treat the 'total external static' readout on a Carrier or Bryant Evolution controller as true external static pressure.
+- **WHEN:** Diagnosing airflow restrictions or reviewing duct static on a communicating Carrier or Bryant Evolution system via the wall controller.
+- **WHY:** The Evolution control measures static pressure at the blower rather than across return and supply external to the cabinet, so dirty evaporator coils inflate the reading as total static.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 2): Speaker notes that although a Bryant/Carrier Evolution wall display labels its readout 'total external static', it actually measures static pressure at the blower, which includes internal evaporator coil restriction. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-081` — hvac_blower_commissioning (`PRIMARY`)
+- **DON'T:** NEVER leave an upsized furnace or fan coil at its factory default blower speed when pairing it with a smaller-tonnage condenser.
+- **WHEN:** Pairing a higher-tonnage furnace or air handler (such as a 5-ton cabinet) with a smaller outdoor condenser (such as 4 tons) in a cooling-dominated market.
+- **WHY:** Out-of-the-box blower settings push excessive CFM per ton across the coil, raising saturated suction temperature and preventing the system from dehumidifying the space.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 3 & 4): Technician and speaker note that putting a 4-ton condenser on a 5-ton furnace or oversized fan coil leaves airflow way too high out of the box unless manually reconfigured, ruining dehumidification in humid climates. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-082` — hvac_latent_airflow_attic (`PRIMARY`)
+- **DON'T:** DO NOT run 325 to 350 CFM per ton airflow on a vented-attic air handler without checking whether the cabinet, ducts, and vents will sweat.
+- **WHEN:** Lowering cooling airflow to 325-350 CFM per ton for better indoor humidity control when the air handler is located inside a hot vented attic.
+- **WHY:** Dropping airflow lowers coil and supply temperatures, which drives unconditioned-attic air handler cabinets, ductwork, and registers below ambient dew point and causes heavy sweating.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 4): Speaker shares past field mistakes where dropping airflow to 325-350 CFM/ton improved indoor humidity but made vented-attic air handlers, ducts, and vents 'sweat like a pig', sometimes requiring higher airflow plus supplemental dehumidification. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-084` — hvac_compressor_short_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER condemn a compressor for a tripped breaker or blown fuse without disconnecting the compressor leads and powering up the rest of the unit.
+- **WHEN:** Diagnosing an HVAC system with a tripped breaker or blown fuse where symptoms appear to indicate a shorted compressor.
+- **WHY:** Shorted crankcase heaters, rubbed wiring, failed breakers, or bad contacts trip breakers identically to a grounded compressor, causing false compressor condemnations and repeat trips.
+- **PROOF:** HVAC School ('Critical System Diagnosis for Residential HVAC', part 3 & 4): Speaker mandates isolating the compressor leads as the non-negotiable final diagnostic step on every suspected shorted compressor after noting shorted crankcase heaters, rubbed wires, and bad contacts also trip breakers. ([source](https://www.youtube.com/watch?v=DlHDaoT_vjY))
+
+### `ARCH-085` — hvac_electrical_safety (`PRIMARY`)
+- **DON'T:** DO NOT tape disconnected compressor leads together into a single bundle when running an electrical isolation test.
+- **WHEN:** Isolating compressor power wires from a suspected shorted compressor before resetting the breaker to test the condenser fan and controls.
+- **WHY:** Taping bare compressor leads together creates a direct short across phases or to neutral as soon as the contactor pulls in, re-tripping the breaker and faking a bad unit.
+- **PROOF:** HVAC School ('Critical System Diagnosis for Residential HVAC', part 3): Speaker explicitly warns technicians disconnecting compressor leads to tape each lead up independently and 'not to each other' before resetting the breaker. ([source](https://www.youtube.com/watch?v=DlHDaoT_vjY))
+
+### `ARCH-087` — hvac_compressor_terminal_inspection (`PRIMARY`)
+- **DON'T:** NEVER condemn a compressor as internally shorted without pulling the terminal cover to inspect the pins and testing insertion-rod crankcase heaters.
+- **WHEN:** Troubleshooting an apparent compressor short-to-ground, particularly on older Trane compressors equipped with calrod insertion crankcase heaters.
+- **WHY:** Fractured insertion-rod heaters inside the bottom compressor well or arced terminal plugs short directly to ground, mimicking a ruined compressor winding when the compressor itself is intact.
+- **PROOF:** HVAC School ('Critical System Diagnosis for Residential HVAC', part 4): Speaker recounts technicians condemning compressors without removing the top terminal cap to spot terminal shorts or checking older Trane calrod insertion crankcase heaters that fracture inside the bottom well and short to ground. ([source](https://www.youtube.com/watch?v=DlHDaoT_vjY))
+
+### `ARCH-088` — hvac_megohm_ground_testing (`PRIMARY`)
+- **DON'T:** DO NOT test compressor-to-ground resistance on painted shell surfaces or with leads still landed; probe isolated terminals to scratched clean copper.
+- **WHEN:** Using an ohmmeter or megohmmeter to check whether a compressor motor winding has shorted to ground.
+- **WHY:** Shell paint insulates the meter probe and hides real ground faults, while attached wires introduce parallel paths like shorted crankcase heaters that falsely condemn the compressor.
+- **PROOF:** HVAC School ('Critical System Diagnosis for Residential HVAC', part 4): Speaker demonstrates checking ground shorts from an isolated terminal to a solidly scratched clean spot on the copper discharge line rather than painted metal or connected wiring. ([source](https://www.youtube.com/watch?v=DlHDaoT_vjY))
+
+### `ARCH-089` — hvac_compressor_winding_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT rely on terminal-to-terminal ohm readings or the S-R equals C-S plus C-R equation to rule out an internal compressor winding short.
+- **WHEN:** Testing a spring-suspended compressor that trips breakers on startup even though all terminals measure open to ground.
+- **WHY:** Melted internal windings in a suspended compressor can short to one another without touching the shell, and healthy windings already read very low ohms between terminals, masking winding-to-winding shorts.
+- **PROOF:** HVAC School ('Critical System Diagnosis for Residential HVAC', part 4): Speaker warns that spring-suspended compressors can melt windings together without touching the shell, and standard low terminal-to-terminal ohm checks or S-R=C-S+C-R math fail to catch these shorts reliably. ([source](https://www.youtube.com/watch?v=DlHDaoT_vjY))
+
+### `ARCH-095` — compressor_ground_fault_testing (`PRIMARY`)
+- **DON'T:** DO NOT clear a compressor of a ground fault solely because an unpowered standard ohmmeter reads open to ground on its terminals.
+- **WHEN:** When testing a compressor that tripped a high-voltage breaker but shows no continuity to ground on a standard low-voltage multimeter.
+- **WHY:** Inside a compressor, carbon debris and a motor sitting on suspension springs with internal clearance can come to rest a quarter-inch clear of the shell after a short; a low-voltage ohmmeter reads open until the compressor shifts a quarter-inch on startup or receives line voltage and arcs to ground again.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 2 & 3)", explaining why early ohmmeter checks failed to show real compressor shorts that later arced under high voltage or moved a quarter-inch. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-096` — scroll_compressor_megohmmeter_testing (`PRIMARY`)
+- **DON'T:** DO NOT condemn an oil-and-refrigerant-immersed scroll compressor using a pass/fail indicator megohmmeter (like the Supco light-up tester) that only outputs "BAD".
+- **WHEN:** When performing high-voltage insulation resistance testing on hermetic scroll compressors, especially when the compressor is cold.
+- **WHY:** Go/no-go light megohmmeters are built for open-winding motors, not hermetic motors submerged in oil and refrigerant whose windings sit close to the shell coated only in thin lacquer; applying 250V+ across cold oil/refrigerant and imperfect lacquer conducts enough leakage current to light "BAD" on healthy scroll compressors.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 3)", describing how the Supco ("Subco") light-up megohmmeter falsely flagged healthy cold scroll compressors as "BAD" and spiked system sales until he confiscated the tool from his technicians. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-097` — compressor_insulation_resistance_testing (`PRIMARY`)
+- **DON'T:** DO NOT condemn a compressor motor winding whose numeric megohmmeter readout is around half a megaohm or higher, instead of reserving condemnation for genuinely low readings like 30 ohms.
+- **WHEN:** When evaluating compressor winding insulation resistance to ground using a numeric-readout megohmmeter (such as a Fluke 700-series or numeric tester).
+- **WHY:** Thin winding lacquer immersed in refrigerant and oil is not an absolute insulator under 250V+ test voltage, so healthy compressors still show finite leakage resistance; treating acceptable half-megaohm readings the same as dead shorts like 30 ohms causes unnecessary compressor and system replacements.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 3 & 4)", contrasting a failed 30-ohm numeric megohmmeter reading against half a megaohm, which remains in the acceptable range. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-098` — low_voltage_time_delay_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT assume a faulty control board, thermostat, or R/G/O short when a system completes its full time delay, hits a cooling call, and immediately restarts the time delay.
+- **WHEN:** When troubleshooting a 24V cooling circuit that counts through its entire time delay and drops back to zero delay the instant cooling engages.
+- **WHY:** A short on R prevents the time delay from ever starting, O is energized immediately in cool mode, and G is ruled out when the blower runs in fan-on; resetting specifically at the end of time delay indicates a 24V voltage drop caused by a dead short on the Y cooling circuit.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 4)", breaking down a technician's call where a unit kept restarting time delay on cooling call due to a Y-circuit short causing a low-voltage drop. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-101` — exterior_tankless_freeze_protection (`PRIMARY`)
+- **DON'T:** NEVER mount tankless water heaters on the exterior wall of a building without dedicated backup power (such as a natural-gas standby generator) or interior freeze-protected placement.
+- **WHEN:** During residential construction or mechanical retrofits in mild climates that still face rare multi-day grid outages and sub-freezing weather.
+- **WHY:** Exterior tankless units rely on electricity for internal freeze protection; when grid power fails for days below freezing (as in Austin's 85-hour freeze), the heat exchanger freezes solid and ruptures on thaw, leaving occupants without hot water for 2 to 3 weeks amid supply shortages.
+- **PROOF:** Home Performance interview with Austin builder Matt Risinger ("Disasters and Resilience with Matt Risinger"), reporting multiple blown exterior tankless water heaters in his builds during the 2021 Texas freeze while his own exterior unit survived via a natural-gas standby generator. ([source](https://www.youtube.com/watch?v=adUuZ7py6cQ))
+
+### `ARCH-103` — freeze_thaw_plumbing_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT assume exterior mechanicals or exposed water lines survived a multi-day hard freeze undamaged just because no leaks appear while temperatures remain below 32°F.
+- **WHEN:** During post-outage inspection and recovery immediately following an extended sub-freezing weather event before ambient temperatures rise above freezing.
+- **WHY:** Frozen water inside split pipes and cracked tankless heat exchangers acts as a temporary plug while ambient temperatures stay below freezing; once the thaw cycle begins and ice melts, pressurized water bursts through the fractured components and floods the structure.
+- **PROOF:** Home Performance ("Disasters and Resilience with Matt Risinger"), where Matt Risinger and the host highlight that blown exterior tankless water heaters and pipe failures manifested during the thaw cycle after the 2021 Austin freeze subsided. ([source](https://www.youtube.com/watch?v=adUuZ7py6cQ))
+
+### `ARCH-104` — envelope_membrane_chemical_compatibility (`PRIMARY`)
+- **DON'T:** NEVER abut or overlap chemically incompatible waterproofing membranes—such as asphaltic-based below-grade basement waterproofing meeting a water-based above-grade wall barrier—at foundation transitions.
+- **WHEN:** When detailing and installing waterproofing and air/water barriers where below-grade foundation walls meet above-grade wall assemblies.
+- **WHY:** Incompatible chemical bases react, soften, delaminate, or fail to bond at the seam between below-grade and above-grade trades, creating a permanent breach at the highest-moisture transition on the building and leading to long-term hidden structural water intrusion.
+- **PROOF:** Matt Risinger ("Build Science 201: Ep. 1 - Water Management: Protection"), citing repeated field failures where asphaltic below-grade basement waterproofing met water-based above-grade wall products across different trades. ([source](https://www.youtube.com/watch?v=qZHqm_OKVzE))
+
+### `ARCH-106` — exterior_gypsum_sheathing_detailing (`PRIMARY`)
+- **DON'T:** NEVER leave even the smallest crack, fastener hole, or unsealed board joint un-detailed when using fire-rated gypsum board as exterior wall sheathing.
+- **WHEN:** When installing exterior gypsum sheathing for fire ratings in commercial or high-density residential wall assemblies.
+- **WHY:** Exterior gypsum restricts moisture passage and has low durability when wetted; water entering through a tiny unsealed crack or fastener penetration becomes trapped in or behind the sheathing assembly, causing rapid concealed moisture damage and structural failure.
+- **PROOF:** Matt Risinger ("Build Science 201: Ep. 1 - Water Management: Protection"), describing exterior fire-rated gypsum sheathing as "inherently dangerous" because restricted drying turns the smallest un-detailed crack or hole into a major moisture failure. ([source](https://www.youtube.com/watch?v=qZHqm_OKVzE))
+
+### `ARCH-108` — high_altitude_snow_envelope_design (`PRIMARY`)
+- **DON'T:** NEVER specify fair-weather, gravity-drainage-only exterior wall-base and roof-edge materials for heavy-snow-belt climates subjected to months of standing snowpack.
+- **WHEN:** When designing roof drainage, lower wall protection, and exterior material selections in alpine or heavy-snow regions (e.g., Steamboat Springs, Colorado).
+- **WHY:** Unlike brief rainfall events, up to 4 feet of standing snow sitting against roof edges and wall bases for ~6 months exposes materials to continuous hydrostatic moisture, ice damming, and freeze-thaw cycling that rapidly degrade standard exterior assemblies.
+- **PROOF:** Matt Risinger and architect Steve Basic ("Build Science 201: Ep. 1 - Water Management: Protection"), presenting a Steamboat Springs, Colorado home requiring material choices engineered for 4 feet of standing snow over ~6 months of the year. ([source](https://www.youtube.com/watch?v=qZHqm_OKVzE))
+
+### `ARCH-112` — manometer_zero_calibration (`PRIMARY`)
+- **DON'T:** DO NOT zero a single-port manometer before attaching its hose, or zero digital gauges with residual pressure trapped in ball-valve hoses.
+- **WHEN:** When preparing a single-port Fieldpiece Job Link probe manometer or digital manifold gauges before taking static or line pressure readings.
+- **WHY:** Zeroing before attaching the hose shifts the baseline once connected, and trapped pressure inside ball-valve hoses sets the zero reference above true atmospheric pressure (~14.7 psia), biasing every subsequent pressure reading.
+- **PROOF:** HVAC School ("Static Pressure and Manometer Basics") warns that zeroing single-port probes without the hose attached or zeroing digital gauges with residual pressure inside ball-valve hoses corrupts the atmospheric baseline. ([source](https://www.youtube.com/watch?v=Jp2pZydCp28))
+
+### `ARCH-113` — manometer_scale_selection (`PRIMARY`)
+- **DON'T:** DO NOT use PSI gauges for duct static or gas-valve pressure, and DO NOT use standard inches-of-water-column utility manometers for Pascal-range building tests.
+- **WHEN:** When measuring duct static pressure, gas-valve pressure, or fine pressure differentials in blower-door, duct-leakage, or room-depressurization diagnostics.
+- **WHY:** PSI is far too coarse for duct or gas pressures (which require inches of water column), while standard utility manometers lack the fine Pascal-range resolution needed to separate tiny leakage or room-balance differentials from barometric and wind noise (requiring a precision gauge like a TEC DG-8 or blower-door manometer).
+- **PROOF:** HVAC School ("Static Pressure and Manometer Basics") contrasts inches-of-water-column service manometers (Fieldpiece, Testo, UEi) with Pascal-range precision manometers like the Energy Conservatory DG-8 needed for blower-door, duct-leakage, and room-balance tests. ([source](https://www.youtube.com/watch?v=Jp2pZydCp28))
+
+### `ARCH-115` — room_return_airflow_balance (`PRIMARY`)
+- **DON'T:** DO NOT supply conditioned air into an enclosed room without providing a return or passive transfer pathway to prevent room pressurization.
+- **WHEN:** When designing, balancing, or troubleshooting residential rooms with closed doors that receive supply air from the central air handler.
+- **WHY:** When the door closes without a return pathway, positive pressure builds up inside the room, creating back pressure against the supply register that reduces delivered airflow and forces conditioned air to leak out into unconditioned spaces.
+- **PROOF:** HVAC School ("Static Pressure and Manometer Basics") describes testing a house with Max using a precision manometer hose under a closed door to catch room pressurization that causes supply vent back pressure and exfiltration losses into unconditioned spaces. ([source](https://www.youtube.com/watch?v=Jp2pZydCp28))
+
+### `ARCH-117` — static_probe_duct_orientation (`PRIMARY`)
+- **DON'T:** DO NOT position a static pressure tip sideways perpendicular to the duct airstream; align the closed tip facing against (or with) the airflow.
+- **WHEN:** When inserting a 90-degree static pressure probe into a supply or return duct or plenum to measure omnidirectional static pressure.
+- **WHY:** A static pressure probe has a closed end and side ports intended to read omnidirectional balloon pressure; turning the probe sideways exposes the side sensing ports to directional velocity pressure, distorting the static pressure reading.
+- **PROOF:** HVAC School ("Static Pressure and Manometer Basics") demonstrates that spinning a static tip with or against airflow barely changes readings, whereas orienting it sideways introduces velocity pressure interference on the side ports. ([source](https://www.youtube.com/watch?v=Jp2pZydCp28))
+
+### `ARCH-121` — cabinet_test_port_drilling (`PRIMARY`)
+- **DON'T:** NEVER use a standard straight drill bit to bore a static pressure test port into a furnace or air-handler cabinet; use a stepped Unibit drill bit.
+- **WHEN:** When drilling a post-blower static pressure test hole just below the evaporator coil on a residential furnace or air handler lacking a factory port.
+- **WHY:** A conventional twist drill bit plunges uncontrollably deep once it breaks through the sheet metal, risking puncturing the heat exchanger or evaporator coil located immediately behind the cabinet wall.
+- **PROOF:** Corbett Lunsford of Home Performance / Building Performance Workshop ("Static Pressure Testing and Mapping Demonstration") demonstrates drilling south of the coil with a stepped Unibit and explicitly warns against standard bits punching through into the heat exchanger. ([source](https://www.youtube.com/watch?v=45gX7Jb60JM))
+
+### `ARCH-123` — fan_total_pressure_budget (`PRIMARY`)
+- **DON'T:** DO NOT allow excessive static pressure in a duct system to consume the blower's total pressure capacity.
+- **WHEN:** When evaluating fan performance and airflow delivery across a furnace or air handler connected to residential ductwork.
+- **WHY:** A fan can produce only a finite amount of total pressure (static pressure plus velocity pressure); because static pressure acts "greedy" against fixed restrictions, letting static pressure eat all available total pressure leaves zero velocity pressure to push air through the building.
+- **PROOF:** Corbett Lunsford of Home Performance ("Static Pressure Testing and Mapping Demonstration") explains that total pressure equals static plus velocity pressure and warns that when static pressure eats all available fan total pressure, no pressure remains to actually push air. ([source](https://www.youtube.com/watch?v=45gX7Jb60JM))
 
 ### `ARCH-001` — acoustics_fire_safety (`ENCYC`)
 - **DON'T:** NEVER install non-fire-rated flammable acoustic foam on walls and ceilings surrounding performance stages or occupied rooms.
@@ -179,7 +335,7 @@
 - **WHY:** These materials exceed 10 US perms (>570 SI perm) and offer virtually no vapor-diffusion resistance, allowing indoor or outdoor water vapor to pass freely to cold planes and condense interstitially.
 - **PROOF:** ASTM E96 Method A / 2007 IRC permeable material classification (>10 US perm / >570 SI perm) ([source](https://en.wikipedia.org/wiki/Vapor_barrier))
 
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (67)
 
 ### `ARCH-038` — hvac_acoustic_zone_coupling (`PRIMARY`)
 - **DON'T:** DO NOT mount a prebuilt through-the-wall AC or heat pump in an interior partition to simultaneously heat a hot room and cool an adjacent workspace.
@@ -396,6 +552,144 @@
 - **WHEN:** Investigating wet wall cavities, mold behind drywall, or designing moisture-safe wall retrofits in US residential construction.
 - **WHY:** Diffusion failure through standard drywall and permeable sheathing is rare and slow; nearly all real-world wall wetting stems from air leakage carrying indoor or outdoor humidity into cold cavities or from bulk liquid water bypassing exterior flashing and drainage planes—and adding an interior plastic sheet only traps that invading water inside.
 - **PROOF:** Matt Risinger's synthesis of Building Science Corp and Green Building Advisor guidance noted that the odds of a pure vapor-diffusion ("perm") failure in US walls are very low, with actual failures caused by cavity air leakage or exterior bulk water intrusion. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
+
+### `ARCH-076` — hvac_equipment_changeout (`PRIMARY`)
+- **DON'T:** NEVER connect a brand-new HVAC equipment changeout onto visibly undersized return ductwork without flagging and correcting the duct issue.
+- **WHEN:** Installing a replacement air handler or furnace onto existing residential ductwork where the return plenum or trunk looks undersized.
+- **WHY:** Connecting new equipment onto starved return ductwork creates chronic high static pressure, poor airflow, and systemic performance callbacks even on brand-new hardware.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 1): Speaker advises technicians doing changeouts that if a return duct visually looks too small it almost certainly is, and installing a brand-new system on poor ductwork causes cascading system problems. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-080` — hvac_static_pressure_testing (`PRIMARY`)
+- **DON'T:** DO NOT assume a unit's factory data-tag max external static rating (such as 0.5 in. w.c.) leaves headroom for coil, filter, or blower fouling.
+- **WHEN:** Evaluating static pressure margins on SEER2 air handlers or comparing in-service readings against factory design limits.
+- **WHY:** Manufacturer data-tag ratings apply strictly to a brand-new, perfectly clean cabinet; any buildup on the evaporator coil, filter, or blower wheel adds directly to total static load.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 2): Speaker explains that modern SEER2 equipment data-tag limits like 0.5 in. w.c. assume a brand-new install with a perfectly clean box, coil, filter, and blower, and any subsequent fouling adds directly to static load. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-083` — hvac_manual_d_duct_design (`PRIMARY`)
+- **DON'T:** DO NOT undersize residential ductwork out of fear of low air velocity when you can oversize the ducts and trim flow with balancing dampers.
+- **WHEN:** Designing or sizing residential supply and return duct systems under ACCA Manual D guidelines.
+- **WHY:** Manual D explicitly notes that low duct velocity is not a real residential failure mode, whereas undersized ducts permanently lock in high static pressure and airflow starvation.
+- **PROOF:** HVAC School ('Airflow Before Charging', part 4): Speaker cites ACCA Manual D's conclusion that having too low velocity is not a real residential problem, recommending making ducts as big as practical and using balancing dampers like commercial systems. ([source](https://www.youtube.com/watch?v=FFYvSwCIYho))
+
+### `ARCH-086` — hvac_compressor_replacement_prep (`PRIMARY`)
+- **DON'T:** NEVER leave a jobsite after confirming a failed compressor without recovering and weighing out the refrigerant charge first.
+- **WHEN:** Completing diagnosis on a dead compressor before departing to quote or order the replacement compressor.
+- **WHY:** An undiscovered evaporator coil or line leak may have caused oil and refrigerant loss that killed the original compressor; discovering the leak only after installing the new compressor ruins startup.
+- **PROOF:** HVAC School ('Critical System Diagnosis for Residential HVAC', part 3 & 4): Speaker instructs technicians to weigh out the charge immediately once a compressor is confirmed dead so hidden evaporator or system leaks are caught before installing the replacement compressor. ([source](https://www.youtube.com/watch?v=DlHDaoT_vjY))
+
+### `ARCH-090` — hvac_isolation_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT start randomly probing wires with a multimeter on a faulted unit before checking power state, using your senses on the condenser and suction line, and forming a single-component hypothesis.
+- **WHEN:** When walking up to an inoperable or malfunctioning HVAC condenser where multiple conductors and components are exposed.
+- **WHY:** Jumping straight into random meter probing without sensory baselines (discharge air over the top of the condenser and suction line temperature) or an isolation hypothesis wastes diagnostic time, causes technicians to freeze or miss obvious physical symptoms, and fails to narrow the fault to one conductor or component.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 1)", emphasizing sensory checks (hand over running condenser, grabbing suction line) and single-component hypothesis testing over random meter probing. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-091` — refrigerant_charging_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT set refrigerant charge or diagnose system superheat by feeling for a "beer can cold" suction line.
+- **WHEN:** When charging, commissioning, or verifying refrigerant levels on a running air conditioning system.
+- **WHY:** Grabbing the suction line for "beer can cold" is only a crude walk-up sensory sanity check, not a charging metric; technicians who actually taught or set charges by hand-feel—such as technicians working in countries where beer is served warm—severely mischarged systems because subjective feel ignores actual superheat and operating conditions.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 1)", noting that technicians who taught "beer can cold" traveled to countries where beer is drunk warm and set refrigerant charges completely wrong. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-092` — low_voltage_fuse_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT repeatedly install replacement low-voltage fuses on a tripping control circuit without first isolating the shorted conductor or component.
+- **WHEN:** When a 24V control fuse or transformer circuit breaker trips immediately upon energizing or calling for a mode.
+- **WHY:** Replacing blown fuses under the assumption you grabbed a "bad fuse" just blows fuse after fuse ("Pow! Dang it. I got a bad one") because the dead short remains connected, depleting fuse stock and risking further control damage without narrowing down which branch circuit holds the short.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 2)", calling out new technicians who burn through their entire supply of fuses thinking they got bad ones instead of applying process-of-elimination isolation. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-093` — compressor_electrical_isolation (`PRIMARY`)
+- **DON'T:** DO NOT condemn a compressor for tripping a condenser breaker before disconnecting and taping off its leads and re-energizing the rest of the unit.
+- **WHEN:** When a condenser breaker is tripped and visual inspection behind the quarter panel and inside the cabinet reveals no obvious burnt wires or faults.
+- **WHY:** Without pulling and safely taping or unplugging the compressor leads and restoring power, you cannot verify that the condenser fan, contactor, and remaining wiring operate without tripping the breaker—leaving open the possibility that another component or wiring fault outside the compressor is causing the trip.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 2)", describing the Kalos internal "redneck compressor test" of pulling compressor wires, taping them aside, and restoring power to prove everything else runs. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-094` — compressor_terminal_inspection (`PRIMARY`)
+- **DON'T:** DO NOT call a compressor condemned and walk away after isolating its wires clears a breaker trip without removing the condenser top to inspect the compressor terminals.
+- **WHEN:** After disconnecting the compressor leads at the contactor or harness allows the rest of the condenser to run without tripping the breaker.
+- **WHY:** Disconnecting the compressor harness also removes any dead short or burned connection at the compressor terminal plug or terminal block; condemning the internal compressor without opening the top and visually checking the terminals risks misdiagnosing a repairable terminal fault as a failed compressor.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 2)", warning technicians not to say "compressor's bad and run" after isolating wires—always take the top off and check that it is not just the terminals. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-099` — condenser_low_voltage_isolation (`PRIMARY`)
+- **DON'T:** DO NOT tear apart air handler wiring or thermostat connections on a cooling-call 24V short before disconnecting the Y wire at the outdoor condenser.
+- **WHEN:** When a 24V short, blown fuse, or time-delay voltage-drop reset occurs specifically upon energizing a cooling call.
+- **WHY:** Pulling the Y wire off at the outdoor condenser takes seconds and immediately splits the circuit; if the system completes its time delay and locks in once Y is disconnected outdoors, you instantly rule out the thermostat, air handler connections, and indoor thermostat wire without disassembling indoor equipment.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 4)", explaining how disconnecting the Y wire at the condenser proves the fault is not in the air handler, thermostat, or thermostat wire when the time delay locks in. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-100` — condenser_y_circuit_inspection (`PRIMARY`)
+- **DON'T:** DO NOT skip ohming the contactor coil and inspecting low-voltage pressure switch leads for chafing before condemning other parts on a condenser-isolated Y-circuit short.
+- **WHEN:** When disconnecting the Y wire at the outdoor condenser clears a cooling-call 24V short or time-delay reset.
+- **WHY:** Once the fault is isolated to the outdoor condenser Y circuit, shorted contactor coils (an increasingly common failure mode on modern units) and chafed pressure switch wires inside the cabinet account for the vast majority of shorts, so overlooking them leads to misdiagnosis and wasted parts.
+- **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 4)", noting that contactor coils have been shorting across recent years and that chafed pressure switch wires inside the condenser are the immediate visual/ohm check once Y is isolated. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-102` — residential_plumbing_freeze_protection (`PRIMARY`)
+- **DON'T:** DO NOT omit plumbing freeze-protection detailing in southern or mild-climate homes on the assumption that hard freezes are too brief or rare to damage piping.
+- **WHEN:** When specifying pipe routing, insulation, and mechanical enclosures for homes in southern markets like Central Texas.
+- **WHY:** Standard mild-climate builds leave supply lines and equipment vulnerable to multi-day sub-freezing grid outages; during Austin's 85-hour freeze and 7-day outage, unprotected residential and municipal lines failed en masse, triggering ~100 water main breaks and citywide water loss.
+- **PROOF:** Home Performance interview with Matt Risinger ("Disasters and Resilience with Matt Risinger"), contrasting typical Texas builders who skipped pipe freeze protection with his own freeze-hardened homes that had zero frozen pipes across 7 days without power. ([source](https://www.youtube.com/watch?v=adUuZ7py6cQ))
+
+### `ARCH-105` — building_envelope_trade_coordination (`PRIMARY`)
+- **DON'T:** DO NOT split critical roof-to-wall and foundation-to-wall envelope transitions across uncoordinated trades using disparate multi-supplier product lines without pre-construction alignment.
+- **WHEN:** During pre-construction specification and sequencing of waterproofing, roofing, and wall air/water barrier contractors on residential or commercial builds.
+- **WHY:** Most envelope failures occur at roof-wall and foundation-wall junctions where separate subcontractors assume another trade owns the lap or transition; unaligned schedules and mismatched systems leave unsealed gaps and improper shingling that leak behind finished cladding.
+- **PROOF:** Matt Risinger ("Build Science 201: Ep. 1 - Water Management: Protection"), warning that most field failures occur at unaligned roof-to-wall and foundation-to-wall transitions and advising an integrated system from a minimal set of suppliers. ([source](https://www.youtube.com/watch?v=qZHqm_OKVzE))
+
+### `ARCH-107` — envelope_material_application_conditions (`PRIMARY`)
+- **DON'T:** DO NOT apply exterior waterproofing, flashing, or air-barrier products without verifying manufacturer-specified storage conditions, substrate prep, and ambient temperature windows.
+- **WHEN:** Before scheduling or applying liquid membranes, sealants, and exterior envelope coatings on active job sites across varying weather conditions.
+- **WHY:** Envelope chemistries stored outside safe temperatures, applied over dusty/damp/unprepped substrates, or installed outside their cure temperature range fail to cross-link or adhere properly, leading to blistering, peeling, and premature loss of the weather barrier.
+- **PROOF:** Matt Risinger ("Build Science 201: Ep. 1 - Water Management: Protection"), emphasizing that material performance depends on knowing exact storage requirements, ideal temperature ranges, substrate preparation, and job-site environmental conditions. ([source](https://www.youtube.com/watch?v=qZHqm_OKVzE))
+
+### `ARCH-109` — rough_opening_flashing_continuity (`PRIMARY`)
+- **DON'T:** NEVER rely on folded or slit sheet house-wrap "origami" to weatherproof rough openings, trade penetrations, odd geometry, or wall seams instead of integrated liquid flashing and seam filler.
+- **WHEN:** When flashing window/door rough openings, MEP penetrations, and irregular exterior sheathing joints on job sites.
+- **WHY:** Complex cuts and folded flaps in sheet house wraps inevitably leave micro-channels, reverse laps, and unsealed corners around penetrations and openings, creating chronic weak points for bulk water intrusion, air leakage, energy loss, and sheathing rot.
+- **PROOF:** Matt Risinger ("Build Science 401: Passive House Roof Assembly - Episode 10"), contrasting error-prone "ninja level origami" house wraps with a monolithic liquid-flashing (FastFlash), joint/seam filler, and fluid-applied membrane (Cat 5) system. ([source](https://www.youtube.com/watch?v=HW1nknJfi7o))
+
+### `ARCH-110` — passive_house_control_layer_continuity (`PRIMARY`)
+- **DON'T:** DO NOT stop at sealing the exterior wall field while leaving interior transition seams, rough openings, and MEP penetrations untreated across the four control layers.
+- **WHEN:** When building or renovating tight, high-performance or Passive House building envelopes where trades penetrate walls and roof-wall transitions.
+- **WHY:** Water, air, vapor, and thermal control layers fail at discontinuities rather than flat wall fields; leaving interior transitions and trade penetrations unsealed breaks envelope airtightness, drives convective moisture transport into cavities, and degrades thermal performance.
+- **PROOF:** Matt Risinger ("Build Science 401: Passive House Roof Assembly - Episode 10"), noting that continuity across wall fields, rough openings, penetrations, and interior/exterior transitions—including targeted interior air sealing—is the real field test. ([source](https://www.youtube.com/watch?v=HW1nknJfi7o))
+
+### `ARCH-111` — passive_house_roof_detailing (`PRIMARY`)
+- **DON'T:** DO NOT issue only 2D section drawings to field crews for complex Passive House vented roof-to-wall intersections with ventilation baffles and multi-layer wraps.
+- **WHEN:** When detailing and framing coastal or high-exposure Passive House vented roof assemblies with continuous exterior control layers and intake baffles.
+- **WHY:** 2D orthographic sections obscure how baffles, rafters, eaves, and air/thermal/water barriers intersect in three dimensions, forcing carpenters to guess layer order in the field and risking air-barrier breaks or blocked roof ventilation paths.
+- **PROOF:** Matt Risinger and architect Steve Basic ("Build Science 401: Passive House Roof Assembly - Episode 10"), reviewing a 2010 coastal New England certified Passive House vented roof detail where switching from 2D to 3D drawings immediately clarified buildability for the builder. ([source](https://www.youtube.com/watch?v=HW1nknJfi7o))
+
+### `ARCH-114` — manometer_environmental_drift (`PRIMARY`)
+- **DON'T:** NEVER rely on an old single-port manometer zero baseline across changing ambient conditions without re-zeroing regularly.
+- **WHEN:** When taking sequential low-pressure or Pascal-range static and room-balance readings with a single-port manometer instead of a live dual-port differential manometer.
+- **WHY:** Single-port gauges compare the current reading against a past snapshot rather than live ambient pressure; barometric fluctuations and wind blowing against one side of a home continuously shift room pressures and skew fine measurements.
+- **PROOF:** HVAC School ("Static Pressure and Manometer Basics") explains that single-port probes compare against a historical zero while dual-port manometers reference live space pressure, making frequent re-zeroing critical as wind and barometric pressure shift. ([source](https://www.youtube.com/watch?v=Jp2pZydCp28))
+
+### `ARCH-116` — pitot_tube_airflow_measurement (`PRIMARY`)
+- **DON'T:** DO NOT call a static pressure probe a pitot tube or attempt to measure duct velocity airflow using a pitot tube with a standard service-truck manometer.
+- **WHEN:** When selecting duct pressure probes and handheld manometers for residential HVAC service diagnostics versus specialized test-and-balance (TAB) work.
+- **WHY:** A pitot tube is a tube-within-a-tube with both an end port and side ports to isolate velocity pressure (total minus static), which requires high-precision TAB manometers; standard field truck manometers lack the resolution to read velocity pressure reliably.
+- **PROOF:** HVAC School ("Static Pressure and Manometer Basics") emphasizes that technicians mislabel static tips as pitot tubes and never use real pitot tubes on standard residential service trucks because field utility manometers are not accurate enough to measure airflow velocity pressure. ([source](https://www.youtube.com/watch?v=Jp2pZydCp28))
+
+### `ARCH-118` — static_probe_duct_board_access (`PRIMARY`)
+- **DON'T:** DO NOT use an athletic ball-inflation needle to take static pressure measurements through thick fiberglass duct board.
+- **WHEN:** When piercing plenums or trunks constructed from fiberglass duct board rather than thin sheet-metal equipment cabinets.
+- **WHY:** Although a ball needle lets technicians drill a smaller hole when probing inside sheet-metal cabinets, the needle is too short to pass completely through thick duct board into the open airstream, invalidating the pressure reading.
+- **PROOF:** HVAC School ("Static Pressure and Manometer Basics") notes that while ball needles work inside thin cabinets for minimal hole size, they cannot be used in duct board because they are not long enough. ([source](https://www.youtube.com/watch?v=Jp2pZydCp28))
+
+### `ARCH-119` — total_external_static_pressure_commissioning (`PRIMARY`)
+- **DON'T:** DO NOT assume a universal probe placement for Total External Static Pressure (TESP) when setting blower speeds without reading the unit's installation manual first.
+- **WHEN:** When commissioning a new air handler or furnace and consulting manufacturer blower data charts to select blower speed taps.
+- **WHY:** Manufacturers perform their factory TESP lab tests differently and place probes at different points relative to internal components; measuring TESP at a generic video-shown location and reading a mismatched blower table produces wrong CFM values and improper blower speed settings.
+- **PROOF:** Jersey Mike HVAC ("Static Pressure: What It Is, Why It Matters, and How to Read It") stresses checking each installation manual's blower data charts before placing TESP probes because manufacturers do not all test TESP the exact same way. ([source](https://www.youtube.com/watch?v=G-QCKfQA530))
+
+### `ARCH-120` — diagnostic_static_pressure_triage (`PRIMARY`)
+- **DON'T:** DO NOT diagnose superheat, subcooling, motor amperage, temperature split, or humidity control issues without measuring system static pressure.
+- **WHEN:** When troubleshooting comfort complaints, coil performance, blower amp draw, or noisy operation on any forced-air HVAC system.
+- **WHY:** Duct bends, spiral flex-duct drag, dirty/restrictive filters, evaporator fins, and grilles all create fixed resistance against airflow; skipping static pressure hides the root airflow restriction that simultaneously distorts refrigerant superheat/subcooling, temperature differential, dehumidification, runtime, and blower power draw.
+- **PROOF:** Jersey Mike HVAC ("Static Pressure: What It Is, Why It Matters, and How to Read It") links airflow, delta-T, motor amperage, uneven rooms, superheat, subcooling, humidity, runtime, efficiency, and noise back to static pressure, noting most technicians skip measuring it. ([source](https://www.youtube.com/watch?v=G-QCKfQA530))
+
+### `ARCH-122` — evaporator_coil_access_spacer (`PRIMARY`)
+- **DON'T:** DO NOT mount an evaporator coil directly flush onto a furnace cabinet without a spacer if there is no factory static-pressure test access.
+- **WHEN:** When installing an A-coil above a residential gas furnace where technicians will later need post-blower static pressure measurements.
+- **WHY:** Sitting the A-coil directly atop the furnace without a spacer leaves virtually no safe interstitial clearance to drill a post-blower static port, forcing service techs to risk drilling blindly into the heat exchanger or coil.
+- **PROOF:** Corbett Lunsford of Home Performance ("Static Pressure Testing and Mapping Demonstration") notes that top-notch AC installers add a spacer beneath the A-coil so technicians have safe room to drill a static port without damaging internal equipment. ([source](https://www.youtube.com/watch?v=45gX7Jb60JM))
 
 ### `ARCH-030` — architectural_acoustics (`ENCYC`)
 - **DON'T:** DO NOT leave hard sound-reflective surfaces untreated in speech-critical rooms or automatic-speech-recognition spaces when background noise is present.
