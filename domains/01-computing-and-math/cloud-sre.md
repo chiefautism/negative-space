@@ -1,4 +1,4 @@
-# Cloud Infrastructure & SRE Outages (`165` constraints)
+# Cloud Infrastructure & SRE Outages (`176` constraints)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -503,7 +503,7 @@
 - **WHY:** Empirical network research shows single zombie machines flood in excess of 20 HTTP GET requests per second while legitimate user rates are much lower, so permissive limits fail to separate floods from normal traffic; moreover, omitting a complementary throttling pattern increases throttling errors.
 - **PROOF:** Network interface controller HTTP GET rate-limiting research (>20 req/s zombie machine flood rate) ([source](https://en.wikipedia.org/wiki/Rate_limiting))
 
-## Tier A — Empirical Failure Modes & Postmortems (80)
+## Tier A — Empirical Failure Modes & Postmortems (88)
 
 ### `SRE-021` — cloud_api_control_plane (`PRIMARY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.
@@ -973,6 +973,54 @@
 - **WHY:** Uniform or arbitrary rollout order leaves the highest-volume failing data centers broken longer, whereas canary-verifying first and immediately targeting the highest-error PoPs sharply cuts peak customer errors.
 - **PROOF:** John Graham-Cumming (Cloudflare Jan 1, 2017 leap second postmortem) documenting canary verification followed by prioritized rollout to the most impacted data centers first, patching worst-hit machines in 90 minutes. ([source](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/))
 
+### `SRE-166` — consumer_reliability_latency_churn (`PRIMARY`)
+- **DON'T:** DO NOT allow API orchestration latency to exceed a few seconds or treat reliability as secondary to product complexity in low-switching-cost consumer apps.
+- **WHEN:** When operating user-facing mobile or consumer applications where competing alternatives sit on the same device with near-zero switching cost.
+- **WHY:** Users conditioned for instant matching refresh only a couple of times before swiping to a competitor app (such as leaving Uber for Grab), rendering backend feature complexity irrelevant and causing immediate brand and revenue loss.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), illustrating with the Uber vs. Grab rider-matching example. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-167` — release_env_parity_fallacy (`PRIMARY`)
+- **DON'T:** DO NOT greenlight production deployments solely because a change passed testing in a development environment assumed to be identical to production.
+- **WHEN:** When promoting application or infrastructure changes from development or staging environments into live production.
+- **WHY:** Development environments fail to mirror real production conditions and interactions, so assuming dev-pass equals prod-ready pushes breaking changes straight to live users and fuels recurring deployment failures.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), citing recurring IT operations patterns across 300+ companies. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-169` — incident_postmortem_velocity_tradeoff (`PRIMARY`)
+- **DON'T:** DO NOT skip incident postmortems after outages in order to keep engineers on feature delivery and protect short-term shipping velocity.
+- **WHEN:** When teams face roadmap pressure to move straight back to new feature work immediately after resolving a production incident.
+- **WHY:** Skipping postmortems leaves root causes unresolved so the exact same issue recurs, forcing the same engineering and product resources out of future feature velocity to repeatedly fix identical failures.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), explaining why postmortems actually increase shipping speed. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-171` — unexamined_deployment_erosion (`PRIMARY`)
+- **DON'T:** DO NOT leave deployment failures or quiet recurring background fires unexamined without systematic postmortem learning into what is breaking and why.
+- **WHEN:** When deployments fail intermittently or latent operational fires keep popping up without yet triggering a full customer-facing outage.
+- **WHY:** Without understanding what is breaking and why, deployments become unreliable and slow down while hidden fires compound until they cross a critical threshold and erupt into an all-hands CodeRed P0 outage.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), describing the failure cascade when postmortems are omitted or done poorly. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-172` — incident_cost_quantification (`PRIMARY`)
+- **DON'T:** DO NOT ignore seemingly small repeat incidents or omit per-minute responder dollar-cost quantification when presenting reliability waste to leadership.
+- **WHEN:** When communicating the business impact of recurring incidents or justifying postmortem remediation budgets to C-suite executives.
+- **WHY:** Unquantified small incidents appear harmless and keep recurring like repeated parking tickets, whereas calculating total engineering/responder burn (such as $10,000 per minute) exposes severe financial waste that executives otherwise miss.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), comparing repeat incidents to paying parking tickets and citing $10,000/minute resource costs. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-173` — postmortem_toil_burnout (`PRIMARY`)
+- **DON'T:** DO NOT force responders through a high-toil, manually burdensome postmortem workflow immediately after emotionally draining outages.
+- **WHEN:** When designing and operating an enterprise postmortem workflow across mid-sized to Fortune 500 engineering organizations.
+- **WHY:** Heavy manual toil (assembling timelines, context, and meetings by hand) stacked onto emotionally charged incidents triggers frustration and anger, causing engineers to despise and avoid the postmortem process.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), supported by a live room poll where 100% ran postmortems but only 1 person liked their process. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-175` — postmortem_one_hour_timebox (`PRIMARY`)
+- **DON'T:** DO NOT cap complex-system incident postmortem analysis to a single one-hour synchronous review meeting without deeper asynchronous investigation.
+- **WHEN:** When investigating incidents in complex production environments with many interacting services and deep causal chains.
+- **WHY:** Complex multi-system interactions contain far too much depth for a 60-minute live meeting, so relying on a one-hour sync review leaves root-cause analysis shallow and misses contributing factors.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), polling SRE practitioners on whether 1-hour sync reviews are sufficient. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-176` — postmortem_action_item_closure (`PRIMARY`)
+- **DON'T:** DO NOT mark or consider a postmortem complete when the initial draft is written and follow-up action items are merely created rather than executed.
+- **WHEN:** When tracking postmortem lifecycle completion after the review meeting and action-item creation phase.
+- **WHY:** Treating action-item creation as completion leaves underlying system flaws unfixed in production, turning the postmortem into pure documentation toil while guaranteeing the same failure will recur.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), analyzing step-by-step postmortem completion criteria across 300+ companies. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
 ### `SRE-027` — sla_and_maintenance_contracts (`ENCYC`)
 - **DON'T:** DO NOT treat a contractual Mean Time to Recovery (MTTR) target (such as 24 hours or 7 days) as a guaranteed worst-case recovery deadline for individual outages
 - **WHEN:** When procuring or enforcing vendor maintenance contracts whose SLA metric is specified as Mean Time to Recovery rather than Maximum Time to Recovery
@@ -985,7 +1033,7 @@
 - **WHY:** Suppliers interpret "MTTR" inconsistently: defining it as "mean time to respond" legally obligates the vendor only to acknowledge the incident and initiate mitigation within the timeframe, not to complete replacement, repair, or service restoration.
 - **PROOF:** Vendor maintenance agreements exploiting "mean time to respond" vs. "mean time to recover/resolve" ambiguity ([source](https://en.wikipedia.org/wiki/Mean_time_to_recovery))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 
 ### `SRE-140` — capacity_headroom_economics (`PRIMARY`)
 - **DON'T:** NEVER optimize a system solely for the common/happy case or strip excess capacity down to the minimum required for steady-state traffic.
@@ -998,3 +1046,21 @@
 - **WHEN:** When evaluating latency, scalability, and infrastructure investment tradeoffs (such as network latency vs. customer-perceived latency) in distributed systems.
 - **WHY:** Opinion-driven and fashionable design choices prevent teams from crisply specifying requirements or quantitatively evaluating the design space, masking infrastructure bottlenecks until systems fail to meet latency or cost targets in production.
 - **PROOF:** Marc Brooker ("Formal Methods Only Solve Half My Problems") critiquing industry reliance on "experience and opinion", à la mode best-practices, or "that's how it was in the 70s" curmudgeonliness instead of quantitative design. ([source](https://brooker.co.za/blog/2022/06/02/formal.html))
+
+### `SRE-168` — devops_incident_ownership_silos (`PRIMARY`)
+- **DON'T:** DO NOT allow separate development and operations silos where developers claim credit for working pushes and treat production breakages as operations' problem.
+- **WHEN:** When defining deployment accountability and production incident ownership across development and IT operations teams.
+- **WHY:** Splitting credit for successful releases from accountability for broken ones creates a culture of contention, blocks shared learning across teams, and prevents systemic fixes to recurring release failures.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), analyzing dev-vs-ops contention patterns in industry. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-170` — postmortem_psychological_safety (`PRIMARY`)
+- **DON'T:** DO NOT run blameful or punitive incident reviews that erode psychological safety instead of enforcing genuinely blameless postmortems.
+- **WHEN:** When facilitating post-incident reviews and evaluating human actions following production failures across engineering organizations.
+- **WHY:** Undermining psychological safety suppresses cross-team collaboration, prevents the best diagnostic ideas and unseen system insights from surfacing, and hurts the company's ability to hire and retain top engineering talent.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), citing Google's psychological safety study and Blameless's field experience across 300+ companies. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-174` — postmortem_meeting_invite_bloat (`PRIMARY`)
+- **DON'T:** DO NOT indiscriminately invite everyone to synchronous postmortem review meetings simply because an incident was large or responder ownership is unclear.
+- **WHEN:** When organizing synchronous postmortem review meetings after large or cross-service production incidents.
+- **WHY:** Inviting everyone by default instead of identifying the right participants wastes engineering hours across unrelated teams, derails focused analysis, and compounds resentment toward postmortem meetings.
+- **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), detailing typical broken postmortem steps across 300+ company interviews. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))

@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`106` constraints)
+# Naval Architecture & Shipping (`137` constraints)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (87)
 
 ### `SHIP-041` — maritime_wrongful_death_damages (`PRIMARY`)
 - **DON'T:** NEVER rely on loss-of-society damages for surviving nondependent parents or siblings in a maritime wrongful-death suit on state territorial waters.
@@ -257,6 +257,102 @@
 - **WHY:** Replacing the mechanically driven standby pump with an electric pump due to part availability or repair expense puts both primary and backup hydraulic pressure on shipboard electrical power; any loss of electrical power causes both pumps to fail and drives the propellers into full reverse pitch.
 - **PROOF:** Brick Immortar ('DEADLY DISREPAIR: The Loss of FV Alaska Ranger', part 4), citing the NTSB and a marine surveyor's report on Transmarine Propulsion Systems replacing the vessel's damaged mechanically driven standby pumps with dual electric pumps per propeller in late 1989. ([source](https://www.youtube.com/watch?v=ZK6fs-F--pk))
 
+### `SHIP-107` — fiberglass_hull_moisture_inspection (`PRIMARY`)
+- **DON'T:** DO NOT make an offer on a used fiberglass boat before running a moisture meter across the entire hull bottom, transom, and stringers, and NEVER proceed without a marine surveyor if readings exceed 12% (or 15% for active intrusion).
+- **WHEN:** When inspecting any used fiberglass boat prior to submitting a purchase offer, especially hulls kept in saltwater wet slips.
+- **WHY:** Clean exterior gelcoat masks subsurface water saturation inside transoms and stringers, so skipping quantitative moisture mapping (>12% elevated, >15% active intrusion) leaves the buyer inheriting hidden delamination and a $6,000–$10,000+ structural rebonding bill.
+- **PROOF:** Open Tides destructive tear-down of a wet-slipped 2021 Sea Hunt Ultra 254 (<60 engine hours) revealed 14%–17% transom/stringer moisture and early wood-core stringer softness requiring $6,000–$10,000+ in repairs despite clean gelcoat; Open Tides specifies <8% as dry, >12% as elevated requiring a surveyor, and >15% as active intrusion. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-109` — wood_core_wet_slip_degradation (`PRIMARY`)
+- **DON'T:** NEVER leave a wood-core stringer or plywood-transom boat in a wet saltwater slip without strict bilge drainage maintenance, and DO NOT assume saltwater prevents fungal wood rot.
+- **WHEN:** When storing or operating production fiberglass boats built with marine plywood or wood-core stringers and transoms in coastal wet slips.
+- **WHY:** While saltwater slightly slows fungal decay, rainwater and bilge condensation supply the freshwater that fuels fungal rot inside wood cores whenever bilge drainage backs up or a penetration leaks, destroying stringer/transom strength while the outer fiberglass shell still looks intact.
+- **PROOF:** Open Tides inspection of a wet-slipped Tampa Bay Sea Hunt Ultra 254 (wood-core stringers/transom) showed 14%–17% moisture and soft stringers, corroborated by Open Tides' breakdown of wood-core rot mechanisms noting rainwater and condensation drive fungal rot even in saltwater slips. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
+
+### `SHIP-110` — cored_laminate_penetration_sealing (`PRIMARY`)
+- **DON'T:** NEVER drill hardware screws or mount through-hull fittings into a cored fiberglass deck, hull, or transom without epoxy-sealing every bore or surrounding through-hulls with solid fiberglass.
+- **WHEN:** When installing deck hardware, transducers, or through-hull fittings on any cored fiberglass hull, transom, or deck.
+- **WHY:** Fiberglass skins only protect organic or structural cores while completely intact; a single unsealed screw hole or unaddressed gelcoat crack channels water directly into the core around the penetration, triggering localized saturation, swelling, and eventual structural delamination.
+- **PROOF:** Open Tides saltwater longevity analysis explaining why pre-2010s and modern wood/cored boats fail at unsealed screw penetrations, contrasted with Yellowfin's practice of using solid fiberglass around all through-hull fittings to prevent core saturation. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
+
+### `SHIP-111` — bilge_plumbing_and_drain_routing (`PRIMARY`)
+- **DON'T:** NEVER conclude a pre-purchase inspection without pulling the bilge access panels to trace where every fish box and compartment drain line actually terminates—and DO NOT route drains into the bilge cavity instead of overboard.
+- **WHEN:** During factory rigging checks, refits, or pre-purchase surveys of production center-console and offshore fishing boats.
+- **WHY:** Misdirected fish box or locker drains dump washdown water directly into the bilge every time the boat is cleaned, creating chronic standing moisture that corrodes bilge pump housings, rust-stains liners, and accelerates every moisture-driven failure mode simultaneously.
+- **PROOF:** Open Tides tear-down of a one-owner 47-hour 2021 Robalo R242 found forward fish box drain lines terminating inside the bilge rather than overboard, causing 3 years of chronic bilge pump housing corrosion and rust staining across the liner. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-113` — console_and_hardware_fastening (`PRIMARY`)
+- **DON'T:** NEVER mount a heavy center console or load-bearing deck structure using a small number of screws driven into unsupported deck substrate instead of 316 stainless steel through-bolting.
+- **WHEN:** When rigging, inspecting, or evaluating center-console attachment systems and heavy deck hardware subject to offshore wave impact loads.
+- **WHY:** Short screws tapped into unsupported deck laminate without backing plates and through-bolts work loose under cyclic pounding, backing out of the substrate until the entire console flexes and transfers stress cracks into adjacent wiring and fiberglass joints.
+- **PROOF:** Open Tides tear-down of a 2020/2021 Boston Whaler 230 Outrage found two console mounting screws had backed out of the deck substrate, allowing the console to flex under load—contrasted with Grady-White Canyon 271 and Regulator 26 XO using 316 stainless through-bolted hardware at every penetration. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-114` — marine_electrical_saltwater_routing (`PRIMARY`)
+- **DON'T:** DO NOT rely on exposed zip-tie wiring runs without bonded chase channels, or leave saltwater bilge pump float switches and electrical connectors uncleaned until salt crystals and green oxidation form.
+- **WHEN:** When inspecting or maintaining marine DC wiring harnesses and automatic bilge float switches on saltwater-slipped vessels.
+- **WHY:** Salt spray and humid bilge air migrate into unsealed connectors causing green copper oxidation and high-resistance failures, while salt crystal accumulation mechanically jams bilge float switches partially open or closed, risking pump burnout or flooded bilges.
+- **PROOF:** Open Tides inspection of a Boston Whaler 230 Outrage revealed zip-tie wiring without chase channels, green oxidation at three electrical connector terminals, and salt crystal buildup locking both bilge pump float switches partially open. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-115` — galvanic_corrosion_dissimilar_metals (`PRIMARY`)
+- **DON'T:** NEVER bolt aluminum T-top frames or structural components directly to stainless steel mounting hardware in saltwater without electrically isolating the dissimilar metals and sealing the interface.
+- **WHEN:** When fabricating, rigging, or servicing aluminum T-tops, towers, and brackets fastened with stainless steel bolts in a saltwater environment.
+- **WHY:** Aluminum and stainless steel sit far apart on the galvanic scale; in saltwater electrolyte, the less-noble aluminum sacrifices electrons directly at every unisolated contact point, eating away structural mounting feet from the inside before surface failure is obvious.
+- **PROOF:** Open Tides tear-down of a wet-slipped Scout 355 LXF documented active galvanic corrosion at 2 of 4 aluminum T-top base feet contacting stainless fasteners, alongside a 2025 Fort Lauderdale lawsuit against Scout Boats over severe galvanic corrosion on a Scout 377 LXF. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-116` — galvanic_corrosion_inspection (`PRIMARY`)
+- **DON'T:** DO NOT dismiss powder-coat bubbling around aluminum T-top feet or stainless-to-aluminum joints as minor cosmetic paint peeling—treat it as active subsurface galvanic corrosion.
+- **WHEN:** During pre-purchase visual surveys or routine maintenance inspections of powder-coated aluminum structures on saltwater boats.
+- **WHY:** Powder coating traps salt brine against the aluminum substrate once breached at a fastener interface, allowing hidden galvanic pitting to hollow out structural T-top bases beneath intact-looking paint until the mounting foot fractures under offshore load.
+- **PROOF:** Open Tides inspection protocol demonstrated on the Scout 355 LXF explicitly warns buyers to inspect every aluminum component touching stainless hardware for powder-coat bubbling, which signaled active corrosion spreading beneath the coating at two T-top mounting feet. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-117` — cathodic_protection_and_pitting (`PRIMARY`)
+- **DON'T:** NEVER wet-slip a saltwater vessel with depleted zinc anodes, unisolated bronze/alloy fittings, or unwashed salt buildup on stainless hardware where irreversible pitting initiates.
+- **WHEN:** When maintaining vessels berthed in saltwater marinas with submerged or spray-exposed metallic hardware and thru-hulls.
+- **WHY:** Without sacrificial zinc anodes and regular freshwater flushing, saltwater electrolytes drive galvanic electron loss from less-noble alloys and crevice pitting in passive stainless steel films, causing structural hardware and bronze fittings to fail from the inside out.
+- **PROOF:** Open Tides cites Boston Whaler maintenance documentation warning that irreversible pitting develops on stainless and alloy fittings when salt is left uncleaned, and explains that bronze fittings and structural mounts fail internally when dissimilar metals lack isolation and active zinc anodes. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
+
+### `SHIP-119` — osmotic_blistering_resin_selection (`PRIMARY`)
+- **DON'T:** DO NOT laminate or specify an offshore saltwater hull bottom with standard polyester resin alone when long-term resistance to osmotic blistering is required; use 100% vinyl ester resin or a vinyl ester barrier coat.
+- **WHEN:** When evaluating hull laminate schedules for saltwater wet-slipped boats or specifying fiberglass layups below the waterline.
+- **WHY:** Standard polyester resin permits water molecules to permeate the resin-to-glass interface during prolonged immersion, reacting with uncured solubles to build osmotic pressure that blisters and weakens the outer structural laminate.
+- **PROOF:** Open Tides structural analysis of Contender, Yellowfin, and Everglades hulls highlights that vinyl ester resin resists water absorption at the resin-to-glass interface and prevents osmotic blistering far better than standard polyester resin. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
+
+### `SHIP-125` — hull_bottom_moisture_meter_thresholds (`PRIMARY`)
+- **DON'T:** NEVER close a used boat purchase without running a moisture meter across the hull bottom first, and DO NOT ignore readings above 12% elevated or 15% active moisture.
+- **WHEN:** When inspecting a used fiberglass yacht hull bottom prior to money changing hands in a saltwater market.
+- **WHY:** Recognized dry composite hulls measure below 8% moisture even after years in saltwater slips; readings above 12% signal trapped moisture and readings above 15% confirm active saturation that drives core rot, blistering, and structural delamination.
+- **PROOF:** Open Tides cites marine surveyor moisture-meter benchmarks showing dry Grady-White hulls consistently read below 8% in saltwater slips, while hull-bottom readings above 12% indicate elevated moisture and readings above 15% indicate active water intrusion. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-126` — pre_2010s_wood_core_intrusion (`PRIMARY`)
+- **DON'T:** NEVER leave a single fastener hole unsealed or a hairline gelcoat crack unrepaired on a pre-2010s fiberglass boat built with marine plywood cores.
+- **WHEN:** When maintaining, retrofitting, or surveying pre-2010s fiberglass boats using marine plywood in transoms, stringers, or deck cores.
+- **WHY:** One unsealed fastener penetration or gelcoat crack lets water wick behind the outer fiberglass skin against concealed plywood, rotting the structural core invisibly until the deck flexes underfoot or transom fittings begin backing out.
+- **PROOF:** Open Tides highlights marine surveyors' consensus that hidden wood rot behind intact-looking laminate—initiated by one unsealed fastener hole or gelcoat crack in pre-2010s marine-plywood transoms, stringers, and decks—is the most underestimated failure mode in used boat inspections. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-128` — marine_galvanic_corrosion_isolation (`PRIMARY`)
+- **DON'T:** NEVER mount dissimilar metals in direct contact without electrical isolation inside concealed saltwater bilge, hull, or hardware compartments.
+- **WHEN:** When fabricating, rigging, or inspecting metallic fittings and fasteners on vessels operating in saltwater.
+- **WHY:** Saltwater acts as a conductive electrolyte, driving galvanic corrosion between directly contacting dissimilar metals so fasteners, tanks, and fittings deteriorate from the inside out before any visible damage surfaces.
+- **PROOF:** Open Tides identifies galvanic corrosion from unisolated dissimilar metals in saltwater electrolyte as one of the three primary hull-killers, noting most production boats lack internal metal isolation in areas invisible at the dock. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-132` — laminate_voids_and_stringer_encapsulation (`PRIMARY`)
+- **DON'T:** NEVER leave structural stringer grids unencapsulated or rely on air-void-prone open hand lamination for high-load offshore hulls.
+- **WHEN:** When laminating primary hull structures and bonding internal stringer grids on offshore sportfishing or motor yachts.
+- **WHY:** Open hand lamination traps microscopic air voids that reduce laminate strength and retain moisture, while unencapsulated stringers expose structural edges and secondary bonds to bilge water intrusion and cyclic delamination.
+- **PROOF:** Open Tides explains that Viking Yachts achieves 30-year structural durability by vacuum-infusing hulls to eliminate air voids left by open hand lamination, and separately infusing stringer grids that are bonded and fully encapsulated in fiberglass. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-134` — stern_deadrise_offshore_slamming (`PRIMARY`)
+- **DON'T:** NEVER choose or design an offshore planing hull whose deep-V deadrise flattens out at the stern if sustained heavy-sea structural longevity is required.
+- **WHEN:** When evaluating or designing planing hulls intended to run at speed in 6-foot offshore seas and following swells over decades.
+- **WHY:** Flattening deadrise toward the transom causes the stern to slam violently against wave energy in following seas instead of slicing through it, multiplying repetitive impact fatigue across every hull laminate bond over decades.
+- **PROOF:** Open Tides documents that 1960s Bertram 31 hulls still fish the Gulf Stream today because C. Raymond Hunt carried full deep-V deadrise all the way back to the transom, avoiding the stern-slamming fatigue of production hulls that flatten aft. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-135` — fuel_tank_hull_interface_fatigue (`PRIMARY`)
+- **DON'T:** NEVER leave offshore fuel tanks mechanically isolated from the hull structure in a way that permits independent flex at the tank-to-hull interface.
+- **WHEN:** When engineering or inspecting heavy fuel tank installations inside long-range offshore motor yachts.
+- **WHY:** High-mass fuel tanks that flex independently from the hull under continuous offshore pounding concentrate cyclic shear and bending loads at mounting interfaces, causing fatigue cracking and structural failure over long-term sea service.
+- **PROOF:** Open Tides details Maritimo's patented molded monocoque liner process where fuel tanks are glassed directly to the solid fiberglass hull to eliminate flex and fatigue cracking at the tank-to-hull interface under sustained offshore loads. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
 ### `SHIP-001` — ballast_water_biosecurity (`ENCYC`)
 - **DON'T:** DO NOT discharge untreated coastal ballast water taken from one region into a different port of call during cargo loading.
 - **WHEN:** Cruise ships, large tankers, and bulk cargo carriers taking on coastal ballast after unloading cargo or discharging wastewater in one region and deballasting while loading cargo at the next port of call.
@@ -431,7 +527,7 @@
 - **WHY:** Dual-use war cargo strips practical immunity in submarine warfare zones; an unarmored passenger liner struck by a single torpedo suffers catastrophic rapid flooding, massive civilian death tolls, and geopolitical escalation.
 - **PROOF:** RMS Lusitania continued transatlantic passenger service while sometimes carrying war materials in cargo and was torpedoed by German submarine U-20 on 7 May 1915 off Kinsale, Ireland, killing 1,197 of 1,960 aboard (including 128 US citizens). ([source](https://en.wikipedia.org/wiki/RMS_Lusitania))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (37)
 
 ### `SHIP-058` — stochastic_capsize_modeling (`PRIMARY`)
 - **DON'T:** DO NOT use classical autonomous deterministic transition state theory unmodified to estimate ship capsize rates in stochastic sea states.
@@ -541,6 +637,72 @@
 - **WHY:** A thick sheer-strake plate extending 4 feet below the factory deck at the waterline does not mean the rest of the hull is reinforced or ice-certified; presuming ice-class leads operators to push through sea ice in remote waters far from search and rescue support.
 - **PROOF:** Brick Immortar ('DEADLY DISREPAIR: The Loss of FV Alaska Ranger', part 3), citing NTSB/USCG findings that owners FCA presumed the converted Supply Vessel Ranger was ice-classed solely due to a thick sheer-strake plate extending 4 feet below the factory deck. ([source](https://www.youtube.com/watch?v=ZK6fs-F--pk))
 
+### `SHIP-112` — bilge_debris_and_pump_reliability (`PRIMARY`)
+- **DON'T:** DO NOT accept or rig a production fiberglass boat without removing bilge panels to inspect for and clear factory construction debris such as loose zip ties, stray hardware, and cut wiring offcuts.
+- **WHEN:** When taking delivery of a new production boat or performing a pre-purchase bilge survey on a late-model hull.
+- **WHY:** Stray hardware, cut wire insulation, and loose zip ties left in hidden bilge cavities wash into sump pockets under underway motion, jamming bilge pump impellers and float switches while stray steel fasteners initiate localized rust staining and galvanic pitting.
+- **PROOF:** Open Tides inspection of a 47-hour 2021 Robalo R242 uncovered wire ties, stray hardware, and cut wiring left inside the bilge since factory assembly—a recurring issue also documented across Robalo owner forums. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-118` — outboard_prepurchase_mechanical_survey (`PRIMARY`)
+- **DON'T:** DO NOT treat a 3-to-4-year-old low-hour Yamaha or Mercury outboard without documented service records as a bargain—NEVER skip a per-cylinder compression test or fail to budget for an impeller replacement regardless of seller claims.
+- **WHEN:** When evaluating used outboard-powered boats—especially 3-to-4-year-old low-hour vessels lacking verifiable dealer maintenance logs.
+- **WHY:** Low-hour outboards that sat idle in saltwater slips suffer internal cooling passage corrosion, dry-rotted or set water-pump impellers, and cylinder wear from neglected oil/flush intervals; unverified seller claims leave buyers facing blown powerheads or overheat damage immediately after closing.
+- **PROOF:** Open Tides pre-purchase protocol explicitly warns that a 3-to-4-year-old Yamaha or Mercury outboard with no documented service history is a liability rather than a bargain, requiring compression testing on every engine and mandatory impeller budgeting. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-120` — vacuum_bagged_cored_lamination (`PRIMARY`)
+- **DON'T:** DO NOT rely on uncontrolled manual hand lamination without vacuum bagging on cored offshore hulls, because worker-to-worker layup variance leaves air voids and inconsistent resin-to-glass ratios.
+- **WHEN:** When assessing cored fiberglass laminate quality on offshore running surfaces during boat selection or builder audits.
+- **WHY:** Manual hand layup over core materials frequently traps air pockets and creates resin-rich brittle zones or resin-starved dry spots as shop labor varies, producing weak interlaminar shear bonds that delaminate under repeated offshore wave impacts.
+- **PROOF:** Open Tides review of Yellowfin's Bradenton build process notes that Yellowfin uses vacuum bagging with Corecell/Baltek coring specifically to pull resin under negative pressure and eliminate the air voids and erratic resin-to-glass ratios common in manual hand lamination. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
+
+### `SHIP-121` — hatch_and_interior_moisture_barriers (`PRIMARY`)
+- **DON'T:** DO NOT leave raw, un-gelcoated fiberglass edges on hatches or install wood backing behind marine upholstery in saltwater hulls, as both wick ambient moisture into joint points.
+- **WHEN:** When inspecting or specifying deck hatches, bilge lids, and exterior marine seating on saltwater center consoles.
+- **WHY:** Exposed raw fiberglass hatch undersides and wooden seat backings absorb washdown spray, condensation, and trapped humidity, swelling at hinge and fastener joints, staining gelcoat, and rotting out upholstery frames within a few saltwater seasons.
+- **PROOF:** Open Tides highlights that Grady-White Canyon 271 uses resin-transfer-molded hatches gelcoated on both surfaces so no raw fiberglass edges absorb moisture, and Everglades uses high-density plastic upholstery backing with zero wood behind any interior surface. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-122` — offshore_flotation_and_safety_assumptions (`PRIMARY`)
+- **DON'T:** DO NOT assume boats longer than 20 feet have full below-deck closed-cell flotation foam, because USCG flotation regulations do not require it above 20 feet and most builders omit it.
+- **WHEN:** When evaluating offshore safety and reserve buoyancy claims on center-console and sportfishing hulls over 20 feet LOA.
+- **WHY:** Buyers routinely assume all modern offshore hulls are unsinkable like smaller USCG-regulated craft, when in reality hulls over 20 feet often contain large empty unfoamed void compartments that flood rapidly and sink if a through-hull or bilge pump fails.
+- **PROOF:** Open Tides quotes Grady-White factory documentation confirming that Coast Guard flotation above 20 feet is not legally required and most production manufacturers skip filling non-mandated hull voids with closed-cell foam. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-127` — wood_core_transition_cutoff_verification (`PRIMARY`)
+- **DON'T:** DO NOT assume a legacy fiberglass boat is wood-free without verifying model-year cutoffs such as Grady-White's 2015 transom and 2016 stringer composite transitions.
+- **WHEN:** When surveying or pricing used saltwater production hulls from legacy builders that later eliminated wood cores.
+- **WHY:** Top-tier saltwater brands transitioned out of structural plywood gradually across specific model years; assuming an older hull shares the builder's modern all-composite spec causes surveyors to overlook wood-core moisture and rot checks.
+- **PROOF:** Open Tides documents that Grady-White only completed its transition to all-composite transoms in 2015 and all-composite stringers in 2016, meaning earlier hulls from the same respected builder still contain structural wood. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-129` — fish_box_bilge_drain_routing (`PRIMARY`)
+- **DON'T:** NEVER route fish box drains into the bilge instead of plumbing them directly overboard.
+- **WHEN:** When designing, rigging, or inspecting cockpit fish-box drainage plumbing on offshore saltwater fishing boats.
+- **WHY:** Draining saltwater washdown and organic fish-box meltwater into the bilge keeps internal compartments chronically damp, accelerates hidden corrosion and electrical decay, and compounds every moisture-driven structural failure mode simultaneously.
+- **PROOF:** Open Tides explicitly cites fish box drains routed into the bilge as a slow, silent failure multiplier in production boats, contrasting it with Grady-White's 30-year build standard of routing fish box drains overboard. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-130` — closed_compartment_wiring_sealing (`PRIMARY`)
+- **DON'T:** NEVER leave unsealed electrical wiring connections inside closed marine compartments exposed to saltwater humidity.
+- **WHEN:** When rigging, upgrading, or inspecting concealed wire runs and junction boxes inside closed below-deck marine spaces.
+- **WHY:** Trapped saltwater vapor and condensation inside enclosed compartments attack unsealed terminals out of sight, causing progressive resistance, intermittent offshore electrical failures, and accelerated corrosion across adjacent hardware.
+- **PROOF:** Open Tides names unsealed wiring connections corroding inside closed compartments as one of the slow, silent killers that degrade saltwater boats and compound other structural and systems failures over time. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-131` — deck_hardware_substrate_and_through_bolting (`PRIMARY`)
+- **DON'T:** DO NOT fasten load-bearing deck hardware into weak substrates or with screws instead of through-bolting 316 stainless steel at every penetration.
+- **WHEN:** When installing or surveying cleats, stanchions, grab rails, and offshore deck hardware on saltwater yachts.
+- **WHY:** Hardware fastened into low-strength substrates without through-bolting backs out under a decade of cyclic offshore loads while non-316 alloys pit and corrode, creating sudden rigging pull-outs and open leak paths into the deck core.
+- **PROOF:** Open Tides contrasts offshore hardware failures in inadequate substrates after a decade of service against Grady-White's specification where all deck hardware is 316 stainless steel and through-bolted at every penetration. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-133` — post_layup_ad_hoc_hull_penetrations (`PRIMARY`)
+- **DON'T:** DO NOT drill ad-hoc aftermarket penetrations into a composite hull without engineering each penetration point into the laminate and core schedule.
+- **WHEN:** When specifying custom builds or retrofitting thru-hulls, transducers, and deck gear on cored or exotic-fiber composite yachts.
+- **WHY:** Unplanned post-layup drilling breaches protective inner/outer skins across cored or aramid/carbon laminates without engineered solid-glass reinforcement pads, creating stress risers and hidden pathways for seawater intrusion.
+- **PROOF:** Open Tides highlights that Hinckley builds strictly to order with zero stock hulls so every penetration point and hardware installation is engineered into the Dual Guard aramid/carbon build before construction begins. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-137` — acquisition_driven_builder_cost_cutting (`PRIMARY`)
+- **DON'T:** NEVER assume a heritage yacht brand maintains its original 30-year construction standards after debt-leveraged corporate acquisitions.
+- **WHEN:** When assessing long-term structural durability across different ownership eras of a boat manufacturer.
+- **WHY:** Corporate buyouts and debt service pressures frequently push builders to outsource fabrication, downgrade materials, or cut labor-intensive encapsulation steps, eroding the structural quality that defined earlier hulls under the same nameplate.
+- **PROOF:** Open Tides emphasizes that Viking Yachts' family-owned, debt-free status and >90% in-house component manufacturing prevented its construction standards from being compromised by an acquisition, noting buyers underestimate this risk. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
 ### `SHIP-030` — evacuation_and_lifesaving (`ENCYC`)
 - **DON'T:** NEVER size ocean-liner lifeboat capacity to outdated statutory minimums instead of total souls aboard, even if slightly exceeding regulatory counts.
 - **WHEN:** Certifying large passenger liners (2,200+ souls aboard) under legacy tonnage-based lifeboat rules like the 1912 British Board of Trade schedule.
@@ -589,7 +751,7 @@
 - **WHY:** Sending an unseaworthy tanker to sea without a licensed watch, qualified master, or dedicated lookout strips collision-avoidance vigilance and command competence, causing direct high-energy impact with passenger traffic.
 - **PROOF:** Official investigation of the 20 December 1987 Doña Paz collision placed blame on the oil tanker MT Vector, which was found to be unseaworthy and operating without a license, a lookout, or a qualified master, causing 4,363 fatalities. ([source](https://en.wikipedia.org/wiki/Do%C3%B1a_Paz))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (9)
+## Tier B — Behavioral, Cognitive & Social Mechanics (13)
 
 ### `SHIP-063` — maritime_regulatory_compliance (`PRIMARY`)
 - **DON'T:** NEVER lobby maritime safety regulators to rescind or withhold a "Major Conversion" determination to exempt a capacity-expanded legacy hull from current-date safety standards.
@@ -626,6 +788,30 @@
 - **WHEN:** When a tropical storm develops along the normal offshore route and a sheltered alternate passage like the Old Bahama Channel is available.
 - **WHY:** Prioritizing perceived schedule expectations over storm avoidance drives the vessel directly toward severe tropical weather, whereas proactively requesting a safer diversion secures management backing despite delivery delays.
 - **PROOF:** Brick Immortar on SS El Faro (part 4): during Tropical Storm Erika in Aug 2015, Captain Davidson took the 160-nm-longer Old Bahama Channel route and TOTE management immediately approved the delay despite 'On time, Every time'. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-108` — used_boat_walkaround_bias (`PRIMARY`)
+- **DON'T:** DO NOT equate low engine hours (under 60–100 hours) or pristine exterior gelcoat with sound hull and systems integrity on pandemic-era (2020–2021) or wet-slipped saltwater boats.
+- **WHEN:** When evaluating late-model, low-hour used saltwater vessels during a pre-purchase walk-around or listing review.
+- **WHY:** First-time pandemic buyers frequently wet-slipped low-hour boats with zero rinse, bilge, or anode maintenance, creating severe internal corrosion, moisture intrusion, and electrical oxidation behind shiny gelcoat that fools buyers who anchor on hour-meter readings.
+- **PROOF:** Open Tides cut open five 2020–2021 saltwater center consoles under 100 hours (including a 47-hour Robalo R242 and <60-hour Sea Hunt Ultra 254) and found four out of five had severe hidden structural, plumbing, electrical, or corrosion defects invisible on a standard walk-around. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-123` — saltwater_used_boat_valuation (`PRIMARY`)
+- **DON'T:** NEVER substitute a boatbuilder's reputation for elite factory construction for a hull-specific condition survey—and NEVER write a purchase offer before verifying wet-slip history and deducting every deferred maintenance cost.
+- **WHEN:** When negotiating the purchase price of any used saltwater vessel, including top-tier all-composite brands.
+- **WHY:** Even an all-composite hull with zero wood rot still accumulates galvanic corrosion, backed-out fasteners, oxidized wiring, clogged drains, and unserviced engine wear if neglected in a wet slip; relying on brand halo pricing causes buyers to overpay and absorb thousands in hidden catch-up repairs.
+- **PROOF:** Open Tides explicitly separates brand construction credentials from individual hull condition in its closing protocol, warning buyers to ask exact wet-slip vs. dry-storage duration and factor all deferred maintenance into the written offer before money changes hands. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
+
+### `SHIP-124` — marine_survey_dockside_deception (`PRIMARY`)
+- **DON'T:** NEVER accept clean exterior gelcoat, a fresh service record, or dockside disclosures as proof that a saltwater-slipped yacht is structurally sound.
+- **WHEN:** When conducting a pre-purchase marine survey or dockside evaluation on a used boat kept in a saltwater slip.
+- **WHY:** Cosmetic gelcoat upkeep and routine engine service records mask internal transom water absorption and concealed hardware corrosion that sellers omit from listings, leaving buyers with catastrophic structural failures only discovered after purchase.
+- **PROOF:** Open Tides ("The ONLY 7 Yachts That Last 30+ Years in Saltwater") warns that saltwater-slipped boats with clean gelcoat and fresh service records routinely hide water-logged transoms and internally corroding hardware never disclosed at the dock or on sales listings. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-136` — builder_pedigree_vs_specific_hull_survey (`PRIMARY`)
+- **DON'T:** NEVER treat a prestigious builder's pedigree, multi-year warranty, or historical longevity record as a substitute for surveying the specific boat's post-build condition.
+- **WHEN:** When buying a pre-owned saltwater yacht from a top-tier legacy builder such as Viking, Hinckley, Bertram, Grady-White, Riviera, Maritimo, or Boston Whaler.
+- **WHY:** Original build pedigree cannot protect against decades of owner neglect, poorly sealed aftermarket installations, or grounding damage; relying on brand reputation instead of moisture and structural inspection shifts latent repair bills onto the buyer.
+- **PROOF:** Open Tides concludes after profiling all seven 30-year yacht builders that builder credentials only answer how a hull was built, whereas surveying the specific boat—starting with a hull-bottom moisture meter—is mandatory before money changes hands. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
 
 ### `SHIP-038` — damage_stability_complacency (`ENCYC`)
 - **DON'T:** NEVER treat watertight compartments and remotely activated watertight doors as grounds to deem a passenger ship "unsinkable".

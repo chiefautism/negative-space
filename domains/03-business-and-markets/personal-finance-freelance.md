@@ -1,9 +1,9 @@
-# Personal Finance, Scams & Freelancing (`106` constraints)
+# Personal Finance, Scams & Freelancing (`152` constraints)
 
 > Predatory debt, scams, scope creep, non-payment & sequence-of-returns  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `PERS-001` — credit-card (`PRIMARY`)
 - **DON'T:** DO NOT treat a "0% promotional financing" offer as zero-cost credit without factoring upfront setup or administrative fees into the effective interest rate.
@@ -215,6 +215,96 @@
 - **WHY:** Skipping SSL/TLS to reduce perceived setup overhead exposes user passwords, emails, and banking details in plaintext over the network, immediately destroying user trust and making any security-conscious client or developer refuse to sign up.
 - **PROOF:** HN thread "Show HN: Betatype" (commenter eauden) auditing Betatype's launch and flagging the absence of SSL on sign-up and sign-in pages handling user credentials and banking info. ([source](https://news.ycombinator.com/item?id=7664240))
 
+### `PERS-131` — pour_over_will_probate_trap (`PRIMARY`)
+- **DON'T:** DO NOT rely on a pour-over will as a backup for failing to retitle real estate and financial accounts into your revocable living trust.
+- **WHEN:** Creating a revocable living trust and pour-over will while leaving your home or financial accounts in your personal name.
+- **WHY:** Assets still titled in your individual name at death are frozen, forcing your survivors to open a court probate proceeding with lawyers and judges just to transfer those assets into the trust via the pour-over will.
+- **PROOF:** American Estate Planning Series (attorney Paul Rabalais) on 9 Revocable Living Trust Mistakes, explaining that unfunded assets left outside the trust still force survivors into court probate even when a pour-over will exists. ([source](https://www.youtube.com/watch?v=9KSD878UHFE))
+
+### `PERS-132` — medicaid_revocable_trust_spenddown (`PRIMARY`)
+- **DON'T:** NEVER transfer your home, rental property, or savings into a revocable living trust expecting to shield them from nursing home expenses or Medicaid spend-down.
+- **WHEN:** Middle-class estate planning where an owner tries to protect life savings, IRAs, and rental real estate from $6,000-$10,000/month nursing home bills.
+- **WHY:** Because a revocable living trust lets you amend, revoke, and pull assets back into your personal name at any time, Medicaid rules treat all trust assets as within your control and require spending them down below $2,000 before covering care.
+- **PROOF:** American Estate Planning Series (attorney Paul Rabalais) on 9 Revocable Living Trust Mistakes, detailing how Medicaid counts revocable trust assets against the sub-$2,000 threshold during $6,000-$10,000/month nursing home stays. ([source](https://www.youtube.com/watch?v=9KSD878UHFE))
+
+### `PERS-133` — revocable_trust_creditor_protection (`PRIMARY`)
+- **DON'T:** DO NOT move personal or business assets into a revocable living trust to protect them from credit card judgments or personal guarantees on business debt.
+- **WHEN:** Setting up a revocable living trust while carrying five- or six-figure credit card balances or signing personal guarantees for business obligations.
+- **WHY:** A revocable living trust provides zero legal creditor shield because you retain ownership control over the assets, leaving them fully reachable to satisfy personal credit card debts and personally guaranteed business liabilities.
+- **PROOF:** American Estate Planning Series (attorney Paul Rabalais) on 9 Revocable Living Trust Mistakes, warning that revocable trusts give zero creditor protection against five- or six-figure credit card debt or personal business guarantees. ([source](https://www.youtube.com/watch?v=9KSD878UHFE))
+
+### `PERS-134` — incapacity_ancillary_documents (`PRIMARY`)
+- **DON'T:** NEVER execute a revocable living trust as a standalone incapacity plan without a separate Durable Power of Attorney covering non-trust retirement accounts.
+- **WHEN:** Becoming incapacitated while holding Traditional IRAs, Roth IRAs, or other accounts titled in your personal name outside your living trust.
+- **WHY:** Your successor trustee can only transact assets titled in the trust's name; Traditional and Roth IRAs are not transferred to the trust, so without a Durable Power of Attorney, no agent has legal authority to manage them during your incapacity.
+- **PROOF:** American Estate Planning Series (attorney Paul Rabalais) on 9 Revocable Living Trust Mistakes, noting that Traditional and Roth IRAs stay in individual names and cannot be transacted by a successor trustee without a Durable Power of Attorney. ([source](https://www.youtube.com/watch?v=9KSD878UHFE))
+
+### `PERS-135` — beneficiary_designation_coordination (`PRIMARY`)
+- **DON'T:** NEVER write specific dollar bequests in a living trust without verifying that enough assets sit inside the trust rather than in IRAs, life insurance, or annuities.
+- **WHEN:** Funding a $3M estate with $350,000 in trust-titled home/accounts and $2.5M in IRAs while directing $100,000 trust gifts to each of 10 grandchildren.
+- **WHY:** Beneficiary designations on IRAs, life insurance, and annuities legally override the trust and pay directly outside it, starving the trust of liquidity so promised cash bequests shrink proportionally or fail completely.
+- **PROOF:** American Estate Planning Series (attorney Paul Rabalais) citing a $3M estate where $2.5M in IRAs went to three children via beneficiary forms, leaving only $350,000 in the trust and cutting ten $100,000 grandchild bequests to $35,000 each. ([source](https://www.youtube.com/watch?v=9KSD878UHFE))
+
+### `PERS-138` — joint_bank_account_creditor_exposure (`PRIMARY`)
+- **DON'T:** NEVER add an adult child's name as a co-owner on your bank or brokerage account merely so they can pay your bills or access cash quickly after your death.
+- **WHEN:** Adding a trusted child onto a checking or brokerage account for bill-paying convenience during illness or fast liquidity after death.
+- **WHY:** Adding a child's name transfers a legal ownership interest rather than mere check-writing access, exposing 100% of your account balance to your child's existing hidden debts or future judgments from business failures or auto accidents.
+- **PROOF:** Greg Jimeno (Chesapeake Wills & Trusts) in 'The #1 Maryland Estate Planning Mistake', showing how a child's hidden $100,000 credit card judgment allows creditors to seize funds from a parent's co-owned bank account. ([source](https://www.youtube.com/watch?v=CI_hFWJ3i5Y))
+
+### `PERS-140` — access_without_ownership_structuring (`PRIMARY`)
+- **DON'T:** NEVER use joint account ownership instead of pairing a bank-filed Power of Attorney (or trust disability clause) with Payable-on-Death (POD) or Transfer-on-Death (TOD) designations.
+- **WHEN:** Setting up bank and investment accounts so a child can pay for your food, healthcare, and shelter during incapacity and inherit immediately at death without probate.
+- **WHY:** Joint ownership gives the child attachable title, whereas a bank-filed Power of Attorney grants bill-paying access with zero ownership—shielding the account even against a child's $1,000,000 creditor—and POD/TOD transfers funds immediately upon death without probate.
+- **PROOF:** Greg Jimeno (Chesapeake Wills & Trusts) explaining that a bank-filed Power of Attorney protects an account even if the child owes $1,000,000, while POD/TOD delivers immediate probate-free payout at death. ([source](https://www.youtube.com/watch?v=CI_hFWJ3i5Y))
+
+### `PERS-141` — california_trust_asset_assignment (`PRIMARY`)
+- **DON'T:** NEVER leave California real estate, LLC membership interests, or corporate shares in your personal name after signing a revocable living trust without executing Grant Deeds and assignments.
+- **WHEN:** Establishing a California revocable living trust while owning a personal residence, an LLC, or shares in a corporation.
+- **WHY:** A California living trust only shields assets formally transferred into it; without recording a Grant Deed for real estate and assigning LLC membership interests or corporate shares to the trust, those assets stay personally owned and land in long, costly California probate court.
+- **PROOF:** Al Talai (Talai Law Offices, Inc.) in '5 Mistakes to AVOID When Creating a California Living Trust', specifying Grant Deeds for personal residences and formal assignments for LLC membership interests and corporate stock. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
+
+### `PERS-142` — living_trust_incapacity_determination (`PRIMARY`)
+- **DON'T:** DO NOT rely on a probate court order clause to establish trustee mental incapacity in a revocable living trust instead of a private notarized disability panel.
+- **WHEN:** Drafting mental-incapacity succession provisions in a living trust, especially for grantors holding active businesses or real estate in escrow.
+- **WHY:** Escrow companies and third parties reject family verbal claims and require formal proof; a court-order clause forces a probate petition, physician medical examination, and judge review taking 3 to 4 months, killing buyer escrows and halting business payroll, rent, and vendor payments.
+- **PROOF:** Talai Law Offices, Inc. ("LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust") reports that 90–95% of 3,000+ reviewed trusts require a 3–4 month probate court order for incapacity, versus their private disability panel notarized in 1 hour. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
+
+### `PERS-143` — beneficiary_inheritance_trust_shielding (`PRIMARY`)
+- **DON'T:** DO NOT distribute trust inheritances or real property outright into beneficiaries' personal names (e.g., as tenants in common) when an internal inheritance sub-trust can be drafted.
+- **WHEN:** Structuring post-death distribution provisions at the back end of a revocable living trust for adult children or other beneficiaries.
+- **WHY:** Assets held outright in a beneficiary's personal name have zero statutory shielding in California or across the US against future car-accident judgments, lawsuits, divorces, or estate claims on death, whereas a built-in inheritance trust (with the child as trustee at age 25, 30, or 35) provides identical access while shielding principal.
+- **PROOF:** Talai Law Offices, Inc. ("LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust") contrasts outright tenant-in-common transfers—which expose inheritances to lawsuits, car accidents, and divorces—against self-trusteed inheritance sub-trusts springing at death. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
+
+### `PERS-144` — joint_trust_first_death_administration (`PRIMARY`)
+- **DON'T:** DO NOT skip immediate trust administration and legal review when the first spouse in a joint living trust passes away.
+- **WHEN:** Following the death of one spouse under a joint revocable living trust where the surviving spouse continues as trustee.
+- **WHY:** Joint trust terms typically require the surviving trustee to execute specific trust administration steps, file time-sensitive tax returns, and submit documents to the county assessor's office; delaying review causes missed statutory deadlines and defective tax or property-tax filings.
+- **PROOF:** Talai Law Offices, Inc. ("LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust") warns that surviving spouses under joint trusts face mandatory, time-sensitive tax returns and county assessor filings requiring immediate post-death review. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
+
+### `PERS-147` — living_trust_asset_funding (`PRIMARY`)
+- **DON'T:** DO NOT execute a revocable living trust and leave real estate, bank accounts, or newly acquired assets titled outside the trust ("an empty bucket").
+- **WHEN:** Immediately after signing a revocable living trust and whenever acquiring new assets during the grantor's lifetime.
+- **WHY:** A trust only governs assets formally transferred into it; any asset left untitled in the trust at death bypasses the trust's probate-avoidance mechanism and must go through probate court, triggering prolonged delays, legal fees, and emotional drain.
+- **PROOF:** Glenn R. Matecun (Michigan estate planning & elder law attorney, "Top Five Estate Planning Mistakes") compares an unfunded trust to an "empty bucket" that forces families through expensive, lengthy probate court upon death. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
+
+### `PERS-148` — blended_family_joint_ownership_trap (`PRIMARY`)
+- **DON'T:** DO NOT hold assets jointly or leave everything outright to a second spouse in a blended family if you intend for your own children to inherit.
+- **WHEN:** Estate planning for second or subsequent marriages involving children from prior relationships ("his kids, her kids, and our kids").
+- **WHY:** Jointly held or outright-inherited assets pass 100% under the surviving second spouse's unrestricted legal ownership upon your death, allowing that spouse to subsequently redirect all combined assets to their own heirs or third parties and legally disinherit your biological children.
+- **PROOF:** Glenn R. Matecun ("Top Five Estate Planning Mistakes") explains that joint assets in second marriages pass outright to the surviving spouse, who can then legally leave them wherever they choose and unintentionally disinherit the first spouse's children. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
+
+### `PERS-149` — nonprobate_beneficiary_designation_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT assume your will or trust controls bank accounts, IRAs, 401(k)s, or life insurance policies without auditing each account's beneficiary designation.
+- **WHEN:** Drafting, updating, or auditing an estate plan that includes financial accounts, retirement plans, and insurance policies alongside a will or trust.
+- **WHY:** Beneficiary designations on bank accounts, IRAs, 401(k)s, and life insurance policies operate outside probate and legally override the terms of a will or trust, sending those assets to mismatched or outdated recipients regardless of what the written estate plan says.
+- **PROOF:** Glenn R. Matecun ("Top Five Estate Planning Mistakes") notes that routine reviews repeatedly uncover bank accounts, IRAs, and insurance policies whose beneficiary forms conflict with what the client's will and trust specify. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
+
+### `PERS-151` — child_joint_bank_account_creditor_exposure (`PRIMARY`)
+- **DON'T:** DO NOT add your adult child directly onto your personal bank account as a joint owner for convenience or informal inheritance.
+- **WHEN:** Attempting to simplify bill-paying or avoid probate on cash accounts by adding a son or daughter onto an existing bank account while alive.
+- **WHY:** Adding a child directly onto title gives them an attachable ownership interest immediately while you are still living; if that child gets into a car accident, goes through a divorce, or faces personal creditors, claimants can reach into and seize your bank account.
+- **PROOF:** Glenn R. Matecun ("Top Five Estate Planning Mistakes") warns that placing a son directly on a bank account exposes the parent's funds during the parent's lifetime to the son's car accidents, divorces, and creditors. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
+
 ### `PERS-005` — fraud_scams (`ENCYC`)
 - **DON'T:** DO NOT treat apparent profits paid to earlier investors as proof of legitimate underlying business cash flow.
 - **WHEN:** Evaluating investment offerings whose payouts depend on continued capital inflows rather than independently verified operating cash flows.
@@ -263,7 +353,7 @@
 - **WHY:** Despite 'vacation ownership' framing, a 'right to use' contract grants only an allotted period of accommodation access and legally conveys zero ownership claim to the underlying real estate.
 - **PROOF:** Wikipedia's Timeshare article notes that while some timeshares are sold as partial ownership or lease, units sold as 'right to use' hold 'no claim to ownership of the property.' ([source](https://en.wikipedia.org/wiki/Timeshare))
 
-## Tier A — Empirical Failure Modes & Postmortems (47)
+## Tier A — Empirical Failure Modes & Postmortems (65)
 
 ### `PERS-021` — credential_vs_continuity (`PRIMARY`)
 - **DON'T:** Do not leave an already well-performing applied technical career for a multi-year Ph.D. expecting academic credentials alone to put you ahead in industry.
@@ -523,6 +613,114 @@
 - **WHY:** Delivering opaque custom code without migration docs or mainstream tooling ("the bus factor heist") traps the client in vendor lock-in if you become unavailable or if future software requires a standard platform, destroying long-term client trust and referrals.
 - **PROOF:** HN thread "Ask HN: Freelance website builders/maintainers, what's in your 2024 toolkit?" (commenters 6510 and oooyay) warning against the "bus factor heist" and advocating pragmatic stacks (e.g. OpenAPI SDKs, SvelteKit/Django Ninja) plus migration docs for future hires. ([source](https://news.ycombinator.com/item?id=39893160))
 
+### `PERS-107` — creative_agency_contract_scoping (`PRIMARY`)
+- **DON'T:** DO NOT write generic "includes three rounds of feedback" clauses in creative agency agreements without specifying which exact deliverable phase each round covers.
+- **WHEN:** When drafting a statement of work or client agreement for design, branding, print, or website projects.
+- **WHY:** Unanchored feedback clauses leave open whether rounds apply only to sketches, to polished designs, or to press-ready and live beta builds, stripping you of contractual leverage when clients demand late-stage overhauls across every milestone.
+- **PROOF:** Michael Janda ("This Simple Trick Stops Scope Creep Fast!") calls out generic "three rounds of feedback" contract language as ambiguous across sketches, design, press-ready files, and live beta builds, advising agencies to specify exact named rounds instead. ([source](https://www.youtube.com/watch?v=-aF18aLoOec))
+
+### `PERS-108` — creative_agency_project_estimation (`PRIMARY`)
+- **DON'T:** DO NOT scope or promise "one round of design" in a client proposal when real projects inevitably require multi-stage iteration across sketches, comps, and production files.
+- **WHEN:** When estimating project timelines, revision budgets, and deliverable milestones for a creative client engagement.
+- **WHY:** Clients almost never approve creative work without iterating; real engagements routinely run ~8 rounds (initial sketches, revised sketches, first/second design, final approval, and press-ready rounds), so 1-round pricing immediately blows past budget.
+- **PROOF:** Michael Janda ("This Simple Trick Stops Scope Creep Fast!") states "nobody gets one round of design" and walks through how a typical creative project actually expands to around eight rounds across sketches, design, approval, and press-ready feedback. ([source](https://www.youtube.com/watch?v=-aF18aLoOec))
+
+### `PERS-112` — project_management_change_control (`PRIMARY`)
+- **DON'T:** NEVER accept or execute ad-hoc stakeholder scope additions without requiring the requester to submit a written Change Control Form detailing the change, benefits, and impact.
+- **WHEN:** Whenever a stakeholder or client requests additional deliverables, features, or out-of-scope changes mid-project.
+- **WHY:** Verbal or casual change requests carry zero friction for the requester, so stakeholders pile on extras without weighing cost or schedule consequences; without a formal Change Control Form gate, unvetted additions paralyze the project team.
+- **PROOF:** Adriana Girdler ("Project Management Scope Creep [MANAGE IT LIKE A PRO]") explains that handing requesters a systematic Change Control Form asking for benefits and impact causes many low-priority scope-creep asks to vanish immediately. ([source](https://www.youtube.com/watch?v=_c-qzFV5yM4))
+
+### `PERS-113` — project_governance_triple_constraint (`PRIMARY`)
+- **DON'T:** NEVER kick off a project without locking a Scope, Time, and Budget Priority Matrix with senior management that defines which axis is constrained, optimized, or flexible.
+- **WHEN:** At project initiation with executive sponsors before delivery pressure and competing stakeholder requests begin.
+- **WHY:** If trade-off rules are not agreed upon while stakes are calm, mid-project scope requests force ad-hoc political negotiations where scope expands while deadlines and budgets remain frozen, guaranteeing burnout or missed targets.
+- **PROOF:** Adriana Girdler ("Project Management Scope Creep [MANAGE IT LIKE A PRO]") recommends completing the Scope/Time/Budget Priority Matrix with senior management at project start ("when things are fine, easy-peasy") to pre-authorize trade-off boundaries. ([source](https://www.youtube.com/watch?v=_c-qzFV5yM4))
+
+### `PERS-115` — agency_subcontracting_business_model (`PRIMARY`)
+- **DON'T:** DO NOT walk away from a client project inquiry solely because the required technical craft (e.g., web development, 3D, or video) is outside your personal execution skillset.
+- **WHEN:** When a solo practitioner or small studio receives client inquiries for deliverables outside their in-house technical capabilities.
+- **WHY:** Restricting offers to your own hands-on skills caps business revenue to personal capacity and forfeits high-value client relationships that could be profitably fulfilled by subcontracting best-in-class specialists under your direction.
+- **PROOF:** Chris Do on The Futur ("Am I An Entrepreneur? How to make the transition from design to business") contrasts selling "what you do" versus "what the world can do," explaining how he sells websites and video by hiring specialists like Al Martinez and marking up their cost. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-116` — agency_subcontractor_pricing_margin (`PRIMARY`)
+- **DON'T:** DO NOT price subcontracted agency engagements at a thin margin above vendor cost ("the fool's rate"); always quote enough to hire the best specialist available plus a wide markup gap.
+- **WHEN:** When pricing a client project for a 1-, 2-, or 5-person shop that will rely on hired specialists or external vendors.
+- **WHY:** Slim markups provide no cushion for inevitable mistakes, client revisions, misfires, or project contingencies; a single unexpected round of rework or vendor overrun wipes out your margin and leaves you paying out of pocket.
+- **PROOF:** Chris Do on The Futur ("Am I An Entrepreneur? How to make the transition from design to business") warns "don't get the fool's rate" and advises creating a big markup gap over top-tier contractor costs to absorb mistakes, changes, and contingencies. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-117` — agency_financial_accounting_pricing (`PRIMARY`)
+- **DON'T:** DO NOT confuse gross profit (revenue minus cost of goods sold) with net profit or price client engagements from direct production line items while omitting unbilled company overhead.
+- **WHEN:** When building project budgets, evaluating agency margins, or setting rates after moving beyond solo freelancing.
+- **WHY:** Essential non-billable overhead—including bookkeeping, legal/attorney counsel, founder time, and office intangibles—cannot be billed as direct project COGS line items, so pricing only against COGS drains cash reserves and makes the agency unprofitable.
+- **PROOF:** Chris Do on The Futur ("Am I An Entrepreneur? How to make the transition from design to business") distinguishes gross profit (revenue minus COGS) from net profit, noting that his own role, bookkeeper Monica, and the company attorney are not project line items yet must be paid out of that margin. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-119` — agency_cashflow_runway_calculation (`PRIMARY`)
+- **DON'T:** NEVER calculate agency survival runway without subtracting a full 1-month "worry date" buffer from (cash in bank + unpaid invoices) / monthly overhead.
+- **WHEN:** When assessing how many months a design or consulting agency can survive if zero new client revenue arrives.
+- **WHY:** Waiting until your raw cash runway hits zero leaves no lead time to execute layoffs or cut fixed overhead, forcing a sudden "hard landing" insolvency instead of a controlled course correction one month earlier.
+- **PROOF:** The Futur (citing Mike Janda) in "Am I An Entrepreneur? How to make the transition from design to business." computes total accounts receivable (cash in bank + unpaid invoices) divided by monthly overhead (e.g., $100 / $25 = 4 months) and subtracts 1 month to set a 3-month "worry date" trigger before zero. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-120` — agency_cashflow_overhead_and_draw (`PRIMARY`)
+- **DON'T:** DO NOT finance luxury personal expenses like BMW or Mercedes payments out of agency cash flow while operating hand-to-mouth without multi-month reserves.
+- **WHEN:** When running a creative studio or consultancy whose cash and unpaid invoices barely cover current monthly overhead.
+- **WHY:** Pulling high fixed personal lifestyle draws keeps your studio living hand-to-mouth so a single client paying late or defaulting immediately wipes out your ability to pay monthly operating bills.
+- **PROOF:** The Futur in "Am I An Entrepreneur? How to make the transition from design to business." warns agency owners driving a BMW or Mercedes on thin runway that living hand-to-mouth means "if somebody doesn't pay you're dead, somebody's late on the payments you're dead." ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-121` — agency_working_capital_credit_line (`PRIMARY`)
+- **DON'T:** DO NOT operate a client-services agency on invoice timing alone without securing a liquid bank line of credit sized above one month's overhead (e.g., $30k LOC for $25k monthly burn).
+- **WHEN:** When covering recurring monthly agency payroll and fixed overhead while waiting on client invoice payments.
+- **WHY:** Even healthy agencies face receivable delays; without a dedicated revolving line of credit scaled to your monthly burn rate, a few late client payments will freeze payroll and operations despite booked revenue.
+- **PROOF:** The Futur in "Am I An Entrepreneur? How to make the transition from design to business." stresses that a pre-established liquid line of credit (illustrating $30k for a $25k monthly burn, scaled larger for bigger firms) is how businesses survive late-paying clients without getting stuck in a cash-flow trap. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-122` — business_banking_credit_timing (`PRIMARY`)
+- **DON'T:** NEVER wait until your business bank account hits zero dollars to seek a bank line of credit or build a relationship with a dedicated business banker.
+- **WHEN:** When setting up business checking and securing credit facilities for a growing agency or consultancy.
+- **WHY:** Banks assign relationship reps and extend credit only when you maintain positive balances and active cash movement; waiting until you are broke guarantees zero banker advocacy and credit rejection when you need working capital most.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." points out that with zero dollars in your business account "there's probably zero reps assigned to you," whereas maintaining balances and moving cash through the account gets a rep assigned who actively finds you better rates. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-123` — business_banking_relationship_tenure (`PRIMARY`)
+- **DON'T:** DO NOT hop between business banks or treat commercial banking as purely transactional instead of concentrating cash flow at one bank for multi-year tenure.
+- **WHEN:** When managing commercial checking accounts, cash inflows/outflows, and credit sourcing over the life of an agency.
+- **WHY:** Fragmented or short-term banking histories prevent relationship managers from seeing long-term cash-flow reliability, forfeiting VIP institutional status and proactive rate improvements on lines of credit.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." credits staying with the same bank for 20 years while consistently moving money in and out for VIP status across branches and his banker Mark proactively calling with better rates and plans. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-125` — agency_treasury_surplus_allocation (`PRIMARY`)
+- **DON'T:** DO NOT leave surplus cash reserves sitting idle in your primary liquid operating account once your short-term working capital buffer is covered.
+- **WHEN:** When an agency accumulates cash reserves exceeding its immediate operating liquidity needs.
+- **WHY:** Keeping all retained cash parked in a standard operating checking account forfeits meaningful interest yield that a CPA can capture by sweeping surplus reserves into higher-return accounts while preserving operating liquidity.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." describes his CPA moving excess cash out of his main liquid account into a higher-return account once balances are healthy so "my money is making money for me." ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-136` — ira_trust_beneficiary_structuring (`PRIMARY`)
+- **DON'T:** DO NOT name your revocable living trust as the beneficiary of your IRA when your heirs are responsible, harmonious adult children who need no asset oversight.
+- **WHEN:** Designating beneficiaries on an IRA where adult children get along, manage money well, and have no special-needs protections required.
+- **WHY:** Routing an IRA through a living trust unnecessarily forces heirs into extra complexity with lawyers, accountants, and financial advisors, whereas naming adult children directly in equal shares lets them claim funds straight from the custodian with a death certificate.
+- **PROOF:** American Estate Planning Series (attorney Paul Rabalais) advising parents of capable adult children to name each child directly on the IRA instead of routing the IRA through a living trust. ([source](https://www.youtube.com/watch?v=9KSD878UHFE))
+
+### `PERS-137` — married_joint_trust_drafting (`PRIMARY`)
+- **DON'T:** NEVER leave first-spouse-death mechanics or the split between income beneficiaries and principal beneficiaries ambiguously drafted in a married couple's living trust.
+- **WHEN:** Married spouses drafting a joint revocable living trust governing lifetime administration, survivor rights, and ultimate inheritance.
+- **WHY:** Imprecise trust language regarding income versus principal beneficiaries and what happens when the first spouse dies sparks conflict at the first death and prevents assets from passing according to either spouse's intent.
+- **PROOF:** American Estate Planning Series (attorney Paul Rabalais) on poorly written trusts failing to separate income from principal beneficiaries and failing to nail down first-spouse-death outcomes. ([source](https://www.youtube.com/watch?v=9KSD878UHFE))
+
+### `PERS-145` — specific_bequest_ademption_ambiguity (`PRIMARY`)
+- **DON'T:** DO NOT leave specific asset-to-child distribution clauses un-updated after selling a named property, acquiring new real estate, or losing a named beneficiary.
+- **WHEN:** Managing a living trust that assigns specific properties to specific beneficiaries (e.g., Property 1 to Child 1, Property 2 to Child 2) across property sales, acquisitions, or beneficiary deaths.
+- **WHY:** If a specifically devised property is sold, a new asset is acquired, or a named beneficiary dies without fallback clauses or a trust amendment, the document creates unresolved ambiguity over replacement proceeds and how unmentioned property must be divided.
+- **PROOF:** Talai Law Offices, Inc. ("LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust") details how selling a specifically assigned property or acquiring new property without updating specific-distribution clauses creates distribution ambiguity. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
+
+### `PERS-150` — retirement_account_beneficiary_tax_trap (`PRIMARY`)
+- **DON'T:** DO NOT name beneficiaries on 401(k)s or IRAs without evaluating the specific retirement-account income tax consequences with an estate planning attorney.
+- **WHEN:** Designating primary or contingent beneficiaries on tax-deferred 401(k) and IRA retirement accounts within an estate plan.
+- **WHY:** Retirement accounts carry distinct statutory tax and distribution consequences depending on the beneficiary structure chosen; assigning beneficiaries blindly without retirement-tax analysis triggers avoidable income tax burdens for heirs.
+- **PROOF:** Glenn R. Matecun ("Top Five Estate Planning Mistakes") highlights that clients routinely misunderstand the specific tax consequences of naming beneficiaries on 401(k)s and IRAs compared to non-retirement assets. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
+
+### `PERS-152` — estate_plan_multi_year_drift (`PRIMARY`)
+- **DON'T:** DO NOT leave wills and trusts unreviewed for 5 to 20 years across shifts in health, family structure, personal finances, or governing law.
+- **WHEN:** Maintaining an executed will or revocable living trust over multi-year horizons instead of running an annual checkup.
+- **WHY:** Estate plans silently break over 5-to-20-year spans as health declines, family members pass away or divorce, finances shift, and estate/tax laws change—leaving outdated or dysfunctional documents in force right when incapacity or death strikes.
+- **PROOF:** Glenn R. Matecun ("Top Five Estate Planning Mistakes") reports routinely encountering 5-, 10-, 15-, and 20-year-old unreviewed wills and trusts broken across health, family, finance, and law changes, and mandates an annual "smoke alarm" checkup. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
+
 ### `PERS-024` — fraud_scams (`ENCYC`)
 - **DON'T:** DO NOT pay an upfront fee in anticipation of receiving a larger promised loan, contract, investment payout, or gift.
 - **WHEN:** Any offer—especially via email or online messaging—promising a large sum or financing gated behind a smaller upfront payment claimed to be necessary to obtain it.
@@ -547,7 +745,7 @@
 - **WHY:** Indexing to the lender's internal funding cost is designed to preserve a steady margin for the lender, passing changes in that lender's own borrowing costs directly into your required payments or loan duration.
 - **PROOF:** Wikipedia's Adjustable-rate mortgage entry states that lenders using their own cost of funds as an index do so 'to ensure a steady margin for the lender,' causing borrower payments or loan terms to shift accordingly. ([source](https://en.wikipedia.org/wiki/Adjustable-rate_mortgage))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (16)
+## Tier B — Behavioral, Cognitive & Social Mechanics (29)
 
 ### `PERS-051` — debt (`PRIMARY`)
 - **DON'T:** NEVER take out a loan or pay off a relative's consumer debt without first auditing and fixing their monthly income-to-expense deficit.
@@ -638,6 +836,84 @@
 - **WHEN:** When presenting a high-margin fixed fee anchored to client business value rather than estimated hours worked.
 - **WHY:** If the buyer does not grasp value-based economics—common among budget-constrained buyers compared to wealthier, ROI-oriented clients—they mentally divide your fee by your visible hours and reject the proposal as outrageously overpriced.
 - **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter Schwolop) noting that value pricing fails whenever the payee does not grok the concept and simply perceives the quote as too high. ([source](https://news.ycombinator.com/item?id=4471030))
+
+### `PERS-109` — client_presentation_scope_control (`PRIMARY`)
+- **DON'T:** NEVER deliver a client design presentation without persistent visual round-progress indicators marking completed rounds with a slash and highlighting the active round or feedback step.
+- **WHEN:** At the opening slide and closing "next steps" slide of every client milestone delivery presentation.
+- **WHY:** Without a visible countdown of spent versus remaining rounds, dissatisfied clients panic early and endless-tweakers push into 20, 50, or 100+ unpaid iterations because they never feel the approaching boundary requiring final sign-off.
+- **PROOF:** Michael Janda ("This Simple Trick Stops Scope Creep Fast!") demonstrates the gold-highlight and slash-through round tracker from a Google event booklet project and contrasts it with his early logo clients who dragged projects out to ~100 logos. ([source](https://www.youtube.com/watch?v=-aF18aLoOec))
+
+### `PERS-110` — client_design_review_facilitation (`PRIMARY`)
+- **DON'T:** DO NOT unveil creative comps or layouts to a client before stating that specific round's objective and giving explicit guidelines on what type of feedback is useful.
+- **WHEN:** Before presenting initial design concepts, mood boards, or layout spreads in a client review meeting.
+- **WHY:** Untrained clients judge exploratory comps as finished production pieces or give unfocused critiques, derailing direction-setting rounds and forcing extra revision cycles later to resolve foundational alignment questions.
+- **PROOF:** Michael Janda ("This Simple Trick Stops Scope Creep Fast!") details his Google booklet presentation script: setting the round objective ("establish the design direction") and coaching the client on what to evaluate (title treatment, patterns, brand match) before showing covers or spreads. ([source](https://www.youtube.com/watch?v=-aF18aLoOec))
+
+### `PERS-111` — creative_direction_client_iteration (`PRIMARY`)
+- **DON'T:** DO NOT treat client "Frankenstein" feedback—combining elements from different design comps—as a process failure or refuse to synthesize preferences across concepts.
+- **WHEN:** When presenting multiple design directions (e.g., three mockups) and the client mixes a title treatment from one with a layout or texture from another.
+- **WHY:** Fighting cross-comp synthesis stalls collaboration and alienates clients who are simply articulating specific component preferences; failing to integrate those cues into a unified next-round comp needlessly prolongs approval.
+- **PROOF:** Michael Janda ("This Simple Trick Stops Scope Creep Fast!") recounts the Google event booklet client taking most of one comp plus pieces from another, noting that designers already remix mood boards the same way and must merge feedback into a cohesive whole. ([source](https://www.youtube.com/watch?v=-aF18aLoOec))
+
+### `PERS-114` — stakeholder_scope_management (`PRIMARY`)
+- **DON'T:** DO NOT blindly absorb or dismiss mid-project change requests without first investigating whether a legitimate business driver exists versus stakeholders misunderstanding downstream ramifications.
+- **WHEN:** When stakeholders repeatedly approach the team during active delivery asking for extra items beyond the original scope.
+- **WHY:** Expecting zero changes leaves you defenseless against constant stakeholder asks, while blindly accommodating requests from stakeholders ignorant of schedule and resource impacts causes cascading project paralysis.
+- **PROOF:** Adriana Girdler ("Project Management Scope Creep [MANAGE IT LIKE A PRO]") notes that non-PM stakeholders rarely grasp how disruptive scope creep is and urges PMs to accept change as constant while investigating why each request is happening. ([source](https://www.youtube.com/watch?v=_c-qzFV5yM4))
+
+### `PERS-118` — agency_sales_value_based_pricing (`PRIMARY`)
+- **DON'T:** DO NOT run a creative agency using school-taught hourly invoicing and CV/resume pitching while avoiding direct money conversations, orders-of-magnitude bidding, and asking for the sale.
+- **WHEN:** When transitioning from a freelance designer to an agency founder negotiating scopes and budgets with prospective clients.
+- **WHY:** Relying on hourly rates and portfolio credentials without value-based pricing, orders-of-magnitude qualification, and direct closing habits leaves you undercharging for business impact and losing deals by failing to ask for the sale.
+- **PROOF:** Chris Do on The Futur ("Am I An Entrepreneur? How to make the transition from design to business") criticizes design schools for teaching hourly rates and CVs rather than value-based pricing, orders-of-magnitude bidding, financial dynamics, and how to talk money and ask for the sale. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-124` — creative_founder_financial_oversight (`PRIMARY`)
+- **DON'T:** NEVER delegate away all visibility into your monthly overhead burn and "worry date" to a bookkeeper out of fear or creative avoidance.
+- **WHEN:** When transitioning from solo creative practitioner to operating an agency with heavy payroll and building overhead.
+- **WHY:** Using creative focus as an excuse for financial ignorance lets fixed burn (such as $200k/month in staff and building costs) silently outpace your reserves, leaving you blind to an approaching cash cliff until it is too late to adjust.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." confesses wanting to shirk the numbers to his bookkeeper Monica under the excuse "I work much better when I don't know this stuff," before confronting his $200,000 monthly burn rate and 6-month worry date. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-126` — founder_financial_alert_delegation (`PRIMARY`)
+- **DON'T:** DO NOT drown a creative principal in granular accounting spreadsheets without establishing a trusted financial gatekeeper as a "canary in the coal mine" for new-business drops.
+- **WHEN:** When structuring financial reporting between a creative agency founder, financial advisors, and an internal money manager or partner.
+- **WHY:** Forcing a creative lead through excessive accounting minutiae triggers mental shutdown and avoidance, whereas pairing concise top-line health checks with an active gatekeeper watching cash movement catches pipeline drops immediately without paralyzing creative work.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." notes that deep financial advisor sessions make his eyes glaze over and shut off his creative brain, so he tracks top-line health and retirement dates while relying on his wife moving money across accounts as a "canary in the coal mine" whenever new business slows. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-127` — consulting_discovery_active_listening (`PRIMARY`)
+- **DON'T:** NEVER cut off or interrupt a speaker, prospect, or questioner mid-sentence before hearing the totality of their question.
+- **WHEN:** When fielding questions during client discovery, pricing discussions, or creative-business advisory conversations.
+- **WHY:** Interrupting early substitutes your own assumptions and agenda for the speaker's actual problem, causing you to solve the wrong issue and miss critical constraints revealed only at the end of their statement.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." explicitly states as their "first rule": "you never cut somebody off on the question. I want to know the totality of your question... you got to listen to the whole question because it's like do I have an agenda?" ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-128` — agency_business_education_vetting (`PRIMARY`)
+- **DON'T:** DO NOT base your agency pricing, revenue generation, or business model on advice from online video creators who have never operated a real business outside making camera content.
+- **WHEN:** When seeking practical instruction on pricing, revenue generation, and scaling a design or consulting firm outside formal education.
+- **WHY:** Non-practitioner commentators optimize content for camera engagement rather than P&L survival, leading agencies to adopt unbattle-tested pricing and sales tactics that collapse under real client pushback and payroll pressure.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." warns that college teaches zero pricing or revenue skills while "there's a lot of wannabes on the internet producing videos [who] have never done anything with their lives except [talk] in front of the camera," unlike actual operating owners who are usually too busy running companies. ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-129` — agency_client_retention_threshold (`PRIMARY`)
+- **DON'T:** DO NOT continue servicing an agency client solely for the fee once it becomes clear they do not value your creative or strategic work.
+- **WHEN:** When evaluating strained active client engagements to decide whether to repair the relationship or fire the client.
+- **WHY:** Clients who fundamentally undervalue your expertise resist strategic guidance, generate chronic operational friction, and tie up team bandwidth that could otherwise serve high-trust business clients.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." addresses when to fire a client: "I don't like to fire clients unless I just feel like they don't value what it is that I do." ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-130` — agency_inbound_prospect_vetting (`PRIMARY`)
+- **DON'T:** DO NOT publish generic website copy and messaging that hides your real standards instead of pre-vetting inbound prospects before they ever contact you.
+- **WHEN:** When writing your agency website, positioning statements, and public communications to generate inbound leads.
+- **WHY:** Bland, non-committal positioning fails to filter misaligned buyers upfront, flooding your sales pipeline with low-value prospects who waste discovery calls and later turn into clients you have to fire.
+- **PROOF:** The Futur host in "Am I An Entrepreneur? How to make the transition from design to business." explains that "your website, who you are, all those things help to vet people—the way you write, the way you talk," which is how the agency intentionally attracts "powerful business people." ([source](https://www.youtube.com/watch?v=gm66Etsi2-c))
+
+### `PERS-139` — joint_account_survivorship_disparity (`PRIMARY`)
+- **DON'T:** DO NOT pair different children as co-owners on separate bank or brokerage accounts under the assumption they will share the unequal balances fairly after you die.
+- **WHEN:** A parent with multiple children puts one child's name on a high-value brokerage account ($250,000) and another child's name on a small checking account ($2,500).
+- **WHY:** At death, each co-owned account passes outright to the surviving child named on that specific account rather than into an equalizing pool, creating extreme windfalls ($250,000 vs. $2,500) that trigger post-death family fights and litigation.
+- **PROOF:** Greg Jimeno (Chesapeake Wills & Trusts) in 'The #1 Maryland Estate Planning Mistake', contrasting a son placed on a $250,000 brokerage account against a daughter placed on a $2,500 checking account. ([source](https://www.youtube.com/watch?v=CI_hFWJ3i5Y))
+
+### `PERS-146` — successor_trustee_communication_governance (`PRIMARY`)
+- **DON'T:** DO NOT appoint a successor trustee who refuses to communicate transparently with beneficiaries or is unwilling to retain CPAs and legal counsel.
+- **WHEN:** Selecting a successor trustee to administer a living trust and handle post-death accounting, third-party coordination, and beneficiary distributions.
+- **WHY:** Even without proven theft, a trustee who ignores beneficiaries' letters, calls, and texts for months creates uncertainty and suspicion that escalates into costly removal lawsuits, while reluctance to consult CPAs or attorneys causes avoidable administrative errors.
+- **PROOF:** Talai Law Offices, Inc. ("LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust") cites a client who moved to sue and remove their parents' trustee purely because the trustee failed to respond to letters, calls, and text messages for 6 months. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
 
 ### `PERS-052` — fraud_scams (`ENCYC`)
 - **DON'T:** DO NOT follow cryptocurrency or investment pitches from romantic or social contacts met on dating apps or social media.

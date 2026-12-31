@@ -1,4 +1,4 @@
-# Sales, Pricing & Negotiations (`235` constraints)
+# Sales, Pricing & Negotiations (`266` constraints)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -305,7 +305,7 @@
 - **WHY:** Extreme quota pressure decouples rep incentives from genuine customer demand, driving frontline staff to fabricate unauthorized accounts or add-ons; clients discover unexpected fees, cards, or credit lines, triggering regulatory enforcement, massive civil/criminal liability, and decade-long reputational collapse.
 - **PROOF:** Wells Fargo cross-selling scandal (2016–2018): millions of unauthorized checking/savings accounts and credit lines created under aggressive internal cross-sell goals resulted in US$185M in CFPB/regulatory fines in 2016 and an estimated $2.7B in civil and criminal suits by late 2018. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
 
-## Tier A — Empirical Failure Modes & Postmortems (137)
+## Tier A — Empirical Failure Modes & Postmortems (146)
 
 ### `SALES-010` — agency_unit_economics_pricing (`PRIMARY`)
 - **DON'T:** Do not accept performance-marketing clients on percentage-of-ad-spend pricing without a hard "greater-of" minimum retainer floor and a minimum monthly ad-spend threshold.
@@ -1021,6 +1021,60 @@
 - **WHY:** Enterprises bake change-risk management into complex multi-step processes and use competing quotes primarily as leverage to extract price reductions from incumbents at renewal time rather than switching immediately.
 - **PROOF:** HN veteran bgnhackchecker in "Tell HN: I'm a PM at a big system of record SaaS", explaining that enterprises leverage new tools for price reductions at renewal while change-management risk and CIO relationships protect incumbents. ([source](https://news.ycombinator.com/item?id=46917886))
 
+### `SALES-242` — cold_call_dialing_hygiene (`PRIMARY`)
+- **DON'T:** NEVER dial a bad, wrong, or disconnected prospect phone number a second time in your outbound sequence.
+- **WHEN:** Executing daily high-volume outbound cold calling blocks (e.g., 800 dials/month or 1 hour/day).
+- **WHY:** Re-dialing bad numbers destroys dial efficiency and pipeline math: Gong's 300M-call study shows average reps who re-hit bad data connect at 5.5% (2 meetings per 800 dials) versus 13.3% (18 meetings per 800 dials) for top-quartile reps who tag bad numbers red.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), citing Gong data across 300 million cold calls where top-quartile reps mark bad numbers red immediately to hit 13.3% connects vs. 5.5% average. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-243` — cold_call_multichannel_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT hang up without leaving a voicemail on unanswered cold calls when running multi-channel outbound.
+- **WHEN:** Prospecting accounts across both phone and email when a cold dial goes to voicemail.
+- **WHY:** Skipping voicemails forfeits cross-channel familiarity; Gong's 300-million-call dataset demonstrates that making a cold call and leaving a voicemail more than doubles cold email reply rates from 1.81% to 3.44%.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk and Nick Cegelski citing Gong data across 300 million calls showing voicemails lift cold email reply rates from 1.81% to 3.44%. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-252` — cold_call_trigger_research (`PRIMARY`)
+- **DON'T:** DO NOT improvise prospect research ad-hoc before every dial without locking in your top 5 repeatable trigger events.
+- **WHEN:** Preparing call lists and research workflows for tailored permission cold calling at scale.
+- **WHY:** Ad-hoc hunting for random facts before each dial kills call velocity and produces disconnected hooks; pre-defining five domain triggers ensures fast lookup and a direct bridge into your problem proposition.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Nick Cegelski advising reps to write down their top 5 go-to triggers (e.g., case win, new office, new practice) for repeatable permission openers. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-254` — cold_call_script_ramping (`PRIMARY`)
+- **DON'T:** DO NOT freestyle, improvise, or rewrite a proven cold-calling script to 'find your voice' before completing 10,000 reps or beating the top rep's conversion numbers.
+- **WHEN:** Onboarding as a new outbound sales representative onto a team with an established, converting cold-call script.
+- **WHY:** Beginners lack the vocal calibration to improvise effectively ('not good enough to be yourself'), so altering proven wording early corrupts the call structure and prevents diagnosing whether failures stem from script or delivery.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: Hormozi warns new reps 'you're not good enough to be yourself' and advises copying the top rep exactly until beating their numbers or hitting 10,000 reps before changing anything. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-255` — outbound_list_qualification (`PRIMARY`)
+- **DON'T:** NEVER pour 1,000+ outbound dials into a prospect list without verifying early that contacts are active numbers and actual decision-makers.
+- **WHEN:** Launching high-volume cold-calling blocks on a new or unvetted outbound lead list.
+- **WHY:** Volume only accelerates skill and conversion against valid targets; dialing 1,000 dead numbers or non-decision-makers burns rep hours, yields zero valid feedback on pitch quality, and manufactures artificial slumps.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: the presenter explicitly warns not to put 1,000 dials into a list that is completely dead or consists entirely of non-decision-makers. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-257` — cold_call_slump_recovery (`PRIMARY`)
+- **DON'T:** DO NOT grind blindly through a cold-calling slump or review only failed calls without re-listening to favorited 'hot-streak' call recordings.
+- **WHEN:** Experiencing a multi-day or multi-week sales slump on an outbound dialing platform with call recording.
+- **WHY:** During hot streaks reps unconsciously execute micro-pauses, pacing, and vocal conviction that vanish under slump stress; without 'game tape' of peak calls to mirror, reps cannot diagnose or replicate the delivery nuances that closed deals.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: the practitioner favorites hot-streak calls in their dialer platform and replays that 'game tape' during slow weeks or months to recover the subtle pauses and tonality changes that drove closes. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-258` — outbound_voicemail_workflow (`PRIMARY`)
+- **DON'T:** NEVER leave manual one-off voicemails across thousands of high-volume cold dials; use an automated drop-voicemail tool and reserve custom manual voicemails (like referencing a local competitor) for small, tightly targeted lists.
+- **WHEN:** Running outbound phone cadences where large numbers of prospects go to voicemail.
+- **WHY:** Manually recording personalized voicemails on a 1,000+ call list destroys dial velocity and daily connect volume, whereas drop-voicemail automation preserves throughput at scale and restricts high-effort hooks to small lists.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: when discussing the 'calling about [competitor]' callback hook, the practitioner specifies using a drop-voicemail tool to send hundreds automatically on high-volume campaigns and reserving manual voicemails for smaller, tight lists. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-259` — setter_closer_crm_handoff (`PRIMARY`)
+- **DON'T:** NEVER hand off a cold-booked prospect from an appointment setter to a closer without meticulous CRM notes covering the exact pain hook and personal rapport context.
+- **WHEN:** Transitioning a prospect booked via cold outreach from an SDR/setter to an account executive or closer.
+- **WHY:** Without detailed CRM notes establishing a conversational 'beachhead' and documenting why the prospect took the call, the closer enters blind, forces the buyer to repeat discovery, loses rapport momentum, and drops the close rate.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: the practitioner explains training setters to log meticulously detailed CRM notes so closers have a 'nice beachhead' on warm handoffs covering personal rapport and why the prospect took the call. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-260` — outbound_pre_call_intel (`PRIMARY`)
+- **DON'T:** DO NOT dial cold prospects blind without pre-surfacing LinkedIn profile, company size, location, and recent company news directly in the setter's call dashboard.
+- **WHEN:** Setting up an outbound setter workspace or initiating cold-call blocks on B2B/SMB targets.
+- **WHY:** Because cold prospects grant only seconds to overcome stranger danger, hunting for basic firmographics mid-call creates awkward dead air and eliminates the rapid personalization needed to earn a 30-second hearing.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: the practitioner highlights surfacing prospect LinkedIn, recent company news, company size, and location in the setter's dashboard before placing calls so personalization is immediate. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
 ### `SALES-021` — brand_differentiation (`ENCYC`)
 - **DON'T:** NEVER allow product differentiation, brand attributes, or trademarks to erode into genericized equivalents in buyers' perception.
 - **WHEN:** Selling a branded or differentiated offering in a market shifting from monopolistic competition toward perfect competition.
@@ -1129,7 +1183,7 @@
 - **WHY:** Agents rationally optimize the rewarded proxy rather than the principal's net outcome, deliberately manufacturing the underlying problem to farm payouts (the cobra effect); terminating the program then dumps accumulated inventory and leaves the problem worse than baseline.
 - **PROOF:** Wikipedia 'Perverse incentive': British Raj Delhi cobra bounty caused locals to breed cobras for income and release them once the bounty was canceled, increasing wild snakes; similarly seen in the 1902 Great Hanoi Rat Massacre 1-cent tail bounty. ([source](https://en.wikipedia.org/wiki/Perverse_incentive))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (48)
+## Tier B — Behavioral, Cognitive & Social Mechanics (70)
 
 ### `SALES-080` — closing_commitments (`PRIMARY`)
 - **DON'T:** Do not phrase an urgent, deadline-bound commitment or payment request as a "yes" question when you can flip it into a no-oriented question ("Are you against...").
@@ -1388,6 +1442,138 @@
 - **WHEN:** Selling cloud SaaS products that ingest detailed internal infrastructure or entire system configuration maps from security-sensitive enterprises.
 - **WHY:** Even when all data is encrypted at all times, enterprise buyers experience a deep psychological barrier against storing sensitive system topology outside their perimeter, stalling SaaS deals regardless of crypto specs.
 - **PROOF:** HN veteran beat in "Enterprise Sales Tips for Hackers", noting that even with data encrypted at all times, storing full system configuration in SaaS triggers a psychological adoption barrier beyond PII compliance. ([source](https://news.ycombinator.com/item?id=6180173))
+
+### `SALES-236` — cold_call_gatekeeper_navigation (`PRIMARY`)
+- **DON'T:** DO NOT try to befriend, flatter, or act overly sweet with a gatekeeper to get transferred to a prospect.
+- **WHEN:** Calling an executive or decision-maker's office line and reaching an assistant or receptionist screening calls.
+- **WHY:** A gatekeeper's primary job is to detect and reject pitches; acting buddy-buddy signals you are trying to finagle access, and they will not risk their job putting a friendly salesperson through to their boss.
+- **PROOF:** 30 Minutes to President's Club ('How to Get Past The Gatekeeper') citing Armand Farouk's USC ticket office experience filtering out 42 begging moms and 17 schmoozing callers during a Drake concert. ([source](https://www.youtube.com/watch?v=ThE3yXiNX4o))
+
+### `SALES-237` — cold_call_gatekeeper_navigation (`PRIMARY`)
+- **DON'T:** DO NOT pitch your product or explain your solution to a gatekeeper when they ask what your call is regarding.
+- **WHEN:** A receptionist or executive assistant presses for context on why you are calling their boss before transferring.
+- **WHY:** Gatekeepers lack the business context to evaluate how your product helps their org and listen solely for whether you sound like a pitch; launching into a value pitch immediately triggers their detect-and-reject reflex.
+- **PROOF:** 30 Minutes to President's Club ('How to Get Past The Gatekeeper'), warning against Mistake #2 in their Triple Bypass gatekeeper framework. ([source](https://www.youtube.com/watch?v=ThE3yXiNX4o))
+
+### `SALES-238` — cold_call_gatekeeper_navigation (`PRIMARY`)
+- **DON'T:** NEVER lie or fabricate a fake relationship or pretext to a gatekeeper just to force a call transfer.
+- **WHEN:** Facing a tough gatekeeper who blocks your initial request to speak directly with a prospect.
+- **WHY:** Even though deceit occasionally gets a call transferred, the falsehood collapses the moment you speak to the prospect, destroying credibility and permanently burning the account.
+- **PROOF:** 30 Minutes to President's Club ('How to Get Past The Gatekeeper'), explicitly rejecting Mistake #3 (deceit) in favor of truthful context dosing via the Triple Bypass. ([source](https://www.youtube.com/watch?v=ThE3yXiNX4o))
+
+### `SALES-239` — cold_call_gatekeeper_navigation (`PRIMARY`)
+- **DON'T:** DO NOT volunteer your full name, company, and reason for calling upfront on the first line with a gatekeeper.
+- **WHEN:** Opening a cold call when an executive assistant or front-desk gatekeeper answers the phone.
+- **WHY:** Over-explaining upfront mimics sheepishly checking in at the front desk and signals low-status solicitor behavior; you must dose context only when pressed across three escalating bypass tries using first names first.
+- **PROOF:** 30 Minutes to President's Club ('How to Get Past The Gatekeeper'), Nick Cegelski's Triple Bypass 'slide by' ('Hey, could you get me over to Aubrey? It's Nick') modeled on Drake's aunt bypassing USC ticket screening. ([source](https://www.youtube.com/watch?v=ThE3yXiNX4o))
+
+### `SALES-240` — cold_call_gatekeeper_navigation (`PRIMARY`)
+- **DON'T:** DO NOT end your reply to a gatekeeper's screening question with a passive statement instead of a transfer question.
+- **WHEN:** Answering a gatekeeper's follow-up prompt ('What's this regarding?' or 'What company are you with?') during call screening.
+- **WHY:** Ending with a statement surrenders conversational control and invites the gatekeeper to pepper you with more screening questions; ending with a direct transfer request keeps the interaction focused on routing the call.
+- **PROOF:** 30 Minutes to President's Club ('How to Get Past The Gatekeeper'), Nick Cegelski's Triple Bypass Skadden LA partner roleplay always ending with 'Would you mind letting him know it's Nick?' ([source](https://www.youtube.com/watch?v=ThE3yXiNX4o))
+
+### `SALES-241` — cold_call_gatekeeper_navigation (`PRIMARY`)
+- **DON'T:** DO NOT skip your cold call opener and jump straight into pitching once a gatekeeper transfers you to the prospect.
+- **WHEN:** Successfully getting put through by a gatekeeper or assistant to the target decision-maker.
+- **WHY:** The prospect has zero context from your terse exchange with their assistant and still perceives an unfamiliar voice as an unvetted interruption, causing an immediate hang-up if you omit the opener.
+- **PROOF:** 30 Minutes to President's Club ('How to Get Past The Gatekeeper'), warning at the end of the Aubrey Graham assistant roleplay that you must still run a full cold call opener upon transfer. ([source](https://www.youtube.com/watch?v=ThE3yXiNX4o))
+
+### `SALES-244` — cold_call_opening_hooks (`PRIMARY`)
+- **DON'T:** NEVER open a cold call with 'How's your day going?' when a prospect picks up an unknown number.
+- **WHEN:** Delivering the first sentence of an outbound B2B cold call immediately after the prospect answers.
+- **WHY:** Both you and the buyer know you do not care about their day, triggering an exasperated 'Fine, how can I help you?' that signals you have already been bucketed as a generic telemarketer.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk banning 'How's your day going?' as the primary canned telemarketer trigger. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-245` — cold_call_opening_hooks (`PRIMARY`)
+- **DON'T:** NEVER open a cold call with 'Did I catch you at a bad time?' when interrupting a prospect's workday.
+- **WHEN:** Opening an unscheduled outbound cold call to a busy B2B buyer.
+- **WHY:** An unscheduled cold call is inherently a bad time; asking forces low-EQ friction where prospects either brush you off with 'No, how can I help you?' or say 'Yes, it is a bad time' and never answer your future calls.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk and Nick Cegelski banning 'Did I catch you at a bad time?' as a low-EQ canned opener. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-246` — cold_call_opening_hooks (`PRIMARY`)
+- **DON'T:** DO NOT use any generic, canned, or templatized cold call opener that omits prospect-specific context.
+- **WHEN:** Structuring the opening 10 seconds of a B2B cold call to differentiate from mass dialers.
+- **WHY:** The instant a prospect hears phrasing another salesperson has used before, their brain auto-categorizes you alongside blind-dialing telemarketers selling sketchy loans or car warranties, locking up trust before you pitch.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk explaining why non-contextual openers fail to break the 'sketchy business loans and used car warranties' telemarketer stigma. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-247` — cold_call_tonality_delivery (`PRIMARY`)
+- **DON'T:** NEVER deliver the 'heard the name tossed around' opener in an overly chipper, bubbly, or high-energy sales tone.
+- **WHEN:** Using peer or mutual-investor familiarity ('We work with other partners in your office... have you heard our name tossed around?') to open a call.
+- **WHY:** Overly chipper tonality screams telemarketer and shatters the social proof of familiarity; the opener only disarms skepticism when delivered casually as if calling a warm referral who should already recognize you.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk demonstrating how chipper delivery ruins the Skadden LA office opener compared to a calm 'feet up on the desk' referral tone. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-248` — cold_call_opening_hooks (`PRIMARY`)
+- **DON'T:** DO NOT use disconnected personal trivia (such as college alma mater) as the research hook in a tailored permission opener.
+- **WHEN:** Opening a researched cold call using the Tailored Permission Opener before asking for 30 seconds.
+- **WHY:** Citing irrelevant trivia like where someone went to college and abruptly pivoting to software exposes fake rapport; the opening context must causally tie into the operational problem your pitch addresses.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Nick Cegelski contrasting an irrelevant LSU alumni hook against relevant law-firm billing hooks like a big case win, new office, or new litigation practice. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-249` — cold_call_permission_objections (`PRIMARY`)
+- **DON'T:** DO NOT hang up passively when a prospect says 'no' to your tailored permission request for 30 seconds.
+- **WHEN:** A prospect refuses your permission-based cold call opener before hearing what your company does.
+- **WHY:** Prospects denying permission are objecting to the cold-call interruption, not your product; failing to ask whether it is just terrible timing or total lack of interest forfeits real pipeline and leaves your team re-dialing misclassified accounts.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Nick Cegelski's rebuttal diagnosing whether a refusal is bad timing vs. genuine disinterest so teammates do not keep calling dead leads. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-250` — cold_call_problem_proposition (`PRIMARY`)
+- **DON'T:** NEVER describe your product with marketing buzzwords like 'all-in-one platform', 'single source of truth', or 'single pane of glass'.
+- **WHEN:** Explaining what your company does during the first 60 seconds of a cold call after getting past the opener.
+- **WHY:** Product-marketing buzzwords carry zero concrete operational meaning to a buyer and make you sound like a scripted infomercial, causing prospects to check out mentally before hearing a relevant business problem.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk warning against copy-pasting product marketing language that makes reps sound like a Billy Mays infomercial. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-251` — cold_call_problem_proposition (`PRIMARY`)
+- **DON'T:** DO NOT pitch product features or benefits on a cold call without anchoring them to a concrete prospect problem first.
+- **WHEN:** Transitioning from the cold call opener into explaining why you called and what your solution addresses.
+- **WHY:** Features lack urgency without an active pain point (titanium nonstick coating means nothing unless eggs are sticking to their pan), and buyers act far more reliably to cure a headache than to take optional daily vitamins.
+- **PROOF:** 30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk's nonstick titanium cookware and headache-pill vs. multivitamin analogies for Problem Propositions. ([source](https://www.youtube.com/watch?v=gtKZ7fP1HZM))
+
+### `SALES-253` — cold_call_opening_hook (`PRIMARY`)
+- **DON'T:** NEVER try to slowly warm up or 'tickle the interest' of a cold prospect during the first 7 to 30 seconds of a call; deliver maximum personalized value ('give away the farm') immediately.
+- **WHEN:** Opening an outbound cold call with a complete stranger who has zero prior familiarity or brand trust.
+- **WHY:** Strangers trigger a 'stranger danger' reflex and grant only seconds—not minutes like family or warm contacts—to prove relevance, so holding back value to tease curiosity causes immediate hang-ups before you earn permission to pitch.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: Hormozi notes that strangers give only seconds to prove worth due to 'stranger danger,' so reps must 'give away the farm' and blow their minds in under 30 seconds after the first 7-second opener rather than trying to 'tickle their interest.' ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-256` — cold_call_vocal_delivery (`PRIMARY`)
+- **DON'T:** DO NOT rewrite the words of a proven cold-call script when a rep struggles while reciting it verbatim; fix pauses, intonation, emphasis, tonality, and volume first.
+- **WHEN:** Coaching a rep who says the exact words on a top performer's cold-call script yet gets rejected or fails to book meetings.
+- **WHY:** Spoken word choice accounts for only ~15% of cold-call effectiveness while vocal delivery accounts for ~85%; changing the text discards a working script while leaving flat tonality and mistimed pauses unfixed.
+- **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: using Jerry Seinfeld's comedy script analogy, the practitioner notes 85% of cold-call effectiveness is delivery (pauses, intonation, emphasis, tonality, volume) and only 15% is the spoken words. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-261` — sales_objection_deframing (`PRIMARY`)
+- **DON'T:** NEVER respond to a polite brush-off objection ('now is not a good time, keep in touch') by firing back logical rebuttals or arguing why the prospect is wrong.
+- **WHEN:** Receiving a stall or 'we'll get back to you when interested' email or verbal objection after a pitch.
+- **WHY:** Pushing rebuttals directly against a prospect's fixed mental frame triggers automatic defensiveness and turns sales into a low-conversion numbers game; you must deframe their assumption with a question before they will reconsider.
+- **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): Miner mocks calling back to 'thrust some rebuttals, tell them why they're wrong' on 'now's not a good time' objections, noting it turns selling into a low-yield numbers game unless you deframe the prospect first. ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
+
+### `SALES-262` — sales_consequence_discovery (`PRIMARY`)
+- **DON'T:** DO NOT stop discovery at surface-level symptoms (such as low energy or poor focus); probe up to six consequence layers deep down to business failure and family impact.
+- **WHEN:** Qualifying an inbound or booked prospect who already raised their hand for help yet hesitates to commit.
+- **WHY:** Buyers do not act to gain minor surface improvements; unless questioning walks them through cascading consequences (lost productivity -> lost revenue -> business closure -> inability to provide for family), they feel no pain or fear of future pain and default to stalling.
+- **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): in a live roleplay for health coaching, Miner drills six layers past 'low energy/brain fog' to lost productivity -> lost revenue -> business closure -> unemployment -> inability to provide for family, stating 'that's where the sale's made.' ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
+
+### `SALES-263` — objection_tonality_calibration (`PRIMARY`)
+- **DON'T:** NEVER deliver an objection-defusing question in a fast, upbeat, or defensive sales tone; use a genuinely concerned, hesitant tone to seed doubt.
+- **WHEN:** Asking a deframing permission question such as 'How can I communicate that you might be making a mistake without you getting upset with me?'
+- **WHY:** An upbeat or combative delivery telegraphs a scripted rebuttal and keeps the prospect's guard raised, whereas a concerned tone signals you see a blind spot they missed, triggering doubt that lowers their guard and opens dialogue.
+- **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): Miner demonstrates asking 'How can I communicate to you that you might be making a mistake without you getting upset with me?' in a concerned tone, explaining it seeds doubt that you know something they do not and drops their guard. ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
+
+### `SALES-264` — time_brushoff_disarming (`PRIMARY`)
+- **DON'T:** DO NOT stop after a prospect brushes off a follow-up with 'I don't really have time'; explicitly disclaim wanting to upset them and ask permission to share one concern.
+- **WHEN:** Recovering a call where a prospect delivers a polite 'not the right time' rejection and immediately claims they lack time to talk.
+- **WHY:** Immediately conceding the 'no time' exit locks in a dead lead, whereas softening resistance ('I don't want to get you angry at me') followed by a concerned permission question disrupts the autopilot brush-off and buys time to reframe.
+- **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): when the roleplay prospect says 'Oh, no. I don't really have time, mate. Sorry,' Miner replies 'I don't want to get you angry at me...' and bridges straight into his concerned-tone deframing question. ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
+
+### `SALES-265` — partner_objection_preemption (`PRIMARY`)
+- **DON'T:** DO NOT skip probing how a prospect's spouse or key partner feels about the unsolved problem before the call ends.
+- **WHEN:** Navigating closing or follow-up resistance on high-stakes personal, coaching, or B2B owner purchases.
+- **WHY:** Leaving the partner's stance unexamined leaves open the classic 'I need to talk to my spouse' stall; getting the prospect to state aloud that their partner is frustrated and wants the issue fixed neutralizes that exit frame in advance.
+- **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): Miner asks 'How does your spouse feel about it though? ... Does she want you to keep having these issues?' and explains he is explicitly preventing the prospect from stalling to 'talk to his partner.' ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
+
+### `SALES-266` — sales_identity_reframing (`PRIMARY`)
+- **DON'T:** NEVER ask a generic 'why now?' urgency question without anchoring delay to a negative peer identity frame that the prospect wants to run away from.
+- **WHEN:** Challenging a prospect who agrees they have a problem but wants to push the decision down the road.
+- **WHY:** A plain 'why now?' prompts rationalized excuses to wait, whereas contrasting them with peers who procrastinate and fail (e.g., executives who keep delaying and never get promoted) triggers identity distancing that drives immediate action.
+- **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): Miner asks 'Why not push it down the road like a lot of executives do who end up never fixing their health and never get promoted?' calling it an 'identity frame' that forces the prospect to distance themselves from failing peers. ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
 
 ### `SALES-087` — negotiation_framing (`ENCYC`)
 - **DON'T:** NEVER frame a SaaS price change, renewal adjustment, or contract trade-off as a loss relative to the buyer's status quo when an equivalent gain framing is possible.

@@ -1,4 +1,4 @@
-# Social Dynamics, Dating & Relations (`172` constraints)
+# Social Dynamics, Dating & Relations (`200` constraints)
 
 > Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
@@ -205,7 +205,7 @@
 - **WHY:** Indirect non-active resistance degrades execution and breeds chronic worker frustration, destroys team unity and productivity, and—when practiced by managers—actively stifles team creativity.
 - **PROOF:** "passive measures, such as pouting, stubbornness, procrastination, inefficiency, and passive obstructionism... resistance is exhibited by indirect behaviors such as procrastination, forgetfulness, and purposeful inefficiency, especially in reaction to demands by authority figures... Passive-aggressive behavior in the workplace can lead to conflict and damage team unity and productivity. If ignored, it could result in decreased efficiency and frustration among workers. If managers are passive-aggressive, it can end up stifling team creativity." ([source](https://en.wikipedia.org/wiki/Passive-aggressive_behavior))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (139)
+## Tier B — Behavioral, Cognitive & Social Mechanics (167)
 
 ### `SOCIAL-006` — apologies (`PRIMARY`)
 - **DON'T:** DO NOT reply "It's OK" when accepting an apology for an avoidable minor offense that you do not actually consider acceptable.
@@ -764,6 +764,174 @@
 - **WHEN:** When evaluating or guiding long-term couples who appear stable and secure on the surface yet feel stagnant and uninspiring.
 - **WHY:** Long-term couples who actually sustain vitality and inspire others are "creative" rather than merely "stable" or "solid"; equating a good partnership solely with solidity extinguishes the generative spark that keeps desire alive.
 - **PROOF:** Esther Perel (Greatness Clips - Lewis Howes) explaining her 10–15 year inquiry into "creative couples," explicitly distinguishing relational creativity and spark from merely being "stable" and "solid." ([source](https://www.youtube.com/watch?v=LZSGXjMnpsU))
+
+### `SOCIAL-173` — early_dating_cognitive_biases (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate unrelated character, reliability, or relationship fitness from one or two impressive early traits (the halo effect).
+- **WHEN:** During early dating right after experiencing strong chemistry or a single standout impression with someone new.
+- **WHY:** Allowing one positive trait to color unrelated judgments makes you attribute qualities the person has never demonstrated, blinding you to missing character traits and locking you into obsessing over an imagined version of them.
+- **PROOF:** Matthew Hussey ("How to Stop Obsessing in Early Dating") explains how the halo effect leads daters who see one or two impressive traits to assume unearned virtues across unrelated areas, fueling obsessive idealization. ([source](https://www.youtube.com/watch?v=K6RRNxRVVW0))
+
+### `SOCIAL-174` — partner_selection_criteria (`PRIMARY`)
+- **DON'T:** DO NOT maximize narrow surface traits like looks, height, or wealth ("trust fund, 6'5, blue eyes") instead of setting a "satisficing" baseline.
+- **WHEN:** When filtering prospective partners or deciding how much weight to give physical appearance, money, or lifestyle early on.
+- **WHY:** Every person is a whole suite of qualities, so over-indexing to maximize 1-3 surface traits virtually guarantees ignoring major character or value deficits elsewhere, leaving you relentlessly chasing someone who makes you miserable 5-20 years later.
+- **PROOF:** Matthew Hussey ("How to Stop Obsessing in Early Dating") contrasts maximizing vs. satisficing using the "trust fund, 6'5, blue eyes" trend (which 99.9% fail) and the Catch Me If You Can quote about teams losing because they "can't stop staring at their damn pinstripes." ([source](https://www.youtube.com/watch?v=K6RRNxRVVW0))
+
+### `SOCIAL-175` — early_dating_pacing (`PRIMARY`)
+- **DON'T:** NEVER adopt internal urgency to lock someone down before you have observed how they hold up across ordinary, uncurated situations.
+- **WHEN:** After an exciting early date when internal pressure tells you to move fast and decide they are "the one."
+- **WHY:** Making up your mind prematurely shuts down scrutiny so you rationalize subsequent red flags as minor ("we'll fix that part"), investing time and heartbreak in someone you have not yet vetted.
+- **PROOF:** Matthew Hussey ("How to Stop Obsessing in Early Dating") compares premature dating urgency to falling in love with a house and mentally moving in before the 3-week property inspection reveals mold or expensive structural defects. ([source](https://www.youtube.com/watch?v=K6RRNxRVVW0))
+
+### `SOCIAL-176` — early_dating_calibration (`PRIMARY`)
+- **DON'T:** DO NOT filter out or excuse minor awkward, strange, or unflattering behaviors just to keep a romantic interest on an angelic pedestal.
+- **WHEN:** When early infatuation makes you feel anxious, inferior, or terrified of losing someone after one great date or intimate moment.
+- **WHY:** Keeping someone idealized as flawless forces you to perform out of fear rather than act as yourself, whereas observing their ordinary human flaws levels the scales and ends anxious self-erasure.
+- **PROOF:** Matthew Hussey ("How to Stop Obsessing in Early Dating") advises daters to deliberately notice moments where someone says something off or treats someone poorly—not to hate them, but to "take them off of the angelic pedestal and put them back on the level of human." ([source](https://www.youtube.com/watch?v=K6RRNxRVVW0))
+
+### `SOCIAL-177` — early_dating_boundary_setting (`PRIMARY`)
+- **DON'T:** DO NOT swallow mistreatment or boundary violations simply to avoid awkward mini-confrontations in early dating.
+- **WHEN:** When someone you like says or does something that crosses a personal standard while you are still eager to be liked.
+- **WHY:** Suppressing early objections keeps the unequal pedestal dynamic intact, prevents you from seeing how the person responds to accountability, and normalizes behavior you already know undermines your happiness.
+- **PROOF:** Matthew Hussey ("How to Stop Obsessing in Early Dating") notes that once daters take someone off the pedestal, they inevitably spot behaviors they dislike and must voice standards despite discomfort with "awkward tensions and mini confrontations." ([source](https://www.youtube.com/watch?v=K6RRNxRVVW0))
+
+### `SOCIAL-178` — early_dating_dealbreakers (`PRIMARY`)
+- **DON'T:** NEVER bury a structural disqualifier—like "I don't want a relationship," "never want kids," or "moving to Thailand tomorrow for 2 years"—under praise about chemistry.
+- **WHEN:** When someone you feel intense chemistry with explicitly discloses a logistical barrier or life-goal mismatch that precludes a relationship.
+- **WHY:** Making your feelings the headline and the disqualifier a footnote tricks you into obsessing over someone who is fundamentally unavailable or incompatible, wasting emotional energy on a non-viable match.
+- **PROOF:** Matthew Hussey ("How to Stop Obsessing in Early Dating") describes 17 years of coaching clients who spend minutes praising amazing sex and chemistry before dropping "...but he's moving to Thailand tomorrow," calling it "burying the lead." ([source](https://www.youtube.com/watch?v=K6RRNxRVVW0))
+
+### `SOCIAL-179` — early_dating_cognitive_biases (`PRIMARY`)
+- **DON'T:** DO NOT mistake intense obsessive rumination caused by someone's unavailability for proof of their extraordinary value as a partner.
+- **WHEN:** When you find yourself preoccupied all day waiting for texts from someone who is distant, non-committal, or leaving.
+- **WHY:** Equating anxious preoccupation with partner quality keeps you chasing emotionally or logistically unavailable people while misinterpreting scarcity-driven anxiety as deep connection.
+- **PROOF:** Matthew Hussey ("How to Stop Obsessing in Early Dating") warns that for many people, obsession triggers specifically because someone is unavailable rather than because of how inherently valuable or compatible they are. ([source](https://www.youtube.com/watch?v=K6RRNxRVVW0))
+
+### `SOCIAL-180` — adhd_relationship_assessment (`PRIMARY`)
+- **DON'T:** DO NOT conflate ADHD executive-function symptoms with an insecure attachment style or assume an ADHDer cannot be securely attached.
+- **WHEN:** When evaluating why a relationship with an ADHD partner experiences frequent friction, impulsivity, or communication breakdowns.
+- **WHY:** Treating executive-function friction as attachment trauma misdiagnoses the problem, while overlooking that even a securely attached partner with ADHD can generate high conflict through impulsive remarks and self-regulation deficits.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") explains that ADHD is largely genetic and impairs attention, impulsivity, and executive function independently of attachment history, so ADHD and insecure attachment are distinct and may or may not coexist. ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-181` — adhd_digital_communication (`PRIMARY`)
+- **DON'T:** DO NOT diagnose a partner's slow texting or silence when physically apart as avoidant attachment or indifference without checking how they act in person.
+- **WHEN:** When an ADHD partner disappears between hangouts or forgets to reply to texts while you are not physically together.
+- **WHY:** Misinterpreting object-constancy lapses as emotional avoidance or lack of care provokes unnecessary protest, accusations, or withdrawal when the partner may actually be fully present and engaged in person.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") points out that ADHD impairs object constancy—when someone isn't in immediate proximity, the brain fails to remind the ADHDer to reply—whereas true avoidants also avoid intimacy, conflict, and hard topics face-to-face. ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-182` — adhd_conversational_regulation (`PRIMARY`)
+- **DON'T:** NEVER interpret an ADHD partner's interrupting, long monologues, or irritation at being interrupted as proof that they do not care what you have to say.
+- **WHEN:** During conversations where an ADHD partner talks past expected turn-taking windows or reacts defensively if cut off mid-thought.
+- **WHY:** Reading working-memory protection and time-blindness as selfishness turns a self-regulation constraint into a personal moral indictment, escalating defensiveness instead of establishing shared conversational cues.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") notes that ADHDers struggle to notice conversational time limits and resist interruption because breaking their train of thought makes it very hard to recover, even when they care deeply. ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-183` — adhd_differential_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER treat rapid mood swings or intense rejection reactions as proof of fearful-avoidant or anxious attachment without checking non-relationship life areas.
+- **WHEN:** When trying to tell whether a partner's daily mood shifts or rejection sensitivity stem from ADHD or from fearful-avoidant/anxious attachment.
+- **WHY:** Fearful-avoidant mood swings center on relationship triggers, whereas ADHD emotional dysregulation spans all life domains; misattributing non-relational executive and mood symptoms leads to ineffective relationship interventions.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") distinguishes ADHD from attachment styles by checking whether the person also struggles with boring paperwork, sitting still, or finishing a whole movie or book outside relationships. ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-184` — adhd_emotional_feedback (`PRIMARY`)
+- **DON'T:** DO NOT underestimate how disproportionately casual criticism wounds a rejection-sensitive ADHD partner—or how strongly explicit appreciation regulates them.
+- **WHEN:** When delivering corrective feedback, raising relationship complaints, or maintaining day-to-day connection with an ADHD partner.
+- **WHY:** Offhand critical remarks trigger prolonged emotional rumination and reactivity that derail repair, while withholding positive appreciation misses one of the highest-leverage stabilizers for an ADHD nervous system.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") observes that ADHDers are both "rejection sensitive" (preoccupied far longer by criticism than neurotypicals) and "appreciation sensitive" (strongly stabilized by positive, appreciative feedback). ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-185` — adhd_domestic_division (`PRIMARY`)
+- **DON'T:** DO NOT leave recurring household chores like grocery shopping, cleaning, and cooking to unspoken neurotypical expectations when a partner has ADHD.
+- **WHEN:** When sharing living space or domestic logistics with a partner whose ADHD impairs executive planning and routine follow-through.
+- **WHY:** Assuming consistent unprompted execution breeds chronic burnout and resentment in the non-ADHD partner while trapping the ADHD partner in silent failure, instead of designing explicit, mutually agreed systems.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") warns that impaired basic life organization makes equal unprompted contribution to groceries, cleaning, and cooking extremely difficult, causing partner burnout and resentment without explicit couple-specific solutions. ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-186` — adhd_shame_masking (`PRIMARY`)
+- **DON'T:** NEVER mask ADHD struggles to pass as neurotypical inside a romantic relationship instead of naming and negotiating them openly.
+- **WHEN:** When an ADHD partner hides forgetfulness, overwhelm, or executive-function breakdowns in order to appear "normal" to their partner.
+- **WHY:** Concealing symptoms prevents the couple from building workable accommodations, exhausts the ADHD partner, and compounds chronic shame that erupts into relational dysfunction.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") explains that masking drains massive energy, blocks honest couple problem-solving about ADHD-driven friction, and deepens core shame that fuels insecure attachment behavior. ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-187` — adhd_shame_resilience (`PRIMARY`)
+- **DON'T:** DO NOT equate an ADHD executive-function slip-up with fundamental personal brokenness, defectiveness, or unlovability.
+- **WHEN:** Right after an ADHD-related mistake—such as forgetting a text, interrupting, or dropping a chore—triggers self-criticism in a relationship.
+- **WHY:** Fusing ADHD symptoms with core identity drives shame-based avoidance of intimacy, aggressive counterattacks to defend worth, or passive surrender to toxic dynamics under the belief that mistreatment is all you deserve.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships") details how lifelong shame causes ADHDers to hide mistakes and fall into three dysfunctional coping traps: avoidance (withdrawing/procrastinating), counterattack (impulsive aggression), or surrender (accepting toxic mistreatment). ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-188` — adhd_relationship_skill_coaching (`PRIMARY`)
+- **DON'T:** DO NOT rely on generic relationship advice or expect ADHD symptoms to disappear completely when repairing an ADHD-impacted relationship.
+- **WHEN:** When one partner has ADHD and recurring impulse or emotional-regulation friction is harming the relationship.
+- **WHY:** Generic relationship guidance misses neurodivergent mechanics, and expecting ADHD to vanish sets both partners up for resentment; real improvement requires ADHD-specialized professionals and targeted practice in impulse control, emotion regulation, and relationship skills.
+- **PROOF:** Dr. Maika Steinborn ("Psychologist on ADHD, Attachment Styles, and Relationships: Common Challenges & How to Overcome Them", part 4) advising ADHDers to use specialized books/professionals and skill exercises while noting ADHD does not disappear completely for most people. ([source](https://www.youtube.com/watch?v=KMgjV5f2EYU))
+
+### `SOCIAL-189` — avoidant_attachment_partner_intervention (`PRIMARY`)
+- **DON'T:** DO NOT send avoidant-attachment educational videos solo to a distant partner as an implicit prompt for them to fix themselves.
+- **WHEN:** When you perceive your partner as emotionally distant or commitment-averse and want them to work on attachment patterns.
+- **WHY:** Receiving attachment material unilaterally signals to an avoidant partner that you view them as flawed, unaccepted, and "the enemy" who must change alone, triggering immediate defensiveness and an urge to run away and distance further.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 1) warning against sending attachment videos one-sidedly instead of watching together with mutual accountability. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-190` — avoidant_emotion_regulation (`PRIMARY`)
+- **DON'T:** DO NOT maintain permanent emotional walls and numb your feelings in an intimate relationship to stay safe from rejection.
+- **WHEN:** When an avoidantly attached partner feels tempted to suppress sadness, fear, or vulnerability to avoid getting hurt like in childhood.
+- **WHY:** Suppressed feelings do not disappear—they resurface indirectly as anxiety, rage, alcoholism, addiction, depression, or autoimmune issues, turning pain into an invisible baseline while making healthy relational intimacy impossible.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 2) comparing chronic emotional masking to a pebble in your shoe whose pain becomes baseline while fueling rage, addiction, or illness. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-191` — couples_emotional_validation (`PRIMARY`)
+- **DON'T:** DO NOT dismiss or invalidate a partner's feelings using the same suppression strategy you use on your own emotions.
+- **WHEN:** When your partner expresses hurt, sadness, or distress and your instinct is to minimize it to quickly restore calm.
+- **WHY:** Projecting your internal emotion-numbing reflex onto your partner temporarily relieves your own discomfort at the cost of invalidating them, eroding emotional safety and escalating relational conflict.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 2) explaining that avoidant partners dismiss others' emotions because shutting feelings down is the only way they know to temporarily relieve pain. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-192` — couples_feedback_framing (`PRIMARY`)
+- **DON'T:** DO NOT tell an avoidantly attached partner that they are failing or not measuring up during relationship feedback.
+- **WHEN:** When raising unmet emotional needs or recurring relationship problems with a partner who carries avoidant attachment patterns.
+- **WHY:** Avoidant individuals already operate near a baseline shame belief of being a failure; hearing they are failing or not measuring up strikes directly at their core identity wound and triggers immediate withdrawal or defensive shutdown.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 2) identifying "you're failing" as one of the worst things an avoidant partner can hear because they already feel one step from failure. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-193` — attachment_trauma_acknowledgment (`PRIMARY`)
+- **DON'T:** DO NOT downplay childhood emotional neglect or critical parenting by comparing it to worse abuse or treating blank memories as harmless.
+- **WHEN:** When evaluating why you shut down, distrust love, or feel triggered in adult relationships despite having few vivid childhood memories.
+- **WHY:** Children's brains turn off memories of overwhelming neglect, absent caregivers, or angry criticism to survive; minimizing that history leaves adult nervous-system triggers unexamined so the same hurt silently sabotages current relationships.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", parts 2-3) using the test of whether you would accept your childhood happening to your future children to cut through trauma minimization. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-194` — avoidant_relationship_cycling (`PRIMARY`)
+- **DON'T:** DO NOT bounce from partner to partner to keep relationships superficial whenever someone expects deeper commitment or closeness.
+- **WHEN:** When a relationship moves past early low-stakes dating and your partner asks for consistency, closeness, or commitment.
+- **WHY:** Leaving or inventing breakup excuses when things go well only resets the superficial phase; without learning vulnerability, you repeat the exact same pull-away, distance, and breakup cycle as soon as the next partner gets close.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 3) detailing how avoidant individuals invent reasons to break up when things are going well and repeat the same pull-away cycle across partners. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-195` — couples_conflict_startup (`PRIMARY`)
+- **DON'T:** NEVER open a relationship conflict conversation with criticism, passive-aggressiveness, or accusations against your partner.
+- **WHEN:** When bringing up a hurt, grievance, or unmet expectation with your partner during tense relationship moments.
+- **WHY:** Leading with criticism, passive-aggressiveness, or blame makes any partner feel unfairly attacked, guaranteeing immediate defensiveness and dismissal that turns a solvable concern into an escalating mutual fight.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 3) noting that starting conversations with criticism, passive-aggressiveness, or accusations makes defensiveness and dismissal inevitable. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-196` — shame_driven_defensiveness (`PRIMARY`)
+- **DON'T:** DO NOT interpret a partner's vulnerable report of hurt feelings from a specific action as a global claim that you are bad or never good enough.
+- **WHEN:** When a partner calmly uses feeling statements like "when this happened, I felt abandoned or disrespected" without attacking you.
+- **WHY:** Confusing behavior with identity triggers shame and unworthiness, turning a repairable complaint into defensive counter-statements like "I guess nothing I do is good enough for you" and derailing accountability.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", parts 3-4) illustrating how shame wiring converts "I felt hurt when X happened" into "I guess nothing I do is good enough for you." ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-197` — couples_conflict_stonewalling (`PRIMARY`)
+- **DON'T:** DO NOT shut down into silence during relationship conflict out of fear that speaking will make things worse or expose you as wrong.
+- **WHEN:** When a partner raises an emotional complaint or escalates tension and your nervous system urges you to freeze and stay silent.
+- **WHY:** Retreating into silence locks both partners into the pursue-withdraw trap—they accuse and yell harder to get a response while you shut down further—blocking resolution and compounding mutual resentment.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 4) mapping the recursive cycle: "they accuse, you defend; they criticize, you dismiss; they start yelling, you shut down." ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-198` — anxious_attachment_protest_behavior (`PRIMARY`)
+- **DON'T:** NEVER pick fights with your partner as a loyalty test to see whether they will fight for you and prove their closeness.
+- **WHEN:** When feeling anxious about rejection or insecure about closeness in a relationship and seeking reassurance from an avoidant partner.
+- **WHY:** Testing commitment by provoking conflict overwhelms the avoidant partner's shame and conflict-flight reflexes, causing them to shut down or pull away and creating the exact abandonment you feared.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 4) warning that anxiously attached partners pick fights to test devotion, which directly pushes their partners away. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-199` — avoidant_intermittent_reinforcement (`PRIMARY`)
+- **DON'T:** DO NOT oscillate between hot-and-cold affection, feeling-minimization, and deep-talk avoidance while expecting your partner to stay calm.
+- **WHEN:** When maintaining an intimate partnership while dodging deep conversations and fluctuating in emotional availability.
+- **WHY:** Chronic hot-and-cold distance and emotional invalidation destabilizes even a securely attached partner, inducing relationship anxiety that compels them to reach out more intensely for basic reassurance.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 4) explaining how hot-and-cold behavior, minimizing feelings, and aversion to deep talks can make even a secure partner feel anxious. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
+
+### `SOCIAL-200` — attachment_healing_execution (`PRIMARY`)
+- **DON'T:** DO NOT mistake intellectual understanding and self-compassion for past attachment wounds as sufficient to fix present conflict.
+- **WHEN:** When you have identified why you avoid closeness or get defensive from childhood history and expect relationship dynamics to improve automatically.
+- **WHY:** Insight into why your nervous system reacts does not alter real-time conflict habits; without deliberately learning and practicing concrete repair and communication tools, couples keep repeating destructive fights.
+- **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 4) stating that understanding your past does not help the present until you learn new relationship tools and stop repeating failing fights. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
 
 ### `SOCIAL-004` — abuse_and_agency (`ENCYC`)
 - **DON'T:** DO NOT treat an abuse victim's emotional attachment to or return to a perpetrator as evidence of consent or lack of severe harm.

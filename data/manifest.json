@@ -1,27 +1,27 @@
 {
-  "total_constraints": 11772,
-  "primary_blood_count": 9158,
-  "primary_blood_pct": 77.8,
+  "total_constraints": 13995,
+  "primary_blood_count": 11381,
+  "primary_blood_pct": 81.3,
   "encyclopedia_count": 2614,
   "total_domains": 85,
   "total_pillars": 6,
-  "unique_source_urls": 5268,
+  "unique_source_urls": 5579,
   "tiers": {
-    "S": 6423,
-    "A": 4293,
-    "B": 1056
+    "S": 7231,
+    "A": 5414,
+    "B": 1350
   },
   "pillars": [
     {
       "slug": "01-computing-and-math",
       "title": "Computing, Math & Security",
-      "count": 3018,
+      "count": 3292,
       "domains": [
         {
           "domain": "math",
           "path": "domains/01-computing-and-math/math.md",
           "title": "Mathematics, Statistics & Optimization",
-          "count": 184,
+          "count": 219,
           "focus": "Counterexamples, paradoxes, false-proof obstructions & numerical traps"
         },
         {
@@ -35,21 +35,21 @@
           "domain": "databases_storage_internals",
           "path": "domains/01-computing-and-math/databases-storage.md",
           "title": "Database Internals & Storage",
-          "count": 315,
+          "count": 321,
           "focus": "Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM"
         },
         {
           "domain": "cloud_devops_sre_incidents",
           "path": "domains/01-computing-and-math/cloud-sre.md",
           "title": "Cloud Infrastructure & SRE Outages",
-          "count": 165,
+          "count": 176,
           "focus": "CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure"
         },
         {
           "domain": "compilers_pl_formal_verification",
           "path": "domains/01-computing-and-math/compilers-ub.md",
           "title": "Compilers, UB & Formal Verification",
-          "count": 235,
+          "count": 258,
           "focus": "Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes"
         },
         {
@@ -63,7 +63,7 @@
           "domain": "security_opsec",
           "path": "domains/01-computing-and-math/security-opsec.md",
           "title": "Cybersecurity, AppSec & OpSec",
-          "count": 337,
+          "count": 422,
           "focus": "OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain"
         },
         {
@@ -84,28 +84,28 @@
           "domain": "defi_web3_smart_contracts",
           "path": "domains/01-computing-and-math/defi-smart-contracts.md",
           "title": "DeFi, Smart Contracts & MEV",
-          "count": 317,
+          "count": 336,
           "focus": "Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges"
         },
         {
           "domain": "ai_ml_data",
           "path": "domains/01-computing-and-math/ai-ml-data.md",
           "title": "AI, Machine Learning & Data Science",
-          "count": 288,
+          "count": 318,
           "focus": "Data leakage, reward hacking, benchmark Goodharting, model collapse & drift"
         },
         {
           "domain": "telecommunications_networking_rf",
           "path": "domains/01-computing-and-math/networking-bgp-rf.md",
           "title": "Networking, BGP, DNS, TCP & RF",
-          "count": 112,
+          "count": 125,
           "focus": "BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading"
         },
         {
           "domain": "semiconductors_vlsi_asic",
           "path": "domains/01-computing-and-math/semiconductors-vlsi.md",
           "title": "Semiconductors, VLSI & ASIC Tape-Out",
-          "count": 88,
+          "count": 133,
           "focus": "CDC metastability, hold-time violations, antenna effect, electromigration & yield"
         },
         {
@@ -119,7 +119,7 @@
           "domain": "open_source_communities_governance",
           "path": "domains/01-computing-and-math/open-source-governance.md",
           "title": "Open Source & Platform Governance",
-          "count": 71,
+          "count": 78,
           "focus": "Maintainer burnout, XZ-style social engineering, license wars & bus factor"
         }
       ]
@@ -127,7 +127,7 @@
     {
       "slug": "02-engineering-and-physical",
       "title": "Engineering, Hardware & Physical World",
-      "count": 2791,
+      "count": 3540,
       "domains": [
         {
           "domain": "physics_engineering",
@@ -140,49 +140,49 @@
           "domain": "space_aerospace_orbital",
           "path": "domains/02-engineering-and-physical/space-orbital.md",
           "title": "Orbital Mechanics & Spacecraft",
-          "count": 92,
+          "count": 135,
           "focus": "Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics"
         },
         {
           "domain": "aviation_piloting_atc",
           "path": "domains/02-engineering-and-physical/aviation-piloting.md",
           "title": "Piloting, IFR/IMC & ATC",
-          "count": 268,
+          "count": 314,
           "focus": "Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion"
         },
         {
           "domain": "robotics_control_drones",
           "path": "domains/02-engineering-and-physical/robotics-control.md",
           "title": "Robotics, Control & Autonomous Vehicles",
-          "count": 83,
+          "count": 123,
           "focus": "Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real"
         },
         {
           "domain": "optics_lasers_photonics",
           "path": "domains/02-engineering-and-physical/optics-lasers.md",
           "title": "Optics, Lasers & Photonics",
-          "count": 118,
+          "count": 134,
           "focus": "Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing"
         },
         {
           "domain": "energy_hardware_ee",
           "path": "domains/02-engineering-and-physical/electrical-hardware.md",
           "title": "Electrical Engineering & Thermal",
-          "count": 102,
+          "count": 141,
           "focus": "Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout"
         },
         {
           "domain": "energy_grid_oil_renewables",
           "path": "domains/02-engineering-and-physical/power-grids-dams.md",
           "title": "Power Grids, Blackouts & Dams",
-          "count": 100,
+          "count": 143,
           "focus": "Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures"
         },
         {
           "domain": "oil_gas_offshore_pipelines",
           "path": "domains/02-engineering-and-physical/oil-gas-pipelines.md",
           "title": "Oil & Gas, Offshore & Pipelines",
-          "count": 65,
+          "count": 79,
           "focus": "Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates"
         },
         {
@@ -196,7 +196,7 @@
           "domain": "metallurgy_welding_machining_cnc",
           "path": "domains/02-engineering-and-physical/metallurgy-cnc.md",
           "title": "Metallurgy, Welding & CNC Machining",
-          "count": 144,
+          "count": 158,
           "focus": "Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter"
         },
         {
@@ -210,70 +210,70 @@
           "domain": "manufacturing",
           "path": "domains/02-engineering-and-physical/manufacturing-devices.md",
           "title": "Manufacturing & Medical Devices",
-          "count": 159,
+          "count": 274,
           "focus": "FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps"
         },
         {
           "domain": "automotive_mechanics_transport",
           "path": "domains/02-engineering-and-physical/automotive-nhtsa.md",
           "title": "Automotive Mechanics & NHTSA Recalls",
-          "count": 129,
+          "count": 188,
           "focus": "Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs"
         },
         {
           "domain": "rail_transit_high_speed",
           "path": "domains/02-engineering-and-physical/rail-transit.md",
           "title": "Railways, Signaling & Freight",
-          "count": 101,
+          "count": 126,
           "focus": "Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD"
         },
         {
           "domain": "maritime_naval_shipping",
           "path": "domains/02-engineering-and-physical/maritime-naval.md",
           "title": "Naval Architecture & Shipping",
-          "count": 106,
+          "count": 137,
           "focus": "Free surface effect, parametric rolling, bow-door capsizing & Vasa stability"
         },
         {
           "domain": "supply_chain_logistics",
           "path": "domains/02-engineering-and-physical/supply-chain-ops.md",
           "title": "Supply Chain & Logistics Operations",
-          "count": 97,
+          "count": 149,
           "focus": "Cascading failures, JIT fragility, human factors, CRM & single points of failure"
         },
         {
           "domain": "supply_procurement_vendor_mgmt",
           "path": "domains/02-engineering-and-physical/procurement-vendors.md",
           "title": "Procurement & Vendor Management",
-          "count": 69,
+          "count": 99,
           "focus": "Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits"
         },
         {
           "domain": "real_estate_construction",
           "path": "domains/02-engineering-and-physical/real-estate-construction.md",
           "title": "Real Estate & Construction",
-          "count": 286,
+          "count": 364,
           "focus": "Structural collapses, defective materials, liens, zoning & leveraged busts"
         },
         {
           "domain": "architecture_acoustics_hvac",
           "path": "domains/02-engineering-and-physical/architecture-hvac.md",
           "title": "Building Physics, Acoustics & HVAC",
-          "count": 123,
+          "count": 152,
           "focus": "Thermal bridging, dew-point condensation, Legionella, room modes & fire codes"
         },
         {
           "domain": "urban_planning_transport",
           "path": "domains/02-engineering-and-physical/urban-planning.md",
           "title": "Urban Planning & Civic Transit",
-          "count": 81,
+          "count": 124,
           "focus": "Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects"
         },
         {
           "domain": "forestry_wildfire_water_resources",
           "path": "domains/02-engineering-and-physical/wildfire-hydrology.md",
           "title": "Wildfire, Forestry & Hydrology",
-          "count": 97,
+          "count": 114,
           "focus": "Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence"
         },
         {
@@ -287,7 +287,7 @@
           "domain": "real_world_ops_events_venues",
           "path": "domains/02-engineering-and-physical/live-events-venues.md",
           "title": "Live Events, Festivals & Venues",
-          "count": 123,
+          "count": 138,
           "focus": "Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability"
         }
       ]
@@ -295,7 +295,7 @@
     {
       "slug": "03-business-and-markets",
       "title": "Business, Finance, Sales & Law",
-      "count": 2084,
+      "count": 2455,
       "domains": [
         {
           "domain": "business_bankruptcy",
@@ -315,28 +315,28 @@
           "domain": "fundraising_vc_ma",
           "path": "domains/03-business-and-markets/vc-fundraising-ma.md",
           "title": "Venture Capital, Boards & M&A",
-          "count": 132,
+          "count": 165,
           "focus": "SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks"
         },
         {
           "domain": "ecommerce_marketplaces_networks",
           "path": "domains/03-business-and-markets/marketplaces-ecommerce.md",
           "title": "E-Commerce & Marketplaces",
-          "count": 91,
+          "count": 101,
           "focus": "Disintermediation, cold-start failure, chargeback/return fraud & commingling"
         },
         {
           "domain": "sales",
           "path": "domains/03-business-and-markets/sales-pricing.md",
           "title": "Sales, Pricing & Negotiations",
-          "count": 235,
+          "count": 266,
           "focus": "Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA"
         },
         {
           "domain": "marketing",
           "path": "domains/03-business-and-markets/marketing-growth.md",
           "title": "Marketing, Branding & Growth",
-          "count": 126,
+          "count": 166,
           "focus": "Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution"
         },
         {
@@ -350,56 +350,56 @@
           "domain": "hospitality_retail_restaurants",
           "path": "domains/03-business-and-markets/retail-hospitality.md",
           "title": "Restaurants, Retail & Franchising",
-          "count": 95,
+          "count": 154,
           "focus": "Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion"
         },
         {
           "domain": "fashion_textiles_apparel_consumer",
           "path": "domains/03-business-and-markets/apparel-cpg.md",
           "title": "Apparel, Textiles & Consumer Goods",
-          "count": 147,
+          "count": 191,
           "focus": "Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking"
         },
         {
           "domain": "hiring_management",
           "path": "domains/03-business-and-markets/hiring-management.md",
           "title": "Hiring, Management & Org Design",
-          "count": 171,
+          "count": 183,
           "focus": "Broken incentives, interview traps, retention killers & org pathologies"
         },
         {
           "domain": "law_contracts",
           "path": "domains/03-business-and-markets/law-contracts.md",
           "title": "Law, Contracts & Corporate Governance",
-          "count": 109,
+          "count": 137,
           "focus": "83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses"
         },
         {
           "domain": "antitrust_ip_patents_licensing",
           "path": "domains/03-business-and-markets/antitrust-ip-patents.md",
           "title": "Antitrust, Patents & Trademarks",
-          "count": 119,
+          "count": 137,
           "focus": "Pre-filing disclosure destroying patents, genericide, naked licensing & GPL"
         },
         {
           "domain": "investing_trading",
           "path": "domains/03-business-and-markets/investing-trading.md",
           "title": "Investing, Trading & Financial Risk",
-          "count": 151,
+          "count": 161,
           "focus": "Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales"
         },
         {
           "domain": "insurance_actuarial_underwriting",
           "path": "domains/03-business-and-markets/insurance-actuarial.md",
           "title": "Insurance & Actuarial Risk",
-          "count": 102,
+          "count": 142,
           "focus": "Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability"
         },
         {
           "domain": "personal_finance_career",
           "path": "domains/03-business-and-markets/personal-finance-freelance.md",
           "title": "Personal Finance, Scams & Freelancing",
-          "count": 106,
+          "count": 152,
           "focus": "Predatory debt, scams, scope creep, non-payment & sequence-of-returns"
         },
         {
@@ -414,27 +414,27 @@
     {
       "slug": "04-strategy-and-institutions",
       "title": "Strategy, Game Theory & Institutions",
-      "count": 903,
+      "count": 1018,
       "domains": [
         {
           "domain": "economics_macro_policy",
           "path": "domains/04-strategy-and-institutions/macroeconomics-policy.md",
           "title": "Macroeconomics & Public Policy",
-          "count": 94,
+          "count": 119,
           "focus": "Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique"
         },
         {
           "domain": "diplomacy_governance_institutions",
           "path": "domains/04-strategy-and-institutions/diplomacy-governance.md",
           "title": "Governance, Diplomacy & Institutions",
-          "count": 87,
+          "count": 114,
           "focus": "Emergency-power capture, kleptocracy, sovereign defaults & voting traps"
         },
         {
           "domain": "intelligence_osint_counterintel",
           "path": "domains/04-strategy-and-institutions/intelligence-osint.md",
           "title": "Intelligence, OSINT & Counterintel",
-          "count": 110,
+          "count": 122,
           "focus": "Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse"
         },
         {
@@ -455,7 +455,7 @@
           "domain": "chess_esports_competitive_strategy",
           "path": "domains/04-strategy-and-institutions/chess-esports.md",
           "title": "Chess, Esports & Competitive Play",
-          "count": 98,
+          "count": 122,
           "focus": "Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep"
         },
         {
@@ -469,7 +469,7 @@
           "domain": "philosophy_epistemology_reasoning",
           "path": "domains/04-strategy-and-institutions/logic-epistemology.md",
           "title": "Logic, Epistemology & Reasoning",
-          "count": 96,
+          "count": 123,
           "focus": "Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy"
         }
       ]
@@ -477,27 +477,27 @@
     {
       "slug": "05-media-and-craft",
       "title": "Media, Communication & Craft",
-      "count": 1120,
+      "count": 1381,
       "domains": [
         {
           "domain": "public_speaking_persuasion_debate",
           "path": "domains/05-media-and-craft/public-speaking-rhetoric.md",
           "title": "Public Speaking & Rhetoric",
-          "count": 89,
+          "count": 121,
           "focus": "Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede"
         },
         {
           "domain": "pr_crisis_journalism_reputation",
           "path": "domains/05-media-and-craft/pr-crisis-reputation.md",
           "title": "PR Crises & Reputation Warfare",
-          "count": 125,
+          "count": 135,
           "focus": "Streisand traps, non-apologies, SLAPP backfires & fabrication scandals"
         },
         {
           "domain": "publishing_journalism_academic_research",
           "path": "domains/05-media-and-craft/academic-publishing.md",
           "title": "Academic Research & Peer Review",
-          "count": 94,
+          "count": 129,
           "focus": "HARKing, predatory journals, salami slicing, paper mills & replication crises"
         },
         {
@@ -511,14 +511,14 @@
           "domain": "music_audio_production",
           "path": "domains/05-media-and-craft/music-audio.md",
           "title": "Music Production & Audio Mastering",
-          "count": 119,
+          "count": 143,
           "focus": "Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals"
         },
         {
           "domain": "photography_film_visual_design",
           "path": "domains/05-media-and-craft/film-photography-viz.md",
           "title": "Film, Photography & Data Viz",
-          "count": 172,
+          "count": 244,
           "focus": "180-degree rule, rolling shutter, moiré, metamerism & colorblind charts"
         },
         {
@@ -532,21 +532,21 @@
           "domain": "archaeology_museums_archival_preservation",
           "path": "domains/05-media-and-craft/archival-preservation.md",
           "title": "Archival Decay & Conservation",
-          "count": 103,
+          "count": 152,
           "focus": "Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot"
         },
         {
           "domain": "linguistics_translation_cross_culture",
           "path": "domains/05-media-and-craft/localization-culture.md",
           "title": "Localization, Unicode & Culture",
-          "count": 108,
+          "count": 122,
           "focus": "Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms"
         },
         {
           "domain": "philanthropy_nonprofits_effective_aid",
           "path": "domains/05-media-and-craft/philanthropy-aid.md",
           "title": "Philanthropy, NGOs & Foreign Aid",
-          "count": 60,
+          "count": 85,
           "focus": "PlayPump, Scared Straight backfire, free-goods market crush & overhead myths"
         }
       ]
@@ -554,34 +554,34 @@
     {
       "slug": "06-biology-and-human",
       "title": "Biology, Medicine & Human Dynamics",
-      "count": 1856,
+      "count": 2309,
       "domains": [
         {
           "domain": "bio_medicine",
           "path": "domains/06-biology-and-human/clinical-trials-medicine.md",
           "title": "Clinical Trials & Medicine",
-          "count": 139,
+          "count": 150,
           "focus": "Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases"
         },
         {
           "domain": "surgery_clinical_diagnostics",
           "path": "domains/06-biology-and-human/surgery-diagnostics.md",
           "title": "Surgery, Anesthesia & Diagnostics",
-          "count": 142,
+          "count": 255,
           "focus": "Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis"
         },
         {
           "domain": "dentistry_ophthalmology_derm",
           "path": "domains/06-biology-and-human/dental-ophth-derm.md",
           "title": "Dentistry, Ophthalmology & Derm",
-          "count": 146,
+          "count": 175,
           "focus": "Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal"
         },
         {
           "domain": "pharma_wetlab_bioprocessing",
           "path": "domains/06-biology-and-human/pharma-wetlab.md",
           "title": "Pharma Manufacturing & Wet-Lab",
-          "count": 128,
+          "count": 138,
           "focus": "Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain"
         },
         {
@@ -595,56 +595,56 @@
           "domain": "nutrition_metabolism_longevity",
           "path": "domains/06-biology-and-human/nutrition-metabolism.md",
           "title": "Nutrition & Drug Interactions",
-          "count": 121,
+          "count": 132,
           "focus": "Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals"
         },
         {
           "domain": "agriculture_food_ecology",
           "path": "domains/06-biology-and-human/food-agriculture-ecology.md",
           "title": "Food Safety, Agriculture & Ecology",
-          "count": 139,
+          "count": 224,
           "focus": "Monoculture collapse, FDA food recalls, botulism & invasive species"
         },
         {
           "domain": "travel_survival_expeditions",
           "path": "domains/06-biology-and-human/survival-expeditions.md",
           "title": "Survival & Extreme Environments",
-          "count": 183,
+          "count": 200,
           "focus": "Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents"
         },
         {
           "domain": "sports_athletics_biomechanics",
           "path": "domains/06-biology-and-human/sports-biomechanics.md",
           "title": "Sports Science & Biomechanics",
-          "count": 112,
+          "count": 137,
           "focus": "ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting"
         },
         {
           "domain": "mental_health_burnout_habits",
           "path": "domains/06-biology-and-human/burnout-habits.md",
           "title": "Burnout, Addiction & Habits",
-          "count": 179,
+          "count": 217,
           "focus": "Allostatic load, variable-ratio loops, hyperbolic discounting & rumination"
         },
         {
           "domain": "education_performance",
           "path": "domains/06-biology-and-human/learning-cognition.md",
           "title": "Learning, Academia & Cognition",
-          "count": 76,
+          "count": 118,
           "focus": "Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy"
         },
         {
           "domain": "parenting_pedagogy_child_dev",
           "path": "domains/06-biology-and-human/parenting-pedagogy.md",
           "title": "Parenting & Child Development",
-          "count": 112,
+          "count": 156,
           "focus": "Whole-language failures, learned helplessness, fixed-mindset praise & SIDS"
         },
         {
           "domain": "dating_social",
           "path": "domains/06-biology-and-human/dating-social.md",
           "title": "Social Dynamics, Dating & Relations",
-          "count": 172,
+          "count": 200,
           "focus": "Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration"
         }
       ]

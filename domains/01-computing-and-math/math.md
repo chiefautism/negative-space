@@ -1,9 +1,9 @@
-# Mathematics, Statistics & Optimization (`184` constraints)
+# Mathematics, Statistics & Optimization (`219` constraints)
 
 > Counterexamples, paradoxes, false-proof obstructions & numerical traps  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (179)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (196)
 
 ### `MATH-001` — algebra_exponents (`PRIMARY`)
 - **DON'T:** NEVER apply the exponent law a^(bc) = (a^b)^c to negative bases using fractional factors with even denominators (e.g., rewriting (-1)^(2 * 1/2) as ((-1)^2)^(1/2)).
@@ -821,6 +821,108 @@
 - **WHY:** Associations, interventions, and counterfactuals form a strict causal hierarchy where invariance at the interventional rung does not imply counterfactual invariance; opposing individual responses to X can cancel in aggregate so P(Y | do(x)) = P(Y) holds while every unit's outcome Y would differ under counterfactual X.
 - **PROOF:** Pearl's three-level causal hierarchy separation between interventional invariance P(Y | do(x)) = P(Y) and individual counterfactual dependence ([source](https://stats.stackexchange.com/questions/357255/does-statistical-independence-mean-lack-of-causation))
 
+### `MATH-185` — causal_mediation_identification (`PRIMARY`)
+- **DON'T:** NEVER use standard regression to decompose direct and indirect causal effects when unobserved subject differences confound both the mediator and the outcome.
+- **WHEN:** Analyzing observational mediation problems with three variables where unmeasured traits plausibly drive both mediator selection and final outcome.
+- **WHY:** Conditioning on the mediator opens confounding paths through unmeasured applicant differences that jointly affect department choice and admission probability, rendering direct and indirect effect decompositions unidentifiable and misleading policy.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) on 1970s graduate admissions gender discrimination, showing standard regression estimates the total effect but cannot separate direct and indirect effects due to unobserved applicant confounders. ([source](https://www.youtube.com/watch?v=-397DMPooR8))
+
+### `MATH-187` — ordered_categorical_metric_scaling (`PRIMARY`)
+- **DON'T:** DO NOT model ordered categorical ratings such as 1-to-7 survey scales as metric continuous outcomes with equal intervals between adjacent values.
+- **WHEN:** Estimating treatment effects on bounded Likert or ordinal judgment scales where stimuli shift responses between middle and extreme categories.
+- **WHY:** Adjacent numerical steps carry unequal psychological distances—shifting a respondent from neutral 4 to 5 takes far less stimulus change than pushing from 6 to ceiling 7—so equal-interval regression systematically distorts effect sizes across the scale.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) on analyzing 9,930 moral appropriateness ratings (1-to-7 scale) across 30 trolley scenarios. ([source](https://www.youtube.com/watch?v=-397DMPooR8))
+
+### `MATH-188` — ordered_categorical_cumulative_link (`PRIMARY`)
+- **DON'T:** DO NOT model ordered discrete responses as unordered nominal categories without imposing a cumulative probability structure across response levels.
+- **WHEN:** Converting discrete ranked survey counts whose raw histogram peaks sharply in the middle into a probability distribution for statistical inference.
+- **WHY:** Unordered categorical models discard the ordering constraint while raw frequency bars fail to match any standard probability distribution due to midpoint piling; stacking responses cumulatively restores the monotonic structure required for valid inference.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) contrasting unordered categories (cat, dog, chicken) against 1-to-7 trolley ratings that must be stacked cumulatively for valid inference. ([source](https://www.youtube.com/watch?v=-397DMPooR8))
+
+### `MATH-190` — experimental_competing_causes_precision (`PRIMARY`)
+- **DON'T:** DO NOT omit strong competing non-confounding causes from an experimental model merely because randomized treatment assignment prevents confounding.
+- **WHEN:** Estimating causal treatment effects in factorial experiments where story elements or subject traits strongly influence outcome variance.
+- **WHY:** Although competing causes do not bias randomized treatment assignment, leaving them out dumps large deterministic variation into the residual error term, drowning out treatment precision and hiding structured individual variation.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) on including story identity and respondent demographics (age, gender, education) alongside randomized action, intention, and contact treatments in the trolley study. ([source](https://www.youtube.com/watch?v=-397DMPooR8))
+
+### `MATH-192` — spurious_correlation_causal_inference (`PRIMARY`)
+- **DON'T:** NEVER infer causality from a high bivariate correlation—even exceeding 99%—or expect ad-hoc statistical stratification to purge spurious links.
+- **WHEN:** Observing strong statistical associations in regional, cross-sectional, or time-series observational datasets without a causal graph.
+- **WHY:** Real-world data contain abundant non-causal correlations generated by unmodeled historical or geographic forces, and McElreath notes that spurious links like Waffle House vs divorce rate remain stubbornly hard to remove through arbitrary variable stratification.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 05 - Elemental Confounds) citing Waffle House per capita vs state divorce rates and the 99.26% time-series correlation between Maine divorce rates and per capita margarine consumption. ([source](https://www.youtube.com/watch?v=UpP-_mBvECI))
+
+### `MATH-193` — pearson_correlation_independence_trap (`PRIMARY`)
+- **DON'T:** DO NOT treat Pearson linear correlation as a general measure of statistical association or equate zero correlation with statistical independence.
+- **WHEN:** Screening pairs of variables for statistical dependence or residual association in empirical datasets with potentially non-linear relationships.
+- **WHY:** Linear correlation only captures straight-line covariation, so non-linear dependencies can yield near-zero correlation even when knowing one variable provides strong information about the other.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 05 - Elemental Confounds) warning that correlation is "a very narrow and weird measure of association" that is purely linear and does not generalize well. ([source](https://www.youtube.com/watch?v=UpP-_mBvECI))
+
+### `MATH-194` — statistical_model_without_scientific_model (`PRIMARY`)
+- **DON'T:** NEVER interpret a statistical regression model without pairing it with a separate scientific causal model representing the underlying generative forces.
+- **WHEN:** Moving from fitting associations in observational data to interpreting regression coefficients or deciding which variables to stratify by.
+- **WHY:** Statistical models alone only summarize joint distributions and cannot distinguish causal paths from structural confounds like forks, pipes, colliders, and descendants, leading to reversed signs or spurious effect claims.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 05 - Elemental Confounds) arguing that no statistical model can be understood without a separate scientific model built from the four elemental confounds (fork, pipe, collider, descendant). ([source](https://www.youtube.com/watch?v=UpP-_mBvECI))
+
+### `MATH-195` — causal_fork_unstratified_confounding (`PRIMARY`)
+- **DON'T:** NEVER evaluate the association between X and Y without stratifying on common cause Z when both variables sit downstream of a causal fork (X <- Z -> Y).
+- **WHEN:** Estimating the relationship between two variables X and Y that share an upstream common cause Z driving both their distributions.
+- **WHY:** Shared influence from Z induces strong marginal statistical dependence between X and Y even when they are causally unrelated, whereas conditioning on Z blocks the fork and recovers conditional independence within each stratum of Z.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 05 - Elemental Confounds) demonstrating a 1,000-observation Bernoulli fork simulation (P=0.1 at Z=0, P=0.9 at Z=1) where marginal correlation between X and Y is 0.63 despite zero causal link, vanishing once stratified by Z. ([source](https://www.youtube.com/watch?v=UpP-_mBvECI))
+
+### `MATH-197` — fork_deconfounding_independent_noise (`PRIMARY`)
+- **DON'T:** DO NOT expect conditioning on common cause Z to deconfound a causal fork (X <- Z -> Y) unless X and Y possess independent unexplained noise variation (E_X, E_Y).
+- **WHEN:** Stratifying by common cause Z in a causal fork to isolate and test the conditional independence or direct effect between X and Y.
+- **WHY:** Stratifying by Z works by isolating independent residual variation from E_X and E_Y; if X and Y were deterministic copies of Z without independent noise, conditioning on Z would collapse all variation in X and make deconfounding impossible.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 05 - Elemental Confounds) adding independent error nodes E_X and E_Y to the fork DAG and explaining that independent variation within levels of Z is what allows analyses to deconfound X and Y. ([source](https://www.youtube.com/watch?v=UpP-_mBvECI))
+
+### `MATH-198` — causal_inference_fork_confounding (`PRIMARY`)
+- **DON'T:** DO NOT interpret a strong bivariate regression slope between two variables X and Y as causal without first stratifying by plausible common causes Z.
+- **WHEN:** When fitting bivariate regressions on observational data (such as US state marriage rates vs. divorce rates) where an unmodeled third factor may drive both variables.
+- **WHY:** In a fork DAG (X <- Z -> Y), X and Y are marginally dependent because they share common cause Z; fitting an unstratified regression attributes Z's joint effect to a spurious relationship between X and Y that disappears once you condition on Z.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 05 (Elemental Confounds): demonstrates on both Bernoulli and continuous variables that an unstratified regression line shows a strong positive slope between X and Y caused solely by a common cause Z (fork), which completely vanishes inside the Z=0 and Z=1 strata, as in US state marriage rate vs. divorce rate or Waffle House correlations. ([source](https://www.youtube.com/watch?v=UpP-_mBvECI))
+
+### `MATH-199` — generalized_linear_models_interpretation (`PRIMARY`)
+- **DON'T:** NEVER interpret raw parameters or slopes inside a generalized linear model directly as outcome-scale effects instead of pushing them out into predictions and contrasts.
+- **WHEN:** When analyzing fitted generalized linear models (such as logistic or count models with non-linear link functions) and reading `precis` parameter tables.
+- **WHY:** A GLM maps an additive linear combination of parameters through a non-linear link function to the observable outcome distribution, so individual parameters act like hidden gears whose isolated numerical values do not directly reflect the magnitude or behavior of predicted outcomes.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): compares GLM parameters and link functions to the internal gears and pulleys of Baron Kelvin's tide prediction engine, noting that staring at raw `precis` log-odds output obscures real effects unless you compute explicit outcome predictions and contrasts. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-200` — generalized_linear_models_marginal_effects (`PRIMARY`)
+- **DON'T:** DO NOT assume a uniform 1-unit change in a predictor produces a uniform change in the predicted outcome anywhere along a generalized linear model's scale.
+- **WHEN:** When predicting how a unit intervention or shift in a predictor variable x changes an outcome probability or rate in a generalized linear model.
+- **WHY:** Because the link function is non-linear, the slope of the outcome with respect to x depends on the absolute baseline value of x; effects compress near floor/ceiling bounds (e.g., x = -2 to -1) and amplify in the steep middle regime (e.g., x = 0 to 1).
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): demonstrates on a logistic curve that shifting a predictor from -2 to -1 barely changes event probability, whereas a 1-unit shift from 0 to 1 produces a dramatically larger change in probability. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-201` — generalized_linear_models_interactions (`PRIMARY`)
+- **DON'T:** NEVER treat predictors in an additive generalized linear model as non-interacting on the outcome scale when any predictor can push predictions toward 0 or 1.
+- **WHEN:** When specifying or interpreting multi-predictor generalized linear models that omit explicit product interaction terms in the linear predictor.
+- **WHY:** Even without explicit product terms in the linear predictor, passing the additive sum through a bounded non-linear link couples all predictors: once one variable pushes the expected outcome toward 0 or 1, the marginal effect of every other predictor is compressed toward zero.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): explains that a structural feature of GLMs is that all predictor variables interact automatically because any variable pushing the probability toward 0 or 1 alters the effect of every other predictor. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-202` — generalized_linear_models_uncertainty (`PRIMARY`)
+- **DON'T:** DO NOT report or assume symmetric uncertainty intervals on the outcome scale for generalized linear model predictions.
+- **WHEN:** When transforming parameter posterior distributions or standard errors into outcome-scale predictions and credible intervals in a generalized linear model.
+- **WHY:** Symmetric uncertainty on the unconstrained linear/log-odds scale becomes skewed and bounded when mapped through a non-linear link function toward outcome limits like 0 or 1, causing symmetric outcome intervals to misrepresent tail risk and coverage.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): warns that pushing posterior parameter uncertainty through a GLM link function produces highly asymmetric predictive distributions that require explicit attention. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-204` — causal_inference_collider_bias (`PRIMARY`)
+- **DON'T:** NEVER stratify or condition on a mediating choice variable (like department D or police stop Z) to isolate direct discrimination when an unobserved confound U affects both mediator and outcome.
+- **WHEN:** When attempting to estimate a direct causal effect (e.g., gender bias in admissions or ethnic bias in police assault) by adjusting for an intermediate selection step (department choice or police stop) while ability or suspicion U is unmeasured.
+- **WHY:** The mediator is a collider on the path from exposure to unobserved confound to outcome (G -> D <- U -> A); conditioning on the collider opens a non-causal backdoor path through U, inducing spurious correlation between G and U that offsets and hides true direct discrimination.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): proves via the grad admissions simulation (G -> D <- U -> A with 20% discrimination in Dept 2) and policing assault DAG (X -> Z <- U -> Y with unobserved 'acting suspicious' U) that conditioning on D or Z opens a non-causal collider path that masks real discrimination. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-205` — causal_inference_estimand_selection (`PRIMARY`)
+- **DON'T:** DO NOT abandon estimating the total causal effect of an exposure just because a mediator-to-outcome path is confounded by an unmeasured variable U.
+- **WHEN:** When deciding which causal estimand is identifiable from observational data where an unmeasured variable U confounds a mediator-to-outcome edge (D -> A).
+- **WHY:** While the direct effect requiring stratification on D is ruined by collider bias through U, the unstratified model leaves the collider D closed; trying to 'control for everything' destroys an identifiable total-effect estimate by activating the unobserved confound.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): shows that even though unobserved ability U confounds the D -> A relationship, Model 1 (which omits D) still accurately estimates the total causal effect of gender G, whereas Model 2 (stratifying on D) becomes confounded. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-206` — causal_inference_compensatory_selection (`PRIMARY`)
+- **DON'T:** DO NOT conclude a stratum is free of discrimination merely because disadvantaged-group members inside that stratum achieve high or equal success rates.
+- **WHEN:** When comparing conditional outcome rates across subgroups inside a selective institution, department, or pipeline where applicants self-select based on private knowledge of their own qualifications.
+- **WHY:** When disadvantaged individuals expect discrimination and only enter if they possess unusually high unmeasured ability U, the stratum's disadvantaged cohort is positively selected on U; their elevated ability compensates for the discrimination penalty and hides it in conditional averages.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): demonstrates that in Dept 2 (which imposes a 20% penalty on gender 1), high-ability gender-1 applicants still apply thinking they can overcome the barrier, making their average unobserved ability U higher than gender-2 applicants and raising their observed admission rate enough to mask the penalty. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
 ### `MATH-005` — causal-inference-and-statistics (`ENCYC`)
 - **DON'T:** NEVER pool subgroup frequency data into a combined aggregate and interpret the resulting trend as causal without modeling confounding variables.
 - **WHEN:** Analyzing multi-group observational or frequency data in social or medical statistics where unmodeled confounders vary across groups.
@@ -1079,7 +1181,7 @@
 - **WHY:** Frequentist tests condition solely on the null hypothesis (asking the probability of data as extreme or more if the null is true), whereas Bayesian tests compare how well the alternative versus the null fits the data to compute hypothesis probability given the data; answering different questions yields opposite decisions.
 - **PROOF:** As documented by Harold Jeffreys (1939) and Dennis Lindley (1957), under the right circumstances a frequentist test rejects the null in a binary sense while a Bayesian test decides the null is still more likely than the alternative. ([source](https://en.wikipedia.org/wiki/Lindley%27s_paradox))
 
-## Tier A — Empirical Failure Modes & Postmortems (5)
+## Tier A — Empirical Failure Modes & Postmortems (21)
 
 ### `MATH-177` — econometrics_endogeneity (`PRIMARY`)
 - **DON'T:** NEVER interpret an OLS slope beta_1 causally unless reverse causality, error-to-X feedback, and common causes of X and epsilon are ruled out.
@@ -1110,3 +1212,113 @@
 - **WHEN:** Observing an unconditionally uncorrelated predictor X (r approx 0 with Y) become a significant partial predictor alongside correlated covariates A, B, C.
 - **WHY:** Under collider (Berkson's) bias, two unconditionally independent causes X and Y both influence a common descendant Z; conditioning on Z or a related covariate inside multiple regression opens the collider path and induces spurious conditional dependence between X and Y.
 - **PROOF:** Zero bivariate correlation (r = -0.01) becoming statistically significant in multiple regression via Berkson's collider bias ([source](https://stats.stackexchange.com/questions/33888/x-and-y-are-not-correlated-but-x-is-significant-predictor-of-y-in-multiple-regr))
+
+### `MATH-186` — causal_estimand_feasibility (`PRIMARY`)
+- **DON'T:** DO NOT force a statistical model to estimate a target causal quantity once structural causal analysis shows the available data cannot identify it.
+- **WHEN:** Conducting observational research where standard regression commands run without error despite unmeasured confounding blocking causal decomposition.
+- **WHY:** Blindly running regression produces deceptively precise numbers for an unidentifiable estimand instead of halting the analysis, wasting research effort and propagating invalid policy conclusions.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) noting that recognizing when we cannot get the direct/indirect admissions decomposition is a victory that prevents wasted time and misleading policy. ([source](https://www.youtube.com/watch?v=-397DMPooR8))
+
+### `MATH-191` — demographic_covariate_causal_ordering (`PRIMARY`)
+- **DON'T:** DO NOT enter demographic covariates like age, gender, and education as flat symmetric predictors without modeling the causal DAG among them.
+- **WHEN:** Investigating how respondent demographics moderate outcomes in behavioral or survey data alongside experimental treatments.
+- **WHY:** Demographic variables causally drive one another (e.g., age and gender both influence educational attainment), so treating them as causally flat covariates conflates direct and mediated demographic effects and misattributes variance across predictors.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) noting in the trolley study DAG that age causes education ("babies have not completed college") and gender norms shape educational choices. ([source](https://www.youtube.com/watch?v=-397DMPooR8))
+
+### `MATH-196` — dag_generative_simulation_verification (`PRIMARY`)
+- **DON'T:** DO NOT stop at drawing a qualitative DAG without filling in explicit functional equations and simulating synthetic data to test your deconfounding logic.
+- **WHEN:** Designing an identification or stratification plan from a causal diagram before running statistical models on empirical data.
+- **WHY:** A bare DAG omits functional forms, effect magnitudes, and noise distributions; without simulating synthetic datasets and verifying cross-tabs or regressions on known ground truth, subtle specification or identification failures go undetected.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 05 - Elemental Confounds) noting that DAGs are heuristic causal models requiring explicit functions (implemented via Bernoulli coin-flip simulation and R cross-tabs) to verify deconfounding. ([source](https://www.youtube.com/watch?v=UpP-_mBvECI))
+
+### `MATH-203` — bayesian_workflow_generative_simulation (`PRIMARY`)
+- **DON'T:** DO NOT fit statistical models to observational data suspected of unobserved confounding before running a forward generative simulation of the causal DAG.
+- **WHEN:** When designing statistical estimators for observational data (such as admissions or policing datasets) where unmeasured variables may influence mediators and outcomes.
+- **WHY:** Without simulating synthetic data from known structural equations (exogenous parents first, then descendants), you have no ground truth to detect whether your regression specification recovers the intended causal estimand or silently collapses under confounding or collider bias.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): builds a 2,000-applicant generative simulation (sampling exogenous G and Bernoulli U=0.1 first, then D and acceptance matrices) before fitting m1 and m2 to verify whether each model actually recovers its target estimand. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-207` — statistical_inference_contrasts (`PRIMARY`)
+- **DON'T:** DO NOT inspect raw model summary tables (`precis` output) alone to evaluate group differences in a multi-level or categorical generalized linear model.
+- **WHEN:** When comparing two groups across multiple categories or strata (such as genders across departments) after fitting a generalized linear model.
+- **WHY:** Raw parameter tables report individual intercept/slope offsets on the link scale relative to reference levels rather than the difference between groups within each stratum, making it easy to misjudge or overlook group disparities without computing explicit posterior contrasts.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): notes that even when discrimination exists, inspecting `precis` log-odds outputs (around -2 vs. -0.8 or -1) makes differences hard to read, requiring explicit within-department contrasts between genders instead. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-208` — statistical_methodology_heuristics (`PRIMARY`)
+- **DON'T:** NEVER select statistical tests or models by mechanically following a textbook branching flowchart based solely on superficial dataset features.
+- **WHEN:** When choosing an analytical procedure for an empirical research dataset by matching variable types (continuous vs. categorical) against a generic decision tree.
+- **WHY:** Superficial features of a dataset (variable type, sample size) are vague inputs that omit the causal structure and scientific context; following a ritual flowchart without understanding the generative model produces scientifically unjustified inferences whose limitations the analyst cannot diagnose.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 20 (Horoscopes): compares scientific 'choose your statistical test' branching diagrams to horoscopes, tarot draws, and tea-leaf reading—intricate internal logics where users follow rituals without knowing the underlying principles, severely limiting valid inference. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-210` — applied_statistical_modeling (`PRIMARY`)
+- **DON'T:** DO NOT stop data analysis at generic statistical best practices without incorporating the specific domain facts and causal details of the individual study.
+- **WHEN:** When moving from general methodological guidelines to designing an actual analysis for a concrete scientific question and dataset.
+- **WHY:** General statistical principles deliberately abstract away domain-specific mechanisms, measurement constraints, and causal paths; relying solely on context-free advice leaves out the exact scientific facts needed to make the model's estimates meaningful and accurate.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 20 (Horoscopes): emphasizes that while vague statistical advice can be valid, it is never sufficient because specialized statistical consulting and valid data interpretation require concrete details of the particular research context. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-211` — causal_inference_model_selection (`PRIMARY`)
+- **DON'T:** DO NOT treat the Bayesian-versus-frequentist paradigm debate as the primary problem when trying to extract scientific meaning from data.
+- **WHEN:** Designing or critiquing a statistical analysis intended to draw scientific conclusions from empirical data.
+- **WHY:** Focusing on whether an estimator uses Bayesian or frequentist mechanics distracts from causal inference; without a valid causal model of how the data arose, either paradigm will still extract misleading or meaningless effects.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 3) states that the classical battle between Bayes and frequentism is largely irrelevant to extracting meaning from data and that causal inference is the more important problem to deal with. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-212` — statistical_objectivity_vs_truth (`PRIMARY`)
+- **DON'T:** NEVER equate procedural objectivity—such as deterministic software execution or rigid rules in a traditional statistical test table—with scientific truth.
+- **WHEN:** Selecting statistical tests from standardized decision tables or trusting an analysis because the computer runs the same algorithm for everyone.
+- **WHY:** Procedural objectivity only guarantees inter-subjective agreement ("we all agree"), not accuracy; an entire community can uniformly apply an objective statistical rule and still arrive at a completely wrong conclusion, whereas subjective expert judgment can be right.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 3) warns against trusting rigid rules in a traditional statistical table just because computers run them identically for everyone, explaining that objective only means people agree, has nothing to do with truth, and objective opinions can be wrong. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-213` — subjective_causal_modeling (`PRIMARY`)
+- **DON'T:** DO NOT exclude subjective expert opinion from causal modeling in an attempt to make a research workflow appear purely objective.
+- **WHEN:** Constructing causal models or evaluating competing causal explanations in academic or industry research.
+- **WHY:** Causal models and scientific theories inherently depend on individual expert judgment; suppressing subjective domain assumptions leaves the analysis without a valid causal structure and forces blind reliance on mechanical procedures that cannot distinguish causal truth.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 3) emphasizes that causal models and theories are inherently subjective because individuals differ in expert opinion, and argues that subjective opinions can be correct while objective consensus can be wrong. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-214` — empirical_study_validity (`PRIMARY`)
+- **DON'T:** DO NOT judge or focus statistical quality control exclusively on the data-analysis algorithm while ignoring theory quality and data quality.
+- **WHEN:** Reviewing, teaching, or auditing quantitative research outputs in academia or industry.
+- **WHY:** Data quality is inherently tied to causal models and messy real-world lab execution; concentrating solely on the seemingly objective statistical computation masks fatal upstream flaws in theory and data generation that corrupt the final scientific conclusions.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 3) notes that statistics courses and literature over-focus on data analysis because it appears objective, ignoring equally decisive subjective elements like theory quality, data quality tied to causal models, and sloppy daily laboratory practice. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-215` — estimand_specification_timing (`PRIMARY`)
+- **DON'T:** NEVER defer defining your exact target estimand until after you have run the data analysis and inspected the results.
+- **WHEN:** Starting a quantitative research project before building estimators, fitting models, or summarizing outputs.
+- **WHY:** Choosing what you are trying to estimate after seeing what the data analysis produces lets you fit the question to the output, enabling you to get almost any answer you want and destroying the inferential value of the study for everyone.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 4) uses his estimand/estimator/estimate ("porcupine cake") framework to warn that you must be clear at the beginning of a project what you are trying to estimate, because putting that step at the end after data analysis lets you get almost any answer you want. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-216` — estimator_assumption_bridging (`PRIMARY`)
+- **DON'T:** DO NOT construct or apply a statistical estimator directly from a general estimand without first explicitly stating the assumptions required to bridge them.
+- **WHEN:** Translating a high-level quantitative research goal (estimand) into a concrete statistical procedure or model (estimator).
+- **WHY:** An estimand alone does not specify how it can be identified from observed data; skipping the explicit statement of constraints and assumptions (analogous to available ingredients and equipment) produces an unjustified recipe whose resulting estimate cannot be reliably linked back to the estimand.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 4) explains via the porcupine-cake recipe analogy that once an estimand is stated in general terms, you must explicitly state which assumptions make it possible to construct an estimator, analogous to constraints on available ingredients and equipment. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-217` — estimand_estimator_estimate_gap (`PRIMARY`)
+- **DON'T:** DO NOT conflate the numerical estimate produced by your statistical procedure with the underlying target estimand itself.
+- **WHEN:** Interpreting fitted model outputs and communicating quantitative findings to colleagues or decision-makers.
+- **WHY:** An estimator is only a constrained recipe operating under imperfect assumptions and finite data, so the resulting estimate inevitably diverges from the true target estimand; mistaking the approximation for the exact target causes overconfidence in flawed or biased outputs.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 4) illustrates with the porcupine-cake cartoon that the estimand (target cake), estimator (recipe), and estimate (baked result) are distinct, noting that the final estimate is inevitably not exactly what you were after in the first place. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-218` — theory_justified_data_collection (`PRIMARY`)
+- **DON'T:** NEVER acquire empirical data or select a statistical analysis method without an explicit theory justifying both how the data is gathered and how it is analyzed.
+- **WHEN:** Planning study data collection protocols and choosing downstream analytical workflows in quantitative research.
+- **WHY:** Data acquisition and statistical modeling are not theory-neutral; without an explicit theoretical justification linking data generation to analysis, collected measurements may fail to identify the causal question or be processed by an estimator whose assumptions the sampling design violates.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 4) lists theory as a core planning pillar specifically because of the things theory does in justifying how we acquire data and how we analyze it. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-219` — research_planning_dependencies (`PRIMARY`)
+- **DON'T:** DO NOT treat research planning steps—goals, theory, data justification, and shareable documentation—as additive tasks where rigor in one offsets neglect in another.
+- **WHEN:** Allocating effort across study design, modeling, documentation, and reporting during a quantitative research project.
+- **WHY:** Planning elements act multiplicatively rather than additively because each multiplies the possibilities of the others; failing on goals, theory, or transparent documentation/reporting collapses the scientific utility of even a mathematically sophisticated statistical model.
+- **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 4) states that all elements of planning a research project (explicit goals, theory justifying data and analysis, and ethical documentation/sharing) are equally important because each multiplies the possibilities of the others. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+
+### `MATH-189` — ordered_categorical_anchor_heterogeneity (`PRIMARY`)
+- **DON'T:** NEVER assume heterogeneous individuals or cultural groups use identical cutpoints or psychological anchors on a fixed numeric rating scale.
+- **WHEN:** Analyzing subjective ordinal ratings (e.g., 1-to-7 goodness or appropriateness scores) collected across diverse participants or cultures.
+- **WHY:** Respondents disproportionately cluster on midpoint (4) and extreme (1, 7) anchors, avoid unlucky numbers, and partition identical latent distributions into harsher or more generous labels, burying true treatment signal unless individual/cultural cutpoint variation is modeled.
+- **PROOF:** Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) illustrating heavy piling on midpoint anchor 4 ("meh") and cross-cultural cutpoint shifts (Americans vs Eastern Europeans) on the same latent normal distribution. ([source](https://www.youtube.com/watch?v=-397DMPooR8))
+
+### `MATH-209` — statistical_education_and_dogma (`PRIMARY`)
+- **DON'T:** DO NOT treat urgent, context-free statistical dogma (like 'always check residuals or the test is completely invalid') as precise scientific truth rather than vague pedagogical heuristics.
+- **WHEN:** When applying generic intro-statistics checklists or methodological warnings across diverse real-world research designs without consulting study-specific details.
+- **WHY:** From vague, context-free inputs, any logically sound rule must remain vague; treating exaggerated textbook warnings as absolute pass/fail gates diverts effort toward ritual compliance (like generic residual checks) while ignoring the actual causal and measurement structure of the study.
+- **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 20 (Horoscopes): explains that textbook rules derived from vague study inputs can only yield vague advice, and scientific traditions exaggerate their catastrophic urgency ('stressful danger... completely invalid') mainly so students pay attention. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))

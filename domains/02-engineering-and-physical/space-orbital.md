@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`92` constraints)
+# Orbital Mechanics & Spacecraft (`135` constraints)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`PRIMARY`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -160,6 +160,186 @@
 - **WHEN:** When a satellite communications customer refuses to pay after the provider has performed its obligations under a Non-Exclusive Service Agreement and seeks partial summary judgment against acceleration damages.
 - **WHY:** Challenging a satellite provider's right to recover contract acceleration damages as unavailable as a matter of law under a Non-Exclusive Service Agreement failed on partial summary judgment, leaving the defaulting customer exposed to accelerated multi-period contract liability.
 - **PROOF:** Intelsat USA Sales Corp. v. Juch-Tech, Inc., Civ. A. No. 10-2095 (D.D.C. June 30, 2014): court denied defendant customer Juch-Tech's motion for partial summary judgment seeking to bar Intelsat Sales from recovering contract acceleration damages under the Non-Exclusive Service Agreement. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-093` — rocket_engine_ground_testing (`PRIMARY`)
+- **DON'T:** NEVER test-fire a vacuum-optimized upper-stage rocket engine on a sea-level test stand with its large vacuum nozzle extension attached.
+- **WHEN:** When conducting static hot-fire qualification of an upper-stage engine (such as Firefly's Lightning engine) at ambient sea-level atmospheric pressure.
+- **WHY:** Sea-level atmospheric pressure over-expands the high-area-ratio vacuum exhaust inside the bell, causing destructive flow separation and violent side loads that tear apart or crush the thin vacuum nozzle extension.
+- **PROOF:** Scott Manley's analysis of Firefly Alpha's Flight 2 stage-one/stage-two test-stand firing, noting the Lightning second-stage engine must be tested without its large vacuum nozzle extension because sea-level pressure would destroy it. ([source](https://www.youtube.com/watch?v=6kimTg_G-Z4))
+
+### `SPACE-094` — stage_separation_interstage_clearance (`PRIMARY`)
+- **DON'T:** DO NOT ignite an upper-stage vacuum engine while its nozzle extension remains confined inside the booster interstage structure.
+- **WHEN:** During stage separation of a two-stage orbital launch vehicle before the second stage has achieved physical clearance out of the interstage.
+- **WHY:** Acoustic overpressure and exhaust plume reflection inside the enclosed interstage cavity exert severe asymmetric loads on the thin, fragile vacuum nozzle extension, shattering or ripping it off prior to the orbital ascent burn.
+- **PROOF:** Scott Manley's review of Firefly Alpha Flight 4, Flight 5, and Flight 6 interstage separation sequences, explaining why latches must release and push the stages apart before firing so the highly fragile nozzle is not damaged inside the interstage. ([source](https://www.youtube.com/watch?v=6kimTg_G-Z4))
+
+### `SPACE-095` — interstage_mechanical_clearance_design (`PRIMARY`)
+- **DON'T:** DO NOT design interstage push-out separation geometries with tight radial clearance around a fragile upper-stage engine bell or nozzle extension.
+- **WHEN:** When packaging a large vacuum-class upper-stage nozzle inside a cylindrical interstage pushed apart by internal separation mechanisms.
+- **WHY:** Any minor lateral tip-off, structural flex, or off-axis separation impulse during staging causes the fragile nozzle extension to strike the interstage wall on exit, cracking or shearing off the bell and kicking the stage into an unstable spiral oscillation.
+- **PROOF:** Scott Manley's frame-by-frame inspection of Firefly Alpha Flight 2 onboard interstage camera footage, highlighting dangerously tight clearance between the engine bell cone and interstage wall during push-out separation. ([source](https://www.youtube.com/watch?v=6kimTg_G-Z4))
+
+### `SPACE-096` — cryogenic_tank_structural_load_path (`PRIMARY`)
+- **DON'T:** DO NOT react interstage stage-separation pusher loads directly into the thin upper dome of a propellant tank, especially on linerless carbon-fiber stages.
+- **WHEN:** When mounting internal separation actuators or bracing hardware between the top dome of a lower-stage propellant tank and the upper stage.
+- **WHY:** Concentrated axial reaction forces applied directly to the curved tank dome risk buckling or damaging the pressure vessel, whereas lateral bracing transfers separation loads safely into the stiffer cylindrical tank walls.
+- **PROOF:** Scott Manley's inspection of Firefly Alpha's Flight 2 internal interstage view, pointing out the bracing structure atop the linerless carbon-fiber tank designed to transfer staging loads sideways to the tank walls rather than into the top of the tank. ([source](https://www.youtube.com/watch?v=6kimTg_G-Z4))
+
+### `SPACE-097` — hot_gas_stage_separation_plume_control (`PRIMARY`)
+- **DON'T:** DO NOT deploy hot-gas stage separation adjacent to a fragile vacuum nozzle extension without containing gas-eruption transients and plume impingement.
+- **WHEN:** During orbital staging when replacing mechanical pushers with hot-gas separation systems around an upper-stage engine bell.
+- **WHY:** An anomalous hollow-shell gas puff and secondary eruption inside the interstage imparts a violent asymmetric kick to the upper stage, tearing off the nozzle extension and inducing spiral oscillations while depriving the engine of vacuum exhaust expansion.
+- **PROOF:** Scott Manley's comparison of Firefly Alpha's 2019 pusher-mechanism payload guide vs. later hot-gas stage separation and Flight 6 separation footage showing a ~100 m anomalous hollow-shell gas puff, secondary eruption, glinting debris, missing nozzle extension, and spiraling second stage. ([source](https://www.youtube.com/watch?v=6kimTg_G-Z4))
+
+### `SPACE-100` — orbital_deorbit_safety_gating (`PRIMARY`)
+- **DON'T:** NEVER inject a heavy, reentry-survivable upper stage into a sustained Earth orbit before proving reliable in-space engine relight capability.
+- **WHEN:** During orbital flight-test planning for large reusable upper stages equipped with heat shields and structures built to survive atmospheric reentry.
+- **WHY:** If an engine or power bus fails in orbit and prevents a controlled deorbit burn, a massive reentry-hardened vehicle remains stranded in orbit as an uncontrolled, high-risk reentering ground-impact hazard.
+- **PROOF:** Scott Manley's analysis of SpaceX's Starship program through Flight 14, explaining why SpaceX deliberately restrained earlier flights to suborbital trajectories until confident they could restart engines to deorbit a reentry-survivable upper stage under control. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-102` — fault_isolation_after_engine_out (`PRIMARY`)
+- **DON'T:** DO NOT clear an upper stage for an orbital insertion burn merely because the engine that shut down during ascent is not used for in-orbit or deorbit burns.
+- **WHEN:** During a real-time flight-director go/no-go review after an uncommanded shutdown of a vacuum-optimized ascent engine prior to cutoff.
+- **WHY:** An unexplained engine shutdown can be caused by a shared electrical power outage or energetic failure that collaterally damaged adjacent plumbing, avionics, or sea-level engines required later to execute the controlled deorbit burn.
+- **PROOF:** Scott Manley's analysis of Starship Flight 14's vacuum Raptor failure less than a minute before cutoff, noting that even though vacuum engines aren't used in orbit, engineers had to rule out a power outage or collateral damage to nearby systems before committing to orbit. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-109` — solid_rocket_motor_grain_design (`PRIMARY`)
+- **DON'T:** NEVER cast segmented solid rocket booster propellant without an ablative inhibitor heat-shield layer covering both flat end faces at every inter-segment gap.
+- **WHEN:** When manufacturing and stacking multi-segment solid rocket motors where physical gaps exist between cylindrical propellant casting sections.
+- **WHY:** If hot combustion gases flow into the gap between booster segments, uninhibited propellant end faces ignite, generating unplanned extra combustion surface area that spikes chamber pressure beyond the ~60-atmosphere design limit while exposing segment joints to direct thermal attack.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", explaining Thiokol Space Shuttle SRB segment end-face ablative inhibitors. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-110` — solid_rocket_propellant_geometry (`PRIMARY`)
+- **DON'T:** DO NOT use a constant-area internal bore along the entire solid rocket booster when aerodynamic loads peak at Max-Q without tailoring a fast-burning forward grain (such as an 11-pointed star) to throttle thrust down.
+- **WHEN:** When designing solid rocket propellant geometry for heavy launch vehicles that cannot actively throttle solid motors during ascent through maximum aerodynamic pressure.
+- **WHY:** Solid motors cannot shut down or throttle electrically after ignition; without forward star-shaped vanes that boost liftoff thrust and then burn away to reduce surface area, peak thrust coincides with Max-Q and overstresses the ascending vehicle structure.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", explaining the 11-pointed star grain cast into the forward Space Shuttle SRB segment. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-111` — solid_rocket_ignition_safety (`PRIMARY`)
+- **DON'T:** NEVER rely solely on electrical safing switches on a solid rocket booster pyrotechnic igniter during ground integration; DO NOT pull the mechanical safing pin until final pre-launch arming.
+- **WHEN:** When integrating, handling, or testing a solid rocket booster on the launch pad or in the assembly building where stray electrical currents could reach the nose-cone igniter.
+- **WHY:** Once the multi-stage pyrotechnic igniter fires hot gas down the core, a solid booster cannot be stopped for its entire ~2-minute burn; a physical pin must mechanically block the hot-gas channel from rotating into alignment until manually pulled days before launch.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", describing the Shuttle SRB nose-cone mechanical lockout pin on the multi-stage igniter. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-112` — solid_rocket_liner_qualification (`PRIMARY`)
+- **DON'T:** NEVER substitute the internal thermal liner or insulation material inside a solid rocket motor casing (e.g., replacing asbestos insulation) without full-scale static hot-fire validation.
+- **WHEN:** When re-engineering legacy solid rocket boosters (such as Shuttle SRBs to SLS) to eliminate hazardous materials like asbestos from the casing-to-propellant thermal barrier.
+- **WHY:** The internal insulation shields the ~12 mm maraging steel casing from 60-atmosphere combustion gases and affects internal electrical/thermal behavior; unvalidated liner replacements risk burn-through or delamination during the two-minute full-duration burn.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", explaining why SLS boosters required ground test firings after replacing legacy asbestos insulation. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-113` — solid_rocket_field_joint_sealing (`PRIMARY`)
+- **DON'T:** NEVER launch a segmented solid rocket booster sealed by elastomeric O-rings in cold ambient conditions without active joint heaters or O-ring elastomers qualified for low-temperature resilience.
+- **WHEN:** When operating clevis-tang segmented solid rocket boosters on launch days with cold ambient pad temperatures prior to ignition.
+- **WHY:** Cold temperatures stiffen elastomeric O-rings so they cannot expand fast enough to fill joint gaps during ignition pressure transients and 3–4 Hz structural oscillations, letting hot gas blow past and erode the seals, as recorded in liftoff smoke puffs on Challenger.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", citing the Space Shuttle Challenger cold-weather O-ring failure and Richard Feynman's demonstration. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-114` — solid_rocket_structural_joints (`PRIMARY`)
+- **DON'T:** DO NOT rely on an uncaptured clevis-tang mechanical joint with only two O-rings on a bending segmented booster without a forward capture flap, third O-ring, and external pin retainer ring.
+- **WHEN:** When a segmented cylindrical solid rocket booster experiences 3–4 Hz launch bending oscillations and severe aerodynamic wind shear during ascent.
+- **WHY:** While clevis-tang pins carry axial load, tensile bending loads physically peel the outer clevis wall away from the tang, widening the sealing gap; under high wind shear (e.g., 37 seconds into Challenger), the reopened joint vents a flame jet that breaches the external tank and aft strut.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", detailing Challenger's joint peeling under 37 s wind shear and the post-accident capture-flap/3rd-O-ring/retainer-ring redesign. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-115` — solid_rocket_thermal_barriers (`PRIMARY`)
+- **DON'T:** NEVER expose segmented solid rocket field-joint O-rings directly to internal chamber gases without a pressure-actuated insulation barrier (such as a J-slit) bridging the segment gap.
+- **WHEN:** When designing the internal insulation geometry across field joints between segmented solid rocket motor casing sections.
+- **WHY:** Treating elastomeric O-rings as the sole primary barrier against hot propellant gas leaves zero thermal margin if bending opens a micro-gap; a J-slit gap in the internal insulation uses chamber pressure to force an insulation flap across the joint, blocking gas before it reaches the O-rings.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", explaining the post-Challenger J-slit internal insulation redesign. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-116` — booster_avionics_instrumentation (`PRIMARY`)
+- **DON'T:** DO NOT omit independent rate gyroscopes on strap-on solid rocket boosters by relying solely on the core vehicle's inertial measurement units.
+- **WHEN:** When instrumenting multi-body launch stacks with high-thrust side-mounted solid boosters (delivering two-thirds of liftoff thrust) attached via struts to a central tank or core.
+- **WHY:** Core-stage sensors alone cannot isolate individual booster deflection or asymmetric structural failure; independent rate gyros inside each SRB nose cone revealed diverging angular rates between the left and right boosters seconds before Challenger broke up.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", noting how independent SRB rate gyroscopes were critical to diagnosing the Challenger breakup. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-117` — range_safety_flight_termination (`PRIMARY`)
+- **DON'T:** NEVER omit a full-length linear flight termination charge along solid rocket booster casings even when the core stage has its own destruct system.
+- **WHEN:** When designing range safety flight termination systems (FTS) for vehicles using large strap-on solid rocket boosters.
+- **WHY:** Solid boosters cannot be commanded to shut down and will continue burning and flying under their own power even after catastrophic stack breakup; following Challenger's destruction, both boosters flew onward independently until split lengthwise by their linear FTS charges.
+- **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", describing the exterior electrical tunnel FTS charge used to split the intact Challenger SRBs after breakup. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-118` — propulsion_fod_and_shift_handoff (`PRIMARY`)
+- **DON'T:** NEVER use unserialized personal cloths or untracked wipers inside propulsion fluid lines, and NEVER leave temporary pipe plugs or rags in place across an unverified technician shift handoff.
+- **WHEN:** When polishing, fitting, or waiting on supervisor sign-off for rocket engine turbopump or cooling plumbing before weekend or shift changes.
+- **WHY:** If the initial technician is absent at the next shift, the incoming technician can unknowingly seal the line over the hidden cloth; on Ariane 4 V36, a handkerchief left in a Viking engine pipe blocked water cooling to the gas-generator turbine, overheating and killing the engine at liftoff.
+- **PROOF:** Scott Manley, "The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes", recounting the Ariane 4 V36 Viking engine cloth-in-water-pipe failure that led to serial-numbered shop cloths. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-119` — launch_vehicle_tvc_control_authority (`PRIMARY`)
+- **DON'T:** NEVER assume positive thrust-to-weight ratio after an early engine shutdown guarantees safe ascent when core engines use single-axis gimbals.
+- **WHEN:** When designing or evaluating engine-out controllability on multi-engine launch vehicles (such as Ariane 4's four single-axis-gimbaled Viking core engines with strap-on boosters).
+- **WHY:** Losing one core engine removes one degree of freedom of gimbal control authority while creating severe off-center thrust; even though Ariane 4 V36 had 7 of 8 engines and cleared the tower to supersonic speeds, the remaining single-axis gimbals saturated within ~1 minute and forced vehicle destruction.
+- **PROOF:** Scott Manley, "The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes", analyzing Ariane 4 flight V36's single-axis gimbal loss of control after one Viking engine shut down. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-121` — cryogenic_turbopump_fod_control (`PRIMARY`)
+- **DON'T:** DO NOT clean propellant plumbing with plastic scouring pads without a high-temperature bake-out before turbopump integration.
+- **WHEN:** When preparing internal feed lines upstream of tight-clearance expander-cycle turbopumps like the RL10.
+- **WHY:** Tiny plastic fragments shed from scouring pads lodge in the tight gap between turbine blades and the pipe wall, creating frictional drag that slows or completely arrests slow-starting waste-heat-driven hydrogen turbopumps.
+- **PROOF:** Scott Manley ('The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes') detailing Centaur RL10 factory teardowns that found scouring-pad plastic fragments in engine plumbing. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-122` — launch_failure_root_cause_investigation (`PRIMARY`)
+- **DON'T:** NEVER close a rocket engine failure investigation on a plausible assembly defect until you replicate the exact stall in ground testing.
+- **WHEN:** When investigating an upper-stage engine startup failure after finding minor manufacturing contamination during teardown.
+- **WHY:** Stopping at an unverified culprit like plastic scouring fragments led engineers to add a plumbing bake-out while missing a leaking check valve, causing the exact same RL10 startup stall to destroy the Hughes Galaxy 1R payload in August 1992.
+- **PROOF:** Scott Manley ('The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes') on the Centaur RL10 investigation that failed to prevent the August 1992 Hughes Galaxy 1R loss. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-123` — cryogenic_helium_chilldown_valving (`PRIMARY`)
+- **DON'T:** DO NOT trust standard one-way check valves on cold helium chill-down exhaust ports without verifying zero air backflow under cryogenic operating conditions.
+- **WHEN:** When purging and chilling down liquid-hydrogen upper-stage engines with cold helium prior to ignition.
+- **WHY:** Under cryogenic operating conditions, imperfect one-way check valves allow ambient air to leak backward into the engine, where liquid-hydrogen temperatures freeze it into solid nitrogen and oxygen ice that jams the turbine blades.
+- **PROOF:** Scott Manley ('The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes') explaining how leaking chill-down check valves caused N2 and O2 ice formation inside RL10 turbopumps. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-125` — launch_vehicle_fastener_integrity (`PRIMARY`)
+- **DON'T:** DO NOT neglect basic mechanical fastener torque and retention checks on main engine assemblies even after solving complex cryogenic anomalies.
+- **WHEN:** When returning a launch vehicle to flight following major upper-stage propulsion redesigns and fixes.
+- **WHY:** Tunnel vision on high-profile failure modes lets mundane hardware defects slip through; a single loose screw on the Atlas main engine caused engine underperformance and another launch failure on the very next mission after the RL10 valve fix.
+- **PROOF:** Scott Manley ('The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes') noting the Atlas launch immediately after the RL10 check-valve fix failed due to a loose screw. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-126` — orbital_station_departure_plumes (`PRIMARY`)
+- **DON'T:** NEVER fire departure thrusters directly toward a space station or point rocket exhaust plumes at its solar arrays after undocking.
+- **WHEN:** When separating a crewed spacecraft like Dragon 2 from an orbital station's international docking adapter inside its keep-out sphere.
+- **WHY:** Station structures and solar panels are treated as fragile hardware; direct thruster impingement imparts excessive structural stress and potential damage, requiring passive spring separation and natural orbital drift before main engine burns.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') detailing Dragon 2's ISS departure keep-out spheres and plume constraints on solar panels. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-127` — orbital_rendezvous_recontact_avoidance (`PRIMARY`)
+- **DON'T:** DO NOT initiate any orbital departure burn without verifying that start, midpoint, and end trajectories remain clear of the station across subsequent orbits.
+- **WHEN:** When planning separation maneuvers from a forward docking port on an orbiting space station in low Earth orbit.
+- **WHY:** Unlike terrestrial motion, accelerating forward in orbit lifts a spacecraft into a higher orbit where kinetic energy converts to potential energy, slowing orbital velocity so the vehicle loops up over the station and swings back toward a collision one orbit later.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') explaining how Dragon 2 pushing backward from the forward IDA rose above the ISS, slowed down, and curved back underneath. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-129` — spacecraft_deorbit_thruster_geometry (`PRIMARY`)
+- **DON'T:** DO NOT execute a long primary deorbit burn with angled side-mounted thrusters when axial nose-cap thrusters can be pointed along the velocity vector.
+- **WHEN:** When performing an ~11-minute, ~0.1 m/s^2 deorbit deceleration burn on a crew capsule whose side thrusters angle outward around the heat shield.
+- **WHY:** Thrusters angled outward to clear the heat shield suffer cosine losses proportional to the thrust-angle offset, wasting propellant and reducing net deceleration compared to nose-mounted thrusters aligned directly with the flight path.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') explaining why Dragon 2 points nose-forward and fires four nose-cap thrusters instead of angled side thrusters for its 11-minute deorbit burn. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-130` — capsule_parachute_recovery_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT deploy main recovery parachutes before drogue chutes have slowed the capsule below ~150 mph, and DO NOT allow instantaneous main-chute inflation.
+- **WHEN:** During atmospheric descent of a returning orbital capsule after surviving ~6 g peak reentry deceleration.
+- **WHY:** Deploying main parachutes at supersonic/transonic reentry velocities or snapping them open instantaneously induces destructive deceleration spikes; staged drogue deceleration to ~150 mph followed by gradual main-chute inflation bounds g-loads.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') detailing Dragon 2's drogue chutes slowing descent to ~150 mph before releasing and letting four main chutes inflate gradually. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-131` — hypergolic_spacecraft_splashdown_hazmat (`PRIMARY`)
+- **DON'T:** NEVER approach a splashed-down hypergolic spacecraft or any orange smoke near a rocket, and ignore selfie impulses inside Notice to Mariners hazard zones.
+- **WHEN:** During ocean splashdown and recovery of capsules carrying abort propellants like nitrogen tetroxide (NTO) and monomethylhydrazine (MMH).
+- **WHY:** Aborted-unused hypergolic propellants remain onboard after reentry; NTO and MMH are explosive, liquid toxic carcinogens, and orange smoke signals lethal oxidizer vapors that endanger any boaters breaching the hazard perimeter.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') warning against tourist boats crowding Dragon 2 after splashdown due to residual NTO/MMH SuperDraco propellants. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-132` — hypergolic_capsule_postflight_egress (`PRIMARY`)
+- **DON'T:** DO NOT open crew hatches or allow personnel inside recovered hypergolic spacecraft cavities without sensor sniffing and full nitrogen purging.
+- **WHEN:** After hoisting a hypergolic-propelled capsule onto a recovery vessel following splashdown.
+- **WHY:** Residual nitrogen tetroxide or monomethylhydrazine vapors can accumulate in external or structural cavities post-flight; opening hatches before vapor-sniffer clearance and nitrogen purging risks exposing astronauts and recovery crew to toxic carcinogens.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') describing Dragon 2 recovery teams detecting trace hypergolic vapors during sniff checks and nitrogen-purging all cavities before crew egress. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-134` — electric_turbopump_harness_qualification (`PRIMARY`)
+- **DON'T:** DO NOT rely on static ground continuity checks or resin potting compound alone to retain high-current motor connectors under launch vibration.
+- **WHEN:** When qualifying electrical connectors feeding battery-powered propellant pump motors on orbital launch vehicles.
+- **WHY:** A connection that tests solid on the ground can become intermittent under ascent vibration, spiking electrical resistance and generating enough heat to melt the plastic potting resin, unplugging the connector, cutting pump power, and shutting down the engine.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') summarizing Rocket Lab's flight failure investigation where vibration caused an intermittent connection to melt potting resin and disconnect the propellant pump motor. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-135` — liquid_rocket_high_pressure_oxidizer_lines (`PRIMARY`)
+- **DON'T:** DO NOT fly high-pressure liquid oxygen lines downstream of turbopumps without sufficient margin against transient pressure spikes and rupture.
+- **WHEN:** When transitioning a liquid-fueled rocket engine from low-pressure turbopump feed to high-pressure main combustion chamber operation.
+- **WHY:** A rupture in the high-pressure LOX feed line stops oxidizer delivery to the combustion chamber while high-pressure RP-1 continues spraying, collapsing thrust completely while aerodynamic drag starves the engine.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') citing Virgin Orbit's first launch failure investigation where a high-pressure oxygen line ruptured seconds after ignition. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
 
 ### `SPACE-002` — atmospheric_entry_edl (`ENCYC`)
 - **DON'T:** DO NOT deploy parachutes or air brakes on a reentering crewed spacecraft before atmospheric drag slows it to subsonic speed.
@@ -371,7 +551,7 @@
 - **WHY:** An explosion in one oxygen tank breaches its paired tank and vents all Service Module oxygen to vacuum, simultaneously killing electrical power, propulsion, and Command Module life support and forcing a mission abort.
 - **PROOF:** Apollo 13 (April 11–17, 1970), where a single oxygen tank explosion vented both Service Module oxygen tanks to space, disabling SM propulsion, electrical power, and life support and forcing Command Module shutdown. ([source](https://en.wikipedia.org/wiki/Apollo_13))
 
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (42)
 
 ### `SPACE-051` — spacecraft_ground_handling (`PRIMARY`)
 - **DON'T:** NEVER rotate or reposition an integrated spacecraft on a factory turnover fixture without a documented pre-move fastener verification.
@@ -529,6 +709,72 @@
 - **WHY:** Radiation-induced Single Event Upsets (SEUs) inside the LRP phase measurement pipeline inject discrete phase disturbances into the ranging data (29 events observed over four years of GRACE-FO LRI operation); leaving them unmodeled corrupts inter-satellite distance variations unless LRP phase-processing dynamics are simulated and SEU parameters are fitted via templates and subtracted.
 - **PROOF:** Disturbances from Single Event Upsets in the GRACE Follow-On Laser Ranging Interferometer (arXiv:2302.07681v1): 29 radiation-induced SEU phase disturbances identified and characterized over four years of GRACE-FO LRI operations using LRP simulation and template-based fitting. ([source](http://arxiv.org/abs/2302.07681v1))
 
+### `SPACE-098` — launch_forensics_camera_optics (`PRIMARY`)
+- **DON'T:** NEVER use interlaced-scan optical or thermal tracking cameras for rocket staging anomaly and debris forensics.
+- **WHEN:** When recording high-speed stage separation, debris ejection, or thermal hotspots from ground-based panning tracking stations.
+- **WHY:** Interlaced sensors capture odd horizontal lines on one scan cycle and even lines on the next; under rapid camera panning, every single hotspot or debris fragment doubles into horizontal comb ghosts, corrupting debris counts and trajectory reconstruction.
+- **PROOF:** Scott Manley's analysis of Firefly Alpha Flight 6 thermal tracking video, demonstrating that doubled-up debris hotspots were odd/even scan-cycle interlacing artifacts caused by camera panning motion. ([source](https://www.youtube.com/watch?v=6kimTg_G-Z4))
+
+### `SPACE-101` — suborbital_staging_go_nogo_window (`PRIMARY`)
+- **DON'T:** DO NOT commit a developmental heavy upper stage to a single-decision orbital trajectory without an intermediate suborbital hold-and-verify gate.
+- **WHEN:** When designing ascent profiles and landing-zone contingencies for test flights carrying developmental upper-stage engines or payloads.
+- **WHY:** Without an initial suborbital trajectory and a dedicated post-cutoff assessment window backed by suborbital landing zones, an ascent engine anomaly leaves flight directors with no safe abort path short of uncontrolled orbital decay.
+- **PROOF:** Scott Manley's breakdown of Starship Flight 14's mission profile, which initially placed the vehicle on a suborbital trajectory with a ~15-minute go/no-go decision window and three upper-stage landing zones (two orbital, one suborbital) to allow early termination. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-103` — booster_ocean_scuttling_after_splashdown (`PRIMARY`)
+- **DON'T:** DO NOT leave soft-landed orbital rocket boosters intact and afloat in open ocean waters after water touchdown.
+- **WHEN:** Following an offshore soft water landing of a first-stage booster whose large propellant tanks remain intact and buoyant.
+- **WHY:** Intact hollow propellant tanks keep the expended booster floating on the ocean surface as a massive, pressurized maritime navigation hazard, requiring flight-termination charges to scuttle the hull immediately after splashdown.
+- **PROOF:** Scott Manley's observation of Starship Flight 14's booster soft landing in the Gulf of Mexico, where flight termination charges detonated right after touchdown specifically to prevent the booster from floating as had occurred on past flights. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-104` — broadcast_telemetry_video_synchronization (`PRIMARY`)
+- **DON'T:** DO NOT treat on-screen broadcast telemetry graphics as time-synchronized with live rocket video feeds when diagnosing millisecond staging or engine-out events.
+- **WHEN:** When analyzing engine shutdown, hot-staging ignition sequences, or attitude-correction timing from launch webcast feeds.
+- **WHY:** Stream telemetry overlays routinely lead or lag optical camera feeds, causing observers to misattribute plume shutdowns, gimbal kicks, and engine-out events unless verified directly against exhaust gas clearing and vehicle attitude shifts.
+- **PROOF:** Scott Manley's Starship Flight 14 slow-motion review, explicitly noting that the on-screen display was out of sync with the video during hot-staging and that telemetry ran ahead of the visible vacuum-engine shutdown and gimbal attitude correction. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-105` — rolling_shutter_plume_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT interpret horizontal banding across rocket exhaust plumes in rolling-shutter CMOS video as steady-state spatial flame structure.
+- **WHEN:** When inspecting slow-motion optical footage of booster relight and supersonic exhaust plumes captured on rolling-shutter cameras.
+- **WHY:** A rolling shutter samples different horizontal sensor rows at sequential instants in time, aliasing high-frequency acoustic density waves (sound waves) in the exhaust plume into false horizontal banding across the frame.
+- **PROOF:** Scott Manley's slow-motion breakdown of Starship Flight 14 booster relight footage, explaining that horizontal banding in the plume was a moving-shutter scan timing effect sampling acoustic density waves in the exhaust. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-107` — orbital_payload_deployment (`PRIMARY`)
+- **DON'T:** DO NOT deploy large batches of satellites (e.g., 26 Starlinks at ~1 m/s) in rapid succession once in a sustained orbit without increasing inter-deployment time intervals.
+- **WHEN:** When ejecting multi-satellite dispenser stacks after reaching a sustained orbital altitude (e.g., ~275 km) rather than on a short suborbital arc.
+- **WHY:** Unlike suborbital flights where payloads quickly re-enter the atmosphere, satellites released into sustained orbit remain in proximity long-term, causing severe orbital congestion unless spaced out in time and ejected retrograde (~1 m/s) to drop into a slightly lower, faster orbit.
+- **PROOF:** Scott Manley, "Orbit Day - Starship Finally Takes A Big Leap", analyzing Starship's 26-satellite V3 Starlink PEZ-dispenser deployment at 275 km. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-108` — orbital_flight_test_mission_ops (`PRIMARY`)
+- **DON'T:** NEVER commit an experimental orbital test vehicle to a full multi-orbit duration without pre-computed early deorbit gates (e.g., orbit 2) and continuous anomaly monitoring.
+- **WHEN:** When transitioning an experimental launch vehicle from suborbital hops to its first sustained multi-orbit flight test carrying an in-space engine relight risk.
+- **WHY:** If telemetry reveals out-of-spec drift or unpredictable degradation during early orbits, waiting until the nominal end-of-mission deorbit opportunity (such as orbit 6) risks losing engine relight capability or control authority before descent can be executed.
+- **PROOF:** Scott Manley, "Orbit Day - Starship Finally Takes A Big Leap", detailing SpaceX's orbit-2 (Indian Ocean/north of Hawaii) vs orbit-6 (west of Chile) contingency deorbit options. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-120` — launch_manifest_risk_management (`PRIMARY`)
+- **DON'T:** DO NOT operate a commercial satellite mission without a built flight-ready backup spacecraft or post-seismic hardware re-qualification when manufacturing in earthquake-prone regions.
+- **WHEN:** When building high-value GEO communications satellites (e.g., 2.5-ton spacecraft in Palo Alto) and booking single launches or dual-payload manifests.
+- **WHY:** Facility earthquakes (like the 1989 Loma Prieta quake damaging Superbird-B) force manifest swaps onto unfamiliar vehicles, and even historically reliable launchers can suffer propulsion failures (Ariane 4 V36 FOD blockage and Atlas-Centaur AC-70 single-engine ignition failure destroying both BS-2X and Superbird-B).
+- **PROOF:** Scott Manley, "The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes", covering the loss of Superbird-B and BS-2X across Loma Prieta, Ariane 4 V36, and Atlas-Centaur AC-70. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-124` — cryogenic_engine_ground_testing (`PRIMARY`)
+- **DON'T:** DO NOT run ground engine-reproduction tests back-to-back without simulating realistic pre-ignition thermal hold and soak pauses.
+- **WHEN:** When attempting to reproduce an anomalous cryogenic upper-stage startup stall on a ground test stand.
+- **WHY:** Immediate test starts can outrun slow leak-and-freeze failure modes; the RL10 air-backflow ice stall only reproduced on the ground when the test team paused for lunch after chill-down, giving air enough time to leak back and freeze.
+- **PROOF:** Scott Manley ('The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes') recounting the RL10 test team only replicating the failure after taking a lunch break. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-128` — orbital_coelliptic_departure_staging (`PRIMARY`)
+- **DON'T:** DO NOT begin aggressive phasing or deorbit burns until the departing spacecraft is established in a lower co-elliptic orbit safely clear of the station.
+- **WHEN:** After undocking from a forward station port and arcing over the top and back underneath the station.
+- **WHY:** Aggressive burns executed prior to reaching a nested lower co-elliptic orbit (with perigee and apogee fixed below the station's) risk intersecting the station's path; the lower co-elliptic orbit naturally moves the capsule ahead until safe clearance is achieved.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') describing Dragon 2 converting into a lower co-elliptic orbit beneath the ISS before firing engines aggressively. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-133` — launch_range_hazard_corridor_control (`PRIMARY`)
+- **DON'T:** DO NOT waive range clearance or press a terminal countdown when an unauthorized vessel enters the downrange splashdown corridor.
+- **WHEN:** During final launch countdown operations from coastal pads after weather delays have already compressed the launch window.
+- **WHY:** Any un-cleared boat inside the predicted splashdown hazard area creates an immediate range safety violation and forces a launch scrub if safety boats cannot clear the corridor before T-0.
+- **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') reporting Astra's Alaska test launch scrub after a 60-minute weather hold when a wayward boat entered the splashdown zone. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
 ### `SPACE-046` — aerospace_export_compliance (`ENCYC`)
 - **DON'T:** NEVER transfer satellite or launch-vehicle failure-investigation technical data to foreign launch operators without prior government export-control authorization.
 - **WHEN:** During joint post-failure engineering investigations between domestic satellite manufacturers and foreign launch-service providers.
@@ -558,3 +804,17 @@
 - **WHEN:** Launch readiness reviews where contractors warn that environmental conditions (18 °F vs. 40 °F SRB limit) fall into an uncharacterized 'no man's land'.
 - **WHY:** Overriding manufacturer qualification boundaries substitutes schedule pressure for empirical safety margins, masking fatal hardware failure modes and causing loss of crew (7 fatalities), orbiter destruction, and a 32-month program grounding.
 - **PROOF:** Rogers Commission record and Morton-Thiokol engineer Bob Ebeling's pre-launch warning before STS-51-L (Challenger, 1986; 32-month Shuttle stand-down) ([source](https://en.wikipedia.org/wiki/STS-51-L))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+
+### `SPACE-099` — orbital_telemetry_vs_scripted_callouts (`PRIMARY`)
+- **DON'T:** DO NOT announce nominal orbital insertion or payload deployment on live broadcasts from scripted timelines before verifying actual velocity and cutoff telemetry.
+- **WHEN:** During second-stage engine cutoff (SECO) and payload separation milestones on an anomaly-affected orbital ascent.
+- **WHY:** An engine missing its vacuum nozzle burns propellant at full rate with degraded exhaust acceleration, running past planned SECO until tank-depletion thresholds force shutdown short of orbital velocity while premature timeline callouts falsely announce orbit.
+- **PROOF:** Scott Manley's breakdown of Firefly Alpha Flight 6, where onboard guidance ran tanks down past nominal SECO due to missing-nozzle performance loss while controllers initially called payload separation, then revised to a lower orbit, and finally reported Pacific Ocean impact. ([source](https://www.youtube.com/watch?v=6kimTg_G-Z4))
+
+### `SPACE-106` — live_launch_social_rumor_verification (`PRIMARY`)
+- **DON'T:** NEVER accept or amplify unverified social-media posts or premature stream commentary declaring an orbital abort while flight directors are still polling telemetry.
+- **WHEN:** During live orbital hold windows following an ascent anomaly when official flight teams are actively evaluating vehicle health.
+- **WHY:** Early commentary and social rumors frequently misread tentative crew discussions as final abort decisions, propagating false abort reports minutes before teams complete telemetry verification and issue the actual go/no-go command.
+- **PROOF:** Scott Manley's recounting of Starship Flight 14's post-cutoff hold, where a premature SpaceX stream callout and social media posts declared the orbital burn canceled a minute before teams reversed course and proceeded. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))

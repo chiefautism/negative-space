@@ -1,9 +1,9 @@
-# Survival & Extreme Environments (`183` constraints)
+# Survival & Extreme Environments (`200` constraints)
 
 > Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (108)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (119)
 
 ### `SURV-001` — alpine_mountaineering (`PRIMARY`)
 - **DON'T:** NEVER rope climbers together without intermediate snow pickets or ice screws on steep, hard-packed solid ice
@@ -497,6 +497,72 @@
 - **WHY:** The screw body can sustain ~26 kN (nearly double the aluminum hanger failure load of 14.32 kN), so aluminum-hanger screws fail prematurely at the head while steel-hanger screws transfer failure into shaft bending or ice coning.
 - **PROOF:** HowNOT2 ("How did this happen?!? [part 3 & 4]"): a Black Diamond steel hanger rated at 10 kN passed 16 kN without visible stress while the screw body held 26.34 kN, whereas a Petzl aluminum hanger snapped at 14.32 kN. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
 
+### `SURV-184` — freediving_safety_diver_rendezvous (`PRIMARY`)
+- **DON'T:** NEVER allow a safety diver to start a deep arch rendezvous descent late (20 seconds off schedule) without aborting or resetting timing
+- **WHEN:** Coordinating a deep freediving transit through an overhead swim-through such as the Dahab Blue Hole Arch (56m deep, 26m long).
+- **WHY:** When the diver swims faster than planned (10s early) while the safety diver descends 20s late, the diver exits alone, becomes disoriented, drifts off the guideline, and forces an unplanned high-exertion rescue at extreme depth.
+- **PROOF:** Doomed channel postmortem of Steven Keenan and Alessia Zecchini (July 2017, Dahab Blue Hole Arch): Zecchini exited the arch 10s early while Keenan descended 20s late, causing her to drift off the guideline and triggering a fatal rescue. ([source](https://www.youtube.com/watch?v=7U8UvD6sVIk))
+
+### `SURV-185` — freediving_deep_rescue_o2_margin (`PRIMARY`)
+- **DON'T:** DO NOT attempt a single-breath buddy tow to the surface from 56m depth after burning oxygen reserves locating an off-course diver
+- **WHEN:** Executing an emergency freediving rescue at 50m+ depth after a delayed descent or off-guideline search.
+- **WHY:** Swimming two divers upward against drag from 56m depletes oxygen far faster than a solo ascent, causing the safety diver to suffer lethal shallow water blackout around 10m below the surface where oxygen partial pressure drops steeply.
+- **PROOF:** Doomed channel account of safety diver Steven Keenan (July 2017, Dahab Blue Hole): after locating Alessia Zecchini off-line and swimming them both up from 56m, Keenan blacked out 10m from the surface and died. ([source](https://www.youtube.com/watch?v=7U8UvD6sVIk))
+
+### `SURV-186` — extreme_cave_body_recovery (`PRIMARY`)
+- **DON'T:** NEVER underestimate the ascent phase of a 270m cave body recovery by treating retrieval as comparable to an exploratory dive
+- **WHEN:** Planning or executing corpse retrieval from extreme depths (~270m) in pitch-black overhead freshwater caves such as Boesmansgat.
+- **WHY:** Locating the remains is less hazardous than hauling them up; extreme hydrostatic pressure combined with the added task complexity of body retrieval during ascent overwhelms even veteran cave divers.
+- **PROOF:** Doomed channel postmortem of Australian cave diver Dave Shaw (January 2005, Boesmansgat): after finding Dion Drier's body at 270m, Shaw returned to retrieve the remains and lost his life during the ascent. ([source](https://www.youtube.com/watch?v=7U8UvD6sVIk))
+
+### `SURV-187` — overhead_cave_gear_redundancy (`PRIMARY`)
+- **DON'T:** DO NOT enter tight underwater passages inside deep vertical caves (>1,200 ft shaft) with heavy gear without redundant gas and primary lighting
+- **WHEN:** Pushing record or exploratory descents with heavy diving equipment through constricted overhead cave passages.
+- **WHY:** Tight rock geometry and heavy gear leave zero escape margin when equipment malfunctions; an oxygen-supply failure paired with a flickering dive light causes labored breathing, entrapment, and death in isolation.
+- **PROOF:** Doomed channel account of experienced cave diver Yuri Lipsky (Cave of Swallows / Cueva de las Golondrinas, reported as 2013 in video): heavy gear in tight passages plus an oxygen supply malfunction and flickering light proved fatal. ([source](https://www.youtube.com/watch?v=7U8UvD6sVIk))
+
+### `SURV-188` — no_limits_freediving_rigging (`PRIMARY`)
+- **DON'T:** NEVER descend on a No-Limits weighted sled (to 171m / 561 ft) without physically verifying the lift bag's inflation air tank is full
+- **WHEN:** Rigging a No-Limits freediving record dive where a weighted sled carries the diver down and an inflatable lift bag provides the only rapid ascent.
+- **WHY:** If the dedicated air cylinder supposed to inflate the lift bag is empty at bottom depth, the bag will not inflate and the diver is stranded for 8+ minutes underwater with no pulse by recovery.
+- **PROOF:** Doomed channel postmortem of world-class freediver Audrey Mestre (October 12, 2002, Dominican Republic): on a 171m No-Limits sled dive, her lift bag failed to inflate because its air tank was empty, trapping her underwater over 8 minutes. ([source](https://www.youtube.com/watch?v=7U8UvD6sVIk))
+
+### `SURV-189` — freediving_surface_emergency_ops (`PRIMARY`)
+- **DON'T:** DO NOT run extreme-depth freediving record attempts off a dive boat lacking a full medical setup, professional rescue team, and emergency plan
+- **WHEN:** Staging offshore deep freediving operations where returning to shore takes longer than the hypoxic resuscitation window.
+- **WHY:** When a diver is pulled up unconscious and pulseless after prolonged submergence, the absence of onboard medical gear, trained rescuers, and a rehearsed emergency protocol eliminates any chance of saving their life.
+- **PROOF:** Doomed channel postmortem of Audrey Mestre (October 12, 2002, Dominican Republic): when she was brought to the surface unconscious with no pulse, the support boat had no proper medical setup, no professional rescue team, and no emergency plan. ([source](https://www.youtube.com/watch?v=7U8UvD6sVIk))
+
+### `SURV-196` — freediving_ascent_latent_hypoxia (`PRIMARY`)
+- **DON'T:** DO NOT treat reaching the final ascent or nearing the surface as safe from hypoxic blackout after a deep breath-hold dive.
+- **WHEN:** During the final ascent back to the surface at the end of a deep breath-hold freedive.
+- **WHY:** Under Henry's Law working in reverse during ascent, compressed lung gas rapidly expands as hydrostatic pressure drops, drawing dissolved oxygen out of the blood back into the lungs; the brain loses its oxygen supply and shuts down right at surfacing (latent hypoxia).
+- **PROOF:** Still Watching Netflix ("The Science of Freediving | The Deepest Breath") explaining Henry's Law reversal causing latent hypoxia blackouts just as freedivers surface in The Deepest Breath. ([source](https://www.youtube.com/watch?v=re4HLHSIwW8))
+
+### `SURV-197` — freediving_oxygen_consumption_pacing (`PRIMARY`)
+- **DON'T:** DO NOT sustain high-exertion swimming (~4 L/min oxygen burn) during a breath-hold dive with only ~6 L peak lung capacity.
+- **WHEN:** When swimming or exerting physically underwater on a single breath hold without supplemental oxygen.
+- **WHY:** Unlike fat energy stores, humans lack large emergency O2 reserves: peak male lung capacity is ~6 L while physical exertion consumes ~4 L/min of O2, rapidly exhausting reserves and causing underwater blackout, involuntary mouth opening, drowning, and rapid brain death.
+- **PROOF:** Still Watching Netflix ("The Science of Freediving | The Deepest Breath") contrasting ~6 L peak lung capacity and 4 L/min exercise O2 burn with Natalia Molchanova's 9+ minute breath-hold endurance, noting rapid blackout and drowning when O2 reserves exhaust. ([source](https://www.youtube.com/watch?v=re4HLHSIwW8))
+
+### `SURV-198` — freediving_buoyancy_compression_depth (`PRIMARY`)
+- **DON'T:** DO NOT rely on surface lung buoyancy to float once descending past the Boyle's Law depth where lung volume collapses.
+- **WHEN:** During downward freedive descent in seawater (840x denser than air) as hydrostatic pressure rises.
+- **WHY:** Because seawater is 840 times denser than air, rising pressure compresses lung air under Boyle's Law until lungs shrink from buoyant balloons to the size of fists, eliminating upward buoyant lift and causing the diver to sink instead of float.
+- **PROOF:** Still Watching Netflix ("The Science of Freediving | The Deepest Breath") detailing Boyle's Law lung shrinkage to fist-size in seawater (840x denser than air) causing buoyancy reversal from floating to sinking. ([source](https://www.youtube.com/watch?v=re4HLHSIwW8))
+
+### `SURV-199` — freediving_pressure_gas_narcosis (`PRIMARY`)
+- **DON'T:** DO NOT rely on unverified mental clarity or orientation during deep breath-hold descents around 102 m (11 atmospheres).
+- **WHEN:** At deep freediving depths (e.g., 102 m / ~10 atmospheres pressure differential above sea level).
+- **WHY:** By Henry's Law, elevated partial pressure in compressed lungs drives higher concentrations of nitrogen and carbon dioxide into liquid blood, triggering narcosis ("a kind of high") that causes divers to get distracted by surroundings or forget where they are.
+- **PROOF:** Still Watching Netflix ("The Science of Freediving | The Deepest Breath") citing Alessia Zecchini's 102 m dive (~11 atmospheres total pressure) and Henry's Law blood dissolution of N2/CO2 causing narcosis and spatial forgetfulness. ([source](https://www.youtube.com/watch?v=re4HLHSIwW8))
+
+### `SURV-200` — freediving_mammalian_diving_reflex (`PRIMARY`)
+- **DON'T:** DO NOT attempt deep breath-hold descents below 38 m without cold-water facial immersion to trigger the Mammalian Diving Reflex.
+- **WHEN:** Before and during deep breath-hold freediving beyond ~38 m (125 ft) where ambient pressure severely compresses lung air.
+- **WHY:** Without cold-water facial immersion triggering the Mammalian Diving Reflex, heart rate does not drop (down to 5 bpm in studies) to conserve O2, the spleen does not release O2-rich red blood cells, and peripheral blood does not shift into the lungs to push back against external pressure and prevent lung implosion past 38 m.
+- **PROOF:** Still Watching Netflix ("The Science of Freediving | The Deepest Breath") explaining why scientists pre-1960s predicted fatal lung implosion past 38 m (125 ft) until Raimondo Bucher's 39 m dive and the discovery of cold-water facial immersion triggering Mammalian Diving Reflex bradycardia, pulmonary blood shift, and splenic O2-rich RBC release. ([source](https://www.youtube.com/watch?v=re4HLHSIwW8))
+
 ### `SURV-003` — avalanche_terrain_assessment (`ENCYC`)
 - **DON'T:** DO NOT assume tightly packed, firm snow on a slope is stable against avalanches or treat avalanche risk as confined to winter and spring.
 - **WHEN:** Traversing slopes with an enduring snowpack in any season, especially when dense snow overlies a weak snowpack layer under precipitation or external triggers (human, animal, or seismic).
@@ -653,7 +719,7 @@
 - **WHY:** Giardia duodenalis cysts survive for nearly three months in cold water; once ingested, they cause steatorrhea, abdominal pain, malabsorption, dehydration, and weight loss lasting 2–6+ weeks after a 1–3 week incubation.
 - **PROOF:** Global epidemiological records reporting ~280 million symptomatic giardiasis cases in 2013 (up to 7% infection rates in developed and 30% in developing regions) driven by fecal-oral contamination and ~3-month cyst persistence in cold water. ([source](https://en.wikipedia.org/wiki/Giardiasis))
 
-## Tier A — Empirical Failure Modes & Postmortems (62)
+## Tier A — Empirical Failure Modes & Postmortems (67)
 
 ### `SURV-044` — backcountry_water_treatment (`PRIMARY`)
 - **DON'T:** DO NOT boil cloudy or sediment-laden water without pre-filtering particulates through tightly-woven fabric or a pump filter
@@ -1009,6 +1075,36 @@
 - **WHY:** Cold glacier terminus ice resists coning far better than warmer or aerated waterfall ice, so quoting a single kN figure masks whether the anchor failed by ice blowout, shaft bending, or hanger shear.
 - **PROOF:** HowNOT2 ("How did this happen?!? [part 3 & 4]"): practitioners note that "seeing just how it breaks is almost more important than the number" and warn that ice temperature and waterfall aeration change test validity. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
 
+### `SURV-190` — freediving_handsfree_progression (`PRIMARY`)
+- **DON'T:** DO NOT attempt hands-free swallowing equalization as a beginner freediver just to keep your hand off your nose for underwater photos
+- **WHEN:** Learning foundational freediving equalization or shooting underwater photos/videos before mastering advanced airway control.
+- **WHY:** Hands-free swallowing is an advanced technique with no manual nose-pinch pressure assist; beginners who adopt it prematurely for camera aesthetics cannot reliably pop their ears under rising water pressure.
+- **PROOF:** Gert Leroy (Breathe With Gert, "HANDS FREE Equalization: This Technique took me to 30m+"): explicitly cautions that swallowing equalization to 33m is an advanced technique not suited for beginner freedivers despite looking better on camera. ([source](https://www.youtube.com/watch?v=BvJU2aincxA))
+
+### `SURV-191` — freediving_handsfree_orientation (`PRIMARY`)
+- **DON'T:** NEVER attempt to learn or push deep (20m–30m+) hands-free swallowing equalization head-first before mastering it in a feet-first position
+- **WHEN:** Training hands-free equalization or descending past 15–20m without pinching the nose.
+- **WHY:** Because air rises due to gravity, feet-first positioning naturally floats air from the lungs into the throat and mouth; turning head-down keeps air trapped toward the lungs and starves the Eustachian tubes.
+- **PROOF:** Gert Leroy (Breathe With Gert): reached 33m at Nemo 33 feet-first using gravity-assisted air rise, whereas he had only taken head-first hands-free to 15–20m at Barracuda Lake and had never tried 30m+ head-first. ([source](https://www.youtube.com/watch?v=BvJU2aincxA))
+
+### `SURV-192` — freediving_handsfree_descent_rate (`PRIMARY`)
+- **DON'T:** DO NOT pull yourself rapidly down the dive line or descend fast while relying on hands-free swallowing equalization
+- **WHEN:** Descending on a vertical line to 30m+ using the saliva-swallow equalization method.
+- **WHY:** Swallowing equalization requires creating fresh saliva in the throat before every pop; pulling fast down the line outpaces saliva production, leaving you dry-throated and unable to equalize.
+- **PROOF:** Gert Leroy (Breathe With Gert, 33m Nemo 33 demonstration): deliberately descends very slowly without pulling down the line quickly because going fast eliminates the time needed to produce saliva after each equalization. ([source](https://www.youtube.com/watch?v=BvJU2aincxA))
+
+### `SURV-193` — freediving_saliva_swallow_depth (`PRIMARY`)
+- **DON'T:** DO NOT rely on effortless dry swallowing once descending past 10–20 meters without actively pooling saliva in your throat first
+- **WHEN:** Crossing the 10–20m depth threshold during a hands-free swallowing descent where equalization resistance increases.
+- **WHY:** Shallow depths (0–20m) require almost unnoticeable saliva, but deeper hydrostatic pressure makes swallowing impossible on an empty throat—without generating saliva first, the larynx cannot trigger Eustachian tube opening.
+- **PROOF:** Gert Leroy (Breathe With Gert): explains that in the first 10–20m he barely needs to make saliva, whereas deeper toward 33m he cannot swallow with nothing in his throat and must deliberately generate saliva before each larynx movement. ([source](https://www.youtube.com/watch?v=BvJU2aincxA))
+
+### `SURV-195` — freediving_thermal_equalization (`PRIMARY`)
+- **DON'T:** DO NOT expect warm-water, wetsuit-free hands-free equalization performance (e.g., 33m) to hold unchanged in cold water
+- **WHEN:** Moving hands-free equalization practice from warm indoor pools (like Nemo 33 in shorts) to cold open-water dive sites.
+- **WHY:** Cold water increases bodily tension and physiological resistance compared to warm wetsuit-free diving, directly making hands-free Eustachian-tube equalization noticeably harder at depth.
+- **PROOF:** Gert Leroy (Breathe With Gert): contrasts his 33m wetsuit-free, weightless Nemo 33 dive in warm water with cold water, noting equalization is consistently more challenging in cold conditions. ([source](https://www.youtube.com/watch?v=BvJU2aincxA))
+
 ### `SURV-047` — mountaineering_route_rigging (`ENCYC`)
 - **DON'T:** DO NOT commit a high-altitude summit push reliant solely on fixed rope lines anchored through an overhead serac or ice-avalanche choke point for the return descent.
 - **WHEN:** Ascending above a narrow overhead-ice constriction (such as K2's Bottleneck) where fixed lines serve as the descent corridor.
@@ -1027,7 +1123,7 @@
 - **WHY:** Multi-year ice entrapment turns micronutrient gaps and container contamination into slow, compounding physiological failure—scurvy, zinc deficiency/lead toxicity, and inadequate thermal insulation—leaving survivors physically depleted before an overland evacuation march even begins.
 - **PROOF:** Franklin's lost expedition (1845–1848): HMS Erebus and HMS Terror became icebound in Victoria Strait for over a year; inadequate clothing/nutrition, scurvy, hypothermia, starvation, and lead poisoning or zinc deficiency killed all 129 officers and men. ([source](https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (13)
+## Tier B — Behavioral, Cognitive & Social Mechanics (14)
 
 ### `SURV-053` — urban_travel_safety (`PRIMARY`)
 - **DON'T:** DO NOT walk barefoot on sun-heated pavement or urban streets expecting foot toughening alone to prevent injury
@@ -1106,3 +1202,9 @@
 - **WHEN:** Standing or moving on narrow ledges, cliff edges, or caving rebelays while clipped into an anchor below waist height.
 - **WHY:** Psychologically treating "clipped in" as equivalent to "safe from falling" causes climbers to step above foot-level bolts, turning a routine slip into an unarrested-feel 7–17 kN shock load capable of breaking backs, carabiners, or tethers.
 - **PROOF:** HowNOT2 warned after recording 6.59–17.38 kN drop forces that being clipped in gives a dangerous false sense of security, stressing that if your anchor is near your feet you must treat it seriously and use personal anchors only for positioning. ([source](https://www.youtube.com/watch?v=ZWaDh6-roMI))
+
+### `SURV-194` — freediving_equalization_psychology (`PRIMARY`)
+- **DON'T:** NEVER force a deep hands-free equalization dive when experiencing depth anxiety, mental stress, or physical tension
+- **WHEN:** Descending toward deeper target depths (20m–33m) using hands-free swallowing equalization.
+- **WHY:** Hands-free Eustachian-tube opening is strictly a byproduct of total relaxation; even minor tension or anxiety about depth locks the throat musculature and makes hands-free equalization fail completely.
+- **PROOF:** Gert Leroy (Breathe With Gert): emphasizes from 33m dives that if you feel even a little tense or anxious about depth, hands-free equalization is "almost impossible" and "simply not going to work." ([source](https://www.youtube.com/watch?v=BvJU2aincxA))

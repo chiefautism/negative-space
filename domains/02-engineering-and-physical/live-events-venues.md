@@ -1,9 +1,9 @@
-# Live Events, Festivals & Venues (`123` constraints)
+# Live Events, Festivals & Venues (`138` constraints)
 
 > Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (88)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (93)
 
 ### `EVENT-045` — event_security_contracting (`PRIMARY`)
 - **DON'T:** DO NOT assume outsourcing concert security to an independent contractor gives injured patrons a direct third-party-beneficiary claim against that contractor
@@ -419,6 +419,36 @@
 - **WHY:** While non-supervisory line personnel who testify they did not fire may be dismissed before jury submission for lack of individual proof, senior on-scene agency and detachment commanders remain exposed as trial defendants for the detachment's use of force.
 - **PROOF:** Burton v. Waller — MHP Inspector Lloyd Jones and overall detachment commander JPD Lt. Warren Magee remained defendants submitted to the jury despite not firing, whereas non-supervisory patrolmen who testified they did not fire were dropped for want of proof. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `EVENT-132` — transit_platform_wave_metering (`PRIMARY`)
+- **DON'T:** NEVER release an entire exiting venue crowd all at once into an adjacent rail station without wave metering or holding pens.
+- **WHEN:** Managing end-of-night departures from stadiums or narrow-corridor venues feeding constrained train stations and platforms.
+- **WHY:** Allowing too many patrons onto station platforms simultaneously creates dangerous overcrowding where passengers cannot board trains and risk being pushed onto the live rail lines; wave gating and holding pens (which cleared 15,000 people in ~45 minutes at the 2012 London Olympics) prevent platform crush.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on Wembley Stadium wave releases and the 2012 London Olympics holding-pen system moving 15,000 people through a narrow sidewalk and station entrance. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-135` — crowd_sway_and_surge_detection (`PRIMARY`)
+- **DON'T:** NEVER dismiss ocean-like crowd sway or a directional wave surge as harmless voluntary dancing or normal audience energy.
+- **WHEN:** Observing a dense standing crowd (such as near a stage front) where bodies begin circulating side-to-side, front-to-back, or lurching in a wave.
+- **WHY:** At high density, individual leans or stumbles transfer person-to-person into connected mass sway and one-directional surges; at that point people are no longer moving by choice and are propelled by external physical pressure toward barriers or collapses.
+- **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by Kaylee Hoot analyzing video of ocean-like crowd sway turning into a right-to-left surge and front-of-stage collapse. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
+
+### `EVENT-136` — progressive_crowd_collapse_prevention (`PRIMARY`)
+- **DON'T:** NEVER treat a single person falling inside a dense, pressurized crowd as an isolated slip that only affects that individual.
+- **WHEN:** Managing dense standing crowds experiencing sway, surge pressure, or high packing near stage barriers and walls.
+- **WHY:** A fallen person creates a void in the packed crowd mass that removes the physical counter-support keeping adjacent people upright, causing surrounding patrons to topple into the gap in a progressive crowd collapse and concentrate lethal weight on those underneath.
+- **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by Kaylee Hoot explaining progressive crowd collapse mechanics from void formation in a pressurized mass. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
+
+### `EVENT-137` — standing_compressive_asphyxiation (`PRIMARY`)
+- **DON'T:** NEVER assume a dense crowd is safe from fatal crush simply because patrons remain standing upright with nobody on the ground.
+- **WHEN:** Monitoring tightly packed crowds pinned against fixed barriers, walls, or opposing crowd pressure during surges or bottlenecks.
+- **WHY:** Sustained external pressure on the chest and abdomen while standing upright—or wedged against a barrier—prevents the lungs from expanding to breathe, causing fatal compressive asphyxiation without any fall or trampling occurring.
+- **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by Kaylee Hoot detailing standing crowd crush and compressive asphyxiation. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
+
+### `EVENT-138` — emergency_egress_bottleneck_control (`PRIMARY`)
+- **DON'T:** DO NOT allow doorways, corridors, or exit pinch points to slow evacuation flow below the pushing rate of an evacuating crowd.
+- **WHEN:** Designing or operating emergency egress routes for any indoor or enclosed gathering space where rapid evacuation may be triggered.
+- **WHY:** When exit flow stalls at a doorway or corridor bottleneck while people behind continue pushing to escape, patrons trapped in the pinch point suffer both from the primary emergency hazard and severe crowd compression injuries.
+- **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by Kaylee Hoot explaining emergency egress congestion and compression in doorways and corridors. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
+
 ### `EVENT-001` — destination_festival_operations (`ENCYC`)
 - **DON'T:** NEVER sell hundreds-to-thousands-of-dollars luxury festival packages on remote islands before physically provisioning villas, catering, security, medical care, and artist-relations logistics.
 - **WHEN:** When staging destination festivals in remote or island jurisdictions (e.g., Great Exuma) lacking off-the-shelf surge hospitality, medical, and security infrastructure.
@@ -533,7 +563,7 @@
 - **WHY:** Atmospheric chaos amplifies small initial-condition measurement errors exponentially with forecast lead time, causing single-run long-range predictions to miss severe weather events unless uncertainty is bounded by ensembles and model consensus
 - **PROOF:** Numerical weather-prediction error-growth principles (chaotic atmospheric dynamics and initial-condition measurement errors degrade accuracy with forecast range, requiring ensembles and model consensus) ([source](https://en.wikipedia.org/wiki/Weather_forecasting))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (42)
 
 ### `EVENT-037` — crowd_density_agency_loss (`PRIMARY`)
 - **DON'T:** NEVER rely on attendee self-restraint, verbal warnings, or anti-pushing etiquette to prevent crowd crushes in packed corridors or gathering spaces.
@@ -643,6 +673,54 @@
 - **WHY:** Treating a recent wind-induced stage collapse as an unrelated fluke rather than a trigger for extra stabilization and load restrictions leaves identical truss-and-tarpaulin vulnerabilities exposed when the next severe front arrives.
 - **PROOF:** Despite another stage having collapsed from strong winds just one month earlier, crews at the August 13, 2011 Indiana State Fair suspended heavy equipment from the temporary truss roof and relied solely on wire guy lines with no extra wind precautions. ([source](https://www.youtube.com/watch?v=EXOqzV9Z1L8))
 
+### `EVENT-124` — venue_arrivals_curve_engineering (`PRIMARY`)
+- **DON'T:** DO NOT let event attendees arrive in a late pre-start spike without pre-show fan zones or on-site activities to pull crowds in early.
+- **WHEN:** Planning ingress schedules for major stadium or festival events, especially American football games where tailgating delays gate entry.
+- **WHY:** Everyone arrives uniformly only in theory; tailgating and unincentivized early entry compress tens of thousands of arrivals into a narrow pre-kickoff window, overwhelming screening gates and sacrificing pre-event concession revenue.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on flattening the arrivals curve at American football games using on-site fan zones. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-127` — entry_queue_geometry (`PRIMARY`)
+- **DON'T:** DO NOT deploy pure parallel multi-lane queues when sufficient footprint exists for an S-shaped serpentine hybrid queue feeding short server lanes.
+- **WHEN:** Designing multi-server ticket or security screening lanes at large venues with adequate queuing footprint.
+- **WHY:** Pure multiple-lane queues trigger indecision at entry as patrons try to guess which lane moves faster and then hop between lanes; an S-shaped single-to-short-lane hybrid preserves queue equality while keeping every server continuously fed.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett comparing multiple-lane queues against the Disney-style S-shaped hybrid system. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-128` — concession_stand_flow_design (`PRIMARY`)
+- **DON'T:** DO NOT design concession stand approaches that cause customers to circulate around the stand instead of pulling them in along a straight line.
+- **WHEN:** Laying out food and beverage stands and concourse sightlines inside high-volume stadiums or event venues.
+- **WHY:** Without big signage and direct straight-line approaches, patrons hesitate and circulate around the concourse, creating cross-traffic congestion and cutting stand throughput during short intermission windows.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on stadium concession stand signage and straight-line approach geometry. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-129` — concession_menu_throughput (`PRIMARY`)
+- **DON'T:** NEVER overload stadium or festival concession menus with excessive food and drink choices during compressed intermission sales windows.
+- **WHEN:** Setting concession menu boards and drink options for halftime or intermission rushes where wait time caps total revenue.
+- **WHY:** Too many choices force customer hesitation at the counter and slow server fulfillment; cutting counter wait time from 60 seconds down to 30 seconds effectively doubles sales capacity in the same burst window.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett demonstrating how simpler menus and cutting wait time from 60s to 30s double concession sales. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-130` — concession_beverage_dispensing (`PRIMARY`)
+- **DON'T:** DO NOT tie concession servers to manual drink pours that block parallel tasks when bottoms-up taps can shave 5 to 15 seconds per transaction.
+- **WHEN:** Equipping high-volume stadium beverage stands that face intense halftime or intermission queue spikes.
+- **WHY:** Manual pouring prevents staff from assembling orders or taking payment while a cup fills, whereas automated bottoms-up taps let servers perform other tasks simultaneously and recover 5 to 15 seconds per transaction across peak demand.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on bottoms-up beer taps shaving 5–15 seconds off stadium transactions. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-131` — post_event_egress_dispersal (`PRIMARY`)
+- **DON'T:** DO NOT funnel all exiting spectators directly toward a single primary transit station without slowing crossings and alternate dispersal exits.
+- **WHEN:** Planning post-event egress routes from large outdoor parks or venues located near a major subway or rail station.
+- **WHY:** Unthrottled direct egress lets the entire crowd steam straight to the nearest station and stall in a massive external queue; island crossings slow flow while side exits split crowds along alternate streets and local venues.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on Hyde Park egress using island crossings and side exits to divert crowds away from Marble Arch Station toward Park Lane and the West End. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-133` — small_venue_crowd_risk_assessment (`PRIMARY`)
+- **DON'T:** DO NOT skip crowd-management risk controls just because total attendance is small rather than a 100,000-person stadium or festival.
+- **WHEN:** Evaluating safety requirements for smaller gatherings, indoor rooms, doorways, or tight gathering areas.
+- **WHY:** Crowd risk is governed by space constraint and shared movement, not raw headcount; a small group packed into a constrained room or corridor can generate hazardous crowd forces while a huge crowd in an open field does not.
+- **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by safety technician Kaylee Hoot explaining why small constrained groups still behave as hazardous crowds. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
+
+### `EVENT-134` — localized_crowd_density_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT judge crowd safety by average venue-wide density when localized pockets have lost sightlines and space to step aside or change direction.
+- **WHEN:** Monitoring active crowds inside large venues, festivals, or concourses where open perimeter space remains available.
+- **WHY:** Even inside a large area, patrons packed tightly enough to lose personal space, visibility, and independent direction changes transition into interdependent movement where one person's shift directly forces neighbors to move.
+- **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by Kaylee Hoot distinguishing localized spatial restriction and interdependent movement from venue-wide size. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
+
 ### `EVENT-020` — acoustic_zoning_and_site_planning (`ENCYC`)
 - **DON'T:** DO NOT co-locate high-decibel noise sources—such as loud outdoor music or unbuffered electrical generators—directly adjacent to residential zones.
 - **WHEN:** During urban venue siting, stage orientation, and generator placement where entertainment or industrial footprints border residential housing.
@@ -739,7 +817,19 @@
 - **WHY:** Unnotified host cities publicly disavow the event as unauthorized and unknown, collapsing buyer and partner viability and forcing cancellation weeks before the advertised dates.
 - **PROOF:** 2025 "Fyre 2" cancellation (tickets went on sale in February 2025 for May 30–June 2, 2025; on April 4, 2025, two Mexican cities including Playa del Carmen denied the festival was occurring and stated they had no knowledge of it; dates were cancelled on April 16, 2025). ([source](https://en.wikipedia.org/wiki/Fyre_Festival))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+
+### `EVENT-125` — entry_queue_progress_psychology (`PRIMARY`)
+- **DON'T:** DO NOT leave an entry or screening queue stalled stationary with no visible movement or indication of when patrons will exit the line.
+- **WHEN:** Managing high-volume venue ingress where security screening slows throughput and patrons must wait in dense entry queues.
+- **WHY:** Once patrons are stuck stationary without perceived progress or an exit cue, frustration spreads through the crowd like a hive mind, escalating restlessness and aggressive pushing.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on keeping entry queues moving to prevent hive-mind frustration. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
+
+### `EVENT-126` — entry_queue_geometry (`PRIMARY`)
+- **DON'T:** NEVER default to an unstructured, disorganized open queue in tight spaces if service fairness and aggression control are required.
+- **WHEN:** Configuring venue entry or service queues inside constrained footprints where space is limited.
+- **WHY:** While an unstructured crowd pack uses minimal floor space, it destroys equality of service and systematically rewards the most aggressive attendees who push toward the front.
+- **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett contrasting disorganized tight-space queues against structured lanes. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
 
 ### `EVENT-036` — crisis_communications_and_investigations (`ENCYC`)
 - **DON'T:** NEVER brief the press with false claims blaming spectator hooliganism or drunkenness to cover up crowd-control command errors after a venue crush.

@@ -1,9 +1,9 @@
-# Archival Decay & Conservation (`103` constraints)
+# Archival Decay & Conservation (`152` constraints)
 
 > Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (95)
 
 ### `ARCHIVE-057` — provenance_nazi_era_screening (`PRIMARY`)
 - **DON'T:** NEVER restrict Nazi-era museum provenance screening to Jewish-owned collections or post-1938 direct state confiscations.
@@ -257,6 +257,180 @@
 - **WHY:** Surrendering estate-possessed artworks without documented proof of the claimant's ownership violates the executor's fiduciary duty to verify asset title before dispersing estate property, exposing the estate to wrongful-distribution liability.
 - **PROOF:** In Re Estate of Judd, 8 S.W.3d 436 (Tex. App.—El Paso 1999, reh'g overruled 2000-01-26; executor Flavin Judd's August 13, 1997 fiduciary demand response) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `ARCHIVE-104` — canvas_hot_table_lining (`PRIMARY`)
+- **DON'T:** NEVER place a two-piece stitched canvas onto a vacuum hot table or apply an interleafed lining without first paring the protruding verso seam and stitching flush.
+- **WHEN:** Preparing a multi-piece stitched canvas painting for vacuum hot-table flattening and interleafed lining.
+- **WHY:** Heat and vacuum pressure on the hot table drive the raised verso seam and stitching forward through the canvas weave, permanently embossing the seam texture onto the front paint surface where it cannot be undone.
+- **PROOF:** Baumgartner Restoration ('The Conservator, The Apprentice, and The Problem Part 2') warning that putting an unflattened two-piece stitched canvas on the hot table before interleafing pushes the protruding back seam through to the front as a fatal, irreversible mistake. ([source](https://www.youtube.com/watch?v=1fyTUJmk0lg))
+
+### `ARCHIVE-105` — canvas_seam_excision (`PRIMARY`)
+- **DON'T:** NEVER remove a heavy Washi Kozo structural facing from the front of a painting before cutting out a stitched verso canvas seam or before completing the hot-table and lining treatments.
+- **WHEN:** Excising a raised stitched seam across a multi-piece canvas prior to hot-table treatment and lining.
+- **WHY:** Once the stitches and excess selvage are pared away, the two canvas halves are structurally detached and held together solely by the paint film and the Washi Kozo facing; removing the facing prematurely causes the painting to come apart during handling and transfer.
+- **PROOF:** Baumgartner Restoration ('The Conservator, The Apprentice, and The Problem Part 2') explaining that removing the heavy Washi Kozo facing before seam excision and lining strips away the only structural guardrail holding the two separated canvas panels together. ([source](https://www.youtube.com/watch?v=1fyTUJmk0lg))
+
+### `ARCHIVE-106` — canvas_hot_table_lining (`PRIMARY`)
+- **DON'T:** DO NOT skip final tactile and visual inspection for residual glue spots, knots, or canvas slubs on the verso before transferring a painting to the hot table.
+- **WHEN:** Finalizing verso scraping and cleanup prior to vacuum hot-table flattening or lining.
+- **WHY:** Even a tiny residual dot of dried adhesive or a raised weave slub acts as a rigid point load under vacuum pressure and heat, telegraphing forward and creating a permanent deformation on the front paint surface.
+- **PROOF:** Baumgartner Restoration ('The Conservator, The Apprentice, and The Problem Part 2') performing multiple dustpan passes and hand-checking across the scraped canvas back because even a tiny leftover piece of glue will deform the front of the painting in the next step. ([source](https://www.youtube.com/watch?v=1fyTUJmk0lg))
+
+### `ARCHIVE-107` — canvas_hot_table_lining (`PRIMARY`)
+- **DON'T:** NEVER place a canvas retaining residual rabbit-skin glue or glue sizing directly onto blotter paper during a heat-and-moisture hot-table treatment without an interposed breathable release film.
+- **WHEN:** Flattening planar distortions on a hot table using moisture, heat, and pressure after scraping rabbit-skin glue off a canvas.
+- **WHY:** Moisture and heat reactivate the remaining thin glue layer and internal canvas sizing, bonding the blotter paper directly onto the back of the painting; a breathable release film is required to pass air and moisture while preventing adhesion.
+- **PROOF:** Baumgartner Restoration ('The Conservator, The Apprentice, and The Problem Part 2') explaining why stitched blotter paper cannot directly contact a canvas with residual rabbit-skin glue on the hot table without interposing a green breathable release film. ([source](https://www.youtube.com/watch?v=1fyTUJmk0lg))
+
+### `ARCHIVE-108` — canvas_glue_removal (`PRIMARY`)
+- **DON'T:** NEVER assume cotton canvas underneath old water-based glue remains structurally intact before mechanically scraping the adhesive off.
+- **WHEN:** Evaluating and scraping historical water-based lining or sizing glue from the verso of a cotton canvas painting.
+- **WHY:** Prolonged exposure to water-based glues unravels and weakens cotton strands, so removing the rigid dried glue crust that was supporting the weakened fibers can cause the underlying cotton fabric to disintegrate.
+- **PROOF:** Baumgartner Restoration ('The Conservator, The Apprentice, and The Problem Part 2') noting after 20 hours of scraping that water-based glues unravel cotton canvas strands so the fabric often deteriorates as soon as the glue is removed. ([source](https://www.youtube.com/watch?v=1fyTUJmk0lg))
+
+### `ARCHIVE-109` — canvas_seam_excision (`PRIMARY`)
+- **DON'T:** DO NOT cut through the main canvas plane with a scalpel when reducing a raised verso seam; pare away only the stitching threads and excess overlapping selvage.
+- **WHEN:** Using a scalpel on the verso of a faced painting to level a raised two-piece canvas seam.
+- **WHY:** Cutting out the primary canvas fabric rather than shaving down the protruding selvage and stitching is irreversible, widens the structural gap between panels, and risks severing the paint and facing bridge.
+- **PROOF:** Baumgartner Restoration ('The Conservator, The Apprentice, and The Problem Part 2') emphasizing during scalpel surgery on the seam that the goal is only to flush off the stitching and selvage mass slowly rather than cutting out original canvas. ([source](https://www.youtube.com/watch?v=1fyTUJmk0lg))
+
+### `ARCHIVE-112` — canvas_verso_cleaning (`PRIMARY`)
+- **DON'T:** NEVER vacuum dust and grime off the back of a canvas painting without first verifying there is no flaking paint, tearing, holes, or deteriorated fabric.
+- **WHEN:** Removing accumulated dust and dirt from the verso of a painting during initial dry cleaning.
+- **WHY:** Vacuum suction across an unstable, torn, or flaking canvas pulls loose paint flakes through cracks or tears and rips fragile, degraded textile fibers.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') explicitly confirming the back of the portrait had no flaking, tears, holes, or deteriorated canvas before switching from a bristle brush to a vacuum. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-115` — overpaint_removal_consolidation (`PRIMARY`)
+- **DON'T:** NEVER begin solvent removal of heavy, widespread overpaint before consolidating and securing an obscured original paint layer whose flaking state cannot be seen.
+- **WHEN:** Preparing to strip thick overpaint covering an unknown or potentially fragile original paint layer.
+- **WHY:** Solvent swelling and mechanical swab agitation during overpaint removal can lift and carry away loose or brittle original paint flakes underneath; pre-consolidating via adhesive impregnation locks the original paint down prior to cleaning.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') performing full adhesive impregnation on the hot table before cleaning an aggressively overpainted portrait specifically to prevent original paint losses during overpaint removal. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-116` — hot_table_impregnation (`PRIMARY`)
+- **DON'T:** NEVER run an adhesive impregnation cycle inside a vacuum Mylar hot-table envelope without placing release film on both the top and bottom of the canvas.
+- **WHEN:** Activating impregnating adhesive on a canvas inside a Mylar vacuum envelope on a heated hot table.
+- **WHY:** When the impregnating adhesive liquefies under heat and penetrates through the canvas, any unlined contact causes the painting to bond permanently to the hot table bed below or the Mylar vacuum sheet above.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') sandwiching the adhesive-impregnated portrait between release films on both top and bottom inside the Mylar envelope before drawing vacuum and raising heat. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-120` — varnish_and_coating_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT assume a yellowed or browned surface coating is aged natural resin varnish and begin bulk solvent cleaning without first performing spot tests on the coating layer.
+- **WHEN:** Evaluating a darkened, yellowed, or browned painting upon intake before choosing a cleaning or varnish-removal method.
+- **WHY:** Synthetic coatings like polyurethane mimic the yellowed, aged appearance of natural resin varnish visually, so applying standard varnish solvents blindly fails to dissolve the film or forces escalation to aggressive chemicals that attack the underlying paint.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') noticed the painting did not look right for Alten despite appearing covered in yellowed/browned natural resin varnish, and spot-testing revealed it was actually irreversible polyurethane. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-121` — varnish_and_protective_coatings (`PRIMARY`)
+- **DON'T:** NEVER coat a canvas or oil painting with polyurethane or other non-reversible synthetic coatings as a protective varnish.
+- **WHEN:** Varnishing or finishing any oil or canvas painting during restoration or post-treatment sealing.
+- **WHY:** Polyurethane is chemically irreversible and forms a tough mechanical bond across impasto ridges and brushstroke crevices; later removal requires chemicals aggressive enough to damage the painting or mechanical scraping that tears original pigment off the surface.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') showed that a previous party's polyurethane coating locked into every impasto crevice, forcing hours of risky mechanical scraping that still pulled away flecks of original brown paint. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-122` — irreversible_coating_removal (`PRIMARY`)
+- **DON'T:** NEVER coat a painting with industrial-grade paint stripper overnight or use power tools like a random orbital sander to remove polyurethane from a canvas painting.
+- **WHEN:** Attempting to remove cured, non-reversible polyurethane or heavy synthetic coatings from a painting on canvas.
+- **WHY:** Unlike solid wood furniture, a painting consists of thin, fragile ground and pigment layers atop raw woven canvas; soaking in industrial stripper or abrading with a random orbital sander strips straight through the paint film and destroys the artwork down to bare fabric.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') explicitly contrasted wood refinishing with canvas conservation, warning that overnight industrial strippers or random orbital sanders leave only bare canvas. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-126` — mechanical_coating_removal (`PRIMARY`)
+- **DON'T:** DO NOT keep cold-chipping polyurethane with a scalpel once you reach zones where it pulls away original paint; switch to controlled heat softening to peel it back.
+- **WHEN:** Removing polyurethane across heterogeneous paint passages where some pigments/areas lack an underlying grime release barrier and bond tightly.
+- **WHY:** When polyurethane is cold and brittle and bonded directly to the paint film rather than an intervening grime/varnish layer, mechanical wedging transfers fracture stress into the pigment-binder matrix and tears islands of original paint off the canvas.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') found the brown passages bonded far more tightly than the sky or figures, lifting original brown paint during cold chipping, and switched to a hot air pencil to soften and peel those zones with fewer losses. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-127` — thermal_coating_removal (`PRIMARY`)
+- **DON'T:** NEVER run a hot air pencil near its upper temperature capacity (up to 1,000°) when softening polyurethane on a painting; use only relatively low heat near the lower end (~120° range).
+- **WHEN:** Using a superheated airstream hot air pencil to soften stubborn polyurethane bonds for peeling on a canvas painting.
+- **WHY:** A hot air pencil operating toward 1,000° projects superheated air capable of instantly melting or scorching oil paint, varnish, and canvas fibers as well as burning the conservator's hands.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') noted his hot air pencil ranges from ~120° to ~1,000° and warned that running near 1,000° would both melt the painting and burn the conservator. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-128` — rigid_backing_unmounting (`PRIMARY`)
+- **DON'T:** NEVER separate a canvas painting from a rigid backing board (such as plywood) without first applying a protective facing (e.g., washi kozo paper with a reversible adhesive) to the front paint layer.
+- **WHEN:** Detaching a canvas painting that has been glued or mounted onto a rigid secondary board like 1/4-inch plywood.
+- **WHY:** Flexing and mechanical prying during backing separation can dislodge weakened or cleaved paint flakes; without a dried facing tissue holding every fragment in register on the front, detached paint chips fall away and are permanently lost.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') faced the Alten painting with washi kozo and reversible adhesive and waited for it to dry before attempting to detach the canvas from its 1/4-inch plywood mount. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-132` — vacuum_hot_table_flattening (`PRIMARY`)
+- **DON'T:** NEVER pull a moisture-and-heat flattened canvas painting off the hot table and leave it unweighted or unpadded; cool it first, interleave protective felt, and press under weights for several days.
+- **WHEN:** Completing a moisture, heat, and pressure treatment on a heated vacuum table to relax canvas waves and planar distortions.
+- **WHY:** Releasing a warm, moisture-relaxed canvas directly to ambient air causes rapid, uneven drying and shrinkage that brings distortions back, while pressing directly with rigid weights without felt crushes surface impasto and texture variations.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved') cooled the canvas after moisture-heat-pressure hot-table flattening, removed it from the envelope, and pressed it under felt and cinder-block weights for several days to acclimatize to studio relative humidity and prevent distortion rebound. ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-133` — canvas_consolidation_impregnation (`PRIMARY`)
+- **DON'T:** DO NOT apply synthetic reversible consolidant adhesive unevenly on the verso, run the vacuum-table impregnation pass before it dries, or introduce moisture during the impregnation pass.
+- **WHEN:** Impregnating a canvas structurally weakened by prior glue exposure with a synthetic reversible adhesive on a heated vacuum table.
+- **WHY:** Uneven adhesive distribution creates stiff/soft spots and planar distortion, premature pressing traps wet adhesive inconsistently, and adding moisture or skipping full vacuum air evacuation prevents uniform penetration of the dry adhesive into the canvas weave.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved') rolled a thin, critically even layer of synthetic reversible adhesive onto the adhesive-weakened Inness canvas, let it dry completely, and then ran a second hot-table cycle using heat and vacuum pressure in the absence of moisture to force the adhesive into the weave. ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-134` — varnish_removal_solvent_testing (`PRIMARY`)
+- **DON'T:** NEVER begin removing aged natural resin varnish across the main composition without first testing a suite of solvents in a small, inconspicuous corner area.
+- **WHEN:** Cleaning thick, discolored natural resin varnish (such as dammar) off an oil painting whose pigment and glaze sensitivity is unknown.
+- **WHY:** Aged natural resins and underlying oil glazes or unfinished artist passages have narrow, pigment-dependent solubility windows; starting in central focal areas without corner calibration risks softening, blanching, or stripping original paint before safe solvent mixtures are confirmed.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved') pre-tested a suite of solvents in the upper right-hand corner of the George Inness landscape before using small swabs to lift the thick, discolored dammar varnish across the scene. ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-136` — canvas_strip_lining (`PRIMARY`)
+- **DON'T:** DO NOT leave a heat-activated Belgian linen strip lining to cool unpressed after ironing it onto a canvas edge
+- **WHEN:** Creating new tacking edges on a relined or trimmed canvas using heat-activated film adhesive and an iron
+- **WHY:** Thermal expansion and adhesive cooling tension pull unevenly on the original canvas weave, locking permanent ripples and planar distortions into the perimeter if not held flat under a weighted clapper board while cooling.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved'), where after ironing heat-activated film adhesive and frayed Belgian linen tacking edges, a weighted board clapper is immediately applied to keep the canvas flat ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-138` — canvas_stretcher_assembly (`PRIMARY`)
+- **DON'T:** NEVER drive wooden expansion keys into floating mortise joints without tethering them to a stretcher tack with fishing line
+- **WHEN:** Expanding and tensioning a custom-built keyed wooden stretcher after tacking a conserved canvas into place
+- **WHY:** Over time, seasonal wood shrinkage or vibration loosens un-tethered keys, causing them to drop out of the mortise slots and wedge between the lower stretcher bar and the back of the canvas, creating a localized bulge and paint stress.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved'), where wooden keys in the floating mortise joints are threaded through pre-drilled holes with fishing line tied to a tack on the stretcher support ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-139` — conservation_inpainting (`PRIMARY`)
+- **DON'T:** NEVER use oil-based paint for retouching losses during painting conservation
+- **WHEN:** Inpainting areas of paint loss after cleaning old varnish and prior restorations off an oil painting
+- **WHY:** Oil paint cross-links into an insoluble film and discolors over time just like the original medium, making it impossible to remove later without exposing the surrounding original paint to harsh solvents or mechanical damage, whereas non-oil conservation pigments remain safely reversible.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved' and 'The Assassination of Archimedes'), rejecting prior oil-paint retouching in favor of oil-free, reversible archival conservation pigments ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-143` — painting_support_mounting (`PRIMARY`)
+- **DON'T:** NEVER glue an oil-on-paper painting directly onto a solid wooden panel support
+- **WHEN:** Mounting or stabilizing a fragile oil-on-paper painting for long-term display or framing
+- **WHY:** Solid wood expands and contracts anisotropically with ambient humidity swings while paper responds differently, transferring shear stress across the glue line that buckles, ripples, and tears both the paper substrate and the brittle oil film.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), where an oil-on-paper work glued to wood developed severe waves, ripples, and tears from wood movement and had to be transferred to acid-free museum board ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-145` — varnish_cleaning_pigment_safety (`PRIMARY`)
+- **DON'T:** NEVER sweep solvent-cleaning swabs across multiple different paint colors in a single pass
+- **WHEN:** Testing and removing old discolored varnish with organic solvents on a multi-colored historic painting
+- **WHY:** Different pigments and paint mixtures exhibit drastically different solvent sensitivities and fugitive behaviors; crossing color boundaries risks instantly dissolving or blanching a vulnerable pigment that cannot withstand the solvent needed for an adjacent hue.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), isolating cleaning strictly to small concentrated zones of like color such as the predominantly white/black/brown sleeve ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-146` — structural_facing_protection (`PRIMARY`)
+- **DON'T:** NEVER mechanically thin or remove a rigid panel backing without first facing the entire paint surface
+- **WHEN:** Preparing a panel-mounted painting for wood-removal operations involving clamping, routing, planing, or chiseling from the reverse
+- **WHY:** Reverse wood removal subjects the artwork to heavy handling, vibration, friction, and flexing tension; without a rigidifying facing holding the paint film in place, loose flakes detach and the face gets scuffed or crushed.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), applying reversible heat-activated adhesive, Japanese tissue, and Belgian linen facing before mounting the panel to MDF and routing off the wood ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-147` — structural_facing_layering (`PRIMARY`)
+- **DON'T:** NEVER adhere a Belgian linen facing directly onto a fragile paint film without an underlying Japanese tissue buffer layer
+- **WHEN:** Constructing a protective structural facing on a painting prior to intensive reverse panel or backing removal
+- **WHY:** Peeling stiff Belgian linen with a solvent and scalpel exerts sharp localized pull; without an intervening Japanese tissue layer isolating the paint film, removing the coarse linen risks lifting, tearing, or gouging original paint.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), laying Japanese tissue directly onto the paint with reversible adhesive and placing Belgian linen on top so scalpel-assisted linen removal stays off the paint film ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-148` — wood_panel_removal_routing (`PRIMARY`)
+- **DON'T:** NEVER plunge a powered router clearing bit closer than 1 to 2 millimeters to the paper-wood glue line
+- **WHEN:** Bulk-removing a rigid wooden panel backing from an oil-on-paper painting using a jig-mounted router clearing bit
+- **WHY:** A spinning router bit provides no tactile feedback for minor panel warp or glue-line depth variations; routing past the 1–2 mm safety margin risks instantly shredding through the thin paper and destroying the paint layer on the reverse.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), using a router in an aluminum jig over MDF to bulk-remove wood while deliberately stopping 1–2 mm short of the paper substrate ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-149` — wood_panel_removal_hand_tools (`PRIMARY`)
+- **DON'T:** DO NOT continue using chisels or hand planes once remaining wood backing is thinned to about 1/64 inch (playing-card thickness)
+- **WHEN:** Removing the final 1–2 mm of wooden panel backing from a delicate paper painting when solvents fail to soften the adhesive
+- **WHY:** Below 1/64 inch, wood grain splinters unpredictably under the wider bevel and thrust of hand planes or chisels, easily snagging and slicing straight through the delicate paper substrate into the paint film on the opposite side.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), switching from hand planes and chisels to a scalpel at ~1/64 inch after solvents failed to soften the glue holding wood to paper ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-150` — paper_lining_adhesion (`PRIMARY`)
+- **DON'T:** DO NOT wear gloves when adhering Kozo Japanese tissue to a freshly exposed fragile paper painting back
+- **WHEN:** Lining the exposed reverse of a newly de-panelled oil-on-paper painting with Kozo Japanese tissue paper for support
+- **WHY:** Gloves insulate your fingers and prevent natural hand warmth from driving uniform moisture/thermal expansion across both sheets, causing differential expansion that traps permanent wrinkles and ripples into the fragile paper artwork.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), explicitly explaining working bare-handed when applying Kozo tissue so hand warmth lets the paper expand evenly on both sides ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-151` — structural_facing_removal (`PRIMARY`)
+- **DON'T:** NEVER remove the protective front facing before structurally reinforcing the newly exposed paper backing
+- **WHEN:** Transitioning from reverse wood-and-adhesive removal back to uncovering the front paint surface of an oil-on-paper work
+- **WHY:** Once the wood panel and adhesive residue are scraped away, the bare paper and brittle oil film have almost no tensile strength and will tear, crease, or deform under the solvent softening and mechanical peeling of facing removal.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), adhering a Kozo tissue backing layer to the cleaned paper reverse before applying solvent and scalpel to peel off the front Belgian linen and tissue facing ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
 ### `ARCHIVE-001` — archaeological_documentation (`ENCYC`)
 - **DON'T:** DO NOT conflate archaeological provenience with provenance or omit three-dimensional findspot coordinates during excavation
 - **WHEN:** Excavation and cataloging of archaeological or paleontological artifacts
@@ -401,7 +575,7 @@
 - **WHY:** Without documented provenance comparable to a legal chain of custody, the institution cannot establish moral or legal validity of title against looted-art restitution claims
 - **PROOF:** Proactive museum provenance registers for art transferred in Nazi-controlled Europe before/during WWII, illegally exported African art, and looted antiquities from Iraq and Syria ([source](https://en.wikipedia.org/wiki/Provenance))
 
-## Tier A — Empirical Failure Modes & Postmortems (35)
+## Tier A — Empirical Failure Modes & Postmortems (53)
 
 ### `ARCHIVE-042` — oais_repository_certification (`PRIMARY`)
 - **DON'T:** DO NOT treat top-down OAIS reference-model conformance certification as sufficient proof of long-term digital accessibility.
@@ -523,6 +697,114 @@
 - **WHY:** Testing exclusively on mainstream browsers leaves museum interfaces unverified against specialist assistive browsers and formal accessibility/validation standards, leaving online collections inaccessible to disabled visitors even when physical gallery access is legally compliant.
 - **PROOF:** Disabled Access for Museum Websites: survey of museum websites found most test HCI only with major browsers rather than specialist browsers or accessibility and validation standards, leaving online disabled access unmet despite physical access compliance. ([source](http://arxiv.org/abs/cs/0308005v2))
 
+### `ARCHIVE-110` — painting_unstretching_preservation (`PRIMARY`)
+- **DON'T:** DO NOT cut off original canvas tacking edges to save time when removing a painting from a stretcher riddled with staples and rusted tacks.
+- **WHEN:** Detaching a canvas painting from a damaged stretcher during restoration disassembly.
+- **WHY:** Severing the tacking margins permanently destroys original historical canvas material and eliminates the gripping margin needed to safely re-stretch the painting onto its repaired support.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') pulling every rusted tack and staple individually from an oval portrait to preserve the original canvas tacking edge rather than taking the shortcut of cutting it off. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-111` — canvas_mounting_fasteners (`PRIMARY`)
+- **DON'T:** NEVER secure a restored canvas painting to a wooden stretcher using staples instead of proper conservation mounting fasteners.
+- **WHEN:** Mounting or re-stretching a canvas painting onto its wooden stretcher.
+- **WHY:** Staples corrode over time, tear and damage surrounding canvas fibers, and create severe tearing hazards for original tacking edges during future removal.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') calling out staples as destructive hackery after having to carefully extract rusted tacks and staples from the tacking edge of an oval portrait. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-113` — painting_stretcher_restoration (`PRIMARY`)
+- **DON'T:** DO NOT discard and replace a broken original stretcher—especially custom geometry such as an oval support—when its split wooden members can be repaired.
+- **WHEN:** Assessing a wooden painting stretcher that has broken in multiple places during restoration.
+- **WHY:** Discarding the original stretcher destroys historical support provenance and incurs steep custom fabrication expenses for non-rectangular shapes like ovals, even though cleaned and glued wood joints restore full structural strength.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') preserving and repairing a multi-split original oval stretcher rather than replacing it, noting both historical value and the high cost of fabricating new oval supports. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-114` — painting_stretcher_restoration (`PRIMARY`)
+- **DON'T:** NEVER drive nails, screws, tacks, or brads into split wooden stretcher joints to hold repairs together instead of clamping clean, well-glued wood-to-wood faces.
+- **WHEN:** Rejoining split wooden members of a broken original painting stretcher.
+- **WHY:** A properly cleaned and clamped wood glue joint is as strong as or stronger than the wood itself; mechanical fasteners add complexity without structural value and risk splitting aged stretcher timber.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') extracting six different types of nails, tacks, screws, and brads from a broken oval stretcher and repairing the splits strictly with cleaned, glue-saturated clamped joints. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-117` — painting_retouching_ethics (`PRIMARY`)
+- **DON'T:** NEVER apply broad, sloppy overpaint across intact original brushwork or over uncleaned, discolored varnish instead of cleaning first and confining retouching strictly to actual losses.
+- **WHEN:** Compensating for damage or discoloration on a varnished oil painting during restoration.
+- **WHY:** Overpainting uncleaned varnish traps degraded yellow-brown coatings underneath, muddles delicate original brushwork with fuzzy, heavy-handed paint, and obliterates the authentic color palette with arbitrary repainting.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') uncovering intact light greens, purples, and pinks underneath thick muddy brown/green overpaint and uncleaned oxidized varnish on an overpainted portrait. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-118` — inpainting_and_retouching_ethics (`PRIMARY`)
+- **DON'T:** NEVER broadly overpaint surrounding original passages such as clothing, hair, or facial features to conceal minor pinpoint losses; restrict retouching strictly to actual areas of loss using a fine brush.
+- **WHEN:** Retouching localized paint losses or crackle on a historic portrait or figurative oil painting after cleaning.
+- **WHY:** Sloppy, broad overpainting obliterates thin original glazing, drapery ripples, and surface texture, while mismatched color and heavy-handed brushwork around eyes and mouths physically alter the sitter's expression and falsify the artist's original hand.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') documented prior heavy-handed black overpainting over minor hair losses (solvable with 15 minutes of fine-brush retouching), shapeless black overpaint hiding fabric texture/wrinkles, and sloppy facial retouching that altered the sitter's smile and ruined the delicacy of her eyes. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-119` — canvas_structural_stabilization (`PRIMARY`)
+- **DON'T:** DO NOT re-mount or re-tension a canvas painting onto its stretcher or support when the tacking edges are frayed and coming apart without first stabilizing and reinforcing them (e.g., via strip-lining).
+- **WHEN:** Preparing a painting with frayed, deteriorating tacking margins for re-stretching onto a wooden stretcher or support.
+- **WHY:** Degraded, fraying tacking edges lack the tensile integrity to hold staples or tacks under re-stretching tension, causing the edge fabric to tear further and fail to support the painting structurally.
+- **PROOF:** Baumgartner Restoration ('Art Restoration Fail - Round Too') refused to put the portrait back on its support until strip-lining the frayed, disintegrating tacking edge because it could no longer safely bear tension. ([source](https://www.youtube.com/watch?v=EWsjGj4MPuA))
+
+### `ARCHIVE-124` — mechanical_coating_removal (`PRIMARY`)
+- **DON'T:** DO NOT press or drag the sharp cutting edge of a scalpel directly against the paint layer when mechanically removing polyurethane; angle the blade as a shallow wedge to slide underneath and chip it up.
+- **WHEN:** Mechanically removing brittle polyurethane over a dirty or previously varnished oil painting using a surgical scalpel.
+- **WHY:** Direct edge-on scraping slices straight into textured impasto and original paint peaks, whereas wedging beneath the film leverages any underlying grime or old varnish as a release plane so brittle polyurethane pops free without scoring the paint.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') demonstrated keeping the scalpel edge off the painting surface and using the blade strictly as a wedge beneath the polyurethane to pop flakes upward along the underlying grime/old-varnish release layer. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-129` — rigid_backing_unmounting (`PRIMARY`)
+- **DON'T:** NEVER break out power tools or a router sled to mill away a plywood backing before testing the adhesive bond at the edges for manual reversibility.
+- **WHEN:** Planning the removal of a low-quality plywood or rigid secondary support bonded to the verso of an older canvas painting.
+- **WHY:** Power routing exposes the canvas to severe vibration, heat, dust, and catastrophic cut-through risk, which is completely unnecessary when historical mounts used thin, embrittled rabbit-skin glue or interleaf muslin that separates safely with hand tools.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') tested the plywood mount before resorting to a router sled and discovered a thin, brittle, degraded rabbit-skin glue bond over cotton muslin that cleaved cleanly by hand with palette knives and scalpels. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-130` — archival_provenance_preservation (`PRIMARY`)
+- **DON'T:** NEVER scrape through, peel off, and discard old auction house or gallery paper labels adhered to the back of a painting or backing during verso cleaning.
+- **WHEN:** Beginning verso surface cleaning, backing removal, or adhesive scraping on a historic painting.
+- **WHY:** Even small, seemingly unimportant paper labels on the reverse contain primary provenance, auction, and exhibition records; destroying or losing them during mechanical scraping permanently strips verifiable ownership history from the work.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved') carefully peeled off and stored both the old auction house label and an additional small verso label for future preservation before chipping away old Masonite adhesive. ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-131` — verso_adhesive_removal (`PRIMARY`)
+- **DON'T:** DO NOT apply uniform scraping pressure or leave pockets of failed mounting adhesive on the verso when removing old rigid-board glue (such as Masonite adhesive) from original canvas.
+- **WHEN:** Mechanically stripping uneven, failed rigid-board adhesive residues from the reverse of an original woven canvas.
+- **WHY:** Thick and thin glue deposits fracture differently under a scalpel; uniform heavy force cuts or frays the original canvas fibers in thin zones, while unremoved glue pockets perpetuate uneven tension and wavy distortions on the front paint surface.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved') spent hours chipping all failed Masonite adhesive off the George Inness canvas, adapting technique between very thin and very thick glue deposits so the original canvas suffered zero damage. ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-135` — varnish_cleaning_execution (`PRIMARY`)
+- **DON'T:** DO NOT clean discolored natural resin varnish with broad swabbing passes across multiple colors at once; work exclusively in small, controlled sections of like colors.
+- **WHEN:** Lifting softened natural resin varnish with solvent swabs from a multi-pigment painting containing delicate glazes, retouches, or paint losses.
+- **WHY:** Different color passages and earlier retouches dissolve or swell at different rates under the same solvent; sweeping a swab across large multi-color zones causes loss of boundary control and unintended stripping of adjacent fragile pigments.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved') cleaned the Inness landscape in small controlled sections of like colors with a small swab to prevent losing control or damaging sensitive paint passages and unfinished top-edge retouching. ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-137` — canvas_strip_lining (`PRIMARY`)
+- **DON'T:** DO NOT butt-join strip-lining linen ends without overlapping them at the stretcher corners
+- **WHEN:** Attaching new Belgian linen tacking strips around all four sides of a canvas prior to stretching onto a wooden support
+- **WHY:** Stretcher corners concentrate tension where the wooden members meet at a point; a non-overlapping butt seam lacks structural continuity and can split or pull loose when tensioned with tacks and expansion keys.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved'), demonstrating overlapping the Belgian linen strip lining at the corners before mounting onto the custom wooden stretcher ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-140` — conservation_inpainting (`PRIMARY`)
+- **DON'T:** NEVER leave excess fill putty or apply retouching paint beyond the exact boundary of missing original paint
+- **WHEN:** Filling losses with putty and inpainting damaged areas on a cleaned historic canvas or panel
+- **WHY:** Spreading filler or retouching over intact original brushwork alters the artist's authentic surface, hides subtle underlying glazes and atmosphere, and forces future conservators to clean overpainting off original paint.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved'), scraping back excess putty so only losses are filled and stressing that new paint is placed strictly where old paint is missing ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-141` — provenance_and_signature_ethics (`PRIMARY`)
+- **DON'T:** DO NOT heavily retouch or intervene directly on or immediately around an artist's signature
+- **WHEN:** Inpainting losses near the bottom corner or inscription area of a signed fine-art painting
+- **WHY:** Any detectable modern paint or tool intervention on or around a signature triggers authentication skepticism under UV or magnification, damaging provenance credibility and creating major obstacles for future sale.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved'), noting that even when cleaning reveals the George Inness inscription, retouching around and on the signature is kept extremely restrained ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-142` — archival_documentation (`PRIMARY`)
+- **DON'T:** NEVER discard salvaged gallery or auction labels or omit a materials conservation label on the back of a restored painting
+- **WHEN:** Completing the backing and finishing steps after re-stretching and varnishing a conserved painting
+- **WHY:** Losing salvaged auction or historical labels erases physical provenance records, while omitting a conservation materials label leaves future conservators guessing which solvents will safely reverse the adhesives, inpainting, and synthetic varnish.
+- **PROOF:** Baumgartner Restoration ('George Innes Alive - An American Master Conserved'), reattaching the salvaged original label and auction house label alongside a new conservation label listing all materials used ([source](https://www.youtube.com/watch?v=krKBGqZr8zE))
+
+### `ARCHIVE-144` — varnish_cleaning_fragile_paper (`PRIMARY`)
+- **DON'T:** DO NOT use oversized hand-rolled cotton swabs when solvent-cleaning small or fragile oil-on-paper paintings
+- **WHEN:** Removing aged discolored varnish with solvents from a small-format or structurally fragile paper-supported oil painting
+- **WHY:** Large hand-rolled swabs hold excessive solvent volume and exert wide mechanical drag, increasing the risk of soaking the delicate paper substrate or abradantly lifting loosened paint before you notice pigment sensitivity.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), switching from hand-rolled large swabs to small precision swabs due to the small scale and fragile paper substrate ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-152` — surface_fill_leveling (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on visual inspection when leveling loss-fill putty prior to retouching
+- **WHEN:** Sanding or shaping putty fills in paint and paper losses before applying reversible retouching pigments and varnish
+- **WHY:** Minor depressions and ridges in white or neutral fill putty often disappear under flat studio lighting, only to catch raking light and create glaring texture disruptions once dark retouching paint and a glossy synthetic varnish are applied over them.
+- **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), emphasizing that it is crucial to use sense of feel and touch to verify all low or uneven areas are filled flush before retouching ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
 ### `ARCHIVE-025` — antiquities_acquisition (`ENCYC`)
 - **DON'T:** NEVER acquire unexcavated carvings, busts, or masks attributed to poorly documented cultures based solely on textual allusions or market demand.
 - **WHEN:** Purchasing artifacts tied to surging Indigenous-art demand or obscure ancient cultures with sparse comparative corpora (e.g., Moabite).
@@ -613,7 +895,19 @@
 - **WHY:** Molds are not a unified taxonomic group and resemble unrelated water/slime molds morphologically, causing visual spore inspection to misidentify species compared to DNA analysis.
 - **PROOF:** Modern mycological shift from classic spore-morphology classification (and obsolete Deuteromycota groupings) to DNA analysis across Zygomycota, Ascomycota, and non-fungal slime/water molds. ([source](https://en.wikipedia.org/wiki/Mold))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+
+### `ARCHIVE-123` — conservation_client_risk_management (`PRIMARY`)
+- **DON'T:** NEVER proceed with removing an irreversible coating like polyurethane without first briefing the client on worst-case paint loss, securing explicit indemnification, and confirming success odds exceed failure risk.
+- **WHEN:** Scoping a high-risk conservation intervention (such as mechanical/thermal polyurethane removal) on a unique, irreplaceable artwork.
+- **WHY:** Every handmade artwork has unpredictable bond variations; even with expert technique, removing polyurethane can lift original paint, leaving the conservator exposed to liability and devastating client disputes if expectations and indemnification are not established beforehand.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') held an extensive pre-treatment discussion so the client was clear-eyed about potential irreversible damage and indemnified the studio before any scraping began, noting he would have declined the project if failure risk exceeded success. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
+
+### `ARCHIVE-125` — conservation_ergonomics_and_focus (`PRIMARY`)
+- **DON'T:** NEVER perform delicate mechanical scalpel scraping of coatings while listening to podcasts/music or continue past visual and mental fatigue.
+- **WHEN:** Executing hours-long microscopic or close-range mechanical scraping with a sharp scalpel on an original paint surface.
+- **WHY:** Safe mechanical removal depends on continuous tactile feedback between force and resistance; auditory distractions or visual fatigue from staring downward cause momentary lapses in blade angle or pressure that gouge original paint.
+- **PROOF:** Baumgartner Restoration ('Scraping, Scraping, Scraping Or A Slow Descent Into Madness. The Conservation of Mathias J. Alten') worked in complete silence without podcasts or music and capped session duration once fatigue and eye strain ('going cross-eyed') set in during polyurethane scraping. ([source](https://www.youtube.com/watch?v=YOOQl0hC18U))
 
 ### `ARCHIVE-040` — forgery_triage_law (`ENCYC`)
 - **DON'T:** DO NOT dismiss a detected forgery as a harmless "joke" or "hoax" when false provenance was attached for financial gain.

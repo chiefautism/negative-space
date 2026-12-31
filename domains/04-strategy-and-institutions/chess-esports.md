@@ -1,4 +1,4 @@
-# Chess, Esports & Competitive Play (`98` constraints)
+# Chess, Esports & Competitive Play (`122` constraints)
 
 > Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -95,7 +95,7 @@
 - **WHY:** Writing the move down first to take a final look violates FIDE and USCF Rule 15A regulations, which mandate executing the move on the board prior to recording it on the score sheet, exposing the player to tournament rule penalties.
 - **PROOF:** FIDE 2005 rules revision and US Chess Federation Rule 15A change effective January 1, 2007 prohibiting recording a move prior to making it. ([source](https://en.wikipedia.org/wiki/Blunder_%28chess%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (51)
+## Tier A — Empirical Failure Modes & Postmortems (70)
 
 ### `CHESS-033` — fide_two_handed_castling_ban (`PRIMARY`)
 - **DON'T:** NEVER castle using both hands simultaneously, promote a pawn with two hands, or move a piece with one hand while pressing the clock with the other.
@@ -379,6 +379,120 @@
 - **WHY:** Autopilot execution in familiar opening positions lets a single oversight slip through, resulting in an immediate uncompensated rook hang and forced resignation before the real game even starts.
 - **PROOF:** GM Ben Finegold (GMBenjaminFinegold) citing IM Kamran Shirazi vs. IM Jack Peters in a well-known ~1983 Wing Gambit position (Bb2 / Nf3), where Shirazi immediately hung a rook early and had to resign. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
 
+### `CHESS-099` — chess_opening_tension_management (`PRIMARY`)
+- **DON'T:** DO NOT reflexively initiate or accept every pawn and minor-piece trade in the first 12 moves of the opening instead of maintaining tension.
+- **WHEN:** During the first ~12 moves of the opening when pawns and minor pieces are mutually defended and development is incomplete.
+- **WHY:** Resolving protected tension on autopilot liquidates half the armies before your pieces coordinate, removes your own active attackers from the board, and forfeits opening-specific piece imbalances.
+- **PROOF:** GothamChess (Levy Rozman), "7 MOST COMMON Chess Mistakes", warning against trading half the board by move 12 instead of keeping tension and developing coordinated attackers. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-100` — chess_scotch_opening_structure (`PRIMARY`)
+- **DON'T:** NEVER recapture with Nxd4 as Black in the Scotch Opening (1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4) instead of playing Nf6 or Bc5.
+- **WHEN:** Playing Black in the Scotch Opening immediately after White plays 4. Nxd4.
+- **WHY:** Trading knights brings White's queen to the center where Black no longer has a c6 knight to kick it with tempo, and chasing it with c5 creates a permanent central hole that gives White roughly a +1.5 advantage with free bishop development and castling.
+- **PROOF:** GothamChess (Levy Rozman), "7 MOST COMMON Chess Mistakes", analyzing the Scotch Opening after 4. Nxd4 Nxd4 5. Qxd4 and showing how ...c5 leaves a central weakness worth +1.5 for White. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-101` — chess_opening_queen_exchanges (`PRIMARY`)
+- **DON'T:** NEVER initiate a queen trade in the opening when your opponent can recapture with a developing move that puts them ahead in development.
+- **WHEN:** In early opening or early-middlegame positions where queens face off and recapturing develops an opponent's minor piece.
+- **WHY:** Trading queens under those terms surrenders your first-move initiative and reverses colors, leaving your opponent with an active developed knight and immediate pinning threats while your pieces remain uncoordinated.
+- **PROOF:** GothamChess (Levy Rozman), "7 MOST COMMON Chess Mistakes", demonstrating how White trading queens lets Black recapture into a lead in development ("Black is basically playing White now") with immediate pin threats. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-102` — chess_winning_endgame_conversion (`PRIMARY`)
+- **DON'T:** NEVER make non-checking queen moves or casually promote a third pawn to a queen in an overwhelmingly won endgame without delivering check.
+- **WHEN:** Converting a decisive material advantage with two or more queens against a lone or nearly bare enemy king.
+- **WHY:** Queens control so many ranks, files, and diagonals simultaneously that a single quiet promotion or repositioning move can leave the enemy king with zero legal moves, instantly throwing away a dead-won game to stalemate.
+- **PROOF:** Remote Chess Academy (Igor Smirnov), "7 Tips to Master Chess Endgames", illustrating a 3-queen position where casually promoting instead of delivering staircase checks causes an accidental stalemate draw. ([source](https://www.youtube.com/watch?v=MKM5otOHq_8))
+
+### `CHESS-103` — chess_passed_pawn_endgames (`PRIMARY`)
+- **DON'T:** DO NOT push a candidate or existing passed pawn forward before bringing your king and minor pieces up to support it and driving away defenders.
+- **WHEN:** Playing an endgame where you have an unopposed pawn or potential passer but the opponent controls the advance square twice.
+- **WHY:** Advancing the pawn prematurely onto a square guarded twice by an enemy pawn and knight either drops the passer immediately or gets it blockaded, throwing away your decisive endgame plan.
+- **PROOF:** Remote Chess Academy (Igor Smirnov), "7 Tips to Master Chess Endgames", recounting Capablanca's e-file passer plan where White had to activate king and bishop, push f5, and kick the defending knight before playing e6. ([source](https://www.youtube.com/watch?v=MKM5otOHq_8))
+
+### `CHESS-104` — chess_pawn_endgame_breakthroughs (`PRIMARY`)
+- **DON'T:** DO NOT advance a pawn like b3 into contact with an opposing three-pawn wing chain without calculating one- or two-pawn breakthrough sacrifices such as d3.
+- **WHEN:** In pawn endgames with symmetric or blocked 3-vs-3 wing chains where you try to trade pawns to open an entry path for your king.
+- **WHY:** Putting a pawn in range lets the opponent sacrifice one or even two pawns (such as ...d3 or b6 followed by c6) to deflect your blocking pawns and create an unstoppable passed pawn that queens before your king can catch it.
+- **PROOF:** Remote Chess Academy (Igor Smirnov), "7 Tips to Master Chess Endgames", showing White's b3 attempt refuted by Black's ...d3 breakthrough and the symmetric 3-vs-3 b6/c6 deflection gambit freeing the a-file. ([source](https://www.youtube.com/watch?v=MKM5otOHq_8))
+
+### `CHESS-105` — chess_endgame_tactical_awareness (`PRIMARY`)
+- **DON'T:** NEVER switch off tactical calculation in the endgame or greedily accept a rook sacrifice without checking for perpetual check and promotion-square deflections.
+- **WHEN:** In simplified queenless or rook-and-minor-piece endgames where checkmate looks unlikely and a passed pawn is racing toward promotion.
+- **WHY:** Even without mating nets, opponents can drop sudden deflection sacrifices (like Capablanca's Ng8 pulling a rook off a pawn's promotion path) or sacrifice a whole rook to force an unbreakable perpetual check draw.
+- **PROOF:** Remote Chess Academy (Igor Smirnov), "7 Tips to Master Chess Endgames", citing Capablanca's Ng8 knight sacrifice to promote a passer and a game where a player sacrificed a rook to Magnus Carlsen to force a perpetual-check draw. ([source](https://www.youtube.com/watch?v=MKM5otOHq_8))
+
+### `CHESS-106` — chess_endgame_king_activity (`PRIMARY`)
+- **DON'T:** NEVER leave your king passive on the back rank after queens come off or trade into a simplified endgame where the opponent's king is already further advanced.
+- **WHEN:** Transitioning from middlegame to endgame, especially when deciding whether to accept or initiate a queen trade.
+- **WHY:** In the endgame the king becomes an aggressive attacking piece, so an opponent with a more advanced king can march forward, seize key squares, and put your passive position into zugzwang even in otherwise balanced material.
+- **PROOF:** Remote Chess Academy (Igor Smirnov), "7 Tips to Master Chess Endgames", analyzing how Magnus Carlsen willingly trades material and queens when his king is more advanced, walking forward to put Black in zugzwang. ([source](https://www.youtube.com/watch?v=MKM5otOHq_8))
+
+### `CHESS-107` — chess_rook_endgame_cutoffs (`PRIMARY`)
+- **DON'T:** DO NOT allow an opponent's rook to anchor on your second rank (7th rank for White) while your king stays cut off on the back rank.
+- **WHEN:** Playing rook endgames where files open and the defending king has not yet stepped forward to contest rank control.
+- **WHY:** A rook on the 2nd or 7th rank simultaneously traps your king out of play on the back rank and puts multiple unmoved base pawns under lateral attack, allowing the enemy king and central passers to march unimpeded.
+- **PROOF:** Remote Chess Academy (Igor Smirnov), "7 Tips to Master Chess Endgames", highlighting Capablanca's World Championship game as Black against Lasker where cutting off White's king on the last rank and hitting base pawns forced resignation after ...d4. ([source](https://www.youtube.com/watch?v=MKM5otOHq_8))
+
+### `CHESS-108` — chess_opposite_colored_bishop_endgames (`PRIMARY`)
+- **DON'T:** NEVER simplify into an opposite-colored bishop endgame assuming extra passed pawns guarantee a win if the defender can blockade on your bishop's blind color.
+- **WHEN:** Evaluating trades toward a bishop-plus-pawns or queen-and-opposite-colored-bishop endgame where you hold one to three extra passed pawns.
+- **WHY:** If the defender establishes a blockade on squares of the opposite color complex, your bishop can never attack or dislodge the blockading pieces, locking even a three-pawn advantage into a sterile fortress draw.
+- **PROOF:** Remote Chess Academy (Igor Smirnov), "7 Tips to Master Chess Endgames", showing a position where White has three extra passed pawns yet cannot make progress against Black's blockade because White's dark-squared bishop cannot attack the blockade squares. ([source](https://www.youtube.com/watch?v=MKM5otOHq_8))
+
+### `CHESS-110` — chess_tactical_counter_threats (`PRIMARY`)
+- **DON'T:** DO NOT launch a queen attack targeting f7 while leaving a central pawn or piece like e5 vulnerable to a counter-capture that hits your queen.
+- **WHEN:** During sharp early-middlegame or opening skirmishes where your queen eyes f7 alongside a bishop or knight.
+- **WHY:** An opponent's capture such as Nxe5 simultaneously neutralizes the mate or capture threat on f7 and attacks your queen with tempo, turning a perceived attacking initiative into immediate material or positional collapse.
+- **PROOF:** GM Hikaru Nakamura (ZugzwangEnjoyer, "Hikaru Nakamura LOSING HIS MIND Watching 500 Elo Chess [part 2]"), flagging how Nxe5 instantly erases the threat on f7 while attacking the queen at the same time. ([source](https://www.youtube.com/watch?v=3tr2BToAL1c))
+
+### `CHESS-111` — chess_opening_king_safety_and_rook_invasion (`PRIMARY`)
+- **DON'T:** DO NOT chase peripheral flank pawns (like a7 or c4) or leave your king uncastled in open positions when f7/g7 is exposed to a rook invasion like Rg7.
+- **WHEN:** In chaotic open positions where development is incomplete, the king remains uncastled, and the g- or f-file opens toward your kingside pawns.
+- **WHY:** Delaying castling and full development traps your own rooks and leaves f7/g7 undefended; once an enemy rook crashes onto g7, it devastates the kingside and wins material faster than any flank pawn grab can compensate.
+- **PROOF:** GM Hikaru Nakamura (ZugzwangEnjoyer, "Hikaru Nakamura LOSING HIS MIND Watching 500 Elo Chess [part 2]"), emphasizing castling and completing development first while warning that f7 hangs and Rg7 is devastatingly powerful. ([source](https://www.youtube.com/watch?v=3tr2BToAL1c))
+
+### `CHESS-112` — chess_piece_overload_tactics (`PRIMARY`)
+- **DON'T:** DO NOT rely on a single rook to defend two separated pawns (such as e5 and f5) simultaneously when an opponent's piece can attack or deflect the rook.
+- **WHEN:** In tactical positions where a single rook is tasked with defending two disconnected pawns simultaneously.
+- **WHY:** An overloaded rook defending two split pawns gets forced away as soon as an enemy piece directly attacks the rook itself, leaving whichever pawn the rook abandons completely undefended to be captured for free.
+- **PROOF:** GM Hikaru Nakamura (ZugzwangEnjoyer, "Hikaru Nakamura LOSING HIS MIND Watching 500 Elo Chess [part 1]"), showing how protecting both e5 and f5 with one rook fails when an attack on the rook forces it to abandon one of the pawns. ([source](https://www.youtube.com/watch?v=3tr2BToAL1c))
+
+### `CHESS-113` — chess_minor_piece_exchanges (`PRIMARY`)
+- **DON'T:** DO NOT trade away your bishop for an enemy knight when a centralizing move like Bd4 lets you preserve the bishop pair, kick the knight, and castle.
+- **WHEN:** Playing an open or semi-open middlegame where you hold the two-bishop advantage alongside an intact 3-vs-3 wing pawn structure.
+- **WHY:** Giving up the bishop for a knight surrenders the bishop pair advantage (worth roughly +1.0 in the position) and forfeits long-term board control that would otherwise compound once you drive the knight back and finish castling.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 2) analyzing a position where maintaining both bishops with Bd4 before kicking the knight and castling yields a ~+1.0 engine advantage over trading bishop for knight. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-114` — chess_opening_piece_trades (`PRIMARY`)
+- **DON'T:** DO NOT initiate the bishop-for-bishop capture yourself in the London System; slide your bishop back so any exchange happens on your own terms.
+- **WHEN:** Playing the London System middlegame when your opponent challenges your bishop and seeks an immediate bishop trade.
+- **WHY:** If you initiate the trade, Black recaptures with a pawn that stays connected to the center to push forward and permanently shuts down your core plan of planting a knight on e5; sliding back forces Black either to leave the bishop alone or to capture into your open rook file while letting you recapture toward the center.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 2) demonstrating in the London System why sliding the bishop back keeps the Ne5 outpost plan intact and opens the rook file if Black takes. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-115` — chess_positional_exchanges (`PRIMARY`)
+- **DON'T:** DO NOT hoard a passive bishop permanently blocked behind your own pawn chain while letting the opponent preserve a dominant active knight.
+- **WHEN:** Defending a position where your bishop is trapped behind your own pawns (e.g., g6 and light-squared pawns) and the opponent threatens a Qd3 battery.
+- **WHY:** Keeping a dead bishop that can never break through leaves the opponent's strongest active knight on the board to combine with a Qd3 battery; trading your bad bishop directly for that active knight eliminates the main attacker and lets your own knight rotate to the other side of the board.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 2) contrasting a passive bishop blocked behind a g6 light-square pawn barrier against White's active knight and Qd3 attacking battery threat. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-116` — chess_pawn_defense_checks (`PRIMARY`)
+- **DON'T:** DO NOT relocate a bishop away from its current post to maintain the bishop pair or chase a target without verifying your outer pawns remain protected.
+- **WHEN:** Executing a tactical follow-up or bishop retreat (such as Bd4) right after winning a pawn when another pawn relies on that bishop for defense.
+- **WHY:** Moving the bishop out without checking what it leaves undefended allows the opponent to immediately capture the newly exposed pawn on the next move, wiping out the material advantage you just earned.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 2) warning immediately after a pawn-winning sequence not to casually move the bishop out and drop an adjacent pawn in return. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-121` — chess_counterattack_calculation (`PRIMARY`)
+- **DON'T:** NEVER play a one-move attacking threat (such as Ne5 hitting an enemy queen) on the assumption of a passive retreat without checking every counter-attacking square first.
+- **WHEN:** Considering a forward jump or centralizing move that creates a simple one-move threat against an enemy queen or high-value piece.
+- **WHY:** Assuming "if they don't move it I'll take it" or only checking passive retreat squares blinds you to active counter-attacking squares like ...Qc5, allowing the opponent to relocate with tempo against your own exposed pieces or position in a single move.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 4) showing White jump Ne5 to attack Black's queen while only picturing passive retreats (Qd6, Qc7, Qe8, Qb7, Qa8) and getting hit immediately with ...Qc5. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-122` — chess_king_safety_tempos (`PRIMARY`)
+- **DON'T:** DO NOT push a flank pawn in front of your king (such as ...g5) merely to win a one-move tempo attack on an enemy queen, even if that pawn is defended.
+- **WHEN:** Looking for active counterplay in an equal or slightly worse middlegame where a defended wing pawn in front of your king can attack the enemy queen.
+- **WHY:** A single tempo-grabbing pawn push permanently shreds your king's pawn cover; the enemy queen simply slides forward into the newly opened squares, creating a bind that forces you into a second king-weakening pawn move just to protect the overextended pawn and try to offer a queen trade.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 4) analyzing a subscriber game where Black played ...g5 to hit White's queen, letting the queen slide forward into the weakened position and forcing a second king-weakening pawn push. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
 ### `CHESS-009` — Chess Endgames & Combinatorial Game Theory (`ENCYC`)
 - **DON'T:** NEVER enter a reciprocal zugzwang configuration on the side compelled to move in king-and-pawn or elementary endgames where passing is prohibited.
 - **WHEN:** Turn-based chess endgames (especially king-and-pawn endgames and elementary checkmates such as rook and king against a lone king) where passing the turn is illegal.
@@ -403,7 +517,7 @@
 - **WHY:** Tilt induces mental and emotional confusion that shifts decision-making into a suboptimal, overly aggressive strategy, bleeding expected value to observant opponents.
 - **PROOF:** Documented poker failure mode ("tilt" / "steam", named after pinball machines flashing "TILT" and freezing flippers) routinely exploited by opponents. ([source](https://en.wikipedia.org/wiki/Tilt_%28poker%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (32)
+## Tier B — Behavioral, Cognitive & Social Mechanics (37)
 
 ### `CHESS-032` — opening_otb_defensive_complexity (`PRIMARY`)
 - **DON'T:** DO NOT play into the Fried Liver Attack (5...Nxd5 6.Nxf7!? Kxf7 7.Qf3+ Ke6 8.Nc3) over the board assuming theoretical advantage guarantees an easy hold.
@@ -482,6 +596,36 @@
 - **WHEN:** When structuring chess coaching or self-study for developing players who regularly blunder full pieces or queens.
 - **WHY:** Positional nuances, opening preparation, and slight-advantage concepts have zero causal impact on the game outcome when basic one-move blunders instantly swing a queen or rook; coaching strategy prematurely wastes effort on irrelevant details.
 - **PROOF:** GM Ben Finegold (GMBenjaminFinegold) critiquing chess coaches who teach strategy, opening knowledge, and slight advantages to students who still hang their queen every move, calling those lessons irrelevant at lower levels. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
+
+### `CHESS-109` — chess_bullet_practical_defense (`PRIMARY`)
+- **DON'T:** DO NOT play passive, simplifying moves or mentally give up when objectively lost in fast time controls like bullet; complicate the board at all costs.
+- **WHEN:** Sitting in an objectively lost or badly worse position during a fast-clock bullet game where the opponent must convert under time pressure.
+- **WHY:** Clean, passive defense gives the opponent zero tactical friction and lets them convert effortlessly on speed or premoves, whereas sharp counterplay forces calculation errors and clock panic.
+- **PROOF:** Magnus Carlsen (Chess Press, "Magnus Carlsen DESTROYS the FASTEST CHESS PLAYER in Bullet"), deliberately playing complicating Nc3/b5 counterchances when objectively lost ("complicate it at all costs... going to work on your mind") to win on practical pressure and speed. ([source](https://www.youtube.com/watch?v=PNQDJdjgkdU))
+
+### `CHESS-117` — chess_opening_repertoire_study (`PRIMARY`)
+- **DON'T:** DO NOT treat buying an opening course and winning a few blitz games with the first 2–3 moves as learned preparation without unassisted full-line recall.
+- **WHEN:** Learning an opening system from a course (such as a 1.e4 Vienna, ...g6, or Caro-Kann repertoire) for tournament or online play.
+- **WHY:** Partial study produces false confidence ("fake training") from quick early blitz wins, causing you to repeatedly lose in real games whenever opponents play main lines or alternate replies (like the Caro-Kann Exchange) that you never drilled to unaided verbal/board recall.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 3) calling out players who study only 1.e4 e5 2.Nc3 in a Vienna or Caro-Kann course and cannot recite main lines like 2...Nf6, 3...d5, Nc3/f5/Nc6, or the Exchange unassisted. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-118` — chess_blitz_training_volume (`PRIMARY`)
+- **DON'T:** DO NOT count grinding 20 blitz games a day with a 45% to 55% win rate as legitimate chess study or skill improvement.
+- **WHEN:** Structuring daily chess practice time and deciding between high-volume blitz queues versus deliberate study.
+- **WHY:** Playing dozens of fast games at a roughly 50% win rate merely recycles existing habits under clock pressure without analysis or concept retention, creating the illusion of productive work while your actual skill stagnates.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 3) explicitly classifying daily 20-game blitz grinds hovering between 45% and 55% wins as "fake training" where players learn nothing. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-119` — chess_tactics_self_assessment (`PRIMARY`)
+- **DON'T:** NEVER rely on a high tactics puzzle rating as proof of live-game tactical vision where no one warns you a winning shot exists.
+- **WHEN:** Evaluating your competitive readiness or diagnosing why strong puzzle ratings fail to translate into live-game wins.
+- **WHY:** Puzzle trainers artificially prime your attention by guaranteeing a forced win exists in the position, whereas live games give zero cue amid adrenaline and time anxiety, causing you to overlook equivalent tactical shots over the board.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 3) explaining why players with massive puzzle ratings still miss tactics under live-game anxiety, rising heart rate, and blood pumping when nobody taps them on the neck to say "you're winning." ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
+
+### `CHESS-120` — chess_tactics_conceptualization (`PRIMARY`)
+- **DON'T:** DO NOT finish a tactics puzzle the instant you spot the move without translating the tactical concept into explicit words in your head.
+- **WHEN:** Drilling tactical puzzles to build pattern recognition that transfers into unprompted live games.
+- **WHY:** Clicking through puzzles on raw intuition without verbalizing the underlying motif leaves the pattern unindexed in memory, so your brain fails to trigger recognition when the same tactical geometry appears organically in a live game.
+- **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 3) advising players solving tactics puzzles to conceptualize what they see into words and mark it in their brain so they can spot it in real games later. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
 
 ### `CHESS-013` — Chess Endgame Composition & Analysis (`ENCYC`)
 - **DON'T:** DO NOT prune candidate winning or drawing lines using a fixed move-count horizon when solving a composed chess endgame study.

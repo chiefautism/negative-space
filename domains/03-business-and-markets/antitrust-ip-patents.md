@@ -1,9 +1,9 @@
-# Antitrust, Patents & Trademarks (`119` constraints)
+# Antitrust, Patents & Trademarks (`137` constraints)
 
 > Pre-filing disclosure destroying patents, genericide, naked licensing & GPL  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (106)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (117)
 
 ### `IP-046` — covenant_not_to_sue_fee_survival (`PRIMARY`)
 - **DON'T:** DO NOT assume that executing a stipulation of covenant not to sue and withdrawing patent infringement claims will moot an accused infringer's pending counterclaims for conspiracy to commit fraud or attorney's fees under 35 U.S.C. § 285.
@@ -377,6 +377,72 @@
 - **WHY:** Infringement turns on practicing every specific claim mechanism—such as deleting expired objects specifically as a side-effect of searching a collection for an unrelated object via an optional callback—so generic collection implementations that omit that mechanism remain clear.
 - **PROOF:** HN veteran caf in "Court rules Linux kernel infringes on patents" dissecting a claim requiring expired-object deletion as a side-effect of searching a linked list for an unrelated object via a per-element search callback. ([source](https://news.ycombinator.com/item?id=2473553))
 
+### `IP-120` — turkish_trademark_first_to_file (`PRIMARY`)
+- **DON'T:** NEVER rely on prior commercial use or 2 years of brand goodwill in Turkey instead of filing a trademark application with Turkpatent.
+- **WHEN:** Launching and building a startup brand in Turkey under Industrial Property Code No. 6769 before registering the mark.
+- **WHY:** Turkey runs a first-to-file system where the first applicant secures registration rights; years of prior use and goodwill alone do not secure ownership, allowing a third party who files first to block your brand.
+- **PROOF:** Leo Patent and Trademark Attorneys ('IP Strategy for Startups in Turkey 2026'): warns that using a brand name for 2 years builds goodwill but does not secure Turkpatent registration under Industrial Property Code No. 6769. ([source](https://www.youtube.com/watch?v=AuHgg8OErVg))
+
+### `IP-121` — pre_filing_invention_disclosure (`PRIMARY`)
+- **DON'T:** NEVER publicly disclose a technical invention or discuss it without signed NDAs before filing a first patent or utility model application.
+- **WHEN:** Developing a new technical solution and pitching investors, partners, or customers in Turkey prior to securing a filing priority date.
+- **WHY:** Both Turkish patents and utility models require novelty; disclosing the invention before filing a first application to lock in a priority date destroys novelty and forfeits exclusive protection rights.
+- **PROOF:** Leo Patent and Trademark Attorneys ('IP Strategy for Startups in Turkey 2026'): explicitly lists 'disclosing an invention before filing' as a top startup failure and advises keeping inventions under signed NDAs until priority filing. ([source](https://www.youtube.com/watch?v=AuHgg8OErVg))
+
+### `IP-124` — startup_ip_assignment_contracts (`PRIMARY`)
+- **DON'T:** NEVER allow founders, employees, or external contractors to build code, designs, or inventions without signed written IP assignments to the company.
+- **WHEN:** Engaging early team members or outside contractors to develop software code, branding, or technical assets during startup growth.
+- **WHY:** Without written assignment contracts transferring IP to the company, individual creators retain legal ownership of key code or assets, which surfaces as a deal-breaking defect during investor or acquirer due diligence.
+- **PROOF:** Leo Patent and Trademark Attorneys ('IP Strategy for Startups in Turkey 2026'): reports that founders who skip written IP assignment contracts often discover during due diligence that a former contractor still owns key code. ([source](https://www.youtube.com/watch?v=AuHgg8OErVg))
+
+### `IP-126` — ip_portfolio_renewal_docketing (`PRIMARY`)
+- **DON'T:** NEVER treat granted trademarks or patents as one-off filings without diarizing renewal dates, such as 10-year trademark renewal deadlines.
+- **WHEN:** Managing registered IP assets over a multi-year operating lifecycle after initial registration.
+- **WHY:** Although trademarks can renew indefinitely in 10-year periods, failing to diarize and pay periodic renewals causes registered rights to lapse automatically, permanently forfeiting exclusivity.
+- **PROOF:** Leo Patent and Trademark Attorneys ('IP Strategy for Startups in Turkey 2026'): identifies 'letting rights lapse because renewals were not diarized' as a frequent startup IP failure. ([source](https://www.youtube.com/watch?v=AuHgg8OErVg))
+
+### `IP-127` — us_copyright_registration_myth (`PRIMARY`)
+- **DON'T:** NEVER mail a copy of a song, manuscript, or creative work to yourself expecting the postal stamp to create legal copyright protection.
+- **WHEN:** Creators, musicians, or authors attempting to establish dated copyright protection for original works in the United States.
+- **WHY:** Self-mailing has no legal standing under copyright law and grants zero additional statutory rights or enforcement leverage compared to actual federal registration with the US Copyright Office.
+- **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): calls mailing works to yourself 'complete garbage and totally useless' with no legal basis. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
+
+### `IP-128` — us_copyright_statutory_damages (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on automatic common-law copyright if you need full enforcement leverage and enhanced damages against infringers.
+- **WHEN:** Commercially distributing original creative works, courses, films, music, or software in the United States.
+- **WHY:** While common-law copyright attaches automatically upon creation, federal registration with the US Copyright Office is required to secure higher-tier protection and additional damages rights in infringement disputes.
+- **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): contrasts automatic common-law copyright with US Copyright Office registration, which provides an added layer of protection and additional damages rights. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
+
+### `IP-129` — trademark_goods_services_scope (`PRIMARY`)
+- **DON'T:** NEVER assume owning a trademark gives you blanket exclusivity over a word or logo across completely unrelated goods or services.
+- **WHEN:** Evaluating trademark infringement claims or policing similar brand names used outside your business's industry.
+- **WHY:** Trademark rights attach only to how the mark is used for specific goods and services; asserting blanket ownership against unrelated businesses fails because trademark protection does not cover completely unrelated goods or services.
+- **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): stresses that trademarks do not grant 'carte blanche blanket ownership' and apply specifically to your goods and services. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
+
+### `IP-130` — state_vs_federal_trademark_filing (`PRIMARY`)
+- **DON'T:** DO NOT rely on a state-level trademark registration expecting nationwide exclusivity or substantive rights equivalent to a federal USPTO registration.
+- **WHEN:** Registering a brand name or logo for a US business seeking broad exclusionary rights beyond narrow local common-law use.
+- **WHY:** State-level registrations apply only within that single state and, as in Colorado, confer virtually no meaningful extra rights beyond baseline local use, leaving the brand vulnerable outside that state unlike a federal USPTO registration.
+- **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): notes that state-level trademarks (citing Colorado) apply only in-state and provide almost no additional rights compared to federal USPTO registration. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
+
+### `IP-131` — trade_secret_confidentiality_hygiene (`PRIMARY`)
+- **DON'T:** NEVER expose proprietary formulas, algorithms, customer lists, or internal processes publicly or share them without NDAs and strict access limits.
+- **WHEN:** Relying on trade secret protection for economically valuable non-public business information where no registration system exists.
+- **WHY:** There is no federal register for trade secrets; protection exists strictly while the information remains non-public and guarded by reasonable secrecy steps, so any public release (such as listing prices online) permanently destroys trade secret status.
+- **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): explains that public information like website pricing cannot be a trade secret and once released to the public, trade secret protection is lost. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
+
+### `IP-132` — patent_common_law_absence (`PRIMARY`)
+- **DON'T:** DO NOT assume common-law patent rights exist simply because you invented, manufactured, or began selling a new machine or process.
+- **WHEN:** Bringing a novel machine, manufacturing method, or product design to market in the United States without a USPTO filing.
+- **WHY:** Unlike copyrights and trademarks, patents have zero common-law existence; exclusive rights to make, manufacture, use, or sell an invention exist only when explicitly granted by the USPTO.
+- **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): emphasizes that 'there are no common law patent rights like there are with copyrights or trademarks'—only the USPTO grants them. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
+
+### `IP-134` — exclusive_vs_sole_patent_license (`PRIMARY`)
+- **DON'T:** NEVER grant an exclusive patent license if you as the patent holder still intend to manufacture, use, or sell the patented invention yourself.
+- **WHEN:** Selecting between exclusive, sole, and non-exclusive license structures while monetizing a patented invention.
+- **WHY:** An exclusive license grants the licensee the only right to practice the patent and legally excludes everyone else—including the patent holder; retaining your own right to practice alongside one partner requires a sole license instead.
+- **PROOF:** Jeff Schell (Schell IP, 'Patent Licensing 101'): distinguishes exclusive licenses (excluding everyone including the patent holder) from sole licenses (allowing both the patent holder and one licensee to use the invention). ([source](https://www.youtube.com/watch?v=cfPpWt8cw64))
+
 ### `IP-001` — antitrust_inference (`ENCYC`)
 - **DON'T:** NEVER treat simultaneous, nearly identical price increases across undifferentiated commodities following a natural disaster or demand surge as automatic proof of price fixing.
 - **WHEN:** Analyzing parallel price movements in homogeneous, undifferentiated goods (e.g., wheat) during market-wide supply disruptions or consumer demand surges.
@@ -641,7 +707,7 @@
 - **WHY:** Refusing to deal with discounting resellers is an enforcement mechanism for illegal resale price maintenance, exposing the manufacturer to vertical price-restraint liability.
 - **PROOF:** Anti-RPM enforcement against manufacturers cutting off openly or covertly (grey-market) discounting resellers. ([source](https://en.wikipedia.org/wiki/Resale_price_maintenance))
 
-## Tier A — Empirical Failure Modes & Postmortems (12)
+## Tier A — Empirical Failure Modes & Postmortems (19)
 
 ### `IP-105` — patent_troll_litigation_response (`PRIMARY`)
 - **DON'T:** DO NOT rush into hasty legal commitments or halt your core business operations when hit with a software patent troll lawsuit.
@@ -708,6 +774,48 @@
 - **WHEN:** When setting hardware SKU tiers and pricing under percentage-of-retail-price SEP licenses (e.g., 2.25% across $35 vs $650 vs $850 devices).
 - **WHY:** Charging a premium on bundled memory under a full-device percentage royalty forces you to pay the licensor a matching percentage on that memory markup ($19.13 vs $14.63 for 64GB vs 16GB at 2.25%), unless you unbundle the component and face third-party competition.
 - **PROOF:** HN veteran atakan_gurkan in "Federal judge tosses Apple patent lawsuit against Motorola" showing how Motorola's 2.25% full-retail-price model scales from $0.79 ($35 dumbphone) to $14.63 (16GB iPhone 5) and $19.13 (64GB iPhone 5). ([source](https://news.ycombinator.com/item?id=4745544))
+
+### `IP-122` — trademark_register_clearance (`PRIMARY`)
+- **DON'T:** DO NOT commit to a startup name or file a Turkpatent trademark application without first running a clearance search on the Turkish patent register.
+- **WHEN:** Selecting a brand name, logo, or slogan for a startup prior to commercial launch or trademark filing.
+- **WHY:** Skipping a pre-launch clearance search risks building your brand on an existing registered mark, triggering infringement liability and office-action or opposition surprises that force costly rebranding.
+- **PROOF:** Leo Patent and Trademark Attorneys ('IP Strategy for Startups in Turkey 2026'): notes that applications backed by a clean clearance search on the Turkish patent register see far fewer surprises and prevent building an infringing brand. ([source](https://www.youtube.com/watch?v=AuHgg8OErVg))
+
+### `IP-123` — trademark_nice_class_scoping (`PRIMARY`)
+- **DON'T:** DO NOT file a trademark application claiming only a narrow list of Nice classes limited to day-one sales while omitting near-term planned products.
+- **WHEN:** Selecting Nice classification goods and services for a startup's initial trademark application.
+- **WHY:** A registered trademark grants exclusive rights strictly for the goods and services claimed; claiming too narrow a class list leaves adjacent or soon-to-launch product lines exposed to copycats.
+- **PROOF:** Leo Patent and Trademark Attorneys ('IP Strategy for Startups in Turkey 2026'): flags 'claiming too narrow a list' and 'claiming the wrong classes' as common filing errors since exclusivity covers only claimed goods and services. ([source](https://www.youtube.com/watch?v=AuHgg8OErVg))
+
+### `IP-125` — patent_vs_utility_model_selection (`PRIMARY`)
+- **DON'T:** DO NOT default to filing a full 20-year patent for minor incremental technical improvements when a 10-year utility model covers them faster and cheaper.
+- **WHEN:** Early-stage startups in Turkey allocating limited runway across incremental product improvements versus core technical breakthroughs.
+- **WHY:** Full patents require an inventive step and undergo substantive examination, costing significantly more and taking longer, whereas utility models require only novelty and industrial applicability with no substantive examination, preserving runway for core breakthroughs.
+- **PROOF:** Leo Patent and Trademark Attorneys ('IP Strategy for Startups in Turkey 2026'): explains that early-stage startups use 10-year utility models for incremental innovations and reserve full patents for core breakthroughs. ([source](https://www.youtube.com/watch?v=AuHgg8OErVg))
+
+### `IP-133` — ip_enforcement_valuation_impact (`PRIMARY`)
+- **DON'T:** NEVER leave trademarks unregistered or ignore infringement if you plan to license content, raise investment, take a business loan, or sell the company.
+- **WHEN:** Building a licensable training/product business or preparing company assets for financing, investor diligence, or acquisition.
+- **WHY:** IP is a core balance-sheet business asset; failing to register trademarks, police unauthorized use, or protect underlying IP directly depresses company valuation and undercuts your ability to license products safely.
+- **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): warns that failing to register or enforce trademarks lowers business value for loans, investors, or exits and leaves licensing deals exposed. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
+
+### `IP-135` — patent_license_enforcement_allocation (`PRIMARY`)
+- **DON'T:** DO NOT execute an exclusive patent license without explicitly assigning patent enforcement responsibility and considering shifting enforcement to the licensee.
+- **WHEN:** Negotiating royalty rates and enforcement clauses in an exclusive patent licensing agreement.
+- **WHY:** Patent enforcement litigation is extremely expensive; if the licensor retains enforcement liability without sufficient capital, infringement can neutralize the patent's value, whereas trading slightly lower royalties for licensee-borne enforcement protects net upside.
+- **PROOF:** Jeff Schell (Schell IP, 'Patent Licensing 101'): advises that in exclusive licenses it can pay to accept slightly lower royalties in exchange for placing the expensive obligation to enforce the patent on the licensee. ([source](https://www.youtube.com/watch?v=cfPpWt8cw64))
+
+### `IP-136` — patent_license_territory_carveout (`PRIMARY`)
+- **DON'T:** DO NOT grant an unrestricted global patent license without defining territory terms if you want to retain commercialization rights in your home country.
+- **WHEN:** Drafting geographic scope clauses when licensing a patented product to overseas manufacturers or distributors.
+- **WHY:** Without explicit territory boundaries, you forfeit the ability to reserve your domestic market where you are based while licensing exclusive rights separately across overseas jurisdictions.
+- **PROOF:** Jeff Schell (Schell IP, 'Patent Licensing 101'): highlights defining territory terms so patent holders can retain rights in their home country while granting exclusive licenses overseas. ([source](https://www.youtube.com/watch?v=cfPpWt8cw64))
+
+### `IP-137` — patent_license_improvements_clause (`PRIMARY`)
+- **DON'T:** NEVER finalize a patent license agreement without explicit clauses defining who owns improvements to the patented invention and for how long.
+- **WHEN:** Negotiating commercial patent licenses where the licensee will innovate or build follow-on improvements atop the licensed patent.
+- **WHY:** When a licensee innovates on top of your patented invention without clear contractual terms governing ownership and duration of improvements, disputes arise over control of derivative enhancements and post-term rights.
+- **PROOF:** Jeff Schell (Schell IP, 'Patent Licensing 101'): specifies that license agreements must define who owns improvements to the patented invention and for how long. ([source](https://www.youtube.com/watch?v=cfPpWt8cw64))
 
 ### `IP-045` — pharma_patent_evergreening (`ENCYC`)
 - **DON'T:** DO NOT assume a pharmaceutical product is clear for unrestricted generic entry solely because its primary patent is about to expire.

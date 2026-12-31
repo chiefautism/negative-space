@@ -1,9 +1,9 @@
-# Nutrition & Drug Interactions (`121` constraints)
+# Nutrition & Drug Interactions (`132` constraints)
 
 > Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (107)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (110)
 
 ### `NUTR-030` — supplement_stimulant_adulteration (`PRIMARY`)
 - **DON'T:** Do not formulate or distribute pre-workout supplement powders containing 1,4-dimethylamylamine (DMAA), and never omit stimulant actives from the product label.
@@ -461,6 +461,24 @@
 - **WHY:** Deep multi-pathway immune ablation destroys T-cell surveillance over latent Epstein-Barr virus, unleashing aggressive EBV-driven B-cell lymphomas (MALT and DLBCL) and multi-organ failure; rapid malignant cell turnover and renal shutdown release lethal intracellular potassium causing cardiac arrest.
 - **PROOF:** FAERS #10102749: Stacked methotrexate, azathioprine, cyclophosphamide, rituximab, and immunoglobulins for Sjogren's syndrome resulted in Epstein-Barr virus infection, extranodal MALT lymphoma, diffuse large B-cell lymphoma, multi-organ failure, hyperkalemia, and cardiac arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10102749))
 
+### `NUTR-122` — nutrigenomics_personalized_diets (`PRIMARY`)
+- **DON'T:** DO NOT pay for or prescribe commercial DNA-SNP and metabolome-clustered personalized nutrition plans expecting superior fat loss or cardiometabolic biomarker improvements over standard high-fiber healthy diet advice.
+- **WHEN:** When evaluating saliva/blood metabolomic and genetic testing platforms marketed for individualized fat loss or metabolic health optimization.
+- **WHY:** Despite clustering across oxidative stress, inflammation, carb/lipid metabolism, and microbiota metabolites and doubling fiber intake, the personalized group showed no advantage in body weight, visceral adipose tissue, blood pressure, lipids, HOMA-IR, inflammatory cytokines (CRP, TNF-alpha, IL-6), adipokines, or liver/renal markers—even when each cluster was analyzed separately.
+- **PROOF:** Dr. Layne Norton (Biolayne) breakdown of the 10-week double-blind PREVENTOMICS RCT (n=100 adults, 12 of 21 weekly meals provided, 5 SNP/metabolite clusters vs. general plant-based healthy diet control), where both groups lost ~2 kg and improved biomarkers with zero between-group or per-cluster advantage. ([source](https://www.youtube.com/watch?v=-sARgu_EoGU))
+
+### `NUTR-125` — energy_balance_and_fat_loss (`PRIMARY`)
+- **DON'T:** NEVER delay or bypass establishing a calorie deficit under the premise of 'fixing inflammation, oxidative stress, or gut microbiota first' before fat loss can occur.
+- **WHEN:** When coaching fat-loss or metabolic-health clients who claim a calorie deficit does not work for them due to inflammation, oxidation, or gut dysbiosis.
+- **WHY:** Energy deficit combined with adequate protein and high fiber drives weight loss and downstream improvements in inflammatory markers (oxLDL, CRP, TNF-alpha, IL-6) and insulin sensitivity directly; postponing energy control to chase unvalidated pre-deficit 'fixes' stalls fat loss and wastes client resources.
+- **PROOF:** Dr. Layne Norton (Biolayne) critique of inflammation/microbiota-first claims alongside PREVENTOMICS trial results showing ~2 kg fat loss and simultaneous inflammatory/metabolic biomarker improvements across both control and stratified groups. ([source](https://www.youtube.com/watch?v=-sARgu_EoGU))
+
+### `NUTR-127` — metabolic_energy_balance (`PRIMARY`)
+- **DON'T:** NEVER assume eating a 'clean' or branded diet (keto, paleo, low-carb, Mediterranean, or vegan) preserves metabolic health if total intake exceeds energy balance.
+- **WHEN:** When designing or auditing a nutrition protocol where food quality is prioritized without tracking or constraining total energy balance.
+- **WHY:** Chronic positive energy balance—even on strict keto, paleo, Mediterranean, or vegan foods—forces excess adipose tissue to exceed subcutaneous storage capacity and leak into the liver and viscera, directly driving hepatic and visceral fat accumulation and poor metabolic health.
+- **PROOF:** Peter Attia MD explaining the physiological spillover mechanism that ruins metabolic health across any overconsumed diet regardless of food ideology. ([source](https://www.youtube.com/watch?v=lImvn5_Bzpg))
+
 ### `NUTR-001` — acid_base_ketone_metabolism (`ENCYC`)
 - **DON'T:** NEVER conflate uncontrolled ketone elevation in diabetes, alcohol misuse, medication/toxin exposure, or starvation with benign physiological ketosis.
 - **WHEN:** Elevated blood ketones occurring alongside diabetes, heavy alcohol intake, offending medications/toxins, or prolonged starvation.
@@ -647,7 +665,43 @@
 - **WHY:** Stopping or reducing dosage without a safe taper precipitates acute withdrawal—including seizures, panic attacks, autonomic instability, and suicidal ideation—and can induce post-acute-withdrawal syndrome with cognitive disturbances persisting for months or years.
 - **PROOF:** Benzodiazepine withdrawal syndrome (BZD withdrawal) and post-acute-withdrawal syndrome (PAWS) ([source](https://en.wikipedia.org/wiki/Benzodiazepine_withdrawal_syndrome))
 
-## Tier A — Empirical Failure Modes & Postmortems (13)
+## Tier A — Empirical Failure Modes & Postmortems (19)
+
+### `NUTR-124` — nutrigenomics_clinical_translation (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate isolated genetic single-nucleotide polymorphisms (SNPs) or blood/saliva metabolite snapshots into rigid macronutrient prescriptions.
+- **WHEN:** When interpreting consumer genetic polymorphism reports or metabolomic panels to dictate exact carbohydrate, fat, or micronutrient ratios.
+- **WHY:** While labs can sequence SNPs and measure biofluid metabolites accurately, nutrition science does not yet understand the full downstream metabolic effects of each polymorphism or how they interact dynamically with dietary manipulations, causing algorithm-matched diets to perform no better than generic guidance.
+- **PROOF:** Dr. Layne Norton (Biolayne) on why commercial DNA/metabolome diet companies fail clinical validation despite sequencing real SNPs and quantifying biofluid metabolites. ([source](https://www.youtube.com/watch?v=-sARgu_EoGU))
+
+### `NUTR-126` — macronutrient_programming (`PRIMARY`)
+- **DON'T:** DO NOT force an arbitrary fixed carbohydrate-to-fat ratio onto a general fat-loss client when a different split is far more sustainable for them.
+- **WHEN:** When setting daily macronutrient targets for clients pursuing fat loss and metabolic health outside rare extreme physiological outliers.
+- **WHY:** Because fat loss and metabolic improvement depend primarily on maintaining a calorie deficit alongside high protein and fiber, rigidly enforcing an unsustainable carb-to-fat split causes adherence collapse without providing superior body-composition or biomarker outcomes.
+- **PROOF:** Dr. Layne Norton (Biolayne) clinical guidance on macronutrient allocation once a calorie deficit, higher protein intake, and ample dietary fiber are established. ([source](https://www.youtube.com/watch?v=-sARgu_EoGU))
+
+### `NUTR-128` — clinical_nutrition_strategy (`PRIMARY`)
+- **DON'T:** DO NOT put every patient on the same ideological diet or obsess over dietary-tribe debates before resolving energy balance and individual sustainability.
+- **WHEN:** When managing diverse patients for metabolic health rather than forcing a single clinic-wide keto, vegan, paleo, or low-fat template.
+- **WHY:** Treating food-tribe identity as primary obscures the dominant clinical levers—energy balance and long-term patient manageability—causing practitioners to miss visceral fat spillover or push incompatible regimens that patients abandon.
+- **PROOF:** Peter Attia MD warning that clinicians and practitioners 'major in the minor and minor in the major' when fighting in dietary tribes instead of managing patient-specific energy balance. ([source](https://www.youtube.com/watch?v=lImvn5_Bzpg))
+
+### `NUTR-129` — insulin_resistance_intervention (`PRIMARY`)
+- **DON'T:** DO NOT default to straight calorie counting or fat restriction as the first-line intake-reduction tool in patients with profound insulin resistance.
+- **WHEN:** When attempting to create a necessary caloric deficit in a clinical patient presenting with profound insulin resistance.
+- **WHY:** While a caloric deficit is still required to restore energy balance, Attia observes that profoundly insulin-resistant patients tend to respond worse to straight caloric restriction or fat restriction and achieve better total-intake reduction when using carbohydrate restriction as the primary lever.
+- **PROOF:** Peter Attia MD clinical observation contrasting carbohydrate restriction against straight caloric restriction or fat restriction in profoundly insulin-resistant patients. ([source](https://www.youtube.com/watch?v=lImvn5_Bzpg))
+
+### `NUTR-131` — nutrition_research_interpretation (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate short-term (~1 month or less) confined human feeding trials directly into claims about 1-, 3-, 5-, or 10-year health and longevity outcomes.
+- **WHEN:** When translating inpatient or metabolic-ward human feeding experiments lasting under a month into multi-year clinical or longevity recommendations.
+- **WHY:** Humans cannot be confined with 100% intake control for years; short-term confined trials isolate acute mechanisms of action, whereas 1-to-10-year health outcomes unfold in free-living conditions where adherence, compensatory eating, and environmental complexity alter real-world results.
+- **PROOF:** Peter Attia MD analysis of why tightly controlled metabolic-ward nutrition studies establish mechanisms of action but fail to resolve long-term human health questions. ([source](https://www.youtube.com/watch?v=lImvn5_Bzpg))
+
+### `NUTR-132` — longevity_epidemiology_interpretation (`PRIMARY`)
+- **DON'T:** DO NOT cite single-site primate caloric-restriction longevity trials as unconditional proof without accounting for site and control-diet confounders.
+- **WHEN:** When interpreting decades-long non-human primate caloric restriction studies to justify human lifespan-extension protocols.
+- **WHY:** Even with 20+ years of caged intake control in rhesus monkeys—an experiment impossible to replicate easily—differences between the Wisconsin and Bethesda (NIA) study protocols produced seemingly contradictory answers on whether caloric restriction extends life unless the underlying study design nuances are properly dissected.
+- **PROOF:** Peter Attia MD critique of the 20+ year NIA (Bethesda, Maryland) vs. Wisconsin rhesus monkey caloric restriction studies from the late 1980s. ([source](https://www.youtube.com/watch?v=lImvn5_Bzpg))
 
 ### `NUTR-033` — body_composition_diagnostics (`ENCYC`)
 - **DON'T:** DO NOT rely on declining or low Body Mass Index (BMI) alone to assume low body fat or rule out sarcopenic muscle degeneration in aging adults.
@@ -727,7 +781,19 @@
 - **WHY:** Osteoclast bone resorption silently outpaces osteoblast formation without symptoms until micro-architectural deterioration reaches a DXA T-score <= -2.5, causing fractures under minor stress or spontaneously with lasting loss of function.
 - **PROOF:** Asymptomatic osteoporosis progression (bone density <= 2.5 SD below young-adult mean on DXA) presenting first as spontaneous or minor-stress fractures and chronic post-healing disability. ([source](https://en.wikipedia.org/wiki/Osteoporosis))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+
+### `NUTR-123` — dietary_adherence_psychology (`PRIMARY`)
+- **DON'T:** DO NOT assume proprietary biomarker- or gene-guided diet algorithms are psychologically benign or improve dietary adherence over generic healthy eating guidance.
+- **WHEN:** When assigning clients or patients to highly prescriptive algorithm-generated personalized nutrition plans instead of simple whole-food guidelines.
+- **WHY:** In the PREVENTOMICS trial, the sole statistically significant difference across all measured endpoints was higher dietary disinhibition—the inclination to overeat or binge eat in response to dieting—undermining behavioral adherence without delivering any physiological benefit.
+- **PROOF:** Dr. Layne Norton (Biolayne) on the PREVENTOMICS 10-week RCT outcome showing that across dozens of anthropometric and blood biomarkers, the only statistically significant difference was a slightly higher dietary disinhibition score in the personalized group. ([source](https://www.youtube.com/watch?v=-sARgu_EoGU))
+
+### `NUTR-130` — long_term_dietary_adherence (`PRIMARY`)
+- **DON'T:** NEVER prescribe a '10 out of 10' perfectionist diet that a patient can only maintain for 3 to 6 months over a '7 out of 10' diet sustainable indefinitely.
+- **WHEN:** When choosing between an aggressive, restrictive optimization diet and a slightly less optimal plan the patient can execute over years.
+- **WHY:** Metabolic health is governed by multi-year cumulative energy balance and habits; an idealized protocol abandoned after 3 to 6 months yields zero durable protection compared to a 7/10 quality diet maintained indefinitely.
+- **PROOF:** Peter Attia MD clinical rule on long-term nutrition adherence and why multi-year manageability overrides short-term dietary perfection. ([source](https://www.youtube.com/watch?v=lImvn5_Bzpg))
 
 ### `NUTR-046` — energy_metabolism_body_composition (`ENCYC`)
 - **DON'T:** DO NOT engage in repeated rapid weight-loss and weight-regain cycles ("yo-yo dieting") through unsustainable strict diets or cyclical athletic/bodybuilding weight cuts.

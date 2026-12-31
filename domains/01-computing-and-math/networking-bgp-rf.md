@@ -1,9 +1,9 @@
-# Networking, BGP, DNS, TCP & RF (`112` constraints)
+# Networking, BGP, DNS, TCP & RF (`125` constraints)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
 
 ### `NET-001` — 5g_fuzz_testing (`PRIMARY`)
 - **DON'T:** Do NOT apply the same identifier-mutation strategy to both integrity-vulnerable and confidentiality-vulnerable protocol identifiers during 5G RRC fuzzing.
@@ -215,6 +215,60 @@
 - **WHY:** Misprioritized cipher lists, missing downgrade checks, or optional verification steps allow active MitM attackers to force peers onto broken primitives.
 - **PROOF:** CWE-757; CVE-2006-4302 (older version selection), CVE-2006-4407 (weak cipher prioritization), CVE-2005-2969 (SSL/TLS downgrade). ([source](https://cwe.mitre.org/data/definitions/757.html))
 
+### `NET-113` — rf_swr_feedline_measurement (`PRIMARY`)
+- **DON'T:** DO NOT trust an SWR reading measured at the radio end of a lossy coax feedline to represent true antenna SWR.
+- **WHEN:** Evaluating antenna match or diagnosing an open/faulty load from the shack through a long or lossy coaxial cable run.
+- **WHY:** Feedline attenuation reduces both the forward wave reaching the antenna and the reflected wave returning to the meter, artificially lowering the shack reading—for example, 3 dB of coax loss turns a true 2:1 load SWR into ~1.6:1 at the radio, and makes a 2:1 shack reading actually mask a 5:1 antenna SWR (4.8 dB total loss).
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') calculation showing 3 dB coax loss masks a 5:1 antenna SWR as 2:1 at the radio, and turns a 100 ft open-ended RG-8X line from near-infinite SWR on 160m into misleadingly low readings on higher bands. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-114` — antenna_resonance_impedance_matching (`PRIMARY`)
+- **DON'T:** NEVER force every antenna to a 1:1 SWR or assume a resonant antenna must measure 1:1 on a 50-ohm meter.
+- **WHEN:** Installing, tuning, or evaluating naturally resonant HF antennas like half-wave dipoles, quarter-wave verticals, or Yagis.
+- **WHY:** A resonant antenna's natural feedpoint impedance is rarely 50 ohms—a resonant dipole sits around 72 ohms, a resonant vertical around 36 ohms, and a Yagi even lower—so chasing 1:1 needlessly wastes effort when a well-built system up to 2:1 SWR radiates almost all its power cleanly and modern transceivers handle 2:1 without damage.
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings', 44-year ham veteran Michael) explaining that a 40m dipole tuned to 7.150 MHz hits 2:1 at the band edges yet radiates cleanly over low-loss coax like DXE-213 or DXE-400MAX. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-115` — antenna_system_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER assume a flat, low SWR across a wide frequency span means your antenna system is radiating efficiently.
+- **WHEN:** Sweeping an antenna analyzer across multiple bands or a wide frequency range and seeing uniformly low SWR.
+- **WHY:** Real antennas have reactive components that vary with frequency, narrowing their resonant bandwidth; a flat, wideband low SWR is the signature of a purely resistive dummy load or severe feedline attenuation/cable failure dissipating RF power as heat rather than radiating it.
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') contrasting wideband resistive dummy loads against frequency-dependent antennas and warning that low SWR over a large frequency range signals something is very wrong. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-116` — rf_transmission_line_physics (`PRIMARY`)
+- **DON'T:** DO NOT treat reflected power at a 1.5:1 to 2:1 SWR as permanently lost power or heat absorbed inside your transmitter.
+- **WHEN:** Operating a modern transceiver into a low-loss coaxial feedline with a moderate mismatch up to 2:1 SWR.
+- **WHY:** Power reflected from the antenna travels back to the source and is re-reflected toward the antenna again until it is radiated (minus feedline attenuation)—at 2:1 SWR only 11% reflects per pass (4% at 1.5:1), and the transmitter does not absorb that reflected energy.
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') tracing a 100 W forward wave over 3 dB coax into a 2:1 load (50 W reaches load, 5.5 W reflects back, 2.75 W reaches source and re-reflects) to debunk the myth that reflected power is lost or absorbed by the rig. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-117` — coax_feedline_installation (`PRIMARY`)
+- **DON'T:** NEVER cut coaxial feedline to a "magic" length or half-wavelength multiple expecting it to fix antenna performance or SWR.
+- **WHEN:** Measuring and cutting coax cable runs between the transceiver/amplifier and the antenna feedpoint.
+- **WHY:** Changing coax length only rotates impedance phase along the line or changes the meter's reading in the shack without altering the actual mismatch at the antenna or making the antenna radiate better; excess coax beyond the physical route only adds unnecessary attenuation loss.
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') explicitly refuting the half-wavelength coax myth and stating the best coax length is simply the shortest practical run from the back of the rig to the feedpoint. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-120` — high_swr_dielectric_loss (`PRIMARY`)
+- **DON'T:** DO NOT run high SWR (3:1 to 10:1) into an already-lossy coax line without accounting for extra voltage-driven dielectric loss.
+- **WHEN:** Feeding mismatched antennas (such as multi-band non-resonant wire antennas) over coax with significant baseline attenuation.
+- **WHY:** Standing wave voltage maxima create elevated RF voltages inside the cable dielectric, compounding baseline attenuation with extra dielectric heating loss—on a 3 dB coax run, a 3:1 SWR adds 1 dB extra loss, 5:1 adds 1.8 dB, and 10:1 adds 4 dB (7 dB total).
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') citing ARRL Handbook SWR loss data showing a 3 dB coax run suffers +1 dB additional dielectric loss at 3:1 SWR and +4 dB at 10:1 SWR. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-121` — antenna_tuner_power_budgeting (`PRIMARY`)
+- **DON'T:** NEVER assume an automatic antenna tuner fixes high antenna SWR or puts your radio's full rated wattage into the air.
+- **WHEN:** Using an internal or external ATU (such as a 3:1 or 4:1 rig tuner) to match a compromised band on a wire antenna.
+- **WHY:** A shack tuner only fools the transmitter into seeing a 50-ohm load so the finals do not fold back; it cannot change the antenna's physical length or remove coax and SWR losses, leaving only a fraction of the power radiated (e.g., 33.4 W out of 100 W on 15m at 2.57:1 SWR).
+- **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' demonstrating on his 50 ft Bury-FLEX feedline spreadsheet that tuning a 100 W FlexRadio 6400 into 15m (2.57:1 SWR) still radiates only 33.4 W at the antenna. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
+
+### `NET-122` — multiband_harmonic_wire_tuning (`PRIMARY`)
+- **DON'T:** DO NOT trim or adjust a single element on a multi-band fan/harmonic wire antenna without checking all of its odd-harmonic bands.
+- **WHEN:** Pruning wire lengths on a multi-element HF/VHF antenna that relies on odd harmonics (such as 40m operating on 15m, or 30m operating on 10m and 6m).
+- **WHY:** Shortening or lengthening the fundamental element simultaneously shifts the resonant frequency of its third and fifth harmonic bands; optimizing 30m for one band edge pulls 10m and 6m out of alignment, and tuning 40m purely for 40m can ruin 15m usability.
+- **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' showing how adding a 30m element simultaneously governs 10m and 6m, and how he had to detune 40m slightly (to ~60.26 W effective radiation) just to keep 15m workable below 3:1 SWR. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
+
+### `NET-123` — vhf_band_edge_swr_bandwidth (`PRIMARY`)
+- **DON'T:** DO NOT rely on a single spot-frequency 1:1 SWR check to claim an antenna is matched across a wide band like 6 meters.
+- **WHEN:** Sweeping and logging SWR across wide VHF/HF amateur bands (especially 6m) or multi-band wire/harmonic elements.
+- **WHY:** A 1:1 SWR often occurs over a very narrow slice of spectrum while climbing steeply toward the opposite band edge—even rising from near 1:1 at one end of 6 meters to roughly 4:1 at the other—causing tuner faults or severe power drop-off outside the sweet spot.
+- **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' plotting low/mid/high SWR across 6 meters and showing the curve climbing from near 1:1 at the low end up to ~4:1 at the high end. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
+
 ### `NET-004` — bgp_dns_routing (`ENCYC`)
 - **DON'T:** NEVER self-host all authoritative DNS nameservers exclusively behind your own BGP-announced IP prefixes without independent out-of-band reachability.
 - **WHEN:** When BGP routing announcements for an autonomous system's IP prefixes are withdrawn or lost.
@@ -365,7 +419,7 @@
 - **WHY:** Mismatched packet sizes, data rates, or unsynchronized timing cause the second sender's data transmission to overlap with the returning CTS or ACK window, preventing the first sender from hearing its CTS or link-layer ACK.
 - **PROOF:** IEEE 802.11 RTS/CTS exposed-node synchronization, packet-size, and data-rate equality boundary. ([source](https://en.wikipedia.org/wiki/Exposed_node_problem))
 
-## Tier A — Empirical Failure Modes & Postmortems (52)
+## Tier A — Empirical Failure Modes & Postmortems (56)
 
 ### `NET-048` — ca_issuance_bgp_hijack_lockdown (`PRIMARY`)
 - **DON'T:** DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking.
@@ -630,6 +684,30 @@
 - **WHEN:** When attempting to use inline Lua scripts inside envoy.http_connection_manager to substitute fallback JSON bodies on non-200 responses.
 - **WHY:** Envoy's Lua HTTP filter lacks support for setting or overwriting response body contents via response_handle:body():set(...), leaving fallback error-body rewriting unimplemented in Lua and letting raw upstream error text pass through.
 - **PROOF:** GitHub issue envoyproxy/envoy#5998 requesting response_handle:body():set('[]') capability in envoy.lua because setting response body contents in Lua was unsupported. ([source](https://github.com/envoyproxy/envoy/issues/5998))
+
+### `NET-118` — rf_cable_procurement (`PRIMARY`)
+- **DON'T:** NEVER buy cheap unbranded coax from Amazon, eBay, or hamfests just to save a few dollars on a station feedline.
+- **WHEN:** Sourcing coaxial cable for an outdoor HF/VHF antenna installation or station build.
+- **WHY:** Coax is the single most critical link in an antenna system; bargain cable suffers high attenuation, poor shielding, and rapid UV or moisture degradation, forcing a full tear-down and replacement shortly after installation while silently robbing radiated power.
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') citing a customer who had to reorder quality feedline to replace unusable cheap coax bought off Amazon. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-119` — coax_preventive_maintenance (`PRIMARY`)
+- **DON'T:** DO NOT skip baseline coax logging or dismiss a sudden drop in measured SWR as an improvement in your antenna.
+- **WHEN:** Maintaining outdoor tower or mast coax runs exposed to UV, moisture, mechanical stress, foot traffic, or animals.
+- **WHY:** UV cracking, water ingress, crushing, and animal chews progressively raise cable attenuation over its lifespan; higher attenuation absorbs more reflected wave on the round trip, causing the shack SWR reading to drop artificially even as the feedline fails.
+- **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') showing severely degraded 10-year-old tower coax and advising annual physical inspections plus baseline logging because a sudden SWR drop signals cable damage. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-124` — station_amplifier_vs_antenna_roi (`PRIMARY`)
+- **DON'T:** NEVER buy a 1500-watt legal-limit amplifier before fixing coax attenuation and antenna SWR losses on your primary bands.
+- **WHEN:** Budgeting major station upgrades ($7,000+ amplifier range) to boost on-air signal strength.
+- **WHY:** Feedline loss scales sharply with frequency (e.g., 9% loss on 40m vs 18.33% on 6m in just 50 ft of coax before SWR loss), and combined with high SWR can eat two-thirds of your amplifier's output; investing first in low-loss coax (e.g., LMR-400) or a resonant/gain antenna yields far more ERP per dollar and avoids feeding high power into mismatched lines.
+- **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' calculating that feedline + SWR loss cuts 15m output to ~33% and explaining why investing in a motorized resonant/gain antenna (like a SteppIR) beats buying a $7,000 amplifier first. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
+
+### `NET-125` — directional_beam_tower_wind_load (`PRIMARY`)
+- **DON'T:** NEVER mount a heavy, high-wind-load directional beam (such as a 58 lb, 8.1 sq ft antenna) in high-wind areas without a properly rated tower.
+- **WHEN:** Deploying large multi-element Yagi or motorized directional beams in windy regions like Oklahoma or the Midwest.
+- **WHY:** Substantial dead weight (58+ lbs) combined with large projected wind area (8.1 sq ft) generates extreme lateral and torsional loads during storms that will buckle light masts or roof mounts, requiring a heavy-duty structural tower (plus lightning isolation) despite the antenna's ~9–10 dB gain advantage.
+- **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' warning that the 58 lb weight and 8.1 sq ft wind load of a high-gain BigIR-class directional beam demands a very strong tower in high-wind Midwest/Oklahoma conditions. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
 
 ### `NET-040` — audio_signal_processing (`ENCYC`)
 - **DON'T:** DO NOT apply equal percentage distortion limits to Intermodulation Distortion (IMD) and Total Harmonic Distortion (THD) in human-facing audio paths.

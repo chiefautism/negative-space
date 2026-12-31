@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`151` constraints)
+# Investing, Trading & Financial Risk (`161` constraints)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (77)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
 
 ### `FIN-001` — backtest_overfitting_correction (`PRIMARY`)
 - **DON'T:** Do not evaluate or select parameterized systematic portfolio strategies using unpenalized historical risk/return metrics without applying a degrees-of-freedom penalty (such as Covariance-Penalty Correction) for parameter count and sample size.
@@ -431,6 +431,24 @@
 - **WHY:** Even a one-bar indexing slip lets a strategy act on future closes before they occur, injecting impossible foresight that fabricates smooth upward equity curves which fail immediately in live trading.
 - **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') identifying tiny look-ahead bugs that peek into the future as a primary reason $10,000-to-$2M backtest charts fail in reality. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
 
+### `FIN-152` — energy_gas_calendar_and_units (`PRIMARY`)
+- **DON'T:** DO NOT model British NBP natural gas delivery days as midnight-to-midnight or mix pence per therm with pounds per MWh
+- **WHEN:** Pricing, scheduling, or converting quotes for UK National Balancing Point (NBP) daily gas options or cross-commodity gas-and-power deals
+- **WHY:** A British gas day runs 24 hours from 05:00 to 05:00 UK time rather than midnight-to-midnight, and NBP quotes in pence per therm while power trades in pounds per MWh; mismatched clocks or unconverted units corrupt delivery windows and cross-commodity hedges.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") explicitly converts 87.9 pence per therm into 30 pounds per megawatt hour and specifies that a British gas day runs 05:00 to 05:00 UK time for Northstar Energy's 365-day NBP contract. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-153` — energy_options_valuation_at_the_forward (`PRIMARY`)
+- **DON'T:** NEVER quote zero or near-zero value for a multi-day gas supply right simply because the fixed strike equals today's forward price
+- **WHEN:** A client requests a daily take-or-pass gas contract struck at the current market forward price (e.g., 30 GBP/MWh strike vs 30 GBP/MWh forward)
+- **WHY:** Because the contract gives a daily right rather than an obligation, the client buys at the 30 GBP/MWh strike whenever market gas rises above 30 and takes nothing when it falls below; valuing an at-the-forward strip at zero gives away pure daily optionality across 365 days.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") demonstrates on Northstar Energy's 500 MWh/day NBP deal that matching the 30 GBP/MWh strike to the 30 GBP/MWh forward still carries real value purely from the client's daily freedom to choose. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-154` — swing_options_volume_constraints (`PRIMARY`)
+- **DON'T:** DO NOT price a daily gas option with an overall total volume cap using the same independent-daily-strip valuation as an uncapped deal
+- **WHEN:** Structuring or pricing a multi-day energy option when an aggregate total volume limit is added alongside a daily maximum volume cap
+- **WHY:** Without an aggregate cap each gas day is a standalone independent option, whereas adding an overall total volume limit couples exercise decisions across days and fundamentally alters the contract's payoff structure and valuation.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") warns on Northstar Energy's 500 MWh/day NBP contract that having no total volume limits yields an independent daily-choice base case, whereas adding an overall cap changes the contract completely. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
 ### `FIN-004` — bankroll_management (`ENCYC`)
 - **DON'T:** DO NOT play repeated zero-expected-value or negative-expected-value wagers against an opponent or market with effectively infinite capital, regardless of staking system.
 - **WHEN:** Repeated sequential trading or wagering with finite capital when per-bet expected value is <= 0 against a deep-pocketed market or house.
@@ -467,7 +485,7 @@
 - **WHY:** Compliance alumni understand exact surveillance thresholds and computer-access blind spots; when unauthorized or unhedged positions implode, the bank's own established control failures can legally strip it of civil recourse against the trader.
 - **PROOF:** Jérôme Kerviel worked in Société Générale's middle-office compliance department from 2000 before being promoted to its Paris Delta One trading team in 2005; after a €4.9 billion trading loss in January 2008 involving breach-of-trust and illegal computer-access charges, a French jurisdiction established Société Générale's own control wrongs, leading the Cour de cassation to cancel the €4.9 billion sanction on Kerviel. ([source](https://en.wikipedia.org/wiki/2008_Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale_trading_loss))
 
-## Tier A — Empirical Failure Modes & Postmortems (68)
+## Tier A — Empirical Failure Modes & Postmortems (75)
 
 ### `FIN-055` — corporate_finance (`PRIMARY`)
 - **DON'T:** DO NOT repeatedly issue large amounts of overvalued company stock to finance acquisitions of other companies.
@@ -840,6 +858,48 @@
 - **WHEN:** Analyzing Federal Reserve money-market interventions to gauge bank reserve expansion and central-bank balance-sheet growth.
 - **WHY:** Overnight and term repo operations are short-term tools to hit policy target rates and do not cause significant balance-sheet growth, whereas reserve management operations buy Treasury bills and roll them at maturity, persistently expanding reserves and the Fed balance sheet.
 - **PROOF:** HN practitioner NovemberWhiskey in "Repo Blowup Was Fueled by Big Banks and Hedge Funds, BIS Says" (#21742702), citing NY Fed operating policy to distinguish rolling T-bill reserve management from non-expansionary short-term repo operations. ([source](https://news.ycombinator.com/item?id=21742702))
+
+### `FIN-155` — quant_fair_value_interpretation (`PRIMARY`)
+- **DON'T:** NEVER treat option fair value as a point forecast of the single future market price that will actually occur
+- **WHEN:** Computing, quoting, or explaining model fair value for an option or contingent contract on a derivatives trading desk
+- **WHY:** Fair value is the timing-adjusted average payoff across all possible future outcomes rather than a prediction of tomorrow's realized price; confusing fair value with a directional forecast causes traders to misread optionality value and mismanage risk.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") identifies this as the mistake that trips up almost every beginner, contrasting point prediction against pricing as an average across many possible futures. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-156` — options_desk_instinct_quoting (`PRIMARY`)
+- **DON'T:** DO NOT let a trader quote multi-period daily optionality on market instinct instead of running a quantitative valuation within the live call window
+- **WHEN:** A client waits on a live call (e.g., a 6-minute window) for a quote on a multi-million pound annual strip of daily energy options
+- **WHY:** The value of daily optionality depends on daily price distributions, sharp jumps, and cumulative exercise rights that cannot be solved on instinct; missing the fair price by even a few percent either loses the deal to a rival or locks the desk into losing money every day for a year.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") illustrates this with Northstar Energy's 6-minute live client call on a multi-million pound 365-day NBP deal at 45% annualized volatility, where human instinct fails and a few percent error causes a year-long daily loss. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-157` — monte_carlo_quote_margining (`PRIMARY`)
+- **DON'T:** NEVER turn raw simulation fair value directly into a client quote without separating simulation noise from model-assumption uncertainty and adding protective margin
+- **WHEN:** Converting Monte Carlo option pricing output (e.g., with 45% assumed gas volatility) into an executable client quote on a trading desk
+- **WHY:** Monte Carlo standard error and confidence intervals only measure sampling variance for fixed inputs, not error in the volatility or curve assumptions themselves; quoting raw expected fair value without margining assumption uncertainty leaves the desk uncompensated when market inputs are wrong.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") emphasizes separating Monte Carlo simulation uncertainty from assumption uncertainty and keeping extra protective margin because model inputs and forecasts themselves can be wrong. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-158` — energy_equity_model_transfer (`PRIMARY`)
+- **DON'T:** DO NOT apply textbook banking Black-Scholes-Merton equity, bond, or FX pricing assumptions unmodified to physical gas and power contracts
+- **WHEN:** Building or adapting quantitative option pricing models for physical natural gas (e.g., NBP, TTF) and traded power desks
+- **WHY:** Classic 1970s Black-Scholes-Merton models were engineered for financial shares, bonds, and currencies, whereas physical gas and power exhibit daily delivery windows, physical scheduling quirks, and contract structures that break unmodified financial-asset formulas.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") explains that energy borrowed finance's core pricing seed after European gas and power markets opened in the 1990s–2000s, then had to rebuild much of the toolkit because physical energy breaks textbook finance. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-159` — trading_desk_separation_of_duties (`PRIMARY`)
+- **DON'T:** NEVER allow the front-office trader who executes a deal or the quant who builds the pricing model to approve the model or set official P&L marks
+- **WHEN:** Operating a risk-taking derivatives desk across deal execution, daily mark-to-market valuation, P&L booking, and model governance
+- **WHY:** If the same person agreeing trades can also mark official values, book P&L, and approve the pricing model, valuation mistakes and hidden losses can be concealed for months without independent checks against external market sources and risk limits.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") outlines the three-layer front/middle/back-office separation of duties where independent model validation approves models, product control verifies official marks, and market risk enforces limits. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-160` — quant_model_latency_vs_auditability (`PRIMARY`)
+- **DON'T:** DO NOT ship a trading model that either takes too long for live desk quoting or cannot be transparently explained to independent model validation
+- **WHEN:** Designing and deploying production pricing models serving both live front-office quoting and middle-office risk/validation teams
+- **WHY:** A slow theoretical model misses live trader quote windows and gets bypassed on the desk, whereas an opaque model without clear assumptions, tests, sensitivities, and documented limitations gets rejected by independent model validation and product control.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") explicitly states that a model pleasing traders yet unexplainable to validation will not survive, while a theoretically perfect model too slow for the trader will never be used. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-161` — derivatives_trade_booking_and_settlement (`PRIMARY`)
+- **DON'T:** DO NOT treat an agreed and accurately priced derivatives deal as complete until operations confirms, physically schedules, and settles it in back-office systems
+- **WHEN:** Finalizing a physical energy or structured options deal after front-office traders and clients agree on a quant-calculated price
+- **WHY:** Without clean trade representations flowing through product control into back-office operations and finance, deals fail trade confirmation, physical gas/power scheduling, cash settlement, accounting, and regulatory reporting, leaving the desk exposed to operational failure.
+- **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") states that "a gas deal priced perfectly that's never confirmed, scheduled or settled is just a conversation" and requires structured trade representations that operations and finance can book and settle. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
 
 ### `FIN-053` — asset_liability_management (`ENCYC`)
 - **DON'T:** NEVER fund surging, flight-risk commercial deposits with long-term fixed-rate securities parked in hold-to-maturity (HTM) accounting to chase yield during a low-rate cycle.

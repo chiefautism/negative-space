@@ -1,4 +1,4 @@
-# Hiring, Management & Org Design (`171` constraints)
+# Hiring, Management & Org Design (`183` constraints)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -155,7 +155,7 @@
 - **WHY:** To defend itself against a trade-secret misappropriation claim, a competing corporate defendant can obtain court-approved disclosure of the plaintiff's protected trade-secret information to its own high-level employees.
 - **PROOF:** In re Jon S. Wilson (Cook Group, Inc. v. C.R. Bard, Inc.), 149 F.3d 249 (4th Cir. June 26, 1998) (affirming Bankruptcy Court order allowing disclosure of protected trade-secret information to two high-level C.R. Bard employees so Bard could defend against Cook's misappropriation suit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (113)
+## Tier A — Empirical Failure Modes & Postmortems (120)
 
 ### `ORG-002` — co-founder conflict & governance (`PRIMARY`)
 - **DON'T:** Do NOT treat co-founder harmony as surface concordance—never suppress product disagreements or capitulate on core pivots simply because you hold the CTO title or a minority equity split (e.g., 40/60).
@@ -793,6 +793,48 @@
 - **WHY:** In multi-contributor leadership, technology is the easy part and herding humans is the bottleneck; prioritizing personal code over meetings, component breakdown, and calibrating stretch assignments for junior engineers leaves business and technical goals disconnected and projects stalled.
 - **PROOF:** Charity Majors in 'The Engineer/Manager Pendulum [part 2]' notes effective tech leads spend more time in meetings than building things because writing code is not the best use of their time across ~20 contributors. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
 
+### `ORG-172` — counteroffer_retention_risk (`PRIMARY`)
+- **DON'T:** DO NOT accept a counteroffer from your current employer once you have landed an external offer to escape a bad boss, toxic culture, poor work-life balance, bad commute, or weak benefits.
+- **WHEN:** When you have already interviewed externally, received a competing job offer, and your current employer scrambles with higher pay or a new title to keep you.
+- **WHY:** After a brief honeymoon period wears off, the underlying structural causes that pushed you to search—your manager, company culture, workload, commute, and benefits—remain unchanged, driving 80%+ of accepters out within 6 months and 93% within a year.
+- **PROOF:** Brian (A Life After Layoff, 20+ year corporate recruiter) cites LinkedIn data showing 80%+ of counteroffer accepters leave within 6 months and 93% within 1 year, and recounts a candidate who turned a cross-country moving truck around for a counteroffer only to call back within 6 months admitting it was a big mistake. ([source](https://www.youtube.com/watch?v=HqnMQOZnl6E))
+
+### `ORG-173` — counteroffer_layoff_vulnerability (`PRIMARY`)
+- **DON'T:** NEVER accept a reactive counteroffer believing your employer will remain loyal to you long-term after you threatened to resign.
+- **WHEN:** When your employer was caught off guard by your resignation and offers extra pay to retain you before a succession or backup plan exists.
+- **WHY:** Your resignation alerts leadership that they lacked a contingency plan; they use the counteroffer to buy time to transfer your knowledge and recruit your replacement, while tagging you as dissatisfied and higher-cost—making you a prime target during the next layoff or downturn.
+- **PROOF:** Brian (A Life After Layoff, corporate recruiter) explains that counteroffers occur when an employer had no contingency plan and subsequently labels the employee a non-committed flight risk with higher compensation when layoffs hit. ([source](https://www.youtube.com/watch?v=HqnMQOZnl6E))
+
+### `ORG-178` — final_panel_candidate_selection (`PRIMARY`)
+- **DON'T:** DO NOT assume advancing to a three-person final on-site interview gives you an equal one-in-three chance of winning the role.
+- **WHEN:** When a recruiting team invites you to a final on-site interview round alongside two other finalists.
+- **WHY:** Hiring panels routinely require three finalists to get multiple perspectives and a comparison baseline, meaning a hirable 'third-place candidate' is often moved forward solely as a benchmark while the team already intends to hire candidate A or backup B.
+- **PROOF:** Ben (Ben Talks Talent, 13-year recruiter) describes the 'third place candidate' phenomenon where teams advance candidate C strictly for comparison alongside primary choice A and backup B to fill a 3-person on-site panel. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
+
+### `ORG-180` — salary_anchoring_below_midpoint (`PRIMARY`)
+- **DON'T:** NEVER state a conservative or lowballed salary expectation out of fear of pricing yourself out of consideration.
+- **WHEN:** When a recruiter or application form asks for your compensation expectations early in the hiring process before a formal offer is drafted.
+- **WHY:** Rather than correcting upward to fair market value or even the midpoint of their own compensation band, employers routinely take your understated number literally and lock in a significantly lower offer.
+- **PROOF:** Ben (Ben Talks Talent) observes that many employers do not voluntarily pay fair market value and instead take a candidate's low stated figure at face value, extending an offer below the salary band midpoint. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
+
+### `ORG-181` — new_hire_lifo_layoff_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume landing a new, higher-paying job protects you from near-term layoffs if the employer hits financial turbulence.
+- **WHEN:** When you accept and start a new role at a company that subsequently encounters unexpected revenue or budget difficulties.
+- **WHY:** Under last-in-first-out workforce reductions, recent hires lack institutional knowledge, deep internal tenure, and sunk training investment, placing them at the top of the cutting block ahead of tenured staff.
+- **PROOF:** Ben (Ben Talks Talent) highlights the 'last in, first out' (LIFO) reality where newly hired employees without historical knowledge or training investment are cut first during unanticipated financial trouble. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
+
+### `ORG-182` — recruiting_timeline_delays (`PRIMARY`)
+- **DON'T:** DO NOT make financial, relocation, or resignation commitments assuming an active hiring process will close quickly or linearly.
+- **WHEN:** When you are awaiting feedback, final approvals, or a written offer during an active interview loop.
+- **WHY:** Even when initial stages feel promising, internal offer-approval red tape, evaluation of secondary candidates, stakeholder second thoughts, and changing positional requirements routinely stall timelines well beyond expectations.
+- **PROOF:** Ben (Ben Talks Talent, 13 years recruiting) explains that recruiting almost always takes longer than candidates expect due to offer delays, internal red tape, backup candidates, second thoughts, and shifting role needs. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
+
+### `ORG-183` — ats_and_pipeline_timing (`PRIMARY`)
+- **DON'T:** DO NOT stake your job search on cold online applications or interpret application silence as proof you lack the qualifications for the role.
+- **WHEN:** When submitting resumes through online job portals and waiting for recruiter outreach without direct referral or pipeline visibility.
+- **WHY:** Applicant tracking systems filter out resumes with low keyword/match scores before a human ever reads them, late applicants arrive after finalists are already chosen, and recruiters misassess transferable fit—producing silent rejections unrelated to actual capability.
+- **PROOF:** Ben (Ben Talks Talent) notes candidates routinely never hear back because they applied after pipelines already advanced, the ATS assigned a low match score before human review, or a recruiter misread their fit. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
+
 ### `ORG-020` — headcount_and_bureaucracy (`ENCYC`)
 - **DON'T:** DO NOT allow administrative departments to grow headcount without tying staffing strictly to external workload.
 - **WHEN:** Public administration and hierarchical bureaucracies where managers add subordinates and internal administrative processes.
@@ -835,7 +877,7 @@
 - **WHY:** Work expands so as to fill the time available for its completion, causing the task to consume the entire time budget without increasing output.
 - **PROOF:** C. Northcote Parkinson's 1955 The Economist essay 'Parkinson's Law' and 1957 book Parkinson's Law or The Pursuit of Progress. ([source](https://en.wikipedia.org/wiki/Parkinson%27s_Law))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (33)
+## Tier B — Behavioral, Cognitive & Social Mechanics (38)
 
 ### `ORG-048` — firing (`PRIMARY`)
 - **DON'T:** DO NOT rely on "good company culture" to sustain your job performance when you lack interest in both the business domain and the technology stack.
@@ -1022,6 +1064,36 @@
 - **WHEN:** When managing interpersonal friction, alignment disputes, or strained working relationships within an engineering team.
 - **WHY:** Ducking uncomfortable conversations lets resentment fester into unspoken, passive, or political dysfunction that is far worse than direct conflict and prevents a manager from still getting good work out of strained team members.
 - **PROOF:** Charity Majors in 'The Engineer/Manager Pendulum [part 2]' emphasizes managers learn to yearn for straightforward conflict because every alternative is worse when getting good work out of resentful people. ([source](https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/))
+
+### `ORG-174` — counteroffer_career_standing (`PRIMARY`)
+- **DON'T:** DO NOT stay on a counteroffer for a promised promotion or expanded scope while continuing to report to the manager you threatened to leave.
+- **WHEN:** When you previously got passed over for advancement because you were too useful in your current seat and now receive a sudden promotional counteroffer.
+- **WHY:** Working alongside a boss you effectively threatened to quit on permanently alters trust; senior leaders view you as less dedicated to company goals, pass on you for future promotions, and often treat the promised role merely as a temporary pacifier.
+- **PROOF:** Brian (A Life After Layoff) documents cases where employees previously locked in roles by managers who didn't want to lose them accept counteroffer promotion promises, only to be passed over by senior leaders who question their dedication. ([source](https://www.youtube.com/watch?v=HqnMQOZnl6E))
+
+### `ORG-175` — salary_renegotiation_delivery (`PRIMARY`)
+- **DON'T:** NEVER soften a salary renegotiation request with apologetic hedging or immediate fallback concessions such as saying lower pay is also okay.
+- **WHEN:** When you previously lowballed your salary expectation or agreed to a lower figure earlier in the interview loop and now ask to revise your target upward.
+- **WHY:** Negotiating against yourself signals low confidence in your market value and hands the hiring manager an immediate, frictionless excuse to decline your increase and hold you to the lower anchor.
+- **PROOF:** Madeline Mann (Self Made Millennial, HR hiring insider) warns against candidates saying 'Sorry, is there any way... But if not, that's okay, we could also do less' when attempting to raise a previously stated target salary. ([source](https://www.youtube.com/watch?v=JtlcMy3PnbU))
+
+### `ORG-176` — competing_offer_leverage (`PRIMARY`)
+- **DON'T:** DO NOT hide or delay disclosing competing offers or late-stage interviews from other companies currently interviewing you.
+- **WHEN:** When you are simultaneously advancing into late-stage interviews or holding a written offer while still active in another employer's hiring process.
+- **WHY:** Withholding competing interest removes urgency and competitive FOMO; revealing active demand or an offer early forces the employer to compete and gives them a concrete reason to raise their compensation package.
+- **PROOF:** Madeline Mann (Self Made Millennial) compares employers to children on a playground who suddenly want the 'Tonka truck' once another kid wants it, advising candidates to disclose competing offers as soon as humanly possible. ([source](https://www.youtube.com/watch?v=JtlcMy3PnbU))
+
+### `ORG-177` — salary_renegotiation_framing (`PRIMARY`)
+- **DON'T:** DO NOT justify raising a previously stated salary number with personal financial reasons or verbose emotional explanations.
+- **WHEN:** When you need to adjust your compensation target upward mid-process without making the employer feel yanked around or arbitrary.
+- **WHY:** Personal or wordy justifications trigger suspicion that you are moving goalposts arbitrarily; grounding the revision in objective market salary data and demand observed in parallel interviews preserves high-value credibility.
+- **PROOF:** Madeline Mann (Self Made Millennial) cites an example of a candidate who successfully renegotiated upward and still got hired by framing the change strictly around market rates observed while interviewing elsewhere. ([source](https://www.youtube.com/watch?v=JtlcMy3PnbU))
+
+### `ORG-179` — hiring_manager_affinity_bias (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on superior resume credentials and technical qualifications while neglecting personal rapport with the hiring manager.
+- **WHEN:** When competing in a pool of qualified finalists where multiple candidates meet the baseline technical and experience bar.
+- **WHY:** Once baseline competence is met, hiring managers frequently override objective qualification rankings to pick the candidate they personally bond with, causing stronger technical resumes without rapport to lose the offer.
+- **PROOF:** Ben (Ben Talks Talent) reports that even after bias training, hiring managers routinely pass over more qualified candidates in favor of someone they personally connect with over shared schools, interests, or seeing themselves in the candidate. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
 
 ### `ORG-050` — group_decision_making (`ENCYC`)
 - **DON'T:** NEVER suppress objections or express false agreement in a group decision merely to avoid 'rocking the boat' when assuming others want the proposal.

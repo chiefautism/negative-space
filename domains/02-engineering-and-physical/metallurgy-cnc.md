@@ -1,9 +1,9 @@
-# Metallurgy, Welding & CNC Machining (`144` constraints)
+# Metallurgy, Welding & CNC Machining (`158` constraints)
 
 > Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (76)
 
 ### `METAL-001` — automotive_seat_recliner_welding (`PRIMARY`)
 - **DON'T:** Do not release front seat assemblies with unverified or marginal welds attaching the seat recliner mechanism to the front seat back frame.
@@ -287,6 +287,84 @@
 - **WHY:** Long-arcing beyond the electrode diameter destabilizes arc transfer and blows molten droplets outward, showering the base plate and worktable with fused spatter ('buckshot') that requires heavy grinding cleanup.
 - **PROOF:** Weld.com ('WELDING DEFECTS!! Part 2', part 3) warns against excessive arc length causing spatter and specifies maintaining an arc gap matching the electrode diameter—1/8 inch for a 1/8-inch electrode and 5/32 inch for a 5/32-inch electrode. ([source](https://www.youtube.com/watch?v=aUgYTNe6S-c))
 
+### `METAL-145` — bladesmithing_pre_quench_geometry (`PRIMARY`)
+- **DON'T:** DO NOT grind a carbon steel blade edge thinner than 1 mm (0.040–0.044 in) prior to austenitizing and quenching.
+- **WHEN:** Rough-grinding knife bevels on high-carbon or san-mai blades prior to heat treatment.
+- **WHY:** An edge under 0.5 mm cools far faster than the spine and lacks the cross-sectional mass to resist martensitic expansion, causing the transforming edge to wrinkle, push sideways into severe warps, or crack under quench stress.
+- **PROOF:** Sam Towns, Bladesmith ('Heat treating deep dive: what NOT to do, and how to fix it') demonstrates scrap blades ground under 0.5 mm developing edge wrinkling, severe bends, and cracking compared to the ~1 mm pre-quench rule of thumb. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-146` — bladesmithing_surface_prep (`PRIMARY`)
+- **DON'T:** DO NOT send a blade into the quench with coarse 50-grit grinding scratches or sharp tool gouges left on the bevels.
+- **WHEN:** Finishing pre-quench bevel surfaces on forged or stock-removed carbon steel blades before hardening.
+- **WHY:** Deep 50-grit belt lines and sharp gouges act as localized stress risers along the bevel toward the thin edge, concentrating thermal contraction and phase-transformation stress into crack initiation sites during the quench.
+- **PROOF:** Sam Towns, Bladesmith scores a test blade with a high-speed steel tap and leaves 50-grit scratches on scrap blades, contrasting that against sanding to 120 grit before heat treat to avoid stress risers. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-147` — bladesmithing_pre_quench_geometry (`PRIMARY`)
+- **DON'T:** DO NOT quench a blade with uneven, faceted, or asymmetrical bevel thickness (such as an unbalanced chisel grind) without expecting lateral warpage.
+- **WHEN:** Preparing faceted saber grinds, uneven kitchen knife bevels, or asymmetrical chisel grinds for hardening.
+- **WHY:** Thicker steel sections retain heat and cool slower than thinner opposing areas, creating mismatched thermal contraction and martensite formation timing across the blade thickness that pulls the blade into a lateral bend.
+- **PROOF:** Sam Towns, Bladesmith shows a hunting knife with faceted, off-center saber grinds and warns that uneven or chisel grinds warp severely because one face holds more mass than the other. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-148` — bladesmithing_normalization (`PRIMARY`)
+- **DON'T:** NEVER quench an as-forged, cold-hammered, or previously heat-treated blade without running normalization cycles first.
+- **WHEN:** Heat treating blades directly off the forge/anvil, after cold straightening, or when re-hardening older scrap blades.
+- **WHY:** Forging and cold-working leave coarse grain structures and locked-in internal stresses; skipping normalization compounds those residual stresses with quench shock, triggering severe warpage, cracks, and laminate separation.
+- **PROOF:** Sam Towns, Bladesmith ('normalization is the cornerstone of good heat treatment') intentionally skips normalizing his test blades, resulting in severe warps, audible crack pings, and spine delamination. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-149` — bladesmithing_pre_quench_prep (`PRIMARY`)
+- **DON'T:** DO NOT cold-hammer a forged blade or let rough-grinding friction heat creep into a thin edge before heat treatment.
+- **WHEN:** Straightening forged blades cold on the anvil or profiling/grinding thin edges prior to austenitizing.
+- **WHY:** Cold hammering introduces uneven work-hardened internal stresses while localized grinding heat alters the steel's grain structure along the thin edge, priming the blade to warp or crack as soon as it enters the quenchant.
+- **PROOF:** Sam Towns, Bladesmith cold-forges a kitchen knife with a hammer and lets grinding heat run into its thin edge prior to hardening to induce pre-quench stress and grain alteration. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-150` — bladesmithing_austenitizing (`PRIMARY`)
+- **DON'T:** DO NOT overheat carbon blade steel up toward 1000°C above its ~800–820°C target austenitizing temperature before quenching.
+- **WHEN:** Soaking high-carbon file steel or laminated san-mai blades in the forge prior to quenching.
+- **WHY:** Overshooting austenitizing temperature coarsens the internal grain structure and magnifies thermal gradients during cooling, making the steel brittle and far more prone to severe warping and catastrophic quench cracking.
+- **PROOF:** Sam Towns, Bladesmith intentionally overshoots toward ~1000°C before cooling to ~800–820°C in his failure tests, inducing coarse grain, extreme warpage, and cracking in his scrap blades. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-151` — bladesmithing_austenitizing (`PRIMARY`)
+- **DON'T:** NEVER heat only one face of a knife blade unevenly in the forge when bringing it up to hardening temperature.
+- **WHEN:** Austenitizing flat or thin knife blades inside a forge up to orange hardening heat before quenching.
+- **WHY:** One side reaches full austenitizing temperature and transforms on quench while the cooler side does not, creating uneven contraction and expansion across the cross-section that bends the blade into a banana curve or warps it in the fire.
+- **PROOF:** Sam Towns, Bladesmith explains that heating one side hotter than the other causes differential tracking and 'banana' warping, and Furnace Brook Iron Works flips blades repeatedly in the forge so they do not warp in the heat. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-152` — bladesmithing_quenching (`PRIMARY`)
+- **DON'T:** DO NOT plunge an austenitized knife blade sideways or at a lateral angle into the quench tank instead of straight edge-down or spine-down.
+- **WHEN:** Submerging hot carbon steel or laminated san-mai blades from the forge into oil, water, or brine.
+- **WHY:** Entering sideways cools one flat face of the blade before the other, creating an instantaneous thermal and martensitic expansion mismatch across the blade width that twists it in the tongs and locks in severe lateral warpage.
+- **PROOF:** Sam Towns, Bladesmith plunges his san-mai blades sideways at an angle into brine, immediately feeling the blade twist in the tongs and producing massive lateral warps, crack pings, and delamination. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-153` — bladesmithing_quenching (`PRIMARY`)
+- **DON'T:** DO NOT quench thin-edged high-carbon file steel or questionable san-mai laminates in ice-cold water or fast brine.
+- **WHEN:** Hardening file steel blades or mild-steel-clad san-mai blades with <0.5 mm edges or imperfect forge welds.
+- **WHY:** Ice-cold water and brine extract heat far faster than oil, eliminating the window to straighten bends and generating violent thermal shock that snaps thin edges, cracks the core, and explosively delaminates weld seams.
+- **PROOF:** Sam Towns, Bladesmith plunges a thin-edged mild-steel-clad san-mai blade with questionable forge welds into brine, producing two distinct crack pings, severe warpage, and explosive spine delamination straight through the core. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-154` — bladesmithing_post_quench_handling (`PRIMARY`)
+- **DON'T:** NEVER drop an as-quenched, untempered blade or lever on its tip (such as in an anvil hardy hole) before tempering.
+- **WHEN:** Handling, inspecting, or attempting mechanical straightening on a freshly quenched blade before it enters the tempering oven.
+- **WHY:** Freshly quenched martensite—especially at a thin tip that cools almost instantaneously even in oil—is at peak glass-like brittleness with zero ductility, so minor impacts or prying loads cleanly snap or shatter the blade.
+- **PROOF:** Sam Towns, Bladesmith snaps the tip off an oil-quenched hunting knife while levering it in the hardy hole and warns against dropping freshly hardened blades on the shop floor because they will shatter. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
+
+### `METAL-155` — bladesmithing_oil_quenching (`PRIMARY`)
+- **DON'T:** NEVER quench a hot knife blade into cold quench oil below 150°F without preheating the oil bath first.
+- **WHEN:** Preparing an oil quench pan in cold ambient shop conditions before hardening forged carbon-steel blades.
+- **WHY:** Cold quench oil has excessive viscosity and forms an insulating vapor/vacuum pocket around hot steel instead of wetting the surface cleanly, stalling heat extraction and preventing the blade from hardening properly.
+- **PROOF:** Furnace Brook Iron Works ('How I Heat Treat And Temper My Knife Blades') monitors quench oil with a thermometer and swirls hot rebar until the oil exceeds 150°F, noting cold oil is too thick and fails to quench properly. ([source](https://www.youtube.com/watch?v=g-urlWjkDIM))
+
+### `METAL-156` — bladesmithing_austenitizing (`PRIMARY`)
+- **DON'T:** NEVER leave a knife blade stationary on one side in the forge when bringing it up to high-orange hardening heat without watching the thin tip.
+- **WHEN:** Heating forged carbon-steel frontier-pattern blades in the forge to high-orange austenitizing color before oil quenching.
+- **WHY:** Unflipped blades absorb radiant and flame heat unevenly across their faces while thin tips overheat rapidly, causing the blade to warp while still in the fire and coarsening grain at the tip before the quench begins.
+- **PROOF:** Furnace Brook Iron Works flips the knife blade repeatedly during heating to high orange and specifically warns to watch the tip and avoid heating just one side so the blade does not warp inside the forge. ([source](https://www.youtube.com/watch?v=g-urlWjkDIM))
+
+### `METAL-157` — bladesmithing_tempering (`PRIMARY`)
+- **DON'T:** NEVER test, use, or put handles on an as-quenched blade that skates a file without tempering it back (e.g., 1 hour at 400–410°F to bronze/straw).
+- **WHEN:** Finishing a freshly oil-quenched high-carbon blade after file-testing confirms full glass-hard martensite.
+- **WHY:** As-quenched untempered steel is glass-hard and completely unusable under real-world shock; without tempering back to the target straw/bronze temperature, any drop on the floor or impact in testing will shatter the blade.
+- **PROOF:** Furnace Brook Iron Works tempers blades for 1 hour at 400–410°F to a bronze/straw oxide color and notes that TV shows like Forged in Fire omit off-camera tempering, whereas skipping it makes blades shatter if dropped or struck. ([source](https://www.youtube.com/watch?v=g-urlWjkDIM))
+
 ### `METAL-003` — electrochemical_corrosion (`ENCYC`)
 - **DON'T:** NEVER place two dissimilar metals in electrical contact while both are exposed to a shared electrolyte.
 - **WHEN:** Two different metals sharing an electrical conduction path and immersed in or bridged by an electrolyte.
@@ -383,7 +461,7 @@
 - **WHY:** Moisture during welding introduces atomic (diffusible) hydrogen into the molten and solidifying metal; once absorbed, hydrogen lowers the stress required for cracks to initiate and propagate under cooling residual stress.
 - **PROOF:** Hydrogen-induced cracking (HIC) / hydrogen embrittlement from damp welding consumables. ([source](https://en.wikipedia.org/wiki/Hydrogen_embrittlement))
 
-## Tier A — Empirical Failure Modes & Postmortems (76)
+## Tier A — Empirical Failure Modes & Postmortems (77)
 
 ### `METAL-044` — co2_laser_back_reflection_resonator (`PRIMARY`)
 - **DON'T:** NEVER fire a CO2 laser perpendicular to copper or aluminium workpieces without tilting the processing head off-normal.
@@ -750,6 +828,12 @@
 - **WHEN:** Observing sudden 'buckshot' spatter showering the weldment and welding table mid-job.
 - **WHY:** Powering through active spatter instead of diagnosing wrong polarity, out-of-range amperage, or sluggish travel speed embeds hard metal BBs across the workpiece and fixture, multiplying post-weld grinding labor and risking rejection.
 - **PROOF:** Weld.com ('WELDING DEFECTS!! Part 2', part 3) advises stopping when spatter develops to check machine adjustments, polarity settings, amperage range, and travel speed rather than piling up buckshot that must be ground off. ([source](https://www.youtube.com/watch?v=aUgYTNe6S-c))
+
+### `METAL-158` — bladesmithing_machining_prep (`PRIMARY`)
+- **DON'T:** NEVER drill handle pin holes, cut file work, or file jimping into an as-forged blade before running 3–4 normalization cycles to cherry red.
+- **WHEN:** Preparing newly forged blades fresh off the anvil or power hammer for handle drilling and decorative file work.
+- **WHY:** Forging under a hammer or power hammer induces work-hardening, coarse sand-crystal-like grain, and heavy internal stress, making the steel unexpectedly hard to drill or file and leaving poor edge density until normalized.
+- **PROOF:** Furnace Brook Iron Works normalizes blades 3–4 times to cherry red with air cooling before drilling pin holes, filing jimping, or doing file work, explaining that as-forged steel off the anvil or power hammer is stressed, coarse-grained, and unexpectedly hard. ([source](https://www.youtube.com/watch?v=g-urlWjkDIM))
 
 ### `METAL-024` — cnc_cutting_parameters (`ENCYC`)
 - **DON'T:** DO NOT run orthogonal or chip-forming cuts with an excessively low spindle speed or excessively high feed rate.

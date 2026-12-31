@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`139` constraints)
+# Clinical Trials & Medicine (`150` constraints)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (102)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (106)
 
 ### `BIO-001` — adulterated_supplements_toxicology (`PRIMARY`)
 - **DON'T:** Do not market, distribute, or consume unapproved "dietary supplement" capsules that contain undeclared prescription PDE-5 inhibitors (sildenafil) or OTC analgesics (acetaminophen) outside NDA/ANDA and GMP controls.
@@ -587,6 +587,30 @@
 - **WHY:** Toxic heavy-metal neuropathies such as mercury poisoning produce whole-body motor and sensory failure spanning peripheral nerves and central pathways without necessarily generating acute structural lesions visible on standard brain MRI, falsely reassuring clinicians if used to exclude CNS toxicity.
 - **PROOF:** Chubbyemu ('A Woman Put Mercury Skin Cream On Her Face'): when B.D. returned to the ER with slurred speech, blurred vision, unsteady gait, and limb numbness indicating brain involvement, a brain MRI revealed nothing wrong despite severe ongoing mercury neurotoxicity. ([source](https://www.youtube.com/watch?v=E680urg4EiY))
 
+### `BIO-142` — look_alike_sound_alike_dispensing (`PRIMARY`)
+- **DON'T:** NEVER confuse or substitute sound-alike medications such as Lindane for Lidocaine during prescription filling.
+- **WHEN:** When selecting and verifying medications with similar-sounding names (e.g., Lidocaine vs. Lindane) in a busy pharmacy.
+- **WHY:** Lidocaine is used orally by patients for mouth yeast infections, whereas Lindane is a lice poison that must never be used orally; swapping the two because their names sound alike directly poisons the patient.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): cites sound-alike errors where Lidocaine (used in the mouth for oral yeast infections) is confused with Lindane (a lice poison never to be used orally), poisoning the patient. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-143` — compounding_dosage_calculation (`PRIMARY`)
+- **DON'T:** NEVER dispense a compounded medication without verifying ingredient selection and dosage strength math independently.
+- **WHEN:** When a pharmacy prepares a custom compounded medication from constituent ingredients and calculates final strength.
+- **WHY:** A single unchecked arithmetic mistake or wrong ingredient during compounding can produce a formulation thousands of times stronger than ordered—such as a documented case compounded 3,000 times too strong—causing severe patient harm.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): describes a handled compounding malpractice case where a simple pharmacist math error made the medication 3,000 times too strong, causing serious problems for the client. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-146` — teratogen_pregnancy_contraindication (`PRIMARY`)
+- **DON'T:** NEVER dispense or allow Isotretinoin use in a pregnant patient under any circumstances.
+- **WHEN:** When filling or counseling on an Isotretinoin prescription for acne treatment.
+- **WHY:** Isotretinoin is absolutely contraindicated during pregnancy because fetal exposure carries a direct risk of severe birth defects.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): cites Isotretinoin for acne as an absolute contraindication in pregnancy due to the risk of birth defects. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-147` — anticoagulant_aspirin_contraindication (`PRIMARY`)
+- **DON'T:** NEVER combine or dispense aspirin concurrently for a patient who is taking Warfarin to thin their blood.
+- **WHEN:** When reviewing concurrent medications or regimens for any patient taking Warfarin for blood thinning.
+- **WHY:** Warfarin and aspirin are contraindicated together; failing to catch the combination exposes an anticoagulated patient to dangerous drug interaction harm.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): explicitly notes that a person taking Warfarin to thin the blood should never take aspirin. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
 ### `BIO-002` — biostatistics (`ENCYC`)
 - **DON'T:** NEVER run multiple hypothesis tests across variable combinations or subgroups on a single dataset and report only the statistically significant results.
 - **WHEN:** Analyzing an empirical dataset under conventional significance testing (e.g., alpha = 0.05) without adjusting for the total number of tests performed.
@@ -617,7 +641,7 @@
 - **WHY:** Base rate neglect (extension neglect) breaks Bayes' theorem by conflating P(evidence | innocent) with P(innocent | evidence), ignoring general prevalence in favor of case-specific match statistics and producing invalid imputations of guilt or liability.
 - **PROOF:** William C. Thompson and Edward Schumann (1987) analysis of the prosecutor's fallacy and defense attorney's fallacy in DNA statistical evidence in court proceedings. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (29)
+## Tier A — Empirical Failure Modes & Postmortems (35)
 
 ### `BIO-030` — clinical_trial_design (`PRIMARY`)
 - **DON'T:** DO NOT lock a multi-year Phase 3 interventional trial into a rigid protocol without pre-planned adaptive governance to revise comparator or design assumptions when clinical science shifts.
@@ -769,6 +793,42 @@
 - **WHY:** Acute GI emptying paired with metallic taste and tongue burning is a classic prodromal sign of systemic heavy-metal absorption; because these mucocutaneous warnings come and go without persistent pain, continued topical application drives cumulative dosing into severe peripheral and central neuropathy.
 - **PROOF:** Chubbyemu ('A Woman Put Mercury Skin Cream On Her Face'): B.D. suddenly emptied her stomach from both ends with a piercing metallic taste and tongue burning, dismissed it because it was painless and intermittent, kept applying the cream twice daily, and progressed to dropping her phone and severe neuropathy. ([source](https://www.youtube.com/watch?v=E680urg4EiY))
 
+### `BIO-140` — medication_error_evidence_preservation (`PRIMARY`)
+- **DON'T:** DO NOT return a misfilled medication, its packaging, bag, or receipt to the pharmacy under any circumstance.
+- **WHEN:** When a patient suspects a pharmacy dispensed the wrong drug, prescription, or dosage.
+- **WHY:** Handing back the misfilled medication, packaging, bag, or receipt destroys the physical proof of what the pharmacy actually dispensed, leaving the patient unable to substantiate the error to doctors or in a malpractice case.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): warns patients never to give back misfilled medication under any circumstance and to save the unused medication, packaging, bag, and receipt. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-144` — high_volume_pharmacy_workflow (`PRIMARY`)
+- **DON'T:** DO NOT push prescription verification toward 50-fills-per-hour quotas while understaffed and fielding constant phone calls.
+- **WHEN:** When corporate quotas or understaffing force pharmacists to fill thousands of prescriptions per day amid customer lines and phone interruptions.
+- **WHY:** Overloaded volume, too many phone calls, distractions, and insufficient support staff to double-check work strip away concentration and secondary verification, causing preventable wrong-drug, wrong-dosage, and compounding errors.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): reports pharmacists identifying phone calls, overloaded days, long customer lines, lack of support staff to double-check, and 50 Rx/hour quotas as primary drivers of deadly mistakes. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-145` — multi_prescriber_contraindication_check (`PRIMARY`)
+- **DON'T:** DO NOT dispense multiple prescriptions together without checking for drug-drug contraindications across all of a patient's doctors.
+- **WHEN:** When a patient sees multiple physicians simultaneously and each doctor prescribes without knowing what the others ordered.
+- **WHY:** Prescribers operating in silos write incompatible medications that should not be taken at the same time; if the pharmacist fails to catch the interaction and call the doctors or warn the patient, the combined drugs cause patient harm.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): explains contraindicated errors occur when patients see multiple doctors unaware of each other's prescriptions and the pharmacist fails to catch the interaction and call the doctors. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-148` — dispensing_expiration_control (`PRIMARY`)
+- **DON'T:** DO NOT dispense medications beyond their expiration date during prescription fulfillment.
+- **WHEN:** When selecting stock bottles or containers to fulfill a patient's prescription.
+- **WHY:** Dispensing expired medications delivers degraded or sub-potent therapy, leaving the patient under-medicated for the condition being treated.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): notes pharmacies sometimes dispense medications beyond their expiration date, causing patients to be under-medicated. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-149` — generic_substitution_disclosure (`PRIMARY`)
+- **DON'T:** DO NOT substitute a generic drug for a brand-name prescription without informing the patient.
+- **WHEN:** When filling a brand-name prescription with a generic version at the pharmacy counter.
+- **WHY:** Uninformed generic substitution bypasses patient awareness and physician confirmation, which in certain cases can result in patient injury if the substitution is not clinically safe for that individual.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): warns that substituting generic drugs without informing the patient can cause injury in some cases and advises confirming safety with the doctor. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-150` — point_of_sale_patient_counseling (`PRIMARY`)
+- **DON'T:** DO NOT release a prescription without stopping to ask the patient what the doctor said it is for and how to take it.
+- **WHEN:** At prescription pickup when a pharmacist hands medication to a patient, especially in busy high-volume settings.
+- **WHY:** Skipping the counseling questions prevents comparing the patient's expected indication and directions against the dispensed drug label, missing the pharmacist's best final opportunity to catch their own wrong-drug or wrong-dose error before ingestion.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): details that asking what the physician said the drug is for and how to take it lets the pharmacist compare against the label and catch mismatches before the patient takes the drug. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
 ### `BIO-029` — clinical_research_publishing (`ENCYC`)
 - **DON'T:** NEVER filter scientific publication or evidence synthesis toward statistically significant findings while excluding comparable-quality null studies.
 - **WHEN:** Making editorial, submission, or literature-review decisions across completed clinical or experimental studies of similar design and execution quality.
@@ -793,7 +853,7 @@
 - **WHY:** Unwashed hands physically transfer infectious contaminants ('cadaverous particles') from cadavers or prior patients into vulnerable patients, driving severe nosocomial childbed fever outbreaks and an order-of-magnitude increase in maternal mortality.
 - **PROOF:** Ignaz Semmelweis's 1847 university maternity ward intervention, where mandatory chlorine hand disinfection after autopsies and between patients reduced childbed fever mortality ten-fold. ([source](https://en.wikipedia.org/wiki/Semmelweis_reflex))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (8)
+## Tier B — Behavioral, Cognitive & Social Mechanics (9)
 
 ### `BIO-040` — circadian_oncology_epidemiology (`PRIMARY`)
 - **DON'T:** Do not treat chronic nighttime shift work or habitual short sleep ("sleep when you're dead") as benign to cancer risk or longevity.
@@ -830,6 +890,12 @@
 - **WHEN:** When a teenager with normal motor and cognitive function develops worsening visual blind spots and ringing in the ears requiring maximum headphone volume.
 - **WHY:** Simultaneous progressive bilateral central vision loss and bilateral auditory decline in a healthy-appearing teen points to systemic toxic or nutritional neurodegeneration rather than benign behavioral overuse, delaying specialized visual field testing until legal blindness sets in.
 - **PROOF:** Chubbyemu ('A Boy Ate Only Chips And French Fries For 10 Years'): DA blamed darkened vision on screen time and deafness on loud meme videos while appearing "skin-deep healthy," delaying neuro-ophthalmology workup until bilateral nerve fiber loss reached 20/200 legal blindness. ([source](https://www.youtube.com/watch?v=VINtwoyaF_8))
+
+### `BIO-141` — malpractice_insurer_communication (`PRIMARY`)
+- **DON'T:** DO NOT give a recorded statement to the pharmacy or related parties after discovering a suspected dispensing error.
+- **WHEN:** When reporting or discussing a suspected wrong-drug or wrong-dosage dispensing error before consulting legal counsel.
+- **WHY:** Giving a recorded statement prematurely creates an on-the-record account without legal protection, which can undermine a subsequent pharmacy malpractice claim even when the pharmacy made a clear dispensing mistake.
+- **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): explicitly instructs patients not to give a recorded statement after a suspected drug error before speaking with a board-certified pharmacy malpractice attorney. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
 
 ### `BIO-041` — clinical_research_publishing (`ENCYC`)
 - **DON'T:** NEVER withhold a well-executed study from submission merely because a null result contradicts an established finding or seems unnewsworthy.

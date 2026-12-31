@@ -1,9 +1,9 @@
-# Railways, Signaling & Freight (`101` constraints)
+# Railways, Signaling & Freight (`126` constraints)
 
 > Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (77)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (96)
 
 ### `RAIL-037` — shoving_movement_point_protection (`PRIMARY`)
 - **DON'T:** NEVER execute a shoving movement in yard or wye trackage without a crew member positioned on or at the leading end of the movement.
@@ -329,6 +329,120 @@
 - **WHY:** Unremediated gauge and tie weakness at a curve that has already derailed an engine and cars worsens with every pass, guaranteeing repeat rail spread under heavy locomotive axle loads and severe crushing injuries when the locomotive overturns.
 - **PROOF:** Morgan v. Rainier Beach Lumber Co. (Wash. Sup. Ct., 1909-01-05): another engineer's locomotive had previously derailed at the same curve, a car had derailed there and elsewhere less than a week earlier, and the injured engineer had complained to the foreman under a week before the rails spread under his engine. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `RAIL-102` — freight_train_slack_management (`PRIMARY`)
+- **DON'T:** DO NOT suddenly yank the throttle to pull harder when a long freight train's coupler slack is bunched up.
+- **WHEN:** Accelerating a multi-mile freight train from a coast or bunched state while rear cars are still holding back.
+- **WHY:** Loose slack runs out car by car until the last bit vanishes, slamming hundreds of thousands of pounds of jerk onto couplers that can snap the train in two, tear the air hoses apart, and trigger an uncontrolled emergency brake slam across the entire consist.
+- **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') explanation of rapid slack running out snapping couplers and tearing air hoses. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
+
+### `RAIL-103` — curve_draft_force_string_lining (`PRIMARY`)
+- **DON'T:** NEVER apply heavy pulling (draft) force on a long freight consist with light cars while negotiating a sharp curve.
+- **WHEN:** Pulling a multi-thousand-ton freight train around a sharp horizontal curve under high coupler tension.
+- **WHY:** Taut couplers act like a tight string pulled straight rather than following the curve, tugging light cars inward toward the inside of the bend until a wheel flange is lifted up and over the rail in a string-lining derailment.
+- **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') breakdown of string lining derailments under heavy curve tension. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
+
+### `RAIL-104` — curve_buff_force_jackknifing (`PRIMARY`)
+- **DON'T:** NEVER allow heavy compressive buff (squeeze) forces to build up across a long train while moving through a curve.
+- **WHEN:** Braking from the head end or compressing coupler slack while a long freight train spans a curved track section.
+- **WHY:** Because a train behaves like a chain you cannot push, compressive buff forces buckle the cars sideways like a folding pocket knife, forcing wheels outward and off the rails in a jackknifing derailment.
+- **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') analysis of heavy squeeze on curves causing jackknifing derailments. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
+
+### `RAIL-105` — freight_consist_weight_marshaling (`PRIMARY`)
+- **DON'T:** DO NOT marshal or sandwich a light empty freight car (~25 tons) between heavy loaded cars (100+ tons) in a long consist.
+- **WHEN:** Building a mixed-weight freight train consist in a yard before operating over curves and undulating grades.
+- **WHY:** An empty car weighs roughly a quarter of a 100+ ton loaded car and lacks vertical weight to keep its wheels seated on the rails, so heavy adjacent cars can easily pull it inward (string lining) or push it outward (jackknifing) off the track during slack surges.
+- **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') warning on ~25-ton empty cars sandwiched between 100+ ton loaded cars, noting railroads place heavy loads forward and empties toward the rear. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
+
+### `RAIL-108` — pneumatic_brake_propagation_delay (`PRIMARY`)
+- **DON'T:** DO NOT apply air brakes abruptly assuming a long freight train decelerates simultaneously from front to back.
+- **WHEN:** Initiating a brake pipe pressure reduction at speed on a mile-plus freight train using pneumatic signaling.
+- **WHY:** The pressure-drop signal travels car by car down the brake pipe over several seconds, so front cars slow while rear cars still roll at full speed, crashing thousands of tons forward into the front cars as slack slams shut.
+- **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') and The Why Express ('Why Can't a Train Stop?') on front-to-back brake pipe propagation delay causing violent slack run-in collisions. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
+
+### `RAIL-109` — wheel_rail_adhesion_braking_limit (`PRIMARY`)
+- **DON'T:** DO NOT squeeze freight brake shoes harder than the traction ceiling of the ~0.4 square inch steel-on-steel wheel contact patch.
+- **WHEN:** Applying maximum braking force on a loaded railcar carrying ~36,000 pounds per wheel on steel rails.
+- **WHY:** Every bit of braking force for a 36,000-pound wheel load must pass through a dime-sized (~0.4 sq in) steel-on-steel contact patch; squeezing past that grip ceiling locks the wheel into a slide, cutting braking friction and grinding a flat spot into the wheel.
+- **PROOF:** The Why Express ('Why Can't a Train Stop? (It Needs a Mile)') detailing the ~0.4 sq in dime-sized contact patch holding 36,000 lbs and locking/grinding flat spots when brakes squeeze too hard. ([source](https://www.youtube.com/watch?v=D3myrwCg4ik))
+
+### `RAIL-110` — emergency_air_brake_commitment (`PRIMARY`)
+- **DON'T:** DO NOT move the locomotive brake valve into emergency unless committed to a complete zero-pressure stop that cannot be recalled.
+- **WHEN:** Operating a 90 psi Westinghouse automatic air brake freight train at speed when choosing between service and emergency braking.
+- **WHY:** Moving the valve to emergency rapidly vents the ~90 psi brake pipe all the way to zero, triggering local vents down the train and dumping both reservoirs into every brake cylinder; once initiated, it cannot be called back and still requires a mile or more to stop from 55 mph.
+- **PROOF:** The Why Express ('Why Can't a Train Stop? (It Needs a Mile)') breakdown of Westinghouse emergency brake venting from 90 psi to zero and irreversible reservoir dump. ([source](https://www.youtube.com/watch?v=D3myrwCg4ik))
+
+### `RAIL-111` — unsignaled_switch_speed_control (`PRIMARY`)
+- **DON'T:** NEVER run a freight train at full line speed through trackage where the crew has no advance notice of switch positions.
+- **WHEN:** Operating through un-signaled territory or approaching switches without advance cab or wayside position indication.
+- **WHY:** Even with immediate emergency braking at 55 mph, a 6,000-ton train requires a mile or more to stop; crews with no advance switch notice cannot stop short of a misaligned switch, leading to catastrophic siding collisions such as the fatal chlorine tank car puncture.
+- **PROOF:** The Why Express ('Why Can't a Train Stop? (It Needs a Mile)') citing the NTSB recommendation after a misaligned siding switch collision killed 9 people and forced 5,400 evacuations from a punctured chlorine tank car. ([source](https://www.youtube.com/watch?v=D3myrwCg4ik))
+
+### `RAIL-112` — grade_crossing_stopping_envelope (`PRIMARY`)
+- **DON'T:** DO NOT treat the federal 20-second minimum crossing warning threshold as sufficient distance for a through train to stop.
+- **WHEN:** Evaluating highway-rail grade crossing safety margins for through freight trains running at ~55 mph.
+- **WHY:** At 55 mph, a train covers ~1,600 feet in 20 seconds while needing a mile or more (5,280+ feet) to stop even in emergency, meaning crossing gates only give motorists time to stop for the train—never giving the train enough distance to stop for a stalled obstruction.
+- **PROOF:** The Why Express ('Why Can't a Train Stop? (It Needs a Mile)') comparing the 20-second (~1,600 ft at 55 mph) federal warning minimum against >1 mile stopping distance and 2,268 US crossing collisions (259 deaths) in 2024. ([source](https://www.youtube.com/watch?v=D3myrwCg4ik))
+
+### `RAIL-114` — long_train_internal_derailment_forces (`PRIMARY`)
+- **DON'T:** DO NOT assume obeying the posted curve speed limit prevents derailment when running an ultra-long, multi-mile freight consist downhill.
+- **WHEN:** Operating a ~2-mile (178-car) freight train downhill through a curve posted at 30 mph.
+- **WHY:** Even below the limit at 29 mph with zero external obstacles, internal train-length slack and lateral buff/draft forces generated by the consist itself can throw dozens of cars off the track, as shown in the August 2017 Pennsylvania derailment of 33 cars and 3 ruptured tank cars.
+- **PROOF:** Rivetfall ('Why This 2-Mile Freight Train Derailed Itself') documenting the August 2017 Pennsylvania derailment of a 178-car, 2-mile train doing 29 mph in a 30 mph curve where 33 cars derailed and 3 tank cars ruptured. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-116` — freight_coupler_draft_force_limits (`PRIMARY`)
+- **DON'T:** DO NOT add extra locomotives to the head end of a 10,000–18,000 ton freight train to climb a grade when coupler tension approaches 325,000–400,000 pounds.
+- **WHEN:** Operating heavy freight trains uphill on grades (e.g., 1 foot rise per 100 ft adding ~20 lb/ton drag) with all locomotives positioned at the front.
+- **WHY:** Every trailing car hangs from the single coupler between the last locomotive and the first car; adding more front power does not share the load and only pulls harder on that single piece of steel until the ~80-lb Janney knuckle snaps as a mechanical fuse.
+- **PROOF:** Rivetfall analysis of long-train coupler physics citing US studies showing draft breakage between 325,000 and 400,000 lb (e.g., 360,000 lb on an 18,000-ton train on a 1% grade). ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-117` — train_slack_action_cushioned_draft_gear (`PRIMARY`)
+- **DON'T:** DO NOT operate a 150+ car freight train—especially auto-rack consists with 10+ inch cushioned couplers—as a rigid body based solely on cab motion.
+- **WHEN:** Applying throttle or brake changes on long manifests or cushioned car-carrier trains with substantial longitudinal free slack.
+- **WHY:** Coupler play turns the train into a giant steel spring where one end can compress while the other end stretches simultaneously; the engineer at the front cannot see the rear dynamics, causing violent car-to-car run-ins and run-outs.
+- **PROOF:** Rivetfall breakdown of slack action citing a 178-car Pennsylvania train (~15 ft of slack at 1 inch per connection) and a car-carrier train hiding ~178 ft of cushion movement. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-118` — pneumatic_air_brake_propagation_lag (`PRIMARY`)
+- **DON'T:** NEVER expect pneumatic air brakes to slow the rear of a 150+ car train simultaneously when reducing brake-pipe pressure from the lead locomotive.
+- **WHEN:** Initiating either normal service braking (2–3 minute buildup) or emergency braking (~17 seconds) on long air-braked freight consists.
+- **WHY:** The pressure drop propagates sequentially car by car from front to rear, causing the head end to decelerate while the back cars remain unbraked and push forward, driving severe compressive slack run-ins.
+- **PROOF:** Rivetfall citing a government study of older brake equipment on a 150-car train requiring 2–3 minutes for full normal brake buildup and ~17 seconds even in emergency braking. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-119` — ecp_brake_battery_timeout_securement (`PRIMARY`)
+- **DON'T:** DO NOT rely on disconnected electric brakes to hold a multi-mile train indefinitely while one operator walks 200+ cars setting manual handbrakes one by one.
+- **WHEN:** An inter-car cable separation triggers an emergency electric-brake stop on a ~2-mile train (e.g., 268 cars) with only a single driver on board.
+- **WHY:** Electric brakes on disconnected cars run on batteries engineered to switch off after 1 hour; if manual handbrake securement exceeds 60 minutes, the brakes release automatically and launch an uncontrolled heavy runaway.
+- **PROOF:** Rivetfall case study of the November 2018 Western Australia 268-car (~47,000-ton) iron ore train whose disconnected electric brakes timed out after 1 hour during manual handbrake application. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-120` — unmanned_cab_runaway_prevention (`PRIMARY`)
+- **DON'T:** NEVER leave the locomotive cab unmanned on a grade or mainline while a heavy train is held only by time-limited electric brake batteries.
+- **WHEN:** Securing or inspecting a stopped electrically braked train after a line or cable fault when battery backup power has a 1-hour automatic cutoff.
+- **WHY:** Once the 1-hour battery timer expires and the brakes let go, nobody is in the cab to restore braking or arrest acceleration, turning tens of thousands of tons into a high-speed unmanned runaway that must be deliberately derailed to stop.
+- **PROOF:** Rivetfall account of the November 2018 Australian runaway: while the solo driver was out setting front handbrakes, the ~47,000-ton train rolled 57 miles in 46 minutes at up to 100 mph until intentionally derailed. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-121` — freight_train_makeup_tonnage_placement (`PRIMARY`)
+- **DON'T:** NEVER marshal large blocks of empty freight cars at the front of a long train directly ahead of heavy loaded cars carrying most of the train's tonnage.
+- **WHEN:** Marshaling mixed-weight freight consists scheduled to traverse steep mountain grades and curved track alignments.
+- **WHY:** Trains stay on the rails primarily via vertical weight pressing each wheel flange onto the railhead; heavy rear cars pushing downhill against light empty lead cars create severe lateral squeeze forces that push the empty cars sideways off curves.
+- **PROOF:** Rivetfall analysis of the Pennsylvania derailment where 36 of the first 42 cars were empty (10% of weight) ahead of 90% rear tonnage, prompting investigators to order empty blocks moved toward the rear. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-122` — handbrake_abuse_empty_cars_descent (`PRIMARY`)
+- **DON'T:** NEVER leave handbrakes applied on empty freight cars to control speed or help hold a train back during a downhill descent.
+- **WHEN:** Moving a train down a mountain grade after stopping, especially when empty cars are positioned near the head end.
+- **WHY:** Applied handbrakes on low-weight empty cars lock the wheels so they slide rather than turn; sliding friction overheats the wheel treads until metal builds up on the surface, defeating the inner steel flange lip and causing derailment on curves.
+- **PROOF:** Rivetfall breakdown of the Pennsylvania derailment at 4:54 AM: 31 of the 33 derailed cars had handbrakes on, car 35 (empty) came off in a curve, and investigators banned using handbrakes on empty cars for speed control. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-124` — curve_stringlining_draft_dynamics (`PRIMARY`)
+- **DON'T:** DO NOT apply excessive pulling (draft) force through a curve when light empty cars are marshaled between head-end power and heavy trailing cars.
+- **WHEN:** Pulling hard uphill or accelerating a long mixed-weight freight train around sharp track curvature.
+- **WHY:** High tensile force tries to pull the curved train into a straight chord; while heavy trailing cars stay planted on the rails, light cars lack downward wheel load and are tipped toward the inside of the curve.
+- **PROOF:** Rivetfall explanation of curve stringlining physics—pulling hard on both ends of a curved consist like a necklace causes heavy rear resistance to pull light middle cars inward off the track. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-125` — curve_buff_squeeze_derailment (`PRIMARY`)
+- **DON'T:** DO NOT apply heavy front-end braking in a curve while heavy rear tonnage is pushing downhill against light empty cars ahead of it.
+- **WHEN:** Descending a grade into a curve with concentrated heavy loaded cars behind light empty cars at the front.
+- **WHY:** Retarding the front while heavy rear cars push down the grade creates extreme compressive buff forces across the light cars; without enough axle weight to keep the wheel flanges seated, the squeezed cars buckle sideways off the rails.
+- **PROOF:** Rivetfall analysis of the Pennsylvania curve derailment ('In Pennsylvania, it was the squeeze'), where empty car 35 was squeezed off the track by 90% rear tonnage pushing downhill. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
 ### `RAIL-001` — air_brake_failsafe_logic (`ENCYC`)
 - **DON'T:** NEVER design or configure a railway air brake system so that positive air-line pressure is required to apply the brakes rather than to release them.
 - **WHEN:** Multi-car railway rolling stock operating with compressed-air continuous braking.
@@ -467,7 +581,7 @@
 - **WHY:** Without adequate manual hand brakes tied down, unbraked rolling stock rolls onto the active main line, resulting in derailment or collision with another train.
 - **PROOF:** Runaway train wrecks from unattended rolling stock rolling onto main lines ([source](https://en.wikipedia.org/wiki/Runaway_train))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `RAIL-066` — broken_rail_derailment_prevention (`PRIMARY`)
 - **DON'T:** NEVER rely on reactive train deceleration after rail-break initiation to prevent derailments on heavy-haul lines.
@@ -534,6 +648,42 @@
 - **WHEN:** When predicting real-time train travel times and delays relative to a theoretical circulation plan across a large rail network (e.g., >3,000 peak-hour trains over ~70-minute horizons).
 - **WHY:** Railway delays propagate across the network and are amplified by interactions between trains, train spacing, station congestion, heterogeneous rolling stock, and the network's physical limitations, unlike independent road-traffic flows.
 - **PROOF:** Transformers à Grande Vitesse (arXiv:2105.08526v2), empirical analysis of >3,000 peak-hour trains over a 70-minute average prediction horizon. ([source](http://arxiv.org/abs/2105.08526v2))
+
+### `RAIL-106` — dynamic_air_brake_blending (`PRIMARY`)
+- **DON'T:** DO NOT rely blindly on head-end dynamic braking alone without coordinating air brakes and terrain slack waves on long trains.
+- **WHEN:** Slowing a heavy multi-mile freight train on downgrades or through valleys using traction motors as dynamic generators.
+- **WHY:** Dynamic braking applies retarding drag exclusively at the front locomotives, causing tens of thousands of tons of unbraked rear cars to slam forward into the head end ('slack running in') like an accordion unless balanced with air brakes and route-specific throttle timing.
+- **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') practitioner breakdown of head-end dynamic braking bunching trains and why engineers blend it with air brakes and route-specific grade timing. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
+
+### `RAIL-107` — distributed_power_locomotive_placement (`PRIMARY`)
+- **DON'T:** DO NOT concentrate all locomotive tractive power solely at the head end on ultra-long heavy freight trains.
+- **WHEN:** Powering multi-mile freight consists where single-point head-end pulling generates excessive inter-car coupler and curve loads.
+- **WHY:** Pulling the entire consist solely from the lead locomotives concentrates maximum draft tension through the front couplers and curves; distributing radio-controlled locomotives in the middle and rear splits the load and drops inter-car forces dramatically.
+- **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') explanation of distributed power units placed mid-train and rear to cut inter-car draft and buff forces. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
+
+### `RAIL-113` — ecp_braking_physics_limits (`PRIMARY`)
+- **DON'T:** DO NOT assume Electronically Controlled Pneumatic (ECP) brakes eliminate mile-long stopping distances on heavy freight trains.
+- **WHEN:** Evaluating braking performance upgrades or stopping envelopes on multi-thousand-ton freight consists equipped with ECP brakes.
+- **WHY:** While ECP transmits brake commands electrically so every car brakes nearly simultaneously instead of waiting for a 900–950 ft/s pneumatic signal wave, it cannot reduce the millions of pounds of train mass or add grip at the dime-sized steel wheel contact patch.
+- **PROOF:** The Why Express ('Why Can't a Train Stop? (It Needs a Mile)') analysis of 2008/2015/2018 ECP braking rules noting ECP removes propagation delay but cannot remove mass or add wheel-rail grip. ([source](https://www.youtube.com/watch?v=D3myrwCg4ik))
+
+### `RAIL-115` — corridor_siding_length_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT dispatch ultra-long freight trains (9,500+ ft to 3 miles) onto corridors whose passing sidings are shorter than the consist.
+- **WHEN:** Scheduling consolidated long freight trains over shared passenger/freight routes with legacy sidings and road crossings.
+- **WHY:** Oversized freight trains cannot fit into legacy sidings to let passenger trains like Amtrak pass—gridlocking corridor operations—and a 3-mile train at 20 mph blocks road crossings for 9 minutes straight, obstructing emergency responders such as ambulances.
+- **PROOF:** Rivetfall ('Why This 2-Mile Freight Train Derailed Itself') citing Amtrak passenger delays from freight trains outgrowing sidings and a 3-mile train at 20 mph blocking crossings for 9 minutes. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-123` — crew_handoff_handbrake_verification (`PRIMARY`)
+- **DON'T:** DO NOT depart downhill after a crew handoff and air-leak repair having released only part of the holding handbrakes set by the previous crew.
+- **WHEN:** Relieving a timed-out crew on a train held on a mountain grade by dozens of handbrakes (e.g., 58 set during a brake-pipe leak repair).
+- **WHY:** Leaving a partial set of holding handbrakes engaged on forward cars introduces unmonitored sliding drag, wheel overheating, and localized buff compression right where light empty cars are most vulnerable to derailing.
+- **PROOF:** Rivetfall report on the Pennsylvania crash: the first crew set 58 handbrakes for an air leak near car 159 and timed out, and the relief crew released only 25, leaving 33 on at the front before derailing at 4:54 AM. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-126` — long_train_consist_order_risk (`PRIMARY`)
+- **DON'T:** DO NOT assess long-train derailment risk using total car count or train length alone while ignoring car weight distribution and order.
+- **WHEN:** Evaluating, dispatching, or approving long freight train builds over grades and curves.
+- **WHY:** A uniform-weight long train distributes longitudinal forces evenly, whereas mixing light empty blocks ahead of heavy blocks creates sharp local buff/draft shear boundaries that trigger flange climb and curve derailments.
+- **PROOF:** Rivetfall conclusion on the Pennsylvania wreck: 'it was not the length by itself. It was the order. A long train where every car weighs the same is fairly simple.' ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
 
 ### `RAIL-024` — braking_safety_systems (`ENCYC`)
 - **DON'T:** NEVER rely on a dead man's control to prevent unattended rolling stock movement when the underlying brake system is degraded or non-functional.

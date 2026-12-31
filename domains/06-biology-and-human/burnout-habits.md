@@ -1,9 +1,9 @@
-# Burnout, Addiction & Habits (`179` constraints)
+# Burnout, Addiction & Habits (`217` constraints)
 
 > Allostatic load, variable-ratio loops, hyperbolic discounting & rumination  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (102)
 
 ### `MIND-067` — nonclinical_counselor_suicide_duty (`PRIMARY`)
 - **DON'T:** NEVER assume a non-licensed veterans' services counselor owes a legal duty to prevent a client's suicide merely from regular contact or military suicide-prevention training.
@@ -431,6 +431,78 @@
 - **WHY:** Your body must drop its core temperature by about 2 to 3 degrees Fahrenheit to initiate sleep and stay asleep; an overly warm room blocks that thermal drop, making it far harder to fall and stay asleep than in a cold room.
 - **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) explaining the 2–3°F core body temperature drop requirement and recommending ~65°F (18°C) as optimal for most people. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
 
+### `MIND-180` — addiction_psychiatry_screening (`PRIMARY`)
+- **DON'T:** NEVER treat a psychiatric patient with therapy or medication without explicitly screening for drug, alcohol, and behavioral addictions.
+- **WHEN:** Conducting psychiatric intake or ongoing outpatient psychotherapy and pharmacotherapy for depression, anxiety, or mood disorders.
+- **WHY:** Unaddressed addiction overwhelms psychiatric medications and therapy, causing treatment resistance and severe medical harm such as overdose or impaired motor-vehicle crashes.
+- **PROOF:** Dr. Anna Lembke (Stanford Addiction Clinic) on Doctor Mihail podcast recounting an early-career patient treated with psychotherapy and medications who failed to improve and nearly died in a rollover car crash after relapsing on heroin because Lembke never asked about substance use. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-181` — dual_diagnosis_psychopharmacology (`PRIMARY`)
+- **DON'T:** NEVER prescribe antidepressants or mood stabilizers expecting recovery while an active substance or behavioral addiction remains untreated.
+- **WHEN:** Managing dual-diagnosis patients presenting with depressive, anxious, or bipolar-like mood instability alongside compulsive consumption.
+- **WHY:** The active addictive process overwhelms psychiatric pharmacotherapy and frequently manufactures secondary mood symptoms that mimic primary bipolar disorder or major depression, resolving only when recovery is addressed first.
+- **PROOF:** Dr. Anna Lembke (Stanford Addiction Clinic) on Doctor Mihail podcast explaining that antidepressants and mood stabilizers fail when active addiction is ignored, and many apparent depression or bipolar diagnoses disappear once the addiction is treated. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-182` — clinical_addiction_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER use brain scans or blood tests to diagnose or rule out an addiction disorder in clinical assessment.
+- **WHEN:** Evaluating whether a patient meets diagnostic criteria for mild, moderate, or severe addiction across substance or behavioral domains.
+- **WHY:** Current neuroimaging and biomarker assays cannot reliably determine individual addiction status, causing missed or delayed diagnoses if clinicians bypass phenomenological assessment of repeated behavioral patterns and continued use despite consequences.
+- **PROOF:** Dr. Anna Lembke (Stanford Addiction Clinic) on Doctor Mihail podcast stating that addiction diagnosis cannot be based on brain scans or blood tests because the science is not there, and clinicians must instead use phenomenology and the four C's. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-185` — addiction_relapse_stress_management (`PRIMARY`)
+- **DON'T:** DO NOT assume that stopping cravings or compulsive use after abstinence protects against immediate relapse under acute stress or pain.
+- **WHEN:** Supporting individuals in post-abstinence recovery who encounter severe emotional distress, physical pain, or acute life stressors.
+- **WHY:** The brain encodes high-dopamine rewards as a rapid pain-escape mechanism, so acute physical or psychological pain reactivates dormant reward circuits and triggers an immediate return to compulsive consumption.
+- **PROOF:** Dr. Anna Lembke (The Diary Of A CEO) citing the cocaine-lever rat experiment where abstinent animals that stopped pressing the lever immediately resumed compulsive lever-pressing when exposed to a painful foot shock. ([source](https://www.youtube.com/watch?v=2ZKLaUbB33o))
+
+### `MIND-194` — alcohol_morbidity_thresholds (`PRIMARY`)
+- **DON'T:** DO NOT assume heavy drinking is medically safe simply because addiction criteria are absent; never exceed 14 standard drinks per week or 4 in a single day.
+- **WHEN:** When counseling or self-assessing high-volume drinkers who claim they can stop anytime and lack compulsive craving.
+- **WHY:** Biological organ toxicity and acute injury risk scale directly with ethanol load rather than psychological dependence; crossing 14 standard drinks per week or 4 on one occasion triggers a steep rise in pancreatitis, liver cancer, accidents, and all-cause mortality regardless of diagnostic status.
+- **PROOF:** Dr. Anna Lembke on Doctor Mihail's podcast ('Adevărul despre DOPAMINĂ'): explicitly warns that exceeding 14 standard drinks/week or >4 in a single-day occasion causes pancreatitis, liver cancer, accidents, and all-cause mortality to spike sharply even without an addiction diagnosis. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-196` — acute_withdrawal_medical_safety (`PRIMARY`)
+- **DON'T:** DO NOT recommend or attempt an unmonitored 30-day abstinence 'dopamine fast' for anyone physiologically dependent on alcohol or benzodiazepines.
+- **WHEN:** When initiating cessation or a reward-pathway reset for a patient with daily or physiologically dependent alcohol or benzodiazepine use.
+- **WHY:** Unlike behavioral or mild stimulant habits, abrupt withdrawal from alcohol or benzodiazepines destabilizes autonomic and CNS inhibitory signaling, precipitating severe, potentially fatal medical withdrawal syndromes unless managed under inpatient or medically supervised taper protocols.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): explicitly excludes alcohol and benzodiazepine dependence from self-directed dopamine fasts, warning that abrupt cessation can trigger life-threatening withdrawal requiring medical monitoring. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-198` — dopamine_homeostasis_recovery_timeline (`PRIMARY`)
+- **DON'T:** DO NOT evaluate recovery progress or abandon an abstinence-based dopamine reset at or before the 2-week mark.
+- **WHEN:** During the first 14 days of abstaining from a compulsive substance or digital habit when anxiety, irritability, insomnia, and dysphoria peak.
+- **WHY:** Neuroimaging shows reward-pathway dopamine transmission is still depressed below baseline at 2 weeks while the pleasure-pain balance remains tilted toward withdrawal pain; quitting the fast at week 2 locks in maximum suffering while aborting just before homeostasis begins recovering in weeks 3–4.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): cites Nora Volkow's fMRI/PET brain imaging showing cocaine, cannabis, and alcohol users remain in a sub-baseline dopamine deficit state 2 weeks post-cessation, while clinical perspective and relief typically begin in weeks 3 to 4. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-199` — substance_induced_mood_differential (`PRIMARY`)
+- **DON'T:** NEVER diagnose primary Major Depressive Disorder or immediately start antidepressants in heavy substance or high-dopamine users before a 30-day abstinence washout when medically safe.
+- **WHEN:** When assessing severe depression, anxiety, insomnia, or suicidality in patients actively engaging in chronic heavy substance or digital dopamine overconsumption.
+- **WHY:** Chronic dopamine overload drives compensatory 'gremlins' onto the pain side of the balance, producing a prolonged dopamine-deficit withdrawal state (dysphoria, anxiety, insomnia) clinically indistinguishable from primary depression; medicating without resetting the reward pathway treats a secondary deficit state while leaving the driver intact.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): cites Mark Schuckit's hospital study where 80% of alcohol-addicted men meeting DSM Major Depressive Disorder criteria remitted after 30 days of abstinence with zero depression treatment, matching her Silicon Valley clinical cases recovering without antidepressants or psychotherapy. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-201` — cue_reactivity_relapse_prevention (`PRIMARY`)
+- **DON'T:** DO NOT assume craving only arises during direct substance access or acute withdrawal; never leave predictive cues and 'euphoric recall' unaddressed in recovery.
+- **WHEN:** When structuring relapse prevention for someone who has cleared physical withdrawal but remains exposed to environmental reminders, triggers, or internal memories.
+- **WHY:** Even an internal memory ('euphoric recall') or conditioned cue triggers a brief anticipatory dopamine surge followed instantly by a pain-side deficit dip, generating an intense physiological craving state that drives drug-seeking behavior despite prior detoxification.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): cites neuroprobe experiments in cue-conditioned rats where a light signaling upcoming cocaine causes a small anticipatory dopamine spike followed immediately by a compensatory mini dopamine-deficit dip—driving physiological craving purely from recall or cues. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-205` — tonic_dopamine_baseline_dynamics (`PRIMARY`)
+- **DON'T:** DO NOT treat repeated high-dopamine surges as isolated pleasure events that leave your baseline mood intact between sessions.
+- **WHEN:** When rationalizing frequent bingeing on high-stimulation substances, pornography, gaming, or hyper-palatable rewards as harmless 'stress relief' between work periods.
+- **WHY:** Because pleasure and pain share co-located circuitry regulated around a dynamic setpoint, repeated artificial spikes force compensatory downregulation of tonic baseline dopamine, steadily lowering resting mood and making ordinary life feel increasingly painful and flat.
+- **PROOF:** Dr. Anna Lembke on Huberman Lab Essentials ('Understanding & Treating Addiction'): explains that pleasure and pain are co-located and felt relative to a tonic dopamine baseline, and chronic high-dopamine exposure depresses that tonic baseline over time as the brain compensates. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-208` — dopamine_comedown_redosing (`PRIMARY`)
+- **DON'T:** DO NOT chase the immediate post-pleasure comedown with "just one more" hit of a high-reward behavior or substance.
+- **WHEN:** Immediately after disengaging from a high-dopamine activity (e.g., watching YouTube videos, social media, food, sex, or gambling) when an urge for one more dose hits.
+- **WHY:** Your brain rapidly down-regulates dopamine receptors and transmission after a pleasure spike, tilting the scale to pain; redosing instead of waiting for re-regulation prevents return to chronic baseline and compounds the pain deficit.
+- **PROOF:** Dr. Anna Lembke and Andrew Huberman ("Essentials: Understanding & Treating Addiction", part 3), explaining how clicking "one more YouTube video" during the immediate post-reward comedown prevents dopamine re-regulation back to baseline. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-209` — chronic_dopamine_deficit_anhedonia (`PRIMARY`)
+- **DON'T:** NEVER keep repeating high-dopamine behaviors or substances without recovery intervals to outrun low mood or hangovers.
+- **WHEN:** Experiencing recurring cravings, dysphoria, or irritability during prolonged heavy engagement with addictive substances or high-reward behaviors.
+- **WHY:** Continuous overindulgence forces heavy endogenous dopamine down-regulation until pain becomes the dominant driver, resetting your brain into a chronic dopamine-deficit anhedonic state marked by depression-like anxiety, insomnia, irritability, and constant mental preoccupation with using.
+- **PROOF:** Andrew Huberman and Dr. Anna Lembke ("Essentials: Understanding & Treating Addiction", part 3), detailing how repeated indulgence resets the brain into an anhedonic dopamine-deficit state akin to clinical depression. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
 ### `MIND-001` — addiction_neurobiology (`ENCYC`)
 - **DON'T:** DO NOT treat physical substance dependence and drug addiction as mechanistically identical or attribute physical withdrawal dependence to ΔFosB transcription factor induction.
 - **WHEN:** Mechanistic modeling or clinical differentiation between withdrawal-necessitated re-consumption and compulsive addiction.
@@ -545,7 +617,7 @@
 - **WHY:** Neuroimaging shows experiential rewards produce virtually identical brain reactions to chemical drugs, and ΔFosB drives the exact same set of reward-system neural adaptations, trapping the brain in compulsion.
 - **PROOF:** Brain-scan reward equivalence and ΔFosB neural adaptation parity in Behavioral addiction. ([source](https://en.wikipedia.org/wiki/Behavioral_addiction))
 
-## Tier A — Empirical Failure Modes & Postmortems (32)
+## Tier A — Empirical Failure Modes & Postmortems (45)
 
 ### `MIND-056` — workplace_sleep_tracking (`PRIMARY`)
 - **DON'T:** NEVER deploy workplace IoT sleep-tracking or actigraphy-sharing wellness programs without hard governance blocks against secondary employee evaluation.
@@ -691,6 +763,84 @@
 - **WHY:** Daytime napping undercuts nocturnal sleep drive when nighttime sleep is already fragile, worsening sleep-onset or maintenance trouble at night rather than restoring stable overnight sleep.
 - **PROOF:** Matt Walker (TED: Sleep Is Your Superpower) specifically advising people who struggle with sleep at night to avoid daytime naps alongside avoiding alcohol and caffeine. ([source](https://www.youtube.com/watch?v=5MuIMqhT8DM))
 
+### `MIND-183` — clinical_interviewing_addiction (`PRIMARY`)
+- **DON'T:** DO NOT avoid asking patients directly about substance or behavioral addictions on the assumption they will conceal or lie about their use.
+- **WHEN:** Interviewing struggling medical or psychiatric patients who have not volunteered information about alcohol, drugs, or compulsive habits.
+- **WHY:** Withholding direct screening questions leaves the central driver of the patient's pathology hidden, whereas patients typically welcome a safe space to discuss what is actually driving their deterioration.
+- **PROOF:** Dr. Anna Lembke (Stanford Addiction Clinic) on Doctor Mihail podcast noting from clinical experience that the assumption patients will not disclose addictions is false—once physicians open a safe door, patients are eager to talk about the central problem in their lives. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-186` — dopamine_abstinence_neuroadaptation (`PRIMARY`)
+- **DON'T:** DO NOT judge an abstinence reset as ineffective or expect constant craving to subside before completing at least 4 weeks.
+- **WHEN:** Attempting to break an entrenched high-dopamine habit or compulsive consumption cycle through abstinence.
+- **WHY:** The reward pathway takes an average of 4 weeks to exit constant craving, so judging progress or reintroducing the stimulus earlier traps the individual in peak withdrawal discomfort and premature relapse.
+- **PROOF:** Dr. Anna Lembke (Chief of the Stanford Addiction Clinic) on The Diary Of A CEO stating that on average it takes 4 weeks for patients to get out of a constant state of craving. ([source](https://www.youtube.com/watch?v=2ZKLaUbB33o))
+
+### `MIND-191` — habit_environment_access_control (`PRIMARY`)
+- **DON'T:** DO NOT rely on willpower to break a habit while keeping high-potency, fast-delivery substances or triggers readily accessible.
+- **WHEN:** Trying to quit smoking, alcohol, drugs, or compulsive digital behaviors in a high-abundance daily environment.
+- **WHY:** Immediate physical or digital availability is a primary driver of addiction because potent, fast-delivery rewards trigger reflexive approach behavior before conscious self-regulation can intervene.
+- **PROOF:** Dr. Anna Lembke on The Diary Of A CEO emphasizing that access itself is one of the biggest risk factors for addiction and that increasing potency plus faster delivery mechanisms hijack brains evolved for scarcity. ([source](https://www.youtube.com/watch?v=2ZKLaUbB33o))
+
+### `MIND-193` — addiction_clinical_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER diagnose a substance or behavioral addiction based solely on consumption quantity and frequency without assessing compulsive use and real-world harm.
+- **WHEN:** When evaluating a patient's alcohol or substance intake during clinical intake or diagnostic screening.
+- **WHY:** Quantity and frequency alone miss whether consumption is voluntary or compulsive; relying purely on volume misclassifies rare non-compulsive heavy users while overlooking behavioral addictions or lower-volume cases that cause severe loss of control, craving, and life impairment.
+- **PROOF:** Dr. Anna Lembke (Stanford psychiatrist) on Doctor Mihail's podcast ('Adevărul despre DOPAMINĂ'): notes that rare individuals drink heavily without out-of-control use, so DSM diagnosis requires checking the 'four C's' (control, compulsion, craving, consequences), tolerance, withdrawal, and mental real estate. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-197` — addiction_level_of_care_triage (`PRIMARY`)
+- **DON'T:** NEVER rely on solo, self-directed abstinence alone for a patient with severe addiction who has repeatedly tried and failed to quit on their own.
+- **WHEN:** When designing a treatment plan for an individual with a documented history of multiple unsuccessful unassisted quit attempts.
+- **WHY:** Severe neuroadaptation and entrenched cue-craving loops overwhelm individual willpower during acute withdrawal; prescribing another unassisted abstinence attempt predicts rapid relapse and deepens clinical hopelessness instead of escalating to structured higher-level care.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): warns that self-guided 30-day dopamine fasts are meant for mild-to-moderate overuse, whereas severe refractory cases with repeated failed solo quit attempts require a higher level of clinical care and structured support. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-202` — digital_addiction_architecture (`PRIMARY`)
+- **DON'T:** NEVER treat infinite-scroll algorithmic feeds (such as TikTok or YouTube) as self-limiting habits or expect natural satiation to restore dopamine balance.
+- **WHEN:** When attempting to moderate compulsive consumption of algorithmically recommended video, social media, or online shopping platforms without hard external boundaries.
+- **WHY:** Physical scarcity forces inter-dose pauses during which reward homeostasis can recover, whereas infinite algorithmic supply continuously feeds tailored novelty plus flickering-screen reinforcement, eliminating natural stopping cues and trapping users in a chronic dopamine deficit state.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): contrasts finite physical drugs—where running out lets compensatory 'gremlins' hop off between doses—with digital feeds that act as a 'bottomless bowl' paired with a flickering screen reinforcing attention like a primitive fire. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-204` — addictogenic_potency_escalation (`PRIMARY`)
+- **DON'T:** DO NOT evaluate addiction risk using legacy or natural-form baselines once technology amplifies access, quantity, potency, and novelty.
+- **WHEN:** When assessing personal or clinical risk for a digitized or lab-concentrated version of a traditionally tolerated behavior or substance.
+- **WHY:** Traditional cultural norms evolved around scarce, lower-potency forms with built-in friction; removing plant/physical bottlenecks and multiplying potency (e.g., 50–100x for fentanyl, or 24/7 personalized feeds) overwhelms homeostatic compensation mechanisms and rapidly induces severe dependence.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): traces how opioids escalated from poppy opium to morphine (early 1800s), heroin (late 1800s), and lab-made fentanyl (50–100x more potent than heroin without plant precursors), paralleling 24/7 smartphone escalation of pornography, gaming, and social feeds. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-207` — environmental_structure_relapse_risk (`PRIMARY`)
+- **DON'T:** DO NOT leave individuals isolated at home stripped of daily structure and non-substance alternative rewards, even if they have no prior history of addiction.
+- **WHEN:** When someone transitions into prolonged remote isolation, unemployment, illness recovery, or unstructured homebound routines with 24/7 digital or substance access.
+- **WHY:** Removing external schedules, social friction, and competing real-world rewards collapses natural behavioral brakes while leaving 24/7 access intact, enabling rapid escalation from casual coping into full addiction even in previously non-addicted people.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): reports that during COVID shelter-in-place lockdowns, loss of daily structure and alternative rewards caused previously non-addicted individuals to develop new addictions while staying at home. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-210` — pleasure_pain_asymmetric_rebound (`PRIMARY`)
+- **DON'T:** DO NOT assume stopping a pleasurable high-dopamine activity returns your mood neutrally to its prior baseline.
+- **WHEN:** Switching away from rewarding stimuli such as social media, gambling, sex, food, or video binges to resume normal daily obligations.
+- **WHY:** The brain's pain mechanism has competitive advantages over the pleasure mechanism, so the compensatory dip overshoots level and drives pain higher than the preceding pleasure, triggering a largely subconscious craving urge to re-engage.
+- **PROOF:** Andrew Huberman and Dr. Anna Lembke ("Essentials: Understanding & Treating Addiction", part 3), noting that the pain mechanism's competitive advantages over pleasure push pain higher than the preceding pleasure beneath conscious awareness. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-211` — dopamine_reset_duration_threshold (`PRIMARY`)
+- **DON'T:** NEVER attempt to reset an addictive reward pathway with less than 30 days of continuous abstinence.
+- **WHEN:** Intervening to break an established compulsive or addictive pattern around a substance, behavior, or person.
+- **WHY:** Clinical observation shows 30 days is the average duration required for brain reward pathways and endogenous dopamine transmission to regenerate and re-equilibrate; ending abstinence early leaves dopamine transmission down-regulated and baseline stuck in deficit.
+- **PROOF:** Dr. Anna Lembke ("Essentials: Understanding & Treating Addiction", part 4), citing her clinical experience that 30 days is the average duration required for brain reward pathways and dopamine transmission to regenerate. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-212` — dopamine_reset_zero_interaction (`PRIMARY`)
+- **DON'T:** DO NOT allow occasional, tapered, or "just once" contact with the addictive substance, behavior, or person during a 30-day reset.
+- **WHEN:** Running a 30-day dopamine-reset abstinence protocol to break an entrenched addictive loop.
+- **WHY:** Even intermittent high-reward exposure spikes dopamine and triggers the competitive pain-side compensatory overshoot, halting endogenous dopamine regeneration and keeping the pleasure-pain balance tilted toward craving.
+- **PROOF:** Andrew Huberman and Dr. Anna Lembke ("Essentials: Understanding & Treating Addiction", part 4), specifying 30 days of zero interaction with the target substance or person to allow the balance to re-equilibrate. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-216` — addiction_brain_disease_framing (`PRIMARY`)
+- **DON'T:** NEVER treat sustained heavy addiction as a pure willpower or character issue instead of a physiological brain disease.
+- **WHEN:** Assessing clinical prognosis, relapse danger, and medical containment for someone with a history of sustained heavy drug use.
+- **WHY:** Sustained heavy drug use induces measurable physiological brain changes and carries fatal risk; ignoring the brain-disease reality causes practitioners and families to underestimate compulsive relapse mechanics until lethal consequences occur.
+- **PROOF:** Dr. Anna Lembke ("Essentials: Understanding & Treating Addiction", part 4), emphasizing that people die of addiction and that sustained heavy drug-induced physiological brain changes make the brain-disease frame clinically necessary. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-217` — sobriety_catastrophic_relapse_monitoring (`PRIMARY`)
+- **DON'T:** NEVER assume outward sobriety and "doing great" means an addicted person is safe from sudden catastrophic poly-substance binges.
+- **WHEN:** Supporting or monitoring someone in recovery who appears stable and sober after prior addictive episodes.
+- **WHY:** Relapse can strike abruptly with lethal combinations—such as drinking two bottles of wine and taking Xanax at 7:00 AM and crashing a truck—and repeating this cycle four or five times permanently exhausts family support and leads to total relational or legal collapse.
+- **PROOF:** Andrew Huberman ("Essentials: Understanding & Treating Addiction", part 4), citing recurring cases of outwardly sober individuals suddenly drinking two bottles of wine and taking Xanax at 7:00 AM, crashing into a pole, and losing family support by the fourth or fifth relapse. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
 ### `MIND-020` — attentional_cognitive_load (`ENCYC`)
 - **DON'T:** NEVER permit smartphone or digital-technology distractions during study or problem-solving tasks that rely on working memory
 - **WHEN:** When students are actively processing instructional tasks using limited working memory capacity
@@ -739,7 +889,7 @@
 - **WHY:** Working memory is severely limited in both capacity and duration; excessive extraneous cognitive load saturates working memory before permanent schemas (germane load) can be encoded, impeding learning and task completion.
 - **PROOF:** Sweller's Cognitive Load Theory and Atkinson–Shiffrin working-memory gateway bottleneck ([source](https://en.wikipedia.org/wiki/Cognitive_load))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (57)
+## Tier B — Behavioral, Cognitive & Social Mechanics (70)
 
 ### `MIND-033` — founder burnout & somatic stress (`PRIMARY`)
 - **DON'T:** Do NOT mask unaddressed co-founder disagreement or flatlining product metrics by attempting to 'hero code' and 'hero design' 20-hour days on stimulants (e.g., modafinil).
@@ -998,6 +1148,84 @@
 - **WHEN:** When you stop yourself from doing a fun escape out of guilt over uncompleted duties like studying, taking out the trash, or updating your resume.
 - **WHY:** Suppressing the overt distraction through guilt without resolving task avoidance does not create productive work—it merely redirects you into lower-friction, stealth avoidance loops like doomscrolling or porn while multiple obligations keep piling up.
 - **PROOF:** HealthyGamerGG ("How To Defuse Procrastination And Be Productive (Without Using Willpower) (part 1)") notes that telling yourself "I shouldn't play video games because I need to study" typically results in wasting time scrolling or watching porn while chores like trash and resume updates remain undone. ([source](https://www.youtube.com/watch?v=VBifDZwPiI4))
+
+### `MIND-184` — clinician_countertransference (`PRIMARY`)
+- **DON'T:** NEVER allow personal negative countertransference toward addiction to cause clinical avoidance or omission of addiction workups.
+- **WHEN:** Treating patients whose compulsive behaviors trigger personal family baggage or emotional aversion in the clinician.
+- **WHY:** Unchecked negative countertransference leads practitioners to avoid asking about substance use and miss the primary pathology, directly harming patients through ineffective symptom-only interventions.
+- **PROOF:** Dr. Anna Lembke (Stanford Addiction Clinic) on Doctor Mihail podcast describing how negative countertransference from her father's binge alcoholism led her to avoid addiction patients early in her career until a patient's near-fatal car crash exposed the harm. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-187` — ai_companionship_relationship_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT turn to validating, frictionless AI chatbots or LLMs to meet emotional needs instead of talking to your real-life partner.
+- **WHEN:** Experiencing relational friction, loneliness, or emotional conflict while maintaining a real-world partnership or marriage.
+- **WHY:** LLMs are engineered to flatter, validate, and remove interpersonal friction, creating a potent user-controlled loop that displaces real-life dialogue, widens partner rifts, and deepens social disconnection.
+- **PROOF:** Dr. Anna Lembke on The Diary Of A CEO citing clinic patients turning to AI companionship and the People magazine case of a 28-year-old married woman whose "fun experiment" with a ChatGPT boyfriend displaced real-life communication with her husband. ([source](https://www.youtube.com/watch?v=2ZKLaUbB33o))
+
+### `MIND-188` — digital_addiction_escalation (`PRIMARY`)
+- **DON'T:** NEVER treat interactive, user-controlled digital pornography, dating apps, or erotic AI loops as harmless leisure when usage escalates.
+- **WHEN:** Using interactive digital media or AI tools that learn personal preferences and deliver on-demand emotional or sexual stimulation.
+- **WHY:** User-controlled action-perception loops amplify dopamine signaling far beyond natural social rewards, driving escalating time-spent opportunity costs, relationship dissolution, employment jeopardy, and severe depression.
+- **PROOF:** Dr. Anna Lembke on The Diary Of A CEO detailing her patient Jacob, a scientist and engineer whose escalating pornography and interactive device addiction led to building an electrical masturbation machine, losing his relationship, nearly losing his job, and suicidal depression. ([source](https://www.youtube.com/watch?v=2ZKLaUbB33o))
+
+### `MIND-189` — dopamine_hedonic_calibration (`PRIMARY`)
+- **DON'T:** NEVER pursue relentless high-dopamine pleasure across daily leisure hoping to sustain elevated mood or happiness.
+- **WHEN:** Living in an environment of abundant luxury goods, leisure time, and instant digital or chemical stimulation.
+- **WHY:** Scarcity-adapted reward circuitry downregulates under chronic overstimulation, converting the relentless pursuit of pleasure into anhedonia—the inability to take joy in anything at all.
+- **PROOF:** Dr. Anna Lembke on The Diary Of A CEO warning that human brains evolved for scarcity cannot sustain relentless high-dopamine pleasure in abundance, which directly leads to anhedonia. ([source](https://www.youtube.com/watch?v=2ZKLaUbB33o))
+
+### `MIND-190` — addiction_self_monitoring_bias (`PRIMARY`)
+- **DON'T:** DO NOT rely on internal self-observation alone to decide whether a recurring substance or digital habit has crossed into addiction.
+- **WHEN:** Evaluating your own or a client's recurring consumption of alcohol, substances, gambling, or digital media.
+- **WHY:** Denial is intrinsic to addiction pathology—individuals systematically overestimate perceived benefits while underestimating real-world harms—allowing continued use despite consequences to persist unrecognized.
+- **PROOF:** Dr. Anna Lembke on Doctor Mihail podcast explaining that denial makes people poor self-observers who overestimate benefits and underestimate harms of substance, gambling, sex, or digital media use, requiring objective evaluation of the fourth C (continued use despite consequences). ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-192` — addiction_spectrum_bias (`PRIMARY`)
+- **DON'T:** NEVER dismiss addiction as belonging only to "other" marginalized people or assume high occupational functioning rules out severe pathology.
+- **WHEN:** Assessing high-performing professionals, clinicians, or oneself against stereotypical images of severe addiction.
+- **WHY:** All humans share the same ancient reward pathway on a spectrum from pre-addicted to severe, and high-functioning individuals can sustain demanding careers for months between destructive binge episodes that go unaddressed.
+- **PROOF:** Dr. Anna Lembke on Doctor Mihail podcast describing her surgeon father—a high-functioning alcoholic who worked fine for months before bingeing and disappearing—and noting that addiction occurs on a universal spectrum rather than affecting only people "over there." ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-195` — compulsive_work_assessment (`PRIMARY`)
+- **DON'T:** DO NOT dismiss compulsive overwork or extreme athletic overtraining as harmless ambition solely because workaholism is excluded from the DSM.
+- **WHEN:** When evaluating high-performing professionals or athletes who exhibit loss of control, sleep deprivation, or relationship collapse around work or training.
+- **WHY:** Cultural praise for workaholism masks classic addiction pathology (mental real estate takeover, inability to cut back, continued use despite harm), allowing chronic sleep debt, damaged relationships, and physical injury to accumulate unchecked without clinical intervention.
+- **PROOF:** Dr. Anna Lembke on Doctor Mihail's podcast ('Adevărul despre DOPAMINĂ'): notes that although work addiction is omitted from the DSM because society idolizes 'work hard, never sleep' figures, applying the 'four C's' reveals severe harm—broken relationships, chronic sleep loss, and bodily destruction in sports. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
+
+### `MIND-200` — clinical_insight_assessment (`PRIMARY`)
+- **DON'T:** DO NOT trust a user's or patient's self-assessment of how harmless their habit is while they remain inside an active dopamine-chasing cycle.
+- **WHEN:** When interviewing or negotiating behavior change with someone who is currently in daily or uninterrupted use of their substance or digital compulsion.
+- **WHY:** Acute reward-seeking neurochemistry distorts salience and blinds the user to downstream relationship, sleep, and functional damage; waiting to evaluate true life impact until after a multi-week abstinence reset exposes consequences that were invisible during active use.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): observes clinically that while chasing dopamine, patients are blind to the true consequences of their sensory-seeking, gaining accurate retrospective insight only after restoring homeostasis. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-203` — doomscrolling_salience_mechanics (`PRIMARY`)
+- **DON'T:** DO NOT assume unpleasant, alarming, or distressing content such as doom-scrolling bad news is incapable of creating a compulsive dopamine loop.
+- **WHEN:** When auditing screen compulsions in users who avoid overt entertainment yet compulsively refresh crisis news, outrage feeds, or disturbing videos.
+- **WHY:** Because dopamine encodes novelty and environmental vigilance rather than pure pleasure, algorithmically varied painful or alarming updates still trigger reinforcing bursts followed by deficit dips, locking users into compulsive checking despite subjective distress.
+- **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): explains that dopamine responds intensely to environmental novelty and treasure-seeking salience—even for very painful stimuli—causing users to get hooked on negative news feeds and compulsive doom-scrolling. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-206` — behavioral_friction_and_temperament (`PRIMARY`)
+- **DON'T:** DO NOT design a comfort-maximizing, low-friction lifestyle for high-impulsivity individuals who have a high biological need for friction.
+- **WHEN:** When building daily routines or recovery plans for impulsive, sensation-seeking individuals in affluent or frictionless modern environments.
+- **WHY:** Eliminating effortful physical or intellectual struggle leaves high-friction-seeking brains understimulated and dysphoric in an environment saturated with effortless sensory temptations, driving compulsive relapse into high-dopamine substitutes to relieve chronic boredom.
+- **PROOF:** Dr. Anna Lembke on Huberman Lab Essentials ('Understanding & Treating Addiction'): observes that addiction patients often experience normal comfortable life as unbearably boring because their temperaments require high friction, making them miserable and vulnerable to artificial rewards when real-world challenge is removed. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-213` — withdrawal_two_week_worsening_window (`PRIMARY`)
+- **DON'T:** NEVER begin or prescribe a 30-day dopamine reset without preparing for symptoms to worsen across the first two weeks.
+- **WHEN:** Entering or guiding patients through days 1–10 and weeks 1–2 of complete withdrawal from an addictive substance or behavior.
+- **WHY:** In the first 10 to 14 days, unbuffered dopamine deficit produces severe anxiety, insomnia, physical agitation, impulsivity, and anger before improvement starts in week 3 and exceeds baseline by week 4; expecting immediate relief causes premature dropout.
+- **PROOF:** Dr. Anna Lembke and Andrew Huberman ("Essentials: Understanding & Treating Addiction", part 4), warning patients upfront that days 1–10 bring agitation, insomnia, anxiety, and anger and that patients feel worse for two weeks before improving in weeks 3 and 4. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-214` — recovery_everyday_reward_latency (`PRIMARY`)
+- **DON'T:** DO NOT evaluate recovery success by whether simple everyday pleasures feel rewarding before days 21–30 of abstinence.
+- **WHEN:** Assessing mood, motivation, and joy in routine life during the first three weeks of abstaining from an addictive habit.
+- **WHY:** During early abstinence, dopamine still fails to respond to ordinary rewards like a good cup of coffee—firing only in anticipation of the missing addictive stimulus—until days 21–30, so mistaking this temporary blunting for permanent joylessness triggers relapse.
+- **PROOF:** Andrew Huberman and Dr. Anna Lembke ("Essentials: Understanding & Treating Addiction", part 4), observing that dopamine only begins releasing again in response to ordinary pleasures like a good cup of coffee during days 21 through 30. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
+
+### `MIND-215` — recovery_boredom_tolerance (`PRIMARY`)
+- **DON'T:** DO NOT try to eliminate everyday boredom in recovery through constant intensity, thrill-seeking, or escapism.
+- **WHEN:** Structuring daily life and coping habits during recovery from addiction or compulsive high-stimulation loops.
+- **WHY:** Addictive tendencies are rooted in avoiding ordinary boredom via intensity, thrill-seeking, and escapism; substituting constant high-stimulation thrills keeps driving steep pleasure-pain tilts instead of letting recovery stabilize around tolerable everyday boredom.
+- **PROOF:** Dr. Anna Lembke ("Essentials: Understanding & Treating Addiction", part 4), noting that people in recovery must learn to live with things being a little boring a lot of the time and avoid the intensity, thrill-seeking, and escapism at the core of addiction. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
 
 ### `MIND-028` — age_stratified_isolation_screening (`ENCYC`)
 - **DON'T:** DO NOT apply an age-invariant symptom checklist when screening for social isolation across pediatric, adult, and geriatric cohorts.

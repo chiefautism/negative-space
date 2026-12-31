@@ -1,9 +1,9 @@
-# Real Estate & Construction (`286` constraints)
+# Real Estate & Construction (`364` constraints)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (242)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (270)
 
 ### `REAL-007` — electrical_code (`PRIMARY`)
 - **DON'T:** DO NOT run exposed Romex (NM/NMC/NMS) cable through floors or locations subject to physical damage without enclosing it in approved conduit or raceway.
@@ -1361,6 +1361,174 @@
 - **WHY:** Without helical strakes, Stockbridge dampers, or tuned mass dampers to break up vortices or absorb energy, periodic wind forces matching the structure's natural frequency build into damaging large-amplitude oscillations.
 - **PROOF:** Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', part 2) cites helical vanes on chimneys to break up vortex shedding, Stockbridge dampers near insulators on power lines and signs, and tuned mass dampers for wind-induced motion in skyscrapers. ([source](https://www.youtube.com/watch?v=mXTSnZgrfxM))
 
+### `REAL-289` — concrete_waterproofing_curing (`PRIMARY`)
+- **DON'T:** NEVER treat cured Portland cement concrete as waterproof on its own without dedicated coatings or moisture barriers.
+- **WHEN:** Building below-grade footers, water-retaining structures like swimming pools, or exterior decks and bridges exposed to rain.
+- **WHY:** Mixing water escapes concrete through microscopic pores during curing, leaving an open capillary network and shrinkage micro-cracks through which groundwater and rainwater continuously seep and leach minerals.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck shows stalactites from efflorescence weeping through a 100-year-old bridge, notes swimming pools still require interior waterproof coats over Portland shells, and reports every buried footer he rips out is wet. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-292` — masonry_rebar_corrosion (`PRIMARY`)
+- **DON'T:** DO NOT embed unprotected steel rebar in cut stone or moisture-exposed porous concrete where water can reach the steel.
+- **WHEN:** Reinforcing porous masonry, pinning exterior cut stone, or placing steel rebar in wet or coastal concrete structures.
+- **WHY:** Water penetrates concrete pores and micro-cracks to rust the embedded steel; corrosion products expand dramatically in volume, exerting internal tensile bursting forces that spall concrete and split stone apart.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck displays corroded, swollen rebar extracted from a 1972 footer, deteriorated bridge undersides, and notes steel rebar used to pin stones at the Acropolis swelled and fractured the stonework. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-296` — concrete_freeze_thaw_durability (`PRIMARY`)
+- **DON'T:** DO NOT treat elevated open-air concrete slabs like ground-supported pavement when exposed to de-icing salts and freeze-thaw cycles.
+- **WHEN:** Designing, sealing, or maintaining elevated concrete decks, bridges, or suspended slabs in freezing climates with road salt.
+- **WHY:** Open-air undersides lose ground thermal mass and freeze faster than grade-supported pavement; absorbed moisture and de-icing salts repeatedly freeze at night and thaw by day, popping off the concrete surface layer by layer.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck shows heavily spalled Pennsylvania highway bridges, explaining that exposed underside air circulation makes bridges freeze faster than road surfaces while road salt accelerates daily thaw-freeze popping. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-299` — concrete_slump_control (`PRIMARY`)
+- **DON'T:** NEVER add excess water to push concrete beyond a 4-to-5-inch slump just to make wheelbarrowing and screeding easier.
+- **WHEN:** Adjusting ready-mix water at the truck chute on-site before wheelbarrowing and screeding flatwork.
+- **WHY:** Adding water past the target 4–5 inch slump dilutes the cement paste and raises the water-to-cement ratio, directly reducing cured compressive strength and leaving extra bleed water that weakens the finished surface.
+- **PROOF:** The Handyman ('How To Pour Concrete That Will NEVER Crack'): While noting the crew added only two gallons to 2.5 yards, The Handyman stresses keeping a 4–5 inch slump because wetter concrete gets weaker as it gets easier to work. ([source](https://www.youtube.com/watch?v=BQNvl98qWxw))
+
+### `REAL-304` — tower_crane_disassembly (`PRIMARY`)
+- **DON'T:** NEVER remove structural tower pins prematurely to speed up disassembly while crane components remain aloft.
+- **WHEN:** When disassembling a temporary tower crane on-site before upper components are fully supported or lowered.
+- **WHY:** Pulling pins early leaves major crane sections completely disconnected and held only by gravity and loose sliding joints, so picking winds topple the structure—as in the Seattle collapse that killed four people.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) citing the Seattle tower crane collapse where crews prematurely removed tower pins to speed disassembly and wind toppled the disconnected crane, killing four. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-305` — tower_crane_tie_in_assembly (`PRIMARY`)
+- **DON'T:** DO NOT attach a tower crane building collar outside the exact manufacturer manual sequence while erecting or climbing.
+- **WHEN:** When bolting tower sections together and tying a tower crane into an adjacent building with structural collars.
+- **WHY:** Temporary cranes are engineered for worst-case loads only when assembled strictly to spec; failing to properly attach the collar per manual guidelines causes catastrophic collapse—as in the 2008 New York City disaster that killed seven people.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) citing the 2008 New York City crane collapse where crews did not attach the collar according to manufacturer guidelines, killing seven. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-306` — crane_counterweight_configuration (`PRIMARY`)
+- **DON'T:** NEVER install a heavier counterweight (e.g., 12 tons instead of 8 tons) by following the wrong assembly manual.
+- **WHEN:** When configuring counterweights on a crane whose manual covers multiple models or structural configurations.
+- **WHY:** Using the wrong manual puts the crane severely out of balance and overstresses critical connections, causing the slew-ring bolts to fail and the entire boom to break free—as in the 2006 Battersea, England collapse that killed two people.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) citing the 2006 Battersea, England collapse where the wrong manual led to a 12-ton counterweight instead of 8 tons, causing slew-ring bolt failure and killing the operator and a bystander. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-307` — crane_load_chart_planning (`PRIMARY`)
+- **DON'T:** DO NOT evaluate lift capacity at the pick point or on a mismatched chart; NEVER lift without checking the furthest hook radius for your exact configuration.
+- **WHEN:** When planning or executing lifts involving slewing, luffing, telescoping, traversing, or booming out with specific counterweight, jib, and boom setups.
+- **WHY:** Tipping torque is force times distance from the tipping line, so allowable capacity drops proportionally as hook radius increases; checking the wrong configuration or underestimating the furthest radius pushes weight outside the tipping line and overturns the crane.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) spring-scale model demonstration plotting linear force-vs-distance tipping drop and explaining configuration-specific load charts. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-308` — mobile_crane_outrigger_setup (`PRIMARY`)
+- **DON'T:** NEVER lift loads rated for outrigger-extended charts when outriggers are retracted due to tight site space.
+- **WHEN:** When setting up a mobile crane in cramped construction zones where full outrigger extension is obstructed or skipped.
+- **WHY:** Extending outriggers shifts the tipping line outward toward the load and shrinks the tipping lever arm; without outriggers deployed, capacity collapses so drastically the crane can barely hold a fraction of its rated load before tipping.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) garage crane test showing the model held several hundred grams with outriggers extended but could barely support the empty spring scale without them. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-309` — crane_ground_bearing_support (`PRIMARY`)
+- **DON'T:** NEVER place crane feet or outriggers directly on loose sand or untested ground without geotechnical bearing checks and crane mats or steel plates.
+- **WHEN:** When mobilizing a tower or mobile crane onto unpaved soil or coastal/fill ground prior to hoisting heavy loads.
+- **WHY:** Concentrated vertical loads exceed weak soil shear strength, causing soil particles below the base to plunge downward and bulge laterally in a bearing capacity failure—as in the 2012 Vietnam ship-lift collapse that killed five people.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) dowel soil-shear demonstration, loose-sand crane tip-over test, and citation of the 2012 Vietnam collapse that killed five. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-310` — crane_subgrade_drainage (`PRIMARY`)
+- **DON'T:** DO NOT rely on compacting clay subgrades or leave crane bearing pads undrained during heavy rainfall.
+- **WHEN:** When preparing soil foundations under crane mats in clay-rich earth or operating after multi-day rainstorms.
+- **WHY:** Clay resists compaction, and water infiltrating between soil particles pushes them apart and destroys inter-particle friction, triggering sudden bearing capacity failure unless replaced with free-draining crushed rock—as in the 2013 Brazil World Cup Stadium collapse.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) citing the 2013 Brazil World Cup Stadium roof-lift collapse from rain-weakened soil bearing failure. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-311` — tower_crane_wind_weathervaning (`PRIMARY`)
+- **DON'T:** NEVER leave a tower crane locked or unable to weathervane freely into the wind when storms approach.
+- **WHEN:** When securing an idle tower crane before severe thunderstorms or high-wind events.
+- **WHY:** Tower cranes are engineered to withstand high design wind speeds only when free to weathervane with the wind; locking or failing to release slew brakes exposes the boom broadside to storm gusts—as in the 2019 Dallas collapse where a non-weathervaning crane fell while an adjacent weathervaning crane survived.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) analyzing the 2019 Dallas thunderstorm collapse where two cranes pointed differently and only the non-weathervaning crane failed, killing one. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-312` — heavy_lift_wind_loading (`PRIMARY`)
+- **DON'T:** DO NOT omit wind loading on slender steel assemblies or hoist near 97% rated capacity when winds are blowing.
+- **WHEN:** When lifting large structural steel trusses or roof sections that look slender and operate close to chart limits in wind.
+- **WHY:** Even open steel trusses catch substantial wind, adding roughly 15% extra vertical hook load plus severe horizontal side-loads that cranes cannot resist—exceeding the slim margin at 97% capacity, as in the 1999 Miller Park collapse that killed three workers.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) leaf-blower steel-truss test showing ~15% added load and citation of the 1999 Miller Park 510-ton lift collapse at 97% capacity. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-313` — crawler_crane_wind_operations (`PRIMARY`)
+- **DON'T:** NEVER lay down a crawler crane boom or continue maneuvering in high winds exceeding load-chart wind limits.
+- **WHEN:** When booming down or laying down a crawler crane in windy urban conditions despite electronic LMI safeguards.
+- **WHY:** Lowering the boom shifts the load geometry into high-torque configurations while high winds impart unrated horizontal and overturning forces that electronic overload lockouts cannot always arrest—as in the 2016 Manhattan crawler crane collapse.
+- **PROOF:** Practical Engineering ('Why Cranes Collapse', Grady) citing the 2016 Manhattan crawler crane collapse while being laid down in high winds, killing one and injuring several. ([source](https://www.youtube.com/watch?v=LxdjSG5IFds))
+
+### `REAL-318` — flat_roof_vinyl_siding_tie_in (`PRIMARY`)
+- **DON'T:** NEVER assume vinyl siding terminates flush against the roof surface or block off a finger-width gap underneath it without removing the siding to flash behind it.
+- **WHEN:** Tying a flat roof membrane into an exterior wall clad with vinyl siding, especially above an entrance or lower living space.
+- **WHY:** Vinyl siding that appears to sit on the roof often hides a finger-width gap underneath; failing to pull the siding and run membrane and new metal flashing up behind it lets water drip behind the wall-to-roof joint and leak down into front entrances.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Sampson Flat Roof Leak' diagnosed a leak dripping down a two-story front entrance where vinyl siding had a finger-width gap above the roof, requiring siding removal, behind-siding membrane tie-in, and new metal flashing. ([source](https://www.youtube.com/watch?v=514s4P4jLu4))
+
+### `REAL-322` — ice_dam_flashing_underlayment (`PRIMARY`)
+- **DON'T:** NEVER butt flat-roof membranes against existing metal wall or transition flashing without pulling the metal and running ice-and-water shield and base sheet continuously underneath it.
+- **WHEN:** Re-roofing flat-to-wall or metal-flashing intersections in cold climates subject to winter snow and ice accumulation.
+- **WHY:** Snow and ice pack up against wall and roof transitions and back up meltwater under hydrostatic pressure when thawing; without continuous ice-and-water shield and base sheet tucked under the metal flashing, meltwater floods behind the joint.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Sampson Flat Roof Leak' pulled the existing metal flashing specifically to run ice-and-water shield and base sheet underneath it before reinstalling the flashing, preventing winter snow/ice meltwater disasters. ([source](https://www.youtube.com/watch?v=514s4P4jLu4))
+
+### `REAL-324` — modified_bitumen_adhesion_voids (`PRIMARY`)
+- **DON'T:** NEVER leave unlaminated pockets or air voids between a modified bitumen membrane and its supporting substrate.
+- **WHEN:** Torching or adhering modified bitumen sheets over a flat roof deck or cover-board substrate.
+- **WHY:** Where the membrane bridges over a pocket without solid substrate lamination underneath, the unsupported span flexes and fatigues under foot traffic or point loads until weight punches open physical holes directly through the membrane.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Goderich Damaged Flat Roof Quote' identified actual holes punched into a 5-year-old lower flat roof caused by pockets where the membrane was never laminated to the substrate underneath. ([source](https://www.youtube.com/watch?v=wMBS3nThXSo))
+
+### `REAL-326` — vinyl_siding_wall_seam_adhesion (`PRIMARY`)
+- **DON'T:** DO NOT leave un-adhered membrane gaps along a vinyl-siding wall line; pull at least two courses of siding and adhere ice-and-water shield directly to the wall substrate behind it.
+- **WHEN:** Remediating a leaking low-slope roof where the existing membrane has gaps or failed adhesion along a vinyl-siding wall.
+- **WHY:** Un-adhered membrane gaps along a siding wall allow wind-driven rain and runoff to bypass the perimeter seam behind the siding; only stripping at least two siding courses lets ice-and-water shield bond to solid wall sheathing beneath the cap sheet.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Goderich Damaged Flat Roof Quote' traced the lower-roof leak to un-adhered membrane gaps along the vinyl siding wall and planned to strip two siding courses, adhere ice-and-water shield to the substrate behind, and lap a cap layer over it. ([source](https://www.youtube.com/watch?v=wMBS3nThXSo))
+
+### `REAL-338` — cre_bridge_refinance_sizing (`PRIMARY`)
+- **DON'T:** NEVER assume interest rate cuts alone will let an 80% LTV bridge loan refinance cleanly into permanent debt without clearing debt yield and DSCR limits.
+- **WHEN:** Underwriting or holding a value-add multifamily syndication financed with high-leverage short-term bridge debt ahead of a permanent agency or CMBS refinance.
+- **WHY:** Permanent lenders size maximum loan proceeds using the lowest of three tests—LTV, DSCR (e.g., 1.25x), and debt yield (NOI / loan balance)—so passing an interest-rate or DSCR hurdle never overrides a binding debt yield ceiling when NOI falls short of projections.
+- **PROOF:** The REIT Files ("Why Apartment Syndications Trigger Surprise LP Capital Calls") demonstrates on a $25M Sunbelt building with $1.25M NOI and a $20M bridge loan that even if rates drop to 4%, a 9% debt yield hurdle still rejects $20M and caps proceeds around $13.9M–$14.25M (57% LTV), creating a $5.75M refinance hole that exceeds the original $5M equity. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-339` — cre_multifamily_leverage_sizing (`PRIMARY`)
+- **DON'T:** DO NOT finance value-add multifamily acquisitions with 80% floating-rate non-bank bridge debt (2.75%–3.5% initial rates) when permanent agencies cap leverage near 65%.
+- **WHEN:** Structuring the initial capital stack for an apartment syndication where Fannie Mae and Freddie Mac limit stabilized proceeds to ~65% LTV.
+- **WHY:** At 80% leverage, a 20% property value drop wipes out 100% of partner equity, and stepping from ~3.5% floating bridge debt to ~6.6% fixed permanent debt nearly doubles debt service, trapping the deal in a multi-million-dollar equity gap at maturity.
+- **PROOF:** The REIT Files cites 2021–2022 Sunbelt syndications such as Tides Equities carrying $1.5B at 3.45% floating bridge debt; when rates stepped toward 6.6% fixed, annual debt service nearly doubled, triggering LP capital call warnings across up to 20% of deals and Arbor Realty suspending its dividend after an $85.4M loss. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-340` — cre_rate_cap_escrow_management (`PRIMARY`)
+- **DON'T:** NEVER underwrite a 2-to-3-year floating-rate bridge loan without modeling quarterly rate-cap escrow recalculations and full cap-replacement cash drains at expiration.
+- **WHEN:** Managing or modeling floating-rate CRE bridge loans with mandatory third-party interest rate caps and lender-controlled reserve escrows.
+- **WHY:** Pre-funded interest reserves mask early occupancy lag while servicers automatically sweep operating cash for rising replacement cap escrows every quarter, creating an acute liquidity crunch right before the initial balloon term matures.
+- **PROOF:** The REIT Files documents how 2022 bridge borrowers who bought 2-to-3-year rate caps upfront saw loan servicers recalculate future cap pricing quarterly and automatically debit fresh escrow charges, draining deal cash just as pre-funded interest reserves ran dry in 2024–2025. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-341` — cre_clo_extension_covenants (`PRIMARY`)
+- **DON'T:** DO NOT treat 1-year bridge loan extension options (e.g., 3+1+1 structures) as automatic borrower rights when debt yield hurdles and fresh rate caps apply.
+- **WHEN:** Planning hold periods and exit timelines around 2-to-3-year CRE CLO bridge loans that advertise two 1-year extension options.
+- **WHY:** Each extension option is strictly gated behind passing a lender debt yield covenant and purchasing a new interest rate cap; if NOI lags, the extension locks shut and converts immediately into a principal curtailment demand or maturity default.
+- **PROOF:** The REIT Files traces 2022 three-year CRE CLO bridge notes with two one-year extensions expiring in late 2026, showing that failing the extension debt yield test forces borrowers to either wire a principal paydown via an LP capital call or lose the asset. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-342` — cre_agency_effective_rent_underwriting (`PRIMARY`)
+- **DON'T:** NEVER size permanent refinance proceeds on asking rents or 5-year pro-forma projections when competing complexes offer concessions like 2 months free rent.
+- **WHEN:** Forecasting stabilized NOI and agency refinance proceeds in high-supply apartment submarkets where new deliveries use move-in concessions.
+- **WHY:** Concessions reduce effective collected rent far below headline asking rent, and because agency underwriters size debt directly off trailing 90-day deposited cash, inflated pro-forma NOI overstates maximum loan proceeds and causes last-minute refinance shortfalls.
+- **PROOF:** The REIT Files notes that two months free rent offered by competing new Sunbelt supply cuts actual collected cash by 16%, and agency underwriters (Fannie Mae and Freddie Mac) discard rosy 5-year decks to size loans strictly off trailing 90-day bank deposits. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-343` — cre_multifamily_io_refinance_math (`PRIMARY`)
+- **DON'T:** DO NOT count on full-term interest-only (IO) permanent financing to bridge an 80% bridge refinance gap or assume IO is granted to stretched buildings.
+- **WHEN:** Modeling permanent debt takeouts for over-levered bridge loans by toggling full-term interest-only amortization in the refinance tab.
+- **WHY:** Even if an IO waiver were granted, the ~10-point leverage bump cannot close an 80%-to-57% proceeds gap, and institutional lenders withhold full-term IO from borderline coverage assets, forcing principal amortization (7.6%+ annual constant at 6.6%) that shrinks proceeds further.
+- **PROOF:** The REIT Files calculates that at 6.6% permanent debt, full-term IO removes principal amortization and restores roughly 10 leverage points (lifting ~57% proceeds to ~67%), which still leaves a 13-point cash shortfall on an 80% bridge loan—and lenders reserve IO for lower-leverage buildings. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-353` — multifamily_bridge_debt_structuring (`PRIMARY`)
+- **DON'T:** NEVER finance Class B or C value-add apartment acquisitions with short-term (2-to-3-year) monthly-floating bridge debt without interest rate caps or fixed-rate protection.
+- **WHEN:** When acquiring working-class multifamily properties during low-rate environments where rent growth is naturally capped at a few percent per year.
+- **WHY:** Debt service reprices upward every month with market rates while Class B/C tenant rents can only adjust slowly on annual leases, compressing cash flow spread to zero and turning properties cash-flow negative—as happened to Applesway's 3,200 Houston units when interest costs roughly doubled by an extra $10M/year on $229M of Arbor Realty Trust bridge loans.
+- **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') autopsy of Applesway Investment Group's four 2021-2022 Houston complexes (Timber Ridge, The Reserve at Westwood, Redford Apartments, Heights at Post Oak). ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))
+
+### `REAL-357` — texas_nonjudicial_foreclosure_recovery (`PRIMARY`)
+- **DON'T:** NEVER assume a distressed syndication in a fast non-judicial foreclosure jurisdiction like Texas has long workout runway or that subordinated LP equity will recover residual value at auction.
+- **WHEN:** When a borrower defaults on senior bridge debt secured by multifamily collateral in states with rapid statutory foreclosure timelines (e.g., Texas first-Tuesday-of-the-month courthouse auctions).
+- **WHY:** Lenders can issue foreclosure notices in mid-March and auction the properties on the courthouse steps by the first Tuesday of April—roughly three weeks later—and because equity stands strictly behind senior debt, even a 10% to 14% lender haircut ($196M–$204M recovered on $229M owed) guarantees LP equity receives zero.
+- **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') timeline of Arbor Realty Trust's March 13, 2023 foreclosure notices and April 4, 2023 Houston courthouse auction recovering ~$200M of $229M. ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))
+
+### `REAL-361` — cre_clo_first_loss_and_oc_tests (`PRIMARY`)
+- **DON'T:** DO NOT rely on uninterrupted interest distributions from a CRE CLO issuer holding the bottom 15%-20% first-loss slice once pool defaults trigger overcollateralization tests.
+- **WHEN:** When investing in non-bank mortgage REITs or debt funds that retain the subordinate 15%–20% first-loss tranche in their own CLO securitization trusts.
+- **WHY:** The issuer absorbs initial credit shocks before senior bondholders, and rising defaults trigger internal overcollateralization tests inside the CLO trust that mechanically redirect interest cash flows away from the issuer, starving the parent lender's cash earnings.
+- **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') explanation of CLO trust mechanics showing issuers holding the 15%–20% first-loss slice lose interest cash flow when overcollateralization tests trip. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-362` — cre_special_servicing_workouts (`PRIMARY`)
+- **DON'T:** NEVER allow a troubled multifamily loan to sit unresolved in special servicing expecting a silent recovery, and DO NOT wait for a foreclosure filing before recognizing LP equity impairment.
+- **WHEN:** When a commercial mortgage enters special servicing and the borrower is negotiating extensions, paydowns, or handbacks.
+- **WHY:** Every month in special servicing stacks workout fees, legal bills, and default interest directly onto the loan payoff while trustees sweep property rents straight into lockboxes and order updated market appraisals—so by the time passive LPs receive an email halting quarterly distributions, equity is already severely eroded.
+- **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') analysis of special servicing (at 11.49% and Trepp apartment index at 8.04%), lockbox rent sweeps, stacked workout/legal/default-interest charges, and halted LP distribution emails. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
 ### `REAL-001` — building_diagnostics (`ENCYC`)
 - **DON'T:** DO NOT dismiss a sulfuric ("rotten egg") odor or blackened, powdery copper on AC coils, plumbing pipes, or electrical wiring as harmless tarnish or routine component wear.
 - **WHEN:** Inspecting or servicing HVAC, electrical, or plumbing failures in homes built or renovated with suspect drywall.
@@ -1457,7 +1625,7 @@
 - **WHY:** Persistent water infiltration through concrete slabs penetrates to the internal reinforcing steel, corroding the rebar and causing progressive long-term structural degradation of primary basement supports until sudden collapse occurs.
 - **PROOF:** Investigation of the June 24, 2021 partial collapse of Champlain Towers South (12-story Surfside beachfront condo, 98 deaths) identified long-term degradation of reinforced concrete structural support in the basement parking garage under the pool deck from water penetration and reinforcing steel corrosion. ([source](https://en.wikipedia.org/wiki/Surfside_condominium_collapse))
 
-## Tier A — Empirical Failure Modes & Postmortems (40)
+## Tier A — Empirical Failure Modes & Postmortems (84)
 
 ### `REAL-038` — capital_allocation_hold_vs_sell (`PRIMARY`)
 - **DON'T:** Do not sell a modestly negative-cash-flow property in an appreciating market solely to fund a business or alternative deal unless that venture can out-earn both the monthly cash deficit and the property's combined equity appreciation, principal paydown, and rent growth.
@@ -1675,6 +1843,270 @@
 - **WHY:** Even properly built and maintained saltwater structures degrade over a predictable service life until most of the structure must be replaced; failing to raise fees incrementally (e.g., ~10%) a decade in advance forces sudden, punitive special assessments.
 - **PROOF:** HN Veteran matwood in "Miami building collapse: Letter in April warned of worsening damage" describing a neighborhood HOA with three saltwater docks that raised fees by ~10% and began saving over a decade in advance for inevitable replacement. ([source](https://news.ycombinator.com/item?id=27686670))
 
+### `REAL-287` — concrete_aggregate_selection (`PRIMARY`)
+- **DON'T:** DO NOT order or mix concrete with smooth river rock instead of crushed quarry gravel for slabs or structural work.
+- **WHEN:** Batching concrete on-site or ordering ready-mix aggregate from a local concrete plant.
+- **WHY:** Smooth, rounded river rock fails to mechanically bond with Portland cement paste, causing aggregate to float inside the mix and leading to surface delamination where the top layer peels off.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck's father rejected a ready-mix supplier in the 1960s for using smooth river stone, forcing the owner to haul crushed stone before he would buy their concrete. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-288` — concrete_mix_design (`PRIMARY`)
+- **DON'T:** DO NOT substitute fine mason sand for coarse concrete sand (sharp sand) when mixing structural or flatwork concrete.
+- **WHEN:** Selecting sand aggregates for Portland cement concrete versus mortar, block laying, or plaster.
+- **WHY:** Fine, uniformly grainy mason sand lacks the coarser angular particles and small stone gradation of concrete sand, reducing interlocking filler strength and compromising concrete matrix density.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck contrasts fine creek-wash mason sand used for brick, block, and plaster against coarse concrete/sharp sand containing small stones required for concrete mixes. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-290` — concrete_surface_finishing (`PRIMARY`)
+- **DON'T:** DO NOT paint freshly poured concrete before allowing roughly 30 days for internal mixing water to escape.
+- **WHEN:** Applying paint or surface coatings over newly placed Portland cement slabs, walls, or masonry.
+- **WHY:** Trapped mixing water continues migrating outward through concrete pores after placement, building vapor and hydrostatic pressure behind premature paint films and causing blistering or peeling.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck explicitly warns that concrete holds mixing water internally and normally needs 30 days for that moisture to exit through its pores before painting. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-291` — concrete_waterproofing_curing (`PRIMARY`)
+- **DON'T:** DO NOT let newly poured concrete dry out rapidly instead of keeping it wet during hydration curing (up to 30 days on bridges).
+- **WHEN:** Curing newly placed structural slabs, bridge decks, or exterior flatwork after finishing.
+- **WHY:** Allowing moisture to evaporate too quickly starves the Portland cement hydration reaction before full crystal reformation occurs, leaving the surface weaker and prone to mud-pie shrinkage curling.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck notes that bridge crews keep concrete wet for 30 days because keeping water in longer makes the cured concrete significantly harder. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-293` — ready_mix_delivery_qc (`PRIMARY`)
+- **DON'T:** NEVER accept a "hot load" of ready-mix concrete that has sat in the drum around 1.5 hours or been topped up over leftover mix.
+- **WHEN:** Receiving ready-mix concrete trucks on commercial or residential pours, especially late-day or multi-truck deliveries.
+- **WHY:** Concrete sitting in the drum begins hydrating and stiffening, forcing drivers to re-temper it with extra water to restore slump, which permanently destroys compressive strength and causes uneven premature setting across the slab.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck explains from 3 years of union warehouse pours in New Jersey that trucks returning with a yard left after 1.5 hours get five fresh yards loaded on top and are watered down to fake slump. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-294` — ready_mix_delivery_qc (`PRIMARY`)
+- **DON'T:** DO NOT pour or leave in place a "weak load" coming off the truck chute that looks like bare rocks and sand without cement paste.
+- **WHEN:** Inspecting concrete consistency visually as it discharges from the ready-mix truck chute into wheelbarrows or forms.
+- **WHY:** Under-batched or poorly mixed loads lacking sufficient Portland cement paste cannot bind the sand and coarse aggregate together, producing porous, friable sections where gravel floats to the surface and crumbles under traffic.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Haduck documents a failed 12-to-13-foot bay inside a Walmart floor where a cement-starved load segregated so badly that bare gravel came straight to the top. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-295` — ready_mix_delivery_qc (`PRIMARY`)
+- **DON'T:** DO NOT assume consecutive ready-mix trucks on a multi-load slab pour have uniform strength or drying speed without checking each load.
+- **WHEN:** Placing large continuous warehouse or commercial floors supplied by multiple sequential concrete trucks.
+- **WHY:** Load-to-load variations in drum dwell time, added re-tempering water, or cement proportioning create localized weak bays and mismatched set times that wreck finishing schedules and produce isolated structural failure zones.
+- **PROOF:** Mike Haduck Masonry ('RULES OF CONCRETE part 1'): Drawing on New Jersey union warehouse pours, Haduck notes one truck dries much faster or cures weaker than the next depending on batch age and cement content. ([source](https://www.youtube.com/watch?v=90W90JLiFgY))
+
+### `REAL-297` — flatwork_reinforcement_doweling (`PRIMARY`)
+- **DON'T:** DO NOT pour an exterior sidewalk against a house without drilling and doweling rebar into the foundation wall and adding perimeter rebar.
+- **WHEN:** Forming and pouring concrete sidewalks or patios directly abutting an existing residential foundation wall.
+- **WHY:** Without mechanical dowels pinned into the foundation and continuous perimeter rebar tying the slab together, differential soil settlement causes the independent sidewalk to sink, heave, or tilt back toward the house wall.
+- **PROOF:** The Handyman ('How To Pour Concrete That Will NEVER Crack'): The Handyman contrasts his doweled, perimeter-reinforced sidewalk against every unreinforced neighbor's walk in the neighborhood that settled toward or away from their houses. ([source](https://www.youtube.com/watch?v=BQNvl98qWxw))
+
+### `REAL-298` — concrete_mix_specification (`PRIMARY`)
+- **DON'T:** DO NOT specify 3,000 PSI concrete for residential sidewalks or driveways where long-term crack and breakage resistance is needed.
+- **WHEN:** Ordering ready-mix concrete strength for residential flatwork, walkways, and vehicle driveways.
+- **WHY:** Lower cement-to-sand ratios in 3,000 PSI mixes yield substantially weaker compressive and flexural resistance, causing slabs to fracture easily under point loads, soil movement, or eventual demolition compared to 4,000–4,500 PSI concrete.
+- **PROOF:** The Handyman ('How To Pour Concrete That Will NEVER Crack'): After tearing out brittle 3,000 PSI concrete that broke apart easily, The Handyman upgraded the sidewalk to 4,000 PSI and recommends ~4,500 PSI for driveways. ([source](https://www.youtube.com/watch?v=BQNvl98qWxw))
+
+### `REAL-300` — concrete_form_stripping_finishing (`PRIMARY`)
+- **DON'T:** DO NOT wait until the day after pouring to strip step forms or repair rough spots and honeycombing on exposed faces, especially in 98°F heat.
+- **WHEN:** Pouring formed concrete steps or vertical edges during hot weather (~98°F) where initial set accelerates rapidly.
+- **WHY:** Once concrete hardens overnight, surface voids, form lines, and honeycombing cannot be floated or troweled smooth monolithically, forcing brittle thin-patch repairs that fail to bond like fresh same-day finishing.
+- **PROOF:** The Handyman ('How To Pour Concrete That Will NEVER Crack'): In ~98°F weather, the crew stripped the step form 20–25 minutes into the pour while still workable to trowel out honeycombing immediately rather than waiting until tomorrow. ([source](https://www.youtube.com/watch?v=BQNvl98qWxw))
+
+### `REAL-301` — concrete_pour_crew_logistics (`PRIMARY`)
+- **DON'T:** DO NOT attempt a ready-mix truck delivery solo without at least two workers or verifying you can beat the driver's 10-minute-per-yard unload clock.
+- **WHEN:** Scheduling a ready-mix concrete truck pour into wheelbarrows and forms on residential flatwork.
+- **WHY:** A single worker wheeling, dumping, shoveling, and screeding cannot keep pace with the 10-minute-per-yard truck schedule, risking standby penalties, premature set in the forms before screeding, and cold joints between loads.
+- **PROOF:** The Handyman ('How To Pour Concrete That Will NEVER Crack'): Explains that drivers give a lone worker 10 minutes per yard (only 25 minutes for 2.5 yards) to move, shovel, and screed concrete, requiring one person on the wheelbarrow and one placing/screeding. ([source](https://www.youtube.com/watch?v=BQNvl98qWxw))
+
+### `REAL-302` — concrete_edge_tooling (`PRIMARY`)
+- **DON'T:** DO NOT leave poured sidewalk edges square or finish with only square-cornered trowels when a bullnose edge and rounded trowel prevent defects.
+- **WHEN:** Performing final edge tooling and fine troweling on fresh concrete sidewalks and slabs.
+- **WHY:** Untooled 90-degree slab corners concentrate impact stress and chip away easily after curing, while sharp-cornered trowels dig into fresh paste and leave permanent ridges and drag lines across the finished surface.
+- **PROOF:** The Handyman ('How To Pour Concrete That Will NEVER Crack'): Shows using an edging trowel to form a chip-resistant bullnose corner and switching to a trowel circular on both ends to eliminate finishing lines. ([source](https://www.youtube.com/watch?v=BQNvl98qWxw))
+
+### `REAL-303` — flatwork_subbase_drainage (`PRIMARY`)
+- **DON'T:** DO NOT pour an exterior sidewalk without compacting a road-base subbase and sloping the slab grade away from the house foundation.
+- **WHEN:** Preparing ground subbase and setting string/chalk-line elevations for exterior flatwork next to a building.
+- **WHY:** Uncompacted soil settles unevenly under concrete weight, and flat or inward-sloped walks channel rainwater directly against the foundation wall, causing frost heave, subbase washout, and basement or crawlspace water intrusion.
+- **PROOF:** The Handyman ('How To Pour Concrete That Will NEVER Crack'): Compacts road base beneath the forms and sets positive slope away from the house, contrasting neighborhood walks that pitched back toward foundations. ([source](https://www.youtube.com/watch?v=BQNvl98qWxw))
+
+### `REAL-314` — flat_roof_substrate_prep (`PRIMARY`)
+- **DON'T:** DO NOT prime or lay cover board and base sheet over loose old granules or solidified asphalt lumps on an aged flat roof.
+- **WHEN:** Preparing a weathered, granule-depleted flat roof deck for a recover board and two-ply modified bitumen overlay.
+- **WHY:** Loose granules and solidified asphalt ridges prevent uniform contact and primer bonding, creating a compromised substrate that causes poor adhesion and premature separation of the new base and cap sheets.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Fix Flat Roof Bayfield Ontario' explicitly cleaned off heavy loose granules and solidified asphalt before priming and laying cover board (Sopra-board) so the new base and cap sheets had a clean substrate. ([source](https://www.youtube.com/watch?v=1q2Qwbf05JU))
+
+### `REAL-315` — flat_to_pitched_shingle_tie_in (`PRIMARY`)
+- **DON'T:** NEVER butt a flat roof cover board, base sheet, or cap sheet against the bottom edge of adjacent shingles without tucking them up underneath at least the third course of shingles.
+- **WHEN:** Tying a flat roof modified bitumen replacement into an adjacent sloped shingled roof section.
+- **WHY:** If the flat roof layers stop at or below the bottom shingle edge instead of running up under the third course, wind-driven rain and runoff shedding down the pitched slope will travel backward beneath the membrane edge and leak into the building.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Fix Flat Roof Bayfield Ontario' tucked the Sopra-board, base sheet, and cap sheet up underneath the third course of shingles so water shedding down the pitched roof cannot back-flow under the membrane. ([source](https://www.youtube.com/watch?v=1q2Qwbf05JU))
+
+### `REAL-316` — phased_roof_tie_in_weatherproofing (`PRIMARY`)
+- **DON'T:** DO NOT leave a flat-roof-to-shingle tie-in without completed base sheet tuck-in and metal drip flashing while waiting days or weeks for a separate shingle replacement.
+- **WHEN:** Completing a flat roof recover adjacent to old shingles scheduled to be replaced in one to two weeks.
+- **WHY:** Leaving the transition un-flashed or untucked between phases exposes the upper membrane edge to rain events, allowing runoff from the old shingles to infiltrate behind the new flat roof system before the roofers return.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Fix Flat Roof Bayfield Ontario' tucked the base sheet up under the existing shingles and installed new metal drip flashing immediately so the roof stayed 100% watertight during the 1-2 week gap before shingle replacement. ([source](https://www.youtube.com/watch?v=1q2Qwbf05JU))
+
+### `REAL-317` — flat_roof_window_sill_flashing (`PRIMARY`)
+- **DON'T:** DO NOT skip tucking roofing membrane beneath a tight window frame sill clearance (even a single finger-width gap) or omit re-flashing and re-caulking the sill bottom.
+- **WHEN:** Replacing a flat roof that terminates tightly underneath an exterior window frame with minimal vertical clearance.
+- **WHY:** When clearance under a window frame is roughly one finger wide, stopping the membrane short of the frame leaves an unsealed capillary path where wind-driven rain and snowmelt running down the window casing seep straight behind the roof edge.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Sampson Flat Roof Leak' worked the modified bitumen up into a finger-width clearance beneath the window frame, re-flashed the bottom of the window, and re-caulked the joint to stop infiltration. ([source](https://www.youtube.com/watch?v=514s4P4jLu4))
+
+### `REAL-319` — modified_bitumen_wall_lapping (`PRIMARY`)
+- **DON'T:** DO NOT terminate the cap sheet lower than or flush with the top edge of the base sheet at a siding or wall tie-in; always run the cap sheet higher than the base sheet.
+- **WHEN:** Torch-welding and layering base and cap sheets up behind removed siding or wall flashing at a roof-to-wall intersection.
+- **WHY:** If the base sheet extends above the cap sheet or terminates at the same elevation, water running down the wall sheathing or behind siding can catch the exposed base-sheet lip and migrate underneath the two-ply assembly.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Sampson Flat Roof Leak' explicitly ran the base sheet high up the wall behind the removed vinyl siding and ran the cap sheet seal even higher above it so water had no path to get back underneath. ([source](https://www.youtube.com/watch?v=514s4P4jLu4))
+
+### `REAL-320` — siding_removal_reinstallation (`PRIMARY`)
+- **DON'T:** DO NOT strip existing vinyl siding off a roof-to-wall tie-in without numbering every removed panel in sequence before stacking them.
+- **WHEN:** Temporarily removing vinyl siding courses around complex roof, window, and flashing intersections to install behind-wall waterproofing.
+- **WHY:** Custom-cut end pieces, J-channel notches, and weathered panels around tight roof-to-window transitions will not align cleanly if mixed up, turning reassembly into trial-and-error guesswork that risks damaged locks or visible gaps.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Sampson Flat Roof Leak' numbered every single removed piece of vinyl siding in a box so each panel went back into its exact original slot after the behind-siding flashing was completed. ([source](https://www.youtube.com/watch?v=514s4P4jLu4))
+
+### `REAL-323` — modified_bitumen_recover_vs_tearoff (`PRIMARY`)
+- **DON'T:** DO NOT tear off an existing adhered modified bitumen membrane blindly when removal threatens to damage the underlying roof substrate and a cover-board overlay is feasible.
+- **WHEN:** Inspecting a curling or granule-delaminated modified bitumen roof whose underlying substrate remains structurally sound.
+- **WHY:** Ripping fully or partially adhered modified bitumen off an existing deck can splinter, gouge, or delaminate the substrate beneath, multiplying structural repair costs when encapsulating with cover board and a new two-ply system preserves the deck.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Goderich Damaged Flat Roof Quote' declined to tear off a failing 5-year-old modified bitumen roof to avoid damaging the existing substrate, specifying a cover-board layer and new two-ply modified system over top instead. ([source](https://www.youtube.com/watch?v=wMBS3nThXSo))
+
+### `REAL-325` — eave_ice_dam_redundancy (`PRIMARY`)
+- **DON'T:** DO NOT rely on a single protective layer at the front eave of a low-slope roof with active ice-damming history; add a second layer of ice-and-water shield.
+- **WHEN:** Quoting or installing a flat/low-slope roof recover on a building front experiencing recurring winter ice dams.
+- **WHY:** Ice dams trap standing meltwater directly at the perimeter eave and drive water backward uphill underneath standard single-layer membrane edges, causing recurring interior leaks along the front wall.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Goderich Damaged Flat Roof Quote' specified adding a second layer of ice-and-water shield along the front of the building specifically to block recurring ice-dam meltwater from backing underneath the membrane. ([source](https://www.youtube.com/watch?v=wMBS3nThXSo))
+
+### `REAL-327` — cre_multifamily_agency_debt_prepayment (`PRIMARY`)
+- **DON'T:** NEVER place a fixed-rate agency loan with yield maintenance on a short-term 3-to-5-year value-add multifamily deal.
+- **WHEN:** When financing a commercial apartment syndication whose business plan requires rapid renovation and sale or refinance within 3 to 5 years.
+- **WHY:** Yield maintenance enforces a daily-calculated prepayment penalty designed to make loan investors whole over a 7-to-10-year horizon, which can consume around 20% of potential investor returns when you exit a value-add deal early.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) on fixed-rate vs. floating-rate apartment loans, citing their own early-exit deals where fixed-rate prepayment penalties wiped out ~20% of investor returns. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-328` — cre_yield_maintenance_refinance_trap (`PRIMARY`)
+- **DON'T:** DO NOT underwrite an agency fixed-rate commercial loan assuming you can refinance cheaply if market interest rates fall.
+- **WHEN:** When locking in a Fannie Mae or Freddie Mac fixed-rate apartment loan carrying yield maintenance during an elevated-rate environment.
+- **WHY:** Unlike residential mortgages, yield maintenance computes your exit penalty from the gap between your note rate, current market rates, and remaining loan years—so when rates drop and you try to refinance, the prepayment penalty actually gets larger to make bondholders whole.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) explaining the daily yield-maintenance formula on Fannie/Freddie loans, where falling interest rates trigger larger prepayment penalties upon early exit. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-329` — cre_loan_term_sheet_diligence (`PRIMARY`)
+- **DON'T:** DO NOT sign a commercial multifamily agency loan based on a lender's fixed-rate and non-recourse pitch without auditing prepayment clauses.
+- **WHEN:** When reviewing loan quotes and closing documents for Fannie Mae or Freddie Mac commercial apartment debt.
+- **WHY:** Lenders routinely omit mentioning yield maintenance upfront because its daily calculation only hurts at exit; borrowers who close without checking discover the prepayment penalty only after signing, trapping the syndication in rigid debt or forcing a massive exit fee.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) recounting an apartment investor who did not realize his fixed-rate agency loan had a yield-maintenance prepayment penalty until after he signed the loan. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-330` — cre_debt_spread_underwriting (`PRIMARY`)
+- **DON'T:** NEVER assume fixed-rate agency loan coupons move 1-to-1 with SOFR or Federal Reserve rate hikes when underwriting debt quotes.
+- **WHEN:** When modeling fixed-rate commercial apartment debt during a Fed tightening cycle when borrowers stampede into fixed loans.
+- **WHY:** Lenders widen their credit spreads both to protect their own borrowing margins and to capitalize on fixed-debt demand, causing non-linear rate spikes—such as agency fixed rates jumping 150 bps while SOFR rose only 30 to 40 bps—which breaks linear debt-cost assumptions.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) citing recent agency debt performance where fixed-rate agency loans rose 150 basis points while SOFR increased only 30 to 40 basis points. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-331` — cre_bridge_debt_rate_cap_hedging (`PRIMARY`)
+- **DON'T:** DO NOT wait until the Federal Reserve is actively announcing aggressive rate hikes to purchase an interest rate cap on floating-rate bridge debt.
+- **WHEN:** When structuring or holding a floating-rate commercial apartment bridge loan before aggressive monetary tightening is priced in.
+- **WHY:** Once the Fed begins aggressively announcing rate hikes, rate cap insurance becomes astronomically expensive to buy; failing to purchase a low-strike cap preemptively (such as a 25 bps / 0.25% cap bought before hikes) forfeits cheap protection that pays cash flow back as rates climb.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) contrasting astronomical cap pricing during Fed hike announcements with her team's prior-year 25 bps (0.25%) rate cap purchase that generated cash flows. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-332` — cre_bridge_debt_liquidity_reserves (`PRIMARY`)
+- **DON'T:** DO NOT close a floating-rate bridge loan syndication without dedicated cash reserves sized to subsidize cash flow during rate spikes.
+- **WHEN:** When capitalizing a value-add commercial apartment deal with floating-rate bridge debt exposed to base-rate hikes and downturns.
+- **WHY:** Rising interest rates directly erode bottom-line operating cash flow as debt service climbs; without substantial cash reserves earmarked to cover shortfalls during down periods or rate surges, the property cannot ride out the bridge loan term.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) advising active commercial apartment investors to save large cash reserves to combat rising floating interest rates and ride out down periods. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-333` — cre_long_term_hold_bridge_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT finance a 7-to-10-year long-term buy-and-hold apartment investment with a 3-to-5-year floating-rate bridge loan.
+- **WHEN:** When acquiring a commercial multifamily asset intended for a long-term 7-to-10-year hold rather than a rapid 3-to-5-year value-add exit.
+- **WHY:** Bridge debt carries a short 3-to-5-year term and floating rates tied to Fed hikes, exposing a long-term hold to ongoing cash-flow compression, expensive rate-cap renewals, and maturity mismatch instead of utilizing lower, non-recourse long-term fixed agency debt.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) contrasting 3-to-5-year floating bridge loans for short value-add executions against 7-to-10-year non-recourse fixed agency loans for long-term holds. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-334` — cre_syndication_lp_due_diligence (`PRIMARY`)
+- **DON'T:** DO NOT invest passively as an LP in a multifamily syndication without verifying the GP's exact loan type, prepayment penalties, and exit-strategy fit.
+- **WHEN:** When vetting an apartment syndication offering as a passive limited partner before committing capital.
+- **WHY:** If the GP pairs the wrong debt with the business plan—such as yield-maintenance agency debt on a quick value-add exit or under-reserved floating debt—prepayment penalties or rising debt service directly wipe out investor cash flow and equity returns.
+- **PROOF:** Elisa Zhang (EZ Financial Independence University) urging passive apartment syndication investors to ask general partners what loan they are getting, how it fits the strategy, and what prepayment penalties apply. ([source](https://www.youtube.com/watch?v=DVr9rbNdenQ))
+
+### `REAL-335` — cre_syndication_gp_team_structuring (`PRIMARY`)
+- **DON'T:** NEVER attempt to syndicate and operate multifamily deals as a solo generalist GP using 2014-era underwriting assumptions when cap-rate spreads are compressed.
+- **WHEN:** When structuring a commercial multifamily syndication in a mature market lacking 400 to 500 bps cap-rate-to-debt spreads and unrenovated mom-and-pop inventory.
+- **WHY:** Buying 9–10% cap rates with 5% debt (400–500 bps spread) on low-debt mom-and-pop properties once yielded 10%+ cash-on-cash with huge margin for error; without that spread cushion or low-hanging value-add, operational amateurism breaks deals that now require specialized teams.
+- **PROOF:** Dustin Miles (Momentum Multifamily, 18 deals since 2014, on Accredited Investor Edge) contrasting 2014's 9–10% cap / 5% debt solo syndication era with 2025's requirement for specialized multi-person teams. ([source](https://www.youtube.com/watch?v=1ItbU5unHN0))
+
+### `REAL-344` — cre_exit_cap_rate_sensitivity (`PRIMARY`)
+- **DON'T:** NEVER model flat or compressing exit cap rates in multifamily syndication pro-formas without stress-testing at least a 100 bps cap expansion and distressed comps.
+- **WHEN:** Underwriting 3-to-5-year exit valuations and refinance appraisals on stabilized or value-add commercial multifamily properties.
+- **WHY:** Cap-rate expansion destroys asset value even when property operations hold steady, and nearby forced foreclosure trades create lower comparable sales that drag down appraised values across healthy neighboring properties during refinance sizing.
+- **PROOF:** The REIT Files shows that on a $25M apartment building with flat NOI, a 1 percentage point (100 bps) rise in exit cap rate drops appraised value by over $4M, while every discounted foreclosure sale in the submarket resets appraisal comps downward for spotless, fully leased neighbors. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-345` — cre_value_add_capex_budgeting (`PRIMARY`)
+- **DON'T:** DO NOT underwrite value-add unit renovation budgets at static spot contractor and material prices without substantial inflation contingencies before half the units turn.
+- **WHEN:** Budgeting multi-year heavy or light interior unit-renovation CapEx draws inside a short-term bridge-financed multifamily business plan.
+- **WHY:** Cost escalation mid-project exhausts the CapEx reserve before enough units are renovated to lift property-wide NOI, leaving the asset stranded with unrenovated units, flat income, and an un-refinanceable bridge loan at maturity.
+- **PROOF:** The REIT Files documents how 2022 Sunbelt syndicators saw contractor and material inflation chew through entire renovation budgets before half the units were turned over, stalling the rent lifts needed to clear bridge exit debt yield hurdles. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-346` — cre_syndication_opex_underwriting (`PRIMARY`)
+- **DON'T:** NEVER extrapolate historical operating expense ratios or 8% annual rent growth into Sunbelt markets exposed to new supply, property insurance surges, and tax reassessments.
+- **WHEN:** Building multi-year NOI projections for 1980s–1990s Sunbelt apartment acquisitions competing against newly delivered Class-A supply.
+- **WHY:** Renters refuse to pay premiums for painted 1980s units when new properties across the street offer concessions, flattening top-line growth to ~1.4% while non-controllable insurance and tax hikes permanently compress NOI and break DSCR covenants.
+- **PROOF:** The REIT Files highlights that across Texas and Florida, property insurance surges, tax reassessments, and elevated payroll, utilities, and turnover costs permanently raised OpEx ratios while Sunbelt vacancies ran 200–400 bps above 5-year averages and rent growth slowed to 1.4%. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-347` — cre_debt_market_risk_benchmarking (`PRIMARY`)
+- **DON'T:** DO NOT use insured-bank multifamily delinquency rates (~1.41%) to gauge distress risk in securitized CMBS or private CRE CLO syndication bridge pools.
+- **WHEN:** Evaluating market-wide multifamily credit health or pitching syndication safety to LPs using headline bank-book default statistics.
+- **WHY:** Traditional banks underwrote lower initial leverage and grant quiet bilateral workout extensions, hiding the severe structural maturity defaults occurring inside non-bank CRE CLO bridge pools and securitized CMBS trusts governed by rigid bond-holder hurdles.
+- **PROOF:** The REIT Files contrasts three distinct debt buckets: $667.6B in insured-bank apartment loans had 1.41% delinquency (down from 1.47% in Q1), whereas Trepp securitized multifamily CMBS hit 8.04% delinquency (11.49% special servicing; 81% matured balloons) and 2021–2022 CRE CLO bridge pools hit 28% distress in Credit IQ data—nearly 20x the bank rate. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-348` — cre_agency_exit_liquidity (`PRIMARY`)
+- **DON'T:** NEVER assume Fannie Mae and Freddie Mac annual lending caps ($88B each) guarantee an open refinance exit for market-rate luxury Sunbelt value-add renovations.
+- **WHEN:** Relying on headline agency liquidity figures as an assumed takeout backstop for market-rate value-add apartment deals.
+- **WHY:** Half of the agency mandate is ring-fenced for affordable housing and the remaining capacity enforces strict 1.25x DSCR tests (requiring a >7.6% debt constant cushion at 6.6% over 30 years), leaving non-stabilized luxury renovations locked out of agency exits.
+- **PROOF:** The REIT Files explains that although federal regulators set 2026 caps at $88B each ($176B total) for Fannie Mae and Freddie Mac, half of those caps prioritize affordable housing and every loan is strictly gated behind a 1.25x DSCR test, shutting the door on under-covered luxury renovations. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-349` — cre_multifamily_debt_structuring (`PRIMARY`)
+- **DON'T:** NEVER rely on 95%+ physical occupancy and smooth day-to-day property operations to protect a multifamily deal financed with variable-rate floating debt.
+- **WHEN:** Evaluating interest-rate risk on stabilized or near-stabilized commercial multifamily assets carrying floating or uncapped variable debt.
+- **WHY:** Once occupancy approaches 95–96%, upside cash flow is capped while floating debt service scales without limit during rapid rate hikes, creating an unpayable negative-cash-flow gap that forces foreclosure even on well-operated buildings.
+- **PROOF:** Stephen Lee-Thomas ("When Real Estate Gets Real" / Investor Pipeline Engine) recounts his own multifamily foreclosure battle scar where operations ran great at 95–96% occupancy yet the property still could not pay its variable-rate mortgage and went through foreclosure; The REIT Files likewise notes 90%-full apartments default the morning an 80% bridge balloon matures. ([source](https://www.youtube.com/watch?v=ImjL84AyefQ))
+
+### `REAL-350` — cre_workout_and_capital_markets (`PRIMARY`)
+- **DON'T:** DO NOT diagnose or underwrite a post-COVID high-rate over-leverage downturn as a 2008–2009 banking credit-liquidity freeze.
+- **WHEN:** Structuring workouts, distressed acquisitions, or debt restructurings during a rate-shock cycle when capital remains available in the broader market.
+- **WHY:** Waiting for credit markets to "unfreeze" fails when debt liquidity already exists; the underlying failure is an individual property capitalization math problem that requires writing down/right-sizing leverage or forcing a sale rather than expecting cheap liquidity to bail out excess debt.
+- **PROOF:** Jacob Clopton (founder of Clopton Capital, ~20 years in CRE finance and interest-rate futures) distinguishes 2008–2009, when interbank and credit liquidity dried up overnight, from the current cycle where liquidity is abundant and 90%+ occupied properties fail purely due to over-levered capital stacks and higher cost of capital. ([source](https://www.youtube.com/watch?v=ImjL84AyefQ))
+
+### `REAL-351` — cre_syndication_equity_sourcing (`PRIMARY`)
+- **DON'T:** DO NOT take on a mandate to go out and cold-source LP equity for a specific CRE deal unless you already have aligned LP investors in your stable.
+- **WHEN:** Deciding whether to commit to raising LP equity on a transaction-by-transaction basis as a capital advisor or co-GP.
+- **WHY:** Unlike debt markets where standardized underwriting lets brokers locate new lenders on demand, LP equity relies on deep pre-existing trust and mandate fit; cold-prospecting LP checks mid-deal consistently stalls out and blows closing timelines.
+- **PROOF:** Jacob Clopton (Clopton Capital) states that while his firm can build capital markets around senior or sub debt even without an existing lender in-house, for higher cap-stack LP equity "if I don't have an LP investor for this particular deal, I don't go out and try and find it, right? I mean that doesn't work." ([source](https://www.youtube.com/watch?v=ImjL84AyefQ))
+
+### `REAL-356` — value_add_capex_operations (`PRIMARY`)
+- **DON'T:** NEVER starve property maintenance, renovation CapEx, or contractor payments to cover rising debt service in a value-add apartment deal.
+- **WHEN:** When rising interest expenses or operating costs begin squeezing net cash flow during a multifamily value-add business plan.
+- **WHY:** Cutting maintenance triggers a value-subtract death spiral: physical deterioration (pests, broken windows, overflowing dumpsters, halted mail delivery) drives out good paying tenants, rising vacancy further slashes revenue, unpaid contractors file lawsuits, and insolvency accelerates.
+- **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') breakdown of Timber Ridge—where USPS halted mail delivery amid roaches, rats, and broken windows—and a January 2023 contractor lawsuit for $1.6 million in unpaid work. ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))
+
+### `REAL-358` — syndicator_track_record_underwriting (`PRIMARY`)
+- **DON'T:** DO NOT back operators with no cross-cycle real estate track record who rapidly scale hundreds of millions in peak-market acquisitions using mostly other people's money.
+- **WHEN:** When vetting a general partner during late-cycle bull markets (such as 2021–2022) where aggressive capital raising masks operational inexperience.
+- **WHY:** Zero-rate bull markets reward leverage and rapid asset accumulation over underwriting discipline; an inexperienced operator scaling to 7,000 units and $500M in four years with other people's money lacks the balance sheet and cycle-tested risk controls to survive tightening, wiping out the entire empire in 18 months.
+- **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') case study of former IT professional Jay Gajaveli (Applesway Investment Group), who built a $500M / 7,000-unit portfolio in ~4 years and lost 3,200 units in 18 months. ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))
+
+### `REAL-359` — interest_rate_cycle_underwriting (`PRIMARY`)
+- **DON'T:** NEVER underwrite a multi-year value-add acquisition on the assumption that near-zero entry interest rates will persist until refinance or exit.
+- **WHEN:** When modeling debt service coverage and exit refinance proceeds at historic interest-rate troughs.
+- **WHY:** Treating temporarily near-zero floating rates as a permanent baseline converts real estate investing into a naked directional macro bet on interest-rate policy; even a rapid tightening cycle doubles debt service and destroys exit refinance feasibility.
+- **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') autopsy finding that betting on rates staying at 2021 near-zero levels was 'gambling with a lender's money and calling it strategy.' ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))
+
+### `REAL-360` — cre_clo_pool_distress_analysis (`PRIMARY`)
+- **DON'T:** DO NOT treat low early-stage CRE CLO pool distress rates as proof of collateral health while the 2-year reinvestment window is open or while issuers are buying troubled loans out of trusts.
+- **WHEN:** When analyzing non-bank bridge loan securitization (CRE CLO) pools for signs of deteriorating multifamily credit quality.
+- **WHY:** Once the 2-year reinvestment window closes, healthy loans pay off and leave troubled mortgages concentrated inside the pool, and the moment issuers prioritize conserving liquidity over buying stalled loans out of the trust, headline distress spikes sharply (jumping from 19% to 28%).
+- **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') breakdown of non-bank CRE CLO pool dynamics showing distress jumping from 19% to 28% once reinvestment closes and issuer buyouts stop. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-363` — mortgage_reit_10q_credit_audit (`PRIMARY`)
+- **DON'T:** DO NOT buy high-yielding multifamily bridge mortgage REITs for steady income without auditing Form 10-Q non-performing loans, serial loan modifications, and consolidated VIE debt.
+- **WHEN:** When underwriting public non-bank bridge lenders whose trailing dividend history appears stable to income investors.
+- **WHY:** Bridge borrower defaults and serial loan modifications compress cash earnings and trigger net losses rapidly—erasing a decade of dividend growth as quarterly payouts step down to zero while consolidated variable interest entity (VIE) debt magnifies balance-sheet strain.
+- **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') walkthrough of Arbor Realty Trust's October 30 Form 10-Q showing an $85.4M Q3 net loss, 32 NPLs ($647.6M), 13 Q2–Q3 loan modifications, $3.64B VIE debt against $4.57B VIE assets, and dividend suspension from 43¢ to 30¢ to 17¢ to $0. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-364` — nonbank_bridge_adverse_selection (`PRIMARY`)
+- **DON'T:** DO NOT equate aggressive non-bank debt-fund deal volume with sound collateral quality when regulated banks are passing on the same multifamily bridge loans.
+- **WHEN:** When comparing conservative fixed-rate long-term housing operators against high-leverage non-bank bridge lenders competing for deal flow at market peaks.
+- **WHY:** Regulated banks avoid aggressive bridge deals with stretched underwriting; non-bank debt funds win that exact adversely selected deal flow and package the floating-rate mortgages into CLOs, leaving them disproportionately exposed when market stress hits.
+- **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') contrast between banks that avoided aggressive boom-era bridge loans and non-bank debt funds/mortgage REITs that won them and packaged them into CLOs. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
 ### `REAL-037` — building_operations_and_safety (`ENCYC`)
 - **DON'T:** DO NOT continue occupying or operating upper floors of a building once large structural cracks appear.
 - **WHEN:** Immediately after large structural cracks are discovered in a loaded multi-story commercial/industrial building.
@@ -1699,7 +2131,7 @@
 - **WHY:** High interest rates combined with a collapsing housing bubble push unprecedented numbers of subprime borrowers into missed repayments and delinquency, setting off mass foreclosures that destroy collateral recovery and devalue mortgage-linked securities.
 - **PROOF:** The collapse of the 2000s United States housing bubble and high interest rates led to unprecedented numbers of borrowers missing mortgage repayments and becoming delinquent. This ultimately led to mass foreclosures and the devaluation of housing-related securities. ([source](https://en.wikipedia.org/wiki/Subprime_mortgage_crisis))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `REAL-263` — sponsor_underwriting_audit (`PRIMARY`)
 - **DON'T:** NEVER assume a sponsor who guessed renovation costs without contractor bids used conservative leasing assumptions elsewhere in the pro forma.
@@ -1724,3 +2156,39 @@
 - **WHEN:** When reviewing sequential structural engineering inspection reports or letters warning of worsening building damage over multiple years.
 - **WHY:** When earlier warnings produce no immediate catastrophe, boards and owners normalize the risk and defer action even as deterioration accelerates (as with the 2018 report and April warning letter preceding the Miami condo collapse).
 - **PROOF:** HN Veteran themaninthedark and the BBC report cited in "Miami building collapse: Letter in April warned of worsening damage" discussing how earlier warnings (2018 report and April letter) can lull stakeholders into inaction when no immediate consequence occurs. ([source](https://news.ycombinator.com/item?id=27686670))
+
+### `REAL-321` — shingle_tie_in_aesthetics (`PRIMARY`)
+- **DON'T:** DO NOT discard intact aged shingles and substitute new shingles during a flat-roof tie-in when the existing shingles can be carefully salvaged and reinstalled.
+- **WHEN:** Removing lower courses of an existing sloped shingle roof to tuck new flat-roof membrane and flashing underneath.
+- **WHY:** New shingles have not weathered at the same rate as the surrounding roof, creating an obvious color mismatch and visible patch-job appearance that triggers homeowner dissatisfaction even when the roof is watertight.
+- **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Sampson Flat Roof Leak' carefully saved and reinstalled the original aged shingles after tying in the flat roof underneath so the finished repair blended seamlessly rather than looking like a patch job. ([source](https://www.youtube.com/watch?v=514s4P4jLu4))
+
+### `REAL-336` — cre_operator_education_vetting (`PRIMARY`)
+- **DON'T:** DO NOT pay upfront fees to real estate investing coaches or mentors who lack a verifiable physical office or public presence.
+- **WHEN:** When hiring real estate coaches or educational programs while scaling from residential deals into multifamily syndication.
+- **WHY:** Unanchored real estate coaches frequently collect upfront fees and disappear without delivering mentorship; selecting an organization with a real physical office and public accountability (such as radio presence) prevents total abandonment after payment.
+- **PROOF:** Dustin Miles (Momentum Multifamily, on Accredited Investor Edge) recounting paying multiple early real estate coaches who disappeared before finding Lifestyles, which maintained a physical office and radio presence. ([source](https://www.youtube.com/watch?v=1ItbU5unHN0))
+
+### `REAL-337` — cre_seminar_upsell_psychology (`PRIMARY`)
+- **DON'T:** DO NOT bring payment methods or buy $1,000+ back-of-the-room course packages at real estate seminars using artificial scarcity pitches.
+- **WHEN:** When attending real estate investing conferences where presenters transition from education into urgent product upsells.
+- **WHY:** Seminar salespeople manufacture fake scarcity ('only what we have in the back of the room') to trigger social panic, driving attendees to sprint to the back and drop $1,000+ on replicable CD packages they would reject with normal due diligence.
+- **PROOF:** Dustin Miles (Momentum Multifamily, on Accredited Investor Edge) describing early real estate conferences selling $1,000 CDs via tactical scarcity, advising attendees to leave their wallets at home. ([source](https://www.youtube.com/watch?v=1ItbU5unHN0))
+
+### `REAL-352` — cre_syndication_lp_cashflow_metrics (`PRIMARY`)
+- **DON'T:** NEVER treat an accruing 8% preferred return in a syndication model as proof of cash health or insulation against a dilutive LP capital call.
+- **WHEN:** Reviewing quarterly LP updates or syndication pitch decks advertising high preferred returns alongside suspended distributions and bridge debt.
+- **WHY:** Paper pref accruals mask ongoing operational and escrow cash burn; when a bridge maturity or cap renewal hits, LPs face a prisoner's dilemma between wiring fresh capital into a distressed loan or suffering severe dilution from rescue equity.
+- **PROOF:** The REIT Files warns that 8% preferred return hurdles accrue purely on paper without a single dollar leaving the bank, leaving passive doctors, engineers, and retirees blindsided by formal capital call letters where declining to wire fresh cash allows rescue capital to dilute their equity stake. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-354` — lp_debt_underwriting_diligence (`PRIMARY`)
+- **DON'T:** DO NOT wire LP equity into a real estate syndication based on pitch-deck income projections without reading the loan agreement debt terms and stress-testing cash flow for a 300-bps (3-point) rate hike.
+- **WHEN:** When evaluating any syndication offering memorandum or webinar pitch as a passive limited partner before committing capital.
+- **WHY:** Pitch decks highlight projected income and value-add upside while burying floating-rate reset mechanics inside a single paragraph of a 200-page loan agreement; failing to model what happens when the cost of money rises 3 points leaves LPs blind to immediate cash-flow wipeout and foreclosure.
+- **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') postmortem noting hundreds of six-figure passive investors failed to ask whether the debt was fixed or floating or model a 3-point rate increase. ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))
+
+### `REAL-355` — syndication_gp_fee_alignment (`PRIMARY`)
+- **DON'T:** DO NOT invest in a multifamily syndication where the sponsor collects upfront acquisition fees at closing and ongoing gross-rent management fees without downside performance alignment.
+- **WHEN:** When reviewing the sponsor compensation waterfall and fee schedule in a real estate syndication offering before wiring funds.
+- **WHY:** Fees taken off the top at closing and on every dollar of collected rent allow the general partner to extract millions in cash even while the underlying deal bleeds out and incinerates 100% of passive LP equity, creating structural misalignment from day one.
+- **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') analysis of Applesway Investment Group's fee structure, where Jay Gajaveli collected acquisition and management fees while LPs lost their retirement and college funds. ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))

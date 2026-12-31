@@ -1,9 +1,9 @@
-# Semiconductors, VLSI & ASIC Tape-Out (`88` constraints)
+# Semiconductors, VLSI & ASIC Tape-Out (`133` constraints)
 
 > CDC metastability, hold-time violations, antenna effect, electromigration & yield  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (95)
 
 ### `VLSI-008` — gpu_fault_modeling (`PRIMARY`)
 - **DON'T:** Do NOT model GPU Silent Data Corruption or validate hardware resilience using single-bit-flip fault injection alone.
@@ -263,6 +263,162 @@
 - **WHY:** Because the embedded silicon chip gives the chip package a lower coefficient of thermal expansion (CTE) than the host printed circuit board (PCB), repeated heating and cooling causes the package and PCB to expand at significantly different rates, wrenching the intervening solder balls out of shape and back until solder ball failure breaks electrical and mechanical connections and fails the device.
 - **PROOF:** Tessera, Inc. v. Micron Technology, Inc. (E.D. Tex. Mar. 22, 2006), construing U.S. Patent Nos. 5,679,977, 5,852,326, 6,133,627, 6,433,419, and 6,465,893 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `VLSI-089` — pcb_transmission_line_return_path (`PRIMARY`)
+- **DON'T:** NEVER route a high-speed PCB trace as an isolated copper conductor without a continuous, closely coupled return copper path.
+- **WHEN:** When laying out digital or high-speed signal traces on any multi-layer PCB stackup.
+- **WHY:** A transmission line is formed by both the signal trace and its return copper; signal energy travels as electric and magnetic fields inside the dielectric space between them, so omitting or breaking the adjacent return path forces fields to spread and radiate.
+- **PROOF:** Rick Hartley on Robert Feranec's PCB stackup session explaining how signal energy propagates as electric and magnetic fields in the dielectric bound to both the trace and return plane. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-090` — pcb_4layer_stackup_emi_coupling (`PRIMARY`)
+- **DON'T:** NEVER put adjacent X and Y signal layers on Layer 1 and Layer 2 above a Layer 3 ground plane on a 4-layer PCB.
+- **WHEN:** When choosing a 4-layer stackup for microcontroller or automotive boards that route power instead of using a dedicated power plane.
+- **WHY:** Fields from Layer 1 signals travel all the way through Layer 2 to reach the Layer 3 ground reference, coupling energy directly into Layer 2 traces and generating common-mode currents across the outer layers that drive severe radiated EMI.
+- **PROOF:** Rick Hartley consulting on US automotive microcontroller boards on Robert Feranec's channel, noting Sig-Sig-Gnd-Sig outer-layer stacking is a primary stackup cause of EMI failures. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-091` — pcb_crosstalk_emi_vs_signal_integrity (`PRIMARY`)
+- **DON'T:** DO NOT assume orthogonal X/Y routing or clean digital IC noise margins protect a dual-signal-layer stackup from failing EMI compliance.
+- **WHEN:** When routing perpendicular signal layers (e.g., X on Layer 1, Y on Layer 2) sharing a single reference ground plane on Layer 3.
+- **WHY:** Digital ICs have noise margins requiring tens to hundreds of milliamps of coupled noise to cause a signal integrity failure, whereas radiated EMI limits fail with just a few microamps of common-mode energy coupled between the overlapping signal fields.
+- **PROOF:** Rick Hartley explaining to Robert Feranec why perpendicular Layer 1/Layer 2 routing passes digital logic checks yet fails EMC testing due to microamp-level common-mode coupling. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-092` — pcb_coplanar_ground_via_stitching (`PRIMARY`)
+- **DON'T:** DO NOT tie coplanar ground guard traces or copper pours on a signal layer to the ground plane only at both ends; stitch them with ground vias at least every 1/10 wavelength of the maximum signal harmonic.
+- **WHEN:** When adding coplanar ground traces or ground pours alongside outer-layer signals to contain fields on a compromised stackup.
+- **WHY:** Ground traces or pours connected only at their ends allow resonances to develop inside the dielectric space at harmonic frequencies, turning the guard copper into a radiating structure instead of containing the fields.
+- **PROOF:** Rick Hartley citing Eric Bogatin's Altium Live presentation and Dan Baker's (NXP) automotive board redesign on Robert Feranec's stackup talk. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-094` — pcb_external_cable_half_wave_radiation (`PRIMARY`)
+- **DON'T:** NEVER allow traces exposed to inter-layer common-mode coupling to exit directly onto external cables without return-path isolation.
+- **WHEN:** When routing off-board connector traces on a PCB whose attached cable length approaches a half-wavelength of switching harmonics (e.g., 6 inches / 150 mm at 1 GHz).
+- **WHY:** Even microamps of common-mode energy picked up between coupled signal layers travel out onto the attached cable, where a half-wavelength match (150 mm at 1 GHz) creates a standing wave that turns the entire cable into a resonant radiating antenna.
+- **PROOF:** Rick Hartley demonstrating to Robert Feranec how common-mode energy coupled onto Layer 2 exits to a 6-inch (150 mm) cable and radiates as a half-wave standing-wave antenna at 1 GHz. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-095` — pcb_rise_time_harmonic_bandwidth (`PRIMARY`)
+- **DON'T:** NEVER estimate a PCB's highest harmonic frequency or EMI risk from its clock rate (such as 10 MHz) instead of checking the IC's edge rise/fall time in IBIS or SPICE models.
+- **WHEN:** When determining via-stitching spacing, stackup shielding needs, or cable resonance frequencies for low-clock-rate digital designs.
+- **WHY:** Fast silicon edge rates dictate harmonic content regardless of clock frequency; a 500 ps rise/fall time found in an IBIS or SPICE model injects 1 GHz harmonic energy into every switching signal even when the clock runs at only 10 MHz.
+- **PROOF:** Rick Hartley recounting consulting cases to Robert Feranec where '10 MHz' boards failed 1 GHz EMI because IBIS/SPICE models revealed 500 ps rise times. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-096` — pcb_via_transition_return_via (`PRIMARY`)
+- **DON'T:** NEVER route a signal via from an outer unshielded layer to another signal layer across a ground plane (e.g., Layer 1 to Layer 2 or Layer 4 across Layer 3 ground) without placing an adjacent ground via.
+- **WHEN:** When changing signal layers with a via in a stackup where the two signal layers do not enclose and share the same single adjacent reference plane.
+- **WHY:** Unlike a Layer 2-to-4 transition straddling a Layer 3 ground plane where fields follow the plane opening cleanly, transitioning from Layer 1 without an adjacent ground via forces electric and magnetic fields to spread through the dielectric, creating common-mode energy.
+- **PROOF:** Rick Hartley comparing Layer 2-to-4 transitions against Layer 1-to-2/4 via transitions on Robert Feranec's stackup deep dive. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-098` — pcb_prepreg_dk_weave_variation (`PRIMARY`)
+- **DON'T:** DO NOT assume a single generic FR-4 dielectric constant (Dk) across all layers or ignore glass-weave style, routing direction, and frequency in impedance calculations.
+- **WHEN:** When modeling controlled-impedance microstrip or stripline traces across multi-layer PCB prepregs and cores.
+- **WHY:** Different prepreg glass weaves exhibit substantially different nominal Dk values (e.g., 4.25 for type 2116 vs 4.6 for type 7628) and shift further with signal frequency and routing orientation relative to the weave, pulling real trace impedance off target.
+- **PROOF:** Phil's Lab (Video #56) comparing prepreg 2116 (nominal Dk 4.25) vs 7628 (nominal Dk 4.6) and noting weave, routing-direction, and frequency dependencies. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-099` — pcb_inner_copper_weight_ampacity (`PRIMARY`)
+- **DON'T:** DO NOT specify heavy copper above 1 oz on inner PCB layers or size traces assuming 1 oz ampacity when inner layers default to 0.5 oz foil.
+- **WHEN:** When selecting copper weights and trace widths for power distribution on multi-layer PCBs.
+- **WHY:** Standard fabrication limits inner layers to about 1 oz max and defaults them to 0.5 oz; halving copper thickness from 1 oz to 0.5 oz cuts a 1 mm trace's current rating at a 20 C temperature rise from 3.2 A down to 1.9 A, risking overheating or unmanufacturable inner layers.
+- **PROOF:** Phil's Lab (Video #56) calculating 20 C-rise current capacity for a 1 mm trace (1.9 A at 0.5 oz vs 3.2 A at 1 oz) and noting inner-layer 1 oz max fabrication limits. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-104` — pcb_return_current_path (`PRIMARY`)
+- **DON'T:** DO NOT assume AC return currents above a couple of kilohertz take the shortest straight-line geometric path across a ground plane instead of tracking directly underneath the forward signal trace.
+- **WHEN:** When routing signals or designing ground planes for circuits operating at AC frequencies from a couple of kilohertz upward.
+- **WHY:** At AC frequencies above a few kilohertz, return current concentrates directly beneath the forward trace on the adjacent reference plane rather than taking the shortest point-to-point path; obstructing or splitting the plane under the trace forces large loop areas that ruin signal integrity and radiate EMI.
+- **PROOF:** Phil's Lab #56 (PCB Stack-Up and Build-Up), golden rule on AC return current behavior starting around a couple of kilohertz vs. DC shortest-path intuition. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-106` — pcb_dielectric_energy_propagation (`PRIMARY`)
+- **DON'T:** DO NOT treat PCB signal propagation as copper-only conduction while neglecting the dielectric core and prepreg space between the signal trace and its reference plane.
+- **WHEN:** Selecting PCB build-up core/prepreg thicknesses and pairing signal layers with reference planes for controlled-impedance or high-speed routing.
+- **WHY:** Because electromagnetic signal energy actually propagates in the dielectric space between the signal copper and its reference copper, inconsistent dielectric thicknesses or missing adjacent reference planes directly alter wave propagation, impedance, and EMI containment.
+- **PROOF:** Phil's Lab #56 (PCB Stack-Up and Build-Up), noting that signal energy flows in the dielectric space between the copper layers while referencing manufacturer core/prepreg build-up specs. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-107` — pcb_stitching_via_layer_transition (`PRIMARY`)
+- **DON'T:** NEVER transition a high-frequency or critical signal trace between PCB layers that use different ground reference planes (such as top layer L1 referenced to L2 GND down to bottom layer L12 referenced to L11 GND) without placing a ground stitching via nearby.
+- **WHEN:** Routing a signal across a layer-changing via whose source layer and destination layer reference different ground planes in a multi-layer stack-up.
+- **WHY:** Without a local stitching via bridging the two ground planes, the return current flowing directly beneath the trace on the initial ground plane has no vertical transition path and spreads widely across the entire ground plane, losing controlled return impedance.
+- **PROOF:** Robert Feranec (How GND VIAs Improve Your PCB Layout), Keysight ADS 1 MHz AC current density simulation on a 12-layer board comparing 0 stitching vias vs. 1 stitching via near the L1-to-L12 transition. ([source](https://www.youtube.com/watch?v=nPx2iqmVAHY))
+
+### `VLSI-108` — pcb_stitching_via_placement_distance (`PRIMARY`)
+- **DON'T:** DO NOT place a ground stitching via far away (such as mid-board distant from the signal via) from the layer transition where a signal changes reference planes.
+- **WHEN:** Positioning ground stitching vias to support a signal via transitioning between layers with separate ground reference planes.
+- **WHY:** The AC return current flows under the signal trace up to the transition and then detours laterally across the plane to reach the distant ground via before switching planes, enlarging the current loop and dispersing return current away from the trace.
+- **PROOF:** Robert Feranec (How GND VIAs Improve Your PCB Layout), Keysight ADS simulation moving the single ground stitching via from right beside the signal via to the middle of the board. ([source](https://www.youtube.com/watch?v=nPx2iqmVAHY))
+
+### `VLSI-110` — pcb_multi_plane_return_current (`PRIMARY`)
+- **DON'T:** DO NOT assume high-frequency return current is confined solely to the single nearest adjacent ground plane when multiple ground planes exist underneath a signal layer.
+- **WHEN:** Routing high-current or critical signals on a multi-layer stack-up with multiple ground planes (e.g., L2 and L4) below the trace, even without changing the primary reference plane.
+- **WHY:** Even when a signal stays on L1 and L3 sharing L2 as its primary reference plane, Keysight ADS current-density results show non-zero return current also coupling onto the deeper L4 ground plane, leaving secondary return paths unmanaged if L2 and L4 are never stitched.
+- **PROOF:** Robert Feranec (How GND VIAs Improve Your PCB Layout), Keysight ADS simulation of L1-to-L3 routing over L2 GND showing unexpected return current density also flowing on the deeper L4 ground plane. ([source](https://www.youtube.com/watch?v=nPx2iqmVAHY))
+
+### `VLSI-111` — pcb_via_fencing_return_confinement (`PRIMARY`)
+- **DON'T:** DO NOT expect adding a cluster of extra stitching vias solely at a single layer-change point (e.g., 6 vias instead of 1) to eliminate all plane-wide return-current spreading for ultra-critical traces; pair flanking ground tracks with dense ground vias along the path instead.
+- **WHEN:** Designing ultra-critical signal routes that require near-total confinement of return currents without leakage into surrounding ground plane areas.
+- **WHY:** Adding 6 vias purely at the transition gives only marginal improvement over 1 via; without co-routed ground tracks and dense ground vias flanking the signal trace, residual return currents still diffuse outward across the ground planes.
+- **PROOF:** Robert Feranec (How GND VIAs Improve Your PCB Layout), Keysight ADS comparison showing 6 stitching vias at the transition differed only slightly from 1 via, whereas flanking ground tracks + dense ground vias virtually eliminated off-track plane currents. ([source](https://www.youtube.com/watch?v=nPx2iqmVAHY))
+
+### `VLSI-113` — sta_sdc_clock_constraints (`PRIMARY`)
+- **DON'T:** DO NOT leave asynchronous clock domain crossings unconstrained as synchronous in static timing analysis without an explicit set_clock_groups -asynchronous constraint
+- **WHEN:** When two flip-flops communicate across clock domains from independent sources or different frequencies with no fixed phase relationship
+- **WHY:** Because launch and capture clock edge arrivals drift non-deterministically from cycle to cycle, an edge pair will eventually have near-zero margin; since STA always checks the most restrictive edge pair, unconstrained asynchronous crossings flood reports with false violations and waste tool effort.
+- **PROOF:** Maharshi Sanand Yadav T ("Asynchronous Clocks & Exclusive Signals in VLSI | Logically vs Physically Exclusive Explained") demonstrating two domains C1 and C2 with F1->F2 crossing flooding STA with impossible edge-pair timing checks unless explicitly constrained as asynchronous. ([source](https://www.youtube.com/watch?v=58THohSdab8))
+
+### `VLSI-114` — cdc_metastability_synchronization (`PRIMARY`)
+- **DON'T:** NEVER route data directly from a launch flip-flop in one asynchronous clock domain to a capture flip-flop in another without a multi-flop synchronizer chain
+- **WHEN:** When transferring signals across two clock domains (e.g., C1 to C2) that share no deterministic phase relationship
+- **WHY:** If the capture flip-flop input transitions too close to its active clock edge, the flop enters metastability and takes an unpredictable time to settle to a valid 0 or 1, corrupting downstream captured data regardless of timing constraints.
+- **PROOF:** Maharshi Sanand Yadav T ("Asynchronous Clocks & Exclusive Signals in VLSI | Logically vs Physically Exclusive Explained", Figure 7.1) showing flip-flop F1 (C1) feeding F2 (C2) entering metastability unless a two-flop synchronizer chain is placed between them. ([source](https://www.youtube.com/watch?v=58THohSdab8))
+
+### `VLSI-115` — clock_tree_mux_exclusivity (`PRIMARY`)
+- **DON'T:** NEVER allow two clocks (such as generated clocks GC1 and GC2) to coexist simultaneously on the same physical net without declaring them -physically_exclusive
+- **WHEN:** When two clocks derived from different sources converge onto a single shared wire or flip-flop clock pin (such as a 2:1 clock mux output)
+- **WHY:** Driving the same physical wire with two clocks simultaneously creates a clocking conflict where the receiving flip-flop faces two competing clock waveforms unless the paths are mux-selected and constrained as physically exclusive.
+- **PROOF:** Maharshi Sanand Yadav T ("Asynchronous Clocks & Exclusive Signals in VLSI | Logically vs Physically Exclusive Explained") analyzing generated clocks GC1 and GC2 at the output of a 2:1 clock multiplexer feeding flip-flop F1. ([source](https://www.youtube.com/watch?v=58THohSdab8))
+
+### `VLSI-116` — sta_crosstalk_signal_integrity (`PRIMARY`)
+- **DON'T:** DO NOT declare separate clocks routed on parallel physical nets as -physically_exclusive instead of -logically_exclusive
+- **WHEN:** When two clocks (e.g., C1 and C2) drive non-interacting logic sets with no connecting data paths, yet both clock wires run physically in parallel on silicon
+- **WHY:** Marking parallel clocks as -physically_exclusive tells STA they never coexist electrically and disables cross-talk analysis completely, silently hiding real aggressor-victim capacitive coupling noise that degrades setup and hold margins on neighboring nets.
+- **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") contrasting parallel clocks C1 and C2 (requiring -logically_exclusive so cross-talk is checked) against mux-shared GC1 and GC2. ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-119` — sta_sdc_clock_constraints (`PRIMARY`)
+- **DON'T:** NEVER place clocks that are asynchronous or mutually exclusive to one another inside the same -group list in a set_clock_groups command
+- **WHEN:** When grouping multiple clocks (e.g., clk1–clk3 and clk4–clk6) under a single set_clock_groups -asynchronous or exclusive constraint
+- **WHY:** set_clock_groups applies the asynchronous or exclusive relationship only BETWEEN distinct -group flags and assumes no independence WITHIN a single -group; placing mutually asynchronous clocks inside one -group leaves STA treating them as synchronous to each other.
+- **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") demonstrating `-group [get_clocks clk1 clk2 clk3] -group [get_clocks clk4 clk5 clk6]` and warning that no exclusivity is assumed among clocks within the same group. ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-120` — sta_sdc_clock_constraints (`PRIMARY`)
+- **DON'T:** DO NOT apply -physically_exclusive set_clock_groups directly to upstream root clocks when exclusivity only holds downstream of a clock mux
+- **WHEN:** When root clocks C1 and C2 drive other logic or run in parallel elsewhere in the chip before converging onto a local 2:1 multiplexer
+- **WHY:** Applying exclusivity directly to root clocks C1 and C2 suppresses timing and/or cross-talk verification across the entire design wherever C1 and C2 interact outside the mux, instead of scoping exclusivity locally to generated clocks GC1 and GC2 at the mux output.
+- **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") warning practitioners to "use generated clocks for local exclusivity to avoid impacting other parts of the design." ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-121` — sta_sdc_clock_constraints (`PRIMARY`)
+- **DON'T:** NEVER define a second create_generated_clock on a shared multiplexer output pin without passing the -add switch
+- **WHEN:** When attaching multiple generated clocks (e.g., GC1 from mux1/A and GC2 from mux1/B) onto the same 2:1 mux output pin (mux1/Z)
+- **WHY:** Omitting -add on the second create_generated_clock causes synthesis and STA tools to overwrite the first generated clock on that pin instead of co-attaching both, silently dropping one clock mode from timing and exclusivity analysis.
+- **PROOF:** Maharshi Sanand Yadav T ("Asynchronous Clocks & Exclusive Signals in VLSI | Logically vs Physically Exclusive Explained") demonstrating GC1 on `[get_pins mux1/Z]` followed by GC2 on `[get_pins mux1/Z]` requiring `-add` for multiple generated clocks on one net. ([source](https://www.youtube.com/watch?v=58THohSdab8))
+
+### `VLSI-124` — sdc_physically_exclusive_clocks (`PRIMARY`)
+- **DON'T:** NEVER apply two generated clocks onto the same physical net simultaneously without declaring them as physically exclusive in SDC constraints.
+- **WHEN:** When two generated clocks (e.g., GC1 and GC2 derived from muxed parent clocks C1 and C2) share the single output wire of a 2:1 clock multiplexer.
+- **WHY:** Driving the same physical wire with two different clocks creates an electrical and tool-level conflict where downstream flip-flops face a dilemma over which clock edge to capture, even when parent clocks C1 and C2 are logically exclusive.
+- **PROOF:** Maharshi Sanand Yadav T on SDC constraints: applying generated clocks GC1 and GC2 simultaneously onto the single output net of a 2:1 multiplexer causes a clock conflict at the downstream flip-flop unless constrained as physically exclusive. ([source](https://www.youtube.com/watch?v=OCCIt5O8OS8))
+
+### `VLSI-127` — sta_asynchronous_clock_groups (`PRIMARY`)
+- **DON'T:** NEVER leave asynchronous clocks without an explicit asynchronous clock-group SDC constraint during synthesis and Static Timing Analysis.
+- **WHEN:** When two clock domains (C1 and C2) originate from independent clock sources or have no fixed, deterministic phase relationship.
+- **WHY:** Relative launch and capture edge arrivals drift every cycle until an edge pair has near-zero margin; because STA always checks the most restrictive edge pair, omitting asynchronous clock-group constraints creates impossible timing requirements that flood STA with false violations and waste implementation effort.
+- **PROOF:** Maharshi Sanand Yadav T on asynchronous clocks in SDC/STA: leaving C1 and C2 unconstrained causes STA to evaluate the most restrictive non-deterministic edge pair and flood analysis with false violations until an explicit asynchronous clock-group constraint is set. ([source](https://www.youtube.com/watch?v=dS5_WyWNzxY))
+
+### `VLSI-128` — fpga_sta_signoff_discipline (`PRIMARY`)
+- **DON'T:** NEVER sign off on an FPGA build that still reports even 1 to 10 place-and-route timing errors just because it appears to work on a lab bench.
+- **WHEN:** When evaluating FPGA place-and-route timing reports after testing a bitstream that seems to run normally at room temperature on a bench.
+- **WHY:** Place-and-route timing analysis checks setup and hold margins across worst-case temperature and voltage extremes; a design with negative slack can run cleanly at nominal bench conditions and then fail intermittently when temperature or supply voltage shifts.
+- **PROOF:** nandland (Russell Merrick) on FPGA place-and-route timing errors: stressing designs across worst-case temperature and voltage corners means even 1-10 timing errors make reliability unguaranteed despite working on a lab bench. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
+
+### `VLSI-130` — fpga_datapath_pipelining (`PRIMARY`)
+- **DON'T:** NEVER chain multi-step arithmetic operations like division, addition, and multiplication in a single-cycle Verilog assignment on high-speed FPGA paths.
+- **WHEN:** When writing synchronous RTL math expressions on 8-bit+ buses targeting 100 MHz (10 ns clock period) or faster FPGA place-and-route constraints.
+- **WHY:** A single-line chained arithmetic expression expands into 100+ lookup tables (LUTs) and routing wires; cumulative LUT plus interconnect propagation delay exceeds the clock period and produces negative slack until broken across intermediate pipeline registers.
+- **PROOF:** nandland (Russell Merrick) live iCEcube2 demo on a Lattice Go Board: computing `(r0_data / 3 + 1) * 5` in one cycle synthesized ~100+ LUTs and failed 100 MHz timing at 89 MHz, whereas pipelining into 3 registered stages reached 110 MHz with 981 ps positive slack. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
+
 ### `VLSI-001` — clock_domain_crossing (`ENCYC`)
 - **DON'T:** NEVER connect a single-bit or multi-bit signal directly from one clock domain to another without synchronizing it to the destination clock domain.
 - **WHEN:** Digital multi-clock ASIC/SoC subsystems transferring single-bit control or multi-bit signal groups between different or asynchronous clock domains.
@@ -419,7 +575,7 @@
 - **WHY:** Floating conductors collect plasma charge and elevate gate voltage above normal operating voltage; without a source/drain implant diode to clamp voltage via lower-voltage non-destructive forward or reverse breakdown, the gate dielectric breaks down.
 - **PROOF:** Plasma-induced gate oxide damage (antenna violation) causing destructive breakdown of the thin gate dielectric and yield/reliability failure. ([source](https://en.wikipedia.org/wiki/Antenna_effect))
 
-## Tier A — Empirical Failure Modes & Postmortems (14)
+## Tier A — Empirical Failure Modes & Postmortems (33)
 
 ### `VLSI-075` — pcb_power_integrity (`PRIMARY`)
 - **DON'T:** DO NOT place 100nF decoupling capacitors away from digital IC power and ground pins just because lab tests pass or tracks seem short.
@@ -468,6 +624,120 @@
 - **WHEN:** High-frequency or fast-edge digital PCBs attempting to widen controlled-impedance traces using hatched ground copper.
 - **WHY:** Impedance modification over a hatched plane holds only when hatch size is much less than the signal's rise-time length; as signal frequency rises, the hatch must be spaced so tightly that it loses all benefit over a solid ground plane.
 - **PROOF:** electronics.SE 'Solid ground-plane vs hatched ground-plane': top answer (+36) notes hatch size must remain much smaller than the signal rise-time length, collapsing any benefit at higher digital frequencies. ([source](https://electronics.stackexchange.com/questions/5139/solid-ground-plane-vs-hatched-ground-plane))
+
+### `VLSI-093` — pcb_ic_near_field_ground_pour (`PRIMARY`)
+- **DON'T:** DO NOT leave the outer copper layer directly underneath a noisy or poorly shielded IC bare when troubleshooting near-field coupling.
+- **WHEN:** When laying out or remediating a board containing an IC with poor internal shielding that radiates fields onto surrounding outer-layer traces.
+- **WHY:** Without a top-layer ground pour stitched down with multiple ground vias directly under the package, high-energy fields emitted by the IC spread outward across the board surface and couple into adjacent traces and components.
+- **PROOF:** Dan Baker (NXP automotive FAE) redesign shared by Rick Hartley on Robert Feranec's channel, using a via-stitched Layer 1 ground pour under an emissive IC to pull fields down into the PCB. ([source](https://www.youtube.com/watch?v=52fxuRGifLU))
+
+### `VLSI-097` — pcb_high_layer_count_thickness (`PRIMARY`)
+- **DON'T:** DO NOT design a 12-or-more-layer PCB assuming it will meet a standard 1.6 mm finished board thickness constraint.
+- **WHEN:** When budgeting mechanical enclosure clearances, card-edge connectors, or stackups for dense 12+ layer designs.
+- **WHY:** While 4- to 10-layer boards typically fit within standard 1.6 mm thickness, reaching 12 or more layers accumulates extra prepreg, core dielectric, and copper foil layers that force the finished PCB thicker than 1.6 mm.
+- **PROOF:** Phil's Lab (Video #56: PCB Stack-Up and Build-Up) detailing layer-count versus minimum board thickness limits above 8-10 layers. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-100` — pcb_custom_stackup_fab_stock (`PRIMARY`)
+- **DON'T:** NEVER finalize a custom PCB stackup, core sizes, or prepreg thicknesses in ECAD before verifying stocked materials and standard buildups with your manufacturer.
+- **WHEN:** When starting a new 4- to 10+-layer PCB design that requires specific dielectric thicknesses or non-standard impedance profiles.
+- **WHY:** Fabricators stock fixed core sizes (such as 0.2, 0.5, and 0.8 mm) and specific prepreg styles; designing around unstocked materials or non-standard buildups causes manufacturability rejections, lead-time delays, or unexpected dielectric substitutions.
+- **PROOF:** Phil's Lab (Video #56) emphasizing checking standard N-layer buildups, stocked prepregs, and core sizes (0.2/0.5/0.8 mm) directly with the PCB manufacturer first. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-101` — pcb_impedance_target_trace_width (`PRIMARY`)
+- **DON'T:** DO NOT request a controlled-impedance stackup from your PCB fab without specifying your required trace width for BGA/pad pitch and via-channel routing density.
+- **WHEN:** When asking a fabricator to generate an 8- or 10-layer controlled-impedance stackup (e.g., 50-ohm single-ended and 100-ohm differential) for dense SoC/DDR designs.
+- **WHY:** Without a target trace-width constraint (such as 0.1 mm), the manufacturer may select dielectric thicknesses that require wider traces to hit 50/100 ohms, which physically cannot fit between fine-pitch pads or via arrays and force a stackup redesign mid-layout.
+- **PROOF:** Phil's Lab (Video #56) on his 10-layer Zynq SoC + DDR3 + QSPI + eMMC board, requesting a ~0.1 mm target width for 50-ohm single-ended and 100-ohm differential (0.1 mm width / 0.2 mm spacing) to clear fine pad pitches and vias. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-102` — pcb_ecad_vs_fab_impedance_solver (`PRIMARY`)
+- **DON'T:** DO NOT trust your ECAD tool's built-in impedance calculator over the exact trace widths, spacings, and dielectric specs calculated by your PCB manufacturer.
+- **WHEN:** When entering impedance profiles (e.g., 50-ohm single-ended, 100-ohm differential) into ECAD tools like Altium Designer's Layer Stack Manager.
+- **WHY:** ECAD stackup calculators rely on generic approximations and nominal Dk entries, whereas the PCB manufacturer knows their exact prepreg resin content, etched trace geometry, and real dielectric constants required to hit target impedance in production.
+- **PROOF:** Phil's Lab (Video #56) importing manufacturer-calculated 8- and 10-layer stackup tables into Altium Designer while warning to trust the manufacturer's impedance specs over Altium's built-in calculator. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-103` — pcb_stackup_layer_assignment (`PRIMARY`)
+- **DON'T:** NEVER begin PCB trace routing or arbitrarily assign layer types before defining the full layer-by-layer stack-up (Signal, solid Ground, Power) and manufacturer-verified core/prepreg build-up thicknesses.
+- **WHEN:** Before starting trace layout on any multi-layer PCB (such as 6-layer or 8-layer designs) with signal, power, and ground requirements.
+- **WHY:** Arbitrary layer ordering leaves signal layers without an adjacent solid reference plane and disrupts core/prepreg dielectric spacing, breaking return paths and degrading EMC/EMI, signal integrity, and power delivery across the finished board.
+- **PROOF:** Phil's Lab #56 (PCB Stack-Up and Build-Up), explaining that stack-up layer assignments (e.g., 6-layer or 8-layer boards) and manufacturer core/prepreg thicknesses must be systematically set before routing. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-105` — pcb_power_delivery_stackup (`PRIMARY`)
+- **DON'T:** DO NOT route power solely with traces on high-speed circuits or separate power and ground planes without pairing a solid power plane adjacent to a ground plane when low-inductance power delivery is needed.
+- **WHEN:** Designing the PCB stack-up and power distribution network for high-speed or high-bandwidth circuits rather than low-speed systems.
+- **WHY:** Unlike low-speed circuits where trace-routed power suffices, high-speed circuits suffer degraded power delivery and lose the built-in parallel-plate interplane capacitance formed when a solid power plane is coupled tightly adjacent to a ground plane.
+- **PROOF:** Phil's Lab #56 (PCB Stack-Up and Build-Up), contrasting low-speed trace-routed power against high-speed power delivery using adjacent power and ground planes as a parallel-plate capacitor. ([source](https://www.youtube.com/watch?v=QAOEtfvCaMw))
+
+### `VLSI-109` — pcb_multi_signal_return_crosstalk (`PRIMARY`)
+- **DON'T:** NEVER allow return currents of critical signals to spread unconstrained across ground planes on dense boards carrying 50 to 1,000+ signals by omitting localized return-current control.
+- **WHEN:** Laying out production multi-layer PCBs with dozens to thousands of active signals sharing common ground planes.
+- **WHY:** When signals lack localized return paths at plane transitions, their return currents spread across the shared planes and mix with the return currents of hundreds of other nets, causing cross-coupling and degrading overall signal quality.
+- **PROOF:** Robert Feranec (How GND VIAs Improve Your PCB Layout), warning that unlike his 2-net test board, real boards with 50, hundreds, or thousands of signals suffer signal quality degradation when spread-out return currents mix. ([source](https://www.youtube.com/watch?v=nPx2iqmVAHY))
+
+### `VLSI-112` — pcb_decoupling_via_return_reliance (`PRIMARY`)
+- **DON'T:** DO NOT rely blindly on incidental decoupling-capacitor ground vias to carry high-frequency return currents across ground planes for critical signals without verifying dedicated transition stitching.
+- **WHEN:** Routing critical high-speed signals across reference plane changes on boards populated with decoupling capacitors whose ground vias tie planes together.
+- **WHY:** Decoupling-capacitor ground vias are placed for IC power integrity rather than signal transitions, so depending on them leaves return currents taking unguided detours between distant capacitor vias and mixing with unrelated plane currents.
+- **PROOF:** Robert Feranec (How GND VIAs Improve Your PCB Layout), noting that while numerous decoupling-capacitor ground vias often connect planes incidentally, relying on them blindly leaves critical signal return paths uncontrolled. ([source](https://www.youtube.com/watch?v=nPx2iqmVAHY))
+
+### `VLSI-117` — sta_crosstalk_signal_integrity (`PRIMARY`)
+- **DON'T:** DO NOT constrain muxed generated clocks sharing a single output net solely as -logically_exclusive instead of -physically_exclusive
+- **WHEN:** When two generated clocks (e.g., GC1 and GC2) share the same 2:1 multiplexer output net (mux1/Z) and can never toggle on that net at the same time
+- **WHY:** Because -logically_exclusive keeps cross-talk analysis active between the listed clocks, STA wastes compute or flags bogus aggressor-victim cross-talk coupling between waveforms that cannot physically coexist on the wire.
+- **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") highlighting as a core interview and signoff distinction that logically exclusive evaluates cross-talk whereas physically exclusive ignores cross-talk. ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-118` — sta_sdc_clock_constraints (`PRIMARY`)
+- **DON'T:** NEVER combine -logically_exclusive, -physically_exclusive, or -asynchronous switches in the same set_clock_groups SDC command
+- **WHEN:** When authoring SDC constraints for synthesis or STA in designs that contain both asynchronous domains and logically or physically exclusive muxed clocks
+- **WHY:** The relationship flags in set_clock_groups are strictly mutually exclusive; passing multiple relationship switches in one command breaks SDC syntax rules and causes constraint errors or ignored clock group exclusions.
+- **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") explicitly stating that the exclusivity/async options are mutually exclusive and only one may be used per set_clock_groups command. ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-122` — sta_sdc_clock_constraints (`PRIMARY`)
+- **DON'T:** DO NOT define a generated clock at a clock multiplexer output pin without the -combinational switch and the exact mux input pin as -source
+- **WHEN:** When creating separate generated clocks (GC1, GC2) to model local clock propagation through a combinational 2:1 multiplexer (mux1/A, mux1/B to mux1/Z)
+- **WHY:** Omitting -combinational or failing to anchor -source on the exact mux input leg (mux1/A vs mux1/B) breaks combinational clock path attribution in STA, preventing accurate latency propagation and per-leg exclusivity tracking.
+- **PROOF:** Maharshi Sanand Yadav T ("Asynchronous Clocks & Exclusive Signals in VLSI | Logically vs Physically Exclusive Explained") specifying `create_generated_clock -name GC1 -source [get_pins mux1/A] [get_pins mux1/Z] -combinational` and `GC2` sourced from `mux1/B`. ([source](https://www.youtube.com/watch?v=58THohSdab8))
+
+### `VLSI-123` — sta_crosstalk_signal_integrity (`PRIMARY`)
+- **DON'T:** DO NOT omit -allow_paths on set_clock_groups -asynchronous when cross-talk analysis is still required between physically adjacent asynchronous clocks
+- **WHEN:** When two clock domains are asynchronous (infinite timing window) yet physical routing proximity requires STA to still evaluate cross-talk coupling on active paths
+- **WHY:** By default, set_clock_groups -asynchronous disables both timing path checks and cross-talk analysis between the groups; omitting -allow_paths suppresses cross-talk aggressor-victim checks even when parallel routing causes real signal integrity coupling.
+- **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") explaining that `-allow_paths` is added with `-asynchronous` to keep timing paths active while still performing cross-talk analysis. ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-125` — sdc_clock_exclusivity_modeling (`PRIMARY`)
+- **DON'T:** DO NOT conflate logically exclusive clocks with physically exclusive clocks when writing SDC clock-group constraints for synthesis and STA.
+- **WHEN:** When authoring SDC clock-group constraints for multi-clock designs that contain both isolated clock domains and multiplexed clock nets.
+- **WHY:** Logically exclusive clocks physically coexist on separate nets in the chip while sharing no combinational data interaction, whereas physically exclusive clocks cannot coexist electrically on the same net at all; misclassifying them mismodels either inter-domain paths or single-net conflicts.
+- **PROOF:** Maharshi Sanand Yadav T comparing logically exclusive vs. physically exclusive SDC constraints: logically exclusive is design-level connectivity separation, while physically exclusive is net-level electrical separation. ([source](https://www.youtube.com/watch?v=OCCIt5O8OS8))
+
+### `VLSI-126` — sdc_logically_exclusive_checks (`PRIMARY`)
+- **DON'T:** DO NOT leave setup and hold checks enabled between two clocks that have zero combinational data paths connecting their flip-flop domains.
+- **WHEN:** When two clocks (C1 and C2) are both physically present in a VLSI design but drive completely disjoint flip-flop sets with no data communication between them.
+- **WHY:** Because data paths driven by logically exclusive clocks never communicate or interfere with each other, leaving inter-clock setup and hold checks active forces synthesis and STA tools to analyze nonexistent functional paths.
+- **PROOF:** Maharshi Sanand Yadav T on logically exclusive clocks: when C1 and C2 drive separate flip-flop sets with no connecting combinational logic, setup and hold checks between those clocks are unnecessary. ([source](https://www.youtube.com/watch?v=OCCIt5O8OS8))
+
+### `VLSI-129` — fpga_timing_closure_strategy (`PRIMARY`)
+- **DON'T:** DO NOT fix FPGA place-and-route setup timing errors by lowering your target clock frequency constraint below the system requirement.
+- **WHEN:** When place-and-route fails to meet a pre-determined clock frequency constraint (e.g., achieving only 89 MHz on a 100 MHz target) due to long combinational delay.
+- **WHY:** System clock frequencies are locked in at the earliest architecture stage by I/O interfaces and throughput budgets; reducing the clock constraint masks the critical path instead of resolving the propagation delay bottleneck, breaking system compatibility.
+- **PROOF:** nandland (Russell Merrick) on fixing timing errors in iCEcube2: dropping a 100 MHz clock constraint to 90 MHz to clear negative slack is almost never a real option because clock speed is fixed early in design; pipelining the combinational path is the proper fix. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
+
+### `VLSI-131` — fpga_timing_report_triage (`PRIMARY`)
+- **DON'T:** DO NOT hunt blindly through the middle or end of a verbose FPGA timing report when diagnosing why place-and-route failed timing.
+- **WHEN:** When debugging negative slack in a multi-page FPGA place-and-route timing analysis report containing synthesized net names.
+- **WHY:** Scanning deep into a massive timing report wastes debugging time on secondary or passing paths, whereas the worst-case critical path report at the very top pinpoints the exact launch/capture registers and logic cloud causing the worst violation.
+- **PROOF:** nandland (Russell Merrick) timing report walkthrough in iCEcube2: the critical path report at the top of the file immediately identifies the worst failing register-to-register path (`r0_data` to `o_data`) and its LUT/mux chain. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
+
+### `VLSI-132` — fpga_input_clock_domain_registration (`PRIMARY`)
+- **DON'T:** DO NOT feed raw external module input ports straight into heavy combinational logic without first registering them into the target clock domain.
+- **WHEN:** When bringing external input signals (`i_data`) into a synchronous Verilog module clocked by `i_clk` prior to multi-stage datapath operations.
+- **WHY:** Without an input-stage flip-flop anchoring the signal to `i_clk`, synthesis and place-and-route tools lack clear clock-domain framing on the path and external I/O pin delay adds directly to the combinational propagation cloud.
+- **PROOF:** nandland (Russell Merrick) Verilog timing example: sampling `i_data` into `r0_data` on `i_clk` before computing arithmetic ensures the place-and-route tool recognizes `i_clk` domain ownership for the datapath. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
+
+### `VLSI-133` — fpga_pipeline_latency_budgeting (`PRIMARY`)
+- **DON'T:** DO NOT insert pipeline registers into an FPGA datapath to fix setup timing without updating downstream consumers for the added cycle latency.
+- **WHEN:** When splitting a failing single-cycle combinational operation into multi-stage registered pipeline logic to achieve positive setup slack.
+- **WHY:** Although pipelining preserves one output per clock edge once the pipeline fills, each added register stage delays the first valid output and shifts data alignment by one clock cycle, desynchronizing downstream FSMs or control signals if uncompensated.
+- **PROOF:** nandland (Russell Merrick) pipelining demo: adding `r1_data` and `r2_data` stages consumed 16 more flip-flops (20 -> 39 total FFs) and delayed `o_data` by 2 extra clock cycles (3 cycles total instead of 1) while maintaining per-clock throughput. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
 
 ### `VLSI-034` — design_for_test (`ENCYC`)
 - **DON'T:** DO NOT tape out ASICs without enforcing Design for Testing (DFT) rules and testability features prior to Automatic Test Pattern Generation (ATPG).

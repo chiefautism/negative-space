@@ -1,4 +1,4 @@
-# Insurance & Actuarial Risk (`102` constraints)
+# Insurance & Actuarial Risk (`142` constraints)
 
 > Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -365,7 +365,7 @@
 - **WHY:** Insurers price premiums on total-destruction exposure; under the condition of average, Sum Insured is paid in full only upon total destruction, while more frequent partial losses are reduced pro rata by (Sum Insured / Current Value), forcing the policyholder to absorb the proportional shortfall even on claims below Sum Insured.
 - **PROOF:** Condition of average / US underinsurance / Commonwealth pro rata condition of average formula: Payout = Adjusted Loss * (Sum Insured / Current Value). ([source](https://en.wikipedia.org/wiki/Condition_of_average))
 
-## Tier A — Empirical Failure Modes & Postmortems (41)
+## Tier A — Empirical Failure Modes & Postmortems (79)
 
 ### `INS-047` — parisian_ruin_hjb_control (`PRIMARY`)
 - **DON'T:** DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
@@ -547,6 +547,234 @@
 - **WHY:** A remote PBM reviewer operating without direct patient examination and with opaque clinical credentials lacks the diagnostic context to countermand an attending physician's diagnosis, turning benefit administration into unauthorized, error-prone clinical second-guessing.
 - **PROOF:** HN practitioner illumin8 on cancer-drug prior authorization (HN item 20601011): flags the breakdown when a PBM tells an attending doctor their diagnosis is wrong without ever seeing the patient. ([source](https://news.ycombinator.com/item?id=20601011))
 
+### `INS-103` — commercial_property_policy_forms (`PRIMARY`)
+- **DON'T:** DO NOT place a Basic Form commercial property policy expecting coverage for theft or water damage unless those perils are explicitly named in the policy.
+- **WHEN:** Quoting or binding commercial property coverage for a retail store or business holding stealable inventory or water-sensitive stock.
+- **WHY:** Basic Form is strict named-perils coverage (typically limited to fire, lightning, windstorm, hail, explosion, vandalism, smoke, aircraft, vehicles, and civil unrest), so insurers deny theft or water claims outright and force the insured to pay out of pocket.
+- **PROOF:** Fusco On Insurance ("Everything You Need to Know About Commercial Property Insurance") cites a retail store owner on a Basic Form policy whose break-in theft claim for stolen valuables was denied because theft was not a named peril. ([source](https://www.youtube.com/watch?v=EVpr7s0kPFo))
+
+### `INS-104` — commercial_property_policy_forms (`PRIMARY`)
+- **DON'T:** DO NOT bind a Basic Form or Broad Form commercial property policy when a client asks for "all risk" property protection.
+- **WHEN:** Translating a commercial prospect's request for "all risk" property coverage into an ISO commercial property cause-of-loss form.
+- **WHY:** In commercial property underwriting, "all risk" refers exclusively to the Special Form (which covers any peril unless specifically excluded and can include sewer/drain backup and equipment breakdown), whereas Basic and Broad forms leave gaps that trigger unexpected claim denials.
+- **PROOF:** Fusco On Insurance notes that prospects frequently ask for "all risk property" coverage and states that Special Form—not Basic or Broad Form—is the exact policy form required to fulfill that request. ([source](https://www.youtube.com/watch?v=EVpr7s0kPFo))
+
+### `INS-105` — commercial_property_exclusions (`PRIMARY`)
+- **DON'T:** DO NOT assume a fire loss is automatically covered under a Broad Form commercial property policy without checking excluded-peril causation clauses such as terrorism.
+- **WHEN:** Reviewing fire coverage and policy exclusions on a commercial property Broad Form policy prior to binding or submitting a loss.
+- **WHY:** Even when fire damage occurs, the insurer will deny the claim if the proximate or triggering cause of the fire is an explicitly excluded peril like terrorism, leaving the policyholder with an uncompensated total or partial property loss.
+- **PROOF:** Fusco On Insurance describes a business owner on a Broad Form policy whose building suffered significant fire damage, only for the insurer to deny the claim because an excluded peril—an act of terrorism—caused the fire. ([source](https://www.youtube.com/watch?v=EVpr7s0kPFo))
+
+### `INS-106` — commercial_property_flood_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on a Special Form ("all risk") commercial property policy to cover flood damage, even when the flooding was caused by heavy rain.
+- **WHEN:** Evaluating storm and water-damage exposure for a commercial building insured under an "all risk" Special Form property policy.
+- **WHY:** Special Form covers all perils except those explicitly excluded, and because flood is a standard exclusion, arguing that heavy rain triggered the flood fails—allowing the insurer to deny the flood claim in full.
+- **PROOF:** Fusco On Insurance gives the example of a Special Form commercial property policyholder whose building flooded; despite arguing the flood was caused by heavy rain, the insurer denied the claim because flood was an excluded peril. ([source](https://www.youtube.com/watch?v=EVpr7s0kPFo))
+
+### `INS-107` — commercial_property_catastrophe_gap (`PRIMARY`)
+- **DON'T:** DO NOT insure a commercial building in a flood- or earthquake-prone area on a Special Form policy alone without adding a Difference in Conditions (DIC) or standalone flood policy.
+- **WHEN:** Structuring commercial property coverage for facilities located in flood zones or earthquake-exposed regions.
+- **WHY:** Even the broadest standard commercial property form (Special Form) excludes flood and earthquake perils, leaving a catastrophic uninsured exposure unless bridged with a DIC policy or dedicated standalone peril policies.
+- **PROOF:** Fusco On Insurance warns that Special Form policies exclude flooding and recommends purchasing additional standalone flood insurance or a Difference in Conditions (DIC) policy to pick up flood and earthquake exposures. ([source](https://www.youtube.com/watch?v=EVpr7s0kPFo))
+
+### `INS-109` — commercial_property_tier_selection (`PRIMARY`)
+- **DON'T:** DO NOT choose Basic Form commercial property insurance solely to save premium on a business with moderate or high property-loss exposure.
+- **WHEN:** Balancing upfront premium cost against coverage scope for commercial accounts with meaningful equipment, plumbing, or theft exposures.
+- **WHY:** Basic Form achieves its lower price by stripping out broad perils, sewer and drain backup, and equipment breakdown coverage, turning modest premium savings into severe uninsured out-of-pocket repair bills after a loss.
+- **PROOF:** Fusco On Insurance explains that Basic Form is cheaper only because it offers the narrowest protection for low-risk businesses, whereas Special Form adds critical protections like sewer/drain backup and equipment breakdown for higher-exposure risks. ([source](https://www.youtube.com/watch?v=EVpr7s0kPFo))
+
+### `INS-110` — cyber_insurance_coverage_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT rely on a standalone cyber insurance policy to cover bodily injury claims or physical property damage arising from a cyber event.
+- **WHEN:** Designing risk transfer for organizations whose connected systems or OT/IT failures could trigger physical property destruction or human injury.
+- **WHY:** With roughly $10B in gross written premiums compared to $7T across the broader insurance industry, the cyber insurance market is not sufficiently capitalized to absorb bodily injury or physical property losses, leaving those claims uncovered unless General Liability and Property policies respond.
+- **PROOF:** Monica (12-year cyber insurance underwriter at S4 Events) states that cyber insurance does not cover property damage or bodily injury because the ~$10B GWP cyber market lacks the capital base for those exposures, requiring separate Property and General Liability policies. ([source](https://www.youtube.com/watch?v=L-1vjCPZ91Y))
+
+### `INS-111` — cyber_insurance_tower_structuring (`PRIMARY`)
+- **DON'T:** DO NOT assume a policy labeled "cyber insurance" covers all executive, shareholder, and fraud losses from a cyber incident without complementary D&O and Crime policies.
+- **WHEN:** Advising leadership or assembling an insurance tower to cover the full spectrum of financial, executive, and fraud fallout from a cyberattack.
+- **WHY:** "Cyber insurance" is a marketing umbrella for internet/information-security liability rather than an all-lines policy; executive and shareholder claims fall under Directors & Officers (D&O) coverage and theft/fraud exposures require Crime coverage operating alongside the cyber policy.
+- **PROOF:** Monica (S4 Events) explains that AIG marketing coined "cyber insurance" as a catchy but confusing name in the 1990s and emphasizes that D&O, Crime, and other specialty products must work together because cyber insurance alone does not cover all cyber-event losses. ([source](https://www.youtube.com/watch?v=L-1vjCPZ91Y))
+
+### `INS-112` — cyber_insurance_first_vs_third_party (`PRIMARY`)
+- **DON'T:** DO NOT assume third-party cyber liability coverage will pay for the policyholder's own direct incident-response costs and expenses unless first-party coverage is included.
+- **WHEN:** Reviewing cyber policy insuring agreements to confirm coverage for internal breach response, forensics, and business-interruption expenses.
+- **WHY:** Third-party cyber liability only pays claims brought by external parties such as customers or shareholders; without explicit first-party insuring agreements, the insured organization must pay its own direct response and recovery expenses out of pocket.
+- **PROOF:** Monica (S4 Events) contrasts early third-party-only cyber policies with the 2014 Lloyd's of London introduction of first-party coverage ("your own cost and expenses being covered"), noting that this coverage shift transformed how cyber losses develop. ([source](https://www.youtube.com/watch?v=L-1vjCPZ91Y))
+
+### `INS-114` — cyber_actuarial_pricing_and_aggregation (`PRIMARY`)
+- **DON'T:** DO NOT expect cyber insurance pricing and loss predictability to behave like mature, legally mandated lines such as auto liability.
+- **WHEN:** Forecasting cyber insurance premiums, market capacity, or loss stability using assumptions borrowed from traditional casualty lines.
+- **WHY:** Unlike mandated auto liability ($400B GWP) or mature D&O (1930s origin), cyber's smaller unmandated premium pool (~$10B GWP), shared systemic connectivity, and omnipresent human error produce volatile, hard-to-predict loss accumulation that destabilizes pricing and capacity.
+- **PROOF:** Monica (S4 Events) explains that universal connectivity and omnipresent human error make cyber risk very hard to predict, contrasting the ~$10B unmandated cyber market with the $400B legally mandated auto liability market and 90-year-old D&O line. ([source](https://www.youtube.com/watch?v=L-1vjCPZ91Y))
+
+### `INS-115` — cyber_actuarial_costing (`PRIMARY`)
+- **DON'T:** DO NOT price cyber insurance using historical loss-ratio statistics alone without conducting direct exposure-discovery conversations with the policyholder.
+- **WHEN:** Performing actuarial costing and underwriting evaluation for a cyber insurance submission.
+- **WHY:** Actuarial pricing requires both loss-ratio basis costing and pure-premium costing per unit of exposure; relying solely on backward-looking loss ratios without interviewing the policyholder about their current assets and exposures misprices the underlying risk.
+- **PROOF:** Monica (S4 Events) details how cyber actuaries and underwriters combine loss-ratio basis costing (past loss experience) with pure-premium costing (cost per unit of exposure derived from direct policyholder conversations about assets and exposures). ([source](https://www.youtube.com/watch?v=L-1vjCPZ91Y))
+
+### `INS-116` — commercial_policy_form_review (`PRIMARY`)
+- **DON'T:** DO NOT treat a commercial policy's declarations page as the coverage contract without reading the underlying policy form, exclusions, and endorsements.
+- **WHEN:** Evaluating a new quote, renewal binder, or existing small-business insurance policy to verify what losses are covered.
+- **WHY:** The declarations page only summarizes named insureds, policy periods, coverages, and limits, while endorsements and exclusions strip away specific perils and trigger the costly gap of assuming something was covered.
+- **PROOF:** Clause & Cover ('Business Insurance Explained (US)') warns that the declarations page is only a summary, not the contract, and urges reading exclusions and endorsements before needing them because 'I thought that was covered' is the most expensive sentence in insurance. ([source](https://www.youtube.com/watch?v=ox3fC31E-no))
+
+### `INS-117` — professional_liability_limits (`PRIMARY`)
+- **DON'T:** DO NOT size professional liability (E&O), employment practices (EPLI), or management liability limits the same way as general liability without checking if defense costs erode the limit.
+- **WHEN:** Selecting occurrence, claim, or aggregate dollar limits on E&O, EPLI, D&O, or management liability policies for a small business.
+- **WHY:** While standard general liability pays lawyer fees on top of the limit, E&O and management liability forms frequently deduct defense bills directly from the policy limit, draining funds needed to pay a settlement or judgment during a prolonged lawsuit.
+- **PROOF:** Chris Kush (American Legacy Insurance Group, on Pocketknife) highlights that owners rarely ask whether defense eats into the limit, noting that when attorney bills come out of E&O or management limits, a long fight leaves less money for a judgment. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-118` — general_liability_defense_duty (`PRIMARY`)
+- **DON'T:** NEVER forgo general liability coverage or ignore a lawsuit on the assumption that being factually innocent or running a small operation prevents major legal losses.
+- **WHEN:** Operating a small contracting or service business where a client or third party could allege property damage or injury you did not cause.
+- **WHY:** Ignoring a summons results in a default court judgment against you, and defending even a meritless claim over a year until dismissal can consume most of a year's profit in attorney fees if no insurer is providing a defense.
+- **PROOF:** Chris Kush (American Legacy Insurance Group, on Pocketknife) cites a landscaping company sued over a cracked glass door nowhere near where its crew worked; the case dragged on for over a year before being dropped, and the insurer covered defense bills that otherwise would have eaten most of a year's profit. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-119` — business_interruption_renewal (`PRIMARY`)
+- **DON'T:** DO NOT lower commercial property deductibles by dropping business income coverage at renewal to trim annual insurance premiums.
+- **WHEN:** Cutting costs during a commercial property or BOP renewal for a single-location brick-and-mortar business like a cafe or shop.
+- **WHY:** Property coverage pays only for damaged equipment or structure, leaving ongoing rent, loan payments, key staff retention payroll, and lost profit unfunded during a multi-week closure—far exceeding the small premium savings from skipping business income.
+- **PROOF:** Chris Kush (American Legacy Insurance Group, on Pocketknife) recounts cafe owner Rosa dropping business income for a lower property deductible before a kitchen fire shut her cafe for about 14 weeks, leaving rent, loans, lost profit, and pay for her head cook and assistant manager uncovered ('insuring the stub toe and self-insuring the heart attack'). ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-120` — business_income_triggers_limits (`PRIMARY`)
+- **DON'T:** NEVER assume standard business income coverage pays from day one of a disruption or responds to revenue drops without direct physical loss from a covered cause.
+- **WHEN:** Counting on commercial property or BOP business interruption coverage during a slow period, utility/supplier disruption, or immediate post-loss closure.
+- **WHY:** Standard business income requires direct physical loss from a covered cause, enforces an initial waiting period before payments start, caps payouts by time or dollar limits, and excludes off-premises supplier or neighbor closures unless endorsed.
+- **PROOF:** Clause & Cover ('Business Insurance Explained (US)') explains that a slow month is not a claim, business income usually requires direct physical loss from a covered cause, and policies enforce a waiting period before paying. ([source](https://www.youtube.com/watch?v=ox3fC31E-no))
+
+### `INS-121` — workers_comp_contractor_certificates (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on a general liability policy purchased to satisfy a general contractor's certificate request when you have apprentices or employees on site.
+- **WHEN:** Running a small trade or contracting crew (such as electrical work) where general contractors only check for a GL certificate of insurance.
+- **WHY:** General liability excludes injuries to your own workers, so when an apprentice or employee is hurt on the job without state-required workers' compensation, the employer faces uncovered medical bills, lost wages, and statutory violations.
+- **PROOF:** Chris Kush (American Legacy Insurance Group, on Pocketknife) describes Darnell, a small electrical contractor who bought only general liability for GC certificate requests and had no workers' compensation when his apprentice fell off a ladder and broke a wrist in March. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-122` — workers_comp_misclassification (`PRIMARY`)
+- **DON'T:** NEVER skip workers' compensation coverage based solely on calling workers 'independent contractors' without verifying how your state classifies them.
+- **WHEN:** Hiring or paying workers as contractors in jurisdictions with state-specific employee-count triggers, exemptions, or statutory worker-classification tests.
+- **WHY:** Your internal or contractual label does not override state law; if the state treats an injured worker as an employee, general liability still excludes the claim and the uninsured business absorbs medical, wage, and employer-liability exposure.
+- **PROOF:** Clause & Cover ('Business Insurance Explained (US)') warns that calling somebody an independent contractor does not settle the question if your state treats them as an employee, and mixing up customer GL injuries with employee workers' comp injuries is a costly mistake. ([source](https://www.youtube.com/watch?v=ox3fC31E-no))
+
+### `INS-123` — commercial_vs_personal_auto (`PRIMARY`)
+- **DON'T:** DO NOT insure a vehicle titled to the business, branded with a company logo, or regularly carrying tools and roof ladders under a personal auto policy.
+- **WHEN:** Using vans, trucks, or personally titled vehicles full-time for job sites, deliveries, client visits, or hauling work equipment.
+- **WHY:** After an at-fault collision, the personal auto carrier investigates commercial usage signals such as business logos, tools inside, and ladders on the roof, triggering a coverage fight or claim denial.
+- **PROOF:** Chris Kush (American Legacy Insurance Group, on Pocketknife) details Darnell's van rear-ending a car in June while insured on a personal auto policy in his own name; once the insurer saw his company logo and tools inside, coverage turned into a fight. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-124` — hired_non_owned_auto_errands (`PRIMARY`)
+- **DON'T:** DO NOT let employees drive their personal cars for bank runs, supply pickups, or work errands without adding Hired and Non-Owned Auto (HNOA) coverage.
+- **WHEN:** Operating a business that owns zero company vehicles while staff periodically drive personal cars on company business.
+- **WHY:** If an employee causes a crash while running a work errand in their own vehicle, the injured third party can sue the business directly, and standard general liability excludes auto accidents.
+- **PROOF:** Pocketknife (with Chris Kush and licensed agent guest) notes that when an employee runs to the bank or a supply store in their own car and causes a crash, the other driver can come after the business unless Hired and Non-Owned Auto coverage is in place. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-125` — hired_non_owned_auto_physical_damage (`PRIMARY`)
+- **DON'T:** DO NOT expect Hired and Non-Owned Auto (HNOA) coverage to pay for repairs to an employee's own car or a rented vehicle damaged during work travel.
+- **WHEN:** Relying on an HNOA policy or endorsement when employees drive personal or rented vehicles for business tasks.
+- **WHY:** HNOA is strictly a third-party liability policy protecting the business against claims from others; it excludes physical damage to the employee's vehicle and leaves rental car damage uncovered without separate physical damage coverage or a rental waiver.
+- **PROOF:** Clause & Cover ('Business Insurance Explained (US)') explicitly notes that HNOA is liability coverage—it does not repair the employee's car, and rental damage requires separate physical damage coverage or a waiver. ([source](https://www.youtube.com/watch?v=ox3fC31E-no))
+
+### `INS-126` — underwriting_application_operations (`PRIMARY`)
+- **DON'T:** NEVER simplify or omit higher-risk side work—such as software installation or electrical tasks—by using a broad label like 'consultant' or 'handyman' on an insurance application.
+- **WHEN:** Filling out commercial liability or professional liability underwriting applications for a multi-service small business or trade.
+- **WHY:** The insurer prices and binds coverage strictly for the operations disclosed; when a loss arises from an unmentioned task like electrical work or installation, the carrier can deny the claim for misdescribing and underpricing the risk.
+- **PROOF:** Chris Kush (American Legacy Insurance Group, on Pocketknife) warns against calling yourself a consultant when you also install software or a handyman when you do electrical work, because misdescribing operations lets the insurer deny claims from unmentioned work. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-127` — gl_vs_eo_coverage_boundary (`PRIMARY`)
+- **DON'T:** DO NOT rely on a commercial general liability (GL) policy to cover a client's purely financial loss from bad advice, design errors, or the cost of redoing your own faulty work.
+- **WHEN:** Delivering advice, designs, IT work, inspections, or contracted builds where a mistake causes economic loss or rework without third-party bodily injury or property damage.
+- **WHY:** GL is restricted to third-party bodily injury, third-party property damage, and certain advertising injuries; purely financial client losses require professional liability (E&O), and redoing your own defective work is excluded from GL.
+- **PROOF:** Clause & Cover ('Business Insurance Explained (US)') defines GL's boundary as excluding purely financial loss from advice, redoing your own faulty work, and damage to your own property—requiring a separate E&O layer for missed deadlines, errors, or redone designs. ([source](https://www.youtube.com/watch?v=ox3fC31E-no))
+
+### `INS-128` — commercial_property_valuation_exclusions (`PRIMARY`)
+- **DON'T:** DO NOT buy Actual Cash Value (ACV) property valuation or assume standard commercial property policies cover flood, earthquake, wear and tear, or slow leaks.
+- **WHEN:** Insuring commercial buildings, equipment, or inventory under a property policy or BOP where depreciation or water/earth perils exist.
+- **WHY:** ACV deducts depreciation for age and wear so payouts fall short of buying new replacements, while standard property forms only cover sudden accidental losses and exclude flood, earthquake, gradual wear, and slow leaks unless separately endorsed.
+- **PROOF:** Pocketknife (with Chris Kush and licensed agent guest) explains that ACV subtracts for wear and age instead of paying replacement cost, insurance excludes wear and tear and slow leaks, and flood and earthquake require separate coverage. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-129` — bop_bundle_coverage_gaps (`PRIMARY`)
+- **DON'T:** NEVER treat a Business Owner's Policy (BOP) as a complete insurance shield or assume its bundled limits and sublimits match stand-alone commercial policies.
+- **WHEN:** Buying a packaged BOP for a small office, shop, or restaurant that employs staff, operates vehicles, sells advice, or holds customer data.
+- **WHY:** A standard BOP only combines GL, property, and limited business income—omitting workers' comp, commercial auto for owned vehicles, E&O, flood, earthquake, and full cyber—while often imposing lower limits and tighter sublimits against one large claim.
+- **PROOF:** Clause & Cover ('Business Insurance Explained (US)') calls a BOP 'the foundation slab, not the whole building,' noting it excludes workers' comp, commercial auto, E&O, flood, and earthquake, and warns owners to check large claims against its lower limits and sublimits. ([source](https://www.youtube.com/watch?v=ox3fC31E-no))
+
+### `INS-130` — cyber_vs_crime_social_engineering (`PRIMARY`)
+- **DON'T:** DO NOT assume a standard cyber insurance policy covers social-engineering or vendor-impersonation wire fraud without checking explicit policy wording and sublimits.
+- **WHEN:** Selecting or relying on cyber coverage for a business that sends invoices by email, processes card payments, or executes vendor wire transfers.
+- **WHY:** Social engineering and funds-transfer fraud are routinely excluded, heavily sublimited, or pushed into separate crime coverage with strict verification clauses, leaving fraudulent wire payouts largely unrecovered under a generic cyber form.
+- **PROOF:** Clause & Cover ('Business Insurance Explained (US)') warns that social engineering and funds-transfer fraud are often excluded, sublimited, or placed in crime coverage unless expressly included in the cyber form. ([source](https://www.youtube.com/watch?v=ox3fC31E-no))
+
+### `INS-131` — home_based_business_property_liability (`PRIMARY`)
+- **DON'T:** DO NOT rely on a personal homeowner's policy to protect business equipment, inventory, or third-party business liability for a home-based company.
+- **WHEN:** Running a consulting practice, e-commerce store, or small service business out of a residence or spare bedroom.
+- **WHY:** Homeowner's policies impose low caps on business property and exclude almost all commercial liability, leaving business tools, stock, and client or visitor injury/financial lawsuits effectively uninsured.
+- **PROOF:** Chris Kush (American Legacy Insurance Group, on Pocketknife) debunks the myth that a homeowner's policy covers a home-based business, noting it covers very little business property and almost no business liability. ([source](https://www.youtube.com/watch?v=nshhikY04hc))
+
+### `INS-132` — dno_policy_seam_coordination (`PRIMARY`)
+- **DON'T:** DO NOT place or renew D&O, EPLI, professional liability, and cyber policies with different brokers or on staggered schedules.
+- **WHEN:** Structuring or renewing management and specialty liability insurance for an operating business with employees, clients, and data exposure.
+- **WHY:** Coverage gaps live in the seams between standalone policies—such as a lawsuit alleging leadership ignored safety warnings after a warehouse injury—letting carriers point at each other's exclusions and deny the claim.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance, "What Does D&O Insurance Not Cover?") explains how a warehouse injury handled by workers' comp can spawn a management-negligence lawsuit that falls into the seam between policies if D&O, EPLI, E&O, and cyber are not renewed together by one broker. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-133` — dno_bodily_injury_exclusion (`PRIMARY`)
+- **DON'T:** NEVER assume a D&O policy covers executive negligence claims tied to a physical injury without verifying a bodily-injury exclusion give-back.
+- **WHEN:** Evaluating D&O protection for operations with physical facilities, warehouses, or job sites where workplace injuries can trigger leadership suits.
+- **WHY:** Standard D&O policies exclude bodily injury and property damage claims meant for GL or workers' comp; without narrow exclusion wording or a coverage give-back, a lawsuit claiming leadership ignored safety warnings for years gets denied.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) illustrates this with a badly hurt warehouse employee whose workers' comp claim is followed by a lawsuit alleging leadership ignored safety warnings for years, turning on how the D&O bodily injury exclusion and give-back are worded. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-134` — dno_policy_wording_audit (`PRIMARY`)
+- **DON'T:** NEVER bind or renew a D&O policy based solely on the declarations page without inspecting the full policy wording for exclusions and carve-backs.
+- **WHEN:** Reviewing D&O quotes, comparing competing carriers, or auditing existing management liability coverage before a claim occurs.
+- **WHY:** Critical coverage determinants—including contract exclusion triggers, defense-cost sublimits, former-officer waiting periods, and major shareholder cutoffs—never appear on the dec page, so skipped wording reviews only surface in a denial letter.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) warns that contract exclusion phrasing, defense carve-backs, and sublimits are never on the dec page and that few brokers ever go into the policy wording to check before a denial letter arrives. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-135` — dno_contractual_liability_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT accept a D&O contractual liability exclusion phrased as "arising out of" a contract instead of narrow "for" breach-of-contract wording.
+- **WHEN:** Negotiating D&O policy language for a business that relies on commercial contracts, vendor agreements, or distributor deals.
+- **WHY:** When a counterparty sues for breach of contract alongside an executive tort claim like pre-deal misrepresentation, broad "arising out of" wording lets the insurer exclude the entire lawsuit, whereas "for" wording leaves the misrepresentation claim a chance at coverage.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) cites a distributor suing for breach of agreement plus alleging the president misrepresented the product line: narrow "for" wording gives the misrepresentation count a shot, while broad "arising out of" wording lets the carrier deny it. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-136` — dno_contract_defense_sublimit (`PRIMARY`)
+- **DON'T:** NEVER accept a D&O contractual liability exclusion without checking or negotiating for a defense-cost carve-back on contract-related lawsuits.
+- **WHEN:** Placing D&O coverage for companies exposed to commercial counterparties alleging both broken agreements and executive misconduct.
+- **WHY:** Even though D&O will not indemnify contract damages for promises a company failed to keep, omitting a defense-cost carve-back (typically subject to a smaller sublimit) forces leadership to fund 100% of legal defense out of pocket from day one.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) notes that brokers should specifically check contract exclusions for a carve-back providing defense costs on a contract claim—typically with a smaller limit—even when indemnity damages are excluded. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-137` — dno_insured_vs_insured_cofounders (`PRIMARY`)
+- **DON'T:** DO NOT bind D&O insurance for a founder-led or partner-owned company without negotiating Insured-vs-Insured carve-backs for co-founder lawsuits.
+- **WHEN:** Insuring leadership at startups, closely held firms, or multi-founder businesses where internal governance disputes are realistic.
+- **WHY:** Standard Insured-vs-Insured exclusions bar suits between people insured by the policy; when co-founders fall out and a voted-out COO sues the company and remaining partner, the ousted officer is an insured and the entire claim gets excluded unless carved back.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) gives the example of two co-founders having a falling out where the voted-out COO sues his former partner and the company—an internal suit excluded under Insured vs. Insured unless explicitly carved back. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-138` — dno_former_officer_waiting_period (`PRIMARY`)
+- **DON'T:** NEVER accept a multi-year waiting period on the former-director-and-officer carve-back in a D&O Insured-vs-Insured exclusion.
+- **WHEN:** Reviewing or negotiating the former-executive exception to an Insured-vs-Insured exclusion during D&O policy placement.
+- **WHY:** Many D&O policies restore coverage for claims brought by former directors or officers only after a waiting period that can run for years; an ousted partner or executive will sue immediately rather than waiting, voiding protection when the dispute hits.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) warns that former-D&O carve-backs often carry waiting periods running for years—longer than an ousted co-founder will wait—and advises negotiating either no waiting period or a short one. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-139` — dno_insured_vs_insured_carvebacks (`PRIMARY`)
+- **DON'T:** DO NOT bind a D&O policy without confirming Insured-vs-Insured carve-backs for shareholder derivative suits, whistleblowers, and bankruptcy trustees.
+- **WHEN:** Evaluating D&O policy terms for companies with outside shareholders, regulatory exposure, or downside insolvency risk.
+- **WHY:** Without explicit carve-backs, derivative suits brought on the company's behalf, insider whistleblower actions, and claims filed by a bankruptcy trustee if the company fails can trigger the Insured-vs-Insured bar and strip executives of coverage.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) highlights that good D&O policies carve back shareholder derivative suits, whistleblower claims, and bankruptcy trustee claims if the company goes under—and stresses that all of these are negotiable if asked for. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-140` — dno_investor_board_seat_exclusion (`PRIMARY`)
+- **DON'T:** NEVER assume investor lawsuits are covered by D&O when an investor holds a seat on your board without checking the Insured-vs-Insured carve-back.
+- **WHEN:** Placing D&O coverage for venture-backed, PE-backed, or closely held companies where major investors appoint board directors.
+- **WHY:** Although shareholder suits are a core reason D&O exists, a board director is an insured under the policy, so a lawsuit brought by an investor who sits on the board can run straight into the Insured-vs-Insured exclusion unless explicitly carved out.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) flags investor board seats as one of two hidden exceptions to D&O investor-lawsuit coverage, warning that an investor-director triggers the Insured-vs-Insured exclusion. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-141` — dno_major_shareholder_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT accept a D&O major shareholder exclusion without checking its ownership percentage cutoff against your largest investors and requesting removal or a higher threshold.
+- **WHEN:** Binding or renewing D&O coverage for a company with concentrated equity stakes, anchor VC funds, or large minority shareholders.
+- **WHY:** A major shareholder exclusion bars claims from any investor owning above a fixed equity percentage; if your largest investors sit above that line, the shareholders most likely to sue leadership for mismanagement are completely excluded unless the threshold is raised or removed.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) identifies the major shareholder exclusion as a key investor-suit trap: if major investors exceed the set ownership percentage, the people most likely to sue aren't covered unless someone asks to remove or raise the threshold. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-142` — dno_prior_litigation_exclusion (`PRIMARY`)
+- **DON'T:** NEVER wait until litigation has started or leadership already has knowledge of an active dispute before binding D&O coverage.
+- **WHEN:** Obtaining initial D&O coverage or switching carriers while facing founder conflict, investor threats, or pending legal demands.
+- **WHY:** D&O policies exclude any matter already in litigation or already known before policy inception, so delaying coverage until a dispute surfaces guarantees a prior-knowledge or pending-litigation denial.
+- **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) notes at the outset of his D&O exclusions breakdown that policies will not cover anything already in litigation or already known before the policy started. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
 ### `INS-025` — bond_financial_guaranty (`ENCYC`)
 - **DON'T:** DO NOT underwrite bond insurance ("wraps") on sub-investment-grade securities whose underlying ("shadow") rating falls below triple-B.
 - **WHEN:** Underwriting financial guaranty credit enhancement for municipal or structured debt securities.
@@ -613,10 +841,22 @@
 - **WHY:** Title defects and enforceability challenges impair easements, leases, and life estates just like fee simple titles, leaving partial-interest holders undefended and unindemnified if they skip dedicated title coverage.
 - **PROOF:** Real property title insurance scope covering fee simple ownership, mortgages, easements, leases, and life estates in US and Canadian indemnity practice. ([source](https://en.wikipedia.org/wiki/Title_insurance))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `INS-093` — ucr_fee_schedule_disclosure (`PRIMARY`)
 - **DON'T:** NEVER publicly advertise or disclose the exact ZIP-code UCR (Usual, Customary, and Reasonable) percentile threshold (e.g., 50th, 75th, or 90th percentile) used to cap out-of-network reimbursements.
 - **WHEN:** When publishing out-of-network reimbursement policies or communicating UCR pricing methodology to healthcare providers.
 - **WHY:** Providers immediately treat any disclosed percentile ceiling as a pricing anchor and raise their billed charges up to that exact threshold even when they would otherwise charge less, systematically inflating out-of-network claim payouts.
 - **PROOF:** HN practitioner bhupy on insurer UCR pricing (HN item 35887281): notes actuaries peg UCR around the 75th (or 50th-90th) ZIP-code percentile and payers deliberately hide the exact percentile so providers cannot anchor bills to it. ([source](https://news.ycombinator.com/item?id=35887281))
+
+### `INS-108` — commercial_property_underwriting_eligibility (`PRIMARY`)
+- **DON'T:** DO NOT promise a commercial property client Special Form coverage before underwriting reviews their loss history and risk exposures.
+- **WHEN:** Setting coverage expectations with a commercial property prospect during initial discovery or quoting.
+- **WHY:** Carriers retain discretion to offer only Basic or Broad Form when an account has adverse loss history or elevated property hazards, forcing the broker to walk back promised "all risk" Special Form terms.
+- **PROOF:** Fusco On Insurance notes that although their agency places Special Form ~99% of the time when requested, clients sometimes cannot choose because carriers restrict them to Basic or Broad Form based on loss history or risk exposures. ([source](https://www.youtube.com/watch?v=EVpr7s0kPFo))
+
+### `INS-113` — cyber_risk_qualification (`PRIMARY`)
+- **DON'T:** DO NOT skip or defer cyber insurance on the assumption that only technology companies carry cyber risk or that coverage is only needed when contractually mandated.
+- **WHEN:** Evaluating whether a non-technology enterprise needs cyber risk transfer when no statute or customer contract explicitly requires it.
+- **WHY:** Because business operations across all sectors are digitally interconnected and human error is omnipresent, non-tech companies suffer major regulatory and breach losses while remaining completely self-insured if they wait for a contractual mandate.
+- **PROOF:** Monica (S4 Events) recounts that during cyber insurance's first decade most organizations ignored it thinking only tech firms faced cyber risk or bought it only when forced by contract, before post-2014 privacy laws and losses proved universal exposure. ([source](https://www.youtube.com/watch?v=L-1vjCPZ91Y))

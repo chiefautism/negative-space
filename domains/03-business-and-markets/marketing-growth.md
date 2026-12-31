@@ -1,4 +1,4 @@
-# Marketing, Branding & Growth (`126` constraints)
+# Marketing, Branding & Growth (`166` constraints)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -245,7 +245,7 @@
 - **WHY:** Disproportionate spend on green marketing over real environmental action triggers regulatory fines and criminal liability in stricter jurisdictions and destroys consumer trust in environmental claims market-wide, even deterring legitimate firms from publishing true sustainability efforts ("greenhushing").
 - **PROOF:** A standard rule of thumb identifies greenwashing when an organization spends significantly more on advertising a green image than on environmentally sound practices; rules on misleading environmental claims vary by country from voluntary FTC Green Guides up to fines and criminal liability, while greenwashing erodes overall consumer confidence and pushes companies into "greenhushing." ([source](https://en.wikipedia.org/wiki/Greenwashing))
 
-## Tier A — Empirical Failure Modes & Postmortems (67)
+## Tier A — Empirical Failure Modes & Postmortems (96)
 
 ### `MKT-006` — b2b_product_positioning (`PRIMARY`)
 - **DON'T:** Do not assume that interviewing prospective customers beforehand about what features they want guarantees market adoption, pricing power, or product-market fit at launch.
@@ -517,6 +517,180 @@
 - **WHY:** Hard-blocking alerts fraud operators that their IP pool or script signature was detected, prompting rapid rotation; silently routing them to a sinkhole ("virtual kingdom") lets clicks appear successful while neutralizing billing impact and offloading wasted latency onto the fraudster.
 - **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran cpeterso), discussing Google's "virtual kingdom" trap for IPs in Europe, Brazil, Mexico, and Ukraine searching identical English strings and always clicking the third ad down. ([source](https://news.ycombinator.com/item?id=9628967))
 
+### `MKT-127` — direct_response_value_pricing (`PRIMARY`)
+- **DON'T:** NEVER charge per hour for direct response copywriting deliverables such as sales pages, landing pages, email sequences, or ad copy.
+- **WHEN:** When scoping and pricing conversion-focused direct response copywriting projects tied directly to client revenue.
+- **WHY:** Hourly billing caps your earnings by hours worked instead of company size and revenue impact, leaving tens of thousands of dollars uncaptured whenever you write for higher-traffic or higher-ticket offers.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') shows that value-pricing at 10% of probability-weighted revenue lift yields $6,000 on a $2,000 course and $15,000 on a $5,000 course for identical copywriting effort. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-128` — content_writing_pricing_models (`PRIMARY`)
+- **DON'T:** DO NOT charge per word when pricing long-form content writing deliverables such as blog posts, articles, or white papers.
+- **WHEN:** When structuring pricing for SEO articles, blog posts, case studies, or white papers where reader retention matters.
+- **WHY:** Per-word billing creates a perverse financial incentive to pad copy with fluff and verbosity, directly degrading conciseness and reader retention in order to inflate your paycheck.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') warns that per-word billing forces writers to choose between conciseness for reader retention and bloating word count for a higher paycheck. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-129` — content_writing_pricing_models (`PRIMARY`)
+- **DON'T:** NEVER bill content writing clients strictly by tracked hours instead of quoting a fixed project or package price calculated from estimated hours.
+- **WHEN:** When quoting single blog posts or recurring content deliverables where you want to scale client volume and efficiency.
+- **WHY:** Charging by tracked hours rewards dragging out a single blog post for three extra hours just to earn a few tens of dollars more, blocking you from taking on additional clients and scaling income.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') recommends estimating hours internally (e.g., 5 hours × $100/hr minus a 10% package discount = $450/blog post) rather than billing tracked hours. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-130` — copywriting_service_positioning (`PRIMARY`)
+- **DON'T:** DO NOT pitch direct-response revenue-lift pricing on passive content assets, or accept commodity content rates for direct-response copy.
+- **WHEN:** When separating direct-response conversion projects (sales pages, VSLs, emails) from authority/SEO content projects (blogs, white papers).
+- **WHY:** Business owners struggle to tie passive blog or white-paper deliverables to immediate revenue and resist ROI pricing, while applying flat content rates to direct-response copy destroys uncapped revenue-linked upside.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') distinguishes immediately trackable direct-response copy (e.g., email sequences generating $50,000 in sales) from passive content assets facing niche rate caps. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-131` — direct_response_value_pricing (`PRIMARY`)
+- **DON'T:** NEVER assume a fixed or 100% success probability when quoting value-based direct-response copy fees without discounting for baseline page conversion rate and traffic quality.
+- **WHEN:** When applying the 10% × projected added revenue × success probability pricing formula during client discovery.
+- **WHY:** Applying an inflated probability to an already proven, above-market sales page overstates expected lift and breaks deal credibility, while using a conservative probability on a broken 0.3% page underprices easy wins.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') adjusts probability to 70%–80% when fixing a broken 0.3% AI-written page, versus 40%–50% on an already strong, above-average sales page. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-132` — copywriting_client_selection (`PRIMARY`)
+- **DON'T:** NEVER build a direct-response copywriting practice around broke, zero-revenue clients instead of established businesses with existing traffic and higher-ticket offers.
+- **WHEN:** When prospecting and qualifying clients for direct-response sales pages, funnels, or email conversion projects.
+- **WHY:** Without existing monthly visitor volume and meaningful product prices, even strong conversion-rate improvements yield tiny dollar gains, trapping you in low-fee work for the exact same effort.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') demonstrates that moving from a $2,000 to a $5,000 course with 5,000 monthly visitors raises projected added revenue from $100,000 to $250,000 and your fee from $6,000 to $15,000. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-134` — content_writing_retainer_pricing (`PRIMARY`)
+- **DON'T:** NEVER quote each recurring blog post, social post, and newsletter as separate a-la-carte items instead of bundling them into a discounted monthly retainer.
+- **WHEN:** When a content client needs multiple recurring monthly deliverables across blogs, newsletters, and social channels.
+- **WHY:** Itemized piece-by-piece quotes invite line-item cherry-picking and one-off project churn, whereas summing total hours minus a 10% package discount locks in a predictable monthly retainer that feels fair to both parties.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') bundles 4 monthly blog posts, social content, and a newsletter (25 estimated hours at $100/hr minus 10% package discount) into a single $2,200/month retainer, or 20% off for 10+ posts. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-136` — content_writing_pricing_models (`PRIMARY`)
+- **DON'T:** NEVER price commodity content deliverables far above going niche market rates (e.g., $1,000 for a $300–$400 blog post) without established authority.
+- **WHEN:** When pushing content-writing project prices toward upper-tier ceilings in an established niche with transparent market comps.
+- **WHY:** Unlike direct-response copy anchored to revenue lift, commodity blog and article writing faces visible market price anchors; quoting 2.5x–3x the niche going rate without recognized brand authority triggers immediate price rejection.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') warns that content writing is bounded by market rates—if niche blog posts go for $300–$400, charging $1,000 fails unless you are a recognized authority. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-138` — brand_vs_direct_response_strategy (`PRIMARY`)
+- **DON'T:** NEVER rely solely on perpetual 'deposit goodwill, extract via ask' direct-response cycles if your goal is building massive, compounding enterprise wealth.
+- **WHEN:** When designing multi-year customer acquisition and monetization architecture beyond short-term cashflow campaigns.
+- **WHY:** Every direct-response ask depletes relationship equity back toward zero, forcing continuous ad spend to re-deposit goodwill while buyers grow wise to and fatigued by the transparent give-ask extraction loop.
+- **PROOF:** Alex Hormozi ('Why direct response marketers get rich...not wealthy') explains that goodwill compounds faster than revenue, noting that enormous consumer companies rely on brand reinforcement rather than constant 'jab, right hook' direct-response extraction. ([source](https://www.youtube.com/watch?v=Ec41cSp_tWc))
+
+### `MKT-139` — marketing_attribution_time_horizon (`PRIMARY`)
+- **DON'T:** DO NOT evaluate or dismiss brand-building marketing using immediate, single-campaign direct-response ROAS time horizons.
+- **WHEN:** When deciding budget allocation between story/values brand campaigns and immediate-conversion direct-response ads.
+- **WHY:** Brand campaigns reinforce values over months or years to unlock effortless high-margin purchases without discount bundles or continuity upsells; judging them on day-one ROAS prematurely kills compounding equity.
+- **PROOF:** Alex Hormozi ('Why direct response marketers get rich...not wealthy') admits he early on thought branding companies were 'idiots' until learning the difference is measurement time horizon—contrasting meme-shirt upsell funnels against selling a $100 branded t-shirt after a year of values storytelling. ([source](https://www.youtube.com/watch?v=Ec41cSp_tWc))
+
+### `MKT-143` — paid_ad_headline_engineering (`PRIMARY`)
+- **DON'T:** NEVER launch a paid ad or landing page without an explicitly engineered headline or opening 3-second hook, relying on body copy or the offer to convert.
+- **WHEN:** Writing paid advertisements, video creatives, or funnel landing pages where impressions cost real ad spend.
+- **WHY:** Most users only see the headline (80 cents of the ad dollar per David Ogilvy), so a weak default headline caps CTR around 1% instead of 3%, cutting downstream traffic by 3x while body-copy split tests only yield 20%–50% lifts compared to 2x–5x headline gains.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") explaining how his portfolio companies spending tens of millions annually treat headlines as the primary lever capable of 2x–5x control lifts vs. 20%–50% down-funnel lifts. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-144` — ad_creative_iteration (`PRIMARY`)
+- **DON'T:** DO NOT retire or rewrite a winning ad headline or hook out of internal boredom before a head-to-head split test actually beats it.
+- **WHEN:** Managing live paid ad campaigns that have already found a high-converting control hook or headline.
+- **WHY:** Replacing a proven control with an untested variant destroys the 2x–5x CTR multiplier carrying the funnel; veterans reuse winning hooks "to death" as wrapping paper for the same offer until a challenger demonstrably outperforms the control.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") noting that veteran advertisers "keep using [a winning hook] to death and try and beat it" rather than abandoning proven controls. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-145` — hook_research_and_modeling (`PRIMARY`)
+- **DON'T:** DO NOT brainstorm ad headlines in a vacuum or copy only direct niche competitors instead of mining proven first-3-second hooks from organic feeds and unrelated industries.
+- **WHEN:** Developing new ad hooks or creative angles for paid campaigns in a competitive or saturated vertical.
+- **WHY:** In-category competitors converge on identical tired phrasing that triggers banner blindness, whereas high-performing organic videos and cross-industry ads (e.g., travel or weight-loss hooks adapted to business) already have field-tested 3-second visual and verbal stopping power.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") detailing his workflow of inspecting the first 3 seconds (visuals, verbal hook, background) of organic posts and cross-vertical travel or weight-loss ads. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-146` — offer_proof_differentiation (`PRIMARY`)
+- **DON'T:** DO NOT rely on generic promises or borrowed client metrics in your copy instead of specific, earned real-world proof that only you can credibly claim.
+- **WHEN:** Differentiating a paid offer or sales pitch in a market where competitors and AI-generated content can easily clone deliverables and guarantees.
+- **WHY:** Competitors can copy your offer structure overnight and AI avatars can fabricate generic claims, erasing trust; only verifiable, personally earned proof (such as risking tens of millions in owned companies or hyper-specific credentials) creates an uncopyable moat.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") citing his own opening proof of spending tens of millions on ads across owned portfolio companies (rather than agency clients) and examples like being the only triple black belt in a local area. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-147` — audience_qualification_copy (`PRIMARY`)
+- **DON'T:** NEVER write ad callouts that only state who you want without explicitly calling out who the offer is NOT for (including concrete floors like revenue or problem size).
+- **WHEN:** Writing top-of-funnel ad hooks or landing page qualifiers for high-ticket services, coaching, or specialized transformation offers.
+- **WHY:** Omitting negative qualifiers floods your funnel with low-fit leads who waste sales capacity and fail to convert, while forfeiting the polarizing authority signal that pulls qualified buyers (e.g., >$250k–$1M/yr owners or >30 lb weight-loss seekers) closer.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") demonstrating explicit negative callouts like telling businesses under $250k/$500k/$1M to stick to free content or targeting only people trying to lose over 30 lbs. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-150` — awareness_stage_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT pitch direct product offers or product comparisons to completely unaware or problem-aware prospects before hooking them at their current awareness level.
+- **WHEN:** Structuring ad angles and funnel entry points across cold, warm, and retargeting traffic.
+- **WHY:** Prospects only convert when messaging matches the five awareness rungs (unaware, problem, solution, product, most aware); pitching a product offer to an unaware buyer skips the curiosity hook or pain validation needed to earn attention, collapsing click-through and opt-in rates.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") mapping distinct copy hooks across awareness levels, from curiosity for unaware traffic and "pee more than two times at night" for problem-aware traffic up to direct offers only for most-aware traffic. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-152` — funnel_micro_conversion_copy (`PRIMARY`)
+- **DON'T:** NEVER ask the prospect to commit to multiple downstream steps or the final sale inside an upstream piece of copy instead of selling only the single next micro-step.
+- **WHEN:** Writing sequential funnel assets where copy feeds into a click, landing page opt-in, and subsequent attendance or sales call.
+- **WHY:** A prospect cannot execute nine steps at once, and introducing future commitments prematurely creates decision overload—causing a confused mind to neither click nor buy instead of letting each asset sell only the immediate next step (line -> click -> opt-in -> show up).
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") laying out the single-step chain where every line sells reading the next line, the ad sells the click, and the landing page headline sells the opt-in. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-153` — direct_response_big_idea (`PRIMARY`)
+- **DON'T:** NEVER cram multiple competing angles, hooks, or selling propositions into a single ad or sales letter ("tossed salad copy") hoping at least one will resonate.
+- **WHEN:** Architecting the core persuasion thesis for a sales letter, VSL, or high-converting landing page.
+- **WHY:** Jumbled multi-angle copy dilutes focus, confuses the prospect, and fails to anchor a memorable core thesis; across Agora Publishing's top 100 offers of all time, 91 centered around a single unified Big Idea rather than a buffet of competing claims.
+- **PROOF:** Alex Hormozi ("The Copy Rule I Learned From The Best Copywriter I Know") recounting Michael Masterson's Rule of One from Great Leads and Agora Publishing's $1B+/yr data showing 91 of their top 100 offers centered on one concept. ([source](https://www.youtube.com/watch?v=OyGKFhTf0go))
+
+### `MKT-154` — sales_letter_argument_structure (`PRIMARY`)
+- **DON'T:** DO NOT include sub-bullets, listicle tips, or supporting stories in your copy if they introduce unrelated side topics rather than reinforcing the single central argument.
+- **WHEN:** Drafting body copy, bullet points, or multi-point arguments on an advertisement or landing page.
+- **WHY:** Unconnected tips (such as six different morning strategies or 15 random headline ideas) revert the page to unfocused "tossed salad copy" that weakens persuasion; every fact, story, and sub-bullet must act solely as evidence proving the one overarching thesis.
+- **PROOF:** Alex Hormozi ("The Copy Rule I Learned From The Best Copywriter I Know") contrasting "six unrelated morning strategies" against six sub-points that all reinforce one core benefit under Michael Masterson's Rule of One. ([source](https://www.youtube.com/watch?v=OyGKFhTf0go))
+
+### `MKT-155` — usp_validation_criteria (`PRIMARY`)
+- **DON'T:** DO NOT greenlight a campaign's central USP or Big Idea unless it simultaneously passes all three filters: immediately easy to understand, believable, and counterintuitive/unique.
+- **WHEN:** Selecting the single core proposition ("tip of the spear") before writing a sales message or scaling an acquisition campaign.
+- **WHY:** If the single idea is hard to grasp, prospects bounce; if it is unbelievable, skepticism kills conversion; and if it is obvious rather than counterintuitive and unique, it fails to stand out—leaving a one-idea campaign with no backup angle to fall back on.
+- **PROOF:** Alex Hormozi ("The Copy Rule I Learned From The Best Copywriter I Know") detailing Michael Masterson's three-part gate for a Rule-of-One concept ("easy to understand, easy to believe, and interesting/unique/counterintuitive"). ([source](https://www.youtube.com/watch?v=OyGKFhTf0go))
+
+### `MKT-157` — high_ticket_offer_positioning (`PRIMARY`)
+- **DON'T:** DO NOT pitch busy wealthy founders on wading through generic business advice or drawn-out educational programs instead of your exact operating systems.
+- **WHEN:** Positioning and writing copy for high-end B2B coaching, consulting, or transformation offers aimed at experienced entrepreneurs.
+- **WHY:** High-value founders already know generic principles and prize rapid transformation; forcing them to sift through long foundational curricula destroys offer appeal compared to handing them the exact turnkey systems that produced the practitioner's results.
+- **PROOF:** Amanda Catarzi Hengst (Cash Flow Copy) contrasting failed generic long-program pitches against high-end business coaching positioned around giving entrepreneurs the exact systems that created success. ([source](https://www.youtube.com/watch?v=PLvUbpc8FMw))
+
+### `MKT-158` — strategic_copy_conversion_measurement (`PRIMARY`)
+- **DON'T:** NEVER pivot high-stakes copy into aggressive, fear-driven fast manipulation or judge copy solely on immediate one-off campaign spikes.
+- **WHEN:** Running long-term authority and conversion copywriting for a business over multiple quarters rather than a single flash promotion.
+- **WHY:** Writers who panic about immediate conversions replace trust-building messaging with short-term manipulation, destroying the brand equity that should progressively reduce paid-ad dependency while lifting conversion rates quarter over quarter.
+- **PROOF:** Amanda Catarzi Hengst (Cash Flow Copy) explaining how she measured real copy influence by clients spending less on paid advertising every quarter while achieving higher conversions as messaging carried the business. ([source](https://www.youtube.com/watch?v=PLvUbpc8FMw))
+
+### `MKT-159` — direct_response_ad_headlines (`PRIMARY`)
+- **DON'T:** DO NOT omit the upfront duration (e.g., 21-day, 28-day, 6-week) or replace concrete observable outcomes with vague concepts in banner headlines.
+- **WHEN:** Writing ad banner headlines for time-bound fitness, B2C, or promotional lead-generation campaigns on social platforms.
+- **WHY:** Prospects evaluate ads by the implied time commitment and tangible outcome; without the three-part sequence (duration + concrete result like "drop two belt notches" or "little black dress" + power word like Challenge/Blueprint/Accelerator), clicks stall.
+- **PROOF:** Alex Hormozi reviewing underperforming gym-owner ads and detailing the 3-part headline formula used across Gym Launch promotions (e.g., "28-Day Skinny Friend Transformation", "6-Week Six-Pack"). ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-160` — ad_headline_guarantee_framing (`PRIMARY`)
+- **DON'T:** DO NOT confuse a duration-plus-result ad title (such as "28-Day Drop Two Belt Notches") with making an explicit outcome guarantee in the headline.
+- **WHEN:** Drafting promotional ad titles that pair a specific timeframe with a measurable or visual transformation benefit.
+- **WHY:** Treating the headline title as a legal or compliance guarantee causes marketers either to strip out compelling timeframe-and-outcome specificity out of caution or to overpromise explicit guarantees that trigger ad-platform or fulfillment problems.
+- **PROOF:** Alex Hormozi on gym ad headlines ("28 day drop two belt notches"): clarifying that naming the timeframe and result is the advertisement's title, not a guarantee. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-161` — ad_creative_headline_decoupling (`PRIMARY`)
+- **DON'T:** DO NOT force the ad image or video creative to literally match the banner headline wording, and DO NOT put the explanatory subhead onto the banner image.
+- **WHEN:** Designing social ad banners alongside visual creative (e.g., sweaty selfies, group workouts, food photos, or selfie pitch videos) and primary ad text.
+- **WHY:** Cramming the subhead onto the banner creates word-heavy clutter that kills visual stopping power, while forcing literal creative-to-headline parity wastes production effort when the creative's only job is stopping the scroll while the body-copy subhead bridges back to the headline.
+- **PROOF:** Alex Hormozi on Facebook ad structure: stating that headline and creative do not need to be connected, while warning never to put the subheadline inside the banner because it is too many words. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-162` — facebook_ad_compliance_copy (`PRIMARY`)
+- **DON'T:** NEVER use direct personal attributes or callouts like "you" or "you ladies" to identify the reader in Facebook ad primary text.
+- **WHEN:** Writing the opening hook lines of a Facebook ad targeting a specific local demographic or user attribute.
+- **WHY:** Facebook ad compliance algorithms penalize or reject copy that directly calls out personal attributes of the individual reader; copy must describe the target audience in the third person (e.g., "residents in this area") to pass review.
+- **PROOF:** Alex Hormozi breaking down Facebook ad copywriting compliance rules: warning never to write "you" or "you ladies" and instead calling out "residents that are in this area". ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-163` — b2b_ad_lead_qualification (`PRIMARY`)
+- **DON'T:** NEVER write ad callout copy that states who the offer is for without also explicitly declaring who the offer is NOT for.
+- **WHEN:** Writing the first two lines of primary ad copy for B2B or high-ticket lead-generation campaigns where lead quality drives retention.
+- **WHY:** Omitting explicit disqualifiers attracts low-LTV, high-churn buyers who inflate ad-click volume but fail in fulfillment; pairing inclusion with sharp exclusion (e.g., "no personal trainers, only gym owners with 25+ clients and a signed lease") increases click quality and retention.
+- **PROOF:** Alex Hormozi on Gym Launch ad data analysis: finding that full-time gym owners with 25+ clients and a signed lease stayed longest and generated the most revenue, leading them to explicitly say "no personal trainers" in ad copy. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-165` — ad_to_landing_page_congruence (`PRIMARY`)
+- **DON'T:** DO NOT route traffic from multiple demographic- or promise-specific ads into a single one-size-fits-all landing page.
+- **WHEN:** Running paid social ad campaigns split across distinct audiences (such as men vs. women, or 25-year-old vs. 55-year-old women) or distinct headline promises.
+- **WHY:** When the destination page fails to mirror the exact offer, benefit framing, tone, and visual look of the clicked ad—or speaks to a 55-year-old buyer the same way as a 25-year-old—prospects experience cognitive friction and bounce instead of converting.
+- **PROOF:** Alex Hormozi on post-click funnel congruence: stressing that good marketers beat mediocre ones by building separate congruent funnels (e.g., men vs. women, older women vs. younger women) matching the ad's exact offer and benefits. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-166` — ad_copy_subhead_bridging (`PRIMARY`)
+- **DON'T:** DO NOT jump straight from demographic callout lines into your core pitch without a subhead lead-in anchored directly to the headline's middle benefit word.
+- **WHEN:** Structuring Facebook ad primary copy underneath a short 3-part banner headline (duration + benefit + power word).
+- **WHY:** Readers who stop for the banner headline (e.g., "28-Day Skinny Friend" or "Lose Two Notches") immediately wonder how it applies to them; without a body-copy lead-in tying directly back to that benefit ("wouldn't it be nice to be the skinny friend for once?"), curiosity drops before the offer pitch lands.
+- **PROOF:** Alex Hormozi walking through Facebook ad copy flow: showing how the subhead lead-in in the primary text must tie back to the middle benefit term of the banner headline before transitioning into normal copy. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
 ### `MKT-004` — ad_fraud_attribution (`ENCYC`)
 - **DON'T:** NEVER treat raw impression, click, conversion, cookie, or brand-named publisher signals as proof of genuine user engagement in digital ad attribution.
 - **WHEN:** Running or auditing banner, video, in-app, search, or affiliate campaigns without independent identity, bot, and domain-spoofing verification.
@@ -649,7 +823,7 @@
 - **WHY:** Treating virality as magic free organic reach ignores that viral hits still require sponsor-paid seeding and transmission hooks engineered for high-SNP sharers and engagement algorithms; without a transmission vehicle, campaigns stall instead of propagating.
 - **PROOF:** Viral marketing is frequently misused for any successful story; most well-known online viral ads are paid for by a sponsor company on owned platforms or YouTube, and successful viral programs target individuals with high social networking potential (SNP) so messages spread rapidly peer-to-peer or via algorithmic engagement boosts. ([source](https://en.wikipedia.org/wiki/Viral_marketing))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (19)
+## Tier B — Behavioral, Cognitive & Social Mechanics (30)
 
 ### `MKT-044` — authority_symbol_exploitation (`PRIMARY`)
 - **DON'T:** Do NOT defer to persuasive claims based solely on surface symbols of authority (titles, uniforms, or lab coats) without verifying domain-specific credentials.
@@ -746,6 +920,72 @@
 - **WHEN:** When competing in Google Play store rankings or projecting organic install share against aggressive, ad-heavy competitors.
 - **WHY:** Platform owners often prioritize major business partners over end users and leave high-ranking apps with clear policy violations (such as lock-screen ads) outranking honest apps until press or EU regulatory pressure forces removal.
 - **PROOF:** HN thread "Popular Google Play store apps are abusing permissions and committing ad fraud" (Veteran yccheok), observing high-ranking Google Play apps placing ads on user lock screens outranking compliant apps. ([source](https://news.ycombinator.com/item?id=19686622))
+
+### `MKT-133` — value_based_commission_structuring (`PRIMARY`)
+- **DON'T:** DO NOT demand a revenue-share commission on a client's entire existing asset revenue when optimizing a pre-existing funnel rather than building from zero.
+- **WHEN:** When negotiating hybrid upfront-fee plus performance-commission terms on an established sales page, VSL, or landing page.
+- **WHY:** Asking for a cut of revenue the business already generated before your involvement triggers immediate owner resistance, whereas taking 5% solely on lift above baseline for 3 months wins buy-in and scales payout from $6,000 to $10,000–$13,000.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') advises pitching $4,000 upfront plus 5% of revenue generated above current baseline for 3 months on existing pages, reserving full-funnel percentages for zero-to-one builds. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-135` — freelance_rate_calibration (`PRIMARY`)
+- **DON'T:** NEVER keep your content-writing baseline rate below $100/hour once you have at least one successful client case study proving results.
+- **WHEN:** When setting internal hourly baselines to calculate fixed content packages after landing an initial proven case study.
+- **WHY:** Remaining anchored at $50–$75/hour eliminates all market-price discovery and permanently suppresses income, whereas testing aggressive rate increases carries asymmetric upside because you can always negotiate back down if a client objects.
+- **PROOF:** FreelanceClients ('The Pricing Mistake Costing Copywriters $100,000/year') notes writers stuck at $50–$75/hr miss out on $5,000/month deals for work they previously quoted at $2,000 because they never test $200/hr or higher invoices. ([source](https://www.youtube.com/watch?v=7cbLpM4GLv0))
+
+### `MKT-137` — offer_timing_and_goodwill_runway (`PRIMARY`)
+- **DON'T:** NEVER make a high-ticket or high-friction monetization ask immediately after first contact before building a long goodwill runway.
+- **WHEN:** When sequencing audience trust-building prior to launching high-value offers or major product drops.
+- **WHY:** Asking too early converts only a tiny fraction of prospects and resets accumulated goodwill back to zero, whereas delaying the ask over a longer runway dramatically increases both conversion percentage and maximum payload size.
+- **PROOF:** Alex Hormozi ('Why direct response marketers get rich...not wealthy') highlights Gary Vee spending 10–12 years building brand goodwill before a single NFT launch ask that generated ~$100M in 6 months. ([source](https://www.youtube.com/watch?v=Ec41cSp_tWc))
+
+### `MKT-140` — brand_positioning_and_messaging (`PRIMARY`)
+- **DON'T:** NEVER use brand slogans to claim product attributes that contradict what customers actually experience and say about you.
+- **WHEN:** When writing brand positioning and messaging for products or companies that already have real-world customer feedback.
+- **WHY:** Consumers—not your ads—create your brand through lived reputation; broadcasting messaging that contradicts reality fails to change perception, whereas giving customers true language that clarifies their existing thoughts cements durable brand equity.
+- **PROOF:** Alex Hormozi ('Why direct response marketers get rich...not wealthy') cites Elon Musk's Ford vs. Toyota contrast—where Ford advertised reliability while Toyota did not, yet consumers defined Toyota as reliable—urging marketers to give buyers true words for what they already perceive. ([source](https://www.youtube.com/watch?v=Ec41cSp_tWc))
+
+### `MKT-141` — direct_response_reputation_risk (`PRIMARY`)
+- **DON'T:** DO NOT scale aggressive direct-response upsell, bundle, and continuity funnels while ignoring the negative word-of-mouth reputation they generate.
+- **WHEN:** When scaling high-pressure direct-response offers reliant on multi-tier quantity upsells, discounts, and recurring continuity pitches.
+- **WHY:** Because your brand is whatever other people say about you, relentless extraction without brand-level value alignment breeds hostile word-of-mouth that caps long-term enterprise value and traps you in small-game arbitrage.
+- **PROOF:** Alex Hormozi ('Why direct response marketers get rich...not wealthy') warns that across the direct-response community, people 'say terrible things' about aggressive marketers, making that negative reputation their actual brand. ([source](https://www.youtube.com/watch?v=Ec41cSp_tWc))
+
+### `MKT-142` — brand_positioning_compression (`PRIMARY`)
+- **DON'T:** DO NOT build your brand positioning around a long declarative mission or value statement instead of 1 to 2 simple category words.
+- **WHEN:** Defining the core brand message across content and advertising intended to build long-term market recall.
+- **WHY:** Prospects neither care about nor retain multi-sentence mission statements; without a 1–2 word label (e.g., "the real estate guy" or "digital business builder"), the market cannot repeat your identity back and word-of-mouth reinforcement collapses.
+- **PROOF:** Alex Hormozi ("Why direct response marketers get rich...not wealthy") on compressing brand recall to one or two words like "digital business builder" rather than a declarative mission statement. ([source](https://www.youtube.com/watch?v=Ec41cSp_tWc))
+
+### `MKT-148` — copy_audience_focus (`PRIMARY`)
+- **DON'T:** NEVER write "vanilla" mass-appeal ad copy claiming you accept or help all customers in hopes of maximizing your addressable audience.
+- **WHEN:** Drafting direct-response ads, VSLs, or landing pages where prospects must self-select and click.
+- **WHY:** Trying to speak to everyone dilutes specificity so thoroughly that no individual prospect feels "this is for me"; readers ignore generic broad appeals because people respond only when copy addresses one specific person as if reading their private secrets.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") warning against "vanilla" copy that tries to be everything to all people instead of writing strictly to one person so the right buyer self-selects. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-149` — visceral_pain_copywriting (`PRIMARY`)
+- **DON'T:** DO NOT use abstract "marketingese" or broad category labels (like "are you overweight?" or "make your bar more profitable") instead of concrete sensory scenes from the last 7 days.
+- **WHEN:** Writing problem-callout hooks in direct-response ads or landing pages to trigger emotional recognition and action.
+- **WHY:** Generic lingo immediately signals "this is ad copy" and triggers mental resistance without emotional activation; specific lived scenes (e.g., getting a rash between your legs walking upstairs, or walking behind a bar that looks like a bomb went off) hit fresh 7-day pain and lower the action threshold.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") contrasting "are you overweight?" against inner-thigh rashes on walks, and rewriting a bar consultant's generic copy to "does it look like a bomb went off behind your bar?" ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-151` — reason_why_conversion_copy (`PRIMARY`)
+- **DON'T:** NEVER present a call-to-action, promotion, or request for the prospect's next step without giving an explicit "because" reason why (ideally tied to urgency or scarcity).
+- **WHEN:** Asking prospects to click, opt in, book a call, or act on a limited offer in direct-response copy.
+- **WHY:** Unexplained demands trigger skepticism and inaction, whereas even a simple "because" justification measurably raises compliance (as shown in Cialdini's copy-line experiment) and removes friction when anchored to urgency or scarcity.
+- **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") citing Robert Cialdini's copy-machine line-cutting study (where even "because my cat is back home" boosted compliance) and his "fraternity party planner" rule for always attaching a reason why. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
+
+### `MKT-156` — high_ticket_sophisticated_copywriting (`PRIMARY`)
+- **DON'T:** DO NOT recycle legacy sales-letter templates, cram benefit bullets, or use obvious manipulation tactics when pitching 7-to-9-figure buyers.
+- **WHEN:** Writing high-stakes sales pages or launch copy targeting multi-millionaire, billionaire, or highly sophisticated enterprise prospects.
+- **WHY:** Sophisticated buyers immediately spot templated formulas and manufactured hype, failing the core credibility check ("will the reader actually believe this?") and refusing to invest seven figures regardless of how many benefit bullets are stacked.
+- **PROOF:** Amanda Catarzi Hengst (Cash Flow Copy) on writing 7-figure+ conversion copy for 8- and 9-figure entrepreneurs, noting they reject pages filled with tired sales-letter formulas and obvious manipulation. ([source](https://www.youtube.com/watch?v=PLvUbpc8FMw))
+
+### `MKT-164` — ad_banner_visual_targeting (`PRIMARY`)
+- **DON'T:** NEVER use black-and-yellow or black-and-red color schemes or stenciled "G.I. Joe" spray lettering on ad banners targeting women.
+- **WHEN:** Formatting meme banners or headline overlays on social media ads segmented for female vs. male fitness/consumer prospects.
+- **WHY:** Colors and typography trigger subconscious identity fit faster than copy—sometimes outweighing the words themselves; "hardcore" military/aggressive palettes and stencil fonts feel off-putting to female prospects and depress click-through rates.
+- **PROOF:** Alex Hormozi on ad banner aesthetics: warning against black-and-yellow, black-and-red, and stenciled spray lettering for women's ads, while recommending segment-matched palettes or versatile Google Fonts like Permanent Marker. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
 
 ### `MKT-045` — consumer_psychology_feedback (`ENCYC`)
 - **DON'T:** NEVER treat post-purchase customer comparisons between your product and rejected competitors as objective, uncorrupted feature feedback.

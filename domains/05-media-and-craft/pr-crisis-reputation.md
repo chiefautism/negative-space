@@ -1,4 +1,4 @@
-# PR Crises & Reputation Warfare (`125` constraints)
+# PR Crises & Reputation Warfare (`135` constraints)
 
 > Streisand traps, non-apologies, SLAPP backfires & fabrication scandals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -335,7 +335,7 @@
 - **WHY:** Pilots encountering repeated automated nosedives lack system awareness to diagnose the malfunction; withholding the system's identity even after an initial crash destroys regulatory and operator trust, leading to repeat fatalities, global fleet grounding, and FAA authority revocation.
 - **PROOF:** Boeing's 2016 FAA-approved omission of MCAS from the 737 MAX aircrew flight manual and post-Lion Air Flight 610 (October 2018) failure to reveal MCAS until pilots demanded explanation, culminating in 346 deaths across two crashes and global grounding. ([source](https://en.wikipedia.org/wiki/Boeing_737_MAX_groundings))
 
-## Tier A — Empirical Failure Modes & Postmortems (56)
+## Tier A — Empirical Failure Modes & Postmortems (62)
 
 ### `PR-039` — disclosure_intake_noreply_loop (`PRIMARY`)
 - **DON'T:** NEVER send security or incident disclosure auto-responses from a noreply@ address while instructing the reporter to reply to the email.
@@ -511,6 +511,42 @@
 - **WHY:** Upset employees screenshot and leak internal texts or messages to platforms like Reddit, where verbatim quotes strip away context and instantly ignite external press and social media condemnation.
 - **PROOF:** Molly McPherson ('209: PostcardMania CEO Speaks Out After Hurricane Ian Backlash [part 1]') detailing how Joy Gendusa's 'nothing burger' and 'overhyped' hurricane messages leaked to Reddit and triggered national press backlash. ([source](https://www.youtube.com/watch?v=_Pwv7zp5nOM))
 
+### `PR-126` — investigative_interview_confrontation (`PRIMARY`)
+- **DON'T:** DO NOT let a pardoned or acquitted interview subject blame a verdict on jury bias without confronting them with their own contemporaneously recorded messages.
+- **WHEN:** When interviewing a formerly convicted subject who claims their trial jury pool was prejudiced or corrupt.
+- **WHY:** Leaving procedural bias claims unchallenged lets the subject rewrite the evidentiary record for viewers; citing their own verbatim posts ("don't effing leave. Make no mistake, we did this") forces them to defend their actual words rather than attacking the venue.
+- **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 1): when Tarrio claimed the DC jury pool was unfair because jurors called Proud Boys white supremacists and Nazis, Coates immediately read back his own messages ("proud of my boys and my country, don't effing leave. Make no mistake, we did this"). ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-127` — investigative_fact_checking_live (`PRIMARY`)
+- **DON'T:** DO NOT accept a subject's sweeping claim that their group only "walked in and walked out" without citing a specific member's documented criminal act on air.
+- **WHEN:** When an organization leader minimizes collective misconduct during a live broadcast accountability interview.
+- **WHY:** Abstract denials sound plausible to uninitiated viewers; naming a specific member and concrete physical acts (smashing a window, robbing a police riot shield) collapses the peaceful-walkthrough narrative in real time.
+- **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 2): when Tarrio claimed no Proud Boys were convicted of direct assault and "they walked in and they walked out," Coates immediately cited "Dominic Zola" smashing open a window, letting rioters enter, and robbing a Capitol Police officer's riot shield. ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-128` — investigative_apology_forensics (`PRIMARY`)
+- **DON'T:** DO NOT cite a subject's prior courtroom apology as proof of remorse without quoting its exact sentencing-hearing phrasing and forcing them to clarify personal fault.
+- **WHEN:** When an interview subject pivots from a prior sentencing-hearing allocution to post-release claims of total innocence.
+- **WHY:** Subjects routinely issue hedged non-apologies ("sorry it happened" rather than "sorry for what I did"); quoting the exact sentencing language exposes the contradiction and forces them to state explicitly on the record whether they accept personal responsibility.
+- **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, parts 1-2): Coates quoted Tarrio's sentencing statement ("national embarrassment", "extremely ashamed and disappointed") after he denied wrongdoing, forcing him to admit on-air that "it wasn't because of my actions that that occurred. It's just me being sorry for what happened that day." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-129` — investigative_command_responsibility (`PRIMARY`)
+- **DON'T:** DO NOT allow a self-distancing organization head to deny operational awareness without putting their named tactical subgroup and live broadcast footage directly in front of them.
+- **WHEN:** When an organization leader claims they were hands-off or believed a violent event was merely an unruly crowd tour.
+- **WHY:** Claiming ignorance ("I didn't know") works when questioning stays abstract; pairing the group's specific operational unit name with real-time broadcast footage makes feigned ignorance visibly strain credulity on camera.
+- **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 2): after Tarrio claimed he thought supporters "took a Capitol tour and went wild" and didn't know anyone broke in, Coates confronted him with his "Ministry of Self-Defense" subgroup and the live scenes playing on screen, telling him "it strains credulity for me." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-130` — investigative_rhetoric_unpacking (`PRIMARY`)
+- **DON'T:** DO NOT let a public figure redefine an incendiary threat term like "retribution" as benign "investigations" without forcing them to name exact targets and address vigilante risk.
+- **WHEN:** When a high-clout guest walks back prior inflammatory rhetoric during a post-crisis rehabilitation interview.
+- **WHY:** Allowing a vague euphemism ("the process needs to be investigated") lets the subject sound reasonable while signaling targets to followers; pressing for specific names and asking about non-official vigilantes surfaces the real-world intimidation risk.
+- **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 3): after Tarrio claimed "retribution" meant "investigations," Coates asked "who would you be investigating?"—getting him to name Merrick Garland and Matthew Graves—and pressed him on whether his clout invites followers to take a "vigilante approach, even if nonviolent." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-131` — investigative_pivot_discipline (`PRIMARY`)
+- **DON'T:** DO NOT chase a subject's procedural deflection onto a co-defendant's indictment history at the expense of returning to the core factual question about the subject's own actions.
+- **WHEN:** When a guest answers a direct accountability question by attacking prosecutorial charging strategy or superseding indictments.
+- **WHY:** Debating charging mechanics derails the interview into legalistic weeds where the host loses narrative control; briefly acknowledging the procedural posture and immediately locking back onto the central contradiction keeps the factual record in focus.
+- **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 2): when Tarrio argued the DOJ "paraded" a co-defendant across superseding indictments to "muddy the waters," Coates acknowledged the pardon and conviction posture and redirected: "but I want to stay on this point. You really didn't know that there was an extent of the violence..." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
 ### `PR-009` — airline_customer_crisis_management (`ENCYC`)
 - **DON'T:** NEVER summon airport security to physically and involuntarily remove an already-boarded, seated passenger to make room for deadheading airline employees.
 - **WHEN:** When a flight is fully boarded and operational crew repositioning requires passenger seats.
@@ -673,7 +709,7 @@
 - **WHY:** Reframing via competitor attacks and category-wide risk functions as deceptive spin to divert public attention rather than remediating the defect, branding the company as disingenuous and manipulative once exposed.
 - **PROOF:** PR "spin" reframing tactic documented in *Spin (propaganda)*, where companies whose top-selling product has a significant safety problem attack competitors' safety or category-wide risks using catchy slogans or sound bites. ([source](https://en.wikipedia.org/wiki/Spin_%28propaganda%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (14)
+## Tier B — Behavioral, Cognitive & Social Mechanics (18)
 
 ### `PR-040` — streisand_suppression_backlash (`PRIMARY`)
 - **DON'T:** NEVER initiate legal suppression or public takedown demands against obscure, legally published material whose visibility you want minimized.
@@ -740,6 +776,30 @@
 - **WHEN:** When an external physical incident (such as a hurricane or operational disruption) collides with a founder or CEO's personal skepticism or revenue pressure.
 - **WHY:** An external incident only requires disciplined emergency crisis communications, whereas ego-driven dismissal of the threat manufactures an unforced internal-to-external PR crisis far worse than the incident itself.
 - **PROOF:** Molly McPherson ('209: PostcardMania CEO Speaks Out After Hurricane Ian Backlash [part 1]') contrasting Hurricane Ian as a standard emergency-management incident against CEO Joy Gendusa's ego-driven self-made PR crisis. ([source](https://www.youtube.com/watch?v=_Pwv7zp5nOM))
+
+### `PR-132` — crisis_pr_record_consistency (`PRIMARY`)
+- **DON'T:** NEVER deliver a contrite sentencing-hearing apology calling an event a "national embarrassment" if you intend to claim total innocence and zero wrongdoing in post-release media appearances.
+- **WHEN:** When managing public reputation across both criminal sentencing allocutions and subsequent broadcast interviews.
+- **WHY:** Courtroom transcripts and social-media posts remain permanently quotable; reversing from "extremely ashamed" at sentencing to "I don't see what I've done as anything wrong" hands any prepared interviewer an unanswerable self-contradiction.
+- **PROOF:** Enrique Tarrio (CNN interview with Laura Coates, parts 1-2): Tarrio's post-pardon claim that he did nothing wrong collided directly with Coates quoting his sentencing apology ("national embarrassment", "extremely ashamed and disappointed") and his Parler post ("Make no mistake, we did this"). ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-133` — crisis_pr_plausible_deniability (`PRIMARY`)
+- **DON'T:** DO NOT claim in an interview that you were unaware of violent escalation while simultaneously defending celebratory posts you published during the same real-time event.
+- **WHEN:** When explaining contemporaneous social-media posts during a live television crisis interview.
+- **WHY:** Defending live-event celebration while claiming you thought people only took a harmless tour destroys credibility on camera because active celebratory rhetoric ("don't effing leave. Make no mistake, we did this") contradicts passive ignorance.
+- **PROOF:** Enrique Tarrio (CNN interview with Laura Coates, parts 1-2): Tarrio affirmed celebrating January 6 on Parler in real time ("Did I celebrate... at that very moment? Absolutely") yet later claimed he "didn't know that somebody had broken into the building," prompting Coates to reply that "it strains credulity for me." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-134` — crisis_pr_loaded_terminology (`PRIMARY`)
+- **DON'T:** NEVER use loaded punitive words like "retribution" in public statements if your goal is to pivot toward mainstream policy advocacy like criminal justice reform or White House outreach.
+- **WHEN:** When a controversial figure with an active follower base seeks institutional legitimacy or political access after a legal crisis.
+- **WHY:** Even if you later claim "retribution" meant lawful "investigations," every subsequent interview gets bogged down in defensive walk-backs, naming specific government targets, and disavowing follower vigilantism instead of advancing your policy message.
+- **PROOF:** Enrique Tarrio (CNN interview with Laura Coates, part 3): Tarrio had to spend interview airtime walking back "retribution" as investigating Merrick Garland and Matthew Graves and disavowing vigilantism before he could pivot to "criminal justice reform" and seeking an invitation to speak with President Trump. ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
+
+### `PR-135` — crisis_pr_retroactive_rebranding (`PRIMARY`)
+- **DON'T:** DO NOT expect media outlets to drop an established leadership label ("ex-leader") merely because you issue a statement demanding they stop using it while refusing to disclose group structure.
+- **WHEN:** When a former group figurehead tries to distance themselves from an organization's conduct during ongoing legal or media scrutiny.
+- **WHY:** Withholding organizational facts while dictating terminology signals evasion rather than separation; journalists will simply quote your refusal on-air and continue holding you to the leadership standard implied by your public record and subgroups.
+- **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 2): Coates explicitly noted Tarrio's statement telling media not to call him "ex-leader" and declining to provide structure details, then immediately asked: "assuming you are viewed as the leader of the Proud Boys, do you take any responsibility..." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
 
 ### `PR-036` — crisis_apology_rhetoric (`ENCYC`)
 - **DON'T:** NEVER use receiver-blaming conditional phrasing such as "I'm sorry you feel that way" in a public apology.

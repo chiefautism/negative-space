@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`97` constraints)
+# Supply Chain & Logistics Operations (`149` constraints)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
 
 ### `OPS-003` — aviation_accidents (`PRIMARY`)
 - **DON'T:** DO NOT abandon deep-ocean blackbox recovery searches solely on the assumption that multi-year saltwater immersion has rusted away the recorder data.
@@ -233,6 +233,66 @@
 - **WHY:** Unsandboxed package installs grant arbitrary post-install scripts read/write access to home-directory secrets and outbound network exfiltration; wrapping commands in `bubblewrap` scoped to the current directory without internet access cuts off lateral host compromise.
 - **PROOF:** HN Veteran johntash in the Bitwarden CLI Checkmarx supply chain compromise thread, recommending wrapping `npm`/`pip` and daily commands in `bubblewrap` confined to the working directory and offline. ([source](https://news.ycombinator.com/item?id=47876043))
 
+### `OPS-127` — trucking_entity_liability_protection (`PRIMARY`)
+- **DON'T:** NEVER haul commercial dump truck loads as a sole proprietor without first forming an LLC and obtaining an EIN.
+- **WHEN:** When establishing the legal structure for a new dump truck operation prior to taking your first paid construction haul.
+- **WHY:** Without an LLC liability shield, a single highway crash, job-site property damage claim, or lawsuit exposes your personal home and savings to seizure—making a $50–$500 state LLC filing and free EIN critical before rolling.
+- **PROOF:** Logrock ('Starting Your Dump Truck business NOW', Step 2) warns that sole proprietors lose personal homes and assets in a single hauling lawsuit. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
+
+### `OPS-128` — fmcsa_dot_authority_compliance (`PRIMARY`)
+- **DON'T:** DO NOT run a dump truck assuming a USDOT number alone grants for-hire interstate authority or exempts intrastate-only haulers from state DOT rules.
+- **WHEN:** When registering a new dump truck with FMCSA and state transportation agencies before hauling for hire or crossing state lines.
+- **WHY:** A USDOT number only tracks safety while an MC operating authority is required for interstate for-hire hauling, and 37 states enforce separate intrastate USDOT rules; missing registration or lacking 50-ft readable contrasting side markings causes immediate out-of-service orders and safety-record hits that spike insurance to $20,000–$30,000/year.
+- **PROOF:** Logrock ('Starting Your Dump Truck business NOW', Step 3) details FMCSA USDOT vs. MC authority traps, 37-state intrastate rules, and 50-ft cab marking enforcement. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
+
+### `OPS-133` — truck_stop_parking_brake_safety (`PRIMARY`)
+- **DON'T:** NEVER leave the driver's seat of a tractor-trailer in a parking lot or block a fuel-aisle exit without confirming the parking brakes are set.
+- **WHEN:** When stopping at a truck stop fuel island or parking opposite other commercial rigs and work vehicles.
+- **WHY:** Failing to set the parking brakes lets an unattended truck roll straight across the parking aisle with nobody at the wheel, smashing into parked trucks or nearby vehicles before anyone can reach the cab.
+- **PROOF:** Bonehead Truckers (Vol. 11) captures an unattended rig rolling across a lot toward parked trucks and a trash truck smashing a parked pickup after brakes were not set. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-135` — tractor_trailer_turn_clearance (`PRIMARY`)
+- **DON'T:** DO NOT cut tight right-hand turns near utility poles or assume an escort's clearance call eliminates your responsibility for trailer swing.
+- **WHEN:** When turning a tractor-trailer or escorted oversized load through narrow urban intersections bordered by poles and parked work trucks.
+- **WHY:** Trailer rear tandems off-track inside the tractor path and snag utility poles like toothpicks, snapping poles down onto nearby work trucks and equipment even when an escort fails to warn the driver.
+- **PROOF:** Bonehead Truckers (Vol. 11) documents multiple tight right-hand turns snapping downtown poles onto a parked work truck, plus an escorted load tearing down a pole. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-137` — highway_shoulder_move_over_safety (`PRIMARY`)
+- **DON'T:** NEVER hold the right-hand travel lane past disabled rigs, stopped vehicles, or roadside workers on the shoulder when you can move over.
+- **WHEN:** When approaching stationary vehicles or roadside stops along the highway shoulder at cruising speed.
+- **WHY:** Staying in the adjacent lane leaves zero lateral buffer for sudden lane drift, swerves, or unexpected vehicle movement, leading directly to high-speed shoulder collisions.
+- **PROOF:** Bonehead Truckers (Vol. 11) shows a severe roadside shoulder crash and urges truckers to get over for people on the side of the road. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-138` — heavy_truck_following_distance_and_focus (`PRIMARY`)
+- **DON'T:** NEVER follow traffic closely or look down to use your phone while operating a moving tractor-trailer on the highway.
+- **WHEN:** When driving a commercial truck in highway traffic where ahead vehicles may slow or stop unexpectedly.
+- **WHY:** Short following distance combined with even a brief phone distraction eliminates braking reaction time for a heavy rig, guaranteeing a violent rear-end collision with stopped or slower traffic ahead.
+- **PROOF:** Bonehead Truckers (Vol. 11) features both a rear-end crash from tailgating without paying attention and a severe highway impact caused by a driver messing with his phone. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-139` — railroad_yield_and_turn_clearance (`PRIMARY`)
+- **DON'T:** NEVER roll past a yield sign at a railroad crossing or initiate a turn across an oncoming truck's path assuming it can stop in time.
+- **WHEN:** When approaching yield-controlled rail crossings or making left/cross turns in front of approaching heavy commercial traffic.
+- **WHY:** Trains and loaded tractor-trailers cannot shed momentum over short distances; rolling a yield sign or cutting across an oncoming rig's lane results in an unavoidable broadside collision.
+- **PROOF:** Bonehead Truckers (Vol. 11) shows a truck struck after failing to yield for an oncoming train and another rig crushed after turning directly in front of an approaching Prime truck. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-143` — diesel_stop_engine_warning_response (`PRIMARY`)
+- **DON'T:** DO NOT push through or keep driving a commercial box truck when the dashboard triangle warning light illuminates alongside the stop engine light ("triangle of death") and abnormal engine noise starts.
+- **WHEN:** Operating a commercial box truck under load when the dashboard triangle and stop engine warning lights illuminate simultaneously.
+- **WHY:** The combined triangle and stop engine indicator signals severe active engine or emissions faults such as a restricted EGR cooler and plugged ports; continuing to run risks catastrophic engine failure instead of limiting damage to a tow and component replacement.
+- **PROOF:** Bigg Vic Tv ("The $50,000 mistake every box truck owner makes"): when his driver reported weird noise and the triangle/stop-engine light two months into running the truck, he ordered an immediate shutdown at the nearest truck stop and towed it to Cummins. ([source](https://www.youtube.com/watch?v=_N6_BVJLMi4))
+
+### `OPS-144` — slip_seat_fleet_pretrip_inspection (`PRIMARY`)
+- **DON'T:** NEVER skip a thorough physical pre-trip inspection—including checking all 100 wheel lug nuts for tightness and the seat belt for fraying—when taking over a slip-seated fleet truck.
+- **WHEN:** Beginning a work week or shift in a shared company tractor after days off while another driver operated the truck.
+- **WHY:** In slip-seating operations, a previous driver may have loosened wheel hardware, frayed restraints, or created unreported mechanical defects over the preceding two days, leading to catastrophic wheel-off hazards or restraint failure if unverified before rolling.
+- **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible", Walmart DC 6096 Johnstown driver walkthrough): shows a slip-seated driver returning after 2 days off inspecting all 100 lug nuts for tightness and seat belt fraying before hooking a trailer. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
+
+### `OPS-145` — distribution_center_gate_scale_check (`PRIMARY`)
+- **DON'T:** DO NOT skip the distribution center gate weight check before entering the highway, even when pulling dry-goods pallets that appear well under legal weight limits.
+- **WHEN:** Pulling a freshly hooked trailer out of a distribution center dock toward the exit gate.
+- **WHY:** Assuming dry freight cannot approach legal weight thresholds bypasses mandatory scale verification; undetected overweight loads or poor weight distribution create DOT enforcement exposure and unsafe braking distances once on public highways.
+- **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible", Walmart DC 6096 Johnstown driver walkthrough): notes that even when hauling pallets of dry food unlikely to approach legal limits, checking weight at the gate a few hundred feet from the dock is required. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
+
 ### `OPS-001` — aerospace_engineering (`ENCYC`)
 - **DON'T:** DO NOT use flammable materials in an aircraft's concealed or structural assemblies.
 - **WHEN:** Commercial aircraft structural design, material specification, and airworthiness certification.
@@ -323,7 +383,7 @@
 - **WHY:** When one component fails, its workload automatically redistributes onto adjacent nodes; without spare capacity margin, those neighbors exceed their failure thresholds and trip in turn, driving a positive-feedback cascade across the entire interconnected system.
 - **PROOF:** 'When this happens, other parts must then compensate for the failed component. This in turn overloads these nodes, causing them to fail as well, prompting additional nodes to fail one after another... a single point of failure (SPF) on a fully loaded or slightly overloaded [system].' ([source](https://en.wikipedia.org/wiki/Cascading_failure))
 
-## Tier A — Empirical Failure Modes & Postmortems (40)
+## Tier A — Empirical Failure Modes & Postmortems (79)
 
 ### `OPS-033` — aviation_accident_reconstruction (`PRIMARY`)
 - **DON'T:** DO NOT treat news-media flight-path graphics or raw single-arc satellite ping sketches as valid crash trajectory solutions.
@@ -511,6 +571,240 @@
 - **WHY:** Critical demand and capacity information is lost at every company border; without cross-company optimization or dynamic pricing that transmits border signals, only steady, predictable flows prevent upstream suppliers from missing sudden shifts and stalling.
 - **PROOF:** HN Veteran freemint in the HN supply chain bottlenecks thread, diagnosing how information loss at company borders breaks JIT unless flows remain steady, centrally coordinated, or dynamically priced. ([source](https://news.ycombinator.com/item?id=29029825))
 
+### `OPS-098` — incoterms_revenue_inventory_recognition (`PRIMARY`)
+- **DON'T:** NEVER assume Incoterms risk transfer determines legal ownership or automatically triggers revenue and inventory recognition.
+- **WHEN:** When booking inventory purchases, recognizing sales revenue, or derecognizing stock on international trade contracts.
+- **WHY:** Incoterms govern transport cost allocation, customs formalities, and physical transit risk rather than legal title; recording accounting entries solely from the three-letter trade term without verifying the sales contract and side letters causes premature or delayed inventory and revenue recognition.
+- **PROOF:** FinDucation ("Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners"): explicitly warns that Incoterms "do not say who owns the goods legally" and flags "confusing ownership and risk" as common mistake #1, advising accountants to confirm the sales contract and side letters. ([source](https://www.youtube.com/watch?v=EJXW4mdCA_M))
+
+### `OPS-099` — fob_cif_goods_in_transit_cutoff (`PRIMARY`)
+- **DON'T:** DO NOT wait for physical warehouse arrival to recognize FOB or CIF inventory across a fiscal year-end cutoff.
+- **WHEN:** When goods purchased under FOB or CIF are loaded onboard a vessel before period-end close but arrive in the next fiscal period.
+- **WHY:** Control and risk pass at the on-board loading date even if the vessel sails days later and arrives weeks after year-end; waiting for physical warehouse receipt omits goods in transit from the buyer's year-end balance sheet and creates a cutoff mismatch with the seller.
+- **PROOF:** FinDucation ("Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners"): walks through a $10,000 FOB Shanghai jar order loaded Dec 28, sailing Dec 30, fiscal year-end Dec 31, and arriving Jan 12—demonstrating buyer recognition as goods in transit and seller derecognition on Dec 28. ([source](https://www.youtube.com/watch?v=EJXW4mdCA_M))
+
+### `OPS-100` — c_group_freight_vs_risk_mismatch (`PRIMARY`)
+- **DON'T:** NEVER delay buyer risk assumption or inventory recognition until destination port arrival just because the seller pays freight under CFR or CIF.
+- **WHEN:** When importing or accounting for ocean shipments contracted under C-group terms such as CFR or CIF.
+- **WHY:** CFR and CIF split cost from risk—the seller pays main carriage (and minimum insurance under CIF) to the destination port, but risk and control transfer to the buyer once loaded onboard at origin; treating freight-paid status as seller-retained risk misstates goods in transit and leaves transit exposure unmanaged.
+- **PROOF:** FinDucation ("Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners"): highlights the CFR "mismatch between the timeline for covering transportation costs and transfer of risks" and demonstrates a $500 CIF Rotterdam sugar purchase is accounted for identically to FOB at origin loading. ([source](https://www.youtube.com/watch?v=EJXW4mdCA_M))
+
+### `OPS-101` — dap_ddp_transit_inventory_derecognition (`PRIMARY`)
+- **DON'T:** DO NOT derecognize inventory or book sales revenue upon carrier dispatch when shipping under DAP or DDP before arrival and import clearance.
+- **WHEN:** When a seller dispatches finished goods via truck or carrier under DAP or DDP terms.
+- **WHY:** Under DAP risk stays with the seller throughout transit until arrival at the named destination, and under DDP the seller must also clear and pay import duties before control passes; derecognizing stock at factory dispatch overstates period revenue and hides seller-owned inventory in transit.
+- **PROOF:** FinDucation ("Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners"): shows jam sold DAP Paris must remain in the seller's inventory while on the truck until arrival in Paris, and warns against "forgetting import clearance under DDP" as common mistake #3. ([source](https://www.youtube.com/watch?v=EJXW4mdCA_M))
+
+### `OPS-102` — partial_shipments_control_cutoff (`PRIMARY`)
+- **DON'T:** DO NOT recognize or derecognize an entire multi-shipment order on one date when partial shipments reach transfer points separately.
+- **WHEN:** When fulfilling or receiving an international purchase or sales contract split across multiple partial shipments.
+- **WHY:** Risk and control transfer independently for each batch at its own physical handover or on-board event; batching the entire contract onto the first or last delivery date misstates inventory balances, COGS, and payables or receivables across accounting periods.
+- **PROOF:** FinDucation ("Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners"): identifies "ignoring partial shipments" as common mistake #2, instructing practitioners to "recognize control for each batch when its own transfer point happens." ([source](https://www.youtube.com/watch?v=EJXW4mdCA_M))
+
+### `OPS-103` — exw_gate_inventory_recognition (`PRIMARY`)
+- **DON'T:** DO NOT omit EXW-purchased inventory from your books while goods are riding on your own pickup truck before reaching your warehouse.
+- **WHEN:** When collecting goods from a supplier's premises using buyer-arranged transport under EXW (Ex-Works).
+- **WHY:** Under EXW, risk and control transfer at the seller's gate the moment the goods are made available and picked up; waiting until warehouse arrival leaves in-transit inventory unrecorded even though transport risk and accounts payable have already attached.
+- **PROOF:** FinDucation ("Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners"): models an EXW Barcelona $5,000 apple pickup where the buyer debits raw-materials inventory upon truck pickup at the seller's gate because "it's not yet in our warehouse, but already belongs to us." ([source](https://www.youtube.com/watch?v=EJXW4mdCA_M))
+
+### `OPS-104` — incoterms_named_place_specification (`PRIMARY`)
+- **DON'T:** NEVER write a bare three-letter Incoterms code in a contract without specifying the exact named place or port and Incoterms 2020 edition.
+- **WHEN:** When drafting international sales contracts, purchase orders, or letters of credit referencing Incoterms.
+- **WHY:** Without an explicit named port or delivery site and edition reference, counterparties cannot pinpoint the physical boundary where freight obligations and transit risk transfer, triggering disputes over terminal handling, onward carriage, and damage liability.
+- **PROOF:** FinDucation ("Incoterms Explained...") cites "failing to specify the place or port" as common mistake #5, and Import Export USA ("Incoterms 2020 Explained [Complete Guide]") specifies using the full clause format "CIF, Hong Kong Incoterms 2020". ([source](https://www.youtube.com/watch?v=EJXW4mdCA_M))
+
+### `OPS-105` — incoterms_transport_mode_selection (`PRIMARY`)
+- **DON'T:** DO NOT apply FAS, FOB, CFR, or CIF to air, road, rail, or inland multimodal shipments that do not place cargo onboard or alongside a vessel.
+- **WHEN:** When selecting an Incoterms 2020 rule for air freight, trucking, rail, or non-vessel multimodal shipments.
+- **WHY:** FAS, FOB, CFR, and CIF define risk transfer around placing cargo alongside or onboard a ship at a port of shipment; forcing them onto non-maritime modes leaves no valid transfer point at an airport or inland hub instead of using FCA, CPT, or CIP.
+- **PROOF:** Import Export USA ("Incoterms 2020 Explained [Complete Guide]") separates the 11 rules into 7 for any transport mode and 4 strictly for sea and inland waterways, while FinDucation explicitly warns FAS and FOB apply "only to the sea and inland waterway." ([source](https://www.youtube.com/watch?v=GTUTLRXcVuA))
+
+### `OPS-106` — fca_loading_unloading_boundary (`PRIMARY`)
+- **DON'T:** DO NOT assume the seller must unload cargo at an external terminal under FCA, or skip loading at the seller's own premises.
+- **WHEN:** When scheduling carrier pickup or terminal drop-off under FCA (Free Carrier) in Incoterms 2020.
+- **WHY:** FCA reverses loading/unloading responsibility depending on venue: at the seller's facility the seller must load the buyer's vehicle, but at an off-site terminal the seller leaves goods on its arriving transport for the buyer to unload—misreading this causes equipment standby disputes and uninsured handling damage.
+- **PROOF:** Import Export USA ("Incoterms 2020 Explained [Complete Guide]"): contrasts the two FCA delivery points—at the seller's premises "the seller must load the goods," whereas at any other named location "the seller is not responsible for unloading." ([source](https://www.youtube.com/watch?v=GTUTLRXcVuA))
+
+### `OPS-107` — cpt_cip_first_carrier_risk (`PRIMARY`)
+- **DON'T:** NEVER assume the seller carries transit risk across multi-leg main carriage under CPT or CIP simply because the seller pays the freight.
+- **WHEN:** When shipping multimodal cargo involving multiple carriers under CPT or CIP where the seller contracts main carriage.
+- **WHY:** Although the seller pays freight to the named destination, risk transfers to the buyer at handover to the very first carrier, exposing the buyer to all loss or damage across subsequent truck, rail, ocean, or air legs.
+- **PROOF:** Import Export USA ("Incoterms 2020 Explained [Complete Guide]"): warns under CPT that "risk is transferred from the seller to the buyer as soon as the goods are delivered to the first carrier, even if there are multiple transportations," echoed by FinDucation for both CPT and CIP. ([source](https://www.youtube.com/watch?v=GTUTLRXcVuA))
+
+### `OPS-108` — incoterms_cargo_insurance_gaps (`PRIMARY`)
+- **DON'T:** DO NOT expect the seller to hold cargo insurance when contracting under EXW, FCA, CPT, DAP, DPU, DDP, FAS, FOB, or CFR.
+- **WHEN:** When arranging risk coverage for international shipments governed by any Incoterms 2020 rule other than CIP or CIF.
+- **WHY:** Nine of the eleven Incoterms 2020 rules impose zero contractual obligation on the seller (or buyer) to insure the cargo, leaving transit losses completely uninsured unless the party bearing risk proactively buys its own policy.
+- **PROOF:** Import Export USA ("Incoterms 2020 Explained [Complete Guide]"): explicitly notes no insurance contract is required from the seller under EXW, FCA, DAP, DPU, DDP, FAS, FOB, and CFR—highlighting that even DDP imposes "No obligation to insure the goods." ([source](https://www.youtube.com/watch?v=GTUTLRXcVuA))
+
+### `OPS-109` — cif_minimum_insurance_trap (`PRIMARY`)
+- **DON'T:** DO NOT rely on CIF seller-arranged insurance for full-risk coverage or inland transit protection past the discharge port.
+- **WHEN:** When importing cargo on CIF terms and evaluating transit insurance adequacy to the final warehouse.
+- **WHY:** CIF only obligates the seller to procure minimum marine coverage terminating at the named port of discharge, leaving the buyer exposed for damage exclusions and the entire post-discharge onward leg even though risk transferred at origin loading.
+- **PROOF:** Import Export USA ("Incoterms 2020 Explained [Complete Guide]"): explains under CIF that the seller "pays for insurance until the port of discharge at the minimum coverage" while risk has already transferred to the buyer onboard at origin. ([source](https://www.youtube.com/watch?v=GTUTLRXcVuA))
+
+### `OPS-110` — d_group_unloading_and_customs_split (`PRIMARY`)
+- **DON'T:** NEVER expect the seller to unload goods at destination under DAP or DDP, or expect the seller to clear import customs under DPU.
+- **WHEN:** When selecting among D-group rules (DAP, DPU, DDP) for door-to-door international deliveries.
+- **WHY:** DPU requires seller unloading at destination but leaves import customs clearance to the buyer, while DAP and DDP put destination unloading on the buyer; choosing the wrong D-term causes unexpected forklift/crane charges or customs holds at destination.
+- **PROOF:** Import Export USA ("Incoterms 2020 Explained [Complete Guide]"): states "DPU is the only Incoterms rule that requires the seller to unload goods at the place of destination" with buyer handling import clearance, whereas under DAP and DDP "the buyer is then responsible for unloading the goods at the end destination." ([source](https://www.youtube.com/watch?v=GTUTLRXcVuA))
+
+### `OPS-111` — dpu_non_terminal_unloading (`PRIMARY`)
+- **DON'T:** DO NOT select Incoterms 2020 DPU (Delivered at Place Unloaded) for a non-terminal destination without verifying you have the equipment and site capability to physically unload the cargo there.
+- **WHEN:** When a seller contracts under DPU to deliver goods to a buyer's warehouse, factory yard, or other inland premises rather than a port or freight terminal.
+- **WHY:** DPU replaced DAT specifically to allow delivery at any named place while still obligating the seller to unload the goods; arriving at a non-terminal buyer site without unloading gear or access leaves the seller unable to complete delivery, retaining risk and incurring detention costs.
+- **PROOF:** customs Advisor Directory ("Incoterms 2020: Essential Tips for Importers, Exporters, and Freight Forwarders", part 2) warning that when DPU names a place outside a terminal such as a buyer's premises, the seller must ensure they are actually able to unload the goods there. ([source](https://www.youtube.com/watch?v=OKw72ZlDJN8))
+
+### `OPS-112` — incoterms_edition_versioning (`PRIMARY`)
+- **DON'T:** NEVER omit the explicit "Incoterms 2020" edition label or leave legacy Incoterms versions (such as DAT) in international sales contracts and purchase orders.
+- **WHEN:** When drafting purchase orders, commercial invoices, or international sales contracts that specify a three-letter Incoterms delivery rule.
+- **WHY:** Outdated or unversioned Incoterms trigger customs authorities to demand extra clarifications—delaying clearance and causing penalties—while leaving buyer and seller mismatched on updated 2020 rules for CIP all-risks insurance, FCA onboard bills of lading, and DPU unloading duties.
+- **PROOF:** customs Advisor Directory ("Incoterms 2020: Essential Tips for Importers, Exporters, and Freight Forwarders", part 2) on outdated rules triggering customs clarification requests and delays, corroborated by Simply Shipping And Logistics (part 2) and Vanijja | Trade Insights (part 2) requiring explicit "Incoterms 2020" wording. ([source](https://www.youtube.com/watch?v=OKw72ZlDJN8))
+
+### `OPS-113` — exw_export_clearance_liability (`PRIMARY`)
+- **DON'T:** NEVER use EXW (Ex Works) for cross-border international shipments unless you have a local representative in the seller's country capable of legally filing export customs and obtaining seller-issued clean cost proof.
+- **WHEN:** When a foreign buyer imports goods across borders and considers an EXW factory-gate quote to minimize the headline purchase price.
+- **WHY:** Under EXW, the foreign buyer is legally responsible for loading the truck and clearing export customs, export licenses, and export taxes in the seller's jurisdiction (e.g., China), where foreign buyers often cannot clear customs directly and customs may demand proof of EXW clean intrinsic value that only the seller can issue, stalling the shipment before it moves.
+- **PROOF:** customs Advisor Directory (parts 3-4) detailing foreign buyers struggling with export customs/permits and seller-only EXW intrinsic value proof, alongside Simply Shipping And Logistics (part 1) noting export paperwork trouble in China before the container moves. ([source](https://www.youtube.com/watch?v=OKw72ZlDJN8))
+
+### `OPS-114` — fca_delivery_point_loading (`PRIMARY`)
+- **DON'T:** DO NOT assume the seller is responsible for unloading at an external carrier terminal under FCA, nor assume the buyer loads the vehicle at the seller's own premises.
+- **WHEN:** When executing an FCA (Free Carrier) shipment where the named delivery point is either the seller's facility or a third-party carrier warehouse, rail station, sea terminal, or airport hub.
+- **WHY:** FCA flips physical handling liability based on the named location: at the seller's premises, the seller must load the buyer's transport at seller risk, whereas at any external terminal or warehouse, delivery completes while goods remain loaded on the seller's truck ready for unloading by the buyer's carrier.
+- **PROOF:** customs Advisor Directory ("Incoterms 2020: Essential Tips for Importers, Exporters, and Freight Forwarders", part 3) contrasting FCA delivery at the seller's premises (seller loads buyer's transport) versus another carrier or warehouse (goods arrive on seller's transport ready for unloading). ([source](https://www.youtube.com/watch?v=OKw72ZlDJN8))
+
+### `OPS-115` — containerized_fob_terminal_trap (`PRIMARY`)
+- **DON'T:** NEVER use sea-only terms like FOB or FAS for containerized cargo handed over at a port terminal or inland depot before vessel loading; use FCA instead.
+- **WHEN:** When exporting or importing containerized goods dropped off at a port container terminal days prior to the ocean vessel's scheduled arrival.
+- **WHY:** Under FOB, risk only transfers when cargo is physically loaded on board the vessel; if a terminal fire or yard accident destroys a container dropped on day one before a day-five ship arrives, the seller absorbs the entire uninsured loss despite having surrendered physical custody days earlier, whereas FCA transfers risk at terminal handover.
+- **PROOF:** Vanijja | Trade Insights ("Choosing the Right Incoterms 2020", part 2) illustrating the "container trap" timeline where a day-three terminal fire destroys a container waiting for a day-five ship under FOB, leaving the seller fully exposed. ([source](https://www.youtube.com/watch?v=pDz9gbNiO4o))
+
+### `OPS-116` — air_freight_maritime_incoterms (`PRIMARY`)
+- **DON'T:** NEVER use maritime-only Incoterms (FOB, FAS, CFR, or CIF) on air freight, rail, road, or multimodal shipments.
+- **WHEN:** When contracting shipments moving via air cargo, rail, trucking, or combined multimodal transport rather than strictly sea or inland waterway vessels.
+- **WHY:** Sea-only rules legally bind delivery and risk transfer to placing goods alongside or on board a ship at a port; applying FOB or CIF to air freight creates a void risk-transfer event with no vessel deck, causing insurance coverage gaps and legal disputes if cargo is damaged at an airport hub.
+- **PROOF:** Simply Shipping And Logistics ("Incoterms Explained", parts 1-2) calling "FOB or CIF for air cargo" a classic beginner error, corroborated by Vanijja | Trade Insights (part 2) warning that sea-only rules fail immediately inside inland rail depots or non-water modes. ([source](https://www.youtube.com/watch?v=d3bi8NfPCi8))
+
+### `OPS-117` — c_terms_cost_risk_split (`PRIMARY`)
+- **DON'T:** NEVER assume the seller bears transit loss or damage risk under Group C Incoterms (CFR, CIF, CPT, CIP) simply because the seller pays the main freight invoice to destination.
+- **WHEN:** When buying or selling internationally under CFR, CIF, CPT, or CIP where the seller contracts and pays carriage to a named destination port or place.
+- **WHY:** Group C rules split cost and risk at two different geographical points: the seller pays freight to the destination, but physical risk transfers to the buyer early at origin upon vessel loading or first-carrier handover, leaving the buyer financially liable if a container washes overboard in a storm mid-ocean.
+- **PROOF:** Simply Shipping And Logistics (part 1) warning that "sometimes the seller pays the freight but the buyer already carries the risk at sea," and Vanijja | Trade Insights (parts 1-2) explaining the C-term two-point split with a storm-lost container crossing the Atlantic. ([source](https://www.youtube.com/watch?v=pDz9gbNiO4o))
+
+### `OPS-118` — named_place_omission_disputes (`PRIMARY`)
+- **DON'T:** DO NOT write a bare three-letter Incoterm (such as FOB, CIF, CFR, FCA, or DAP) on a purchase order or contract without specifying the exact geographical port, terminal, or street address.
+- **WHEN:** When issuing purchase orders, commercial invoices, or sales contracts under any Incoterms 2020 rule.
+- **WHY:** The named port, place, or address is legally part of the Incoterm and defines where costs and risk shift; omitting it—or under CFR/CIF naming only the loading port instead of the destination port—leaves both parties in dispute over who pays terminal handling, inland drayage, and transit losses.
+- **PROOF:** Simply Shipping And Logistics ("Incoterms Explained", part 2) listing "three letters, no named place" as mistake #1, reinforced by customs Advisor Directory (parts 2 & 4) noting CFR contracts must name the destination port and parties must be as geographically specific as possible. ([source](https://www.youtube.com/watch?v=d3bi8NfPCi8))
+
+### `OPS-119` — cargo_insurance_term_assumption (`PRIMARY`)
+- **DON'T:** DO NOT assume cargo insurance is included in seller-arranged shipping quotes under EXW, FOB, CFR, CPT, or DAP; only CIF and CIP legally oblige the seller to arrange insurance.
+- **WHEN:** When evaluating supplier shipping quotes or booking cross-border freight under non-insurance Incoterms while expecting transit losses to be covered by the seller.
+- **WHY:** Under all rules except CIF and CIP, neither party is contractually obliged by Incoterms to buy cargo insurance; if a buyer wrongly assumes a CFR, CPT, or DAP quote carries insurance, a lost or damaged shipment at sea leaves the risk-bearing party completely uninsured.
+- **PROOF:** Simply Shipping And Logistics ("Incoterms Explained", part 2) listing "assuming insurance is included" as mistake #3, explicitly noting that only CIF and CIP oblige the seller to arrange insurance. ([source](https://www.youtube.com/watch?v=d3bi8NfPCi8))
+
+### `OPS-120` — cif_vs_cip_insurance_tier (`PRIMARY`)
+- **DON'T:** NEVER rely on CIF default insurance coverage for high-value manufactured or containerized goods expecting "all-risks" protection; CIF defaults to basic minimal coverage meant for bulk commodities, unlike CIP.
+- **WHEN:** When shipping manufactured parts or containerized cargo under CIF where the seller purchases the minimum mandatory Incoterms insurance.
+- **WHY:** Incoterms 2020 requires comprehensive all-risks insurance under multimodal CIP, but leaves sea-only CIF at a minimal limited coverage tier suited only for bulk commodities; buyers who fail to upgrade CIF coverage in writing face major unrecovered claims when containers suffer partial damage or non-covered perils.
+- **PROOF:** Vanijja | Trade Insights ("Choosing the Right Incoterms 2020", part 2) contrasting CIP's mandatory comprehensive all-risks insurance against CIF's basic limited coverage suitable only for bulk commodities. ([source](https://www.youtube.com/watch?v=pDz9gbNiO4o))
+
+### `OPS-121` — dap_destination_duty_demurrage (`PRIMARY`)
+- **DON'T:** DO NOT treat a DAP (Delivered at Place) shipment as duty-paid or delay arranging import customs clearance and duty funds before the cargo reaches destination.
+- **WHEN:** When importing goods under DAP where the seller arranges and pays transport all the way to the buyer's warehouse door.
+- **WHY:** Under DAP, the buyer still owes import clearance, import duties/taxes ($1,600 on a $20,000 machinery shipment), and physical truck unloading at the door; if duty money and customs brokerage are not ready upon arrival, the cargo stalls in customs and racks up daily port/terminal storage charges.
+- **PROOF:** Simply Shipping And Logistics ("Incoterms Explained", part 2) detailing a $20,000 Rotterdam machinery import under DAP where unpaid $1,600 duties stall cargo at arrival and grow storage charges while truck unloading remains the buyer's job. ([source](https://www.youtube.com/watch?v=d3bi8NfPCi8))
+
+### `OPS-122` — ddp_importer_of_record_catch (`PRIMARY`)
+- **DON'T:** DO NOT accept a foreign supplier's unusually cheap DDP (Delivered Duty Paid) quote without getting in writing how the seller will legally act as importer of record and pay destination duties.
+- **WHEN:** When an overseas supplier offers a low-priced DDP rate promising hassle-free door delivery with import customs and taxes included.
+- **WHY:** Many countries legally restrict or prohibit foreign non-resident sellers from acting as importer of record, making true DDP impossible; suppliers quoting artificially cheap DDP often cut corners on customs declarations or shift unannounced tax/clearance liability onto the buyer, causing border holds or legal exposure.
+- **PROOF:** Simply Shipping And Logistics ("Incoterms Explained", part 2) warning that in some countries a foreign seller cannot easily be the importer of record and advising importers to treat very cheap DDP with suspicion and get legal clearance mechanics in writing. ([source](https://www.youtube.com/watch?v=d3bi8NfPCi8))
+
+### `OPS-124` — cif_destination_port_charges_illusion (`PRIMARY`)
+- **DON'T:** DO NOT budget a CIF import assuming "freight paid to destination port" covers destination terminal handling, import customs clearance, duties, or final inland trucking.
+- **WHEN:** When a first-time importer orders sea freight under CIF and expects the supplier's CIF invoice to cover costs up to the buyer's warehouse.
+- **WHY:** CIF ends the seller's cost obligation at destination port arrival; on a $20,000 shipment, the buyer still faces ~$2,650 in unquoted destination port charges ($650), import duties ($1,600), and final delivery ($400), breaking landed-cost margins if unbudgeted.
+- **PROOF:** Simply Shipping And Logistics ("Incoterms Explained", part 2) warning "Freight paid to the port… is not delivered to your door" and itemizing $2,650 in remaining destination charges and duties on a $20,000 CIF shipment. ([source](https://www.youtube.com/watch?v=d3bi8NfPCi8))
+
+### `OPS-125` — incoterms_title_payment_scope (`PRIMARY`)
+- **DON'T:** NEVER rely on an Incoterms 2020 clause to establish legal transfer of ownership (title) or payment deadlines without separate explicit provisions in a written sales contract.
+- **WHEN:** When drafting international purchase contracts and assuming the chosen Incoterm governs when legal ownership passes or when invoices become due.
+- **WHY:** Incoterms strictly govern logistics responsibilities, transit risk transfer, and freight/duty cost allocation; they have zero legal effect on transfer of title or payment schedules, leaving parties exposed to ownership disputes, buyer insolvency claims, or payment defaults if a comprehensive sales contract is omitted.
+- **PROOF:** Vanijja | Trade Insights ("Choosing the Right Incoterms 2020", part 2) explicitly warning that Incoterms "absolutely do not transfer the legal ownership of your goods, and they do not establish your final payment deadlines" and must be backed by a comprehensive sales contract. ([source](https://www.youtube.com/watch?v=pDz9gbNiO4o))
+
+### `OPS-126` — dump_truck_financing_and_costing (`PRIMARY`)
+- **DON'T:** DO NOT finance or purchase a dump truck before earning your Class B CDL and budgeting for $4,500–$6,000 in monthly operating costs.
+- **WHEN:** When entering the dump truck business and seeking lender financing for a $45,000–$120,000 used or $200,000–$300,000+ new truck.
+- **WHY:** Lenders classify non-CDL buyers as investors rather than operators and charge higher interest rates on 10%-down loans; paired with ~$1,500/month notes, $500–$800 insurance, and $2,000–$3,000 diesel at 5–6 mpg, underpriced loads rapidly bleed the operation dry.
+- **PROOF:** Logrock ('Starting Your Dump Truck business NOW') breaks down Class B CDL lender rate penalties and real monthly operating math across used tri-axle and new dump trucks. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
+
+### `OPS-129` — commercial_dump_truck_insurance (`PRIMARY`)
+- **DON'T:** NEVER buy only the $750,000 FMCSA minimum auto liability policy or rely on general liability alone to insure a dump truck business.
+- **WHEN:** When binding commercial insurance for a dump truck operation before onboarding with general contractors or freight brokers.
+- **WHY:** Most contractors and brokers require $1 million auto liability, general liability policies exclude auto-related incidents, and neither replaces a totaled rig; spilling asphalt on a highway or injuring a subcontractor without properly layered auto, GL, physical damage, and workers' comp leaves cleanup and losses out of pocket and shuts the business down overnight.
+- **PROOF:** Logrock ('Starting Your Dump Truck business NOW', Step 4) highlights highway asphalt spills, subcontractor injury exclusions, and the $750k vs. $1M contractor threshold. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
+
+### `OPS-130` — dump_truck_load_acquisition (`PRIMARY`)
+- **DON'T:** DO NOT buy a dump truck before networking with local general contractors, excavators, and aggregate suppliers to secure direct loads.
+- **WHEN:** When launching a single-truck dump truck startup that relies on $160–$250 per-load revenue to cover fixed monthly debt.
+- **WHY:** Buying equipment without pre-committed work from the check-writer or steady city/county/state public projects leaves the $1,500+ loan note, insurance, and seasonal slowdowns eating cash before loads materialize—the number-one failure mode for new dump truck owners.
+- **PROOF:** Logrock ('Starting Your Dump Truck business NOW') identifies buying the truck before lining up direct contractor loads as the #1 cause of new carrier failure. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
+
+### `OPS-131` — contractor_dispatch_reliability (`PRIMARY`)
+- **DON'T:** NEVER no-show on a scheduled contractor haul after committing to a morning start time such as 6:00 a.m.
+- **WHEN:** When dispatched by general contractors, excavators, or aggregate suppliers on time-sensitive construction jobs.
+- **WHY:** Missing a committed 6:00 a.m. load permanently destroys trust with the contractor's dispatchers, causing them to blacklist your truck and never call you again, starving you of repeat direct-pay loads.
+- **PROOF:** Logrock ('Starting Your Dump Truck business NOW') cites 6:00 a.m. contractor no-shows as Mistake #1 that kills a dump truck business fastest. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
+
+### `OPS-132` — heavy_truck_preventive_maintenance (`PRIMARY`)
+- **DON'T:** NEVER skip daily pre-trip inspections or defer preventive maintenance on tires, brakes, and oil changes to cut short-term expenses.
+- **WHEN:** When operating a financed dump truck daily across heavy dirt, gravel, and asphalt construction hauls.
+- **WHY:** An avoidable mechanical breakdown pulls the truck off the road—halting the $5,000/week gross revenue stream while the monthly loan payment and insurance keep running, costing far more than scheduled preventive maintenance.
+- **PROOF:** Logrock ('Starting Your Dump Truck business NOW') warns against skipping daily pre-trips and tire/brake/oil PM while fixed loan payments continue. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
+
+### `OPS-134` — commercial_truck_route_navigation (`PRIMARY`)
+- **DON'T:** NEVER rely solely on a consumer smartphone GPS for commercial truck routing instead of a trucker GPS and pre-trip route planning.
+- **WHEN:** When navigating a full-length tractor-trailer through unfamiliar streets, intersections, or tight customer approaches.
+- **WHY:** Phone car-routing apps direct 18-wheelers down restricted turns and tight corners with no room to maneuver, forcing drivers into impossible backing situations where trailers run over stop signs and street infrastructure.
+- **PROOF:** Bonehead Truckers (Vol. 11) shows a Swift driver wedged at an intersection knocking over a stop sign after following phone GPS without trip planning or a trucker GPS. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-140` — box_truck_maintenance_history_due_diligence (`PRIMARY`)
+- **DON'T:** NEVER buy a used box truck based solely on exterior appearance, odometer mileage, or a test drive without verifying complete maintenance records for EGR cleanings, DPF services, and transmission services—not just oil changes.
+- **WHEN:** Evaluating a used commercial box truck for purchase as a new owner-operator or small fleet buyer.
+- **WHY:** Used truck sellers rarely volunteer deferred maintenance; skipped EGR and DPF servicing leaves carbon-clogged cooling passages that fail within months, producing a $5,600 EGR cooler replacement bill on top of $1,000 monthly truck payments and $1,200 insurance.
+- **PROOF:** Bigg Vic Tv ("The $50,000 mistake every box truck owner makes"): bought a good-looking box truck without maintenance records and suffered a restricted EGR cooler and plugged ports two months later, costing $5,600 at a Cummins dealership. ([source](https://www.youtube.com/watch?v=_N6_BVJLMi4))
+
+### `OPS-141` — commercial_truck_prepurchase_inspection (`PRIMARY`)
+- **DON'T:** DO NOT hire a passenger-car mechanic, relative, or generalist garage for a used box truck pre-purchase inspection instead of a Cummins dealership or dedicated commercial vehicle repair shop.
+- **WHEN:** Arranging a pre-purchase mechanical and diagnostics inspection before closing on a used commercial box truck.
+- **WHY:** Non-commercial mechanics lack heavy-duty diesel diagnostics and miss hidden emissions or powertrain wear such as restricted EGR coolers and plugged ports, transferring the previous owner's deferred $5,600+ dealership repair bills directly to the buyer.
+- **PROOF:** Bigg Vic Tv ("The $50,000 mistake every box truck owner makes"): warns against using "your cousin who works on cars" or a random shop and specifies taking prospective box trucks to a Cummins dealership or commercial vehicle specialist. ([source](https://www.youtube.com/watch?v=_N6_BVJLMi4))
+
+### `OPS-142` — box_truck_startup_maintenance_reserve (`PRIMARY`)
+- **DON'T:** NEVER launch a box truck operation with startup capital budgeted only for the monthly truck note and commercial insurance without reserving at least $5,000 for immediate maintenance in the first 6 months.
+- **WHEN:** Structuring working capital before putting a newly purchased used box truck into service, even after it passes a pre-purchase inspection.
+- **WHY:** Commercial trucks inevitably require unscheduled repairs early in ownership; when fixed costs already include obligations like a $1,000 truck note and $1,200 insurance, a single $5,600 emissions or drivetrain breakdown without a $5,000 reserve can force bankruptcy.
+- **PROOF:** Bigg Vic Tv ("The $50,000 mistake every box truck owner makes"): nearly went bankrupt two months in from a $5,600 repair atop $1,000 truck and $1,200 insurance bills, and stresses setting aside at least $5,000 for the first 6 months even if inspection passes. ([source](https://www.youtube.com/watch?v=_N6_BVJLMi4))
+
+### `OPS-146` — reefer_trailer_pretrip_verification (`PRIMARY`)
+- **DON'T:** NEVER hook and depart a distribution center with a refrigerated trailer (reefer) without verifying during pre-trip inspection that the refrigeration unit is working.
+- **WHEN:** Picking up a refrigerated trailer load at a distribution center dock before starting a delivery leg.
+- **WHY:** Leaving the yard with a malfunctioning reefer risks temperature excursion and ruined cargo on the road, whereas catching a broken unit during pre-trip keeps the truck at the facility for repair and qualifies the driver for documented delay pay (e.g., 2.5 hours / $35).
+- **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible", Walmart DC 6096 day-one dispatch): the driver inspected a newly assigned reefer trailer during pre-trip, discovered it was broken before leaving, and collected $35 in delay fees for the 2.5-hour wait. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
+
+### `OPS-147` — driver_compensation_accessorial_structure (`PRIMARY`)
+- **DON'T:** DO NOT take a regional or multi-stop delivery driving job compensated strictly per mile without itemized pay for live unloads, hooks/drops, detention delays, urban bridge choke points, and overnight layovers.
+- **WHEN:** Evaluating a carrier pay package for regional store-delivery routes involving vendor-congested docks, live unloads, or urban bridges.
+- **WHY:** Per-mile-only pay leaves drivers uncompensated during morning vendor dock congestion, multi-hour equipment delays, and bridge traffic; itemized accessorials ($12.50 live unload, $14/hr delay after 45 min, $10 hook, $11.50 drop, $42 layover, $50 bridge fee) prevent dead hours from collapsing daily earnings.
+- **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible"): contrasts pure mileage pay ($0.55/mile over 405 miles) with Walmart's itemized pay adding $10 hooks, $11.50 drops, $1.50 arrivals, $12.50 live unloads, $14/hr delays after 45 minutes, $42 layovers, and $50 Throgs Neck Bridge fees. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
+
+### `OPS-148` — leased_on_owner_operator_1099_trap (`PRIMARY`)
+- **DON'T:** DO NOT sign on as a 1099 independent contractor / leased-on "owner-operator" for an asset-light logistics company expecting agreed per-mile or hourly rates to match W-2 company driver net pay.
+- **WHEN:** Choosing between a W-2 private fleet position and a 1099 leased-on contractor arrangement with an asset-light carrier (such as XPO Logistics).
+- **WHY:** Asset-light carriers avoid employee benefits, commercial insurance, maintenance, and fuel expenses while retaining authority to cut contractor fleets with minimal red tape, leaving 1099 leased drivers absorbing variable operating costs out of flat per-mile or hourly fees.
+- **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible"): reports 45% of 1.7M owner-operators (765,000 drivers, over 20% of the 3.5M US workforce) lease to motor carriers, detailing XPO Logistics' asset-light 1099 model shifting insurance, maintenance, gas, and benefit costs onto drivers. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
+
 ### `OPS-035` — aviation_operations (`ENCYC`)
 - **DON'T:** DO NOT restrict crew resource management training and safety communication solely to pilots and flight engineers while excluding cabin crew.
 - **WHEN:** Commercial multi-crew passenger operations coordinating abnormal or emergency situations across the flight deck and cabin.
@@ -565,7 +859,7 @@
 - **WHY:** Human and organizational defenses inevitably contain random weaknesses ("holes"); without distinct, independent defensive layers stacked behind the first, a single lapse lets a threat propagate directly into system failure.
 - **PROOF:** James T. Reason's Swiss cheese model ("cumulative act effect") demonstrates that every defensive slice contains randomly placed and sized holes, requiring different types of layered defenses behind one another to stop a lapse from becoming a realized accident. ([source](https://en.wikipedia.org/wiki/Swiss_cheese_model))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `OPS-044` — aviation_human_factors (`PRIMARY`)
 - **DON'T:** DO NOT design primary cockpit flight instruments or night-mode displays as dark markings on bright white backgrounds.
@@ -584,6 +878,24 @@
 - **WHEN:** Operating a time-critical central sorting operation where every nightly batch must finish before outbound dispatch deadlines and hourly wages reward slower completion.
 - **WHY:** Hourly pay creates a direct financial incentive for workers to stretch the shift for extra wages; moral appeals cannot override economic reinforcement, delaying the entire downstream delivery network until incentives reward shift completion.
 - **PROOF:** Charlie Munger speech "The Psychology of Human Misjudgement": Federal Express failed to clear its nightly central package sort on time despite moral persuasion while paying night workers by the hour, and only solved the breakdown when it switched to paying by the shift. ([source](https://www.youtube.com/watch?v=pqzcCfUglws))
+
+### `OPS-123` — cross_incoterm_quote_comparison (`PRIMARY`)
+- **DON'T:** NEVER compare supplier unit quotes across different Incoterms (such as EXW vs. FOB vs. CIF vs. DDP) and award the order to the lowest headline number.
+- **WHEN:** During supplier sourcing and bid evaluation when competing factory quotes bundle different legs of origin trucking, freight, insurance, destination handling, and duty.
+- **WHY:** An EXW quote strips out ~$5,020 in downstream logistics and duty on a $20,000 Shanghai-to-Rotterdam machinery order ($450 origin trucking/export, $1,800 ocean freight, $120 insurance, $650 destination handling, $400 delivery, $1,600 duty); picking the lowest EXW price hides identical total landed cost while dumping maximum operational risk onto the buyer.
+- **PROOF:** Simply Shipping And Logistics ("Incoterms Explained", part 2) breaking down exact December 2026 illustrative landed costs across EXW, FOB, CIF, DAP, and DDP for a $20,000 Shanghai-to-Rotterdam shipment and warning "Never compare an EXW price with a DDP price." ([source](https://www.youtube.com/watch?v=d3bi8NfPCi8))
+
+### `OPS-136` — winter_driving_risk_calibration (`PRIMARY`)
+- **DON'T:** NEVER let 'super-trucker' ego or peer pressure push you out of the truck stop onto icy highways or above safe speed for winter conditions.
+- **WHEN:** When severe winter storms, freezing rain, or black-ice patches coat highway lanes and ramps.
+- **WHY:** Overconfident drivers trying to prove they are 'real truckers' instead of parking at the truck stop hit hidden ice patches too fast for conditions, losing traction and spinning or jackknifing across lanes.
+- **PROOF:** Bonehead Truckers (Vol. 11) calls out 'Billy big-rigger / super trucker' winter overconfidence and shows an Oklahoma Pepsi truck losing control on ice from driving too fast for conditions. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-149` — private_fleet_surveillance_tradeoff (`PRIMARY`)
+- **DON'T:** DO NOT enter a high-paying W-2 corporate private fleet expecting traditional open-road autonomy without continuous electronic tracking, dash-cam surveillance, and strict pre-trip compliance oversight.
+- **WHEN:** Transitioning from independent or lightly supervised trucking into a structured corporate private fleet such as Walmart's.
+- **WHY:** Large private fleets trade competitive pay and 5-on/2-off predictability for tight operational control—including tracking tablets across 9,000 trucks, dash cams, and close pre-trip monitoring—causing rapid burnout and friction for drivers expecting hands-off independence.
+- **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible"): documents Walmart installing tracking tablets in 9,000 trucks in 2022 alongside dash cams and suspected pre-trip monitoring, creating privacy and micromanagement tension despite six-figure earning potential. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
 
 ### `OPS-047` — operations_economics (`ENCYC`)
 - **DON'T:** DO NOT factor unrecoverable retrospective expenditures (sunk costs) into future repair, continuation, or capital-allocation decisions.

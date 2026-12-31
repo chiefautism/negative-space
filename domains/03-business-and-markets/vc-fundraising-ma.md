@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`132` constraints)
+# Venture Capital, Boards & M&A (`165` constraints)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
 
 ### `VC-001` — bankruptcy_asset_carveouts (`PRIMARY`)
 - **DON'T:** Do not assume a day-one Chapter 11 stalking-horse Asset Purchase Agreement will absorb every subsidiary in the filing debtor group.
@@ -269,6 +269,48 @@
 - **WHY:** The open-source right to download, install, and run code generates no legal obligation for maintainers or free-service operators to supply future updates, security patches, or server access. Without a signed commercial contract guaranteeing service, the upstream operator is legally free to firewall your business off at any time.
 - **PROOF:** HN Veteran Arnt in 'Automattic–WP Engine Term Sheet' (HN id=41718485), explaining that WP Engine's right to download and run WordPress creates zero legal duty for upstream maintainers or free-service operators to supply security updates or refrain from firewalling them off absent a contract. ([source](https://news.ycombinator.com/item?id=41718485))
 
+### `VC-150` — ma_contract_assignability (`PRIMARY`)
+- **DON'T:** DO NOT launch a business sale without auditing all key customer, supplier, and property contracts for assignability restrictions and change-of-control consent clauses.
+- **WHEN:** When preparing a company whose revenue or operations rely on third-party commercial contracts for a share sale or asset sale.
+- **WHY:** Change-of-control clauses in share sales or non-assignment clauses in asset sales give counterparties a veto or termination right at closing, allowing critical revenue or supply contracts to collapse unless consents are secured in advance.
+- **PROOF:** LegalVision M&A webinar: practitioners emphasize checking whether key customer, supplier, and employment/contractor agreements are written, assignable, and contain change-of-control provisions or upcoming renewals before going to market. ([source](https://www.youtube.com/watch?v=_xD3DJdlFPI))
+
+### `VC-152` — uk_regulatory_ma_screening (`PRIMARY`)
+- **DON'T:** DO NOT treat an M&A transaction solely as a commercial valuation exercise without screening for UK National Security and Investment Act 2021 foreign-buyer rules and sector regulators.
+- **WHEN:** When selling a UK business in regulated sectors (financial services, education, tech/AI) or engaging overseas buyers and investors.
+- **WHY:** Foreign-investment screening under the NSI Act 2021 and mandatory approvals from sector regulators like the FCA or Ofsted can block or materially delay completion regardless of buyer-seller price agreement, destroying deal certainty.
+- **PROOF:** LegalVision M&A webinar: practitioners note that the UK National Security and Investment Act 2021 introduced mandatory foreign-investment screening alongside sector regulators such as the FCA in financial services and Ofsted/Department for Education in education. ([source](https://www.youtube.com/watch?v=_xD3DJdlFPI))
+
+### `VC-153` — ma_debt_and_security_release (`PRIMARY`)
+- **DON'T:** DO NOT enter due diligence with undocumented related-party loans, leases, or third-party bank security charges without pre-arranging lender release consents.
+- **WHEN:** When a sell-side company carries bank facilities, property leases, shareholder/related-party loans, or registered charges over company assets.
+- **WHY:** Buyers require clean title free of legacy charges at closing; missing loan documentation or slow third-party lender release authorizations freeze completion mechanics and force last-minute escrow or price holdbacks.
+- **PROOF:** LegalVision M&A webinar: practitioners warn that unrecorded debt, property leases, related-party loans, and unreleased third-party bank security routinely cause major completion delays when consents are sought too late. ([source](https://www.youtube.com/watch?v=_xD3DJdlFPI))
+
+### `VC-155` — acquisition_cashflow_underwriting (`PRIMARY`)
+- **DON'T:** DO NOT treat seller-presented EBIT or unverified owner add-backs as cash flow available for acquisition debt service without deducting taxes, working capital, maintenance capex, leases, and owner-replacement cost.
+- **WHEN:** When underwriting cash flow for a leveraged or seller-financed business acquisition from broker financials.
+- **WHY:** EBIT ignores cash outflows for corporate taxes, working capital swings, maintenance capital expenditure, lease obligations, and the market salary needed to replace a departing operator, causing real debt-service capacity to fall sharply below headline EBIT.
+- **PROOF:** Quiet Acquirer ('How to Buy a Business Without Paying for It All Upfront'): warns buyers to reconcile EBIT to 3 years of annual accounts, reject unverified seller adjustments, and price in replacing an operationally essential owner plus taxes, leases, and capex. ([source](https://www.youtube.com/watch?v=crwuCkSpL-I))
+
+### `VC-156` — acquisition_debt_stress_testing (`PRIMARY`)
+- **DON'T:** DO NOT structure acquisition debt near a 1.0x DSCR or underwrite repayments that only work in an optimistic forecast without stress-testing a 10% sales drop, margin compression, late customer payments, and loss of a major customer.
+- **WHEN:** When sizing senior bank debt and seller notes during acquisition financing modeling.
+- **WHY:** At ~1.0x DSCR any normal operational shock—a 10% revenue dip, customer churn, margin squeeze, or AR collection delay—pushes cash flow below scheduled principal and interest, triggering lender default, asset seizure, and personal guarantee liability.
+- **PROOF:** Quiet Acquirer ('How to Buy a Business Without Paying for It All Upfront'): contrasts 1.0x DSCR (zero cushion) against a €160k cash flow / €130k debt service (~1.23x) example and warns that aggressive seller notes or forecasts failing downside stress tests trigger default clauses and personal guarantee enforcement. ([source](https://www.youtube.com/watch?v=crwuCkSpL-I))
+
+### `VC-157` — acquisition_working_capital_funding (`PRIMARY`)
+- **DON'T:** DO NOT rely on asset-based financing to cover goodwill or 100% of the purchase price, and NEVER close without separately reserving cash for post-closing payroll, inventory, suppliers, working capital, and transaction fees.
+- **WHEN:** When assembling a multi-source capital stack (bank/asset debt, seller note, partner equity) for an acquisition with limited buyer cash.
+- **WHY:** Asset lenders hair-cut or exclude goodwill leaving an equity funding gap, and even a fully funded purchase price starves the business of liquidity on day one when payroll, suppliers, inventory restocking, and legal/tax closing fees hit immediately.
+- **PROOF:** Quiet Acquirer ('How to Buy a Business Without Paying for It All Upfront'): explains that asset financing only lends against eligible tangible assets (excluding goodwill) and cites forgetting immediate post-close working capital and professional fees as one of the four fatal acquisition mistakes. ([source](https://www.youtube.com/watch?v=crwuCkSpL-I))
+
+### `VC-159` — earnout_and_deferred_consideration (`PRIMARY`)
+- **DON'T:** DO NOT sign deferred consideration or earn-out terms without explicitly specifying payment due dates, clear auditable performance metrics, and contractual remedies if conditions are missed.
+- **WHEN:** When bridging a buyer-seller valuation gap using deferred payments or contingent earn-out structures.
+- **WHY:** Ambiguous earn-out metrics (such as undefined EBITDA or discretionary adjustments) and missing default/shortfall clauses invite post-closing manipulation allegations and expensive litigation between buyer and seller.
+- **PROOF:** Quiet Acquirer ('How to Buy a Business Without Paying for It All Upfront'): emphasizes that deferred consideration contracts must specify exact due dates and failure consequences, and earn-outs require auditable metrics to avoid post-closing disputes. ([source](https://www.youtube.com/watch?v=crwuCkSpL-I))
+
 ### `VC-002` — board_governance (`ENCYC`)
 - **DON'T:** DO NOT profit from a fiduciary role or enter a transaction with a conflict of duty without explicit informed consent from the principal.
 - **WHEN:** Serving as a corporate director, trustee, asset/pension manager, or financial adviser holding entrusted control over beneficiaries' assets or interests.
@@ -389,7 +431,7 @@
 - **WHY:** Liquidation preferences create a senior payout queue requiring preferred investors' invested capital to be returned first; common holders receive distributions only from residual proceeds remaining after senior preference claims are satisfied.
 - **PROOF:** Venture finance liquidation preferences queue investor claims so preferred investors receive their investment money back first before other company owners in a sale, public offering, dividend, or liquidation event. ([source](https://en.wikipedia.org/wiki/Liquidation_preference))
 
-## Tier A — Empirical Failure Modes & Postmortems (52)
+## Tier A — Empirical Failure Modes & Postmortems (74)
 
 ### `VC-032` — board_governance (`PRIMARY`)
 - **DON'T:** DO NOT raise institutional VC funding expecting to keep 100% of your CEO time focused on building the product and company.
@@ -673,6 +715,138 @@
 - **WHY:** Because faking can actually succeed in closing 1–2 rounds, the founder gets locked into burning years of their own time riding an unviable company down to eventual collapse instead of fixing or pivoting early.
 - **PROOF:** Paul Graham ('Before the Startup') warns that persuasive founders can fool investors for one or even two funding rounds despite a flat usage graph, but doing so only traps them into wasting years riding a doomed company down. ([source](https://paulgraham.com/before.html))
 
+### `VC-133` — qoe_diligence_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT delay launching Quality of Earnings (QofE) financial diligence behind legal drafting or other workstreams after signing an LOI.
+- **WHEN:** Immediately after executing a Letter of Intent (LOI) on a small-to-lower-middle-market business acquisition.
+- **WHY:** The Quality of Earnings review is the workstream most likely to uncover deal-killing misstatements; running it late means you burn substantial legal and advisory fees and weeks of time before discovering the deal is unviable.
+- **PROOF:** Chris Barrett, CPA (Midwest CPA) in "How Can Financial Due Diligence Help YOU as a Business Buyer?" explains kicking off QofE right after LOI so fatal deals die early before racking up other fees. ([source](https://www.youtube.com/watch?v=4M7DHFNu70k))
+
+### `VC-134` — proof_of_cash_reconciliation (`PRIMARY`)
+- **DON'T:** DO NOT accept seller-exported QuickBooks files or accounting summaries without running a proof-of-cash reconciliation against bank statements, tax returns, sales invoices, and payroll records.
+- **WHEN:** During financial due diligence data gathering on an acquisition target, especially when denied direct read access to the seller's accounting system.
+- **WHY:** Seller-provided accounting downloads frequently diverge from actual cash movement due to unrecorded adjustments, misclassifications, or errors, masking missing revenue, unrecorded expenses, or tax discrepancies.
+- **PROOF:** Chris Barrett, CPA (Midwest CPA) details reconciling QuickBooks data via proof of cash against bank statements, tax returns, sales invoicing systems, and payroll systems to validate source accuracy. ([source](https://www.youtube.com/watch?v=4M7DHFNu70k))
+
+### `VC-135` — ebitda_addback_verification (`PRIMARY`)
+- **DON'T:** NEVER accept seller-proposed EBITDA or SDE add-backs at face value without stress-testing the calculation methodology, substantiating documentation, and lender bank acceptance.
+- **WHEN:** Evaluating normalized earnings and valuation multiples on a target company whose broker or seller has presented adjusted EBITDA.
+- **WHY:** Unsupported or aggressive add-backs inflate apparent cash flow, causing you to overpay on the multiple and fail underwriting when the acquisition lender's bank rejects those adjustments during financing.
+- **PROOF:** Chris Barrett, CPA (Midwest CPA) warns that QofE providers must stress-test seller EBITDA adjustments for methodology, underlying support, and whether the lending bank will actually accept them. ([source](https://www.youtube.com/watch?v=4M7DHFNu70k))
+
+### `VC-136` — debt_like_unearned_revenue (`PRIMARY`)
+- **DON'T:** DO NOT exclude debt-like liabilities—especially unearned revenue collected pre-close for undelivered goods or services—from the purchase price deduction.
+- **WHEN:** Structuring purchase price adjustments and closing balance sheet definitions in an M&A transaction where customers prepay deposits or retainers.
+- **WHY:** The seller pockets the customer cash before closing while you inherit the binding operational obligation and fulfillment cost post-closing, effectively forcing you to pay twice unless compensated dollar-for-dollar.
+- **PROOF:** Chris Barrett, CPA (Midwest CPA) highlights unearned revenue as the most frequent hidden debt-like item where the seller took the cash pre-close and the buyer must fulfill the product or service afterward. ([source](https://www.youtube.com/watch?v=4M7DHFNu70k))
+
+### `VC-137` — net_working_capital_peg (`PRIMARY`)
+- **DON'T:** NEVER finalize enterprise value or close a business purchase without establishing a QofE-derived normalized Net Working Capital (NWC) peg and a closing true-up mechanism.
+- **WHEN:** Negotiating purchase price terms from LOI through definitive purchase agreement drafting on an operating company acquisition.
+- **WHY:** Without a normalized NWC benchmark and closing true-up, a seller can drain receivables or defer payables before close, leaving the new owner starved of operating liquidity and forced to inject unexpected cash on day one.
+- **PROOF:** Chris Barrett, CPA (Midwest CPA) identifies normalized working capital and its closing true-up mechanism as one of the three core components of purchase price, noting post-LOI QofE often reveals LOI pegs were wrong. ([source](https://www.youtube.com/watch?v=4M7DHFNu70k))
+
+### `VC-138` — purchase_agreement_financial_drafting (`PRIMARY`)
+- **DON'T:** DO NOT keep Quality of Earnings findings siloed from legal counsel; translate NWC formulas, debt-like item definitions, and earn-out or forgivable seller-note mechanics directly into the purchase agreement.
+- **WHEN:** Transitioning from financial due diligence into drafting and negotiating the definitive Asset or Stock Purchase Agreement.
+- **WHY:** Vague or non-specific legal definitions let sellers dispute post-closing working capital true-ups, exclude legitimate debt-like deductions, or game earn-out and seller-note forgiveness calculations.
+- **PROOF:** Chris Barrett, CPA (Midwest CPA) advises having the QofE provider work directly with the buyer's M&A attorney to draft exact NWC, true-up, debt-like item, and earn-out/seller-note terms into the purchase agreement. ([source](https://www.youtube.com/watch?v=4M7DHFNu70k))
+
+### `VC-141` — capex_depreciation_addback_trap (`PRIMARY`)
+- **DON'T:** NEVER add back depreciation to EBITDA when valuing equipment-heavy businesses that must replace core production machinery on a fixed multi-year cycle (such as every 5 years).
+- **WHEN:** Normalizing earnings and reviewing broker/seller add-back schedules for capital-intensive businesses like commercial printing or manufacturing.
+- **WHY:** Treating mandatory equipment depreciation as a non-cash add-back artificially inflates sustainable cash flow, masking recurring heavy capital expenditures that will consume real operating cash to keep the business running.
+- **PROOF:** Anish (Business with Anesh) cites a commercial t-shirt printing acquisition target that heavily added back equipment depreciation even though machines had to be replaced every 5 years, making depreciation a real ongoing cost. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-142` — change_of_control_contract_audit (`PRIMARY`)
+- **DON'T:** DO NOT assume top customer contracts, supplier agreements, or commercial property leases survive an ownership transfer; inspect every clause for change-of-control termination or rent-reset triggers.
+- **WHEN:** Conducting legal and contract due diligence on an acquisition target reliant on key accounts, exclusive licenses, or capped-rent real estate.
+- **WHY:** A change-of-control clause can instantly void a foundational customer contract or reset a rent-controlled lease to market rates at closing, wiping out 30–40% of revenue or exploding fixed occupancy costs overnight.
+- **PROOF:** Anish (Business with Anesh) recounts nearly buying an e-commerce supplement brand until contract review revealed that the single customer generating 30–40% of revenue had a contract expiring automatically if the business was sold. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-143` — recurring_revenue_quality_audit (`PRIMARY`)
+- **DON'T:** DO NOT accept a seller's "recurring revenue" figure without verifying underlying contracts and fulfillment expenses to confirm it is not disguised one-time project work.
+- **WHEN:** Evaluating revenue quality and multi-year financial statements (3–5 years of P&Ls and tax returns) on an acquisition target.
+- **WHY:** One-time projects mislabeled as recurring revenue create a sharp post-close revenue cliff, while undisclosed fulfillment costs tied to that revenue erode expected gross margins and debt-service coverage.
+- **PROOF:** Anish (Business with Anesh) warns buyers to inspect whether claimed recurring revenue is actually one-time project revenue or carries hidden associated costs that sellers and brokers omit from asking-price multiples. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-144` — granular_multiyear_financial_tieout (`PRIMARY`)
+- **DON'T:** DO NOT review only summary annual totals; audit 3 to 5 years of tax returns, P&Ls, and cash flows down to monthly and daily breakups reconciled against bank statements.
+- **WHEN:** Verifying financial integrity and revenue/expense trends on a small or mid-market acquisition whose asking price rests on seller-accountant statements.
+- **WHY:** Annual totals conceal deteriorating recent trends, seasonal cash crunches, and personal expenses run through the business, whereas daily-to-monthly rollups compared against bank statements expose mismatches immediately.
+- **PROOF:** Anish (Business with Anesh) advises drilling through 3–5 years of returns, P&Ls, and cash flows—sometimes to daily breakups matching monthly and yearly totals and bank statements—because figures frequently fail to line up. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-145` — customer_concentration_relationship_risk (`PRIMARY`)
+- **DON'T:** NEVER buy at a standard multiple when one or two customers account for most of the revenue or operate on handshake relationships without signed, transferable contracts.
+- **WHEN:** Assessing customer and market risk across the top 10 accounts during commercial due diligence.
+- **WHY:** If revenue hinges on personal rapport with the outgoing owner and lacks binding contracts, key accounts frequently churn or demand steep discounts after ownership changes, collapsing cash flow in leveraged deals.
+- **PROOF:** Anish (Business with Anesh) flags missing signed contracts, two or more customers making up most revenue, and purely relationship-based buying as major deal red flags requiring verification that customers will stay with a new owner. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-146` — independent_lien_tax_litigation_search (`PRIMARY`)
+- **DON'T:** DO NOT rely on seller disclosures for clean legal title; independently search corporate registries, small claims courts, and tax authorities (IRS/CRA) for liens, tax arrears, and pending lawsuits.
+- **WHEN:** Performing legal and corporate due diligence prior to closing a business acquisition or asset purchase.
+- **WHY:** Undisclosed tax debts, UCC/corporate liens, or brewing lawsuits can encumber acquired assets or trigger post-closing successor liability that wipes out buyer equity.
+- **PROOF:** Anish (Business with Anesh) specifically instructs buyers to verify ownership, search corporate registries and small claims courts for liens or active litigation, and check for unpaid IRS or CRA obligations. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-147` — key_person_and_turnover_diligence (`PRIMARY`)
+- **DON'T:** DO NOT close an acquisition without interviewing key employees and auditing documented SOPs to verify the business is neither experiencing high turnover nor dependent on staff planning to exit.
+- **WHEN:** Evaluating operational continuity and team stability before completing a change-of-control acquisition.
+- **WHY:** If institutional knowledge lives in a few pivotal employees rather than written SOPs—and those employees are quitting or unwilling to stay under new ownership—daily operations stall immediately post-close.
+- **PROOF:** Anish (Business with Anesh) identifies high employee turnover, constant quitting by key staff, lack of clear SOPs, and failing to interview key employees about post-sale retention as critical operational failures. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-148` — software_vendor_lockin_diligence (`PRIMARY`)
+- **DON'T:** NEVER skip technology, software-dependency, and cybersecurity diligence on traditional non-tech businesses; audit vendor lock-in, licensing fees, software currency, and vendor shutdown risk.
+- **WHEN:** Reviewing operational systems and IT infrastructure for either tech companies or brick-and-mortar service/product businesses.
+- **WHY:** Traditional companies often depend heavily on outdated or single-vendor software whose sudden fee hikes, vendor shutdown, or cybersecurity breach can halt order fulfillment or billing post-acquisition.
+- **PROOF:** Anish (Business with Anesh) emphasizes that even everyday traditional businesses rely heavily on software and warns buyers to audit software currency, ongoing usage fees, vendor failure contingencies, and cybersecurity exposure. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-149` — uk_ma_sell_side_readiness (`PRIMARY`)
+- **DON'T:** DO NOT wait until an unsolicited buyer approaches your company to begin financial, legal, and operational deal-readiness preparation.
+- **WHEN:** When a founder plans an eventual exit, recapitalization, or succession but has not yet entered active buyer negotiations.
+- **WHY:** Unverified EBITDA, messy working-capital records, missing contracts, and tax issues uncovered mid-process create a preparation gap that buyers use to re-trade price or abandon the deal when fixes take longer than the transaction timeline allows.
+- **PROOF:** LegalVision M&A webinar ('Demystifying M&A: What Every UK Business Owner Should Know'): practitioners warn that most businesses only start preparing once approached, which leaves a preparation gap that comes too late and directly depresses business valuation during diligence. ([source](https://www.youtube.com/watch?v=_xD3DJdlFPI))
+
+### `VC-151` — cross_border_tax_structuring (`PRIMARY`)
+- **DON'T:** DO NOT sell or reorganize a multi-entity or international corporate group without pre-transaction tax and legal structuring review.
+- **WHEN:** When a target company sits inside a multi-entity corporate group or has cross-border subsidiaries ahead of an exit.
+- **WHY:** Untangling intercompany structures or overseas entities on the fly triggers avoidable capital gains, stamp, or cross-border tax liabilities at completion and creates legal defects that stall buyer closing conditions.
+- **PROOF:** LegalVision M&A webinar: practitioners highlight that businesses embedded in larger groups or holding overseas entities risk getting hit with a huge unexpected tax bill at transaction close if structural and tax advice is skipped beforehand. ([source](https://www.youtube.com/watch?v=_xD3DJdlFPI))
+
+### `VC-154` — ma_ip_and_client_concentration (`PRIMARY`)
+- **DON'T:** DO NOT assume brand assets, intellectual property, or single-client revenue will survive buyer diligence if IP registration and key-person dependencies are undocumented.
+- **WHEN:** When preparing a founder-led or brand/IP-heavy business where one client or key employee drives disproportionate value.
+- **WHY:** If the company cannot legally prove IP ownership or demonstrate continuity if a single client or key person departs post-close, buyers slash valuation multiples, demand heavy earn-outs, or walk away during operational diligence.
+- **PROOF:** LegalVision M&A webinar: practitioners flag undocumented/unregistered brand and IP ownership, unmitigated key-person risk, and dependence on a single key client as severe due-diligence red flags. ([source](https://www.youtube.com/watch?v=_xD3DJdlFPI))
+
+### `VC-160` — acquisition_valuation_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT treat the seller's asking price as proof of business value when anchoring your acquisition offer.
+- **WHEN:** When evaluating a brokered or off-market business for sale before submitting an initial price indication.
+- **WHY:** Asking prices routinely embed seller optimism, unverified add-backs, and unpriced concentration or capex risks; anchoring to the asking price leads to overpaying relative to actual financeable earnings and risk-adjusted market evidence.
+- **PROOF:** Quiet Acquirer ('How to Buy a Business Without Paying for It All Upfront'): lists treating asking price as proof of value as one of the four critical buyer mistakes, instructing buyers to start from 3 years of reconciled accounts, management accounts, debt schedules, and customer concentration instead. ([source](https://www.youtube.com/watch?v=crwuCkSpL-I))
+
+### `VC-161` — staged_ma_due_diligence (`PRIMARY`)
+- **DON'T:** DO NOT commission full post-Heads-of-Terms professional due diligence before collecting and screening high-level financial data pre-Heads-of-Terms.
+- **WHEN:** When progressing an acquisition target from initial outreach toward a Letter of Intent / Heads of Terms.
+- **WHY:** Engaging third-party financial and legal DD teams before verifying baseline financials burns tens of thousands in sunk advisory fees, creates deal fatigue, and damages seller relationships when fundamental deal-breakers emerge late.
+- **PROOF:** Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): describes using staged due diligence prior to any financial offer or Heads of Terms so the buyer does not spend £50k on advisors to discover a £5M deal does not work. ([source](https://www.youtube.com/watch?v=zuR5e4oE1I4))
+
+### `VC-162` — quality_of_earnings_red_flags (`PRIMARY`)
+- **DON'T:** DO NOT dismiss pre-NDA owner remarks like 'my accountant handles all the numbers' or ignore rising EBITDA paired with falling cash and aggressive revenue recognition.
+- **WHEN:** During initial seller discovery calls and early Quality of Earnings / working-capital review.
+- **WHY:** Owner detachment signals fragile financial controls, while diverging EBITDA and cash flow exposes aggressive revenue recognition, uncollectible receivables, or hidden working-capital drains that make reported profits non-existent in cash.
+- **PROOF:** Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): explains that due diligence starts on first calls before NDAs/data rooms, flagging owners who do not know their numbers as weak-process risks and rising EBITDA with falling cash as a core Quality of Earnings red flag. ([source](https://www.youtube.com/watch?v=zuR5e4oE1I4))
+
+### `VC-163` — ma_risk_allocation_structuring (`PRIMARY`)
+- **DON'T:** DO NOT pay a flat fixed cash price when diligence uncovers high customer concentration, specific legal liabilities, or working-capital volatility instead of structuring earn-outs, specific SPA indemnities, or completion-accounts adjustments.
+- **WHEN:** When translating financial and legal due diligence findings into the Share Purchase Agreement (SPA) and purchase price mechanism.
+- **WHY:** Failing to tie discovered risks to specific contractual protections leaves the buyer absorbing 100% of post-close customer attrition, pre-close legal claims, or seasonal working-capital shortfalls out of pocket after losing all negotiation leverage.
+- **PROOF:** Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): details mapping DD findings directly into deal structure—tying high customer concentration to earn-outs, identified legal risks to specific SPA indemnities, and working-capital volatility to completion accounts. ([source](https://www.youtube.com/watch?v=zuR5e4oE1I4))
+
+### `VC-165` — operational_owner_dependency_diligence (`PRIMARY`)
+- **DON'T:** DO NOT close an acquisition without operationally testing what breaks if the owner is removed tomorrow and what breaks if business volume doubles.
+- **WHEN:** During commercial and operational due diligence on a founder-operated business before committing to final purchase terms.
+- **WHY:** Undocumented tribal knowledge, undocumented processes, subcontractor bottlenecks, and hidden capacity ceilings cause operations to stall immediately when the owner steps back or fail catastrophically when post-acquisition growth initiatives increase volume.
+- **PROOF:** Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): states his operational DD bar is testing key-person risk, procedures, subcontractors, and capacity constraints against 'if I remove the owner tomorrow, what actually happens?' and 'what breaks if volume doubles?'. ([source](https://www.youtube.com/watch?v=zuR5e4oE1I4))
+
 ### `VC-034` — Bridge Financing (`ENCYC`)
 - **DON'T:** DO NOT enter a fast-close, light-documentation bridge loan carrying cross-collateralization and a lower loan-to-value (LTV) ratio unless the follow-on 'take-out' financing is highly certain.
 - **WHEN:** Interim borrowing prior to permanent capitalization where the lender imposes cross-collateralization and reduced LTV thresholds.
@@ -703,7 +877,7 @@
 - **WHY:** Technological substitution of the core distribution channel (broadband replacing dial-up) rapidly shrinks the acquirer's subscriber base and operating relevance after closing, destroying the equity currency used to justify the merger.
 - **PROOF:** AOL (over 20 million dial-up consumers in 2000) purchased Time Warner for stock in 2001 in the largest merger in US history, then shrank rapidly as dial-up declined and broadband rose, leading to a 2009 spin-off. ([source](https://en.wikipedia.org/wiki/AOL))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (16)
+## Tier B — Behavioral, Cognitive & Social Mechanics (20)
 
 ### `VC-053` — board_governance (`PRIMARY`)
 - **DON'T:** DO NOT design corporate governance so the CEO faces zero board-level accountability or termination threat.
@@ -800,3 +974,27 @@
 - **WHEN:** Weighing the personal opportunity cost of founding a startup or planning executive capacity beyond initial product-market fit.
 - **WHY:** Success locks the founder into an all-consuming multi-year or decade-long commitment where problems only change scale—from broken apartment air conditioners to London office construction delays—while escalating CEO-only crises never stop arriving.
 - **PROOF:** Paul Graham ('Before the Startup') cites founders of Y Combinator's biggest successes and Google CEO Larry Page—where even a one-week vacation accumulates a week-long backlog of CEO-only crises—concluding that the total volume of worry never decreases and often increases. ([source](https://paulgraham.com/before.html))
+
+### `VC-139` — post_loi_retrade_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT attempt to retrade an agreed LOI purchase price on informal buyer objections; anchor every price or NWC reduction in a documented third-party QofE report.
+- **WHEN:** Renegotiating purchase price or deal terms after post-LOI diligence uncovers lower EBITDA, higher risk flags, or larger working capital needs.
+- **WHY:** Sellers view unsupported price cuts as bad-faith bargaining and walk away, whereas objective third-party findings on EBITDA shortfalls or NWC variances shift negotiating leverage and substantially raise retrade success.
+- **PROOF:** Chris Barrett, CPA (Midwest CPA) notes that retrading a deal after uncovering lower EBITDA or different NWC requirements is far more likely to succeed when backed by a detailed third-party QofE analysis. ([source](https://www.youtube.com/watch?v=4M7DHFNu70k))
+
+### `VC-140` — emotional_diligence_omission (`PRIMARY`)
+- **DON'T:** DO NOT skip or skimp on paid third-party due diligence (CPA, external audit, and M&A counsel) because you trust a likable seller or fear spooking the deal.
+- **WHEN:** Evaluating an attractive small-to-midsize acquisition where rapport with the founder makes the numbers seem clean at first glance.
+- **WHY:** Sellers rarely disclose every operational or financial flaw voluntarily, and avoiding verification to preserve deal excitement exposes buyers to six- or seven-figure unrecoverable losses after closing.
+- **PROOF:** Anish (Business with Anesh) in "This M&A Due Diligence Cost Me Millions" warns that buyers who refuse to pay for diligence out of trust or fear of killing the deal are emotional buyers who suffer massive post-close losses. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-158` — acquisition_offer_credibility (`PRIMARY`)
+- **DON'T:** DO NOT present uncommitted investor capital or unapproved bank financing as committed in an offer, and DO NOT hide the need for seller financing until late in negotiations.
+- **WHEN:** When drafting a commercial offer or Letter of Intent (LOI) that depends on third-party lenders, equity partners, or a seller note.
+- **WHY:** Many sellers will not finance an exit; hiding funding contingencies or seller-note requirements until diligence wastes weeks of exclusivity, shatters seller trust once lender conditions surface, and causes the seller to pull the deal.
+- **PROOF:** Quiet Acquirer ('How to Buy a Business Without Paying for It All Upfront'): advises buyers to disclose financing conditions and raise seller financing early with the owner or broker, noting that dramatic offers built on unconfirmed money destroy credibility and fail when sellers refuse to finance. ([source](https://www.youtube.com/watch?v=crwuCkSpL-I))
+
+### `VC-164` — deal_heat_walk_away_discipline (`PRIMARY`)
+- **DON'T:** DO NOT let 'deal heat' force you to push through a flawed acquisition instead of walking away when diligence reveals unmitigated risks.
+- **WHEN:** When an acquirer—especially on their first few transactions—has invested time and sunk costs into a deal that fails core diligence tests.
+- **WHY:** Sunk-cost momentum and ego push buyers to waive red flags and overpay for structurally broken businesses, destroying capital, tying up operating bandwidth in crisis firefighting, and damaging lender/investor reputation.
+- **PROOF:** Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): warns first-time acquirers specifically against 'deal heat'—wanting to get a deal done at any cost—quoting his mentor that some of the best deals you do are the ones you walk away from. ([source](https://www.youtube.com/watch?v=zuR5e4oE1I4))

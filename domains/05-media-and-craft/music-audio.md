@@ -1,9 +1,9 @@
-# Music Production & Audio Mastering (`119` constraints)
+# Music Production & Audio Mastering (`143` constraints)
 
 > Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
 
 ### `AUDIO-050` — floating_point_audio_distribution (`PRIMARY`)
 - **DON'T:** NEVER distribute masters with peaks above 0 dBFS in fixed-point integer PCM if downstream clipping recovery is required.
@@ -173,6 +173,42 @@
 - **WHY:** An all-pass filter only measures flat in isolation; because it rotates phase toward 180 degrees past cutoff, summing it with the dry path yields a low-pass filter, subtracting it yields a high-pass filter, scaling it yields shelves, and cascading two all-pass stages (360-degree shift) creates bells, bandpasses, or notches.
 - **PROOF:** Dan Worrall ("EQ Doesn't Cause Phase Shift...", part 1) building low-pass, high-pass, high/low shelf, and bell/notch filters in Reaktor and PluginDoctor purely by summing, subtracting, and scaling all-pass filter outputs with the dry input. ([source](https://www.youtube.com/watch?v=1ormfTMYfv0))
 
+### `AUDIO-120` — digital_gain_staging_headroom (`PRIMARY`)
+- **DON'T:** NEVER let any signal in a digital audio system reach or exceed 0 dBFS, and DO NOT run digital tracking or mixing levels as hot as analog gear; target -12 dBFS peaks and -18 dBFS average.
+- **WHEN:** Setting input preamp gain or mixing tracks inside a digital console, interface, or DAW using full-scale (dBFS) meters.
+- **WHY:** Unlike analog circuitry or tape that compresses or saturates gracefully when pushed, reaching 0 dBFS prevents proper quantization in a digital system, producing harsh digital clipping that permanently ruins the recording.
+- **PROOF:** Audio University (Kyle), 'Gain Staging Secrets Every Great Audio Engineer Understands!' — warns that hitting 0 dBFS prevents proper quantization and ruins recordings with digital clipping, contrasting with forgiving analog saturation and recommending -12 dBFS peaks / -18 dBFS average. ([source](https://www.youtube.com/watch?v=TCBHysRV4vs))
+
+### `AUDIO-121` — mix_bus_summing_headroom (`PRIMARY`)
+- **DON'T:** DO NOT assume your mix will stay clean simply because no individual channel meter is clipping; leave sufficient headroom across tracks so the master bus does not clip.
+- **WHEN:** Summing multiple tracks or inputs together into a mixer or DAW master bus during live sound or studio mixing.
+- **WHY:** Even when every individual channel remains below clipping, the combined level of all active inputs accumulates on the master bus and drives the master meters solid red into distortion.
+- **PROOF:** Audio University (Kyle), 'Gain Staging Secrets Every Great Audio Engineer Understands!' — cites the common failure where no individual channels are clipping yet the master bus meters go solid red from combined input levels. ([source](https://www.youtube.com/watch?v=TCBHysRV4vs))
+
+### `AUDIO-122` — analog_snr_gain_staging (`PRIMARY`)
+- **DON'T:** NEVER record or feed a very weak, quiet signal into an analog tape machine or multi-device analog signal chain instead of aiming for peaks around 0 dB VU (+4 dBu).
+- **WHEN:** Tracking vocals or routing line-level signals through analog tape machines and cascaded hardware devices where analog noise floor is significant.
+- **WHY:** Analog tape and each hardware device added to the chain contribute a fixed inherent noise floor regardless of input level; feeding a weak signal shrinks the signal-to-noise ratio, and boosting it afterward raises the stacked noise until quiet details disappear into hiss.
+- **PROOF:** Audio University (Kyle), 'Gain Staging Secrets Every Great Audio Engineer Understands!' — explains that analog tape has a fixed inherent noise floor and every added analog device adds more noise, recommending 0 dB VU (+4 dBu) peaks on analog meters. ([source](https://www.youtube.com/watch?v=TCBHysRV4vs))
+
+### `AUDIO-126` — live_stage_monitor_placement (`PRIMARY`)
+- **DON'T:** DO NOT push stage monitor wedges farther away from a vocalist's microphone to stop feedback; place monitors as close to and on-axis with the performer as possible.
+- **WHEN:** Positioning floor monitor wedges on a live stage for singers or musicians who need to hear themselves next to open microphones.
+- **WHY:** Moving a monitor wedge away from the vocalist forces you to turn the speaker up much louder so the performer can hear it, which raises overall acoustic energy on stage and lowers maximum gain before feedback.
+- **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — calls moving stage monitors far from the microphone 'counterproductive' and recommends placing wedges as close and on-axis to the vocalist as possible (or using IEMs). ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
+### `AUDIO-127` — foh_speaker_mic_separation (`PRIMARY`)
+- **DON'T:** DO NOT place open stage microphones in close proximity to the main front-of-house speakers pointing toward the audience; maximize distance between all stage mics and the main PA.
+- **WHEN:** Setting up stage plots and positioning main PA loudspeakers relative to vocal and instrument microphones in a live venue.
+- **WHY:** Sound from nearby main speakers reaches the microphone before attenuating sufficiently over distance, allowing speaker bleed at the capsule to exceed the direct vocal or instrument level and trigger a screeching feedback loop.
+- **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — identifies maximizing distance between stage microphones and main audience speakers as the most effective way to increase maximum gain before feedback. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
+### `AUDIO-128` — microphone_polar_pattern_rejection (`PRIMARY`)
+- **DON'T:** DO NOT place cardioid stage microphones without orienting their rear rejection null toward stage speakers, and DO NOT let performers grip the mic in ways that alter its polar pattern.
+- **WHEN:** Placing directional live microphones near stage monitors or managing vocalists holding handheld mics during a live show.
+- **WHY:** Cardioid mics achieve maximum rejection from the rear; misaiming the rear or gripping the mic in a way that alters its polar pattern destroys off-axis speaker rejection and collapses maximum gain before feedback.
+- **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — emphasizes that cardioid mics reject sound best from the rear and warns that how a performer holds a microphone changes its polar pattern and makes feedback control much harder. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
 ### `AUDIO-001` — acoustics_and_loudspeakers (`ENCYC`)
 - **DON'T:** DO NOT combine coherent acoustic waves or loudspeaker electrical signals across shared frequency bands without controlling relative phase alignment.
 - **WHEN:** Summing two coherent acoustic waves in air or electrical signals feeding loudspeakers where a phase difference exists.
@@ -299,7 +335,7 @@
 - **WHY:** Even when rumble lies below human hearing thresholds, the sub-bass mechanical energy causes intermodulation that modulates the amplitude of higher audible frequencies; weighted curves mask it, requiring unweighted measurement and a phono rumble filter.
 - **PROOF:** Unweighted rumble response curve measurement and phono pre-amplifier rumble filtering preventing infrasonic intermodulation. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (61)
+## Tier A — Empirical Failure Modes & Postmortems (77)
 
 ### `AUDIO-026` — mixing_eq_dsp (`PRIMARY`)
 - **DON'T:** Do not apply standard minimum-phase EQ cuts to carve low-end frequencies on overlapping bass and kick tracks without switching to linear-phase mode or checking post-EQ phase correlation.
@@ -625,6 +661,102 @@
 - **WHY:** Unlike parallel compression, parallel EQ does not fundamentally alter dynamic transfer behavior—it only scales down boost/cut magnitude while slightly narrowing bell Q or nudging shelf corners, adding -6 dB gain compensation and routing clutter for zero sonic benefit over inline EQ.
 - **PROOF:** Dan Worrall ("F**k Tha Phase Police: Use Parallel EQ", part 2) comparing parallel summed bell and shelf curves (-6 dB compensated) against inline channel EQ and advising against standalone parallel-only EQ buses. ([source](https://www.youtube.com/watch?v=RL4KDVFlkUg))
 
+### `AUDIO-123` — playback_source_gain_staging (`PRIMARY`)
+- **DON'T:** DO NOT leave consumer or playback devices such as smartphones, laptops, or DJ turntables at low output volume when patching into a sound system; start source outputs around 80%.
+- **WHEN:** Connecting external playback sources like phones, laptops, or DJ decks as the first gain stage into a mixer or audio interface.
+- **WHY:** Starting with a starved output level from the playback source forces you to apply excessive makeup gain at downstream preamps and faders, needlessly amplifying noise along the rest of the signal chain.
+- **PROOF:** Audio University (Kyle), 'Gain Staging Secrets Every Great Audio Engineer Understands!' — notes that setting smartphones, laptops, and DJ turntables to about 80% output at the first stage prevents having to over-boost gain down the line. ([source](https://www.youtube.com/watch?v=TCBHysRV4vs))
+
+### `AUDIO-124` — daw_session_gain_staging (`PRIMARY`)
+- **DON'T:** DO NOT begin a new DAW mix by pushing or pulling channel faders off unity to fix hot or quiet recordings; trim each track via region gain or a Trim plugin to roughly -12 dBFS with faders at unity first.
+- **WHEN:** Setting up initial gain structure in a new DAW mixing session with imported tracks recorded at inconsistent or overly hot levels.
+- **WHY:** Skipping initial clip or trim staging forces channel faders away from unity and leaves insufficient headroom once tracks sum together, causing mixes to run out of headroom and clip the master bus.
+- **PROOF:** Audio University (Kyle), 'Gain Staging Secrets Every Great Audio Engineer Understands!' — states this setup step is where '90% of mixes go wrong' and demonstrates normalizing track inputs to -12 dBFS via region gain or a Trim plugin while keeping all track faders at unity. ([source](https://www.youtube.com/watch?v=TCBHysRV4vs))
+
+### `AUDIO-125` — master_fader_monitoring_control (`PRIMARY`)
+- **DON'T:** DO NOT use the console or DAW master fader as your room or PA volume control; leave the master fader at unity (0 dB) and adjust loudness with the interface monitor knob or power amplifier.
+- **WHEN:** Adjusting speaker playback loudness in a studio control room or live venue while keeping internal mix gain structure intact.
+- **WHY:** Pulling down or pushing up the master fader alters the internal gain structure of the mix bus relative to channel and bus faders rather than cleanly attenuating the final monitoring or amplifier stage.
+- **PROOF:** Audio University (Kyle), 'Gain Staging Secrets Every Great Audio Engineer Understands!' — explicitly warns against using the master fader as system output volume, recommending keeping it at unity and using the monitor knob or amplifier level control instead. ([source](https://www.youtube.com/watch?v=TCBHysRV4vs))
+
+### `AUDIO-129` — monitor_eq_ringing_out (`PRIMARY`)
+- **DON'T:** DO NOT cut seven, eight, or more frequencies on a graphic EQ when ringing out stage monitors; stop after roughly six cuts (first five at -6 dB, next couple at -3 dB) and reduce preamp gain by 6 dB.
+- **WHEN:** Ringing out stage monitor wedges with a graphic equalizer prior to a live performance to increase gain before feedback.
+- **WHY:** Carving out seven or more resonant frequencies turns the EQ into an overall level cut that hollows out and degrades the tone and frequency balance of the wedge instead of leaving a clean, usable monitor mix.
+- **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — details the 6-cut ring-out limit (five cuts at -6 dB, next few at -3 dB, then -6 dB preamp) and warns that removing 7-8+ frequencies just turns everything down and ruins frequency balance. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
+### `AUDIO-130` — monitor_ringout_gain_sequence (`PRIMARY`)
+- **DON'T:** DO NOT begin ringing out a stage monitor wedge with the microphone preamp gain already turned up; start with the vocal preamp at minimum, set the nearest monitor aux send to 0 dB unity, and bring the preamp up slowly.
+- **WHEN:** Performing pre-show monitor ring-out on a live console before vocalists take the stage.
+- **WHY:** Starting with high preamp gain risks immediate, uncontrolled howling as soon as the monitor send is opened, whereas starting at minimum preamp with the aux send at 0 dB lets you catch and attenuate the first six feedback frequencies cleanly.
+- **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — walks through starting ring-out with the vocal preamp as low as possible and the aux send at 0 dB unity before slowly raising preamp gain to catch the first feedback frequencies. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
+### `AUDIO-131` — live_monitor_preamp_staging (`PRIMARY`)
+- **DON'T:** DO NOT set live sound microphone preamp gains high upfront like a studio session; set aux master faders and each performer's own aux send to 0 dB unity first, then set preamp gain solely for what that player needs.
+- **WHEN:** Dialing in preamp gains and wedge monitor mixes on a live mixing console with multiple musicians sharing stage wedges.
+- **WHY:** Cranking preamp gain high only to send a tiny sliver on the aux knob creates unnecessary amplification in the monitor chain and burns headroom before feedback, whereas matching preamp gain to the player's own 0 dB unity send minimizes wasted gain.
+- **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — contrasts studio vs live monitor gain staging, advising setting aux masters and each player's own kick/guitar aux send to 0 dB unity first so preamp gain isn't wasted only to be turned down on the aux knob. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
+### `AUDIO-133` — alibaba_supplier_vetting (`PRIMARY`)
+- **DON'T:** NEVER search for Alibaba suppliers without first enabling both the Verified Suppliers and Trade Assurance filters (or Verified Suppliers Pro for 5+ years operating history).
+- **WHEN:** When running initial product-sourcing searches in the Alibaba supplier directory.
+- **WHY:** Alibaba is an uncurated directory rather than a direct retailer; leaving Verified Suppliers unchecked exposes you to random middlemen operating out of a garage without verified factory floors, legal business documents, or real export capabilities.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) Alibaba sourcing walkthrough warning that unverified search results can be a random person selling out of a garage, whereas Verified Suppliers provide third-party on-site checks, factory floor photos, and legal business document verification. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-134` — alibaba_quality_inspection (`PRIMARY`)
+- **DON'T:** DO NOT rely on Alibaba Trade Assurance to refund a defective bulk shipment; ALWAYS hire a third-party inspector in China (~$300) before releasing final payment.
+- **WHEN:** When placing a bulk production order—especially a first run or rush holiday order—with a new Alibaba supplier after approving a sample.
+- **WHY:** Trade Assurance only covers outright fraud or non-delivery, not quality mismatches against your approved sample; Alibaba will mediate the dispute but refuse a refund once substandard goods ship, costing you thousands while a ~$300 pre-shipment inspection stops payment before dispatch.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) case of a student rushing a holiday order with a new supplier after approving a great sample: the bulk shipment arrived completely different, Trade Assurance refused a refund, whereas a ~$300 inspector catches defects before the supplier is paid. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-135` — alibaba_counterfeit_compliance (`PRIMARY`)
+- **DON'T:** NEVER buy third-party branded merchandise (such as Disney-licensed products) from an Alibaba supplier, even if the seller carries Verified Supplier status.
+- **WHEN:** When browsing Alibaba supplier catalogs offering recognizable trademarked or licensed brand goods at factory-direct prices.
+- **WHY:** Alibaba verification checks factory existence rather than IP licensing rights; unscrupulous suppliers routinely list unauthorized counterfeit stock that customs authorities seize at the border, wiping out your entire shipment and capital.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) report of a student who bought Disney-branded products from an Alibaba supplier assuming they were legitimate, only to have the entire shipment seized at the border as counterfeit goods. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-136` — alibaba_payment_escrow (`PRIMARY`)
+- **DON'T:** NEVER pay an Alibaba supplier via Western Union, and DO NOT use direct wire transfer when Trade Assurance, PayPal, or credit card protection is available.
+- **WHEN:** When funding initial production deposits (typically 30% down) or completion balances (70% upon finish) with a new overseas factory.
+- **WHY:** Western Union and direct wire transfers provide zero chargeback or escrow recourse once money leaves your account, leaving you helpless if the factory ghosts or ships garbage, whereas Trade Assurance, PayPal, and credit cards preserve dispute leverage.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) ranking of Alibaba payment methods from Trade Assurance (safest) and PayPal/credit card (disputable despite passed-on fees) down to wire transfer and Western Union (least safe). ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-138` — alibaba_sample_verification (`PRIMARY`)
+- **DON'T:** NEVER place a bulk manufacturing order on Alibaba without first purchasing and approving a physical sample from that factory.
+- **WHEN:** When moving forward with an Alibaba supplier after receiving acceptable 500/1,000/5,000-unit quotes, lead times, and MOQs.
+- **WHY:** Skipping a physical sample leaves you blind to actual production quality and deprives your China-based inspector of a concrete golden-sample reference to verify bulk units against before they leave the factory.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) sourcing workflow emphasizing buying a sample first both to verify real product quality and to give your China-based inspector a concrete reference standard. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-139` — ecommerce_freight_forwarding (`PRIMARY`)
+- **DON'T:** DO NOT rely on your Chinese supplier's shipping agent for international ocean freight instead of hiring your own independent freight forwarder.
+- **WHEN:** When arranging shipping from a Chinese factory to your warehouse or home address during bulk production.
+- **WHY:** Factory-arranged shipping only feels seamless when transit goes smoothly; when a vessel accident, container damage, or port disruption occurs, language barriers and poor communication leave you blind without timely tracking or recovery updates.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) sea-freight incident where their cargo ship had an accident at sea damaging multiple containers, and their own freight forwarder kept them updated throughout whereas a factory shipping agent would have failed behind a language barrier. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-140` — china_manufacturing_ip_protection (`PRIMARY`)
+- **DON'T:** DO NOT depend on an overseas NNN (non-disclosure, non-use, non-circumvention) agreement to stop Chinese factory IP theft; register domestic copyrights in your selling market instead.
+- **WHEN:** When sharing custom product designs with Alibaba manufacturers and defending against copycat listings on Amazon or eBay.
+- **WHY:** NNN contracts are practically impossible to enforce inside China, creating a false sense of security; real IP protection requires registering copyrights in your destination country so marketplaces like Amazon will execute listing takedowns against copycats.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) IP protection breakdown explaining that NNN contracts are nearly impossible to enforce in China, recommending written email commitments plus domestic copyright registration for Amazon and eBay listing takedowns. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-141` — alibaba_price_vs_quality_spec (`PRIMARY`)
+- **DON'T:** NEVER negotiate a unit-price discount on a repeat bulk order without explicitly documenting and locking every material and quality specification in writing.
+- **WHEN:** When scaling order volume (e.g., 20x your initial run) with an existing Alibaba supplier and negotiating down the unit price.
+- **WHY:** Factories commonly absorb a negotiated price cut by quietly substituting thinner materials or cutting corners while assuming you accept lower specs—turning an entire large bulk order into unsellable defective merchandise.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) own handkerchief sourcing failure where orders grew 20x, they negotiated a lower price assuming identical quality, and the supplier shipped fabric so thin the handkerchiefs were unsellable. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-142` — alibaba_compliance_auditing (`PRIMARY`)
+- **DON'T:** DO NOT trust self-reported Alibaba factory profiles for ethical or quality compliance; verify third-party audit certifications (ISO 14001, SA8000, BSCI) or visit physically.
+- **WHEN:** When vetting Alibaba Verified Suppliers for manufacturing quality standards and labor/safety compliance (child labor, forced labor, health and safety).
+- **WHY:** Without verified third-party audit certifications or an in-person factory visit, online profiles cannot confirm actual factory-floor working conditions or environmental/safety compliance, leaving your brand exposed to unethical or unsafe supply chains.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) supplier compliance guide noting that outside checking for certifications (transcribed as bcsi, ISO 14001, sa8000) or visiting the factory physically, buyers cannot verify working conditions or quality standards. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
+### `AUDIO-143` — alibaba_moq_tier_matching (`PRIMARY`)
+- **DON'T:** DO NOT pursue Alibaba suppliers whose baseline MOQ is orders of magnitude above your order size (e.g., 100,000-unit Walmart-tier factories for a 200-unit launch).
+- **WHEN:** When qualifying Alibaba manufacturers and comparing quoted minimum order quantities against your actual initial purchase budget.
+- **WHY:** Although MOQs can be negotiated moderately downward, factories are sized for specific buyer tiers; an enterprise supplier built around 100,000-unit runs is structurally out of a small seller's league and will not economically service small batches.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) experience accidentally contacting a Walmart supplier requiring a 100,000-unit minimum order quantity compared to his first supplier who worked with a 200-piece MOQ. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
+
 ### `AUDIO-022` — amplification_and_loudspeakers (`ENCYC`)
 - **DON'T:** DO NOT rely solely on listening by ear to verify that an amplifier is operating free of waveform clipping.
 - **WHEN:** Setting maximum output gain on an amplifier near its voltage or current limits where distortion has not yet become audibly obvious.
@@ -667,7 +799,7 @@
 - **WHY:** Low-quality ball bearings and light platters fail to suppress vibration from the centre bearing, drive pulleys/belts, and disc irregularities—unlike slide bearings and heavier platters—injecting continuous deep resonant rumble into the signal path.
 - **PROOF:** Turntable mechanical drive noise comparing ball-bearing rumble against slide bearings and heavy-platter damping. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (9)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
 
 ### `AUDIO-037` — loud_monitoring_ear_fatigue_bias (`PRIMARY`)
 - **DON'T:** DO NOT judge final mix balances solely at loud studio monitor playback levels without checking at barely audible volume.
@@ -704,6 +836,18 @@
 - **WHEN:** When self-mastering your own mix using the same monitors, room acoustics, and auditory system used during mixdown.
 - **WHY:** Monitoring through identical speakers and room acoustics with the same fatigued ears and brain supplies zero fresh perspective, leaving you deaf to balance and tonal errors that only become obvious on another day with fresh ears.
 - **PROOF:** Dan Worrall's self-mastering rule in "How to (Maybe) Master Your Own Mixes" stating that same-room/same-monitor self-mastering yields new perspective only on another day with fresh ears. ([source](https://www.youtube.com/watch?v=vgtB1lYMbTU))
+
+### `AUDIO-132` — performer_mic_technique_feedback (`PRIMARY`)
+- **DON'T:** DO NOT try to solve low vocal level from a singer standing far off-mic by simply cranking channel gain; require close microphone proximity to the sound source.
+- **WHEN:** Live vocal reinforcement on stage when a performer pulls back or sings at a distance from a directional microphone.
+- **WHY:** Every step the vocalist takes away from the capsule forces you to add more gain to achieve usable volume, narrowing the margin between the singer's voice and monitor or PA bleed at the mic until feedback occurs.
+- **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — explains that the further a vocalist is from their microphone, the more gain is needed to get adequate level, directly raising feedback risk compared to close mic technique. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
+### `AUDIO-137` — alibaba_supplier_negotiation (`PRIMARY`)
+- **DON'T:** NEVER admit to an Alibaba supplier that it is your first time importing or that you need handholding during initial outreach.
+- **WHEN:** When sending initial RFQ emails to Alibaba factories asking for unit pricing across 500, 1,000, and 5,000 quantities, lead times, and MOQs.
+- **WHY:** Factories evaluate buyer credibility from tone and specificity; signaling inexperience or needing handholding erodes buyer respect, leading suppliers to deprioritize your quotes, ignore inquiries, or quote unfavorable terms.
+- **PROOF:** MyWifeQuitHerJob Ecommerce Channel (Steve Chou) supplier-communication rule and RFQ script requesting 500, 1,000, and 5,000-unit pricing, catalogs, lead times, and MOQs to project confidence and earn buyer respect. ([source](https://www.youtube.com/watch?v=iUZlwfdwKmY))
 
 ### `AUDIO-032` — recording_contracts (`ENCYC`)
 - **DON'T:** DO NOT sign a 360 deal expecting to retain traditional recording-contract control over non-recorded artist income streams.

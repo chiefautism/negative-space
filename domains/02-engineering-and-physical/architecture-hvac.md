@@ -1,9 +1,9 @@
-# Building Physics, Acoustics & HVAC (`123` constraints)
+# Building Physics, Acoustics & HVAC (`152` constraints)
 
 > Thermal bridging, dew-point condensation, Legionella, room modes & fire codes  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
 
 ### `ARCH-075` — hvac_commissioning_charging (`PRIMARY`)
 - **DON'T:** NEVER add or adjust refrigerant charge on an HVAC system before verifying ductwork and confirming proper airflow.
@@ -160,6 +160,66 @@
 - **WHEN:** When evaluating fan performance and airflow delivery across a furnace or air handler connected to residential ductwork.
 - **WHY:** A fan can produce only a finite amount of total pressure (static pressure plus velocity pressure); because static pressure acts "greedy" against fixed restrictions, letting static pressure eat all available total pressure leaves zero velocity pressure to push air through the building.
 - **PROOF:** Corbett Lunsford of Home Performance ("Static Pressure Testing and Mapping Demonstration") explains that total pressure equals static plus velocity pressure and warns that when static pressure eats all available fan total pressure, no pressure remains to actually push air. ([source](https://www.youtube.com/watch?v=45gX7Jb60JM))
+
+### `ARCH-127` — water_sewer_trench_separation (`PRIMARY`)
+- **DON'T:** NEVER lay a potable water service line directly beside the sewer drain pipe at the bottom of the same trench; bench it at least 12 inches up and 12 inches over.
+- **WHEN:** Running the main underground PEX or water service line alongside the building drain in a shared exterior trench.
+- **WHY:** Placing the potable water pipe directly adjacent to the sewer line at the trench floor eliminates soil barrier protection against sewage cross-contamination if a joint leaks and exposes the water line to excavation damage during future sewer repairs.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How to Plumb a House | Rough In' highlights proper trenching where the PEX water line is benched 12 in up and 12 in over rather than sitting down right next to the drain pipe. ([source](https://www.youtube.com/watch?v=RcFUCDSP0lg))
+
+### `ARCH-128` — dwv_shower_venting (`PRIMARY`)
+- **DON'T:** DO NOT rough in an underground shower drain branch without connecting a dedicated vent before tying into the main drain line.
+- **WHEN:** Roughing in a master bathroom slab with a shower drain, tub drain, and adjacent fixtures before concrete pour.
+- **WHY:** An unvented shower branch cannot equalize air pressure when downstream fixtures discharge, allowing siphonage to pull the water seal out of the P-trap, venting sewer gas into the bathroom, and failing rough-in inspection.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How to Plumb a House | Rough In' spots a master bath shower drain roughed off the line without a vent on it during his rough-in inspection walkthrough. ([source](https://www.youtube.com/watch?v=RcFUCDSP0lg))
+
+### `ARCH-130` — potable_water_lead_prohibition (`PRIMARY`)
+- **DON'T:** NEVER use lead or poured lead-and-oakum joints on potable drinking water piping; restrict lead joints strictly to cast-iron sewer lines where permitted.
+- **WHEN:** Selecting joining materials for water supply versus cast-iron drain, waste, and sewer piping.
+- **WHY:** Lead was banned from drinking water systems by the EPA under the 1986 Safe Drinking Water Act because it leaches neurotoxic lead into potable water, creating severe health hazards and immediate legal and code violations.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' explains that the EPA removed lead from drinking water under the 1986 Safe Drinking Water Act, restricting legal lead-and-oakum use to sewer pipe. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-135` — molten_lead_pot_and_single_pour (`PRIMARY`)
+- **DON'T:** DO NOT pour a horizontal cast-iron lead joint from a pot less than halfway full or with an undersized ladle that requires two separate pours.
+- **WHEN:** Heating lead in a melting pot and ladling molten lead into a horizontal cast-iron hub.
+- **WHY:** A pot less than halfway full prevents dipping the ladle beneath surface dross to draw clean lead, and a two-pour fill allows the first pour to solidify into a cold seam that cracks and leaks when struck with caulking irons.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' teaches keeping the lead pot halfway full to dip the ladle under top dross for clean lead and ordering bigger ladles because a joint should be filled in one pour. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-136` — horizontal_running_rope_seal (`PRIMARY`)
+- **DON'T:** NEVER pour molten lead into a horizontal cast-iron joint without tapping the clipped running rope tight against the hub face all around and leaving a clean top pouring triangle.
+- **WHEN:** Setting up an asbestos/joint runner (running rope) on a horizontal cast-iron pipe hub before ladling molten lead.
+- **WHY:** Any gap between the running rope and the cast-iron face lets molten lead blow straight out of the bottom or sides onto the installer, while an obstructed top triangle starves flow around the underside of the hub.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' taps the running rope all around with an iron and checks the top pouring triangle, warning that any slack lets lead run out instead of flowing down around the hub. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-138` — closed_system_expansion_tank (`PRIMARY`)
+- **DON'T:** NEVER replace a water heater on a closed water system without installing a thermal expansion tank.
+- **WHEN:** Replacing a storage water heater on a closed residential plumbing system under modern plumbing codes.
+- **WHY:** Without an expansion tank in a closed system, heated water expands with nowhere to bleed back into the supply main, causing dangerous pressure spikes ('a water rocket in your garage') and guaranteed plumbing inspection failure.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'The 2026 Plumbing Code Trap Is Here' states that on closed systems you cannot replace a heater without an expansion tank ($300–$400 parts/labor), otherwise it fails inspection and becomes a 'water rocket' in the garage. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-139` — water_heater_legionella_mixing_valve (`PRIMARY`)
+- **DON'T:** NEVER run water heater storage at 140°F to kill Legionella without installing a thermostatic mixing valve to temper outlet delivery temperatures.
+- **WHEN:** Setting water heater storage temperatures to 140°F for Legionella prevention under 2025–2026 plumbing code updates.
+- **WHY:** While 140°F tank storage suppresses Legionella bacteria, unblended 140°F water delivered to faucets and showers scalds human skin—especially children's skin—in just seconds and fails tightening mixing-valve code mandates.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'The 2026 Plumbing Code Trap Is Here' explains that pushing 140°F storage to kill Legionella burns skin—especially a child's skin—in seconds, driving mandatory mixing-valve requirements. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-148` — dwv_slope_measurement_tools (`PRIMARY`)
+- **DON'T:** NEVER judge horizontal drain line slope by "breaking the bubble" on a standard spirit level; use a calibrated grade level set to exact fall.
+- **WHEN:** When hanging, bedding, or inspecting horizontal sanitary drain piping during top-out, underground, or crawlspace repairs.
+- **WHY:** As demonstrated on a live pipe rig, a standard level bubble just past the gradient line ("breaking the bubble") can read as flat as 1/16 inch per foot, while at 1/4 inch per foot the bubble pegs at the end—making it impossible to tell proper grade from chronic under-slope or over-slope.
+- **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): demonstrates live with a standard level and a grade level that "breaking the bubble" on a standard level still only produces 1/16" per foot of fall. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
+
+### `ARCH-149` — dwv_drain_pipe_grading (`PRIMARY`)
+- **DON'T:** DO NOT install horizontal sanitary drain lines at 1/16 inch per foot of fall; maintain the code-required 1/8 inch to 1/4 inch per foot window.
+- **WHEN:** When setting slope on horizontal branch or building drains carrying toilet tissue and solid waste.
+- **WHY:** At 1/16 inch per foot, live flow tests show water moves too slowly to scour solids; water flows around toilet paper and solids, stranding them inside clean pipe until accumulation builds into recurring soft stoppages.
+- **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): live pipe-rig test comparing 1/16", 1/8", and 1/4" per foot fall shows 1/16" lacks carrying momentum, leaving solids behind as water bypasses them to form soft stoppages. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
+
+### `ARCH-150` — dwv_drain_pipe_grading (`PRIMARY`)
+- **DON'T:** NEVER slope horizontal sanitary drain piping at 1/2 inch per foot or steeper on the assumption that steeper fall drains cleaner.
+- **WHEN:** When installing or re-hanging horizontal waste piping where extra vertical drop is available under a house or in a trench.
+- **WHY:** At 1/2 inch per foot, water accelerates down the pipe and washes right past heavier solids that drag along the pipe invert, stranding solids mid-run without enough water behind them and causing chronic stoppages.
+- **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): live rig test at 1/2" per foot shows water flying down the pipe and washing around dragging solids, leaving waste stranded mid-line to create stoppages. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
 
 ### `ARCH-001` — acoustics_fire_safety (`ENCYC`)
 - **DON'T:** NEVER install non-fire-rated flammable acoustic foam on walls and ceilings surrounding performance stages or occupied rooms.
@@ -335,7 +395,7 @@
 - **WHY:** These materials exceed 10 US perms (>570 SI perm) and offer virtually no vapor-diffusion resistance, allowing indoor or outdoor water vapor to pass freely to cold planes and condense interstitially.
 - **PROOF:** ASTM E96 Method A / 2007 IRC permeable material classification (>10 US perm / >570 SI perm) ([source](https://en.wikipedia.org/wiki/Vapor_barrier))
 
-## Tier A — Empirical Failure Modes & Postmortems (67)
+## Tier A — Empirical Failure Modes & Postmortems (84)
 
 ### `ARCH-038` — hvac_acoustic_zone_coupling (`PRIMARY`)
 - **DON'T:** DO NOT mount a prebuilt through-the-wall AC or heat pump in an interior partition to simultaneously heat a hot room and cool an adjacent workspace.
@@ -691,6 +751,108 @@
 - **WHY:** Sitting the A-coil directly atop the furnace without a spacer leaves virtually no safe interstitial clearance to drill a post-blower static port, forcing service techs to risk drilling blindly into the heat exchanger or coil.
 - **PROOF:** Corbett Lunsford of Home Performance ("Static Pressure Testing and Mapping Demonstration") notes that top-notch AC installers add a spacer beneath the A-coil so technicians have safe room to drill a static port without damaging internal equipment. ([source](https://www.youtube.com/watch?v=45gX7Jb60JM))
 
+### `ARCH-124` — slab_rough_in_wall_schedule (`PRIMARY`)
+- **DON'T:** DO NOT lay out under-slab drain and riser rough-ins solely from floor plan fixture dimensions without checking the wall schedule for 4-inch vs. 6-inch wall thickness and centerlines.
+- **WHEN:** Starting a residential slab plumbing rough-in from architectural drawings before trenching and staking risers.
+- **WHY:** Floor plans give fixture dimensions off walls without specifying whether walls are 4-inch or 6-inch framing; guessing wall thickness or centerlines puts vertical risers outside the framed cavity or leaves insufficient space inside a 4-inch wall, requiring concrete jackhammering after the slab is poured.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How to Plumb a House | Rough In' stresses checking the wall schedule beyond the first floor plan to verify 4-in vs. 6-in wall thickness and centerlines before committing pipe placement. ([source](https://www.youtube.com/watch?v=RcFUCDSP0lg))
+
+### `ARCH-125` — sewer_main_routing (`PRIMARY`)
+- **DON'T:** DO NOT route a house's main sewer exit under a front entryway or city sidewalk when an unobstructed path to the city tap exists on the side of the lot.
+- **WHEN:** Laying out the underground main building sewer from the house foundation to the municipal tap during new construction rough-in.
+- **WHY:** Crossing beneath a city sidewalk puts a section of the private sewer lateral under municipal concrete you have no control over; any future blockage, root intrusion, or pipe break there requires municipal permits, sidewalk demolition, and costly public concrete restoration.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How to Plumb a House | Rough In' critiques routing the sewer line across a front entryway and likely city sidewalk, warning plumbers have no control over city sidewalks once covered. ([source](https://www.youtube.com/watch?v=RcFUCDSP0lg))
+
+### `ARCH-126` — sewer_tap_cleanout_access (`PRIMARY`)
+- **DON'T:** DO NOT tie a building sewer into a city tap using directional bends without first bringing a straight cleanout riser up directly from the tap.
+- **WHEN:** Connecting the main exterior sewer line to the city sewer tap before installing the combination or wye toward the house.
+- **WHY:** Without a straight-shot cleanout directly above the tap connection, future service plumbers cannot push a sewer camera or cable straight down into the tap to inspect tap integrity or clear tree root intrusion at the city junction.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How to Plumb a House | Rough In' explains coming up straight at the city tap with a cleanout before putting in the combination/Y to catch the main drain so a camera can inspect tap condition and root penetration. ([source](https://www.youtube.com/watch?v=RcFUCDSP0lg))
+
+### `ARCH-129` — exterior_hose_bibb_loops (`PRIMARY`)
+- **DON'T:** DO NOT omit underground PEX water-line loops for exterior frost-proof hose bibbs on the front, side, and rear walls during slab rough-in.
+- **WHEN:** Routing underground water distribution lines in a new slab-on-grade residential build prior to concrete placement.
+- **WHY:** Once the concrete slab is poured and framing is closed, adding missing exterior hose bibbs requires opening finished interior walls or trenching new supply lines around the perimeter, leaving exposed walls without freeze-protected exterior water access.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How to Plumb a House | Rough In' flags missing frost-proof hose bibb loops on the front and back of the house while praising a side-wall loop, noting you want one on every side. ([source](https://www.youtube.com/watch?v=RcFUCDSP0lg))
+
+### `ARCH-131` — cast_iron_oakum_sealing (`PRIMARY`)
+- **DON'T:** DO NOT rely on poured molten lead to create the watertight seal in a cast-iron hub joint without first packing oiled oakum into the base of the hub.
+- **WHEN:** Assembling a traditional lead-and-oakum cast-iron hub-and-spigot sewer joint.
+- **WHY:** Molten lead only locks the joint mechanically; the oiled oakum rope is what swells upon wetting to form the actual watertight seal, so omitting or under-packing oakum guarantees persistent joint seepage once water flows.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' explicitly notes that lead does not seal the joint—packed oakum swells when wet to seal off the joint while lead locks it. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-132` — oakum_unstranding_and_iron_angle (`PRIMARY`)
+- **DON'T:** DO NOT cram full-thickness braided oakum into a tight cast-iron hub in one wad or drive the yarning iron flat along the pipe wall.
+- **WHEN:** Yarning oakum into a narrow annular space between a cast-iron spigot pipe and fitting hub.
+- **WHY:** Unstranded thick oakum binds near the hub mouth before reaching the seat, while holding a yarning iron flat against the pipe or fitting punches holes through the fiber packing instead of wedging it solidly into the gap.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' demonstrates unstranding thick oakum into single strands and angling the yarning iron instead of holding it flat so he does not punch holes along the pipe or fitting. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-133` — cast_iron_hub_centering (`PRIMARY`)
+- **DON'T:** NEVER pack oakum heavily on one side of a cast-iron hub before centering the spigot pipe and yarning evenly around the full circumference.
+- **WHEN:** Starting the initial rounds of oakum packing in a horizontal or tight cast-iron hub joint.
+- **WHY:** Over-driving oakum on one side shoves the cast-iron spigot hard against the opposite hub wall, pinching the annular clearance shut on one side so oakum and molten lead cannot fill uniformly and misaligning the pipe grade.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' warns to watch pipe centering while yarning because pushing too much oakum in on one side shoves the pipe over. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-134` — cast_iron_lead_depth_threshold (`PRIMARY`)
+- **DON'T:** DO NOT pack oakum closer than 1 inch below the rim of a cast-iron hub before pouring molten lead.
+- **WHEN:** Measuring and finishing the packed oakum depth with a marked yarning iron prior to setting the running rope.
+- **WHY:** Leaving less than 1 inch of hub depth produces a lead ring too thin to withstand mechanical caulking; driving the caulking irons punches straight through the shallow lead into the oakum instead of compacting a rigid seal.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' marks his iron at 1 inch to verify oakum depth all around, explaining you need 1 inch of lead so caulking does not punch straight through it. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-137` — lead_joint_three_iron_caulking (`PRIMARY`)
+- **DON'T:** DO NOT leave a poured cast-iron lead joint uncaulked after cooling; pack it sequentially with an inside iron, an outside iron, and a broad flat center iron.
+- **WHEN:** Removing the running rope and trimming the pour triangle once a freshly poured horizontal lead joint has cooled.
+- **WHY:** Molten lead shrinks away from the cast-iron walls as it cools; skipping inside-iron compression against the pipe, outside-iron compression against the hub, and center-iron flattening leaves annular shrinkage gaps that leak.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'How Plumbing USED to be Done' trims the pour triangle and caulks the joint in three passes—inside iron against the pipe, outside iron against the hub, and center flat iron down the middle. ([source](https://www.youtube.com/watch?v=RoRw2AoeluE))
+
+### `ARCH-140` — water_heater_code_and_footprint (`PRIMARY`)
+- **DON'T:** DO NOT buy a big-box replacement water heater or quote a straight swap without checking 2025–2026 county code legality and physical clearance in the utility space.
+- **WHEN:** Preparing to replace an aging residential water heater located in a tight utility room, laundry room, attic, or garage.
+- **WHY:** 2025–2026 code changes are phasing out legacy tank types so retail store units may be illegal to install in your county, and compliant replacement models often have larger footprints requiring structural remodeling of the utility enclosure.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'The 2026 Plumbing Code Trap Is Here' warns DIYers and homeowners that 2025–2026 code phase-outs make certain big-box units illegal in some counties and larger replacements may not fit existing utility rooms, laundry rooms, attics, or garages. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-142` — plumbing_permits_service_lines (`PRIMARY`)
+- **DON'T:** NEVER pull a plumbing or kitchen remodel permit in an older neighborhood without first checking the municipal service-line inventory map for unknown or galvanized piping.
+- **WHEN:** When quoting or starting a minor valve repair or kitchen remodel on an older home under EPA Lead and Copper Rule inventory mandates.
+- **WHY:** Pulling the permit triggers a municipal map check; if the water service line is flagged as unknown or galvanized, the city can refuse to sign off on the remodel until the entire service line is excavated and replaced, turning a $500 valve fix into an unplanned $5,000 excavation job.
+- **PROOF:** Roger Wakefield Plumbing Education ("The 2026 Plumbing Code Trap Is Here"): warns that under EPA Lead and Copper Rule service-line inventories, pulling a kitchen remodel permit in an older neighborhood triggers forced full-line replacement when records show unknown or galvanized pipe. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-144` — water_heater_electrification_retrofit (`PRIMARY`)
+- **DON'T:** DO NOT schedule a gas-to-heat-pump water heater replacement without pre-verifying 240V electrical capacity, mechanical room clearance, condensate drainage, and electrician scheduling.
+- **WHEN:** When replacing a failed or aging atmospheric gas water heater in jurisdictions enforcing Department of Energy efficiency mandates toward heat pump units.
+- **WHY:** Heat pump water heaters cost roughly double atmospheric gas units, require larger clearances and a condensate drain, and need a 240V circuit where only gas piping existed—leaving the homeowner taking cold showers for a week waiting on an electrician if uncoordinated.
+- **PROOF:** Roger Wakefield Plumbing Education ("The 2026 Plumbing Code Trap Is Here"): details how DOE efficiency standards push homeowners into heat pump water heaters requiring 240V power, extra space, and condensate drains, causing week-long hot-water outages if electrification is not prepped. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-145` — dwv_venting_code_compliance (`PRIMARY`)
+- **DON'T:** NEVER enclose or conceal an air admittance valve (AAV) inside a finished wall cavity during a plumbing remodel or house flip.
+- **WHEN:** When installing or modifying sink and fixture venting during residential remodels, flips, or pre-sale renovations.
+- **WHY:** Inspectors actively target hidden AAVs tucked inside walls; what used to draw a minor fine a decade ago now draws an immediate red tag, causing real estate sales to collapse during inspection and forcing wall demolition to bring venting up to code.
+- **PROOF:** Roger Wakefield Plumbing Education ("The 2026 Plumbing Code Trap Is Here"): notes that inspectors in 2026 specifically look for air admittance valves hidden inside walls from recent flips/remodels and issue red tags that kill home sales. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-146` — dwv_trap_code_compliance (`PRIMARY`)
+- **DON'T:** NEVER install or leave an S-trap under a sink—especially concealed behind remodel cabinetry—instead of a properly vented P-trap configuration.
+- **WHEN:** When roughing in or inspecting under-sink drain piping during a kitchen or bathroom remodel or pre-sale inspection.
+- **WHY:** Unvented S-traps left or hidden from prior flips are a primary inspection red-tag trigger in 2026, stalling property closings and forcing buyers or sellers to pay for invasive post-remodel drain and vent rework.
+- **PROOF:** Roger Wakefield Plumbing Education ("The 2026 Plumbing Code Trap Is Here"): identifies hidden S-traps under sinks from 2024 flips and remodels as a top code violation causing red tags and failed real estate deals. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-147` — plumbing_contractor_permitting (`PRIMARY`)
+- **DON'T:** NEVER hire a contractor or proceed with remodel plumbing work on the pitch that "we don't need a permit" to save time or money.
+- **WHEN:** When evaluating plumbing bids or planning a house flip, kitchen/bath remodel, or mechanical room upgrade.
+- **WHY:** Unpermitted shortcuts like buried AAVs and S-traps are systematically flagged during resale inspections, turning what used to be minor fines into red tags that kill home sales and force the owner to pay for tear-out and permitted remediation later.
+- **PROOF:** Roger Wakefield Plumbing Education ("The 2026 Plumbing Code Trap Is Here"): warns against contractors claiming permits are unnecessary, noting unpermitted remodel violations are the number one reason home sales fall through under red-tag enforcement. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-151` — pier_and_beam_drain_remediation (`PRIMARY`)
+- **DON'T:** DO NOT cut and raise a single sagging or flat drain section under a pier-and-beam house without verifying and adjusting the grade of adjacent connected runs.
+- **WHEN:** When correcting an under-sloped or back-pitched crawlspace drain pipe section beneath a pier-and-beam home.
+- **WHY:** Raising one pipe section changes the elevation transition into the downstream or upstream run, which can rob an adjacent section of fall or push it past 1/2 inch per foot—relocating the soft stoppage rather than fixing it.
+- **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): cautions that fixing a bad grade under a pier-and-beam home often requires raising more than one section so adjusting one run does not create too much or too little fall in the connected section. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
+
+### `ARCH-152` — drain_stoppage_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT assume a chronically slow or repeatedly clogging drain is caused by a pipe break or debris snag without checking pipe fall across the run with a grade level.
+- **WHEN:** When troubleshooting recurring slow drainage or repeat soft stoppages in an accessible pier-and-beam or crawlspace plumbing system.
+- **WHY:** Even completely clean, unbroken pipe with zero obstructions will repeatedly generate soft stoppages if any section sits at 1/16 inch per foot or steeper than 1/2 inch per foot, making snaking alone a temporary patch until the grade error is corrected.
+- **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): explains that chronic slow drains and repeat soft stoppages occur in unbroken, unobstructed pipe whenever sections sit off-grade at 1/16" or 1/2" per foot. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
+
 ### `ARCH-030` — architectural_acoustics (`ENCYC`)
 - **DON'T:** DO NOT leave hard sound-reflective surfaces untreated in speech-critical rooms or automatic-speech-recognition spaces when background noise is present.
 - **WHEN:** Enclosed rooms where multiple surface reflections arrive within <50 ms (distinct from >=50–100 ms echoes) at frequency-dependent decay rates exceeding speech-activity targets
@@ -739,10 +901,22 @@
 - **WHY:** Salt migration to the surface can reflect active dissolution and degradation of internal component materials, weakening structural integrity while progressive pore clogging primes the masonry for pressure-driven spalling.
 - **PROOF:** Primary and secondary efflorescence structural weakness and masonry degradation mechanisms. ([source](https://en.wikipedia.org/wiki/Efflorescence))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `ARCH-051` — hvac_utility_benchmark_attribution (`PRIMARY`)
 - **DON'T:** NEVER diagnose residential building envelope insulation or HVAC efficiency from an electric-only utility peer comparison graph in a gas-heated home.
 - **WHEN:** When evaluating envelope or HVAC performance of a dual-fuel home (natural gas heating plus electric refrigerant-based A/C) using an electric utility's neighborhood kWh comparison across outdoor temperatures.
 - **WHY:** Natural gas heating does not register on the electric meter, so below ~50°F the home records minimal kWh against neighbors who heat electrically, fabricating an illusion of superior winter efficiency; once outdoor temperatures exceed ~50°F and the electric A/C compressor runs, full cooling kWh appears on the meter, creating a sharp relative efficiency drop that gets misattributed to A/C failure or asymmetric heat transfer.
 - **PROOF:** diy.SE question 242588 (+68 top answer): a homeowner's electric utility comparison graph beat efficient neighbors below ~50°F and looked increasingly inefficient above ~50°F, leading them to suspect one-directional insulation or faulty A/C, because their winter heating was natural gas and absent from the electric meter. ([source](https://diy.stackexchange.com/questions/242588/why-is-my-house-energy-efficient-only-in-winter))
+
+### `ARCH-141` — unlicensed_handyman_water_heater_liability (`PRIMARY`)
+- **DON'T:** NEVER hire an unlicensed handyman to skip code-required water heater safety parts like an expansion tank to save $300–$400 on a replacement.
+- **WHEN:** Comparing quotes between a licensed plumber and a lower-priced handyman for a residential water heater swap.
+- **WHY:** Skipping permitted code items with an unlicensed installer leaves dangerous pressure/scald hazards unmitigated and voids insurance/liability coverage if the water heater fails and causes property damage or injury.
+- **PROOF:** Roger Wakefield (Roger Wakefield Plumbing Education) in 'The 2026 Plumbing Code Trap Is Here' warns homeowners not to let a handyman skip expansion tanks to save $300–$400 because if anything goes wrong, coverage is voided for not hiring a licensed plumber. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
+
+### `ARCH-143` — plumbing_client_expectations (`PRIMARY`)
+- **DON'T:** DO NOT submit a repair or remodel permit on an older property before explicitly warning the homeowner about potential city-mandated service-line replacement costs.
+- **WHEN:** When taking on permitted plumbing work in older neighborhoods where municipal service-line inventories may show unknown or galvanized pipes.
+- **WHY:** If the municipality freezes sign-off and forces an unbudgeted $5,000 service-line excavation over a $500 valve repair, an unbriefed homeowner will blame the plumber when the backhoe arrives, destroying trust and creating payment disputes.
+- **PROOF:** Roger Wakefield Plumbing Education ("The 2026 Plumbing Code Trap Is Here"): advises plumbers to educate clients on EPA service-line inventory triggers before pulling the permit so clients do not blame the plumber when excavation becomes mandatory. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))

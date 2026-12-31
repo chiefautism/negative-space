@@ -1,9 +1,9 @@
-# Sports Science & Biomechanics (`112` constraints)
+# Sports Science & Biomechanics (`137` constraints)
 
 > ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
 
 ### `SPORT-049` — cardiac_emergency_readiness (`PRIMARY`)
 - **DON'T:** NEVER omit cardiac arrest response planning or assume a young healthy intercollegiate athlete needs no arrhythmia emergency safeguards during practice.
@@ -101,6 +101,18 @@
 - **WHY:** Although the exact inverted-U peak has not yet been hit in controlled 10–50 set studies, crossing extreme biological recovery limits reverses adaptation into muscle tissue loss, rhabdomyolysis, and cellular necrosis.
 - **PROOF:** Dr. Milo Wolf & Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 1]" — explicitly warning that 200 weekly bicep sets causes muscle loss, rhabdomyolysis, and tissue necrosis ("people have done that a few times"). ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
 
+### `SPORT-116` — power_to_weight_modeling (`PRIMARY`)
+- **DON'T:** DO NOT linearly extrapolate power-to-weight ratios down to 52 kg elite weights without subtracting the lost muscle wattage.
+- **WHEN:** When projecting hypothetical marathon times by scaling your current wattage-to-weight ratio to lighter elite runners.
+- **WHY:** Linear power-to-weight math assumes constant wattage as mass drops, but losing 11 kg down to 52 kg removes actual contractile muscle generating forward power, producing physically impossible time projections like 1:56:20.
+- **PROOF:** Lee Grantham reverse-engineered his 2:21 marathon at 63 kg down to Eliud Kipchoge's 52 kg (-17.5% weight) to show why the resulting 1:56:20 calculation fails when muscle power is ignored. ([source](https://www.youtube.com/watch?v=H-rG0B4tnOQ))
+
+### `SPORT-124` — endurance_metabolic_fueling (`PRIMARY`)
+- **DON'T:** DO NOT consume refined carbohydrates while training to build marathon fat-adaptation and glycogen sparing.
+- **WHEN:** When structuring daily nutrition around an aerobic base phase aimed at maximizing fat oxidation at faster paces.
+- **WHY:** Refined carbohydrates spike insulin levels, which directly impairs the body's ability to oxidize fat as fuel and locks in a dependency on frequent carb intake just to function, accelerating glycogen depletion and bonking.
+- **PROOF:** Nigel Unfiltered distinguishes useful endurance carbs for speed/power from refined carbohydrates, warning that refined carbs spike insulin, block fat burning, and create carb addiction that causes marathon bonks. ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
 ### `SPORT-001` — acute_neurotrauma_rtp (`ENCYC`)
 - **DON'T:** NEVER allow an athlete to return to play after even the mildest concussion before every symptom of the initial head injury has completely resolved.
 - **WHEN:** Minutes, days, or weeks following an initial concussion of any severity while residual symptoms persist.
@@ -161,7 +173,7 @@
 - **WHY:** Classic heat stroke typically presents without sweating and lacks the self-limiting cramp/exhaustion stop signal of exertional heat stroke, causing continuous passive deterioration to death unless removed and rapidly cooled.
 - **PROOF:** Exertional heat stroke has <5% fatality partly because cramps/exhaustion halt exertion, whereas classic non-exertional heat stroke lacks sweating and contributes heavily to >600 US deaths/year and 21%–65% hospital mortality. ([source](https://en.wikipedia.org/wiki/Heat_stroke))
 
-## Tier A — Empirical Failure Modes & Postmortems (81)
+## Tier A — Empirical Failure Modes & Postmortems (102)
 
 ### `SPORT-025` — deep_squat_meniscal_ligament_stress (`PRIMARY`)
 - **DON'T:** DO NOT default to deep squats past parallel when training for general knee health or post-injury knee stability.
@@ -589,6 +601,132 @@
 - **WHY:** After 6+ years, lifters carry far greater muscle mass and move heavy absolute loads near their limits of adaptation, generating acute systemic and musculoskeletal fatigue that outstrips the rapid recovery and conditioning advantage seen in 6-month lifters.
 - **PROOF:** Dr. Mike Israetel (Renaissance Periodization), "MORE VOLUME = MORE GROWTH. PERIOD. [part 4]" — contrasting 6-month study subjects (whose conditioning and recovery outpace their modest muscle mass) with 6-year lifters doing heavy lifts close to adaptation limits that inflict systemic fatigue that does not recover quickly. ([source](https://www.youtube.com/watch?v=6zQilDS-NBA))
 
+### `SPORT-113` — marathon_power_to_weight_optimization (`PRIMARY`)
+- **DON'T:** DO NOT train upper-body hypertrophy for gym physique while targeting fast marathon or uphill ultra times.
+- **WHEN:** When transitioning from strength/rugby/aesthetic gym training to competitive 5K-through-marathon or uphill ultra-running.
+- **WHY:** Non-propulsive upper-body mass acts like a permanent weighted backpack that increases oxygen demand at every pace; each +10% body weight adds ~10% to race times, turning a 2:21 marathon into 2:43 at +16% weight and 3:06 at +32% weight.
+- **PROOF:** Lee Grantham (2:21 marathon PB at 63 kg) dropped twice-daily gym upper-body lifting after realizing he could not even run 400 m at 83 kg and seeing stick-thin podium uphill ultra runners. ([source](https://www.youtube.com/watch?v=H-rG0B4tnOQ))
+
+### `SPORT-114` — distance_running_mass_scaling (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate a competitive 5K time at a heavy muscular weight into marathon performance potential.
+- **WHEN:** When a heavier runner (e.g., 73–83 kg) uses short-distance 5K splits to project half-marathon or marathon finish times.
+- **WHY:** The metabolic and oxygen penalty of extra body weight compounds steeply with race duration: a 20 kg jump from 63 kg to 83 kg costs ~4:40 over 5K (14:42 vs 19:22) and ~9:44 over 10K, but balloons to ~21:28 in a half marathon and ~44:46 in a marathon.
+- **PROOF:** Lee Grantham's equivalent-effort tables across 63 kg, 73 kg, and 83 kg show why heavier athletes stay competitive in 5Ks yet suffer massive multi-minute collapses as distance stretches to 42.2 km. ([source](https://www.youtube.com/watch?v=H-rG0B4tnOQ))
+
+### `SPORT-115` — race_weight_muscle_preservation (`PRIMARY`)
+- **DON'T:** DO NOT assume further weight cuts below ~70 kg toward low-60 kg race weight will come solely from fat or stay effortless.
+- **WHEN:** When a distance runner cuts weight past initial easy losses (e.g., 83 kg down through 70 kg, 65 kg, and 63 kg) to chase faster times.
+- **WHY:** Once excess adipose tissue is gone, aggressive cutting becomes progressively harder and strips functional leg muscle needed for propulsion, trading power output for lightness unless carefully managed with smart nutrition.
+- **PROOF:** Lee Grantham reported quickly dropping 10 kg from 83 kg to run a 25-minute 5K, then hitting diminishing returns and real muscle loss dropping toward 70, 65, 63, and 59 kg, noting lighter only helps 'to a point'. ([source](https://www.youtube.com/watch?v=H-rG0B4tnOQ))
+
+### `SPORT-117` — marathon_training_load_management (`PRIMARY`)
+- **DON'T:** DO NOT reduce race-weight decisions to race-day finish-time math while ignoring the daily training-session penalty.
+- **WHEN:** When deciding whether to hold an extra 10 kg of body mass during a multi-month marathon build.
+- **WHY:** Weight alters oxygen cost, recovery, and split speeds on every single run and interval session out the door—comprising 90% of marathon preparation—so excess mass degrades months of cumulative training adaptation, not just race day.
+- **PROOF:** Lee Grantham emphasizes that static race-time calculations miss '90% of the game', namely how carrying 10 kg less transforms every training run and interval split across the block. ([source](https://www.youtube.com/watch?v=H-rG0B4tnOQ))
+
+### `SPORT-118` — marathon_aerobic_base_periodization (`PRIMARY`)
+- **DON'T:** DO NOT add speed work, tempo runs, or Zone 3 'gray zone' workouts before 3 to 6 months of slow aerobic base training.
+- **WHEN:** When starting distance running, returning from an injury layoff, or building toward a marathon without an established aerobic base.
+- **WHY:** Skipping foundational aerobic conditioning forces repeated anaerobic recovery debt, fails to build mitochondrial/fat-oxidation capacity, and leads directly to overtraining, worn-out fatigue, or breakdown injury.
+- **PROOF:** Nigel Unfiltered warns against 'skipping kindergarten to high school' by hitting gray Zone 3 every day or every other day, having built from 10:00/mile slow aerobic miles up to 6:00–6:50 MAF pace and a 3:38 marathon. ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
+### `SPORT-120` — heart_rate_telemetry_hardware (`PRIMARY`)
+- **DON'T:** DO NOT use a wrist optical heart-rate monitor to govern strict MAF or aerobic-threshold training runs.
+- **WHEN:** When pacing base-building runs tightly against a specific heart-rate ceiling (e.g., 160 bpm MAF cap).
+- **WHY:** Optical wrist sensors lock onto footstrike cadence instead of true pulse and respond only directionally, feeding false heart-rate numbers that cause runners to unknowingly exceed their aerobic threshold.
+- **PROOF:** Nigel Unfiltered switched to a ~$50 Wahoo TICKR chest strap placed below the pecs because wrist optical monitors 'start counting cadence' and lack the accuracy needed for smooth MAF training. ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
+### `SPORT-121` — heart_rate_telemetry_hardware (`PRIMARY`)
+- **DON'T:** DO NOT keep using a chest-strap heart-rate monitor past 1 to 2 years without replacing the unit or strap.
+- **WHEN:** When relying on chest-strap ECG telemetry (Wahoo TICKR, Polar, or Garmin) to enforce daily aerobic zone limits.
+- **WHY:** Chest-strap sensors degrade over 1–2 years of heavy sweat and training cycles, corrupting heart-rate accuracy and silently undermining intensity control across the training block.
+- **PROOF:** Nigel Unfiltered notes from experience with the ~$50 Wahoo TICKR chest strap that it must be replaced once every 1 to 2 years because accurate training requires accurate sensor data. ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
+### `SPORT-122` — maf_heart_rate_calibration (`PRIMARY`)
+- **DON'T:** DO NOT apply an unadjusted or +5 MAF ceiling (180 minus age) if you get sick or injured multiple times a year.
+- **WHEN:** When setting your Maffetone (MAF) aerobic training heart-rate cap as a beginner or recurrently injured/ill runner.
+- **WHY:** An inflated heart-rate cap pushes a deconditioned or illness-prone body across its true aerobic threshold into anaerobic glycogen burn and mechanical stress, triggering repeat illness or injury.
+- **PROOF:** Nigel Unfiltered specifies subtracting 5 from (180 - age) if you are not aerobically fit or get sick/injured a few times a year, reserving +5 only for lifelong healthy, uninjured athletes (e.g., his 180 - 25 + 5 = 160 bpm). ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
+### `SPORT-123` — marathon_intensity_distribution (`PRIMARY`)
+- **DON'T:** DO NOT exceed 10% to 20% anaerobic training volume—and never introduce it before your aerobic system is developed.
+- **WHEN:** When balancing weekly aerobic vs high-intensity anaerobic workouts across a marathon preparation cycle.
+- **WHY:** Excessive anaerobic training skews fuel metabolism toward rapid carbohydrate oxidation rather than fat oxidation, so during a 42.2 km race you burn through limited glycogen reserves and hit the wall (bonk).
+- **PROOF:** Nigel Unfiltered stresses capping anaerobic work at 10–20% of training time only after aerobic adaptation, specifically to shift the fat-vs-carb crossover curve and conserve marathon glycogen. ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
+### `SPORT-125` — injury_return_volume_progression (`PRIMARY`)
+- **DON'T:** DO NOT ramp weekly running mileage or time too aggressively when new or returning from an injury layoff.
+- **WHEN:** When increasing weekly volume after a break from running, coming back from injury, or building initial hours.
+- **WHY:** Even at slow aerobic paces, jumping volume too soon too fast exceeds tissue recovery capacity and produces classic overtraining fatigue, systemic wear-down, and recurrent injury.
+- **PROOF:** Nigel Unfiltered advises ramping mileage/time slowly (referencing the 10% rule as a cautious baseline before going by feel) and warns that pushing too soon too fast causes overtraining, wear-out, and re-injury. ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
+### `SPORT-126` — marathon_effort_and_zone_calibration (`PRIMARY`)
+- **DON'T:** DO NOT govern marathon distance training strictly by heart rate zone models instead of calibrated internal effort
+- **WHEN:** When executing a multi-month aerobic distance or marathon build across variable terrain, weather, and daily recovery states
+- **WHY:** Heart rate zones act as a rigid external proxy model that often decouples from true physiological strain, trapping runners into chasing inaccurate numbers instead of calibrating and holding race-specific effort.
+- **PROOF:** Paul Stafford and Jeremy Miller on The Jeremy Miller Podcast #073 ("Marathon Training 101"), warning that Zone 2 and heart rate zone models are an easy-to-comprehend trap compared to feel-based effort training. ([source](https://www.youtube.com/watch?v=jxBSciHtHXg))
+
+### `SPORT-128` — aerobic_base_easy_run_pacing (`PRIMARY`)
+- **DON'T:** DO NOT run foundational easy days faster than an effortless "dining hall conversation" pace
+- **WHEN:** During early-block marathon foundational training composed of repetitive easy volume to build the aerobic engine
+- **WHY:** Pushing easy mileage past the point where speaking in relaxed, full sentences feels effortless shifts the stimulus away from pure aerobic adaptations and accumulates needless fatigue across repetitive training weeks.
+- **PROOF:** Paul Stafford on The Jeremy Miller Podcast #073 ("Marathon Training 101"), defining early-block easy effort by the ability to hold an easy dining-hall conversation while building the aerobic engine. ([source](https://www.youtube.com/watch?v=jxBSciHtHXg))
+
+### `SPORT-129` — marathon_neuromuscular_fiber_maintenance (`PRIMARY`)
+- **DON'T:** NEVER abandon short neuromuscular strides and hill bursts during foundational aerobic blocks or after age 25
+- **WHEN:** During early marathon base training dominated by easy mileage, particularly for post-collegiate or masters runners over age 25
+- **WHY:** Eliminating fast-twitch fiber stimulation causes runners to lose muscle tension and "track pop," leaving their legs flat and mechanically degraded over the decisive final 10K of a marathon.
+- **PROOF:** Paul Stafford on The Jeremy Miller Podcast #073 ("Marathon Training 101"), prescribing twice-weekly post-run strides/hill bursts and citing post-collegiate runners debuting at 2:13–2:14 marathons on retained "track pop." ([source](https://www.youtube.com/watch?v=jxBSciHtHXg))
+
+### `SPORT-130` — post_run_stride_surface_selection (`PRIMARY`)
+- **DON'T:** DO NOT run post-run 6–30 second neuromuscular strides on hard road or track surfaces when softer ground is available
+- **WHEN:** Immediately after an easy distance run, following a couple minutes for water, when performing 6–8 x 15-second strides or short bursts
+- **WHY:** Executing high-turnover strides on unforgiving asphalt or track surfaces adds avoidable orthopedic impact compared to softer cross-country surfaces like grass, gravel, dirt, or clay.
+- **PROOF:** Paul Stafford on The Jeremy Miller Podcast #073 ("Marathon Training 101"), advising marathoners and high school runners to pause briefly for water after easy runs and run 6–8 x 15-second strides on grass, gravel, dirt, or clay rather than road or track. ([source](https://www.youtube.com/watch?v=jxBSciHtHXg))
+
+### `SPORT-131` — distance_stride_effort_ceiling (`PRIMARY`)
+- **DON'T:** NEVER execute post-run distance strides or hill bursts as a 100% maximal all-out sprint
+- **WHEN:** During twice-weekly 6–30 second post-run neuromuscular strides or hill bursts in a distance or marathon block
+- **WHY:** Distance races never require a true 100% maximal sprint, so straining all-out converts low-cost fiber maintenance into excessive mechanical and muscular stress rather than controlled race-relevant pop.
+- **PROOF:** Paul Stafford on The Jeremy Miller Podcast #073 ("Marathon Training 101"), correcting distance runners who mistakenly treat 15-second post-run neuromuscular strides as 100% all-out sprints. ([source](https://www.youtube.com/watch?v=jxBSciHtHXg))
+
+### `SPORT-132` — endurance_race_block_energy_availability (`PRIMARY`)
+- **DON'T:** NEVER treat a dedicated race or endurance event training block as a calorie-deficit diet or fat-loss cut
+- **WHEN:** When actively building running volume and intensity for a target race, marathon, or ultramarathon performance goal
+- **WHY:** Applying a diet-industry caloric deficit to high-volume endurance training leaves the athlete underfueled, causes workouts to spin out, and triggers intense compensatory hunger that drives rebound overeating and paradoxical weight gain.
+- **PROOF:** Doc Lyss Fitness (PhD in exercise physiology and fat metabolism) in "Why Runners GAIN Weight During Race Training," explaining how applying a diet-industry deficit to race prep leads to underfueling and weight gain. ([source](https://www.youtube.com/watch?v=qY5xdzO0eWk))
+
+### `SPORT-133` — endurance_nutrition_cortisol_misattribution (`PRIMARY`)
+- **DON'T:** DO NOT attribute race-training weight gain to running-induced cortisol spikes and abandon aerobic training
+- **WHEN:** When an endurance athlete notices unexpected fat gain or stagnant body composition during a race-prep cycle
+- **WHY:** Blaming cortisol obscures the actual nutritional driver—poor athletic fueling and unmitigated hunger causing caloric surplus—and scares runners away from endurance training instead of fixing food intake and macronutrients.
+- **PROOF:** Doc Lyss Fitness (PhD in fat metabolism and energy substrate use) in "Why Runners GAIN Weight During Race Training," debunking "cortisol hormone coach" claims that endurance running itself makes athletes hold onto belly fat. ([source](https://www.youtube.com/watch?v=qY5xdzO0eWk))
+
+### `SPORT-134` — endurance_athlete_protein_requirements (`PRIMARY`)
+- **DON'T:** NEVER let daily protein intake fall below 1.6 g/kg of body weight under the myth that protein is only for lifters
+- **WHEN:** Throughout endurance running or mixed race-prep blocks, especially those involving downhill running or concurrent lifting
+- **WHY:** Endurance running—particularly eccentric downhill impacts—causes substantial muscle breakdown; inadequate protein (below 1.6–2.0 g/kg/day) impairs recovery, lowers satiety, and accelerates muscle loss into a "skinny fat" composition.
+- **PROOF:** Doc Lyss Fitness (PhD in exercise physiology) in "Why Runners GAIN Weight During Race Training," citing Stronger by Science reviews and the eccentric downhill running muscle-breakdown model to set a 1.6–2.0 g/kg/day floor for runners. ([source](https://www.youtube.com/watch?v=qY5xdzO0eWk))
+
+### `SPORT-135` — endurance_protein_distribution_timing (`PRIMARY`)
+- **DON'T:** DO NOT fixate on rigid pre- and post-workout protein timing windows while neglecting 20–40 g meal spacing starting at breakfast
+- **WHEN:** When organizing daily meals to meet a 1.6–2.0 g/kg protein target during heavy running or hybrid training
+- **WHY:** Obsessing over exact peri-workout timing while skimping on breakfast or daytime meals misses repeated muscle protein synthesis pulses across the day needed for tissue repair and appetite control.
+- **PROOF:** Doc Lyss Fitness in "Why Runners GAIN Weight During Race Training," advising runners to skip rigid peri-workout timing perfection in favor of 20–40 g doses (up to 50 g for larger athletes) spaced across meals, especially breakfast. ([source](https://www.youtube.com/watch?v=qY5xdzO0eWk))
+
+### `SPORT-136` — protein_target_lean_mass_scaling (`PRIMARY`)
+- **DON'T:** DO NOT scale high protein targets (1 g/lb or 2 g/kg) to total scale weight or subjective "ideal body weight" when carrying higher body fat
+- **WHEN:** When setting daily protein gram targets for a heavier runner or endurance athlete with higher body-fat percentage
+- **WHY:** Using total scale weight overshoots lean tissue demand (e.g., prescribing 200 g instead of ~150 g for a 200 lb athlete), while subjective "ideal weight" reflects aesthetic bias rather than actual lean mass.
+- **PROOF:** Doc Lyss Fitness in "Why Runners GAIN Weight During Race Training," recommending ~1 g/lb (2 g/kg) of estimated lean mass (e.g., ~150 g rather than 200 g for a 200 lb athlete with higher body fat) over total weight or subjective ideal weight. ([source](https://www.youtube.com/watch?v=qY5xdzO0eWk))
+
+### `SPORT-137` — concurrent_strength_and_endurance_training (`PRIMARY`)
+- **DON'T:** NEVER drop concurrent resistance and strength training during an endurance or marathon race-prep block
+- **WHEN:** When training for an endurance race while trying to preserve lean muscle mass, metabolic health, and running durability
+- **WHY:** Relying exclusively on running without resistance stimulus causes muscle loss, reduces the primary tissue supporting resting energy metabolism, and degrades both athletic body composition and running performance.
+- **PROOF:** Doc Lyss Fitness in "Why Runners GAIN Weight During Race Training," warning runners who stop lifting during endurance training that they will lose muscle mass, blunt resting energy metabolism, and hurt running performance. ([source](https://www.youtube.com/watch?v=qY5xdzO0eWk))
+
 ### `SPORT-011` — bone_fatigue_biomechanics (`ENCYC`)
 - **DON'T:** DO NOT subject weight-bearing lower-extremity bones (tibia, fibula, calcaneus, metatarsals, navicular) to uninterrupted high-repetition submaximal impact without adequate rest and multi-month gradual progression.
 - **WHEN:** During repetitive running, jumping, or heavily loaded marching where individual impacts remain below single-impact fracture force.
@@ -649,13 +787,25 @@
 - **WHY:** Failing to initiate surgical repair or structured conservative management within 4 weeks compromises tendon healing and produces worse long-term functional outcomes.
 - **PROOF:** Clinical Achilles tendon rupture outcomes degrade when appropriate treatment is delayed past 4 weeks, whereas quick return to weight bearing within 4 weeks is acceptable and often recommended. ([source](https://en.wikipedia.org/wiki/Achilles_tendon_rupture))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `SPORT-103` — intermediate_program_adherence (`PRIMARY`)
 - **DON'T:** DO NOT program-hop across routines (or detrain to "reset" sensitivity) in an effort to recapture beginner PR progression speeds after 3–6 years of lifting.
 - **WHEN:** When an intermediate lifter notices weekly PRs stalling after ~2 months and feels tempted to abandon their split or take extended time off to feel "newbie gains" again.
 - **WHY:** Beginner adaptation rates are permanently exhausted once initial muscle and strength are built; program-hopping disrupts structured overload in pursuit of an illusion, and detraining merely sacrifices existing adaptations so subsequent "fast gains" are only regaining lost ground.
 - **PROOF:** Dr. Mike Israetel (Renaissance Periodization), "How To Avoid The Biggest Mistakes Intermediate Gym-goers Make! [part 1]" — warning intermediates that beginner gains are gone forever and detraining only lets you re-earn lost gains rather than build new tissue. ([source](https://www.youtube.com/watch?v=pteEPMEPLHE))
+
+### `SPORT-119` — aerobic_base_session_structuring (`PRIMARY`)
+- **DON'T:** DO NOT prescribe or measure aerobic base runs by mileage targets instead of fixed time on feet (e.g., 60 minutes).
+- **WHEN:** When executing low-heart-rate base-building runs intended to stay strictly below your aerobic threshold.
+- **WHY:** Distance targets create a subconscious psychological urge to speed up so you cover the miles faster and finish sooner, pushing effort above the aerobic ceiling and turning base miles into anaerobic carb-burning work.
+- **PROOF:** Nigel Unfiltered explains that brains process time (e.g., 60 minutes) far better than distance (7–8 miles), preventing pace creep and letting him safely scale base volume up to 8 hours (~57 miles/week). ([source](https://www.youtube.com/watch?v=Zw3ybSQJ5Ds))
+
+### `SPORT-127` — marathon_pace_and_ego_discipline (`PRIMARY`)
+- **DON'T:** NEVER lock daily distance workouts to rigid GPS pace targets or social-media watch ego
+- **WHEN:** When running base miles and workouts with GPS watches during a marathon or half-marathon training block
+- **WHY:** External variables like terrain, weather, and fatigue alter pace independently of effort, while relying on fixed pace assignments lets athletes mentally check out for false security and weakens race-day effort execution.
+- **PROOF:** Paul Stafford and Jeremy Miller on The Jeremy Miller Podcast #073 ("Marathon Training 101"), contrasting GPS pace dependence and ego in Jeremy's Tokyo Marathon prep against learning to locate effort pockets. ([source](https://www.youtube.com/watch?v=jxBSciHtHXg))
 
 ### `SPORT-021` — knee_ligament_biomechanics (`ENCYC`)
 - **DON'T:** NEVER twist the upper body over a planted foot during rapid direction changes, sudden stops, or jump landings without neuromuscular and core conditioning.

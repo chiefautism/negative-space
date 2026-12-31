@@ -1,4 +1,4 @@
-# Philanthropy, NGOs & Foreign Aid (`60` constraints)
+# Philanthropy, NGOs & Foreign Aid (`85` constraints)
 
 > PlayPump, Scared Straight backfire, free-goods market crush & overhead myths  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -203,7 +203,7 @@
 - **WHY:** Random allocation only achieves sufficient statistical control over selection bias and confounding variables if the trial is well designed, properly conducted, and enrolls enough participants; otherwise it can fail to reduce bias.
 - **PROOF:** Methodological standards and bias critiques of randomized controlled trials in clinical and social intervention research. ([source](https://en.wikipedia.org/wiki/Randomized_controlled_trial))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `AID-050` — post_disaster_aid_governance (`PRIMARY`)
 - **DON'T:** NEVER assume post-disaster foreign aid stimulates local entrepreneurship in countries with low government quality.
@@ -271,6 +271,120 @@
 - **WHY:** Geographic mobility lets banned mining operations relocate directly to regions with dirtier, higher-carbon-intensity power grids, triggering aggravated carbon leakage that produces a net increase in global carbon emissions rather than a reduction.
 - **PROOF:** Paper "The Unintended Carbon Consequences of Bitcoin Mining Bans: A Paradox in Environmental Policy" (empirical displacement emissions analysis). ([source](http://arxiv.org/abs/2411.07254v1))
 
+### `AID-061` — development_aid_market_distortion (`PRIMARY`)
+- **DON'T:** DO NOT ship free donated consumer goods such as mosquito nets or shoes into non-emergency villages where local merchants or manufacturers sell them.
+- **WHEN:** Designing or executing ongoing development-aid distributions in African villages outside rare acute natural-disaster emergencies.
+- **WHY:** Free foreign goods undercut prices to zero, driving local mosquito-net merchants and shoe manufacturers into bankruptcy, destroying sustainable local production ecosystems, and locking communities into aid dependency.
+- **PROOF:** PragerU ("How Foreign Aid Keeps Africa Poor", speaker Maggot Wade in transcript): cites villages where free mosquito nets bankrupt local net merchants and donated shoes wipe out local shoe manufacturers. ([source](https://www.youtube.com/watch?v=1I2-Rl7zwRw))
+
+### `AID-062` — food_aid_supply_chain_leakage (`PRIMARY`)
+- **DON'T:** NEVER send continuous non-emergency food aid through weak-governance channels where corrupt officials can hijack and resell it below market price.
+- **WHEN:** Planning ongoing food-aid deliveries outside acute natural disasters in developing regions with corrupt government distribution channels.
+- **WHY:** Corrupt officials hijack donated food and sell it below market price, making it impossible for local farmers to compete; farmers abandon agriculture and move to overcrowded cities, destroying local food production and worsening hunger.
+- **PROOF:** PragerU ("How Foreign Aid Keeps Africa Poor", speaker Maggot Wade in transcript): details food aid hijacked by corrupt government officials and resold below market price, driving African farmers off their land. ([source](https://www.youtube.com/watch?v=1I2-Rl7zwRw))
+
+### `AID-063` — ngo_local_labor_and_price_inflation (`PRIMARY`)
+- **DON'T:** DO NOT run cash-flush expatriate NGO or UN field offices with hardship pay and unmatchable local salaries inside developing-city economies.
+- **WHEN:** Budgeting expatriate compensation, housing, and local hiring for UN, NGO, or donor-funded offices in cities like Dakar, Senegal.
+- **WHY:** Seemingly unlimited donor cash inflates housing, restaurant, and basic service costs that constrained local businesses must pay, while unmatchable salaries poach top local talent into unread report-writing and donor workshops instead of value-creating enterprises.
+- **PROOF:** PragerU ("How Foreign Aid Keeps Africa Poor", speaker Maggot Wade in transcript): Dakar business owner describes NGO/UN parallel economy inflating local prices and turning top local talent into "professional workshop attendees." ([source](https://www.youtube.com/watch?v=1I2-Rl7zwRw))
+
+### `AID-065` — humanitarian_vs_development_aid_design (`PRIMARY`)
+- **DON'T:** NEVER extend acute natural-disaster relief handouts into a permanent, unaccountable river of peacetime development aid.
+- **WHEN:** Transitioning humanitarian operations from rare acute disaster response to multi-year economic development programs.
+- **WHY:** Unlike rare disaster relief, continuous peacetime aid operates without market or budget accountability, creating a parallel economy that locks locals out of productive enterprise and perpetuates dependency cycles.
+- **PROOF:** PragerU ("How Foreign Aid Keeps Africa Poor", speaker Maggot Wade in transcript): explicitly separates rare natural-disaster emergency aid from continuous development aid that destroys local markets. ([source](https://www.youtube.com/watch?v=1I2-Rl7zwRw))
+
+### `AID-066` — effective_altruism_cost_effectiveness (`PRIMARY`)
+- **DON'T:** NEVER allocate charitable budgets by emotional proximity or empathy alone without comparing cost per life-year or outcome across causes.
+- **WHEN:** Choosing between high-cost domestic interventions and low-cost global health programs with finite philanthropic funds.
+- **WHY:** Charities differ by hundreds to thousands of times in effectiveness per dollar: funding one $40,000 guide dog for a blind American forfeits curing 400 to 2,000 people of trachoma blindness in developing countries at $20-$50 each.
+- **PROOF:** Peter Singer (TED, "The why and how of effective altruism"): cites Toby Ord's cost-effectiveness calculation comparing a $40,000 guide dog against $20-$50 trachoma surgeries curing 400-2,000 blind people. ([source](https://www.youtube.com/watch?v=Diuv3XZQXyc))
+
+### `AID-067` — charity_impact_screening (`PRIMARY`)
+- **DON'T:** DO NOT assume a nonprofit is effective simply because it is well-run; verify actual measured impact through independent evaluators like GiveWell.
+- **WHEN:** Selecting recipient charities for high-impact personal donations or effective-altruism giving pledges.
+- **WHY:** Operational polish does not guarantee measurable outcomes; after screening hundreds of charities specifically on real-world impact rather than management appearance, GiveWell recommended only three organizations (led by the Against Malaria Foundation).
+- **PROOF:** Peter Singer (TED, "The why and how of effective altruism"): notes GiveWell screened hundreds of charities on actual impact—not just whether they are well-run—and recommended only three, led by Against Malaria Foundation. ([source](https://www.youtube.com/watch?v=Diuv3XZQXyc))
+
+### `AID-068` — earning_to_give_career_leverage (`PRIMARY`)
+- **DON'T:** DO NOT default to direct field aid work over high-earning careers like finance without calculating how many field workers your donations could fund.
+- **WHEN:** Advising graduates or professionals with aptitude for high-income roles on how to maximize lifetime philanthropic impact.
+- **WHY:** A single person working directly in the field delivers one worker's output, whereas a high earner donating six figures annually can fund roughly five developing-country aid workers through an effective organization, quintupling total impact.
+- **PROOF:** Peter Singer (TED, "The why and how of effective altruism"): cites Will Crouch's career analysis and Matt Weiger (Princeton philosophy prize winner working in NYC finance) donating six figures to fund multiple aid workers. ([source](https://www.youtube.com/watch?v=Diuv3XZQXyc))
+
+### `AID-070` — nonprofit_overhead_ratio_fallacy (`PRIMARY`)
+- **DON'T:** NEVER judge or rank charity effectiveness by the ratio of program expenses to administrative and fundraising overhead.
+- **WHEN:** Evaluating nonprofits in global health, poverty relief, education, or disaster response using financial rating summaries.
+- **WHY:** Overhead ratios are purely high-level accounting classifications that apply identically to an opera house, the US Golf Association, or a poverty program while revealing zero about outcomes (e.g., tutoring vs. charter schools), leading Charity Navigator and evaluators to jointly disavow over-reliance on it in 2009.
+- **PROOF:** GiveWell co-founder (Google TechTalks, "Giving to Charity Effectively"): explains why program-vs-overhead charts fail to measure results and cites the 2009 joint press release by charity evaluators including Charity Navigator. ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-071` — foundation_grantee_diligence (`PRIMARY`)
+- **DON'T:** DO NOT treat large foundations' referrals or one-line public grantee lists as validated proof of which charities achieve the best outcomes.
+- **WHEN:** Sourcing high-impact donation targets by contacting staffed grantmaking foundations or browsing their public grantee directories.
+- **WHY:** Even major foundations with large budgets and staff often deflect donors back to overhead-based Charity Navigator ratings or point to directories listing hundreds of grantees with only a single descriptive line each, leaving impact completely unverified.
+- **PROOF:** GiveWell co-founder (Google TechTalks, "Giving to Charity Effectively"): recounts calling foundations for top charity recommendations and being sent back to Charity Navigator or one-line-per-org lists of hundreds of grantees. ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-072` — charity_due_diligence_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT recommend or fund a charity that cannot specify its geographic spending breakdown or address methodological flaws in its cited studies.
+- **WHEN:** Conducting due diligence on a nonprofit by requesting financial allocation data and auditing the academic studies it cites as proof of impact.
+- **WHY:** Charities routinely cite favorable studies without addressing methodological issues and cannot report how much money goes to each geographic region; relying on unvetted self-reporting masks ineffective programs and misallocates donor capital.
+- **PROOF:** Google TechTalks ("GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid"), where GiveWell explains that almost no charities could answer basic questions on regional spending or study methodology limits until GiveWell used directed donations as leverage. ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-074` — disaster_relief_reconstruction_bottlenecks (`PRIMARY`)
+- **DON'T:** DO NOT assume additional donor money or equipment purchases will clear post-disaster bottlenecks governed by land and property rights.
+- **WHEN:** Funding or managing physical debris removal and reconstruction in post-disaster urban zones with contested land tenure and governance gaps.
+- **WHY:** Cash cannot override legal and state authority; one year after the Haiti earthquake only 10 to 15 percent of rubble was cleared not because charities lacked money for trucks, but because disputes over land ownership, work permissions, and rubble ownership halted operations regardless of funding.
+- **PROOF:** Google TechTalks ("GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid"), citing Haiti earthquake recovery reports showing only 10-15% rubble clearance after one year due to property-rights disputes. ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-075` — disaster_relief_inkind_logistics (`PRIMARY`)
+- **DON'T:** NEVER ship unsorted in-kind goods, used clothing, or old and expired medicines to an acute disaster zone.
+- **WHEN:** Mobilizing emergency supplies in response to sudden-onset disasters in congested, infrastructure-damaged regions.
+- **WHY:** Donors offload unwanted, unmarked items—including old and expired medicines—that overwhelm scarce local sorting and delivery capacity; in both Haiti and the earlier Asian tsunami, donated medicines clogged highways and had to be incinerated, actively obstructing urgent logistics.
+- **PROOF:** Google TechTalks ("GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid"), documenting "stuff we don't want" donations and medicine incineration after highway congestion in Haiti and the Asian tsunami. ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-076` — disaster_relief_field_coordination (`PRIMARY`)
+- **DON'T:** DO NOT fund or deploy uncoordinated aid groups into a physically congested disaster zone simply because donors want to feel helpful.
+- **WHEN:** Responding to high-density disasters where physical access, roads, and staging areas are severely constrained (such as Haiti).
+- **WHY:** Disaster zones have strictly limited physical room and coordination bandwidth; organizations geared toward making donors feel good rather than solving real logistics needs displace capable responders, turning well-meaning aid into net harm.
+- **PROOF:** Google TechTalks ("GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid"), warning that in congested disaster areas like Haiti, giving to the wrong organization actively harms relief efforts. ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-077` — disaster_charity_rating_methodology (`PRIMARY`)
+- **DON'T:** NEVER publish quality rankings of disaster relief charities when field reports are conflicting and organizations are vague about operations.
+- **WHEN:** Evaluating major disaster-relief nonprofits after a catastrophe where independent ground-truth verification of program execution is unavailable.
+- **WHY:** Attempting to score field-work quality amid conflicting reports and vague charity self-descriptions produces false precision; evaluators must establish and grade baseline organizational transparency first rather than fabricating quality rankings.
+- **PROOF:** Google TechTalks ("GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid"), describing GiveWell's post-Haiti decision to grade roughly 30 big-name charities on transparency rather than unassessable work quality. ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-079` — philanthropic_evidence_evaluation (`PRIMARY`)
+- **DON'T:** NEVER treat anecdotes, personal stories, or isolated case studies as sufficient proof that a charity's intervention is effective.
+- **WHEN:** Assessing a nonprofit's impact claims from fundraising appeals, websites, or donor reports during charity selection.
+- **WHY:** Anecdotes and case studies sit at the bottom of the evidence hierarchy beneath meta-analyses, systematic reviews, and randomized controlled trials; funding charities without converging higher-tier evidence channels capital into emotionally compelling but ineffective programs.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), ranking evidence strength from meta-analyses/systematic reviews and RCTs at the top down to case studies, anecdotes, and personal stories at the bottom. ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
+
+### `AID-081` — charity_cost_effectiveness_analysis (`PRIMARY`)
+- **DON'T:** DO NOT compare charities by gross outcomes such as total lives saved without dividing benefits by total dollars spent.
+- **WHEN:** Benchmarking two organizations delivering comparable interventions (such as healthcare) that operate at different budget sizes.
+- **WHY:** A larger budget naturally yields higher gross outputs, allowing a less efficient Charity A to outscore a leaner Charity B on total lives saved; omitting the dollar-cost denominator mistakes scale for cost-effectiveness.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), illustrating how a larger Charity A saves more total lives while Charity B saves more lives per dollar. ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
+
+### `AID-082` — marginal_impact_forecasting (`PRIMARY`)
+- **DON'T:** NEVER extrapolate a charity's historical average cost-effectiveness directly to what your next marginal dollar will achieve.
+- **WHEN:** Projecting future impact from a charity's historical cost-per-outcome data before committing incremental donations.
+- **WHY:** Historical averages reflect past conditions and sunk budgets rather than marginal expansion economics; without pairing past evidence with forward-looking capacity expectations, donors miss diminishing returns and pay far more per outcome than historical ratios suggest.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), warning that "past performance is no guarantee of future results" applies to charities and evaluators must estimate what the next dollar buys. ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
+
+### `AID-083` — cross_cause_impact_comparison (`PRIMARY`)
+- **DON'T:** NEVER compare raw "outcomes per dollar" ratios across charities that deliver fundamentally different types of outcomes.
+- **WHEN:** Comparing cost-effectiveness across charities operating in different domains without converting outcomes into a common value unit.
+- **WHY:** Raw unit-cost ratios treat unequal outcomes as equivalent—allowing cheap millionaire massages to beat $200 malaria prevention on outcomes per dollar—unless disparate impacts are converted onto a shared benchmark such as cash transfers.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), contrasting millionaire massages vs preventing malaria cases and citing GiveWell's cash-equivalent normalization showing Deworm The World at roughly 29x cash. ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
+
+### `AID-084` — charity_room_for_more_funding (`PRIMARY`)
+- **DON'T:** DO NOT donate to a historically effective charity without checking its room for more funding, recent major grants, and non-financial bottlenecks.
+- **WHEN:** Donating to a well-known charity, one that recently received large grants, or one targeting a nearly eradicated disease.
+- **WHY:** If a charity is bottlenecked by a shortage of skilled employees rather than cash, already holds large recent grants relative to your gift, or faces diminishing returns near eradication, new donations fail to expand its top program and get diverted to weaker work or sit underutilized.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), detailing GiveWell and Animal Charity Evaluators' "room for more funding" checks (recent large grants, skilled-staff limits, diminishing returns). ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
+
 ### `AID-013` — aid_incentive_design (`ENCYC`)
 - **DON'T:** NEVER distribute ongoing, unconditional subsistence charity without designing against recipient moral hazard and long-term dependency incentives.
 - **WHEN:** When operating recurring direct subsistence charity (such as a soup kitchen) where recipients choose between using aid to improve their situation or relying on it for survival.
@@ -337,7 +451,43 @@
 - **WHY:** Higher capital cost and complex windmill-style mechanical linkages cause unrepairable breakdowns in low-resource settings, yielding worse reliability and lower output per dollar than traditional handpumps.
 - **PROOF:** Roundabout Outdoor's PlayPump deployments and formal opposition by WaterAid citing high cost, maintenance complexity, and inferior effectiveness vs. traditional handpumps. ([source](https://en.wikipedia.org/wiki/Roundabout_PlayPump))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
+
+### `AID-064` — emerging_market_capital_allocation (`PRIMARY`)
+- **DON'T:** DO NOT offer charity projects such as well-digging in response to a developing-market entrepreneur pitching for commercial venture capital.
+- **WHEN:** Evaluating investment pitches from African or developing-market founders seeking commercial startup capital from Western investors.
+- **WHY:** Redirecting entrepreneurial pitches into donor charity starves productive local businesses of risk capital, perpetuates condescension, and shifts resources away from the trade and enterprise that historically build self-sustaining prosperity.
+- **PROOF:** PragerU ("How Foreign Aid Keeps Africa Poor", speaker Maggot Wade in transcript): recounts pitching a San Francisco venture fund head for business investment in Africa, only to be asked "Can we dig wells?" as charity. ([source](https://www.youtube.com/watch?v=1I2-Rl7zwRw))
+
+### `AID-069` — philanthropic_leverage_calibration (`PRIMARY`)
+- **DON'T:** DO NOT assume extreme bodily sacrifice is uniquely impactful when moderate financial giving to top malaria charities buys equivalent life-years.
+- **WHEN:** Benchmarking personal philanthropic impact or overcoming donor paralysis when comparing everyday giving to dramatic altruistic acts.
+- **WHY:** Fixating on rare heroic sacrifices obscures the life-saving power of modest cash gifts: an anonymous kidney chain enabling four transplants added roughly the same life-years as donating $5,000 to the Against Malaria Foundation.
+- **PROOF:** Peter Singer (TED, "The why and how of effective altruism"): quotes Chris Croy's email noting his four-person anonymous kidney donation chain added roughly as many life-years as $5,000 given to the Against Malaria Foundation. ([source](https://www.youtube.com/watch?v=Diuv3XZQXyc))
+
+### `AID-073` — disaster_relief_capital_deployment (`PRIMARY`)
+- **DON'T:** DO NOT treat slow post-disaster spending rates as evidence that relief charities are hoarding funds or neglecting urgent needs.
+- **WHEN:** Evaluating disaster relief charities a year after a major catastrophe when large fractions of pledged donations remain unspent despite visible ground needs.
+- **WHY:** Spending is one of the only objective metrics charities can show for PR, giving them strong incentives to spend quickly; when less than one-third of $5B+ pledged for Haiti was spent after a year despite cholera and tent camps, slow disbursement reflected hard ground constraints and multi-year recovery reserves rather than stinginess.
+- **PROOF:** Google TechTalks ("GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid") analysis of the January 2010 Haiti earthquake one year post-disaster (over $5 billion given or pledged, less than one-third spent). ([source](https://www.youtube.com/watch?v=iZ_xiPXKq_E))
+
+### `AID-078` — effective_altruism_charity_selection (`PRIMARY`)
+- **DON'T:** DO NOT assume the best charities are only 1.5x to 2x better than average and allocate donations casually among familiar nonprofits.
+- **WHEN:** Selecting specific charities to fund within a chosen cause area on a finite personal philanthropy budget.
+- **WHY:** Charitable impact follows an extreme heavy-tailed distribution where top organizations achieve 10x to 1,000x greater impact per dollar than average ones; assuming a modest 1.5-2x spread causes donors to forfeit orders of magnitude of achievable good.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), contrasting common donor estimates (1.5-2x) against observed 10x, 100x, or 1,000x differences across charities. ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
+
+### `AID-080` — nonprofit_self_evaluation_governance (`PRIMARY`)
+- **DON'T:** DO NOT penalize or defund a charity for publishing a mistake log or shutting down an underperforming program.
+- **WHEN:** Reviewing a charity's track record after it discloses past operational errors or terminates one of its own programs.
+- **WHY:** Every organization makes mistakes; punishing candor selects for nonprofits that hide failures, whereas rigorous charities like Evidence Action publicly terminate high-cost/low-impact programs to redirect resources toward far more cost-effective work.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), citing Evidence Action's 2019 public program cancellation and public mistake logs kept by GiveWell and Animal Charity Evaluators. ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
+
+### `AID-085` — nonprofit_financial_ratio_screening (`PRIMARY`)
+- **DON'T:** NEVER screen or reject charities based on achieving the lowest administrative or "overhead" expense ratio.
+- **WHEN:** Filtering nonprofits using administrative-to-program expense ratios or rating rules that penalize staff and infrastructure spending.
+- **WHY:** Treating low overhead as a proxy for impact—the "overhead myth"—starves charities of skilled talent and reliable infrastructure, lowering total effectiveness; organizations that invest strategically in overhead can save more lives per dollar than low-overhead peers.
+- **PROOF:** Giving What We Can ("How to find the highest impact charities"), debunking the "overhead myth" via the Charity E vs Charity F example where higher-overhead Charity F saves lives more cost-effectively. ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
 
 ### `AID-024` — aid_hardware_publicity_bias (`ENCYC`)
 - **DON'T:** DO NOT commit major philanthropic capital to photogenic hardware innovations based on media publicity before benchmarking cost-effectiveness and maintainability against baseline technology.

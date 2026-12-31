@@ -1,4 +1,4 @@
-# Database Internals & Storage (`315` constraints)
+# Database Internals & Storage (`321` constraints)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -1241,7 +1241,7 @@
 - **WHY:** Crash and transaction recovery depend on the append-only auxiliary log already residing on stable storage; if database files are altered prior to durable log writes, a crash before log flush leaves unrecoverable partial or lost updates.
 - **PROOF:** Write-ahead logging (WAL) ordering invariant: changes are first recorded in an append-only disk-resident log on stable storage before database writes. ([source](https://en.wikipedia.org/wiki/Write-ahead_logging))
 
-## Tier A — Empirical Failure Modes & Postmortems (109)
+## Tier A — Empirical Failure Modes & Postmortems (115)
 
 ### `DB-084` — consensus_cluster_sizing (`PRIMARY`)
 - **DON'T:** Do not deploy an even number of nodes (such as 4 nodes) in a majority-quorum consensus cluster like etcd or ZooKeeper.
@@ -1896,3 +1896,39 @@
 - **WHEN:** Selecting between network-level floating IPs and software-level consensus/gossip routing for database failover architecture.
 - **WHY:** Floating-IP failover does not eliminate operational difficulty; it merely trades the need for an experienced distributed-systems designer for the equally demanding need for experienced network engineers to manage routing convergence and network failure modes.
 - **PROOF:** HN practitioner majidazimi in the GoCardless PostgreSQL HA post-mortem thread on Hacker News, comparing floating-IP vs. software coordination complexity and expertise requirements. ([source](https://news.ycombinator.com/item?id=15861952))
+
+### `DB-316` — microservice_database_operations (`PRIMARY`)
+- **DON'T:** DO NOT assume a single DBA or a developer who previously set up MySQL or PostgreSQL can manually tune dozens of per-microservice databases.
+- **WHEN:** When a company splits a monolithic database into dozens of microservices, each running its own independent database instance.
+- **WHY:** Generalist application developers draw the short straw without deep DBA expertise while focusing on feature delivery, and scarce DBAs costing $96k–$200k/year cannot manually optimize physical design, knobs, query plans, and provisioning across dozens of separate database systems.
+- **PROOF:** Andy Pavlo (J On The Beach 2023, 'Why Machine Learning for Automatically Optimizing Databases Doesn't Work') describing OtterTune customers running dozens of microservice databases without dedicated DBAs. ([source](https://www.youtube.com/watch?v=-p0fX1rsoxY))
+
+### `DB-317` — database_workload_tuning (`PRIMARY`)
+- **DON'T:** DO NOT copy physical design, buffer/log knob values, query hints, or instance sizing across different applications or database engines.
+- **WHEN:** When provisioning or tuning a production database for a new application workload or a different engine such as MySQL versus PostgreSQL.
+- **WHY:** Optimal indexes, sharding/partitioning keys, buffer pool sizes, caching policies, log file sizes, join orders, and CPU/memory provisioning depend on each specific application and database engine, so reusing another system's configuration degrades performance.
+- **PROOF:** Andy Pavlo (J On The Beach 2023, 'Why Machine Learning for Automatically Optimizing Databases Doesn't Work') detailing why database administration varies across every application and database system. ([source](https://www.youtube.com/watch?v=-p0fX1rsoxY))
+
+### `DB-318` — ml_database_knob_tuning (`PRIMARY`)
+- **DON'T:** DO NOT start an ML database knob-tuning loop without specifying the exact target objective function (P99 latency, CPU utilization, throughput, or cost) up front.
+- **WHEN:** When attaching an automated closed-loop tuning service like OtterTune to optimize a production database such as Amazon RDS or Aurora.
+- **WHY:** Closed-loop ML optimizers iteratively apply configuration changes and score workload metrics against a pre-declared objective function; without specifying up front whether to minimize P99 latency, improve throughput, or cut CPU/cost, the model has no valid optimization target.
+- **PROOF:** Andy Pavlo (J On The Beach 2023, 'Why Machine Learning for Automatically Optimizing Databases Doesn't Work') explaining OtterTune's closed-loop optimization setup on Amazon RDS and Aurora. ([source](https://www.youtube.com/watch?v=-p0fX1rsoxY))
+
+### `DB-319` — database_engine_configuration_design (`PRIMARY`)
+- **DON'T:** DO NOT expose internal engine sizing or flush thresholds (such as hash table memory or WAL write timing) as runtime knobs instead of compile-time constants assuming users will tune them.
+- **WHEN:** When building or evolving a database management system and deciding how to parameterize internal memory or storage mechanics.
+- **WHY:** Operators rarely know how to tune low-level internals for their application, yet exposed knobs accumulate indefinitely—growing PostgreSQL 5x to ~400 global knobs and MySQL 7x to ~600 knobs over 23 years—leaving users with hundreds of poorly understood parameters.
+- **PROOF:** Andy Pavlo (J On The Beach 2023, 'Why Machine Learning for Automatically Optimizing Databases Doesn't Work') surveying 23 years of PostgreSQL and MySQL knob growth. ([source](https://www.youtube.com/watch?v=-p0fX1rsoxY))
+
+### `DB-320` — ml_database_knob_tuning (`PRIMARY`)
+- **DON'T:** DO NOT let an ML knob optimizer mutate non-performance operational knobs such as file names, directory paths, or port numbers.
+- **WHEN:** When configuring the search space of an automated ML tuner over MySQL's ~600 knobs or PostgreSQL's ~400 global knobs.
+- **WHY:** Many of the 400–600 exposed database knobs have zero positive impact on query performance and instead control filesystem paths, filenames, or network ports; letting ML perturb them wastes tuning iterations and risks breaking storage paths or client connectivity.
+- **PROOF:** Andy Pavlo (J On The Beach 2023, 'Why Machine Learning for Automatically Optimizing Databases Doesn't Work') describing knob filtering in OtterTune for MySQL (~600 knobs) and PostgreSQL (~400 global knobs). ([source](https://www.youtube.com/watch?v=-p0fX1rsoxY))
+
+### `DB-321` — postgresql_autovacuum_knob_tuning (`PRIMARY`)
+- **DON'T:** DO NOT model or budget PostgreSQL's tuning search space using only its ~400 global knobs while omitting per-table autovacuum settings.
+- **WHEN:** When tuning PostgreSQL workloads whose schemas contain multiple individual tables requiring garbage collection tuning.
+- **WHY:** PostgreSQL exposes autovacuum knobs for each individual table to control how aggressively the garbage collector runs, causing the true number of tunable configuration parameters to scale with table count well beyond the ~400 global knobs.
+- **PROOF:** Andy Pavlo (J On The Beach 2023, 'Why Machine Learning for Automatically Optimizing Databases Doesn't Work') highlighting how per-table PostgreSQL autovacuum knobs expand the parameter count beyond global knobs. ([source](https://www.youtube.com/watch?v=-p0fX1rsoxY))

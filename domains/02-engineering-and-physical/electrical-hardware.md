@@ -1,9 +1,9 @@
-# Electrical Engineering & Thermal (`102` constraints)
+# Electrical Engineering & Thermal (`141` constraints)
 
 > Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (93)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (125)
 
 ### `EE-006` — emi_shielding_usb (`PRIMARY`)
 - **DON'T:** DO NOT isolate a USB connector shield or couple it to shield/logic ground through a resistor or capacitor simply to block ground loops in standard USB hardware.
@@ -383,6 +383,198 @@
 - **WHY:** Conductors lacking a direct-burial listing are not engineered to resist soil moisture, chemicals, and ground abrasion; burying non-rated wire degrades insulation over time, causing underground ground faults, energized soil hazards, and mandatory excavation upon inspection failure.
 - **PROOF:** Electrician U (Underground Conduit Mistakes Every Electrician Should Avoid, part 1) explaining that every conductor and raceway has an environmental listing and only direct-burial-rated wire like USE can go straight into earth. ([source](https://www.youtube.com/watch?v=AGkeZOXJIQw))
 
+### `EE-103` — dc_overcurrent_protection_sizing (`PRIMARY`)
+- **DON'T:** DO NOT size your main DC battery fuse based on the battery's amp-hour capacity (e.g., putting a 200A fuse on a 200Ah battery).
+- **WHEN:** Selecting the main overcurrent protection fuse for an off-grid solar LiFePO4 battery bank connected to an inverter or high-current charger.
+- **WHY:** A fuse protects the DC cable from melting and catching fire, not the battery's energy capacity; sizing by Ah instead of (inverter_watts / 0.9 / battery_voltage) * 1.25 causes either nuisance trips or under-protected cables that turn red and ignite under sustained load.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): demonstrates that a 314Ah 12V LiFePO4 battery powering a 2,000W inverter draws 185A (2,000W / 0.9 / 12V) and requires a 250A fuse (185A * 1.25 rounded up), completely independent of its 314Ah rating. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-104` — dc_inverter_current_calculation (`PRIMARY`)
+- **DON'T:** DO NOT use nominal or resting battery voltage (e.g., 12.8V) when calculating maximum inverter draw for fuse and cable sizing; use loaded sagged voltage (e.g., 12.0V).
+- **WHEN:** Computing peak DC continuous current (inverter watts divided by efficiency and voltage) to size main battery fuses and conductors.
+- **WHY:** Constant-power inverters pull higher amperage as battery terminal voltage drops under heavy load; using 12.8V nominal instead of 12.0V underestimates peak DC draw (e.g., 173.6A vs. 185A at 2,222W DC), risking undersized fuses and overheated conductors.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): explicitly uses 12V rather than 12.8V nominal in his 2,000W inverter calculation (2,222W / 12V = 185A) to account for voltage drop under load. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-105` — dc_fuse_voltage_rating (`PRIMARY`)
+- **DON'T:** NEVER install 32V-rated automotive fuses (MIDI, MEGA, or ANL) on a 48V LiFePO4 battery system.
+- **WHEN:** Protecting a nominal 48V LiFePO4 battery bank (which charges up to ~58V DC) against overcurrent or short-circuit faults.
+- **WHY:** When circuit voltage exceeds a fuse's 32V DC arc-extinction rating, blowing the element does not guarantee circuit disconnection; the 48V–58V potential sustains an electrical arc across the blown gap, continuing to conduct fault current until cables melt and burn down vans, garages, or cabins.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): warns that standard 32V MIDI, MEGA, and ANL fuses fail to extinguish arcs on 48V banks—requiring 58V MRBF (small banks), 125V+ Class T, or NH00/NT00 fuses—and notes 32V fuses on 48V systems burn down vans, garages, and cabins. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-106` — lifepo4_short_circuit_interrupt_rating (`PRIMARY`)
+- **DON'T:** DO NOT use a standard 32V MEGA fuse (2,000A interrupt rating) on high-capacity LiFePO4 banks whose dead-short current exceeds 2,000A (such as a 314Ah 12V bank).
+- **WHEN:** Choosing fuse topology for low-internal-resistance LiFePO4 batteries where potential fault current approaches ~10x Ah capacity (or Vmax / internal resistance).
+- **WHY:** LiFePO4 cells have milliohm internal resistance (e.g., 6.66 mΩ at 14.6V = 2,200A single-battery fault current, and far higher in parallel); exceeding the fuse's Short Circuit Current Interrupt Rating (ICC) turns the fuse into an arcing welding rod that keeps conducting until wires melt and catch fire.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): measures a 12V 314Ah LiFePO4 battery at 6.66 mΩ internal resistance (14.6V / 0.00666Ω = 2,200A fault current), disqualifying a 250A 32V MEGA fuse whose interrupt rating is capped at 2,000A. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-107` — lifepo4_bms_short_circuit_limits (`PRIMARY`)
+- **DON'T:** NEVER rely on a LiFePO4 battery's internal BMS to interrupt a dead short circuit in place of an appropriately rated Class T, NH00, or MRBF fuse.
+- **WHEN:** Designing primary short-circuit protection for single or multi-battery LiFePO4 banks capable of multi-thousand-amp fault currents.
+- **WHY:** Relying on BMS MOSFET switching for short-circuit interruption is a marketing myth; instantaneous multi-thousand-amp fault currents from low-resistance LiFePO4 cells can overwhelm or weld solid-state BMS protection before disconnecting, leaving the short live and igniting cabling.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): explicitly rejects BMS short-circuit protection as 'marketing' after demonstrating 2,200A+ fault currents from a single 12V LiFePO4 battery. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-108` — dc_circuit_breaker_selection (`PRIMARY`)
+- **DON'T:** NEVER use cheap automotive circuit breakers with red reset buttons for LiFePO4 battery overcurrent or short-circuit protection.
+- **WHEN:** Selecting resettable DC circuit breakers instead of fuses on any 12V, 24V, or 48V LiFePO4 battery-to-inverter circuit.
+- **WHY:** Inexpensive automotive resettable breakers have dangerously low short-circuit interrupt ratings and unreliable trip mechanisms; during a real LiFePO4 short circuit dumping thousands of amps, their internal contacts weld shut instead of opening, turning protection into useless 'decoration' while wiring burns.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): flags cheap red-reset-button automotive breakers as untrustworthy because low interrupt ratings cause them to weld shut under real short circuits. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-109` — dc_breaker_voltage_rating (`PRIMARY`)
+- **DON'T:** NEVER install a DC circuit breaker rated for '48V max' (even from reputable brands like Blue Sea Systems) on a nominal 48V LiFePO4 battery bank.
+- **WHEN:** Choosing a trusted marine/DC thermal-magnetic breaker for a 48V nominal (16S) LiFePO4 system.
+- **WHY:** A nominal 48V LiFePO4 battery charges up to ~58V DC, exceeding a 48V-max breaker's rated voltage by ~10V; attempting to interrupt a fault above rated voltage risks sustained internal arcing and failure to clear the circuit, requiring a high-voltage DC MCCB (e.g., 500V DC / 25kA AIC) or Class T/NH00 fuse instead.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): specifically warns against using a Blue Sea Systems 48V-max breaker on a 48V LiFePO4 bank because charging hits ~58V above specification. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-111` — parallel_battery_fusing (`PRIMARY`)
+- **DON'T:** DO NOT connect multiple LiFePO4 batteries in parallel using only one shared main fuse; NEVER omit an individual positive fuse on each parallel battery.
+- **WHEN:** Wiring two or more LiFePO4 batteries in parallel onto a common busbar or inverter bank.
+- **WHY:** Without a per-battery positive fuse, an internal short in one battery or its feeder cable causes every other healthy parallel battery to dump thousands of amps of combined fault current straight into that single shorted branch, bypassing any downstream main inverter fuse and causing catastrophic fire.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): recommends placing an individual fuse off each parallel battery's positive terminal so a single shorted battery or cable cannot short-circuit the rest of the bank. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-112` — dc_cable_ampacity_insulation (`PRIMARY`)
+- **DON'T:** DO NOT size DC battery cables without verifying the conductor insulation's temperature rating (90°C PVC vs. 105°C welding cable vs. 200°C silicone) and ensuring cable ampacity exceeds the fuse rating.
+- **WHEN:** Selecting wire gauge (AWG or mm²) between a LiFePO4 battery, its main fuse (e.g., 250A), and the inverter.
+- **WHY:** Conductor ampacity depends heavily on insulation thermal limits: a 250A circuit requires 1/0 AWG (50 mm²) with 105°C synthetic rubber welding cable, whereas 90°C PVC insulation needs 4/0 AWG (120 mm²); picking 1/0 AWG PVC cable allows the conductor to overheat and melt before a 250A fuse blows.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): contrasts 1/0 AWG (50 mm²) 105°C welding cable against 4/0 AWG (120 mm²) 90°C PVC cable for the exact same 250A battery fuse. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-115` — lifepo4_bms_temperature_and_voltage_protection (`PRIMARY`)
+- **DON'T:** NEVER charge LiFePO4 cells when they are below freezing/cold or operate LiFePO4 packs without a BMS enforcing cold-charge, over-voltage, and over-discharge cutoffs.
+- **WHEN:** Charging, discharging, or assembling LiFePO4 battery packs in unheated spaces, winter environments, or DIY cell builds.
+- **WHY:** Without active BMS cutoffs for cold temperatures, high voltage, and deep discharge, charging cold LiFePO4 cells or exceeding cell voltage limits causes instant irreversible cell death or rapid, permanent capacity collapse.
+- **PROOF:** DIY Solar Power with Will Prowse ('The Rules of LiFePO4'): states directly that without a BMS protecting against over-discharge, overcharge, and charging when cold, LiFePO4 cells can be 'instantly dead or lose all their capacity very quickly.' ([source](https://www.youtube.com/watch?v=UbZiHzflKMY))
+
+### `EE-116` — lifepo4_storage_self_discharge (`PRIMARY`)
+- **DON'T:** NEVER put a LiFePO4 battery into multi-month or multi-year storage at 0%–10% state of charge—store at ~50% SoC and top up every few months.
+- **WHEN:** Storing backup or prepper LiFePO4 batteries unused in a closet, basement, or garage (especially in hot or tropical environments).
+- **WHY:** Even after the BMS disconnects external loads at 0%, cells continue self-discharging at ~3% per month (rising to 5%–6% per month in hot climates); starting from 0%–10% SoC drains cells below 0% over months, permanently ruining the pack and risking internal cell shorting and gas venting.
+- **PROOF:** DIY Solar Power with Will Prowse ('The Rules of LiFePO4'): identifies storing discharged LiFePO4 batteries as the #1 cause of BMS-protected battery death, citing 3%/month self-discharge (5–6% in tropics) causing permanent damage, shorted cells, and gas venting. ([source](https://www.youtube.com/watch?v=UbZiHzflKMY))
+
+### `EE-117` — lifepo4_charge_cutoff_and_balancing (`PRIMARY`)
+- **DON'T:** DO NOT cap LiFePO4 charging at 80%–90% SoC (or add active balancers instead of charging to 100%) out of fear of NMC/NCA-style high-voltage degradation.
+- **WHEN:** Configuring solar charge controllers or inverter charge profiles and maintaining cell balance in a LiFePO4 bank.
+- **WHY:** LiFePO4's iron-phosphate lattice tolerates 100% SoC at low solar C-rates without NMC/NCA-style degradation, whereas BMS passive dissipative balancers only activate when cells reach 100% SoC; stopping at 80%–90% starves the balancer, causes progressive cell imbalance, and wastes 20%–40% of usable capacity to inevitable calendar aging.
+- **PROOF:** DIY Solar Power with Will Prowse ('The Rules of LiFePO4'): debunks the 80–90% NMC/NCA charge-cap myth and bolt-on active balancer obsession, explaining that charging to 100% triggers the BMS passive balancer (just like 100 kWh EV packs) and avoids losing 40% usable capacity to calendar fade. ([source](https://www.youtube.com/watch?v=UbZiHzflKMY))
+
+### `EE-120` — inverter_dc_capacitor_precharge (`PRIMARY`)
+- **DON'T:** NEVER connect an off-grid inverter above 1700–2000 W (or any 24 V / 48 V+ inverter) directly to a LiFePO4 battery bank without pre-charging its capacitors through a 25 W 30 Ω resistor.
+- **WHEN:** When commissioning or reconnecting a high-wattage or higher-voltage (24 V, 48 V+) DC-to-AC inverter to a LiFePO4 battery bank.
+- **WHY:** Empty inverter input capacitors draw a massive instantaneous inrush surge from low-impedance lithium cells that damages the battery BMS protection circuit and strikes a violent arc capable of vaporizing terminal metal into molten ejecta toward your eyes.
+- **PROOF:** DIY Solar Power with Will Prowse ("How to Pre-charge Large Off-grid Inverters SAFELY", part 1) displays a cratered, vaporized battery terminal destroyed by direct-connecting a 48 V 5 kW inverter without a 25 W 30 Ω pre-charge resistor. ([source](https://www.youtube.com/watch?v=ZlrtmJRfSP8))
+
+### `EE-121` — inverter_capacitor_discharge (`PRIMARY`)
+- **DON'T:** DO NOT dead-short a disconnected high-voltage inverter's negative lead onto its positive terminal to bleed capacitors; discharge it through a 30–50 Ω resistor instead.
+- **WHEN:** When disconnecting a 24 V, 48 V, or higher-voltage inverter from a battery bank for maintenance, transport, or rewiring.
+- **WHY:** Inverter DC bus capacitors retain significant stored electrical potential for weeks or months after disconnecting the battery; shorting the negative lead directly to positive creates a high-current arc that damages terminals and stresses internal components.
+- **PROOF:** DIY Solar Power with Will Prowse ("How to Pre-charge Large Off-grid Inverters SAFELY", part 2) demonstrates bleeding a disconnected inverter's negative lead onto its positive terminal through a 30 Ω (or 50 Ω) resistor so subsequent direct contact produces no spark. ([source](https://www.youtube.com/watch?v=ZlrtmJRfSP8))
+
+### `EE-122` — battery_fuse_sizing_methodology (`PRIMARY`)
+- **DON'T:** NEVER size a lithium battery main fuse to match the battery's amp-hour (Ah) capacity rating (such as putting a 200 A fuse on a 200 Ah battery).
+- **WHEN:** When selecting overcurrent protection between a LiFePO4 battery bank and a DC-to-AC power inverter.
+- **WHY:** A fuse protects the cable from overheating and catching fire rather than protecting battery capacity; sizing by Ah ignores actual inverter load current and wire ampacity, risking either nuisance trips or unprotected conductors melting during a fault.
+- **PROOF:** Solar Saving ("How to Size Your Lithium Battery Fuse to Inverter?", part 1) warns against the widespread error of pairing a 200 Ah battery with a 200 A fuse, sizing instead from the 2000 W inverter's actual DC current draw. ([source](https://www.youtube.com/watch?v=coLpetdzzx0))
+
+### `EE-124` — inverter_bundled_cable_ampacity (`PRIMARY`)
+- **DON'T:** NEVER keep inverter-bundled 35 mm² (AWG 2, 175 A max) cables in service behind a 200–250 A fuse just because you currently only run a 1500 W appliance on a 2000 W inverter.
+- **WHEN:** When installing a 2000 W 12 V inverter with factory-supplied 35 mm² (AWG 2) leads and a fuse rated for the inverter's full capacity.
+- **WHY:** Over time an operator will draw the inverter's full 2000 W (~192 A DC); a 200–250 A fuse will not blow during prolonged 192 A operation, allowing current above the 175 A cable limit to overheat the 35 mm² wire, melt its insulation, and ignite a fire.
+- **PROOF:** Solar Saving ("How to Size Your Lithium Battery Fuse to Inverter?", part 2) notes that the Creabest 2000 W inverter includes 35 mm² (AWG 2) leads capped at 175 A, requiring an upgrade to 50 mm² (AWG 1, >250 A) whenever a 200 A or 250 A fuse is installed. ([source](https://www.youtube.com/watch?v=coLpetdzzx0))
+
+### `EE-125` — fuse_breaking_capacity_aic (`PRIMARY`)
+- **DON'T:** NEVER choose a LiFePO4 battery fuse by amp rating and 32 V voltage rating alone while ignoring its short-circuit breaking (interrupting) capacity.
+- **WHEN:** When choosing between AMI, MIDI, MEGA, AMG, or ANL fuse types for a low-impedance 12 V or 24 V lithium battery bank.
+- **WHY:** Lithium batteries can discharge thousands of amps in a fraction of a second during a dead short; if a fuse's breaking capacity is too low, the arc bridges the melted element—turning the fuse into a welding rod that keeps conducting fault current and causes a fire.
+- **PROOF:** Solar Saving ("How to Size Your Lithium Battery Fuse to Inverter?", parts 2–3) describes low-breaking-capacity fuses turning into a "welding rod" under lithium short circuits and recommends ANL fuses (~6000 A breaking capacity, 2–3x higher than alternatives). ([source](https://www.youtube.com/watch?v=coLpetdzzx0))
+
+### `EE-126` — cable_fuse_ampacity_hierarchy (`PRIMARY`)
+- **DON'T:** NEVER install a cable whose continuous current rating is lower than the amp rating of the fuse protecting that circuit.
+- **WHEN:** When pairing DC conductor gauges with overcurrent protection on any lithium battery-to-inverter or load branch.
+- **WHY:** If the fuse rating exceeds the conductor's continuous ampacity, sustained overloads below the fuse trip threshold will overheat the conductor, melt its insulation, and start an electrical fire before the fuse ever interrupts the circuit.
+- **PROOF:** Solar Saving ("How to Size Your Lithium Battery Fuse to Inverter?", part 3) states as an absolute safety rule that cable ampacity must always exceed the fuse rating and advises oversizing cable gauge rather than risking fire. ([source](https://www.youtube.com/watch?v=coLpetdzzx0))
+
+### `EE-127` — bms_cutoff_vs_dedicated_fuse (`PRIMARY`)
+- **DON'T:** DO NOT rely on cheap generic inline DC circuit breakers or the battery BMS's electronic cutoff as your primary high-energy short-circuit protection.
+- **WHEN:** When designing primary short-circuit and fire protection for high-current 12 V–24 V LiFePO4 battery installations.
+- **WHY:** BMS electronic cutoffs may react too slowly or fail under massive dead-short surges, while low-grade inline circuit breakers lack adequate interrupting capacity and fail to clear high-energy lithium faults safely before cables ignite.
+- **PROOF:** Solar Saving ("How to Size Your Lithium Battery Fuse to Inverter?", part 3) explicitly warns against trusting cheap inline circuit-breaker products or relying solely on BMS cutoff responsiveness instead of a high-breaking-capacity ANL fuse. ([source](https://www.youtube.com/watch?v=coLpetdzzx0))
+
+### `EE-128` — high_current_fault_switching (`PRIMARY`)
+- **DON'T:** NEVER use standard relays or ordinary mechanical disconnect switches to close into or interrupt a dead short on a large lithium battery bank.
+- **WHEN:** When switching under high-fault-energy conditions or performing dead-short fault testing on multi-kilowatt-hour LiFePO4 banks.
+- **WHY:** Massive instantaneous fault current creates a sustained high-energy arc across relay or disconnect-switch contacts that immediately fries and destroys the switch hardware, creating severe arc-flash and blast hazards.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank!", part 1) reports that dead-short testing a 30 kWh bank fried both a relay and a disconnect switch, requiring a massive rope-actuated knife switch operated from a safe distance. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-129` — breaker_aic_welded_closed_failure (`PRIMARY`)
+- **DON'T:** NEVER deploy a low-breaking-capacity (1,000–2,000 A AIC) 48 V DC breaker on a large LiFePO4 bank, and NEVER assume toggling its handle open actually cut power after a fault.
+- **WHEN:** When selecting or inspecting 48 V DC overcurrent protection on multi-kWh lithium banks instead of 10,000–25,000 A MCCBs or Class T fuses.
+- **WHY:** Fault currents exceeding a 1,000–2,000 A breaker's breaking capacity weld its internal contacts shut; manual open/close handle cycling appears functional while 300+ A continues flowing, heating the breaker past 310°F until it melts and ignites.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank!", part 1) demonstrated a 48 V low-AIC breaker welding closed during a dead short—passing 300 A regardless of handle position and exceeding 310°F on his thermal camera toward melting. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-130` — bms_impedance_vs_raw_cell_fault_current (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate fault current or protection behavior from a BMS-equipped battery to raw LiFePO4 cells, and DO NOT run cells or batteries lacking overcurrent protection without external fuses.
+- **WHEN:** When sizing short-circuit protection for DIY raw prismatic LiFePO4 packs or drop-in batteries whose BMS lacks overcurrent trip.
+- **WHY:** A BMS adds substantial series resistance that throttles peak dead-short current; raw cells lack that resistance and unleash dramatically higher fault currents, while a battery with only over-temperature protection fails to clear dead shorts and sustains thermal damage.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank!", part 1) showed a 12 V battery lacking overcurrent protection failed to trip a dead short and hit over-temperature failure, whereas raw 12 V cells bypassed BMS impedance to deliver vastly higher fault current. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-131` — breaker_mechanical_trip_indication (`PRIMARY`)
+- **DON'T:** DO NOT rely on a breaker's external reset arm position alone to diagnose whether a circuit tripped or cleared during a 300 A+ DC fault.
+- **WHEN:** When testing, troubleshooting, or resetting DC circuit breakers on lithium battery systems after an overcurrent or short-circuit event.
+- **WHY:** Marginal or stressed DC breakers can fail to trip consistently on a first 300 A surge or open their internal contacts without flipping out the external reset lever, creating deceptive circuit-state readings during live fault recovery.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank!", part 1) observed one breaker fail to trip on its initial 300 A test before tripping on retry, and another breaker disconnect current internally while its reset arm failed to flip out. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-132` — dc_overcurrent_fusing (`PRIMARY`)
+- **DON'T:** DO NOT use knockoff or uncertified 150 A AMG/DC fuses to protect high-current lithium battery circuits.
+- **WHEN:** When selecting overcurrent protection for 12 V to 48 V LiFePO4 battery banks that can sustain hundreds of amps.
+- **WHY:** In live overload testing, a knockoff 150 A AMG fuse carried 300 A continuous (200% of rating) without tripping, only opening on a dead short—allowing wiring to overheat and melt insulation before the fuse clears.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") tested a knockoff 150 A AMG fuse at 300 A continuous and found it would not trip, only opening under a full dead short. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-133` — lifepo4_bms_fault_recovery (`PRIMARY`)
+- **DON'T:** NEVER assume a BMS-protected lithium battery bank is safely de-energized just because dead-shorted terminal voltage drops below 1 V.
+- **WHEN:** Immediately after an overcurrent or dead-short fault trips a parallel BMS-protected LiFePO4 battery bank.
+- **WHY:** Electronic BMS overcurrent protection interrupts the fault faster than thermal breakers, dropping bus voltage below 1 V, then automatically resets and re-energizes the bank after a few seconds—creating an unexpected live-bus re-arc and electrocution hazard.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") dead-shorted an 88 kWh bank, measured below 1 V after BMS shutdown, and observed the batteries beep, auto-reset, and restore bus voltage a few seconds later. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-134` — lifepo4_bms_thermal_breaker_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT simply reset a tripped battery thermal breaker and keep running a BMS-protected lithium battery as if nothing failed.
+- **WHEN:** When an external or onboard thermal breaker trips on a BMS-protected lithium battery after a short-circuit or overcurrent event.
+- **WHY:** The electronic BMS acts much faster than a thermal breaker during a fault; if the slower thermal breaker actually tripped, it indicates the BMS likely failed welded in a closed position and can no longer protect the cells, requiring full battery replacement.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") observed during 88 kWh short-circuit testing that the BMS tripped first while the thermal breaker stayed closed, noting a tripped thermal breaker means the BMS failed closed and the battery must be replaced. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-135` — high_current_dc_switching_safety (`PRIMARY`)
+- **DON'T:** NEVER engage or break a high-capacity lithium battery dead short directly with an unenclosed mechanical knife switch.
+- **WHEN:** When switching or fault-testing high-amperage LiFePO4 battery banks capable of millisecond multi-thousand-amp surges.
+- **WHY:** Even if a series breaker is expected to trip first, the massive initial current surge and DC arc at the knife switch contacts will violently blow up the switch and spray molten or vaporized copper shrapnel in every direction.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") warned against using a knife switch to close a raw-cell 48 V short circuit even with a series breaker, noting the switch would blow up and throw copper everywhere. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-136` — raw_lifepo4_cell_fault_current (`PRIMARY`)
+- **DON'T:** NEVER treat a raw-cell 48 V lithium battery bank without a BMS as having the same fault-current ceiling as a BMS-protected bank.
+- **WHEN:** When building, fusing, or testing custom 48 V raw-cell LiFePO4 packs instead of prebuilt BMS-integrated modules.
+- **WHY:** Raw LiFePO4 cells have minimal internal impedance and can instantaneously dump thousands of amps into a short circuit, whereas small BMS MOSFETs and supply conductors choke fault current—creating extreme arc-flash and vaporized-copper blast hazards on raw-cell banks.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") contrasted BMS-limited 30 kWh and 88 kWh banks with a raw-cell 48 V battery, noting raw cells output thousands of amps that cannot be pushed through a small BMS and refusing to stand near a raw-cell dead short. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-137` — dc_fuse_coordination_wire_heating (`PRIMARY`)
+- **DON'T:** DO NOT assume small supply cables or a 30 kWh BMS-limited bank will trip high-capacity DC fuses before sustaining an uncontrolled arc.
+- **WHEN:** When coordinating high-breaking-capacity fuses (such as 500 V, 20,000 A rated fuses) on BMS-protected battery banks with small conductors.
+- **WHY:** Small supply conductors rapidly heat up under fault current, raising their electrical resistance and throttling the current below the fuse's multi-second trip threshold—allowing a dangerous sustained arc without ever blowing the fuse.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") dead-shorted a 30 kWh BMS-protected bank across test fuses and produced a sustained hot arc without tripping the fuses because heating wires increased resistance and limited current. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-139` — lithium_bank_arc_flash_testing (`PRIMARY`)
+- **DON'T:** NEVER conduct dead-short testing on large (e.g., 88 kWh) lithium banks without an inline backup breaker and physical blast shielding.
+- **WHEN:** When load-testing or intentionally shorting multi-module 48 V / 88 kWh LiFePO4 battery banks.
+- **WHY:** Even with BMS protection, the first-millisecond surge across paralleled 200 A batteries can produce an explosive shockwave and throw vaporized copper everywhere if the BMS fails or delays, requiring both a series backup breaker and a steel barrier between the operator and bank.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") installed a series backup breaker and operated from outside the building behind a steel wall to mitigate shockwave and vaporized-copper hazards on the 88 kWh dead short. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-140` — dc_thermal_breaker_response_time (`PRIMARY`)
+- **DON'T:** DO NOT rely on slow thermal circuit breakers to protect lithium batteries against fast dead-short surges when electronic BMS protection is bypassed or absent.
+- **WHEN:** When designing primary short-circuit protection for lithium battery systems subject to rapid high-current fault surges.
+- **WHY:** Thermal breakers rely on heat accumulation and react far slower than solid-state BMS protection; during a dead short, they fail to trip before the BMS cuts out or before destructive arcing and downstream heating occur.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") demonstrated during 88 kWh short-circuit tests that the battery thermal breakers failed to trip while the electronic BMS reacted far faster to interrupt the fault. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-141` — parallel_bms_short_circuit_behavior (`PRIMARY`)
+- **DON'T:** DO NOT assume scaling a BMS-protected bank from 30 kWh to 88 kWh guarantees higher sustained fault current to clear an upstream fuse.
+- **WHEN:** When sizing main bank fuses across paralleled BMS-protected lithium batteries (e.g., comparing 30 kWh vs. 88 kWh banks).
+- **WHY:** Paralleled BMS units on an 88 kWh bank can detect the dead short simultaneously and shut down faster than a smaller 30 kWh bank—producing an even smaller arc and failing to deliver the multi-second current required to trip a 500 V / 20,000 A fuse.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") found the 88 kWh dead short produced a smaller arc than the 30 kWh bank and still left high-AIC breakers untripped because all parallel BMS units detected the fault and shut off simultaneously. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
 ### `EE-001` — aerospace_radhard_electronics (`ENCYC`)
 - **DON'T:** NEVER deploy standard un-hardened CMOS ICs in space or very high-altitude environments without radiation hardening against single-event latch-up (SEL).
 - **WHEN:** Spacecraft, high-altitude avionics, or ionizing-radiation environments containing cosmic-ray heavy ions or solar protons.
@@ -563,7 +755,7 @@
 - **WHY:** Differential thermal expansion between hot and cold regions of the same body creates internal mechanical strain; once this thermal strain exceeds the material's tensile strength, the part fractures.
 - **PROOF:** "Thermal shock is a type of thermal stress caused by a sudden change in temperature... The load is caused by the different parts of the material expanding differently at their respective temperatures, resulting in internal strain. When the strain exceeds the tensile strength of the material, it causes mechanical failure of the material, resulting in fracture" ([source](https://en.wikipedia.org/wiki/Thermal_shock))
 
-## Tier A — Empirical Failure Modes & Postmortems (9)
+## Tier A — Empirical Failure Modes & Postmortems (16)
 
 ### `EE-058` — pcb-design (`PRIMARY`)
 - **DON'T:** DO NOT rely on a single adjacent pin-to-pin measurement when identifying an unknown fine-pitch SMD IC package.
@@ -612,6 +804,48 @@
 - **WHEN:** Laying out components and routing signals on a mixed-signal PCB with a single unsplit ground plane, or after removing a ground split during EMI remediation.
 - **WHY:** Placing analog and digital sections too close together with traces crossing into the opposing region allows high-frequency digital harmonic energy to couple into analog signals and make them misfire or malfunction until the circuits are separated and the crossing traces are rerouted.
 - **PROOF:** Rick Hartley (with Robert Feranec, 'Ground in PCB Layout - Separate or Not Separate?'): cites the sole case in his career where removing a ground split caused a circuit malfunction because analog and digital parts were too close together with traces crossing between domains; separating the circuits and rerouting those traces stopped the misfiring. ([source](https://www.youtube.com/watch?v=vALt6Sd9vlY))
+
+### `EE-110` — dc_mccb_load_switching (`PRIMARY`)
+- **DON'T:** DO NOT use a DC molded case circuit breaker (MCCB) as an everyday on/off switch to break full continuous inverter load.
+- **WHEN:** Isolating a high-voltage/high-amperage LiFePO4 battery bank protected by a DC MCCB (e.g., 500V DC, 600A, 25kA interrupt rating).
+- **WHY:** Opening an MCCB repeatedly under full DC load draws heavy internal arcs across the contacts, degrading contact surfaces and risking premature breaker failure; shutting down loads/inverters first before opening the breaker preserves contact integrity.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): advises against switching DC MCCBs under full load, instructing users to turn off loads first before opening the breaker. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-113` — system_voltage_architecture (`PRIMARY`)
+- **DON'T:** DO NOT build a 12V battery system for inverters larger than 2,000W (e.g., 3,000W+ loads); step up to 24V or 48V instead.
+- **WHEN:** Architecting nominal DC bus voltage for an off-grid solar/inverter installation exceeding 2,000W AC output.
+- **WHY:** At 12V, pushing past 2,000W drives DC currents into 'the red zone' (>200A–300A+), forcing massive, prohibitively expensive cabling (4/0 AWG+), oversized fuses, and heavy voltage-drop/heat losses that disappear when doubling or quadrupling system voltage to 24V or 48V.
+- **PROOF:** Cleversolarpower by Nick ('How to Size Your Battery Fuse to Inverter'): caps his 12V recommendation at 2,000W maximum and directs anyone needing a 3,000W+ inverter to 24V or 48V to avoid expensive oversized cables. ([source](https://www.youtube.com/watch?v=32yXMsXmZ8A))
+
+### `EE-114` — lifepo4_bms_sleep_recovery (`PRIMARY`)
+- **DON'T:** DO NOT declare a ~0V LiFePO4 battery dead or defective when an auto-sensing charger/inverter-charger refuses to start; wake it with ~14V from a bench supply or 11–14.6V jumper battery first.
+- **WHEN:** Troubleshooting an SOK, Ampere Time, Chins, Battle Born, or similar BMS-protected LiFePO4 battery discharged to cutoff where an auto-detecting charger (e.g., AIMS 75A 12V/24V converter) stays off.
+- **WHY:** When a LiFePO4 BMS trips low-voltage disconnect, terminal voltage reads ~0V; auto-voltage-selecting chargers/inverter-chargers refuse to engage because they cannot detect whether the bank is 12V or 24V, mimicking a bricked battery even though applying a brief 14V/10A supply or jumper battery wakes the BMS and triggers normal charging.
+- **PROOF:** Current Connected ('How to Wake a Sleeping LiFePO4 Battery'): demonstrates on an Amazon customer-returned 0V SOK battery and an AIMS 75A 12V/24V charger that applying 14V at 10A from a bench supply instantly restores 13.5V and triggers the AIMS charger. ([source](https://www.youtube.com/watch?v=TJ_Klwp-JyM))
+
+### `EE-118` — lifepo4_bms_serviceability (`PRIMARY`)
+- **DON'T:** DO NOT build long-term solar storage around sealed LiFePO4 batteries whose BMS cannot be swapped or replaced with an exact-match spare.
+- **WHEN:** When specifying or deploying LiFePO4 battery banks intended for multi-year off-grid or residential solar operation.
+- **WHY:** In low C-rate solar cycling, LiFePO4 cells rarely fail before exhibiting minor capacity fade, whereas the BMS electronics are the primary point of failure and will eventually die, stranding healthy cells inside an unserviceable pack.
+- **PROOF:** DIY Solar Power with Will Prowse ("The Rules of LiFePO4", part 3) explains that LiFePO4 cell failure is rare while BMS failure is "not if but when," advising buyers to choose swappable-BMS batteries and stock exact-match spare BMS units. ([source](https://www.youtube.com/watch?v=UbZiHzflKMY))
+
+### `EE-119` — lifepo4_thermal_storage_aging (`PRIMARY`)
+- **DON'T:** DO NOT store LiFePO4 batteries long-term at 100% state of charge in hot (>100°F) environments or leave them unmonitored without a nearby charger.
+- **WHEN:** When placing LiFePO4 solar batteries into extended storage or mounting them in hot outdoor south-facing enclosures.
+- **WHY:** High ambient heat (well above the 70°F optimum) combined with holding cells at 100% state of charge accelerates calendar aging and capacity fade, while unmonitored storage at improper SoC risks deep discharge without timely recharging.
+- **PROOF:** DIY Solar Power with Will Prowse ("The Rules of LiFePO4", part 3) reports accelerated calendar aging at 100% SoC in 100°F+ Las Vegas summers versus a 70°F optimum, and directs storing at 50% SoC with periodic checks and a charger nearby. ([source](https://www.youtube.com/watch?v=UbZiHzflKMY))
+
+### `EE-123` — inverter_dc_current_derating (`PRIMARY`)
+- **DON'T:** DO NOT calculate inverter DC fuse and cable current by dividing nominal AC output watts by resting 12.8 V without factoring in inverter inefficiency and voltage sag down to 12.0 V.
+- **WHEN:** When computing worst-case continuous DC current for a 12 V LiFePO4 inverter circuit under full rated AC load.
+- **WHY:** Omitting conversion losses (e.g., 87% efficiency) and battery voltage sag to 12.0 V underestimates actual DC draw (191.6 A instead of 180 A on a 2000 W load), leading to undersized cables and fuses operating dangerously close to continuous thermal or BMS trip limits.
+- **PROOF:** Solar Saving ("How to Size Your Lithium Battery Fuse to Inverter?", part 1) demonstrates with a Creabest 2000 W inverter at 87% minimum efficiency (2299 W DC / 12 V = 191.6 A vs. 180 A at 12.8 V) against a 200 A Watt Cycle BMS limit. ([source](https://www.youtube.com/watch?v=coLpetdzzx0))
+
+### `EE-138` — battery_busbar_fault_current_sizing (`PRIMARY`)
+- **DON'T:** NEVER expect 2 AWG interconnects or 500 A-limited battery busbars to sustain thousands of amps long enough to clear high-AIC fuses.
+- **WHEN:** When verifying overcurrent protection against high-breaking-capacity (20,000 A) DC fuses rated to require multi-second fault current.
+- **WHY:** While an 88 kWh bank with 200 A-rated batteries can surge violently for the first millisecond, 500 A battery busbar limits and 2 AWG interconnecting cables throttle sustained fault current below the thousands of amps for several seconds needed to open high-AIC fuses.
+- **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") showed an 88 kWh bank with 500 A busbar limits and 2 AWG ("2 W") cables could not sustain thousands of amps for several seconds to trip a 500 V, 20,000 A breaking-capacity fuse. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
 
 ### `EE-060` — power_grid_architecture (`ENCYC`)
 - **DON'T:** DO NOT keep a large regional electric grid electrically isolated with minimal external transmission ties to evade federal regulatory oversight.

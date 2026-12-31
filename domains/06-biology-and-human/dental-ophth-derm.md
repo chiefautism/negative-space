@@ -1,9 +1,9 @@
-# Dentistry, Ophthalmology & Derm (`146` constraints)
+# Dentistry, Ophthalmology & Derm (`175` constraints)
 
 > Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (103)
 
 ### `CLIN-055` — strabismus_wrong_eye_hospital_liability (`PRIMARY`)
 - **DON'T:** NEVER rely on a hospital's lack of an eye-marking protocol alone to hold the hospital liable when a retained surgeon operates on the contralateral eye for strabismus
@@ -413,6 +413,84 @@
 - **WHY:** Because plant oils are multi-compound mixtures rather than pure single substances, exposure to ambient air and light causes their constituents to oxidize and degrade into potent skin irritants.
 - **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 4]') noting that plant oils are impure mixtures whose compounds oxidize on exposure to air and light and degrade into irritants. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
 
+### `CLIN-147` — endodontic_canal_irrigation (`PRIMARY`)
+- **DON'T:** DO NOT force root canal irrigant (such as 5.24% sodium hypochlorite diluted with saline) beyond the tooth apex during canal flushing.
+- **WHEN:** When irrigating an instrumented root canal between sequential hand-file sizes to disinfect and flush dentinal debris.
+- **WHY:** Forcing caustic sodium hypochlorite irrigant past the apical foramen extrudes chemical solution directly into the periapical tissues, causing severe chemical irritation and periapical injury.
+- **PROOF:** Sumeeta Sandhu (Brainy Dental) RCT stepwise tutorial warning during sodium hypochlorite irrigation not to force irrigant beyond the apex because it irritates the periapical area. ([source](https://www.youtube.com/watch?v=5foPGB75oaM))
+
+### `CLIN-148` — endodontic_canal_instrumentation (`PRIMARY`)
+- **DON'T:** NEVER advance sequentially to a larger root canal file size without first recapitulating to full working length with a smaller file.
+- **WHEN:** When stepping up through sequential hand-file sizes during circumferential filing of a root canal.
+- **WHY:** Advancing straight to wider files without recapitulation packs loose dentinal filing debris apically inside the canal, blocking patency and preventing subsequent files from reaching full working length.
+- **PROOF:** Sumeeta Sandhu (Brainy Dental) RCT tutorial demonstrating recapitulation with a #20 file before advancing to larger sizes toward a #45 master apical file. ([source](https://www.youtube.com/watch?v=5foPGB75oaM))
+
+### `CLIN-149` — endodontic_step_back_shaping (`PRIMARY`)
+- **DON'T:** DO NOT finish a step-back canal preparation without returning to full working length with a smaller refining file to smooth all walls.
+- **WHEN:** After stepping back in 1 mm increments from the master apical file during root canal shaping.
+- **WHY:** Step-back instrumentation creates stepped ledges along the canal walls; skipping final smoothing to working length leaves wall discontinuities instead of a clean, continuous apical taper.
+- **PROOF:** Sumeeta Sandhu (Brainy Dental) RCT step-back demonstration using a #40 file back to the full 22 mm working length along all walls after 21, 20, and 19 mm step-back increments. ([source](https://www.youtube.com/watch?v=5foPGB75oaM))
+
+### `CLIN-150` — endodontic_working_length (`PRIMARY`)
+- **DON'T:** DO NOT set endodontic working length flush with or beyond the radiographic tooth apex; terminate the file tip 0.5 to 1 mm short of the apex.
+- **WHEN:** When establishing working length with an initial #15 file and stopper indexed against the incisal edge on a verification radiograph.
+- **WHY:** Setting working length at or beyond the radiographic apex over-instruments past the apical constriction, risking periapical tissue trauma and extrusion of debris, irrigant, and obturation material.
+- **PROOF:** Sumeeta Sandhu (Brainy Dental) RCT working-length determination with a #15 file and radiograph, specifying the tip must end 0.5 to 1 mm short of the tooth apex (22 mm here). ([source](https://www.youtube.com/watch?v=5foPGB75oaM))
+
+### `CLIN-151` — endodontic_canal_obturation (`PRIMARY`)
+- **DON'T:** DO NOT begin sealer placement or gutta-percha obturation while absorbent paper points still emerge wet from the root canal.
+- **WHEN:** Immediately after final canal shaping and irrigation, when preparing to coat canal walls with sealer.
+- **WHY:** Residual moisture or irrigant inside the canal interferes with sealer adaptation and prevents an adequate apical seal, requiring repeated paper-point swaps until a completely dry point is retrieved.
+- **PROOF:** Sumeeta Sandhu (Brainy Dental) RCT obturation prep swapping wet #30 and #35 absorbent paper points sequentially until a dry point confirms readiness before sealer application. ([source](https://www.youtube.com/watch?v=5foPGB75oaM))
+
+### `CLIN-152` — endodontic_master_cone_fit (`PRIMARY`)
+- **DON'T:** NEVER select a master gutta-percha cone that fails to reach full working length or lacks tactile tug-back resistance on slight withdrawal.
+- **WHEN:** When trial-fitting candidate gutta-percha master cones (e.g., #50 vs #55 after a #45 master apical file) prior to sealer coating.
+- **WHY:** A cone without tactile tug-back fails to tightly seat and seal the apex, while an oversized cone binds coronally short of working length and leaves the apical canal underfilled.
+- **PROOF:** Sumeeta Sandhu (Brainy Dental) RCT obturation step rejecting a #55 gutta-percha cone that failed to reach working length and choosing #50 because it seated to length with tactile tug-back. ([source](https://www.youtube.com/watch?v=5foPGB75oaM))
+
+### `CLIN-161` — crown_prep_line_of_draw (`PRIMARY`)
+- **DON'T:** NEVER move your finger rest to prepare the opposite wall of a tooth—or resume after a break—without first re-aligning the bur to the tooth's long axis and re-locking your finger rest.
+- **WHEN:** When switching from one axial wall to the opposite side of a crown/inlay preparation or resuming work after standing up to stretch.
+- **WHY:** Relocating the fulcrum without re-establishing parallel bur alignment to the tooth's long axis breaks the shared line of draw, introducing unintentional undercuts that prevent restoration seating.
+- **PROOF:** Stevenson Dental Solutions demonstrating on a central incisor that shifting a finger rest to the opposite wall without a "reset and lock" to the long axis loses control and creates undercuts. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
+
+### `CLIN-162` — prosthodontics_vital_abutment_planning (`PRIMARY`)
+- **DON'T:** NEVER perform intentional root canal treatment on a healthy vital abutment tooth merely to avoid post-op sensitivity, gain 2 mm ceramic reduction, or simplify future endodontic access.
+- **WHEN:** When treatment-planning a healthy vital tooth as an abutment for a full-coverage crown or fixed partial denture (FPD).
+- **WHY:** Devitalizing a vital abutment destroys odontoblast processes, dentinal fluid movement, and pulpal defense cells that resist dentinal caries progression and provide early sensitivity warnings of marginal leakage or secondary caries.
+- **PROOF:** Smart Dentistry clinical analysis of intentional RCT before crown/FPD placement detailing the loss of odontoblast processes, dentinal fluid flow, and caries-warning sensitivity in devitalized teeth. ([source](https://www.youtube.com/watch?v=byu9fjfNyYk))
+
+### `CLIN-163` — endodontics_intentional_rct_planning (`PRIMARY`)
+- **DON'T:** DO NOT perform intentional root canal treatment (RCT) on a healthy, vital tooth prior to crown or fixed partial denture (FPD) placement when vital preparation is clinically feasible.
+- **WHEN:** Treatment planning full-coverage single crowns or fixed partial denture abutments on asymptomatic vital teeth with adequate coronal structure.
+- **WHY:** Removing vital pulp eliminates the tooth's defense against rapid secondary caries, removes substantial structural tooth tissue via access and shaping, dehydrates dentin into brittle structure, eliminates proprioception, and risks iatrogenic endodontic errors that shorten restoration longevity.
+- **PROOF:** Smart Dentistry ("Intentional RCT before Crown/FPD : RIGHT OR WRONG") notes studies showing RCT teeth and FPD abutments have shorter lifespans than vital teeth, plus clinical failures from missed canals, instrument separation, ledges, perforations, and canal blockage. ([source](https://www.youtube.com/watch?v=byu9fjfNyYk))
+
+### `CLIN-164` — endodontics_post_rct_restoration (`PRIMARY`)
+- **DON'T:** DO NOT leave a root canal treated tooth uncrowned without protective full-coverage restoration once endodontic therapy is completed under functional occlusion.
+- **WHEN:** Managing post-endodontic restoration of a tooth subjected to normal masticatory forces after root canal treatment.
+- **WHY:** Endodontically treated teeth lose dentin moisture, becoming brittle, and lose pulpal proprioception so patients cannot judge or regulate biting force, causing uncontrolled masticatory loads to trigger catastrophic brittle tooth fracture.
+- **PROOF:** Smart Dentistry ("Intentional RCT before Crown/FPD : RIGHT OR WRONG") highlights patients routinely returning with fractured teeth after leaving root canal treated teeth uncrowned. ([source](https://www.youtube.com/watch?v=byu9fjfNyYk))
+
+### `CLIN-165` — endodontics_trauma_pulpal_triage (`PRIMARY`)
+- **DON'T:** DO NOT cement a definitive full-coverage crown or FPD onto an asymptomatic tooth with unreliable pulpal symptoms, deep abrasions near the pulp, or prior luxation, intrusion, extrusion, splintering, or dentinal/pulpal fracture without evaluating intentional RCT first.
+- **WHEN:** Preparing traumatized, splintered, deeply abraded, or symptom-ambiguous teeth for definitive full-coverage crowns or FPD abutments.
+- **WHY:** Even when asymptomatic at preparation, compromised pulps frequently undergo delayed necrosis after definitive crown cementation, forcing clinicians to drill through or destroy a newly seated full-coverage restoration.
+- **PROOF:** Smart Dentistry ("Intentional RCT before Crown/FPD : RIGHT OR WRONG") warns that traumatized or deeply abraded teeth often test vital initially yet become non-vital after full-coverage placement. ([source](https://www.youtube.com/watch?v=byu9fjfNyYk))
+
+### `CLIN-166` — endodontics_compromised_abutment_prep (`PRIMARY`)
+- **DON'T:** DO NOT attempt heavy occlusal reduction on severely attrited teeth, major angulation correction on severely tilted vital abutments, or extracoronal-only crown retention on grossly destructed outer-shell teeth without planning intentional RCT and intracoronal/post-and-core support.
+- **WHEN:** Restoring severely tilted abutments, severely attrited teeth where orthodontic intrusion is unfeasible, or grossly destructed teeth with only an outer shell remaining.
+- **WHY:** Re-aligning tilted teeth or cutting sufficient occlusal clearance on severely attrited teeth causes frank pulp exposure, while thin outer-shell teeth lack wall height for extracoronal retention and require intracoronal or intraradicular post-and-core anchorage.
+- **PROOF:** Smart Dentistry ("Intentional RCT before Crown/FPD : RIGHT OR WRONG") identifies severe attrition, tilted FPD angulation changes, and outer-shell-only teeth as mandatory indications for intentional RCT because vital prep fails retention or exposes pulp. ([source](https://www.youtube.com/watch?v=byu9fjfNyYk))
+
+### `CLIN-173` — prosthodontics_onlay_functional_cusp_shoulder (`PRIMARY`)
+- **DON'T:** DO NOT prepare a shoulderless V-prep on the functional cusp for a lithium disilicate ceramic onlay; flatten an approximate 1.0 mm functional-cusp shoulder using the bottom of the A-plane as a guide (with an 847.016 bur).
+- **WHEN:** Designing the functional-cusp margin geometry for a posterior lithium disilicate ceramic onlay.
+- **WHY:** UCLA laboratory strength testing demonstrated that omitting the ~1 mm functional-cusp shoulder in a V-prep design produces an inherently weaker ceramic margin geometry that underperforms under occlusal load.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") cites a UCLA master's thesis laboratory strength study showing the V-prep design is inherently flawed compared to a ~1 mm functional-cusp shoulder prep. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
 ### `CLIN-001` — Aesthetic Dermatology & Facial Injections (`ENCYC`)
 - **DON'T:** NEVER inject hydrogel or pulverized-graft dermal fillers intravascularly or with pressure driving retrograde arterial flow in facial vascular territories.
 - **WHEN:** Cosmetic dermal filler injection for facial wrinkles, facial volume, or feature augmentation.
@@ -545,7 +623,7 @@
 - **WHY:** Unchecked bacterial or fungal proliferation inside the interior cavity of the eye rapidly destroys intraocular structures, resulting in permanent loss of vision or loss of the eye itself without immediate vitreous biopsy and injected antibiotics.
 - **PROOF:** Exogenous endophthalmitis vision- and globe-loss emergency. ([source](https://en.wikipedia.org/wiki/Endophthalmitis))
 
-## Tier A — Empirical Failure Modes & Postmortems (46)
+## Tier A — Empirical Failure Modes & Postmortems (61)
 
 ### `CLIN-044` — vitrectomy_floater_risk (`PRIMARY`)
 - **DON'T:** NEVER perform surgical vitrectomy to treat routine or benign age-related eye floaters outside extreme, disabling cases.
@@ -757,6 +835,96 @@
 - **WHY:** Susceptibility to oil-induced acne flares cannot be reliably predicted by oil type, so trusting fabricated marketing claims that specific oils are universally acne-safe routinely aggravates breakouts.
 - **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE | Dr Dray [part 4]') explaining that acne aggravation from facial oils is unpredictable per person and that 'acne-safe' oil marketing lists are fabricated. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
 
+### `CLIN-153` — endodontic_coronal_seal (`PRIMARY`)
+- **DON'T:** DO NOT leave compacted gutta-percha extending coronally past the root canal orifice into the pulp chamber.
+- **WHEN:** After completing lateral condensation with spreaders and accessory cones, immediately before placing the coronal restoration.
+- **WHY:** Excess gutta-percha left inside the pulp chamber contaminates the access cavity walls and prevents clean placement and sealing of the subsequent coronal restoration.
+- **PROOF:** Sumeeta Sandhu (Brainy Dental) RCT finishing step severing excess gutta-percha with a heated plastic filling instrument and compacting it so it extends strictly to the canal orifice. ([source](https://www.youtube.com/watch?v=5foPGB75oaM))
+
+### `CLIN-154` — dental_operatory_ergonomics (`PRIMARY`)
+- **DON'T:** DO NOT sit in the 12 o'clock operator position behind the patient's head when working in an operatory equipped with a rear delivery system.
+- **WHEN:** When positioning the operator stool around a supine patient in a bay with a rear-delivery dental unit.
+- **WHY:** The rear delivery unit physically occupies the 12 o'clock zone behind the patient's head, obstructing stool placement and forcing awkward reach unless you shift to 11 o'clock (or 1 o'clock left-handed).
+- **PROOF:** Stevenson Dental Solutions ergonomic handpiece tutorial explaining 12 o'clock works for most maxillary work except with a rear delivery system, where operators must stay at 11 o'clock. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
+
+### `CLIN-155` — dental_operatory_ergonomics (`PRIMARY`)
+- **DON'T:** NEVER raise your operator stool so high that your thighs slope downward off parallel and force your upper body to tip forward.
+- **WHEN:** When adjusting stool height before starting tooth preparations or mirror work from the 11 or 12 o'clock position.
+- **WHY:** Setting the stool too high compromises foot stability on the floor and forces continuous forward spinal leaning, accelerating operator musculoskeletal strain and reducing handpiece steadiness.
+- **PROOF:** Stevenson Dental Solutions demonstrating operator stool calibration with feet firmly planted and thighs parallel to the floor, warning against high stools that cause downward thigh tilt and forward leaning. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
+
+### `CLIN-156` — dental_indirect_vision_mirror (`PRIMARY`)
+- **DON'T:** NEVER attack a tooth with your mirror and handpiece from two different angular perspectives; align your head, mirror, handpiece, and tooth in one straight line of sight.
+- **WHEN:** When preparing posterior or lingual tooth surfaces under indirect vision using a mouth mirror and handpiece.
+- **WHY:** Viewing an angled mirror from a mismatched perspective distorts mesial/distal and buccal/lingual geometry so left no longer maps cleanly to left, causing spatial disorientation and preparation errors.
+- **PROOF:** Stevenson Dental Solutions demonstrating indirect mirror alignment: turning the mirror sideways off-axis scrambles left/right and mesial/distal perception and ruins the tooth preparation. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
+
+### `CLIN-157` — dental_patient_positioning (`PRIMARY`)
+- **DON'T:** NEVER tilt or drop the patient's occlusal plane below perpendicular to the floor when rotating or reclining the head for access.
+- **WHEN:** When turning the patient's head up to 45 degrees left or right or adjusting chair recline for maxillary or posterior visibility.
+- **WHY:** Dropping the occlusal plane past perpendicular to the floor over-extends the patient's neck and tips the arch out of ergonomic sightlines, degrading rather than improving operative access.
+- **PROOF:** Stevenson Dental Solutions demonstrating 45-degree left/right head turns from 11-12 o'clock and establishing an occlusal plane perpendicular to the floor as the strict lower limit. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
+
+### `CLIN-159` — dental_handpiece_grasp (`PRIMARY`)
+- **DON'T:** NEVER hold a dental handpiece in a fist or crayon-style grasp instead of a braced modified pen grasp with fourth- and fifth-digit finger rests.
+- **WHEN:** Whenever holding and positioning a high-speed or slow-speed dental handpiece during intraoral preparation.
+- **WHY:** A crayon grasp removes thumb-to-index/middle bracing and leaves the ring and little fingers unanchored without an intraoral fulcrum, destroying fine bur stability and control.
+- **PROOF:** Stevenson Dental Solutions contrasting an unbraced crayon-style grip against a relaxed modified pen grasp braced by thumb-against-middle/index fingers and stabilized by 4th/5th-digit finger rests. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
+
+### `CLIN-160` — dental_handpiece_biomechanics (`PRIMARY`)
+- **DON'T:** NEVER flare your elbows outward or drive handpiece cutting strokes by rotating your wrist in circles; tuck elbows tight and move from the shoulder with a locked wrist.
+- **WHEN:** During restorative or crown preparations requiring controlled sweeping bur movement with a dental handpiece.
+- **WHY:** Rotating the wrist in small circles with flared elbows causes repetitive wrist strain injuries and erratic bur paths, whereas tucked elbows and shoulder-driven arm motion preserve wrist neutrality and stability.
+- **PROOF:** Stevenson Dental Solutions contrasting wrist-circle cutting against shoulder-driven arm movement with tucked elbows, noting hygienists suffer wrist injuries from wrist motion while dentists lock the wrist. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
+
+### `CLIN-167` — prosthodontics_onlay_c_plane_reduction (`PRIMARY`)
+- **DON'T:** DO NOT cut the non-functional cusp (C-plane) ceramic onlay reduction as a flat table or judge clearance solely from the occlusal view without tipping the bur flatter and checking 1.5 mm depth from the facial view with an RGS 4 gauge.
+- **WHEN:** Reducing the aesthetic/non-functional cusp (C-plane) while mimicking triangular ridge morphology for a lithium disilicate ceramic onlay.
+- **WHY:** Evaluating only from the occlusal view misses facial-aspect under-reduction, while cutting flat or reducing to 1 mm instead of 1.5 mm weakens the lithium disilicate, restricts anatomical groove depth, and ruins natural cusp flow at cementation.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") shows a C-plane prep appearing adequate occlusally yet under-reduced from the facial view until measured with a 1.5 mm RGS gauge and corrected by tipping the 847KR.016 bur flatter. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
+### `CLIN-168` — prosthodontics_onlay_depth_plane_prep (`PRIMARY`)
+- **DON'T:** DO NOT score multiple small disconnected depth grooves across cuspal inclines when preparing a ceramic onlay; instead cut a single depth-of-plane using the known bur diameter (1.6 mm on an 847KR.016) and shave adjacent tooth structure to match.
+- **WHEN:** Establishing target occlusal reduction depth across the A-plane and C-plane of a posterior lithium disilicate onlay preparation.
+- **WHY:** Connecting multiple small individual depth grooves leaves behind persistent residual micro-grooves between reduction passes that are difficult to eliminate, resulting in uneven internal contours and inconsistent ceramic thickness.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") demonstrates cutting a depth-of-plane with the widest 1.6 mm diamond zone of an 847KR.016 bur rather than connecting multiple small depth grooves. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
+### `CLIN-169` — prosthodontics_onlay_marginal_ridge_check (`PRIMARY`)
+- **DON'T:** DO NOT finalize occlusal reduction on a ceramic onlay or crown preparation without comparing your prepared marginal ridge height directly against the adjacent tooth's unprepared marginal ridge and verifying 1.5 mm clearance with an RGS 4 gauge.
+- **WHEN:** Verifying occlusal and proximal clearance on a posterior onlay or crown preparation next to an adjacent tooth with an intact marginal ridge.
+- **WHY:** Clinicians routinely under-reduce marginal ridge areas when relying on central-fossa or cuspal checks alone, leaving dental technicians insufficient ceramic bulk at the high-stress marginal ridge where fractures or high contacts occur.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") cites his dental lab technicians reporting that adjacent marginal ridge comparison immediately exposes frequent doctor under-reduction at marginal ridges. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
+### `CLIN-170` — prosthodontics_onlay_b_plane_alignment (`PRIMARY`)
+- **DON'T:** DO NOT eyeball B-plane (functional cusp bevel) reduction intraorally without placing an ink reference mark on the adjacent unprepared cusp to align and verify your prepared cusp height.
+- **WHEN:** Preparing the functional cusp bevel (B-plane) angle and depth for a posterior lithium disilicate ceramic onlay.
+- **WHY:** Because B-plane clearance and angulation cannot be easily gauged with standard vertical intraoral rulers, visual estimation routinely leaves the bevel under-reduced and starves the functional cusp of protective ceramic thickness.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") uses a black ink mark on the adjacent unprepared mesiolingual cusp to verify B-plane height, noting the B-plane is very hard to measure intraorally and routinely under-reduced. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
+### `CLIN-171` — prosthodontics_onlay_interproximal_box_drop (`PRIMARY`)
+- **DON'T:** DO NOT drop an interproximal ceramic onlay box using a wide bur pressed toward the neighboring contact; use a narrow 1.0 mm round-ended bur (KS0) directed slightly axially and intentionally leave thin buccal/lingual enamel lips to knock off with a hand instrument.
+- **WHEN:** Creating mesial or distal interproximal boxes in close proximity to an adjacent contacting tooth during ceramic onlay preparation.
+- **WHY:** Cutting straight through the buccal and lingual embrasures with a wider bur removes the protective enamel shell prematurely and risks iatrogenic bur damage to the neighboring tooth's proximal enamel.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") drops the distal box with a 1.0 mm round-ended KS0 bur kept slightly axial to protect the adjacent tooth, then removes the undermined buccal and lingual enamel lips afterward. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
+### `CLIN-172` — prosthodontics_onlay_box_convergence (`PRIMARY`)
+- **DON'T:** DO NOT consider an interproximal box finished immediately after dropping it with an untapered narrow bur like a KS0 without tipping the bur buccally, lingually, and mesially/distally for occlusal convergence and stripping residual C-shaped "bird-beak" lips with an 8850.012 bur.
+- **WHEN:** Refining interproximal box walls and cavosurface edges after initial axial box drop (>1 mm axial depth) with a parallel narrow diamond.
+- **WHY:** An untapered bur leaves parallel or undercut axial/proximal walls that prevent passive ceramic seating, while residual undermined C-shaped enamel lips fracture during temporization, scanning, or occlusal loading and ruin marginal seal.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") warns that a KS0 box looks done prematurely because the bur is untapered, requiring buccal/lingual/mesial tipping for convergence and an 8850.012 bur to remove "bird-beak" C-shaped enamel lips. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
+### `CLIN-174` — prosthodontics_onlay_line_angle_rounding (`PRIMARY`)
+- **DON'T:** DO NOT leave any sharp edges, corners, or abrupt angle transitions anywhere on the external finish line, axio-pulpal junction, or vertical intersections where the occlusal isthmus meets the B-plane and C-plane of a ceramic onlay preparation.
+- **WHEN:** Finalizing internal line angles and continuous external outline form on a lithium disilicate ceramic onlay before scanning or impressioning.
+- **WHY:** Sharp external corners and abrupt internal transitions between the axio-pulpal area, vertical walls, isthmus, B-plane, and C-plane create fabrication defects for lab technicians and act as stress risers that fracture brittle ceramic.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") explicitly warns that leaving sharp transitions on outline or internal form creates real problems for lab technicians and spends the longest step rounding every junction. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
+### `CLIN-175` — prosthodontics_onlay_low_rpm_finishing (`PRIMARY`)
+- **DON'T:** DO NOT finish delicate ceramic onlay margins and internal corner transitions exclusively at full high-speed air-turbine RPM without magnification; slow an electric handpiece to 500–1,000 RPM with a fine bur (e.g., 8880.012) under a microscope or high magnification.
+- **WHEN:** Executing final margin smoothing, line-angle rounding, and finish-line refinement on a lithium disilicate ceramic onlay preparation.
+- **WHY:** Running at full turbine speed makes delicate finish lines prone to overcutting and nicking, while working without high magnification leaves subtle micro-lips and sharp corner transitions undetected until ceramic fabrication or seating fails.
+- **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") uses an 8880.012 bur in a slow-speed or electric handpiece dialed down to 500–1,000 RPM under a microscope or high magnification for final ceramic onlay corrections. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
+
 ### `CLIN-023` — Connective-Tissue Filler Biocompatibility (`ENCYC`)
 - **DON'T:** DO NOT inject dermal or connective-tissue fillers into patients with unexcluded hypersensitivity to the hydrogel or graft formulation.
 - **WHEN:** Cosmetic facial augmentation or medical connective-tissue injection using hydrogel or pulverized-graft fillers.
@@ -823,7 +991,13 @@
 - **WHY:** Chemical peels act by inducing a controlled chemical injury to remove outermost skin layers; medium-depth resurfacing creates deeper controlled tissue injury requiring qualified medical-provider execution.
 - **PROOF:** Controlled-injury depth boundary and medical-provider mandate for medium-depth chemical peels. ([source](https://en.wikipedia.org/wiki/Chemical_peel))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (10)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
+
+### `CLIN-158` — dental_microscope_ergonomics (`PRIMARY`)
+- **DON'T:** DO NOT split visual attention toward peripheral room movement or assistant activity outside the oculars while working under a dental microscope.
+- **WHEN:** During high-magnification endodontic or restorative procedures performed through a dental operating microscope.
+- **WHY:** Because peripheral vision remains unblocked around microscope oculars, reacting to background movement or assistant cues pulls cognitive focus out of the magnified field during delicate bur or file movements.
+- **PROOF:** Stevenson Dental Solutions recounting from personal microscope experience that operators can easily spot an assistant turning away or people walking past in peripheral vision unless they deliberately tune it out. ([source](https://www.youtube.com/watch?v=HYXkXC_btoo))
 
 ### `CLIN-034` — dentistry (`ENCYC`)
 - **DON'T:** DO NOT rule out osteonecrosis of the jaw simply because a patient has no history of head-and-neck radiation therapy or recent dental trauma.

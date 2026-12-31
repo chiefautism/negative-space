@@ -1,9 +1,9 @@
-# Food Safety, Agriculture & Ecology (`139` constraints)
+# Food Safety, Agriculture & Ecology (`224` constraints)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (88)
 
 ### `AGRI-001` — appliance-thermodynamics (`PRIMARY`)
 - **DON'T:** DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
@@ -311,6 +311,168 @@
 - **WHY:** Submerging food displaces oil volume upward and active frying causes liquid to slosh; filling beyond 2 to 3 quarts eliminates necessary headroom so hot oil spills over the pot sides.
 - **PROOF:** Ethan Chlebowski ('Deep Frying at Home is a GREAT IDEA | A response to Adam Ragusea [part 1]'): demonstrates with his large frying pot that 2–3 quarts is the maximum safe oil fill to leave room for food displacement and sloshing headroom. ([source](https://www.youtube.com/watch?v=v2pCvV8Dn60))
 
+### `AGRI-162` — agricultural_zoning_wood_manufacturing (`PRIMARY`)
+- **DON'T:** NEVER manufacture and sell finished wood products like chairs on agricultural-zoned farmland, even from timber milled on that farm.
+- **WHEN:** Operating an on-farm sawmill in an agricultural zone and looking to add value by turning farm-harvested hardwood lumber into finished goods.
+- **WHY:** While cutting timber and milling boards fall under permitted agricultural/forestry use, assembling boards into finished furniture for sale is classified as commercial manufacturing, which agricultural zoning prohibits and penalizes.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) noting they can legally cut and mill oak and black walnut from their 700-acre forest into boards but cannot legally build and sell chairs. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-163` — on_farm_inspected_kitchen_wastewater (`PRIMARY`)
+- **DON'T:** DO NOT budget or build an on-farm inspected food kitchen assuming a composting toilet or porta-potty will pass health compliance.
+- **WHEN:** Planning an inspected on-farm kitchen to process and sell value-added prepared foods such as chicken pot pies.
+- **WHY:** Health and food-safety codes reject composting toilets and porta-potties for inspected commercial kitchens, forcing an approved, certified septic field that immediately adds ~$50,000 in mandatory wastewater infrastructure costs before production can start.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) citing a $50,000 certified septic system requirement blocking them from making chicken pot pies in an inspected kitchen. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-164` — farm_apprentice_minor_tool_compliance (`PRIMARY`)
+- **DON'T:** NEVER allow farm apprentices or workers under age 18 to operate any power tools—not even a cordless drill—on a farm operation.
+- **WHEN:** Training teenage apprentices (ages 15–17) in routine farm maintenance, fencing, or shelter construction.
+- **WHY:** Labor regulations strictly prohibit minors under 18 from running powered tools regardless of how low-power or routine the tool (such as a cordless drill) is, creating immediate regulatory infractions and liability exposure for the farm.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) reporting that labor regulations barred 15- and 16-year-old apprentices from using even a cordless drill. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-168` — winemaking_secondary_aeration (`PRIMARY`)
+- **DON'T:** NEVER stir or introduce air into fermenting wine once it has been racked into secondary fermentation and bulk aging.
+- **WHEN:** During secondary fermentation, aging, or bottling after the initial 3-5 day aerobic primary fermentation phase.
+- **WHY:** Introducing oxygen once ethanol is present destroys volatile aromatics—leaving flat, tasteless wine—and initiates aerobic oxidation of alcohol into vinegar.
+- **PROOF:** Charles (DIY Fermentation) in 'Primary vs Secondary Fermentation', contrasting aerobic stirring in days 1-3 with air-locked secondary aging where stirring in air turns wine into flat garbage or vinegar. ([source](https://www.youtube.com/watch?v=7YniweAGIgk))
+
+### `AGRI-170` — winemaking_primary_vessel_geometry (`PRIMARY`)
+- **DON'T:** DO NOT run vigorous primary fermentation in a narrow-necked glass carboy instead of a wide-surface-area bucket.
+- **WHEN:** During active primary fermentation (days 1-10) when yeast rapidly converts must sugars into alcohol and CO2.
+- **WHY:** A carboy's constricted neck traps rising foam and blocks rapid CO2 bubble dissipation across the surface, causing pressure buildup and violent foam-over eruptions.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', contrasting wide primary buckets that dissipate CO2 bubbles against constricted carboy necks that erupt. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-171` — winemaking_fruit_cap_management (`PRIMARY`)
+- **DON'T:** DO NOT leave a floating fruit cap unsubmerged on top of the must without punching it down daily during primary fermentation.
+- **WHEN:** Primary fermentation of fruit wines or musts containing floating solid fruit pulp or skins.
+- **WHY:** Floating fruit left exposed above the liquid dries out, grows mold, and spoils the batch while failing to extract full tannins and fruit flavors into the wine.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', warning that skipping daily cap punch-downs lets the top fruit dry out, collect mold, and spoil. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-173` — winemaking_racking_siphon_transfer (`PRIMARY`)
+- **DON'T:** DO NOT pour alcoholic must from a primary bucket into a secondary carboy instead of siphoning straight to the bottom.
+- **WHEN:** Transferring fermented wine off primary lees into a secondary vessel after alcohol has formed.
+- **WHY:** Pouring splashes and entrains atmospheric oxygen and airborne Acetobacter throughout the alcoholic liquid, oxidizing flavor compounds and starting vinegar spoilage.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', warning against pouring from primary to secondary and demonstrating siphoning directly to the carboy bottom to eliminate bubbling. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-174` — winemaking_premature_primary_racking (`PRIMARY`)
+- **DON'T:** DO NOT rack wine out of primary fermentation before the hydrometer reading drops close to 1.000 (nearly dry).
+- **WHEN:** Determining the transfer point from primary bucket to secondary carboy during active sugar conversion.
+- **WHY:** Racking too early separates the yeast from vital nutrients and biomass remaining in the primary must before most sugars are fermented, causing fermentation to stall.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', explaining that racking before gravity approaches ~1.000 deprives yeast of must components and stalls fermentation. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-175` — winemaking_secondary_airlock_seal (`PRIMARY`)
+- **DON'T:** DO NOT cover a secondary fermenter with a loose-fitting lid instead of installing a proper airlock.
+- **WHEN:** During secondary fermentation and bulk aging when vigorous primary CO2 outgassing has subsided.
+- **WHY:** Without an airlock barrier, reduced CO2 pressure lets oxygen, Acetobacter (especially active around 6% ABV), and fruit flies enter the carboy and turn the wine into vinegar.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', calling a loose lid in secondary a 'massive mistake' that invites Acetobacter and fruit flies into the wine. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-179` — winemaking_fermentation_temperature_floor (`PRIMARY`)
+- **DON'T:** DO NOT ferment wine in an unheated basement or room below the yeast strain's rated minimum temperature (68-90°F for Red Star champagne yeast).
+- **WHEN:** Pitching yeast and running primary fermentation in cool indoor spaces or basements.
+- **WHY:** Ambient temperatures below 68°F chill the must below the yeast's active metabolic threshold, preventing foaming startup or triggering a stalled fermentation.
+- **PROOF:** HowToDoneRight in 'Wine Fermentation Problems Solved', diagnosing a stuck batch caused by keeping the house below 68°F while Red Star champagne yeast specifies 68-90°F. ([source](https://www.youtube.com/watch?v=LpZppqIAXno))
+
+### `AGRI-182` — winemaking_juice_preservative_inhibition (`PRIMARY`)
+- **DON'T:** DO NOT add commercial fruit juices containing sulfites or sulfates (including potential unlisted preservatives) into an active or unfermented wine must.
+- **WHEN:** Fortifying flavor, topping up, or building wine musts from store-bought bottled juices.
+- **WHY:** Sulfites and sulfates chemically inhibit and kill Saccharomyces wine yeast on contact, completely blocking fermentation or stalling an active batch for 7-10+ days.
+- **PROOF:** HowToDoneRight in 'Wine Fermentation Problems Solved', attributing his 7-10 day stuck special wine batch to adding a commercial juice that likely contained unlisted sulfites/sulfates which kill yeast. ([source](https://www.youtube.com/watch?v=LpZppqIAXno))
+
+### `AGRI-183` — winemaking_primary_nutrient_and_oxygen (`PRIMARY`)
+- **DON'T:** DO NOT fill a primary fermenter to the rim without oxygen headspace, skip yeast nutrient, or omit daily stirring during the first 3-5 days.
+- **WHEN:** During the aerobic bloom phase in the first 3-5 days of primary wine fermentation.
+- **WHY:** Yeast require dissolved oxygen and supplemental nutrients to multiply and build biomass; sealing a brim-full bucket without stirring or nutrients starves the colony and stalls fermentation.
+- **PROOF:** HowToDoneRight in 'Wine Fermentation Problems Solved', emphasizing yeast nutrient and stirring days 1-5 with adequate oxygen headspace so yeast can bloom rather than stall. ([source](https://www.youtube.com/watch?v=LpZppqIAXno))
+
+### `AGRI-185` — winemaking_carboy_degassing (`PRIMARY`)
+- **DON'T:** NEVER crank a drill-mounted wine whip at full speed inside a narrow-neck secondary carboy when degassing freshly fermented wine.
+- **WHEN:** When degassing post-primary wine directly inside a narrow-neck glass or plastic carboy instead of an open bucket.
+- **WHY:** Rapidly agitating CO2-saturated wine beneath a tiny neck opening causes sudden gas nucleation that erupts as a pressurized wine fountain out of the carboy top, wasting batch volume and flooding the workspace.
+- **PROOF:** NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 2) warns that getting too overpowering with a drill inside a narrow-neck carboy produces a 'wine fountain coming out of the top of your carboy'. ([source](https://www.youtube.com/watch?v=w9G9zpYfMxA))
+
+### `AGRI-187` — winemaking_degassing_endpoint (`PRIMARY`)
+- **DON'T:** DO NOT stop degassing after a brief stir while bubbles are still large and meringue-like; continue for 15-30 minutes with a drill whip in a bucket or up to an hour in a carboy or by hand until fine dish-soap foam appears.
+- **WHEN:** When degassing wine after primary fermentation in either a 7.9-gallon bucket or a narrow-neck carboy.
+- **WHY:** Stopping while heavy meringue-like bubbles remain leaves dissolved CO2 in solution, leaving a tart, tangy carbonic-acid bite that degrades both wine flavor and longevity.
+- **PROOF:** NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 1) specifies stirring 15-30 min by drill in a bucket (or ~1 hour in a carboy or by hand) until large meringuey bubbles shift to frothed-up dish-soap bubbles and carbonic acid odor clears. ([source](https://www.youtube.com/watch?v=w9G9zpYfMxA))
+
+### `AGRI-188` — winemaking_degassing_fining (`PRIMARY`)
+- **DON'T:** DO NOT add fining agents to freshly fermented wine before thoroughly degassing dissolved CO2 out of solution.
+- **WHEN:** When transferring wine into secondary fermentation and preparing to dose kit fining agents for clarification.
+- **WHY:** Remaining dissolved CO2 interferes with the fining process and prevents suspended particulates from settling cleanly, stopping the fining agent from clearing the wine.
+- **PROOF:** NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 2) states that getting all the gas out before adding the fining agent is essential 'so the fining agent can do its job'. ([source](https://www.youtube.com/watch?v=w9G9zpYfMxA))
+
+### `AGRI-191` — winemaking_secondary_headspace (`PRIMARY`)
+- **DON'T:** DO NOT leave excessive air headspace inside the secondary fermentor after racking degassed wine.
+- **WHEN:** When filling the cleaned and sanitized secondary carboy from the degassing bucket after primary fermentation.
+- **WHY:** Leaving large air headspace above degassed, post-primary wine exposes the liquid surface to ambient oxygen instead of filling up near the neck, hurting wine stability and longevity.
+- **PROOF:** NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 1) fills the secondary carboy nearly to the top and warns to 'make sure that there isn't a lot of headspace in there'. ([source](https://www.youtube.com/watch?v=w9G9zpYfMxA))
+
+### `AGRI-193` — winemaking_yeast_rehydration_chaptalization (`PRIMARY`)
+- **DON'T:** NEVER add wine yeast to hot boiled water or pour hot dissolved sugar water directly into fermenting grape must before cooling it down.
+- **WHEN:** When rehydrating a sugar-water yeast starter or dissolving sugar in boiling/hot water for primary or secondary sugar adjustments.
+- **WHY:** Hot or boiling water thermally kills wine yeast cells on contact, ruining the starter or wiping out active fermentation in the brewing bucket or grape juice.
+- **PROOF:** LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Steps 8, 9, and 19) cools the boiled starter jar in cool water before adding yeast and cools dissolved sugar water before adding it to the brewing bucket or grape juice. ([source](https://www.youtube.com/watch?v=zglgFHAPg7E))
+
+### `AGRI-194` — winemaking_must_sulfiting (`PRIMARY`)
+- **DON'T:** DO NOT pitch cultured wine yeast immediately after adding crushed Campden tablets to freshly pressed grape must; cover the bucket and wait 24 hours first.
+- **WHEN:** When dosing freshly crushed and pressed grape juice in a brewing bucket with 1 crushed Campden tablet per gallon.
+- **WHY:** Pitching yeast immediately skips the 24-hour covered rest window required for the Campden tablet to kill off harmful wild bacteria carried in on the grape skins.
+- **PROOF:** LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Steps 5-7) adds 1 crushed Campden tablet per gallon to kill bacteria on grape skins and leaves the bucket covered for 24 hours before pitching the yeast starter. ([source](https://www.youtube.com/watch?v=zglgFHAPg7E))
+
+### `AGRI-195` — winemaking_bottling_siphoning (`PRIMARY`)
+- **DON'T:** DO NOT siphon finished wine into bottles with the tubing outlet held above the liquid surface.
+- **WHEN:** When siphoning completely fermented wine from demijohns into cleaned, sterilized bottles.
+- **WHY:** Allowing wine to splash through air from an elevated siphon tube introduces bubbles and air into the wine, which can introduce spoilage bacteria and ruin the bottled batch.
+- **PROOF:** LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Step 24) instructs placing the siphon tube low in the bottle below the liquid level to avoid air bubbles that introduce bacteria and spoil the wine. ([source](https://www.youtube.com/watch?v=zglgFHAPg7E))
+
+### `AGRI-197` — winemaking_bottling_readiness (`PRIMARY`)
+- **DON'T:** NEVER transfer wine from secondary demijohns into bottles before all fermentation has completely finished, even if it takes several months.
+- **WHEN:** During slow secondary fermentation in airlocked demijohns after racking off the pressed grape skins.
+- **WHY:** Secondary fermentation is slower than primary and can continue for several months; bottling before fermentation completely finishes seals active, gas-producing wine out from its protective airlock.
+- **PROOF:** LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Step 23) warns explicitly that 'the wine must not be transferred from the demijohns until all the fermentation is finished this could take up to several months'. ([source](https://www.youtube.com/watch?v=zglgFHAPg7E))
+
+### `AGRI-198` — hydroponic_nutrient_mixing (`PRIMARY`)
+- **DON'T:** NEVER mix concentrated Part A (calcium/magnesium) and Part B (sulfate/phosphate) nutrient stock solutions together before diluting them separately in the main water reservoir.
+- **WHEN:** When preparing or topping off two-part hydroponic nutrient solutions in commercial or hobbyist mixing tanks.
+- **WHY:** Concentrated calcium reacts immediately with sulfates or phosphates to form insoluble chemical precipitates that fall out of solution, locking up the minerals so plants cannot absorb them and starving the crop despite normal-looking input weights.
+- **PROOF:** Commercial hydroponic agronomist interviewed by Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") explaining why Tank A and Tank B stocks must always be dissolved separately in reservoir water. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-199` — nft_dissolved_oxygen_thermal (`PRIMARY`)
+- **DON'T:** NEVER allow hydroponic nutrient solution temperature in an NFT system to rise above 30 degrees Celsius during summer operation.
+- **WHEN:** When running shallow-channel Nutrient Film Technique (NFT) systems in warm climates or summer greenhouses.
+- **WHY:** Above 30°C, the water's dissolved oxygen-holding capacity drops sharply, depriving submerged roots of oxygen until the roots suffocate, die back, and cause rapid crop collapse.
+- **PROOF:** Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") documenting summer plant die-off in her personal NFT system traced to >30°C water temperature and oxygen depletion. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-201` — hydroponic_ec_ph_coupling (`PRIMARY`)
+- **DON'T:** DO NOT treat an in-range EC reading (e.g., 1.5 EC) as proof that plants are receiving available nutrition when reservoir pH is off-target.
+- **WHEN:** When diagnosing yellowing or stalling hydroponic crops whose digital EC meter still matches target conductivity.
+- **WHY:** EC only measures total dissolved salts rather than individual ion availability, whereas pH governs root absorption; if pH stays high for 3 to 4 days, plants suffer nutrient lockout, turn yellow, and deteriorate even at ideal EC.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") explaining why plants turn yellow at normal 1.5 EC if pH remains high for 3 to 4 days. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-203` — hydroponic_nutrient_formulation (`PRIMARY`)
+- **DON'T:** DO NOT formulate or dose hydroponic nutrients by raw bulk weight alone without verifying crop-specific inter-nutrient ratios such as calcium-to-magnesium.
+- **WHEN:** When mixing custom Part A/B fertilizer batches or switching crop species in a hydroponic system.
+- **WHY:** Hitting a target total weight while letting even one element sit too low or too high throws off ion competition and crop-specific calcium-magnesium balance, directly triggering nutrient deficiencies and crop failure.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") warning beginners against dosing by weight instead of element ratio. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-209` — multi_crop_ph_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT blindly set a shared multi-plant reservoir to 7.0 pH or mix outlier acid-loving crops like blueberries (pH 4.5–5.0) with neutral-pH plants.
+- **WHEN:** When populating a shared Tower Garden or single-reservoir hydroponic system with multiple plant species.
+- **WHY:** While roughly 70% of crops tolerate ~7.0 pH, acid-loving species like blueberries require pH 4.5–5.0; forcing both onto one reservoir locks out nutrients for either the outlier or the rest of the garden, requiring outlier species to be excluded.
+- **PROOF:** Humble Growth Hydroponics ("Hydroponics 101") advising growers to list every plant's target pH before planting and cut out outlier crops like blueberries (4.5–5.0 pH) from shared towers. ([source](https://www.youtube.com/watch?v=0EklopLQqyk))
+
+### `AGRI-210` — hydroponic_light_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT leave hydroponic nutrient reservoirs, water lines, or growing media exposed to sunlight or unshielded grow light through translucent walls.
+- **WHEN:** When building or operating any indoor or outdoor hydroponic reservoir, channel, or drip-emitter layout.
+- **WHY:** Light hitting nutrient-rich water triggers rapid algae proliferation that clogs drippers and emitters, competes with roots for dissolved oxygen and nutrients, and coats system surfaces.
+- **PROOF:** Everything Hydroponics ("Hydroponic Troubleshooting") instructing growers to wrap and cover all reservoir and system components in black or opaque materials to starve algae of light. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-212` — hydroponic_salt_burn_remediation (`PRIMARY`)
+- **DON'T:** DO NOT keep circulating full-strength nutrient solution when leaf tips show salt burn or pH-driven nutrient lockout; flush with pH-adjusted water or weaker solution.
+- **WHEN:** When noticing burnt leaf tips, downward-curling leaves, or stalled uptake alongside elevated EC or drifted pH.
+- **WHY:** Burnt leaf tips signal over-concentrated solution or salt accumulation around the roots; adding more nutrients compounds osmotic stress and locks out uptake until the root zone is flushed and the reservoir is reset.
+- **PROOF:** Everything Hydroponics ("Hydroponic Troubleshooting") prescribing an immediate flush with pH-adjusted water or diluted nutrient solution for tip burn and full solution changeout for nutrient lockout. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
 ### `AGRI-002` — aquatic_ecology (`ENCYC`)
 - **DON'T:** DO NOT discharge uncontrolled agricultural fertilizer runoff, sewage, or industrial nutrient wastewater into watersheds draining into rivers or lakes.
 - **WHEN:** Applying crop fertilizers or discharging sewage/industrial effluent in catchments subject to rain runoff into freshwater or coastal water bodies.
@@ -371,7 +533,7 @@
 - **WHY:** Because microbial thermal death scales logarithmically with temperature, even a small drop in cooking temperature leaves orders-of-magnitude more viable bacterial cells surviving in the finished food.
 - **PROOF:** Wikipedia (Danger zone (food safety)): "A logarithmic relationship exists between microbial cell death and temperature, so a small decrease of cooking temperature can result in considerable numbers of cells surviving the process." ([source](https://en.wikipedia.org/wiki/Danger_zone_%28food_safety%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (76)
+## Tier A — Empirical Failure Modes & Postmortems (128)
 
 ### `AGRI-029` — cookware-maintenance (`PRIMARY`)
 - **DON'T:** DO NOT dry-heat a non-stick pan without adding a small amount of oil first.
@@ -721,6 +883,318 @@
 - **WHY:** Assuming sous-vide gear or day-long brining is required adds hours of prep friction and equipment overhead without solving thickness-driven cook time, whereas thinning the breast and high-heat searing to 155°F delivers juicy, crusted chicken in under 10 minutes.
 - **PROOF:** Ethan Chlebowski ('Perfect Chicken Breast at home (According to Food Science) [part 1]'): explicitly notes that his thinned, salted, high-heat-seared 155°F method needs no special equipment or day-long brining (ASR 'grinding') and finishes in under 10 minutes. ([source](https://www.youtube.com/watch?v=lAn4CXk1sQw))
 
+### `AGRI-140` — soil_ecology_weed_nutrient_cycling (`PRIMARY`)
+- **DON'T:** DO NOT pull and cart away deep-rooted weeds like dandelions from garden beds and rely solely on compost to replace them.
+- **WHEN:** Clearing deep-rooted indicator weeds such as dandelions, thistles, or nettles from vegetable beds or raised planters.
+- **WHY:** Deep-rooted weeds mine scarce subsoil minerals like calcium into their foliage; pulling and exporting them off-site permanently strips those reclaimed nutrients from the bed even if replaced with compost, whereas chopping and dropping them on the surface or steeping them into a liquid weed soak returns the mined minerals to topsoil.
+- **PROOF:** Huw Richards ("Why I Stopped Weeding the Garden | The BEST Weed Control Tip") explains that dandelions indicate low calcium and mine subsoil calcium into their leaves; pulling and removing them while adding only compost creates a nutrient imbalance instead of rebalancing topsoil calcium. ([source](https://www.youtube.com/watch?v=_Jm9FjpWO-0))
+
+### `AGRI-141` — soil_fertility_nutrient_budgeting (`PRIMARY`)
+- **DON'T:** DO NOT assume that chopping and dropping crop residues in place preserves a closed nutrient cycle after harvesting edible crops.
+- **WHEN:** Managing vegetable beds where edible roots, tubers, or fruits are harvested and removed from the garden for consumption.
+- **WHY:** Although roughly 70% of a potato's dry weight is photosynthetic starch from air and water, the remaining fraction carries essential soil-mined nutrients such as calcium out of the ecosystem; without supplementing with compost or mineral-rich weed feeds (like potassium-rich dock soaks), topsoil steadily depletes.
+- **PROOF:** Huw Richards ("Why I Stopped Weeding the Garden | The BEST Weed Control Tip") contrasts woodland trees—whose fallen leaves create a closed cycle—with harvested garden potatoes, noting that even when all crop residues are chopped and dropped, taking tubers to the kitchen exports soil-derived minerals like calcium. ([source](https://www.youtube.com/watch?v=_Jm9FjpWO-0))
+
+### `AGRI-142` — farmers_market_merchandising (`PRIMARY`)
+- **DON'T:** NEVER leave half-empty display tables spread wide as inventory sells down during a farmers market.
+- **WHEN:** Mid-market and late-market hours once initial morning shoppers have thinned out your produce tables.
+- **WHY:** Sparse, picked-over displays break the visual signal of color, brightness, and abundance that pulls foot traffic from afar; failing to shrink the table footprint and re-stack remaining produce into tall piles makes the booth look depleted and stalls remaining sales.
+- **PROOF:** Market Gardener Institute / JM Fortier ("Farmers Market 101 | Our SECRETS To Sell More At Market") reports from 20 years of market experience that they start with big tables and actively shorten the tables as they sell out to keep making bigger, denser piles ("pile high and watch it fly"). ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-143` — farmers_market_pricing (`PRIMARY`)
+- **DON'T:** DO NOT price your farmers market produce—especially top-selling crops—so low that customers never complain about the price.
+- **WHEN:** Setting retail prices for high-quality, farm-direct vegetables and top-selling staples at a farmers market.
+- **WHY:** Farmers market shoppers are not seeking grocery-chain discount pricing—they pay for superior quality, the farm-stand experience, and the grower's story; underpricing top sellers leaves substantial margin on the table for the exact same production and market labor.
+- **PROOF:** Market Gardener Institute / JM Fortier ("Farmers Market 101 | Our SECRETS To Sell More At Market") states that in 20 years of markets, "if no one complains about the price it's not pricey enough," advising ceiling/premium prices on top sellers because it takes no extra labor to sell the same harvest at higher echelon pricing. ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-144` — farmers_market_product_positioning (`PRIMARY`)
+- **DON'T:** DO NOT vend only generic commodity vegetables at a multi-vendor farmers market without at least one signature specialty item.
+- **WHEN:** Entering or competing in a farmers market where multiple growers already sell standard fresh local vegetables.
+- **WHY:** When every stand offers the same everyday produce, shoppers have no specific anchor or reputation drawing them to your booth; lacking a standout signature item prevents word-of-mouth recall and forfeits your competitive edge over neighboring vendors.
+- **PROOF:** Market Gardener Institute / JM Fortier ("Farmers Market 101 | Our SECRETS To Sell More At Market") highlights differentiating a crowded vegetable market with signature items unavailable in grocery chains—such as specialty mushrooms, world-class salad mix lasting 10 days in the fridge, fresh eggs, or heirloom tomatoes. ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-146` — farmers_market_pos_payments (`PRIMARY`)
+- **DON'T:** NEVER operate a cash-only farmers market booth or arrive without verifying that your card reader is fully charged.
+- **WHEN:** Prepping equipment before market open and processing transactions at a farmers market booth.
+- **WHY:** Many market shoppers no longer carry cash, so a cash-only policy or a dead POS terminal causes instant walk-aways and lost revenue, while cash-only constraints also cap impulse add-on purchases that card buyers readily make.
+- **PROOF:** Market Gardener Institute / JM Fortier and market manager Angie ("Farmers Market 101 | Our SECRETS To Sell More At Market") note that shoppers spend more when cards are accepted and emphasize checking that the Square/POS reader is charged because customers carrying only credit cards immediately walk away as a lost sale. ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-147` — farmers_market_cash_handling (`PRIMARY`)
+- **DON'T:** DO NOT price market items in awkward small-coin increments like $4.70 or open without stocked change in your cash box.
+- **WHEN:** Setting unit prices for market produce and preparing the booth cash box prior to customer arrival.
+- **WHY:** Non-round prices like $4.70 and understocked coin floats force staff to fumble through the money box for nickels and small change during rushes, slowing checkout speed and frustrating waiting customers.
+- **PROOF:** Market Gardener Institute / JM Fortier and Angie ("Farmers Market 101 | Our SECRETS To Sell More At Market") recommend clean round/quarter pricing (explicitly contrasting $4.75 against $4.70) and stocking the money box with coins like toonies, loonies, and five-dollar bills to avoid scrambling for change mid-market. ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-148` — farmers_market_booth_layout (`PRIMARY`)
+- **DON'T:** NEVER place your payment station at the entrance or middle of the market booth where paying customers block browsing shoppers.
+- **WHEN:** Arranging tables, produce displays, and the POS/cash checkout point for a farmers market stand.
+- **WHY:** Positioning checkout mid-table traps browsing shoppers behind stationary buyers waiting to pay, creating visible bottlenecks that deter new foot traffic and push impatient shoppers toward competing vendors nearby.
+- **PROOF:** Market Gardener Institute / Angie ("Farmers Market 101 | Our SECRETS To Sell More At Market") explains that lineups are a major frustration in multi-vendor markets and stresses putting the pay station at the end of a fluid display so customers browse, pick produce along the table, pay, and clear space. ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-149` — farmers_market_quality_value_perception (`PRIMARY`)
+- **DON'T:** DO NOT sell undersized packets or tired-looking vegetables while charging premium farmers market prices.
+- **WHEN:** Grading produce quality and sizing bunches or pre-packed bags for premium-priced market sales.
+- **WHY:** Ceiling pricing only holds when visual freshness and portion generosity validate the premium; skimpy packs or wilted produce breach the implicit quality contract, turning repeat buyers away and damaging word-of-mouth reputation.
+- **PROOF:** Market Gardener Institute ("Farmers Market 101 | Our SECRETS To Sell More At Market") warns that if vegetables do not look great or packets are too small relative to the price charged, it deters clients and gives the farm a bad reputation even among otherwise loyal customers. ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-152` — microfarm_financial_planning (`PRIMARY`)
+- **DON'T:** NEVER launch a commercial market farm without a written cost-and-revenue budget, financial forecast, and 5-year business plan.
+- **WHEN:** Before breaking ground, leasing land, or buying equipment for a commercial microfarm or market garden.
+- **WHY:** Commercial vegetable farming runs on thin margins with high upfront seasonality risk; without modeled costs, revenue projections, and a 5-year target grounded in real farm benchmarks, new growers burn capital on unprofitable crops and unviable overhead before realizing the math does not work.
+- **PROOF:** JM Fortier (Market Gardener Institute, "5 Common Farming Mistakes Every New Farmer Should AVOID") identifies starting without a financial budget, forecast, and 5-year business plan as the biggest mistake he sees, noting farm margins are too slim to operate without benchmarked numbers. ([source](https://www.youtube.com/watch?v=kqkOiiy2sYU))
+
+### `AGRI-153` — commercial_crop_diversification_pacing (`PRIMARY`)
+- **DON'T:** DO NOT plant a wide catalog of commercial vegetable crops all at once in your first seasons before mastering a small core.
+- **WHEN:** Selecting the crop list for early seasons on a new commercial market garden.
+- **WHY:** Each vegetable species has distinct seeding, spacing, pest, fertility, and harvest protocols; spreading attention across dozens of unfamiliar crops causes growers to miss critical steps, incur excessive labor and seed expenses, and harvest only a fraction of what was planted.
+- **PROOF:** JM Fortier (Market Gardener Institute, "5 Common Farming Mistakes Every New Farmer Should AVOID") warns that trying to grow all crops at once is a "recipe for disaster" resulting in lots of planting, minimal harvesting, and wasted expense; he recommends mastering a few crops first and adding only 5–10 new crops per year. ([source](https://www.youtube.com/watch?v=kqkOiiy2sYU))
+
+### `AGRI-154` — soil_fertility_program_design (`PRIMARY`)
+- **DON'T:** NEVER fertilize commercial vegetable crops blindly with generic YouTube recipes or heavy compost applications alone.
+- **WHEN:** Formulating pre-plant and side-dress fertility programs for commercial vegetable beds across different crops.
+- **WHY:** Compost alone does not supply enough immediately available nutrients for high-volume, long-duration heavy feeders, while uncalibrated generic recipes ignore native soil type and mineral balance—producing stunted yields, nutrient lockouts, or wasted amendment spend.
+- **PROOF:** JM Fortier (Market Gardener Institute, "5 Common Farming Mistakes Every New Farmer Should AVOID") cautions against copying random YouTube fertility recipes or relying solely on heavy compost, advising an agronomist-guided program that pairs compost and organic fertilizers according to soil type, crop field days, and biomass volume (heavy vs. light feeders). ([source](https://www.youtube.com/watch?v=kqkOiiy2sYU))
+
+### `AGRI-155` — market_driven_crop_planning (`PRIMARY`)
+- **DON'T:** DO NOT plan farm crop production around personal growing preferences before quantifying weekly demand for each sales channel.
+- **WHEN:** Drafting annual crop plans, succession planting dates, and bed allocations for a commercial market farm.
+- **WHY:** Growing crops simply because you enjoy cultivating them without mapped weekly buyer commitments across markets, CSAs, restaurants, and grocers produces unsellable harvest gluts on low-demand items and shortages on reliable revenue crops.
+- **PROOF:** JM Fortier (Market Gardener Institute, "5 Common Farming Mistakes Every New Farmer Should AVOID") stresses planning backward from exact weekly channel targets—such as 25 bunches of carrots for farmers market + 50 for CSA + 10 for a restaurant = 75 bunches/week—before building the crop plan and planting schedule. ([source](https://www.youtube.com/watch?v=kqkOiiy2sYU))
+
+### `AGRI-156` — market_gardening_labor_pacing (`PRIMARY`)
+- **DON'T:** NEVER schedule yourself for 7-day workweeks without taking at least 1 full day off every week to rest and replan.
+- **WHEN:** Running a market garden or small farm during peak season when endless growing, management, and sales tasks pile up.
+- **WHY:** Working 7 days straight leaves you mentally and physically depleted so you end up less productive the entire following week; taking 1 day off to recharge, refocus, and replan yields more total work done on a 6-day week.
+- **PROOF:** Jean-Martin Fortier (Market Gardener Institute) in '5 Common Farming Mistakes Every New Farmer Should AVOID' warning new growers that working 7 days a week reduces output the following week compared to a 6-day schedule. ([source](https://www.youtube.com/watch?v=kqkOiiy2sYU))
+
+### `AGRI-157` — pastured_turkey_grit_nutrition (`PRIMARY`)
+- **DON'T:** DO NOT supply pasture-raised turkeys with fine chicken-sized grit or skimp on rock volume when they are foraging heavily on grass.
+- **WHEN:** Raising meat turkeys on green pasture forage where birds consume roughly three times as much grass as chickens.
+- **WHY:** Turkeys strip heavy volumes of fibrous green vegetation and require large, marble-sized stones in open pans (up to 50 lb/day for a flock) to physically grind forage in their gizzards; inadequate grit size or volume impairs pasture digestion.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) showing pastured turkeys eating 3x more grass than chickens and consuming 50 lb/day of marble-sized rocks in pans. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-158` — mobile_poultry_pasture_rotation (`PRIMARY`)
+- **DON'T:** NEVER leave a mobile laying house parked in one spot inside a netted paddock longer than 2 days or keep the perimeter net static past 4 days.
+- **WHEN:** Managing large flocks of unvaccinated, unmedicated laying hens (e.g., 1,000 layers) on pasture inside portable electric netting.
+- **WHY:** Leaving the mobile coop or perimeter oval stationary beyond the 2-day house move and 4-day whole-circle move concentrates manure, triggers fly breeding and foul odor, and undermines pasture sanitation that replaces wormers and pharmaceuticals.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) describing their 1,000-layer Millennium Feathernet rotation yielding zero smell and no flies without medication. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-159` — poultry_functional_genetics_selection (`PRIMARY`)
+- **DON'T:** DO NOT select farm-hatched poultry breeding stock based on feather color, body size, or cosmetic traits instead of longevity and health.
+- **WHEN:** Breeding and hatching replacement laying hens on-farm over multiple years to sustain an unmedicated pasture flock.
+- **WHY:** Selecting breeders by visual appearance or size rather than whether older birds remain healthy and actively laying weeds out disease resistance and durability, trapping the flock in dependence on medications and outside stock.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) detailing 12 years of hatching their own layers using 'functional genetics' focused strictly on age, health, and productivity. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-160` — live_poultry_manual_handling (`PRIMARY`)
+- **DON'T:** NEVER hold a live chicken high up against your chest or arm with its legs unrestrained and its breast unsupported.
+- **WHEN:** Picking up, inspecting, or carrying live chickens by hand inside a coop or pasture paddock.
+- **WHY:** Holding a chicken high up leaves its feet braced or free to scratch your arms and torso and agitates the bird; placing your middle finger between its legs while resting its breast in your palm suspends the claws in open air and keeps the hen calm.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) demonstrating the proper two-leg middle-finger grip with the bird's breast resting in the palm. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-161` — mobile_poultry_housing_fabrication (`PRIMARY`)
+- **DON'T:** DO NOT build mobile pasture poultry shelters using hoop-house designs that place structural cross-bracing down at ground level.
+- **WHEN:** Designing or fabricating tractor-towed portable roosting houses that are moved across pasture every 2 days with 1,000+ birds.
+- **WHY:** Hoop houses lack upper structural rigidity and force bracing down onto the floor plane, creating low bars that snag or run over chickens during tractor moves and create constant trip hazards for workers inside the house; overhead framing on pipe skids eliminates both hazards.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) explaining why they replaced hoop houses with overhead-braced pipe-skid shelters designed by Daniel Salatin. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-165` — degraded_land_startup_financing (`PRIMARY`)
+- **DON'T:** DO NOT borrow money to finance silos and conventional cropping to pay the mortgage during the first decade on cheap, degraded farmland.
+- **WHEN:** Purchasing an inexpensive, worn-out, gullied farmstead and transitioning it toward regenerative/compost-based production.
+- **WHY:** Degraded soil cannot generate immediate cash flow to service heavy debt on silos and crop inputs; relying on borrowed capital forces destructive short-term extraction, whereas off-farm income pays the mortgage and buys the multi-year runway needed for ecological recovery.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) explaining how his parents worked off-farm accounting and teaching jobs to pay the mortgage during a decade of experimentation on a worn-out rock pile. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-166` — gullied_land_conventional_rehabilitation (`PRIMARY`)
+- **DON'T:** NEVER follow conventional adviser prescriptions to plow, apply chemical fertilizer, plant corn, and graze woodlots on worn-out, gullied slopes.
+- **WHEN:** Rehabilitating cheap, heavily eroded, rocky hill land after taking advice from standard public or private agricultural consultants.
+- **WHY:** Tilling, row-cropping corn, relying on synthetic fertilizers, and turning livestock into woodlots on already gullied, worn-out ground accelerates erosion and capital burn instead of rebuilding organic matter through compost and managed pasture.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) recounting how public and private advisers urged chemical fertilizer, plowing, corn, and woodlot grazing on their gullied rock-pile farm in 1961, which his father rejected. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-167` — poultry_respiratory_health_grading (`PRIMARY`)
+- **DON'T:** DO NOT overlook mild nasal drip ('snot') on chickens' beaks as harmless when evaluating flock health or pricing live market birds.
+- **WHEN:** Assessing flock respiratory health or buying and selling live chickens in local/direct-to-consumer poultry markets.
+- **WHY:** Nasal discharge on a chicken's beak is an immediate indicator of subtherapeutic pneumonia and chronic respiratory compromise, degrading bird vigor and market price compared to dry-beaked stock that fetches premium buyer trust.
+- **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) describing Venezuelan markets where indigenous birds with nasal drip had subtherapeutic pneumonia while completely dry-beaked birds commanded top prices. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-169` — winemaking_early_bottling (`PRIMARY`)
+- **DON'T:** DO NOT bottle or judge homemade wine as finished at 3-4 weeks while sediment remains suspended and harsh malic acid has not mellowed.
+- **WHEN:** Early post-primary fruit or juice wine batches (such as 2-quart juice fermentations) before multi-month secondary aging.
+- **WHY:** Suspended dead yeast keeps the wine cloudy and still micro-fermenting, while unmellowed malic acid leaves a harsh bite until months of aging convert it into softer lactic acid.
+- **PROOF:** Charles (DIY Fermentation) in 'Primary vs Secondary Fermentation', recounting how his early 2-quart Welch's grape juice batches drunk at 3-4 weeks were cloudy and tasted terrible until aged for months in secondary. ([source](https://www.youtube.com/watch?v=7YniweAGIgk))
+
+### `AGRI-172` — winemaking_primary_maceration_duration (`PRIMARY`)
+- **DON'T:** DO NOT leave fruit pulp and gross lees sitting in primary fermentation beyond the 5-10 day flavor-extraction window.
+- **WHEN:** Late primary fermentation once sugar fermentation and fruit flavor extraction are complete after 5-10 days.
+- **WHY:** Leaving gross lees and decomposing fruit pulp in the wine past primary causes autolytic breakdown that imparts rotten, yeasty, or meaty off-flavors to the finished batch.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', explaining that fruit sitting past 5-10 days and unremoved gross lees or pulp impart yeasty, rotten, or meaty off-flavors. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-176` — winemaking_secondary_headspace_topping (`PRIMARY`)
+- **DON'T:** DO NOT leave large air headspace in a secondary carboy, and DO NOT top off that headspace with plain water.
+- **WHEN:** After racking wine into a secondary glass carboy for multi-month aging and clarification.
+- **WHY:** Excessive headspace exposes a large surface area to oxygen and Acetobacter, while topping off with water dilutes flavor and drops alcohol strength below protective levels.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', warning that excess carboy headspace is the enemy in secondary and advising topping up with a similar mild wine like Moscato rather than water. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-177` — winemaking_secondary_racking_cadence (`PRIMARY`)
+- **DON'T:** DO NOT leave homemade fruit wine sitting un-racked on settled lees in secondary past roughly 30-day intervals.
+- **WHEN:** During multi-month secondary clarification and aging of fruit wines after fine sediment settles to the bottom.
+- **WHY:** Skipping periodic 30-day racks into a fresh, sanitized carboy keeps the wine sitting on dead lees, slowing natural clarification and risking off-flavor carryover from settled sediment.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', advising racking homemade fruit wines into a fresh, clean, sanitized carboy roughly every 30 days to clarify and separate settled lees. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-180` — winemaking_yeast_storage_and_proofing (`PRIMARY`)
+- **DON'T:** DO NOT pitch stored dry yeast straight into must without checking expiration, refrigerating unused yeast, and proofing it in water for 15 minutes.
+- **WHEN:** Before pitching dry wine yeast into a new must or troubleshooting a non-fermenting batch.
+- **WHY:** Warm-stored or expired yeast loses viability and fails to bloom, leaving the must unfermented for days and masking whether dead yeast or must chemistry caused the failure.
+- **PROOF:** HowToDoneRight in 'Wine Fermentation Problems Solved', troubleshooting a 2-day non-fermenting batch by proofing Red Star yeast in water for 15 minutes to confirm foaming and advising refrigerated storage. ([source](https://www.youtube.com/watch?v=LpZppqIAXno))
+
+### `AGRI-181` — winemaking_small_batch_yeast_dosing (`PRIMARY`)
+- **DON'T:** DO NOT dump a full 5-6 gallon wine yeast packet into a 2-gallon batch; scale down to half a packet or slightly less.
+- **WHEN:** Measuring yeast pitch quantities for small-scale (e.g., 2-gallon) home winemaking batches.
+- **WHY:** Significantly over-pitching a 5-6 gallon dose into 2 gallons—just like under-pitching—imbalances yeast cell density against available sugars and nutrients, causing stalled or problematic fermentation.
+- **PROOF:** HowToDoneRight in 'Wine Fermentation Problems Solved', noting a Red Star yeast packet is sized for 5-6 gallons and warning that adding too much or too little yeast to a 2-gallon bucket causes fermentation problems. ([source](https://www.youtube.com/watch?v=LpZppqIAXno))
+
+### `AGRI-186` — winemaking_bucket_degassing (`PRIMARY`)
+- **DON'T:** DO NOT run a drill-powered wine wand at full throttle even inside an open 7.9-gallon bucket during initial degassing.
+- **WHEN:** When degassing wine in a wide 7.9-gallon bucket while heavy dissolved CO2 is still foaming out of solution.
+- **WHY:** Even with the larger bucket surface area, high drill speeds trigger violent foaming and splashing that throws wine over the bucket rim onto the floor, wasting finished wine.
+- **PROOF:** NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 1) cautions not to 'crank open the drill' or get enthusiastic with the wine whip even in a 7.9-gallon bucket because wine will end up all over the floor. ([source](https://www.youtube.com/watch?v=w9G9zpYfMxA))
+
+### `AGRI-189` — winemaking_racking_lees (`PRIMARY`)
+- **DON'T:** DO NOT degas or transfer into secondary without leaving the primary yeast cake, lees, oak chips, and elderflowers behind in the primary fermentor.
+- **WHEN:** When racking finished primary wine into a cleaned and sanitized 7.9-gallon degassing bucket prior to secondary fermentation.
+- **WHY:** Once primary fermentation ends, flavor from oak chips or elderflowers is already extracted and yeast is no longer needed; carrying lees and solids forward clouds the batch and contaminates degassing and secondary aging.
+- **PROOF:** NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 1) racks off the yeast, lees, oak chips, and elderflowers into a clean 7.9-gallon bucket before degassing and racking to secondary. ([source](https://www.youtube.com/watch?v=w9G9zpYfMxA))
+
+### `AGRI-190` — winemaking_stabilization_fining (`PRIMARY`)
+- **DON'T:** NEVER dump dry metabisulfite or fining-agent packets straight into a secondary carboy without first dissolving them in about half a cup of water and stirring for two minutes.
+- **WHEN:** When adding kit chemical packets (metabisulfite or fining agents) to degassed wine in the secondary fermentor.
+- **WHY:** Adding dry chemical packets un-dissolved or failing to stir for two minutes prevents metabisulfite and fining agents from dispersing evenly throughout the full carboy volume.
+- **PROOF:** NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', parts 1-2) instructs dissolving metabisulfite and fining packets in half a cup of water before pouring into the carboy and mixing for two minutes to establish them throughout the wine. ([source](https://www.youtube.com/watch?v=w9G9zpYfMxA))
+
+### `AGRI-192` — winemaking_airlock_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT assume fermentation has failed or dump a silent batch because the airlock isn't bubbling without first checking the lid seal, airlock grommet, and handle mounts and swirling the bucket.
+- **WHEN:** When a primary fermentation bucket sits for days (e.g., day 7) with zero visible airlock bubbling.
+- **WHY:** Gas often escapes silently past a loose lid rim, a missing or poorly seated airlock grommet, or leaky bucket-handle penetrations, or stalls lightly until a gentle swirl restarts visible bubbling within an hour.
+- **PROOF:** HowToDoneRight ('Wine Fermentation Problems Solved', part 3) demonstrates a 2-gallon bucket with zero airlock bubbles due to lid/handle/grommet leaks and shows a day-7 silent bucket bubbling within an hour after swirling. ([source](https://www.youtube.com/watch?v=LpZppqIAXno))
+
+### `AGRI-196` — winemaking_cap_management (`PRIMARY`)
+- **DON'T:** DO NOT leave floating grape solids sitting dry above the liquid surface during multi-day primary fermentation.
+- **WHEN:** During the ~6-day primary fermentation of crushed grapes in a brewing bucket as gas lifts the grapes to the top.
+- **WHY:** Fermenting gas pushes the grape solids above the wine surface into a floating cap; failing to press them back below the liquid and stir daily isolates the skins from the active must.
+- **PROOF:** LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Step 12) notes that grapes rise to the top of the bucket and must be pressed below the surface and stirred every single day. ([source](https://www.youtube.com/watch?v=zglgFHAPg7E))
+
+### `AGRI-200` — hydroponic_deficiency_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT dump extra nutrients directly into the reservoir as a knee-jerk fix when leaves turn yellow before inspecting leaf position and root health.
+- **WHEN:** When observing sudden leaf yellowing (chlorosis) in an active hydroponic crop.
+- **WHY:** Adding fertilizer worsens salt buildup and cannot feed plants if yellowing stems from root rot (brown, slimy roots that cannot absorb water) or pH-induced nutrient lockout, accelerating crop failure within 48 hours of misdiagnosis.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?"), warning that misdiagnosis causes severe plant damage in 48 hours and distinguishing lower-leaf nitrogen yellowing from upper-leaf iron deficiency or root rot. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-202` — hydroponic_monitoring_workflow (`PRIMARY`)
+- **DON'T:** DO NOT blindly adjust reservoir water or nutrients solely to chase a target EC or pH meter number without physically inspecting the foliage and roots first.
+- **WHEN:** When daily digital EC or pH monitoring logs show an unexpected swing or drift in a commercial or home hydroponic tank.
+- **WHY:** Correcting a 1.5 EC reading or tweaking pH in isolation masks underlying root rot, stage-specific uptake shifts, or single-nutrient imbalances, leading operators to overdose salts or shock otherwise recoverable plants.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") identifying blindly chasing meter numbers as the biggest beginner mistake. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-204` — hydroponic_growth_stage_fertigation (`PRIMARY`)
+- **DON'T:** DO NOT run a single constant EC target and nutrient formula across the entire crop cycle from seedling through flowering and fruiting.
+- **WHEN:** When managing hydroponic crops across multiple developmental stages in the same or sequential reservoirs.
+- **WHY:** Seedlings require much lower EC and salt pressure than high-demand fruiting or flowering plants; applying a one-size-fits-all concentration either burns young seedling roots or starves mature plants during peak reproductive demand.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") stating that one single formula never works across the entire growth cycle. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-205` — nft_system_crop_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT plant tall fruiting crops inside an indoor vertical NFT system; use DWC or an outdoor net house instead.
+- **WHEN:** When selecting crops for indoor vertical Nutrient Film Technique channels versus Deep Water Culture or net houses.
+- **WHY:** Vertical NFT racks lack the vertical canopy height, root volume, and temperature conditions required for fruiting crops, causing plants to outgrow the rack and fail to fruit properly compared to shallow-rooted leafy greens and herbs.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") explaining why the commercial farm restricts vertical NFT to leafy greens/herbs and moves fruiting crops to DWC or net houses. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-206` — indoor_hydroponic_power_redundancy (`PRIMARY`)
+- **DON'T:** DO NOT operate an indoor commercial NFT hydroponic facility without dedicated backup power for fertigation pumps and grow lighting.
+- **WHEN:** When running closed-environment indoor NFT farms reliant on continuous artificial lighting and pump circulation.
+- **WHY:** Because indoor NFT systems have no natural sunlight or soil water buffer, pump or power outages immediately halt water, nutrient, and light delivery, causing visible crop deterioration within 3 to 6 days.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") stating power backup is essential because indoor plants visibly degrade within 3 to 6 days without pumps and lights. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-207` — hydroponic_reservoir_sanitation (`PRIMARY`)
+- **DON'T:** DO NOT run a recirculating hydroponic reservoir continuously beyond 1.5 months without draining and refilling it with fresh water.
+- **WHEN:** When maintaining a recirculating commercial or hobbyist nutrient tank (e.g., 2,000 L RO-water NFT reservoir) through repeated top-offs.
+- **WHY:** Topping off water and nutrients over more than six weeks allows unabsorbed salts, mineral precipitates, and biofilm buildup to accumulate in the tank, skewing ion balance and fouling the recirculating system.
+- **PROOF:** Commercial hydroponic agronomist in Farming with Neelam ("Why Do Hydroponic Plants Turn Yellow?") reporting their 2,000 L RO reservoir (0.1 EC base) requires complete water replacement every 1.5 months to clear buildup. ([source](https://www.youtube.com/watch?v=47mfb_uL2aQ))
+
+### `AGRI-208` — vertical_tower_crop_selection (`PRIMARY`)
+- **DON'T:** DO NOT plant root vegetables or oversized thick-stemmed crops in vertical Tower Gardens; use DWC or Kratky containers for larger plants.
+- **WHEN:** When planning crop layouts across vertical drip/aeroponic Tower Gardens versus horizontal or bucket-based systems.
+- **WHY:** Tower Garden pockets restrict root-zone geometry and stem clearance to compact, shallow-stemmed plants, so root crops cannot form properly and large plants choke the column, whereas DWC or Kratky vats accommodate large root masses.
+- **PROOF:** Humble Growth Hydroponics ("Hydroponics 101") detailing system limitations where Tower Gardens only support compact stems while DWC or Kratky are required for large plants and root vegetables. ([source](https://www.youtube.com/watch?v=0EklopLQqyk))
+
+### `AGRI-211` — hydroponic_reservoir_sizing (`PRIMARY`)
+- **DON'T:** DO NOT continue running a reservoir whose water volume drops by more than 20% per day without upsizing the tank or reducing plant count.
+- **WHEN:** When mature or rapidly transpiring hydroponic crops draw down the nutrient reservoir daily.
+- **WHY:** Losing over 20% of reservoir water in a single day rapidly concentrates leftover salts around the roots, causing EC spikes, burnt leaf tips, and pH instability between top-offs.
+- **PROOF:** Everything Hydroponics ("Hydroponic Troubleshooting") setting the >20% daily reservoir level drop threshold for upsizing the tank or thinning plants to prevent salt buildup and tip burn. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-213` — hydroponic_photoperiod_thermal_control (`PRIMARY`)
+- **DON'T:** DO NOT maintain long photoperiods (>14 hours) or hot grow-room temperatures once plants grow overly bushy too fast or send up premature flower offshoots.
+- **WHEN:** When vegetative hydroponic crops exhibit rapid oversized growth or early flower offshoot formation.
+- **WHY:** Excessive lighting duration combined with high ambient heat pushes plants into premature reproductive bolting or runaway canopy size; failing to cut lights down to 12–14 hours and add darkness ruins vegetative leaf quality and overloads the system.
+- **PROOF:** Everything Hydroponics ("Hydroponic Troubleshooting") identifying rapid overgrowth and flower offshoots as cues to reduce lighting to 12–14 hours, increase darkness, and cool hot grow environments. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-214` — hydroponic_reservoir_cooling (`PRIMARY`)
+- **DON'T:** DO NOT leave a hydroponic nutrient reservoir uncooled when ambient room temperatures climb; add ventilation, cooling devices, or frozen water bottles directly into the reservoir.
+- **WHEN:** Operating an indoor hydroponic system in a warm or poorly ventilated room where ambient air heats up.
+- **WHY:** Elevated room temperatures transfer heat directly into the nutrient solution, raising reservoir water temperature into a range that stresses roots and stalls plant growth.
+- **PROOF:** Everything Hydroponics ('Hydroponic Troubleshooting - Vital Tips for Overcoming Common Issues') warns that high room temperatures heat the nutrient solution and hinder plant growth, recommending ventilation, cooling devices, or placing frozen water bottles in the reservoir. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-215` — hydroponic_planting_density (`PRIMARY`)
+- **DON'T:** DO NOT overcrowd too many hydroponic plants per square foot without aggressively thinning and trimming the canopy.
+- **WHEN:** Laying out plant spacing or maintaining fast-growing foliage in a shared recirculating hydroponic system.
+- **WHY:** Excessive plant density triggers overfeeding behavior and drives an accumulation of excess nitrates and phosphates in the system, which in turn fuels nuisance algae growth and destabilizes system balance.
+- **PROOF:** Everything Hydroponics ('Hydroponic Troubleshooting - Vital Tips for Overcoming Common Issues') notes that packing too many plants per square foot leads to overfeeding, excess nitrates and phosphates in the system, and algae, advising trimming and thinning. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-216` — hydroponic_reservoir_biofilm (`PRIMARY`)
+- **DON'T:** DO NOT ignore white slime forming inside hydroponic hoses or nutrient reservoirs without cleaning the hardware or inoculating with beneficial bacteria.
+- **WHEN:** Inspecting plumbing lines, pumps, and reservoir walls during routine hydroponic maintenance.
+- **WHY:** White slime in hoses or reservoirs is unwanted bacterial growth that proliferates through the plumbing and nutrient solution unless suppressed by regular mechanical cleaning or competing friendly bacteria.
+- **PROOF:** Everything Hydroponics ('Hydroponic Troubleshooting - Vital Tips for Overcoming Common Issues') identifies white slime on hoses or in the reservoir as unwanted bacteria and advises adding friendly bacteria or maintaining regular cleaning. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-217` — hydroponic_lower_leaf_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT assume yellowing on lower hydroponic leaves is merely a foliar or fertilizer shortage without inspecting the roots, water temperature, and oxygenation.
+- **WHEN:** Diagnosing yellowing foliage appearing first on the lower canopy of hydroponically grown plants.
+- **WHY:** Lower-leaf yellowing frequently signals active root disease driven by warm water and inadequate dissolved oxygen rather than simple nutrient absence, so adding fertilizer without fixing root-zone oxygen and temperature fails to save the crop.
+- **PROOF:** Everything Hydroponics ('Hydroponic Troubleshooting - Vital Tips for Overcoming Common Issues') warns that yellow leaves—especially on lower plant parts—can indicate root disease, requiring immediate root inspection, water temperature monitoring, and oxygenation. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-218` — kratky_initial_nutrient_dosing (`PRIMARY`)
+- **DON'T:** DO NOT load a passive Kratky reservoir at full target nutrient concentration (such as 1500 ppm) on day one; start at half strength (e.g., 750 ppm for a 1500 ppm target).
+- **WHEN:** Mixing and filling the initial nutrient solution for a non-circulating Kratky hydroponic container.
+- **WHY:** As water evaporates and is consumed over the grow cycle without replenishment, dissolved salts concentrate steadily in the remaining liquid—doubling an initial 1500 ppm mix to roughly 3000 ppm at the bottom of the container and ruining the plant.
+- **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') recounts starting at 1500 ppm only to watch evaporation concentrate the bottom solution to 3000 ppm and ruin the plant, establishing a rule of loading half strength (750 ppm for a 1500 ppm target). ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))
+
+### `AGRI-219` — kratky_water_to_air_ratio (`PRIMARY`)
+- **DON'T:** DO NOT fill or maintain a Kratky hydroponic container with an excessive water-to-air ratio that deprives developing roots of an air gap.
+- **WHEN:** Setting initial water levels or topping up a passive Kratky vessel as plants establish and grow.
+- **WHY:** The Kratky method relies on exposing increasing air space above the waterline as the plant matures; keeping far more water than air suffocates the oxygen-absorbing upper roots and reliably triggers root rot.
+- **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') states that every single case of root rot encountered in their Kratky setups came from having way more water than air. ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))
+
+### `AGRI-220` — kratky_emergency_h2o2_oxygenation (`PRIMARY`)
+- **DON'T:** DO NOT leave an overfilled or miscalculated Kratky jar stagnant while waiting for slow evaporation to expose air roots; dose 10 mL per gallon of 3% hydrogen peroxide.
+- **WHEN:** Realizing a passive Kratky container has too little air space before natural evaporation drops the water level.
+- **WHY:** Waiting passively for water drawdown leaves submerged roots starved of dissolved oxygen during the lag period, allowing anaerobic rot to take hold, whereas 10 mL/gal of 3% H2O2 releases concentrated oxygen bubbles on the roots and cleans the vessel.
+- **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') recommends adding 10 milliliters per gallon of 3% hydrogen peroxide whenever a Kratky miscalculation requires immediate oxygenation and cleaning before evaporation occurs. ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))
+
+### `AGRI-221` — kratky_container_crop_sizing (`PRIMARY`)
+- **DON'T:** DO NOT plant long-cycle, large-rooted fruiting crops like tomatoes in small Kratky jars sized for short-cycle greens.
+- **WHEN:** Selecting a passive Kratky container volume for a specific plant species and harvest timeline.
+- **WHY:** Large, long-lived crops develop intricate root systems and require slow evaporation over an extended growth cycle; undersized vessels evaporate too quickly, restrict root mass, and throw nutrient concentration rates completely out of sync before harvest.
+- **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') explains that growing a tomato plant requires a much larger vessel than quick crops so water evaporates slower and nutrient concentration stays synchronized with the plant's longer growth cycle. ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))
+
+### `AGRI-223` — kratky_light_exclusion_vessels (`PRIMARY`)
+- **DON'T:** DO NOT run long-term or production Kratky grows in unshielded transparent containers exposed to ambient light instead of covered, UV-blocking, or opaque 5-gallon vessels.
+- **WHEN:** Setting up a serious Kratky garden or growing larger, longer-duration hydroponic crops.
+- **WHY:** Sunlight entering clear nutrient-rich reservoirs fuels rapid algae blooms that compete for nutrients and foul the root zone, whereas opaque 5-gallon jugs, big tubs, covered containers, or UV jars block light completely and eliminate algae.
+- **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') emphasizes that serious Kratky gardens use 5-gallon jugs, covered jars, UV jars, or opaque tubs so all sunlight is blocked and algae never becomes an issue. ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))
+
+### `AGRI-224` — kratky_clear_jar_crop_selection (`PRIMARY`)
+- **DON'T:** DO NOT grow slow-maturing or large crops in uncovered clear glass Kratky jars used for root visibility; restrict clear display jars strictly to fast-growing leafy greens and herbs.
+- **WHEN:** Keeping an uncovered clear mason jar Kratky showcase in a kitchen or living space where roots remain visible.
+- **WHY:** Because clear glass admits light into the nutrient solution, slow crops sit long enough for algae to establish and overtake the jar, whereas fast-turnaround leafy greens and herbs mature and finish before algae gets an opportunity to bloom.
+- **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') advises that if you want a clear kitchen showcase jar to see the roots, you should grow fast-maturing leafy greens and herbs that outpace algae, reserving 5-gallon buckets or opaque tubs for anything bigger. ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))
+
 ### `AGRI-027` — agronomy (`ENCYC`)
 - **DON'T:** DO NOT plant a single crop species continuously on the same field without temporal crop rotation or spatial polyculture/intercropping.
 - **WHEN:** Mechanized farming systems optimizing for short-term planting and harvesting efficiency.
@@ -829,7 +1303,7 @@
 - **WHY:** Each slow pass through 4–63 °C compounds cumulative bacterial proliferation windows, raising surviving pathogen counts to unsafe levels even if the final dish is briefly heated.
 - **PROOF:** Wikipedia (Danger zone (food safety)): "Time and temperature control safety (TCS) plays a critical role in food handling; safe handling minimizes the amount of time food spends in the danger zone. Foods should also be moved through the danger zone as few times as possible when reheating or cooling." ([source](https://en.wikipedia.org/wiki/Danger_zone_%28food_safety%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (8)
 
 ### `AGRI-056` — ground_meat_color_vs_temp (`PRIMARY`)
 - **DON'T:** NEVER judge the food-safety doneness of ground beef or burgers by checking whether the interior is pink versus brown.
@@ -842,3 +1316,39 @@
 - **WHEN:** When evaluating potentially hazardous foods (meat, dairy, unshelled/US shell eggs, cooked foods) exposed to 40–140°F (4–60°C), especially in warm >90°F environments.
 - **WHY:** Dangerous pathogens and heat-resistant toxins produce no reliable odor or visible spoilage, while surface mold extends invisible roots deep into soft foods; ambient exposure above 90°F (32°C) halves the safe window from 2 cumulative hours (including grocery transit) to 1 hour.
 - **PROOF:** USDA Danger Zone 2-hour / 1-hour (>90°F) cumulative exposure and invisible mold-root guidelines cited in cooking.SE #34670. ([source](https://cooking.stackexchange.com/questions/34670/how-do-i-know-if-food-left-at-room-temperature-is-still-safe-to-eat))
+
+### `AGRI-145` — farmers_market_booth_conduct (`PRIMARY`)
+- **DON'T:** NEVER check or use personal phones while staffing a farmers market booth, even during slow lulls.
+- **WHEN:** Working behind a market stand table while waiting for foot traffic or between customer transactions.
+- **WHY:** Looking at a phone visibly signals disconnection and disinterest to passersby, killing the spontaneous eye contact and greeting that convert browsers into buyers, whereas staying busy misting produce or tidying displays keeps the booth approachable.
+- **PROOF:** Market Gardener Institute / JM Fortier ("Farmers Market 101 | Our SECRETS To Sell More At Market") enforces a strict booth-wide no-phone policy—requiring staff to turn phones off and go to the bathroom if they must check one—warning there is "nothing worse than going to a Farm Stand and having the vendor on his phone." ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-150` — farmers_market_price_negotiation (`PRIMARY`)
+- **DON'T:** NEVER bargain or drop posted prices for shoppers trying to nickel-and-dime you at the farmers market stand.
+- **WHEN:** Handling customers who ask for discounts or attempt to negotiate down listed prices at a retail farm stand.
+- **WHY:** Caving to ad-hoc haggling undercuts your farm's quality positioning, creates unfairness among paying customers in earshot, and trains shoppers to contest posted prices rather than respecting your margin.
+- **PROOF:** Market Gardener Institute ("Farmers Market 101 | Our SECRETS To Sell More At Market") explicitly rejects haggling when asked about customers nickel-and-diming ("I don't bargain, you don't bargain, the price is the price"). ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-151` — farmers_market_customer_retention (`PRIMARY`)
+- **DON'T:** DO NOT treat high-frequency regular buyers—the roughly 20% of customers buying 80% of your produce—as anonymous transactions.
+- **WHEN:** Interacting week-over-week with returning shoppers at a recurring farmers market booth.
+- **WHY:** Market stand revenue is heavily skewed toward a small core of loyal repeat buyers; failing to recognize them by name and give extra personal attention weakens the relationship moat that keeps them buying from you weekly instead of drifting to rival stalls.
+- **PROOF:** Market Gardener Institute / JM Fortier ("Farmers Market 101 | Our SECRETS To Sell More At Market") observes that about 20% of customers buy 80% of a stand's produce and stresses making a deliberate mental effort to learn and greet those top buyers by name so they return every single week. ([source](https://www.youtube.com/watch?v=i5xFxalePrY))
+
+### `AGRI-178` — winemaking_secondary_panic_intervention (`PRIMARY`)
+- **DON'T:** DO NOT panic-intervene with extra treatments or agitation when a cleanly racked secondary batch is slow to clear.
+- **WHEN:** During secondary aging after primary fermentation was properly racked off gross lees and fruit pulp (with no pectic haze).
+- **WHY:** Unnecessary handling driven by impatience risks oxidizing or contaminating a healthy batch that simply needs another month or longer for yeast settling, tannin mellowing, and flavor development.
+- **PROOF:** Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', admitting his #1 mistake (and his brother-in-law's) is going into 'panic mode' during secondary instead of leaving it untouched for another month. ([source](https://www.youtube.com/watch?v=HdMP3I9_hh4))
+
+### `AGRI-184` — winemaking_stuck_batch_premature_dump (`PRIMARY`)
+- **DON'T:** DO NOT dump a slow-starting or non-bubbling wine batch in the first 7-10 days before methodically testing temperature, yeast viability, and oxygen.
+- **WHEN:** Troubleshooting a newly pitched must that fails to foam after 2 days or stalls early in primary.
+- **WHY:** Stuck fermentations caused by low room temperatures, unproofed yeast, or preservative shock can take 7-10 days of corrective heat and re-pitching to kick off, so premature disposal wastes salvageable wine.
+- **PROOF:** HowToDoneRight in 'Wine Fermentation Problems Solved', showing it took 7-10 days of adjusting temperature, proofing yeast, and troubleshooting before his stuck batch finally kicked off. ([source](https://www.youtube.com/watch?v=LpZppqIAXno))
+
+### `AGRI-222` — hydroponic_grow_light_height (`PRIMARY`)
+- **DON'T:** DO NOT hang grow lights overly high above young hydroponic plants out of beginner trepidation instead of maintaining roughly 12 inches (12–18 inches) above the canopy.
+- **WHEN:** Positioning LED or indoor grow lights over seedlings and vegetative plants in a hydroponic setup.
+- **WHY:** Beginners commonly fear light burn and mount fixtures too far away, starving the plants of photon intensity and causing mysteriously stunted, slow growth instead of the intended vigorous development; fixtures should sit ~12 inches above plant tops and be raised as they grow.
+- **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') notes that beginner trepidation—not overzealousness—is the usual lighting mistake, recounting stalled growth until moving lights down to ~12 inches (within a 12–18 inch working range) above plant tops. ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))

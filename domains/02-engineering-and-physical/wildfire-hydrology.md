@@ -1,9 +1,9 @@
-# Wildfire, Forestry & Hydrology (`97` constraints)
+# Wildfire, Forestry & Hydrology (`114` constraints)
 
 > Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (68)
 
 ### `HYDRO-011` — embankment_dam_spillway_capacity (`PRIMARY`)
 - **DON'T:** Do NOT allow reservoir water to overtop an unprotected earthen embankment dam (never build or operate an earthen dam without spillways sized to keep reservoir level below the embankment crest).
@@ -197,6 +197,84 @@
 - **WHY:** The standard CGL pollution exclusion bars coverage for property damage arising out of the discharge, dispersal, release, or escape of smoke, soot, waste materials, contaminants, or pollutants into or upon land or water; even if a trial court grants summary disposition for the insured, an appellate court reverses coverage under that exclusion.
 - **PROOF:** Traverse City Light & Power Board v. Home Insurance Co., 209 Mich. App. 112, 530 N.W.2d 150 (1995): Michigan Court of Appeals reversed the trial court's summary disposition order favoring the utility where the 1975-1981 CGL occurrence policies excluded property damage from discharging or releasing waste materials or pollutants into land or water. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `HYDRO-098` — negative_rigging_rope_handling (`PRIMARY`)
+- **DON'T:** NEVER lock off or snub a negative-rigged tree top or heavy trunk chunk abruptly instead of letting the lowering line run smoothly.
+- **WHEN:** When negative-rigging a tree top or heavy trunk section through a block mounted on the same spar while spiked into the tree.
+- **WHY:** Halting the falling wood abruptly converts its momentum into an extreme shock load on the stem, whipping the spar violently, popping the climber's gaffs out of the wood, and slamming or spiking the climber into the trunk.
+- **PROOF:** Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') contrasting failed top/chunk drops—where locking off the line violently shakes the spar and knocks the climber's spikes out—with smooth run-off drops. ([source](https://www.youtube.com/watch?v=3Nkuv57jUBU))
+
+### `HYDRO-100` — ground_rigging_rope_safety (`PRIMARY`)
+- **DON'T:** NEVER wrap a rigging line around your waist or form a closed loop around your hand while tending a lowering device on the ground.
+- **WHEN:** When operating a Port-A-Wrap, bollard, or friction lowering line on the ground while heavy limbs or trunk sections are cut overhead.
+- **WHY:** If insufficient wraps are taken or a heavy piece surges, a looped rope cinches onto your hand or waist faster than you can react to let go, pulling your body violently off the ground or slamming you straight into the trunk.
+- **PROOF:** Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') and Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') reviewing clips where ground workers got launched into the tree or went flying on the rope. ([source](https://www.youtube.com/watch?v=3Nkuv57jUBU))
+
+### `HYDRO-103` — hazard_tree_rigging (`PRIMARY`)
+- **DON'T:** NEVER put heavy dynamic shock loads on a rigging point in a tree that is being removed for decline, disease, or decay.
+- **WHEN:** When rigging tops or heavy wood sections out of dying, diseased, or potentially decayed removal trees while tied into the same spar.
+- **WHY:** Declining trees often conceal severe internal wood rot that reduces structural strength; sudden shock loads from oversized drops or abrupt braking can snap the spar or rigging anchor underneath the climber.
+- **PROOF:** Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') warning that removal trees are frequently diseased or decayed and cannot safely absorb huge shock loads when climbers work high in the stem. ([source](https://www.youtube.com/watch?v=3Nkuv57jUBU))
+
+### `HYDRO-104` — felling_split_trunk_hinge_alignment (`PRIMARY`)
+- **DON'T:** DO NOT align your directional notch and hinge wood parallel to a vertical seam or internal crack in a hollow or split trunk.
+- **WHEN:** When felling or sectioning a hollow, rotten, or seam-cracked trunk (such as an old hemlock with vertical frost/rot seams).
+- **WHY:** Running the hinge parallel to a crack lets the two halves separate along the seam under felling stress instead of holding together, causing the trunk to split apart and collapse in multiple directions at once.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') analyzing a hollow, rotten hemlock with a seam that split apart and fell in every direction around an experienced timber faller. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-105` — crane_tree_removal_rigging (`PRIMARY`)
+- **DON'T:** NEVER allow a crane-rigged tree section to drop, swing, or gain free momentum before the crane cable supports the static load.
+- **WHEN:** When making the severing cut on a trunk section or limb suspended from a crane during a tree removal pick.
+- **WHY:** Any drop or lateral swing multiplies the effective load (a 1,000 lb piece dropping into the line shocks like a 10,000 lb load) and amplifies boom flex, violently jarring the boom and tipping the crane over.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') reacting to a crane failure where a stripped log swung into the crane and tipped it, noting a 1,000 lb drop turns into ~10,000 lbs of dynamic force. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-106` — directional_felling_face_cuts (`PRIMARY`)
+- **DON'T:** DO NOT cut a shallow, narrow face notch when pulling or wedging a back-leaning tree toward the opposite direction.
+- **WHEN:** When felling a tree with backward lean using pull lines or wedges to bring it over against gravity.
+- **WHY:** Once the tree tips slightly and a shallow notch closes, there is no face cut or hinge steering left; forcing it further snaps the holding wood and releases the tree straight backward in the direction of its natural lean.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') explaining how a pulled back-leaning tree started going, stopped when its shallow notch closed, and snapped backward onto its lean. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-107` — ladder_felling_hazards (`PRIMARY`)
+- **DON'T:** NEVER fell or top a tree from a ladder, and DO NOT cut straight through a trunk without a proper releasing face cut.
+- **WHEN:** When cutting a tree stem or large top above ground level using a ladder leaned against or beside the tree.
+- **WHY:** Cutting straight through without a releasing face notch causes wood fibers to hang on until the tip strikes the ground, catapulting the butt violently backward straight into the ladder faster than any operator can descend.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') analyzing multiple ladder-felling fails where trunks peeled back off the stump and smashed straight into ladders before the cutters could bail. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-109` — directional_felling_notch_precision (`PRIMARY`)
+- **DON'T:** DO NOT leave an unintended bypassed cut (Dutchman) inside the directional face notch before starting your back cut.
+- **WHEN:** When matching the top and bottom cuts of a directional face notch before making the back cut on a heavy or brittle tree.
+- **WHY:** A bypassed notch cut forces the wood faces to collide unevenly mid-fall, concentrating extreme torsional shock that can cause the trunk to twist, jump off the stump, or explode outward toward anyone standing close.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') diagnosing a standing trunk that violently exploded mid-fall due to an apparent unintended Dutchman while bystanders stood nearby. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-110` — hinge_holding_wood_control (`PRIMARY`)
+- **DON'T:** DO NOT cut through your holding wood while pushing on a stem, and DO NOT try to wedge a heavy side-leaning tree sideways against its lean.
+- **WHEN:** When making the back cut on a tree with strong lateral weight or pushing a cut section over while the saw is still in the kerf.
+- **WHY:** Severing the hinge—or forcing a side-weighted tree sideways onto stressed hinge wood with wedges—causes the hinge to snap prematurely, immediately surrendering control to gravity so the tree falls sideways or kicks back into the sawyer.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') reviewing both a heavy fir wedging failure and a pushed top where the cutter severed his holding wood and got brushed in the face. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-111` — barber_chair_prevention (`PRIMARY`)
+- **DON'T:** NEVER make a straight back cut into a leaning or tensioned trunk without first cutting a directional face notch on the front side.
+- **WHEN:** When felling any standing tree or tensioned stem with forward lean that exerts bending stress during the back cut.
+- **WHY:** Without a front notch allowing the trunk to fold and close, opposing tension and compression forces split the stem vertically upward from the kerf, creating an explosive barber chair that kicks backward into the operator.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') reacting to back-to-back barber chair failures where cutters made straight back cuts with zero face notch. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-112` — utility_line_clearance_rigging (`PRIMARY`)
+- **DON'T:** NEVER rig an oversized leader near energized power lines and let the ground crew run the line all the way to the ground.
+- **WHEN:** When rigging down large tops or leaders (such as heavy cottonwood limbs) in close proximity to overhead electrical conductors.
+- **WHY:** Taking too big a piece forces the ground operator to let the line run to avoid shock-loading the tree, dropping the heavy leader straight through the energized wire zone and triggering line failures and electrical arcs.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') recounting his own career incident where he cut too large a cottonwood leader and the ground guy let it run, swiping power lines and causing fireballs. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-113` — felling_escape_route_execution (`PRIMARY`)
+- **DON'T:** NEVER stay at the stump as a felled tree commits to the fall; immediately retreat along a 45-degree escape path away from the stump.
+- **WHEN:** Immediately as the back cut releases a felled tree—especially short, bushy pines with tough limbs or stems prone to barber-chairing.
+- **WHY:** Tough lower limbs and explosive splits drive felled tree butts backward and upward across the stump zone, striking anyone lingering directly behind or beside the cut instead of retreating 45 degrees clear.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') reacting to a cutter hit at the stump by a barber-chair/kickback, and noting short bushy pines bounce their butts wildly on impact. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-114` — fire_hazard_tree_work (`PRIMARY`)
+- **DON'T:** NEVER throw burning or smoldering wood chunks down onto dry, fluffy palm skirts or dead fibrous foliage below.
+- **WHEN:** When cutting trees or palms where exhaust heat, sparks, or electrical contact has ignited a chunk of wood or bark.
+- **WHY:** Dry, fibrous palm fronds ignite almost instantaneously upon contact with burning wood, turning a small isolated ember into a rapid, uncontrollable palm fire beneath the climber.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') reacting to a clip where a sawyer tossed a muffler-ignited burning chunk straight onto a fluffy palm below. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
 ### `HYDRO-001` — aquifer_hydrogeology (`ENCYC`)
 - **DON'T:** NEVER extract groundwater at pumping rates exceeding an aquifer's equilibrium safe yield (long-term recharge rate).
 - **WHEN:** Municipal or agricultural groundwater pumping regimes drawing from aquifers with insufficient natural or artificial recharge.
@@ -335,7 +413,7 @@
 - **WHY:** Remaining in continuous unburned grass feeds the oncoming flame front directly over the crew, whereas burning out a fuel-depleted pocket and lying face down in the black removes local combustion fuel so the main flame front divides around the pocket.
 - **PROOF:** 1949 Mann Gulch fire: Foreman Wagner Dodge survived unharmed by lighting an emergency escape fire and lying face down in the black while the main fire split and passed around him, whereas crews fleeing uphill in unburned fuel were fatally burned (save two who reached a rock-ridge crack). ([source](https://en.wikipedia.org/wiki/Mann_Gulch_fire))
 
-## Tier A — Empirical Failure Modes & Postmortems (41)
+## Tier A — Empirical Failure Modes & Postmortems (45)
 
 ### `HYDRO-057` — urban_flood_bgi_optimization (`PRIMARY`)
 - **DON'T:** NEVER optimize urban Blue-Green Infrastructure placement and sizing against a single extreme rainstorm return period such as T=100 years.
@@ -480,6 +558,30 @@
 - **WHEN:** When conducting or evaluating laboratory water-physics and water-chemistry experiments investigating non-standard water phases or field effects.
 - **WHY:** Dissolved solutes and persistent nanobubbles contaminate and confound careful laboratory measurements, creating spurious anomalies that mimic real physical phenomena and trap researchers in non-reproducible pathological science—as documented in polywater, Pollack's fourth phase of water, and static magnetic-field water claims.
 - **PROOF:** Pathological Water Science -- Four Examples and What They Have in Common (arXiv:2010.07287v1) ([source](http://arxiv.org/abs/2010.07287v1))
+
+### `HYDRO-099` — tree_topping_hinge_cuts (`PRIMARY`)
+- **DON'T:** DO NOT make the final back cut on a negative-rigged tree top without first cutting kerf cuts into the sides of the hinge wood.
+- **WHEN:** When rigging down a tree top where outer bark or side sapwood fibers flank the directional notch and hinge wood.
+- **WHY:** Unsevered side fibers tear unevenly and hold onto the hinge as the top tips, skewing the heavy top sideways off its intended drop path instead of hinging cleanly into the rigging line.
+- **PROOF:** Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') analyzing a picture-perfect top drop where the climber pre-cut side kerfs alongside the notch and rigging setup. ([source](https://www.youtube.com/watch?v=3Nkuv57jUBU))
+
+### `HYDRO-101` — port_a_wrap_rigging_positioning (`PRIMARY`)
+- **DON'T:** DO NOT mount a Port-A-Wrap inside the drop zone or feed the tail line out to the side instead of straight behind your stance.
+- **WHEN:** When anchoring a Port-A-Wrap friction device on the ground and positioning yourself to lower rigged limbs or logs.
+- **WHY:** Placing the device on the drop side exposes the operator to falling wood, and feeding the rope at an angle instead of inline behind your body creates a lateral yank during load surges that pulls you off balance.
+- **PROOF:** Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') critiquing a ground worker's Port-A-Wrap setup where the rope spooled off to the right instead of behind the operator, while praising off-tree placement away from the drop zone. ([source](https://www.youtube.com/watch?v=3Nkuv57jUBU))
+
+### `HYDRO-102` — arborist_chunk_notching (`PRIMARY`)
+- **DON'T:** DO NOT restrict a heavy upright trunk chunk's directional notch to a shallow one-third depth when pushing it off on spikes.
+- **WHEN:** When blocking down heavy, de-limbed trunk sections on spikes after all upper crown weight has already been removed.
+- **WHY:** A narrow one-third notch forces a spiked climber to exert dangerous pushing force to tip a heavy upright log, whereas a wider open-face notch (half diameter or deeper with intact hinge wood) lets the chunk roll over with minimal push.
+- **PROOF:** Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') explaining why climbers break the beginner 1/3 notch rule on de-limbed heavy chunks by cutting a wide, half-diameter or deeper open-face notch. ([source](https://www.youtube.com/watch?v=3Nkuv57jUBU))
+
+### `HYDRO-108` — climber_spar_preparation (`PRIMARY`)
+- **DON'T:** DO NOT leave unflushed branch stubs protruding from the spar when climbing up to rig out a tree top.
+- **WHEN:** When ascending and limbing a tree trunk in preparation for rigging down the top or blocking down sections.
+- **WHY:** Leftover stubs snag rigging lines and slam directly into the climber's chest and ribs whenever a rigged top jerks or whips the spar, turning minor trunk movement into severe impact bruising or worse.
+- **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') pointing out a climber beaten up during a violent Norfolk pine top drop because he left un-flushed stubs all over the stem. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
 
 ### `HYDRO-028` — coastal_hypoxia_hydrology (`ENCYC`)
 - **DON'T:** DO NOT clear watershed forests upstream of nutrient-loaded rivers draining into enclosed lakes or coastal estuaries.

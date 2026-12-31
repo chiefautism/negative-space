@@ -1,9 +1,9 @@
-# Parenting & Child Development (`112` constraints)
+# Parenting & Child Development (`156` constraints)
 
 > Whole-language failures, learned helplessness, fixed-mindset praise & SIDS  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
 
 ### `PED-056` — education_research_statistics (`PRIMARY`)
 - **DON'T:** NEVER fit single-level linear or logistic regression models to nested student-within-course datasets expecting a post hoc statistical fix.
@@ -113,6 +113,168 @@
 - **WHY:** A factfinder can hold a daycare center and primary caregiver liable for negligence as a substantial factor in causing traumatic head injuries even without eyewitnesses or medical proof of exact timing and mechanism, where circumstantial baseline-versus-pickup evidence—such as the child's head being fine at drop-off, red and wet at pickup, and the caregiver acting 'nervous or weird'—outweighs a defense theory of prior at-home injury.
 - **PROOF:** Spath v. Storybook Child Care, Inc. (N.Y. App. Div. Mar. 25, 2016) — affirmed Monroe County bench-trial liability order against Storybook Child Care, Inc. and caregiver Michael Ross despite zero eyewitnesses and undetermined medical timing or mechanism. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `PED-113` — infant_safe_sleep_environment (`PRIMARY`)
+- **DON'T:** DO NOT place pillows, cot bumpers, soft toys, or loose blankets inside an infant's cot or sleep space.
+- **WHEN:** When setting up an infant's crib or cot during the first year of life, even when aiming for decorative nursery aesthetics.
+- **WHY:** Soft objects, bumpers, and loose fabric obstruct airflow around the infant's face and trap heat, directly increasing the risk of accidental suffocation, overheating, and SIDS.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' warns against aesthetic nursery bedding and clutter inside the cot. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-114` — infant_safe_sleep_positioning (`PRIMARY`)
+- **DON'T:** NEVER place a baby on their stomach or side to sleep instead of flat on their back on a firm mattress.
+- **WHEN:** When putting an infant down for naps or overnight sleep in their cot or bassinet.
+- **WHY:** Non-supine sleep positions bypass the primary protective factor against SIDS, compromising infant airway patency and increasing fatal sleep-related mortality risk.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' identifies back-sleeping on a firm flat surface as the single best SIDS risk reducer. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-115` — infant_swaddle_transition (`PRIMARY`)
+- **DON'T:** NEVER continue swaddling a baby once they show signs of starting to roll over; transition to a sleeveless sleep sack.
+- **WHEN:** When a young infant begins attempting or achieving rolling movements in their sleep space.
+- **WHY:** Swaddling pins the infant's arms so they cannot push up, reposition their head, or roll back over if they flip prone, creating an acute suffocation hazard.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' specifies dropping the swaddle as soon as rolling begins so the baby has free arms. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-116` — infant_sleep_thermoregulation (`PRIMARY`)
+- **DON'T:** DO NOT allow nursery temperature to overheat (target ~20°C) or dress a baby in heavy/tight layers that cause sweating or flushing.
+- **WHEN:** When dressing an infant for sleep in a swaddle or sleep sack or setting nursery room climate.
+- **WHY:** Excessive insulation or overly tight wrapping traps body heat and causes overheating, which is a direct physiological risk factor for SIDS.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' cites ~20°C as ideal and instructs stripping a layer immediately if the baby feels sweaty or flushed. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-117` — infant_room_sharing_safety (`PRIMARY`)
+- **DON'T:** DO NOT place a baby to sleep in a separate room from caregivers during the first 6 months of life.
+- **WHEN:** During the first 6 months postpartum when deciding where the infant's cot is placed overnight.
+- **WHY:** Room-sharing in a separate cot allows caregivers to detect distress and breathing changes rapidly; premature room separation removes this protective monitoring buffer against SIDS.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' mandates sharing a room (in their own cot) for the first 6 months for safety. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-120` — infant_night_feeding_schedule (`PRIMARY`)
+- **DON'T:** DO NOT drop night feeds abruptly before 6 to 9 months or skip tapering volume first and frequency second.
+- **WHEN:** When feeding a newborn (who needs feeds every 2-3 hours) or weaning night bottles once an infant reaches 6-9 months.
+- **WHY:** Newborns have tiny stomachs requiring round-the-clock calories for growth and brain wiring; cutting feeds prematurely or cold-turkey leaves genuine nutritional and caloric hunger unmet.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' advises waiting for 6-9 month readiness cues (good day feeds, growth, self-settling) and tapering gradually. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-122` — pediatric_sleep_medical_red_flags (`PRIMARY`)
+- **DON'T:** DO NOT dismiss persistent loud snoring, breathing pauses, choking sounds, constant vomiting, or poor weight gain as behavioral sleep trouble.
+- **WHEN:** When behavioral sleep consistency fails and the infant or toddler shows noisy breathing, pauses, or feeding distress overnight.
+- **WHY:** Treating pediatric sleep apnea, airway obstruction, or pathological reflux as behavioral resistance delays airway and GI treatment while leaving chronic sleep fragmentation and growth failure unaddressed.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' flags snoring, apnea pauses, choking, and ongoing reflux as medical red flags requiring doctor review. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-126` — infant_cranial_symmetry_prevention (`PRIMARY`)
+- **DON'T:** DO NOT lay a young infant on their back with their head facing the exact same side at every sleep session.
+- **WHEN:** When placing a young infant with soft, malleable skull bones onto their back for sleep in a crib.
+- **WHY:** Habitually orienting the baby's head toward the same side concentrates constant gravitational pressure on one cranial region, producing positional plagiocephaly (flat head spots).
+- **PROOF:** Dr. Jacqueline Winkelmann (Fathercraft Reviews) notes Back-to-Sleep increases flat heads unless parents alternate which direction the baby faces in the crib and encourage supervised tummy time. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-127` — infant_bed_sharing_prevention (`PRIMARY`)
+- **DON'T:** NEVER bed-share with a young infant; strictly follow the AAP ABCs of safe sleep (Alone, on Back, in own Crib).
+- **WHEN:** During nighttime or daytime infant sleep, especially when caregiver exhaustion tempts bringing the baby into an adult bed.
+- **WHY:** Adult beds introduce soft mattresses, bedding, pillows, and caregiver overlay hazards that violate core AAP safe-sleep safeguards and sharply elevate suffocation and SIDS risk.
+- **PROOF:** Dr. Jacqueline Winkelmann (Fathercraft Reviews) specifies the ABCs: Alone, on their Back, in their own Crib with firm mattress and no pillows, blankets, stuffed animals, or bed-sharing. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-132` — infant_safe_sleep_surfaces (`PRIMARY`)
+- **DON'T:** NEVER sleep with an infant on a sofa, soft armchair, cushion, bean bag, water bed, saggy mattress, or lambswool underlay.
+- **WHEN:** When settling down for planned or accidental sleep while holding or lying beside an infant under 12 months old.
+- **WHY:** Soft, yielding, or contoured surfaces let the infant's face sink into fabric or wedge against cushions and adult bodies, causing rapid overheating, airway obstruction, and suffocation—driving sleep-related infant death risk up to 67 times higher on couches, armchairs, and cushions.
+- **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') citing safe-sleep mortality data showing sleep-related infant death risk is up to 67 times higher when infants sleep with someone on a couch, soft armchair, or cushion. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-133` — co_sleeping_entrapment_prevention (`PRIMARY`)
+- **DON'T:** DO NOT leave a co-sleeping mattress flush against a wall or furniture, and NEVER place pillows along the bed edge as roll barriers.
+- **WHEN:** When configuring an adult bed or floor mattress for co-sleeping with an infant to prevent falls.
+- **WHY:** Gaps between a mattress and wall or furniture create lethal wedging and entrapment zones, while edge pillows trap heat and obstruct the baby's airway, raising overheating (a SIDS risk factor) and suffocation risks; placing the mattress directly on the floor reduces fall injury instead.
+- **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') warning against mattress-to-wall/furniture entrapment and edge roll-barrier pillows, recommending placing the mattress directly on the floor to mitigate fall risk instead. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-134` — co_sleeping_positioning (`PRIMARY`)
+- **DON'T:** NEVER position a bed-sharing infant in the middle between two caregivers instead of to the outer side of one informed caregiver.
+- **WHEN:** When two adults share a bed with a sleeping infant during the first 12 months of life.
+- **WHY:** Sleeping an infant between two adults increases the likelihood of the baby's head becoming covered, the infant slipping beneath adult bedding, and excess heat accumulation—driving both accidental suffocation and overheating-linked SIDS.
+- **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') detailing head-covering, bedding-slip, and overheating hazards when an infant sleeps between two adults and requiring explicit partner awareness when placing the baby in bed. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-135` — infant_sleep_environment_clearance (`PRIMARY`)
+- **DON'T:** NEVER keep blankets, pillows, loose sheets, doonas, lambswools, or soft toys within reach of a bed-sharing infant.
+- **WHEN:** When preparing a shared adult bed for an infant under 12 months old, including during cold weather.
+- **WHY:** Loose bedding and soft objects near the infant's sleep space cause accidental head covering, wedging, entrapment, strangulation, and overheating—multiplying sleep-related infant death risk 2 to 5 times whenever adult bedding is present.
+- **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') citing a 2x to 5x increase in sleep-related infant death when adult bedding, doonas, or pillows are used during bed sharing. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-136` — co_sleeping_thermal_and_mobility_safety (`PRIMARY`)
+- **DON'T:** NEVER wrap or swaddle an infant when bed sharing; dress them in an arms-out safe sleeping bag instead of loose blankets.
+- **WHEN:** When keeping an infant warm during bed sharing or co-sleeping on a cold night.
+- **WHY:** Swaddling restricts the infant's arm movement while sharing an adult sleep surface and compounds thermal insulation from caregiver body heat, elevating overheating, entrapment, and suffocation hazards compared to an arms-out safe sleeping bag.
+- **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') explicitly prohibiting wrapping or swaddling during bed sharing and instructing caregivers to use an arms-out safe sleeping bag on cold nights. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-137` — high_risk_infant_bed_sharing (`PRIMARY`)
+- **DON'T:** NEVER bed share with an infant who is under 4 months old, was born prematurely, or had a low birth weight.
+- **WHEN:** When deciding sleep arrangements for newborns, preemies, or small infants even if the mattress and bedding are cleared.
+- **WHY:** Younger, premature, and low-birth-weight infants have immature arousal and airway-defense responses; bed sharing increases sleep-related infant death risk 5 to 10 times under 4 months of age and 2 to 5 times for premature or low-birth-weight babies.
+- **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') listing absolute bed-sharing contraindications with mortality multipliers of 5x-10x under 4 months and 2x-5x for premature or low-birth-weight infants. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-138` — co_sleeping_arousal_and_occupant_limits (`PRIMARY`)
+- **DON'T:** NEVER allow an infant to share a bed with a heavily fatigued or medicated caregiver, or with other children or pets.
+- **WHEN:** When an adult in the bed is exhausted or has taken arousal-impairing medication, or when siblings or pets sleep on the same mattress.
+- **WHY:** Fatigue and sedating medications blunt a caregiver's ability to wake if they roll onto or obstruct the infant, while unpredictable movement from other children or pets raises sleep-related infant death risk 5 to 10 times over parent-only bed-sharing baseline.
+- **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') prohibiting bed sharing with fatigued/medicated caregivers and noting a 5x to 10x higher death risk over parent-infant baseline when sharing a bed with siblings or pets. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-140` — newborn_infection_control (`PRIMARY`)
+- **DON'T:** NEVER allow visitors to hold or cuddle a newborn under 30 days old, and NEVER touch or feed the baby without washing hands or using alcohol hand rub.
+- **WHEN:** During the first 30 days at home when relatives visit or caregivers handle and feed the newborn.
+- **WHY:** Neonates under 30 days have vulnerable, immature immune systems; visitor cuddling and unwashed caregiver hands directly transmit pathogens that cause severe, detrimental neonatal infections.
+- **PROOF:** Consultant neonatologist Dr. Satyaprakash (Yashoda Hospitals) warning parents to stop visitor cuddling of <30-day newborns and wash hands or use alcohol-based hand rub before every touch or feed. ([source](https://www.youtube.com/watch?v=Woqwv2AWn-4))
+
+### `PED-142` — newborn_cord_hygiene (`PRIMARY`)
+- **DON'T:** NEVER apply ointments, turmeric, salt, or unprescribed medications to a newborn's umbilical cord stump.
+- **WHEN:** During routine umbilical cord care in the first weeks of life before the stump detaches.
+- **WHY:** The umbilical cord stump dries and falls off naturally on its own; applying salt, turmeric, ointments, or home remedies traps moisture and introduces bacteria onto open umbilical tissue, inviting neonatal infection.
+- **PROOF:** Consultant neonatologist Dr. Satyaprakash (Yashoda Hospitals) explicitly warning parents not to apply ointments, turmeric/home remedies, salt, or medications to the umbilical cord stump. ([source](https://www.youtube.com/watch?v=Woqwv2AWn-4))
+
+### `PED-143` — newborn_skin_and_eye_safety (`PRIMARY`)
+- **DON'T:** NEVER apply talcum powder to a newborn's face or kajal (kohl) to a newborn's eyes.
+- **WHEN:** During daily grooming or traditional newborn care in the first 30 days of life.
+- **WHY:** Applying talcum powder near the face and kajal directly into the eyes introduces foreign particulates and contaminants onto delicate mucosa, inviting eye and respiratory infections.
+- **PROOF:** Consultant neonatologist Dr. Satyaprakash (Yashoda Hospitals) banning facial talc powder and eye kajal in newborns under 30 days because both invite infections. ([source](https://www.youtube.com/watch?v=Woqwv2AWn-4))
+
+### `PED-144` — neonatal_red_flag_recognition (`PRIMARY`)
+- **DON'T:** DO NOT dismiss subtle newborn discharge danger signs—dull activity, poor feeding, excessive vomiting, high OR low temperature, or breathing difficulty—or skip pediatrician follow-ups.
+- **WHEN:** At home after hospital discharge in the first 30 days when a newborn cannot verbalize distress.
+- **WHY:** Because newborns cannot speak, systemic illness presents subtly—including hypothermia (decreased temperature) and lethargy rather than just high fever; ignoring these signs or missing weight, length, and head-circumference follow-ups delays urgent hospital intervention.
+- **PROOF:** Consultant neonatologist Dr. Satyaprakash (Yashoda Hospitals) noting parents frequently ignore discharge red flags—including both elevated and decreased temperature—and miss pediatric growth/head-circumference checkups. ([source](https://www.youtube.com/watch?v=Woqwv2AWn-4))
+
+### `PED-147` — infant_safe_sleep_surface (`PRIMARY`)
+- **DON'T:** DO NOT share a bed or sleep surface with an infant during the first six months of life; use a separate flat sleep surface in the same room.
+- **WHEN:** When arranging nighttime sleep and midnight feeding routines for a newborn or infant under six months old.
+- **WHY:** Sharing an adult sleep surface with an infant significantly increases the risk of sudden infant death, whereas keeping the baby in the same room on their own flat surface (such as a bedside bassinet) eliminates surface-sharing hazards without harming breastfeeding or bonding.
+- **PROOF:** The Doctors Bjorkman (pediatrician and OBGYN) cite AAP guidance and epidemiological data showing sudden infant death rates dropped precipitously when infants slept on separate flat surfaces, recommending room-sharing on separate surfaces for the first 6 months. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-148` — infant_bedsharing_substance_risk (`PRIMARY`)
+- **DON'T:** NEVER share a sleep surface with an infant after consuming two or more alcoholic drinks, marijuana, illicit drugs, or sedating substances.
+- **WHEN:** When a caregiver who has used alcohol, cannabis, recreational drugs, or sedating medications is tempted to bring an infant into bed.
+- **WHY:** Alcohol and sedating substances impair arousal and cause abnormally heavy sleep so parents fail to notice airway obstruction or rollover; combined with parental smoking and two or more drinks, sudden infant death risk jumps 20x to over 100x.
+- **PROOF:** The Doctors Bjorkman cite studies in 'Is Bedsharing with Baby Ever Okay' showing that when both caregivers in the bed smoke and have had 2+ drinks, sudden infant death risk increases 20, 50, or more than 100 times. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-149` — infant_bedsharing_tobacco_exposure (`PRIMARY`)
+- **DON'T:** DO NOT bedshare with an infant if either parent or caregiver smokes postpartum or if the mother smoked during pregnancy.
+- **WHEN:** When deciding sleep arrangements for a newborn in a household where one or both caregivers smoke or smoked during gestation.
+- **WHY:** Prenatal and postnatal tobacco exposure compromises infant arousal and respiratory vulnerability, and combining parental smoking with parent-infant surface-sharing sharply multiplies sudden infant death rates.
+- **PROOF:** The Doctors Bjorkman explain in their safe-sleep breakdown that maternal smoking during pregnancy or childbirth and postpartum smoking by one or both parents drive sudden infant death rates even higher during bedsharing. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-150` — infant_sleep_mattress_firmness (`PRIMARY`)
+- **DON'T:** DO NOT place an infant to sleep on a soft mattress, cushioned topper, or yielding adult bedding surface.
+- **WHEN:** When putting an infant down to sleep, including in any unavoidable temporary surface-sharing situation.
+- **WHY:** If an infant rolls face-down on a soft mattress, the yielding material pockets around the nose and mouth, obstructing airflow and trapping exhaled air rather than keeping the airway unobstructed.
+- **PROOF:** The Doctors Bjorkman warn that mattress firmness is critical because on soft mattresses an infant rolling over face-down creates a potentially fatal suffocation difference compared to a firm, flat surface. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-151` — infant_bedding_airway_obstruction (`PRIMARY`)
+- **DON'T:** NEVER leave blankets, pillows, or loose bedding near an infant's head or body on a sleep surface; keep the baby above pillow level.
+- **WHEN:** When an exhausted caregiver temporarily shares a bed with an infant and adults are using blankets or pillows on the same bed.
+- **WHY:** Loose blankets and pillows can shift over the infant's nose and mouth while adults sleep, causing silent airway obstruction or trapping exhaled carbon dioxide directly in front of the baby's face.
+- **PROOF:** The Doctors Bjorkman advise that if bedsharing occurs, blankets and pillows must stay far away from the infant—with parents scrunched down toward the bottom of the bed and the baby positioned above the pillows. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-152` — infant_sleep_entrapment_rebreathing (`PRIMARY`)
+- **DON'T:** DO NOT position a sleeping infant next to a wall, headboard, or vertical bed edge where they can roll their face against it.
+- **WHEN:** When laying an infant down on a bed or sleep surface that sits flush against a bedroom wall or solid headboard.
+- **WHY:** An infant who shifts or rolls their face up against a wall or headboard traps their own exhaled breath in the pocket between face and barrier, causing dangerous carbon dioxide re-breathing.
+- **PROOF:** The Doctors Bjorkman specifically warn against placing a baby near a wall or headboard where they could roll their face against it and experience heavy re-breathing of exhaled air. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-153` — infant_back_sleep_positioning (`PRIMARY`)
+- **DON'T:** DO NOT place an infant to sleep on their stomach or side; always place them on their back on a flat, dedicated surface.
+- **WHEN:** When settling a newborn or young infant for naps or nighttime sleep in a bassinet, crib, or temporary shared bed.
+- **WHY:** Prone or side sleeping increases face-down smothering and re-breathing of exhaled gases, whereas supine back-sleeping on a flat surface drove the steep historical drop in sudden infant death rates.
+- **PROOF:** The Doctors Bjorkman cite data from the 1990s and early 2000s showing sudden infant death rates dropped precipitously once infants were consistently placed on their backs on a flat surface of their own. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
 ### `PED-001` — infant_safety_pediatrics (`ENCYC`)
 - **DON'T:** NEVER violently shake an infant or child under five years old, even without blunt impact.
 - **WHEN:** Handling, soothing, or caregiving for infants and children younger than five years old.
@@ -155,7 +317,7 @@
 - **WHY:** The triad can arise from non-abusive mechanisms—including respiratory abnormalities causing hypoxia and brain swelling, naturally occurring retinal hemorrhage, or non-specific intracranial pathology—while independent-witness shaking cases show lower triad rates and retinal hemorrhage odds (78–85% AHT vs. 5% non-AHT) rely on contested methodology.
 - **PROOF:** 2023 evidence-based medicine review of SBS/AHT finding the diagnostic triad insufficient to infer shaking or abuse. ([source](https://en.wikipedia.org/wiki/Shaken_baby_syndrome))
 
-## Tier A — Empirical Failure Modes & Postmortems (41)
+## Tier A — Empirical Failure Modes & Postmortems (51)
 
 ### `PED-052` — crisis_youth_stress_psychology (`PRIMARY`)
 - **DON'T:** DO NOT model or triage learner stress in humanitarian crises as purely emotional symptoms without addressing structural barriers.
@@ -313,6 +475,66 @@
 - **WHY:** Executive function impairments in ADHD include a verbal working memory deficit that limits language's power to control behavior; flooding the child with long verbiage forces directives through their weakest cognitive channel and causes compliance breakdown.
 - **PROOF:** Russell Barkley, PhD ('Parenting the Child or Teen with ADHD - Talk Less, Touch More (part 1)') highlights that ADHD carries a verbal working memory deficit, making extended verbiage ineffective for controlling behavior compared to brief, abbreviated statements. ([source](https://www.youtube.com/watch?v=LolLVSFdm7g))
 
+### `PED-118` — infant_night_feeding_myths (`PRIMARY`)
+- **DON'T:** DO NOT switch a baby from breastmilk to formula expecting the heavier milk to make them sleep longer through the night.
+- **WHEN:** When an exhausted parent considers changing infant milk type specifically to eliminate 2:00 AM wake-ups.
+- **WHY:** Although formula digests slightly slower, babies wake overnight primarily for comfort, habit, and caregiver reassurance rather than milk composition, so switching fails to stop wakings.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' debunks the formula sleep-hack myth, noting breastfed and formula-fed babies both wake. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-119` — infant_night_weaning_associations (`PRIMARY`)
+- **DON'T:** DO NOT automatically respond to every night waking after 6 months with a full milk feed when daytime intake and growth are strong.
+- **WHEN:** When a baby aged 6 to 9 months who feeds well during the day and grows steadily wakes overnight.
+- **WHY:** Delivering full feeds for non-hungry comfort wakings reinforces a feeding sleep association, locking the baby into habitual 2:00 AM wake-ups instead of settling with a pat or song.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' distinguishes caloric hunger from comfort sleep associations after ~6 months. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-121` — infant_sleep_regressions (`PRIMARY`)
+- **DON'T:** DO NOT scrap your predictable bedtime routine during the 4-month, 8-month, or 18-month developmental sleep regressions.
+- **WHEN:** When a previously good sleeper suddenly wakes screaming, practices crawling/pulling up at 2:00 AM, or loudly protests bedtime at 4, 8, or 18 months.
+- **WHY:** Regressions reflect normal brain-cycle upgrades, motor rehearsal, and emerging autonomy rather than broken habits; abandoning routine anchors removes the predictable cues that let sleep restabilize afterward.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' explains 4m cycle maturation, 8m motor rehearsal, and 18m resistance require sticking to the routine. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-124` — newborn_sleep_conditioning (`PRIMARY`)
+- **DON'T:** DO NOT wait until a baby is 4 months old to start a consistent naptime and bedtime routine; begin upon coming home from the hospital.
+- **WHEN:** During the early newborn weeks when parents assume routines do not matter because the infant sleeps anywhere and anytime.
+- **WHY:** Waiting until 4 months misses the window to program the infant's brain with consistent sequential sleep cues (bath, book, dim lights), making later schedule transitions abruptly disruptive.
+- **PROOF:** Dr. Jacqueline Winkelmann (pediatric hospitalist, Fathercraft Reviews) advises starting bath-book-dim-lights routines immediately after birth rather than waiting for 4-month schedules. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-125` — infant_sleep_onset_associations (`PRIMARY`)
+- **DON'T:** DO NOT habitually rock or feed a newborn or infant completely into deep sleep before placing them into their crib.
+- **WHEN:** During infant bedtimes and naps when putting the baby down drowsy rather than fully unconscious.
+- **WHY:** Babies conditioned exclusively to fall asleep while feeding or being rocked become startled and unable to self-settle once older and more alert when placed awake in a crib.
+- **PROOF:** Dr. Jacqueline Winkelmann (Fathercraft Reviews) warns that babies always rocked or fed to sleep fail to learn self-soothing when later placed in the crib awake and alert. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-130` — infant_smart_monitor_interpretation (`PRIMARY`)
+- **DON'T:** DO NOT react to a single isolated oxygen, heart rate, or respiratory reading on a smart baby monitor or compare it rigidly to textbook norms.
+- **WHEN:** When interpreting home biometric baby monitor data (e.g., Miku) for an infant during routine sleep or mild illness.
+- **WHY:** Isolated values fluctuate normally and carry little clinical meaning on their own; obsessing over single-point readings or generic book averages creates false alarms or false reassurance instead of tracking 6-to-12-hour trends and >=25 baseline deviations alongside symptoms.
+- **PROOF:** Hospital pediatrician Dr. Jacqueline Winkelmann on Fathercraft Reviews ('Baby Sleep Myths, Misconceptions, and FAQs') explaining that inpatient hospital monitors are read for 6-to-12-hour trends and >=25 baseline deviations alongside symptoms rather than isolated numbers. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-139` — newborn_cue_based_feeding (`PRIMARY`)
+- **DON'T:** DO NOT wait until a newborn under 30 days old is crying loudly before starting a feed; feed every 2 to 3 hours or on early hunger cues.
+- **WHEN:** During the first 30 days of life when managing a newborn's feeding schedule.
+- **WHY:** Loud crying is a late hunger indicator; delaying until crying stresses the newborn and overlooks subtle early feeding cues such as hand-sucking or waking from sleep, risking missed timely feeds in the critical neonatal window.
+- **PROOF:** Consultant neonatologist Dr. Satyaprakash (Yashoda Hospitals, 'Newborn Baby Care') identifying waiting until crying as the top mistake in <30-day newborns and advising feeds every 2-3 hours or on subtle cues like hand-sucking or waking. ([source](https://www.youtube.com/watch?v=Woqwv2AWn-4))
+
+### `PED-141` — lactation_supply_establishment (`PRIMARY`)
+- **DON'T:** DO NOT unnecessarily substitute formula or bottle feeds for direct breastfeeding during a newborn's first 30 days.
+- **WHEN:** During the first month of life when maternal lactation and newborn suckling are being established.
+- **WHY:** Maternal milk production depends on suckling-driven stimulation—the more the baby sucks, the more milk output the mother produces; early formula and bottle feeds reduce direct suckling frequency and undermine breastmilk supply.
+- **PROOF:** Consultant neonatologist Dr. Satyaprakash (Yashoda Hospitals) flagging early formula and bottle reliance as a neonatal feeding trap because maternal milk output scales directly with infant sucking. ([source](https://www.youtube.com/watch?v=Woqwv2AWn-4))
+
+### `PED-146` — aap_room_sharing_vs_bed_sharing (`PRIMARY`)
+- **DON'T:** DO NOT conflate room-sharing (separate-surface co-sleeping) with bed/surface-sharing, and DO NOT skip AAP-recommended room-sharing through 6 months assuming all co-sleeping increases SIDS.
+- **WHEN:** When planning infant sleep arrangements during the peak SIDS window (2 weeks to 4 months) and through the first 6 months.
+- **WHY:** Treating "co-sleeping" as synonymous with bed-sharing hides opposite risk profiles: sharing a bed/couch surface raises SIDS and suffocation risk, whereas sleeping on a separate firm surface in the parents' room through 6 months measurably lowers SIDS risk.
+- **PROOF:** Board-certified pediatrician Kurt Bjorkman and OB/GYN Sarah Bjorkman (The Doctors Bjorkman) distinguishing separate-surface room-sharing from surface-sharing and citing AAP recommendations to room-share up to 6 months to reduce SIDS risk. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-156` — infant_temporary_bedsharing_containment (`PRIMARY`)
+- **DON'T:** DO NOT let emergency exhaustion-driven bedsharing become an unmitigated, ongoing routine without strict harm-reduction limits.
+- **WHEN:** When a parent cannot get an infant to sleep anywhere else and resorts to surface-sharing out of sheer sleep deprivation.
+- **WHY:** Treating unplanned bedsharing as a casual permanent habit without firm-surface, back-only, no-blanket, and zero-substance precautions compounds cumulative exposure to fatal sleep-environment failures.
+- **PROOF:** The Doctors Bjorkman stress that while separate surfaces are safest, parents who end up surface-sharing must actively limit it, keep it as temporary as possible, and strictly apply harm-reduction protocols. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
 ### `PED-008` — assessment_cognitive_load (`ENCYC`)
 - **DON'T:** NEVER make negative group stereotypes salient while framing difficult, high-stakes tasks as diagnostic of innate ability.
 - **WHEN:** Difficult academic tasks where examinees value success, identify strongly with a negatively stereotyped group, or expect discrimination.
@@ -403,7 +625,7 @@
 - **WHY:** Although targets may internalize positive labels, subsequent researchers have repeatedly failed to replicate Rosenthal and Jacobson's original finding of a strong, statistically significant Pygmalion effect, making expectation-only interventions unreliable.
 - **PROOF:** Failed social-psychology replications of Robert Rosenthal and Lenore Jacobson's "Pygmalion in the Classroom". ([source](https://en.wikipedia.org/wiki/Pygmalion_effect))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (46)
+## Tier B — Behavioral, Cognitive & Social Mechanics (53)
 
 ### `PED-023` — adolescent_discipline (`PRIMARY`)
 - **DON'T:** DO NOT punish an adolescent for prior lying at the moment they voluntarily confess it to bring you into the situation honestly.
@@ -650,6 +872,48 @@
 - **WHEN:** When a parent who shares ADHD traits such as excessive talking attempts to correct, remind, or negotiate with an ADHD child or teen.
 - **WHY:** Excessive talking is a common adult ADHD symptom presentation; when an over-verbalizing parent talks at length to an attention- and verbal-working-memory-impaired child, the parent's symptom collides with the child's deficit and guarantees tuned-out non-compliance.
 - **PROOF:** Russell Barkley, PhD ('Parenting the Child or Teen with ADHD - Talk Less, Touch More (part 1)') notes that parents often talk excessively because they share the same ADHD disorder as their child, where excessive talking is part of the symptom presentation. ([source](https://www.youtube.com/watch?v=LolLVSFdm7g))
+
+### `PED-123` — toddler_bedtime_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT negotiate, debate, or vary your response when a toddler in a big-kid bed stalls or sprints out of the room at bedtime.
+- **WHEN:** When a newly mobile toddler repeatedly requests one more drink, hug, or story or leaves their open bed after lights-out.
+- **WHY:** Engaging in negotiations or occasionally giving in to extra demands rewards stalling behavior and turns bedtime into an escalating power struggle rather than extinguishing boundary-testing.
+- **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' calls toddlers 'bedtime lawyers' and instructs calm, boring walk-backs with identical words and tone. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
+
+### `PED-128` — pediatric_sleep_individual_variance (`PRIMARY`)
+- **DON'T:** DO NOT label a baby or toddler a 'bad sleeper' simply because they miss textbook daily hour averages or take 45-minute naps.
+- **WHEN:** When a child wakes refreshed, behaves well, and functions normally despite sleeping fewer hours or keeping later schedules than parenting books claim.
+- **WHY:** Book figures represent population averages rather than individual biological sleep needs; projecting parental schedule desires onto a well-rested short-napper or night-owl child causes unnecessary anxiety and counterproductive sleep fights.
+- **PROOF:** Dr. Jacqueline Winkelmann (Fathercraft Reviews) recounts her own daughter taking only 45-minute naps while sleeping 12 hours at night refreshed, and her son being a 9 PM night owl unlike her 6:30 PM daughter. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-129` — parental_nursery_gadget_overreliance (`PRIMARY`)
+- **DON'T:** DO NOT assume expensive sleep gadgets, light shows, or high-tech monitors are required for an infant to sleep well or develop properly.
+- **WHEN:** When anxious parents evaluate high-tech monitors, club-like light projectors, and nursery sleep gadgets to fix sleep.
+- **WHY:** Gadget marketing exploits parental anxiety, diverting money and attention away from the actual non-commercial drivers of infant sleep safety and rest: routine, consistency, and an empty crib.
+- **PROOF:** Dr. Jacqueline Winkelmann (Fathercraft Reviews) notes pediatricians see baby-tech companies preying on anxious new parents who think gadgets are necessary to sleep or hit milestones. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-131` — pediatric_triage_clinical_instinct (`PRIMARY`)
+- **DON'T:** DO NOT let reassuring numbers on a consumer baby monitor override your parental gut feeling that your child is acting unwell.
+- **WHEN:** When a parent notices behavioral changes or subtle distress in a baby while a home monitor displays normal readings.
+- **WHY:** Monitors track narrow physiological metrics and miss holistic clinical signs; deferring to device numbers over caregiver observation delays timely pediatric evaluation even though experienced hospital pediatricians treat parental instinct as a critical early warning signal.
+- **PROOF:** Hospital pediatrician Dr. Jacqueline Winkelmann on Fathercraft Reviews stating that her first-day pediatrics lesson was to listen to parental instincts because parents are rarely wrong, regardless of what a monitor displays. ([source](https://www.youtube.com/watch?v=Fn50djM7wI4))
+
+### `PED-145` — pediatric_sleep_training_and_parental_health (`PRIMARY`)
+- **DON'T:** DO NOT avoid evidence-based sleep training out of fear that controlled crying causes brain damage, learned helplessness, or insecure attachment when parental sleep deprivation is mounting.
+- **WHEN:** When exhausted parents are considering structured sleep training (e.g., graduated extinction or camping out) and encounter claims that crying damages infant brains.
+- **WHY:** Pediatrics follow-up studies and attachment meta-analyses show no elevated long-term stress, neurological harm, or attachment damage from sleep training, whereas chronic maternal sleep deprivation is a significant predictor of postpartum depression, which harms child emotional and developmental outcomes.
+- **PROOF:** Pediatrician on PedsDocTalk ('Does Sleep Training Cause Brain Damage?') citing 2012 Pediatrics follow-up studies, attachment meta-analyses, and evidence that maternal sleep deprivation predicts postpartum depression. ([source](https://www.youtube.com/watch?v=msPnH4KmdhQ))
+
+### `PED-154` — infant_sleep_vigilance_illusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on maintaining parental 'vigilance while asleep' to keep a bedsharing infant safe during periods of heavy exhaustion.
+- **WHEN:** When sleep-deprived new parents or heavily worked caregivers assume they will wake up immediately if their baby moves into danger beside them.
+- **WHY:** Accumulated newborn sleep deprivation or work exhaustion induces deep, heavy sleep that overrides conscious monitoring, breaking the caregiver's perceived ability to detect suffocation or positional hazards in real time.
+- **PROOF:** The Doctors Bjorkman note that exhausted new parents sleep heavily and cite the 2022 AAP policy statement observing that many parents mistakenly believe they can maintain vigilance of the infant while asleep and bedsharing. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-155` — infant_bedside_bassinet_feeding (`PRIMARY`)
+- **DON'T:** DO NOT default to bedsharing out of fear that a separate sleep surface will impair breastfeeding or parent-infant bonding.
+- **WHEN:** When new parents are choosing between a bedside bassinet and bringing the newborn into the adult bed to ease midnight feedings.
+- **WHY:** Assuming surface-sharing is required for closeness exposes the infant to avoidable sudden infant death risks, whereas a separate bassinet positioned right next to the bed preserves proximity for midnight cares and breastfeeding without shared-surface hazards.
+- **PROOF:** The Doctors Bjorkman emphasize there is no significant detriment from not sharing a surface and recommend placing a bassinet right next to the bed to foster breastfeeding and ease midnight cares safely. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
 
 ### `PED-040` — family_systems_parentification (`ENCYC`)
 - **DON'T:** NEVER require a young child to provide and prepare family meals alone or shoulder adult household maintenance burdens.

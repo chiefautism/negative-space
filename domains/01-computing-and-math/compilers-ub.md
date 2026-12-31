@@ -1,9 +1,9 @@
-# Compilers, UB & Formal Verification (`235` constraints)
+# Compilers, UB & Formal Verification (`258` constraints)
 
 > Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (147)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (158)
 
 ### `COMP-006` — compiler_backend_testing (`PRIMARY`)
 - **DON'T:** Do NOT rely on generic end-to-end fuzzing or unconstrained IR mutations to test compiler backend code generation and instruction selection.
@@ -707,6 +707,72 @@
 - **WHY:** An integer overflow in the C runtime function lean_io_prim_handle_read computes a tiny heap allocation while forwarding the original huge count to fread, triggering a heap buffer overflow and crashing the process with bad address (error code 14).
 - **PROOF:** leanprover/lean4#13388: Calling 'h.read ((0 : USize) - 1)' on Lean 4.31.0-nightly-2026-04-13 triggers Valgrind memcheck errors and crashes with 'uncaught exception: bad address (error code: 14)'. ([source](https://github.com/leanprover/lean4/issues/13388))
 
+### `COMP-236` — cpp_relaxed_atomics_oota (`PRIMARY`)
+- **DON'T:** DO NOT rely on C++ memory_order_relaxed loads feeding atomic stores to prevent circular out-of-thin-air values across threads.
+- **WHEN:** When designing lock-free code where two or more threads perform memory_order_relaxed loads whose results feed into stores to another thread's atomic variables.
+- **WHY:** Hardware or compilers can speculatively predict a value (such as 42) for both relaxed loads, execute the dependent stores to the peer atomic variables, and then validate their initial guesses against the peer thread's speculatively written values, creating a self-justifying cycle not prohibited by the formal memory model.
+- **PROOF:** Paul E. McKenney and Hans Boehm (CppCon 2020, 'A Relaxed Guide to memory_order_relaxed') show that two threads reading x/y with memory_order_relaxed and storing 42 back can legitimately produce r1 == r2 == 42 under the C++ memory model. ([source](https://www.youtube.com/watch?v=cWkUqK71DZ0))
+
+### `COMP-237` — cpp_relaxed_atomics_ub_speculation (`PRIMARY`)
+- **DON'T:** NEVER index an array or trigger potential undefined behavior using an unvalidated memory_order_relaxed load alongside concurrent atomic writes.
+- **WHEN:** When a memory_order_relaxed load is used as an array index, pointer offset, or branch condition before verifying it is within valid bounds.
+- **WHY:** If the compiler or CPU speculates an invalid out-of-bounds value for the relaxed load, the resulting out-of-bounds access triggers C++ undefined behavior, which formally allows corrupting the partner atomic variable with the speculated value and confirming r1 == r2 == 42 out of thin air.
+- **PROOF:** Paul E. McKenney and Hans Boehm (CppCon 2020, 'A Relaxed Guide to memory_order_relaxed') demonstrate that an unchecked relaxed load r1 used in a[r1] = 42 can speculatively trigger an out-of-bounds UB write that populates y = 42 even when no valid store of 42 exists in the program. ([source](https://www.youtube.com/watch?v=cWkUqK71DZ0))
+
+### `COMP-239` — cpp_relaxed_atomics_compiler_reordering (`PRIMARY`)
+- **DON'T:** NEVER assume unexecuted fallback branches or post-load assignments after a memory_order_relaxed load cannot cause compiler store-hoisting.
+- **WHEN:** When writing branches or value-normalization logic (e.g., clamping or fallback assignment) between a memory_order_relaxed load and a subsequent atomic store.
+- **WHY:** Even if the fallback branch never executes at runtime, compiler dataflow analysis sees that the local variable must equal the constant after the `if`, allowing the optimizer to eliminate the dependency and hoist the atomic store ahead of the relaxed load in existing implementations.
+- **PROOF:** Hans Boehm (CppCon 2020, 'A Relaxed Guide to memory_order_relaxed') shows an example adding an unexecuted `if (r2 != 42) r2 = 42;` branch after a relaxed load, which convinces existing C++ compilers that r2 is always 42 and triggers real out-of-thin-air execution. ([source](https://www.youtube.com/watch?v=cWkUqK71DZ0))
+
+### `COMP-240` — cpp_posix_thread_safety_aliasing (`PRIMARY`)
+- **DON'T:** NEVER assume a POSIX-documented "thread-safe" function like memcpy is safe to call concurrently when threads share a mutable or output argument.
+- **WHEN:** When invoking standard C or POSIX library functions documented as "thread-safe" across multiple threads that pass pointers or references to the same object.
+- **WHY:** Function-level POSIX thread safety only guarantees that the function does not corrupt hidden internal static state; concurrent invocations still write concurrently to the caller-supplied destination address, causing data races and silent memory corruption.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?') demonstrates that concurrent calls to POSIX-thread-safe `memcpy` into a shared global `out` buffer race and clobber each other, whereas writing to thread-local buffers is safe. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-242` — cpp_stdlib_api_races (`PRIMARY`)
+- **DON'T:** NEVER perform concurrent non-const operations (or read concurrently with a modification) on a std::string or class type without synchronization.
+- **WHEN:** When sharing std::string or standard library objects across threads where at least one thread performs a non-const operation.
+- **WHY:** Even if a specific standard library implementation happened to avoid a raw scalar data race via internal atomics, calling operations concurrently outside the type's API contract constitutes an API race, triggering undefined behavior and breaking invariants across platforms.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?') notes that although class types like `std::string` are not standardese 'memory locations' (and a vendor could theoretically use internal atomics), concurrent unsynchronized modification and access is an API race and always undefined behavior. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-244` — cpp_thread_safe_object_lifetime (`PRIMARY`)
+- **DON'T:** NEVER destroy even a fully "thread-safe" internally synchronized C++ object concurrently with any other operation on that object.
+- **WHEN:** When tearing down or deleting an internally synchronized C++ object (such as one guarded by an internal mutex) while worker threads still hold references to it.
+- **WHY:** The object's destructor tears down its internal mutex or synchronization state; any concurrent thread accessing the object during or after destruction attempts to lock or read destroyed memory, resulting in use-after-free undefined behavior.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?') explicitly warns that even for thread-safe types, destruction cannot race with any other operation and requires external lifetime coordination such as `std::shared_ptr`. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-247` — cpp_logical_const_thread_compatibility (`PRIMARY`)
+- **DON'T:** NEVER mutate `mutable` members or physical state inside a C++ `const` method or friend function without internal synchronization.
+- **WHEN:** When implementing lazy initialization, caching, memoization, or reference counting inside `const` methods of a thread-compatible C++ class.
+- **WHY:** Callers and the C++ type system rely on `const` method signatures to prove that concurrent calls will not mutate state; an unsynchronized write to a `mutable` member inside a `const` method silently triggers data races and API races under concurrent read-only sharing.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?') explains Google's 'thread-compatible' contract: `const` guarantees safe concurrent reads unless `mutable` fields or friend functions modify physical state behind a logically `const` interface. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-250` — cpp_moved_from_container_state (`PRIMARY`)
+- **DON'T:** NEVER assume a moved-from std::vector or standard object is empty or treat queries on it as an error-condition check.
+- **WHEN:** When calling state-querying methods like empty() on a standard container after it has been passed to std::move().
+- **WHY:** The C++ standard guarantees only a valid-but-unspecified state after a move, meaning empty() can legitimately return either true or false depending on implementation and small-buffer or allocator behavior, breaking code that relies on post-move emptiness.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) explains that calling is_empty() on a moved-from std::vector is not an error condition and can return either false or true because moved-from standard objects are only guaranteed to be in a valid-but-unspecified state. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-254` — cpp_noexcept_compile_acceptance (`PRIMARY`)
+- **DON'T:** NEVER assume declaring a C++ function noexcept prevents code that throws exceptions from compiling inside it.
+- **WHEN:** When adding noexcept to C++ function signatures whose bodies or indirect callees still contain throw paths.
+- **WHY:** The C++ standard requires compilers to accept throw expressions inside noexcept functions rather than rejecting them at compile time, turning any executed throw path into an immediate unrecoverable std::terminate() process crash at runtime.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) live-compiles a noexcept function containing a direct throw statement, proving the compiler is required to accept it while GCC and Clang only emit a warning that throwing will always call std::terminate. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-255` — cpp_noexcept_try_catch_elision (`PRIMARY`)
+- **DON'T:** DO NOT wrap a noexcept C++ function call in a try/catch block expecting to catch exceptions thrown inside it.
+- **WHEN:** When writing caller error-handling logic around functions annotated with noexcept in C++.
+- **WHY:** No exception can unwind past a noexcept boundary; compilers like GCC aggressively optimize away the caller's try/catch block entirely, and any exception thrown inside the noexcept function unconditionally invokes std::terminate().
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) demonstrates a try/catch block in main() calling a throwing noexcept function, explaining that the try/catch is irrelevant because GCC removes it and relies on the runtime to call std::terminate while Clang inserts terminate directly. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-258` — cpp_lambda_nodiscard_standard_support (`PRIMARY`)
+- **DON'T:** DO NOT apply [[nodiscard]] directly to a C++ lambda declarator when targeting C++20 or earlier language standards.
+- **WHEN:** When annotating inline lambda functions whose return values should not be discarded in pre-C++23 codebases.
+- **WHY:** A grammar loophole in C++17 and C++20 disallowed [[nodiscard]] on lambda declarators, causing portability or compilation failures unless targeting C++23 or returning a [[nodiscard]]-annotated type instead.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) notes that C++23 specifically closed a minor loophole in the standard that previously prohibited applying [[nodiscard]] to a lambda. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
 ### `COMP-001` — algorithms_and_invariants (`ENCYC`)
 - **DON'T:** NEVER execute binary search on an unsorted array.
 - **WHEN:** Searching an array of n elements via midpoint comparison and half-interval elimination prior to sorting.
@@ -887,7 +953,7 @@
 - **WHY:** Unlike implementation-defined behavior (which defers to ABI/platform docs), UB imposes zero requirements on the language implementation, legally permitting arbitrary miscompilation or "nasal demons" across compilers, flags, or runs.
 - **PROOF:** C specification Undefined Behavior ("nasal demons", comp.std.c) contrasted with unspecified behavior and ABI/translator-governed implementation-defined behavior. ([source](https://en.wikipedia.org/wiki/Undefined_behavior))
 
-## Tier A — Empirical Failure Modes & Postmortems (88)
+## Tier A — Empirical Failure Modes & Postmortems (100)
 
 ### `COMP-064` — language_design (`PRIMARY`)
 - **DON'T:** Do not design or demand C++ to abolish all undefined behavior, implementation-defined behavior, and portability differences to emulate one fixed virtual machine (e.g., 32-bit x86 Linux) forever.
@@ -1368,6 +1434,78 @@
 - **WHEN:** When downstream Lean 4 goals still normalize or appear syntactically as `Type max a b` rather than `TypeMax.{a, b}`.
 - **WHY:** Although `inferInstance` succeeds directly on `HLOS.{a} (TypeMax.{a, b})`, contexts that expose raw `Type max a b` still trigger `max a b =?= max a ?u` unification against the base instance and fail synthesis.
 - **PROOF:** leanprover/lean4#2297: despite `instance (priority := high) HLOS_max' : HLOS.{a} (TypeMax.{a, b})`, mathlib4 still hits failing syntheses of `HLOS.{a} (Type max a b)`. ([source](https://github.com/leanprover/lean4/issues/2297))
+
+### `COMP-238` — cpp_memory_model_formal_spec (`PRIMARY`)
+- **DON'T:** DO NOT treat the C++ standard's informal "no out-of-thin-air" sentence as a formal guarantee when proving relaxed atomic algorithms correct.
+- **WHEN:** When auditing or formally reasoning about lock-free protocols under strict C++20 memory-model semantics without acquire/release ordering.
+- **WHY:** WG21 concurrency authors acknowledge the anti-OOTA prose is too imprecise to constrain real compilers or hardware; relying on it instead of strict formal C++20 rules (such as acquire/release synchronization) leaves subtle cyclic-dependency bugs unaddressed.
+- **PROOF:** Hans Boehm and Paul E. McKenney (CppCon 2020, 'A Relaxed Guide to memory_order_relaxed') state that WG21 left the post-C++11 wording ('should ensure that no out of thin air values are computed that circularly depend on their own computation') in the standard out of necessity despite knowing it is 'embarrassingly hand wavy' and insufficient. ([source](https://www.youtube.com/watch?v=cWkUqK71DZ0))
+
+### `COMP-241` — cpp_concurrency_api_contracts (`PRIMARY`)
+- **DON'T:** DO NOT define or evaluate C++ object "thread safety" as freedom from high-level race conditions instead of freedom from API and data races.
+- **WHEN:** When documenting concurrency guarantees or reviewing class interfaces in multi-threaded C++ codebases.
+- **WHY:** High-level race conditions are properties of global interleaving and cannot be prevented locally by a class or function; targeting them obscures locally enforceable contracts against data races and API races, leaving callers unsure which concurrent method calls invoke undefined behavior.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?', Google C++ Concurrency & Style Guide author) explains why 'race condition' is the wrong criterion—unlike data/API races, race conditions depend on global scheduling and are not locally avoidable. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-243` — cpp_concurrency_type_composition (`PRIMARY`)
+- **DON'T:** DO NOT verify concurrent safety on a shared object by auditing pairwise method docs or inspecting transitive callee implementations.
+- **WHEN:** When passing a shared object into multiple unrelated functions or separate classes across different threads.
+- **WHY:** Unrelated functions have no knowledge of each other's pairwise concurrency contracts, and reading transitive function bodies does not hold across future edits—any downstream refactor in a callee can silently introduce an API race at the caller site.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?') shows how unrelated functions `foo(shared_widget)` and `bar(shared_widget)` create an O(N^2) documentation problem and break whenever any transitive callee changes its implementation details. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-245` — cpp_internal_mutex_overuse (`PRIMARY`)
+- **DON'T:** DO NOT add internal mutexes to ordinary value or container classes unless their primary purpose is direct shared mutation across threads.
+- **WHEN:** When designing general-purpose C++ data structures or domain types that are typically owned by one thread or wrapped inside higher-level synchronized components.
+- **WHY:** Internal mutexes increase every instance's memory footprint, impose lock/unlock overhead on every operation, introduce lock-ordering deadlock risks, and become completely redundant whenever an enclosing class uses its own mutex to protect cross-member invariants.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?') illustrates `JobRunner` holding an outer mutex plus two internally synchronized sets: `JobRunner` pays memory and lock/unlock overhead for three mutexes even though two of them do zero useful work. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-246` — cpp_external_mutex_encapsulation (`PRIMARY`)
+- **DON'T:** DO NOT design a C++ class that bundles data with a mutex while placing the burden of locking that mutex on the client caller.
+- **WHEN:** When deciding whether synchronization should live inside a data-holding class or in the owning/coordinating layer in C++.
+- **WHY:** Splitting state ownership from lock acquisition invites callers to forget locking, acquire locks inconsistently across compound operations, and suffer redundant nested locking when composed inside higher-level synchronized types.
+- **PROOF:** Geoffrey Romer (CppCon 2018, 'What do you mean "thread-safe"?') explicitly critiques Herb Sutter's plenary example of a class holding data and a mutex locked by the client as problematic for composition and redundant locking. ([source](https://www.youtube.com/watch?v=s5PCh_FaMfM))
+
+### `COMP-248` — cpp_api_nodiscard_accessors (`PRIMARY`)
+- **DON'T:** DO NOT omit [[nodiscard]] on non-mutating const getters, accessors, and pure query functions such as empty() or cos().
+- **WHEN:** When designing C++17 or newer APIs with read-only const member functions or pure mathematical queries.
+- **WHY:** Callers frequently confuse state-query functions like empty() with mutating actions like clear() and discard the return value; without [[nodiscard]], the compiler stays silent and a guaranteed logic bug ships undetected.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) demonstrates dropping the return value of vector::empty() and explains that every non-mutating const accessor such as is_empty() or cos() should carry [[nodiscard]] (ideally with an explanatory reason string in C++20+). ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-249` — cpp_nodiscard_compiler_qoi (`PRIMARY`)
+- **DON'T:** DO NOT assume [[nodiscard]] guarantees a compiler warning across all C++ toolchains without verifying your compiler's QoI behavior.
+- **WHEN:** When relying on [[nodiscard]] annotations to enforce return-value handling across different compilers or CI toolchains.
+- **WHY:** The C++ standard permits compilers to accept discarded [[nodiscard]] values without emitting a diagnostic as a quality-of-implementation choice, so unverified toolchains can silently swallow dropped error codes or query results.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) points out that standards committee members emphasize the compiler is not required to warn on ignored [[nodiscard]] return values, calling it a quality-of-implementation issue where you should switch compilers if yours ignores it. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-251` — cpp_error_code_nodiscard_types (`PRIMARY`)
+- **DON'T:** DO NOT design exception-free C++ APIs that return status or error-code types without marking the error type itself [[nodiscard]].
+- **WHEN:** When building C++ libraries or subsystems where exceptions are disabled and failures are reported via returned error objects.
+- **WHY:** Relying on per-function [[nodiscard]] annotations is error-prone as an API expands; any omitted function allows callers to ignore failure statuses and proceed with corrupted or uninitialized program state.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022), referencing Bjarne Stroustrup's CppCon opening keynote on error-code handling without exceptions, recommends defining a strong error-code type annotated directly with [[nodiscard]]. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-252` — cpp_raii_nodiscard_constructors (`PRIMARY`)
+- **DON'T:** DO NOT leave resource-acquiring or non-empty RAII constructors unmarked by [[nodiscard]] in C++20+ when an empty default constructor exists.
+- **WHEN:** When writing C++20 or newer RAII wrappers, lock guards, or owning types whose parameterized constructors acquire a resource.
+- **WHY:** If a caller forgets the variable name and writes an unnamed temporary construction statement, the object is constructed and immediately destroyed at the semicolon, silently releasing the lock or discarding the owned resource without a warning.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) highlights C++20 support for [[nodiscard]] on constructors—citing owning RAII types or a non-empty unique_ptr-style constructor—to catch immediately discarded statement temporaries while still allowing harmless default-constructed temporaries. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-253` — cpp_nodiscard_mutating_iterators (`PRIMARY`)
+- **DON'T:** DO NOT mark mutating functions like container::insert() [[nodiscard]] when their return value is merely an optional convenience iterator.
+- **WHEN:** When deciding which mutating C++ container or builder methods should receive [[nodiscard]] annotations.
+- **WHY:** Most valid callers of mutating methods like vector::insert() do not need the returned iterator; forcing [[nodiscard]] floods builds with false-positive warnings, training developers to spam (void) casts or disable [[nodiscard]] diagnostics altogether.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) contrasts cos() (which must be [[nodiscard]]) with std::vector::insert() (which returns an iterator to the inserted element or range start) and rejects making insert() [[nodiscard]] because ignoring that iterator is normal valid usage. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-256` — cpp_factory_raw_pointer_ownership (`PRIMARY`)
+- **DON'T:** NEVER return a bare raw pointer (T*) from a C++ factory function without explicit ownership semantics in the type.
+- **WHEN:** When designing C++ factory functions that construct, look up, or vend widget or polymorphic object instances to callers.
+- **WHY:** A bare raw pointer hides whether the caller owns the memory (leaking on ignored return or early return), borrows a singleton or static registry entry (causing double-free or UB if deleted), or receives an internally reference-counted object like Qt's QObject.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) critiques a raw Widget* create_widget() factory, showing callers cannot tell whether the pointer is a heap allocation that leaks if ignored, a static-holder or singleton reference, or a self-managing QObject. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
+
+### `COMP-257` — cpp_factory_enum_domain_types (`PRIMARY`)
+- **DON'T:** DO NOT pass raw unconstrained integers (such as int for a 0..5 selector) into factory or API functions instead of an enum.
+- **WHEN:** When a C++ factory or API function accepts a small fixed set of discrete variant IDs or configuration options.
+- **WHY:** An unconstrained int parameter conceals the valid domain (such as 0..5) from callers and disables type checking, allowing arbitrary out-of-range integers to compile cleanly and fail only at runtime.
+- **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) asks the audience for the valid input range of an int-taking create_widget(int) factory (0 through 5) and shows replacing the raw int parameter with an enum so invalid out-of-range inputs cannot be passed silently. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
 
 ### `COMP-059` — algorithms_and_invariants (`ENCYC`)
 - **DON'T:** DO NOT default to binary search over linear search on small arrays, or over hash tables for pure exact-match lookups.

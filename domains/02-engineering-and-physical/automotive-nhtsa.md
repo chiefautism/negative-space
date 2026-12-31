@@ -1,9 +1,9 @@
-# Automotive Mechanics & NHTSA Recalls (`129` constraints)
+# Automotive Mechanics & NHTSA Recalls (`188` constraints)
 
 > Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (103)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (142)
 
 ### `AUTO-001` — accelerator_pedal_retention (`PRIMARY`)
 - **DON'T:** Do not attach an accelerator pedal pad in a manner that allows the pad to dislodge from the pedal under driver actuation forces.
@@ -515,6 +515,240 @@
 - **WHY:** Open-circuit voltage at remote studs only measures static potential without current flow; it completely masks resistance along the buried positive and negative cables, connections, and terminals that collapses voltage the moment cranking load hits.
 - **PROOF:** South Main Auto LLC (Eric O.) on a 2008 Dodge Avenger 3.5L with the battery buried in the fender liner: measured 12.48 V across the remote under-hood studs and demonstrated that hidden cables and connections between the battery and studs still drop voltage as soon as high beams draw current. ([source](https://www.youtube.com/watch?v=7u5KNNB5Zjc))
 
+### `AUTO-130` — ev_hv_eye_protection (`PRIMARY`)
+- **DON'T:** DO NOT wear standard prescription glasses or unshielded eyewear without ANSI Z87+ and side shields near HV systems.
+- **WHEN:** Inspecting, testing, or disassembling hybrid and EV high-voltage systems operating up to 700+ volts.
+- **WHY:** Regular glasses lack ANSI Z87+ high-impact resistance, side shields against lateral debris, and the 2 mm minimum lens thickness of Z87-2+ prescription safety glasses, exposing eyes to arc-flash fragments unless covered by Z87+ over-glasses or a face shield.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', demonstrating Z87+ safety glasses with side shields and Z87-2+ 2mm-thick prescription safety lenses vs. requiring a face shield or over-glasses. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-131` — ev_hv_arc_clothing (`PRIMARY`)
+- **DON'T:** DO NOT wear synthetic or easily combustible outer clothing when working around hybrid and electric vehicle HV circuits.
+- **WHEN:** Performing hands-on diagnostics or repairs on hybrid or electric vehicles with energized high-voltage components.
+- **WHY:** Synthetic and easily combustible fabrics ignite rapidly and melt onto skin during an electrical arc or short circuit, whereas cotton clothing resists ignition and burns slowly enough to reduce severe burn injury.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', specifying cotton work clothing for its slow-burning resistance around HV systems. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-132` — ev_hv_footwear_dielectric (`PRIMARY`)
+- **DON'T:** DO NOT rely on Electrical Hazard (EH) rated work boots to insulate against high voltage when the boots are wet.
+- **WHEN:** Working on 400V-700V+ hybrid or electric vehicle systems on damp shop floors or in wet weather.
+- **WHY:** An EH rating only guarantees withstanding 18,000 volts at 60 Hz for 1 minute with <=1 mA leakage current under dry conditions; water bridges the sole and upper, creating a conductive path to ground through your body.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', reading the ASTM EH boot tag spec of 18,000V at 60 Hz for 1 minute with <=1 mA leakage strictly in dry conditions. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-133` — ev_hv_glove_recertification (`PRIMARY`)
+- **DON'T:** DO NOT use Class 0 (1,000V AC) insulating gloves more than 6 months after opening the box or if unopened over 1 year past test date.
+- **WHEN:** Selecting Class 0 linesman rubber gloves for hybrid or EV high-voltage testing and service.
+- **WHY:** Once unsealed and exposed to atmospheric air, rubber insulating gloves lose guaranteed dielectric integrity within 6 months (and 12 months on the shelf), risking silent current leakage through aged rubber at 400V-1,000V.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', comparing Salisbury Class 0 glove box shelf dates (9/16 and 6/17) against the 6-month opened-use recertification clock. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-134` — ev_hv_glove_disposal (`PRIMARY`)
+- **DON'T:** DO NOT discard expired or failed Class 0 high-voltage gloves intact; cut them up before throwing them away.
+- **WHEN:** Decommissioning Class 0 insulating gloves that have passed their 6-month in-service window or failed leak testing.
+- **WHY:** An intact expired glove left in a shop bin or toolbox can be mistaken for a certified pair and worn by another technician on a live 400V-700V circuit, resulting in electrocution from compromised dielectric rubber.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', warning that gloves past 6 months out of the box must be recertified or physically cut up before disposal. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-136` — ev_hv_glove_preuse_leak_test (`PRIMARY`)
+- **DON'T:** DO NOT put on Class 0 high-voltage gloves without first performing a visual check and air-inflation leak test every single time.
+- **WHEN:** Immediately before donning rubber HV gloves to touch any hybrid or electric vehicle high-voltage circuit.
+- **WHY:** Sharp underhood sheet metal and fasteners create invisible pinholes, cuts, or scrapes in rubber, and surface contamination can conduct past the cuff; rolling the cuff or pumping with a bellows glove inflator catches leaks before live voltage reaches your skin.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', demonstrating rolling-cuff air trapping and a $300 Salisbury bellows glove inflator to inspect wrists and palms for pinholes. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-137` — ev_hv_leather_protectors (`PRIMARY`)
+- **DON'T:** DO NOT work on sharp vehicle hardware wearing bare Class 0 rubber gloves without leather outer protector gloves.
+- **WHEN:** Removing covers, turning wrenches, or reaching around sharp brackets near live EV/HV components.
+- **WHY:** Automotive brackets, threads, and stamped edges will puncture or slice unprotected Class 0 rubber on the first contact, destroying the 1,000V insulation barrier while your hand is inches from energized terminals.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', explaining why a 3-glove stack with cinched leather outer gloves is needed to stop sharp automotive parts from ruining rubber HV gloves. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-138` — ev_hv_leather_glove_contamination (`PRIMARY`)
+- **DON'T:** DO NOT keep wearing dirty, grease-contaminated leather outer protector gloves over Class 0 rubber gloves without cleaning them.
+- **WHEN:** Reusing leather over-gloves across multiple hybrid and EV high-voltage service procedures.
+- **WHY:** As leather protector gloves absorb shop dirt, oil, and moisture, the outer surface becomes electrically conductive, creating a surface tracking path across the glove that compromises the electrical isolation barrier.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', pointing to used classroom leather outer gloves and warning that accumulated dirt turns the outer leather itself conductive. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-139` — ev_hv_two_glove_rule (`PRIMARY`)
+- **DON'T:** DO NOT wear a Class 0 high-voltage insulating glove on only one hand while leaving the other hand bare.
+- **WHEN:** Probing, disconnecting, or working anywhere inside a hybrid or electric vehicle high-voltage bay.
+- **WHY:** During complex tasks you will either forget which hand is uninsulated and grab a live component, or slip and instinctively brace yourself with your bare hand on an energized terminal, completing a lethal hand-to-hand circuit across your heart.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', stating the strict two-glove rule so a technician never forgets or instinctively braces with an unprotected hand. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-142` — tesla_ancillary_bay_live_hv (`PRIMARY`)
+- **DON'T:** DO NOT remove the aluminum ancillary bay ('penthouse') cover on a Tesla Model 3 or Model Y without HV disable training, completing the disable procedure, and wearing Class 0 gloves.
+- **WHEN:** Opening the rear under-seat ancillary bay on a Tesla Model 3/Y HV pack to access the PCS, HVC, or DC-DC converter.
+- **WHY:** Even after disabling the vehicle's external high-voltage system and performing a live-dead-live check, removing the ancillary bay cover exposes internal battery module positive and negative studs carrying 400V+ DC that cannot be disabled.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Tesla Low Voltage Charging System', issuing an explicit warning while wearing Class 0 gloves before unbolting the 2019 Model 3 Standard Range ancillary bay cover. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-143` — tesla_ancillary_bay_contactors (`PRIMARY`)
+- **DON'T:** DO NOT assume terminals inside an opened Tesla Model 3/Y ancillary bay are de-energized just because the main contactors are open.
+- **WHEN:** Measuring voltage or servicing components inside the Model 3/Y ancillary bay with the HV system shut down.
+- **WHY:** Because the positive and negative contactors are normally open, probing across the downstream contactor side reads 0 volts, lulling technicians into complacency while the upstream battery studs under the terminal covers remain live at ~400V DC.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Tesla Low Voltage Charging System', showing 0V on the switched side of the normally-open contactors vs. live ~400V DC between the battery module positive and negative studs under their covers. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-148` — tesla_hv_deenergization_sequence (`PRIMARY`)
+- **DON'T:** DO NOT remove the ancillary bay cover or service the VC front connectors on a Tesla Model 3 or Model Y before disconnecting the 12V/16V low-voltage battery as part of the HV disabling procedure.
+- **WHEN:** Preparing to remove the front ancillary bay cover or unplug any of the six connectors under the VC front protective shield on a Tesla Model 3 or Model Y.
+- **WHY:** Low-voltage battery disconnection is a required step of the HV disabling procedure before exposing VC front; leaving the 12V or 16V battery live keeps contactor logic and high-current DC-to-DC power distribution energized while unshielding the six VC front harnesses.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Tesla Low Voltage Charging System" notes on both the 2022 Model Y (16V battery) and Model 3 (12V lead-acid battery) that the low-voltage battery is disconnected as part of the high-voltage disabling procedure to remove the ancillary bay cover and access VC front. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-152` — hv_cable_emi_shield_handling (`PRIMARY`)
+- **DON'T:** DO NOT treat orange Tesla high-voltage cables as single-conductor insulated wires when stripping jackets, inspecting chaffing, or repairing cable ends.
+- **WHEN:** Inspecting outer jacket abrasion or repairing terminations along the 74 feet (22.56 m) of orange HV cabling on a Tesla Model S.
+- **WHY:** Directly beneath the outer orange jacket lies a metallic EMI shield bonded to chassis/12V ground at the cable ends; nicking through into the inner insulation or bridging the shield to the HV core creates a direct HV-to-chassis isolation fault and arc hazard.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Understanding the Tesla Model S Power Electronic Components" cuts open a Model S orange HV cable to reveal an inner 50 mm² copper core, inner insulation, an outer conductive EMI shield layer terminated to chassis/12V ground, and an outer jacket. ([source](https://www.youtube.com/watch?v=OSL_935l568))
+
+### `AUTO-153` — tesla_hv_cable_ampacity_substitution (`PRIMARY`)
+- **DON'T:** DO NOT substitute 50 mm² Tesla Model S charge-port HV cables into higher-current charging circuits engineered for 95 mm² conductors like the Model 3.
+- **WHEN:** Sourcing replacement orange high-voltage charge cables or adapting charging harnesses across different Tesla vehicle platforms.
+- **WHY:** Halving the copper cross-section from 95 mm² down to 50 mm² in a high-rate charging circuit creates excessive I²R heating, melting cable insulation and overheating terminal lugs during sustained fast-charge current.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Understanding the Tesla Model S Power Electronic Components" measures the Model S charge-receptacle cable inner core at ~8 mm diameter (50 mm²) and contrasts it with the Model 3's 95 mm² cable required for its higher charging rate. ([source](https://www.youtube.com/watch?v=OSL_935l568))
+
+### `AUTO-154` — tesla_charge_port_dual_mode_assumptions (`PRIMARY`)
+- **DON'T:** DO NOT assume the two orange HV cables between a Tesla Model S charge receptacle and onboard charger carry only AC power or fixed polarity.
+- **WHEN:** Probing, diagnosing, or tracing faults on the 7-foot orange HV cables running from the left-rear charge port to the under-seat onboard charger module on a Model S.
+- **WHY:** Those same two conductors multiplex 120V AC, 240V AC (48A / 11.52 kW max), and ~400V+ DC fast-charge power (where internal positive and negative contactors bypass the AC-to-DC boards completely); assuming AC-only or fixed line polarity causes misdiagnosis and dangerous meter setups.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Understanding the Tesla Model S Power Electronic Components" traces both 7-foot charge-port cables to the onboard charger inlets and shows they carry L1/Neutral on Level 1 AC, L1/L2 on Level 2 AC, and DC Positive (left) / DC Negative (right) during DC Supercharging. ([source](https://www.youtube.com/watch?v=OSL_935l568))
+
+### `AUTO-156` — tesla_hvil_reed_switch_cover_trap (`PRIMARY`)
+- **DON'T:** DO NOT lift protective covers or leave HV cable plugs unseated on Tesla power electronics while expecting the main HV battery contactors to close.
+- **WHEN:** Testing high-voltage operation or diagnosing a contactor-open fault after removing the "warranty void if removed" onboard charger lid or servicing HV plugs on a Model S.
+- **WHY:** Every high-voltage component ties into the series High Voltage Interlock Loop (HVIL); lifting the charger cover separates its magnet from the internal reed switch, and any unseated HV plug opens its socket micro-switch, immediately forcing the main battery contactors open across the vehicle.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Understanding the Tesla Model S Power Electronic Components" demonstrates both a cover-mounted magnet/reed switch on the onboard charger lid and micro-switches on the HV cable sockets that open the HVIL interlock circuit and drop out battery contactors. ([source](https://www.youtube.com/watch?v=OSL_935l568))
+
+### `AUTO-157` — tesla_hv_terminal_torque_and_ppe (`PRIMARY`)
+- **DON'T:** DO NOT unbolt or re-tighten internal HV busbar nuts inside the Tesla onboard charger or rapid splitter without HV PPE, insulated tools, and calibrated torque specs.
+- **WHEN:** Securing or removing the two bolted HV input lugs inside the Model S onboard charger module or servicing the rapid splitter output cables.
+- **WHY:** Because the rapid splitter connects straight to HV battery positive and negative and carries up to 48A AC / Supercharger DC, working without HV PPE/insulated tools risks fatal shock, while improper lug torque creates high-resistance joints that overheat, arc, or damage the busbars.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Understanding the Tesla Model S Power Electronic Components" warns that live vehicle service requires HV gloves, PPE, insulated tools, and service procedures, and notes the charger busbar nuts/bolts have specific torque specs while the rapid splitter connects directly to HV battery positive and negative. ([source](https://www.youtube.com/watch?v=OSL_935l568))
+
+### `AUTO-158` — toyota_phev_battery_refrigerant_cooling (`PRIMARY`)
+- **DON'T:** DO NOT open the cooling ports on a Toyota RAV4 Prime or 2nd-gen Prius Prime HV battery expecting liquid glycol coolant instead of pressurized A/C refrigerant.
+- **WHEN:** Disconnecting thermal lines to drop, open, or rebuild the 18.115 kWh underbody HV battery on a 2021+ Toyota RAV4 Prime/PHEV or 2nd-gen Prius Prime.
+- **WHY:** Toyota circulates air-conditioning refrigerant directly through aluminum cooler sheets beneath the four cell stacks rather than glycol coolant; cracking the refrigerant inlet/outlet ports without recovering the A/C system vents pressurized refrigerant and introduces moisture contamination into the A/C circuit.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Toyota RAV4 Prime/PHEV High-Voltage Battery" explains that the RAV4 Prime and 2nd-gen Prius Prime HV batteries use A/C refrigerant flowing through dual cooler sheets inside the pack to remove cell heat. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-160` — toyota_prismatic_cell_capacity_mixing (`PRIMARY`)
+- **DON'T:** DO NOT mix 25 Ah prismatic cells from a 1st-gen Prius Prime into a Toyota RAV4 Prime or 2nd-gen Prius Prime 51 Ah pack even though their box dimensions are identical.
+- **WHEN:** Sourcing individual prismatic 3.7V cells or replacement stacks to repair a 96-cell (355.2V, 18.115 kWh) RAV4 Prime or 2nd-gen Prius Prime HV battery.
+- **WHY:** Because the 25 Ah and 51 Ah prismatic cells have identical external dimensions, installing a 25 Ah cell in series with 51 Ah cells causes severe state-of-charge divergence, forcing the lower-capacity cell into premature over-discharge and overcharge and triggering pack failure.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Toyota RAV4 Prime/PHEV High-Voltage Battery" shows a 1st-gen Prius Prime 25 Ah prismatic cell alongside the RAV4 Prime pack and notes both share exact outer dimensions while differing in amp-hour capacity (25 Ah vs 51 Ah). ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-161` — toyota_rav4_prime_non_sequential_stack_layout (`PRIMARY`)
+- **DON'T:** DO NOT assume the four cell stacks in a Toyota RAV4 Prime HV battery sit or wire in sequential 1-2-3-4 physical order across the tray.
+- **WHEN:** Installing cell stacks, routing HV series jumpers, or probing stack terminals inside an opened 355.2V Toyota RAV4 Prime / PHEV battery pack.
+- **WHY:** Stack #3 sits physically beside stack #1 instead of stack #2, while the series HV path jumps from #1 to #2 before returning through the junction box to #3 and through the MSD to #4; assuming adjacent stacks are sequential steps in the 355.2V chain causes misrouted voltage/temp harnesses and dead-short arc hazards.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Toyota RAV4 Prime/PHEV High-Voltage Battery" demonstrates installing stack #1 on the far left, then stack #3 immediately next to it (physical layout 1-3-2-4), while series HV wiring routes from #1 to #2 via cable, #2 to #3 via junction box, and #3 to #4 via the MSD connector. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-162` — toyota_msd_partial_pack_voltage_hazard (`PRIMARY`)
+- **DON'T:** DO NOT treat the internal cell stacks of a Toyota RAV4 Prime HV battery as voltage-free after pulling only the Manual Service Disconnect (MSD) lever.
+- **WHEN:** Servicing, clamping, or probing inside an opened Toyota RAV4 Prime / PHEV or 2nd-gen Prius Prime HV battery pack after removing the MSD lever from the rear cover.
+- **WHY:** Removing the MSD lever only opens the series link between stack #3 and stack #4, leaving each 24-cell stack live at 88.8V nominal and stacks #1–#3 linked across the jumper cable and junction box up to 266.4V nominal—well above lethal DC voltage thresholds if contacted without HV PPE.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Toyota RAV4 Prime/PHEV High-Voltage Battery" shows each 24-cell stack is 88.8V nominal and the MSD lever only breaks the series connection between cell stack #3 and cell stack #4. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-165` — hv_battery_junction_block_assembly (`PRIMARY`)
+- **DON'T:** NEVER handle the junction block bus terminals or main positive/negative output leads as de-energized once the high-voltage junction block is installed on the cell stacks.
+- **WHEN:** During battery pack reassembly as soon as the high-voltage junction block is installed and stack 2 is bridged to stack 3 before the ECUs or cover are fitted.
+- **WHY:** Even with the internal low-voltage harness, voltage sensing computer, and battery ECU still uninstalled, seating the junction block completes the full 96-cell series string across all four stacks, immediately energizing the positive and negative terminals to ~355V DC nominal (and higher when charged).
+- **PROOF:** WeberAuto (Toyota RAV4 Prime/PHEV High-Voltage Battery, Part 4) demonstrating that seating the junction block finishes connecting all four cell stacks in series (stack 2 through the junction block to stack 3), putting ~355V nominal (up to ~4.05V per cell when fully charged) across the overall positive and negative terminals. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-167` — hv_multimeter_cat_rating (`PRIMARY`)
+- **DON'T:** NEVER use a digital multimeter marked only with a 1,000V rating and a lightning symbol that lacks an explicit CAT III (Category III) rating on hybrid or EV high-voltage systems.
+- **WHEN:** When probing voltage or verifying high-voltage system disablement on a hybrid or electric vehicle carrying 300V DC at rest up to 500V DC with the engine running.
+- **WHY:** A meter displaying only a 1,000V terminal rating without Category III certification lacks the internal insulation required to endure an extended connection to a high-energy automotive HV bus, creating an internal breakdown and arc hazard in the technician's hand.
+- **PROOF:** Garage Gurus (Working On High Voltage Vehicles, Part 1) contrasting a 1,000V meter showing only a lightning bolt against a CAT III 1,000V meter required for safe extended connections to 300V–500V DC hybrid/EV systems. ([source](https://www.youtube.com/watch?v=t_jDdsC5UBc))
+
+### `AUTO-168` — hv_insulating_glove_inspection (`PRIMARY`)
+- **DON'T:** NEVER put on high-voltage rubber insulating gloves without shaking air into them and rolling the cuff tightly to verify they hold air immediately before every use.
+- **WHEN:** Immediately prior to every high-voltage disable procedure or service task around exposed 300V–500V DC hybrid or electric vehicle components.
+- **WHY:** Even a microscopic puncture invisible to visual inspection behaves like a breach in a running engine's spark plug boot, allowing 300V–500V DC to jump directly through the hole into the technician's skin and seek ground.
+- **PROOF:** Garage Gurus (Working On High Voltage Vehicles, Part 1) demonstrating the pre-use air-retention roll test and warning that a pinhole in a rubber glove acts like a hole in a spark plug boot where high voltage jumps to skin. ([source](https://www.youtube.com/watch?v=t_jDdsC5UBc))
+
+### `AUTO-169` — hv_insulating_glove_compliance (`PRIMARY`)
+- **DON'T:** NEVER use high-voltage rubber insulating gloves without checking the wrist-stamped date code against OSHA testing and replacement intervals.
+- **WHEN:** Before equipping primary rubber insulating gloves to disable or service a 300V–500V DC hybrid or full-electric vehicle system.
+- **WHY:** Insulating rubber degrades over time even without visible tears; gloves used beyond their OSHA-mandated retest or replacement window can suffer dielectric breakdown under 300V–500V DC load.
+- **PROOF:** Garage Gurus (Working On High Voltage Vehicles, Part 1) instructing technicians to read the date code stamped on the glove wrist and verify it against OSHA requirements for retesting or replacement before relying on the gloves. ([source](https://www.youtube.com/watch?v=t_jDdsC5UBc))
+
+### `AUTO-170` — hv_ppe_mechanical_protection (`PRIMARY`)
+- **DON'T:** NEVER work on high-voltage vehicle systems wearing the rubber insulating gloves alone without putting their matched leather outer protector gloves over them.
+- **WHEN:** Whenever handling tools, fasteners, brackets, or service disconnects inside a hybrid or EV high-voltage work zone while wearing rubber insulating gloves.
+- **WHY:** The primary rubber insulating gloves tear and puncture easily against sharp vehicle edges or tools; omitting the matched leather outer gloves exposes the rubber to pinholes that defeat dielectric protection against 300V–500V DC.
+- **PROOF:** Garage Gurus (Working On High Voltage Vehicles, Part 1) stressing that matched leather protector gloves must be worn over the rubber gloves—despite feeling awkward—specifically to keep the technician from poking a hole in the rubber while working on the car. ([source](https://www.youtube.com/watch?v=t_jDdsC5UBc))
+
+### `AUTO-171` — hv_ppe_ground_isolation (`PRIMARY`)
+- **DON'T:** NEVER perform hybrid or electric vehicle high-voltage service wearing conductive or non-rubber-soled footwear instead of rubber-soled boots.
+- **WHEN:** Whenever standing on the shop floor while executing a high-voltage disable or servicing 300V–500V DC hybrid/EV components.
+- **WHY:** Footwear lacking insulating rubber soles compromises secondary electrical isolation to the shop floor, allowing an accidental HV contact to complete a potentially lethal circuit through the body to ground.
+- **PROOF:** Garage Gurus (Working On High Voltage Vehicles, Part 1) specifying rubber-soled boots as required personal protective equipment alongside CAT III meters and tested insulating gloves for 300V–500V DC vehicle service. ([source](https://www.youtube.com/watch?v=t_jDdsC5UBc))
+
+### `AUTO-172` — ev_hybrid_hv_disable_protocol (`PRIMARY`)
+- **DON'T:** NEVER skip or improvise the OEM service-information high-voltage disable procedure when repair instructions call for disabling the HV system.
+- **WHEN:** Before performing any mechanical or electrical service procedure on a hybrid or full-electric vehicle where OEM service information specifies HV disablement.
+- **WHY:** Hybrid and EV battery packs hold at least 300V DC statically and climb up to 500V DC when the engine runs; bypassing or guessing the vehicle-specific OEM disable sequence leaves lethal high voltage active on downstream cabling and components.
+- **PROOF:** Garage Gurus (Working On High Voltage Vehicles, Part 1) warning that hybrid/EV packs carry lethal 300V+ DC (up to 500V DC with the engine running) and technicians must follow service information on if, when, and how to disable the system. ([source](https://www.youtube.com/watch?v=t_jDdsC5UBc))
+
+### `AUTO-173` — motorcycle_airbag_certification (`PRIMARY`)
+- **DON'T:** NEVER assume that two motorcycle airbags offer equivalent impact protection just because both carry CE certification.
+- **WHEN:** Evaluating or purchasing CE-approved motorcycle airbag vests and jackets across European and French brands.
+- **WHY:** CE certification only requires passing a chosen standard rather than the same standard; EN1621-4 uses a narrow curbstone striker and hemispherical anvil (2.5 kN Level 2 cap), whereas CRITT uses a wide 130 mm flat striker on a 300 mm flat anvil, masking severe narrow-impact deficits.
+- **PROOF:** Bennetts BikeSocial airbag review comparing CE-certified EN1621-4 airbags (0.7–2.0 kN transmitted) against CRITT-certified bladders without hard protectors (32–37.3 kN transmitted under the curbstone striker). ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-174` — motorcycle_armor_impact_testing (`PRIMARY`)
+- **DON'T:** DO NOT fixate on the 9 kN transmitted force limit from 50 J lab tests as a literal predictor of real-world crash survival.
+- **WHEN:** Comparing EN1621 Level 2 passive armor specifications against real-world highway crash impact energies.
+- **WHY:** Lab certifications drop only 50 J onto rigid anvils for repeatability, which is tiny compared to 7,667.2 J at 30 mph; armor mitigates injury alongside human body flex and displacement rather than absorbing total crash energy on its own.
+- **PROOF:** Bennetts BikeSocial breakdown of EN1621 lab methodology contrasting the 50 J striker test and 9 kN Level 2 back-protector limit against the 7,667.2 J kinetic energy of an 85.4 kg UK rider at 30 mph. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-175` — motorcycle_airbag_certification (`PRIMARY`)
+- **DON'T:** NEVER compare EN1621-4 transmitted force figures (<=2.5 kN) directly against CRITT SRA star rankings or legacy 14 kN limits.
+- **WHEN:** Cross-shopping EN1621-4 certified airbags against French CRITT-certified airbag vests or jackets.
+- **WHY:** CRITT spreads 50 J over a 130 mm diameter flat striker and 300 mm square flat anvil (and newer versions measure acceleration in G without publishing point weights), whereas EN1621-4 concentrates impact through a narrow curbstone striker on a curved anvil.
+- **PROOF:** Bennetts BikeSocial investigation of EN1621-4 versus French CRITT SRA rankings, noting CRITT hides its point distribution across coverage, trigger times, and force, and shifted from 14 kN to G-acceleration metrics. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-176` — motorcycle_airbag_impact_mitigation (`PRIMARY`)
+- **DON'T:** NEVER rely on a CRITT-certified airbag chest or back bladder alone without a passive hard protector installed.
+- **WHEN:** Riding with CRITT-certified airbag systems whose bladders lack internal filaments or segmentation to prevent gas displacement.
+- **WHY:** On narrow curbstone-like impacts without a rigid load-spreading protector over or under the bladder, gas inside the bladder displaces sideways on contact, letting the striker bottom out and clang directly onto the body.
+- **PROOF:** Bennetts BikeSocial 50 J curbstone-striker test where a Furygan In&motion chest bladder alone transmitted 37.3 kN (dropping to 7.2 kN with a passive protector) and a Helite Turtle 2 transmitted 32 kN at the unprotected chest versus 2.5 kN under its rear passive protector. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-177` — motorcycle_airbag_lab_artifacts (`PRIMARY`)
+- **DON'T:** DO NOT trust single-point 90-degree chest impact lab test results where a hard inflator or gas canister sits directly under the striker zone.
+- **WHEN:** Evaluating third-party lab chest-deflection impact scores on mechanically triggered airbags with chest-mounted hardware.
+- **WHY:** A rigid canister or inflator centered under a strict 90-degree lab drop test acts as an accidental load-spreading plate; in a real crash slightly off-angle, only the soft bladder covers the chest and lacks that rigid protection.
+- **PROOF:** Bennetts BikeSocial critique of Motorrad magazine's Autoliv Lab test, where lab technicians noted the Helite's right-chest hard inflator and canister artificially aided the perpendicular chest impact result. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-179` — motorcycle_spinal_protection (`PRIMARY`)
+- **DON'T:** DO NOT treat motorcycle airbags as solely chest-and-back impact pads while ignoring head and neck stabilization.
+- **WHEN:** Choosing between passive chest/back armor and an airbag system for crashes involving violent deceleration or tumbling.
+- **WHY:** Rider neck muscles tense instinctively during a crash but fail under severe forces; hyperflexion (most dangerous) and hyperextension snap the cervical spine unless an inflated airbag collar physically limits head travel.
+- **PROOF:** Bennetts BikeSocial consultation with spinal surgeon Mr. Ivan Vidakovich detailing how violent head hyperflexion and hyperextension cause severe spinal injuries beyond what tensed neck muscles can prevent. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-180` — motorcycle_countersteering_dynamics (`PRIMARY`)
+- **DON'T:** NEVER turn the handlebars toward the inside of a turn once above low walking or parking speed (e.g., around 40 km/h versus 15 km/h).
+- **WHEN:** Initiating a corner, lane change, or emergency swerve on an inline two-wheeled motorcycle at road speeds.
+- **WHY:** Direct steering at speed pulls the tires inward beneath the bike's mass, tipping the motorcycle into a lean in the opposite direction while centripetal force throws the chassis outward, driving you off-line or into a highside.
+- **PROOF:** Chaos Causes on-bike countersteering test comparing 15 km/h left bar turn (bike goes left) against 40 km/h left bar turn (bike immediately leans and turns right). ([source](https://www.youtube.com/watch?v=Ckf47afEFpQ))
+
+### `AUTO-182` — motorcycle_vehicle_dynamics (`PRIMARY`)
+- **DON'T:** NEVER attempt to countersteer a trike, sidecar rig, or three-wheeled Can-Am vehicle at speed as if it were an inline two-wheeler.
+- **WHEN:** Transitioning from a two-wheeled motorcycle to operating a trike, sidecar outfit, or reverse-trike on public roads.
+- **WHY:** Countersteering only works on inline two-wheeled machines that must lean to balance centripetal force; non-leaning three-wheelers steer directly like cars, so pushing opposite the turn drives the vehicle straight into the wrong direction.
+- **PROOF:** Chaos Causes countersteering physics breakdown explicitly excluding trikes, sidecar motorcycles, and Can-Am three-wheelers from two-wheel countersteering behavior. ([source](https://www.youtube.com/watch?v=Ckf47afEFpQ))
+
+### `AUTO-184` — motorcycle_cornering_physics (`PRIMARY`)
+- **DON'T:** NEVER keep a two-wheeled motorcycle upright while forcing a fast turn instead of leaning the center of mass inward.
+- **WHEN:** Taking any curve at speed where tire contact-patch friction must generate centripetal acceleration.
+- **WHY:** On an upright bike, vertical gravity and ground normal forces align and cancel, leaving lateral tire friction at the bottom and outward centrifugal force at the center of mass to form an unopposed torque that flips the bike over away from the turn.
+- **PROOF:** FortNine cornering equilibrium breakdown showing that when upright, gravity and normal force cancel out, leaving lateral friction and centrifugal force to flip the bike outward. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
+
+### `AUTO-186` — motorcycle_traction_recovery (`PRIMARY`)
+- **DON'T:** NEVER lean further inward or stay neutral when the tires lose lateral grip and start sliding mid-corner.
+- **WHEN:** Experiencing sudden front or rear tire traction loss while leaned over in a corner.
+- **WHY:** Once lateral friction disappears, inward lean leaves gravity unopposed and accelerates the bike straight into the ground; shifting mass outward (counterleaning or extending the outside leg) is required to arrest the fall and save the slide.
+- **PROOF:** FortNine slide-recovery physics explanation citing MotoGP riders extending their outside leg to shift center of mass outward when grip vanishes, because leaning inward slams the rider down faster. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
+
+### `AUTO-188` — motorcycle_lean_angle_limits (`PRIMARY`)
+- **DON'T:** DO NOT keep forcing the motorcycle itself to lean further over once you are approaching the edge of the tire's contact patch at high corner speed.
+- **WHEN:** Carving fast U-shaped corners near maximum tire grip where higher centripetal force is required.
+- **WHY:** Leaning only the chassis past the tire's shoulder profile runs out of contact patch and triggers an immediate lowside; hanging your body inward shifts the combined center of mass inward for more leverage without exceeding the tire's lean limit.
+- **PROOF:** FortNine cornering dynamics breakdown explaining why MotoGP riders hang their bodies inward on U-shaped corners—to move center of gravity inward without running out of tire edge. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
+
 ### `AUTO-005` — automotive_recall_governance (`ENCYC`)
 - **DON'T:** NEVER withhold or delay a safety recall once engineering or internal records reveal a motion-critical defect such as inadvertent engine shutoff and airbag disablement.
 - **WHEN:** Automaker post-production defect discovery involving vehicle control, propulsion, or occupant restraint systems.
@@ -623,7 +857,7 @@
 - **WHY:** Turning off the ignition switch shuts down the engine mid-drive and simultaneously de-energizes or disables the airbag deployment system, leaving occupants unshielded during the resulting crash.
 - **PROOF:** 2014 General Motors ignition switch recalls (~800,000 small cars initially, expanding to ~30 million vehicles worldwide and compensation for 124 deaths). ([source](https://en.wikipedia.org/wiki/General_Motors_ignition_switch_recalls))
 
-## Tier A — Empirical Failure Modes & Postmortems (24)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `AUTO-069` — engine_oil_starvation_thermal_breakdown (`PRIMARY`)
 - **DON'T:** NEVER keep running an engine with low oil or an illuminated oil warning light on the assumption that full coolant or synthetic oil will prevent damage.
@@ -756,6 +990,126 @@
 - **WHEN:** Diagnosing an intermittent heavy loping idle on cold start, in a drive-thru, or after decelerating off an exit ramp on a variable-cam-timing engine without a separate EGR valve.
 - **WHY:** Because VVT engines control internal EGR-like scavenging via intake/exhaust valve underlap and overlap, a bank 1 intake cam timing correlation fault (P000A) creates excessive overlap that mimics a stuck-open EGR valve or aggressive aftermarket cam while the other three camshafts operate normally.
 - **PROOF:** South Main Auto LLC (Eric O.) on a 2025 Hyundai Palisade 3.8L: heard the customer's phone video of a "big cammed up LS-swapped" chugging idle on cold start and exit ramps, linked it to unintended cam overlap / EGR-like effect, and confirmed a stored P000A bank 1 intake cam correlation code. ([source](https://www.youtube.com/watch?v=xa7wvnEQq4Q))
+
+### `AUTO-135` — ev_hv_glove_storage (`PRIMARY`)
+- **DON'T:** DO NOT store Class 0 rubber HV gloves folded, wadded up, or exposed to open shop air and sunlight.
+- **WHEN:** Putting away high-voltage insulating gloves between EV repair jobs or overnight in the shop.
+- **WHY:** Atmospheric ozone and solar UV light rapidly degrade insulating rubber, while folding or wadding creates permanent creases and stress cracks; gloves must stay flat and straight with opposite openings inside their plastic bag and box.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', demonstrating storing Salisbury gloves laid flat and straight with opposite openings inside their plastic bag and box. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-140` — ev_hv_glove_sweat_liners (`PRIMARY`)
+- **DON'T:** DO NOT wear Class 0 rubber gloves directly on bare skin for tasks lasting more than a few minutes without cotton liners or glove dust.
+- **WHEN:** Performing multi-minute EV high-voltage disassembly or diagnostic procedures up to an hour long.
+- **WHY:** Without an inner cotton liner (or Salisbury glove dust) creating a breathable air gap, hands drench in sweat within roughly 5 minutes, causing severe discomfort and loss of dexterity that tempts technicians to remove PPE prematurely.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', contrasting comfortable 1-hour work in cotton liners vs. hands soaking in sweat within 5 minutes without liners or Salisbury glove dust. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-141` — ev_hv_glove_sizing (`PRIMARY`)
+- **DON'T:** DO NOT buy your exact bare-palm circumference size in Class 0 gloves if you intend to wear cotton inner liner gloves.
+- **WHEN:** Measuring your palm circumference (e.g., 10 inches for size 10) to order Class 0 HV gloves for EV work.
+- **WHY:** Layering a cotton inner liner and leather outer protector over an exact-fit Class 0 glove makes the fingers too tight to manipulate small bolts, nuts, and sockets; sizing up a half or full size restores usable dexterity.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Hybrid and Electric Vehicle Personal Protective Equipment (PPE) and Tools', advising ordering a half or full size larger than measured palm circumference (e.g., 10 inches for size 10) to fit cotton liners. ([source](https://www.youtube.com/watch?v=Fgs46PsTon4))
+
+### `AUTO-144` — tesla_ancillary_bay_year_variants (`PRIMARY`)
+- **DON'T:** DO NOT assume Tesla Model 3 and Model Y ancillary bays have identical HVC wiring, bolt counts, or PTC heater fuse hardware across model years.
+- **WHEN:** Disassembling or diagnosing the HV battery ancillary bay across different Model 3/Y production years.
+- **WHY:** Covers vary between 3, 4, or 5 HVC bolts and use different driver-side HVC connectors by year/model, and builds from roughly November 2021 onward switch from a PTC cabin heater to a heat pump, eliminating the PTC HV fuse position entirely.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Tesla Low Voltage Charging System', comparing a 2018 Model 3 Performance, 2019 Model 3 SR, and 2022 Model Y Performance (3-5 HVC bolts, different driver-side connectors, and Nov 2021+ heat pump removing the PTC fuse). ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-145` — tesla_pcs_vs_dcfc_routing (`PRIMARY`)
+- **DON'T:** DO NOT diagnose Tesla DC Supercharger fast-charging failures by inspecting the Power Conversion System (PCS) AC-to-DC circuit.
+- **WHEN:** Troubleshooting a Tesla Model 3 or Model Y that charges on AC Level 1/2 but fails DC fast charging, or vice versa.
+- **WHY:** The PCS only rectifies AC Level 1/2 wall power into DC for the HV battery; DC fast charging bypasses the PCS completely and routes external DC directly through two dedicated DC fast-charge contactors in the ancillary bay.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Tesla Low Voltage Charging System', distinguishing the PCS (AC Level 1/2 to DC conversion) from the two dedicated DC fast-charge contactors that route Supercharger DC directly to the pack. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-146` — tesla_lv_architecture_variants (`PRIMARY`)
+- **DON'T:** DO NOT expect a uniform 14V DC-DC output or identical ground bar hardware across Tesla Model 3 and Model Y low-voltage systems.
+- **WHEN:** Measuring low-voltage charging output and inspecting the ground stud at the passenger-side ancillary bay on Model 3 vs. Model Y.
+- **WHY:** Lead-acid Model 3 systems output 13V to nearly 15V depending on battery state of charge through a solid chassis ground bar, whereas 16V lithium Model Y systems (e.g., 2022 Performance) hold a nearly constant 15.5V output via a braided ground strap and heavy aluminum cable.
+- **PROOF:** Professor John Kelly (WeberAuto) in 'Tesla Low Voltage Charging System', contrasting the Model 3 lead-acid 13-15V output and solid ground bar against the 2022 Model Y 16V system's constant 15.5V output, braided ground strap, and aluminum positive cable. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-147` — tesla_low_voltage_dc_dc_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER assume the DC-to-DC converter output wire connects directly to the 12V or 16V low-voltage battery posts on a Tesla Model 3 or Model Y.
+- **WHEN:** Diagnosing low-voltage charging faults, voltage drops, or power distribution losses between the rear Power Conversion System (PCS) and the frunk battery on Model 3/Y.
+- **WHY:** The DC-to-DC converter output from the PCS routes into the Front Vehicle Controller (VC front) behind the frunk battery, which distributes low-voltage power to downstream controllers and loads; probing only at the low-voltage battery for a direct converter feed misleads technicians away from VC front connector or internal distribution faults.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Tesla Low Voltage Charging System" demonstrates on Model 3/Y that the PCS DC-to-DC converter output feeds directly into the Front Vehicle Controller (VC front) rather than connecting to the low-voltage battery. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-149` — hv_low_voltage_connector_retention (`PRIMARY`)
+- **DON'T:** DO NOT leave the Connector Position Assurance (CPA) clip unlatched when reconnecting the DC-to-DC converter feed plug to the Tesla VC front module.
+- **WHEN:** Reinstalling the high-current DC-to-DC converter supply connector into the Front Vehicle Controller (VC front) on a Tesla Model 3 or Model Y.
+- **WHY:** Without locking the CPA clip, thermal cycling and road vibration can allow the primary power feed connector from the PCS DC-to-DC converter to back out, cutting power to VC front, VC right, and vehicle low-voltage systems.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Tesla Low Voltage Charging System" explicitly closes the Connector Position Assurance (CPA) clip after plugging the main DC-to-DC converter power feed into VC front under its protective shield. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-150` — tesla_e_fuse_controller_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT waste diagnostic time hunting for replaceable blade fuses when an HVAC, dashboard, seat, or door circuit loses power on a Tesla Model 3 or Model Y.
+- **WHEN:** Troubleshooting a dead 12V/16V power feed to right-side cabin loads, HVAC, front seat, or body harnesses on a Tesla Model 3 or Model Y.
+- **WHY:** Power protection is implemented via solid-state electronic fuses (e-fuses) on internal zone-controller circuit boards like VC right (fed by VC front with its own frunk chassis ground), so there are no removable physical fuses to inspect or replace.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Tesla Low Voltage Charging System" opens the right-front kick-panel Vehicle Controller Right (VC right) and shows soldered electronic fuses (e-fuses) on the PCB for HVAC, dashboard, front seat, front door, and body connectors. ([source](https://www.youtube.com/watch?v=M1ZEorMeuDo))
+
+### `AUTO-151` — ev_charge_port_adapter_protocol (`PRIMARY`)
+- **DON'T:** DO NOT plug a J1772 charging coupler into a Tesla-to-J1772 adapter before inserting the adapter into the Tesla vehicle's charge receptacle first.
+- **WHEN:** Connecting a Tesla Model S or compatible Tesla vehicle to a public Level 1 or Level 2 J1772 AC charging station.
+- **WHY:** Reversing the plug-in order violates the adapter's stated procedure and disrupts the sequence in which the proximity detection and control pilot pins engage between the J1772 handle, the passive adapter, and the vehicle's onboard charger logic.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Understanding the Tesla Model S Power Electronic Components" cites the printed instructions on the Tesla J1772 adapter requiring the adapter to be plugged into the car first before connecting the J1772 coupler. ([source](https://www.youtube.com/watch?v=OSL_935l568))
+
+### `AUTO-155` — tesla_model_s_charger_coolant_loop (`PRIMARY`)
+- **DON'T:** DO NOT unbolt and pull the under-seat onboard charger module on a Tesla Model S without isolating or draining its liquid coolant loop first.
+- **WHEN:** Removing or replacing the under-seat 48A onboard charger module inside the passenger compartment of a Tesla Model S.
+- **WHY:** The onboard charger heatsink shares the active liquid cooling circuit with the drive-unit inverter beneath the car; disconnecting the passenger-side inlet or driver-side outlet hoses unisolated dumps coolant inside the cabin interior and traps air in the drive-unit inverter loop.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Understanding the Tesla Model S Power Electronic Components" shows the 48A onboard charger module sits under the passenger seat with a coolant inlet fed from the drive-unit inverter underneath the vehicle and a coolant outlet running forward. ([source](https://www.youtube.com/watch?v=OSL_935l568))
+
+### `AUTO-159` — toyota_phev_battery_tray_stackup_order (`PRIMARY`)
+- **DON'T:** DO NOT install the aluminum refrigerant cooler sheets into an empty Toyota RAV4 Prime HV battery tray before laying down both 12V resistive stack heaters underneath them.
+- **WHEN:** Reassembling internal thermal components inside an empty resin battery housing for a Toyota RAV4 Prime/PHEV or 2nd-gen Prius Prime.
+- **WHY:** Both left and right 12V resistive wire stack heaters sit beneath the aluminum refrigerant cooler sheets at the bottom of the tray; omitting them or reversing the layer stack traps you into tearing back down all four clamped cell stacks and refrigerant sheets to restore battery heating.
+- **PROOF:** WeberAuto (Professor John Kelly) in "Toyota RAV4 Prime/PHEV High-Voltage Battery" demonstrates rebuilding from an empty tray: the left and right 12V-powered resistive battery stack heaters (each with its own relay) must be installed first before either cooler sheet goes in. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-163` — phev_battery_refrigerant_plumbing (`PRIMARY`)
+- **DON'T:** DO NOT disassemble the battery pack's internal refrigerant inlet manifold or magnet/expansion valves without first sourcing exact-size replacement O-rings from the OEM parts manual.
+- **WHEN:** When tearing down or servicing the internal A/C refrigerant cooling lines, on/off magnet valve, or dual stepper electronic expansion valves inside a Toyota RAV4 Prime PHEV battery pack.
+- **WHY:** The inlet manifold uses multiple non-obvious O-ring sizes that are not standard grab-bag fittings and require looking up in the OEM parts manual; opening the assembly without replacements stalls the rebuild or forces reusing flattened O-rings that leak refrigerant.
+- **PROOF:** WeberAuto (Toyota RAV4 Prime/PHEV High-Voltage Battery, Part 3) noting that the refrigerant inlet pipe with its three magnet/electronic expansion valves and two temperature sensors uses numerous O-rings whose exact sizes must be hunted down in the parts manual before disassembly. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-164` — phev_battery_refrigerant_plumbing (`PRIMARY`)
+- **DON'T:** DO NOT attempt to install the battery pack's refrigerant inlet pipe assembly and outlet pipe assembly sequentially one after the other.
+- **WHEN:** When reinstalling the left and right coolant-plate refrigerant lines and front aluminum housing pass-throughs inside a multi-stack PHEV battery pack.
+- **WHY:** The inlet pipe (with its magnet and stepper expansion valves) and the dual-side outlet pipes physically intertwine and sit side-by-side through the front aluminum housing; seating one pipe independently blocks clearance for the other and risks kinking aluminum lines or forcing teardown.
+- **PROOF:** WeberAuto (Toyota RAV4 Prime/PHEV High-Voltage Battery, Part 3) showing that the refrigerant inlet and outlet pipes intertwine and must sit next to each other as one combined assembly during reinstallation. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-166` — ev_hv_harness_routing_sequence (`PRIMARY`)
+- **DON'T:** DO NOT install the top computer mounting bracket, battery voltage sensing computer, or battery ECU before routing and connecting the internal low-voltage harness and charge cables.
+- **WHEN:** When reassembling the upper electronics stack on top of the high-voltage junction block inside a Toyota RAV4 Prime PHEV battery pack.
+- **WHY:** The computer bracket bolts directly over the junction block and internal harness routing path; installing the bracket, voltage sensing computer, or battery ECU early blocks access to the sensor, magnet valve, and charge-cable connectors and risks pinched wires or unlatched plugs.
+- **PROOF:** WeberAuto (Toyota RAV4 Prime/PHEV High-Voltage Battery, Part 4) detailing the assembly order where the internal low-voltage harness, charge cable plugs, temperature sensors, pressure sensor, and magnet valves must be connected around/above the junction block before mounting the computer bracket and ECUs. ([source](https://www.youtube.com/watch?v=XZtNHiJxPuo))
+
+### `AUTO-178` — motorcycle_airbag_certification (`PRIMARY`)
+- **DON'T:** NEVER assume an electronic airbag cannot be evaluated on EN1621-4 impact attenuation before EN1621-5 takes effect.
+- **WHEN:** Assessing electronic motorcycle airbags sold under PPE rules when vendors claim EN1621-4 applies only to mechanical deployment.
+- **WHY:** While EN1621-4 formally covers mechanical triggering until EN1621-5 arrives, top manufacturers still test electronic bladders to EN1621-4 impact requirements; dismissing those numbers leaves buyers blind to actual bladder attenuation.
+- **PROOF:** Bennetts BikeSocial review noting Alpinestars Tech-Air 3 and Dainese electronic airbags use EN1621-4 impact attenuation protocols to meet PPE legislation and enable buyer comparison ahead of EN1621-5. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-181` — motorcycle_steering_input (`PRIMARY`)
+- **DON'T:** NEVER rely exclusively on shifting body weight to turn a motorcycle at speed instead of deliberate handlebar countersteering input.
+- **WHEN:** Executing rapid corner turn-in, mid-corner line tightening, or sudden obstacle avoidance on a motorcycle at speed.
+- **WHY:** Leaning torso weight alone without pushing the inside handlebar yields sluggish, delayed lateral drift, leaving the rider fighting the bike and unable to initiate sufficient lean fast enough in an emergency.
+- **PROOF:** Chaos Causes side-by-side road demonstration showing pure body-weight lean drifts slowly across the road whereas pushing the inside bar produces an immediate, crisp direction change. ([source](https://www.youtube.com/watch?v=Ckf47afEFpQ))
+
+### `AUTO-183` — motorcycle_corner_exit (`PRIMARY`)
+- **DON'T:** DO NOT leave the bars neutral or keep pushing the inside bar when you need to stand the motorcycle upright exiting a turn.
+- **WHEN:** Recovering from lean angle at corner exit or straightening the motorcycle after an avoidance swerve.
+- **WHY:** The tires remain tucked toward the outside of the turn relative to the chassis until reverse countersteering (pushing the outside bar) drives the wheels back underneath the center of mass to stand the bike upright.
+- **PROOF:** Chaos Causes countersteering tutorial demonstrating that standing the motorcycle back up after a corner requires pushing the opposite side of the handlebars from turn-in. ([source](https://www.youtube.com/watch?v=Ckf47afEFpQ))
+
+### `AUTO-185` — motorcycle_body_position_counterlean (`PRIMARY`)
+- **DON'T:** NEVER hang your body off to the inside of a turn during tight low-speed maneuvers or rapid side-to-side pivots.
+- **WHEN:** Performing tight low-speed turns, rapid chicanes, or late-braking V-shaped corner pivots on street, dirt, or supermoto bikes.
+- **WHY:** Moving a rider's heavy torso from one extreme side to the other is slow and destabilizing, slowing direction changes and upsetting slow-speed balance compared to keeping the torso upright while leaning the bike underneath.
+- **PROOF:** FortNine analysis of supermoto/dirt pivots and retired police instructor/crash investigator demonstration showing counterbalance keeps the torso stationary for rapid V-shaped direction changes and tight low-speed equilibrium. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
+
+### `AUTO-187` — motorcycle_street_visibility_positioning (`PRIMARY`)
+- **DON'T:** NEVER tuck down low to the inside of a blind street corner when you are not actually near maximum tire edge grip.
+- **WHEN:** Cornering on public street roads or in urban traffic where unseen hazards or braking demands can arise mid-turn.
+- **WHY:** Tucking inside drops rider eye height and blocks forward sightlines while slowing emergency inputs, whereas staying upright in a counterlean maximizes view across the corner and improves braking and chassis stability.
+- **PROOF:** FortNine street-riding comparison with retired police instructor and major crash investigator contrasting tucked inside blind spots against upright counterleaning for full corner vision and braking stability. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
 
 ### `AUTO-067` — combustion_diagnostics (`ENCYC`)
 - **DON'T:** NEVER conflate engine knocking (detonation) with pre-ignition during combustion diagnostics, while still guarding against pre-ignition triggering detonation.

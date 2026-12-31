@@ -1,9 +1,9 @@
-# DeFi, Smart Contracts & MEV (`317` constraints)
+# DeFi, Smart Contracts & MEV (`336` constraints)
 
 > Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (238)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (248)
 
 ### `DEFI-001` — abi_and_interfaces (`PRIMARY`)
 - **DON'T:** NEVER define a Solidity interface whose function parameter types differ from the target contract's implementation (such as `uint` vs `int` instead of matching canonical `uint256`/`int256` types).
@@ -1349,6 +1349,66 @@
 - **WHY:** Tendermint only verifies signatures against addresses returned by GetSigners(); reading an unchecked msg.Author field in the msgServer handler lets any valid signer impersonate arbitrary users.
 - **PROOF:** Trail of Bits Cosmos MsgCreatePost GetSigners(Signer) vs CreatePost(Author) spoofing flaw ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/incorrect_getsigners/README.md))
 
+### `DEFI-318` — solidity_integer_arithmetic (`PRIMARY`)
+- **DON'T:** NEVER perform unchecked addition (+=) on uint8 or other uint state balances in Solidity versions prior to 0.8 without OpenZeppelin SafeMath.
+- **WHEN:** Writing loan, balance, or accounting mutations in Solidity 0.7 or earlier where a user can repeatedly increment a stored uint balance.
+- **WHY:** Solidity versions before 0.8 do not revert on integer overflow; adding 2 wei to a 255 wei uint8 loan wraps 257 modulo 256 down to 1, letting an attacker borrow 257 wei while recording only 1 wei of debt.
+- **PROOF:** Alysia Tech live exploit in Solidity 0.7 ('The #1 Solidity Math Mistake You Must Avoid Now!'): attacker borrows 255 wei then 2 wei into a uint8 loan balance, wrapping 257 to 1 wei of recorded debt. ([source](https://www.youtube.com/watch?v=ErQ-TN3IivA))
+
+### `DEFI-319` — solidity_integer_arithmetic (`PRIMARY`)
+- **DON'T:** NEVER subtract a larger user-supplied repayment amount from a smaller uint loan balance (loan - amount) without SafeMath or Solidity 0.8+ checked arithmetic.
+- **WHEN:** Computing excess repayment refunds when a borrower repays more wei than their current recorded uint loan balance in Solidity <0.8 or unchecked blocks.
+- **WHY:** Unsigned integers cannot represent negative numbers, so evaluating 1 - 2 in uint8 underflows past 0 to 255 instead of -1, causing the contract to refund 255 wei to the attacker while clearing their loan to zero.
+- **PROOF:** Alysia Tech live underflow exploit in Solidity 0.7: attacker borrows 1 wei, repays 2 wei, triggers uint8(1 - 2) == 255 in the remainder calculation, and drains 255 wei back on line 23. ([source](https://www.youtube.com/watch?v=ErQ-TN3IivA))
+
+### `DEFI-320` — solidity_type_casting (`PRIMARY`)
+- **DON'T:** NEVER downcast a SafeMath.add uint256 return value into a narrower unsigned integer like uint8 without asserting equality between the pre-cast and post-cast values.
+- **WHEN:** Using OpenZeppelin SafeMath with narrow storage types (such as uint8) in Solidity <0.8 where SafeMath.add widens operands and returns uint256.
+- **WHY:** SafeMath.add(255, 1) returns uint256(256) without reverting because 256 fits in 256 bits; casting uint8(256) then silently wraps to 0 unless guarded by require(result == uint8(result)).
+- **PROOF:** Alysia Tech Survivor contract fix in Solidity 0.7: SafeMath.add returned uint256(256) without reverting, requiring an explicit require(result == resultCast) check to catch uint8 truncation. ([source](https://www.youtube.com/watch?v=ErQ-TN3IivA))
+
+### `DEFI-321` — solidity_integer_arithmetic (`PRIMARY`)
+- **DON'T:** DO NOT wrap balance, loan, or accounting arithmetic inside unchecked { ... } blocks in Solidity 0.8+ contracts.
+- **WHEN:** Deploying financial smart contracts compiled with Solidity 0.8.19+ where compiler overflow/underflow checks are active by default.
+- **WHY:** Adding an unchecked block explicitly tells the Solidity 0.8 compiler to skip overflow and underflow reverts, re-exposing the contract to uint wraparound attacks that drain contract Ether.
+- **PROOF:** Alysia Tech Solidity 0.8.19 live demo: victim contract containing an unchecked block was drained via overflow/underflow attacks, whereas removing unchecked caused both attacks to revert automatically. ([source](https://www.youtube.com/watch?v=ErQ-TN3IivA))
+
+### `DEFI-322` — multisig_access_control (`PRIMARY`)
+- **DON'T:** NEVER leave multi-signature wallet owner-authorization or initialization functions callable without creator or existing-owner consent.
+- **WHEN:** Building multi-signature wallet contracts where owner privileges gate Ether transfers and administrative state changes.
+- **WHY:** An unguarded authorization path lets an arbitrary external caller register themselves as an authorized owner without the creator's consent, enabling total theft or permanent loss of all wallet funds.
+- **PROOF:** Will it Scale ('Learning Solidity : Tutorial 26 Auditing, Security and Testing') citing the Parity Multi-Sig Wallet postmortem, where an unguarded self-authorization hole led to roughly $300M in lost ETH. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-323` — multisig_access_control (`PRIMARY`)
+- **DON'T:** DO NOT allow a group-owned multi-signature wallet to remove an owner (including the creator) when doing so leaves zero valid owners.
+- **WHEN:** Replacing a single-owner isOwner modifier with a shared group validOwner modifier where addOwner and transfers both require validOwner.
+- **WHY:** If an owner removes the creator or sole remaining owner, the owner set drops to zero and every validOwner-gated function—including addOwner and fund transfers—becomes permanently uncallable, locking all ETH forever.
+- **PROOF:** Will it Scale (Tutorial 26): accidentally left owner removal callable against the sole constructor-initialized owner after removing isOwner, creating a total ETH lockup bug in the multi-sig wallet. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-327` — solidity_mocha_revert_testing (`PRIMARY`)
+- **DON'T:** NEVER place assert.fail() in a .then() chain followed by a bare .catch() block without asserting that error.message is not the assertion failure itself.
+- **WHEN:** Writing JavaScript Promise-based tests (.then/.catch) to verify that an unauthorized Solidity transaction reverts.
+- **WHY:** If the unauthorized contract call unexpectedly succeeds, assert.fail() throws an AssertionError that immediately triggers the very same .catch() block, swallowing the failure and producing a false-positive passing test.
+- **PROOF:** Will it Scale (Learning Solidity : Tutorial 26 Auditing, Security and Testing, Part 4) demonstrating instance.addOwner() revert testing, explicitly adding assert.notEqual(error.message, ...) inside .catch() so assert.fail() cannot masquerade as an EVM revert. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-328` — smart_contract_access_control_testing (`PRIMARY`)
+- **DON'T:** NEVER call a restricted Solidity function without explicitly specifying a non-privileged { from: externalAddress } parameter when testing access-control reverts.
+- **WHEN:** Testing owner-only or role-gated contract methods (such as addOwner) in Web3 or Truffle test suites.
+- **WHY:** Omitting the trailing transaction options object defaults the caller to the deployer/owner account, allowing the privileged execution path to succeed and masking missing or broken require() checks against external attackers.
+- **PROOF:** Will it Scale (Learning Solidity : Tutorial 26 Auditing, Security and Testing, Part 4) passing { from: externalAddress } as the final options object to instance.addOwner(firstOwner, { from: externalAddress }) so a non-owner triggers require() and reverts. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-330` — solidity_access_control_modifiers (`PRIMARY`)
+- **DON'T:** NEVER write a Solidity access-control modifier that compares msg.sender against owner without an explicit require() or revert() on mismatch.
+- **WHEN:** Implementing custom ownership or role-gating modifiers (such as onlyOwner) protecting privileged functions like ERC20 mint().
+- **WHY:** Evaluating a comparison without require() or revert() does not halt execution, so control flows past _; into the protected function body and lets any unprivileged attacker invoke mint() and seize the token supply.
+- **PROOF:** zero dimension security (Access-Control-vulnerability - Practical | Smart Contract Hacking | episode 1) where the custom onlyOwner modifier checked msg.sender against owner without reverting, letting the attacker signer call mint() and seize all tokens. ([source](https://www.youtube.com/watch?v=cnpcD0RW42k))
+
+### `DEFI-331` — hardhat_exploit_testing (`PRIMARY`)
+- **DON'T:** DO NOT test privileged Solidity functions exclusively with the deployer signer; explicitly reconnect the contract via .connect(attacker) in Hardhat.
+- **WHEN:** Writing TypeScript and Ethers exploit tests in Hardhat to verify that only the constructor's msg.sender owner can invoke mint or admin functions.
+- **WHY:** Because the EVM constructor executes once at deploy time and assigns owner to the deployer, calling functions with the default factory signer automatically satisfies owner checks and hides missing revert enforcement from external callers.
+- **PROOF:** zero dimension security (Access-Control-vulnerability - Practical | Smart Contract Hacking | episode 1) deploying ZeroDimensionToken with the owner signer and calling token.connect(attacker).mint(...) in Hardhat to prove an unprivileged address could mint the balance. ([source](https://www.youtube.com/watch?v=cnpcD0RW42k))
+
 ### `DEFI-005` — arbitrage_and_execution (`ENCYC`)
 - **DON'T:** NEVER size or lever statistical arbitrage or convergence trades (such as merger arbitrage between similar assets) as risk-free academic arbitrage.
 - **WHEN:** When trading spreads between similar rather than identical cash-flow assets, across non-simultaneous legs, or where transaction costs and currency/derivative exposures exist.
@@ -1433,7 +1493,7 @@
 - **WHY:** Coupling an algorithmic supply-demand peg to an endogenous protocol reserve token means the reserve asset's solvency depends on confidence in the stablecoin itself; when confidence fails, both tokens collapse simultaneously, forcing chain halts and evaporating billions in market capitalization within days.
 - **PROOF:** May 2022 collapse of Terra's algorithmic stablecoin TerraUSD (UST) and associated reserve asset LUNA, forcing a temporary halt of the Terra blockchain, wiping out nearly $45 billion in market capitalization within a week, and leading to Terraform Labs' January 21, 2024 bankruptcy. ([source](https://en.wikipedia.org/wiki/Terra_%28blockchain%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (78)
+## Tier A — Empirical Failure Modes & Postmortems (86)
 
 ### `DEFI-089` — exploit_validation (`PRIMARY`)
 - **DON'T:** NEVER treat a static vulnerability pattern match as a confirmed exploit without verifying execution triggerability and net financial loss.
@@ -1867,6 +1927,54 @@
 - **WHY:** Tendermint's default FIFO mempool lacks fee-based ordering, letting attackers stuff blocks with cheap spam to freeze stale oracle prices or front-run emergency Pause transactions during exploits.
 - **PROOF:** Tendermint ADR-067 FIFO mempool behavior on Cosmos oracle and Pause message prioritization ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/messages_priority/README.md))
 
+### `DEFI-324` — solidity_access_control_refactoring (`PRIMARY`)
+- **DON'T:** NEVER deploy Solidity contracts after refactoring or commenting out access-control modifiers without running targeted negative tests on the edited functions.
+- **WHEN:** Editing ownership modifiers (such as removing isOwner to switch to validOwner) in contracts that custody Ether.
+- **WHY:** Commenting out a line or forgetting to apply a replacement modifier still compiles cleanly without warnings, silently leaving critical ownership or fund-transfer paths vulnerable to total lockup or unauthorized drain.
+- **PROOF:** Will it Scale (Tutorial 26): author accidentally introduced a fatal multi-sig lockup vulnerability purely by commenting out an owner check line without substituting validOwner during a refactor. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-325` — truffle_smart_contract_testing (`PRIMARY`)
+- **DON'T:** NEVER omit the return statement on asynchronous contract-call promise chains inside Truffle/Mocha it() test blocks.
+- **WHEN:** Writing JavaScript access-control and revert tests against deployed contract artifacts (e.g. MultiSigWallet.deployed().then(...)) in Truffle.
+- **WHY:** Without returning the promise chain, the test runner completes the it() block before the transaction or exception handler resolves, silently ignoring failed assertions and reporting broken access control as passing.
+- **PROOF:** Will it Scale (Tutorial 26) on Truffle access-control testing: explicitly warns to always return the MultiSigWallet.deployed() promise chain so failed calls and revert errors are acknowledged. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-326` — solidity_access_control_testing (`PRIMARY`)
+- **DON'T:** DO NOT verify privileged Solidity functions like addOwner using only authorized test accounts; explicitly test unauthorized callers and assert revert opcodes.
+- **WHEN:** Testing role-gated or owner-gated contract methods in a local test environment with multiple funded test accounts (such as Truffle/TestRPC).
+- **WHY:** Positive-path tests from the deployer account still pass when an access-control modifier is missing or misconfigured, leaving the contract exposed to arbitrary non-owners executing restricted calls on mainnet.
+- **PROOF:** Will it Scale (Tutorial 26): demonstrates testing MultiSigWallet.addOwner specifically with invalid non-owner test accounts and asserting that revert opcodes terminate the transaction. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-329` — smart_contract_test_initialization (`PRIMARY`)
+- **DON'T:** DO NOT write tests against a deployed smart contract without first checking the migration scripts for deployment arguments and initial state.
+- **WHEN:** Writing initial unit tests or audit verification scripts against an existing Solidity codebase.
+- **WHY:** Migration scripts set up initial owners, constructor parameters, and contract state at deployment time; assuming default values without checking them causes test setups to diverge from actual deployed behavior.
+- **PROOF:** Will it Scale (Learning Solidity : Tutorial 26 Auditing, Security and Testing, Part 4) noting at the start of writing the addOwner test that checking what the migration scripts use is always a key point before running simple tests. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-332` — smart_contract_deployment_risk (`PRIMARY`)
+- **DON'T:** NEVER deploy smart contracts handling user funds to mainnet without pre-deployment auditing under the assumption bugs can be patched like Web2 apps.
+- **WHEN:** Preparing Solidity DeFi or Web3 protocols that hold or route financial assets for live blockchain deployment.
+- **WHY:** Once deployed, smart contract bytecode is immutable and directly holds financial balances rather than mutable database records, meaning any exploitable vulnerability causes immediate, irreversible million-dollar drains.
+- **PROOF:** JohnnyTime (Smart Contract Auditing Beginners' Roadmap: How To Audit in 2025, Part 1) contrasting Web2 database breaches with immutable smart contracts and citing the DeFiLlama hacks table ($50M to $1.4B Bybit exploits). ([source](https://www.youtube.com/watch?v=Uv16B0V0WMA))
+
+### `DEFI-333` — smart_contract_auditing_fundamentals (`PRIMARY`)
+- **DON'T:** DO NOT attempt to hunt smart contract vulnerabilities before mastering Ethereum, EVM execution, and Solidity language fundamentals.
+- **WHEN:** Transitioning from general crypto interest or Web2 engineering into smart contract security auditing.
+- **WHY:** You cannot reliably uncover subtle flaws like reentrancy, flash loan exploits, governance attacks, or unsafe external calls without understanding how the EVM and Solidity manage state, calls, and storage.
+- **PROOF:** JohnnyTime (Smart Contract Auditing Beginners' Roadmap: How To Audit in 2025, Part 2) warning beginners "You cannot break, you cannot hack what you don't understand" before recommending EVM/Solidity fundamentals and Foundry/Hardhat. ([source](https://www.youtube.com/watch?v=Uv16B0V0WMA))
+
+### `DEFI-334` — auditor_skill_acquisition (`PRIMARY`)
+- **DON'T:** DO NOT spend study time on Web3 frontend or web-interface courses when training specifically to become a smart contract auditor.
+- **WHEN:** Following multi-track blockchain curricula (such as Alchemy University) while preparing for smart contract security auditing.
+- **WHY:** Smart contract auditing focuses entirely on reading, writing, and breaking on-chain Solidity code with Foundry or Hardhat test harnesses, so frontend UI coursework wastes preparation time without improving vulnerability discovery.
+- **PROOF:** JohnnyTime (Smart Contract Auditing Beginners' Roadmap: How To Audit in 2025, Part 2) explicitly advising aspiring auditors using Alchemy University to "skip all the interface courses" and focus strictly on Solidity, Hardhat/JavaScript, and Foundry. ([source](https://www.youtube.com/watch?v=Uv16B0V0WMA))
+
+### `DEFI-335` — exploit_poc_training (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on passive reading to learn smart contract auditing without writing exploits against CTFs and forked mainnet chains.
+- **WHEN:** Building practical pattern recognition to find real DeFi vulnerabilities for bug bounties or audit contests.
+- **WHY:** Passive reading fails to build execution intuition for real attack preconditions; auditors develop exploit skills by solving hands-on CTFs (Ethernaut, Damn Vulnerable DeFi) and reproducing historical hacks via DeFiHackLabs blockchain forks.
+- **PROOF:** JohnnyTime (Smart Contract Auditing Beginners' Roadmap: How To Audit in 2025, Parts 3–4) recommending hands-on solving (33 Ethernaut challenges, 18 Damn Vulnerable DeFi v4 challenges, and DeFiHackLabs mainnet fork PoCs) rather than just reading. ([source](https://www.youtube.com/watch?v=Uv16B0V0WMA))
+
 ### `DEFI-087` — consensus_and_cryptoeconomics (`ENCYC`)
 - **DON'T:** DO NOT assume "code is law" on-chain immutability guarantees settlement finality against social-layer intervention when a catastrophic exploit threatens ecosystem legitimacy.
 - **WHEN:** When a single smart-contract exploit drains systemic capital (such as one-third of The DAO's funds) and core protocol stewards hold trademark and release authority.
@@ -1903,7 +2011,13 @@
 - **WHY:** Once new-user onboarding and wider crypto inflows stall, continuous reward-token emissions overwhelm organic demand, collapsing the secondary token's price by >99% and breaking the play-to-earn unit economics.
 - **PROOF:** Axie Infinity's secondary token SLP crashing over 99% from its peak in February 2022 amid a broader NFT and cryptocurrency downturn, after relying on cheap labor inflows (e.g., from the Philippines) and a 4.25% marketplace trading fee model. ([source](https://en.wikipedia.org/wiki/Axie_Infinity))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+
+### `DEFI-336` — web3_security_hiring (`PRIMARY`)
+- **DON'T:** NEVER apply to top Web3 security firms like OpenZeppelin or Nethermind empty-handed without public audit findings, GitHub PoCs, or writeups.
+- **WHEN:** Applying for salaried security researcher roles or client auditing engagements in Web3.
+- **WHY:** Top auditing firms pay $68K–$200K+ amid a severe talent shortage and reject applicants who lack verifiable proof of breaking real contracts—such as Code4rena, Sherlock, or Cantina contest issues, GitHub research repos, or Medium/X writeups.
+- **PROOF:** JohnnyTime (Smart Contract Auditing Beginners' Roadmap: How To Audit in 2025, Part 4) stating explicitly not to apply to Nethermind or OpenZeppelin without completed courses, audit competition issues, GitHub research, and Medium/X writeups. ([source](https://www.youtube.com/watch?v=Uv16B0V0WMA))
 
 ### `DEFI-104` — fraud_and_custody (`ENCYC`)
 - **DON'T:** DO NOT rely on law-enforcement deterrence against fraud or counterparty theft when participating in illegal or legally compromised markets.

@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`142` constraints)
+# Surgery, Anesthesia & Diagnostics (`255` constraints)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (105)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (185)
 
 ### `SURG-003` — clinical_protocol_implementation (`PRIMARY`)
 - **DON'T:** Do NOT assume strong clinical trial evidence alone will cause hospitals to adopt a surgical checklist into routine operating-room care.
@@ -545,6 +545,486 @@
 - **WHY:** Collecting insurance or registration before triage and stabilization violates emergency care law and exposes the hospital to catastrophic malpractice lawsuits and multimillion-dollar liability whenever delayed treatment worsens an acute condition.
 - **PROOF:** HN Veteran trollbridge in 'Launch HN: Cenote (YC W25) – Back Office Automation for Medical Clinics' warning that tying ER registration to patient care is blatantly illegal and creates multimillion-dollar lawsuit exposure if anything goes wrong. ([source](https://news.ycombinator.com/item?id=43280836))
 
+### `SURG-143` — anaphylaxis_contrast_shock (`PRIMARY`)
+- **DON'T:** NEVER rule out anaphylactic shock or withhold epinephrine solely because a hypotensive patient has no skin rash, particularly after IV contrast.
+- **WHEN:** When a patient develops acute, unexplained hypotension approximately one hour after receiving intravenous contrast for a CT scan.
+- **WHY:** Approximately 10–15% of anaphylaxis cases present without a rash; focusing only on chest/abdominal ultrasound and running norepinephrine misses the anaphylactic etiology, leaving the patient refractory until epinephrine reverses the distributive collapse.
+- **PROOF:** Amal Mattu (Hippo EM, '5 Common Errors in Shock') recounted an ED patient who became hypotensive roughly one hour after a CT scan with contrast without any rash, failed ultrasound workup and norepinephrine, and recovered immediately after an EpiPen dose. ([source](https://www.youtube.com/watch?v=4U0K1qVcLlA))
+
+### `SURG-144` — hemodynamic_perfusion_monitoring (`PRIMARY`)
+- **DON'T:** NEVER rely on systolic blood pressure alone instead of Mean Arterial Pressure (MAP) or diastolic blood pressure to judge organ perfusion.
+- **WHEN:** When assessing borderline or hypotensive acute-care patients whose systolic blood pressure appears acceptable relative to a depressed diastolic reading.
+- **WHY:** Because two-thirds of the cardiac cycle is spent in diastole, MAP weights diastolic pressure twice as heavily ((SBP + DBP + DBP) / 3); a higher systolic reading with a collapsed diastolic pressure can mask dangerously low organ perfusion.
+- **PROOF:** Amal Mattu (Hippo EM, '5 Common Errors in Shock') demonstrated with paired BP examples that clinicians glance at a systolic pressure of 110 and assume better perfusion while overlooking a higher-diastolic patient who actually has a higher MAP. ([source](https://www.youtube.com/watch?v=4U0K1qVcLlA))
+
+### `SURG-145` — vasopressor_initiation_timing (`PRIMARY`)
+- **DON'T:** NEVER wait beyond 30 minutes for slow peripheral IV fluids to reverse hypotension before initiating norepinephrine in persistent shock.
+- **WHEN:** When a shocked patient fails to reverse hypotension within the first 30 minutes of IV fluid resuscitation, or is limited to tiny access such as a 27-gauge peripheral IV.
+- **WHY:** Every minute of ongoing low MAP infarcts the brain, gut, heart, and kidneys, and each hour of delay in starting norepinephrine raises mortality by 5%; waiting on slow small-bore fluids accumulates irreversible ischemia, whereas early norepinephrine improves lactate clearance and shortens total pressor duration.
+- **PROOF:** Amal Mattu (Hippo EM, '5 Common Errors in Shock') cited data showing a 5% increase in mortality for every hour delay in giving norepinephrine and noted critical care experts start norepi at 30 minutes if fluids have not turned the patient around. ([source](https://www.youtube.com/watch?v=4U0K1qVcLlA))
+
+### `SURG-146` — unstable_tachyarrhythmia_cardioversion (`PRIMARY`)
+- **DON'T:** NEVER administer beta-blockers, diltiazem, procainamide, or amiodarone instead of synchronized electrical cardioversion for unstable or borderline-hypotensive ventricular tachycardia.
+- **WHEN:** When a patient presents with an unstable tachyarrhythmia such as ventricular tachycardia alongside hypotension or even borderline low blood pressure.
+- **WHY:** Rate-control and antiarrhythmic drugs (procainamide Class IIa, amiodarone Class IIb, beta-blockers, diltiazem) take time and worsen hemodynamic collapse; sedating and cardioverting is the fastest, safest Class I intervention to restore blood pressure immediately.
+- **PROOF:** Amal Mattu (Hippo EM, '5 Common Errors in Shock') described a borderline-hypotensive V-tach patient given beta-blockers instead of sedate-and-shock who crashed and burned, noting ACC/AHA/ESC guidelines make cardioversion the sole Class I therapy. ([source](https://www.youtube.com/watch?v=4U0K1qVcLlA))
+
+### `SURG-147` — massive_pe_fluid_resuscitation (`PRIMARY`)
+- **DON'T:** NEVER give additional IV fluid boluses to a hypotensive patient with suspected massive pulmonary embolism or whose blood pressure drops after a 500 cc bolus.
+- **WHEN:** When resuscitating a hypotensive patient with right ventricular strain from massive pulmonary embolism or worsening hypotension following an initial 500 cc fluid challenge.
+- **WHY:** A 500 cc fluid bolus flows into the already distended right ventricle, pushing the interventricular septum further into the left ventricle, reducing LV cavity filling and cardiac output and driving blood pressure even lower.
+- **PROOF:** Amal Mattu (Hippo EM, '5 Common Errors in Shock') demonstrated septal shift from right ventricular overload and warned that a blood pressure drop after a 500 cc bolus points to PE requiring immediate vasopressors instead of fluids. ([source](https://www.youtube.com/watch?v=4U0K1qVcLlA))
+
+### `SURG-148` — fluid_responsiveness_assessment (`PRIMARY`)
+- **DON'T:** NEVER administer blind IV fluid boluses in shock without assessing fluid responsiveness via passive leg raise or bedside IVC ultrasound when volume status is uncertain.
+- **WHEN:** When managing an undifferentiated hypotensive patient in whom it is uncertain whether additional preload will raise cardiac output or worsen overload.
+- **WHY:** Giving fluids to a patient whose IVC is already plump fails to augment forward flow and risks worsening ventricular distension or volume overload; a passive leg raise simulates a reversible 250–500 cc bolus while IVC imaging reveals whether the vessel can accommodate more volume.
+- **PROOF:** Amal Mattu (Hippo EM, '5 Common Errors in Shock') highlighted studies showing passive leg raise paired with bedside IVC ultrasound predicts fluid responsiveness and warned against giving fluids when the IVC is already plump. ([source](https://www.youtube.com/watch?v=4U0K1qVcLlA))
+
+### `SURG-150` — cardiac_arrest_supraglottic_airway (`PRIMARY`)
+- **DON'T:** NEVER leave a supraglottic airway (LMA) in place for the duration of cardiac arrest CPR once endotracheal intubation can be performed.
+- **WHEN:** When a cardiac arrest patient arrives or is initially managed with a supraglottic airway (LMA) during ongoing chest compressions.
+- **WHY:** Supraglottic devices lack the sealing pressure to ventilate during the compression downstroke, forcing all breaths onto the upstroke when venous return and cardiac filling must occur; swine data also suggest supraglottic airways can occlude carotid blood flow.
+- **PROOF:** Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') explained why he stopped leaving LMAs in place during cardiac arrests and transitions to an endotracheal tube as soon as feasible. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-151` — cardiac_arrest_intubation_compressions (`PRIMARY`)
+- **DON'T:** NEVER pause chest compressions during cardiac arrest to perform endotracheal intubation, even if the airway operator asks you to stop.
+- **WHEN:** When securing an endotracheal tube during ongoing cardiac arrest CPR using video laryngoscopy and a bougie.
+- **WHY:** Stopping compressions for intubation abruptly drops perfusion pressure and compromises resuscitation, whereas modern video laryngoscopy combined with a bougie makes uninterrupted intubation feasible without pausing chest compressions.
+- **PROOF:** Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') trained his resuscitation team to ignore airway doctors asking to pause compressions, reserving stop-compression authority solely for the team leader while intubating via video laryngoscopy and bougie. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-152` — cardiac_arrest_bvm_ventilation (`PRIMARY`)
+- **DON'T:** NEVER manually ventilate an intubated cardiac arrest patient with a bag-valve-mask (BVM) instead of placing them on a mechanical ventilator at a low respiratory rate.
+- **WHEN:** When an intubated cardiac arrest patient is being resuscitated with a mechanical ventilator available.
+- **WHY:** Under high adrenaline and elevated heart rate, clinicians lose time perception and cannot be trusted not to over-bag; excessive manual ventilation elevates intrathoracic pressure and impedes venous return, whereas a ventilator locks in a low rate and fixed tidal volume.
+- **PROOF:** Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') prohibited respiratory therapists from taking arresting patients off the ventilator onto a BVM, citing cognitive time-perception loss during high-stress resuscitation. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-153` — cardiac_arrest_ventilator_pressure_limit (`PRIMARY`)
+- **DON'T:** NEVER place an arresting patient on a mechanical ventilator during chest compressions without raising the ventilator's peak pressure limit.
+- **WHEN:** When connecting an intubated cardiac arrest patient to a mechanical ventilator during active CPR.
+- **WHY:** Chest compressions spike airway pressures above standard ventilator peak pressure limits, preventing the machine from delivering breaths during the downstroke and recreating the upstroke-only ventilation defect that blocks venous return.
+- **PROOF:** Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') warned that failing to set peak pressure limits high on the ventilator during CPR prevents breath delivery during chest compressions. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-154` — cardiac_arrest_perishock_pauses (`PRIMARY`)
+- **DON'T:** NEVER allow peri-shock pauses or stop chest compressions for rhythm checks around defibrillation when see-through rhythm analysis is available.
+- **WHEN:** When evaluating cardiac rhythm and preparing to deliver a defibrillation shock during active cardiac arrest CPR.
+- **WHY:** The ROC Prime trial reanalysis demonstrated that pauses immediately surrounding defibrillation strongly degrade resuscitation success—even more critically than overall compression fraction—by collapsing coronary perfusion right before shock delivery.
+- **PROOF:** Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') cited the ROC Prime trial reanalysis showing peri-shock pauses severely worsen outcomes and adopted see-through rhythm monitoring to identify VF without pausing compressions. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-155` — hands_on_defibrillation_safety (`PRIMARY`)
+- **DON'T:** NEVER perform hands-on chest compressions on a patient while delivering a defibrillation shock.
+- **WHEN:** When attempting to minimize peri-shock pauses by continuing manual chest compressions during defibrillator discharge.
+- **WHY:** Even mild tingling during hands-on defibrillation proves the rescuer is part of the electrical circuit that can arrest the operator's heart; current leakage is unpredictable and can jump from minor tingling to a severe jolt causing prolonged limb numbness and cardiac hazard.
+- **PROOF:** Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') personally tested hands-on defibrillation for 22 shocks with only mild tingling until the 23rd shock delivered an enormous jolt up his arm that left it numb for 40 minutes. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-157` — cardiac_arrest_mechanical_cpr (`PRIMARY`)
+- **DON'T:** DO NOT deploy a mechanical CPR device expecting higher neurologically intact survival than high-quality manual chest compressions.
+- **WHEN:** Deciding whether to apply a mechanical compression device during active cardiac arrest resuscitation.
+- **WHY:** Three trials including a JAMA publication show mechanical CPR fails to improve neurologically intact hospital discharge over good manual CPR; its real operational advantage is eliminating the 7-person compressor queue and enabling rhythm checks, shocks, and transport during ongoing compressions.
+- **PROOF:** EMCrit ('The New Intra-Arrest from SMACCgold') citing three trials including a JAMA study showing mechanical CPR devices do not increase hospital discharge or neurologically intact survival over good manual CPR. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-159` — cardiac_arrest_vasopressor_pharmacology (`PRIMARY`)
+- **DON'T:** DO NOT administer ACLS epinephrine monotherapy during cardiac arrest without adding vasopressin and corticosteroids (Solu-Medrol).
+- **WHEN:** Choosing to administer vasopressor medications during ACLS cardiac arrest resuscitation rather than taking a drug-nihilist approach.
+- **WHY:** Epinephrine supports coronary back-perfusion for ROSC but does not adequately preserve cerebral perfusion; two randomized controlled trials demonstrate higher neurologically intact survival when combining epinephrine with vasopressin (for cerebral perfusion) and synergistic steroids.
+- **PROOF:** EMCrit ('The New Intra-Arrest from SMACCgold') citing two RCTs showing higher neurologically intact survival when adding vasopressin and Solu-Medrol to epinephrine, plus Dan Davis's San Diego physiological findings. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-164` — septic_shock_fluid_responsiveness (`PRIMARY`)
+- **DON'T:** DO NOT keep giving fluid boluses beyond 2 to 3 liters in septic shock simply because stroke-volume fluid-responsiveness testing shows a bump.
+- **WHEN:** Managing presumed pneumonia-induced septic shock after 2 to 3 liters of fluid when the patient remains cold/clammy, altered, tachycardic, tachypneic, or has non-clearing lactate.
+- **WHY:** A transient rise in stroke volume after a fluid bolus ignores where that fluid sits an hour later; chasing fluid responsiveness past 2 to 3 liters drives tissue edema and ICU fluid overload instead of restoring tone with first-line norepinephrine.
+- **PROOF:** Dr. Chris Nixon (intensivist) on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), analyzing a 75-year-old with lobar pneumonia and septic shock (HR 130, BP 100/40, SpO2 90%). ([source](https://www.youtube.com/watch?v=uDOsrjSExFY))
+
+### `SURG-166` — septic_shock_bedside_echocardiography (`PRIMARY`)
+- **DON'T:** DO NOT escalate vasopressors or continue pushing fluids in presumed septic shock without performing bedside echocardiography to rule out alternative cardiac pathology.
+- **WHEN:** Vasopressor requirements are escalating in presumed sepsis or the clinician has any doubt about the underlying shock diagnosis.
+- **WHY:** Presumed pneumonia sepsis frequently masks unsuspected right heart failure, severe pulmonary hypertension, profound pre-existing dehydration, or septic cardiomyopathy, causing blind fluid loading or pressor escalation to worsen hemodynamic failure.
+- **PROOF:** Dr. Chris Nixon and Dr. Scott Weingart on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), highlighting unsuspected RV failure, pulmonary hypertension, and septic cardiomyopathy. ([source](https://www.youtube.com/watch?v=uDOsrjSExFY))
+
+### `SURG-167` — rapid_sequence_intubation_preoxygenation (`PRIMARY`)
+- **DON'T:** NEVER push RSI induction and paralytic drugs on room air (21% FiO2) or without rigorous pre-oxygenation to extend safe apnea time.
+- **WHEN:** Preparing any emergency patient—especially a critically ill or potentially difficult airway—for rapid sequence intubation.
+- **WHY:** Even healthy patients breathing 21% FiO2 room air have less than 60 seconds of safe apnea time after paralysis before dropping to 88–90% saturation, and critically ill patients desaturate even sooner before alternative devices or rescue airways can succeed.
+- **PROOF:** Dr. Jesse Werner (The Center for Medical Education, 'Must Know EM - Rapid Sequence Intubation'), citing <60-second safe apnea time on 21% FiO2 before desaturating to 88-90%. ([source](https://www.youtube.com/watch?v=uq7xREf9NoY))
+
+### `SURG-168` — difficult_airway_angioedema_rsi (`PRIMARY`)
+- **DON'T:** DO NOT administer RSI paralytics to an angioedema patient assuming direct laryngoscopy will give a view without full pre-oxygenation and immediate cricothyrotomy readiness.
+- **WHEN:** Medical therapy fails to reduce airway swelling in severe angioedema and the team decides to secure the airway via rapid sequence intubation.
+- **WHY:** Paralysis eliminates all spontaneous breathing and airway reflexes; when massive edema obliterates glottic landmarks on direct laryngoscopy, the patient has zero ventilatory assistance and only prior pre-oxygenation buys the time needed for device switches and a rescue cricothyrotomy.
+- **PROOF:** Dr. Jesse Werner (The Center for Medical Education, 'Must Know EM - Rapid Sequence Intubation'), recounting a resident's refractory angioedema RSI that yielded zero DL view and required a slow rescue cricothyrotomy. ([source](https://www.youtube.com/watch?v=uq7xREf9NoY))
+
+### `SURG-169` — rapid_sequence_intubation_ventilation (`PRIMARY`)
+- **DON'T:** DO NOT routinely perform manual bag-valve-mask ventilation after pushing RSI sedative and paralytic agents before securing the endotracheal tube unless the patient is severely hypoxic.
+- **WHEN:** Managing the apneic window between pushing RSI medications and placing the endotracheal tube in non-fasting emergency patients with full stomachs or bowel pathology.
+- **WHY:** Emergency patients are unfasted and often have full stomachs or bowel pathology; delivering positive-pressure BVM breaths before the airway is cuffed forces gastric contents up the esophagus and precipitates pulmonary aspiration.
+- **PROOF:** Dr. Jesse Werner (The Center for Medical Education, 'Must Know EM - Rapid Sequence Intubation'), explaining the core aspiration-prevention rationale of emergency RSI. ([source](https://www.youtube.com/watch?v=uq7xREf9NoY))
+
+### `SURG-170` — rsi_pharmacology_pretreatment (`PRIMARY`)
+- **DON'T:** DO NOT administer routine pre-treatment medications before Rapid Sequence Intubation (RSI) to blunt intracranial pressure spikes or physiologic responses to intubation drugs.
+- **WHEN:** Preparing a critically ill emergency department patient for Rapid Sequence Intubation prior to Time Zero induction and paralysis.
+- **WHY:** Clinical evidence demonstrated that pre-treatment agents fail to meaningfully prevent ICP surges or adverse intubation responses, adding unnecessary drug delay and cognitive overhead to an emergent airway sequence without clinical benefit.
+- **PROOF:** The Center for Medical Education ('Must Know EM - Rapid Sequence Intubation') explicitly notes that historical RSI pre-treatment regimens aimed at blunting ICP and medication responses were shown to be ineffective and are no longer performed. ([source](https://www.youtube.com/watch?v=uq7xREf9NoY))
+
+### `SURG-171` — airway_preoxygenation_physiology (`PRIMARY`)
+- **DON'T:** DO NOT initiate RSI paralysis when SpO2 is at or below 90% without first maximizing pre-oxygenation and denitrogenation as close to 100% as possible.
+- **WHEN:** Assessing pulse oximetry targets before pushing induction and paralytic medications for emergency endotracheal intubation.
+- **WHY:** An SpO2 of 90% corresponds to an arterial PaO2 of roughly 60 mmHg at the steep inflection point of the oxyhemoglobin dissociation curve, meaning nitrogen has not been washed out of the lungs' functional residual capacity (which holds 95% of oxygen reserve) and the patient will catastrophically desaturate immediately after apnea begins.
+- **PROOF:** The Center for Medical Education ('Must Know EM - Rapid Sequence Intubation') highlights on the oxyhemoglobin curve that 95% of oxygen reserve sits in the lungs and SpO2 90% equals a PaO2 of ~60 mmHg right on the steep cliff. ([source](https://www.youtube.com/watch?v=uq7xREf9NoY))
+
+### `SURG-172` — emergent_apnea_window_estimation (`PRIMARY`)
+- **DON'T:** NEVER assume you have the 4-minute safe apnea window shown in elective anesthesia pre-oxygenation curves when intubating emergency department patients.
+- **WHEN:** Estimating how long you have to secure the airway after pushing succinylcholine or rocuronium in an acutely ill or obese ED patient.
+- **WHY:** Textbook desaturation curves were measured in fasted, optimized operating room patients whose lowest desaturation time was 4 minutes; critically ill ED patients have higher metabolic demand, shunt, and incomplete denitrogenation, causing precipitous hypoxemia far sooner than 4 minutes even after strong pre-oxygenation.
+- **PROOF:** The Center for Medical Education ('Must Know EM - Rapid Sequence Intubation') contrasts classic succinylcholine desaturation curves in pre-oxygenated OR anesthesia patients (where even obese adults took ~4 minutes) against acutely ill ED patients. ([source](https://www.youtube.com/watch?v=uq7xREf9NoY))
+
+### `SURG-173` — apneic_oxygenation_no_desat (`PRIMARY`)
+- **DON'T:** DO NOT remove the nasal cannula or leave oxygen flow capped at awake comfort levels (<= 4 L/min) once RSI sedatives and paralytics are pushed; crank wall O2 to 15 L/min throughout laryngoscopy.
+- **WHEN:** Performing pre-oxygenation (even under a non-rebreather mask) and subsequent laryngoscopy in a sedated, paralyzed apneic patient.
+- **WHY:** Capping flow at 4 L/min only avoids mucosal drying in awake patients; once paralyzed, failing to deliver 15 L/min nasal cannula oxygen eliminates the continuous alveolar oxygen diffusion gradient that maintains oxygenation without diaphragmatic movement, shortening safe apnea time during intubation.
+- **PROOF:** The Center for Medical Education cites Rich Levitan and Scott Weingart's Annals of Emergency Medicine paper on apneic oxygenation (NO DESAT), recommending 15 L/min nasal cannula underneath pre-oxygenation masks and continuously during tube placement. ([source](https://www.youtube.com/watch?v=uq7xREf9NoY))
+
+### `SURG-174` — emergent_first_pass_intubation (`PRIMARY`)
+- **DON'T:** DO NOT treat emergency, ICU, or prehospital intubation like an operating room teaching case where multiple failed laryngoscopy attempts are rescued by repeated bagging.
+- **WHEN:** Managing an emergency department, ICU, or prehospital airway rather than an elective fasted operating room induction.
+- **WHY:** Unlike fasted OR patients with intact physiologic reserve, critically ill patients rapidly develop severe hypoxemia and hypotension after failed laryngoscopy; data from Mort and Sackles prove that failing first-attempt airway placement dramatically spikes morbidity and peri-intubation cardiac arrest.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') cites Thomas Mort and John Sackles's research and Bill Hinckley's DASH-1A standard showing failed first-pass intubation in ED/ICU/prehospital care drives cardiac arrest. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-175` — crash_airway_supraglottic_rescue (`PRIMARY`)
+- **DON'T:** NEVER perform an unprepared crash endotracheal intubation even on a completely apneic or peri-arrest patient; insert a crash supraglottic airway first to temporize.
+- **WHEN:** Encountering a completely apneic or peri-arrest patient who arrives without prior airway preparation, optimal positioning, or equipment setup.
+- **WHY:** Rushing directly to laryngoscopy without optimal positioning, pre-oxygenation, or team/equipment readiness guarantees hypoxemia, hypotension, and failed first-pass attempts, whereas a supraglottic airway immediately restores oxygenation and buys time to execute a controlled definitive intubation.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') argues there are no true crash intubations left because even completely apneic or dead patients should receive a crash supraglottic airway while preparing definitive intubation. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-176` — hypoxemic_respiratory_failure_niv (`PRIMARY`)
+- **DON'T:** DO NOT treat severe hypoxemia alone (such as SpO2 74% in hypertensive acute pulmonary edema or COPD) as an indication for immediate RSI before trialing non-invasive ventilation to maximize saturation.
+- **WHEN:** Managing an awake patient with acute pulmonary edema (with severe hypertension) or COPD exacerbation presenting with SpO2 in the 70s.
+- **WHY:** Pushing RSI induction and paralytics at 74% SpO2 removes intrinsic respiratory drive and positive airway pressure when the patient has zero oxygen reserve, causing immediate peri-intubation cardiac arrest, whereas non-invasive ventilation frequently resolves the crisis without intubation or raises SpO2 to a safe threshold first.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') explains that patients presenting at SpO2 74% with sky-high blood pressure and acute pulmonary edema or hypoxic COPD are now placed on NIV first, avoiding intubation entirely or intubating safely after saturation recovers. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-177` — modified_rsi_agitated_hypoxemia (`PRIMARY`)
+- **DON'T:** NEVER push standard RSI induction and paralytic drugs on an agitated hypoxemic patient (e.g., SpO2 80% ripping off a non-rebreather) gambling that BVM bagging during the apneic period will raise saturation.
+- **WHEN:** Managing a delirious, hypercapnic, or hypoxemic patient at ~80% SpO2 who fights pre-oxygenation and pulls off the oxygen mask.
+- **WHY:** Paralyzing a patient who starts at 80% SpO2 eliminates their spontaneous ventilatory effort before denitrogenation has occurred; if physiologic shunt prevents BVM breaths from raising saturation during apnea, the patient crashes into severe hypoxemia and peri-intubation arrest while paralyzed.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') uses the case of a 43-year-old male at SpO2 80% tearing off his NRB to warn that immediate modified RSI relies on gambling that apneic bagging will rescue saturation. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-178` — bvm_pulse_oximeter_lag_trap (`PRIMARY`)
+- **DON'T:** DO NOT bag harder and faster with a BVM during peri-intubation apnea simply because the pulse oximeter stays stuck at ~80% after starting breaths.
+- **WHEN:** Delivering BVM rescue breaths during peri-intubation apnea to a critically ill or low-cardiac-output patient whose SpO2 display has not yet risen.
+- **WHY:** The pulse oximeter displays saturation from 30 seconds ago—and up to 2–3 minutes in the past during poor cardiac output—so escalating BVM rate and pressure in response to a flat reading exceeds esophageal sphincter opening pressure, causing gastric inflation, vomiting, and passive regurgitation/aspiration.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') warns that pulse oximetry lags 30 seconds (and 2–3 minutes in low cardiac output), tempting clinicians' 'monkey brain' to over-bag and induce gastric insufflation and passive regurgitation. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-179` — physiologic_shunt_bvm_peep (`PRIMARY`)
+- **DON'T:** DO NOT attempt to pre-oxygenate or ventilate a patient with severe physiologic shunt (e.g., SpO2 80% refractory to a non-rebreather) using a standard BVM without a PEEP valve.
+- **WHEN:** Pre-oxygenating or bagging a patient whose SpO2 remains around 80% despite high-flow oxygen via non-rebreather mask due to alveolar collapse/shunt.
+- **WHY:** Without positive end-expiratory pressure from a PEEP valve on the BVM exhalation port, alveoli remain collapsed throughout the respiratory cycle and standard positive-pressure breaths fail to recruit shunted lung units, leaving SpO2 dangerously low.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') presents George Kovacs's lung video showing a standard BVM without a PEEP valve completely fails to inflate a shunted lung, whereas adding a PEEP valve recruits and inflates it. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-181` — dsi_paralytic_sequencing_timing (`PRIMARY`)
+- **DON'T:** DO NOT push the paralytic agent immediately after ketamine dissociation in Delayed Sequence Intubation before completing 3 minutes of denitrogenation and confirming saturation recovery.
+- **WHEN:** Executing Delayed Sequence Intubation after dissociating a combative hypoxemic patient with ketamine and applying pre-oxygenation/CPAP.
+- **WHY:** Pushing the paralytic immediately after dissociation defeats the entire purpose of DSI by creating apnea before nitrogen washout and alveolar recruitment have built an oxygen reservoir, exposing the patient to rapid desaturation during laryngoscopy.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') stresses that DSI breaks the RSI sequence so the paralytic is withheld until after 3 minutes of denitrogenation and documented SpO2 improvement. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-183` — bariatric_surgery_age_stratification (`PRIMARY`)
+- **DON'T:** DO NOT delay bariatric surgery referral or treat patients age 45 and older as equivalent operative risk to younger adults based solely on controlling their comorbidity index.
+- **WHEN:** When evaluating or counseling adults age 45 or older (45-54, 55-64, or >65) for routine laparoscopic sleeve gastrectomy or Roux-en-Y gastric bypass.
+- **WHY:** Multivariate analysis of ~280,000 MBSAQIP cases proved age >= 45 independently drives major complications and mortality with a higher odds ratio than the composite comorbidity index (GERD, MI, COPD, diabetes, OSA, BMI > 50), alongside rising readmissions and non-home discharges.
+- **PROOF:** SAGES - Minimally Invasive Surgery Videos ('Once a patient is older than 45 years of age, morbidity and mortality is higher') analyzing 2015-2016 MBSAQIP data (~280,000 routine LSG and LRYGB cases across 791 centers). ([source](https://www.youtube.com/watch?v=Or2aSCtE2Lk))
+
+### `SURG-184` — bariatric_procedure_selection (`PRIMARY`)
+- **DON'T:** DO NOT default to laparoscopic Roux-en-Y gastric bypass over sleeve gastrectomy in older bariatric patients when both routine procedures are clinically viable.
+- **WHEN:** When selecting between routine laparoscopic Roux-en-Y gastric bypass (LRYGB) and laparoscopic sleeve gastrectomy (LSG) in patients age 45 or older.
+- **WHY:** In the MBSAQIP cohort (~280,000 routine cases), Roux-en-Y carried longer OR times, higher major complication rates, and slightly higher mortality, whereas sleeve gastrectomy consistently showed lower complications across every age group (45-54, 55-64, and >65).
+- **PROOF:** SAGES - Minimally Invasive Surgery Videos ('Once a patient is older than 45 years of age, morbidity and mortality is higher') stratifying 2015-2016 MBSAQIP outcomes across 29% LRYGB vs. LSG cases. ([source](https://www.youtube.com/watch?v=Or2aSCtE2Lk))
+
+### `SURG-186` — preoperative_cardiac_risk_stratification (`PRIMARY`)
+- **DON'T:** NEVER classify an asymptomatic patient with structural heart disease or reduced ejection fraction (such as dilated cardiomyopathy with EF 45%) as normal general-population risk based on the ACS Surgical Risk Calculator.
+- **WHEN:** When performing preoperative risk stratification for elective noncardiac surgery on patients with known cardiomyopathy or prior systolic dysfunction.
+- **WHY:** The ACS Surgical Risk Calculator defines congestive heart failure strictly as newly diagnosed CHF or active signs/symptoms within 30 days prior to surgery, scoring an asymptomatic patient with abnormal heart structure and EF 45% identically to a cardiac-healthy control.
+- **PROOF:** Ben Lerman (Stanford Surgery, 'Heart failure and postoperative mortality in elective noncardiac surgery') contrasting his own asymptomatic dilated cardiomyopathy (age 27, EF 45%) against the ACS risk calculator definition. ([source](https://www.youtube.com/watch?v=cI1SyxA_Toc))
+
+### `SURG-187` — preoperative_heart_failure_assessment (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on the ACS Surgical Risk Calculator's binary CHF checkbox to estimate operative mortality in symptomatic heart failure patients with severely reduced ejection fraction.
+- **WHEN:** When risk-stratifying symptomatic heart failure patients (daily shortness of breath and edema, e.g., EF 25%) before elective noncardiac surgery.
+- **WHY:** Because historical datasets lacked granular systolic dysfunction data, the ACS calculator provides no input for ejection fraction or symptom severity, flattening severely reduced EF (25%) into the same binary bucket as mild symptomatic disease despite EF's proven link to postoperative morbidity and mortality.
+- **PROOF:** Ben Lerman (Stanford Surgery, 'Heart failure and postoperative mortality in elective noncardiac surgery') demonstrating how his 98-year-old grandmother's EF 25% and daily edema/dyspnea cannot be entered into the ACS risk calculator. ([source](https://www.youtube.com/watch?v=cI1SyxA_Toc))
+
+### `SURG-188` — surgical_consult_data_integrity (`PRIMARY`)
+- **DON'T:** NEVER state that labs are normal or guess unverified patient findings during a consult presentation when you have not personally reviewed the results.
+- **WHEN:** When presenting a new surgical consult on ward rounds, in the ICU, or by phone to a chief resident or attending.
+- **WHY:** Fabricating or assuming normal results destroys clinical integrity and delays intervention on missed critical abnormalities; explicitly saying 'I don't know' or 'I haven't reviewed the labs' lets the team verify immediately via bedside computer (COW) or nurse.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') warning trainees never to lie or claim unreviewed labs are normal. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-189` — surgical_imaging_verification (`PRIMARY`)
+- **DON'T:** NEVER present radiology report conclusions as if you personally inspected the CT images, and do not skip viewing the actual imaging yourself.
+- **WHEN:** When working up or presenting a surgical consult patient who has undergone CT or other cross-sectional diagnostic imaging.
+- **WHY:** Conflating the written report with direct image review misleads the attending on diagnostic certainty and deprives you of essential anatomical context for surgical planning; state 'I looked at the report, I haven't seen the imaging' until you review the scans directly.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') on explicitly distinguishing reading a CT report from personally viewing the imaging. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-190` — radiology_reporting_terminology (`PRIMARY`)
+- **DON'T:** NEVER report an inconclusive diagnostic ultrasound-such as an appendicitis scan where the appendix was not visualized-as a 'negative' or 'normal' study.
+- **WHEN:** When summarizing abdominal ultrasound or diagnostic imaging results during a surgical consult for suspected acute appendicitis.
+- **WHY:** Calling a non-visualized appendix 'negative' falsely equates a non-diagnostic study with a visualized normal appendix, creating dangerous false reassurance that risks delayed surgical intervention and perforation.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') contrasting 'negative ultrasound' against 'could not visualize the appendix' vs. 'showed a normal appendix'. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-194` — preoperative_history_screening (`PRIMARY`)
+- **DON'T:** DO NOT omit prior surgical scars (such as pediatric transverse or adult midline laparotomies), chronic steroid use, blood thinners, or cardiac history from a surgical consult's PMH/PSH.
+- **WHEN:** When evaluating and presenting any patient being considered for abdominal or operative surgical intervention.
+- **WHY:** Missing chronic steroids skips required perioperative stress-dose steroid boosts; missing anticoagulants prevents timely cessation or reversal-agent prep; missing cardiac history skips mandatory cardiac workup; and unnoted crossing laparotomy scars alter safe incision and adhesiolysis planning.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') detailing PMH/PSH operative hazards including steroids, blood thinners, cardiac history, and crossing transverse/midline scars. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-197` — ed_icu_consult_handoff (`PRIMARY`)
+- **DON'T:** DO NOT present an emergency department or ICU surgical consult without explicitly stating recent resuscitation, antibiotics, and current level of organ support (intubation, norepinephrine/vasopressors, blood).
+- **WHEN:** When handing off or presenting a surgical consult originating from the emergency department or intensive care unit.
+- **WHY:** Omitting active interventions hides whether a patient is stabilized (e.g., extubated days ago) or critically unstable (intubated on norepinephrine receiving overnight blood for refractory hypotension), risking severe misjudgment of operative readiness and timing.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') on ED/ICU hospital course requirements: resuscitation, antibiotics, extubation status, norepinephrine, and overnight blood for refractory hypotension. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-201` — pediatric_trauma_resuscitation (`PRIMARY`)
+- **DON'T:** DO NOT estimate pediatric trauma patient weights, drug doses, or airway and vascular equipment sizes visually or by scaling adult values.
+- **WHEN:** When resuscitating an injured child in the trauma bay and selecting medication doses, fluid volumes, endotracheal tubes, or resuscitation equipment.
+- **WHY:** Children have distinct age- and size-dependent physiology rather than scaled-down adult anatomy, so visual weight guesses or adult-derived scaling cause dangerous medication dosing errors and mismatched airway or vascular hardware during time-critical resuscitation; a length-based tape prevents this.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma breakdown instructing providers to always use a length-based resuscitation tape for pediatric weights, doses, and equipment. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-202` — trauma_airway_cervical_spine (`PRIMARY`)
+- **DON'T:** DO NOT perform a head-tilt maneuver to open the airway in a trauma patient with suspected cervical spine injury; use a jaw thrust instead.
+- **WHEN:** When establishing manual airway patency during the primary survey of any blunt or penetrating trauma patient in whom cervical spine injury has not been ruled out.
+- **WHY:** Extending the neck with a head-tilt maneuver moves an unstable cervical spine injury and can convert an intact or partial spinal injury into catastrophic secondary spinal cord damage, whereas a jaw thrust opens the airway while maintaining spinal alignment.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review explicitly contrasting jaw thrust against head tilt when spinal injury is suspected. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-203` — obstetric_trauma_respiratory_assessment (`PRIMARY`)
+- **DON'T:** DO NOT reassure yourself or withhold ventilatory support when a pregnant trauma patient presents with a "normal" PaCO2 level.
+- **WHEN:** When interpreting arterial blood gas results during the primary or secondary respiratory assessment of a pregnant trauma patient.
+- **WHY:** Physiologic hyperventilation in pregnancy keeps baseline PaCO2 hypocapnic, so a PaCO2 reading in the non-pregnant normal range actually reflects hypoventilation, rising CO2 retention, and impending maternal respiratory failure that threatens both mother and fetus.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review warning that pregnant trauma patients should be hypocapnic and a normal PaCO2 signals impending respiratory failure. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-204` — thoracic_trauma_decompression (`PRIMARY`)
+- **DON'T:** DO NOT delay needle or finger/tube decompression of a suspected tension pneumothorax to wait for chest X-ray or radiologic confirmation.
+- **WHEN:** When a trauma patient exhibits clinical signs of tension pneumothorax during the breathing and circulation primary survey.
+- **WHY:** Tension pneumothorax progressively elevates intrathoracic pressure, collapses venous return to the heart, and causes rapid obstructive shock and cardiac arrest; waiting for portable X-ray or CT confirmation wastes lethal minutes on an exclusively clinical diagnosis.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review stating tension pneumothorax is a clinical diagnosis and warning not to wait for imaging before decompression. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-205` — thoracic_trauma_decompression (`PRIMARY`)
+- **DON'T:** DO NOT tape all four sides of an occlusive dressing over an open pneumothorax wound; tape three sides only to preserve a flutter-valve effect.
+- **WHEN:** When applying an initial dressing to a sucking chest wound (open pneumothorax) in the prehospital or emergency trauma bay setting.
+- **WHY:** Sealing all four edges traps air entering the pleural space from injured lung parenchyma or bronchi with no escape path, rapidly converting a manageable open pneumothorax into a life-threatening tension pneumothorax, whereas three-sided taping vents air during expiration while blocking inspiration.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review specifying three-sided taping for an open pneumothorax to create a flutter valve. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-206` — hemorrhagic_shock_resuscitation (`PRIMARY`)
+- **DON'T:** DO NOT wait for hypotension to diagnose hemorrhagic shock or start resuscitation in trauma, especially in pediatric patients.
+- **WHEN:** When evaluating vital signs during the circulation assessment of an acutely injured adult or pediatric trauma patient with normal blood pressure but elevated heart rate.
+- **WHY:** Compensated shock—especially in children with strong physiologic reserve—maintains systolic blood pressure via vasoconstriction and tachycardia until massive blood volume is lost, so waiting for hypotension delays hemorrhage control until abrupt, ominous decompensation occurs.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review emphasizing tachycardia as the earliest sign of shock and hypotension as a late, ominous sign especially in children. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-207` — hemorrhagic_shock_resuscitation (`PRIMARY`)
+- **DON'T:** DO NOT assume hemorrhage is controlled or rely solely on repeat fluid boluses when a trauma patient shows only a transient hemodynamic response to fluid resuscitation.
+- **WHEN:** When an injured patient's blood pressure and heart rate briefly improve after an initial fluid bolus and then deteriorate again during trauma resuscitation.
+- **WHY:** A transient response specifically indicates ongoing active blood loss exceeding resuscitation; continuing crystalloid boluses without immediate surgical/interventional hemorrhage control and blood products worsens hemodilution, coagulopathy, and lethal exsanguination.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review warning that a transient response to a fluid bolus means the patient is still actively bleeding. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-208` — pelvic_trauma_stabilization (`PRIMARY`)
+- **DON'T:** DO NOT place a pelvic binder high over the iliac crests when stabilizing a suspected pelvic fracture; center it over the greater trochanters.
+- **WHEN:** When applying a circumferential pelvic binder to control hemorrhage from an unstable open-book pelvic ring injury.
+- **WHY:** Positioning the binder over the iliac crests fails to mechanically reduce the pelvic ring or close the expanded intrapelvic volume, allowing retroperitoneal venous and bony bleeding to continue unchecked instead of tamponading against a reduced pelvis.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review specifying pelvic binder placement over the greater trochanters rather than the iliac crests. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-209` — extremity_hemorrhage_tourniquet (`PRIMARY`)
+- **DON'T:** DO NOT leave an extremity hemorrhage tourniquet applied at a tension that fails to eliminate the distal arterial pulse.
+- **WHEN:** When applying or reassessing a limb tourniquet for severe extremity hemorrhage in the field or trauma bay.
+- **WHY:** An under-tightened tourniquet occludes low-pressure venous outflow while leaving higher-pressure arterial inflow intact past the constriction, which raises distal compartmental venous pressure and actively worsens venous hemorrhage rather than stopping bleeding.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review warning that a tourniquet that does not obliterate the distal pulse may increase venous bleeding. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-210` — geriatric_trauma_hemodynamics (`PRIMARY`)
+- **DON'T:** DO NOT interpret a systolic blood pressure of 110 mmHg as normal perfusion in a geriatric trauma patient.
+- **WHEN:** When triaging or monitoring vital signs in an elderly trauma patient whose baseline blood pressure is chronically hypertensive.
+- **WHY:** Because older adults frequently have elevated baseline blood pressures and stiff vasculature, a systolic reading of 110 mmHg already represents relative hypotension and occult tissue hypoperfusion, causing clinicians who use young-adult cutoffs to miss early hemorrhagic shock.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review highlighting that SBP 110 mmHg can represent hypotension in elderly trauma patients with higher baseline pressure. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-211` — traumatic_brain_injury_triage (`PRIMARY`)
+- **DON'T:** DO NOT downgrade monitoring, delay neurosurgical evaluation, or clear a head-trauma patient simply because they are awake and talking during a lucid interval.
+- **WHEN:** When managing a head-injured patient who initially appears neurologically intact and conversant after trauma.
+- **WHY:** An expanding intracranial hematoma can remain clinically silent during a transient lucid interval until intracranial compliance is exhausted, at which point intracranial pressure spikes precipitously and the patient deteriorates rapidly into cerebral herniation.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review warning never to underestimate a lucid interval because a talking patient can herniate minutes later. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-213` — extremity_compartment_syndrome (`PRIMARY`)
+- **DON'T:** DO NOT wait for a lost distal pulse before diagnosing acute compartment syndrome; intervene on pain with passive muscle stretch.
+- **WHEN:** When examining an injured, fractured, or reperfused extremity for evolving acute compartment syndrome.
+- **WHY:** Intracompartmental pressure causes irreversible skeletal muscle and nerve ischemia long before it exceeds systolic arterial pressure to obliterate the distal pulse, so waiting for pulselessness guarantees permanent neuromuscular necrosis or limb loss.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review stating pain on passive muscle stretch is the most sensitive sign of compartment syndrome and warning not to wait for pulselessness. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-214` — thermal_burn_resuscitation (`PRIMARY`)
+- **DON'T:** DO NOT run burn resuscitation IV fluids at a fixed formula-calculated rate without continuously titrating the infusion to urine output.
+- **WHEN:** When administering crystalloid resuscitation over the first 24 hours to a patient with major thermal burns after calculating initial fluid requirements.
+- **WHY:** Standard burn formulas only provide an initial rate estimate and cannot predict individual capillary leak or resuscitation needs; failing to titrate rate against hourly urine output leads either to hypovolemic shock and renal failure or to fluid overload, pulmonary edema, and compartment syndromes.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review emphasizing that the burn fluid formula is only a starting point and must be titrated to urine output. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-215` — thermal_burn_resuscitation (`PRIMARY`)
+- **DON'T:** DO NOT defer surgical escharotomy when a patient has a circumferential full-thickness burn of the chest or an extremity.
+- **WHEN:** When managing a patient with deep circumferential burns encircling the thoracic wall or an extremity during resuscitation.
+- **WHY:** Inelastic burned eschar acts like a rigid tourniquet as resuscitation edema swells underlying tissues, mechanically restricting chest wall excursion to impair ventilation on the torso or strangulating distal arterial perfusion in a limb unless released by urgent escharotomy.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review classifying circumferential burns of the chest or a limb as a surgical emergency requiring escharotomy to restore ventilation or perfusion. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-216` — obstetric_trauma_hemodynamics (`PRIMARY`)
+- **DON'T:** DO NOT position a trauma patient in the second half of pregnancy flat supine without displacing the uterus to the left.
+- **WHEN:** When positioning or resuscitating any trauma patient beyond 20 weeks of gestation (second half of pregnancy) on a spine board or trauma bed.
+- **WHY:** In the supine position, the gravid uterus compresses the inferior vena cava against the spine, sharply reducing venous return to the maternal heart, dropping cardiac output and blood pressure, and compromising uteroplacental perfusion to the fetus.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review instructing providers to always displace the uterus to the left in the second half of pregnancy to prevent vena cava compression. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-217` — obstetric_trauma_hemodynamics (`PRIMARY`)
+- **DON'T:** DO NOT omit Rh immunoglobulin prophylaxis in an Rh-negative pregnant trauma patient unless the injury is clearly minor and remote from the uterus.
+- **WHEN:** When managing any Rh-negative pregnant woman presenting after blunt, abdominal, or non-trivial trauma.
+- **WHY:** Even clinically subtle trauma can cause occult fetomaternal hemorrhage across the placenta, exposing the Rh-negative mother to fetal Rh-positive red cells and triggering maternal alloimmunization that jeopardizes current and future pregnancies with hemolytic disease.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review stating all Rh-negative pregnant trauma patients should receive Rh immunoglobulin unless the injury is remote and minor. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-218` — acls_adenosine_administration (`PRIMARY`)
+- **DON'T:** DO NOT push Adenosine slowly over more than 1-3 seconds, inject via a distal port without clamping above it, or delay the 20 mL normal saline flush.
+- **WHEN:** Administering the initial 6 mg (or repeat 12 mg) rapid IV push of Adenosine for stable narrow-complex supraventricular tachycardia (SVT).
+- **WHY:** Adenosine has an ultra-short half-life of roughly 10 seconds; slow injection, backflow up unclamped IV tubing, or a delayed flush causes the drug to break down in peripheral blood or tubing before reaching the AV node, resulting in failed rhythm conversion.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs', demonstrating the two-syringe proximal port technique: clamp tubing above, push Adenosine in 1-3 s while holding plunger pressure, rapidly flush 20 mL NS, and elevate the arm. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
+
+### `SURG-220` — acls_adenosine_rhythm_indications (`PRIMARY`)
+- **DON'T:** DO NOT administer Adenosine expecting to convert atrial fibrillation, atrial flutter, or non-outflow-tract ventricular tachycardia, and NEVER push it without a continuous rhythm strip.
+- **WHEN:** Evaluating or treating tachyarrhythmias where the underlying rhythm is atrial fibrillation, atrial flutter, monomorphic VT, or undifferentiated SVT.
+- **WHY:** Adenosine only terminates reentry circuits involving the AV or sinus node (and rare ventricular outflow-tract VT) and will not convert AF, flutter, or standard VT; failing to record a continuous strip loses the diagnostic window created by transient AV block.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' detailing Adenosine's reentry-only conversion limits and mandatory continuous rhythm strip recording before, during, and after administration. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
+
+### `SURG-221` — acls_atropine_av_block_and_arrest (`PRIMARY`)
+- **DON'T:** DO NOT rely on Atropine for second-degree AV block type II, third-degree heart block, or routine PEA and asystole cardiac arrest resuscitation.
+- **WHEN:** Managing high-degree infranodal AV blocks (Mobitz II or complete heart block) or non-shockable PEA/asystole arrests under AHA ACLS protocols.
+- **WHY:** Atropine acts at the sinus and AV nodes and is ineffective for infranodal conduction blocks (second-degree type II and third-degree), while routine administration during PEA or asystole provides no therapeutic benefit and delays effective pacing or arrest interventions.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' noting Atropine's failure in second-degree type II and third-degree AV blocks and its removal from routine AHA PEA/asystole arrest recommendations. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
+
+### `SURG-226` — iv_therapy_blood_compatibility (`PRIMARY`)
+- **DON'T:** NEVER co-administer or prime blood products with any IV solution other than 0.9% normal saline (such as D5W or Lactated Ringer's).
+- **WHEN:** Infusing packed red blood cells or other blood products through an intravenous line alongside maintenance or carrier fluids.
+- **WHY:** Normal saline is the sole compatible isotonic crystalloid containing only water, sodium, and chloride; using dextrose or multi-electrolyte solutions like Lactated Ringer's risks red blood cell damage or clotting interactions inside the infusion line.
+- **PROOF:** RegisteredNurseRN (Sarah) in 'IV Fluid Types & Uses Nursing IV Therapy' stating explicitly that normal saline is the only IV solution used to administer with blood. ([source](https://www.youtube.com/watch?v=NmWBzezefCk))
+
+### `SURG-227` — iv_therapy_d5w_resuscitation_trap (`PRIMARY`)
+- **DON'T:** NEVER administer 5% dextrose in water (D5W) for acute intravascular fluid resuscitation or hypovolemic shock.
+- **WHEN:** Treating a patient requiring rapid extracellular/intravascular plasma expansion (such as hypovolemic shock, burns, or surgical blood loss).
+- **WHY:** Although D5W is isotonic in the bag, the body rapidly metabolizes the dextrose, leaving low-osmolarity free water (hypotonic) that shifts out of the intravascular space instead of expanding plasma volume, while spiking blood glucose into hyperglycemia.
+- **PROOF:** RegisteredNurseRN (Sarah) in 'IV Fluid Types & Uses Nursing IV Therapy' explaining why D5W starts isotonic, metabolizes its dextrose to become hypotonic free water, fails resuscitation, and induces hyperglycemia. ([source](https://www.youtube.com/watch?v=NmWBzezefCk))
+
+### `SURG-228` — iv_therapy_lr_contraindications (`PRIMARY`)
+- **DON'T:** NEVER infuse Lactated Ringer's (LR) in patients with liver disease or active lactic acidosis, and DO NOT give it in renal insufficiency without tracking potassium.
+- **WHEN:** Selecting an isotonic crystalloid for patients presenting with hepatic failure, lactic acidosis, or impaired renal potassium clearance.
+- **WHY:** The liver must convert LR's lactate into bicarbonate; in liver disease or lactic acidosis, exogenous lactate cannot be cleared and compounds the existing lactic acid load, while LR's potassium content risks dangerous hyperkalemia in renal insufficiency.
+- **PROOF:** RegisteredNurseRN (Sarah) in 'IV Fluid Types & Uses Nursing IV Therapy' detailing LR's contraindications in liver disease and lactic acidosis plus hyperkalemia risk in renal insufficiency. ([source](https://www.youtube.com/watch?v=NmWBzezefCk))
+
+### `SURG-229` — iv_therapy_hypertonic_fluid_shifts (`PRIMARY`)
+- **DON'T:** DO NOT administer hypertonic IV solutions (3% saline, D10W, D5NS, D5 1/2NS) without checking serum sodium levels and facility infusion protocols.
+- **WHEN:** Correcting severe hyponatremia or cerebral edema using hypertonic crystalloids that exceed blood plasma osmolarity.
+- **WHY:** Hypertonic fluids aggressively draw intracellular water (2/3 of total body water) out of cells into the extracellular compartment, rapidly risking extracellular overload, pulmonary edema, and severe hypernatremia if serum sodium and infusion protocols are ignored.
+- **PROOF:** RegisteredNurseRN (Sarah) in 'IV Fluid Types & Uses Nursing IV Therapy' warning of pulmonary edema from intracellular water shifts, hypernatremia, and mandatory facility protocol checks for hypertonic solutions. ([source](https://www.youtube.com/watch?v=NmWBzezefCk))
+
+### `SURG-231` — anticoagulation_hit_and_occult_bleeding (`PRIMARY`)
+- **DON'T:** NEVER ignore downward-trending platelets on a heparin patient's CBC, and NEVER rely solely on visible bleeding while ignoring falling hemoglobin/hematocrit trends.
+- **WHEN:** Monitoring serial complete blood counts (CBCs) for hospitalized patients receiving unfractionated heparin, enoxaparin, warfarin, or rivaroxaban.
+- **WHY:** A falling platelet trend on heparin signals heparin-induced thrombocytopenia (HIT), which paradoxically drives increased pathological clotting rather than bleeding, while downward-trending Hgb/Hct indicates occult internal hemorrhage even when no outward bleeding is visible.
+- **PROOF:** RegisteredNurseRN (Sarah) in 'Pharmacology Cardiovascular Drugs Nursing NCLEX Review' explaining HIT's paradoxical hypercoagulability on heparin and serial Hgb/Hct trend detection for occult internal bleeding. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-233` — pediatric_antiplatelet_pharmacology (`PRIMARY`)
+- **DON'T:** DO NOT administer aspirin as an antiplatelet or analgesic to patients in the pediatric population.
+- **WHEN:** When treating pediatric patients who need antiplatelet, analgesic, or antipyretic therapy.
+- **WHY:** Administering aspirin to children or adolescents risks precipitating Reye's syndrome, a life-threatening acute encephalopathy and hepatic failure emergency.
+- **PROOF:** RegisteredNurseRN (Pharmacology Cardiovascular Drugs Nursing NCLEX Review) warning explicitly that aspirin is not for the pediatric population because it causes Reye's syndrome. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-234` — antiarrhythmic_ecg_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT allow Class I or Class III antiarrhythmic therapy to prolong the QT interval on ECG monitoring.
+- **WHEN:** When titrating or maintaining flecainide, procainamide, amiodarone, or quinidine for SVT, atrial fibrillation, atrial flutter, or V-tach.
+- **WHY:** Excessive ion-channel blockade delays ventricular repolarization and stretches the QT interval, directly triggering polymorphic ventricular tachycardia (torsades de pointes), heart block, or bradycardic arrest.
+- **PROOF:** RegisteredNurseRN (Pharmacology Cardiovascular Drugs Nursing NCLEX Review) cautioning against QT prolongation with flecainide, procainamide, amiodarone, or quinidine because it leads to torsades. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-236` — raas_inhibitor_airway_monitoring (`PRIMARY`)
+- **DON'T:** NEVER treat facial, lip, mouth, or throat swelling as a minor drug side effect in patients taking ACE inhibitors or ARBs.
+- **WHEN:** When assessing patients prescribed -pril ACE inhibitors (captopril, lisinopril, ramipril) or -sartan ARBs (losartan, valsartan, olmesartan).
+- **WHY:** Drug-induced angioedema swells the lips, tongue, oral mucosa, and upper airway rapidly enough to occlude airflow and cause fatal asphyxiation if airway protection is delayed.
+- **PROOF:** RegisteredNurseRN (Pharmacology Cardiovascular Drugs Nursing NCLEX Review) stressing that rare angioedema on ARBs or ACE inhibitors causes mouth and throat swelling that requires immediate airway protection. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-237` — raas_inhibitor_electrolyte_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT administer ACE inhibitors or ARBs without serial monitoring of serum potassium, BUN, creatinine, and urine output—especially in diabetic patients.
+- **WHEN:** When managing hypertension, heart failure, post-MI recovery, or diabetic nephropathy with ACE inhibitors or ARBs.
+- **WHY:** Inhibiting aldosterone secretion excretes sodium and water while retaining potassium; in patients with underlying diabetic nephropathy or renal impairment, unmonitored therapy silently induces severe hyperkalemia and acute kidney injury.
+- **PROOF:** RegisteredNurseRN (Pharmacology Cardiovascular Drugs Nursing NCLEX Review) explaining that blocking angiotensin II/RAAS decreases aldosterone secretion, retaining potassium and risking hyperkalemia and renal failure in diabetics. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-238` — antiplatelet_hemorrhage_surveillance (`PRIMARY`)
+- **DON'T:** NEVER wait for visible external bleeding before suspecting occult hemorrhage when blood pressure drops and heart rate rises in a patient on antiplatelets.
+- **WHEN:** When monitoring patients taking aspirin, clopidogrel, or cilostazol after coronary stenting, MI, stroke, or for CAD/PVD.
+- **WHY:** Hypotension paired with compensatory tachycardia is an early hemodynamic sign of internal bleeding (such as GI hemorrhage from aspirin-induced mucosal injury) that precedes overt hematuria, melena, gum bleeding, or delayed hemoglobin/hematocrit drops.
+- **PROOF:** RegisteredNurseRN (Pharmacology Cardiovascular Drugs Nursing NCLEX Review) identifying decreasing BP with increasing HR as an early red flag for internal bleeding alongside falling platelets/H&H, stomach pain, or heavy menses on aspirin, clopidogrel, or cilostazol. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-239` — iv_fluid_hyperkalemia_resuscitation (`PRIMARY`)
+- **DON'T:** DO NOT withhold Lactated Ringer's in favor of 0.9% Normal Saline out of fear of LR's small potassium content in hyperkalemic patients.
+- **WHEN:** When choosing an isotonic resuscitation crystalloid for a patient presenting with hyperkalemia or high risk for elevated potassium.
+- **WHY:** 0.9% Normal Saline has an acidic pH and induces hyperchloremic non-anion-gap metabolic acidosis; excess extracellular H+ ions shift into cells in exchange for intracellular K+, driving serum potassium higher than balanced Lactated Ringer's.
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) showing that Normal Saline's lower pH causes hyperchloremic acidosis and extracellular H+ exchange for intracellular K+, raising serum potassium more than Lactated Ringer's. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-240` — crystalloid_acid_base_resuscitation (`PRIMARY`)
+- **DON'T:** NEVER default to large-volume 0.9% Normal Saline resuscitation in critically ill or acidemic ICU patients when balanced crystalloids (LR or Plasma-Lyte) are appropriate.
+- **WHEN:** When resuscitating emergency department or ICU patients who are hypotensive, septic, or already acidemic.
+- **WHY:** Large-volume acidic Normal Saline worsens hyperchloremic non-anion-gap metabolic acidosis, which impairs vasopressor responsiveness, exacerbates organ dysfunction, and increases acute kidney injury, dialysis requirements, and death compared to balanced crystalloids.
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) citing the SALT-ED and SMART-MED/SURG trials showing lower renal injury, dialysis need, and mortality with LR/Plasma-Lyte versus Normal Saline, and noting acidemia blunts pressor response. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-241` — hypernatremia_tonicity_management (`PRIMARY`)
+- **DON'T:** NEVER infuse pure free water intravenously without dextrose (such as D5W) to correct hypernatremia.
+- **WHEN:** When administering intravenous free water to dilute serum sodium in a hypernatremic patient.
+- **WHY:** Infusing pure water with zero osmolarity into the bloodstream creates an extreme hypotonic gradient across red blood cell membranes, causing rapid intracellular water influx until erythrocytes swell and burst (acute intravascular hemolysis).
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) explaining that pure water without dextrose creates an osmotic imbalance across cell membranes that makes cells swell and pop open, requiring D5W instead. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-242` — hyponatremia_osmotic_correction (`PRIMARY`)
+- **DON'T:** DO NOT correct serum sodium faster than 6 to 8 mEq/L over 24 hours in hyponatremia lasting over 48 hours or of unknown duration.
+- **WHEN:** When treating hyponatremia with 3% hypertonic saline or fluid maneuvers without confirmed acute onset under 48 hours.
+- **WHY:** In chronic or unknown-duration hyponatremia, brain cells have osmotically adapted; raising serum sodium beyond 6-8 mEq/L in 24 hours rapidly dehydrates brain parenchyma and triggers irreversible osmotic demyelination syndrome (ODS).
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) setting a strict <6-8 mEq/24h sodium correction ceiling whenever hyponatremia onset is >48 hours or unknown to prevent osmotic demyelination syndrome. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-243` — hypertonic_saline_dosing (`PRIMARY`)
+- **DON'T:** DO NOT administer 100 mL boluses of 3% hypertonic saline for mild headache or nausea alone, or repeat boluses without reassessing after the expected 3 to 4 mEq/L rise.
+- **WHEN:** When deciding whether to initiate or repeat 3% hypertonic saline 100 mL boluses in a hyponatremic inpatient.
+- **WHY:** Giving 3% hypertonic saline for trivial symptoms or stacking unmonitored boluses risks overshooting the safe correction rate (each 100 mL raises Na+ ~3-4 mEq/L), precipitating cerebral osmotic injury and osmotic demyelination syndrome.
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) restricting 100 mL 3% saline boluses to severe neurologic symptoms (confusion, altered mental status, seizures, coma) and evaluating after each 3-4 mEq sodium bump. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-248` — icu_vasopressor_renal_perfusion (`PRIMARY`)
+- **DON'T:** DO NOT administer low-dose dopamine in an attempt to protect the kidneys or improve renal perfusion.
+- **WHEN:** When managing critically ill ICU patients with suspected renal hypoperfusion where dopamine receptor activation is considered for kidney protection.
+- **WHY:** Although dopamine activates renal D receptors, established clinical evidence shows zero renal perfusion benefit from low-dose dopamine while still exposing the patient to unwanted alpha-1, beta-1, and beta-2 adrenergic stimulation.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly: Norepinephrine, Epinephrine, Vasopressin, Dobutamine...") explicitly states that despite controversy over dopamine receptor activation in the kidneys, recent clinical evidence shows there is no benefit to low-dose dopamine for renal perfusion ("so don't even bother"). ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-249` — icu_vasopressor_dosing_units (`PRIMARY`)
+- **DON'T:** DO NOT dose D-prefix vasopressors (dopamine or dobutamine) in flat micrograms per minute instead of weight-based mcg/kg/min.
+- **WHEN:** When ordering, verifying, or programming ICU infusion pump rates for dopamine or dobutamine.
+- **WHY:** Unlike non-D catecholamines dosed in flat mcg/min, every D-prefix pressor or inotrope requires patient body weight in the rate calculation (mcg/kg/min); omitting weight produces an immediate order-of-magnitude underdose or overdose.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") emphasizes the bedside rule that vasopressors beginning with the letter D (dopamine and dobutamine, e.g., 2–20 mcg/kg/min) are strictly weight-based in micrograms per kilogram per minute rather than flat mcg/min. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-250` — icu_vasopressor_dosing_units (`PRIMARY`)
+- **DON'T:** DO NOT apply weight-based mcg/kg/min dosing to non-D catecholamine pressors—phenylephrine (20–200 mcg/min), norepinephrine (5–30 mcg/min), epinephrine (1 to >5 mcg/min), or isoproterenol (0.5–30 mcg/min).
+- **WHEN:** When setting up infusion rates for non-D adrenergic pressors, especially isoproterenol which shares dobutamine's strong beta-agonist profile without its weight-based naming pattern.
+- **WHY:** Multiplying a flat mcg/min vasopressor dose by patient body weight (e.g., 70 kg) delivers a catastrophic catecholamine overdose, triggering extreme alpha-1 arteriolar vasoconstriction with end-organ ischemia or severe beta-1 tachyarrhythmias.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") highlights that non-D adrenergic infusions are all dosed in flat micrograms per minute—specifically calling out that isoproterenol (0.5–30 mcg/min) does not begin with D and therefore is not weight-based. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-251` — icu_vasopressor_dosing_units (`PRIMARY`)
+- **DON'T:** DO NOT dose exogenous vasopressin in micrograms per minute or mcg/kg/min; administer it strictly in units per minute (0.01–0.04 units/min).
+- **WHEN:** When initiating or titrating exogenous vasopressin (ADH) in ICU shock patients alongside catecholamine infusions.
+- **WHY:** Vasopressin is calibrated in units per minute rather than micrograms; applying microgram-based catecholamine infusion conventions causes severe dosing errors and unopposed pure AVPR1A vasoconstriction.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") explicitly distinguishes vasopressin from both flat mcg/min catecholamines and weight-based mcg/kg/min D-prefix agents, specifying its typical ICU dose as 0.01 to 0.04 units per minute. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-252` — icu_hemodynamic_perfusion_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT equate a rising arterial blood pressure reading on pure vasoconstrictors (vasopressin or phenylephrine) with adequate end-organ oxygen delivery.
+- **WHEN:** When titrating pure AVPR1A agonists (vasopressin 0.01–0.04 units/min) or nearly pure alpha-1 agonists (phenylephrine 20–200 mcg/min) to raise blood pressure in shock.
+- **WHY:** Blood pressure is recorded upstream of the arteriolar regulatory mechanisms; intense global arteriolar constriction raises upstream back-pressure on the monitor while restricting distal blood flow and oxygen delivery to the brain, liver, and kidneys, inducing anaerobic metabolism and lactic acidosis.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") demonstrates on its circulatory diagram that blood pressure is measured upstream of arteriolar beds and warns that pure vasoconstriction from vasopressin (AVPR1A) or pure alpha-1 agonists can elevate BP while starving end organs of oxygen, causing anaerobic metabolism and lactic acidosis. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-253` — icu_inotrope_hemodynamics (`PRIMARY`)
+- **DON'T:** DO NOT start dobutamine expecting it to elevate systemic arterial blood pressure, or treat a slight BP drop after starting it as cardiac output failure.
+- **WHEN:** When managing hypotensive ICU patients needing blood pressure elevation or evaluating early hemodynamics after starting a weight-based dobutamine infusion.
+- **WHY:** Dobutamine combines strong beta-1 cardiac stimulation with modest beta-2 smooth-muscle relaxation and negligible alpha-1 constriction; the resulting peripheral vasodilation lowers vascular resistance and can cause blood pressure to dip slightly even while cardiac output rises markedly.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") explains that dobutamine strongly stimulates beta-1 receptors while adding modest beta-2 vasodilation and minimal alpha-1 constriction, warning that systemic blood pressure may actually go down slightly even as cardiac output increases tremendously. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-255` — icu_vasopressor_dosing_and_selection (`PRIMARY`)
+- **DON'T:** DO NOT confuse epinephrine (Adrenaline, 1 to >5 mcg/min) with norepinephrine (Levophed, 5–30 mcg/min) or run them at identical microgram-per-minute ranges.
+- **WHEN:** When ordering, mixing, or titrating endogenous adrenal medullary catecholamines in acute ICU shock resuscitation.
+- **WHY:** Epinephrine operates at a lower typical starting infusion range (1 to >5 mcg/min vs. norepinephrine's 5–30 mcg/min) and exerts substantially stronger beta-1 cardiac stimulation and beta-2 vasodilation alongside heavy alpha-1 constriction, altering both heart rate and vascular tone.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") explicitly warns "epinephrine not norepinephrine," contrasting norepinephrine (Levophed, 5–30 mcg/min) against epinephrine (Adrenaline, 1 to >5 mcg/min, with 5/5 alpha-1, 4/5 beta-1, and 3/5 beta-2 activity and zero dopaminergic effect). ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
 ### `SURG-001` — anesthesiology (`ENCYC`)
 - **DON'T:** NEVER administer triggering volatile anesthetic agents or succinylcholine to patients susceptible to malignant hyperthermia.
 - **WHEN:** During general anesthesia in individuals with MH susceptibility (at least six known genetic mutations—most commonly autosomal dominant RYR1—new mutations, or associated inherited myopathies such as central core disease).
@@ -635,7 +1115,7 @@
 - **WHY:** Host antibodies rapidly bind and destroy donor red blood cells upon contact, triggering a life-threatening acute hemolytic reaction from as little as a few milliliters of incompatible blood.
 - **PROOF:** Acute hemolytic transfusion reaction (AHTR), presenting within 24 hours with maximum severity in type A-to-type O incompatibility. ([source](https://en.wikipedia.org/wiki/Acute_hemolytic_transfusion_reaction))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (51)
 
 ### `SURG-023` — surgical_safety_operations (`PRIMARY`)
 - **DON'T:** Do not deploy a surgical safety checklist across a hospital or surgical system without executive CEO-level sponsorship and a joint leadership triad of surgeon, anesthesiologist, and nurse leaders.
@@ -721,6 +1201,180 @@
 - **WHY:** Payers already use automated AI to reject diagnostic requests, so removing human clinic staff eliminates the rapid manual code adjustment needed to overturn kickbacks and traps patients in an unresolvable AI-versus-AI denial loop with no human to call.
 - **PROOF:** HN Veteran jermaustin1 in 'Launch HN: Cenote (YC W25) – Back Office Automation for Medical Clinics' contrasting a sleep-study insurance kickback resolved in minutes by calling human staff against getting trapped with nobody to call when AI handles approvals on both sides. ([source](https://news.ycombinator.com/item?id=43280836))
 
+### `SURG-149` — shock_index_occult_shock (`PRIMARY`)
+- **DON'T:** NEVER dismiss early shock based on a normal-looking blood pressure without checking the Shock Index (heart rate divided by systolic blood pressure).
+- **WHEN:** When evaluating an acutely ill patient with tachycardia whose standalone systolic blood pressure has not yet overtly crashed.
+- **WHY:** Relying on systolic blood pressure alone misses compensated hypoperfusion; a Shock Index of 0.7 or above reveals occult shock before overt hypotension and end-organ infarction manifest.
+- **PROOF:** Amal Mattu (Hippo EM, '5 Common Errors in Shock') emphasized that emergency physicians routinely overlook the Shock Index (HR / SBP, normally less than 0.7) long utilized in critical care. ([source](https://www.youtube.com/watch?v=4U0K1qVcLlA))
+
+### `SURG-156` — cardiac_arrest_capnography_monitoring (`PRIMARY`)
+- **DON'T:** NEVER manage an intubated cardiac arrest resuscitation without continuous waveform end-tidal CO2 (EtCO2) monitoring running throughout the arrest.
+- **WHEN:** When conducting resuscitation and mechanical ventilation during an intubated cardiac arrest.
+- **WHY:** Without continuous waveform EtCO2 throughout the arrest, the resuscitation team loses immediate verification that the endotracheal tube remains seated and that the ventilator is successfully delivering breaths during active compressions.
+- **PROOF:** Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') stressed that continuous waveform EtCO2 must run for the entirety of the arrest, including confirming that ventilator delivery under high peak pressure limits is actually working. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-158` — intra_arrest_stemi_pci (`PRIMARY`)
+- **DON'T:** DO NOT keep a witnessed intra-arrest STEMI patient in the ED waiting for ROSC instead of transporting to the cath lab with ongoing mechanical CPR.
+- **WHEN:** A patient arrests in front of the team after a 12-lead ECG confirms an acute STEMI and a mechanical CPR device is available.
+- **WHY:** Patient recovery hinges on opening the occluded coronary vessel as rapidly as possible; delaying catheterization while waiting for ROSC wastes salvageable myocardium when continuous mechanical CPR permits PCI during active arrest.
+- **PROOF:** EMCrit ('The New Intra-Arrest from SMACCgold') noting that patients who arrest in front of you with a 12-lead-confirmed STEMI must go to the catheterization lab with mechanical CPR running. ([source](https://www.youtube.com/watch?v=jKNFAfC7tB8))
+
+### `SURG-160` — resuscitation_logistics_preparation (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on medical knowledge during pre-arrival prep without physically checking airway/monitoring gear (ETCO2, arterial line, intubation setup) and your own stress and breathing.
+- **WHEN:** Using pre-arrival lead time (30 seconds to 5 minutes) before a critically ill or crashing patient enters the resuscitation bay.
+- **WHY:** Clinicians routinely bridge diagnostic strategy poorly into physical execution, causing delays when end-tidal CO2, arterial lines, or intubation gear are unready and unchecked sympathetic stress degrades leader performance.
+- **PROOF:** Dr. Scott Weingart and Dr. Chris Hicks on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), discussing the gap between resuscitation strategy and practical logistics. ([source](https://www.youtube.com/watch?v=uDOsrjSExFY))
+
+### `SURG-161` — resuscitation_team_cognitive_briefing (`PRIMARY`)
+- **DON'T:** DO NOT plan or brief your resuscitation team beyond the immediate first 5 to 10 minutes during a pre-arrival critical care huddle.
+- **WHEN:** Conducting a 30-second to 5-minute pre-arrival team briefing for a crashing trauma, cardiac arrest, or massive GI bleed patient.
+- **WHY:** Teams in complex resuscitations have limited working-memory bandwidth; projecting downstream steps too far ahead causes cognitive overload and makes execution of immediate life-saving actions in the first 5 minutes more error-prone.
+- **PROOF:** Dr. Chris Hicks on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), detailing pre-arrival mental modeling for an incoming massive upper GI bleed in shock. ([source](https://www.youtube.com/watch?v=uDOsrjSExFY))
+
+### `SURG-162` — resuscitation_contingency_planning (`PRIMARY`)
+- **DON'T:** DO NOT initiate hemodynamic resuscitation (vascular access, volume, blood products) with only a Plan A and no pre-briefed backup contingencies.
+- **WHEN:** Scripting initial interventions for an arriving unstable patient such as massive bright-red upper GI hemorrhage in shock.
+- **WHY:** Unlike airway management, teams rarely pre-specify what to do if initial vascular access, volume, or blood fails; encountering unexpected failure in real time makes staff scatterbrained, upset, and stressed, collapsing team coordination.
+- **PROOF:** Dr. Chris Hicks on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), contrasting airway backup planning with how resuscitation teams fall apart without Plan B. ([source](https://www.youtube.com/watch?v=uDOsrjSExFY))
+
+### `SURG-165` — septic_shock_early_vasopressors (`PRIMARY`)
+- **DON'T:** NEVER withhold or delay starting norepinephrine after 1 to 3 liters of fluid in septic shock out of fear that starting a pressor commits the patient to the ICU.
+- **WHEN:** Treating an emergency department septic shock patient who remains hypotensive or hypoperfused after an initial 1 to 3 liters of fluid.
+- **WHY:** Treating norepinephrine as an irreversible ICU-escalation trigger forces clinicians to substitute excessive crystalloids for lost vascular tone; early norepinephrine often stabilizes shock so fast that fluids stop and patients wean off pressors within 6 hours to a ward bed.
+- **PROOF:** Dr. Scott Weingart on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), criticizing the false 'Damocles cutoff' surrounding ED norepinephrine initiation. ([source](https://www.youtube.com/watch?v=uDOsrjSExFY))
+
+### `SURG-180` — dsi_ketamine_dissociation_dosing (`PRIMARY`)
+- **DON'T:** DO NOT administer large upfront boluses of ketamine (> 1 mg/kg initial) for Delayed Sequence Intubation (DSI) dissociation; give 1 mg/kg, wait seconds, and only add 0.5 mg/kg if needed.
+- **WHEN:** Dissociating an agitated, combative hypoxemic patient with ketamine to allow pre-oxygenation and positioning during Delayed Sequence Intubation.
+- **WHY:** A 1 mg/kg dose reaches the brain and induces calm dissociation with preserved airway reflexes and respiratory drive within one circulatory time; oversized upfront doses confer no faster onset while triggering dose-dependent complications like profuse hypersalivation that foul laryngoscopy.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') specifies starting DSI at 1 mg/kg ketamine because full dissociation occurs within one circulatory time (seconds), whereas higher doses provoke dose-dependent hypersalivation. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-182` — resuscitation_bay_cpap_setup (`PRIMARY`)
+- **DON'T:** DO NOT rely on ICU ventilators or unfamiliar dedicated CPAP machines in the resuscitation bay for emergency CPAP pre-oxygenation when a PEEP-valved BVM over a nasal cannula is safer and simpler.
+- **WHEN:** Delivering rapid PEEP/CPAP pre-oxygenation (titrating 0 -> 5 -> 10 -> 15 cmH2O) to a patient failing a non-rebreather during DSI in a high-stress resuscitation bay.
+- **WHY:** Full ventilators and unfamiliar CPAP rigs introduce setup delays and technical configuration errors under resuscitation pressure, whereas placing a high-flow nasal cannula beneath a two-hand-sealed BVM with an exhalation PEEP valve (without squeezing the bag) delivers instant titratable CPAP and forces direct continuous observation of the patient.
+- **PROOF:** Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') states he stopped recommending resus-bay ventilators for pre-oxygenation after road-testing across many institutions revealed unacceptable technical error rates compared to a nasal cannula under a two-hand-sealed BVM with a PEEP valve. ([source](https://www.youtube.com/watch?v=yDfw95e2Qkc))
+
+### `SURG-185` — surgical_outcomes_database_analysis (`PRIMARY`)
+- **DON'T:** DO NOT equate statistical significance with clinical significance or rely on unadjusted univariate comparisons when analyzing large multi-hundred-thousand-case surgical registries.
+- **WHEN:** When evaluating retrospective perioperative outcomes in high-volume national databases such as MBSAQIP (355,675 cases across 791 centers).
+- **WHY:** Massive sample sizes render almost every variable-including minor differences in 30-day mortality or surgical site complications-statistically significant without clinical relevance, while older cohorts harbor higher BMI, GERD, and comorbidity index that confound results unless controlled via multivariate modeling.
+- **PROOF:** SAGES - Minimally Invasive Surgery Videos ('Once a patient is older than 45 years of age, morbidity and mortality is higher') explaining MBSAQIP combination variables and multivariate confounder adjustment on 355,675 cases. ([source](https://www.youtube.com/watch?v=Or2aSCtE2Lk))
+
+### `SURG-192` — surgical_consult_signal_filtering (`PRIMARY`)
+- **DON'T:** DO NOT recite every individual normal vital sign (HR, BP, RR, SpO2) or full normal electrolyte breakdown during an initial consult presentation.
+- **WHEN:** When presenting a hemodynamically stable consult patient whose baseline vital signs and basic metabolic panel are unremarkable.
+- **WHY:** Flooding the listener with uninformative normal numbers wastes scarce decision time and obscures the abnormal findings needed to narrow the differential; summarize as 'reassuring vital signs' or 'BMP within normal limits' while keeping exact numbers ready if asked.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') contrasting HR 73 / BP 118/75 / RR 12 / SpO2 98% and full BMP electrolyte dumps against targeted differential-driving reporting. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-193` — clinical_presentation_structure (`PRIMARY`)
+- **DON'T:** DO NOT jump back and forth chronologically between HPI symptoms and physical exam signs (e.g., pain -> McBurney's tenderness -> nausea -> fever) during a consult.
+- **WHEN:** When organizing and delivering a new surgical consult from initial presentation through assessment and plan.
+- **WHY:** Scrambling history and exam findings forces the chief resident or attending to mentally reconstruct the timeline and miss diagnostic cues; maintain strict linear flow from 1-line bullet -> HPI (SRNOPD) -> PMH/PSH -> Social/Family -> ROS -> Exam -> Results -> Course -> A&P.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') demonstrating how jumping between abdominal pain, McBurney's point tenderness, nausea, and fever disrupts listener flow. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-195` — preoperative_social_history (`PRIMARY`)
+- **DON'T:** DO NOT skip asking and reporting religious blood-product refusals (such as Jehovah's Witness status) or pediatric custody/living arrangements (both parents vs. foster care) in the social history.
+- **WHEN:** When taking and presenting the social history for a surgical consult or pediatric operative candidate.
+- **WHY:** Failing to surface blood-product restrictions preoperatively leaves the surgical team unprepared for difficult intraoperative transfusion and hemostasis decisions, while omitting living or foster care status obscures safe postoperative discharge and caregiver planning.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') highlighting Jehovah's Witness blood-product decisions and pediatric living/foster care situations in social history. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-196` — surgical_physical_exam_reporting (`PRIMARY`)
+- **DON'T:** DO NOT summarize the general exam as 'normal' or delay the physical exam of the consult's target body system behind unrelated exam findings.
+- **WHEN:** When reporting physical examination findings for a focused surgical consult (such as acute abdominal pain in suspected appendicitis).
+- **WHY:** Saying 'the patient looked normal' conveys zero clinical context, and delaying the target-organ exam hides urgent operative cues-such as vital-sign trends (worsening tachycardia or fluid-responsive hypotension) and whether the abdomen is soft, rigid with peritonitis, or shows McBurney's/Rovsing's signs.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') instructing trainees to replace 'normal' with vital-sign trends and lead immediately with the consult-relevant abdominal exam. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-198` — preoperative_cardiac_risk_stratification (`PRIMARY`)
+- **DON'T:** DO NOT treat asymptomatic or preserved-ejection-fraction heart failure patients as normal-risk surgical candidates based on a 30-day symptom cutoff.
+- **WHEN:** When clearing a patient with an active heart failure history (inpatient admission or two outpatient cardiology visits within 3 years) who has no symptoms within 30 days of elective noncardiac surgery.
+- **WHY:** In the >600,000-case VASQIP cohort, 87% of active heart failure patients had no symptoms within 30 days and failed to trigger the ACS risk calculator definition, yet asymptomatic patients and those with preserved LVEF still had elevated 90-day mortality (4.88% crude, adjusted OR 1.51, rising to 8.34% and OR 2.35 in severely reduced LVEF).
+- **PROOF:** Stanford Surgery talk by Ben Lerman analyzing >600,000 VA Surgical Quality Improvement Program elective noncardiac surgeries (2009–2016), showing 87% of active HF patients lacked 30-day symptoms yet still suffered elevated 90-day mortality even with preserved EF. ([source](https://www.youtube.com/watch?v=cI1SyxA_Toc))
+
+### `SURG-199` — ambulatory_surgery_patient_selection (`PRIMARY`)
+- **DON'T:** DO NOT assume low-risk ambulatory outpatient surgery eliminates excess postoperative mortality in patients with documented heart failure.
+- **WHEN:** When scheduling an ASA 3 or ASA 4 patient with documented heart failure—even if asymptomatic or with preserved ejection fraction—for a same-day ambulatory procedure without inpatient admission.
+- **WHY:** While general-population 90-day mortality after ambulatory surgery is 0.42%, heart failure patients suffer a fivefold higher crude 90-day mortality of 2% (nearly twofold adjusted odds ratio) across both symptomatic and asymptomatic/preserved-EF subgroups, with no national society guidelines governing ambulatory HF candidacy.
+- **PROOF:** Stanford Surgery talk by Ben Lerman on the VASQIP ambulatory surgery subset, where 72% of heart failure patients were ASA 3 and 23% were ASA 4 and mortality jumped fivefold despite same-day discharge. ([source](https://www.youtube.com/watch?v=cI1SyxA_Toc))
+
+### `SURG-212` — spinal_immobilization_transport (`PRIMARY`)
+- **DON'T:** DO NOT leave a trauma patient immobilized on a rigid long spine board longer than needed for extrication and initial transfer.
+- **WHEN:** Once a trauma patient with suspected spinal injury has been extricated and transferred onto a hospital stretcher or resuscitation bed.
+- **WHY:** Conflating spinal motion restriction with prolonged backboard immobilization subjects patients to high focal skin pressure over bony prominences, causing preventable pressure ulceration and pain without providing superior spinal protection after transfer.
+- **PROOF:** Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review noting that spinal motion restriction does not equal the backboard and prolonged board time causes pressure injuries. ([source](https://www.youtube.com/watch?v=zEWcNaKz5gg))
+
+### `SURG-222` — acls_atropine_dosing_ceiling (`PRIMARY`)
+- **DON'T:** DO NOT underdose Atropine at the outdated 0.5 mg bolus or exceed the maximum cumulative limit of 0.04 mg/kg or 3 mg total.
+- **WHEN:** Administering IV Atropine every 3-5 minutes for symptomatic sinus bradycardia or AV nodal block per 2020 AHA guidelines.
+- **WHY:** Using the pre-2020 0.5 mg dose underdoses symptomatic bradycardia relative to the 1 mg AHA standard, while pushing past 0.04 mg/kg or 3 mg total exceeds the safe cumulative anticholinergic ceiling without added nodal rescue.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' highlighting the 2020 AHA guideline increase from 0.5 mg to 1 mg IV every 3-5 minutes and the 0.04 mg/kg (3 mg max) total dose cap. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
+
+### `SURG-223` — acls_epinephrine_et_and_flush (`PRIMARY`)
+- **DON'T:** DO NOT administer the standard 1 mg IV/IO cardiac arrest dose of Epinephrine via an endotracheal tube or skip the 20 mL flush and extremity elevation after IV/IO pushes.
+- **WHEN:** Delivering Epinephrine (1:10,000 / 0.1 mg/mL) every 3-5 minutes during adult cardiac arrest resuscitation via IV/IO or fallback endotracheal routes.
+- **WHY:** Endotracheal uptake of Epinephrine is unreliable and requires 2-2.5 mg diluted in 10 mL normal saline rather than 1 mg, while omitting the 20 mL flush and extremity elevation leaves peripheral IV Epinephrine stalled in the limb instead of reaching central circulation.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' contrasting the 1 mg (0.1 mg/mL) IV/IO + 20 mL flush and arm elevation protocol against the 2-2.5 mg diluted in 10 mL NS endotracheal fallback. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
+
+### `SURG-224` — acls_amiodarone_flush_and_ceiling (`PRIMARY`)
+- **DON'T:** DO NOT exceed a 2.2 g cumulative 24-hour dose of Amiodarone, and DO NOT omit the D5W flush when pushing the 300 mg or 150 mg arrest boluses.
+- **WHEN:** Treating shock-refractory VF or pulseless VT after defibrillation and Epinephrine, followed by 150 mg/10-min rapid and 0.5 mg/min maintenance infusions.
+- **WHY:** Stacking repeat 300 mg and 150 mg arrest boluses with rapid 150 mg infusions and 0.5 mg/min maintenance drips without tracking totals breaches the 2.2 g/24-hour ceiling, while failing to follow arrest pushes with D5W impairs proper bolus delivery.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' specifying a D5 water flush after IV/IO Amiodarone arrest boluses and a strict 2.2 g maximum cumulative dose over 24 hours. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
+
+### `SURG-225` — acls_dopamine_escalation_and_taper (`PRIMARY`)
+- **DON'T:** DO NOT abruptly stop a Dopamine infusion without tapering slowly, and DO NOT use it first-line for bradycardia before Atropine or transcutaneous pacing.
+- **WHEN:** Managing post-cardiac arrest hypotension, fluid-refractory shock, or symptomatic bradycardia with a 5-20 mcg/kg/min Dopamine infusion.
+- **WHY:** Dopamine is a second-line therapy after Atropine or transcutaneous pacing fails and must be titrated to effect; stopping the infusion abruptly instead of tapering slowly triggers sudden loss of vasopressor/chronotropic support and rebound hypotension.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' emphasizing second-line bradycardia placement and the requirement to titrate 5-20 mcg/kg/min Dopamine to effect and taper slowly. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
+
+### `SURG-230` — iv_therapy_isotonic_overload (`PRIMARY`)
+- **DON'T:** DO NOT infuse isotonic crystalloids (normal saline or LR) in heart failure or kidney failure patients without monitoring blood pressure and lung sounds.
+- **WHEN:** Administering extracellular volume expansion to patients with underlying cardiac or renal dysfunction.
+- **WHY:** Impaired cardiac pumping or renal fluid excretion cannot clear added extracellular plasma volume, causing rapid intravascular fluid overload, hypertension, and pulmonary congestion detectable via abnormal lung sounds.
+- **PROOF:** RegisteredNurseRN (Sarah) in 'IV Fluid Types & Uses Nursing IV Therapy' highlighting fluid overload risks in heart and kidney failure and required blood pressure and lung-sound checks. ([source](https://www.youtube.com/watch?v=NmWBzezefCk))
+
+### `SURG-232` — anticoagulation_mechanism_and_lab_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT expect anticoagulants to dissolve existing clots, and DO NOT confuse PTT (heparin) with PT/INR (warfarin) during coagulation monitoring.
+- **WHEN:** Managing DVT, PE, atrial fibrillation, post-orthopedic prophylaxis, or acute coronary syndromes with heparin or warfarin.
+- **WHY:** Anticoagulants only interrupt the clotting cascade to halt clot propagation and new thrombus formation without lysing existing clots, and tracking the wrong assay (PT/INR for heparin or PTT for warfarin) fails to measure true therapeutic anticoagulation or bleeding risk.
+- **PROOF:** RegisteredNurseRN (Sarah) in 'Pharmacology Cardiovascular Drugs Nursing NCLEX Review' clarifying that anticoagulants do not bust existing clots and pairing heparin monitoring with PTT vs warfarin with PT/INR. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-235` — amiodarone_iv_infusion_safety (`PRIMARY`)
+- **DON'T:** DO NOT infuse IV amiodarone through a peripheral line without verifying central-line protocol preference, checking closely for phlebitis, and reviewing chest X-ray results.
+- **WHEN:** When initiating or maintaining intravenous amiodarone infusions for acute tachyarrhythmias.
+- **WHY:** Peripheral IV amiodarone carries a high incidence of severe infusion-site phlebitis and extravasation injury, while systemic therapy risks pulmonary toxicity that goes undetected without reviewing baseline/follow-up chest radiographs.
+- **PROOF:** RegisteredNurseRN (Pharmacology Cardiovascular Drugs Nursing NCLEX Review) noting that many protocols require central-line administration for amiodarone due to high peripheral phlebitis risk and mandate reviewing chest X-rays. ([source](https://www.youtube.com/watch?v=dSIJz81DnYk))
+
+### `SURG-244` — hypoglycemia_volume_overload_dosing (`PRIMARY`)
+- **DON'T:** DO NOT infuse D5W instead of D10W when treating severe hypoglycemia in a patient who is already fluid overloaded.
+- **WHEN:** When a volume-overloaded patient (such as heart failure or pulmonary edema) requires continuous IV dextrose for severe hypoglycemia.
+- **WHY:** Using 5% dextrose (D5W) forces double the infusion volume (e.g., 50 cc/hr vs. 25 cc/hr with D10W) to deliver the same glucose load, worsening pulmonary congestion and volume overload.
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) showing that switching from D5W at 50 cc/hr to D10W at 25 cc/hr cuts fluid delivery in half for fluid-overloaded hypoglycemic patients. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-245` — maintenance_iv_fluid_rate_selection (`PRIMARY`)
+- **DON'T:** DO NOT blindly apply the surgical 4-2-1 maintenance fluid rate rule to elderly, frail, or medically ill inpatients.
+- **WHEN:** When ordering NPO maintenance IV fluid rates for geriatric, frail, or multimorbid general-medicine inpatients.
+- **WHY:** The 4-2-1 formula produces high hourly fluid rates calibrated for young, resilient surgical physiology, but overwhelms compromised cardiac and renal reserve in frail medical patients, precipitating acute volume overload and heart failure.
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) warning that the 4-2-1 rule suits young healthy surgical patients but causes volume overload in elderly/frail medical patients, who should start around 50-75 cc/hr instead. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-246` — inpatient_fluid_order_stewardship (`PRIMARY`)
+- **DON'T:** NEVER order continuous maintenance IV fluids (such as 125 cc/hr) without explicitly programming a hard end time (10, 12, or 24 hours).
+- **WHEN:** When placing initial maintenance IV fluid orders on hospital admission or for temporary NPO status.
+- **WHY:** Open-ended maintenance orders are routinely forgotten across shift changes and multi-day stays, silently accumulating up to +20 liters of positive fluid balance that causes severe generalized edema and iatrogenic heart failure.
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) recounting patients left on open-ended 125 cc/hr fluids for 5 days ending up +20 L positive with severe edema and heart failure, urging 10-24h end times on every order. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-247` — inpatient_mobility_delirium_prevention (`PRIMARY`)
+- **DON'T:** DO NOT tether elderly or mobile patients to continuous 10-hour maintenance IV drips when a 500 mL (for frail/elderly) to 1 L bolus achieves the hydration target.
+- **WHEN:** When hydrating elderly, frail, or ambulatory hospitalized patients or testing fluid responsiveness in mild hypotension.
+- **WHY:** Continuous IV pole tethering restricts ambulation, accelerates inpatient physical deconditioning, acts as a direct trigger for hospital-acquired delirium, and loses the immediate fluid-responsiveness diagnostic feedback provided by a 500 mL bolus.
+- **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) advising boluses (500 cc in elderly/frail) over 10-hour 100 cc/hr drips because IV tethering restricts mobility, causes deconditioning, and drives hospital-acquired delirium. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-254` — icu_vasopressor_receptor_selection (`PRIMARY`)
+- **DON'T:** DO NOT select pure alpha-1 phenylephrine (Neo-Synephrine, 20–200 mcg/min) when the patient requires beta-1 cardiac contractility and heart-rate support alongside vasoconstriction.
+- **WHEN:** When choosing a vasopressor for hypotensive shock where myocardial contractility or heart-rate augmentation is needed in addition to vascular tone.
+- **WHY:** Because phenylephrine is almost purely alpha-1 selective with virtually no beta-1 or beta-2 activity, it raises upstream arterial back-pressure solely through arteriolar constriction without increasing cardiac output, risking reduced end-organ blood flow.
+- **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") rates phenylephrine (Neo-Synephrine, 20–200 mcg/min) as 5/5 pure alpha-1 stimulation that "doesn't do much else," contrasting it with norepinephrine (Levophed), which adds beta-1 cardiac stimulation to alpha-1 vasoconstriction. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
 ### `SURG-018` — airway_and_critical_care (`ENCYC`)
 - **DON'T:** DO NOT leave enteral tube feeding or oral intake unprotected in patients with decreased consciousness, dysphagia, alcoholism, or poor oral health.
 - **WHEN:** Patients with impaired consciousness, swallowing disorders, alcoholism, poor oral hygiene, or active tube feeding, particularly in elderly or nursing-home populations.
@@ -769,7 +1423,7 @@
 - **WHY:** Small peripheral veins suffer direct chemical/physical harm from high-risk infusions and lack the caliber and central flow needed for large-volume resuscitation or accurate central venous pressure and central venous oxygen saturation measurement, necessitating 15–30 cm central catheters (internal jugular, subclavian, axillary, femoral, or PICC).
 - **PROOF:** Peripheral vascular injury and resuscitation/monitoring failure requiring 15–30 cm central venous catheters in central veins. ([source](https://en.wikipedia.org/wiki/Central_venous_catheter))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (15)
+## Tier B — Behavioral, Cognitive & Social Mechanics (19)
 
 ### `SURG-127` — inpatient_safety_advocacy (`PRIMARY`)
 - **DON'T:** NEVER leave a hospitalized patient without a dedicated, alert family member or advocate actively auditing drugs, dosages, and diagnoses.
@@ -782,6 +1436,30 @@
 - **WHEN:** When busy clinicians use ambient AI scribes across back-to-back patient visits where most generated notes appear accurate on a quick glance.
 - **WHY:** A streak of mostly accurate AI notes lulls distracted clinicians into rubber-stamping charts without close verification, guaranteeing that sporadic fabricated diagnoses or severe transcription errors slip straight into the permanent medical record.
 - **PROOF:** HN Veteran Herodotus38 in 'Error by AI scribe during medical appointment leaves patient devastated' diagnosing the automation-complacency trap where clinicians stop reviewing AI scribe output closely after strings of clean notes. ([source](https://news.ycombinator.com/item?id=49294441))
+
+### `SURG-163` — resuscitation_cognitive_checkpoints (`PRIMARY`)
+- **DON'T:** DO NOT tell a resuscitation team what clinical course to expect without setting explicit failure thresholds and a deliberate 5-minute cognitive rally point.
+- **WHEN:** Leading a pre-briefed resuscitation team through the initial minutes of an unstable critical care case.
+- **WHY:** When a leader scripts expected physiology, team members anchor to that narrative and stop thinking outside it; without pre-defined failure criteria and a mandatory 5-minute stop-and-rethink checkpoint, the team persists in a failing plan.
+- **PROOF:** Dr. Chris Nixon and Dr. Chris Hicks on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), discussing leader-induced cognitive bias and 5-minute rally points. ([source](https://www.youtube.com/watch?v=uDOsrjSExFY))
+
+### `SURG-191` — surgical_consult_delivery (`PRIMARY`)
+- **DON'T:** DO NOT read a patient presentation word-for-word from a written script; limit notes to brief bullet points and reference numbers.
+- **WHEN:** When delivering a new patient or emergency department consult presentation on rounds or to a surgical attending.
+- **WHY:** Keeping your head buried in a script produces a jumbled, robotic delivery that signals you do not actually know the patient's story, eroding the attending's and patient's confidence in your clinical command.
+- **PROOF:** Dr. Eric Pearson (citizensurgeon, 'How to Present a Patient: What Your Attending Wants to Hear') imitating a trainee reading a 77-year-old RUQ pain presentation straight off paper. ([source](https://www.youtube.com/watch?v=bZru9zdh84s))
+
+### `SURG-200` — surgical_mm_conference_review (`PRIMARY`)
+- **DON'T:** DO NOT present a surgical complication at Morbidity & Mortality conference by deflecting blame onto downstream ICU delays while omitting index surgical errors or handoffs.
+- **WHEN:** When presenting a bad postoperative outcome in a critically ill surgical patient during a multidisciplinary Morbidity & Mortality conference attended by both surgeons and intensivists.
+- **WHY:** Presenting a depersonalized narrative that blames downstream ICU delays while ignoring potential technical errors during the original operation and handoff breakdowns destroys credibility in the room ("lands like a lead balloon") and blocks root-cause learning across teams.
+- **PROOF:** Dr. Alex Schwed (trauma surgeon and surgical intensivist at Harbor-UCLA) on Scalpel and Sword Ep83, recounting a trainee's depersonalized M&M presentation blaming ICU delays that omitted a possible index technical error and poor handoff quality. ([source](https://www.youtube.com/watch?v=y97UjyaGia4))
+
+### `SURG-219` — acls_adenosine_patient_counseling (`PRIMARY`)
+- **DON'T:** NEVER administer Adenosine to an awake SVT patient without first warning them that their heart will briefly stop and pause.
+- **WHEN:** Preparing an alert patient with a 180 bpm supraventricular tachycardia for rapid IV Adenosine conversion.
+- **WHY:** Adenosine abruptly drops the heart rate from roughly 180 bpm to 0 in a split second; without prior warning, the sudden pause makes the patient believe their heart has permanently stopped and they are dying, triggering severe acute panic.
+- **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' explaining why clinicians must prepare awake SVT patients before the split-second 180-to-0 bpm heart rate drop. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
 
 ### `SURG-027` — anesthesiology (`ENCYC`)
 - **DON'T:** DO NOT rely on bispectral index (BIS) monitoring as proven protection against accidental awareness during general anesthesia.

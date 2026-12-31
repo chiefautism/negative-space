@@ -1,9 +1,9 @@
-# Film, Photography & Data Viz (`172` constraints)
+# Film, Photography & Data Viz (`244` constraints)
 
 > 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (50)
 
 ### `VIS-075` — film_distribution_secondary_liability (`PRIMARY`)
 - **DON'T:** DO NOT operate a BitTorrent tracker or indexing website linking to unauthorized film or TV swarms under the assumption that never hosting video files shields you from liability.
@@ -149,6 +149,36 @@
 - **WHY:** Matching incident and reflection angles bounce direct specular glare straight into the B-camera lens, creating harsh reflections and clipping facial skin highlights that do not appear in the A-cam wide shot.
 - **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') detailing an on-set mistake from his documentary where placing the B-cam at 45° opposite a 45° light caused harsh reflections and clipped highlights on the subject. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
 
+### `VIS-178` — dataviz_geometric_encoding_integrity (`PRIMARY`)
+- **DON'T:** NEVER publish "number decoration" bar charts whose bar heights or visual geometry are arbitrary and disconnected from the printed numbers.
+- **WHEN:** When adding bar charts or quantitative graphics to reports, slide decks, or survey summaries to look data-driven.
+- **WHY:** Viewers subconsciously equate chart geometry with scientific evidence and trust, so rendering a 0% bar at the same height as 56.9% creates a visualization non sequitur that actively deceives readers.
+- **PROOF:** Michael Carell (Tableau) analyzing a UC Santa Barbara student drug-use bar chart where 0% and 56.9% share identical bar heights, citing Moritz Stefaner's "number decorations". ([source](https://www.youtube.com/watch?v=IFA-3uXEcb0))
+
+### `VIS-179` — dataviz_axis_scale_consistency (`PRIMARY`)
+- **DON'T:** DO NOT decouple individual data point coordinates from the chart's shared y-axis scale or misalign markers against gridlines.
+- **WHEN:** When authoring, annotating, or manually editing line charts and time-series graphics for publication.
+- **WHY:** Isolated encoding breakages—such as plotting 8.6% at the 9.0% mark—blend into an otherwise valid-looking trendline and distort the perceived trajectory while remaining nearly invisible at a glance.
+- **PROOF:** Michael Carell (Tableau) auditing a 2009 Fox News unemployment line chart where 8.6% aligns with 9.0% and 9.2% breaks the y-axis visual encoding. ([source](https://www.youtube.com/watch?v=IFA-3uXEcb0))
+
+### `VIS-183` — dataviz_simpsons_paradox_aggregation (`PRIMARY`)
+- **DON'T:** NEVER draw comparative conclusions from a single aggregated summary chart without disaggregating the data across underlying subgroups or time periods.
+- **WHEN:** When comparing rates, averages, or performance rankings pooled across unequal cohorts, seasons, or confounding segments.
+- **WHY:** Simpson's Paradox can completely invert a ranking upon aggregation—making one entity appear better overall even when the other outperforms it in every subgroup—and the reversal is 100% invisible in the single chart.
+- **PROOF:** Michael Carell (Tableau) demonstrating Simpson's Paradox with mid-90s Derek Jeter vs. David Justice batting averages where the single aggregated chart conceals subgroup reversal. ([source](https://www.youtube.com/watch?v=IFA-3uXEcb0))
+
+### `VIS-187` — statistical_exploratory_dataviz (`PRIMARY`)
+- **DON'T:** DO NOT rely on summary statistics (mean, variance, correlation, or regression slope) alone without plotting the raw data points.
+- **WHEN:** When analyzing or comparing quantitative datasets before drawing conclusions, fitting regressions, or reporting trends.
+- **WHY:** Completely distinct data geometries—including non-linear curves or flat distributions driven by a single extreme outlier—produce identical summary metrics and regression equations, causing analysts to treat fundamentally different phenomena as equivalent.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) demonstrating Francis Anscombe's 1973 quartet, where four 11-point datasets share identical X mean (9), Y mean (7.5), r (~0.82), and regression line (Y = 3 + 0.5X) despite being a noisy line, a smooth curve, an outlier-skewed line, and an uncorrelated vertical stack with one extreme point. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-196` — graphical_integrity_bar_axes (`PRIMARY`)
+- **DON'T:** NEVER start a bar or column chart's quantitative axis at a non-zero baseline.
+- **WHEN:** When plotting bar or column charts where mark length represents absolute quantitative magnitude.
+- **WHY:** Because viewers judge bar charts by relative bar length, truncating the axis at a non-zero value mathematically multiplies the apparent percentage difference—turning a modest 10% gain into an illusory 3x jump (Lie Factor = 20 instead of ~1).
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) demonstrating Tufte's Lie Factor: plotting a 10% sales increase (100 to 110) on a bar chart starting at 95 turns bars into 5 vs. 15 units, creating a 200% visual jump and a Lie Factor of 20. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
 ### `VIS-001` — camera_optics (`ENCYC`)
 - **DON'T:** DO NOT image sharp dark-to-bright luminance boundaries through uncorrected dispersive refractive lens elements.
 - **WHEN:** Scenes containing high-contrast edges between dark and bright regions captured with transparent refractive optics.
@@ -275,7 +305,7 @@
 - **WHY:** Flicker detectability shifts with seven distinct parameters (modulation frequency, modulation depth, mean/peak intensity, wavelength, retinal photoreceptor distribution, light/dark adaptation, and age/sex/fatigue), so a rate steady under one condition flickers under another.
 - **PROOF:** Critical flicker frequency (CFF) 7-parameter dependence ([source](https://en.wikipedia.org/wiki/Flicker_fusion_threshold))
 
-## Tier A — Empirical Failure Modes & Postmortems (121)
+## Tier A — Empirical Failure Modes & Postmortems (171)
 
 ### `VIS-041` — snow_flash_background_contrast (`PRIMARY`)
 - **DON'T:** DO NOT use on-axis camera flash to photograph falling snow when aiming downward at the ground or shooting against a close background.
@@ -907,6 +937,306 @@
 - **WHY:** Compressed drone codecs retain minimal highlight headroom once clipped, so Highlight Recovery only pulls back modest tonal texture rather than delivering raw-like dynamic range restoration.
 - **PROOF:** Darren Mostyn ("How to Fix Exposure Changes EASILY - Pro Tutorial for Beginners [part 1]") explicitly cautions while dialing Highlight Recovery on a real broadcast drone shot that it is drone footage so you will not get amazing results, only a modest improvement in detail. ([source](https://www.youtube.com/watch?v=Wr_fiAxq-sE))
 
+### `VIS-177` — bi_tool_default_encodings (`PRIMARY`)
+- **DON'T:** DO NOT trust a BI or spreadsheet tool's default chart settings (such as Microsoft Excel's default 32% y-axis start) without inspecting how they encode your question.
+- **WHEN:** When generating standard bar or line charts in Tableau, Microsoft Excel, or other BI tools for analytical reports.
+- **WHY:** Visualization acts as a man-in-the-middle between raw stored data and the viewer's brain; software defaults like Excel's 32% baseline silently exaggerate small differences even without malicious intent.
+- **PROOF:** Michael Carell (Tableau Research Scientist, "Lies, Distortions, and Misrepresentations in Visualization") showing Microsoft Excel defaults a Bush tax-cut bar chart y-axis to 32%. ([source](https://www.youtube.com/watch?v=IFA-3uXEcb0))
+
+### `VIS-180` — dataviz_bar_chart_baseline (`PRIMARY`)
+- **DON'T:** NEVER truncate a bar chart's y-axis away from zero (such as starting at 34%) when comparing quantities across categories.
+- **WHEN:** When plotting categorical bar charts where bar height encodes absolute magnitudes or percentage-point comparisons.
+- **WHY:** Bar charts encode value through proportional bar height from baseline; starting the y-axis at 34% makes a modest 5-percentage-point tax-rate shift look visually six times taller, grossly inflating perceived impact.
+- **PROOF:** Michael Carell (Tableau) contrasting a Fox News Bush tax-cut bar chart starting at 34% (making the right bar 6x taller) against a zero-baseline Tableau plot showing only a 5% change. ([source](https://www.youtube.com/watch?v=IFA-3uXEcb0))
+
+### `VIS-181` — dataviz_line_chart_zero_baseline_trap (`PRIMARY`)
+- **DON'T:** NEVER blindly force a zero baseline onto a line chart of bounded physical metrics (like global average temperature in Fahrenheit) where zero is non-viable.
+- **WHEN:** When charting small, high-consequence variations in metrics whose meaningful operating band sits far from zero (e.g., 0°F to 110°F climate temperatures).
+- **WHY:** Anchoring at an extreme zero compresses a few degrees of catastrophic change into an apparently flat, invisible line—technically obeying "always start at zero" while hiding the real trend.
+- **PROOF:** Michael Carell (Tableau) dissecting National Review's deleted "only climate change graph you'll ever need" starting at 0°F vs. a non-zero Tableau chart revealing the warming trend. ([source](https://www.youtube.com/watch?v=IFA-3uXEcb0))
+
+### `VIS-184` — dataviz_legend_label_typography (`PRIMARY`)
+- **DON'T:** DO NOT style chart legends or data labels with mixed colors, bolding, varying font sizes, decorative textures, heavy shading, or novelty fonts.
+- **WHEN:** When formatting legends, axis annotations, and data labels on bar, line, or pie charts.
+- **WHY:** Non-uniform typography, bolding, and decorative textures act as chart junk that hijacks visual attention, forcing readers to parse stylistic noise instead of the underlying quantitative patterns.
+- **PROOF:** Erik B ("Edward Tufte Principles" lecture) showing over-the-top chart-junk examples and specifying standardized plain text without coloring, bolding, or size distractions for legends and labels. ([source](https://www.youtube.com/watch?v=UuL6wPGTJZQ))
+
+### `VIS-185` — dataviz_label_legibility_threshold (`PRIMARY`)
+- **DON'T:** NEVER shrink chart annotations, legend entries, or data labels so small that the creator or viewer cannot effortlessly read them.
+- **WHEN:** When fitting dense labels, multi-series legends, or category names into constrained chart layouts.
+- **WHY:** Undersized typography breaks comprehension at the point of reading—even the author cannot decode the text—turning encoded values into unreadable visual clutter.
+- **PROOF:** Erik B ("Edward Tufte Principles" lecture) hitting an illegible miniature label in his own chart-junk example ("even I can't even read it and it's so small"). ([source](https://www.youtube.com/watch?v=UuL6wPGTJZQ))
+
+### `VIS-186` — dataviz_data_ink_ratio (`PRIMARY`)
+- **DON'T:** DO NOT spend chart ink on static, redundant visual elements that fail to change in response to variation in the underlying numbers.
+- **WHEN:** When designing the structural layout, borders, gridlines, and fills of quantitative graphics such as bar charts.
+- **WHY:** Redundant non-data ink lowers the data-ink ratio and obscures the non-erasable core of the graphic, burying actual data variation beneath motionless visual decoration.
+- **PROOF:** Erik B ("Edward Tufte Principles" lecture) citing Edward Tufte's data-ink ratio principle that data ink is the non-erasable, non-redundant core arranged in response to numerical variation. ([source](https://www.youtube.com/watch?v=UuL6wPGTJZQ))
+
+### `VIS-188` — bi_data_modeling_granularity (`PRIMARY`)
+- **DON'T:** DO NOT aggregate quantitative measures (such as sum of sales or profit) without first verifying the row-level granularity of the dataset and view.
+- **WHEN:** When building aggregations or calculated metrics across multi-level relational tables in Tableau or Power BI.
+- **WHY:** Summing or averaging across joins or rolled-up tables without knowing whether each row represents an order line, an order, a customer, or a month silently inflates totals or miscomputes ratios across mismatched grain counts.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) contrasting the Superstore dataset's granularities—10,000 order-line rows vs. 5,000 orders vs. 800 customers vs. 48 months—and warning to always verify granularity before aggregating. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-189` — tableau_shelf_mechanics (`PRIMARY`)
+- **DON'T:** DO NOT interpret blue vs. green pills in Tableau as indicating Dimension vs. Measure rather than Discrete vs. Continuous.
+- **WHEN:** When dragging date or numeric fields onto Tableau's Rows, Columns, or Marks shelves to build headers or axes.
+- **WHY:** Confusing discrete/continuous with dimension/measure leads analysts to misconfigure date fields—producing fragmented per-month header panes when a continuous trend axis is needed, or unwanted aggregated axes instead of categorical slices.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) explaining that the exact same Order Date field can be either a blue discrete pill (headers/separate panes) or a green continuous pill (single flowing axis), and explicitly noting pill color does not directly indicate dimension or measure. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-190` — executive_kpi_dashboard_design (`PRIMARY`)
+- **DON'T:** DO NOT display a KPI card or gauge metric without an explicit target threshold or prior-period comparison benchmark.
+- **WHEN:** When designing executive KPI summary cards or performance gauges in Tableau or Power BI dashboards.
+- **WHY:** Without a concrete benchmark or previous-period baseline, decision-makers cannot determine whether the reported number represents healthy performance or an operational failure, stripping the metric of actionability.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) stating "profit margin should be at least 12%. A KPI without its target is just a number" and advising KPI cards with targets/prior-period comparisons instead of contextless gauges. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-194` — visual_encoding_channel_accuracy (`PRIMARY`)
+- **DON'T:** DO NOT encode nominal categorical data with size or lightness saturation, and DO NOT encode primary quantities with color hue.
+- **WHEN:** When mapping nominal, ordinal, and quantitative fields to position, length, area, size, saturation, or hue on the Marks card.
+- **WHY:** Using size or saturation for unordered categories falsely implies magnitude ranking, while encoding key quantitative metrics with hue forces readers onto the least accurate perceptual channel where numerical differences cannot be decoded reliably.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) citing Cleveland & McGill (1984) and Mackinlay (1986), ranking position on a common scale and length highest for quantities and color hue dead last, while assigning sales to bar length and profit to color. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-195` — chart_selection_comparison (`PRIMARY`)
+- **DON'T:** DO NOT use pie charts or unsorted bar charts when the reader needs to compare or rank magnitudes across categories.
+- **WHEN:** When comparing close numerical values (e.g., 21 vs. 20) or ranking items across categories in Tableau or Power BI.
+- **WHY:** Pie charts encode data via angle and area rather than length on a common baseline, rendering small value differences visually indistinguishable, while unsorted bars force viewers to mentally reorder bars across non-adjacent positions.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) comparing a 5-slice pie chart—where viewers cannot tell whether slice B exceeds slice C—against a sorted bar chart that immediately separates 21 from 20 on a common baseline. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-197` — graphical_integrity_3d_distortion (`PRIMARY`)
+- **DON'T:** DO NOT add 3D perspective, depth extrusions, or fake side walls to pie charts or bar charts.
+- **WHEN:** When formatting comparison or part-to-whole charts in BI tools or executive slide decks.
+- **WHY:** 3D perspective adds extra extruded surface area to foreground slices and foreshortens rear bars, violating proportionality between mark area and underlying data value and causing viewers to overestimate foreground categories.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) explaining Tufte's area-proportionality rule: "3D effects break this. The front slice gains a fake side wall and looks bigger than it is" and explicitly advising "Avoid 3D bars." ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-198` — dual_axis_scale_integrity (`PRIMARY`)
+- **DON'T:** DO NOT build dual-axis line charts with unsynchronized scales for same-unit metrics or mismatched scales that imply false causation.
+- **WHEN:** When overlaying two quantitative series on shared horizontal time or category axes in Tableau or Power BI.
+- **WHY:** Independent axis ranges allow arbitrary vertical stretching or compression, fabricating intersections, parallel movements, or apparent causal links between unrelated metrics—or distorting comparisons when both axes share the same unit.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) on Tufte's graphical integrity Rule 3: warning that stretching one axis on an unsynchronized dual-axis chart lets authors make two lines appear to move together or apart at will and imply spurious causation. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-199` — chart_selection_composition_trends (`PRIMARY`)
+- **DON'T:** NEVER use pie charts to show trends over time, and DO NOT exceed five slices in a single pie or donut chart.
+- **WHEN:** When visualizing part-to-whole composition or tracking metric changes across sequential time periods.
+- **WHY:** Multiple slices beyond five exceed working memory and create unreadable slivers, while using separate pies across time destroys Gestalt continuity so the eye cannot perceive slopes, inflection points, or cumulative trends.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations, Chapter 5) explicitly stating "a single pie or donut with at most five slices. Avoid many slice pies and stacked areas with many series" and "Never pie charts over time." ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-200` — distribution_reporting_integrity (`PRIMARY`)
+- **DON'T:** NEVER report or plot a sample average without displaying its underlying distribution or spread.
+- **WHEN:** When summarizing operational metrics such as delivery times, order values, or latencies for stakeholders.
+- **WHY:** A bare mean conceals skewness, long tails, bimodal splits, and extreme outliers (such as mostly small orders alongside a long tail of large ones), causing teams to misjudge typical performance and tail risk.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations, Chapter 5) issuing the explicit rule "Never show an average without its spread," illustrating skewed 300-order distributions and 15-point box-and-whisker quartiles (Q1 to Q3). ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-201` — geospatial_choropleth_design (`PRIMARY`)
+- **DON'T:** DO NOT use a filled choropleth map to plot raw total counts across geographic regions of unequal size.
+- **WHEN:** When mapping regional totals (e.g., total sales, population, or incident counts) across states, counties, or countries.
+- **WHY:** Choropleth polygons encode values over land area, so geographically large but low-density regions visually dominate the map by sheer square mileage, misleading viewers into mistaking physical area for high count volume.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations, Chapter 5) instructing to use filled choropleths for rates and symbol maps for counts, warning: "Avoid a choropleth of raw totals because big regions look important just for being big." ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-202` — histogram_distribution_binning (`PRIMARY`)
+- **DON'T:** DO NOT plot histograms with overly coarse (2–3 bins) or overly fine (60+ bins) binning on medium-sized datasets (~300 points).
+- **WHEN:** When creating binned distribution histograms via Tableau "Create -> Bins" or Power BI "Groups -> Bin" on hundreds of records.
+- **WHY:** Too few bins over-smooth the distribution and erase skewness or multimodality into a single block, while too many bins leave sparse counts per bucket that fragment the curve into meaningless spiky noise.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) demonstrating 300 order values in Tableau/Power BI bins: 2–3 bins collapse the shape into one lump, 60 bins turn into spiky noise, whereas 10–15 bins reveal the true right-skewed tail. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-203` — bi_chart_selection_workflow (`PRIMARY`)
+- **DON'T:** DO NOT choose a chart type from a BI tool's visual gallery before identifying the core analytical question (comparison, composition, distribution, relationship, trend, or geography).
+- **WHEN:** When starting a new visualization in Tableau or Power BI after connecting to a data source.
+- **WHY:** Picking decorative or familiar gallery visuals first forces data into mismatched encoding channels (e.g., choropleths for counts or pies for time series), obscuring the actual analytical relationship and distorting viewer interpretation.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations, Chapter 5) stating the golden rule: "choose the chart from the analytical question, not from the chart gallery." ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-204` — short_film_contest_ideation (`PRIMARY`)
+- **DON'T:** NEVER build a short film or contest submission around the first premise or plot beat that pops into your head.
+- **WHEN:** During scriptwriting and story ideation for short-film contests or audience-facing narrative twists.
+- **WHY:** The first obvious idea that occurs to you is typically shared by the audience and roughly 100+ competing entrants, yielding predictable story turns and indistinguishable contest submissions.
+- **PROOF:** Film Riot (Ryan Connolly) reviewing thousands of short-film contest submissions and finding scores of near-identical entries from filmmakers who went with their first idea. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-205` — dialogue_timeline_crossfades (`PRIMARY`)
+- **DON'T:** DO NOT leave hard zero-length butt-cuts between adjacent audio clips without adding a very short crossfade across the edit point.
+- **WHEN:** Whenever splicing adjacent audio or dialogue clips together on an NLE timeline.
+- **WHY:** Discontinuities at hard clip boundaries produce sharp, audible digital popping artifacts on playback that immediately degrade the perceived production value of the cut.
+- **PROOF:** Film Riot on post-production audio errors seen even in pro work, demonstrating audible pops on dialogue cuts fixed by adding a short crossfade between clips. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-206` — audio_effects_clip_vs_track (`PRIMARY`)
+- **DON'T:** DO NOT place audio processing effects onto individual timeline clips instead of the whole track when cutting between dialogue segments.
+- **WHEN:** When applying EQ, compression, or other audio effects across spliced dialogue or production-audio cuts in an NLE.
+- **WHY:** Applying effects per clip rather than on the full track creates mismatched processing states at edit boundaries and exaggerates audible pops between adjacent audio clips.
+- **PROOF:** Film Riot audio editing breakdown noting that clip-level effects exaggerate audible audio pops across clip-to-clip cuts compared to track-level effects. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-207` — stereo_channel_qc_dslr (`PRIMARY`)
+- **DON'T:** DO NOT finalize a video edit with DSLR or single-mic audio left on only one stereo channel without checking on headphones and applying a channel-fill effect (e.g., Fill Right with Left in Premiere).
+- **WHEN:** When editing audio recorded on DSLRs or dual-channel cameras and performing final mix QC before export.
+- **WHY:** Single-channel recordings panned hard to one side often slip past casual speaker checks but sound jarring and broken to headphone viewers when dialogue plays in only one ear.
+- **PROOF:** Film Riot citing DSLR-recorded edits delivered even at pro levels with audio playing only from one side, fixed in Premiere via Fill Right with Left and verified with headphones. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-209` — scene_transition_preplanning (`PRIMARY`)
+- **DON'T:** DO NOT patch unplanned scene transitions in post-production with a generic fade to black because visual bridge shots were never planned before shooting.
+- **WHEN:** During pre-production shot listing and post-production assembly between scenes that shift location, time of day, or emotion.
+- **WHY:** Without pre-planned visual bridge shots that carry story information across the shift, resorting to a fade to black interrupts immersion and feels like cutting to a commercial break.
+- **PROOF:** Film Riot contrasting unplanned fade-to-black cuts ("feels like cutting to commercial") with pre-planned bridges in "There Comes a Knocking" (night establishing shot -> wine glass -> character). ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-214` — short_film_opening_credits (`PRIMARY`)
+- **DON'T:** DO NOT display Hollywood feature-style opening credits ("Written and Directed by" or unknown actor billing) over the start of a short film.
+- **WHEN:** When assembling the title and credit placement for an independent short film free of guild/studio billing contracts.
+- **WHY:** Front-loading unknown cast and crew names wastes the critical opening seconds meant to pull viewers into the story world and signals amateur mimicry rather than confident storytelling.
+- **PROOF:** Film Riot explaining that feature opening credits exist mainly for contractual obligations and make short films feel small when placed before the hook. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-215` — story_ruthless_shot_cutting (`PRIMARY`)
+- **DON'T:** DO NOT keep a visually impressive shot, lingering hold, or entire scene in your edit simply because you love how cinematic it looks if it does not advance the story.
+- **WHEN:** During rough-cut and fine-cut assembly when deciding shot durations and scene retention.
+- **WHY:** Holding onto shots or scenes for visual vanity rather than narrative function bloats runtime, stalls momentum, and makes the entire piece feel sluggish to fresh viewers.
+- **PROOF:** Film Riot identifying "being in love with a shot" and dwelling too long on favorite frames as a primary cause of sluggish pacing across new and pro edits. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-216` — scene_entry_exit_trimming (`PRIMARY`)
+- **DON'T:** DO NOT enter a scene on setup choreography (like fetching a bottle or walking into a room) or linger after the plot info and character beat have landed.
+- **WHEN:** When establishing edit in-points and out-points for narrative scenes.
+- **WHY:** Showing mundane arrival and wind-down business dilutes scene tension and pads runtime; entering late and exiting early preserves forward narrative energy.
+- **PROOF:** Film Riot citing "There Comes a Knocking" where they skipped showing the character get the wine bottle or set up, cutting straight to the beat and cutting out immediately once done. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-217` — dialogue_pacing_and_overlaps (`PRIMARY`)
+- **DON'T:** DO NOT cut dialogue scenes strictly line-then-cut with uniform dead pauses between speakers instead of tightening gaps and overlapping audio across reactions.
+- **WHEN:** When editing multi-line conversational exchanges in shot-reverse-shot or multi-angle coverage.
+- **WHY:** Cutting mechanically only after each line ends leaves unnatural gaps and makes the editor's hand visible; tightening turns and overlapping audio mirrors real room attention and keeps rhythm alive.
+- **PROOF:** Film Riot contrasting a stiff line-then-cut dialogue edit against a tightened, overlapping-audio cut where character reactions pull the camera's attention. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-218` — dialogue_mix_prioritization (`PRIMARY`)
+- **DON'T:** NEVER allow music, risers, ambience, or sound effects to compete with dialogue or voiceover clarity and front-of-mix placement.
+- **WHEN:** When balancing stems and layering sound design under spoken dialogue or voiceover.
+- **WHY:** Dialogue carries narrative meaning and emotion; once background layers mask vocal intelligibility or push voice back in the mix, viewers lose comprehension and every other layer loses purpose.
+- **PROOF:** Haziq Visuals ("I Spent 30 Days Mastering Cinematic Sound Design") emphasizing that voice is the spine of the story and must never fight the mix. ([source](https://www.youtube.com/watch?v=A0f76jZsg-k))
+
+### `VIS-219` — scene_ambience_bedding (`PRIMARY`)
+- **DON'T:** DO NOT leave scenes without a low-level environmental ambience bed (wind, distant traffic, water, room air) or push that ambience loud enough to draw conscious notice.
+- **WHEN:** During initial sound-design layering once dialogue and music are placed on the timeline.
+- **WHY:** Omitting subtle spatial ambience leaves cuts feeling sterile and fake, while mixing ambience too high pulls conscious attention away from the story and dialogue.
+- **PROOF:** Haziq Visuals noting that ambience is the invisible glue meant to be felt rather than heard, and removing it makes a scene suddenly feel empty, artificial, and dead. ([source](https://www.youtube.com/watch?v=A0f76jZsg-k))
+
+### `VIS-220` — foley_environmental_grounding (`PRIMARY`)
+- **DON'T:** DO NOT omit grounded environmental Foley sounds (footsteps, cloth movement, door latches, object handling) beneath your ambience and score.
+- **WHEN:** When building the secondary world-sound layer for characters moving and handling props on screen.
+- **WHY:** Visual actions such as walking, opening doors, or touching objects without matching physical sound cues break subconscious realism and make the world feel hollow.
+- **PROOF:** Haziq Visuals detailing how environmental world sounds do not demand conscious attention, yet without them the physical reality of a scene collapses. ([source](https://www.youtube.com/watch?v=A0f76jZsg-k))
+
+### `VIS-221` — dynamic_silence_contrast (`PRIMARY`)
+- **DON'T:** NEVER run sound design, risers, and music at continuous high loudness across a sequence without carving out quiet moments or silence for contrast.
+- **WHEN:** When pacing sound-design dynamics, risers, and impact transitions across high-energy or emotional sequences.
+- **WHY:** Sustained wall-to-wall loudness fatigues the ear and flattens dynamic range, robbing major impacts, risers, and emotional shifts of all dramatic weight.
+- **PROOF:** Haziq Visuals warning that silence is contrast rather than emptiness—"if everything is loud, nothing feels powerful"—and quiet beats make returning hits land harder. ([source](https://www.youtube.com/watch?v=A0f76jZsg-k))
+
+### `VIS-222` — action_editing_eye_trace (`PRIMARY`)
+- **DON'T:** DO NOT shift the primary subject's screen coordinates across cuts during fast action sequences (<1.8s per shot, especially in anamorphic frames).
+- **WHEN:** Editing rapid action or chase sequences where individual shots last under 1.8 seconds or less than 1 second.
+- **WHY:** When shots last under 1.8 seconds on a wide or anamorphic frame, the viewer's eye cannot finish scanning to relocate a moved subject before the next cut, causing spatial disorientation and missed action.
+- **PROOF:** DP John Seale (via StudioBinder Shot List Ep. 10) on 'Mad Max: Fury Road', noting George Miller constantly directed 'Put the crosshairs on her nose' so viewers' eyes never had to shift across anamorphic cuts under 1.8 seconds. ([source](https://www.youtube.com/watch?v=FVR8zz8ci2k))
+
+### `VIS-223` — dialogue_and_exposition_split_edits (`PRIMARY`)
+- **DON'T:** DO NOT lock every dialogue or exposition cut to a simultaneous audio-and-video hard cut that keeps visuals trapped on talking heads.
+- **WHEN:** Cutting multi-person conversations, reaction beats, or scenes where characters explain a multi-step plan.
+- **WHY:** Simultaneous hard cuts make dialogue feel mechanical and trap the scene in static talking-head exposition, whereas J-cuts and L-cuts preserve conversational rhythm, catch listener reactions, and show the plan in action.
+- **PROOF:** StudioBinder ('6 Ways to Edit Any Scene', Shot List Ep. 10) demonstrating J-cuts and L-cuts in 'The Wolf of Wall Street' dialogue and L-cut plan visualization over lock-picking and impersonation footage. ([source](https://www.youtube.com/watch?v=FVR8zz8ci2k))
+
+### `VIS-224` — fight_and_motion_cutting_on_action (`PRIMARY`)
+- **DON'T:** DO NOT place edits on static holds or misalign the out-point of Shot A with the in-point of Shot B during physical strikes or object movement.
+- **WHEN:** Cutting fight choreography, punches, kicks, or everyday physical actions like taking a drink or shaking hands.
+- **WHY:** If the motion state at Shot A's out-point does not correspond directly to Shot B's in-point—or if you miss cutting on impact—the sequence loses kinetic force, feels disjointed, and breaks the illusion of continuous momentum.
+- **PROOF:** StudioBinder ('6 Ways to Edit Any Scene', Shot List Ep. 10) analyzing how cutting directly on impact in 'The Matrix Resurrections' Neo vs. Morpheus fight delivers extra force to punches and kicks. ([source](https://www.youtube.com/watch?v=FVR8zz8ci2k))
+
+### `VIS-225` — audio_mix_vocal_frequency_masking (`PRIMARY`)
+- **DON'T:** DO NOT layer background music and sound effects over dialogue or voice-over without using EQ to carve out overlapping vocal frequencies from the music.
+- **WHEN:** Mixing a timeline where voice-over or dialogue plays concurrently with underscore music or rich environmental SFX.
+- **WHY:** Music tracks sharing the same frequency band as the human voice compete directly with vocals, causing the story-carrying dialogue or voice-over to become muddy, too quiet, or overpowered in the mix.
+- **PROOF:** Filmmaker Jacob Nordin ('Sound Design for Cinematic Filmmaking | My Process') detailing how he notches overlapping vocal frequencies out of music tracks with EQ so the voice-over remains prominent. ([source](https://www.youtube.com/watch?v=I66_LmOTlSk))
+
+### `VIS-226` — sound_design_dynamic_contrast_silence (`PRIMARY`)
+- **DON'T:** DO NOT fill every second of a timeline with continuous sound effects, risers, and underscore without leaving quiet moments or intentional silence.
+- **WHEN:** Building soundscapes for sequences with transitions, dramatic reveals, or shifting energy levels across an edit.
+- **WHY:** Constant multi-layered audio eliminates dynamic contrast, prevents the edit from breathing, and weakens dramatic reveals and energy shifts by giving the audience no quiet baseline to react against.
+- **PROOF:** Jacob Nordin ('Sound Design for Cinematic Filmmaking | My Process') comparing continuous audio saturation to relentless handheld camera motion, noting silence builds contrast and gives the edit room to breathe. ([source](https://www.youtube.com/watch?v=I66_LmOTlSk))
+
+### `VIS-227` — sound_design_reverb_space_matching (`PRIMARY`)
+- **DON'T:** DO NOT leave close-miked SFX and ambience completely dry or apply heavy reverb indiscriminately without matching the room size and distance shown on screen.
+- **WHEN:** Integrating foley, environmental ambience, or library sound effects into small interior rooms or distant exterior shots.
+- **WHY:** Dry library effects sound unnaturally close and pasted onto distant visuals, while excessive reverb inside a small room destroys spatial believability and disconnects sound from the visual environment.
+- **PROOF:** Jacob Nordin ('Sound Design for Cinematic Filmmaking | My Process') showing how dry bird and wave SFX sound weirdly close until reverb places them at a distance, while small rooms require minimal reverb. ([source](https://www.youtube.com/watch?v=I66_LmOTlSk))
+
+### `VIS-228` — audio_mastering_clipping_and_youtube_normalization (`PRIMARY`)
+- **DON'T:** DO NOT export a multi-track timeline whose stacked audio creeps into the red or without normalizing to platform loudness standards when delivering to YouTube.
+- **WHEN:** Finalizing the audio mix and export settings after layering dialogue, music, ambience, and SFX in an NLE such as DaVinci Resolve.
+- **WHY:** Stacked tracks that push the master bus into clipping produce harsh, irreversible distortion upon export, while unnormalized mixes trigger unwanted additional audio compression from YouTube.
+- **PROOF:** Jacob Nordin ('Sound Design for Cinematic Filmmaking | My Process') advising lowering Bus 1 master volume to stop red peaking and ticking DaVinci Resolve's Deliver-page audio normalization to prevent YouTube re-compression. ([source](https://www.youtube.com/watch?v=I66_LmOTlSk))
+
+### `VIS-229` — audio_mix_multi_speaker_verification (`PRIMARY`)
+- **DON'T:** DO NOT publish a finished film or video after verifying the final sound mix on only a single set of headphones or studio speakers.
+- **WHEN:** Performing the final quality check immediately before exporting and publishing a mixed video project.
+- **WHY:** Frequency masking, overly loud SFX, or buried dialogue that sound balanced on one monitoring setup can collapse on phone, laptop, or TV speakers, leaving critical audio elements inaudible to viewers.
+- **PROOF:** Jacob Nordin ('Sound Design for Cinematic Filmmaking | My Process') advising filmmakers to listen to their finished film across different speakers before pressing publish to catch mix issues. ([source](https://www.youtube.com/watch?v=I66_LmOTlSk))
+
+### `VIS-230` — sound_design_stereo_panning_and_j_l_fades (`PRIMARY`)
+- **DON'T:** DO NOT leave directional environmental SFX dead-center or slam ambience tracks in and out on hard visual cuts without J/L-cut crossfades.
+- **WHEN:** Scoring moving on-screen subjects (such as passing vehicles or cyclists) and transitioning between distinct scene locations.
+- **WHY:** Unpanned directional effects sound flat and detached from screen motion, while un-faded ambience tracks abruptly starting on the video cut expose the edit seam instead of motivating the transition.
+- **PROOF:** Jacob Nordin ('Sound Design for Cinematic Filmmaking | My Process') comparing unpanned vs. left/right panned Japan cycling audio and showing overlapping blue ambience J/L-cut fades in his timeline. ([source](https://www.youtube.com/watch?v=I66_LmOTlSk))
+
+### `VIS-231` — editorial_continuity_frame_timing (`PRIMARY`)
+- **DON'T:** DO NOT cut away from an ongoing physical motion a few frames too early or too late relative to the incoming shot's action phase.
+- **WHEN:** Trimming continuity-driven cuts between two angles of the same continuous movement, such as a footstep or camera pass-by.
+- **WHY:** Cutting too early makes the subject's motion visibly jump forward across the edit, while cutting too late makes the same motion lag behind or repeat, creating a jarring stutter that pulls viewers out of the story.
+- **PROOF:** Editor Aidin Robbins ('The MOST IMPORTANT Part of Video Editing') explaining how nudging cuts by 1–2 frames eliminates forward jumps or lagging motion on impacts like a foot hitting the ground. ([source](https://www.youtube.com/watch?v=XDi9Q1vwQBs))
+
+### `VIS-235` — video_editing_preproduction_audio (`PRIMARY`)
+- **DON'T:** DO NOT start filming a story-driven video or hook before recording your intro voiceover and testing it against music and sound effects.
+- **WHEN:** During pre-production and shotlist planning for a scripted or voiceover-driven YouTube or short-form video before any camera rolls.
+- **WHY:** Without testing the spoken voiceover over music and SFX before shooting, bloated pacing (like a 7-second buildup that says what needs less time) goes unnoticed and you miss beat-inspired shot ideas (like a paper toss) once filming has already wrapped.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": laying down the hook voiceover with music before shooting revealed a 7-second overwhelm buildup was too long and inspired adding a beat-timed paper-toss shot to the shotlist. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-236` — video_editing_timeline_assembly (`PRIMARY`)
+- **DON'T:** DO NOT touch or arrange video clips on the editing timeline before laying down your voiceover, music bed, and core sound effects first.
+- **WHEN:** At the start of post-production when opening a blank timeline after shooting footage for a narrative or creator video.
+- **WHY:** Diving straight into stacking video clips without an audio backbone leaves the timeline disorganized, hides script and timing flaws until after visual cuts are built, and forces repeated, painful full timeline re-edits.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": early in his career he shot everything and jumped straight into cutting video clips, producing messy timelines and painful re-edits until switching to audio-only starts. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-237` — video_editing_pacing_dynamics (`PRIMARY`)
+- **DON'T:** NEVER keep cutting speed, chaotic handheld motion, and driving music uniformly high—or uniformly slow—across an entire opening sequence without silent pauses and energy shifts.
+- **WHEN:** When pacing a hook or multi-beat sequence (such as the opening 30 seconds) using cut cadence, camera movement, and soundtrack intensity.
+- **WHY:** Maintaining relentless high pace throughout overwhelms the viewer until attention fatigues, while staying uniformly slow bores them; failing to alternate fast bursts with brief silent pauses and slower, stable shots collapses the tension-and-release arc.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": structures his first 30 seconds from no music + rising SFX + 1-second pause into fast cuts/music, then a longer-shot break, fast ramp, and release into slower shots with no music. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-238` — video_editing_rough_cut_workflow (`PRIMARY`)
+- **DON'T:** DO NOT spend hours or days color grading, adding fine sound effects, or polishing the first 30 seconds before building a full rough assembly edit of key clips.
+- **WHEN:** During the initial editing pass on a new video when you have your audio blueprint and raw footage ready to assemble.
+- **WHY:** Micro-polishing the opening for days before sketching the full narrative causes tunnel vision where you forget what the overall video is trying to say and waste finishing work on shots that will be cut once the full story shape emerges.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": early on he spent two days color grading and SFX-polishing the first 30 seconds only to lose track of what he was making, before adopting rough assembly edits first. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-239` — video_editing_rough_cut_review (`PRIMARY`)
+- **DON'T:** DO NOT refine individual cuts or transitions in your assembly edit before watching the full rough timeline with voiceover and music uninterrupted from start to finish.
+- **WHEN:** Immediately after dragging your key story clips into sequence order alongside your recorded voiceover and temporary or final music track.
+- **WHY:** Zooming into local cut polish before a full end-to-end playback prevents you from spotting macro story gaps, flat pacing sections, missing B-roll or pickup shots, and entire sequences that should be removed altogether.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": plays the rough assembly edit with voiceover and temp/real music straight through from beginning to end to immediately spot gaps, off pacing, missing shots, and cuts to drop. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-240` — video_editing_rhythm_beat_cutting (`PRIMARY`)
+- **DON'T:** DO NOT construct an entire montage or narrative sequence by mechanically placing every picture cut directly on the musical beat.
+- **WHEN:** When editing B-roll, hooks, or rhythmic sequences against a driving music track.
+- **WHY:** Cutting strictly on every musical beat turns mechanical and repetitive within seconds, flattening visual momentum; landing in-frame physical actions (like dropping an object, stepping into frame, or raising an eyebrow) on the beat creates stronger flow.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": stopped purely cutting on the beat after seeing early edits turn repetitive, shifting to "beat accents" like landing on his desk or raising eyebrows on the beat. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-241` — video_editing_eye_trace_continuity (`PRIMARY`)
+- **DON'T:** NEVER cut between shots with strong subject or camera motion without tracking viewer eye position and matching movement direction across the cut.
+- **WHEN:** When cutting rapid action, kinetic transitions, or multi-shot movement sequences where speed could disorient the viewer.
+- **WHY:** Throwing moving clips together without matching where the audience's eyes are looking and which way motion travels across the frame forces viewers to hunt for the subject after every cut, making fast edits feel jarring instead of smooth.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": in his intro he cut movement exiting the frame right-to-left directly into a shot entering right-to-left so the fast sequence stayed visually smooth. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-242` — video_editing_audio_transitions (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on visual picture cuts to connect disparate shots when spanning sound effects across the edit boundary is needed to glue them together.
+- **WHEN:** When transitioning between visually distinct scenes, locations, or angles where a hard picture cut feels abrupt or disconnected.
+- **WHY:** Forcing the visuals alone to carry an edit across contrasting shots exposes hard edges and disrupts perceived flow, whereas overlapping an audio transition or sound effect across the cut boundary bridges the shots seamlessly.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": highlights spanning sound effects across two shots as an audio transition that often glues edits together much better than the shots themselves. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
+### `VIS-244` — video_editing_clip_selection (`PRIMARY`)
+- **DON'T:** NEVER spend days trying to force every visually appealing shot you filmed into the timeline merely because it looks good or you spent effort shooting it.
+- **WHEN:** During clip selection and assembly editing when trimming raw footage down to the shots that advance the narrative.
+- **WHY:** Refusing to "kill your darlings" bloats the timeline with purposeless beauty shots, stalls selection for days, and exhausts the mental energy needed to shape the core story.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": spent days early in his career cramming in nice shots just because he filmed them, before learning to rapidly cut great shots that do not serve the story. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
+
 ### `VIS-022` — camera_optics (`ENCYC`)
 - **DON'T:** DO NOT aim multi-element zoom lenses toward the Sun or bright light sources without a lens hood or shade.
 - **WHEN:** Outdoor or backlit photography/cinematography with the Sun or bright lights in or near the frame.
@@ -1003,7 +1333,7 @@
 - **WHY:** Tracking alters spacing uniformly over all characters in a run rather than adjusting individual glyph pairs, failing to equalize the two-dimensional blank area between asymmetric character pairs.
 - **PROOF:** Tracking-vs-kerning unequal pair-area spacing error ([source](https://en.wikipedia.org/wiki/Kerning))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (23)
 
 ### `VIS-061` — chart_multilingual_localization (`PRIMARY`)
 - **DON'T:** DO NOT localize data visualizations for non-English audiences by solely translating text labels while leaving English-centric chart conventions intact.
@@ -1022,6 +1352,108 @@
 - **WHEN:** When applying creative power grades, LUTs, or split-toning (such as cyan shadows) to documentary or interview footage.
 - **WHY:** Audiences readily accept an unusual blue wall or red shirt, but even minor skin-tone distortion immediately signals that something is askew and makes the shot feel uncomfortable to watch.
 - **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') explaining that viewers accept a blue wall or red shirt but reject skewed skin, alongside Nick PKI dialing split-toning cyan key output down to 20%. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
+
+### `VIS-173` — infographic_typography_integrity (`PRIMARY`)
+- **DON'T:** DO NOT rely on optically letter-spaced typography or polished visual styling to rescue weak or untruthful underlying data.
+- **WHEN:** When designing infographics, editorial charts, or executive decks built on questionable or unverified source metrics.
+- **WHY:** High-craft aesthetics and typography do not turn lies into truths; instead, visual polish lends unearned credibility to false content while failing to communicate genuine insight.
+- **PROOF:** PBSoffbook ("The Art of Data Visualization") stating that style and aesthetics cannot rescue failed content and the finest optically letter-spaced typography cannot turn lies into truths. ([source](https://www.youtube.com/watch?v=AdSZJzb-aX8))
+
+### `VIS-174` — dataviz_audience_context_calibration (`PRIMARY`)
+- **DON'T:** NEVER design a visualization assuming the reader shares your internal context, mental model, or freedom from prior biases.
+- **WHEN:** When translating research datasets or domain metrics for external readers, stakeholders, or public audiences.
+- **WHY:** Readers arrive with their own context, biases, and snap pattern-recognition instincts, so unstated assumptions cause them to misread the intended relationship or reject the takeaway.
+- **PROOF:** PBSoffbook ("The Art of Data Visualization") warning designers that the reader is not you and brings their own context, biases, and assumptions that must be accounted for. ([source](https://www.youtube.com/watch?v=AdSZJzb-aX8))
+
+### `VIS-175` — dataviz_confirmation_bias (`PRIMARY`)
+- **DON'T:** NEVER construct or inspect a data visualization solely to confirm a pre-existing thesis rather than to learn something new.
+- **WHEN:** When analyzing large complex human systems or presenting empirical findings where the brain defaults to confirming priors.
+- **WHY:** Because human pattern recognition evolved for snap survival decisions, designing to confirm an existing belief shuts down discovery and blinds both creator and viewer to emergent system behavior.
+- **PROOF:** PBSoffbook ("The Art of Data Visualization") contrasting seeing-to-confirm (which economizes brain effort) against seeing-to-learn when exploring complex human systems. ([source](https://www.youtube.com/watch?v=AdSZJzb-aX8))
+
+### `VIS-176` — dataviz_narrative_simplification (`PRIMARY`)
+- **DON'T:** DO NOT strip away systemic nuance or dumb down complex data into basic bar charts out of a belief that the audience cannot handle complexity.
+- **WHEN:** When visualizing large, multi-layered human or operational systems where emergent patterns matter more than a single summary number.
+- **WHY:** Condescending oversimplification erases the emergent dynamics of complex systems, whereas respecting readers with a loose narrative frame lets them synthesize insights the designer alone could not.
+- **PROOF:** PBSoffbook ("The Art of Data Visualization") arguing "it's not know your audience, it's respect your audience" while presenting global airport footage alongside air-travel data. ([source](https://www.youtube.com/watch?v=AdSZJzb-aX8))
+
+### `VIS-182` — dataviz_truncation_warning_glyphs (`PRIMARY`)
+- **DON'T:** DO NOT rely on broken-axis glyphs, torn-paper metaphors, gradients, or 3D bent-axis warnings to neutralize the distortion of a truncated y-axis.
+- **WHEN:** When attempting to signal to viewers that a chart's y-axis starts at 25% or 50% instead of 0% in order to highlight an effect size.
+- **WHY:** Controlled user testing across warning designs proves that even when viewers notice the axis was altered, every warning glyph yields the exact same inflated perceived effect size—readers are still fooled.
+- **PROOF:** Michael Carell (Tableau, "Truncating the Y-Axis: Threat or Menace") testing 0%, 25%, and 50% axis starts across broken-axis glyphs, gradients, torn paper, and 3D bends. ([source](https://www.youtube.com/watch?v=IFA-3uXEcb0))
+
+### `VIS-191` — preattentive_visual_hierarchy (`PRIMARY`)
+- **DON'T:** DO NOT assign distinct bright colors to every bar or category in a chart when trying to highlight a problem item.
+- **WHEN:** When emphasizing underperforming products, outliers, or action items in explanatory charts and dashboards.
+- **WHY:** Pre-attentive pop-out (<250 ms) only works when one target differs against a uniform neutral background; giving every bar its own saturated hue destroys contrast, creates visual noise, and forces slow serial scanning.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) demonstrating pre-attentive processing (<250 ms) via the digit-block '7' search task and contrasting a single accent color on an action bar against rainbow coloring every bar. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-192` — preattentive_visual_hierarchy (`PRIMARY`)
+- **DON'T:** DO NOT use motion, flicker, or animated movement as a routine visual encoding channel in analytical dashboards.
+- **WHEN:** When designing multi-chart operational or business intelligence dashboards meant for sustained reading and comparison.
+- **WHY:** Because the human visual system cannot suppress pre-attentive motion detection, any flickering or moving mark continuously hijacks focal attention away from static charts, preventing viewers from reading adjacent metrics.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) on pre-attentive visual attribute families, warning that "Motion is so powerful that it is almost impossible to ignore, so use it very rarely." ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-193` — cognitive_load_chart_labeling (`PRIMARY`)
+- **DON'T:** DO NOT put five or more color-coded categories in a chart legend or rely on a distant legend instead of direct line labels.
+- **WHEN:** When designing multi-series line charts or color-encoded categorical plots for explanatory presentations.
+- **WHY:** Human working memory holds only about four visual chunks at once; a fifth category evicts an earlier color mapping, while a distant legend forces constant saccades back and forth between lines and key, spiking cognitive load.
+- **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) citing the ~4-chunk limit of human visual working memory: adding a fifth color forces prior mappings to drop out, and distant legends force repetitive eye-bouncing. ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-208` — actor_physical_commitment (`PRIMARY`)
+- **DON'T:** DO NOT keep takes of fights, full-speed chases, or dramatic beats where actors pull their physical effort into a half-speed prance or disconnect mid-take.
+- **WHEN:** When directing on set or selecting takes in the edit for physical action, running, or intense dramatic beats where safety is assured.
+- **WHY:** The exact second an actor holds back physically or mentally detaches from the moment, the audience registers the artifice and immediately disconnects from the scene.
+- **PROOF:** Film Riot highlighting weak punches/kicks, half-hearted running shots, and actors breaking focus as an instant audience-engagement killer (assuming safety is maintained). ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-210` — music_emotional_calibration (`PRIMARY`)
+- **DON'T:** NEVER score a small, restrained, or subtly tense scene with an intensity-10 action cue when the scene's emotional register sits at a 5.
+- **WHEN:** When spotting and testing underscore tracks against dramatic or low-key tension scenes in the edit.
+- **WHY:** Overpowering modest visual stakes with massive epic or action instrumentation creates tonal whiplash that audiences read as parody, triggering unintended laughter.
+- **PROOF:** Film Riot warning that mismatched oversized cues turn serious dramatic moments into unintentional, laughable comedy during music spotting. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-211` — expositional_dialogue_writing (`PRIMARY`)
+- **DON'T:** DO NOT write "As you know" expositional dialogue where characters verbally explain shared backstory or stakes they already know solely to brief the audience.
+- **WHEN:** When drafting character conversations meant to convey plot history, motivations, or rules of the world.
+- **WHY:** Having characters tell each other facts both already know violates basic human conversational logic, forcing viewers to notice the writer feeding them exposition instead of watching a story.
+- **PROOF:** Film Riot parodying "As you know, Justin..." breakfast/5k exposition and clichéd "for the sake of national security" thriller lines seen even in pro scripts. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-212` — dialogue_character_name_repetition (`PRIMARY`)
+- **DON'T:** DO NOT have characters repeatedly address each other by first name back and forth within the same dialogue exchange.
+- **WHEN:** When writing or polishing two-person dialogue scenes in a screenplay.
+- **WHY:** Real people rarely repeat each other's names across consecutive turns in conversation; doing so makes performances sound stilted, artificial, and over-scripted.
+- **PROOF:** Film Riot calling out repetitive character name-dropping ("Yes, Justin... Yes, Josh... No, Josh... James") after demonstrating unnatural exposition dialogue. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-213` — short_film_opening_cliches (`PRIMARY`)
+- **DON'T:** NEVER open a short film with an unmotivated montage of mundane morning routines (waking to an alarm, brushing teeth, showering, making toast).
+- **WHEN:** When structuring the opening 30-60 seconds of a short film rather than a feature-length movie.
+- **WHY:** Short-film viewers do not grant the slow-burn patience they give a feature runtime; opening with overused, story-empty daily chores stalls momentum and causes immediate drop-off.
+- **PROOF:** Film Riot reporting countless viewer short films opening with alarms, teeth-brushing, showers, and popping toast that cause viewers to turn the film off early. ([source](https://www.youtube.com/watch?v=A0FPIq1izs8))
+
+### `VIS-232` — editorial_shot_duration_complexity_proportionality (`PRIMARY`)
+- **DON'T:** DO NOT hold simple, instantly readable shots on screen for extended durations, nor cut away quickly from wide, detail-dense compositions.
+- **WHEN:** Deciding shot lengths when mixing wide establishing compositions with simple close-ups or single-subject inserts.
+- **WHY:** Under-holding a visually complex shot leaves viewers behind before their eyes can parse the frame's details, whereas lingering on a basic shot with low visual information causes immediate audience boredom.
+- **PROOF:** Aidin Robbins ('The MOST IMPORTANT Part of Video Editing') applying Hitchcock's compositional rule to shot duration—holding wide multi-detail frames longer while keeping instantly readable shots much shorter. ([source](https://www.youtube.com/watch?v=XDi9Q1vwQBs))
+
+### `VIS-233` — editorial_emotion_and_stylistic_context_priority (`PRIMARY`)
+- **DON'T:** DO NOT optimize a sequence solely for mechanical continuity and smooth pacing while ignoring the target emotion and stylistic context of the entire edit.
+- **WHEN:** Setting overall cutting tempo across sequences intended to evoke specific moods such as urgency, calm nature, or horror suspense.
+- **WHY:** A technically seamless edit with perfect continuity and flow fails completely if its cutting rhythm conveys the wrong emotional register—such as cutting too quickly during a horror suspense beat or calming nature sequence.
+- **PROOF:** Aidin Robbins ('The MOST IMPORTANT Part of Video Editing') contrasting fast rugged cuts for urgent idea lists against slow lingering holds needed to relax viewers in nature videos or build suspense in horror. ([source](https://www.youtube.com/watch?v=XDi9Q1vwQBs))
+
+### `VIS-234` — editorial_checklist_paralysis_vs_instinct (`PRIMARY`)
+- **DON'T:** DO NOT attempt to mathematically calculate an objectively correct frame duration for every cut by rigidly checking off all editing rules simultaneously.
+- **WHEN:** Fine-tuning shot lengths where continuity, visual complexity, pacing, and emotional tone pull the cut point in competing directions.
+- **WHY:** There is no objectively calculable cut length when competing factors force you to sacrifice one quality for another; rigid rule-checking causes paralysis instead of building the frame-nudging instinct needed to feel when a cut works.
+- **PROOF:** Aidin Robbins ('The MOST IMPORTANT Part of Video Editing') noting experienced editors do not tick off checklists per cut, because weighing every factor mathematically is impossible; instead they nudge 1–2 frames by trained instinct. ([source](https://www.youtube.com/watch?v=XDi9Q1vwQBs))
+
+### `VIS-243` — video_editing_pattern_interrupts (`PRIMARY`)
+- **DON'T:** NEVER allow your edit's pacing and visual cadence to become completely predictable without injecting deliberate contrast breaks like an early freeze-frame or sudden cut to silence.
+- **WHEN:** During the first 3 seconds of a hook or across sustained story segments where viewers have adapted to your established editing rhythm.
+- **WHY:** Once an audience can predict the next cut, brightness, or music beat, passive viewing sets in and people tune out; well-placed story-relevant surprises—such as freezing a frame with unexpected text or dropping abruptly to silence—trigger spikes in focus.
+- **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": froze the frame and dropped text unexpectedly in the first 3 seconds of his hook, and later cut abruptly to silence at an empty desk to spike viewer focus. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
 
 ### `VIS-038` — data_visualization (`ENCYC`)
 - **DON'T:** DO NOT assume an accurately plotted statistical graph prevents viewers from deriving false conclusions.

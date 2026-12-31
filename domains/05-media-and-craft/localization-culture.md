@@ -1,9 +1,9 @@
-# Localization, Unicode & Culture (`108` constraints)
+# Localization, Unicode & Culture (`122` constraints)
 
 > Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
 
 ### `LOC-049` — machine_translation_invertibility (`PRIMARY`)
 - **DON'T:** NEVER use round-trip back-translation as an automated fidelity check or assume machine translation is mathematically invertible.
@@ -64,6 +64,30 @@
 - **WHEN:** When a public school district under the Individuals with Disabilities Education Act (IDEA, 20 U.S.C. § 1414(a)(2)(A)) is subject to an administrative Hearing Officer's Decision (HOD) ordering bilingual psychoeducational and speech/language evaluations
 - **WHY:** Failing to conduct a hearing-officer-ordered bilingual psychoeducational evaluation and subsequently failing to fund independent bilingual psychoeducational and speech/language evaluations under applicable reimbursement schedules (such as DCPS Superintendent's Directive 530.6) leaves the resulting IEP unsupported by full and appropriate evaluations under 20 U.S.C. § 1414(a)(2)(A). That evidentiary gap states a viable Free Appropriate Public Education (FAPE) denial claim under the IDEA, defeating the school district's motion to dismiss or for summary judgment.
 - **PROOF:** Flores ex rel. J.F. v. District of Columbia, 437 F. Supp. 2d 22 (D.D.C. June 15, 2006), Civil Action No. 05-653(RBW) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LOC-109` — locale_fallback_resolution (`PRIMARY`)
+- **DON'T:** NEVER default unknown or missing map/UI label locales to index 0 of an alphabetically sorted language list.
+- **WHEN:** Implementing fallback language resolution in a multilingual map or UI labeling pipeline when a requested locale label is missing or unresolved.
+- **WHY:** Alphabetically sorted language lists put Arabic ('ar') first, so any lookup failure silently renders random Arabic highway or UI labels worldwide—including outside Montgomery, Alabama—triggering user confusion and online conspiracy theories.
+- **PROOF:** Luke Schwartz (Google i18n PM, Google TechTalks IMUG Meetup) on the Google Maps labeling bug that rendered Arabic labels at highway intersections in Montgomery, Alabama. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-110` — crowdsourced_data_ingestion (`PRIMARY`)
+- **DON'T:** NEVER ingest scraped crowdsourced data into production maps or locale datasets without an automated vandalism detector whose boolean logic is verified.
+- **WHEN:** Building automated pipelines that scrape Wikipedia or similar editable public knowledge bases into production geographic or multilingual products.
+- **WHY:** A transient Wikipedia vandalism edit (often live for under an hour) caught during a scrape window combined with inverted filter flags ('bits got flipped') propagates fake names across desktop, Earth, and mobile for days, causing public embarrassment in local press.
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on Google Maps/Earth/Mobile displaying 'MacGyver' for Samos, Greece for days after scraping a vandalized Wikipedia page past an inverted vandalism check. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-115` — ui_text_expansion_and_semantics (`PRIMARY`)
+- **DON'T:** NEVER size UI buttons or text containers strictly to English character widths, and DO NOT approve translated verbs without verifying domain-specific intent.
+- **WHEN:** Localizing action buttons (e.g., upload vs. share) into verbose languages like French inside fixed-width header or toolbar layouts.
+- **WHY:** Translated phrases expand past fixed English field bounds and clip visually, while imprecise verb choice ('Envoyer une vidéo' = send/share with friends rather than upload) misleads users about what the button actually does.
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on the French YouTube upload button reading 'Envoyer une vidéo', overflowing its text field and implying sharing with friends instead of uploading. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-120` — locale_resource_loader_design (`PRIMARY`)
+- **DON'T:** NEVER architect an OS or application resource loader to permit only a single resource variant per base language/locale.
+- **WHEN:** Designing platform localization resource-loading pipelines that resolve UI string tables by language tag (e.g., Hebrew, Arabic, or Japanese).
+- **WHY:** A strict 1-bundle-per-language loader permanently blocks loading distinct user-selectable variants such as feminine vs. masculine UI strings in Hebrew/Arabic or simplified reading-level UI for 7–9-year-old children in Japanese.
+- **PROOF:** Gilad Almosnino (Localization Academy Podcast #36) on Windows' resource loader blocking dual gender-specific Hebrew/Arabic UI bundles and blocking a child-readable Japanese UI variant. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
 
 ### `LOC-001` — bidi_text_rendering (`ENCYC`)
 - **DON'T:** NEVER render right-to-left (RTL) scripts such as Hebrew, Arabic, Urdu, or Persian using a unidirectional left-to-right (LTR) text engine.
@@ -155,7 +179,7 @@
 - **WHY:** Only the first 128 Unicode code points match single-byte ASCII; all higher code points encode across two to four 8-bit code units, so byte-indexed truncation splits multi-byte sequences and corrupts characters.
 - **PROOF:** UTF-8 variable-width 1-to-4-byte encoding vs. 128-character ASCII compatibility subset. ([source](https://en.wikipedia.org/wiki/UTF-8))
 
-## Tier A — Empirical Failure Modes & Postmortems (60)
+## Tier A — Empirical Failure Modes & Postmortems (69)
 
 ### `LOC-050` — literary_register_adaptation (`PRIMARY`)
 - **DON'T:** NEVER flatten embedded liturgical or archaic language layers into uniform modern target prose when translating multi-register works.
@@ -439,6 +463,60 @@
 - **WHY:** Second-stage reranking substantially compresses initial retriever differences: on a 500-question TR-FinReg evaluation subset, reranking narrowed the score range across first-stage systems from 12.5 points down to 4.9 points.
 - **PROOF:** From general benchmarks to domain-specific retrieval: evaluating Bilge-embedding-1B and competing models on Turkish financial legislation (arXiv:2612.25729v1) measured reranking narrowing the first-stage score range from 12.5 to 4.9 points on 500 questions. ([source](http://arxiv.org/abs/2612.25729v1))
 
+### `LOC-112` — machine_translation_publishing (`PRIMARY`)
+- **DON'T:** DO NOT publish raw unedited machine translation onto official public signage, editorial graphics, or high-visibility titles.
+- **WHEN:** Producing diplomatic welcome banners, print/web magazine graphics, or idiomatic headers in a target language without native-speaker sign-off.
+- **WHY:** Raw MT produces ungrammatical honorifics on formal banners and resolves idioms to localized pop-culture titles instead of literal meaning—turning 'Lost in Translation' in an article graphic into 'Lost in Tokyo' (the film's localized title).
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on the ungrammatical raw Google Translate Chinese banner for Premier Wen Jiabao in Malaysia and a magazine editor turning 'Lost in Translation' into 'Lost in Tokyo'. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-113` — geopolitical_locale_resolution (`PRIMARY`)
+- **DON'T:** NEVER rank global Wikipedia article popularity above the user's active locale or local national language when choosing map landmark labels.
+- **WHEN:** Resolving multilingual place-name labels for culturally or politically sensitive landmarks in post-conflict or formerly occupied regions.
+- **WHY:** If global Wikipedia rank overrides the user's Latvian UI locale, a monument symbolizing Latvian independence in Riga gets labeled in Russian, creating a severe geopolitical and cultural affront to local users.
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on Google Maps labeling Riga's Monument (seen as a symbol of Latvian independence from the Soviet era) in Russian for Latvian users due to Wikipedia ranking. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-114` — vendor_string_context (`PRIMARY`)
+- **DON'T:** DO NOT outsource UI string translation to external vendors without explicit functional context describing the exact user action and domain.
+- **WHEN:** Sending short or polysemous UI action labels (such as 'Get directions') to external localization vendors who only see isolated source strings.
+- **WHY:** Without navigation context, translators pick a literal synonym—turning 'Get directions' into Swedish 'Anvisningar' ('get instructions')—which confuses users and suppresses feature engagement (fixing it raised CTR by ~50%).
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on Swedish Google Maps translating 'Get directions' as 'Anvisningar' ('get instructions') and gaining ~50% higher click-through rate once corrected. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-116` — calendar_holiday_disambiguation (`PRIMARY`)
+- **DON'T:** DO NOT map an ambiguous English holiday or event string 1-to-1 into a target locale without disambiguating which historical date or event it refers to.
+- **WHEN:** Localizing calendar holidays or country-specific commemorations where a single English umbrella phrase corresponds to multiple distinct target-language holidays.
+- **WHY:** A 1-to-1 lookup picks the wrong historical commemoration—such as labeling Hungary's March 15th national day with the 1956 Revolution name—equivalent to wishing Americans 'Happy Memorial Day' on the 4th of July.
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on 'Hungarian National Day' mapping to the wrong Hungarian revolution on March 15th because one English phrase maps to two distinct Hungarian national days. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-117` — abbreviation_lqa_enforcement (`PRIMARY`)
+- **DON'T:** DO NOT skip LQA on single-letter tokens or short abbreviations even when developers provided accurate string descriptions.
+- **WHEN:** Localizing compact token sets such as apparel sizes ('S', 'M', 'L') or status codes under tight vendor turnaround schedules.
+- **WHY:** Hasty translators ignore developer context notes and expand single letters as days of the week—turning 'S / M / L' into 'Saturday / Medium / Large' or Chinese 'Sunday / Monday / Large'—which ships nonsensical UI labels.
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on 'S, M, L' (Small, Medium, Large) being translated as 'Saturday, Medium, Large' and Chinese 'Sunday, Monday, Large' despite developer string descriptions. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-118` — target_length_parity_constraints (`PRIMARY`)
+- **DON'T:** NEVER enforce strict English character-count or pixel-width parity on translators for agglutinative or longer target languages like Turkish.
+- **WHEN:** Localizing mobile browser or constrained-viewport UI sentences where product teams mandate that translations occupy the exact same space as English.
+- **WHY:** Because languages vary naturally in morphological length, forcing equal-space parity compels translators to abbreviate every single word in a sentence, reducing the UI copy to illegible fragments.
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on Google's Turkish mobile browser localization forcing translators into exact English space parity and producing sentences with every word abbreviated. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-119` — bidi_architecture_lifecycle (`PRIMARY`)
+- **DON'T:** DO NOT treat BiDi (RTL) localization as a one-time launch checkmark or isolate it as a late-stage QA pass separated from core product design.
+- **WHEN:** Shipping or redesigning UI frameworks and product experiences in right-to-left markets like Hebrew and Arabic after initial market entry.
+- **WHY:** BiDi failures expose structural design assumptions rather than simple text bugs; discovering them in late QA forces disruptive late-stage design rewrites, and letting i18n/BiDi lag behind UI redesigns degrades product robustness.
+- **PROOF:** Gilad Almosnino (20-year Microsoft BiDi/i18n veteran, Localization Academy Podcast #36) on major tech firms losing intentionality after initial launch and BiDi QA findings repeatedly requiring upstream product design changes. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
+
+### `LOC-121` — grammatical_gender_and_nlp_feedback (`PRIMARY`)
+- **DON'T:** DO NOT collapse grammatically gendered languages into a single masculine-default UI string stream when downstream MT, autocomplete, or spellcheck models train on those strings.
+- **WHEN:** Localizing UI copy for grammatically gendered languages (such as Hebrew or Arabic) across platforms whose strings feed machine translation, text prediction, or spell-checking corpora.
+- **WHY:** Masculine-only UI strings exclude female users in direct interaction and poison the training/reference corpora used by MT, text prediction, and spell-checking, degrading linguistic accuracy across all downstream language technologies.
+- **PROOF:** Gilad Almosnino (Chairman of Hebrew Support Committee at Standards Institution of Israel, Localization Academy Podcast #36) on single-gender UI strings hurting both user inclusivity and downstream MT, text prediction, and spellcheck accuracy. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
+
+### `LOC-122` — i18n_staffing_and_automation_metrics (`PRIMARY`)
+- **DON'T:** DO NOT force senior BiDi/i18n specialists to spend their bandwidth writing routine QA automation scripts at the expense of early product-design intervention.
+- **WHEN:** Managing localization engineering or BiDi QA teams under engineering metrics that pressure every QA-titled contributor to produce test automation.
+- **WHY:** BiDi specialists create orders of magnitude more leverage by catching and fixing structural architectural/design flaws across locales before code freezes than by writing automated checks on top of a broken UI design.
+- **PROOF:** Gilad Almosnino (Localization Academy Podcast #36) on struggling against managers demanding QA automation while his real impact came from driving cross-product architectural and design changes. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
+
 ### `LOC-016` — date_time_localization (`ENCYC`)
 - **DON'T:** DO NOT serialize cross-border protocol dates using regional notations or legacy RFC 822 email strings instead of ISO 8601 / RFC 3339.
 - **WHEN:** Designing new internet protocols, APIs, or web payloads exchanged between users and systems with different regional date conventions.
@@ -517,7 +595,7 @@
 - **WHY:** Modern web standards treat UTF-8 as dominant or the sole allowed encoding across all countries and languages; emitting non-UTF-8 encodings triggers avoidable internationalization and decoding failures.
 - **PROOF:** 99.1% UTF-8 web dominance and single-encoding mandate in modern standards. ([source](https://en.wikipedia.org/wiki/UTF-8))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (23)
+## Tier B — Behavioral, Cognitive & Social Mechanics (24)
 
 ### `LOC-055` — pragmatic_focus_translation (`PRIMARY`)
 - **DON'T:** NEVER translate sentences solely at the lexical and syntactic surface level while discarding prosodic focus and pragmatic information structure.
@@ -536,6 +614,12 @@
 - **WHEN:** Designing automated synonym-substitution rules, translation memories, or rigid bilingual termbases for non-technical prose.
 - **WHY:** Lexical meaning encompasses register, pragmatic implication, figurative usage, and speaker experiential history—which diverge even within a single language—so blind substitution across dictionary pairs breaks tone, implicature, and metaphor everywhere outside nascent technical terminology.
 - **PROOF:** Linguistics.SE semantic analysis ('Can two words in different languages be absolutely synonymous?'), noting that only newly coined technical terms before figurative extension approach equivalence. ([source](https://linguistics.stackexchange.com/questions/53951/can-two-words-in-different-languages-be-absolutely-synonymous))
+
+### `LOC-111` — regional_dialect_qa (`PRIMARY`)
+- **DON'T:** DO NOT ship a single unified Latin American Spanish translation without screening idiomatic expressions across individual country dialects such as Chilean Spanish.
+- **WHEN:** Localizing scheduling, action, or colloquial UI strings into a broad 'Latin American Spanish' locale intended to cover all Spanish-speaking LatAm markets.
+- **WHY:** An idiom that is benign in Iberian and most LatAm Spanish can be a vulgar slang double entendre in one country—translating 'find a time' as 'encontrar un hueco' meant 'sexually find a hole' in Chile, sparking 'Google porn' blog backlash.
+- **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on Google Calendar's 'find a time' feature being translated as 'encontrar un hueco' and triggering backlash in Chile. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
 
 ### `LOC-029` — cognitive_linguistics (`ENCYC`)
 - **DON'T:** NEVER build localization or cross-cultural UX assumptions on strong linguistic determinism (assuming a user's language blocks them from conceiving categories it lacks).

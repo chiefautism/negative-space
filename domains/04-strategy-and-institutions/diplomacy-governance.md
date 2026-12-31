@@ -1,4 +1,4 @@
-# Governance, Diplomacy & Institutions (`87` constraints)
+# Governance, Diplomacy & Institutions (`114` constraints)
 
 > Emergency-power capture, kleptocracy, sovereign defaults & voting traps  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -359,7 +359,7 @@
 - **WHY:** Under largest remainders (new states paradox) or STV, a new party winning zero seats still perturbs remainders or transfer thresholds enough to shift seats between unrelated parties—a failure avoided by divisor methods and proportional approval.
 - **PROOF:** The new states paradox in largest-remainders party-list PR and spoiler seat shifts in STV (RCV-PR), compared against divisor methods and proportional approval. ([source](https://en.wikipedia.org/wiki/Spoiler_effect))
 
-## Tier A — Empirical Failure Modes & Postmortems (27)
+## Tier A — Empirical Failure Modes & Postmortems (45)
 
 ### `GOV-037` — sovereign_uncertainty_premia (`PRIMARY`)
 - **DON'T:** DO NOT model or price sovereign default risk and bond spreads assuming investors trust a single known state-probability distribution
@@ -432,6 +432,114 @@
 - **WHEN:** Direct executive elections (such as France or Ukraine) where all candidates run in Round 1 and only the top two advance to a head-to-head Round 2.
 - **WHY:** A Condorcet winner who beats every rival head-to-head can be eliminated in a fragmented Round 1; Round-1 frontrunners face supporter complacency and voter fatigue in Round 2; and a 20%-base finalist can win Round 2 purely because the remaining 40% rate them marginally less awful than a 40%-base opponent, yielding a fragile mandate.
 - **PROOF:** Structural failure modes of two-round top-two runoff systems (used in France and Ukraine): Round-1 Condorcet elimination, Round-2 turnout drop, and 20%-base least-bad victory. ([source](https://politics.stackexchange.com/questions/72564/what-are-the-disadvantages-to-2-round-elections-where-the-top-candidates-from-th))
+
+### `GOV-091` — diplomatic_contingency_planning (`PRIMARY`)
+- **DON'T:** NEVER skip building baseline sanctions contingency plans merely because current foreign policy prioritizes a diplomatic reset with a rival power.
+- **WHEN:** When managing relations with a major geopolitical adversary during a period of attempted diplomatic thaw or rapprochement.
+- **WHY:** Treating sanctions preparation as obsolete thinking leaves officials uncomprehending and empty-handed when sudden territorial aggression erupts, forcing slow, improvised incremental responses while the aggressor keeps escalating.
+- **PROOF:** Ambassador Daniel Fried (Network 20/20 webinar) describing State Department unreadiness when Russia invaded Crimea and Donbas in 2014 after the U.S.-Russia reset made sanctions planning seem "ridiculous." ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-092` — coalition_sanctions_diplomacy (`PRIMARY`)
+- **DON'T:** DO NOT rely on unilateral sanctions alone against an integrated regional power without securing allied coalition alignment on financial and trade restrictions.
+- **WHEN:** When imposing economic coercion intended to halt territorial expansion by a state deeply tied to neighboring partner economies.
+- **WHY:** Unilateral measures allow the target to reroute trade and finance through allied markets; only coordinated multilateral alignment creates enough economic bite to force the aggressor to retreat from expansive territorial claims.
+- **PROOF:** Ambassador Daniel Fried (Network 20/20 webinar) detailing how bringing European allies on board in summer 2014 forced Putin to pull back from claiming ~40% of Ukrainian territory and enter the Minsk accords. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-093` — humanitarian_sanctions_design (`PRIMARY`)
+- **DON'T:** DO NOT deploy comprehensive, population-wide economic blockades instead of targeted asset freezes and travel blacklists when coercing a regime.
+- **WHEN:** When designing economic sanctions against a state whose civilian population relies on imported goods and international commerce.
+- **WHY:** Broad population-wide deprivation causes severe civilian humanitarian crises while sparing elites, generating intense international condemnation that erodes diplomatic legitimacy and forces a reactive retreat from the regime.
+- **PROOF:** Prof. Benjamin Coates (Wake Forest historian of U.S. sanctions, Network 20/20 webinar) citing post-First Gulf War UN sanctions on Iraq that triggered a humanitarian crisis and drove the shift to targeted sanctions. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-094` — deterrence_and_economic_coercion (`PRIMARY`)
+- **DON'T:** NEVER assume wartime-blockade-style economic sanctions alone will deter an expansionist power from military conquest without credible enforcement backing.
+- **WHEN:** When international institutions attempt to substitute economic penalties for military deterrence against an armed aggressor.
+- **WHY:** Weakly backed economic blockades fail to halt active invasions and can signal irresolution or corner resource-seeking powers, inadvertently encouraging escalated military aggression rather than preserving collective security.
+- **PROOF:** Prof. Benjamin Coates (Network 20/20 webinar) citing post-WWI League of Nations sanctions that failed to stop Italy's invasion of Ethiopia and arguably encouraged Japanese and German WWII aggression. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-095` — sanctions_macroeconomic_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume weaponized dollar blacklists and SWIFT disconnections against a major economy carry zero domestic cost for your own citizens.
+- **WHEN:** When scaling financial blacklists and banking disconnections from small isolated states to large, globally integrated economies.
+- **WHY:** Prior small-state sanctions fostered the illusion that dollar weaponization projects power overseas for free; decoupling major banks and commodity exporters transmits real economic blowback to domestic households.
+- **PROOF:** Prof. Benjamin Coates (Network 20/20 webinar) warning that the 2010s assumption that U.S. sanctions do not affect the average American breaks down when applied to a major economy like Russia. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-096` — regime_recognition_humanitarian_tradeoffs (`PRIMARY`)
+- **DON'T:** DO NOT withhold diplomatic recognition and freeze state engagement to extract human-rights concessions without isolating humanitarian impact on civilians.
+- **WHEN:** When responding to an authoritarian takeover in an aid-dependent country where Western states refuse formal recognition.
+- **WHY:** Conditioning recognition and economic access strictly on human-rights concessions from an uncompromising de facto regime fails to compel rapid reform while directly deepening acute humanitarian deprivation across the population.
+- **PROOF:** Courtney Daugher (President of Network 20/20, Network 20/20 webinar) highlighting the post-Taliban takeover dilemma in Afghanistan where withholding recognition for human-rights concessions exacerbated a growing humanitarian crisis. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-098` — sanctions_targeting_intelligence (`PRIMARY`)
+- **DON'T:** DO NOT issue statutorily mandated sanctions packages without firming up intelligence that targets sit in genuine proximity to the top decision-maker.
+- **WHEN:** When statutory legal timelines compel follow-on sanctions shortly after a sensitive bilateral leadership summit.
+- **WHY:** Even when the target expects legally mandated penalties, designating peripheral individuals without verified proximity to the leader strips sanctions of coercive bite while still handing the rival an excuse to declare summit diplomacy overshadowed.
+- **PROOF:** Olivia Gazis (CBS News) reporting on statutorily mandated follow-on U.S. chemical-weapons sanctions over Alexei Navalny's poisoning after the Biden-Putin summit, where NSC staff worked to verify targets close to Putin. ([source](https://www.youtube.com/watch?v=2pXR_VBgH0g))
+
+### `GOV-100` — multilateral_coercive_diplomacy (`PRIMARY`)
+- **DON'T:** DO NOT rely on narrow, unilateral reprimands against an autocrat who selectively courts Western powers while balancing under a dominant patron.
+- **WHEN:** When sanctioning a regime that plays Western engagement off against its regional patron after transnational repression or civil crackdowns.
+- **WHY:** Piecemeal reprimands leave the regime room to hedge selectively with Western governments; only coordinated multi-power sectoral sanctions hitting core exports force hard behavioral choices before the patron replaces the leader with a more loyal proxy.
+- **PROOF:** Olivia Gazis (CBS News) analyzing joint U.S.-Canada-UK-EU sanctions on 62 Belarusian individuals and 5 entities targeting oil and tobacco exports after Lukashenko's forced Ryanair diversion and journalist arrest. ([source](https://www.youtube.com/watch?v=2pXR_VBgH0g))
+
+### `GOV-101` — nuclear_diplomacy_payout_staging (`PRIMARY`)
+- **DON'T:** DO NOT disburse financial relief or frozen-asset payouts in a single upfront lump sum when negotiating nuclear compliance accords.
+- **WHEN:** Structuring multi-year diplomatic agreements where financial transfers are the primary leverage for ongoing nuclear inspection compliance.
+- **WHY:** Paying out funds upfront surrenders your only reversible carrot; if compliance falters later, you have no remaining tranches to withhold incrementally, forcing binary escalation or withdrawal.
+- **PROOF:** Matt Kibbe on the Obama-era Iran nuclear deal, explaining that upfront payouts removed the gradual-release lever needed to draw back funds upon non-compliance. ([source](https://www.youtube.com/watch?v=Y2Up9EsurYk))
+
+### `GOV-102` — unilateral_treaty_withdrawal_escalation (`PRIMARY`)
+- **DON'T:** NEVER unilaterally exit a nuclear accord while international inspectors verify counterparty compliance, then escalate to total-zero export blockades.
+- **WHEN:** When international atomic agencies confirm the counterparty is adhering to enrichment limits and third-party buyers still purchase regulated volumes.
+- **WHY:** Abandoning a complied-with agreement forfeits credibility to object when enrichment exceeds prior caps, while squeezing oil sales to China, India, Japan, and South Korea to zero reads as economic warfare that drives military confrontation.
+- **PROOF:** Matt Kibbe analyzing US withdrawal from the Iran nuclear deal and subsequent maximum-pressure oil sanctions driving Iran above enrichment limits and toward military confrontation. ([source](https://www.youtube.com/watch?v=Y2Up9EsurYk))
+
+### `GOV-104` — extraterritorial_sanctions_alliance_blowback (`PRIMARY`)
+- **DON'T:** NEVER pass infrastructure-targeted sanctions bills without mapping collateral penalties on neutral states, treaty allies, and domestic-employing firms.
+- **WHEN:** Drafting legislative sanctions targeting cross-border energy pipelines or joint commercial projects involving multiple third-country stakeholders.
+- **WHY:** Blunt pipeline sanctions end up penalizing neutral countries like Switzerland, European allies (Germany, Austria, Netherlands), and multinationals like Royal Dutch Shell employing roughly 100,000 US workers, harming allies without deterring the target.
+- **PROOF:** Matt Kibbe criticizing US Senate Foreign Relations Committee Nord Stream 2 sanctions for hitting Switzerland, Germany, Austria, Holland, and Royal Dutch Shell. ([source](https://www.youtube.com/watch?v=Y2Up9EsurYk))
+
+### `GOV-106` — broad_sectoral_sanctions_duration (`PRIMARY`)
+- **DON'T:** NEVER keep broad country-wide or sector-wide economic sanctions active over multi-year timelines instead of scrapping them for targeted measures.
+- **WHEN:** Maintaining sanctions pressure against an entrenched regime after an initial short-term shock window fails to produce political transition.
+- **WHY:** Country and sector-based sanctions operate like indiscriminate wrecking balls that devastate civilian livelihoods without compelling regime change, whereas targeted travel bans, asset freezes, and secondary sanctions minimize collateral harm.
+- **PROOF:** Middle East Institute panelist Karam summarizing recommendations from his MEI study on US and EU sanctions in Syria, urging scrapping broad country and sector sanctions. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-108` — sanctions_target_selection_deep_networks (`PRIMARY`)
+- **DON'T:** NEVER restrict individual sanctions designations to visible cabinet figureheads while leaving operational security branch heads off the list.
+- **WHEN:** Drafting individual asset-freeze and travel-ban lists against a personalist or military-security authoritarian regime.
+- **WHY:** Sanctioning marginal state ministers only scratches the tip of the iceberg and leaves real power brokers untouched, allowing publicly known security-branch heads involved in civilian torture to operate without personal consequence.
+- **PROOF:** Middle East Institute panelist Karam citing his Syria sanctions tracker showing marginal state ministers sanctioned while heads of torture-linked security branches remain unsanctioned. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-109` — sanctions_intelligence_local_sourcing (`PRIMARY`)
+- **DON'T:** DO NOT build regime-network sanctions packages purely from distant capital desks without local civil-society partners and whistleblower reward programs.
+- **WHEN:** Mapping hidden patronage networks, front entities, and culpable security officials inside an opaque conflict-affected state.
+- **WHY:** Without local organizations explaining actual regime power structures and incentivized whistleblowers via Rewards for Justice mechanisms, sanctions lists miss deep regime networks and strike irrelevant peripheral actors.
+- **PROOF:** Middle East Institute panelist Karam recommending local-organization partnerships and a Rewards for Justice whistleblower program to expose deep Syrian regime networks. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-110` — secondary_sanctions_credible_enforcement (`PRIMARY`)
+- **DON'T:** NEVER issue repeated public threats of secondary sanctions against third-party intermediaries without executing even one enforcement action.
+- **WHEN:** Deterring foreign businesses and brokers from transacting with already-designated regime individuals across non-sanctioned sectors.
+- **WHY:** Zero actual designations turns secondary sanctions into empty bluffs; third parties continue empowering sanctioned individuals whenever specific deals fall outside narrow sanctionable conduct because no penalty ever materializes.
+- **PROOF:** Middle East Institute panelist Karam noting the US threatened secondary sanctions on Syria repeatedly without using them once, urging strict liability for any work with sanctioned individuals. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-111` — sanctions_fig_leaf_policy_substitution (`PRIMARY`)
+- **DON'T:** NEVER deploy a skeletal sanctions desk as a low-cost political fig leaf to mask the absence of an active, whole-of-conflict strategy.
+- **WHEN:** Managing protracted foreign conflicts or atrocity crises where domestic leaders want to signal action without expending diplomatic capital.
+- **WHY:** Enforcing static sanctions takes only about 10 public-sector employees, letting governments look active while knowing internally that settings are broken and failing to combine carrots, sticks, and patron diplomacy.
+- **PROOF:** Middle East Institute panelist Karam warning that Western governments routinely use Syria sanctions as a cheap 10-employee 'fig leaf' akin to avoiding Rwanda-style public indifference. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-112` — illicit_revenue_antifragility_trap (`PRIMARY`)
+- **DON'T:** NEVER assume multi-year financial isolation will starve an authoritarian elite without spawning state-run illicit 'Room 39' hard-currency syndicates.
+- **WHEN:** Applying prolonged financial and trade sanctions to regimes with state-captured security forces and porous regional borders.
+- **WHY:** Long-sanctioned regimes build anti-fragility by monopolizing counterfeiting, trafficking, and narcotics—like North Korea's Room 39 or Syria's $4-6 billion/year Captagon trade—enriching loyalist elites while impoverishing 25 million civilians and destabilizing neighbors.
+- **PROOF:** CSIS Senior Fellow Natasha Hall on Middle East Institute panel comparing Syria's $4-6 billion/year Captagon trade to North Korea's Room 39 hard-currency apparatus. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-113` — sanctions_universal_jurisdiction_pairing (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on administrative financial sanctions against atrocity perpetrators while neglecting universal-jurisdiction criminal prosecutions.
+- **WHEN:** Holding senior regime officials accountable from Western capitals whose domestic laws authorize universal-jurisdiction prosecution.
+- **WHY:** Slow-walking or skipping criminal prosecution leaves regime officials facing only financial inconveniences rather than arrest risk, weakening accountability and forfeiting a high-leverage legal complement to targeted sanctions.
+- **PROOF:** Middle East Institute panelist Karam urging Western states to move beyond shy initial steps and expedite universal-jurisdiction legal cases alongside Syria sanctions. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
 
 ### `GOV-022` — alliance_diplomacy (`ENCYC`)
 - **DON'T:** DO NOT settle a treaty ally's territorial dispute in a great-power summit that excludes both the target state and its mutual-defense allies.
@@ -523,10 +631,64 @@
 - **WHY:** Failure to secure home ratification launches the security institution without its decisive superpower anchor, crippling deterrence and collective enforcement from inception.
 - **PROOF:** U.S. President Woodrow Wilson winning the 1919 Nobel Peace Prize for architecting the League of Nations Covenant (Part I of the Treaty of Versailles) while failing to bring the United States into the League. ([source](https://en.wikipedia.org/wiki/League_of_Nations))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `GOV-048` — multiagent_llm_triage_alignment (`PRIMARY`)
 - **DON'T:** DO NOT certify or deploy AI resource-allocation systems by optimizing or evaluating a single ethically aligned LLM agent in isolation
 - **WHEN:** Deploying LLM agents in high-stakes allocation or governance workflows (such as hospital triage) where ethical alignment is tested per-agent or expected to override biased counterparts
 - **WHY:** Even RAG-aligned single agents retain intrinsic framework biases (consistent with left-leaning LLM tendencies) and produce ethically inadequate isolated allocations; in multi-agent debate they cannot fully convert adversarially biased peers and instead act only as corrective patches, making system-level procedural evaluation mandatory.
 - **PROOF:** "Beyond Arrow's Impossibility: Fairness as an Emergent Property of Multi-Agent Collaboration" — controlled 3-round hospital triage negotiation showing single RAG-aligned agents fail ethical adequacy in isolation, retain intrinsic framework biases, and only partially patch adversarially biased peers ([source](http://arxiv.org/abs/2604.13705v1))
+
+### `GOV-088` — economic_sanctions_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT attach sweeping maximalist regime-change demands (such as a 13-point demand list to stop all malign behavior) to an active sanctions campaign.
+- **WHEN:** When calibrating coercive economic leverage to extract a strategic compromise from a sanctioned adversary.
+- **WHY:** Expecting sanctions to deliver instant maximalist capitulation destroys achievable partial agreements like the JCPOA; inflating demands into total behavioral transformation traps the sanctions regime in guaranteed failure.
+- **PROOF:** Ambassador Daniel Fried (4-year U.S. State Department Sanctions Coordinator, Network 20/20 webinar) contrasting the JCPOA nuclear compromise against Secretary Pompeo's 13 maximalist demands on Iran. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-089` — economic_sanctions_strategy (`PRIMARY`)
+- **DON'T:** NEVER promise senior leadership in decision memos that economic sanctions will deliver decisive political results by a fixed near-term deadline.
+- **WHEN:** When briefing a president or foreign minister on expected outcomes before imposing structural sanctions against a resilient state.
+- **WHY:** Targeted regimes often respond initially with defiance and aggression rather than immediate concessions, causing leadership and experts to dismiss sanctions as failed before multi-year economic decay forces internal change.
+- **PROOF:** Ambassador Daniel Fried (Network 20/20 webinar) warning against memo deadline promises and citing Cold War U.S. sanctions on the USSR that were mocked by experts before contributing to Gorbachev-era collapse. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-090` — sanctions_enforcement_governance (`PRIMARY`)
+- **DON'T:** DO NOT impose major economic sanctions without institutional resolve to withstand pleading, lobbying, and congressional retaliation threats from domestic companies.
+- **WHEN:** When sustaining and enforcing broad financial or trade sanctions that cut off lucrative domestic corporate business.
+- **WHY:** Affected domestic firms aggressively pressure officials and threaten congressional intervention; if policymakers buckle under lobbying or carve out exemptions, enforcement leaks and adversaries conclude the sanctioning state lacks staying power.
+- **PROOF:** Ambassador Daniel Fried (Network 20/20 webinar) recounting U.S. corporations screaming, pleading, and explicitly threatening him with congressional trouble during sanctions enforcement. ([source](https://www.youtube.com/watch?v=HRt8CWkmtY0))
+
+### `GOV-097` — military_drawdown_diplomacy (`PRIMARY`)
+- **DON'T:** DO NOT commit publicly to a fixed military withdrawal date and limit future support to diplomatic and humanitarian aid while expecting rhetoric to deter an offensive.
+- **WHEN:** When executing a full troop drawdown from a fragile allied government facing an active armed insurgency.
+- **WHY:** Insurgents ignore rhetorical warnings once kinetic backing is ruled out—seizing districts, overrunning provincial capitals, and demanding equipment surrenders—while local force morale plummets and top-level presidential summits lose leverage to change ground realities.
+- **PROOF:** Olivia Gazis (CBS News intelligence and national security reporter) analyzing the U.S. Afghanistan drawdown ahead of President Ashraf Ghani's White House visit as the Taliban overran two provincial capitals. ([source](https://www.youtube.com/watch?v=2pXR_VBgH0g))
+
+### `GOV-099` — multilateral_arms_control_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT assume near-complete indirect technical negotiations guarantee a follow-on regional deal when a hardliner president-elect publicly takes key issues off the table.
+- **WHEN:** When negotiating multi-stage arms-control agreements across an executive election transition in a counterpart state.
+- **WHY:** Technical progress across multiple rounds can unravel if an incoming hardliner pre-emptively rules out follow-on concessions on missiles and proxies, derailing both finalization of the core pact and any subsequent regional framework.
+- **PROOF:** Olivia Gazis (CBS News) reporting on six rounds of indirect JCPOA talks where Iran's newly elected hardliner president immediately declared ballistic missiles and regional proxy activities off the table in his first press conference. ([source](https://www.youtube.com/watch?v=2pXR_VBgH0g))
+
+### `GOV-103` — sanctions_negotiation_concession_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT withhold all sanctions relief until an adversarial regime capitulates completely on every single policy demand simultaneously.
+- **WHEN:** Using economic sanctions as diplomatic leverage to extract specific policy or behavioral changes from an entrenched foreign government.
+- **WHY:** Making zero-relief maximalist demands gives the target no achievable off-ramp or incentive to bargain, locking both sides into multi-decade deadlocks like the US embargo on Cuba without dislodging the regime.
+- **PROOF:** Matt Kibbe on Iran and Cuba sanctions, warning that refusing to trade partial sanctions relief for incremental behavior change guarantees zero diplomatic progress. ([source](https://www.youtube.com/watch?v=Y2Up9EsurYk))
+
+### `GOV-105` — sanctions_causality_attribution (`PRIMARY`)
+- **DON'T:** DO NOT assert proven empirical causality when attributing a conflict state's political or economic shifts solely to sanctions policy.
+- **WHEN:** Presenting post-hoc policy assessments or dataset analyses of multi-decade sanctions regimes amidst active warfare and regional shocks.
+- **WHY:** Empirical methods cannot cleanly isolate sanctions causality from civil war, external backing, and macro shocks; overconfident causal claims blind analysts to counterproductive mechanisms and lock policy into failing settings.
+- **PROOF:** Middle East Institute panelist Karam (Operations Policy Center / New Zealand Treasury analyst) introducing his six-month empirical dataset study of US and EU Syria sanctions. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-107` — sanctions_relief_concession_linkage (`PRIMARY`)
+- **DON'T:** DO NOT lift legacy country-wide or sector-wide sanctions unilaterally without securing concrete, verifiable regime concessions in return.
+- **WHEN:** Reforming an overly broad, counterproductive sanctions architecture while negotiating humanitarian or political outcomes with a sanctioned state.
+- **WHY:** Unconditional removal squanders high-value bargaining leverage that could have been traded for tangible deliverables—such as the release of political prisoners—without extracting any behavioral change.
+- **PROOF:** Middle East Institute panelist Karam cautioning that even counterproductive country/sector sanctions on Syria must not be gifted to the Assad regime for free, but traded for concessions like prisoner releases. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-114` — patron_state_diplomacy_omission (`PRIMARY`)
+- **DON'T:** DO NOT treat sanctions against a proxy or client regime as purely bilateral leverage while ignoring diplomatic engagement with its external backers.
+- **WHEN:** Attempting to extract political concessions from a sanctioned government whose military and financial survival depends on foreign patron states.
+- **WHY:** Foreign backers want sanctions lifted to recoup sunk investments, yet they will block compliance if concessions threaten regime survival and install an adversarial government; excluding backers guarantees persistent deadlock.
+- **PROOF:** Middle East Institute panelist Karam analyzing Assad's foreign backers' incentives to recoup investments versus fear of losing a friendly regime. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))

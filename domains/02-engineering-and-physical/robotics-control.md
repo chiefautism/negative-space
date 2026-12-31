@@ -1,9 +1,9 @@
-# Robotics, Control & Autonomous Vehicles (`83` constraints)
+# Robotics, Control & Autonomous Vehicles (`123` constraints)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (84)
 
 ### `ROBO-003` — adaptive_control (`PRIMARY`)
 - **DON'T:** DO NOT assume online Nelder-Mead simplex auto-tuning of servo PID gains converges to a true stationary optimum.
@@ -245,6 +245,150 @@
 - **WHY:** Even though direct FACA, DJA, open-meetings, and subcommittee claims are dismissed, federal courts recognize a cognizable APA claim against agency defendants for the parent Drone Advisory Committee's failure to satisfy public-records obligations.
 - **PROOF:** Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court denied dismissal in part, holding EPIC stated a cognizable APA claim regarding the parent DAC's alleged failure to comply with public-records obligations ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `ROBO-084` — plc_estop_safety_wiring (`PRIMARY`)
+- **DON'T:** NEVER wire an emergency stop as a single-channel input to a standard PLC or rely on non-safety PLC logic to execute safety-critical stops.
+- **WHEN:** Designing or wiring emergency stop circuits and HMI status integration on industrial machinery.
+- **WHY:** A standard PLC is not safety-certified; if a contact sticks, the CPU faults, or program logic decides the E-Stop is fine, the machine fails to remove hazardous power, failing safety audits and endangering operators. The safety boundary must remain in a dedicated safety relay or safety PLC, with auxiliary outputs feeding the regular PLC for visualization only.
+- **PROOF:** PLC Simulator ('E-Stop PLC Wiring: Dual Channel, Safety Relay and Reset'): explains that wiring an E-Stop as a single-channel input into a regular PLC is the most failed item on control safety inspections and leaves operators at risk because standard PLCs cannot enforce certified safety boundaries. ([source](https://www.youtube.com/watch?v=5aA5yBiBI8o))
+
+### `ROBO-085` — plc_estop_safety_wiring (`PRIMARY`)
+- **DON'T:** NEVER use a single-contact E-Stop button on Category 3 or higher machinery; always use a four-pole mushroom button with two independent normally closed contact pairs.
+- **WHEN:** Selecting and wiring physical E-Stop actuators for Category 3 or higher machines under ISO 13849.
+- **WHY:** A single-channel E-Stop cannot detect a welded or mechanically jammed contact. With dual-channel NC contacts monitored for agreement, if one channel sticks closed while the other opens, the safety relay or safety PLC detects the discrepancy and forces a safe state regardless.
+- **PROOF:** PLC Simulator ('E-Stop PLC Wiring: Dual Channel, Safety Relay and Reset'): demonstrates ISO 13849 Category 3+ dual-channel discrepancy monitoring using a four-pole mushroom button with two NC contact pairs wired into a safety relay or safety PLC. ([source](https://www.youtube.com/watch?v=5aA5yBiBI8o))
+
+### `ROBO-086` — plc_estop_safety_wiring (`PRIMARY`)
+- **DON'T:** DO NOT wire motor power contactor coils through standard PLC outputs instead of the safety relay or safety PLC's safe-state outputs.
+- **WHEN:** Wiring motor power contactors and drive enable circuits in an industrial control panel with an E-Stop circuit.
+- **WHY:** If contactor coils are controlled solely by a standard PLC output, a ladder bug, latched bit, or shorted output transistor can keep motors energized during an emergency stop; interrupting contactor coils directly via safety outputs guarantees power drops at the contact level.
+- **PROOF:** PLC Simulator ('E-Stop PLC Wiring: Dual Channel, Safety Relay and Reset'): specifies the standard hardware wiring pattern where safety-device safe-state outputs directly feed the motor contactors so regular PLC logic cannot override power removal. ([source](https://www.youtube.com/watch?v=5aA5yBiBI8o))
+
+### `ROBO-087` — plc_safety_reset_logic (`PRIMARY`)
+- **DON'T:** NEVER configure an E-Stop circuit to auto-reset and re-energize the machine upon twisting or releasing the mushroom button.
+- **WHEN:** Designing restart and reset circuitry for a safety relay or safety PLC after an E-Stop trip under ISO 13849.
+- **WHY:** Auto-resetting upon releasing the mushroom button allows an operator or bystander to accidentally re-energize live machinery without a deliberate second action, creating severe pinch/entanglement hazards and causing automatic failure on safety inspections.
+- **PROOF:** PLC Simulator ('E-Stop PLC Wiring: Dual Channel, Safety Relay and Reset'): notes that auto-resetting on E-Stop release is a common shortcut that fails ISO 13849 audits and requires a separate physical reset button. ([source](https://www.youtube.com/watch?v=5aA5yBiBI8o))
+
+### `ROBO-088` — plc_safety_stop_categories (`PRIMARY`)
+- **DON'T:** DO NOT assign Category 0 uncontrolled coasting or Category 2 live-drive stops without matching the machine's risk assessment and stored energy profile.
+- **WHEN:** Specifying the E-Stop stop category during machine risk assessment and drive/contactor circuit design.
+- **WHY:** Applying Category 0 to high-inertia rotating tools cuts power immediately and leaves blades or spindles coasting dangerously without controlled braking, whereas applying Category 2 to machines with stored energy leaves live drive power on—both mismatches violate risk assessments and fail safety audits.
+- **PROOF:** PLC Simulator ('E-Stop PLC Wiring: Dual Channel, Safety Relay and Reset'): contrasts IEC stop Category 0 (immediate power cut/coasting), Category 1 (controlled deceleration then power removal for rotating tools/large motion), and Category 2 (controlled stop with power maintained for small machines without stored energy), warning that picking the wrong category fails audits. ([source](https://www.youtube.com/watch?v=5aA5yBiBI8o))
+
+### `ROBO-089` — motor_control_three_wire_wiring (`PRIMARY`)
+- **DON'T:** NEVER wire a machine's Stop pushbutton as a normally open (NO) contact instead of a normally closed (NC) contact.
+- **WHEN:** Wiring physical three-wire DOL motor starters or PLC stop inputs on industrial equipment.
+- **WHY:** With a normally open Stop button, a broken wire, loose terminal screw, or blown contact prevents the stop circuit from closing when pressed, leaving the motor latched and running uncontrollably instead of failing in the safe (stopped) direction.
+- **PROOF:** PLC Simulator ('Start Stop Motor Control — Wiring + PLC Ladder Logic'): explains fail-safe three-wire DOL starter and PLC wiring where Stop must be wired normally closed rather than normally open. ([source](https://www.youtube.com/watch?v=K0PQphr7vgM))
+
+### `ROBO-090` — plc_ladder_scan_execution (`PRIMARY`)
+- **DON'T:** DO NOT write to the same output coil from two different rungs in a top-to-bottom PLC ladder program.
+- **WHEN:** Writing ladder logic routines where multiple operating modes or conditions control the same physical actuator or motor output.
+- **WHY:** Because a PLC takes an input snapshot, scans rungs top to bottom, and updates all physical outputs together at the end of the scan, the last rung writing to a coil overwrites every earlier rung, causing upstream start/interlock logic to be silently ignored.
+- **PROOF:** Basic Sparky ('How a PLC Works and How to Wire Inputs and Outputs'): cites the tank mixing station series failure where a pump had two output coils and only the last rung scanned took effect. ([source](https://www.youtube.com/watch?v=OyEqORCz9Eg))
+
+### `ROBO-091` — plc_dc_io_sinking_sourcing (`PRIMARY`)
+- **DON'T:** NEVER pair a PNP sourcing sensor with a sourcing PLC input card or an NPN sinking sensor with a sinking PLC input card.
+- **WHEN:** Wiring 24 V DC three-wire field sensors (brown +24 V, blue 0 V, black signal) to PLC digital input cards.
+- **WHY:** A PNP sensor sources +24 V on its signal wire while an NPN sensor sinks the signal wire to 0 V; pairing same-polarity sensor and input card types prevents current from flowing across the input circuit, so the PLC never registers the sensor switching.
+- **PROOF:** Basic Sparky ('How a PLC Works and How to Wire Inputs and Outputs'): warns that sinking/sourcing mismatch is one of the top three field wiring mistakes, causing the PLC input bit to never change despite a working sensor. ([source](https://www.youtube.com/watch?v=OyEqORCz9Eg))
+
+### `ROBO-092` — plc_dc_io_sinking_sourcing (`PRIMARY`)
+- **DON'T:** DO NOT leave the 0 V common terminal unwired or miswired on a 24 V DC PLC digital input card.
+- **WHEN:** Commissioning or troubleshooting 24 V DC PLC digital input cards that fail to register button presses or sensor signals.
+- **WHY:** Even when 24 V reaches the field device and input terminal, an improperly wired or missing 0 V common leaves the internal optocoupler circuit open with no current return path, causing every input on that card group to read dead.
+- **PROOF:** Basic Sparky ('How a PLC Works and How to Wire Inputs and Outputs'): lists wiring the 0 V common wrongly as a primary field mistake because the input card has no return path to complete its circuit. ([source](https://www.youtube.com/watch?v=OyEqORCz9Eg))
+
+### `ROBO-093` — plc_output_card_protection (`PRIMARY`)
+- **DON'T:** NEVER drive a motor directly from a PLC digital output card instead of switching a contactor coil.
+- **WHEN:** Selecting and wiring PLC relay or solid-state transistor output cards to motors and heavy inductive loads.
+- **WHY:** PLC output switches—especially solid-state DC-only transistor outputs—lack the current capacity for motor loads; wiring a motor directly overloads and destroys the output card contacts or transistors, whereas driving a contactor coil safely isolates the high-power motor circuit.
+- **PROOF:** Basic Sparky ('How a PLC Works and How to Wire Inputs and Outputs'): stresses that PLC relay and transistor outputs have low current ratings (transistor outputs being DC-only and lower current) and must drive contactor coils rather than motors directly. ([source](https://www.youtube.com/watch?v=OyEqORCz9Eg))
+
+### `ROBO-099` — plc_sensor_fault_interlocks (`PRIMARY`)
+- **DON'T:** NEVER allow automated filling or process sequences to continue running when an analog level or process transmitter fails.
+- **WHEN:** Controlling tank filling or closed-loop material handling based on an analog transmitter and backup limit switch.
+- **WHY:** When a level transmitter fails, the PLC loses visibility of actual tank contents; continuing to open fill valves blindly risks overflowing the tank if the high-level switch also fails or sticks, requiring both an immediate transmitter-fault stop and a max-fill backup timer alarm.
+- **PROOF:** Basic Sparky ('PLC Alarms in Ladder Logic: Latch, Acknowledge, Reset and a Hard-Wired E-Stop'): applies the rule 'when in doubt, stop' on the tank mixing station by interlocking fill valves against level transmitter failure alongside a maximum-fill backup timer alarm. ([source](https://www.youtube.com/watch?v=oO4yXjQrvm0))
+
+### `ROBO-100` — plc_retentive_output_safety (`PRIMARY`)
+- **DON'T:** NEVER configure PLC output variables or valve Set coils as retentive across power cycles, or allow automatic restart on power return or E-Stop release.
+- **WHEN:** Configuring variable persistence in CODESYS/PLCs and designing restart interlocks after power loss or E-Stop recovery.
+- **WHY:** If valve Set coils retain their TRUE state across a momentary power failure or a run latch automatically re-engages when an E-Stop is twisted out, actuators and motors restart uncommanded while personnel may be reaching inside the machine, causing severe injury.
+- **PROOF:** Basic Sparky ('PLC Alarms in Ladder Logic: Latch, Acknowledge, Reset and a Hard-Wired E-Stop'): warns against brief power dips or E-Stop releases restarting machinery while an operator's arm is inside, requiring Set coils to clear and demanding two deliberate actions (reset alarm, then press Start). ([source](https://www.youtube.com/watch?v=oO4yXjQrvm0))
+
+### `ROBO-101` — lipo_voltage_management (`PRIMARY`)
+- **DON'T:** NEVER fly a LiPo battery down to or below 3.0 volts per cell; initiate your return and landing around 3.5 volts per cell on standard packs.
+- **WHEN:** Flying standard multi-cell FPV LiPo batteries where you rely on OSD cell voltage warnings to time your landing.
+- **WHY:** Around or below 3.0V per cell the LiPo takes permanent damage and voltage drops off abruptly instead of linearly, causing the quadcopter to lose lift mid-flight and crash or be lost.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') warns that below ~3.0V/cell a LiPo suffers permanent damage and rapid power loss, recommending 3.5V/cell as the turnaround warning threshold. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-102` — betaflight_hv_voltage_sensing (`PRIMARY`)
+- **DON'T:** NEVER use Onboard ADC as the Betaflight voltage meter source on >6S builds (8S or 12S) when powering the flight controller through a voltage regulator.
+- **WHEN:** Configuring high-voltage cinelifter, beast-class, or X-class FPV builds running 8S or 12S packs with a 12V regulator feeding the FC.
+- **WHY:** Because most FCs only accept 2S-6S natively and read VBAT from the power input, feeding a regulated 12V supply makes Betaflight report a constant 12V indefinitely instead of true pack voltage, hiding battery depletion until crash; use ESC telemetry instead.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') details how an 8S/12S rig fed by a 12V BEC locks Onboard ADC VBAT at 12V constantly unless switched to an ESC Sensor. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-103` — fc_power_vbat_wiring (`PRIMARY`)
+- **DON'T:** NEVER assume a flight controller's power input and VBAT voltage-sense pins share the same voltage limit or jumper state without checking its pinout.
+- **WHEN:** Wiring 4-in-1 ESC harnesses or external battery leads to an FC on high-cell-count builds (8S-12S) or unfamiliar flight controller boards.
+- **WHY:** Boards like the BrainFPV Radix separate power input (8S max) from VBAT sensing (12S max) via a jumper; bridging or miswiring high pack voltage onto a lower-rated power pin or jumper configuration exceeds the regulator limit and destroys the FC.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') cites the BrainFPV Radix FC having an 8S max power pin, a 12S max VBAT sense pin, and a power/VBAT jumper that changes whether they are tied together. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-105` — betaflight_cell_count_detection (`PRIMARY`)
+- **DON'T:** NEVER set Betaflight's Maximum Cell Voltage to 4.2V or lower on standard LiPos, or leave it below 4.4V when plugging in 4.35V LiHV packs.
+- **WHEN:** Configuring the Power and Battery tab for automatic cell-count detection on multi-cell packs, especially right after hot-off-the-charger plug-in.
+- **WHY:** Betaflight guesses cell count solely by dividing total pack voltage at plug-in by Maximum Cell Voltage; plug-in voltage spikes or 4.35V LiHV cells exceed a tight limit and misidentify a 4S pack as 5S, corrupting per-cell OSD voltage and triggering false alarms.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') demonstrates live on the bench that changing Maximum Cell Voltage to 4.1V causes a 16.6V 4S battery (4.15V/cell) to be misread as a 5S battery at 3.3V/cell, recommending 4.25-4.3V for LiPo and 4.4V for LiHV. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-106` — long_range_lipo_telemetry (`PRIMARY`)
+- **DON'T:** NEVER rely solely on battery voltage in the OSD to judge remaining range on long-distance FPV flights instead of tracking mAh consumed via current sensing.
+- **WHEN:** Flying multi-kilometer long-range missions (e.g., 5 km out) where you must determine the exact halfway point to turn around safely.
+- **WHY:** LiPo discharge curves are nonlinear—voltage drops quickly from 4.2V to ~3.9V, plateaus flatly around 3.9V-3.7V for most of the pack, then collapses abruptly at the end, stranding the quad kilometers away without enough energy to fly home.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') contrasts voltage's 3.9-3.7V plateau and abrupt 3.5V collapse against current integration (e.g., 500 mAh drawn of 1000 mAh capacity) for knowing when to turn back 5 km out. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-109` — micro_quad_battery_health (`PRIMARY`)
+- **DON'T:** NEVER fly a micro quad on an old, degraded, or low-C spare LiPo pack (e.g., an aging 35C 2S spare) without expecting immediate liftoff brownout.
+- **WHEN:** Substituting an older or lower-discharge spare battery when primary micro-quad packs are out of stock or depleted.
+- **WHY:** High internal resistance in an aged or underspec pack causes catastrophic voltage sag the instant motors spin up for takeoff, nearly killing power during initial liftoff and leaving zero reserve for recovery.
+- **PROOF:** CurryKitten ('Aurora 100 Follow up: lipo torture, PIDs with the OSD, Failsafe and flying') tests an old worn-out Zippy 850mAh 2S 35C spare battery on his Aurora 100 and reports it almost died immediately during the initial liftoff. ([source](https://www.youtube.com/watch?v=ANhmv3U3n-c))
+
+### `ROBO-110` — micro_lipo_sag_cutoff (`PRIMARY`)
+- **DON'T:** NEVER push a sagging 2S micro-quad pack down to 6.0V on the OSD during flight, even if it has been hovering around 6.7V under load.
+- **WHEN:** Flying high-draw micro quads (like a 100-class quad) where heavy throttle sag keeps cruise OSD voltage near 6.7V.
+- **WHY:** Once the sagging 2S pack reaches 6.0V (3.0V/cell) under load, there is no voltage margin left; thrust collapses instantaneously and the quad drops like a stone instead of giving a gradual descent.
+- **PROOF:** CurryKitten ('Aurora 100 Follow up: lipo torture, PIDs with the OSD, Failsafe and flying') tortures an Aurora 100 2S pack hovering near 6.7V and observes that the moment it hit 6.0V on the OSD, the quad dropped like a stone. ([source](https://www.youtube.com/watch?v=ANhmv3U3n-c))
+
+### `ROBO-111` — rc_failsafe_verification (`PRIMARY`)
+- **DON'T:** NEVER maiden a receiver—especially legacy FlySky or DSM setups—without bench-testing Stage 1/Stage 2 failsafe behavior by powering off the transmitter.
+- **WHEN:** Setting up or flying a new bind-and-fly micro quad or unfamiliar RC protocol (such as FlySky or DSM2/DSMX) before outdoor flights.
+- **WHY:** Some legacy receivers without configured failsafe hold last inputs and carry on flying away instead of dropping; Betaflight must either detect an abnormal signal or transition from brief hold (~1s) into motor-off Stage 2 drop/beep.
+- **PROOF:** CurryKitten ('Aurora 100 Follow up: lipo torture, PIDs with the OSD, Failsafe and flying') tests shutting off his transmitter on the bench to verify the 1s hold followed by motor cut and beeper, warning that FlySky receivers historically lacked failsafe and would just carry on. ([source](https://www.youtube.com/watch?v=ANhmv3U3n-c))
+
+### `ROBO-114` — fpv_vtx_bench_thermal_safety (`PRIMARY`)
+- **DON'T:** NEVER configure Betaflight tabs on a powered FPV drone before setting Video Transmitter power to Pit mode and clicking Save.
+- **WHEN:** Connecting an FPV drone to `app.betaflight.com` on a desk or bench where the propellers are not spinning.
+- **WHY:** The video transmitter broadcasts continuously even while the quad sits stationary on a desk; without in-flight airflow, full-power transmission rapidly conducts excessive heat into the board and can destroy it.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") sets VTX power to `pit` and saves as the very first Betaflight Configurator action on his Air 65 freestyle quad to prevent desk overheating. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+### `ROBO-115` — fpv_vtx_bench_cooling (`PRIMARY`)
+- **DON'T:** DO NOT rely on VTX Pit mode alone during long bench sessions without keeping a fan or active airflow blowing on the board.
+- **WHEN:** Servicing or configuring an FPV flight controller and integrated VTX on the bench even after Pit mode is enabled.
+- **WHY:** Pit mode only reduces how much heat is generated and conducted inside the drone rather than eliminating it, so a stationary board without prop wash or fan cooling can still overheat past safe limits and break.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") warns that even after enabling `pit` mode in Betaflight, you must keep a fan blowing on the board (or blow on it periodically) so it does not overheat and break. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+### `ROBO-117` — fpv_elrs_bench_arming_safety (`PRIMARY`)
+- **DON'T:** NEVER test your radio arm switch on a powered bench drone to verify ExpressLRS binding; verify via battery power-cycle telemetry instead.
+- **WHEN:** Confirming a fresh ExpressLRS bind between a radio controller (e.g., RadioMaster) and a battery-powered quad on a workbench.
+- **WHY:** Once the receiver binds, flipping the arm switch immediately spins up the propellers even indoors on a desk, creating a live cutting and impact hazard that can be avoided by checking telemetry loss/recovery and Betaflight Receiver stick inputs.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") warns "if you click the armed button, the drone's props will start spinning" after ELRS binding and instead unplugs and replugs the battery to confirm "Telemetry lost" / "Telemetry recovered". ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+### `ROBO-119` — fpv_lipo_charging_and_storage (`PRIMARY`)
+- **DON'T:** NEVER charge standard LiPo packs using the LiHV mode above 4.2 V per cell, and always use 3.85 V for storage.
+- **WHEN:** Selecting charge chemistry mode and target voltage on a multi-port USB-C LiPo charger (such as a Hex Charger Pro).
+- **WHY:** Standard LiPo cells have a strict 4.2 V upper limit and become a fire and thermal-runaway hazard if overcharged under a higher-voltage LiHV profile, while skipping the 3.85 V storage voltage regime degrades packs left idle.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") cautions that LiPos can be dangerous if not charged responsibly on his Hex Charger Pro, specifying 4.2 V maximum for `LiPo` mode (distinct from `LiHV`) and 3.85 V for `storage`. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
 ### `ROBO-001` — actuators_and_materials (`ENCYC`)
 - **DON'T:** NEVER model ferromagnetic, ferroelectric, elastomer, or shape-memory alloy components as memoryless single-valued functions.
 - **WHEN:** Bidirectional actuation or sensing cycles involving phase transitions, internal friction, or magnetic/ferroelectric memory effects.
@@ -365,7 +509,7 @@
 - **WHY:** The restricted linear model cannot capture the underlying nonlinear structure (underfitting), producing systematic error and poor predictive performance.
 - **PROOF:** Underfitting of linear models applied to nonlinear data. ([source](https://en.wikipedia.org/wiki/Overfitting))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (36)
 
 ### `ROBO-051` — damage_aware_simulation (`PRIMARY`)
 - **DON'T:** NEVER train, collect demonstrations for, or benchmark household manipulation policies in damage-blind simulators that omit mechanical, thermal, and fluid damage physics.
@@ -493,7 +637,103 @@
 - **WHY:** Adding excessive integral gain while tuning around the setpoint drives the feedback loop unstable rather than producing steady oscillation that derivative gain (Kd) can subsequently damp to remove overshoot.
 - **PROOF:** DigiKey talk 'How to Tune a PID Controller for an Inverted Pendulum | DigiKey (part 1)' states to tune Ki 'so that we oscillate around the set point without causing the system to become unstable' before tuning Kd to remove overshoot. ([source](https://www.youtube.com/watch?v=hRnofMxEf3Q))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+### `ROBO-094` — plc_failsafe_nc_logic (`PRIMARY`)
+- **DON'T:** DO NOT treat normally closed Stop, E-Stop, or thermal overload inputs as FALSE-when-healthy inside PLC ladder logic.
+- **WHEN:** Programming start-enable rungs and fault interlocks for fail-safe NC field inputs in a PLC.
+- **WHY:** Because a fail-safe NC stop or overload continuously passes 24 V at rest, its PLC input bit is TRUE when healthy and FALSE when pressed or broken; assuming FALSE means healthy inverts the interlock and prevents the machine from starting or masks trips.
+- **PROOF:** Basic Sparky ('How a PLC Works and How to Wire Inputs and Outputs'): identifies forgetting that a normally closed stop is TRUE when healthy as a classic beginner mistake that prevents the machine from ever starting. ([source](https://www.youtube.com/watch?v=OyEqORCz9Eg))
+
+### `ROBO-095` — plc_io_tagging_conventions (`PRIMARY`)
+- **DON'T:** NEVER name PLC I/O variables after physical hardware addresses (e.g., `input 0.0`) instead of descriptive functional names (e.g., `I_start_PB`).
+- **WHEN:** Defining the I/O list and symbol table before writing ladder logic for a new machine or control panel.
+- **WHY:** Address-based names hide signal direction and polarity meaning during commissioning and fault-finding, slowing down troubleshooting on the shop floor and forcing error-prone program edits whenever a wire moves to a spare I/O terminal.
+- **PROOF:** Basic Sparky ('How a PLC Works and How to Wire Inputs and Outputs'): enforces naming every variable in plain English with `I_` and `Q_` prefixes describing what it is rather than where it is wired on the tank mixing station. ([source](https://www.youtube.com/watch?v=OyEqORCz9Eg))
+
+### `ROBO-096` — plc_alarm_latching (`PRIMARY`)
+- **DON'T:** NEVER leave transient fault inputs such as motor thermal overloads unlatched in PLC alarm logic.
+- **WHEN:** Programming alarm handling in CODESYS or ladder logic for self-resetting overloads, switches, and transient process faults.
+- **WHY:** Self-resetting overloads or momentary sensor dropouts recover within seconds; without a software alarm latch that holds until a human acknowledges and resets it, the fault disappears from the HMI, leaving operators unable to diagnose repeated machine stops.
+- **PROOF:** Basic Sparky ('PLC Alarms in Ladder Logic: Latch, Acknowledge, Reset and a Hard-Wired E-Stop'): warns that if a pump overload trips and resets itself a second later, an unlatched alarm vanishes before any operator knows what stopped the machine. ([source](https://www.youtube.com/watch?v=oO4yXjQrvm0))
+
+### `ROBO-097` — plc_alarm_reset_interlocks (`PRIMARY`)
+- **DON'T:** DO NOT allow a PLC alarm Reset command to clear a latched alarm while the underlying fault condition is still active.
+- **WHEN:** Implementing alarm Acknowledge and Reset rungs in PLC ladder logic for motor trips and process interlocks.
+- **WHY:** Allowing Reset to clear the latch unconditionally erases the fault banner and horn/lamp indication even though the overload or trip remains active, misleading operators into believing the machine is healthy and ready to restart.
+- **PROOF:** Basic Sparky ('PLC Alarms in Ladder Logic: Latch, Acknowledge, Reset and a Hard-Wired E-Stop'): demonstrates that pressing Reset while an overload is still tripped must do nothing, listing premature alarm clearing as one of three critical alarm mistakes. ([source](https://www.youtube.com/watch?v=oO4yXjQrvm0))
+
+### `ROBO-098` — plc_oneshot_edge_detection (`PRIMARY`)
+- **DON'T:** NEVER evaluate a dual-function Acknowledge/Reset pushbutton in PLC ladder logic without a rising-edge (one-shot) trigger.
+- **WHEN:** Using a single physical or HMI button to both Acknowledge (silence horn) and Reset (clear) latched PLC alarms.
+- **WHY:** Because a PLC scans every few milliseconds, evaluating a shared button without rising-edge detection causes a normal human button press held for multiple scans to immediately trigger Acknowledge on scan 1 and Reset on scan 2, bypassing the acknowledgment stage.
+- **PROOF:** Basic Sparky ('PLC Alarms in Ladder Logic: Latch, Acknowledge, Reset and a Hard-Wired E-Stop'): explicitly requires a rising edge on a shared Reset button where first press acknowledges and second press clears, so holding the button does not execute both at once. ([source](https://www.youtube.com/watch?v=oO4yXjQrvm0))
+
+### `ROBO-104` — betaflight_esc_telemetry_hw (`PRIMARY`)
+- **DON'T:** DO NOT configure Betaflight's ESC Sensor voltage source if your 4-in-1 ESC runs BLHeli_S firmware or lacks a wired telemetry TX line to an FC UART.
+- **WHEN:** Setting up ESC-based voltage monitoring in Betaflight's Power and Battery tab when Onboard ADC is broken or unavailable.
+- **WHY:** BLHeli_S ESCs do not support ESC telemetry at all—only BLHeli_32 (or telemetry-capable ESCs) with the dedicated telemetry/T/TX wire connected to an FC UART can report per-ESC and combined pack voltage, leaving the OSD with dead voltage readings.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') shows with a T-Motor F55A Pro BLHeli_32 pinout that ESC telemetry requires BLHeli_32 and a physical telemetry/T/TX wire routed to an FC UART, explicitly noting BLHeli_S does not apply. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-107` — tiny_whoop_voltage_warnings (`PRIMARY`)
+- **DON'T:** DO NOT leave standard 3.5V per-cell Betaflight warning thresholds enabled when flying 1S ~300mAh tiny whoop packs.
+- **WHEN:** Configuring OSD low-battery warnings and minimum cell voltage for small 1S ~300mAh brushed or brushless tiny whoop builds.
+- **WHY:** Small 1S 300mAh cells suffer heavy voltage sag under load and must be flown down to ~3.0-3.1V per cell for usable flight time; a 3.5V warning fires almost immediately, forcing premature landings or conditioning you to ignore low-battery alarms.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') states he lowers the warning cell voltage to 3.2-3.3V (and minimum to ~3.0V) exclusively for 1S 300mAh tiny whoops because 3.5V gives virtually no flight time under sag. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-108` — betaflight_minimum_cell_cutoff (`PRIMARY`)
+- **DON'T:** DO NOT assume Betaflight's Minimum Cell Voltage setting acts as a low-voltage cutoff that lands or disarms the aircraft before battery destruction.
+- **WHEN:** Setting Minimum Cell Voltage in the Betaflight Power and Battery tab expecting automated protection against over-discharging a pack.
+- **WHY:** Minimum Cell Voltage only drives cell-count math and OSD/beeper warning states; the quadcopter keeps flying without throttle cut or auto-land until the battery completely dies in mid-air.
+- **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') explicitly corrects the misconception that Minimum Cell Voltage shuts down the quad, noting it will just keep flying until the battery dies. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
+
+### `ROBO-112` — crash_recovery_beeper_limits (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on a Betaflight Stage 2 failsafe motor-beeper to locate a downed quad in tall grass without a self-powered buzzer or backup.
+- **WHEN:** Flying micro or freestyle quads over fields or brush where an impact can eject or unplug the main LiPo battery.
+- **WHY:** Betaflight's failsafe beeper draws power from the main flight pack; if the battery disconnects on crash impact, the ESCs/FC go silent immediately and the craft cannot beep to guide recovery.
+- **PROOF:** CurryKitten ('Aurora 100 Follow up: lipo torture, PIDs with the OSD, Failsafe and flying') demonstrates the failsafe motor-shutoff and beep mode for finding a lost quad, explicitly noting it works only "as long as the battery doesn't disconnect of course." ([source](https://www.youtube.com/watch?v=ANhmv3U3n-c))
+
+### `ROBO-113` — betaflight_osd_layout (`PRIMARY`)
+- **DON'T:** DO NOT configure a long Betaflight OSD craft name adjacent to the flight-mode indicator without checking the live OSD preview.
+- **WHEN:** Customizing the craft name and OSD layout in Betaflight/MWOSD on micro quads with compact character grids.
+- **WHY:** An overly long craft name overflows and collides directly with the flight-mode text field, garbling the mode indicator (e.g., merging into unreadable text like 'K kitten air') so you cannot verify whether Air Mode, Angle, or Horizon is active.
+- **PROOF:** CurryKitten ('Aurora 100 Follow up: lipo torture, PIDs with the OSD, Failsafe and flying') discovers that setting his craft name to 'CurryKitten' had too many letters and blended into the flight mode indicator, showing 'K kitten air' in his goggles until shortened. ([source](https://www.youtube.com/watch?v=ANhmv3U3n-c))
+
+### `ROBO-116` — fpv_vtx_preflight_power_restore (`PRIMARY`)
+- **DON'T:** DO NOT unplug from Betaflight for flight without resetting VTX power from Pit mode back to 200 or 400 and clicking Save.
+- **WHEN:** Finishing Betaflight setup and OSD configuration right before disconnecting the USB cable to fly with FPV goggles.
+- **WHY:** Leaving the VTX saved in bench Pit mode keeps transmit output severely throttled, causing immediate weak or fuzzy video and loss of usable range as soon as you launch and try to lock your goggles onto the signal.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") explicitly returns to the Video Transmitter tab after OSD setup to change power from `pit` back to `200` or `400` and save before disconnecting. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+### `ROBO-120` — betaflight_osd_layout_configuration (`PRIMARY`)
+- **DON'T:** DO NOT assume a toggled Betaflight OSD element is missing or leave the OSD tab without dragging stacked items apart and saving.
+- **WHEN:** Enabling and arranging telemetry items in the Betaflight Configurator OSD tab (and enabling OSD in Configuration).
+- **WHY:** Betaflight frequently places newly checked OSD readouts directly behind existing items on the preview grid so they appear invisible, and forgetting to Save (or Save and Reboot in Configuration) silently discards the entire setup on disconnect.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") notes that newly enabled OSD elements often stack on top of existing ones on screen, requiring users to drag items to reveal hidden readouts and always click Save. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+### `ROBO-121` — fpv_osd_telemetry_essentials (`PRIMARY`)
+- **DON'T:** DO NOT fly without Battery Voltage, Core Temperature, Armed/Disarmed status, and Low-Voltage Warnings enabled on your Betaflight OSD.
+- **WHEN:** Setting up in-goggle Betaflight OSD elements for a micro freestyle quad (like an Air 65) without a GPS module.
+- **WHY:** Without voltage and low-voltage warnings in your goggles you can over-discharge and damage LiPos mid-flight, without core temperature you miss impending thermal shutdown, and without armed status you lack confirmation of motor state while wasting screen space on non-functional GPS fields.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") designates Battery Voltage and Core Temperature as "must-have", Armed/Disarmed as "necessary", and Warnings as critical for catching low LiPo voltage while noting Flight Distance is pointless without GPS. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+### `ROBO-122` — betaflight_pid_tuning_baseline (`PRIMARY`)
+- **DON'T:** DO NOT alter Betaflight PID tuning, rates, or throttle sensitivity as a beginner before flying on stock default settings.
+- **WHEN:** Performing initial Betaflight configuration on a first FPV drone prior to maiden flights.
+- **WHY:** Adjusting PID gains, stick rates, or throttle sensitivity without a baseline feel for stock flight behavior masks whether handling issues stem from pilot input or tuning, leading to unpredictable control response on early flights.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") explicitly advises beginners to avoid the Betaflight PID tuning page initially and fly default settings first until they are ready to customize later. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+### `ROBO-123` — betaflight_webusb_connection_recovery (`PRIMARY`)
+- **DON'T:** DO NOT assume your flight controller or cable failed if `app.betaflight.com` does not auto-connect when plugged into USB-C.
+- **WHEN:** Plugging an FPV drone's USB adapter and USB-C cable into a computer running the browser-based Betaflight Configurator (`app.betaflight.com`).
+- **WHY:** Web-based Betaflight often requires explicit browser device permission before exposing the serial port; assuming auto-connect failure indicates a dead board wastes troubleshooting time when manual device selection and a double Connect prompt immediately opens access.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") explains that when Betaflight Configurator fails to auto-connect over USB-C, you must choose "I can't find my USB device", select the drone, and click Connect twice. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+
+### `ROBO-118` — fpv_radio_audible_arm_cue (`PRIMARY`)
+- **DON'T:** DO NOT set up an FPV radio profile without mapping an audible "Armed" track via Special Functions to the arm switch position.
+- **WHEN:** Creating a new EdgeTX/RadioMaster model profile before binding and flying an FPV quad.
+- **WHY:** Relying on silent switch positions leaves no immediate auditory warning if you accidentally bump or toggle the arm switch while handling the controller or wearing goggles, risking unexpected prop spin-up.
+- **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") configures Page 10 Special Functions on his RadioMaster Pocket to `Play Track` ("armed") on switch `SA` down so the radio speaks "Armed" whenever the quad arms. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
 
 ### `ROBO-056` — control_theory (`ENCYC`)
 - **DON'T:** DO NOT analyze or debug a closed-loop feedback system using one-way subsystem cause-and-effect reasoning.

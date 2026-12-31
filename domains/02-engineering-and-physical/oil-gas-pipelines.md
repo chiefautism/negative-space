@@ -1,9 +1,9 @@
-# Oil & Gas, Offshore & Pipelines (`65` constraints)
+# Oil & Gas, Offshore & Pipelines (`79` constraints)
 
 > Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
 
 ### `OIL-001` — blowout_preventer_mechanics (`PRIMARY`)
 - **DON'T:** Do NOT assume a closed-in drill pipe stays straight and centered inside a subsea Blowout Preventer (BOP) when high internal-to-external differential pressure develops, nor assume standard blind shear rams can sever pipe under those conditions.
@@ -233,6 +233,78 @@
 - **WHY:** A diesel engine can ingest concentrated ambient natural gas fumes through its air intake and trigger a flash fire injuring the workover crew—exposing both well operators and engine manufacturers to jury causation liability rather than exoneration by directed verdict.
 - **PROOF:** Wiltz v. Mobil Oil Exploration & Producing North America, Inc., 938 F.2d 47 (5th Cir. 1991) (Detroit Diesel Allison diesel engine powering a well-circulation pump near Bayou Latenatche, Louisiana ingested concentrated natural gas fumes causing a flash fire that injured the workover crew; Fifth Circuit reversed a directed verdict for DDA on legal causation). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `OIL-066` — deepwater_negative_pressure_testing (`PRIMARY`)
+- **DON'T:** NEVER accept a negative pressure test as a pass when drill pipe pressure builds (e.g., 1,000-1,400 psi) even if the kill line reads 0 psi with zero flow.
+- **WHEN:** Conducting a negative pressure test to verify well barriers before displacing heavy drilling mud with seawater during deepwater temporary abandonment.
+- **WHY:** Both lines communicate with the same wellbore; a viscous spacer or closed valve can plug the narrower kill line and mask live reservoir inflow, while a 1,400 psi drill pipe buildup proves hydrocarbons are leaking past the bottom cement barrier.
+- **PROOF:** Failure Point Docs & Fractograph Deepwater Horizon Macondo postmortem: drill pipe climbed to 1,400 psi while the kill line sat at 0 psi for 30 minutes; the Chemical Safety Board later proved the crew's invoked 'bladder effect' does not exist. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-067` — wellbore_barrier_verification (`PRIMARY`)
+- **DON'T:** DO NOT treat a passing positive pressure test (e.g., holding 2,500 psi outward) as proof that production casing cement or the shoe track isolates the pay zone.
+- **WHEN:** Testing casing and wellhead integrity prior to underbalancing the wellbore for temporary abandonment.
+- **WHY:** A positive pressure test pushes pressure outward against the steel casing and upper seals, checking casing integrity only and providing zero verification that cement below the float collar blocks inward reservoir pressure.
+- **PROOF:** Failure Point Docs Deepwater Horizon Macondo postmortem: Macondo's positive pressure test held at roughly 2,500 psi on April 20, yet failed to expose the porous, unsealed cement below the float collar. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
+
+### `OIL-068` — drilling_fluid_displacement_spacers (`PRIMARY`)
+- **DON'T:** NEVER pump thick, untested leftover lost-circulation material (e.g., 420+ barrels of 16 ppg paste) downhole as a displacement spacer ahead of seawater.
+- **WHEN:** Separating synthetic oil-based drilling mud from incoming seawater during wellbore displacement and negative pressure testing.
+- **WHY:** Unqualified sticky LCM paste distorts fluid column density, leaks past annular preventers forcing re-sealing, and physically plugs narrow kill-line flow paths so gauges read zero pressure while the main well is pressurized.
+- **PROOF:** Fractograph & Failure Point Docs Macondo postmortem: BP pumped over 420 barrels of leftover 16-ppg LCM to avoid onshore hazardous-waste disposal; 50 barrels leaked past the annular preventer and investigators concluded the gummy paste likely plugged the narrow kill line. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-069` — foamed_cement_zonal_isolation (`PRIMARY`)
+- **DON'T:** DO NOT cancel a wireline cement bond log (CBL) and release the logging crew based on surface pump indications after pumping nitrified foam cement into a fragile formation.
+- **WHEN:** Completing production casing cementing across high-pressure hydrocarbon zones with narrow pore-pressure/fracture-gradient margins before temporary abandonment.
+- **WHY:** Foamed cement seals only if nitrogen bubbles stay evenly suspended under downhole heat and pressure; if nitrogen breaks out, the plug cures porous like a sponge, and skipping acoustic CBL verification leaves empty gas channels undetected until mud is displaced.
+- **PROOF:** Fractograph & Failure Point Docs Macondo postmortem: Halliburton lab stability tests on the 14.5 ppg nitrified foam slurry failed and final instability data was never delivered before pumping, yet BP cancelled the $128,000 Schlumberger CBL at 7:30 a.m. on April 20. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-070` — production_casing_centralization (`PRIMARY`)
+- **DON'T:** NEVER run a long-string production casing with fewer centralizers than hydraulic modeling specifies (e.g., 6 instead of 21) to avoid waiting for deck inventory.
+- **WHEN:** Running final production casing from the pay zone back toward the subsea wellhead across hydrocarbon sands prone to channeling.
+- **WHY:** Insufficient centralizers let the steel casing lean off-center against the borehole wall, creating narrow eccentric gaps where pumped cement fails to displace mud evenly and leaves direct vertical hydrocarbon leak paths along the annulus.
+- **PROOF:** Fractograph & Failure Point Docs Macondo postmortem: Halliburton modeling called for 21 centralizers on the 9-7/8 by 7-inch casing, but BP ran only the 6 on deck to avoid a one-day, ~$1M delay. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-071` — wellbore_conditioning_cementing (`PRIMARY`)
+- **DON'T:** DO NOT skip a full bottoms-up mud circulation before pumping production casing cement across gas-bearing zones.
+- **WHEN:** Conditioning a deepwater wellbore at total depth immediately before pumping primary production casing cement.
+- **WHY:** Skipping full bottoms-up circulation leaves trapped gas pockets and contaminated mud in the shoe track and annulus, which contaminate or channel through the curing cement slurry and destroy zonal isolation.
+- **PROOF:** Fractograph Deepwater Horizon Macondo postmortem: on the evening of April 19, crews skipped a full bottoms-up mud circulation that would have swept gas pockets out of the hole before pumping the nitrified foam slurry. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-072` — kick_detection_pit_monitoring (`PRIMARY`)
+- **DON'T:** NEVER perform simultaneous mud-pit transfers (e.g., offloading mud to a supply vessel or cleaning pits) or bypass flow meters for sheen tests while displacing heavy mud with seawater.
+- **WHEN:** Executing active mud-to-seawater displacement where kick detection relies on comparing flow-in versus flow-out and monitoring pit volumes.
+- **WHY:** Simultaneous tank transfers and bypassed flow meters scramble pit-volume baselines and eliminate real-time return rate visibility, allowing expanding hydrocarbons to displace heavy mud and climb miles up the riser undetected.
+- **PROOF:** Failure Point Docs & Fractograph Macondo postmortem: crews offloaded used mud to the Damon Bankston, cleaned pits for a rig move, and bypassed the Sperry-Sun flow meter for a sheen test, obscuring the kick until mud erupted onto the rig floor. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
+
+### `OIL-073` — well_control_pressure_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER dismiss upward drill-pipe pressure creep (e.g., +246 psi) when mud pumps are shut down for a static check during displacement.
+- **WHEN:** Stopping mud pumps briefly during mud-to-seawater displacement for surface fluid checks or sheen tests.
+- **WHY:** With pumps dead still, drill-pipe pressure should remain flat; steady upward pressure creep proves lighter formation fluids are entering the wellbore and reducing hydrostatic head, signaling an active kick before gas crosses the BOP.
+- **PROOF:** Fractograph Deepwater Horizon Macondo postmortem: when pumps were shut off at 9:08 p.m. for a sheen test, drill-pipe pressure crept upward by 246 psi and went unrecognized 22 minutes before methane surged into the riser. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-074` — surface_blowout_diversion (`PRIMARY`)
+- **DON'T:** NEVER route a high-rate blowout or surging riser gas kick into the rig's mud-gas separator instead of venting overboard downwind through the 14-inch diverter line.
+- **WHEN:** Responding to mud erupting onto the drill floor and high-volume methane surging out of a subsea marine riser.
+- **WHY:** A mud-gas separator is sized only for minor gas pockets; blowout volumes instantly overwhelm it and dump a dense explosive methane cloud onto the main deck and into diesel generator air intakes, causing engine overspeed and explosions.
+- **PROOF:** Fractograph & Failure Point Docs Macondo postmortem: flow was routed into the mud-gas separator rather than the 14-inch overboard diverter; the separator overwhelmed within seconds and vented raw methane straight into Engine Room Three's open air intakes, detonating at 9:49 p.m. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-075` — offshore_gas_detection_safety_systems (`PRIMARY`)
+- **DON'T:** NEVER keep a drilling rig's central general alarm panel in inhibited mode or leave automatic gas-shutoff valves in bypass to avoid false alarms waking off-shift crew.
+- **WHEN:** Operating an offshore drilling rig with sleeping quarters, active shaker houses, and diesel generator rooms adjacent to hydrocarbon-handling decks.
+- **WHY:** Inhibiting the central alarm prevents stacked combustible gas detections from automatically sounding shipwide horns or tripping engine-intake shutoffs, burning critical evacuation minutes while generators ingest explosive gas.
+- **PROOF:** Fractograph & Failure Point Docs testimony of Chief Electronics Technician Mike Williams: the general alarm panel was kept in inhibited mode (delaying the shipwide horn ~12 minutes until after ignition) and a subsea supervisor admitted automatic gas-shutoff valves ran in fleet-wide bypass for five years. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-076` — subsea_bop_blind_shear_ram_limits (`PRIMARY`)
+- **DON'T:** DO NOT rely on a seafloor BOP blind shear ram (or deadman/autoshear) as a guaranteed cut-and-seal failsafe once uncontrolled blowout flow begins.
+- **WHEN:** Designing subsea well-control barrier stacks or delaying primary well-control intervention until high-rate blowout forces act on the drill string.
+- **WHY:** Extreme blowout flow and axial loads induce elastic buckling that pushes the drill pipe off-center against the wellbore wall outside the blind shear ram's cutting blades, defeating the guillotine even when nitrogen accumulators fire.
+- **PROOF:** Failure Point Docs & Fractograph (citing Det Norske Veritas forensic examination): the 400-ton Cameron BOP blind shear ram fired, but elastic buckling pushed the drill pipe ~3 inches off-center outside the blade path so it could not shear and seal. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
+
+### `OIL-077` — subsea_emergency_disconnect_systems (`PRIMARY`)
+- **DON'T:** DO NOT wait until after topside explosions and fire engulf the derrick to trigger the subsea Emergency Disconnect System (EDS) from the bridge.
+- **WHEN:** Facing an uncontained hydrocarbon blowout on a dynamically positioned semi-submersible rig latched via marine riser to a subsea BOP.
+- **WHY:** Deck explosions and rig fires sever electrical multiplex cables and hydraulic umbilical lines running down the riser, cutting bridge-to-seafloor command continuity so the lower marine riser package stays latched over the live well.
+- **PROOF:** Fractograph & Failure Point Docs Macondo postmortem: DPO Andrea Fleytas pressed the EDS button at 9:56 p.m. (7 minutes after the 9:49 p.m. blasts); the panel flashed without releasing because fire/blast severed umbilical continuity. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
 ### `OIL-002` — flare_and_overpressure_relief (`ENCYC`)
 - **DON'T:** DO NOT vent flammable gas from equipment safety valves during unplanned overpressuring—or purge gas during startups and shutdowns—directly to atmosphere without routing to a flare stack, flare boom, ground flare, or flare pit.
 - **WHEN:** Petroleum refineries, chemical plants, natural gas processing plants, and onshore/offshore oil and gas extraction rigs experiencing unplanned equipment overpressuring or transient plant/partial-plant startups and shutdowns.
@@ -329,7 +401,13 @@
 - **WHY:** Thermal energy from the superheated viscous fuel boils the trapped underlying water layer beneath the high-viscosity liquid cap, producing violent steam-driven frothing and overflow (frothover) even without fire.
 - **PROOF:** Frothover phenomenon in heated viscous-fuel vessels and tanks. ([source](https://en.wikipedia.org/wiki/Boilover))
 
-## Tier A — Empirical Failure Modes & Postmortems (6)
+## Tier A — Empirical Failure Modes & Postmortems (7)
+
+### `OIL-079` — deepwater_casing_design (`PRIMARY`)
+- **DON'T:** DO NOT select a continuous long-string production casing over a two-stage liner-and-tieback solely to save rig time and completion cost in a fragile, narrow-margin formation.
+- **WHEN:** Completing an exploratory deepwater well where pore-pressure and fracture-gradient margins have collapsed after heavy mud losses.
+- **WHY:** A continuous long-string casing relies on a single primary cement barrier pathway from pay zone to wellhead under tighter equivalent circulating density constraints, forfeiting the redundant mechanical barrier of a liner top packer and tieback seal.
+- **PROOF:** Failure Point Docs & Fractograph Macondo postmortem: after stopping drilling at 18,360 ft due to collapsed drilling margin, BP chose a 9-7/8 by 7-inch long-string casing over the liner-and-tieback preferred by internal reviews to save time and millions of dollars. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
 
 ### `OIL-020` — pipeline_cathodic_protection (`ENCYC`)
 - **DON'T:** DO NOT rely solely on passive galvanic sacrificial-anode cathodic protection for long steel pipelines; power the protection system with an external DC electrical source.
@@ -367,7 +445,13 @@
 - **WHY:** Oxy-fuel flames (~3,773 K for acetylene/oxygen) create an unshielded combustion-gas weld pool rather than the inert arc-welded environment required by reactive metals such as titanium, failing to produce sound welds.
 - **PROOF:** Supersedence of oxy-acetylene welding by gas tungsten arc welding (GTAW) for very reactive metals such as titanium. ([source](https://en.wikipedia.org/wiki/Oxy%E2%80%93fuel_welding_and_cutting))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+
+### `OIL-078` — contractor_well_control_governance (`PRIMARY`)
+- **DON'T:** DO NOT execute a critical barrier test or temporary abandonment sequence without written pass/fail criteria posted in the driller's doghouse and a forced stop-work trigger on conflicting gauges.
+- **WHEN:** Running late-stage temporary abandonment procedures across multiple contractors on a behind-schedule rig burning ~$1M/day.
+- **WHY:** Without explicit written failure thresholds in the doghouse and an enforced pause when lines disagree, confirmation bias and intense day-rate schedule pressure push crews to invent physical rationalizations rather than halt operations.
+- **PROOF:** Failure Point Docs & Fractograph Macondo postmortem: 38-43 days behind schedule (~$1M/day burn rate), late BP abandonment edits left no written anomaly criteria in the doghouse, letting Donald Vidrine and the night crew rationalize 1,400 psi and start pumping seawater. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
 
 ### `OIL-026` — pipeline_emergency_response (`ENCYC`)
 - **DON'T:** DO NOT dismiss a sustained loud roar, seismic ground shaking, and >1,000-ft fireball near a large-diameter natural gas transmission line as an earthquake or aircraft crash without immediately checking pipeline rupture indicators.

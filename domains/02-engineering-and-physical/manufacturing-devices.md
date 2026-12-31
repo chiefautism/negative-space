@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`159` constraints)
+# Manufacturing & Medical Devices (`274` constraints)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (113)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (168)
 
 ### `MFG-001` — aseptic_vial_fill_finish_inspection (`PRIMARY`)
 - **DON'T:** Do not release single-dose sterile injectable vials (Vancomycin HCl 1.25 g in 30 mL vials) without 100% particulate inspection and strict glass-breakage line-clearance protocols around vial washing, filling, and crimping zones.
@@ -665,6 +665,336 @@
 - **WHY:** Vendor ACPI AML (such as AMI0010/AMI0020) can check the OS _OSI string and unconditionally return 0 unless the OS identifies as "Windows 2015", breaking device initialization and forcing kernel-level AML overrides.
 - **PROOF:** HN practitioner contras1970 quoting FreeBSD commit 277918494930ec3fb0c7fdbd4d35060a3bc6d181 by Warner Losh (imp@FreeBSD.org) in "System76 on US Manufacturing and Open Hardware", documenting a Threadripper board's AMI00[12]0 AML returning non-zero only for "Windows 2015". ([source](https://news.ycombinator.com/item?id=18342744))
 
+### `MFG-160` — fdm_polymer_creep_selection (`PRIMARY`)
+- **DON'T:** NEVER use PLA for load-bearing brackets or bolted joints inside a 45°C+ heated printer enclosure
+- **WHEN:** Building structural printer parts (such as Voron chassis brackets or M5-bolted assemblies) exposed to chamber heat
+- **WHY:** PLA appears strongest at room temperature for days, creating false confidence, but even 1.5–2 hours at 45–46°C triggers severe thermal creep that collapses part geometry and destroys fastener preload.
+- **PROOF:** My Tech Fun (Igor) 6-day creep test comparing PLA, PETG, ASA, and Nylon: PLA held steady for 4 days at room temperature, then rapidly collapsed from 16.30 mm to 39.40 mm in 2 hours at 45–46°C while M5 bolts went completely loose. ([source](https://www.youtube.com/watch?v=88pk2cNOeGE))
+
+### `MFG-161` — fdm_polymer_creep_selection (`PRIMARY`)
+- **DON'T:** DO NOT use standard 3D-printed Nylon for parts under continuous bending loads or M5 bolted clamping torque
+- **WHEN:** Designing functional mechanical mounts, clips, or clamped joints that must hold tension over days or weeks
+- **WHY:** Although Nylon looks tough and springs back visually right after short-term unloading, it undergoes massive cold flow under sustained stress, losing fastener preload and retaining severe permanent set.
+- **PROOF:** My Tech Fun (Igor) creep and torque-retention test: Gembird Nylon bent so rapidly under an M24 nut that the load fell off within 24 hours, M5 bolts torqued to 2.5 Nm loosened more than 90 degrees by day 2, and 26.77 mm of permanent deformation remained after 6 days. ([source](https://www.youtube.com/watch?v=88pk2cNOeGE))
+
+### `MFG-162` — fdm_polymer_creep_selection (`PRIMARY`)
+- **DON'T:** DO NOT substitute PETG for ASA in bolted structural parts inside warm enclosures when dimensional stability matters
+- **WHEN:** Printing enclosed 3D printer frame components or M5-clamped mounts exposed to ambient and 45°C operating heat
+- **WHY:** PETG exhibits higher progressive creep and permanent deformation than ASA under sustained clamping and bending loads, accelerating fastener loosening and alignment drift inside heated enclosures.
+- **PROOF:** My Tech Fun (Igor) 6-day creep comparison of Prusa PETG vs Prusa ASA (5 top/bottom layers, 4 walls, 40% infill): PETG crept noticeably more than ASA by day 2 and diverged further at 45–46°C (20.67 mm vs 17.69 mm, and 14.69 mm vs 13.33 mm permanent set). ([source](https://www.youtube.com/watch?v=88pk2cNOeGE))
+
+### `MFG-167` — asa_bed_adhesion (`PRIMARY`)
+- **DON'T:** NEVER force-pry ASA parts off a 100°C PEI build plate expecting glue stick alone to guarantee harmless release
+- **WHEN:** Removing finished ASA prints from a PEI-coated spring steel sheet heated to 100°C, even when glue stick was applied
+- **WHY:** ASA can weld to PEI past a glue stick layer at 100°C, concentrating removal shear at the bed interface so strongly that prying either fractures the printed part or tears pieces out of the PEI coating.
+- **PROOF:** CNC Kitchen (Stefan) ASA printbed test on a glue-stick-coated Prusa PEI sheet at 100°C: parts bonded so aggressively that removal snapped a printed part and ripped a chunk directly out of the PEI surface. ([source](https://www.youtube.com/watch?v=M0tYr2JH_Do))
+
+### `MFG-168` — fdm_structural_orientation (`PRIMARY`)
+- **DON'T:** NEVER orient load-bearing ASA hooks or brackets upright so primary tensile stress pulls perpendicular to the layer lines
+- **WHEN:** Orienting functional ASA hooks, hangers, or structural brackets in the slicer for loads exceeding a few kilograms
+- **WHY:** ASA suffers roughly a 40% tensile drop across layer boundaries in standard test bars and up to a two-thirds capacity collapse in real hook geometries (16 kg vs 48 kg), causing sudden brittle delamination between layers.
+- **PROOF:** CNC Kitchen (Stefan) ASA load testing: hooks printed flat on the bed held 48 kg before failing, whereas upright-printed hooks snapped cleanly between layers at just 16 kg (and upright tensile bars held only 60% of flat load). ([source](https://www.youtube.com/watch?v=M0tYr2JH_Do))
+
+### `MFG-169` — fdm_post_processing (`PRIMARY`)
+- **DON'T:** DO NOT rely on acetone vapor smoothing to cure Z-axis inter-layer weakness in upright-printed ASA parts
+- **WHEN:** Post-processing upright-printed structural ASA parts in acetone vapor to try to recover isotropic tensile strength
+- **WHY:** Acetone vapor only welds the outer skin and blunts exterior layer-line stress risers (taking longer than ABS), leaving internal layer interfaces weak so the part still fractures cleanly between layers.
+- **PROOF:** CNC Kitchen (Stefan) ASA hook test: vapor-smoothing an upright hook in acetone only raised failure load slightly by smoothing surface layer notches, and the hook still broke cleanly between the layers. ([source](https://www.youtube.com/watch?v=M0tYr2JH_Do))
+
+### `MFG-175` — fdm_abs_bed_thermal_control (`PRIMARY`)
+- **DON'T:** DO NOT crank the heated bed up to 120°C to force ABS bed adhesion instead of using an enclosure around 40°C ambient with a ~105°C bed.
+- **WHEN:** When printing ABS parts with tight bottom-layer dimensional tolerances or low overhangs close to the build plate.
+- **WHY:** At 120°C, the bottom layer sticks well, but the first few layers immediately above the bed stay too soft and contract unevenly as upper layers cool, creating elephant's foot distortion and causing nearby low overhangs to curl upward.
+- **PROOF:** Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", demonstrating elephant's foot and low-overhang curling when running 120°C beds vs ~105°C in a 40°C enclosure. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-177` — fdm_abs_hotend_hardware (`PRIMARY`)
+- **DON'T:** NEVER print ABS—especially when pushing nozzle temperatures up to ~265°C for better print quality—using a non-all-metal (PTFE-lined) hotend.
+- **WHEN:** When configuring a filament printer's hotend hardware and temperature profile for ABS extrusion.
+- **WHY:** ABS benefits from higher nozzle temperatures (up to ~265°C) to improve flow and interlayer quality, which exceeds safe operating limits for PTFE-lined hotends and degrades the liner and print reliability.
+- **PROOF:** Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", warning that ABS should only be printed with an all-metal hotend when pushing up to 265°C. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-178` — fdm_abs_fume_ventilation (`PRIMARY`)
+- **DON'T:** NEVER stay in the same room with a running ABS printer or operate an ABS enclosure without active ventilation during and after the print.
+- **WHEN:** When printing ABS in a home office, workshop, or indoor workspace, particularly at elevated nozzle temperatures up to 265°C.
+- **WHY:** Higher ABS extrusion temperatures increase particle emissions and toxic fumes, depositing cooked butadiene residue all over the hotend and extruder and exposing occupants in unventilated rooms to hazardous airborne emissions.
+- **PROOF:** Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", noting cooked butadiene deposits accumulating on hotends/extruders and warning against remaining in the same room without ventilation. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-181` — fdm_abs_outdoor_uv_selection (`PRIMARY`)
+- **DON'T:** NEVER print outdoor sun-exposed structural parts in natural or colored standard ABS instead of UV-resistant ASA or soot-pigmented black ABS.
+- **WHEN:** When manufacturing functional brackets, braces, or outdoor fixtures that will sit in direct sunlight for months or years.
+- **WHY:** Standard unstabilized ABS is not UV resistant; solar UV radiation yellows and degrades the polymer chains, causing embrittlement, cracking, and structural fracture, whereas carbon-soot black ABS blocks UV below the surface skin.
+- **PROOF:** Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", contrasting UV-cracked standard ABS against a soot-pigmented black ABS apple-tree brace that stayed structurally like-new outdoors for 5–6 years. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-182` — fdm_abs_asa_heated_chamber (`PRIMARY`)
+- **DON'T:** DO NOT attempt high-strength functional ABS or ASA prints in a passive, non-heated enclosed printer (such as an unheated Bambu Lab or K1 Max) expecting full layer fusion.
+- **WHEN:** When printing load-bearing or heat-resistant functional parts in ABS or ASA that require strong Z-axis interlayer bonding.
+- **WHY:** Without an actively heated chamber (e.g., 65°C chamber with a 110°C bed boost), ambient heat inside a passive enclosure is too low to keep deposited layers warm enough to thermally fuse together, causing weak layer adhesion and part failure.
+- **PROOF:** Build Prime in "STOP FAILING Your ASA/ABS Prints!", contrasting failed layer adhesion on non-heated enclosed printers (Bambu Lab, K1 Max) against successful fusion on a QIDI Plus 4 at 65°C chamber and 110°C bed. ([source](https://www.youtube.com/watch?v=t75nUT2FaMo))
+
+### `MFG-183` — fdm_abs_asa_part_cooling (`PRIMARY`)
+- **DON'T:** NEVER leave active part cooling fans enabled when printing functional ABS or ASA parts where interlayer strength matters.
+- **WHEN:** When slicing ABS or ASA profiles for structural components in OrcaSlicer or other slicers adapted from PLA defaults.
+- **WHY:** Airflow from the part cooling fan rapidly quenches the previously deposited layer before the next hot pass arrives, preventing polymer chains from fusing across the layer boundary and ruining Z-axis layer adhesion.
+- **PROOF:** Build Prime in "STOP FAILING Your ASA/ABS Prints!" and Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", both specifying disabling part cooling fans to preserve layer fusion. ([source](https://www.youtube.com/watch?v=t75nUT2FaMo))
+
+### `MFG-185` — fdm_cf_nylon_creep_preload (`PRIMARY`)
+- **DON'T:** NEVER use unannealed Carbon Fiber PA6 (Nylon 6) for bolted joints under pretension or continuous structural/thermal loads, even at 25%–50% of rated tensile strength.
+- **WHEN:** When designing 3D-printed machine frames, motor/extruder mounts, or hot-zone brackets fastened with torqued bolts or constant mechanical loads.
+- **WHY:** Unannealed PA6 exhibits severe viscoelastic creep well inside its elastic limit, causing the plastic to slowly flow away under constant clamping torque or heat so bolts lose pretension daily and brackets permanently warp within hours.
+- **PROOF:** CNC Kitchen (Stefan) in "Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon", documenting a CF-PA6 CPU cooler bracket collapsing within hours (crashing his PC), VORON 0 screws needing daily retightening, and M4 0.8 Nm / 25%-load spring creep tests. ([source](https://www.youtube.com/watch?v=u8dIpwd6tzo))
+
+### `MFG-186` — fdm_cf_nylon_pre_drying (`PRIMARY`)
+- **DON'T:** NEVER print Carbon Fiber PA6 or PA12 straight from ambient storage without deep pre-drying (e.g., 80°C for ~20 hours).
+- **WHEN:** Before loading Carbon Fiber Nylon (PA6 or PA12) spools for high-temperature (~280°C) functional extrusion.
+- **WHY:** PA6 absorbs up to 3% water by weight (nearly a shot glass per spool) and PA12 absorbs up to 0.5%; printing wet filament vaporizes trapped moisture in the melt zone and severely compromises print consistency and mechanical performance.
+- **PROOF:** CNC Kitchen (Stefan) in "Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon", pre-drying Sunlu CF-PA6 and CF-PA12 spools at 80°C for 20 hours in a Sunlu E2 dryer before testing. ([source](https://www.youtube.com/watch?v=u8dIpwd6tzo))
+
+### `MFG-187` — fdm_cf_nylon_nozzle_abrasion (`PRIMARY`)
+- **DON'T:** NEVER extrude Carbon Fiber PA6 or PA12 (~280°C) through a standard non-hardened (e.g., brass) nozzle.
+- **WHEN:** When setting up an FFF printer's hotend for fiber-reinforced polyamide filaments (carbon or glass fiber).
+- **WHY:** Rigid carbon fibers suspended in the molten polymer act as an abrasive slurry at ~280°C and rapidly erode soft brass nozzle orifices, enlarging the bore and destroying extrusion tolerances and flow control.
+- **PROOF:** CNC Kitchen (Stefan) in "Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon", specifying a ~280°C hotend and hardened steel nozzle because carbon fibers eat up standard nozzles in no time. ([source](https://www.youtube.com/watch?v=u8dIpwd6tzo))
+
+### `MFG-188` — fdm_cf_nylon_humidity_derating (`PRIMARY`)
+- **DON'T:** NEVER size load-bearing CF-PA6 parts for normal ambient humidity using dry fresh-off-the-bed or datasheet stiffness and strength numbers (e.g., 140–170 MPa / 0.7 mm deflection).
+- **WHEN:** When selecting between CF-PA6 and CF-PA12 for structural brackets or high-load parts operating outside a desiccated or desert environment.
+- **WHY:** Once removed from the printer, CF-PA6 absorbs ~3% ambient moisture (reached in 3 days at 75% RH / 35°C), slashing bending stiffness to roughly one-third (2 mm vs 0.7 mm deflection) and dropping tensile strength to 56%—below conditioned CF-PA12.
+- **PROOF:** CNC Kitchen (Stefan) in "Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon", measuring CF-PA6 dropping from 140 MPa / 0.7 mm flex dry to 56% tensile strength and ~2 mm flex after 75% RH conditioning, underperforming conditioned CF-PA12. ([source](https://www.youtube.com/watch?v=u8dIpwd6tzo))
+
+### `MFG-189` — fdm_cf_nylon_annealing_moisture_limit (`PRIMARY`)
+- **DON'T:** DO NOT assume post-print annealing will moisture-proof CF-PA6 stiffness or preserve its dry tensile strength in humid service.
+- **WHEN:** When heat-treating (annealing) Carbon Fiber PA6 parts intended for outdoor, humid, or non-climate-controlled structural applications.
+- **WHY:** Although annealing increases crystallinity in PA6, moisture uptake still plasticizes the conditioned part so it retains only 41% of its dry reference stiffness and gains only marginal tensile strength over unannealed conditioned PA6.
+- **PROOF:** CNC Kitchen (Stefan) in "Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon", testing annealed-then-conditioned CF-PA6 coupons at 75% RH and finding only 41% stiffness retention and marginal strength recovery. ([source](https://www.youtube.com/watch?v=u8dIpwd6tzo))
+
+### `MFG-190` — fdm_polymer_annealing_distortion (`PRIMARY`)
+- **DON'T:** DO NOT anneal unreinforced PLA parts expecting tight dimensional tolerances, and DO NOT anneal thin spring-like CF-Nylon geometries assuming zero visible warp.
+- **WHEN:** When oven-annealing semi-crystalline or printable polymers to increase heat resistance or relieve internal printing stresses.
+- **WHY:** Released internal printing stresses warp unreinforced PLA by over 10% (shrinking in XY and expanding in Z); while fiber reinforcement keeps normal CF-PA6/PA12 parts under 0.5% deformation, slender spring-shaped geometries still visibly warp.
+- **PROOF:** CNC Kitchen (Stefan) in "Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon", comparing >10% XY-shrink/Z-expand warping in annealed PLA vs <0.5% in normal CF-PA6/PA12 parts and visible distortion on creep-testing springs. ([source](https://www.youtube.com/watch?v=u8dIpwd6tzo))
+
+### `MFG-191` — fdm_layer_orientation_anisotropy (`PRIMARY`)
+- **DON'T:** NEVER load FDM 3D-printed structural parts across Z-axis layer lines using horizontal XY strength ratings (vertical strength drops to 29%-55% of horizontal).
+- **WHEN:** Designing and orienting load-bearing hooks, brackets, or structural parts printed in PLA, PETG, or ASA on an FFF/FDM printer.
+- **WHY:** Inter-layer weld strength along the Z-axis is far weaker than continuous extruded filament strands in XY, causing standing parts under tension to delaminate and snap at roughly half (PLA/PETG) or under one-third (ASA) of their horizontal load capacity.
+- **PROOF:** CNC Kitchen (Stefan) Prusament PLA/PETG/ASA hook tensile tests, where standing-printed hooks failed at 40 kg (PLA, 55%), 25 kg (PETG, 46%), and 17 kg (ASA, 29%) versus 73 kg, 55 kg, and 57 kg when printed lying flat. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-192` — asa_unheated_chamber_cooling (`PRIMARY`)
+- **DON'T:** DO NOT print load-bearing ASA or ABS parts in an open-air unheated printer with part cooling fans enabled (e.g., 20% fan at 260°C nozzle).
+- **WHEN:** Printing functional ASA or ABS components that must carry mechanical loads across Z-axis layers rather than purely decorative parts.
+- **WHY:** Cool ambient air and forced part cooling rapidly quench newly deposited ASA roads before polymer chains diffuse across the layer boundary, collapsing Z-axis adhesion to 29% of horizontal strength (17 kg vs 57 kg).
+- **PROOF:** CNC Kitchen (Stefan) Prusament ASA vertical hook test on an Original Prusa i3 Mk3s: open-air prints with 20% fan snapped at 17 kg, whereas printing in a ~30°C basement enclosure raised failure load by ~20% to 20 kg. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-194` — petg_strain_rate_impact_failure (`PRIMARY`)
+- **DON'T:** DO NOT assume PETG's high ductility in slow static pulls prevents brittle fracture under sudden shock or impact loading.
+- **WHEN:** Selecting filament for crash-prone or shock-loaded parts after observing PETG stretch without snapping during slow hand-bend or static pull tests.
+- **WHY:** Thermoplastics exhibit strong strain-rate dependence: PETG's ability to yield and stretch slowly at low strain rates vanishes under high-speed impact, yielding only modest energy absorption (8.6 kJ/m²) compared to ASA (18 kJ/m²).
+- **PROOF:** CNC Kitchen (Stefan) Prusament static hook pull vs. pendulum impact test: PETG stretched continuously in the slow 55 kg pull test yet absorbed only 14% impact energy (8.6 kJ/m²), less than half of ASA's 30% (18 kJ/m²). ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-195` — fdm_thermal_deflection_cliff (`PRIMARY`)
+- **DON'T:** DO NOT expose mechanically loaded PLA parts to >= 60°C or PETG parts to >= 80°C expecting a gradual, wide thermal softening margin.
+- **WHEN:** Deploying load-bearing PLA or PETG brackets, mounts, or fixtures in warm enclosures, sun-exposed housings, or elevated ambient temperatures.
+- **WHY:** Under sustained mechanical load, both PLA and PETG lose structural integrity across a narrow 5°C cliff above softening onset—collapsing completely by 65°C for PLA and 85°C for PETG, unlike ASA which held up to 110°C-120°C.
+- **PROOF:** CNC Kitchen (Stefan) thermocouple-monitored convection oven loaded-jig test, where Prusament PLA began yielding at 60°C and failed completely by 65°C, and PETG began yielding at 80°C and failed completely by 85°C. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-198` — pla_sudden_brittle_rupture (`PRIMARY`)
+- **DON'T:** DO NOT use PLA in structural hooks or retainers where progressive plastic deformation is needed as a warning before total fracture.
+- **WHEN:** Designing clips, hangers, or load-bearing parts with PLA based on its superior 73 kg peak static load capacity.
+- **WHY:** Despite holding the highest peak static load among the three common polymers, PLA fails abruptly in a brittle fracture once overloaded, giving almost no visible stretch or progressive yield margin before catastrophic detachment.
+- **PROOF:** CNC Kitchen (Stefan) static hook tensile test showing Prusament PLA reached 73 kg with minimal yielding before snapping "quite suddenly" and "brutally," whereas PETG stretched continuously without snapping through. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-199` — asa_thermal_shrinkage_step_defect (`PRIMARY`)
+- **DON'T:** DO NOT print ASA parts with solid horizontal floors adjoining thin perimeter walls unenclosed without accounting for higher cooling contraction.
+- **WHEN:** Printing ASA housings, decks, or enclosures containing solid infill floors transitioning into thin outer shells at room temperature.
+- **WHY:** ASA contracts substantially more as it cools than PLA or PETG, so dense floor layers exert higher inward thermal pull on outer perimeters than adjacent hollow sections, creating an abrupt dimensional step along the exterior wall.
+- **PROOF:** CNC Kitchen (Stefan) Prusament ASA 3DBenchy inspection, highlighting a visible horizontal step artifact on the hull wall at the exact height of the interior deck floor due to higher cooling shrinkage than PLA or PETG. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-202` — lathe_runout_inspection (`PRIMARY`)
+- **DON'T:** NEVER rely on naked-eye inspection or a fingernail drag test to verify a 3-inch shaft journal is true before finish cuts or high-speed service.
+- **WHEN:** When truing a freshly turned steel pump shaft in a four-jaw chuck on a manual engine lathe prior to finish turning or 3,600 RPM assembly.
+- **WHY:** The human eye cannot resolve gaps below 0.003–0.004 in and a clean fingernail only detects steps around 0.0005 in, leaving 0.003 in of gradual radial runout completely invisible and destroying pump bearings within 10 hours at 3,600 RPM.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') demonstrates a 3-inch steel pump shaft in a four-jaw chuck that looked glass-smooth by eye and fingernail yet swung 0.003 in on a dial test indicator—enough to destroy 3,600 RPM pump bearings in 10 hours. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-203` — dial_indicator_cosine_error (`PRIMARY`)
+- **DON'T:** NEVER set a lever dial test indicator stylus at a steep angle such as 30° or 45° to the workpiece instead of parallel to the surface.
+- **WHEN:** When indicating chucks, tramming milling heads, or sweeping internal bores and rotating journals with a swiveling lever dial test indicator.
+- **WHY:** Setting the indicator finger off-parallel introduces cosine error that distorts needle deflection by over 13% at 30° and over 29% at 45°, causing a mystery 0.0003-in error or leading the machinist to over-correct chuck jaws and send an out-of-round spindle into high-speed service.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') documents how a lever test indicator stylus cocked at 30° introduces >13% cosine error (>29% at 45°), causing a mystery 0.0003-in error and chuck-jaw over-correction. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-204` — dial_indicator_contamination (`PRIMARY`)
+- **DON'T:** NEVER expose an unsealed mechanical dial indicator casing to abrasive cast iron dust, grinding grit, or coolant mist.
+- **WHEN:** When sweeping workpieces near surface grinders, dry cast-iron machining operations, or coolant-flooded lathes using older or unsealed dial gauges.
+- **WHY:** Fine abrasive cast iron dust and grinding grit penetrate unsealed casings and jam the internal hairspring coils, destroying constant flank torque so gear-tooth backlash goes uncontrolled and every runout reading becomes a lie.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') reports that early unsealed dial indicators admitted cast iron dust and coolant mist, jamming hairspring coils and causing uncontrolled gear backlash that falsified runout readings. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-205` — indicator_backlash_preload (`PRIMARY`)
+- **DON'T:** NEVER take runout readings with a dial or lever indicator that has sloppy pivot clearance, a dead anti-backlash hairspring, or zero stylus preload.
+- **WHEN:** When setting up a dial test indicator on a lathe spindle or inspecting miniature arbors across reversing extension and retraction strokes.
+- **WHY:** Without an Invar hairspring loading gear teeth against one flank and a one-third-turn preload on the needle, excessive pivot clearance lets the arm wander under its own inertia and gear backlash produces different readings on every pass.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') contrasts 18th-century Ferdinand Berthoud depthing levers—whose sloppy iron pivots wandered and gave inconsistent passes without an anti-backlash spring—with 1/3-turn preload and Invar hairspring flank loading. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-212` — aerospace_journal_roundness_limit (`PRIMARY`)
+- **DON'T:** NEVER pass bearing journals, master rod bearings, or crankshaft journals into radial aircraft engine assembly if out-of-roundness exceeds 0.0002 in.
+- **WHEN:** When inspecting supercharger impeller splines, master rod bearings, and counterweighted crankshaft journals for high-altitude radial aircraft engines.
+- **WHY:** Under extreme thermal and mechanical loads at 25,000 ft, even a single bearing journal exceeding 2/10,000 of an inch out-of-round will seize the aircraft engine in flight.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') cites WWII Pratt & Whitney Double Wasp and Wright Duplex Cyclone radial engines where exceeding 0.0002-in journal tolerance caused engine seizure at 25,000 ft. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-214` — kiln_refire_safety (`PRIMARY`)
+- **DON'T:** NEVER refire a ceramic piece in a kiln after it has held beverages or gone through a dishwasher.
+- **WHEN:** When considering a corrective glaze refire on an already-finished mug or vessel.
+- **WHY:** Absorbed water and dishwasher moisture trapped inside the previously used ceramic body flash into steam in the kiln, causing the pot to explode and destroy surrounding ware.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") warns that refiring a cup you have already drunk tea from or put through the dishwasher will make it explode and destroy many things in the kiln. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-217` — glaze_refire_adhesion (`PRIMARY`)
+- **DON'T:** DO NOT rely on microwaving a vitrified pot for 60 seconds and quick-dipping it in mixed glaze to build a refire coat.
+- **WHEN:** When attempting to dip an already-fired, vitrified ceramic cup into a standard liquid glaze for a second firing.
+- **WHY:** Vitrified clay cannot absorb water like porous bisqueware, so 60 seconds of microwave pre-heating fails to draw enough slurry onto the wall, leaving thin bare patches where the glaze runs right off.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") tested microwaving a glazed cup for 60 seconds before quick-dipping in Triplet Chameleon glaze and showed it still left thin patches and refused to stick compared to bisque dipping. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-218` — ceramic_dust_safety (`PRIMARY`)
+- **DON'T:** NEVER sand an already-glazed ceramic piece to remove drips or roughen the surface without wearing a mask.
+- **WHEN:** When grinding glaze runs off a pot's foot or abrading a glossy fired surface to improve reglaze adhesion.
+- **WHY:** Abrading fired vitrified glaze releases fine airborne glass and silica dust particles directly into your breathing zone, creating serious respiratory health hazards.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") explicitly instructs viewers sanding Randy's purple glaze drips or roughing up fired glaze for adhesion to put on a mask to avoid messing with their health. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-221` — glaze_refire_selection (`PRIMARY`)
+- **DON'T:** DO NOT choose standard mixed dipping glazes for vertical refire repairs when Stroke & Coat or high-clay glazes are available.
+- **WHEN:** When selecting a corrective glaze to adhere to vertical walls of an already-fired, glossy piece without sliding off.
+- **WHY:** Mixed dipping glazes lack binder adhesion and immediately dribble and pull away from vitrified glass, whereas Stroke & Coat (glue-like base) and high-clay glazes cling evenly and can even fire at cooler bisque temperatures.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") contrasts Triplet Chameleon (a mixed glaze that dripped and pulled away on the teapot) against Speckled Graple Stroke & Coat and high-clay Midnight glaze, calling mixed glazes the worst for refires. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-223` — kiln_firing_schedule (`PRIMARY`)
+- **DON'T:** DO NOT fire rapidly through peak temperature or omit a 30-minute top soak when using stiff, high-viscosity glazes.
+- **WHEN:** When firing thick, high-surface-tension glazes ("like cold honey") over bodies that outgas during vitrification.
+- **WHY:** Fast firing prevents gas bubbles from escaping before the melt seals, and skipping a 30-minute top-temperature soak denies stiff molten glaze the time needed to relax and heal over burst bubble sites, leaving permanent pinholes.
+- **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") explains that firing too fast traps escaping gas and recommends testing a 30-minute soak at top temperature so stiff, cold-honey-viscosity glazes can heal over pinholes. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-224` — glaze_application_thickness (`PRIMARY`)
+- **DON'T:** NEVER pile glaze excessively thick onto bisqueware in an attempt to achieve stronger color or opacity.
+- **WHEN:** When dipping, pouring, or brushing liquid glaze onto porous bisque-fired pots.
+- **WHY:** Excessive glaze thickness physically traps escaping gases into blisters and pinholes while simultaneously cracking as it dries; those drying cracks then serve as tear lines where high molten surface tension pulls the glaze into bare crawled patches.
+- **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") identifies overly thick application as a dual cause of both trapped gas defects (pinholes/blisters) and drying-crack-initiated crawling. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-225` — bisqueware_surface_prep (`PRIMARY`)
+- **DON'T:** NEVER apply glaze over bisqueware that has dust or skin oils from bare-handed handling on its surface.
+- **WHEN:** When picking up and glazing stored or handled bisque-fired ceramic pieces.
+- **WHY:** Dust and finger oils block mechanical and chemical bonding between glaze and clay, causing molten glaze with high surface tension to bead up like water on a waxed car and crawl away into ugly bare spots.
+- **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") names dust and finger oils on bisque ware as the #1 most common culprit behind crawling. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-226` — glaze_recipe_formulation (`PRIMARY`)
+- **DON'T:** DO NOT formulate a glaze recipe with excessive raw clay content without controlling drying shrinkage.
+- **WHEN:** When developing or adjusting raw glaze batch recipes applied to bisqueware.
+- **WHY:** Too much raw clay shrinks heavily as the applied glaze coat dries, opening micro-cracks across the raw surface that become starting points for molten surface tension to pull the glaze back into crawled islands.
+- **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") warns that glaze recipes containing too much raw clay shrink heavily while drying, creating cracks that trigger crawling in the kiln. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-227` — glaze_fit_thermal_expansion (`PRIMARY`)
+- **DON'T:** DO NOT pair a glaze that shrinks less than the clay body during cooling, especially on vessels with sharp rims.
+- **WHEN:** When matching glaze thermal expansion to a clay body on functional ware with rims or sharp edges.
+- **WHY:** When the clay contracts more than the glaze during cooling, it squeezes the glaze under extreme compression until razor-sharp chunks of glaze violently pop off the surface—a defect known as shivering.
+- **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") warns that shivering—when glaze shrinks less than the body—is far more dangerous than crazing because chunks of glaze literally pop off sharp edges like rims. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-228` — glaze_fit_thermal_expansion (`PRIMARY`)
+- **DON'T:** DO NOT allow a glaze to shrink more than its underlying clay body as the kiln cools down.
+- **WHEN:** When fitting a glaze recipe to a clay body that must survive thermal and mechanical stress.
+- **WHY:** Fired ceramic is strong in compression but shockingly weak in tension; a glaze that shrinks more than the clay gets stretched tight during cooling until it fractures into a network of crazing cracks, weakening the piece.
+- **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") explains that good glaze fit puts the glaze in slight compression, whereas higher glaze shrinkage puts it under tension and causes crazing. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-230` — bisque_overfiring_porosity (`PRIMARY`)
+- **DON'T:** NEVER over-fire a bisque batch hot enough to excessively shrink the clay body and eliminate its open porosity.
+- **WHEN:** Running the initial bisque firing on raw stoneware vessels such as mugs before glaze dipping.
+- **WHY:** Over-bisqued clay vitrifies prematurely and seals its pores so liquid glaze cannot draw into the ceramic surface; the glaze sits loosely on top and fails catastrophically in the glaze firing.
+- **PROOF:** Oak Creek Pottery ruined an entire batch of mugs by firing the first bisque too hot, causing the clay to shrink, lose porosity, and prevent glaze from absorbing into the ceramic wall. ([source](https://www.youtube.com/watch?v=rq02ITA39qI))
+
+### `MFG-232` — kiln_loading_moisture_control (`PRIMARY`)
+- **DON'T:** NEVER load freshly glazed bisqueware or washed-and-reglazed pottery into the kiln before both clay and glaze are completely dry.
+- **WHEN:** Loading dipped ware or pieces whose poorly adhered glaze was washed off and reapplied prior to a glaze firing.
+- **WHY:** Water retained in porous bisque or damp glaze flashes to steam during kiln ramp-up, ruining glaze-to-clay interaction and risking steam explosions even in already-bisqued pottery.
+- **PROOF:** Stories N' Stoneware (Annie Gietz) emphasizes letting washed-off pieces dry before reglazing and ensuring glazed pottery dries completely before kiln loading to prevent glaze flaws and explosions. ([source](https://www.youtube.com/watch?v=iJu4CR28JRE))
+
+### `MFG-235` — runny_glaze_hold_kiln_furniture (`PRIMARY`)
+- **DON'T:** NEVER fire or refire runny layered glazes (such as Blue Rutile with an overcoat) using a 10-minute peak hold without placing ware on stilts.
+- **WHEN:** Adding a peak-temperature hold to heal pinholes on thickly layered or fluid cone 5/6 glaze combinations.
+- **WHY:** Peak holds increase glaze fluidity enough to heal pinholes, which simultaneously accelerates downward glaze flow on fluid combinations like layered Blue Rutile, risking severe shelf runs that fuse pots to kiln furniture.
+- **PROOF:** Stories N' Stoneware (Annie Gietz) placed every refired Blue Rutile + overcoat piece on stilts before running a 10-minute peak hold specifically to stop runny glaze from welding to her kiln shelves. ([source](https://www.youtube.com/watch?v=iJu4CR28JRE))
+
+### `MFG-237` — kiln_cooling_unloading_safety (`PRIMARY`)
+- **DON'T:** DO NOT open fully or unload a fired kiln while internal temperatures remain elevated around 388°F.
+- **WHEN:** Checking and venting an electric kiln after a ~2000°F firing cycle prior to unloading ware.
+- **WHY:** Opening or unloading hot ware prematurely subjects ceramic vessels to thermal shock cracking and exposes the operator to severe radiant and contact burn hazards.
+- **PROOF:** Oak Creek Pottery checked his 2000°F bisque firing, found it still at 388°F, vented it partially, and waited several hours for it to cool down toward room temperature before unloading. ([source](https://www.youtube.com/watch?v=rq02ITA39qI))
+
+### `MFG-238` — kiln_element_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER ignore an underfired top-shelf bisque zone by only rotating ware downward without testing the upper kiln heating elements before glaze firing.
+- **WHEN:** Noticing color or maturity differences between top-shelf and bottom-shelf bisqueware prior to loading a glaze firing.
+- **WHY:** An abnormally cool top shelf is a direct symptom of a broken or failing top element; reloading a glaze batch without electrical testing leaves the upper zone underfired and ruins the entire glaze load.
+- **PROOF:** Oak Creek Pottery noticed his top-shelf bisque mugs were underfired vs. the bottom shelf, merely moved them down for the glaze fire, and ruined the whole glaze batch before testing and finding a broken top element. ([source](https://www.youtube.com/watch?v=rq02ITA39qI))
+
+### `MFG-242` — food_safety_underfired_glaze (`PRIMARY`)
+- **DON'T:** NEVER sell or serve beverages in mugs whose glaze came out underfired, unmelted, or defective on the surface.
+- **WHEN:** Evaluating finished ceramic drinkware after an underfired or failed glaze firing cycle.
+- **WHY:** Incompletely melted or unvitrified glaze fails to form a sealed, chemically durable glass barrier, creating porous food-contact surfaces that trap contaminants and are unsafe for drinking.
+- **PROOF:** Oak Creek Pottery destroyed his ruined glaze-fired mugs rather than selling them, stating explicitly that the defective underfired mugs are not safe to use or drink with. ([source](https://www.youtube.com/watch?v=rq02ITA39qI))
+
+### `MFG-244` — glaze_bubble_healing_underfire (`PRIMARY`)
+- **DON'T:** DO NOT underfire or cut short the peak melt duration of glazes formulated with gas-evolving ingredients such as whiting.
+- **WHEN:** Firing glazes containing carbonate fluxes like whiting that outgas while dissolving into molten glass.
+- **WHY:** As whiting dissolves, escaping gas forms bubbles throughout the melt; firing too cold or too briefly freezes popped bubble rings in place before the glass has enough fluidity and time to heal smooth.
+- **PROOF:** Phil Bernberg (Washington Street Studios) notes that whiting releases substantial gas while dissolving and that insufficient firing leaves popped bubble rings frozen on the surface as an underfiring fault. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-246` — ceramics_kiln_firing_schedule (`PRIMARY`)
+- **DON'T:** DO NOT fire rapidly to a target pyrometric cone expecting the final glaze temperature to match a slower firing.
+- **WHEN:** Ramping a kiln up to a target cone during a glaze firing cycle.
+- **WHY:** Heating at a very rapid rate to reach a given pyrometric cone drives the actual kiln temperature 20–30° higher than a slower climb, which provides enough extra fluidity to overfire the glaze and cause runs and drips.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 2) states that rapid heating to a cone reaches 20–30° higher final temperature than slower heating, enough to make glaze run. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-247` — ceramics_kiln_soak_hold (`PRIMARY`)
+- **DON'T:** DO NOT add an extended peak-temperature hold at the end of a glaze firing without accounting for the added cone work.
+- **WHEN:** Programming a high-temperature soak or hold at the end of a glaze firing.
+- **WHY:** Cones measure heat work (both temperature and time), so holding at peak temperature effectively increases the firing by extra cones, pushing the glaze into overfiring, runs, and boiling blisters.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 2) explains that holding at high temperature adds effective cones because cones respond to combined temperature and time. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-249` — ceramics_bisque_firing_earthenware (`PRIMARY`)
+- **DON'T:** DO NOT under-bisque earthenware clay bodies whose glaze firing will be near or at the bisque temperature.
+- **WHEN:** Bisque-firing low-fire earthenware clay prior to a glaze firing at roughly the same cone or temperature.
+- **WHY:** Unburned clay impurities left behind by an inadequate bisque outgas during the glaze firing in vertical bubble streams that freeze into pinholes, and low-fire glaze cycles lack the extra heat work above bisque needed to finish cleaning the clay first.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 3) explains that inadequate bisque causes pinholes mostly on earthenware because cone 6 or 10 firings act as an extended bisque while earthenware glaze firings do not. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-251` — ceramics_bisqueware_surface_prep (`PRIMARY`)
+- **DON'T:** DO NOT apply glaze directly onto bisqueware that has dust, shop oil, or bare-hand finger oils on its surface.
+- **WHEN:** Handling and prepping bisqueware immediately before dipping, pouring, or brushing glaze.
+- **WHY:** Even trace finger oils or fine dust prevent the dried glaze layer from bonding tightly to the clay, so when the glaze melts in the kiln, surface tension pulls the liquid glaze onto itself and curls it back into bare crawling patches.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 4) notes that dust, oil, or even oil from fingers weakens the glaze-to-clay bond enough to make molten glaze curl back and crawl. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-253` — ceramics_glaze_formulation_shrinkage (`PRIMARY`)
+- **DON'T:** DO NOT load glaze recipes with excessive fluffy, high-water-retention materials such as zinc oxide or overly fine particles.
+- **WHEN:** Formulating or modifying raw glaze recipes where raw materials control drying shrinkage.
+- **WHY:** Bulky, fluffy, or overly fine raw materials trap large amounts of water and shrink laterally as they dry, opening drying cracks whose sideways movement shears the underlying clay-to-glaze bond and triggers crawling during firing.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 4) identifies fluffy zinc oxide and excessive fine particles as drivers of sideways drying shrinkage, cracking, and crawling. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-254` — ceramics_bisque_overfiring_absorption (`PRIMARY`)
+- **DON'T:** DO NOT overfire bisqueware to the point where the clay loses rapid capillary water absorption before glazing.
+- **WHEN:** Firing bisqueware intended for traditional wet glaze application via dipping or pouring.
+- **WHY:** Overfired bisque lacks the porosity to suck water straight down into the clay wall; instead, water evaporates from the surface, causing the glaze layer to shrink sideways, crack, and detach from the clay before melting into crawled patches.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 4) explains that overfired bisque cannot pull glaze water down quickly, letting surface evaporation cause sideways shrinkage and crawling. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-255` — ceramics_glaze_thickness_crawling (`PRIMARY`)
+- **DON'T:** DO NOT apply an overly thick coat of glaze that dries via lateral evaporation instead of downward suction into the bisque.
+- **WHEN:** Applying wet glaze onto bisqueware by dipping, pouring, or multi-coat layering.
+- **WHY:** Excessively thick glaze cannot be pulled cleanly downward by bisque suction alone, so evaporation drives sideways shrinkage and cracking that break the hidden glaze-clay bond and cause molten surface tension to retract the glaze into thick-rimmed bare spots.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", parts 3–4) links thick glaze application to sideways drying shrinkage, weakened subsurface bonding, and crawled patches with piled-up edges. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-272` — drug_device_combination_classification (`PRIMARY`)
+- **DON'T:** NEVER classify a drug-device combination product as a medical device if its primary intended purpose is achieved as a drug.
+- **WHEN:** Evaluating combination products such as drug-eluting cardiac, peripheral, or urinary stents or silver/iodine-impregnated dressings under Section 201(h)(1).
+- **WHY:** FD&C Act Section 201(h)(1) explicitly excludes products that achieve their primary purpose as a drug; early-career engineers frequently misclassify these combinations as pure devices and route them into the wrong regulatory framework.
+- **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', part 3) highlights that early-career practitioners routinely get confused by combination products (cardiac/peripheral/urinary stents, silver or iodine-impregnated dressings) and must check the 'doesn't achieve purpose as a drug' clause. ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
+
+### `MFG-273` — samd_excluded_software_functions (`PRIMARY`)
+- **DON'T:** DO NOT classify standalone healthcare software as Software as a Medical Device (SaMD) when it only performs data storage, administrative support, or electronic patient record functions.
+- **WHEN:** Assessing standalone software running independently of medical hardware to determine whether CDRH medical device regulations apply.
+- **WHY:** While standalone diagnostic software (e.g., cancer diagnosis) is regulated as SaMD, Section 201(h)(1) excludes storage, administrative, and EHR functions; misclassifying excluded software triggers unnecessary FDA device filings.
+- **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', part 3) contrasts diagnostic SaMD (e.g., cancer diagnosis) against excluded software functions like data storage, administrative support, and electronic patient records. ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
+
 ### `MFG-007` — electronic-components (`ENCYC`)
 - **DON'T:** DO NOT use non-solid aluminum electrolytic capacitors whose liquid electrolyte composition has not been chemically validated against internal corrosion and gas evolution under load.
 - **WHEN:** High-volume PC and power electronics (motherboards, video cards, power supplies) incorporating sealed, non-solid aluminum electrolytic capacitors.
@@ -683,7 +1013,7 @@
 - **WHY:** Lead traditionally acts as a metallurgical inhibitor that slows whisker growth in tin-based solders; stripping lead out without compensatory mitigation restores rapid whisker growth under compressive stress, reintroducing short-circuit failures across solder pads.
 - **PROOF:** Post-2006 EU RoHS lead ban in consumer electronics forced an industry-wide re-focus on whisker formation and mitigation in lead-free solders. ([source](https://en.wikipedia.org/wiki/Whisker_%28metallurgy%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (46)
+## Tier A — Empirical Failure Modes & Postmortems (106)
 
 ### `MFG-114` — cross_grain_fastening (`PRIMARY`)
 - **DON'T:** NEVER substitute solid lumber for plywood in a plan and screw it straight through circular pre-drilled holes into perpendicular cross rails without slotting the rail holes.
@@ -936,6 +1266,366 @@
 - **WHEN:** When onboarding a new CNC, sheet-metal, or custom fabrication shop for production hardware components.
 - **WHY:** Quoting, lead times, and execution fluctuate with geometry, process, material, local labor rates, and live shop-floor backlog, so skipping an initial test run leaves critical tolerances and delivery schedules unverified.
 - **PROOF:** HN practitioner grmmph in "Launch HN: Jiga (YC W21) – Faster custom parts for hardware products", explaining that even for suppliers serving enterprise firms like IAI, they vet manufacturers by working with them beforehand and taking them on a test run. ([source](https://news.ycombinator.com/item?id=26066276))
+
+### `MFG-163` — fdm_mechanical_creep_testing (`PRIMARY`)
+- **DON'T:** NEVER measure thin or compliant 3D-printed creep specimens directly with a handheld micrometer without a rigid locking jig
+- **WHEN:** Recording baseline and multi-day dimensional readings across compliant 3D-printed plastic arms during creep experiments
+- **WHY:** The clamping force of the micrometer spindle elastically deflects thin plastic arms as you measure them, corrupting both the baseline zero and subsequent time-series creep deltas.
+- **PROOF:** My Tech Fun (Igor) creep test setup: direct micrometer anvil contact visibly compressed the test specimen arms and skewed readings, forcing him to print a rigid locking holder to keep geometry fixed during measurement. ([source](https://www.youtube.com/watch?v=88pk2cNOeGE))
+
+### `MFG-164` — fdm_mechanical_creep_testing (`PRIMARY`)
+- **DON'T:** DO NOT change the dial setting on an uncalibrated click torque wrench mid-experiment or trust its printed scale without repeatability checks
+- **WHEN:** Comparing bolt preload retention across multiple 3D-printed plastic test blocks over multi-day intervals
+- **WHY:** An uncalibrated wrench can have large absolute scale error while remaining repeatable (<0.1 Nm) at one fixed stop; adjusting or re-dialing it between baseline and follow-up tests breaks preload parity across specimens.
+- **PROOF:** My Tech Fun (Igor) bolted creep test: after verifying on a torque meter that his uncalibrated click wrench had <0.1 Nm repeatability, he set it to ~2.5 Nm and locked that setting untouched for all 6 days of testing. ([source](https://www.youtube.com/watch?v=88pk2cNOeGE))
+
+### `MFG-165` — fdm_filament_handling (`PRIMARY`)
+- **DON'T:** NEVER run an overfilled filament spool wound flush to its outer rim without adding side guards or cardboard flanges
+- **WHEN:** Printing from generously wound 1 kg filament spools mounted on an open spool holder where windings reach the rim edge
+- **WHY:** With zero flange lip remaining above the outer windings, springy coils regularly spill off the spool side during feeds and retractions and wrap tightly around the holder axle, jamming extrusion.
+- **PROOF:** CNC Kitchen (Stefan) review of Plastika Trček ASA: filament repeatedly jumped off the completely full spool and tangled in the spool holder until he fitted two cardboard discs around the roll. ([source](https://www.youtube.com/watch?v=M0tYr2JH_Do))
+
+### `MFG-166` — asa_printing_parameters (`PRIMARY`)
+- **DON'T:** DO NOT run ASA with 0% part cooling on overhanging geometry or crank cooling above 20–30% on structural parts
+- **WHEN:** Tuning part cooling fan speed for functional ASA prints with bridges and overhangs up to 65°
+- **WHY:** Zero cooling lets overhangs and bridges sag under gravity, whereas excessive fan airflow chills the deposited bead too fast and weakens ASA's already-sensitive inter-layer fusion.
+- **PROOF:** CNC Kitchen (Stefan) ASA cooling fan sweep (0% to 30%): fan settings below 20% caused overhangs and bridges to droop, while 20% was the compromise before extra cooling further degraded layer adhesion and pushed bridge strands. ([source](https://www.youtube.com/watch?v=M0tYr2JH_Do))
+
+### `MFG-170` — fdm_fume_safety_ventilation (`PRIMARY`)
+- **DON'T:** DO NOT print ASA inside an occupied office or unventilated living space assuming it lacks ABS-style fumes
+- **WHEN:** Setting up an unvented desktop 3D printer running ASA at 235–275°C in a personal office or occupied room
+- **WHY:** ASA shares styrene chemistry with ABS and releases similar pungent fumes and odors during extrusion, creating indoor air quality discomfort that forces mid-project printer relocation.
+- **PROOF:** CNC Kitchen (Stefan) Plastika Trček ASA review: the ASA produced an odor very similar to ABS while printing, forcing him to relocate the printer out of his office into another room. ([source](https://www.youtube.com/watch?v=M0tYr2JH_Do))
+
+### `MFG-171` — polymer_uv_weathering (`PRIMARY`)
+- **DON'T:** NEVER use standard ABS for outdoor 3D-printed parts exposed to direct sunlight
+- **WHEN:** Selecting a high-temperature styrene-based filament for outdoor fixtures, automotive exterior parts, or sun-exposed mounts
+- **WHY:** UV radiation in direct sunlight attacks and degrades the butadiene rubber phase in standard ABS, causing previously tough parts to turn brittle and crack prematurely outdoors.
+- **PROOF:** CNC Kitchen (Stefan) ASA vs ABS comparison: notes that ABS cannot handle direct sunlight well and becomes brittle over time, whereas acrylic-modified ASA resists UV degradation for outdoor and automotive use. ([source](https://www.youtube.com/watch?v=M0tYr2JH_Do))
+
+### `MFG-172` — abs_filament_formulation (`PRIMARY`)
+- **DON'T:** DO NOT assume all ABS filaments print with one profile or that extruded injection-molding ABS grades can be tuned to print cleanly
+- **WHEN:** Sourcing industrial or generic ABS filament spools without verifying whether the resin blend is formulated for FFF extrusion
+- **WHY:** Industrial ABS spans dozens of monomer ratios plus mold-flow and mold-release additives designed for injection molding; once extruded into filament, wrong blends refuse to bond or print reliably regardless of slicer tuning.
+- **PROOF:** Made with Layers (Thomas Sanladerer) ABS breakdown: explains that manufacturers often extrude injection-molding ABS blends loaded with flow/release additives, leaving no good way to print those specific spools. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-173` — abs_thermal_chamber_control (`PRIMARY`)
+- **DON'T:** NEVER print ABS or ABS-like structural parts in an unenclosed, cold ambient environment
+- **WHEN:** Printing ABS, m-ABS, HIPS, PC-ABS, or similar styrene-based filaments on an open-frame printer without chamber heat retention
+- **WHY:** Rapid ambient cooling drops the previous layer's temperature before the next pass arrives, preventing polymer chains from fusing across layers and inducing thermal contraction warping and horizontal layer-line cracking.
+- **PROOF:** Made with Layers (Thomas Sanladerer) ABS overview: cold open-air printing caused ABS to warp and crack along layer lines from poor fusion, leading him to print all ABS-likes exclusively in an enclosed chamber. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-174` — abs_mechanical_expectations (`PRIMARY`)
+- **DON'T:** DO NOT choose ABS or non-PC ABS-likes expecting higher mechanical strength than standard filaments like PLA
+- **WHEN:** Specifying filament for a high-strength functional part where heat resistance is not the limiting requirement
+- **WHY:** Despite ABS's reputation as a tough industrial plastic, FFF-printed ABS and ABS-likes (excluding PC blends) generally yield lower mechanical strength than most other common printing plastics, especially if chamber conditions are imperfect.
+- **PROOF:** Made with Layers (Thomas Sanladerer) ABS properties breakdown: explicitly warns that parts printed in ABS and ABS-likes (except perhaps polycarbonate) are typically weaker than most other 3D-printing plastics. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-176` — fdm_abs_small_feature_cooling (`PRIMARY`)
+- **DON'T:** DO NOT print small ABS cross-sections (such as a Benchy chimney) with a minimum layer time below roughly 25 seconds.
+- **WHEN:** When printing ABS models that contain narrow towers, chimneys, or small-cross-section details with part cooling fans disabled.
+- **WHY:** Without active part cooling, rapid consecutive passes pump too much thermal energy into a small area in too short a time, preventing the prior layer from solidifying enough to hold its geometry and causing meltdown artifacts.
+- **PROOF:** Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", citing ~25-second minimum layer times to prevent meltdown artifacts on a Benchy chimney. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-179` — fdm_abs_extrusion_speed (`PRIMARY`)
+- **DON'T:** DO NOT run ABS using stock PLA base print speeds without manually capping base speed (around 60 mm/s at normal layer heights).
+- **WHEN:** When adapting a tuned PLA slicer profile for ABS by disabling part cooling and raising nozzle/bed temperatures.
+- **WHY:** Molten ABS does not flow as easily as PLA at equivalent volumetric rates, so leaving aggressive PLA base speeds unadjusted outruns the melt zone and degrades extrusion consistency.
+- **PROOF:** Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", advising manually lowering base speed to ~60 mm/s for normal layer heights rather than running PLA speeds. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-180` — fdm_abs_filament_storage (`PRIMARY`)
+- **DON'T:** DO NOT store ABS spools in uncontrolled humid spaces (such as a shed during summer) under the assumption that only nylon absorbs moisture.
+- **WHEN:** When storing opened ABS filament between prints in warm or humid ambient environments.
+- **WHY:** Even though ABS is less hygroscopic than nylon or PETG, ambient humidity uptake causes polymer degradation and steam bubbling during extrusion, producing rough surfaces and weak prints.
+- **PROOF:** Made with Layers (Thomas Sanladerer) in "Things you should know about ABS", warning that ABS stored in a summer shed absorbs moisture, bubbles, and yields horrible prints. ([source](https://www.youtube.com/watch?v=YCdvL87bv0w))
+
+### `MFG-184` — fdm_abs_asa_large_layer_time (`PRIMARY`)
+- **DON'T:** DO NOT print supports at slow model-quality speeds or allow long perimeters to exceed your target maximum layer time (e.g., ~60s at up to 90 mm/s) on large ABS/ASA prints.
+- **WHEN:** When printing large-footprint ABS or ASA parts with supports where the nozzle takes a long path before returning to the start of the previous layer.
+- **WHY:** Slow supports and unthrottled long perimeters waste layer time so the prior ABS/ASA pass cools below its optimal fusion window before the head returns, yielding weak interlayer bonds across large cross-sections.
+- **PROOF:** Build Prime in "STOP FAILING Your ASA/ABS Prints!", showing OrcaSlicer layer-time throttling at 60s (allowing speed-ups to 90 mm/s) and printing supports at maximum speed to avoid cooling the main part. ([source](https://www.youtube.com/watch?v=t75nUT2FaMo))
+
+### `MFG-193` — asa_cosmetic_vs_strength_tradeoff (`PRIMARY`)
+- **DON'T:** DO NOT tune ASA print profiles solely from cosmetic overhang and chimney tests using cooling fans without re-testing Z-layer tensile strength.
+- **WHEN:** Calibrating slicer fan speeds on ASA parts that pass visual overhang and small-detail benchmarks like 3DBenchy.
+- **WHY:** Using a 20% part cooling fan hides thermal sag on steep overhangs and small chimneys, creating a false sense of print quality while silently starving inter-layer bonding and causing premature structural delamination under load.
+- **PROOF:** CNC Kitchen (Stefan) Prusament ASA 3DBenchy and overhang evaluation vs. vertical hook test, demonstrating that 20% fan made 55°-65° overhangs and the chimney look clean while vertical hook strength dropped to 17 kg. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-196` — fdm_strength_vs_stiffness_selection (`PRIMARY`)
+- **DON'T:** DO NOT conflate peak breaking strength with material stiffness (bending modulus) when selecting PLA, ASA, or PETG for deflection-critical parts.
+- **WHEN:** Choosing filament for rigid frames, arms, or precision mounts using only ultimate tensile or breaking-load numbers.
+- **WHY:** Strength only measures stress at failure, whereas stiffness resists elastic deformation; PETG carries nearly the same static hook load as ASA (55 kg vs 57 kg) yet exhibits only 1900 MPa bending modulus versus PLA's 3300 MPa, causing excessive flex in service.
+- **PROOF:** CNC Kitchen (Stefan) 3-point bending and hook force-plot slope tests on Prusament filaments, measuring bending moduli of 3300 MPa (PLA), 2300 MPa (ASA), and 1900 MPa (PETG) despite PETG and ASA having similar static hook failure loads (55 kg vs 57 kg). ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-197` — drone_frame_polymer_selection (`PRIMARY`)
+- **DON'T:** DO NOT choose PETG for weight-sensitive rigid impact frames (such as quadcopter frames) over PLA or properly enclosed ASA.
+- **WHEN:** Selecting between PLA, PETG, and ASA for lightweight structural airframes or robotic arms that require both stiffness and crash survivability.
+- **WHY:** PETG delivers neither PLA's high stiffness-to-weight and static strength-to-weight ratio nor ASA's superior impact toughness, resulting in a heavier, flex-prone frame that still performs poorly in high-speed crashes.
+- **PROOF:** CNC Kitchen (Stefan) quadcopter frame material evaluation concluding that PETG is unsuitable due to its unfavorable density-to-strength/stiffness ratio (55 kg / 1900 MPa) and modest 8.6 kJ/m² impact resistance compared to PLA (73 kg / 3300 MPa) and ASA (18 kJ/m²). ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-200` — filament_vendor_formulation_variance (`PRIMARY`)
+- **DON'T:** DO NOT assume print settings, strength, or thermal test results from one brand's PLA, PETG, or ASA apply identically to another manufacturer's filament.
+- **WHEN:** Switching filament suppliers or substituting lower-cost spools into validated slicer profiles or load-bearing production parts.
+- **WHY:** Even under identical generic resin names (PLA, PETG, ASA), manufacturers vary base resin grades, pigments, and additives, causing batch-to-batch color shifts, altered printability, and divergent mechanical or thermal failure thresholds.
+- **PROOF:** CNC Kitchen (Stefan) explicit caveat in the Prusament benchmark that raw polymers, compositions, and additives vary across vendors (driving $10 vs $50 PLA differences) and alter printability and mechanical performance. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-201` — filament_density_yield_costing (`PRIMARY`)
+- **DON'T:** DO NOT compare filament spool cost or expected part yield between ASA and PLA/PETG by spool weight in grams alone without checking length and density.
+- **WHEN:** Estimating material cost per part or comparing 850 g ASA spools against standard 1 kg PLA or PETG spools during procurement.
+- **WHY:** ASA's ~15% lower density prevents 1 kg from fitting on a standard spool, so comparing price per kilogram overstates ASA's cost per printed volume when both 850 g ASA and 1 kg PETG spools deliver ~330 meters of filament.
+- **PROOF:** CNC Kitchen (Stefan) Prusament pricing and density breakdown showing an 850 g ASA spool and a 1 kg PETG spool both contain ~330 m of filament (both €0.09/m) because ASA is 15% less dense. ([source](https://www.youtube.com/watch?v=ycGDR752fT0))
+
+### `MFG-206` — indicator_mounting_rigidity (`PRIMARY`)
+- **DON'T:** NEVER trust dial indicator readings taken from an unlocked, flexible, or inadequately anchored indicator stand.
+- **WHEN:** When mounting a plunger or lever dial indicator onto a lathe bed or mill table before sweeping a rotating shaft or bore.
+- **WHY:** A measuring instrument is only as dependable as the standard that mounts it; any flex or play in an unlocked articulated base absorbs spindle movement instead of transferring it through the rack and pinion, masking true workpiece runout.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') emphasizes the 50-year shop-floor lesson that a gauge is only as dependable as its mount, requiring the articulated magnetic base to grab the lathe bed solidly before preloading and sweeping. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-207` — indicator_overtravel_protection (`PRIMARY`)
+- **DON'T:** NEVER sweep rough, uncalibrated, or heavily eccentric setups using a geared lever test indicator that lacks an internal friction slip clutch.
+- **WHEN:** When indicating raw chucked stock or cramped internal bores where sudden step changes or excessive runout can exceed the 0.030-in lever travel.
+- **WHY:** Without bidirectional ratcheting and a friction slip clutch to absorb sudden spindle contact or overtravel, high-ratio step-up gears and 120-diametral-pitch rack teeth strip or bend under shock.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') cites Henry Lowe's patent No. 1,144,367 (later Starrett No. 711 Last Word), where an internal friction slip clutch and bidirectional ratcheting saved delicate gear teeth from overtravel damage. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-208` — sub_tenth_comparator_selection (`PRIMARY`)
+- **DON'T:** NEVER rely on a standard geared rack-and-pinion dial indicator when verifying laboratory tolerances down to 20 millionths of an inch (0.000020 in).
+- **WHEN:** When inspecting ultra-precision gauge blocks or lab-grade parts within a narrow 0.002-in travel window requiring 0.000020-in resolution.
+- **WHY:** Gear trains with 120-diametral-pitch racks, intermediate pinions, and sapphire bearings introduce mechanical transmission losses and finite backlash that swamp 20-millionth-inch deviations; only gearless jeweled cantilever flexures avoid backlash.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') notes that laboratory comparators like the Carl Mahr Millimess abandon gear racks entirely in favor of a jeweled cantilever suspension with 0.002-in travel to achieve backlash-free 0.000020-in verification. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-209` — static_micrometer_vs_dynamic_runout (`PRIMARY`)
+- **DON'T:** NEVER substitute a static screw micrometer for a dial indicator to check dynamic concentricity or inspect high-volume production shafts.
+- **WHEN:** When verifying rotating shaft wobble on a lathe or inspecting thousands of small parts such as 0.003-in watch balance-staff pivots at production speed.
+- **WHY:** A screw micrometer only reports where a static linear dimension stops and is far too slow for production lines, failing to show how metal moves dynamically while turning and bottling up shop-floor throughput.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') highlights Waltham American Watch Company foreman John Logan's 1883 finding that screw micrometers were too slow for 0.003-in balance staffs to 0.0001-in tolerance and cannot show dynamic motion like a dial indicator. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-210` — tactile_gauge_interchangeability (`PRIMARY`)
+- **DON'T:** NEVER rely on feeler gauges, dry caliper drag, or thumb-friction feel to qualify interchangeable parts across a manufacturing run.
+- **WHEN:** When producing interchangeable assemblies such as watch staffs, bronze bushings, or high-pressure steam and ordnance components at scale.
+- **WHY:** Every craftsman carries a different sense of touch in his fingertips, turning dimensional accuracy into unique hand-fitted 'arranged marriages' marked with matching Roman numerals that cannot interchange across assemblies.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') recounts pre-indicator workshops chiseling Roman numerals onto hand-lapped arbors and bronze bushes, and John Logan rejecting feeler gauges at Waltham because human feel destroyed interchangeability. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-211` — chalk_and_scriber_truing (`PRIMARY`)
+- **DON'T:** NEVER true rotating lathe stock by holding soft chalk, listening for a steel scriber scratch, or eyeballing a pointer through a loupe.
+- **WHEN:** When centering a part in a four-jaw chuck or truing a spindle on an engine lathe prior to machining.
+- **WHY:** Blind tap-and-try chalking burns roughly 45 minutes per part in frustration while leaving unmeasured eccentricity that tears finished machine components to scrap before they ever leave the shop floor.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') documents how pre-indicator chalk, scriber, and loupe truing wasted 45 minutes per part and sent unmeasured eccentric parts to scrap. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-213` — indicator_arm_stiffness_calibration (`PRIMARY`)
+- **DON'T:** NEVER use a multiplying lever indicator whose slender needle arm flexes under its own weight or sweeps across uncalibrated hand-scribed tick marks.
+- **WHEN:** When checking concentricity of miniature staffs, escape wheel arbors, or small turned pins on a bench or bow lathe.
+- **WHY:** Unstiff slender arms sag and deflect under gravity while arbitrary hand-scribed marks bear no standardized ratio to linear displacement, making magnified 10x–20x needle swings completely unrepeatable and uncalibrated.
+- **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') describes 18th-century horological depthing tools (compass aux engrenages, Ferdinand Berthoud 1763) failing because slender brass arms bent under their own weight over uncalibrated hand-scribed arcs. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
+
+### `MFG-215` — kiln_shelf_protection (`PRIMARY`)
+- **DON'T:** DO NOT refire a glazed ceramic piece directly on a bare kiln shelf without placing it on a kiln cookie.
+- **WHEN:** When refiring a glaze-failed piece, especially in someone else's kiln or on high-value kiln shelves.
+- **WHY:** Refired glazes run off the bottom of the pot significantly more than during the first firing, fusing onto bare kiln shelves and ruining expensive shelf surfaces unless caught by a sacrificial cookie.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") notes that refired glaze tends to run onto the kiln shelf worse than the first firing—requiring sanding on Randy's purple vase—and warns to always use a cookie or avoid refiring in precious or shared kilns. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-216` — kiln_load_economics (`PRIMARY`)
+- **DON'T:** DO NOT run a large 100-piece-capacity electric kiln partially empty just to rescue one or two glaze-failed pieces.
+- **WHEN:** When deciding whether to refire a couple of disappointing pots in a full-size studio kiln costing $18-$20 per cycle.
+- **WHY:** Eight out of ten refired pieces yield no real improvement, so running an under-filled large kiln burns $18-$20 in electricity and wears down heating elements for an ~80% failure rate.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") reports that 8 out of 10 refires see no real benefit and refuses to run her 100+ piece kiln ($18-$20 electricity per glaze firing plus element wear) unless it is completely full. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-219` — glaze_refire_color_shift (`PRIMARY`)
+- **DON'T:** DO NOT try to fix or shift the color of a refired piece using a pale, low-colorant glaze such as ivory.
+- **WHEN:** When reglazing an already-vitrified vessel where only a thin layer of new glaze can physically adhere.
+- **WHY:** Because far less glaze clings to vitrified ware than to porous bisque, a light glaze lacks sufficient colorant density in that thin film to cover or alter the fired base, leaving the pot looking unchanged.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") explains that applying more Heath A2V Ivory on a refire would look identical after firing due to insufficient colorant, whereas darker or very bright glazes produce visible change. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-220` — glaze_refire_application (`PRIMARY`)
+- **DON'T:** DO NOT use normal sweeping brush strokes when painting repair glaze onto an already-glazed vitrified pot.
+- **WHEN:** When brushing corrective liquid glaze over a non-porous fired glaze layer prepped with glue or hairspray.
+- **WHY:** Standard brushing drags and wipes the wet slurry off the slick glass substrate, leaving wide gaps and thin streaks instead of building a coat thick enough to fuse cleanly.
+- **PROOF:** Sarah (Three Little Potters, "How to Fix a Glaze Fail") demonstrates on the papaya-on-tiger's-eye cup that you must dab rather than brush the glaze on during a refire because brushing refuses to stick and leaves gaps. ([source](https://www.youtube.com/watch?v=O-IBF4u1P3U))
+
+### `MFG-222` — glaze_defect_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT modify your glaze recipe to fix pinholes or blisters before test-firing the glaze on an already-fired inert tile.
+- **WHEN:** When troubleshooting recurring bubbles, pinholes, blisters, or craters on fired ceramic ware.
+- **WHY:** Outgassing from unburned organics or decomposing carbonates in the clay body produces the exact same glaze bubbles as glaze-born gas; changing the glaze formula without an inert-tile control test wastes firings fixing the wrong source.
+- **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") prescribes firing the suspect glaze on an already-fired inert tile: if the bubbles vanish, the clay body—not the glaze—was the culprit. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-229` — bisque_firing_schedule (`PRIMARY`)
+- **DON'T:** DO NOT fast-fire bisqueware; use a slow-fire, slow-cool schedule to cone 04 on standard stoneware like B-Mix.
+- **WHEN:** Bisque firing raw greenware containing organic or mineral impurities prior to glazing.
+- **WHY:** Rushing the bisque ramp leaves unburned impurities trapped inside the clay body, which then off-gas during the subsequent glaze firing and erupt through the molten glaze as pinholes and surface defects.
+- **PROOF:** Stories N' Stoneware (Annie Gietz) notes that fast-firing bisqueware fails to burn out impurities and recommends a slow-fire, slow-cool cone 04 bisque on B-Mix to avoid glaze pinholing. ([source](https://www.youtube.com/watch?v=iJu4CR28JRE))
+
+### `MFG-231` — high_impurity_clay_bisque (`PRIMARY`)
+- **DON'T:** DO NOT push bisque firing temperatures too high even when trying to burn heavy impurities out of dark brown or black clay bodies.
+- **WHEN:** Raising the bisque cone on impurity-rich brown or black stoneware clays compared to standard B-Mix.
+- **WHY:** Dark clays require extra heat to burn out impurities, but exceeding the upper bisque window closes surface porosity enough that glaze slips off or refuses to adhere cleanly during application.
+- **PROOF:** Stories N' Stoneware (Annie Gietz) warns that while her impurity-heavy chocolate-brown/black clay required a higher bisque temperature, firing bisque too high stops glaze from adhering properly. ([source](https://www.youtube.com/watch?v=iJu4CR28JRE))
+
+### `MFG-233` — clay_glaze_fit_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT apply standard glazes onto a finicky high-impurity brown or black clay body in production without first proving clay-glaze fit.
+- **WHEN:** Glazing an iron- or impurity-heavy dark clay body with glazes proven only on cleaner bodies like B-Mix.
+- **WHY:** Chemical and off-gassing incompatibility between an impurity-heavy clay body and an unsuited glaze produces persistent pinholing regardless of a firing schedule that fires cleanly on other clays.
+- **PROOF:** Stories N' Stoneware (Annie Gietz) found her brown-black clay only fired cleanly with two or three glazes (like Amaco Blue Rutile) and pinholed with others that worked fine on B-Mix. ([source](https://www.youtube.com/watch?v=iJu4CR28JRE))
+
+### `MFG-234` — glaze_firing_hold_clear_glaze (`PRIMARY`)
+- **DON'T:** DO NOT program a peak-temperature hold on slow-fire glaze schedules when firing Amaco clear glaze over sgraffito work.
+- **WHEN:** Setting up a slow-fire cone 5/6 glaze firing for clear-glazed sgraffito stoneware.
+- **WHY:** Clear glaze reacts poorly to peak-temperature soaks in certain kiln atmospheres, degrading surface quality rather than improving clarity over carved sgraffito work.
+- **PROOF:** Stories N' Stoneware (Annie Gietz) specifies she runs no hold on her normal slow-fire glaze schedules because Amaco clear over sgraffito does not play well with holds in her kiln and atmosphere. ([source](https://www.youtube.com/watch?v=iJu4CR28JRE))
+
+### `MFG-236` — glaze_refire_thermal_limit (`PRIMARY`)
+- **DON'T:** DO NOT refire glazed pottery more than one additional time to fix unresolved pinholes or glaze defects.
+- **WHEN:** Deciding whether to re-glaze and refire stoneware that still shows pinholes after an initial corrective refire.
+- **WHY:** Repeated full cone 5/6 heating and cooling cycles subject already-vitrified ceramic bodies to cumulative thermal stress, causing ware to crack or break in the kiln.
+- **PROOF:** Stories N' Stoneware (Annie Gietz) caps corrective glaze refires at one extra firing, noting that pushing past a single refire if defects persist can break the pottery. ([source](https://www.youtube.com/watch?v=iJu4CR28JRE))
+
+### `MFG-239` — glaze_bucket_suspension_mixing (`PRIMARY`)
+- **DON'T:** NEVER dip bisqueware into standing buckets of glaze without first thoroughly remixing settled solids back into suspension.
+- **WHEN:** Preparing stored liquid glaze buckets that have sat undisturbed prior to dipping bisque ware.
+- **WHY:** Dense mineral fluxes, silica, and colorants sink to the bottom over time leaving water at the top; dipping before remixing applies thin, water-heavy coats devoid of proper glass-forming solids.
+- **PROOF:** Oak Creek Pottery found water floating over settled glaze solids in all six unused glaze buckets and had to thoroughly mix each bucket before dipping mugs. ([source](https://www.youtube.com/watch?v=rq02ITA39qI))
+
+### `MFG-240` — glaze_bucket_cross_contamination (`PRIMARY`)
+- **DON'T:** NEVER move a glaze mixer from one glaze bucket to another without rinsing the mixer completely clean in between.
+- **WHEN:** Stirring multiple distinct studio glaze buckets sequentially during a glazing session.
+- **WHY:** Residual glaze, metallic oxides, or fluxes clinging to mixer blades permanently alter the chemical composition and fired color of the next bucket, spoiling future batches.
+- **PROOF:** Oak Creek Pottery explicitly warns to rinse out the mixer between stirring each of his six glaze buckets because you cannot cross-contaminate one glaze into another. ([source](https://www.youtube.com/watch?v=rq02ITA39qI))
+
+### `MFG-241` — layered_glaze_drying_and_foot_cleanup (`PRIMARY`)
+- **DON'T:** NEVER dip a second glaze layer before the base glaze dries (24 hours) and before wiping streaky glaze droplets off the waxed foot.
+- **WHEN:** Double-dipping contrasting glazes over bisqueware whose bottoms are coated with wax resist.
+- **WHY:** Dipping over a still-wet base coat disrupts coating thickness and adhesion, while residual glaze streaks left beading on wax resist melt during firing and glue vessels onto kiln shelves.
+- **PROOF:** Oak Creek Pottery waited 24 hours for the storm gray base layer to dry and wiped streaky glaze droplets off the waxed bottoms with a damp sponge before dipping the green tea top layer. ([source](https://www.youtube.com/watch?v=rq02ITA39qI))
+
+### `MFG-243` — glaze_defect_root_cause_isolation (`PRIMARY`)
+- **DON'T:** DO NOT assume a post-firing glaze defect was caused solely by the glaze firing or glaze recipe when troubleshooting failures.
+- **WHEN:** Diagnosing surface faults, pinholes, or melt defects discovered after unloading a glaze kiln.
+- **WHY:** Upstream errors in clay body, forming, drying, bisque firing, or application remain invisible until after the glaze fire, causing potters who only tweak the final firing schedule to chase the wrong variable.
+- **PROOF:** Phil Bernberg (Washington Street Studios) explains that glaze defects rarely appear before the glaze fire even when caused earlier by clay body, shaping, drying, bisque, recipe, or application, and often involve multiple causes. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-245` — unverified_glaze_recipe_testing (`PRIMARY`)
+- **DON'T:** DO NOT deploy unverified circulating glaze recipes onto production ware without testing whether all raw ingredients dissolve cleanly at your firing cone.
+- **WHEN:** Mixing and applying a newly adopted external glaze recipe before validating full glass melt on test tiles.
+- **WHY:** Poorly balanced published recipes fail to flux completely at target temperature, leaving islands of undissolved raw material suspended in the glaze and ruining gloss surfaces with granular matte defects.
+- **PROOF:** Phil Bernberg (Washington Street Studios) warns that many circulating glaze recipes are faulty and leave undissolved raw-material particles floating in the glass, creating an unintended granular or matte surface. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-248` — ceramics_glaze_defect_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT misdiagnose sharp-edged popped glaze craters paired with downward glaze flow as underfiring defects.
+- **WHEN:** Inspecting fired pots showing popped craters, blisters, and slumped glaze on vertical walls or bowls.
+- **WHY:** Sharp crater edges combined with visible glaze movement prove the glaze became overly molten and exceeded its materials' thermal decomposition limit, causing gas boiling; refiring hotter will worsen boiling and running rather than healing it.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 2) distinguishes overfired boiling craters (sharp edges plus wall runs/sliding) from underfired bubbles that lack movement and sharp edges. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-250` — ceramics_clay_body_contamination (`PRIMARY`)
+- **DON'T:** DO NOT rely on a normal bisque firing schedule alone to burn out heavily contaminated or dirty clay bodies.
+- **WHEN:** Firing unrefined or impurity-heavy clay bodies through a standard bisque cycle before glazing.
+- **WHY:** A standard bisque cycle cannot volatilize excessive impurity loads in dirty clay, leaving residual gas-forming pockets that erupt in streams of bubbles through the molten glaze and solidify as pinhole channels.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 3) warns that clay can be so dirty that almost any normal bisque will fail to remove the impurities causing pinholes. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-252` — ceramics_glaze_application_wetting (`PRIMARY`)
+- **DON'T:** DO NOT skip wiping bisqueware with a damp sponge immediately before glazing, even if it was cleaned earlier.
+- **WHEN:** Staging previously cleaned, dry bisqueware right before dipping or applying wet glaze.
+- **WHY:** Applying wet glaze to bone-dry bisque reduces uniform interfacial wetting, whereas a fresh damp-sponge water film attracts the water in the glaze slurry and promotes complete, tight contact across the clay surface to prevent crawling.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 4) recommends damp-sponging bisqueware right before glazing even after prior cleaning so the surface water film attracts and wets the glaze. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-256` — ceramics_glaze_bond_inspection (`PRIMARY`)
+- **DON'T:** DO NOT judge a dried glaze application as securely bonded simply because the top surface looks smooth and intact.
+- **WHEN:** Visually inspecting dried, unfired glazed bisqueware before loading it into the glaze kiln.
+- **WHY:** Detachment caused by oil, dust, overfired bisque, or lateral shrinkage occurs invisibly at the hidden interface beneath the glaze coat, so relying on outward smoothness sends compromised ware into the kiln where it parts and crawls.
+- **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 4) warns that subsurface bond failure is invisible from the outside, making a bad bond look like a great glaze application before firing. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-257` — pre_amendment_device_modification (`PRIMARY`)
+- **DON'T:** DO NOT rely on a pre-May 28, 1976 pre-amendment exemption or an acquired 510(k) clearance without filing a new 510(k) if the device has been significantly changed.
+- **WHEN:** Modifying or updating a pre-amendment medical device or a 510(k)-cleared product line whose marketing rights were acquired from another firm.
+- **WHY:** The 510(k) submission exemption for pre-amendment or acquired cleared devices only holds if the device has not been significantly changed since distribution prior to May 28, 1976 or prior clearance; shipping a significantly modified version without a new 510(k) constitutes marketing an uncleared device.
+- **PROOF:** David R. Dills (GlobalCompliance Panel, 'Bullet Proof 510(k) - Latest FDA Proposed Changes to the Process') explaining that pre-amendment (pre-May 28, 1976) and acquired 510(k) devices lose exemption status if the device in question has been significantly changed. ([source](https://www.youtube.com/watch?v=Dh-OkD0LET8))
+
+### `MFG-258` — pre_amendment_chain_of_title (`PRIMARY`)
+- **DON'T:** DO NOT claim a May 28, 1976 pre-amendment 510(k) exemption unless the exact same firm legally distributed the device in the US supply chain before that date or formally acquired its marketing rights.
+- **WHEN:** Evaluating whether a legacy medical device can enter or remain in the US market without filing a 510(k) premarket notification.
+- **WHY:** Pre-amendment 510(k) exemption does not transfer by product similarity alone; if the firm neither distributed the device in the US supply chain before May 28, 1976 nor legally acquired the rights to market that pre-amendment or cleared device from the original firm, FDA treats it as an unexempted new device requiring submission.
+- **PROOF:** David R. Dills (GlobalCompliance Panel, 'Bullet Proof 510(k) - Latest FDA Proposed Changes to the Process') detailing the strict 'same firm in the US prior to May 28, 1976' or formally acquired marketing-rights prerequisite for pre-amendment exemptions. ([source](https://www.youtube.com/watch?v=Dh-OkD0LET8))
+
+### `MFG-259` — class_iii_pma_vs_510k_pathway (`PRIMARY`)
+- **DON'T:** DO NOT attempt to clear a Class III life-supporting or life-sustaining medical device (such as heart valves, implants, or implanted stimulators) through a 510(k) instead of a PMA.
+- **WHEN:** Determining the FDA premarket submission pathway for high-risk Class III devices (roughly 5-10% of the medical device market) that support or sustain human life.
+- **WHY:** Life-supporting and life-sustaining Class III devices cannot rely on substantial equivalence under the 510(k) program; they legally require a full Premarket Approval (PMA), so filing a 510(k) wastes submission fees and review cycles on an ineligible pathway.
+- **PROOF:** David R. Dills (GlobalCompliance Panel, 'Bullet Proof 510(k)') and leanRAQA ('Medical Device 101: FDA Medical Device Classification') both noting that Class III life-supporting/life-sustaining devices like heart valves, implants, and implanted stimulators require a PMA. ([source](https://www.youtube.com/watch?v=Dh-OkD0LET8))
+
+### `MFG-260` — premarket_clearance_letter_gate (`PRIMARY`)
+- **DON'T:** DO NOT begin commercial marketing or distribution of a 510(k) medical device before receiving the formal clearance letter from the FDA.
+- **WHEN:** Preparing to launch a 510(k)-subject device after compiling substantial equivalence summaries and submitting the premarket notification to the FDA.
+- **WHY:** Under the Safe Medical Devices Act of 1990, submitting a 510(k) and safety/effectiveness summary does not authorize commercialization; you are legally barred from marketing the device until the FDA issues its clearance letter, and premature launch triggers regulatory enforcement for unapproved marketing.
+- **PROOF:** BioPractice ('FDA's Premarket Requirements for Medical Devices') highlighting that the Safe Medical Devices Act of 1990 mandated an explicit letter from the FDA before marketing any 510(k) device. ([source](https://www.youtube.com/watch?v=ZrRsLlZOdLY))
+
+### `MFG-261` — device_vs_drug_chemical_action_boundary (`PRIMARY`)
+- **DON'T:** DO NOT file a product through the medical device 510(k) or PMA pathway if it achieves its primary intended purpose through chemical action in or on the body or depends on being metabolized.
+- **WHEN:** Classifying a borderline therapeutic or diagnostic product that cures, mitigates, treats, or prevents disease for initial FDA premarket submission.
+- **WHY:** By statutory definition, a medical device must not achieve its primary intended purpose via chemical action within or on the body or rely on metabolism; products that do are drugs, biologics, or combination products, causing device-center submissions to be rejected or reassigned.
+- **PROOF:** BioPractice ('FDA's Premarket Requirements for Medical Devices') citing the statutory medical device definition excluding chemical action and metabolized mechanisms. ([source](https://www.youtube.com/watch?v=ZrRsLlZOdLY))
+
+### `MFG-262` — qsr_design_controls_preproduction (`PRIMARY`)
+- **DON'T:** DO NOT restrict Quality System Regulation (21 CFR 820) compliance to factory-floor production while omitting formal Design Controls during pre-production development and testing.
+- **WHEN:** Building quality management processes for designing, developing, testing, and manufacturing a medical device under FDA QSR and ISO 13485-harmonized rules.
+- **WHY:** Since June 1998 (following the June 1997 QSR rollout), pre-production QA—codified as Design Controls—has been mandatory under 21 CFR 820; skipping design controls during R&D and testing leaves the device history and design validation non-compliant during FDA inspections.
+- **PROOF:** BioPractice ('FDA's Premarket Requirements for Medical Devices') tracing pre-production QA from the Safe Medical Devices Act into mandatory 21 CFR 820 Design Controls effective June 1998. ([source](https://www.youtube.com/watch?v=ZrRsLlZOdLY))
+
+### `MFG-263` — unclassified_pre_amendment_device_trap (`PRIMARY`)
+- **DON'T:** DO NOT assume an 'unclassified' pre-amendment medical device is unregulated or exempt from FDA general controls and 510(k) clearance.
+- **WHEN:** Conducting a regulatory pathway analysis for a legacy or niche product category that lacks a specific FDA device classification regulation.
+- **WHY:** Unclassified devices lack product-specific regulations primarily because they existed before specific rules took effect, not because they are deregulated; FDA general controls (registration, listing, basic QMS) still apply to every unclassified product, and the bulk of them still require a 510(k).
+- **PROOF:** leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') warning that general controls apply to unclassified products and the bulk of unclassified devices still require 510(k)s. ([source](https://www.youtube.com/watch?v=l9iqgrdLlfc))
+
+### `MFG-264` — class_i_non_exempt_510k_check (`PRIMARY`)
+- **DON'T:** DO NOT assume a Class I low-risk medical device is automatically exempt from filing a 510(k) premarket notification without verifying its specific regulation.
+- **WHEN:** Scoping premarket regulatory requirements for low-risk Class I devices (45-50% of the market) alongside handheld instruments, bandages, or gloves.
+- **WHY:** Although Class I devices are generally 510(k)-exempt, not all Class I product codes carry an exemption; assuming blanket exemption without checking coordinating controls leads to shipping a non-exempt Class I device without required 510(k) clearance.
+- **PROOF:** leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') noting explicitly that while Class I controls are generally 510(k)-exempt, 'not all' Class I devices are exempt. ([source](https://www.youtube.com/watch?v=l9iqgrdLlfc))
+
+### `MFG-265` — class_ii_special_controls_layering (`PRIMARY`)
+- **DON'T:** DO NOT treat a Class II 510(k) submission as satisfied by general controls alone without addressing all applicable Special Controls.
+- **WHEN:** Preparing a 510(k) submission and compliance package for moderate-risk Class II devices (40-45% of the market, such as infusion pumps, surgical masks, powered wheelchairs, or blood glucose test systems).
+- **WHY:** Class II devices carry a mandatory layer of Special Controls on top of General Controls—including special labeling, product-specific guidance documents, recognized consensus standards, or postmarket surveillance studies; omitting any applicable special control blocks clearance or creates postmarket violations.
+- **PROOF:** leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') detailing the Special Controls layer required on top of General Controls for Class II devices. ([source](https://www.youtube.com/watch?v=l9iqgrdLlfc))
+
+### `MFG-266` — contract_manufacturer_fda_registration_listing (`PRIMARY`)
+- **DON'T:** DO NOT register and list only your own company facility with the FDA while leaving a contract manufacturer unregistered or failing to renew registrations and listings annually.
+- **WHEN:** Setting up or maintaining outsourced medical device production under FDA general controls across any device class (including Class I, II, III, and unclassified).
+- **WHY:** FDA general controls mandate establishment registration and device listing not only for the brand owner/manufacturer, but also for any contract manufacturer used, and both are mandatory annual activities; an unregistered or lapsed contract manufacturer renders the manufactured supply chain non-compliant.
+- **PROOF:** leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') emphasizing that both the company and its contract manufacturer must register and list annually with the FDA. ([source](https://www.youtube.com/watch?v=l9iqgrdLlfc))
+
+### `MFG-267` — qsr_exempt_complaint_and_record_floor (`PRIMARY`)
+- **DON'T:** DO NOT skip implementing a formal complaint procedure and quality record procedure even when a device is exempt from most of 21 CFR 820 Quality System Regulation.
+- **WHEN:** Building a minimal quality management system for low-risk Class I devices that qualify for partial exemptions from 21 CFR 820 QSR.
+- **WHY:** Even in the only exemption category that excuses a manufacturer from most of 21 CFR 820, FDA still strictly requires a documented complaint procedure and quality record procedure regardless of exemption status, alongside general labeling and Medical Device Reporting (MDR) obligations.
+- **PROOF:** leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') explaining that QSR-exempt products must still maintain a complaint procedure and a quality record procedure regardless. ([source](https://www.youtube.com/watch?v=l9iqgrdLlfc))
+
+### `MFG-268` — fda_statutory_definitions (`PRIMARY`)
+- **DON'T:** NEVER invent or substitute your own product or regulatory definitions when dealing with the US FDA.
+- **WHEN:** Preparing medical device classifications, quality records, or pre-market submissions for CDRH.
+- **WHY:** FDA strictly enforces its own statutory definitions; inventing internal wording causes regulatory scope mismatches, invalidates compliance rationales, and fails CDRH review.
+- **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', part 1) states that practitioners working with the FDA must follow official definitions strictly and 'cannot come with your definitions.' ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
+
+### `MFG-269` — medical_device_threshold_scoping (`PRIMARY`)
+- **DON'T:** DO NOT confuse generic devices with regulated medical devices or skip verifying Section 201(h)(1) applicability first.
+- **WHEN:** Beginning a regulatory assessment as a manufacturer or QA/RA consultant for a new product before picking a submission pathway.
+- **WHY:** Proceeding straight to 510(k), De Novo, or PMA planning without stepping through the medical device definition leads teams to misapply CDRH regulations to non-medical products or miss device jurisdiction.
+- **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', parts 2 & 3) warns that people confuse generic devices with medical devices and must walk step-by-step through Section 201(h)(1) as the mandatory starting point. ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
+
+### `MFG-270` — qa_regulatory_evidence_discipline (`PRIMARY`)
+- **DON'T:** NEVER make verbal or unsupported QA or regulatory status claims without attaching traceable statutory evidence.
+- **WHEN:** Documenting whether a product is a medical device or defending compliance decisions during QA and regulatory reviews.
+- **WHY:** In FDA-regulated Quality Assurance and Regulatory Affairs, unsupported assertions carry zero weight; without citing the governing section such as FD&C Act 201(h)(1), decisions cannot survive audit scrutiny.
+- **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', part 2) emphasizes that in regulatory or QA 'you cannot say anything. You need to provide the evidence for that,' specifically grounding device status in FD&C Act Section 201(h)(1). ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
+
+### `MFG-271` — postmarket_complaint_surveillance (`PRIMARY`)
+- **DON'T:** DO NOT treat pre-market clearance or US launch authorization as the end of FDA device obligations.
+- **WHEN:** Commercializing a CDRH-regulated medical device in the US market once customer and clinical use begins.
+- **WHY:** Multiple field complaints routinely emerge only after market launch; failing to run continuous post-market surveillance leaves safety signals unmanaged and violates ongoing FDA post-market controls.
+- **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', part 2) notes that even after market launch 'there are multiple complaints which came in the market itself,' requiring ongoing post-market surveillance. ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
+
+### `MFG-274` — eqms_primary_regulation_linking (`PRIMARY`)
+- **DON'T:** NEVER cite paraphrased slide summaries or sorted internal notes as your regulatory reference inside an eQMS.
+- **WHEN:** Recording device definitions, regulatory justifications, or classification links in an Electronic Quality Management System (eQMS).
+- **WHY:** Simplified summaries do not constitute the binding regulation; auditors require direct traceability to the official FDA text (such as Title 21, Chapter 9, Subchapter II, Section 321 / 201(h)(1)) to verify compliance.
+- **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', part 4) explicitly notes that a simplified slide 'is not like you cannot say this is the link of the actual regulation' and demonstrates linking directly to Title 21 Chapter 9 Subchapter II Section 321 (201(h)(1)) for eQMS records. ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
 
 ### `MFG-037` — component-manufacturing (`ENCYC`)
 - **DON'T:** NEVER manufacture or source specialty chemical components (such as electrolytic capacitor formulations) from an informally copied competitor trade-secret recipe acquired via employee defection without full analytical chemistry verification.

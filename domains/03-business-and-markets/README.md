@@ -2,23 +2,23 @@
 
 > SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes
 
-**2,084 verified constraints** across **16 domains** · [← Back to Root](../../README.md)
+**2,455 verified constraints** across **16 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Constraints | Focus |
 | --- | --- | ---: | --- |
 | **Business & Chapter 11 Bankruptcies** | [`bankruptcy-unit-econ.md`](bankruptcy-unit-econ.md) | **182** | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
 | **Corporate Accounting & Tax Audits** | [`accounting-forensics.md`](accounting-forensics.md) | **121** | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
-| **Venture Capital, Boards & M&A** | [`vc-fundraising-ma.md`](vc-fundraising-ma.md) | **132** | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
-| **E-Commerce & Marketplaces** | [`marketplaces-ecommerce.md`](marketplaces-ecommerce.md) | **91** | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
-| **Sales, Pricing & Negotiations** | [`sales-pricing.md`](sales-pricing.md) | **235** | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
-| **Marketing, Branding & Growth** | [`marketing-growth.md`](marketing-growth.md) | **126** | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
+| **Venture Capital, Boards & M&A** | [`vc-fundraising-ma.md`](vc-fundraising-ma.md) | **165** | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
+| **E-Commerce & Marketplaces** | [`marketplaces-ecommerce.md`](marketplaces-ecommerce.md) | **101** | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
+| **Sales, Pricing & Negotiations** | [`sales-pricing.md`](sales-pricing.md) | **266** | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
+| **Marketing, Branding & Growth** | [`marketing-growth.md`](marketing-growth.md) | **166** | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
 | **Product Design, UX & Human Factors** | [`product-ux.md`](product-ux.md) | **97** | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
-| **Restaurants, Retail & Franchising** | [`retail-hospitality.md`](retail-hospitality.md) | **95** | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
-| **Apparel, Textiles & Consumer Goods** | [`apparel-cpg.md`](apparel-cpg.md) | **147** | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
-| **Hiring, Management & Org Design** | [`hiring-management.md`](hiring-management.md) | **171** | Broken incentives, interview traps, retention killers & org pathologies |
-| **Law, Contracts & Corporate Governance** | [`law-contracts.md`](law-contracts.md) | **109** | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
-| **Antitrust, Patents & Trademarks** | [`antitrust-ip-patents.md`](antitrust-ip-patents.md) | **119** | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
-| **Investing, Trading & Financial Risk** | [`investing-trading.md`](investing-trading.md) | **151** | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
-| **Insurance & Actuarial Risk** | [`insurance-actuarial.md`](insurance-actuarial.md) | **102** | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
-| **Personal Finance, Scams & Freelancing** | [`personal-finance-freelance.md`](personal-finance-freelance.md) | **106** | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
+| **Restaurants, Retail & Franchising** | [`retail-hospitality.md`](retail-hospitality.md) | **154** | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
+| **Apparel, Textiles & Consumer Goods** | [`apparel-cpg.md`](apparel-cpg.md) | **191** | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
+| **Hiring, Management & Org Design** | [`hiring-management.md`](hiring-management.md) | **183** | Broken incentives, interview traps, retention killers & org pathologies |
+| **Law, Contracts & Corporate Governance** | [`law-contracts.md`](law-contracts.md) | **137** | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
+| **Antitrust, Patents & Trademarks** | [`antitrust-ip-patents.md`](antitrust-ip-patents.md) | **137** | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
+| **Investing, Trading & Financial Risk** | [`investing-trading.md`](investing-trading.md) | **161** | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
+| **Insurance & Actuarial Risk** | [`insurance-actuarial.md`](insurance-actuarial.md) | **142** | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
+| **Personal Finance, Scams & Freelancing** | [`personal-finance-freelance.md`](personal-finance-freelance.md) | **152** | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
 | **Immigration, Visas & Global Taxes** | [`immigration-global-tax.md`](immigration-global-tax.md) | **100** | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |

@@ -1,9 +1,9 @@
-# Urban Planning & Civic Transit (`81` constraints)
+# Urban Planning & Civic Transit (`124` constraints)
 
 > Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (37)
 
 ### `URBAN-036` — eminent_domain_remainder_damages (`PRIMARY`)
 - **DON'T:** NEVER base a remainder-damages claim in a partial road-easement condemnation on estimated costs of a future screening wall and landscaping.
@@ -137,6 +137,18 @@
 - **WHY:** Piling five simultaneous variances onto one permit application—reducing lot area by 60%, frontage by 50%, side yard from 18 to 5.43 ft, rear yard from 40 to 22 ft, and exceeding FAR by 4.5%—defeats practical-difficulty and single-and-separate-ownership arguments on Article 78 review.
 - **PROOF:** Sakrel, Ltd. v. Roth, Appellate Division of the Supreme Court of New York, Second Department (1991-10-24) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `URBAN-111` — highway_capacity_induced_demand (`PRIMARY`)
+- **DON'T:** NEVER spend billions widening urban freeways to 20+ lanes expecting to relieve commuter traffic congestion.
+- **WHEN:** When planning multi-billion-dollar capacity expansions on congested metropolitan highway corridors serving a downtown core.
+- **WHY:** Induced demand rapidly fills every added lane with new car trips, causing outbound travel times to worsen (rising up to 30% on the Katy Freeway) while starving public transit of capital.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') citing Houston's 2011 $2.2 billion Katy Freeway expansion to over 20 lanes, after which travel times out of downtown increased by up to 30%. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-113` — bridge_cross_section_allocation (`PRIMARY`)
+- **DON'T:** NEVER terminate a roadside sidewalk abruptly at a multi-lane bridge approach without a protected pedestrian span or detour.
+- **WHEN:** When an arterial corridor carrying hotel, retail, or neighborhood foot traffic crosses a wide highway or waterway bridge.
+- **WHY:** Pedestrians already committed to the route follow worn grass desire lines onto the bridge and are forced to shimmy along a few centimeters of exposed curb next to high-speed cars and trucks.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') documenting a 28-meter, 7-lane Houston bridge where the sidewalk ended without warning, leaving a grass path and only centimeters of curb beside the guardrail. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
 ### `URBAN-001` — common_pool_resources (`ENCYC`)
 - **DON'T:** DO NOT leave a rivalrous, capacity-constrained shared infrastructure or resource open to unlimited use without ownership or exclusion rules.
 - **WHEN:** Shared resources or civic infrastructure accessed by many users where none owns the asset or holds the authority to exclude excess demand.
@@ -215,7 +227,7 @@
 - **WHY:** Sensible heat retained in modified urban pavements and roofs transfers directly into stormwater flowing into adjacent streams, raising receiving water temperatures, degrading water quality, and thermally stressing stream ecosystems.
 - **PROOF:** Urban heat island watershed impact documentation linking heated urban runoff to degraded stream water quality and aquatic ecosystem stress. ([source](https://en.wikipedia.org/wiki/Urban_heat_island))
 
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (78)
 
 ### `URBAN-033` — untolled_highway_lane_expansion (`PRIMARY`)
 - **DON'T:** NEVER expect untolled highway widening—even tripling or quadrupling capacity from 8 to 25 lanes—to eliminate chronic congestion without demand pricing.
@@ -373,6 +385,210 @@
 - **WHY:** Because small Dutch projects experience the largest average percentage cost overruns in the portfolio, extrapolating lower average percentage overrun rates from large projects systematically under-provisions contingency reserves on smaller works.
 - **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): small Dutch projects experience the largest average percentage cost overruns in the dataset. ([source](http://arxiv.org/abs/1307.2179v2))
 
+### `URBAN-082` — arterial_roadway_design (`PRIMARY`)
+- **DON'T:** NEVER combine four-or-more wide highway-standard travel lanes with frequent commercial driveways and four-way side-street junctions on an urban corridor.
+- **WHEN:** When designing or reconstructing an urban or suburban arterial corridor that both moves through-traffic and serves adjacent businesses.
+- **WHY:** Wide, straight highway-grade lanes induce high vehicle speeds while frequent driveway turns and four-way intersections create dense conflict points and require long-cycle traffic signals, producing both signal-induced congestion and the highest rate of urban fatal crashes; only chronic gridlock prevents even higher fatalities.
+- **PROOF:** Not Just Bikes (citing Strong Towns) in 'Stroads are Ugly, Expensive, and Dangerous' analyzing North American stroads and the 2020 US lockdown data where 355 billion fewer miles driven still saw fatal crashes per mile rise up to 34%. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-083` — cycling_infrastructure_safety (`PRIMARY`)
+- **DON'T:** NEVER place unprotected painted bicycle gutters inside the roadside clear zone of a high-speed road or multi-lane stroad.
+- **WHEN:** When adding bicycle facilities along multi-lane corridors or roads engineered with clear zones for high-speed motor traffic.
+- **WHY:** Engineers keep rigid obstacles out of the clear zone so errant drivers do not hit trees, so placing cyclists in painted edge lanes puts riders directly in the run-off and turning conflict path without physical protection; on true roads, bike paths must be completely separated from motor traffic and painted gutters removed.
+- **PROOF:** Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') contrasting North American clear-zone protection for trees against painted bike gutters, and citing Strong Towns' requirement to remove painted gutters when converting a stroad into a true road. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-084` — highway_interchange_design (`PRIMARY`)
+- **DON'T:** DO NOT install traffic lights, roundabouts, or direct property driveways on limited-access highways (stroomwegen), and never route them through city cores.
+- **WHEN:** When classifying and designing regional high-speed motorways under a hierarchical road safety network such as Dutch Sustainable Safety.
+- **WHY:** Interrupting continuous high-speed flow with at-grade signals, roundabouts, or frontage access introduces severe speed-differential collisions and bottlenecks throughput; motorways must restrict entry and exit strictly to grade-separated merge lanes and route around cities rather than cutting through urban fabric.
+- **PROOF:** Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') detailing the 1990s Dutch Sustainable Safety classification rules for stroomwegen (motorways) using exclusively merge lanes and city-bypass routing. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-085` — neighborhood_street_calming (`PRIMARY`)
+- **DON'T:** DO NOT design neighborhood access destination streets (erftoegangswegen) with speeds above 30 km/h or more than one motor-vehicle lane per direction.
+- **WHEN:** When designing or retrofitting residential, neighborhood retail, or local destination streets where pedestrians and cyclists coexist with vehicles.
+- **WHY:** Multi-lane geometry and vehicle speeds above 30 km/h make mixed-traffic walking and cycling unsafe and force costly separated infrastructure everywhere; capping speeds at 30 km/h with brick paving, speed bumps, curb parking, and single-lane widths allows safe mixed cycling and unmarked intersections without traffic lights or stop signs.
+- **PROOF:** Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') documenting Dutch Sustainable Safety erftoegangswegen in Amsterdam using 30 km/h limits, single lanes per direction, brick surfaces, speed bumps, and unmarked priority-to-right intersections. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-086` — road_access_management (`PRIMARY`)
+- **DON'T:** DO NOT allow direct driveway access to adjacent houses or businesses from smooth-asphalt median-separated connector roads (gebiedsontsluitingswegen).
+- **WHEN:** When transitioning a corridor from a 30 km/h neighborhood street to a higher-speed distributor road with separated cycle tracks.
+- **WHY:** Letting drivers brake and turn directly into adjacent lots across separated bicycle paths and higher-speed smooth-asphalt lanes creates turning-conflict crashes and disrupts arterial flow; adjacent properties must instead be served strictly by parallel access streets branching off roundabouts or junctions.
+- **PROOF:** Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') demonstrating the Dutch connector road outside Nieuwegein where adjacent buildings and industrial park warehouses are accessed solely via side streets and roundabouts. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-087` — intersection_control_selection (`PRIMARY`)
+- **DON'T:** DO NOT default to signalized four-way intersections on distributor roads when traffic volumes can be handled safely by a roundabout.
+- **WHEN:** When selecting intersection controls on non-highway connector roads where cross-street and turning movements meet through-traffic.
+- **WHY:** Traffic lights on higher-speed roads require long signal phases to clear braking distances, causing constant stop-and-go queues, signal-induced congestion, and high-angle T-bone collision risks; roundabouts force speed reduction and eliminate high-severity crossing angles unless extreme volume requires signalization.
+- **PROOF:** Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') contrasting North American stroad traffic-signal-induced congestion against Dutch Sustainable Safety distributor-road preference for roundabouts unless traffic volumes force signals. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-088` — network_modal_filtering (`PRIMARY`)
+- **DON'T:** NEVER leave neighborhood destination streets connected as direct shortcuts for through-driving motor traffic while forcing active modes onto detours.
+- **WHEN:** When laying out neighborhood street grids and modal filters connecting residential blocks to commercial streets and transit stops.
+- **WHY:** Leaving local streets permeable to through-cars invites drivers to bypass arterial roads, flooding pedestrian-heavy residential blocks with fast cut-through traffic; cities must block or calm car through-routes while preserving direct connectivity exclusively for walking, cycling, and public transit.
+- **PROOF:** Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') explaining how Dutch street networks block car through-traffic via calming and modal barriers while giving walking, cycling, and transit the most direct routes. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-089` — municipal_infrastructure_finance (`PRIMARY`)
+- **DON'T:** DO NOT widen urban corridors to four-or-more flat-graded lanes with deep clear zones and parking lots via frontage property buyouts.
+- **WHEN:** When city transportation departments propose arterial road widening to accommodate higher vehicle volumes along commercial corridors.
+- **WHY:** Buying adjacent land destroys taxable frontage property values while wide flat grading, vast impermeable asphalt surfaces, upgraded flood-protection infrastructure, and signal systems multiply maintenance liabilities; paired with parking lots that employ nobody and yield minimal tax, the corridor drains municipal budgets toward insolvency.
+- **PROOF:** Not Just Bikes / Strong Towns ('Stroads are Ugly, Expensive, and Dangerous') detailing how stroad widening, grading, flood infrastructure, signal maintenance, and non-tax-producing parking lots make stroads net financially negative for cities. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-090` — urban_transit_priority (`PRIMARY`)
+- **DON'T:** DO NOT run surface public transit buses exclusively in mixed traffic along signal-choked multi-lane stroads without dedicated priority.
+- **WHEN:** When planning bus or surface transit routes across car-centric suburban or urban arterial corridors.
+- **WHY:** Buses stuck behind lane-changing cars and long stroad traffic-signal cycles cannot compete with driving travel times, driving away anyone who can afford a car and leaving transit politically marginalized as a service of last resort while pushing more travelers into cars.
+- **PROOF:** Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') explaining why stroad buses trapped in car congestion carry only captive riders ('only the poor and the desperate will take the bus') compared to direct-route Dutch transit. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-091` — streetscape_urban_design (`PRIMARY`)
+- **DON'T:** DO NOT place buildings behind deep front-yard surface parking lots when building or retrofitting a street for pedestrian activity and tax yield.
+- **WHEN:** When writing streetscape form codes or retrofitting an oversized auto corridor into a human-scale neighborhood street.
+- **WHY:** Deep setbacks and front parking lots break the 'outdoor room' street enclosure that naturally slows drivers and attracts pedestrians, stretching walking distances until nobody walks; lanes must be narrowed, parking moved to the curb or rear of lots, and buildings placed directly against the sidewalk.
+- **PROOF:** Not Just Bikes / Strong Towns ('Stroads are Ugly, Expensive, and Dangerous') specifying how converting a stroad into a street requires narrowing lanes, moving parking to the curb or behind buildings, and bringing buildings close to the sidewalk. ([source](https://www.youtube.com/watch?v=ORzNZUeUHAM))
+
+### `URBAN-092` — municipal_land_use_finance (`PRIMARY`)
+- **DON'T:** NEVER bulldoze older multi-story traditional downtown blocks labeled 'blight' to replace them with single-story setback pad sites and off-street parking.
+- **WHEN:** When municipalities evaluate tearing down older, neglected urban blocks to attract modern auto-oriented chain restaurants or pad retail.
+- **WHY:** In Brainerd, Minnesota, an old, decrepit 1920s block generated $1.1M in taxable value—over 40% more revenue on the exact same city infrastructure cost—than a brand-new code-compliant taco restaurant ($800k) two blocks away, and unlike traditional blocks, a new suburban pad building immediately begins declining from peak value.
+- **PROOF:** Not Just Bikes / Strong Towns ('How Suburban Development Makes American Cities Poorer') Brainerd, Minnesota case study showing a 1920s block yielded $1.1M in taxable value versus $800k for a brand-new suburban-style taco restaurant on an identical serviced block. ([source](https://www.youtube.com/watch?v=VVUeqxXwCA0))
+
+### `URBAN-093` — retail_zoning_fiscal_impact (`PRIMARY`)
+- **DON'T:** DO NOT zone or subsidize 15-to-20-acre single-tenant big-box retail on the urban edge expecting it to match downtown tax productivity.
+- **WHEN:** When city councils approve edge-of-town big-box retail developments to expand commercial property tax collections.
+- **WHY:** Even when a traditional downtown has mostly empty upper floors, 19 acres of fine-grained blocks still yield nearly 80% more tax revenue than 19 acres of double big-box retail; moreover, big-box chains like Walmart typically vacate buildings after ~15 years, stranding the city with a massive, inflexible empty site.
+- **PROOF:** Not Just Bikes / Strong Towns ('How Suburban Development Makes American Cities Poorer') citing a 19-acre double big-box vs. 19-acre downtown comparison (+80% higher downtown tax revenue even with empty upper floors) and Walmart's typical 15-year building occupancy. ([source](https://www.youtube.com/watch?v=VVUeqxXwCA0))
+
+### `URBAN-094` — zoning_and_building_adaptability (`PRIMARY`)
+- **DON'T:** DO NOT enforce rigid single-use zoning or monolithic single-tenant building footprints that block adaptation between retail, office, and residential uses.
+- **WHEN:** When drafting municipal zoning ordinances and commercial-residential subdivision standards for urban neighborhoods.
+- **WHY:** Separating residential from commercial buildings eliminates fine-grained resilience: when one suburban anchor closes, an oversized single-purpose parcel goes dead, whereas traditional multi-use buildings across hundreds of small tenants easily convert from retail to coffee shops, offices, or apartments without collapsing block tax revenue.
+- **PROOF:** Not Just Bikes ('How Suburban Development Makes American Cities Poorer') contrasting traditional ground-floor commercial plus upper-floor residential/office blocks across hundreds of tenants against brittle post-1940s North American suburban zoning. ([source](https://www.youtube.com/watch?v=VVUeqxXwCA0))
+
+### `URBAN-095` — capital_project_fiscal_auditing (`PRIMARY`)
+- **DON'T:** NEVER approve new suburban-style developments solely on Day-1 aesthetics, setback compliance, greenspace, and off-street traffic flow without auditing taxable value per acre.
+- **WHEN:** When planning boards review site plans that eliminate on-street parking and add deep setbacks, standardized signage, and landscaped buffers.
+- **WHY:** Code compliance and fresh paint conceal structural insolvency: suburban-style development even on Day 1 cannot outperform end-of-life traditional blocks on tax yield per unit of shared pipe and street infrastructure, locking the municipality into long-term revenue deficits as maintenance obligations come due.
+- **PROOF:** Not Just Bikes / Strong Towns ('How Suburban Development Makes American Cities Poorer') noting how Brainerd's new taco pad satisfied parking removal, signage, setback, and greenspace codes while slashing block taxable value from $1.1M to $800k. ([source](https://www.youtube.com/watch?v=VVUeqxXwCA0))
+
+### `URBAN-096` — traffic_speed_limit_engineering (`PRIMARY`)
+- **DON'T:** DO NOT use the 1960s 85th percentile speed survey rule to set speed limits on urban or neighborhood streets.
+- **WHEN:** When establishing or revising speed limits on city streets lined with houses, businesses, driveways, pedestrians, or cyclists rather than rural highways.
+- **WHY:** Surveying free-flow driver speeds in good weather ignores pedestrians and cyclists entirely, guarantees 15% of drivers exceed the limit, and ratchets posted speeds up to match car-oriented geometry, driving up pedestrian fatalities and killing downtown retail.
+- **PROOF:** Not Just Bikes ("The Wrong Way to Set Speed Limits [ST06]") citing Strong Towns' Chuck Marohn on misapplying 1960s US rural-road 85th-percentile radar surveys to complex city centers. ([source](https://www.youtube.com/watch?v=bglWCuCMSWc))
+
+### `URBAN-098` — street_road_classification_design (`PRIMARY`)
+- **DON'T:** NEVER build or maintain a hybrid 'stroad' that combines high-speed through-traffic lanes with frequent driveways, storefronts, and pedestrian crossings.
+- **WHEN:** When designing urban corridors or town main streets that carry arterial motor traffic alongside local shops, residences, and foot traffic.
+- **WHY:** High-speed lane geometry invites fast driving directly into complex turning movements and vulnerable foot traffic, creating an expensive, inefficient corridor with high pedestrian fatalities and bankrupt downtown businesses.
+- **PROOF:** Not Just Bikes ("The Wrong Way to Set Speed Limits [ST06]") applying Strong Towns' street-versus-road framework to North American arterial corridors running through city centers. ([source](https://www.youtube.com/watch?v=bglWCuCMSWc))
+
+### `URBAN-101` — urban_street_design_speed (`PRIMARY`)
+- **DON'T:** NEVER leave an urban street wide, simple, and straight when drivers consistently exceed its target 30 km/h or lower context speed.
+- **WHEN:** When modern, powerful, occupant-insulated vehicles encourage speeding on a residential, school-adjacent, or commercial street.
+- **WHY:** Insulated modern cars increase driver confidence and reduce perceived risk, lengthening stopping distances and shrinking reaction windows; unless street geometry is physically rebuilt to be narrow, complex, and twisty, drivers will keep exceeding the safe context speed.
+- **PROOF:** Not Just Bikes ("The Wrong Way to Set Speed Limits [ST06]") contrasting modern Dutch and Swedish context-first geometric street redesigns against North American 1960s survey-based speed setting. ([source](https://www.youtube.com/watch?v=bglWCuCMSWc))
+
+### `URBAN-102` — land_use_zoning_policy (`PRIMARY`)
+- **DON'T:** NEVER enforce strict Euclidean zoning that separates residential neighborhoods from shops, workplaces, schools, and daily amenities.
+- **WHEN:** When writing or reforming municipal zoning codes for cities and suburbs expected to avoid gridlock and support non-drivers.
+- **WHY:** Segregating homes from destinations forces almost every daily trip into a car, funneling everyone onto congested arterial roads while trapping seniors who lose driving ability inside isolated suburban homes until forced into retirement facilities.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") contrasting US and Canadian Euclidean zoning and isolated senior McMansions against Japan's permissive hierarchical national zoning. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-103` — housing_typology_zoning (`PRIMARY`)
+- **DON'T:** DO NOT restrict low-rise residential zones exclusively to detached single-family houses while prohibiting small apartments and mixed-use buildings.
+- **WHEN:** When zoning low-rise suburban or urban residential neighborhoods intended to retain residents across all life stages.
+- **WHY:** Banning two-story apartments and mixed-use housing eliminates local downsizing and upsizing options, forcing households out of their community as family sizes change or as aging residents can no longer maintain large single-family homes.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") detailing Japan's most restrictive "Low-Rise Residential" zone, which allows detached homes alongside two-story apartments, mixed-use buildings, schools, and religious buildings. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-104` — transit_oriented_development (`PRIMARY`)
+- **DON'T:** NEVER surround rapid transit or suburban rail stations with surface parking lots instead of dense mixed-use housing, shops, and restaurants.
+- **WHEN:** When planning land use around rapid transit stops and suburban commuter train stations.
+- **WHY:** Station-adjacent land is the highest-value real estate in a city and the anchor for viable non-car travel; dedicating it to parking destroys walk-shed destinations, reduces transit utility, and cripples the high-productivity tax base transit requires.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") comparing overhead views of Japanese suburban train stations surrounded by hundreds of shops, restaurants, and homes against Canadian stations ringed by parking lots. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-105` — municipal_infrastructure_finance (`PRIMARY`)
+- **DON'T:** DO NOT spread urban development thinly across wide, car-dependent street grids that maximize per-capita infrastructure length.
+- **WHEN:** When approving low-density suburban street layouts, lot sizes, and municipal utility extensions.
+- **WHY:** Low-density sprawl multiplies the meters of asphalt, water pipes, sewage lines, and electrical wiring per resident, outstripping the local tax base so cities cannot afford long-term lifecycle replacement and drift toward municipal insolvency.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") citing Strong Towns fiscal sustainability analyses and contrasting bankrupting North American sprawl with compact 5-meter Japanese streets. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-108` — neighborhood_traffic_filtering (`PRIMARY`)
+- **DON'T:** NEVER allow unrestricted motor-vehicle through-traffic to cut through narrow, pedestrian-heavy neighborhood streets.
+- **WHEN:** When managing shared ~5-meter urban streets where pedestrians walk in the roadway and local vehicles need destination access.
+- **WHY:** Without one-way restrictions and neighborhood circulation filtering that pushes through-traffic onto wider roads, even a few dozen cut-through drivers push hundreds of pedestrians to the margins and destroy street safety and quiet.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") showing a Kyoto street overwhelmed by a few dozen drivers pushing hundreds of pedestrians to the edges when through-traffic isn't filtered out. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-109` — arterial_sidewalk_design (`PRIMARY`)
+- **DON'T:** DO NOT leave wide arterial sidewalks unbuffered against high-speed traffic or fenced off with continuous mid-block metal guardrails.
+- **WHEN:** When designing wide through-traffic roads that carry vehicles pushed out of filtered neighborhood streets.
+- **WHY:** Unbuffered arterial sidewalks feel barren and exposed to fast traffic, while continuous metal railings trap pedestrians in overcrowded chutes and block mid-block crossings instead of creating comfortable, narrow-street-like walkways behind a line of trees.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") contrasting barren Japanese arterial sidewalks blocked by metal railings against tree-buffered wide sidewalks that feel like narrow neighborhood streets. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-110` — pedestrian_grade_separation (`PRIMARY`)
+- **DON'T:** NEVER build standalone pedestrian overpasses merely to eliminate street-level crosswalks and speed up motor-vehicle flow.
+- **WHEN:** When designing pedestrian crossings across wide urban roads without direct integration into elevated transit concourses and upper-level retail.
+- **WHY:** Forcing pedestrians to detour up and down ramps or elevators is far less convenient than crossing at grade, creating hostile car-first barriers unless the bridge links directly to train station exits and functions as a landscaped, shop-lined elevated street.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") critiquing car-oriented pedestrian bridges and contrasting them with Japanese elevated bridges tied directly to train station exits, trees, seating, and shops. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-112` — pedestrian_intersection_geometry (`PRIMARY`)
+- **DON'T:** NEVER build high-speed right-turn slip lanes into an intersection designated or funded as a protected pedestrian crossing.
+- **WHEN:** When designing or retrofitting multi-lane arterial junctions (such as two 6-lane stroads) as safe pedestrian infrastructure.
+- **WHY:** Channelized slip lanes allow drivers to bypass traffic lights at high speed while turning right, creating lethal conflict zones for crossing pedestrians and nullifying multimillion-dollar protection claims.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') examining Houston's multimillion-dollar "protected intersection for pedestrians" at two 6-lane stroads that retained high-speed right-turn slip lanes. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-114` — bridge_cross_section_allocation (`PRIMARY`)
+- **DON'T:** DO NOT dedicate 100% of a wide 28-meter bridge cross-section to 7 car lanes while claiming there is no room for sidewalks or bike paths.
+- **WHEN:** When allocating lane widths and multimodal facilities across urban or suburban arterial bridges of 28 meters or similar width.
+- **WHY:** A 28-meter right-of-way physically fits motor traffic alongside sidewalks and two-way cycle tracks on both sides, so omitting non-car space reflects a pure allocation choice that strands pedestrians.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') contrasting a sidewalk-less 28-meter, 7-lane Houston bridge against a 28-meter Amsterdam bridge carrying sidewalks and two-way bike paths on both sides. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-115` — arterial_stroad_design (`PRIMARY`)
+- **DON'T:** DO NOT design commercial corridors as stroads that mix multi-lane high-speed through traffic with frequent driveway curb cuts.
+- **WHEN:** When laying out suburban arterial streets lined with hotels, retail businesses, parking-lot driveways, and signalized intersections.
+- **WHY:** Drivers entering and exiting driveways watch oncoming vehicle lanes instead of sidewalk crossings, exposing pedestrians to constant turn conflicts, polluted high-speed air, and long signal waits even on 800-meter trips.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') recounting an 800-meter walk in Houston along a Strong Towns-defined stroad where high-speed noise, long stoplights, and driveway exits made walking untenable. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-116` — signal_timing_pedestrian_safety (`PRIMARY`)
+- **DON'T:** DO NOT permit right-turn-on-red movements across pedestrian crosswalks on wide, high-speed multi-lane stroads.
+- **WHEN:** When configuring traffic signal phasing at multi-lane commercial intersections with active crosswalks and high turning volumes.
+- **WHY:** Motorists turning right on red fixate leftward on gaps in oncoming high-speed traffic rather than checking the crosswalk ahead, creating severe strike risks for pedestrians and routine victim-blaming.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') describing how right-turn-on-red rules on Houston stroads force pedestrians to stay hyper-aware while drivers only scan oncoming traffic. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-117` — suburban_multimodal_network (`PRIMARY`)
+- **DON'T:** DO NOT omit sidewalks and separated cycling paths in suburban or industrial zones 30 km outside downtown cores.
+- **WHEN:** When building street networks serving suburban retail strips, factories, and warehouses located far outside dense city centers.
+- **WHY:** Minimum-wage retail, factory, and warehouse workers in peripheral employment hubs rely on non-car access for commutes and lunch trips; building car-only roads excludes low-income workers from basic employment.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') contrasting suburban Houston (30 km out, businesses staffed by minimum-wage workers without sidewalks) with a Dutch industrial park featuring a 2-lane road and two-way cycle/walk path. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-118` — housing_transportation_affordability (`PRIMARY`)
+- **DON'T:** NEVER evaluate urban affordability by housing rent or price alone without including mandatory car-ownership costs (housing plus transportation).
+- **WHEN:** When assessing cost-of-living affordability, workforce access, or zoning impacts in sprawling North American metro areas.
+- **WHY:** Car-dependent development forces residents to spend thousands of dollars annually on vehicle ownership just to buy food, apply for benefits, or reach jobs, wiping out apparent housing savings during layoffs or low-wage work.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') citing surviving his 2000 dot-com layoff car-free in downtown Toronto while highlighting that Houston minimum-wage suburban workers cannot afford mandatory cars. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-119` — municipal_land_use_regulation (`PRIMARY`)
+- **DON'T:** DO NOT assume abolishing formal zoning yields walkable mixed-use urbanism while minimum parking, minimum lot sizes, and deed restrictions remain.
+- **WHEN:** When reforming municipal development codes to enable compact mixed-use neighborhoods or analyzing supposedly "unzoned" cities.
+- **WHY:** Minimum parking mandates, oversized lot minimums, and city-enforced single-family deed restrictions replicate the worst exclusionary sprawl effects of Euclidean zoning unless explicitly repealed neighborhood by neighborhood.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') debunking Houston's "no zoning" myth by pointing to minimum parking rules, minimum lot sizes, and city-enforced single-family deed restrictions. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-120` — commercial_site_plan_setbacks (`PRIMARY`)
+- **DON'T:** DO NOT set commercial buildings far back behind expansive street-front parking lots with oversized driver-only signage.
+- **WHEN:** When writing commercial site-plan standards for setbacks, tree canopy, signage scale, and parking placement along urban corridors.
+- **WHY:** Setting storefronts behind unshaded asphalt lots eliminates shade and human-scale visual interest while forcing pedestrians to weave through active parking-lot drive aisles, pushing even 800-meter trips into cars or taxis.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') describing an unshaded 800-meter walk across hotel and shop parking lots past oversized driving signs that ended in taking a cab back 800 meters. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-121` — bus_network_redesign (`PRIMARY`)
+- **DON'T:** DO NOT leave legacy low-ridership bus networks static when a systemwide overnight network redesign can unlock demand.
+- **WHEN:** When reforming an underperforming municipal bus agency operating outdated routes across a sprawling car-centric metropolis.
+- **WHY:** Incremental tweaks leave fragmented frequencies and poor network connectivity intact, whereas deploying a clean-sheet redesigned bus network overnight immediately makes transit viable and raises ridership.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') praising Houston Metro for deploying a completely redesigned bus network literally overnight and achieving significantly higher ridership. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-122` — urban_highway_right_of_way (`PRIMARY`)
+- **DON'T:** NEVER route urban highway expansions through built-up districts where widening demolishes homes, schools, and community anchors.
+- **WHEN:** When state or regional agencies scope multi-billion-dollar urban freeway widenings inside developed neighborhoods.
+- **WHY:** Expansions permanently destroy irreplaceable housing and civic institutions (schools, religious buildings) while induced demand refills the new lanes with traffic, repeating past billion-dollar congestion failures.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') citing Houston's planned $7 billion highway expansion projected to demolish 4 religious buildings, 2 schools, and 168 homes while failing to solve congestion. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
 ### `URBAN-014` — airport_siting (`ENCYC`)
 - **DON'T:** NEVER build a remote greenfield replacement airport while keeping the closer incumbent airport open and splitting international from domestic traffic.
 - **WHEN:** Hub-and-spoke passenger markets siting a new international airport 39 km (24 mi) from the city center while leaving a closer legacy airport (Dorval/Trudeau) operating.
@@ -481,13 +697,55 @@
 - **WHY:** Non-tree vegetation delivers substantially less shade and evaporative cooling than tree canopies, while tree cooling performance itself fails if local climate stress or insufficient water availability restricts canopy growth and transpiration.
 - **PROOF:** 2025 review of 115 urban heat island vegetation studies establishing tree superiority contingent on canopy size, local climate, and water supply. ([source](https://en.wikipedia.org/wiki/Urban_heat_island))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (9)
 
 ### `URBAN-035` — incumbent_zoning_suburban_commute_lockin (`PRIMARY`)
 - **DON'T:** NEVER expect driver persuasion or isolated road policies to curb suburban car-commuting while incumbent-controlled land-use rules block urban housing supply near jobs.
 - **WHEN:** When urban land-use and zoning policy is captured by a small politically active subset of incumbents so market demand cannot trigger denser housing near employment centers.
 - **WHY:** Because restrictive land-use laws prevent developers from building housing where jobs and families are concentrated, rational households selecting the best available option within constrained supply are pushed into distant suburbia—locking in auto-dependent commuting regardless of commuter preferences.
 - **PROOF:** HN #18778674 practitioner analysis (closeparen) noting incumbent-dominated land-use laws decouple housing construction from market demand and force households into suburbia. ([source](https://news.ycombinator.com/item?id=18778674))
+
+### `URBAN-097` — road_geometry_speed_management (`PRIMARY`)
+- **DON'T:** NEVER try to reduce vehicle speeds on a wide, straight street solely by swapping speed limit signs or installing flashing radar signs.
+- **WHEN:** When lowering posted limits (such as 40 km/h or 30 km/h near schools and homes) on an existing wide, multi-lane thoroughfare.
+- **WHY:** Driving is largely subconscious and drivers calibrate to physical design speed rather than reading signs or staring at speedometers; unchanged wide geometry keeps drivers cruising comfortably fast, producing only a small temporary dip in average speed while crash risk stays high.
+- **PROOF:** Not Just Bikes ("The Wrong Way to Set Speed Limits [ST06]") showing North American 40 km/h urban strodes and town entrances where flashing radar signs fail to curb speeding. ([source](https://www.youtube.com/watch?v=bglWCuCMSWc))
+
+### `URBAN-099` — rural_to_urban_transition_design (`PRIMARY`)
+- **DON'T:** DO NOT widen the paved roadway—even to accommodate street parking—inside a rural-to-town speed transition zone.
+- **WHEN:** When stepping down a high-speed rural highway (such as 90 km/h) into a town center speed limit (70 km/h then 50 km/h).
+- **WHY:** Widening the asphalt sends a subconscious visual cue of open highway capacity, overriding lower posted signs so drivers maintain dangerous speeds into town instead of decelerating as they would with visual narrowing, close trees, speed bumps, and single-car chicanes.
+- **PROOF:** Not Just Bikes ("The Wrong Way to Set Speed Limits [ST06]") contrasting North American town gateways that widen for parking at 90-to-70-to-50 km/h drops against Dutch town entrances with dotted-line narrowing, close trees, speed bumps, and single-car pinch points. ([source](https://www.youtube.com/watch?v=bglWCuCMSWc))
+
+### `URBAN-100` — traffic_calming_visual_friction (`PRIMARY`)
+- **DON'T:** DO NOT rely on isolated lower speed limit signs at rural driveway conflict zones instead of planting visual roadside friction close to the lane.
+- **WHEN:** When an 80 km/h country road passes scattered farmhouse driveways or approaches a pedestrian crossing.
+- **WHY:** Subconscious drivers on open 80 km/h roads miss or ignore arbitrary sign drops, whereas trees planted close to the asphalt create real perceived risk and immediate discomfort that forces drivers to pay attention and slow down naturally.
+- **PROOF:** Not Just Bikes ("The Wrong Way to Set Speed Limits [ST06]") quoting Chuck Marohn's "Confessions of a Recovering Engineer" and showing Dutch 80 km/h country roads with trees planted tightly beside farmhouse driveways. ([source](https://www.youtube.com/watch?v=bglWCuCMSWc))
+
+### `URBAN-106` — pedestrian_street_partitioning (`PRIMARY`)
+- **DON'T:** DO NOT leave wide urban streets unpartitioned as uninterrupted vehicle asphalt without bollards, street furniture, or pedestrian buffers.
+- **WHEN:** When an urban street is wider than a compact 5-meter shared lane and risks feeling barren to pedestrians.
+- **WHY:** Unbroken wide pavement visually hands the street over to motor vehicles and feels barren to people on foot, encouraging driver dominance unless partitioned with bollards, street furniture, and clear pedestrian zones.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") demonstrating how wider Japanese streets use bollards, street furniture, and spatial partitioning to prevent a barren car-dominated feel. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-107` — shared_street_design (`PRIMARY`)
+- **DON'T:** DO NOT carve narrow (~5m) neighborhood streets into dedicated car lanes with cramped edge sidewalks that signal vehicle ownership.
+- **WHEN:** When designing compact residential or mixed-use streets roughly 5 meters wide building-to-building.
+- **WHY:** Designating the center of a narrow street as exclusive car space encourages drivers to honk at and bully walkers out of the way, whereas curb-free shared surfaces with simple edge lines make drivers yield and let pedestrians walk comfortably down the middle.
+- **PROOF:** Not Just Bikes ("The Secret to Japan's Great Cities") contrasting curb-free 5m Japanese shared streets where luxury car drivers yield against dedicated car roads where drivers honk at pedestrians in the lane. ([source](https://www.youtube.com/watch?v=jlwQ2Y4By0U))
+
+### `URBAN-123` — pedestrian_demand_auditing (`PRIMARY`)
+- **DON'T:** DO NOT cite low observed walking counts as proof of zero pedestrian demand without checking corridors for worn grass desire paths.
+- **WHEN:** When justifying the omission of sidewalks or bike lanes along suburban arterials based on "nobody walks or cycles here" claims.
+- **WHY:** Low foot-traffic counts measure infrastructure hostility rather than latent demand; ignoring physical desire lines in unpaved verges causes agencies to overlook active pedestrians risking dangerous curb crossings.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') pointing to a well-trodden grass path visible on Google Street View leading to a sidewalk-less Houston bridge as proof people still walk there. ([source](https://www.youtube.com/watch?v=uxykI30fS54))
+
+### `URBAN-124` — corridor_safety_review_process (`PRIMARY`)
+- **DON'T:** DO NOT allow engineers and planners who never walk a corridor to certify its pedestrian crossings and sidewalks as acceptable.
+- **WHEN:** When reviewing suburban road designs, hotel/commercial access, and signalized intersections for pedestrian usability.
+- **WHY:** Windshield-only reviewers overlook missing hotel sidewalks, driveway sightline blind spots, unshaded heat, and abrupt bridge curb endings, approving life-threatening environments while shifting collision blame onto walkers.
+- **PROOF:** Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') noting that stroad crossings and sidewalk-less stretches represent "the kind of pedestrian experience that people who never walk anywhere think is acceptable." ([source](https://www.youtube.com/watch?v=uxykI30fS54))
 
 ### `URBAN-032` — land_use_governance (`ENCYC`)
 - **DON'T:** NEVER allow hyper-local residents to hold unconditional siting veto via strict land-use regulations over regionally essential safety, housing, or clean-energy infrastructure.

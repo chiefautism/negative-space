@@ -1,4 +1,4 @@
-# Macroeconomics & Public Policy (`94` constraints)
+# Macroeconomics & Public Policy (`119` constraints)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -215,7 +215,7 @@
 - **WHY:** Because the intrinsic value of the "good" money exceeds its legally fixed face value while the debased "bad" money is overvalued at par, holders hoard, melt, or export the good money and spend only the bad money, driving good money out of circulation.
 - **PROOF:** Gresham-Copernicus Law (named by Henry Dunning Macleod in 1857 after Sir Thomas Gresham's Tudor coinage warnings to Queen Elizabeth; defined by Nicolaus Copernicus and observed since Classical Antiquity). ([source](https://en.wikipedia.org/wiki/Gresham%27s_law))
 
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (74)
 
 ### `ECON-024` — capital_taxation (`PRIMARY`)
 - **DON'T:** DO NOT cut long-term capital gains tax rates expecting to raise net national savings in a fully leveraged economy.
@@ -475,6 +475,120 @@
 - **WHY:** Public spending categories exhibit heterogeneous institutional rigidity and convex adjustment costs, so rapid or uniform cuts to rigid lines like wages and transfers generate disproportionate friction costs rather than one-for-one fiscal space.
 - **PROOF:** "Nonlinear Fiscal Transitions and the Dynamics of Public Expenditure Reform" (arXiv:2603.05563v1) explicitly models heterogeneous institutional rigidity and convex adjustment costs across Uruguay's transfers, wage bill, operating outlays, and public investment. ([source](http://arxiv.org/abs/2603.05563v1))
 
+### `ECON-095` — central_bank_lender_of_last_resort (`PRIMARY`)
+- **DON'T:** NEVER allow major commercial banks facing depositor runs to fail solely for lacking cash on hand without extending central-bank emergency loans.
+- **WHEN:** When depositors panic and demand cash withdrawals simultaneously while banks hold illiquid assets like stocks, bonds, and mortgages.
+- **WHY:** Depositor confidence collapses once large banks fail, triggering contagious runs across peer institutions; withholding emergency liquidity shrinks the money supply, collapses roughly a third of banks, and prolongs severe depressions.
+- **PROOF:** CrashCourse Economics #10 (Jacob Clifford & Adriene Hill) citing Federal Reserve Chairman Ben Bernanke's 73-year postmortem admitting the Fed prolonged the Great Depression by letting large banks fail without emergency loans. ([source](https://www.youtube.com/watch?v=1dq7mMort9o))
+
+### `ECON-096` — quantitative_easing_transmission (`PRIMARY`)
+- **DON'T:** DO NOT assume central-bank Quantitative Easing buying long-term Treasuries and MBS will immediately spark consumer price inflation.
+- **WHEN:** When commercial banks face stricter post-crisis lending regulations or weak borrower demand and park inflows as excess reserves above the ~10% reserve requirement.
+- **WHY:** Newly created central-bank reserves remain trapped on commercial bank balance sheets rather than being lent out into the real economy, preventing broad money velocity and consumer prices from rising despite monetary-base expansion.
+- **PROOF:** CrashCourse Economics #10 (Jacob Clifford & Adriene Hill) explaining why post-2008 QE buying MBS and Treasuries failed to produce immediate inflation because banks hoarded excess reserves instead of lending the 90% share. ([source](https://www.youtube.com/watch?v=1dq7mMort9o))
+
+### `ECON-097` — severe_downturn_policy_mix (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on monetary policy rate cuts to rescue an economy once interest rates hit near zero during a severe downturn.
+- **WHEN:** When a severe economic slump persists after the central bank has already pushed benchmark interest rates down to practically zero.
+- **WHY:** Conventional rate cuts lose traction at the zero lower bound and private credit demand stalls when borrowers are reluctant to take on debt, forcing policymakers to pair fiscal spending/tax action with monetary stimulus or risk prolonged stagnation.
+- **PROOF:** CrashCourse Economics #10 (Jacob Clifford & Adriene Hill) detailing how the 2008 U.S. downturn required deploying fiscal policy alongside near-zero interest rates and unconventional Quantitative Easing because rate cuts alone were insufficient. ([source](https://www.youtube.com/watch?v=1dq7mMort9o))
+
+### `ECON-098` — fed_rate_transmission_mechanics (`PRIMARY`)
+- **DON'T:** DO NOT model the Federal Reserve as directly setting commercial retail interest rates on mortgages, auto loans, or business credit.
+- **WHEN:** When forecasting how FOMC policy decisions transmit into consumer loan pricing and corporate borrowing costs.
+- **WHY:** The Fed can only influence bank lending capacity indirectly via reserve requirements, the discount rate, and Open Market Operations; when banks refuse to lend or hoard reserves, retail loan rates decouple from policy intentions.
+- **PROOF:** CrashCourse Economics #10 (Jacob Clifford) noting the Fed has no legal power to dictate what interest rate commercial banks charge borrowers and can only shift rates indirectly by altering bank liquidity and the money supply. ([source](https://www.youtube.com/watch?v=1dq7mMort9o))
+
+### `ECON-100` — fed_put_equity_drawdown_threshold (`PRIMARY`)
+- **DON'T:** DO NOT expect the Federal Reserve to keep hiking until inflation hits 2% if the S&P 500 or Nasdaq falls another 20% from current levels.
+- **WHEN:** When projecting the terminal point of an inflation-fighting tightening cycle after earlier sector volatility has failed to halt rate hikes.
+- **WHY:** Because the Fed treats broad financial stability as an implicit mandate alongside inflation, a 20% equity drawdown threatens to pull financial institutions down with it, prompting an abrupt pivot from rate hikes to liquidity injections and rate cuts.
+- **PROOF:** Komal Sri-Kumar on David Lin warning that already-absorbed volatility does not count toward a Fed pivot and that a fresh 20% drop in the Nasdaq or broader S&P 500 triggers liquidity operations and rate cuts before 2% inflation is reached. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-101` — banking_crisis_qt_pivot (`PRIMARY`)
+- **DON'T:** DO NOT assume Quantitative Tightening will continue uninterrupted merely because broad stock indices have not dropped 20% if a mid-sized bank fails.
+- **WHEN:** When tight monetary policy exposes balance-sheet concentration or unrealized credit losses at regional or medium-sized banks.
+- **WHY:** Even a single prominent mid-sized bank failure triggers systemic fear of contagion to peer institutions, compelling the Fed to abandon QT, restart QE liquidity operations, and cut rates even if equity benchmarks have not suffered a 20% crash.
+- **PROOF:** Komal Sri-Kumar and David Lin citing the 2023 Silicon Valley Bank collapse forcing an abrupt Fed switch from QT to QE, alongside seven recent bank failures including asset-concentrated United Fidelity. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-102` — corporate_private_credit_stress (`PRIMARY`)
+- **DON'T:** DO NOT treat positive headline GDP growth as proof of corporate credit safety when low-rated spreads jump >2.5 percentage points and private credit funds gate redemptions.
+- **WHEN:** When headline GDP is still expanding while hiring stalls and central banks globally continue raising interest rates.
+- **WHY:** Higher-for-longer rates break leveraged corporate borrowers, private credit vehicles, and credit-exposed insurers before headline growth turns negative, locking investors behind redemption gates and creating acute credit contagion.
+- **PROOF:** David Lin and Komal Sri-Kumar highlighting lowest-rated corporate bond spreads widening by >2.5 percentage points since September, Blackstone's flagship private credit fund gating 9% redemption requests to 5% payouts, and life insurer stock collapses. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-103` — tariff_inflation_passthrough_lag (`PRIMARY`)
+- **DON'T:** NEVER conclude that new tariffs are non-inflationary just because consumer price indices show minimal impact within 3 to 6 months.
+- **WHEN:** When governments impose or accelerate tariffs on foreign imports while central banks debate whether inflation pressures have peaked.
+- **WHY:** Importers, distributors, and manufacturers absorb or stagger cost increases across inventory cycles, causing final consumer price hikes to materialize 12 to 24 months later and prolonging inflation long after initial policy announcements.
+- **PROOF:** Komal Sri-Kumar on David Lin explaining that when tariffs are imposed or accelerated, consumer price pass-through does not occur in 3 or 6 months but instead spreads out over 12 to 24 months. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-104` — core_vs_headline_spillover (`PRIMARY`)
+- **DON'T:** NEVER dismiss elevated headline inflation (such as 3.7% vs 2.9% core) on the assumption that Core PCE is permanently insulated from energy and food shocks.
+- **WHEN:** When energy and food prices remain elevated and policymakers justify patience by citing lower Core PCE figures that strip out food and energy.
+- **WHY:** Energy costs bleed into transportation, production, and service pricing across non-oil and non-food categories over time, pulling Core inflation higher with a lag and making the core-versus-headline distinction artificial in sustained inflation regimes.
+- **PROOF:** Komal Sri-Kumar on David Lin noting that with headline inflation at 3.7% and core at 2.9%, core tracks headline upward with a lag as elevated energy costs spill into non-oil and non-food sectors. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-108` — monetary_policy_transmission_lag (`PRIMARY`)
+- **DON'T:** NEVER judge a tightening cycle as ineffective or keep hiking based solely on immediate CPI prints without accounting for the up-to-two-year policy transmission lag.
+- **WHEN:** When a central bank is raising policy rates to bring elevated inflation back down toward a 2% target.
+- **WHY:** Rate hikes take up to two years to fully propagate through borrowing costs, investment, employment, and retail prices; continuing to hike aggressively until current inflation prints drop causes policymakers to overshoot and crash the economy into recession.
+- **PROOF:** The Economist ("How does raising interest rates control inflation?"), explaining that interest rate changes act like a delayed brake pedal taking up to two years to show full results and that even accurate forecasts can still cause an economic crash. ([source](https://www.youtube.com/watch?v=R8VBRCs2jTU))
+
+### `ECON-109` — disinflation_recession_threshold (`PRIMARY`)
+- **DON'T:** DO NOT assume a central bank can bring inflation down from above 5% back to a 2% target through rate hikes without causing a recession.
+- **WHEN:** When headline inflation has exceeded 5% and monetary authorities attempt disinflation using interest rate hikes.
+- **WHY:** Breaking entrenched inflation above 5% requires pushing borrowing costs high enough to sharply depress investment, job creation, and household demand—historically forcing severe downturns such as the 1981 slump when US rates hit 19%.
+- **PROOF:** The Economist ("How does raising interest rates control inflation?"), citing the Fed's 1981 rate peak of 19% and noting that in over 70 years the United States has never reduced inflation from above 5% without triggering a recession. ([source](https://www.youtube.com/watch?v=R8VBRCs2jTU))
+
+### `ECON-111` — variable_rate_mortgage_shock (`PRIMARY`)
+- **DON'T:** DO NOT calibrate rate-hike pacing using fixed-rate housing assumptions in economies dominated by variable-rate mortgages linked to the policy rate.
+- **WHEN:** When tightening monetary policy in countries like Finland or Australia where most household mortgages float with the central bank rate.
+- **WHY:** Unlike fixed-rate borrowers who remain insulated, variable-rate mortgage holders lose disposable income almost immediately after each hike, which abruptly compresses non-housing spending, depresses home prices, and creates a negative wealth effect.
+- **PROOF:** The Economist ("How does raising interest rates control inflation?"), contrasting Finland and Australia where widespread variable-rate mortgages pass central bank hikes into household cash flow almost immediately. ([source](https://www.youtube.com/watch?v=R8VBRCs2jTU))
+
+### `ECON-112` — excess_reserve_rate_floor (`PRIMARY`)
+- **DON'T:** DO NOT expect commercial banks to keep lending at prior rates once the central bank raises the interest rate paid on excess reserves.
+- **WHEN:** When a central bank raises its policy rate on excess commercial bank reserves to tighten financial conditions.
+- **WHY:** Because commercial banks earn a higher risk-free return simply leaving excess reserves parked at the central bank, lending to households and businesses becomes unattractive unless banks raise commercial loan rates to compensate, spreading tighter credit economy-wide.
+- **PROOF:** The Economist ("How does raising interest rates control inflation?"), explaining how commercial banks deposit excess reserves at the central bank and reprice commercial loans upward whenever risk-free reserve returns rise. ([source](https://www.youtube.com/watch?v=R8VBRCs2jTU))
+
+### `ECON-113` — central_bank_independence_capture (`PRIMARY`)
+- **DON'T:** NEVER subordinate central bank rate setting to the head of state or fire central bank chiefs for raising rates during rising inflation.
+- **WHEN:** When political leaders face short-term electoral pressure over high borrowing costs and unemployment while inflation is still climbing.
+- **WHY:** Removing central bank independence and purging governors who hike rates destroys domestic and foreign investor confidence in price stability, turning manageable currency depreciation into an uncontrolled inflationary spiral such as Turkey's 80% annualized inflation.
+- **PROOF:** Economics Explained ("How Has Turkey Been Going?"), tracing Turkey's shift from its post-2001 independent central bank boom to 80% annualized inflation after the 2017 constitutional power concentration and firing of rate-hiking governors. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
+
+### `ECON-114` — trade_deficit_currency_devaluation (`PRIMARY`)
+- **DON'T:** DO NOT suppress interest rates to weaken the domestic currency for "export competitiveness" in an economy running a large net trade deficit.
+- **WHEN:** When policymakers attempt to boost domestic manufacturing by keeping rates low to depreciate the exchange rate in an import-dependent economy.
+- **WHY:** Unlike major net exporters, a trade-deficit economy buys more foreign goods than it sells; weakening the currency raises the local cost of imported inputs and consumer goods, directly accelerating domestic inflation and stifling local industries.
+- **PROOF:** Economics Explained ("How Has Turkey Been Going?"), explaining why Turkey's attempt to emulate China's currency-driven export model backfired because Turkey is a net importer with a large trade deficit. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
+
+### `ECON-115` — nominal_fx_purchasing_power_illusion (`PRIMARY`)
+- **DON'T:** DO NOT equate a currency's low nominal face value per US dollar with an automatic cost advantage in international export markets.
+- **WHEN:** When evaluating whether a numerically weaker exchange rate unit gives domestic exporters a pricing edge over foreign competitors.
+- **WHY:** Nominal currency units cancel out against local price levels (Japan is not 160 times more competitive than the US just because 1,600 yen buys the same $10 hammer); real export advantage only arises temporarily if FX depreciation outpaces domestic price repricing.
+- **PROOF:** Economics Explained ("How Has Turkey Been Going?"), using the $10 US hammer versus 1,600-yen Japanese hammer example to debunk claims that lower nominal currency face values make exports cheaper. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
+
+### `ECON-116` — fx_denominated_private_debt_boom (`PRIMARY`)
+- **DON'T:** NEVER allow domestic private-sector borrowers to fund speculative local booms—especially in unproductive real estate—using near-zero foreign-currency debt.
+- **WHEN:** When domestic growth is rapid and local borrowing rates sit far above near-zero interest rates in major reserve currencies like USD or EUR.
+- **WHY:** Repaying foreign-denominated loans forces continuous selling of domestic currency for hard currency while foreign investors transact in their own currency to dodge FX risk, leaving persistent one-way sell pressure on the local currency without productive export revenue to service the debt.
+- **PROOF:** Economics Explained ("How Has Turkey Been Going?"), showing how Turkish investors borrowed near-0% EUR and USD debt post-GFC to speculate in domestic real estate, saddling the private sector with FX-denominated liabilities. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
+
+### `ECON-117` — fx_debt_interest_rate_trap (`PRIMARY`)
+- **DON'T:** DO NOT rely on modest domestic rate hikes alone to stabilize a currency once private debt is largely foreign-denominated and FX depreciation exceeds the rate spread.
+- **WHEN:** When domestic interest rates are nominally higher than Western rates but local currency depreciation produces negative FX-adjusted real returns.
+- **WHY:** Holders still lose purchasing power relative to hard currencies and keep selling the local currency, while pushing domestic loan rates even higher widens the cost gap against foreign loans and incentivizes businesses to take on even more FX-denominated debt.
+- **PROOF:** Economics Explained ("How Has Turkey Been Going?"), explaining why Turkey's central bank could not hike fast enough when lira devaluation wiped out nominal yield spreads and higher local rates drove borrowers into more foreign debt. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
+
+### `ECON-119` — political_instability_fdi_flight (`PRIMARY`)
+- **DON'T:** DO NOT assume strong labor, resources, and trade-corridor geography will sustain foreign investment during coups, purges, and executive power grabs.
+- **WHEN:** When an emerging economy depends on foreign capital inflows while undergoing acute political instability and institutional retaliation.
+- **WHY:** Political upheaval and retaliatory purges destroy foreign investors' confidence in future institutional predictability and property security, abruptly freezing foreign capital inflows right when the economy needs external FX liquidity to finance imports and foreign debt.
+- **PROOF:** Economics Explained ("How Has Turkey Been Going?"), linking Turkey's sharp slowdown in foreign investment directly to the 2016 attempted coup and ensuing government retaliations despite its Europe-Russia-Middle East trade bridge position. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
+
 ### `ECON-029` — fiscal_policy (`ENCYC`)
 - **DON'T:** DO NOT assume tax cuts will increase government tax revenue without establishing that current tax rates lie above the economy's revenue-maximizing peak.
 - **WHEN:** Supply-side fiscal policy proposals cutting tax rates in economies where the Laffer curve's shape and taxable-income elasticity are uncertain or unverified.
@@ -547,13 +661,49 @@
 - **WHY:** Yielding to concentrated industry and party pressure ignores general-equilibrium retaliation dynamics identified by economists, locking in trade collapse and requiring subsequent reciprocal liberalization (such as the 1934 Reciprocal Trade Agreements Act) to reverse the damage.
 - **PROOF:** "Hoover signed the bill against the advice of many senior economists, yielding to pressure from his party and business leaders... Economists and historians widely regard the act as a policy misstep... It was followed by more liberal trade agreements, such as the Reciprocal Trade Agreements Act of 1934." ([source](https://en.wikipedia.org/wiki/Smoot%E2%80%93Hawley_Tariff_Act))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `ECON-052` — agency_costs_and_incentive_bias (`PRIMARY`)
 - **DON'T:** Do not rely on professional ethics or goodwill in fee-for-service or percentage-of-cost payment models without mechanical controls that make misbehavior difficult.
 - **WHEN:** Structuring compensation for trusted advisors, contractors, or retail employees who control billable volume, cost bases, or uncounted cash flows.
 - **WHY:** Incentive-caused bias subconsciously rationalizes self-serving waste, unnecessary procedures, or theft even among otherwise respectable people unless independent mechanical audit controls (like cash registers) constrain behavior.
 - **PROOF:** Charlie Munger speech "The Psychology of Human Misjudgement": Munger describes a technically skilled Lincoln, Nebraska surgeon who sent "bushel baskets full of normal gallbladders" to pathology for years due to incentive-caused bias, percentage-of-cost system abuses, and Patterson turning an unprofitable store profitable immediately after installing cash registers. ([source](https://www.youtube.com/watch?v=pqzcCfUglws))
+
+### `ECON-099` — fed_credibility_and_rate_sizing (`PRIMARY`)
+- **DON'T:** NEVER repeatedly claim that a single 25-basis-point hike will restore a 2% inflation target when inflation is running near 4% (~2x target).
+- **WHEN:** When headline inflation has remained roughly double the central bank's 2% target for multiple years despite prior tightening attempts.
+- **WHY:** Market participants and the public recognize that incremental 25bp moves are inadequate, destroying central bank credibility and forcing policymakers to signal two to three additional hikes or lose control of inflation expectations.
+- **PROOF:** Komal Sri-Kumar (Sri Kumar Global Strategies) on David Lin noting that after nearly six years of failing to bring ~4% inflation back to 2%, public confidence collapses when the Fed insists a "puny one quarter point hike" suffices. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-105` — fiscal_dominance_bond_vigilantes (`PRIMARY`)
+- **DON'T:** NEVER assume a Treasury Secretary can out-bluff bond markets with tough rhetoric while running an uncontrolled fiscal deficit with zero reduction plan.
+- **WHEN:** When fiscal deficits grow unchecked with no legislative effort to cut spending and Treasury leadership relies on verbal confidence signaling.
+- **WHY:** Bond vigilantes eventually challenge unsupported fiscal bravado by demanding higher term yields and rejecting official framing, forcing Treasury officials into retreat while structural deficits keep driving inflation and borrowing costs higher.
+- **PROOF:** Komal Sri-Kumar on David Lin recounting Treasury Secretary Scott Bessent telling markets he "is the house" and not to bet against him, only for the bond market to test him until he failed and stopped making those claims. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-106` — central_bank_mandate_creep (`PRIMARY`)
+- **DON'T:** NEVER overload a central bank with three or four competing mandates—such as inflation, employment, equity stability, and climate control—simultaneously.
+- **WHEN:** When designing central bank governance or evaluating monetary credibility during overlapping inflation, banking, and equity stress episodes.
+- **WHY:** Assigning multiple competing objectives guarantees the central bank misses its targets and forces erratic switching between inflation control and market rescue, confusing market participants instead of letting the OCC or Treasury handle non-inflation mandates.
+- **PROOF:** Komal Sri-Kumar on David Lin arguing against adding climate control and stock-market stability to the Fed's remit, noting that multi-mandate switching confuses the public and prevents meeting goals better left to the OCC or Treasury. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-107` — fomc_political_timing_trap (`PRIMARY`)
+- **DON'T:** DO NOT price Federal Reserve rate decisions scheduled days before national elections or under intense presidential pressure as purely apolitical.
+- **WHEN:** When an FOMC meeting occurs immediately before midterm or national elections (e.g., five days prior) or amid active executive branch attacks on rate hikes.
+- **WHY:** Central bankers frequently delay warranted tightening into high inflation to avoid triggering election-week or presidential backlash, creating avoidable policy lags and forcing politically fraught catch-up hikes at subsequent meetings.
+- **PROOF:** Komal Sri-Kumar on David Lin citing the Fed skipping an October hike five days before the midterm elections under Chair Kevin Warsh despite raging inflation, delaying until December and facing political uncertainty over consecutive January hikes. ([source](https://www.youtube.com/watch?v=EIdMkbemupQ))
+
+### `ECON-110` — inflation_expectations_wage_spiral (`PRIMARY`)
+- **DON'T:** NEVER conduct stop-start "seesaw" rate cuts before inflation expectations are anchored to the central bank's 2% target.
+- **WHEN:** When sustained price increases are eroding real wages and households and businesses doubt the central bank's resolve.
+- **WHY:** If workers and firms expect inflation to stay elevated, employees demand higher wages to offset lost purchasing power, raising business costs and forcing further price hikes in a self-reinforcing wage-price spiral that requires harsher future hikes.
+- **PROOF:** The Economist ("How does raising interest rates control inflation?"), detailing how unanchored inflation drives workers to demand higher wages and why central bankers prioritize credible commitment to 2% to avoid seesaw rate cycles. ([source](https://www.youtube.com/watch?v=R8VBRCs2jTU))
+
+### `ECON-118` — post_hyperinflation_currency_credibility (`PRIMARY`)
+- **DON'T:** NEVER assume late rate hikes or cosmetic currency redenomination will restore domestic currency usage after a population has endured two failed currencies.
+- **WHEN:** When monetary authorities belatedly raise rates or drop zeros off a currency after decades of severe purchasing-power destruction (e.g., 96% loss vs. USD).
+- **WHY:** Redenomination changes nothing in real economic terms if monetary discipline breaks again; once a population has lived through two hyperinflationary or collapsed currencies, citizens and businesses anchor in foreign currencies and ignore belated domestic rate hikes.
+- **PROOF:** Economics Explained ("How Has Turkey Been Going?"), noting Turkey's 2005 1,000,000:1 currency replacement, subsequent 96% drop against USD, and continued public reliance on foreign currencies despite recent rate hikes. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
 
 ### `ECON-053` — behavioral_public_policy (`ENCYC`)
 - **DON'T:** DO NOT assume fixed driver spacing and braking margins when calculating net collision reductions from vehicle safety hardware such as anti-lock braking systems (ABS).

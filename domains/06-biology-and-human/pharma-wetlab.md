@@ -1,9 +1,9 @@
-# Pharma Manufacturing & Wet-Lab (`128` constraints)
+# Pharma Manufacturing & Wet-Lab (`138` constraints)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (87)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (92)
 
 ### `LAB-001` — adulterated_supplement_api_screening (`PRIMARY`)
 - **DON'T:** Do NOT wholesale or retail "sexual enhancement" chocolates (e.g., Rhino-branded 10X chocolate bars) on vendor ingredient claims alone without independent analytical testing (LC-MS/HPLC) for undeclared PDE-5 inhibitors like Tadalafil.
@@ -359,6 +359,36 @@
 - **WHY:** If stopper procurement or batch substitution introduces natural rubber latex while primary vial labels, tray labels, and package inserts still print latex-free claims, clinicians rely on the label during routine IV flushes and expose sensitized patients to life-threatening Type I anaphylaxis.
 - **PROOF:** FDA Class I Recall D-0299-2019 (Fresenius Kabi USA, LLC, 0.9% Sodium Chloride Injection, USP, 20 mL single-dose vial, NDC 63323-186-20, product codes 918610/918620, 2018-12-12): insert, tray, and vial labels falsely stated stoppers did not contain latex while batches used natural rubber latex stoppers. ([source](https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0299-2019%22))
 
+### `LAB-130` — elisa_standard_reconstitution (`PRIMARY`)
+- **DON'T:** DO NOT pipette up and down when first adding reconstitution buffer to a lyophilized ELISA protein standard vial.
+- **WHEN:** When initially adding buffer to reconstitute a lyophilized protein standard vial in an Invitrogen sandwich ELISA kit.
+- **WHY:** Pipetting up and down immediately upon wetting the lyophilized cake traps partially dissolved protein inside or along the pipette tip and generates foam, reducing the true top-standard concentration and skewing the entire assay calibration curve.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) explicitly warns: "Handle the protein gently and do not pipette up and down when first adding the buffer. Simply swirl and invert five times or very briefly vortex." ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-132` — elisa_serial_dilution (`PRIMARY`)
+- **DON'T:** DO NOT reuse the same pipette tip across tubes when performing a 1:2 serial dilution of an ELISA protein standard.
+- **WHEN:** When transferring and mixing reconstituted protein standard sequentially down a pre-aliquoted series of assay diluent tubes.
+- **WHY:** Residual high-concentration protein adhering to the interior and exterior of a reused tip carries over into lower-concentration tubes, compounding down the dilution series and artificially inflating low-end standard readings.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) demonstrates adding diluent to each tube first, adding reconstituted protein to the first tube, and mixing thoroughly while changing pipette tips between tubes. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-135` — elisa_plate_washing (`PRIMARY`)
+- **DON'T:** DO NOT allow ELISA plate wells to dry out after inverting and tapping the plate dry against an absorbent paper towel.
+- **WHEN:** Immediately after decanting and blotting the final wash cycle during manual or automated ELISA plate washing.
+- **WHY:** Desiccating the polystyrene well bottom denatures the immobilized capture antibody-antigen-detector complex and induces non-specific surface artifacts, causing loss of signal or erratic well-to-well variation upon adding the next reagent.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) explicitly warns after the wash-and-tap step: "Do not allow the wells to dry." ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-137` — elisa_enzyme_conjugate_wash (`PRIMARY`)
+- **DON'T:** DO NOT add chromogenic substrate to an ELISA plate before washing away unbound excess streptavidin-HRP enzyme.
+- **WHEN:** At the end of the streptavidin-HRP incubation immediately prior to color development with chromogenic substrate.
+- **WHY:** Any unbound streptavidin-HRP left in the wells or meniscus catalyzes rapid antigen-independent oxidation of the chromogenic substrate, saturating optical density across negative controls and samples alike and destroying dynamic range.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) mandates repeating the multi-cycle wash-and-tap protocol after streptavidin-HRP incubation specifically to remove excess enzyme before adding chromogenic substrate. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-138` — elisa_chromogenic_development (`PRIMARY`)
+- **DON'T:** DO NOT incubate the ELISA plate exposed to ambient light during the 30-minute room-temperature chromogenic substrate step.
+- **WHEN:** After adding chromogenic substrate to the washed streptavidin-HRP plate for enzymatic color development.
+- **WHY:** Ambient light drives non-enzymatic photo-oxidation of the chromogenic substrate over the 30-minute development window, elevating background absorbance in blanks and low standards and distorting protein-proportional quantification.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) instructs incubating the plate with chromogenic substrate "at room temperature in the dark for 30 minutes." ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
 ### `LAB-002` — antimicrobial_stewardship (`ENCYC`)
 - **DON'T:** DO NOT overuse broad-spectrum antimicrobials in clinical practice or agriculture where narrow-spectrum therapy and hygiene controls suffice
 - **WHEN:** Deploying antibacterial, antiviral, antiparasitic, or antifungal agents across human healthcare and agricultural populations
@@ -527,7 +557,7 @@
 - **WHY:** Mycoplasma and all Mollicutes completely lack a peptidoglycan cell wall around their cell membrane, leaving beta-lactam antibiotics—which inhibit peptidoglycan cell-wall synthesis—without a molecular target and rendering the organisms naturally resistant.
 - **PROOF:** Universal intrinsic beta-lactam resistance across the genus Mycoplasma and class Mollicutes (including clinically significant species reassigned to other Mollicutes genera in 2018). ([source](https://en.wikipedia.org/wiki/Mycoplasma))
 
-## Tier A — Empirical Failure Modes & Postmortems (41)
+## Tier A — Empirical Failure Modes & Postmortems (46)
 
 ### `LAB-031` — drug_repurposing (`PRIMARY`)
 - **DON'T:** Do not default to developing a brand-new drug or product from scratch when an existing compound demonstrates a strong, marketable off-label effect.
@@ -750,6 +780,36 @@
 - **WHEN:** Running enzymatic polymerization, transcription, proofreading, or DNA repair workflows on non-antiparallel or parallel-stranded DNA constructs.
 - **WHY:** DNA polymerases, RNA polymerases, and repair/proofreading enzymes depend on the canonical structural geometry of antiparallel Watson-Crick duplexes and complementary reverse-strand templating; the distorted geometry of parallel Hoogsteen/Donohue pairings disrupts enzyme catalysis and proofreading.
 - **PROOF:** Parallel-stranded DNA structural distortion disrupts enzymes that replicate, transcribe, proofread, and repair DNA because their catalytic function depends on canonical antiparallel Watson-Crick structural features. ([source](https://biology.stackexchange.com/questions/27839/why-is-dna-antiparallel-can-it-be-parallel))
+
+### `LAB-129` — elisa_buffer_preparation (`PRIMARY`)
+- **DON'T:** DO NOT dilute wash buffer concentrate cold out of storage before warming it to room temperature and mixing to dissolve precipitated salts.
+- **WHEN:** When preparing 1X ELISA wash buffer from a concentrated stock prior to running plate washes.
+- **WHY:** Undissolved salt precipitates alter the final ionic strength and detergent concentration of the working wash buffer, leaving unbound antibodies or blocking agents in the wells and driving elevated background signal.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) instructs letting the wash buffer concentrate reach room temperature and mixing to dissolve any precipitated salts before diluting in deionized water. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-131` — elisa_standard_reconstitution (`PRIMARY`)
+- **DON'T:** DO NOT begin serial dilutions of a reconstituted ELISA protein standard before letting the vial sit for at least 10 minutes.
+- **WHEN:** Immediately after swirling and inverting five times (or briefly vortexing) a newly wetted lyophilized protein standard vial.
+- **WHY:** Sampling the standard before the full 10-minute equilibration leaves undissolved protein aggregates or concentration gradients in the vial, causing the first dilution tube to miss its nominal concentration and systematically biasing all downstream standard points.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) specifies letting the swirled standard sit for at least 10 minutes to ensure complete reconstitution before performing the 1:2 serial dilution. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-133` — elisa_plate_storage (`PRIMARY`)
+- **DON'T:** DO NOT leave unused pre-coated eight-well ELISA strips unsealed at room temperature after opening the kit foil pouch.
+- **WHEN:** When setting up an Invitrogen pre-coated ELISA plate run that requires fewer than all 96 wells on the plate.
+- **WHY:** Exposing unused capture-antibody-coated strips to ambient humidity and room temperature degrades the adsorbed capture antibody over time, ruining binding capacity and reproducibility when those strips are used in a later assay.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) specifies removing unneeded eight-well strips right after opening the foil pouch, re-bagging them, and storing them at 2 to 8°C for future use. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-134` — elisa_plate_incubation (`PRIMARY`)
+- **DON'T:** DO NOT incubate an ELISA plate uncovered after adding samples and biotin-conjugated detector antibody.
+- **WHEN:** During the co-incubation step of a sandwich ELISA after loading standards, controls, samples, and biotin conjugate.
+- **WHY:** Leaving the plate unsealed permits differential evaporation across wells (especially perimeter edge wells), altering reagent concentrations, shifting binding kinetics, and introducing cross-well splash or airborne contamination.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) instructs covering the plate with an adhesive seal before incubating the biotin-conjugate sandwich step. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-136` — elisa_reagent_dilution (`PRIMARY`)
+- **DON'T:** DO NOT dilute biotin-conjugate or streptavidin-HRP concentrates in plain water instead of prepared assay buffer.
+- **WHEN:** When preparing working solutions of biotin-labeled detector antibody or streptavidin-HRP enzyme conjugate from kit concentrates.
+- **WHY:** Plain water lacks the buffering capacity, ionic strength, and blocking carrier components of assay buffer, destabilizing the antibody or HRP conjugate and allowing non-specific adsorption to well surfaces that spikes assay background.
+- **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) distinguishes diluting assay buffer concentrate in distilled water versus diluting both biotin conjugate and streptavidin-HRP concentrates in assay buffer. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
 
 ### `LAB-030` — clinical_gastroenterology_safety (`ENCYC`)
 - **DON'T:** DO NOT prescribe ranitidine long-term for upper-GI symptoms without excluding gastric malignancy and monitoring for enteric infection

@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`337` constraints)
+# Cybersecurity, AppSec & OpSec (`422` constraints)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (295)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (325)
 
 ### `SEC-001` — access_control (`PRIMARY`)
 - **DON'T:** Do not conflate authentication with authorization or assume an authenticated user is permitted to invoke every reachable resource or action.
@@ -1691,6 +1691,186 @@
 - **WHY:** Because SSH carries its encrypted stream over unauthenticated TCP rather than authenticating every datagram like Mosh, an attacker can terminate an entire SSH session by injecting a single forged TCP RST packet.
 - **PROOF:** HN veteran acct1771 quoting Mosh's protocol comparison in the Matrix.org security breach post-mortem thread explaining TCP RST attacks against SSH versus Mosh's per-datagram authentication. ([source](https://news.ycombinator.com/item?id=19857744))
 
+### `SEC-338` — elevator_mechanical_space_safety (`PRIMARY`)
+- **DON'T:** NEVER enter elevator car tops, hoistways, pits, or motor/machine rooms during a physical penetration test or urban exploration without formal mechanic training and safety controls.
+- **WHEN:** When conducting physical security assessments or facility exploration around traction or hydraulic elevator shafts.
+- **WHY:** While automatic passenger mode completes ~30 million daily NYC trips safely, elevator fatalities overwhelmingly occur inside mechanical spaces where uncoordinated cab movement or descending counterweights fatally crush occupants.
+- **PROOF:** Deviant Ollam and Howard Payne (SecTor 2014, "Elevator Hacking") cite NYC elevator fatality patterns and show documentary footage of car-top intruders struck by a moving counterweight. ([source](https://www.youtube.com/watch?v=QM13-o1Fcxc))
+
+### `SEC-339` — conveyance_machinery_tampering_liability (`PRIMARY`)
+- **DON'T:** DO NOT perform stunts or physical interference on operating escalators or elevator door/sill mechanisms under the assumption that non-lethal speeds make tampering low-risk.
+- **WHEN:** When testing or fooling around on live building conveyances such as escalators or moving elevator cabs.
+- **WHY:** Even a 1-inch gap between an elevator car sill and landing floor can trap and sever a limb, while damaging escalator drive machinery during stunts triggers costly restitution and felony criminal mischief charges.
+- **PROOF:** Deviant Ollam and Howard Payne (SecTor 2014, "Elevator Hacking") present a real leg-entrapment injury in a 1-inch car-sill gap and the "escalator helicopter" stunt that resulted in a felony criminal mischief charge. ([source](https://www.youtube.com/watch?v=QM13-o1Fcxc))
+
+### `SEC-341` — elevator_independent_service_override (`PRIMARY`)
+- **DON'T:** NEVER assume locked-out or badge-restricted elevator floors protect sensitive zones like data centers if Independent Service mode can be activated in the cab without restriction.
+- **WHEN:** When securing restricted building floors (e.g., data centers) served by shared passenger elevators with Independent Service switches.
+- **WHY:** Activating Independent Service pulls the cab out of group dispatch, stops it from answering hall calls, and commonly overrides floor lockouts—allowing an intruder to stage inside the cab for hours and drive straight to restricted floors.
+- **PROOF:** Deviant Ollam (SecTor 2014, "Elevator Hacking") recounts wheeling an office chair into an elevator on Independent Service, charging his phone for four hours until staff left, and riding straight to the data center floor. ([source](https://www.youtube.com/watch?v=QM13-o1Fcxc))
+
+### `SEC-344` — under_door_and_rex_bypass (`PRIMARY`)
+- **DON'T:** NEVER rely on interior-only Request-to-Exit (REX) sensors or unblocked door bottom gaps to secure locked office or bank-style doors against physical entry.
+- **WHEN:** When securing interior offices, glass-front commercial doors, or access-controlled suites with motion-triggered REX egress.
+- **WHY:** An attacker can slide an under-door tool beneath a locked office door to pop the interior latch in seconds, or trigger an exposed interior REX sensor from outside the door to unlock the electronic strike immediately.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") shows live video of popping a locked office door via an under-door tool and unlocking a bank door from outside by triggering its interior REX sensor. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-347` — door_latch_anti_thrust_hardware (`PRIMARY`)
+- **DON'T:** NEVER install standard spring-latch doors without properly engaging anti-thrust (anti-loid / deadlatch) hardware on server rooms, pumping facilities, or secure perimeters.
+- **WHEN:** When specifying, installing, or inspecting door hardware on critical utility buildings and server rooms.
+- **WHY:** Without a functioning anti-thrust plunger blocked against the strike plate, an attacker does not even need lockpicks—a scrap piece of plastic trash or shim slips the latch open silently in seconds.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") shows slipping an outside perimeter latch at a water pumping facility and breaching a server room door using a piece of plastic trash. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-348` — pacs_reader_tamper_monitoring (`PRIMARY`)
+- **DON'T:** NEVER leave tamper switches unwired or unmonitored on access-control badge readers protecting server rooms or other critical doors.
+- **WHEN:** When installing or commissioning electronic badge credential readers on sensitive interior or perimeter doors.
+- **WHY:** Because reader tamper circuits are almost never hooked up, an attacker can remove the reader silently, wire in a Wi-Fi sniffer readable from ~50 yards away, and later dump and replay captured badge credentials.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") shows dismounting a server room credential reader with no alarm triggered to attach a Wi-Fi badge sniffer operable from 50 yards away. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-366` — outward_swinging_door_hinge_security (`PRIMARY`)
+- **DON'T:** NEVER deploy outward-swinging secured doors with removable hinge pins unless security hinges or stud-pin screws anchor the door leaf to the frame.
+- **WHEN:** Securing exterior or restricted doors whose hinge barrels sit on the unsecure attack side of the closed door.
+- **WHY:** No matter how many deadbolts or high-security locks protect the latch edge, an attacker can tap out exposed non-captive hinge pins with a nail or punch and lift the entire door out of the frame unless interlocking hinge studs hold the leaf captive.
+- **PROOF:** DeviantOllam on freeCodeCamp Talks ("Tactics of Physical Pen Testers"), describing knocking hinge pins out to walk locked doors out of their frames and demonstrating how an interlocking security hinge peg or a $2 replacement security screw blocks that attack without rehanging the door. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-367` — latch_guard_and_deadlatch_installation (`PRIMARY`)
+- **DON'T:** DO NOT rely on an exterior latch-guard plate to stop latch-slipping if the door uses a plain spring latch or an improperly fitted deadlatch.
+- **WHEN:** Hardening critical utility or facility doors against hook, shim, and wire latch-retraction attacks.
+- **WHY:** A guard plate only blocks direct straight-line hook access; an attacker can bend and snake a rigid piece of wire around the cover plate to catch and retract any latch that is not properly deadlocked.
+- **PROOF:** DeviantOllam on freeCodeCamp Talks ("Tactics of Physical Pen Testers"), showing footage of slipping a locked water-treatment chlorination prep room door and bypassing a large latch-guard plate by snaking a stiff wire around the plate to retract the un-deadlocked latch. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-368` — deadlatch_plunger_door_fitment (`PRIMARY`)
+- **DON'T:** NEVER allow the deadlatch plunger (guard bolt) to fall into the strike plate cutout alongside the main latch bolt.
+- **WHEN:** Hanging doors, installing strike plates, or auditing commercial doors equipped with deadlatch hardware.
+- **WHY:** A deadlatch only locks the main bolt against shimming, hooking, or slipping when the strike plate holds the secondary guard-bolt plunger depressed into the door edge; if door misfit or an oversized strike hole lets the plunger pop out, the deadlock fails completely.
+- **PROOF:** DeviantOllam on freeCodeCamp Talks ("Tactics of Physical Pen Testers"), explaining how poor door fitment and improper strike-plate alignment prevent the guard bolt from depressing, allowing a $5 hook or wire to slip supposedly deadlatched commercial doors. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-369` — electric_strike_deadlatch_integration (`PRIMARY`)
+- **DON'T:** NEVER install universal oversized electric strike plates (such as the JP41) with large cutouts on access-controlled latched doors.
+- **WHEN:** When retrofitting card-reader access control with solenoid-powered electric strikes onto existing commercial doors.
+- **WHY:** A standard latch only deadlocks when its secondary deadlatch plunger stays compressed against the strike plate face; an oversized strike cutout lets the plunger fall into the hole alongside the latch, leaving the latch live so a $4 traveler hook or piece of plastic pops the door open.
+- **PROOF:** Deviant Ollam (freeCodeCamp Talks / SANS Offensive Operations) describes integrators recommending the "JP41" oversized electric strike plate for universal fitment, and demonstrates bypassing such access-controlled doors in seconds using a $4–$5 hook or small piece of plastic. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-370` — door_fitment_deadlatch_alignment (`PRIMARY`)
+- **DON'T:** NEVER sign off on a locked door installation without verifying that closing the door depresses the small deadlatch plunger against the strike plate.
+- **WHEN:** When hanging commercial doors, adjusting frame tolerances, or auditing high-value facility perimeter and mechanical-room locks.
+- **WHY:** If poor door fitment or frame alignment prevents the strike plate from holding the deadlatch plunger recessed, the main latch never deadlocks regardless of cylinder quality, allowing an intruder to push or pull the latch clear with a traveler hook, shrum tool, or chopped-down slim jim.
+- **PROOF:** Deviant Ollam (SANS Offensive Operations webcast) demonstrates slipping the latch on a locked water-company facility door with a quality lock using a $4 Carolina roller / traveler hook because improper door fitment left the deadlatch unengaged. ([source](https://www.youtube.com/watch?v=raBMFqZRB0s))
+
+### `SEC-371` — door_latch_guard_plate_hardening (`PRIMARY`)
+- **DON'T:** DO NOT rely on an exterior metal latch-guard plate to prevent latch-slipping attacks when the underlying deadlatch fails to engage.
+- **WHEN:** When attempting to harden outward-swinging commercial doors that suffer from loose jamb clearances or misaligned strike plates.
+- **WHY:** A protective cover plate only blocks straight-on tool entry at the door gap; an attacker can still snake a heavy bent wire behind the plate to grab or push an un-deadlocked latch out of the strike, popping the door open.
+- **PROOF:** Deviant Ollam (SANS Offensive Operations webcast) demonstrates feeding a heavy piece of wire behind a large protective door plate and popping the locked door open because the latch itself was never deadlocked. ([source](https://www.youtube.com/watch?v=raBMFqZRB0s))
+
+### `SEC-372` — egress_crash_bar_astragal_hardening (`PRIMARY`)
+- **DON'T:** NEVER treat rubber or brush weather stripping as a security barrier on doors equipped with interior crash bars or exit paddles.
+- **WHEN:** When securing double doors or storefront egress doors where meeting stiles or jambs rely solely on flexible weather seals.
+- **WHY:** Flexible rubber or brush weather stripping yields effortlessly to a bent rod or reinforced reach-through tool—unlike a solid metal plate or movable metal astragal—allowing an attacker outside to strike the crash bar or exit paddle and open the door immediately.
+- **PROOF:** Deviant Ollam and Core Group teammate Robert (freeCodeCamp Talks / SANS Offensive Operations) demonstrate slipping reinforced bent rods past flexible weather stripping on double doors to hit interior crash bars and pop the doors open. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-373` — glass_door_exit_paddle_sightlines (`PRIMARY`)
+- **DON'T:** NEVER pair clear glass doors with unshielded interior exit paddles when exterior gaps permit reach-through tools to enter.
+- **WHEN:** When configuring storefront or commercial glass egress doors that have exit paddles instead of full-width crash bars and unsealed perimeter gaps.
+- **WHY:** Although exit paddles present a much smaller target than crash bars and are difficult to hit blindly in the dark on opaque doors, transparent glass gives an attacker outside a clear visual sightline to steer a bent rod directly onto the paddle.
+- **PROOF:** Deviant Ollam (freeCodeCamp Talks) contrasts low-light blind reach-through attempts with glass-door targets, showing that glass doors make hitting small interior exit paddles trivial because the operator can see exactly what the tool is touching. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-374` — frameless_glass_door_deadbolt_security (`PRIMARY`)
+- **DON'T:** DO NOT rely on an interior thumb-turn deadbolt to secure frameless glass doors or any door assembly with a half-inch perimeter gap.
+- **WHEN:** When securing office or retail frameless glass doors where fire and egress codes mandate an interior thumb-turn deadbolt rather than a double-cylinder keyway.
+- **WHY:** Open gaps between frameless glass panels allow a braided-cable thumb-turn flipper tool to be threaded from outside, slipped over the interior thumb-turn knob, and twisted to retract the deadbolt cleanly without touching the keyway.
+- **PROOF:** Deviant Ollam (freeCodeCamp Talks / SANS Offensive Operations) demonstrates bypassing a classic California frameless glass office door with a half-inch gap by feeding a braided-cable thumb-turn flipper through the gap and rotating the interior deadbolt knob. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-375` — outswing_door_hinge_hardening (`PRIMARY`)
+- **DON'T:** NEVER install outward-swinging secured doors with exposed exterior hinge pins unless interlocking security hinges or jam-pin screws (such as JP12) are installed.
+- **WHEN:** When securing outward-opening perimeter, server-room, or facility doors whose hinges sit on the external attack side.
+- **WHY:** Regardless of how many heavy-duty locks secure the latch side, an attacker can tap out the exposed hinge pins with a nail or pin tool and walk the hinge side of the door straight out of its frame; only interlocking peg-and-hole hinges or jam-pin screws lock the door leaf to the jamb.
+- **PROOF:** Deviant Ollam (SANS Offensive Operations / Wild West Hackin' Fest) shows knocking exposed hinge pins out with a nail or finger-guard tool to walk doors out of frames, and specifies interlocking security hinges or Major Manufacturing JP12 jam-pin screws as the fix. ([source](https://www.youtube.com/watch?v=raBMFqZRB0s))
+
+### `SEC-376` — electronic_access_rex_sensor_hardening (`PRIMARY`)
+- **DON'T:** NEVER mount an unshielded passive thermal or PIR request-to-exit (REX) sensor where door gaps allow cold gas or warm vapor from outside to reach its field of view.
+- **WHEN:** When deploying badge-in, free-exit electronic strikes or magnetic locks controlled by an overhead interior passive infrared REX sensor.
+- **WHY:** Standard PIR REX sensors trip on sudden temperature changes rather than true human presence, so inverting a compressed-air duster (boiling off cold R134A or isobutane) or blowing an e-cigarette vapor cloud through the door gap triggers the sensor and drops the electric strike or mag lock from outside.
+- **PROOF:** Deviant Ollam, Babak Javadi, and Dave (freeCodeCamp Talks / SANS Offensive Operations) demonstrate unlocking badge-controlled doors from the outside by spraying inverted duster cans (R134A/isobutane) or blowing sub-ohm vape clouds through door gaps to trip overhead PIR REX sensors. ([source](https://www.youtube.com/watch?v=raBMFqZRB0s))
+
+### `SEC-382` — dead_latch_engagement (`PRIMARY`)
+- **DON'T:** DO NOT allow a door's dead latch plunger (guard bolt) to pop into the strike plate cutout instead of remaining depressed against the strike plate face.
+- **WHEN:** Installing or inspecting spring-latch doors in secured rooms such as water treatment chlorination facilities.
+- **WHY:** When the guard bolt is not held depressed by the strike plate, the internal deadlocking mechanism never engages, allowing an attacker to slip the unlocked latch in seconds with a $5 hook tool without picking the lock.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 2): live footage of a locked water treatment chlorination room bypassed with a $5 latch-slipping hook because the dead latch plunger was not held back by the strike plate. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-383` — latch_guard_plate_bypass (`PRIMARY`)
+- **DON'T:** DO NOT rely on an exterior bolt-on latch guard plate to stop latch-slipping attacks when the underlying door latch lacks a properly seated dead latch.
+- **WHEN:** Securing a commercial door where a metal cover plate blocks straight-line hook access to the latch.
+- **WHY:** A latch guard plate only blocks direct frontal contact with a short hook; if the latch is not deadlocked by a depressed guard bolt, an attacker simply routes a long stiff piece of wire around the plate to retract the spring latch.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 2): demonstration showing a door with a large latch cover plate blocking a standard hook still being opened using a long piece of wire routed around the plate. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-384` — electric_strike_plate_sizing (`PRIMARY`)
+- **DON'T:** DO NOT allow access-control integrators to retrofit card-reader doors with oversized universal electric strike plates such as the JP 41 that feature an extra-wide cutout.
+- **WHEN:** Installing solenoid-powered electric strikes onto existing badge-access doors across varied frame tolerances.
+- **WHY:** Integrators pick oversized strikes like the JP 41 so any door latches without adjustment, but the huge cutout lets the dead latch plunger drop into the hole alongside the latch, defeating deadlocking and exposing the door to a $5 hook.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 3): practitioner calls out integrators who standardize on the JP 41 electric strike for easy universal fitment, showing it undermines door security. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-385` — lock_cylinder_vs_door_fitment (`PRIMARY`)
+- **DON'T:** DO NOT spend security budget on high-security lock cylinders while leaving poor door fitment and un-deadlocked latch gaps unresolved.
+- **WHEN:** Protecting critical infrastructure rooms such as municipal water treatment and chlorination areas with upgraded keyways.
+- **WHY:** Even a skilled lockpicker will skip picking a difficult cylinder entirely if bad door fitment leaves enough gap and latch play to pop the door open in seconds using a $5 latch-slipping hook.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 3): footage at a second water facility where a capable lockpicker skips picking a high-quality lock cylinder and enters with a $5 hook due to bad door fitment. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-386` — weatherstripping_security_illusion (`PRIMARY`)
+- **DON'T:** DO NOT treat rubber or brush weatherstripping in a door gap as a security barrier instead of installing a solid plate or movable metal astragal.
+- **WHEN:** Securing commercial double doors or single doors that have interior panic hardware adjacent to perimeter gaps.
+- **WHY:** Soft rubber and brush sweeps deform immediately under light tool pressure, allowing an attacker to slip a bent rod straight through the gap and strike the interior crash bar to unlock the door.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 3): live reach-through bypass showing a bent rod slipped straight past rubber/brush weatherstripping to smack an interior crash bar. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-387` — crash_bar_and_exit_paddle_gaps (`PRIMARY`)
+- **DON'T:** DO NOT leave interior crash bars or compact exit paddles unprotected behind glass doors or unshielded door gaps without a rigid astragal or reach shield.
+- **WHEN:** Securing exterior commercial doors—especially glass entry doors—equipped with interior push bars or smaller exit paddles.
+- **WHY:** Glass doors give attackers a clear line of sight to align a reinforced reach tool through the unshielded gap and deliver enough impact force to actuate even small exit paddles or full crash bars.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 3): video of team member Robert reaching through a door gap with a reinforced tool to actuate even a smaller exit paddle target behind glass. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-389` — frameless_glass_thumb_turns (`PRIMARY`)
+- **DON'T:** DO NOT rely on an interior deadbolt thumb turn as the sole perimeter lock on frameless glass doors that have wide unsealed gaps such as 0.5-inch seams.
+- **WHEN:** Securing California-style commercial offices built with frameless glass entry doors at night when no staff are present.
+- **WHY:** A 0.5-inch gap between frameless glass panels lets an attacker insert a specialized thumb-turn flipper tool from outside, visually align it through the glass, and rotate even tiny interior thumb-turn knobs open.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", parts 3 & 4): live bypass on a California office building with frameless glass doors and a half-inch gap using a thumb-turn flipper tool to rotate a tiny knob. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-390` — rex_sensor_thermal_exposure (`PRIMARY`)
+- **DON'T:** DO NOT install passive thermal Request-to-Exit (REX) sensors on badge-in, free-exit electronic doors without sealing door gaps against externally injected thermal plumes.
+- **WHEN:** Configuring electronic access-control doors with electromagnetic or solenoid locks that automatically unlock upon interior motion or heat detection.
+- **WHY:** Passive infrared REX sensors detect rapid temperature changes rather than human identity, so blowing cold R-134a duster gas, warm sub-ohm vape clouds, or even warm liquid through the door gap trips the sensor and releases the lock.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): live demonstrations unlocking badge-access doors using inverted R-134a duster gas, Dave and Ben Tenn's sub-ohm vape cloud, and warm spit from a bar drink. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-391` — rex_duster_inversion_and_aiming (`PRIMARY`)
+- **DON'T:** DO NOT hold a compressed-air spray duster upright or blast blindly against the door without adjusting gap offset when using R-134a vapor to trip an interior passive thermal REX sensor.
+- **WHEN:** Testing or exploiting an electronically locked door equipped with an interior passive infrared REX sensor using standard canned duster.
+- **WHY:** Upright spraying only emits room-temperature gas that fails to create a sharp thermal delta; inverting the can boils off liquid R-134a into a dense cold cloud, and stepping the nozzle slightly out ensures the vapor plume enters the gap into the sensor's view.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): Babak coaches Ross to reposition the inverted duster slightly outward from the glass/door gap so the boiling R-134a cold cloud reaches and trips the REX sensor. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-400` — browser_plugin_attack_surface (`PRIMARY`)
+- **DON'T:** NEVER leave the Java browser plugin enabled when not strictly required, even after applying the latest patch
+- **WHEN:** When managing workstation or enterprise browser configurations where Java applets are not strictly required.
+- **WHY:** New zero-day flaws continually emerge in the runtime, leaving even fully patched browser plugins exposed to remote compromise.
+- **PROOF:** Brian Gorenc and Jasiel Spelman (Black Hat USA 2013, ZDI) citing US-CERT guidance to disable browser Java even on the latest version while tracking six unpatched zero-days. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-405` — java_sandbox_reflection_isolation (`PRIMARY`)
+- **DON'T:** DO NOT expose Java reflection APIs to untrusted or sandboxed code without strict access controls.
+- **WHEN:** When designing, auditing, or hardening JVM sandbox boundaries and security managers.
+- **WHY:** Untrusted callers abuse reflection APIs to reach restricted internal code and disable the sandbox, accounting for over 50% of Java sandbox bypasses.
+- **PROOF:** Black Hat USA 2013 ('Java Every-Days: Exploiting Software Running on 3 Billion Devices'): ZDI analysis of 120+ Java bugs showed unsafe reflection accounted for >50% of sandbox bypasses. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-406` — java_privileged_block_scoping (`PRIMARY`)
+- **DON'T:** NEVER wrap broad or unvalidated operations inside Java doPrivileged blocks accessible to untrusted callers.
+- **WHEN:** When implementing privileged Java library or runtime methods callable from sandboxed contexts.
+- **WHY:** Callers trigger least-privilege violations inside doPrivileged blocks to inherit elevated permissions and escape sandbox isolation.
+- **PROOF:** Black Hat USA 2013 ('Java Every-Days: Exploiting Software Running on 3 Billion Devices'): ZDI classified least-privilege violations in doPrivileged blocks as ~25% of Java sandbox bypasses. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-407` — java_deserialization_type_safety (`PRIMARY`)
+- **DON'T:** DO NOT deserialize untrusted data inside sandboxed or privileged Java components without strict type validation.
+- **WHEN:** When processing serialized Java objects crossing trust or sandbox boundaries.
+- **WHY:** Untrusted serialized payloads induce type confusion against Java's type system, allowing attackers to subvert type safety and break sandbox isolation.
+- **PROOF:** Black Hat USA 2013 ('Java Every-Days: Exploiting Software Running on 3 Billion Devices'): ZDI researchers documented type confusion via untrusted deserialization as a core Java sandbox bypass vector. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
 ### `SEC-008` — applied_crypto_padding (`ENCYC`)
 - **DON'T:** DO NOT expose distinguishable padding-validation feedback (explicit errors or side-channel differences) when decrypting unauthenticated ciphertext.
 - **WHEN:** Symmetric CBC-mode decryption or RSA PKCS #1 v1.5 decryption endpoints that process attacker-submitted ciphertexts.
@@ -1775,7 +1955,7 @@
 - **WHY:** Because the initial HTTP request and redirect are unauthenticated and unencrypted, an active intermediary can intercept the redirect and keep the session in cleartext.
 - **PROOF:** HTTP-to-HTTPS redirects enable SSL-stripping downgrade attacks during the unprotected initial connection. ([source](https://en.wikipedia.org/wiki/Downgrade_attack))
 
-## Tier A — Empirical Failure Modes & Postmortems (37)
+## Tier A — Empirical Failure Modes & Postmortems (80)
 
 ### `SEC-126` — application_security (`PRIMARY`)
 - **DON'T:** DO NOT deploy security-by-design abstractions (such as parameter binding frameworks) to teams without developer comprehension and dedicated testing budgets.
@@ -1981,6 +2161,264 @@
 - **WHY:** Self-published company blogs and tech news outlets introduce high noise, selective framing, and inconsistent disclosure standards compared to mandatory regulatory filings submitted to the SEC, State Attorneys General, or HHS.
 - **PROOF:** HN veteran ahoog42 in the Gitbook Breached thread explaining why their incident tracker focuses on SEC, State AG, and HHS filings because news, blogs, and company posts contain too much noise. ([source](https://news.ycombinator.com/item?id=50354336))
 
+### `SEC-340` — elevator_machine_room_controller_security (`PRIMARY`)
+- **DON'T:** NEVER leave elevator motor/machine rooms weakly secured while trusting cab or hallway fixtures to enforce access controls, because the controller cabinet houses all motion and door logic.
+- **WHEN:** When designing or auditing physical security boundaries around multi-floor traction or hydraulic elevator systems.
+- **WHY:** Cab buttons, hall lanterns, and fixtures contain virtually no independent decision-making circuitry; every motor command, door-operator signal, and safety/routing circuit wires back to the machine-room controller cabinet.
+- **PROOF:** Howard Payne and Deviant Ollam (SecTor 2014, "Elevator Hacking") dissect a Dover hydraulic controller cabinet to demonstrate that all motion, door, and fixture logic is centralized in the machine-room box. ([source](https://www.youtube.com/watch?v=QM13-o1Fcxc))
+
+### `SEC-342` — elevator_attendant_vs_independent_mode (`PRIMARY`)
+- **DON'T:** DO NOT confuse Attendant mode with Independent Service mode when attempting to isolate an elevator cab from public floor traffic or hall calls.
+- **WHEN:** When operating an elevator in a special service mode during a physical assessment or controlled cab movement.
+- **WHY:** Unlike Independent Service, Attendant mode continues servicing up and down hallway demand and stopping at occupied floors unless the operator explicitly presses the cab bypass or non-stop button.
+- **PROOF:** Howard Payne and Deviant Ollam (SecTor 2014, "Elevator Hacking") contrast Attendant mode controls (up/down/bypass/non-stop) against Independent Service to warn against assuming Attendant mode isolates the cab. ([source](https://www.youtube.com/watch?v=QM13-o1Fcxc))
+
+### `SEC-343` — red_team_engagement_scoping (`PRIMARY`)
+- **DON'T:** NEVER scope, sell, or evaluate standalone physical covert entry (such as latch slipping or under-door tools) or standard penetration tests as "red teaming" or "purple teaming."
+- **WHEN:** When procurement, security leadership, or consulting teams define rules of engagement and deliverables for offensive assessments.
+- **WHY:** Because offensive security lacks binding terminology standards, rebranding a basic pentest or covert break-in as "red" or "purple" teaming lets vendors charge double without delivering true full-scope adversarial emulation or defensive integration.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") cites Chris Gates, Nickerson, Dave Kennedy, and Carlos Perez to call out relabeled covert entry demos and double-billed "purple team" pentests. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-345` — pacs_ownership_governance (`PRIMARY`)
+- **DON'T:** NEVER allow Physical Access Control Systems (badge readers and electronic door controllers) to sit in an unowned boundary between physical facilities and IT/infosec teams.
+- **WHEN:** When assigning operational ownership, monitoring, and hardening responsibility across physical, digital, and human security domains.
+- **WHY:** Attackers specifically target crossover systems where physical locks meet network/electronic infrastructure because ambiguous ownership leaves tamper alerts unwired, firmware unpatched, and logs unmonitored by both teams.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") credits Nickerson on attacking the "juicy overlap spots" like physical access control systems where nobody clearly owns or manages the system. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-346` — key_cabinet_lock_hygiene (`PRIMARY`)
+- **DON'T:** NEVER store high-security keys, master keys, or restricted facility keys inside a key cabinet secured by a cheap low-security wafer or cam lock.
+- **WHEN:** When managing physical key control for high-value facilities, server rooms, or multi-door master key systems.
+- **WHY:** A trivial lock on the key cabinet becomes the single weakest link: an attacker picks or bypasses that crummy lock in seconds and walks away with the keys to every expensive high-security lock in the building.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") demonstrates picking a low-grade key cabinet lock protecting a facility's entire set of expensive locks and keys. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-350` — pacs_cloning_visual_detection (`PRIMARY`)
+- **DON'T:** DO NOT rely on spotting overt electronic cloning hardware like a Proxmark at badge readers to detect cloned-credential intrusions.
+- **WHEN:** When monitoring physical security cameras or reception checkpoints for RFID/NFC badge replay and credential cloning attacks.
+- **WHY:** Once an attacker captures badge data, they can clone the credential onto ordinary-looking key fobs or subdermal RFID implants in their hands, presenting a completely natural gesture at the reader.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") demonstrates his wife opening a controlled door using a cloned credential stored in a subdermal hand implant rather than visibly holding a Proxmark. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-353` — covert_entry_staging_concealment (`PRIMARY`)
+- **DON'T:** DO NOT loiter in hallways or lobbies while waiting for a teammate to return with a drop box or delayed gear.
+- **WHEN:** Holding position inside a multi-elevator building after initial entry while waiting on a teammate or hardware.
+- **WHY:** Standing idle in corridors invites scrutiny from building staff and security, whereas switching one elevator car to independent mode with elevator control keys lets an operator hold inside undisturbed for hours because occupants rarely question why one car is not arriving.
+- **PROOF:** SANS Institute talk "You’re Probably Not Red Teaming (And Usually I’m Not, Either)" (SANS ICS Summit 2018), describing using elevator control keys to put an elevator on independent service while a teammate went back to the hotel to troubleshoot a drop box keyboard, noting operators have hidden inside elevators for hours unnoticed because occupants simply take other arriving cars. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-355` — non_destructive_latch_bypass (`PRIMARY`)
+- **DON'T:** DO NOT use metal latch-slipping tools like a mini jim or rescue jim on a walkthrough when plastic shims will open the door.
+- **WHEN:** Demonstrating latch-slipping vulnerabilities on client doors in front of skeptical executives during a site visit.
+- **WHY:** Even non-destructive metal bypass tools leave visible scratches, marks, and scuffs on door frames and hardware, which alienates nervous or skeptical executives who judge consultants on property care.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), explaining why he reaches for plastic door shims instead of a metal mini jim or rescue jim on consultation jobs so demonstrations remain free of cosmetic scratches and scuffs. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-356` — hinge_pin_vulnerability_demos (`PRIMARY`)
+- **DON'T:** DO NOT pull an entire door off its frame during a physical security site visit to prove non-captive hinge pins.
+- **WHEN:** Demonstrating exposed non-captive door hinges to a client during an on-site security walkthrough.
+- **WHY:** Dismantling an entire door risks dropping heavy door hardware, damaging frames, and disrupting client operations; knocking out a single hinge pin delivers the exact same "non-captive hinge" proof safely.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), stating he neither expects nor advises taking a door off its frame on a site visit and instead uses a pen-sized punch to knock out a single hinge pin for visual proof. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-358` — air_travel_bypass_kit_logistics (`PRIMARY`)
+- **DON'T:** NEVER pack canned air or compressed gas dusters in airline luggage when traveling to a physical security assessment.
+- **WHEN:** Packing a physical pentest or site-survey toolkit for commercial flights to a client site.
+- **WHY:** Compressed gas canisters cannot be carried on commercial flights and will delay or fail airport screening; instead, pack only a long extendo straw to trigger under-door REX sensors and buy canned air locally on arrival.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), explaining that he cannot fly with compressed gas so he packs only a long replacement extendo straw (straightened with a hairdryer or lighter if kinked) and buys canned air locally at Staples, Best Buy, or OfficeMax. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-359` — lock_bumping_surface_preservation (`PRIMARY`)
+- **DON'T:** DO NOT bump a pin-tumbler cylinder during a client walkthrough without rubber bump softening rings installed on the key.
+- **WHEN:** Demonstrating lock-bumping exposure on installed client door cylinders during a site assessment.
+- **WHY:** Striking an unpadded metal bump key repeatedly slams the key shoulder against the plug and leaves visible dents or scars on the lock's front face plate, turning an assessment demo into cosmetic hardware damage.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), warning that any bumping on a client walkthrough with Schlage or Kwikset bump keys requires bump softening bands to prevent front face plate damage. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-360` — padlock_shimming_finish_damage (`PRIMARY`)
+- **DON'T:** DO NOT insert steel padlock shims into anodized aluminum or nicely finished padlocks during a corporate site assessment.
+- **WHEN:** Shimming padlocks in situ during a corporate physical security walkthrough or audit.
+- **WHY:** Hard steel shims scrape deep gashes into anodized aluminum and finished padlock bodies, triggering disproportionate pushback from corporate clients over visible cosmetic scarring; softer aluminum shims avoid marring the finish.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), advising aluminum shims or scored soda-can metal cut with TSA-legal folding scissors instead of steel shims because "Corporate America can be twitchy about how things look." ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-362` — door_alarm_sensor_bypass_demos (`PRIMARY`)
+- **DON'T:** DO NOT haul RFID cloning gear into a lightweight survey folder when a search pole and taped magnets handle door-sensor demos.
+- **WHEN:** Touring alarmed badge-controlled doors with executives during a physical security site survey.
+- **WHY:** Packing bulky electronic cloning rigs weighs down a survey binder, whereas locating the magnetic door sensor with a search pole and masking it with a taped magnet lets you open an alarmed door unnoticed and peel the tape to sound the alarm immediately.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), keeping Proxmark electronics in his laptop kit while carrying only a magnetic search pole and white/black taped magnets to silently mask door reed sensors and trigger alarms on cue during tours. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-363` — site_survey_hand_tool_selection (`PRIMARY`)
+- **DON'T:** DO NOT pack full-size hammers, large screwdrivers, or heavy mechanic bit sets into a site-survey consulting toolkit.
+- **WHEN:** Assembling travel hand tools for physical security walkthroughs and card-reader mounting inspections.
+- **WHY:** Full-size demolition tools bloat a travel kit for tasks you should not perform unasked; a pocket bit holder with specific tamper bits (like spanner #6) exposes loose card readers, while maintenance can supply heavy tools if the client explicitly authorizes destructive testing.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), carrying only a tiny bit holder with targeted bits like a spanner #6 for wall card readers and noting that if a client actually requests destructive testing, the client can fetch a hammer or large screwdriver from maintenance. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-364` — physical_forensics_documentation (`PRIMARY`)
+- **DON'T:** DO NOT shoot in-situ physical security defect or forensic evidence photos without placing an evidence ruler in the frame.
+- **WHEN:** Photographing physical hardware gaps, key profiles, or forensic evidence on site for assessment reports.
+- **WHY:** Close-up photographs without an in-frame scale reference cannot be accurately measured after leaving the building, rendering key decoding, clearance checks, and forensic measurements unusable.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), emphasizing that he always carries a small straight-edge evidence ruler specifically for in-situ photographs and forensic documentation. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-365` — covert_entry_attack_prioritization (`PRIMARY`)
+- **DON'T:** DO NOT treat single-pin lockpicking as a primary entry method in physical penetration tests or threat models.
+- **WHEN:** Planning covert building entry tactics or prioritizing physical security defenses for commercial sites.
+- **WHY:** Real covert entry teams almost never waste time single-pin picking door cylinders when exposed hinge pins, un-deadlocked latches, and sensor bypasses grant entry in seconds without cylinder manipulation.
+- **PROOF:** DeviantOllam on freeCodeCamp Talks ("Tactics of Physical Pen Testers"), stating that pin manipulation with lockpicks is roughly the ninth item on his covert entry team's list of tactics and debunking the myth that physical pentesters rely on picking doors at 2 AM. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-377` — physical_pentest_entry_triage (`PRIMARY`)
+- **DON'T:** NEVER start a covert physical entry attempt by picking pin-tumbler locks before checking hinges, latch fitment, door gaps, and REX sensors for faster bypasses.
+- **WHEN:** When conducting authorized physical penetration tests or red-team entries against locked commercial buildings.
+- **WHY:** Picking pins at a threshold consumes minutes of exposed dwell time and fails against well-pinned cylinders, whereas latch slipping, hinge-pin removal, crash-bar reach-through, and REX triggers routinely defeat the surrounding door hardware in seconds.
+- **PROOF:** Deviant Ollam (Wild West Hackin' Fest / SANS Offensive Operations) notes that pin-tumbler lockpicking is roughly "the ninth thing on the list" used on real covert entry ops and cites career locksmith Keith's daily field kit, which relied on latch-slipping tools like a Carolina roller rather than picks. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-378` — covert_entry_electronic_lock_timing (`PRIMARY`)
+- **DON'T:** DO NOT push or pull on a mag-locked or electric-strike door during a REX bypass until you hear the solenoid or electromagnet audibly release.
+- **WHEN:** When triggering an interior REX sensor from outside a locked badge-controlled door using cold duster gas or warm vapor clouds.
+- **WHY:** Prematurely pulling or rattling an energized mag lock or solenoid strike creates loud mechanical noise that alerts nearby staff without opening the door, whereas waiting for the distinct release click confirms the vapor has reached the sensor and enables a clean, silent entry.
+- **PROOF:** Deviant Ollam (freeCodeCamp Talks) describes Dave and Ben Ten's REX bypass technique where Dave blows a sub-ohm vape cloud through the door gap and specifically listens to hear the solenoid/electromagnet trigger before touching the door. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-380` — network_closet_physical_perimeter (`PRIMARY`)
+- **DON'T:** DO NOT house routers, switches, or core network gear with accessible console ports behind standard drywall and unhardened interior doors.
+- **WHEN:** When designing or auditing physical security boundaries for data closets, IDF/MDF rooms, and enterprise network infrastructure.
+- **WHY:** Careful network segmentation and logical access controls become meaningless if a physical intruder can defeat cheap drywall or Home Depot-grade doors and plug console cables directly into the underlying network hardware.
+- **PROOF:** Deviant Ollam (SANS Offensive Operations webcast) emphasizes from his sysadmin background that physical access allowing an attacker to plug console cables into network gear compromises the entire environment regardless of logical security, undermining network defenses via cheap walls and doors. ([source](https://www.youtube.com/watch?v=raBMFqZRB0s))
+
+### `SEC-381` — door_hinge_retrofits (`PRIMARY`)
+- **DON'T:** DO NOT leave conventional door hinges with standard screws during a security retrofit on the assumption that upgrading hinges requires buying new hardware and rehanging every door.
+- **WHEN:** Retrofitting physical security onto existing doors that have conventional hinges without security studs or non-removable pins.
+- **WHY:** Standard hinges can be defeated by removing hinge pins or screws, whereas swapping two existing screws per hinge for ~$2 jamb pins converts a conventional hinge into a security hinge without rehanging the door.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 2): practitioner recommends replacing two screws per conventional hinge with ~$2 jamb pins to create a security hinge without buying new hinges or rehanging doors. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-388` — after_hours_deadbolt_usage (`PRIMARY`)
+- **DON'T:** DO NOT leave an installed interior thumb-turn deadbolt unlocked overnight in a closed, low-occupancy building out of misplaced fear of violating fire egress rules.
+- **WHEN:** Locking up a low-occupancy commercial or office facility at night (such as 3:00 AM after hours) when a deadbolt is already mounted on the exit door.
+- **WHY:** Leaving the deadbolt unthrown leaves only the panic latch holding the door, letting an attacker trip the interior crash bar or exit paddle through the door gap when throwing the thumb-turn deadbolt is code-compliant in a low-occupancy building.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 3): nighttime 3:00 AM penetration of a low-occupancy structure where the facility failed to set an existing thumb-turn deadbolt right on the door. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-392` — rex_solenoid_audio_confirmation (`PRIMARY`)
+- **DON'T:** DO NOT yank or push an electromagnetically locked door immediately after injecting a vapor cloud without first listening for the solenoid or maglock to release.
+- **WHEN:** Executing a covert REX-sensor thermal bypass with vape vapor or compressed gas on an electronically controlled door.
+- **WHY:** Thermal clouds take a moment to drift into the REX sensor's field of view and trip the relay; pulling the door while the electromagnet is still energized creates noise and suspicion, whereas waiting for the audible solenoid release confirms entry.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): Dave blowing a sub-ohm e-cig cloud through a door gap while waiting and listening for the audible solenoid click before opening the unlocked door. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-394` — opsec_recon_authorization (`PRIMARY`)
+- **DON'T:** DO NOT run port scans or lock-checking probes against external networks or hosts without explicit authorization
+- **WHEN:** When testing security controls or exploring unfamiliar external networks and hosts.
+- **WHY:** Just like rattling doors and testing windows on a house, unauthorized network probing triggers defensive alarms and legal escalation.
+- **PROOF:** Shatter (DEF CON 9, "FAQ The Newbies") analogizing unauthorized port scans to casing and rattling a homeowner's locks and windows, leading to police involvement. ([source](https://www.youtube.com/watch?v=Fq_ua1tmZEo))
+
+### `SEC-395` — network_retaliation_collateral (`PRIMARY`)
+- **DON'T:** NEVER launch packet floods or denial-of-service attacks across shared Internet paths over online disputes
+- **WHEN:** When provoked during online arguments on chat networks like IRC or tempted to retaliate against a remote host.
+- **WHY:** Floods traversing multiple hops saturate intermediate operators' routers at their expense, causing collateral outages and legal backlash.
+- **PROOF:** Shatter (DEF CON 9, "FAQ The Newbies") noting that flooding a target five hops away ties up three intermediate operators' systems on their dime and brings backlash. ([source](https://www.youtube.com/watch?v=Fq_ua1tmZEo))
+
+### `SEC-401` — enterprise_patch_adoption (`PRIMARY`)
+- **DON'T:** DO NOT assume users or embedded devices apply critical runtime security patches within weeks of vendor release
+- **WHEN:** When estimating fleet exposure windows or threat models after a major Java security update ships.
+- **WHY:** Empirical telemetry shows 93% of users stay unpatched a month post-release—often up to a year—and Java Cards lack clear update paths.
+- **PROOF:** Brian Gorenc (Black Hat USA 2013) citing a Websense study showing 93% of Java users unpatched one month post-release alongside 1.4 billion annual Java Cards with unclear patching. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-402` — vulnerability_audit_prioritization (`PRIMARY`)
+- **DON'T:** DO NOT allocate Java security auditing or hardening effort evenly across all fifty-plus architectural subcomponents
+- **WHEN:** When prioritizing a large multi-component runtime architecture for security auditing or attack-surface reduction.
+- **WHY:** Half of all remotely exploitable vulnerabilities cluster in five components—Deployment, 2D, Libraries, JavaFX, and AWT—wasting uniform effort.
+- **PROOF:** Brian Gorenc and Jasiel Spelman (Black Hat USA 2013) analyzing 120+ Java bugs (2011-2013) and finding five components produced 50% of remotely exploitable flaws. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-403` — patch_regression_assumption (`PRIMARY`)
+- **DON'T:** NEVER assume a single vendor patch release eliminates future vulnerabilities in historically defect-heavy components
+- **WHEN:** When evaluating residual risk in Java Deployment or 2D subsystems immediately after a quarterly patch.
+- **WHY:** Deployment and 2D required fixes in every single release from 2011 to 2013, including double-digit flaws in one patch, proving persistent fragility.
+- **PROOF:** Brian Gorenc and Jasiel Spelman (Black Hat USA 2013) showing Java Deployment and 2D had patched bugs in every single release, with double-digit flaws in February 2013. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-404` — cvss_privilege_calibration (`PRIMARY`)
+- **DON'T:** DO NOT accept vendor CVSS severity scores for client-side applets without checking the assumed user privilege level
+- **WHEN:** When triaging remediation or comparing vulnerability severity using vendor-published risk matrices.
+- **WHY:** Scoring applets assuming administrative privileges inflates severity ratings compared to standard least-privilege desktop deployments.
+- **PROOF:** Brian Gorenc (Black Hat USA 2013) noting Oracle's risk matrix assumes administrative privileges for applet/Web Start CVSS scoring even though most users do not run as admin. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-408` — java_component_attack_surface_triage (`PRIMARY`)
+- **DON'T:** DO NOT deprioritize Java 2D, Sound, JavaFX, or Deployment components during security audits and patching.
+- **WHEN:** When triaging attack surface and vulnerability backlogs across Java runtime installations.
+- **WHY:** Zero-day submissions heavily cluster in these components, yielding 36% of ZDI Java bugs with CVSS >= 9 (9.28 average) and active exploitation in the wild.
+- **PROOF:** Black Hat USA 2013 ('Java Every-Days: Exploiting Software Running on 3 Billion Devices'): ZDI zero-day submissions clustered in 2D, Sound, JavaFX, Deployment, and libraries, with 36% scoring CVSS >= 9 (9.28 avg). ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
+
+### `SEC-409` — conference_venue_compliance (`PRIMARY`)
+- **DON'T:** NEVER prepare or distribute unlicensed food during a conference panel without clearing health codes and hotel contracts.
+- **WHEN:** When organizing live stunts, giveaways, or audience hospitality at hotel-hosted security conferences.
+- **WHY:** Serving unpermitted food violates local health regulations and breaches hotel catering exclusivity contracts, forcing last-minute cancellations or venue penalties.
+- **PROOF:** DEF CON Comedy Jam Part VII (Fail Panel): Panelists had to halt a multi-year live waffle-making tradition after discovering it violated health codes and DEF CON's hotel contract. ([source](https://www.youtube.com/watch?v=KmDvrxo2SmM))
+
+### `SEC-410` — vulnerability_management_cvss_triage (`PRIMARY`)
+- **DON'T:** NEVER drive vulnerability remediation SLAs solely off CVSS High or Critical severity scores.
+- **WHEN:** When prioritizing patch backlogs across enterprise servers and software stacks with limited engineering capacity.
+- **WHY:** Roughly 88% of NVD vulnerabilities that are never attacked are scored High or Critical, wasting scarce remediation bandwidth while active threats remain unpatched.
+- **PROOF:** Black Hat ('Those Don't Matter! Effective Prioritization Through Exploit Prediction'): Kenna/Cyentia NVD analysis found ~88% of vulnerabilities that are never attacked carry High or Critical CVSS scores. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-411` — vulnerability_remediation_window_planning (`PRIMARY`)
+- **DON'T:** DO NOT assume multi-month patching grace periods after a high-risk CVE is publicly disclosed.
+- **WHEN:** When setting patch turnaround timelines for exposed production systems after CVE publication.
+- **WHY:** Empirical telemetry shows exploits are released into the wild within an average two-week window around CVE publication, leaving minimal time before active compromise.
+- **PROOF:** Black Hat ('Those Don't Matter! Effective Prioritization Through Exploit Prediction'): Kenna and Cyentia Institute telemetry showed exploits release into the wild within an average 2-week window around CVE publication. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-412` — cve_volume_exhaustion_triage (`PRIMARY`)
+- **DON'T:** NEVER attempt uniform remediation across every newly issued CVE after MITRE's CNA expansion.
+- **WHEN:** When managing enterprise vulnerability intake following distributed CNA CVE numbering spikes.
+- **WHY:** Distributed CNAs sharply inflate total CVE volume, yet only ~2% of vulnerabilities face real exploitation, causing remediation queues to stall on irrelevant noise.
+- **PROOF:** Black Hat ('Those Don't Matter! Effective Prioritization Through Exploit Prediction'): Kenna/Cyentia research showed distributed CNAs spiked CVE counts while only ~2% of named vulnerabilities actually matter. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-413` — microcode_sidechannel_blanket_patching (`PRIMARY`)
+- **DON'T:** DO NOT mandate blanket microcode and full-stack patching for side-channel flaws without risk triage.
+- **WHEN:** When responding to multi-layer CPU/hardware vulnerabilities like Meltdown and Spectre across heterogeneous servers.
+- **WHY:** Microcode and multi-layer updates impose heavy operational complexity across the stack, consuming engineering time needed to remediate actively exploited threats.
+- **PROOF:** Black Hat ('Those Don't Matter! Effective Prioritization Through Exploit Prediction'): Speakers cited Meltdown and Spectre microcode/stack patching as infeasible to fix universally across modern servers under real time constraints. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-414` — vulnerability_signal_filtering (`PRIMARY`)
+- **DON'T:** NEVER route raw vulnerability scanner telemetry straight into remediation queues without exploit-prediction filtering.
+- **WHEN:** When operating enterprise vulnerability sensor networks with constrained security analyst headcount.
+- **WHY:** Raw sensor output mirrors high-noise IDS false positives, drowning scarce analysts in non-actionable alerts and delaying fixes for genuine exposures.
+- **PROOF:** Black Hat ('Those Don't Matter! Effective Prioritization Through Exploit Prediction'): Speakers equated unfiltered vulnerability sensor data to un-tuned IDS alert floods overwhelming limited security teams. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-415` — vuln_prioritization_recency_trap (`PRIMARY`)
+- **DON'T:** DO NOT prioritize vulnerability remediation solely by CVE publication recency or focus exclusively on newly released patches.
+- **WHEN:** When triaging enterprise vulnerability backlogs and allocating limited patching capacity across production assets.
+- **WHY:** Focusing only on newly disclosed vulnerabilities misses the large body of older, actively exploited CVEs (such as 2014–2015 flaws still exploited years later and 2017 CVEs topping 2018 exploitation counts), leaving core attack paths unpatched.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 3), reporting 2018 exploitation data where the most exploited vulnerability was from 2017 while 2014–2015 vulnerabilities continued driving daily threats. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-416` — vuln_exploit_timeline_sla (`PRIMARY`)
+- **DON'T:** DO NOT use the ~55-day aggregate median time-to-exploit as a uniform patching SLA or assumed safe grace period across all CVEs.
+- **WHEN:** When defining enterprise remediation deadlines and patch-window SLAs measured from CVE publication dates.
+- **WHY:** Aggregate time-to-first-exploit hides extreme spread across vulnerabilities: real-world exploitation events routinely occur on the day of publication or even before public release, leaving SLA-bound defenders exposed well before 55 days elapse.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 3), showing that release-to-first-exploitation spans from pre-disclosure and release day around a ~55-day overall median. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-417` — vuln_vendor_stratification (`PRIMARY`)
+- **DON'T:** DO NOT apply a single coarse vendor-level release-to-exploit policy to Microsoft vulnerabilities the way you might for Apple or Mozilla.
+- **WHEN:** When stratifying vulnerability remediation policies and exploit timelines by software vendor or product family.
+- **WHY:** While Apple and Mozilla vulnerabilities exhibit slower release-to-exploitation timelines in the wild, Microsoft vulnerabilities span the entire timeline spectrum and fail to separate exploited from benign CVEs without deeper vulnerability-level data.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 3), contrasting clear release-to-exploit separation in Apple and Mozilla against wide, unseparated spread across Microsoft vulnerabilities. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-418` — vuln_severity_slice_granularity (`PRIMARY`)
+- **DON'T:** DO NOT rely on coarse 'Critical'-only severity slicing—even with real-time dynamic feeds—as a sufficient vulnerability remediation policy.
+- **WHEN:** When automating dynamic vulnerability queues to decide which findings enter immediate remediation workflows.
+- **WHY:** Real-time feeds filtered merely by broad severity buckets like 'Critical' lack the per-vulnerability feature granularity required to distinguish actively exploited flaws from unexploited ones, misallocating scarce remediation time.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 3), explaining why dynamic real-time 'Critical' slicing still lacks per-vulnerability granularity to target exploited threats efficiently. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-419` — vuln_scoring_empirical_validation (`PRIMARY`)
+- **DON'T:** DO NOT deploy intuition-driven internal vulnerability scoring rubrics into production without validating them against exploitation telemetry.
+- **WHEN:** When building custom risk-scoring formulas based on assumed attacker payoff or box-level reachability.
+- **WHY:** Human intuitions about the exploitation process frequently diverge from real-world attacker behavior; unvalidated scoring rules prioritize theoretical risk over vulnerabilities that actually trigger exploitation events in production environments.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 4), noting that internal heuristics around attacker gain and host reachability are intuition-based and must be confirmed against 13M-asset / ~3B-vulnerability and exploit-event datasets. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-420` — vuln_detection_telemetry_feedback (`PRIMARY`)
+- **DON'T:** DO NOT evaluate vulnerability remediation programs using scanner inventories alone without joining detection-and-response attack telemetry.
+- **WHEN:** When assessing whether a prevention or patch-prioritization strategy is actually stopping real-world compromises.
+- **WHY:** Vulnerability scan datasets cannot tell you which flaws attackers actively exploit; siloing detection-and-response signals (IDS triggers, reversed malware, emerging-threat attacks) away from vulnerability management leaves remediation efficacy unmeasurable.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 4), pairing 13M-asset / ~3B-vulnerability data with ReversingLabs malware submissions, AlienVault/IDS triggers, and Proofpoint Emerging Threats attack events. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-421` — vuln_coverage_efficiency_tradeoff (`PRIMARY`)
+- **DON'T:** DO NOT optimize vulnerability prioritization for coverage alone without simultaneously measuring remediation efficiency.
+- **WHEN:** When tuning prioritization thresholds under finite operational patch windows across large asset fleets.
+- **WHY:** Chasing high coverage of exploited CVEs without tracking efficiency causes teams to waste scarce patch windows remediating unexploited vulnerabilities, exhausting engineering capacity while still risking gaps in true threat coverage.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 4), using Jay's robot-lawnmower analogy where mowing your neighbor's yard represents wasted remediation effort alongside missing parts of your own lawn. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-422` — vuln_remediation_retrospective_window (`PRIMARY`)
+- **DON'T:** DO NOT evaluate whether a vulnerability prioritization strategy selected the right fixes before a ~6-month retroactive observation window.
+- **WHEN:** When conducting post-patch reviews to measure coverage and lead-time adequacy of a vulnerability prioritization model.
+- **WHY:** Exploitation events and patching lead-time outcomes surface asynchronously after release; premature short-term audits misjudge model coverage because you can only verify retroactively ~6 months out whether prioritized flaws became active threats.
+- **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 4), explaining that whether patched vulnerabilities matched actual threats with enough lead time is only known retroactively ~6 months later. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
 ### `SEC-131` — input_handling_logging (`ENCYC`)
 - **DON'T:** DO NOT evaluate untrusted log strings as dynamic directory or naming lookups (such as JNDI/LDAP) inside logging frameworks.
 - **WHEN:** Application logging pipelines that record user-controlled strings using frameworks with active lookup interpolation.
@@ -1999,7 +2437,7 @@
 - **WHY:** Browsers automatically attach session cookies to cross-origin requests from hidden forms, image tags, or scripts, allowing a malicious site to abuse the server's trust in the user's browser.
 - **PROOF:** CSRF exploits force authenticated users' browsers to submit unintended state-changing or data-leaking requests without user knowledge. ([source](https://en.wikipedia.org/wiki/Cross-site_request_forgery))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (17)
 
 ### `SEC-137` — password_policy (`PRIMARY`)
 - **DON'T:** DO NOT enforce rigid password complexity and expiration policies that sacrifice human memorability for theoretical guessing resistance.
@@ -2030,3 +2468,75 @@
 - **WHEN:** Drafting external or internal post-incident disclosures and threat-model reviews after a breach or outage.
 - **WHY:** Blaming routine compromises on an imaginary elite adversary masks mundane defensive failures—such as missing baseline patching or exposed services—and misleads engineers and stakeholders about the actual threat model they failed against.
 - **PROOF:** HN veteran FearNotDaniel in the Gitbook Breached thread critiquing how incident reports routinely claim attacks were 'sophisticated, highly targeted' when companies are hit by script kiddies running random exploits or DDoS. ([source](https://news.ycombinator.com/item?id=50354336))
+
+### `SEC-349` — pacs_dos_repair_pretext (`PRIMARY`)
+- **DON'T:** NEVER grant an unverified technician wearing an integrator's logo shirt access to a malfunctioning badge door immediately after an unexplained 15-20 minute access-control outage.
+- **WHEN:** When security guards or staff respond to a sudden, localized badge-reader denial-of-service failure at a critical doorway.
+- **WHY:** Attackers who have implanted a reader sniffer deliberately DoS the door for 15-20 minutes to frustrate guards, then walk up in a matching integrator shirt offering to "fix" the trouble while gaining escorted access.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") describes denying service to a sniffed door for 15-20 minutes until guards are frustrated, then arriving in an integrator-logo shirt as the pretext repairman. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-351` — social_engineering_uniform_pretext (`PRIMARY`)
+- **DON'T:** NEVER verify cash-in-transit couriers, delivery drivers, or infrequent maintenance vendors like elevator technicians solely by uniform, work gear, or casual "I belong here" demeanor.
+- **WHEN:** When front-desk staff, retail managers, or guards handle cash pickups, vendor check-ins, or back-of-house maintenance access.
+- **WHY:** Rarely seen contractors (such as semiannual elevator repair techs) and actors wearing improvised gear (like a weight belt, airsoft rig, or matching vendor hat) blend into routine background noise and bypass challenge completely.
+- **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") cites a $75,000 Oklahoma Walmart fake-Loomis heist, an Alabama beer thief in a matching hat, and the semiannual elevator repair technician pretext. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-352` — physical_pentest_elevator_pretext (`PRIMARY`)
+- **DON'T:** DO NOT assume an elevator emergency phone routes to an external vendor like Otis when running a technician pretext.
+- **WHEN:** Pressing an elevator emergency phone button during an on-site contractor pretext inside a target building.
+- **WHY:** Many building e-phones terminate at an internal security desk extension rather than an off-site elevator service, often showing only generic "elevator" caller ID; expecting a third-party call center catches an unprepared operator off guard when local security answers and cannot identify your shaft.
+- **PROOF:** SANS Institute talk "You’re Probably Not Red Teaming (And Usually I’m Not, Either)" (SANS ICS Summit 2018), where the speaker triggered an e-phone expecting an Otis line, reached an internal security guard named Kevin whose phone display only read "elevator", and used a three-step location check to expose that security could not tell which elevator was calling. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-354` — physical_security_site_survey_demos (`PRIMARY`)
+- **DON'T:** DO NOT rely on expensive specialized gear or long written reports to prove risk during a 30-second executive walkthrough.
+- **WHEN:** Walking a client facility during an announced site-survey consultation with time-constrained executives.
+- **WHY:** Executives dismiss exotic equipment by arguing they do not face "million-dollar" threat actors and will not read a lengthy report in the hallway, whereas cheap bypass tools prove realistic exposure in seconds.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), explaining how a traveler hook, mini knife, and chopped-down door shims rapidly open poorly fitted strike-plate doors to deliver a 30-second executive highlight reel where high-end gear gets dismissed. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-357` — common_key_impact_demos (`PRIMARY`)
+- **DON'T:** DO NOT pick server racks, filing cabinets, or access control panels on a walkthrough before testing common default keys.
+- **WHEN:** Demonstrating physical access risks on server cabinets, access control panels, or filing cabinets during a client consultation.
+- **WHY:** Picking locks makes entry look like a specialized skill, whereas opening enclosures with standard hooligan keys bought openly on eBay or Amazon proves to clients that anyone can walk in with zero skill.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), showing his hooligan keyset sourced from eBay and Amazon alongside comb picks and wafer jigglers so clients can try opening their own server racks and access panels without lockpicks. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-361` — consulting_kit_optics_management (`PRIMARY`)
+- **DON'T:** DO NOT pull out duplicate lockpick sets or flashy tactical jackknife pick tools during a routine client site survey.
+- **WHEN:** Conducting an announced physical security walkthrough alongside corporate executives or facility staff.
+- **WHY:** Flashing tactical or specialized lockpicking gadgets reinforces the misconception that breaches require rare spycraft and unsettles cautious clients, while delivering far less convincing proof than simple bypass tools.
+- **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), noting he keeps lockpick sets out of his walkthrough binder and never uses a Kickstarter jackknife pick tool on consultations so he does not appear overly specialized or flashy. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-379` — covert_entry_rex_operational_opsec (`PRIMARY`)
+- **DON'T:** DO NOT discharge repeated vapor or aerosol duster clouds through a door gap into an interior space without first confirming the area behind the door is unoccupied.
+- **WHEN:** When using smoke, vape, or compressed-gas REX bypasses on opaque doors or during demonstrations in active facilities.
+- **WHY:** Visible plumes of vapor or smoke pouring through door gaps immediately alarm occupants inside—who perceive a fire, chemical spill, or active intrusion—destroying covert cover and provoking an immediate security response.
+- **PROOF:** Deviant Ollam (freeCodeCamp Talks) recounts an incident where multiple participants kept firing REX vapor clouds through a staff-area door until staff inside saw smoke coming through the door and panicked. ([source](https://www.youtube.com/watch?v=VJ4FDOw9NcI))
+
+### `SEC-393` — pentest_venue_smoke_opsec (`PRIMARY`)
+- **DON'T:** NEVER repeatedly test visible smoke, vape, or compressed-gas REX bypasses on live doors bordering staff-occupied areas at your own training venue or active assessment site.
+- **WHEN:** Running physical security training classes or live red-team exercises near occupied employee workspaces.
+- **WHY:** Repeatedly blasting visible vapor clouds through doors bordering staff areas alarms employees who see unexplained smoke entering the room, causing staff panic and burning operational cover.
+- **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): Dirty Derby class incident where repeated vapor-cloud REX testing on a staff-area door alarmed staff ("what's the smoke coming through the door"), illustrating the "don't shit where you eat" rule. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-396` — conference_social_etiquette (`PRIMARY`)
+- **DON'T:** NEVER try to prove technical credibility at security conferences by confronting, mocking, or baiting veteran attendees
+- **WHEN:** When attending hacker conventions like DEF CON for the first time and wanting to impress established practitioners.
+- **WHY:** Aggressive posturing alienates peers, escalates into physical altercations and venue ejection, and gets you permanently shunned.
+- **PROOF:** Shatter (DEF CON 9, "FAQ The Newbies") recounting an attendee at 4 AM who mocked veterans, escalated confrontations until ejected, and had his photo posted as a warning. ([source](https://www.youtube.com/watch?v=Fq_ua1tmZEo))
+
+### `SEC-397` — conference_listening_opsec (`PRIMARY`)
+- **DON'T:** DO NOT boast or dominate conversations in practitioner circles before quietly observing who is in the room
+- **WHEN:** When entering social or technical discussions with unfamiliar peers at security conventions or meetups.
+- **WHY:** Speaking before listening risks offending influential researchers you have not identified, permanently burning future collaboration.
+- **PROOF:** Shatter (DEF CON 9, "FAQ The Newbies") warning newbies to keep their mouths shut and observe first because offending an unrecognized peer burns valuable relationships. ([source](https://www.youtube.com/watch?v=Fq_ua1tmZEo))
+
+### `SEC-398` — speaker_boundary_etiquette (`PRIMARY`)
+- **DON'T:** DO NOT crowd, touch, or demand immediate attention from security researchers during private talks or late off-hours
+- **WHEN:** When spotting well-known speakers or practitioners in convention lobbies, hallways, or social spaces at odd hours.
+- **WHY:** Demanding time or violating physical boundaries during private moments causes immediate rejection, blocking future rapport.
+- **PROOF:** Shatter (DEF CON 9, "FAQ The Newbies") describing two attendees harassing a speaker at 4 AM with unwanted touching and demands to talk until told to leave. ([source](https://www.youtube.com/watch?v=Fq_ua1tmZEo))
+
+### `SEC-399` — online_conflict_escalation (`PRIMARY`)
+- **DON'T:** NEVER treat insults or arguments in text chat or IRC as emergencies warranting network-level retaliation
+- **WHEN:** When someone provokes or insults you inside an online chat channel, IRC network, or technical forum.
+- **WHY:** Overreacting to ephemeral text banter starts prolonged online wars and motivates reckless attacks whose real-world fallout outweighs the slight.
+- **PROOF:** Shatter (DEF CON 9, "FAQ The Newbies") contrasting cerebral IRC banter with destructive multi-year chat wars and impulsive packet attacks over trivial insults. ([source](https://www.youtube.com/watch?v=Fq_ua1tmZEo))

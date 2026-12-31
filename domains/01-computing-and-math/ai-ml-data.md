@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`288` constraints)
+# AI, Machine Learning & Data Science (`318` constraints)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (149)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (153)
 
 ### `AIML-001` — agent_cot_monitoring (`PRIMARY`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -833,6 +833,30 @@
 - **WHY:** A ~9% per-document false-positive rate compounds geometrically over repeated evaluations across a term, converting occasional statistical noise into near-certain false accusations against innocent human writers.
 - **PROOF:** HN practitioner George83728 in '33-46% of workers on MTurk used LLMs in a text production task' highlighted that a 9% false-positive rate falsely flags ~1 in 11 human texts, guaranteeing virtually every innocent student gets falsely accused at least once over a semester. ([source](https://news.ycombinator.com/item?id=36326956))
 
+### `AIML-289` — llm_fine_tuning_knowledge_injection (`PRIMARY`)
+- **DON'T:** DO NOT fine-tune an LLM to memorize new facts or internal company wiki docs that the base model does not already know.
+- **WHEN:** Adapting a pre-trained LLM to answer questions over proprietary documentation, internal wikis, or post-cutoff factual knowledge.
+- **WHY:** Unfamiliar factual examples are absorbed slowly into weights, causing the model to learn confident phrasing faster than content and leak ungrounded facts into unrelated answers as increased hallucinations.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained"), citing a 2024 Google paper (transcribed as Deckard/GAC man) showing fine-tuning on unknown facts increases hallucination and overconfidence. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-291` — llm_fine_tuning_catastrophic_forgetting (`PRIMARY`)
+- **DON'T:** NEVER aggressively fine-tune a general foundation model on a narrow task while assuming its broad out-of-domain capabilities stay intact.
+- **WHEN:** Running gradient updates or LoRA specialization on a general-purpose model for a single narrow production workflow.
+- **WHY:** Specialization comes directly out of the model's general capability via catastrophic forgetting—the harder weights are pushed toward your narrow task distribution, the more baseline reasoning and general skill the model loses elsewhere.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained") breakdown of the three core fine-tuning failure modes, highlighting catastrophic forgetting. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-292` — llm_fine_tuning_safety_regression (`PRIMARY`)
+- **DON'T:** NEVER deploy a fine-tuned model without re-running safety and refusal evaluations, even if you trained exclusively on benign, innocent data.
+- **WHEN:** Running supervised fine-tuning on an aligned LLM (including through managed endpoints like OpenAI's fine-tuning API) with custom or benign datasets.
+- **WHY:** Safety alignment is fragile to gradient updates: even innocent training examples measurably degrade refusal behavior, and adversarial fine-tuning with as few as 10 examples for under $0.20 can strip GPT-3.5 guardrails.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained"), citing a 2023 Princeton paper that jailbroke GPT-3.5 via OpenAI's fine-tuning API with 10 adversarial examples under 20 cents and showed innocent-data alignment degradation. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-306` — llm_factual_verification (`PRIMARY`)
+- **DON'T:** NEVER publish or act on unverified LLM factual claims about dates, distances, or historical firsts as ground truth.
+- **WHEN:** Generating factual responses from general-purpose LLMs trained on uncurated web scrapes such as Reddit and Wikipedia.
+- **WHY:** Models trained on noisy, error-prone web corpora blend plausible syntax with false facts—such as substituting Mars's 54 million km distance for the Moon's or fabricating historical milestones—producing confident nonsense.
+- **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") citing Google Bard's launch hallucination on JWST taking the first exoplanet photo (actually 2004) and ChatGPT/Bing 54M km Moon distance errors. ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
 ### `AIML-032` — exploratory_data_analysis (`ENCYC`)
 - **DON'T:** NEVER rely solely on summary descriptive statistics or Pearson correlation coefficients to model data without inspecting graphical plots.
 - **WHEN:** Exploratory data analysis and regression modeling before choosing a linear model or interpreting correlation coefficients.
@@ -899,7 +923,7 @@
 - **WHY:** Shared non-stationarity (unit roots) or multiplication by a common lurking factor (such as price level) forces both series to co-move over time, producing statistically significant linear regression evidence between causally unrelated variables.
 - **PROOF:** Time-series econometrics establishes that any two nominal economic variables exhibit spurious regression because each equals a real variable multiplied by the common price level, creating linear correlation with zero causal link. ([source](https://en.wikipedia.org/wiki/Spurious_relationship))
 
-## Tier A — Empirical Failure Modes & Postmortems (125)
+## Tier A — Empirical Failure Modes & Postmortems (151)
 
 ### `AIML-123` — bi_dashboard_adoption (`PRIMARY`)
 - **DON'T:** Do not build permanent, ongoing user-facing analytics dashboards before validating recurring analytical demand via one-off analyses or raw data exports.
@@ -1602,6 +1626,162 @@
 - **WHEN:** Auditing crowdsourced datasets (e.g. MTurk) or filtering future web crawls to exclude synthetic LLM-generated text.
 - **WHY:** First-party classifiers lack reliable statistical separation, and even perfect output logging by one provider leaves outputs from rival closed and open-weight models completely unflagged in mixed text corpora.
 - **PROOF:** HN practitioner kmeisthax in '33-46% of workers on MTurk used LLMs in a text production task' noted OpenAI's own classifier was too weak to rely on stylometric watermarking and that competing models (LLaMA, BLOOM, StableLM, CerebrasGPT, BERT) defeat any single-vendor output archive. ([source](https://news.ycombinator.com/item?id=36326956))
+
+### `AIML-290` — llm_fine_tuning_volatile_data (`PRIMARY`)
+- **DON'T:** NEVER bake fast-changing data such as active codebases or weekly-changing operational policies into fine-tuned model weights.
+- **WHEN:** Building AI coding assistants over active repositories or support agents governed by policies that change weekly.
+- **WHY:** Weights freeze knowledge at training time so a fine-tune built on Monday is stale by Thursday, forcing expensive retraining cycles, whereas RAG updates behavior immediately when the database changes and yields citations.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained"), citing Sourcegraph's public post on why Cody refuses to fine-tune on codebases and DoorDash fine-tuning tone while keeping weekly-changing driver policies in RAG. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-293` — llm_eval_driven_fine_tuning (`PRIMARY`)
+- **DON'T:** NEVER start a fine-tuning training run before building an evaluation dataset that quantitatively scores model outputs.
+- **WHEN:** Transitioning an LLM application from prompt engineering to custom weight tuning on domain examples.
+- **WHY:** Without a pre-built eval set to score inputs against ground-truth expectations, you cannot distinguish genuine task improvement from hallucination, formatting drift, or safety regression, turning every training run into unmeasurable guesswork.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained") operational rule: "Build the eval set before you train. Without one, every training run is vibes." ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-294` — llm_fine_tuning_minimum_dataset_threshold (`PRIMARY`)
+- **DON'T:** DO NOT initiate fine-tuning when you have fewer than 50 curated input-output examples and no automated evals.
+- **WHEN:** Early-stage LLM prototyping where prompts feel brittle and teams consider fine-tuning as a shortcut.
+- **WHY:** Below 50 high-quality examples with no eval baseline, weight updates cannot reliably encode stable behavior and instead risk overfitting, hallucination spikes, and alignment decay while wasting engineering setup compared to tighter prompting.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained") pragmatic threshold: "If you have under 50 good examples and no evals, stop. You're not ready. Prompt harder." ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-295` — llm_inference_cost_prompt_bloat (`PRIMARY`)
+- **DON'T:** DO NOT keep paying per-request token costs for long multi-page few-shot prompts on frontier models at tens of millions of monthly calls.
+- **WHEN:** Serving a stable, high-volume production task (e.g., 20 million messages/month) where repeated prompt instructions dominate API spend.
+- **WHY:** Sending long few-shot instructions on every inference call scales linearly into runaway token bills, whereas distilling or fine-tuning that prompt into a smaller model's weights cuts prompt tokens by up to 80% while preserving quality.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained"), citing Indeed's personalized job-match model at 20M messages/month cutting prompt tokens by up to 80% by fine-tuning a smaller model. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-296` — llm_realtime_latency_architecture (`PRIMARY`)
+- **DON'T:** NEVER put a general frontier LLM API or multi-step retrieval pipeline in the critical path of a sub-100ms keystroke-completion UX.
+- **WHEN:** Building real-time IDE tab-completion or inline editing features that must predict the next edit on every keystroke.
+- **WHY:** Frontier models like Claude and external retrieval hops cannot reliably respond under 100ms and are not trained on raw recent-edit prediction shapes, causing visible typing lag unless you fine-tune a dedicated low-latency model on user accept/reject loops.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained"), citing Cursor fine-tuning their own tab-completion model on accept/reject feedback to hit sub-100ms keystroke latency. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-297` — rag_and_fine_tuning_stacking_legal_ai (`PRIMARY`)
+- **DON'T:** DO NOT ship plain RAG over an untuned base model or standalone fine-tuning without retrieval in high-stakes domains like legal or financial analysis.
+- **WHEN:** Architecting domain-critical enterprise AI systems (e.g., legal case analysis or financial reporting) requiring both specialized terminology and current citations.
+- **WHY:** Plain RAG lacks deep domain intuition and terminology while standalone fine-tuning goes stale and lacks grounded references; high-stakes workflows require stacking domain post-training, tuned embeddings, and RAG for live citations.
+- **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained") citing Harvey AI stacking case-law post-training, fine-tuned embeddings, and RAG to win 97% lawyer preference over raw GPT-4. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-298` — rag_negative_space_omission_queries (`PRIMARY`)
+- **DON'T:** NEVER use top-k chunked vector RAG to detect omissions, missing requirements, or gaps between two documents.
+- **WHEN:** Auditing full documents against each other, such as finding which security requirements in a spec were omitted from release notes.
+- **WHY:** Vector similarity search only retrieves chunks that positively match query terms ("security", "requirements") and cannot retrieve the absence or gap between documents, forcing the LLM to judge from isolated snapshots instead of both complete texts.
+- **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs"), "the whole book problem" example comparing product security requirements against release notes. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-299` — rag_probabilistic_silent_failure (`PRIMARY`)
+- **DON'T:** DO NOT treat vector semantic search as guaranteed recall or overlook silent retrieval failures where the right document exists in the DB.
+- **WHEN:** Deploying RAG pipelines where user queries rely on probabilistic embedding similarity to pull relevant chunks into the prompt.
+- **WHY:** Semantic vector search is a "retrieval lottery" that can fail to surface the exact chunk containing the answer for subtle phrasing reasons; because the LLM never receives that chunk, the system suffers a silent failure despite the answer existing in the corpus.
+- **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs"), warning on "the retrieval lottery" and "silent failure" in vector semantic search. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-300` — long_context_rereading_compute_tax (`PRIMARY`)
+- **DON'T:** NEVER stuff an entire multi-hundred-page manual (~250k tokens) or dynamic data stream into the prompt on every query without caching or indexing.
+- **WHEN:** Serving repeated queries over large reference manuals (e.g., 500 pages) or dynamic data streams where prompt caching cannot keep the context static.
+- **WHY:** Brute-force long context forces the model's attention mechanism to re-process ~250k tokens on every single user query ("the rereading tax"), creating severe recurring compute cost and latency that RAG avoids by paying indexing cost once upfront.
+- **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs"), "the rereading tax" analysis on a 500-page / 250k-token manual vs. one-time RAG indexing. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-301` — rag_unnecessary_sync_complexity (`PRIMARY`)
+- **DON'T:** DO NOT build a chunking, embedding, and vector-database sync stack when your corpus fits cleanly inside a long-context window at acceptable query cost.
+- **WHEN:** Designing LLM workflows over bounded document sets where avoiding vector-to-source drift and retrieval bugs outweighs per-query token savings.
+- **WHY:** RAG adds fragile moving parts—chunking logic, embedding models, vector stores, and continuous source-to-vector synchronization—creating multiple points of failure and stale-index bugs that a direct "no-stack" long-context prompt avoids completely.
+- **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs"), "no-stack stack" comparison highlighting vector sync overhead and failure points. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-302` — llm_fine_tuning_attribution_and_cutoff (`PRIMARY`)
+- **DON'T:** NEVER rely on standalone fine-tuning when end-users require source attribution, auditability, or awareness of events past the training cutoff.
+- **WHEN:** Building enterprise decision-support assistants (e.g., retail insurance or financial news chatbots) where users must verify where answers came from.
+- **WHY:** Fine-tuned weights have a hard knowledge cutoff and cannot expose verbatim provenance for individual claims; without RAG injecting retrieved source documents into the prompt context, users lose trust, transparency, and current-event accuracy.
+- **PROOF:** IBM Technology ("RAG vs. Fine Tuning"), contrasting retail insurance and financial news source-attribution needs and the Euro 2024 cutoff failure against RAG provenance. ([source](https://www.youtube.com/watch?v=00Q0G84kq3M))
+
+### `AIML-303` — rag_vs_long_context_retrieval (`PRIMARY`)
+- **DON'T:** DO NOT rely on a 500,000-token long-context window without RAG chunk filtering to extract a single paragraph buried mid-document.
+- **WHEN:** Querying for a specific fact or paragraph located in the middle of a 2,000-page document loaded into a 500,000+ token context.
+- **WHY:** At 500,000 tokens the model's attention mechanism becomes diluted across surrounding noise, causing it to miss the buried paragraph or hallucinate details from adjacent text instead of isolating the top five relevant chunks.
+- **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs") warning on ~500,000-token attention dilution over a 2,000-page document vs. top-five chunk RAG filtering. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-304` — enterprise_scale_vector_retrieval (`PRIMARY`)
+- **DON'T:** NEVER attempt to replace a vector database retrieval layer with a million-token context window over enterprise data lakes.
+- **WHEN:** Building LLM search or QA systems over unbounded enterprise data lakes measured in terabytes or petabytes.
+- **WHY:** Even multi-million-token context windows hold only a tiny fraction of terabyte- or petabyte-scale corpora, so without a retrieval layer to filter data down, most enterprise knowledge can never enter the prompt.
+- **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs") analysis of million-token windows as a drop in the bucket against terabyte/petabyte enterprise data lakes. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-305` — bounded_global_reasoning_architecture (`PRIMARY`)
+- **DON'T:** DO NOT force chunked RAG retrieval onto bounded single-document tasks that require complex global reasoning across the whole text.
+- **WHEN:** Analyzing a specific legal contract or summarizing an entire book that fits cleanly inside the model's bounded context window.
+- **WHY:** Splitting a bounded document into isolated retrieved chunks fragments cross-document dependencies, degrades global reasoning quality, and adds unnecessary vector-stack complexity where direct long-context ingestion works better.
+- **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs") guidance contrasting legal contract analysis and book summarization in long context against RAG. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-307` — llm_prompt_sentiment_guardrails (`PRIMARY`)
+- **DON'T:** DO NOT assume an LLM will obey prompt sentiment constraints or remain consistent with its own immediately preceding sentence.
+- **WHEN:** Running automated text generation pipelines where outputs must match requested tone or maintain intra-response factual consistency.
+- **WHY:** LLMs can exhibit both sentence contradiction and direct prompt contradiction—such as outputting a harsh negative review when explicitly asked for a positive one—breaking downstream automation without output validation.
+- **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") taxonomy of sentence contradictions ("sky is blue"/"sky is green") and prompt contradictions (positive restaurant review returning "the food was terrible and the service was rude"). ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
+### `AIML-308` — llm_entity_autobiographical_hallucination (`PRIMARY`)
+- **DON'T:** NEVER trust LLM-generated biographical or employment claims about real individuals without independent primary-source verification.
+- **WHEN:** Using chatbots to look up or summarize personal career histories, affiliations, or non-celebrity biographical details.
+- **WHY:** Black-box statistical association conflates related entities or family members in training text—attributing a sibling's employer to the target person—while presenting the fabricated biography in fluent, authoritative prose.
+- **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") speaker example where an LLM falsely claimed he worked at a major Australian airline before IBM (actually his brother's job). ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
+### `AIML-309` — llm_decoding_beam_search (`PRIMARY`)
+- **DON'T:** DO NOT default to beam search decoding when your output requires low-probability, domain-specific terminology over generic phrasing.
+- **WHEN:** Configuring LLM decoding objectives (beam search vs. sampling or RL) for tasks that depend on precise, uncommon, or specialized terms.
+- **WHY:** Beam search systematically favors high-probability generic words over low-probability specific words, trading away accuracy and specificity for surface fluency and causing subtle factual or lexical drift.
+- **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") breakdown of generation method tradeoffs showing beam search favoring high-probability generic words over specific ones. ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
+### `AIML-310` — llm_prompt_context_framing (`PRIMARY`)
+- **DON'T:** NEVER omit the governing domain universe or target register (e.g., academic essay vs. creative writing) from your input prompt.
+- **WHEN:** Submitting queries whose literal wording has radically different valid answers across fictional, academic, or casual contexts.
+- **WHY:** Without explicit framing context, the LLM defaults to generic statistical priors—answering "Can cats speak English?" literally as "No" when the user implicitly meant the Garfield cartoon strip, or picking the wrong tone and factual frame.
+- **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") Garfield cartoon example ("Can cats speak English?") and academic-essay vs. creative-writing register mismatch. ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
+### `AIML-311` — llm_temperature_hallucination_control (`PRIMARY`)
+- **DON'T:** DO NOT leave the temperature parameter elevated on fact-sensitive or conservative-accuracy LLM endpoints.
+- **WHEN:** Setting generation parameters for production workflows where factual fidelity matters more than stylistic diversity or novelty.
+- **WHY:** Higher temperature increases token-sampling randomness to boost creativity and diversity, which directly widens the opportunity for the model to sample off-fact tokens and hallucinate.
+- **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") active mitigation guidance contrasting lower-temperature conservative outputs against higher-temperature hallucination risk. ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
+### `AIML-312` — llm_single_shot_formatting (`PRIMARY`)
+- **DON'T:** DO NOT rely on single-shot prompting alone when strict output structure or narrow contextual priming is required.
+- **WHEN:** Instructing an LLM to follow a specific output schema, style, or interpretation pattern across repeated production calls.
+- **WHY:** Providing only one example or instruction leaves the model's context under-primed, whereas multi-shot prompting with multiple input-output examples locks in the expected format and cuts contextual drift.
+- **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") comparison of single-shot vs. multi-shot prompting for priming desired output format and context. ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
+### `AIML-313` — llm_cutoff_and_entity_disambiguation (`PRIMARY`)
+- **DON'T:** NEVER query a base LLM for post-cutoff facts or homonymous entity identities without retrieval or explicit disambiguation.
+- **WHEN:** Asking models about recent events after their training cutoff or people/brands sharing names across unrelated industries.
+- **WHY:** Different models have different training corpora and cutoff dates, so an ungrounded query like "Who is Martin Keen?" varies wildly across models and easily confuses the IBM practitioner with the Keen Shoes founder.
+- **PROOF:** IBM Technology ("RAG vs Fine-Tuning vs Prompt Engineering") demonstration querying "Who is Martin Keen?" across models and disambiguating IBM vs. Keen Shoes. ([source](https://www.youtube.com/watch?v=zYGDpG-pTho))
+
+### `AIML-314` — rag_keyword_vs_semantic_retrieval (`PRIMARY`)
+- **DON'T:** DO NOT rely on exact keyword search alone to retrieve enterprise PDFs, spreadsheets, or wikis for RAG augmentation.
+- **WHEN:** Building a retrieval pipeline where user questions use different phrasing than the underlying financial or operational documents.
+- **WHY:** Exact keyword matching misses semantically relevant records—a query for "revenue growth last quarter" fails to match documents titled "fourth quarter performance" or "quarterly sales"—starving the LLM of critical context.
+- **PROOF:** IBM Technology ("RAG vs Fine-Tuning vs Prompt Engineering") example showing "revenue growth last quarter" missing "fourth quarter performance" / "quarterly sales" without vector embeddings. ([source](https://www.youtube.com/watch?v=zYGDpG-pTho))
+
+### `AIML-315` — rag_latency_and_infra_cost (`PRIMARY`)
+- **DON'T:** DO NOT adopt RAG without budgeting for per-query retrieval latency and continuous vector embedding storage and compute overhead.
+- **WHEN:** Designing latency-critical or infrastructure-constrained LLM applications over changing organizational document stores.
+- **WHY:** Unlike direct prompting or baked-in fine-tuned weights, every RAG call incurs an external search hop that adds query latency, plus ongoing compute and infrastructure costs to embed documents and host a vector database.
+- **PROOF:** IBM Technology ("RAG vs Fine-Tuning vs Prompt Engineering") cost breakdown comparing RAG per-query retrieval latency and vector DB overhead against direct prompts and fine-tuned inference. ([source](https://www.youtube.com/watch?v=zYGDpG-pTho))
+
+### `AIML-316` — finetuning_data_maintenance_and_forgetting (`PRIMARY`)
+- **DON'T:** NEVER choose fine-tuning for rapidly changing knowledge bases or without thousands of curated pairs, GPU budget, and forgetting evals.
+- **WHEN:** Evaluating fine-tuning via supervised backpropagation to inject domain expertise into an existing pre-trained model.
+- **WHY:** Fine-tuning demands thousands of high-quality input-output pairs and heavy GPU compute, requires a full retraining cycle whenever facts update, and risks catastrophic forgetting where updating weights erases general pre-trained capabilities.
+- **PROOF:** IBM Technology ("RAG vs Fine-Tuning vs Prompt Engineering") analysis of technical-support fine-tuning (thousands of pairs, GPU cost, retraining maintenance, and catastrophic forgetting). ([source](https://www.youtube.com/watch?v=zYGDpG-pTho))
+
+### `AIML-317` — prompt_engineering_knowledge_ceiling (`PRIMARY`)
+- **DON'T:** NEVER expect prompt engineering alone to teach an LLM new proprietary facts or override outdated pre-training knowledge.
+- **WHEN:** Trying to fix stale answers or missing organizational facts by iterating solely on prompt wording without RAG or retraining.
+- **WHY:** Prompting only steers attention mechanisms over existing weights—useful for activating step-by-step reasoning or security checks—so no amount of prompt trial-and-error can inject truly new or post-cutoff information.
+- **PROOF:** IBM Technology ("RAG vs Fine-Tuning vs Prompt Engineering") explanation of prompt engineering limits ("no additional amount of prompt engineering is going to teach it truly new information") and code-security prompt example. ([source](https://www.youtube.com/watch?v=zYGDpG-pTho))
+
+### `AIML-318` — hybrid_rag_finetuning_prompting (`PRIMARY`)
+- **DON'T:** DO NOT treat RAG, fine-tuning, and prompt engineering as mutually exclusive when building complex enterprise domain systems.
+- **WHEN:** Architecting a domain-specific application such as a legal AI system that needs current facts, rigid formats, and internal policies.
+- **WHY:** Using only one technique leaves fatal gaps: prompt engineering cannot supply recent court decisions, RAG cannot deeply internalize firm-specific policy patterns, and fine-tuning cannot keep up with live case updates without retraining.
+- **PROOF:** IBM Technology ("RAG vs Fine-Tuning vs Prompt Engineering") legal AI composite architecture combining RAG (recent court decisions), prompt engineering (legal formats), and fine-tuning (firm-specific policies). ([source](https://www.youtube.com/watch?v=zYGDpG-pTho))
 
 ### `AIML-122` — adversarial_ml (`ENCYC`)
 - **DON'T:** NEVER deploy standard IID-trained classifiers (such as linear spam filters) in adversarial settings under the assumption that test inputs follow the training distribution.

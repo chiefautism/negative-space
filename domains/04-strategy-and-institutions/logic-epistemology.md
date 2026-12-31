@@ -1,9 +1,9 @@
-# Logic, Epistemology & Reasoning (`96` constraints)
+# Logic, Epistemology & Reasoning (`123` constraints)
 
 > Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
 
 ### `LOGIC-048` — multi_factor_simpson_reversal (`PRIMARY`)
 - **DON'T:** DO NOT assume adding extra covariates to a statistical model converges monotonically toward the true causal sign of an explanatory variable.
@@ -82,6 +82,84 @@
 - **WHEN:** Designing formal systems intended to represent the Liar Paradox directly without semantic stratification or truth-value restrictions.
 - **WHY:** Classical logic combines unrestricted bivalent inference with the Principle of Explosion and Law of Excluded Middle; representing the Liar sentence produces a contradiction that explodes into arbitrary theorems unless you either restrict which propositions truth applies to or weaken logic to non-classical systems (like Basic De Morgan / FDE) that drop Excluded Middle or Explosion as axioms.
 - **PROOF:** Hartry Field, Saving Truth from Paradox (2009), splitting Liar resolution into truth-restriction vs. weakening Classical Logic to De Morgan (BDM/FDE) systems. ([source](https://philosophy.stackexchange.com/questions/6431/what-formal-logical-systems-resolve-the-liar-paradox))
+
+### `LOGIC-097` — medical_diagnostic_bayesian_inference (`PRIMARY`)
+- **DON'T:** NEVER equate a 90% or 95% diagnostic test accuracy with the post-test probability that a positive patient has the disease.
+- **WHEN:** Evaluating a positive screening result for an individual animal or patient in clinical practice without computing predictive value.
+- **WHY:** At a 5% disease incidence across 100,000 animals with 90% test accuracy, 9,500 false positives swamp 4,500 true positives, yielding only a 32% actual chance of disease; ignoring prevalence caused 50% of surveyed medical students to misstate a 95%-accurate test as 95% certainty.
+- **PROOF:** Operators to Owners (Dr. Eric) veterinary diagnostic challenge (5% incidence, 90% accuracy -> 32% PPV) and cited medical student survey where 50% guessed 95%. ([source](https://www.youtube.com/watch?v=BtLVMY-cFaI))
+
+### `LOGIC-098` — rare_disease_screening_calibration (`PRIMARY`)
+- **DON'T:** DO NOT treat a positive result on a 99%-accurate test as strong evidence of infection when condition prevalence is 1 in 10,000.
+- **WHEN:** Interpreting single-test positive results during population-wide screening for ultra-rare medical conditions.
+- **WHY:** A 1% false-positive rate across the 9,999 healthy individuals generates roughly 100 false alarms for every 1 true case, dragging the true posterior probability of having the rare disease below 1% despite 99% test accuracy.
+- **PROOF:** Learn Fast breakdown of a 99%-accurate medical test applied to a 1-in-10,000 prevalence condition yielding <1% true probability. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-099` — epidemiological_cohort_comparison (`PRIMARY`)
+- **DON'T:** NEVER infer vaccine or treatment ineffectiveness by comparing raw hospitalized headcounts between vaccinated and unvaccinated groups.
+- **WHEN:** Analyzing hospital admission data when one group (such as vaccinated citizens) makes up the vast majority of the population.
+- **WHY:** Raw bed counts reflect population size rather than individual risk; during COVID-19, vaccinated patients outnumbered unvaccinated patients in hospitals only because most people were vaccinated, hiding a 5x higher hospitalization rate among the unvaccinated.
+- **PROOF:** Learn Fast analysis of COVID-19 hospital occupancy data showing raw headcounts inverted a 5x higher unvaccinated hospitalization rate. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-100` — low_prevalence_field_testing (`PRIMARY`)
+- **DON'T:** DO NOT presume guilt or impairment from a lone positive 95%-accurate breathalyzer reading during random stops at a 1-in-1,000 base rate.
+- **WHEN:** Screening random motorists or unselected populations where true positives occur around 0.1% of encounters.
+- **WHY:** Across 1,000 drivers, a 5% false-positive rate flags about 50 of the 999 sober drivers alongside 1 actually drunk driver, diluting the positive predictive value of a positive blow to roughly 1 in 51 (about 2%).
+- **PROOF:** Learn Fast natural-frequency calculation of a 95%-accurate breathalyzer at a 1-in-1,000 drunk-driver base rate yielding 2% posterior probability. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-101` — mass_surveillance_alert_triage (`PRIMARY`)
+- **DON'T:** NEVER deploy a 99%-accurate biometric or facial-recognition classifier citywide without accounting for false-alarm volume at scale.
+- **WHEN:** Running automated threat detection across a population of 1,000,000 civilians to locate roughly 100 actual targets.
+- **WHY:** Catching 99 of 100 targets simultaneously misflags 1% of the 999,900 innocent civilians, generating nearly 10,000 false alarms that overwhelm investigators and bury real alerts under a 100:1 noise ratio.
+- **PROOF:** Learn Fast city-scale facial recognition model (1,000,000 population, 100 targets, 99% accuracy -> ~10,000 false alarms vs 99 hits). ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-102` — forensic_prosecutors_fallacy (`PRIMARY`)
+- **DON'T:** NEVER equate the probability of a random person's DNA matching crime-scene evidence with the probability that the defendant is innocent.
+- **WHEN:** Presenting or evaluating forensic match statistics in criminal trials, especially across large metropolitan suspect pools.
+- **WHY:** Confusing P(match | innocent) with P(innocent | match) erases the pool of potential false matches; as highlighted in the OJ Simpson blood-match argument, even a small match rate still yields a football stadium full of matching Los Angeles residents.
+- **PROOF:** Learn Fast forensic reasoning breakdown of the prosecutor's fallacy and blood-match base-rate arguments in the OJ Simpson trial. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-103` — criminal_reference_class_conditioning (`PRIMARY`)
+- **DON'T:** DO NOT evaluate domestic-abuse motive using the rate at which abused partners are murdered instead of conditioning on the murder having occurred.
+- **WHEN:** Assessing prior-abuse evidence in a homicide trial where the victim has already been killed.
+- **WHY:** Using the broad denominator of all abused women makes prior abuse look weakly predictive, whereas conditioning on the actual event—battered women who were murdered—flips the probability of partner culpability to around 90%.
+- **PROOF:** Learn Fast critique of the OJ Simpson defense's base-rate framing (~90% of murdered battered women are killed by their partners). ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-104` — rare_event_alternative_hypothesis (`PRIMARY`)
+- **DON'T:** NEVER convict or conclude foul play solely from an astronomically small accidental odds figure without comparing the base rate of the alternative.
+- **WHEN:** Weighing expert witness rarity claims (such as 1-in-73-million accidental odds) against an equally rare criminal explanation.
+- **WHY:** Treating P(evidence | accident) as proof of guilt without weighing the tiny prior probability of a mother murdering both children guarantees false convictions whenever both competing hypotheses are exceedingly rare.
+- **PROOF:** Learn Fast postmortem of the Sally Clark wrongful conviction based on uncalibrated 1-in-73-million crib-death odds. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-106` — prior_vs_witness_reliability_triage (`PRIMARY`)
+- **DON'T:** NEVER let an 80%-accurate eyewitness or binary sensor override a 90% population base rate when judging which class is more likely.
+- **WHEN:** Making a binary classification decision under noisy observation (such as identifying a dark-hour hit-and-run taxi or reading a medical test) where the prior exceeds sensor accuracy.
+- **WHY:** In a city with 90 blue and 10 green cabs, an 80%-accurate witness reporting green hits 8 true greens but misidentifies 18 blue cabs, making the majority class over twice as likely; neglecting this caused two-thirds of doctors in a study to pick the wrong binary answer.
+- **PROOF:** Deciderata analysis of the blue/green taxi problem (18 false blue vs 8 true green) and cited physician study where 2/3 failed binary test triage. ([source](https://www.youtube.com/watch?v=YuURK_q2NR8))
+
+### `LOGIC-108` — clinical_outcome_aggregation_bias (`PRIMARY`)
+- **DON'T:** NEVER select a hospital, vendor, or treatment provider using aggregate survival rates without stratifying by incoming case severity.
+- **WHEN:** Comparing overall performance metrics (e.g., 900/1000 vs 800/1000 survivors) across institutions with different patient intake mixes.
+- **WHY:** Simpson's paradox allows an inferior provider (Hospital A) to post a higher aggregate rate solely by admitting mostly low-risk patients (900 good-health vs 100 poor-health), while Hospital B outperforms in both poor-health (52.5% vs 30%) and good-health (>98%) subgroups.
+- **PROOF:** TED-Ed (Mark Liddell) hospital surgery breakdown showing Hospital B beats Hospital A in every health tier despite lower aggregate survival (800 vs 900/1000). ([source](https://www.youtube.com/watch?v=sxYrzzy3cq8))
+
+### `LOGIC-109` — longitudinal_survival_confounding (`PRIMARY`)
+- **DON'T:** NEVER publish or act on aggregate multi-decade survival comparisons between lifestyle cohorts without stratifying by participant age.
+- **WHEN:** Evaluating observational cohort studies spanning decades (such as 20-year smoker vs nonsmoker mortality trials).
+- **WHY:** Age acts as a lurking variable that can invert the true causal signal; a 20-year UK study made smokers appear to outlive nonsmokers only because the nonsmoker cohort was significantly older at baseline and died of age-related causes.
+- **PROOF:** TED-Ed (Mark Liddell) example of the 20-year UK smoking study where unstratified age differences inverted survival rates. ([source](https://www.youtube.com/watch?v=sxYrzzy3cq8))
+
+### `LOGIC-110` — disparate_impact_lurking_variables (`PRIMARY`)
+- **DON'T:** DO NOT declare zero racial or demographic disparity from aggregate sentencing statistics without testing conditional victim or case-type subgroups.
+- **WHEN:** Auditing legal sentencing, lending, or policy datasets where cases cluster within subgroups that carry different baseline penalties.
+- **WHY:** In Florida death-penalty data, aggregate rates hid anti-Black defendant disparity (making white defendants look slightly more likely to receive death sentences) because white-victim homicides drew far more death sentences and most murders were intra-racial, reversing the trend inside every victim-race stratum.
+- **PROOF:** TED-Ed (Mark Liddell) citation of Florida death-penalty sentencing data reversed by victim-race stratification. ([source](https://www.youtube.com/watch?v=sxYrzzy3cq8))
+
+### `LOGIC-120` — probability_independent_trials (`PRIMARY`)
+- **DON'T:** NEVER alter probability estimates for an independent random event based on a preceding streak of identical results.
+- **WHEN:** When forecasting the next trial in an independent random sequence after five consecutive identical outcomes.
+- **WHY:** Independent trials have no memory of past outcomes, so assuming a streak of five coin heads changes the fixed 50% probability of the next flip produces systematically wrong predictions.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): gambler's fallacy example noting that flipping heads five times in a row does not push the next flip above a 50% probability of heads. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
 
 ### `LOGIC-001` — causal_inference (`ENCYC`)
 - **DON'T:** DO NOT deduce a cause-and-effect relationship between two variables solely from their observed statistical correlation or co-occurrence.
@@ -239,7 +317,7 @@
 - **WHY:** Mistaking an abstraction or reaction for the thing itself hides model-to-reality discrepancies, causing decisions tuned to model artifacts to fail against physical reality.
 - **PROOF:** Alfred Korzybski's map–territory relation ("the map is not the territory"; "the word is not the thing"; Alan Watts's "The menu is not the meal") ([source](https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation))
 
-## Tier A — Empirical Failure Modes & Postmortems (35)
+## Tier A — Empirical Failure Modes & Postmortems (42)
 
 ### `LOGIC-028` — epistemic_tinkering_and_optionality (`PRIMARY`)
 - **DON'T:** Do NOT suppress or heavily penalize small, bounded-cost mistakes in experimentation or tinkering.
@@ -427,6 +505,48 @@
 - **WHY:** Denying the possibility of knowledge destroys the skeptic's own standing to claim that philosophical skepticism itself is correct, leaving critics under zero rational compulsion to accept its claims; rational inquiry requires agreed-upon unprovable axioms rather than universal rejection.
 - **PROOF:** Self-defeating paradox of global philosophical skepticism on Philosophy SE #206 ([source](https://philosophy.stackexchange.com/questions/206/is-skepticism-the-most-rational-standpoint))
 
+### `LOGIC-111` — arbitrary_subgroup_stratification (`PRIMARY`)
+- **DON'T:** NEVER blindly trust disaggregated subgroup metrics over overall totals when the grouping categories are arbitrary or causally irrelevant.
+- **WHEN:** Investigating potential Simpson's paradox reversals by slicing datasets across candidate demographic or operational dimensions.
+- **WHY:** Data can be partitioned in endless ways; splitting on spurious or misleading categories manufactures artificial reversals, making unstratified overall numbers more faithful than an arbitrary breakdown.
+- **PROOF:** TED-Ed (Mark Liddell) warning that arbitrary category splits can mislead worse than aggregate totals when avoiding Simpson's paradox. ([source](https://www.youtube.com/watch?v=sxYrzzy3cq8))
+
+### `LOGIC-113` — risk_assessment_base_rates (`PRIMARY`)
+- **DON'T:** NEVER estimate threat probabilities or allocate safety budgets from vivid news stories instead of base-rate mortality statistics.
+- **WHEN:** When assessing public safety risks or prioritizing mitigation resources for dramatic, heavily publicized events.
+- **WHY:** News outlets amplify rare, frightening threats like terrorism for ratings while ignoring mundane hazards, even though falling TVs cause 55 times more deaths and police encounters are 130 times more likely to be fatal.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): availability heuristic example citing Consumer Product Safety Commission risk comparisons where falling TVs cause 55x more deaths than terrorism, and cows, coconuts, and police (130x) exceed terrorism fatalities. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-116` — scientific_inquiry_hypothesis_testing (`PRIMARY`)
+- **DON'T:** DO NOT search exclusively for evidence supporting your hypothesis or ignore counter-queries when researching a claim.
+- **WHEN:** When conducting scientific investigations, literature searches, or diagnostics around a belief you already hold.
+- **WHY:** Confirmation bias steers researchers toward one-sided queries and selective interpretation of ambiguous results, systematically excluding disconfirming mechanisms and corrupting scientific conclusions.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): confirmation bias example of searching Google only for "how bad is sugar for you" instead of positive blood-glucose effects, noted as a severe danger in scientific settings. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-117` — research_anomaly_monitoring (`PRIMARY`)
+- **DON'T:** NEVER dismiss recurring negative metrics as outliers or stop tracking adverse indicators to avoid confronting a problem.
+- **WHEN:** When an ongoing experiment, personal habit, or deliverable starts showing inconvenient signs of failure or harm.
+- **WHY:** The ostrich bias induces people to treat negative signals as exceptions and halt further data collection, letting underlying damage compound unchecked and breeding institutional ignorance in research labs.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): ostrich bias examples of smokers ignoring health damage as outliers, procrastinating on assignments, and researchers ignoring negative findings in scientific laboratories. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-118` — decision_postmortem_evaluation (`PRIMARY`)
+- **DON'T:** NEVER validate an intuitive override of team data and statistics merely because the resulting bet happened to succeed.
+- **WHEN:** When reviewing a manager's decision-making process after a gut call contradicted team analysis yet turned out well.
+- **WHY:** Outcome bias mistakes lucky results for sound decision quality, reinforcing reckless intuition over empirical analysis and guaranteeing ruinous outcomes when variance normalizes over repeated decisions.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): outcome bias example of a manager overriding team facts and statistics with a gut call that turns out right by luck. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-119` — investment_streak_risk_management (`PRIMARY`)
+- **DON'T:** DO NOT drop fundamental fact-checking for gut instinct after five consecutive winning picks or correct forecasts.
+- **WHEN:** When making high-stakes investment or strategic decisions immediately following a multi-year winning streak.
+- **WHY:** Repeated past wins inflate ego and overconfidence until practitioners stop verifying underlying facts and trade purely on personal opinion, leaving them exposed when market conditions change.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): overconfidence example of a stock trader picking five profitable stocks over a couple of years and concluding every future pick will win. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-121` — performance_benchmarking_sampling (`PRIMARY`)
+- **DON'T:** DO NOT reverse-engineer success formulas from winners' habits without measuring the failure rate among peers with identical habits.
+- **WHEN:** When extracting best practices from surviving companies, wealthy individuals, or durable historical artifacts.
+- **WHY:** Sampling only survivors omits the massive population of non-survivors who followed the exact same routines and failed, mistaking shared background noise for a causal recipe for success.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): survivorship bias critique of "five things millionaires do every morning" articles that ignore the many non-millionaires following the exact same routines. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
 ### `LOGIC-027` — decision_theory (`ENCYC`)
 - **DON'T:** NEVER base strategic decisions solely on easily measured quantitative metrics while disregarding, arbitrarily scoring, or treating unmeasurable variables as nonexistent.
 - **WHEN:** High-stakes strategic, military, or organizational decision-making where decisive qualitative factors cannot be cleanly quantified.
@@ -451,7 +571,7 @@
 - **WHY:** Omitting failed or defunct entities produces incomplete data that inflates performance estimates toward false optimism and mistakes coincidental survivor traits for causal success properties.
 - **PROOF:** Survivorship bias (excluding defunct companies from financial performance analyses) ([source](https://en.wikipedia.org/wiki/Survivorship_bias))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (22)
+## Tier B — Behavioral, Cognitive & Social Mechanics (29)
 
 ### `LOGIC-032` — debiasing_and_peer_accountability (`PRIMARY`)
 - **DON'T:** Do NOT rely solely on solitary self-reflection to audit your own decisions for bias.
@@ -518,6 +638,48 @@
 - **WHEN:** When transplanting Q&A crowd-voting mechanics (like Stack Overflow) to humanities, philosophy, or normatively contested question spaces.
 - **WHY:** Programming Q&A succeeds because askers empirically execute candidate answers to verify which solves the problem; in subjective domains lacking empirical verification feedback, upvotes amplify consensus and opinion bias unless askers restrict prompts to objectively verifiable facts.
 - **PROOF:** Stack Overflow empirical code-execution verification loop vs. Philosophy Stack Exchange consensus/opinion bias on Philosophy SE #30217 ([source](https://philosophy.stackexchange.com/questions/30217/are-methodological-assumptions-of-stackexchange-fundamentally-flawed))
+
+### `LOGIC-105` — probability_representation_for_humans (`PRIMARY`)
+- **DON'T:** NEVER communicate diagnostic error rates to laypeople or juries solely as abstract percentages when concrete natural-frequency counts are available.
+- **WHEN:** Explaining false-positive risk in medical consultations, courtroom testimony, or stakeholder briefings.
+- **WHY:** Human intuition anchors on headline accuracy percentages and neglects denominators, whereas reframing "5% false positive" as "50 out of 999 sober drivers test positive" exposes the true 1-in-51 ratio immediately without formulas.
+- **PROOF:** Learn Fast natural-frequencies debiasing method converting a 5% false-positive rate into 50 false positives out of 999 sober drivers. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
+
+### `LOGIC-107` — debiasing_study_interpretation (`PRIMARY`)
+- **DON'T:** DO NOT assume merely swapping "90%" for "90 out of 100" cures base-rate neglect unless the joint subgroup counts are explicitly computed.
+- **WHEN:** Designing decision-support interfaces or interpreting cognitive-bias research on the frequency-format hypothesis.
+- **WHY:** Many studies crediting frequency wording actually pre-computed the conditional counts (turning 80% into 72/90 and 8/10), so raw frequency phrasing alone still leaves users doing the conditional multiplication step wrong.
+- **PROOF:** Deciderata critique of frequency-format hypothesis studies showing pre-computed joint counts (72/90, 8/10) drove the observed accuracy gains. ([source](https://www.youtube.com/watch?v=YuURK_q2NR8))
+
+### `LOGIC-112` — negotiation_price_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT evaluate a price drop or counteroffer against the seller's opening quote without an independent valuation baseline.
+- **WHEN:** When negotiating a vehicle purchase or estimating an unknown figure after hearing an initial reference number.
+- **WHY:** Anchoring bias locks human judgment onto the first number received regardless of its accuracy, making a $20,000 car price feel cheap after a $30,000 opening quote or expensive after a $10,000 quote.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): car-pricing example ($30,000 initial anchor making $20,000 look cheap vs. $10,000 anchor making $20,000 look bad) and 1,200-foot tree-height anchoring example. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-114` — team_decision_facilitation (`PRIMARY`)
+- **DON'T:** DO NOT collect team opinions sequentially in an open meeting once an apparent majority consensus starts forming.
+- **WHEN:** When facilitating a group decision where nine out of ten participants already express agreement on a proposal.
+- **WHY:** The bandwagon effect pressures holdouts to conform without independent thought, causing the tenth person to stay silent and suppressing dissenting ideas that could prevent groupthink.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): bandwagon effect and management groupthink example where nine out of ten people agree in a meeting, silencing the tenth person. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-115` — post_purchase_vendor_auditing (`PRIMARY`)
+- **DON'T:** NEVER rely on a stakeholder's self-assessment to evaluate a tool, platform, or hire they personally chose.
+- **WHEN:** When auditing the ongoing performance or flaws of a product, vendor, or candidate selected by the reviewer.
+- **WHY:** Choice-supportive bias makes people defend past decisions to avoid admitting error, causing them to excuse defects in their chosen option while magnifying flaws in rejected alternatives.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): choice-supportive bias examples of a MacBook buyer ignoring Apple defects while criticizing Windows PCs, a dog owner excusing mess, and voters defending chosen candidates. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-122` — risk_communication_framing (`PRIMARY`)
+- **DON'T:** NEVER assume audiences will notice or retain warning messages that conflict with their established habits or identity.
+- **WHEN:** When delivering safety warnings, compliance notices, or critical feedback to people committed to the criticized behavior.
+- **WHY:** Selective perception filters incoming information through the recipient's frame of reference, causing them to overlook and forget contradictory warnings while readily absorbing messages aligned with their interests.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): selective perception example of a smoker who loves soccer ignoring anti-smoking ads while immediately noticing soccer ads. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
+
+### `LOGIC-123` — conflict_of_interest_governance (`PRIMARY`)
+- **DON'T:** NEVER accept a decision-maker's claim of impartiality when evaluating gifts, favors, or conflicts of interest.
+- **WHEN:** When auditing subjective grading, vendor selection, or evaluations after the reviewer received a gift or favor.
+- **WHY:** Blind spot bias convinces people they judge purely on facts and are less biased than average, causing them to deny any influence on their own decisions even while recognizing the exact same bias in peers.
+- **PROOF:** Practical Psychology ("12 Cognitive Biases Explained - How to Think Better and More Logically Removing Bias"): blind spot bias example of a teacher denying that a student's gift influenced her high test grade while agreeing that gifts bias most other teachers. ([source](https://www.youtube.com/watch?v=wEwGBIr_RIw))
 
 ### `LOGIC-033` — decision_theory (`ENCYC`)
 - **DON'T:** NEVER allow irrecoverable past expenditures (sunk costs) to dictate forward-looking decisions about future actions or continued investment.

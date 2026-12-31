@@ -1,9 +1,9 @@
-# Academic Research & Peer Review (`94` constraints)
+# Academic Research & Peer Review (`129` constraints)
 
 > HARKing, predatory journals, salami slicing, paper mills & replication crises  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
 
 ### `ACAD-064` — academic_plagiarism_bar_discipline (`PRIMARY`)
 - **DON'T:** NEVER plagiarize published works in an academic degree thesis while holding a professional license on the assumption that non-practice scholarship escapes bar discipline.
@@ -88,6 +88,60 @@
 - **WHEN:** When an untenured assistant professor challenges a spring non-renewal or terminal contract tied to internal accusations of colleague plagiarism or false joint-paper authorship.
 - **WHY:** Interlocutory immunity appeals and forced post-immunity theory recasting stretch academic retaliation suits far beyond the underlying appointment; here litigation outlasted the plaintiff's four-year faculty stint by more than double, running from a spring 1990 non-renewal to a March 1999 appellate decision.
 - **PROOF:** Feldman v. Ho, 171 F.3d 494 (7th Cir. 1999) (noting First Amendment litigation over Marcus Feldman's spring 1990 non-renewal after four years of teaching lasted twice as long as his University stint, forcing him to recast his claim from plagiarism protection to a colleague's false joint-authorship claim). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-095` — statistical_inference_hypothesis_testing (`PRIMARY`)
+- **DON'T:** NEVER equate a p < 0.05 significance threshold with a 5% false-positive rate in published findings or rely on it for low-prior hypotheses.
+- **WHEN:** When evaluating or publishing studies in exploratory fields where true relationships represent a small fraction (e.g. 10%) of tested hypotheses.
+- **WHY:** With 1,000 hypotheses (100 true, 900 false) at 80% power and alpha = 0.05, experiments yield 80 true positives alongside 45 false positives, making over one-third of positive results false—and far worse when journals suppress null results or prior probability is near zero.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") citing John Ioannidis's 2005 "Why Most Published Research Findings Are False" and Daryl Bem's 2011 precognition study (p = 0.01 for 53% hit rate on erotic images). ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-096` — experimental_design_multiple_testing (`PRIMARY`)
+- **DON'T:** NEVER measure dozens of unrelated outcome variables in a tiny-sample trial and publish an unadjusted p < 0.05 hit on whichever metric clears the bar.
+- **WHEN:** When designing or reviewing multi-endpoint human trials with very small treatment groups (e.g., 5 participants per arm tracking 18 physiological and lifestyle metrics).
+- **WHY:** A p-value is only valid for a single pre-specified test; tracking 18 variables (weight, cholesterol, sodium, sleep quality, etc.) multiplies the chance that random noise pushes at least one metric below p = 0.05, generating viral false headlines from pure noise.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") analyzing the 2015 chocolate weight-loss study (n = 5 per arm across 3 groups, 18 tracked outcomes) that hit p < 0.05 for 10% faster weight loss and misled Bild, Huffington Post, and Shape. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-097` — sequential_sampling_p_hacking (`PRIMARY`)
+- **DON'T:** DO NOT peek at interim p-values near 0.05, collect just a few more data points, and stop sampling the moment p drops below 0.05.
+- **WHEN:** When running data collection without a fixed, pre-committed sample size and inspecting statistical significance mid-experiment.
+- **WHY:** Researchers assume extra samples can only strengthen a real effect, but numerical simulations prove random fluctuations drift across 0.05 repeatedly; stopping right when p crosses below 0.05 turns random walks into permanent false positives.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") detailing sequential optional-stopping simulations on near-threshold p-values. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-098` — statistical_analysis_researcher_degrees_of_freedom (`PRIMARY`)
+- **DON'T:** NEVER combine flexible post-hoc analysis tweaks—such as adding covariates like gender, dropping one of three conditions, and optional stopping—under p < 0.05.
+- **WHEN:** When analyzing experimental datasets that fail to reach significance under the initial primary model and exploring alternative cuts of the data.
+- **WHY:** Stacking just three common analytical flexibility choices—controlling for gender, dropping one experimental condition, and collecting/stopping flexibly—inflates the cumulative probability of a false positive from 5% to over 60% at p < 0.05.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") reporting simulation results on combining optional stopping, gender covariate adjustment, and condition dropping. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-099` — particle_physics_blind_analysis (`PRIMARY`)
+- **DON'T:** DO NOT cut, filter, and analyze experimental data unblinded while knowing the expected signal and data-generation pipeline, even at a 5-sigma threshold.
+- **WHEN:** When searching for rare or novel signals in complex detector datasets where selection cuts can inadvertently sculpt background noise into peaks.
+- **WHY:** Even a 5-sigma bar (1 in 3.5 million false-positive chance) fails when unblinded analysts tune selection cuts toward expected results; expectation bias can manufacture a coherent illusion across multiple labs that vanishes completely under higher-power blinded replication.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") citing the 2002 Theta-plus pentaquark false discovery, which triggered 11 confirming experiments and papers every other day before higher-power runs found zero trace. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-105` — scientific_data_forensics_digit_analysis (`PRIMARY`)
+- **DON'T:** DO NOT vet suspect quantitative papers solely on theoretical biological plausibility while skipping terminal-digit distribution checks on decimal measurements.
+- **WHEN:** When auditing experimental datasets or high-volume publications under suspicion of manual data fabrication or sculpting.
+- **WHY:** Genuine messy experimental measurements produce a nearly flat 0–9 distribution in the final decimal digit, whereas human fabricators subconsciously overuse or avoid specific digits—leaving unmistakable statistical fingerprints even when the biological narrative looks plausible.
+- **PROOF:** 台灣民政府影片 ("orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box") on Gang's terminal-digit randomness audits exposing dozens of high-profile sculpted-data papers. ([source](https://www.youtube.com/watch?v=AKxEGNcH7n0))
+
+### `ACAD-106` — scientific_data_forensics_consistency (`PRIMARY`)
+- **DON'T:** NEVER overlook cross-checking decimal strings across independent biological or experimental variables when screening high-output papers for fabrication.
+- **WHEN:** When reviewing quantitative tables or datasets from labs rushing to hit publication quotas across multiple unrelated assays.
+- **WHY:** Researchers fabricating data under quota pressure frequently copy-paste raw numbers between unrelated metrics—producing identical decimal sequences across independent variables like test-subject weight and specific gene expression that cannot occur by chance.
+- **PROOF:** 台灣民政府影片 ("orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box") showing Gang's cross-scale consistency check catching identical decimal strings shared between subject weight and gene expression. ([source](https://www.youtube.com/watch?v=AKxEGNcH7n0))
+
+### `ACAD-107` — scientific_image_forensics_peer_review (`PRIMARY`)
+- **DON'T:** DO NOT rely on naked-eye inspection alone to verify experimental blots, mouse scans, or figure panels for manipulation during peer review.
+- **WHEN:** When screening manuscripts containing dense image panels, western/protein blots, or animal scans before acceptance or retraction review.
+- **WHY:** Human reviewers routinely miss localized regions that have been cloned, spliced, or mirrored to appear distinct across panels, whereas automated AI visual models scan hundreds of images in seconds and expose manipulations missed by elite journals.
+- **PROOF:** 台灣民政府影片 ("orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box") documenting Gang's AI visual screening of mouse scans and blots that forced retractions across flagship Nature journals and penalized Tongji University's Dean of Life Sciences. ([source](https://www.youtube.com/watch?v=AKxEGNcH7n0))
+
+### `ACAD-112` — statistical_hypothesis_testing (`PRIMARY`)
+- **DON'T:** NEVER run exploratory multi-hypothesis tests across a dataset until one crosses p < 0.05 and then present that finding as confirmatory evidence.
+- **WHEN:** When designing statistical analysis plans or analyzing experimental data where hypotheses and endpoints were not locked down prior to data collection.
+- **WHY:** Unconstrained researcher degrees of freedom allow analysts to mine or fish across many hypotheses until one dips below the 0.05 threshold; those post-hoc hits are almost guaranteed to be false positives that collapse under independent replication.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 2) on p-hacking ("torturing the data") caused by excessive researcher degrees of freedom without a pre-established methodology. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
 
 ### `ACAD-001` — academic_integrity_ip (`ENCYC`)
 - **DON'T:** DO NOT assume that copying or passing off another person's ideas, expressions, or phrasing is safe from sanctions merely because it avoids legal copyright infringement.
@@ -179,7 +233,7 @@
 - **WHY:** Scholars note that invalid imputations of guilt or liability under the prosecutor's fallacy encompass flawed statistical inferences that cannot be reduced solely to missing base rates or arithmetic errors in Bayes's theorem.
 - **PROOF:** Post-1987 legal-statistics analyses of William C. Thompson and Edward Schumann's prosecutor's fallacy framework ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (59)
+## Tier A — Empirical Failure Modes & Postmortems (81)
 
 ### `ACAD-042` — erratum_to_retraction_escalation (`PRIMARY`)
 - **DON'T:** NEVER assume an image error in a published biomedical paper will remain contained as a minor correction or erratum rather than escalating to full retraction.
@@ -397,6 +451,138 @@
 - **WHY:** When the original authors have not circulated a public preprint, publishing an improvement inspired while refereeing their confidential manuscript risks violating peer-review confidentiality and creating an ethical dispute over priority timing.
 - **PROOF:** academia.SE 'During review, I found a superior solution. What now?' (+63 top answer): instructs seeking other opinions on publication timing if the revised paper lacks the superior solution, noting it is ideal only if the authors already circulated a preprint. ([source](https://academia.stackexchange.com/questions/48074/during-review-i-found-a-superior-solution-what-now))
 
+### `ACAD-100` — observational_data_multiverse_analysis (`PRIMARY`)
+- **DON'T:** NEVER treat a single research group's statistical model on a complex observational dataset as the unique, self-evident truth of the data.
+- **WHEN:** When drawing causal or correlational conclusions from rich observational datasets where covariate selection and model specification are discretionary.
+- **WHY:** Data does not speak for itself; legitimate analytical decisions about covariates and models can swing findings on the exact same dataset from null effect to a 3x risk ratio, making single-team point estimates brittle and misleading.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") citing the 29-team many-analysts study on whether dark-skinned soccer players receive more red cards (ranging from no significant effect to 3x more likely on identical data). ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-101` — experimental_power_replication (`PRIMARY`)
+- **DON'T:** DO NOT trust headline effect sizes from underpowered studies with small samples or insensitive measures as representative of true physical or psychological effects.
+- **WHEN:** When designing confirmatory studies or translating published preclinical/behavioral findings into follow-on research or applications.
+- **WHY:** Underpowered studies miss true effects most of the time and only clear p < 0.05 when random noise exaggerates the effect size, causing independent replications to collapse (effect sizes halved and failure rates of 64% to 89%).
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") citing the Reproducibility Project (only 36% of 100 psychology studies replicated with half the original effect size) and cancer biology verification (only 6 of 53 landmark studies reproduced even with original authors' help). ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-102` — pre_registration_registered_reports (`PRIMARY`)
+- **DON'T:** DO NOT wait until after data collection and analysis to lock in hypotheses and statistical protocols, or leave publication contingent on positive results.
+- **WHEN:** When planning confirmatory academic experiments intended for peer-reviewed publication in fields plagued by publication bias.
+- **WHY:** When publication depends on p < 0.05 and novel findings, researchers unconsciously gravitate toward analysis paths that cross significance and bury null outcomes; pre-reviewing hypotheses and methods with guaranteed publication eliminates publication bias and p-hacking incentives.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") citing Brian Nosek ("There is no cost to getting things wrong, the cost is not getting them published") and the shift to pre-experiment peer review with guaranteed publication. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-108` — research_integrity_institutional_infrastructure (`PRIMARY`)
+- **DON'T:** NEVER outsource scientific fraud enforcement to MCN-backed social media vigilantes instead of embedding automated forensic tools directly into journal review.
+- **WHEN:** When designing systemic safeguards against academic paper mills, image manipulation, and data fabrication at scale.
+- **WHY:** Commercial talent networks (MCNs) inject traffic-farming incentives into fraud policing, invite retaliatory weaponization of forensic tools against critics, and leave enforcement vulnerable to social platforms shadow-banning high-stakes accusations to dodge legal liability.
+- **PROOF:** 台灣民政府影片 ("orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box") describing Gang signing with an MCN, facing retaliatory AI counter-accusations, and getting shadow-banned by commercial platforms despite state media praise. ([source](https://www.youtube.com/watch?v=AKxEGNcH7n0))
+
+### `ACAD-109` — clinical_trial_publication_bias (`PRIMARY`)
+- **DON'T:** DO NOT evaluate a drug's efficacy from published pharmaceutical trials alone without checking ClinicalTrials.gov or AllTrials for unpublished negative studies.
+- **WHEN:** When conducting a medical literature review, systematic synthesis, or clinical evidence evaluation involving industry-sponsored drug trials.
+- **WHY:** Pharmaceutical companies publish positive clinical trial results far more often than negative ones compared to independent or government-funded studies, creating a skewed public record where ineffective or harmful drugs appear beneficial because null trials remain unpublished.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 1) citing Dr. Ben Goldacre's Bad Pharma, the AllTrials project, and NIH's ClinicalTrials.gov registry on pharma companies withholding negative trials. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-110` — biomedical_literature_screening (`PRIMARY`)
+- **DON'T:** DO NOT treat a p < 0.05 result reported in a biomedical paper's abstract as standalone proof of a real effect without inspecting the full study design and pre-registration.
+- **WHEN:** When screening biomedical abstracts or scanning literature summaries to decide whether a reported association or intervention works.
+- **WHY:** A 25-year review of biomedical literature found that 96% of abstracts reporting p-values reported at least one below 0.05; publish-or-perish incentives and selective reporting filter out null results so aggressively that abstract-level significance often reflects reporting bias rather than reality.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 1) citing a 25-year biomedical literature review showing 96% of abstracts reporting p-values included at least one under 0.05, alongside 12–19% unpublished papers in orthopaedics. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-111` — publication_bias_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT rely on a funnel plot alone as bulletproof proof that a meta-analysis or research literature is free from publication bias.
+- **WHEN:** When auditing a systematic review or meta-analysis for missing negative studies or file-drawer distortion.
+- **WHY:** Although statistical diagnostics like funnel plots help surface asymmetry from unpublished null trials, none of these tests are bulletproof, so an apparently clean plot can still mask suppressed negative trial data or selective outcome reporting.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 1) noting that while statistical tests like the funnel plot exist to detect publication bias, none are bulletproof. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-113` — bayesian_prior_evidence_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT interpret a statistically significant p-value or evidence review in isolation from prior biological or physical probability before recommending further research.
+- **WHEN:** When evaluating p-values or systematic reviews for interventions whose proposed mechanisms lack biological or physical plausibility.
+- **WHY:** Ignoring prior probability causes reviewers to take statistical noise seriously—even leading a rigorous Cochrane Collaboration review on homeopathy to recommend further research despite zero biological basis—which wastes scarce research time and funding on wildly implausible hypotheses.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 2) citing the Cochrane Collaboration evidence review on a homeopathic remedy that concluded further research was warranted despite having no possible biological basis. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-114` — early_stage_research_interpretation (`PRIMARY`)
+- **DON'T:** NEVER treat preliminary peer-reviewed findings or early extreme effects in a young, popular research field as settled science or high-probability wins.
+- **WHEN:** When citing exploratory medical or psychological papers, small-sample experiments, or hot emerging subfields to justify practice changes or downstream bets.
+- **WHY:** Under the Proteus phenomenon, early extreme effects in trendy young fields frequently reverse or vanish later; small sample sizes, small true effect sizes, and exploratory flexibility create high false-positive rates, and only 8% of drugs entering clinical trials make it past Phase 3.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 2) citing John Ioannidis's 2005 PLoS ONE paper ("Why Published Research Findings Are False"), the Proteus phenomenon, and the 8% Phase 3 clinical trial survival rate. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-115` — meta_analysis_quality_auditing (`PRIMARY`)
+- **DON'T:** DO NOT treat a published meta-analysis as gold-standard evidence without auditing whether it is methodologically sound, non-redundant, and free of regional journal quality failures.
+- **WHEN:** When relying on published clinical meta-analyses to settle medical guidelines, policy decisions, or literature consensus.
+- **WHY:** Ioannidis's audit of meta-analyses found that only 3% were both decent and clinically useful, while 20% were flawed beyond repair, 13% were misleading, 17% were decent but useless, and 27% were redundant and unnecessary, with a majority of those problematic reviews concentrated in Chinese journals with severe quality issues.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 3) citing John Ioannidis's evaluation of meta-analyses (only 3% decent and clinically useful vs. 20% flawed beyond repair, 13% misleading, 27% redundant) and severe documented issues in Chinese journals. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-116` — psychology_psychiatry_replication (`PRIMARY`)
+- **DON'T:** NEVER base clinical interventions or downstream research programs on a single unreplicated study in psychiatry, social psychology, or observational medicine.
+- **WHEN:** When adopting purportedly effective interventions or theoretical claims from peer-reviewed psychology, social psychology, or psychiatric studies.
+- **WHY:** Replication audits show under 40% replication in psychology (lowest in social psychology, with only ~1% of papers even attempting replication), 44% across top 1990–2003 medical studies, and only 19% (16 of 83) for psychiatric intervention recommendations—meaning most unreplicated claims fail when retested.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 3) citing Ioannidis's 2005 medical survey (44% replicated), psychology replication estimates (<40%, lowest in social psychology, ~1% replication papers), and a psychiatry review of 83 intervention studies (only 16 / 19% successfully replicated). ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-117` — predatory_open_access_vetting (`PRIMARY`)
+- **DON'T:** NEVER submit manuscripts to, join the editorial board of, or cite an unfamiliar open-access journal without independently verifying its peer review and impact factor.
+- **WHEN:** When choosing an author-pays open-access venue, responding to editorial invitations, or vetting citations from unfamiliar online journals.
+- **WHY:** Predatory open-access journals charge publication fees without real peer review and frequently display missing or fabricated impact factors; sting operations showed over half of 300+ suspect journals published fake papers for a fee and one-third accepted an invented editor with made-up credentials.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 4) citing Jeffrey Bell's (Beall's) suspect journal list, a Science writer's 300-journal fake-paper sting (>50% accepted for a fee), and a 360-journal fake-editor sting (~1/3 on the list accepted fabricated credentials). ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-118` — literature_retraction_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT assume peer-reviewed publication guarantees ongoing validity without checking Retraction Watch, and do not mistake rising retraction counts for surging fraud rates.
+- **WHEN:** When citing surprising or foundational peer-reviewed papers in academic reviews, meta-analyses, or science journalism.
+- **WHY:** Serious misconduct in peer review runs near a 2% baseline and flawed or fraudulent studies are routinely retracted post-publication; failing to check Retraction Watch risks propagating discredited findings, while misreading rising absolute counts (which reflect greater vigilance rather than higher per-journal rates) distorts institutional risk assessments.
+- **PROOF:** Science Literacy ("5.3 Evaluating Evidence - What Can Go Wrong in Science?", part 4) citing Retraction Watch data showing rising absolute retractions vs. flat per-journal retraction rates, alongside an estimated ~2% serious scientific misconduct rate. ([source](https://www.youtube.com/watch?v=Jgm0P7fsl08))
+
+### `ACAD-119` — academic_literature_synthesis (`PRIMARY`)
+- **DON'T:** DO NOT rely on paper abstracts or treat abstract-reported p-values as representative of tested outcomes in biomedical or nutritional studies.
+- **WHEN:** Screening, citing, or synthesizing single-study biomedical and nutritional epidemiology papers during literature reviews.
+- **WHY:** Abstracts filter out non-significant results almost entirely, and single-study full texts exhibit bimodal z-score distributions missing null findings; meta-analyses of the same topics pull toward the null, exposing abstract effects as selection artifacts.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk, citing his cookbook-ingredient audit with Harvard colleague John Sunfield) plotted z-scores across nutritional studies and showed abstracts contain virtually zero non-significant results while full texts display bimodal null gaps. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-120` — epidemiological_evidence_evaluation (`PRIMARY`)
+- **DON'T:** NEVER accept or headline single-study observational relative risks around 0.3 or 3.0 for everyday dietary ingredients as causal.
+- **WHEN:** Evaluating observational nutrition studies claiming one extra serving of a common food triples or cuts cancer risk by two-thirds.
+- **WHY:** In PubMed literature, 40 of 50 random cookbook ingredients (80%) show statistically significant cancer risk shifts—and when an ingredient lacks hits, studies test constituent biochemicals like vanillin—while wine, tomatoes, tea, and potatoes show significant effects in both directions.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) checked 50 everyday cookbook ingredients in PubMed and found 40 associated with significant cancer risk increases or decreases (typical RR 0.3 or 3), with wine, tomatoes, tea, and potatoes appearing on both protective and harmful sides. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-121` — scientific_replication_auditing (`PRIMARY`)
+- **DON'T:** DO NOT treat a published replication in psychology or behavioral science as independent validation unless run by an unrelated team.
+- **WHEN:** Assessing whether a psychological or psychiatric finding has been genuinely replicated before citing or applying it.
+- **WHY:** Only 4% of psychology literature is ever replicated (96% goes untouched), and 80% of that 4% is conducted by the original publishing team—leaving independent replication under 1% and allowing perpetuated fallacies to pass as confirmed.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk, summarizing 12 empirical meta-research papers in Perspectives on Psychological Science) reported a 4% replication rate in psychology, with 80% of those replications carried out by the original authors' team. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-122` — biomedical_manuscript_peer_review (`PRIMARY`)
+- **DON'T:** NEVER accept a biomarker paper's positive abstract conclusion without checking every p-value across all tables, figures, and main text.
+- **WHEN:** Peer-reviewing, editing, or reporting on prognostic tumor marker and biomedical association studies.
+- **WHY:** Even nominally negative biomarker papers (only 4.2%–9.4% of cohorts) routinely spin non-prognostic sub-analyses, non-significant trends, or methodological 'apologies' into positive abstract claims despite zero significant primary p-values.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) cited a tumor marker audit (~2,000 papers/year; meta-analysis and 2005 cohort with only 9.4% and 4.2% negative) including one paper with 127 p-values nowhere near 0.05 whose abstract still concluded it was 'clearly a very important biomarker'. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-123` — meta_research_bias_calibration (`PRIMARY`)
+- **DON'T:** DO NOT treat 89%–95% rates of statistically significant findings in an empirical literature as evidence that most claims are true.
+- **WHEN:** Surveying applied research, epidemiology, biological, or psychological/psychiatric literatures to judge field-wide reliability.
+- **WHY:** Positive-result rates rise monotonically down the hierarchy of sciences—reaching ~95% in psychology/psychiatry and ~90% in applied research—indicating intense selective reporting rather than near-universal true hypotheses.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) cited Daniele Fanelli's PLOS ONE cross-disciplinary analysis (~95% significant in psychology/psychiatry, ~90% in applied research) and a survey of 389 major epidemiological studies where 89% highlighted significant relative risks. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-124` — data_transparency_verification (`PRIMARY`)
+- **DON'T:** DO NOT equate petabyte-scale data generation or multi-thousand-page regulatory dumps with inspectable, reproducible science.
+- **WHEN:** Auditing modern molecular, clinical, or high-throughput studies whose authors cite massive raw outputs as proof of rigor.
+- **WHY:** When a single experiment produces millions of observations or an 8,000-page paper trail, peers and reviewers cannot realistically inspect or verify it—causing vast scientific evidence to effectively vanish daily without independent scrutiny.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) cited Peter Doshi's demonstration of an 8,000-page pile for one molecular/clinical experiment with millions of observations, warning that petabytes of daily literature go unverified outside the originating group. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-126` — replication_design_interpretation (`PRIMARY`)
+- **DON'T:** DO NOT assume a matching replication proves a discovery or a failed replication disproves it without auditing both studies for error.
+- **WHEN:** Interpreting paired discovery and replication studies during evidence synthesis or peer review.
+- **WHY:** A binary discovery-replication pair admits 'perpetuated fallacy' (both discovery and replication wrong) and 'false non-replication' (discovery right, replication flawed), so uncritical acceptance either locks in error or discards real findings.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) laid out the six discovery-by-replication paradigms, explicitly distinguishing self-correction from perpetuated fallacies (wrong discovery + wrong replication) and false non-replications (correct discovery + wrong replication). ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-127` — meta_analysis_methodology (`PRIMARY`)
+- **DON'T:** DO NOT expect cumulative meta-analysis to converge on the truth when non-significant primary results are distorted or left unpublished.
+- **WHEN:** Running systematic reviews or cumulative meta-analyses over published biomedical or clinical studies.
+- **WHY:** Mertonian self-correction fails when wrong evidence is produced or inconvenient null data is hidden or spun; pooling biased publications locks in spurious associations instead of converging toward the true effect.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) contrasted Robert Merton's cumulative self-correction model against his nutritional and tumor-marker audits, showing suppressed null results distort the pooled published record. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-128` — medical_research_translation (`PRIMARY`)
+- **DON'T:** NEVER adopt the effect size magnitude reported in an initial significant medical study as the true clinical or biological effect.
+- **WHEN:** Translating newly published statistically significant medical findings into guidelines, press coverage, or trial sizing.
+- **WHY:** Empirical meta-research shows most claimed statistically significant effects in traditional medical research are either outright false positives or substantially exaggerated in magnitude, causing downstream trials and clinical expectations to fail.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) noted that empirical evaluations consistently show most claimed statistically significant effects in traditional medical research are either false positives or substantially inflated in magnitude. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
 ### `ACAD-016` — academic_authorship (`ENCYC`)
 - **DON'T:** DO NOT claim or grant academic authorship solely for writing an entire scholarly manuscript without participating in at least one other research phase.
 - **WHEN:** When assigning co-authorship under scholarly publishing standards that require multi-phase intellectual contribution beyond drafting prose.
@@ -535,7 +721,7 @@
 - **WHY:** Once a measure becomes a target, actors optimize directly for the indicator rather than the underlying reality, causing the observed statistical regularity to collapse.
 - **PROOF:** Charles Goodhart's 1975 article on United Kingdom monetary policy establishing Goodhart's law. ([source](https://en.wikipedia.org/wiki/Goodhart%27s_law))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `ACAD-080` — reviewer_role_separation (`PRIMARY`)
 - **DON'T:** DO NOT fold personal complaints about authors misgendering you in a revision response letter into your official scientific peer-review report on the manuscript.
@@ -554,6 +740,30 @@
 - **WHEN:** When an author casually asks you in person after publication whether you served as an anonymous referee on their paper.
 - **WHY:** Citing a confidentiality prohibition leaks one bit of information—implying you actually have a secret to keep and confirming your identity—whereas a uniform policy refusal ("I never tell people whether I did or did not review their papers") or clear humor reveals zero information.
 - **PROOF:** Academia.SE Q87393 (+117 answer / 88 question): "What to answer an author asking me if I reviewed his/her paper?" — explains that saying "I am not allowed to tell you" immediately confirms you were the reviewer, recommending instead a blanket policy statement or obvious non-serious deflection. ([source](https://academia.stackexchange.com/questions/87393/what-to-answer-an-author-asking-me-if-i-reviewed-his-her-paper))
+
+### `ACAD-103` — academic_publishing_replication_incentives (`PRIMARY`)
+- **DON'T:** NEVER assume an unpublishable null replication will overturn an established false positive or be received as an objective correction by the field.
+- **WHEN:** When attempting to publish a direct replication that fails to reproduce a sensational or widely cited positive study.
+- **WHY:** Journals rarely publish null results, and when a replication fails to hit significance, peers and original authors frequently dismiss the failure by accusing the replicators of incompetence ("just not doing it right") rather than questioning the original finding.
+- **PROOF:** Veritasium ("Is Most Published Research Wrong?") describing three researchers' failed replication of Daryl Bem's precognition experiment and journal resistance to null replications. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-104` — academic_peer_review_misconduct_governance (`PRIMARY`)
+- **DON'T:** NEVER rely solely on traditional acquaintance-network peer review or internal university investigative committees to detect or sanction research fraud.
+- **WHEN:** When evaluating high-stakes papers from elite institutions or adjudicating whistleblower allegations of fabricated data inside a university.
+- **WHY:** Reviewers often belong to the same elite social circles where trust is the default, while internal university committees face strong institutional incentives to protect reputation and grant funding—resulting in ignored or silenced whistleblowers until external automated audits force action.
+- **PROOF:** 台灣民政府影片 ("orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box") detailing how PhD dropout Gang bypassed closed peer review and university committees to expose fabricated papers at elite Chinese institutions including Tongji University. ([source](https://www.youtube.com/watch?v=AKxEGNcH7n0))
+
+### `ACAD-125` — scientific_consensus_vetting (`PRIMARY`)
+- **DON'T:** NEVER treat large specialist societies, formal medical credentials, or high paper volume as proof a biomedical paradigm is valid.
+- **WHEN:** Evaluating whether an entrenched clinical sub-discipline or fashionable framework reflects true signal or collective error.
+- **WHY:** Credentialed insiders build self-reinforcing societies and literatures around false models—just as phrenology recruited formal physicians and over a thousand London society members while remaining completely false.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) cited phrenology's 120-member Edinburgh society (one-third formal medical background) and 28 London societies (>1,000 members) as warning that contemporary 'phrenologies' still circulate in biomedical journals. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-129` — scientific_record_preservation (`PRIMARY`)
+- **DON'T:** NEVER discard, suppress, or refuse to archive replications and datasets merely because they conflict with an accepted scientific canon.
+- **WHEN:** Making editorial, peer-review, or archival retention decisions on null, negative, or contrarian results.
+- **WHY:** Dismissing agreeing work as redundant and conflicting work as disposable destroys the empirical record required for self-correction, turning unchallenged fallacies into permanent dogma.
+- **PROOF:** John Ioannidis (EQUATORNetwork talk) cited the Library of Alexandria's destruction—where authorities rejected books if consistent with their canon as unneeded and if inconsistent as disposable—leaving <1% of ancient scholarship intact. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
 
 ### `ACAD-039` — cognitive_bias_methodology (`ENCYC`)
 - **DON'T:** NEVER design experiments or evidence searches solely to gather data confirming a preferred hypothesis while ignoring alternative hypotheses.

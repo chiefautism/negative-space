@@ -1,4 +1,4 @@
-# Learning, Academia & Cognition (`76` constraints)
+# Learning, Academia & Cognition (`118` constraints)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
@@ -95,7 +95,7 @@
 - **WHY:** Courts lack the resources and expertise to superintend college faculty selection, so universities retain nearly unfettered discretion under Board of Regents v. Roth to decline reappointment of untenured faculty, resulting in summary judgment for the university even when the faculty member reasonably expected tenure.
 - **PROOF:** Taggart v. Drake University, 549 N.W.2d 796 (Iowa 1996), citing Board of Regents v. Roth, 408 U.S. 564, 578 (1972). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (47)
 
 ### `PERF-002` — academia:peer-review (`PRIMARY`)
 - **DON'T:** DO NOT report suspected referee plagiarism to a different journal editor or without dated copies of all prior submission correspondence.
@@ -199,7 +199,187 @@
 - **WHY:** Legitimate academic venues treat attendees as peers or paying clients and explain logistics neutrally; springing coercive, one-sided legal intimidation after acceptance signals either bad-faith exploitation or an atmosphere of fear and tension that destroys genuine learning.
 - **PROOF:** Academia.SE #79693 ("Should I have doubts if the organizers of a workshop ask me to sign a behavior agreement upfront?") ([source](https://academia.stackexchange.com/questions/79693/should-i-have-doubts-if-the-organizers-of-a-workshop-ask-me-to-sign-a-behavior-a))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (44)
+### `PERF-077` — cognitive_mode_switching (`PRIMARY`)
+- **DON'T:** DO NOT keep grinding in tight focused mode when you get stuck trying to understand a new concept or solve an unfamiliar problem.
+- **WHEN:** When learning a novel concept or debugging a problem where familiar mental patterns fail to reach the solution.
+- **WHY:** Focused mode forces thoughts along pre-existing, tightly spaced neural pathways ("close rubber bumpers"), physically blocking access to distant patterns until you disengage attention and let diffuse resting networks explore wider connections in the background.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") contrasting focus-mode vs. diffuse-mode pinball pathways and citing Salvador Dali's key-drop and Thomas Edison's chair-nap techniques. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-080` — active_recall_vs_passive_review (`PRIMARY`)
+- **DON'T:** DO NOT rely on highlighting lines or passively rereading textbook pages as your primary method for learning material.
+- **WHEN:** When reading dense textbook chapters or technical documentation and checking whether you actually retained the material.
+- **WHY:** The physical motion of a highlighter and the visual familiarity of rereading create "illusions of competence" without building neural retrieval hooks, leaving you spinning your wheels all day and blanking out on exams when the reference page is gone.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") warning against illusions of competence from highlighting and rereading versus looking away from the page to test active recall. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-081` — quantitative_problem_spacing (`PRIMARY`)
+- **DON'T:** NEVER solve a math, science, or engineering homework problem just once and put it away as finished.
+- **WHEN:** When working through sequential problem sets in technical subjects such as calculus, physics, or engineering.
+- **WHY:** Solving a problem a single time only exercises short-term context while steps are fresh; like singing a song once, it fails to build procedural fluency, causing solutions to break down days later under timed test pressure.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") instructing students to re-work homework problems several times over several days until the solution flows like a song from memory. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-082` — conceptual_mastery_consolidation (`PRIMARY`)
+- **DON'T:** DO NOT stop practicing once a concept makes sense intellectually and mistake initial understanding for durable mastery.
+- **WHEN:** When a lecture explanation or worked example clicks immediately and you feel ready to move on to the next chapter.
+- **WHY:** Understanding alone without active repetition and practice across varied circumstances leaves neural pathways too fragile to retrieve or apply independently, creating false confidence that collapses during exams or real problem solving.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") explicitly cautioning learners against the erroneous idea that understanding alone builds mastery. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-083` — interleaved_flashcard_testing (`PRIMARY`)
+- **DON'T:** DO NOT review flashcards in a fixed sequence or a single static room, and DO NOT skip flashcards for math and science concepts.
+- **WHEN:** When preparing for cumulative exams or drilling foundational concepts in quantitative and technical disciplines.
+- **WHY:** Studying cards in a fixed order and constant environment binds recall to sequence and environmental cues rather than the concept itself, whereas mixing flashcards up across different places and subjects forces robust context-independent retrieval.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") advising students to make flashcards even in math and science, mix them up, and study them in different places. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-085` — cramming_sequential_subjects (`PRIMARY`)
+- **DON'T:** NEVER cram sequential technical material at the last minute in place of multi-day focus-and-rest cycles.
+- **WHEN:** When learning cumulative, sequential subjects like mathematics, science, or engineering where later topics depend on earlier fluency.
+- **WHY:** Sequential subjects compound gaps rapidly when foundational links are weak, and last-minute cramming strips out the diffuse resting periods and multi-day spaced repetitions needed to wire durable neural connections.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") noting how falling behind in sequential math by 3rd grade compounded through high school and why last-minute cramming fails compared to multi-day spaced practice. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-086` — cognitive_processing_over_study_tools (`PRIMARY`)
+- **DON'T:** DO NOT optimize or evaluate your learning by surface note-taking formats, reading rituals, or study apps while ignoring how your brain processes information.
+- **WHEN:** When selecting study workflows, switching productivity apps, or troubleshooting why long study hours fail to yield retention or application.
+- **WHY:** External study techniques only serve to trigger internal cognitive processing; two learners using the exact same technique—or simply listening in a lecture—achieve wildly different retention and application because invisible patterns of thinking inside the brain govern learning outcomes.
+- **PROOF:** Justin Sung ("Learn to Learn in 46 Minutes") distinguishing surface studying and apps from internal brain processing after 13 years of coaching doctors, software engineers, and CEOs. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
+
+### `PERF-087` — learning_first_principles_vs_copying (`PRIMARY`)
+- **DON'T:** NEVER blindly copy a coach's or top student's study technique as a universal formula instead of diagnosing your own rate limiter via first principles.
+- **WHEN:** When adopting a recommended study method for demanding exams or technical upskilling such as medical fellowships or part-time master's degrees.
+- **WHY:** Individual study techniques show extreme variance across learners; without breaking your workflow down into core learning dimensions to locate your specific bottleneck, a copied technique fails to fix your actual rate limiter and wastes time.
+- **PROOF:** Justin Sung ("Learn to Learn in 46 Minutes") recounting how early coaching techniques that worked for himself failed across many clients until he shifted to first-principles diagnosis across five core dimensions. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
+
+### `PERF-088` — knowledge_schema_encoding (`PRIMARY`)
+- **DON'T:** DO NOT read or consume new information through shallow, isolated processing without actively linking concepts into an interconnected knowledge schema.
+- **WHEN:** When reading dense technical pages or taking in new concepts that you must retain and apply days or months later.
+- **WHY:** The brain treats disconnected facts as an energy waste and prunes them aggressively—often causing you to forget half a page in under a minute before reaching the bottom—whereas integrating facts into a dense conceptual web signals value and preserves long-term memory.
+- **PROOF:** Justin Sung ("Learn to Learn in 46 Minutes") explaining why shallow processing causes forgetting within under a minute while schema-building deep processing drives top achiever retention. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
+
+### `PERF-090` — schema_integrated_study (`PRIMARY`)
+- **DON'T:** DO NOT treat understanding and recalling a single concept on its own as your study completion criterion.
+- **WHEN:** When studying new material and deciding whether you have finished learning a topic.
+- **WHY:** Measuring success by isolated comprehension and recall traps you in shallow processing without schema links, causing rapid forgetting and forcing repeated relearning of the same material.
+- **PROOF:** Justin Sung in 'Learn to Learn in 46 Minutes' (part 4), contrasting isolated understanding/memorization win conditions with integrated schema-building via comparing, contrasting, and analogies. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
+
+### `PERF-093` — learning_science_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT accept study advice labeled 'evidence-based' or official university study guides at face value without auditing their scope.
+- **WHEN:** When adopting study techniques from university learning centers, educator blogs, or popular 'evidence-based' guides.
+- **WHY:** Up to 98% of teacher training curriculums globally contain scientifically outdated or inaccurate learning information, and popular advice recycles a narrow slice of studies, causing misguided effort and demotivation.
+- **PROOF:** Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 2), citing research that up to 98% of teacher training curriculums globally include scientifically outdated or inaccurate information. ([source](https://www.youtube.com/watch?v=eNu-pEHvZd4))
+
+### `PERF-094` — study_system_architecture (`PRIMARY`)
+- **DON'T:** NEVER optimize one narrow study technique in isolation while ignoring the wider cognitive factors that govern learning outcomes.
+- **WHEN:** When trying to become a more efficient learner by copying a single popular study tactic.
+- **WHY:** Focusing exclusively on one narrow dimension while neglecting interacting memory and mastery variables channels effort into a dead end, generating frustration and making real improvement statistically almost impossible.
+- **PROOF:** Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 2), observing across 13 years of coaching that narrow-scope study focus makes becoming a better learner statistically almost impossible for most people. ([source](https://www.youtube.com/watch?v=eNu-pEHvZd4))
+
+### `PERF-095` — pedagogical_research_translation (`PRIMARY`)
+- **DON'T:** DO NOT apply teacher-oriented education research directly to your solo study routine without translating it for learner-side execution.
+- **WHEN:** When mining academic learning-science papers to build personal study workflows.
+- **WHY:** Most learning research studies how teachers instruct or investigates theory for research's sake rather than learner behavior; executing a nuanced finding in the wrong context turns a powerful principle into a useless time sink.
+- **PROOF:** Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 2), explaining that only a tiny fraction of learning science targets what learners do and misapplying nuances makes techniques a waste of time. ([source](https://www.youtube.com/watch?v=eNu-pEHvZd4))
+
+### `PERF-096` — study_method_selection (`PRIMARY`)
+- **DON'T:** NEVER optimize your study system around finding a single 'best way to learn' for every stage and subject.
+- **WHEN:** When designing a study workflow across encoding, long-term retention, and applied problem solving.
+- **WHY:** Hunting for one universal method—like asking for the single best tool to build a house—misunderstands that different methods trigger distinct cognitive mechanisms, preventing you from matching tools to learning bottlenecks.
+- **PROOF:** Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 3), comparing asking for the best learning method to asking for the best single tool to build a house. ([source](https://www.youtube.com/watch?v=eNu-pEHvZd4))
+
+### `PERF-097` — mastery_taxonomy_assessment (`PRIMARY`)
+- **DON'T:** DO NOT equate high long-term recall of hundreds of facts with functional mastery or readiness for high-stakes evaluation.
+- **WHEN:** When preparing for competitive exams, clinical application, or technical promotions using memorization drills.
+- **WHY:** High retention of 300 isolated facts turns you into a fact-regurgitation machine at the bottom of Bloom's and SOLO taxonomies, leaving you unable to evaluate relative importance or select contextually appropriate actions.
+- **PROOF:** Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 3), using Bloom's revised taxonomy and SOLO taxonomy to contrast memorizing 300 facts with contextual evaluation and mastery. ([source](https://www.youtube.com/watch?v=eNu-pEHvZd4))
+
+### `PERF-098` — relational_concept_mapping (`PRIMARY`)
+- **DON'T:** NEVER study multi-concept domains by mastering each concept inside a standalone silo before mapping their sequence and interactions.
+- **WHEN:** When learning complex technical, medical, or academic systems where multiple concepts combine to solve problems.
+- **WHY:** Complex problem solving fails if you miss concept ordering, interactions, or relative priority; siloed mastery traps you at a low knowledge tier and prevents you from even identifying the right questions about relational gaps.
+- **PROOF:** Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 4), explaining that solving complicated problems requires getting concept sequence, interactions, and gap-identifying questions right. ([source](https://www.youtube.com/watch?v=eNu-pEHvZd4))
+
+### `PERF-099` — schema_driven_retention (`PRIMARY`)
+- **DON'T:** DO NOT separate memory retention drills from deep schema integration as two sequential phases when studying under tight deadlines.
+- **WHEN:** When needing both durable recall and deep understanding within real-world time constraints.
+- **WHY:** Splitting rote retention from conceptual synthesis doubles your workload and breaks under time pressure; human cognitive architecture and schema theory show that building deep integrated mastery directly produces higher retention.
+- **PROOF:** Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 4), citing human cognitive architecture and schema theory to show that deep integrated understanding simultaneously drives high retention. ([source](https://www.youtube.com/watch?v=eNu-pEHvZd4))
+
+### `PERF-102` — contextual_friction_generation (`PRIMARY`)
+- **DON'T:** DO NOT keep reading passively when you feel zero confusion; intentionally trigger confusion by asking how the material impacts your real project.
+- **WHEN:** When reading documentation or learning a new tool, library, or concept without experiencing any mental friction.
+- **WHY:** Absence of confusion is a red flag that you are not connecting dots; failing to interrogate workflow fit, trade-offs, cost, and comparisons against alternatives prevents new data from attaching to your practical schema.
+- **PROOF:** Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 2), showing how to force productive confusion on a new software library by asking how it compares to existing libraries and fits your workflow. ([source](https://www.youtube.com/watch?v=nIABz0Z4IRA))
+
+### `PERF-103` — technical_documentation_acquisition (`PRIMARY`)
+- **DON'T:** NEVER try to resolve general confusion by reading further through documentation or spending extra hours passively consuming more content.
+- **WHEN:** When feeling generally confused by technical documentation or a complex subject and hoping more reading will bring enlightenment.
+- **WHY:** Consuming additional text before formulating targeted questions merely injects more disconnected data points into memory, multiplying sources of confusion and worsening overwhelm instead of resolving knowledge gaps.
+- **PROOF:** Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 2), warning that reading through documentation for extra hours without targeted questions adds disconnected data points and worsens overwhelm. ([source](https://www.youtube.com/watch?v=nIABz0Z4IRA))
+
+### `PERF-104` — abstract_concept_grounding (`PRIMARY`)
+- **DON'T:** DO NOT push forward through conceptual confusion on an abstract tool or workflow without explicitly querying concrete use cases and examples.
+- **WHEN:** When studying a new library, framework, or abstract principle and realizing you cannot visually picture how it works in practice.
+- **WHY:** Without concrete implementation examples, cost/complexity bounds, and integration challenges, your brain lacks anchors to integrate the concept into a usable workflow, leaving knowledge inert.
+- **PROOF:** Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 2), instructing learners who cannot visualize a new library to write targeted questions asking for use cases, examples, time, cost, and complexity. ([source](https://www.youtube.com/watch?v=nIABz0Z4IRA))
+
+### `PERF-106` — learning_tooling_overhead (`PRIMARY`)
+- **DON'T:** DO NOT build or rely on an over-engineered suite of interconnected productivity and note apps tuned for daily tracking instead of simple, high-leverage cognitive strategies.
+- **WHEN:** Designing a daily study or knowledge-management stack under high learning volume.
+- **WHY:** Optimizing interconnected app pipelines creates maintenance friction and false productivity while delivering poor cognitive return compared to simple techniques that directly force confusion resolution and thinking on paper.
+- **PROOF:** Justin Sung ("How to Learn So Fast People Assume You're Naturally Gifted", 15 years of coaching trial-and-error): contrasts simple strategies like the Confusion Compass and thinking on paper against chasing a tuned suite of connected apps. ([source](https://www.youtube.com/watch?v=nIABz0Z4IRA))
+
+### `PERF-108` — learning_system_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT treat learning as an ad-hoc cluster of isolated study methods used sporadically rather than an integrated system with diagnosable bottlenecks.
+- **WHEN:** Trying to speed up mastery of complex skills or troubleshoot why study hours yield poor retention.
+- **WHY:** Because learning is invisible and multi-stage, applying random techniques hides which specific stage (encoding, retrieval, self-management, or transfer) is bottlenecking output, preventing targeted iteration.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): explains it took him ~2 years just to conceptualize learning as a system where you isolate the weakest component holding performance back. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-109` — transferable_learning_design (`PRIMARY`)
+- **DON'T:** DO NOT chase subject-specific study tactics in isolation without anchoring them in underlying learning principles that hold across domains.
+- **WHEN:** Transitioning between academic coursework, professional certifications, and on-the-job skill acquisition.
+- **WHY:** Tactics tuned to one context fail silently when task structure or performance demands change, leaving learners helpless whenever a new role or subject invalidates their memorized routine.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): emphasizes from 13+ years of research synthesis that tactics shift with subject matter and goals, whereas core principles stay invariant. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-110` — cognitive_order_transfer (`PRIMARY`)
+- **DON'T:** NEVER use the same order and depth of learning built for exam recall when preparing knowledge for workplace problem-solving and operational decisions.
+- **WHEN:** Upskilling for a professional role where knowledge must drive real-time judgment rather than test answers.
+- **WHY:** Exam-oriented encoding optimizes for static recognition or prompt-cued recall rather than relational synthesis and decision transfer, causing trained staff to freeze when real problems diverge from textbook cues.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): distinguishes exam learning from job learning, noting that different workplace decisions and problems require distinct levels and orders of learning. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-111` — learning_feedback_loops (`PRIMARY`)
+- **DON'T:** DO NOT wait for external instructors or graded exam results to evaluate whether your learning process is working when clear goal-based self-assessment is possible.
+- **WHEN:** Iterating on study workflows for high-stakes exams or rapid professional skill acquisition.
+- **WHY:** External feedback and exam grades arrive too late in the learning cycle, locking in flawed encoding habits for weeks or months instead of allowing immediate mid-session correction.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): points out that assessing performance directly against learning goals enables far faster iteration than waiting for someone else's feedback or exam scores. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-112` — attention_self_management (`PRIMARY`)
+- **DON'T:** NEVER optimize cognitive study techniques while leaving self-management (time, priorities, focus, and attention regulation) broken.
+- **WHEN:** Balancing high-volume skill acquisition alongside a full-time job, family, sleep, and exercise demands.
+- **WHY:** Effective deep encoding requires sustained concentration, energy, and prioritized time blocks; without self-management, high-leverage cognitive strategies never get executed under real-world fatigue and distraction.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): states flatly from coaching experience that if your learning skills are great and your self-management skills are useless, overall output is useless. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-114` — retention_vs_study_volume (`PRIMARY`)
+- **DON'T:** NEVER try to brute-force heavy learning volume by logging extreme study hours (such as 20 hours a day) without fixing the forgetting rate in your learning process.
+- **WHEN:** Facing massive curriculum or professional onboarding volume where time appears to be the bottleneck.
+- **WHY:** Poor initial encoding causes rapid forgetting, trapping the learner in an endless loop of relearning the same material; adding more hours only scales wasted effort rather than net retained capability.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): recounts going from studying 20 hours a day trying to enter medical school to ranking first in his Master of Education in one month by fixing relearning waste. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-115` — ai_era_skill_depth (`PRIMARY`)
+- **DON'T:** DO NOT aim for bare-minimum competency or surface-level execution when learning skills for modern AI-exposed knowledge work.
+- **WHEN:** Choosing how deeply to learn coding, technical domains, or analytical workflows in competitive job markets.
+- **WHY:** Because AI commodities baseline execution at near-zero cost, employers increasingly demand rapid mastery of harder, non-routine problems—making shallow, bare-minimum competence economically obsolete.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): warns that AI already performs bare-minimum work faster, better, and 1,000x cheaper, stripping away any market advantage from minimum-viable learning. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-116` — learning_styles_debunking (`PRIMARY`)
+- **DON'T:** NEVER restrict your study methods to a single self-diagnosed VARK "learning style" (visual, auditory, read/write, or kinesthetic) based on personal comfort.
+- **WHEN:** Selecting study formats or designing instructional programs for adults and university students.
+- **WHY:** Confusing comfort-driven habits with fixed brain wiring causes learners to avoid non-preferred modalities that strengthen encoding, degrading comprehension whenever information arrives in another format.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): cites decades of reliable research showing individual "learning styles" do not exist, even though universities and teacher-training programs still teach them. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-117` — visual_vs_textual_encoding (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on linear paragraph text or written explanations to grasp complex information when visual encoding is viable.
+- **WHEN:** Synthesizing dense, multi-part concepts or system relationships from books, docs, or lecture notes.
+- **WHY:** Schooling biases learners toward reading/writing habits, forcing the brain through slow sequential text decoding instead of exploiting the orders-of-magnitude faster parallel bandwidth of visual processing.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): explains that barring significant medical abnormality, human visual processing handles information tens of thousands of times faster than written paragraphs. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (56)
 
 ### `PERF-012` — advisor (`PRIMARY`)
 - **DON'T:** DO NOT anchor a PhD thesis on achieving "disruptive fame" (e.g., wholesale refutation of foundational theories) rather than incremental research deliverables.
@@ -374,6 +554,78 @@
 - **WHEN:** When dismissal from a PhD program triggers severe depression, suicidal thoughts, and mirrors a lifelong pattern of anxiety-induced job failures.
 - **WHY:** Framing chronic underperformance and acute suicidal despair as moral failure ("squandered opportunities") masks treatable root clinical conditions—such as anxiety disorders, clinical depression, or ADHD—that actively sabotage interview and exam performance until diagnosed and treated by medical professionals.
 - **PROOF:** Academia.SE #120775 ("How to deal with anxiety and depression after being kicked out of PhD program?") ([source](https://academia.stackexchange.com/questions/120775/how-to-deal-with-anxiety-and-depression-after-being-kicked-out-of-phd-program))
+
+### `PERF-078` — procrastination_pain_avoidance (`PRIMARY`)
+- **DON'T:** DO NOT immediately switch your attention to something pleasant the instant a dreaded study task triggers mental discomfort.
+- **WHEN:** When staring at an aversive assignment or complex technical topic that triggers immediate resistance or dread.
+- **WHY:** Looking at a task you want to avoid activates pain-processing regions in the brain; diverting attention provides instant relief that reinforces an addictive avoidance loop, whereas working through the task for just a few minutes causes the pain response to disappear.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") explaining neural pain-center activation during task initiation and how repeated avoidance becomes an addiction. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-079` — pomodoro_attention_boxing (`PRIMARY`)
+- **DON'T:** DO NOT frame a 25-minute Pomodoro timer around completing an entire homework set, and DO NOT leave instant messengers or distractions enabled during the block.
+- **WHEN:** When using the Pomodoro Technique to overcome procrastination and build sustained focus on heavy coursework.
+- **WHY:** Setting an outcome quota like finishing a whole homework set re-triggers task-dread and anxiety, while unmuted instant messengers fracture focused attention; committing strictly to 25 minutes of uninterrupted process followed by brief relaxed fun trains both focus and diffuse recovery.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") detailing the 25-minute Pomodoro protocol: timer on, instant messengers off, process-only intent, and brief relaxed reward afterward. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-084` — test_anxiety_root_cause (`PRIMARY`)
+- **DON'T:** DO NOT automatically diagnose pre-exam or in-exam panic as pure test anxiety before checking whether you truly mastered the material.
+- **WHEN:** When freezing up or experiencing intense dread right before or during an exam despite having spent hours studying.
+- **WHY:** Surprisingly many cases of apparent test anxiety are actually an accurate alarm triggered when you realize passive study created an illusion of competence—so treating nerves alone leaves the underlying lack of recall and problem-solving fluency unfixed.
+- **PROOF:** Barbara Oakley (TEDxOaklandUniversity, "Learning how to learn") explaining that test anxiety often arises directly from coming "face to face with the scary bear" of realizing you have not mastered the material. ([source](https://www.youtube.com/watch?v=O96fE1E-rf8))
+
+### `PERF-089` — neuroplasticity_habit_conditioning (`PRIMARY`)
+- **DON'T:** DO NOT quit deep-processing study habits when they feel mentally exhausting and uncomfortable, and DO NOT expect a single short session to rewire your learning.
+- **WHEN:** When transitioning from passive, familiar study habits to deliberate deep-processing thinking patterns for complex material.
+- **WHY:** Forcing neuroplasticity requires sustained intensity and consistency like strength training; treating the inevitable cognitive discomfort as failure—or treating one 15-minute burst as enough—causes most learners to give up before deep processing becomes habitual.
+- **PROOF:** Justin Sung ("Learn to Learn in 46 Minutes") comparing neuroplastic deep-processing training to a single 15-minute gym workout and noting why most learners quit from discomfort. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
+
+### `PERF-091` — cognitive_processing_monitoring (`PRIMARY`)
+- **DON'T:** NEVER study complex material without periodically checking and labeling whether your current mental processing is isolated or integrated.
+- **WHEN:** During active study sessions where cognitive processing happens invisibly inside your head.
+- **WHY:** Because mental processing has no visible external output, learners unconsciously flip back into isolated rote repetition without noticing until retention and synthesis fail on exams or projects.
+- **PROOF:** Justin Sung in 'Learn to Learn in 46 Minutes' (part 4), warning that processing is invisible inside the brain and learners flip back and forth unless they train a self-awareness radar. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
+
+### `PERF-092` — learning_habit_transition (`PRIMARY`)
+- **DON'T:** DO NOT expect to convert your study habits from isolated memorization to integrated deep processing in a single study session.
+- **WHEN:** When coaching yourself or students to transition from rote recall habits to big-picture schema integration.
+- **WHY:** Learners naturally oscillate between isolated and integrated thinking for weeks; expecting immediate mastery triggers premature discouragement and abandonment of deep-processing habits.
+- **PROOF:** Justin Sung in 'Learn to Learn in 46 Minutes' (part 4), noting from his coaching program that moving step-by-step from isolated to integrated processing often takes weeks. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
+
+### `PERF-100` — metacognitive_confusion_calibration (`PRIMARY`)
+- **DON'T:** NEVER interpret the feeling that unfamiliar material is simple, smooth, and confusion-free as a sign that you are learning effectively.
+- **WHEN:** When engaging with brand-new concepts for the first time during reading, coursework, or job upskilling.
+- **WHY:** Confusion is the cognitive symptom of your brain actively trying to organize, place, and connect incoming data; feeling zero confusion indicates your brain is not doing the connective synthesis required for learning.
+- **PROOF:** Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 1), explaining that confusion is the symptom of learning and comparing it to a detective trying to connect clues on an evidence board. ([source](https://www.youtube.com/watch?v=nIABz0Z4IRA))
+
+### `PERF-101` — confusion_compass_questioning (`PRIMARY`)
+- **DON'T:** DO NOT sit passively in an unresolved feeling of confusion or overwhelm without immediately writing down specific questions to answer.
+- **WHEN:** When hitting a wall of confusion or mental fog while studying or onboarding onto unfamiliar material.
+- **WHY:** Leaving confusion as a raw emotion gives your brain nothing actionable to execute, burning hours, days, or months in stagnant overwhelm instead of driving a targeted question-and-answer learning loop.
+- **PROOF:** Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 1), introducing the Confusion Compass method and warning that learners waste hours, days, or months leaving confusion as an emotion. ([source](https://www.youtube.com/watch?v=nIABz0Z4IRA))
+
+### `PERF-105` — metacognitive_confusion_handling (`PRIMARY`)
+- **DON'T:** DO NOT teach or layer on advanced study tactics before a learner can embrace confusion, actively trigger confusion, and convert it into specific questions.
+- **WHEN:** Coaching students or building a personal study workflow for complex, unfamiliar material.
+- **WHY:** Nearly every effective learning cycle relies on confronting gaps; learners who avoid or suppress confusion stall out regardless of how many techniques they memorize, making advanced tactic instruction wasted effort.
+- **PROOF:** Justin Sung ("How to Learn So Fast People Assume You're Naturally Gifted", ~15 years coaching thousands of learners): explicitly warns that inability to embrace and question confusion blocks every other effective learning strategy. ([source](https://www.youtube.com/watch?v=nIABz0Z4IRA))
+
+### `PERF-107` — learner_belief_calibration (`PRIMARY`)
+- **DON'T:** NEVER attempt to overhaul study habits by drilling tactics before identifying and dismantling foundational learning myths around time, IQ, and learning styles.
+- **WHEN:** Onboarding yourself or coaching students/professionals who feel stuck despite heavy study effort.
+- **WHY:** False beliefs about fixed intelligence, time scarcity, or single learning styles distort how learners interpret friction and choose methods, causing them to reject effective cognitive adjustments before tactics can work.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes", 13+ years coaching tens of thousands): notes that over 95% of learners hold at least one common myth that fundamentally blocks improvement until busted. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-113` — cognitive_efficiency_attribution (`PRIMARY`)
+- **DON'T:** DO NOT attribute chronic study overwhelm to an unfixable lack of time or low baseline IQ/memory instead of a trainable 20-30% gap in attention, depth, and connection-making.
+- **WHEN:** Feeling trapped on a workload "hamster wheel" across medical, technical, or professional training.
+- **WHY:** Blaming immutable time limits or fixed IQ triggers learned helplessness and blocks process debugging, forfeiting the 20-30% efficiency gains that actually solve harder problems and reclaim free time.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): reports that even with different genetic baselines, training attention, depth, and connection efficiency by 20-30% frees whole evenings and weekends. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-118` — mixed_modal_learning_adaptability (`PRIMARY`)
+- **DON'T:** NEVER double down exclusively on familiar reading-and-writing study habits while neglecting auditory, visual, or experiential learning modalities.
+- **WHEN:** Operating in workplace environments where critical knowledge arrives via live conversations, demos, or raw docs.
+- **WHY:** Over-indexing on comfortable schooling habits leaves other processing channels untrained, causing sharp comprehension drops in real-world roles where information cannot be pre-formatted into neat written notes.
+- **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): distinguishes learning preferences from styles, noting mixed-modal learning benefits everyone and working professionals rarely get to choose their input modality. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
 
 ### `PERF-017` — athletics:medical-exertion (`ENCYC`)
 - **DON'T:** DO NOT push through intense or prolonged exercise in hot conditions or ignore severe muscle pain, weakness, vomiting, confusion, or abnormally dark urine afterward.

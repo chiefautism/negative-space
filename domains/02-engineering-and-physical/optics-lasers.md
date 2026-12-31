@@ -1,9 +1,9 @@
-# Optics, Lasers & Photonics (`118` constraints)
+# Optics, Lasers & Photonics (`134` constraints)
 
 > Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
 
 ### `OPT-058` — spatial_sampling_moire_aliasing (`PRIMARY`)
 - **DON'T:** NEVER assume finite-resolution pixel sampling can faithfully represent spatially bounded or conformally warped binary patterns without Moire aliasing.
@@ -185,6 +185,54 @@
 - **WHY:** Where medical causation of visual impairment is contested and examining specialists unanimously attribute the deficit to pre-existing or age-related decline, awards lacking contrary medical expert testimony are vulnerable to judicial annulment.
 - **PROOF:** Guarantee Insurance v. Industrial Accident Commission (Cal. Ct. App. 1948): insurer sought certiorari to annul a blacksmith's arc-flash disability award because two examining physicians reported his vision defect stemmed from age (59) and natural diminution with no contrary medical expert witness. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `OPT-119` — photoelectric_sensor_plc_wiring (`PRIMARY`)
+- **DON'T:** DO NOT wire a PNP photoelectric sensor's positive output signal to a sourcing PLC input card, or an NPN sensor's negative output to a sinking PLC input card.
+- **WHEN:** Integrating Through-Beam, Retroreflective, or Diffused industrial photoelectric sensors into a PLC input card on an automated line.
+- **WHY:** PNP sensors source a positive signal requiring a sinking PLC input card and NPN sensors sink a negative signal requiring a sourcing card; wiring mismatched polarity prevents current flow from registering object detection on the PLC input.
+- **PROOF:** RealPars ('Photoelectric Sensor Explained, 3 Types and How They Work') states that a PNP positive-output sensor wire must connect to a sinking PLC input card, whereas an NPN negative-output sensor wire must connect to a sourcing PLC input card. ([source](https://www.youtube.com/watch?v=l1rjErRvbgw))
+
+### `OPT-120` — retroreflective_sensor_specular_alignment (`PRIMARY`)
+- **DON'T:** DO NOT align a retroreflective photoelectric sensor perpendicular to shiny or specular objects without angling both the sensor and the reflector.
+- **WHEN:** Detecting glossy, metallic, or reflective objects on a conveyor or production line with a retroreflective sensor and opposite reflector.
+- **WHY:** Because the retroreflective beam is less focused than a through-beam and keeps the output active whenever light returns, a perpendicular shiny object reflects the beam straight back into the receiver and triggers a false unblocked output.
+- **PROOF:** RealPars ('Photoelectric Sensor Explained, 3 Types and How They Work') warns that shiny objects can turn on a retroreflective sensor's output instead of the reflector and recommends adjusting the angle of the sensor and reflector relative to the object. ([source](https://www.youtube.com/watch?v=l1rjErRvbgw))
+
+### `OPT-121` — diffused_photoelectric_sensor_selection (`PRIMARY`)
+- **DON'T:** DO NOT deploy a diffused photoelectric sensor for long-range detection or targets with dark, absorptive, small, or irregular surfaces.
+- **WHEN:** Specifying non-contact optical detection across varying target colors, small geometries, or longer industrial sensing distances.
+- **WHY:** Diffused sensors rely entirely on light bouncing off the workpiece itself back to the co-located receiver; low surface reflectance from dark colors, small cross-sections, or angled shapes starves the receiver of signal and causes missed detections.
+- **PROOF:** RealPars ('Photoelectric Sensor Explained, 3 Types and How They Work') notes that diffused sensors have the shortest detection range of the three sensor types because an object's shape, size, and color may fail to reflect enough light back to the receiver. ([source](https://www.youtube.com/watch?v=l1rjErRvbgw))
+
+### `OPT-122` — retroreflective_vs_through_beam_range (`PRIMARY`)
+- **DON'T:** DO NOT specify a retroreflective photoelectric sensor at through-beam span distances expecting equivalent optical reach and beam focus.
+- **WHEN:** Designing wide-span optical gates (such as automatic doors or wide material-handling lanes) near the maximum rated sensing distance.
+- **WHY:** Retroreflective light must travel twice the gap (emitter to reflector and back to receiver) with a less focused beam than a one-way through-beam emitter-receiver pair, cutting effective optical margin and causing dropouts across wide spans.
+- **PROOF:** RealPars ('Photoelectric Sensor Explained, 3 Types and How They Work') explains that through-beam sensors achieve longer detection ranges and a more focused beam than retroreflective sensors because light travels one-way rather than round-trip to a reflector. ([source](https://www.youtube.com/watch?v=l1rjErRvbgw))
+
+### `OPT-124` — corneal_refractive_emr_diopter_limit (`PRIMARY`)
+- **DON'T:** DO NOT assume electromechanical corneal reshaping (EMR) can replace LASIK for refractive prescriptions exceeding roughly -3 to +3 diopters.
+- **WHEN:** Evaluating candidates with moderate-to-high myopia, hyperopia, or unknown corneal astigmatism severity for non-laser corneal reshaping versus LASIK.
+- **WHY:** Current EMR prototypes loosen corneal collagen electrically and mold it with a custom contact disc only up to roughly +/-3 diopters with unproven astigmatism correction capacity, leaving higher-prescription patients outside its optical correction envelope.
+- **PROOF:** Dr. EyeGuy ('New Eye Surgery With No Lasers!') reports that EMR currently shows correction potential only up to about 3 diopters (-3 to +3), whereas LASIK can correct substantially higher prescriptions depending on corneal thickness. ([source](https://www.youtube.com/watch?v=2znfr8gEPMY))
+
+### `OPT-125` — experimental_corneal_emr_clinical_readiness (`PRIMARY`)
+- **DON'T:** DO NOT treat electromechanical corneal reshaping (EMR) as a clinically proven human procedure before human clinical trials establish safety and stability.
+- **WHEN:** Assessing or recommending emerging non-laser corneal reshaping technology reported from preclinical laboratory studies as a current LASIK alternative.
+- **WHY:** Collagen loosening via low-level electrical current and disc molding has only shown stability in rabbit eyes in lab tests; without human trials, long-term corneal transparency, biomechanical regression, and complication rates in human eyes remain unverified.
+- **PROOF:** Dr. EyeGuy ('New Eye Surgery With No Lasers!') explicitly notes that EMR stability has only been demonstrated in laboratory settings on rabbit eyes and that no human trials have been conducted yet. ([source](https://www.youtube.com/watch?v=2znfr8gEPMY))
+
+### `OPT-127` — reflex_optic_threadlocker_retention (`PRIMARY`)
+- **DON'T:** DO NOT mount a red dot reflex optic onto a firearm slide or rail without applying threadlocker (Loctite) to the mounting screws.
+- **WHEN:** Installing miniature pistol red dots or rifle reflex sights subject to live-fire slide reciprocation and recoil impulse.
+- **WHY:** High-acceleration recoil cycles rapidly back out unretained mounting screws, causing zero shift followed by complete mechanical detachment where the entire optical housing pops off the firearm during firing.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') recounts seeing optics pop completely off at the range multiple times—including on his own firearm—when shooters failed to use Loctite. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
+
+### `OPT-128` — reflex_emitter_astigmatism_bloom (`PRIMARY`)
+- **DON'T:** DO NOT select a red-wavelength reflex dot optic for a shooter with astigmatism without first checking whether a green-wavelength dot renders crisper.
+- **WHEN:** Choosing or zeroing a reflex sight for an operator with corneal astigmatism, particularly under bright daylight shooting conditions.
+- **WHY:** An astigmatic cornea focuses wavelengths unevenly across meridians, causing red LED emitters to bloom into a smeared starfish reticle that obscures small aiming points and slows daylight target acquisition compared to green emitters.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') shares from personal astigmatism experience that a red dot appears as a blurry starfish while a green dot is often much crisper, especially in daylight. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
+
 ### `OPT-001` — coherent_imaging_metrology (`ENCYC`)
 - **DON'T:** DO NOT treat speckle noise in radar, SAR, medical ultrasound, or optical coherence tomography (OCT) as external additive detector noise.
 - **WHEN:** Coherent illumination or coherent signal processing across finite-resolution cells containing distributed scatterers
@@ -329,7 +377,7 @@
 - **WHY:** In the extreme ultraviolet and X-ray regimes, the boundary reflection physics inverts relative to visible light, producing total external reflection rather than total internal reflection.
 - **PROOF:** Total external reflection in extreme ultraviolet (EUV) and X-ray regimes ([source](https://en.wikipedia.org/wiki/Total_internal_reflection))
 
-## Tier A — Empirical Failure Modes & Postmortems (60)
+## Tier A — Empirical Failure Modes & Postmortems (65)
 
 ### `OPT-047` — plasmonic_metasurface_slr_lidt (`PRIMARY`)
 - **DON'T:** NEVER excite a surface lattice resonance (SLR) at the fundamental pump wavelength to boost second-harmonic generation (SHG) in high-power periodic plasmonic metasurfaces.
@@ -583,6 +631,36 @@
 - **WHY:** When the brightness ratio between the illuminated background and foreground target exceeds the simultaneous dynamic range of the imaging sensor or eye (roughly 100:1 to 1000:1), the bright background washes out to saturated white while non-black foreground objects collapse into dark silhouettes.
 - **PROOF:** Physics.SE #86141 backlit horse photography failure case, where non-black horses appear as pure silhouettes against a washed-out white sky when scene luminance ratio exceeds instantaneous dynamic range. ([source](https://physics.stackexchange.com/questions/86141/why-can-we-see-the-dust-particles-in-a-narrow-beam-of-light-and-not-in-an-all-l))
 
+### `OPT-123` — photoelectric_light_on_dark_on_logic (`PRIMARY`)
+- **DON'T:** DO NOT commission or swap a photoelectric sensor without verifying its light-on versus dark-on mode selector switch against the PLC logic.
+- **WHEN:** Installing, replacing, or troubleshooting Through-Beam, Retroreflective, or Diffused photoelectric sensors wired into PLC counting or stop logic.
+- **WHY:** Light-on mode energizes the output when unblocked and drops it when blocked, whereas dark-on mode energizes only when blocked; leaving the switch in the wrong position completely inverts the PLC input state and causes false triggers or missed stops.
+- **PROOF:** RealPars ('Photoelectric Sensor Explained, 3 Types and How They Work') details how the light-on/dark-on selector switch reverses whether the sensor output turns on when light reaches the receiver or when an object blocks the beam. ([source](https://www.youtube.com/watch?v=l1rjErRvbgw))
+
+### `OPT-126` — orthokeratology_corneal_regression (`PRIMARY`)
+- **DON'T:** DO NOT skip sleeping in Ortho-K rigid gas-permeable contact lenses beyond every night or every other night while expecting molded corneal refraction to hold.
+- **WHEN:** Using orthokeratology hard contact lenses overnight for temporary daytime correction of corneal curvature without surgery.
+- **WHY:** Without electrical or surgical collagen modification, mechanical molding during sleep is temporary and the cornea gradually rebounds toward its native curvature, degrading optical focus if overnight molding intervals are skipped.
+- **PROOF:** Dr. EyeGuy ('New Eye Surgery With No Lasers!') explains that after Ortho-K lenses are removed in the morning, the cornea slowly reverts to its original shape, requiring wear every night or every other night depending on the patient. ([source](https://www.youtube.com/watch?v=2znfr8gEPMY))
+
+### `OPT-129` — reflex_sight_battery_redundancy (`PRIMARY`)
+- **DON'T:** DO NOT run a battery-powered red dot optic as your sole sighting system without mechanical backup iron sights.
+- **WHEN:** Configuring a handgun or rifle with an illuminated reflex optic for defensive, duty, or critical field reliability.
+- **WHY:** Reflex emitters are completely inert without battery power; once a cell depletes or contacts fail, an optic-only setup leaves an empty glass window with no physical front/rear reference plane to establish point of aim.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') warns that red dots require batteries and if the battery dies without backup sights, you are reduced to aiming with hope and good intentions. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
+
+### `OPT-130` — reflex_optic_zero_verification (`PRIMARY`)
+- **DON'T:** DO NOT mount a red dot optic on a rifle and shoot at distance (such as 200 yards) without zeroing the optic first.
+- **WHEN:** Mounting a new or remounted reflex sight onto a rifle before engaging targets at extended range or relying on 50/200 or 25/300 trajectories.
+- **WHY:** An unzeroed reflex optic has an arbitrary angular offset between its optical line of sight and the barrel bore axis; over 200 yards, even minor factory mounting misalignment compounds with ballistic drop to throw impacts off target.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') notes that shooters routinely slap a red dot onto a rifle and expect hits at 200 yards without zeroing, resulting in guaranteed misses. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
+
+### `OPT-133` — iron_sight_factory_hold_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT assume all iron-sighted firearms use the same hold (center hold, combat hold, or 6 o'clock hold) without checking the factory zero.
+- **WHEN:** Shooting a newly acquired handgun or rifle with iron sights where aligned shots consistently group vertically above or below the bullseye.
+- **WHY:** Factory sights are regulated for either bisecting the bullseye (center), covering point of impact (combat), or sitting beneath the bullseye (6 o'clock); applying the wrong sight picture shifts point of impact vertically despite clean alignment.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') notes that guns are often factory-zeroed for a specific hold and if rounds are landing low, the shooter is likely using the wrong hold for that setup. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
+
 ### `OPT-025` — coherent_imaging_metrology (`ENCYC`)
 - **DON'T:** DO NOT illuminate paper, wood, or painted surfaces with coherent visible light expecting uniform, non-granular diffuse reflection.
 - **WHEN:** Reflecting coherent visible light off common synthetic or natural surfaces whose profile fluctuations exceed the optical wavelength
@@ -691,7 +769,25 @@
 - **WHY:** Thin-film AR coatings depend on exact layer thicknesses to create destructive interference for reflected beams and constructive interference for transmitted beams; changing wavelength or incidence angle alters the interference phase condition, degrading reflection suppression and producing oblique color artifacts.
 - **PROOF:** Oblique-angle color shift and band-limited reflection failure in multi-layer AR coatings ([source](https://en.wikipedia.org/wiki/Anti-reflective_coating))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
+
+### `OPT-131` — reflex_sight_focal_plane_discipline (`PRIMARY`)
+- **DON'T:** DO NOT stare at or focus on the illuminated red dot itself instead of looking through the glass window at the target.
+- **WHEN:** Acquiring and tracking targets through a reflex sight window on a handgun or rifle with both eyes open.
+- **WHY:** Focusing eye accommodation on the optic lens plane instead of looking through the glass onto the target plane breaks binocular target tracking, induces tunnel vision, and slows follow-up acquisition.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') identifies 'shooting with a dot instead of through the glass' as one of the primary aiming mistakes made with red dot optics. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
+
+### `OPT-132` — iron_sight_focal_plane_accommodation (`PRIMARY`)
+- **DON'T:** DO NOT focus your eye on the target or rear sight when aiming precision iron sights beyond close point-shooting range (over 5 yards).
+- **WHEN:** Aligning pistol open sights or rifle peep-and-post iron sights where equal height and equal light in the notch determine accuracy.
+- **WHY:** Human ocular accommodation cannot simultaneously hold sharp focus on the rear sight, front post, and distant target; focusing on the target blurs the front sight edges and hides angular misalignment across the short sight radius.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') explains that focusing on the target instead of the front sight is a top iron-sight mistake; the front sight must stay sharp while the target and rear sight blur. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
+
+### `OPT-134` — reflex_sight_presentation_index (`PRIMARY`)
+- **DON'T:** DO NOT present a red-dot handgun with an inconsistent grip or wrist angle expecting the projected dot to appear in the optical window without dry-fire indexing.
+- **WHEN:** Drawing or presenting a pistol-mounted miniature reflex optic from a holster or low-ready position under time pressure.
+- **WHY:** Because miniature pistol reflex windows have a narrow field of view, minor angular wrist deviations project the collimated dot outside the glass boundary, forcing the shooter to hunt and fish for the dot instead of firing cleanly.
+- **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') warns that a sloppy draw makes the red dot 'ghost you', calling 'fishing for the dot' and poor presentation top red-dot failures unless trained via daily dryfire. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
 
 ### `OPT-043` — imaging_lens_design (`ENCYC`)
 - **DON'T:** DO NOT assume an image without visible aperture-shaped ghost artifacts is unaffected by lens flare.

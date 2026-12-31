@@ -1,4 +1,4 @@
-# E-Commerce & Marketplaces (`91` constraints)
+# E-Commerce & Marketplaces (`101` constraints)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -167,7 +167,7 @@
 - **WHY:** An automated data-modeling engine cannot logically or statistically draw any valid inferences about entities for which it has not yet gathered sufficient historical information.
 - **PROOF:** Cold start failure in automated data-modeling and recommender systems lacking prior user or item interaction records. ([source](https://en.wikipedia.org/wiki/Cold_start_%28recommender_systems%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (57)
+## Tier A — Empirical Failure Modes & Postmortems (65)
 
 ### `MKTPL-012` — checkout_fulfillment_attribution (`PRIMARY`)
 - **DON'T:** In e-commerce fulfillment, do not force every order through a single delivery courier just to maximize carrier volume rebates instead of offering customers a courier choice.
@@ -349,6 +349,54 @@
 - **WHY:** Student-side token merging compresses sequence length to maintain acceptable baseline performance and serving efficiency, but leaves an accuracy gap that requires a two-stage knowledge distillation pass from a one-time full-token teacher to recover and boost business metrics.
 - **PROOF:** Teacher Retains Full Tokens, Student Merges Efficiently: TM20K for E-Commerce Sequence Modeling in Ad Recommendation (two-stage distillation from a one-time full-token teacher boosts student performance to ADSS +1.036%) ([source](http://arxiv.org/abs/2608.07055v2))
 
+### `MKTPL-092` — meta_ads_campaign_structure (`PRIMARY`)
+- **DON'T:** NEVER consolidate your Meta Ads account down to a single campaign and drop new test creatives alongside proven winning ads.
+- **WHEN:** Running an active Meta Ads account where you want to consolidate conversion data while continuously testing new ad creatives.
+- **WHY:** Meta's delivery algorithm keeps routing budget to the one or two established winners and starves new ads of spend, so you can never validate new creatives or build a backup bank before existing winners inevitably fatigue and drop off.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business', managing 1,200+ Meta ad accounts) explains that single-campaign consolidation prevents testing because Meta refuses to allocate budget to new ads next to existing winners. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-093` — meta_ads_audience_consolidation (`PRIMARY`)
+- **DON'T:** DO NOT separate cold audiences and warm audiences into distinct ad sets when using Meta's suggested audience or open targeting.
+- **WHEN:** Structuring ad sets inside your Meta scaling or testing campaigns under modern suggested audience or open targeting defaults.
+- **WHY:** Under Meta's current suggested audience behavior, Meta blends cold and warm traffic across ad sets anyway, so splitting them fragments your conversion signals and prevents Meta from optimizing delivery as effectively as one consolidated ad set per campaign.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') recommends one ad set per campaign mixing cold and warm audiences because Meta's suggested audience function blends them regardless. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-094` — meta_ads_adset_segmentation (`PRIMARY`)
+- **DON'T:** DO NOT fragment a Meta campaign into multiple ad sets segmented by interest targeting options instead of consolidating into one ad set.
+- **WHEN:** Setting up targeting architecture for scaling or testing campaigns when your products do not require separate geographic location splits.
+- **WHY:** Splitting ad sets by interests starves each ad set of concentrated conversion data that Meta needs to optimize delivery; separate ad sets should be reserved only for distinct geographic locations.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') specifies using a single broad/open ad set per campaign and only adding separate ad sets when segmenting by location, never by interest targeting. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-095` — meta_ads_budget_allocation (`PRIMARY`)
+- **DON'T:** NEVER leave up to 80% of your Meta ad budget in your scaling campaign when your current winning ads are unprofitable or performing poorly.
+- **WHEN:** Allocating budget between your scaling campaign and testing campaign during a period of weak ROAS or unprofitable overall account performance.
+- **WHY:** Keeping heavy spend in a scaling campaign whose best performers are losing money wastes budget on failing ads instead of funding fast creative testing to discover new winners that can actually turn the account profitable.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') contrasts the ~80% scaling split for profitable accounts against shifting the majority of budget into the testing campaign when an account is unprofitable. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-096` — meta_ads_creative_production (`PRIMARY`)
+- **DON'T:** DO NOT try to write, shoot, and produce all your Meta video ads in-house yourself instead of hiring native content creators.
+- **WHEN:** Scaling creative volume for a Meta Ads account as a business owner or media buyer without dedicated video production mastery.
+- **WHY:** Forcing yourself to become a full-time video ad creator burns massive time while producing weaker scroll-stoppers and lower watch time than creators who already rose to the top of their niche by mastering short-form attention.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') warns advertisers not to re-engineer their lives into becoming video ad creators and notes he has seen identical offers jump from 2x ROAS to 6x ROAS simply by switching to an influencer-created ad. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-097` — meta_ads_creator_sourcing (`PRIMARY`)
+- **DON'T:** DO NOT restrict influencer ad sourcing to massive, world-famous celebrities when niche-specific creators exist in your market.
+- **WHEN:** Recruiting creators to film Meta video ads on a performance marketing budget for a specialized e-commerce or service niche.
+- **WHY:** Famous creators charge steep fees while niche-specific creators cost far less, already have editors and workflows set up for fast turnarounds, and command high trust with the exact audience likely to convert.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') explains that niche-specific influencers charge significantly less because their filming and editing pipeline is already built and their audience trust directly boosts conversion rates. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-099` — meta_ads_creator_outreach (`PRIMARY`)
+- **DON'T:** DO NOT give up on creator-led Meta ads after getting ignored on cold emails instead of recruiting through Meta Creator Marketplace.
+- **WHEN:** Attempting initial outreach to find and brief creators for paid Meta video ad production without an existing influencer roster.
+- **WHY:** Sending ad-hoc cold emails to influencers frequently yields zero responses and causes advertisers to abandon creator ads prematurely, whereas Meta's free Creator Marketplace directly matches you with opted-in creators via structured deliverable campaigns.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') notes that advertisers routinely quit after unreturned cold emails and demonstrates using Meta's free Creator Marketplace interface to launch creator deliverable campaigns. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-101` — meta_ads_creative_testing_hooks (`PRIMARY`)
+- **DON'T:** DO NOT commission a creator video ad deliverable with only a single opening hook instead of ordering multiple distinct hooks (such as 10 hooks).
+- **WHEN:** Specifying deliverables for an influencer or creator producing video ad assets for your Meta creative testing campaign.
+- **WHY:** Ordering only one hook ties your entire creator budget to a single first-three-seconds bet; requiring 10 hooks lets you remix and test multiple scroll-stoppers against the same body video, stretching your budget and dramatically raising hit rate.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') calls asking creators to hooks the highest-leverage tactic almost nobody uses to stretch creator budgets and multiply winning ad odds. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
 ### `MKTPL-007` — b2b_distribution_pricing (`ENCYC`)
 - **DON'T:** NEVER invoice a wholesale distributor above the supplier-set end-user price without an automated price-protection credit or rebate mechanism.
 - **WHEN:** Multi-tier distribution supply chains where the supplier sets an end-user price lower than the price billed to the distributor.
@@ -511,7 +559,19 @@
 - **WHY:** Users gravitate to the standard supported by more complementors/merchants and vice versa, locking in a self-reinforcing liquidity loop that defeats rival standards lacking two-sided scale.
 - **PROOF:** VHS vs. Beta standards battle and Rochet-Tirole / Parker-Van Alstyne two-sided network externality dynamics across consoles, operating systems, and payment networks. ([source](https://en.wikipedia.org/wiki/Two-sided_market))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (7)
+## Tier B — Behavioral, Cognitive & Social Mechanics (9)
+
+### `MKTPL-098` — meta_ads_creator_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT pitch creators for paid ad production solely on flat cash fees without highlighting the paid media exposure their video will receive.
+- **WHEN:** Negotiating deliverables and pricing with influencers or creators to record video ads that you will run behind paid Meta ad spend.
+- **WHY:** Omitting the reach commitment throws away major negotiation leverage, making creators less eager to accept lower production rates or prioritize your shoot compared to deals that explicitly grow their own audience exposure.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business', speaking as both advertiser and sponsored creator) advises using planned paid reach—such as advertising to 1M people over 3 months—as a major selling point to secure better creator terms. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-100` — meta_ads_creator_briefing (`PRIMARY`)
+- **DON'T:** NEVER hand hired creators a rigid, word-for-word script that strictly dictates every line and delivery choice in their video ad.
+- **WHEN:** Writing creative briefs and guidelines for influencers or creators commissioned through Creator Marketplace or direct outreach.
+- **WHY:** Over-restricting what a creator can say strips out their natural cadence and audience-tested instincts, consistently producing stiffer, worse-performing ads than briefs that combine essential guardrails with delivery flexibility.
+- **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business', drawing on his dual perspective as advertiser and creator) observes that strictly scripted ad integrations consistently underperform ads where creators have flexibility to sound natural. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
 
 ### `MKTPL-039` — dynamic_pricing (`ENCYC`)
 - **DON'T:** NEVER unleash unconstrained algorithmic surge pricing during peak demand spikes without buffering against consumer price-gouging perception.

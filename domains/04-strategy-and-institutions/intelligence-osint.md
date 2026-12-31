@@ -1,9 +1,9 @@
-# Intelligence, OSINT & Counterintel (`110` constraints)
+# Intelligence, OSINT & Counterintel (`122` constraints)
 
 > Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
 
 ### `INTEL-044` — comsec_qkd_side_channels (`PRIMARY`)
 - **DON'T:** NEVER modulate coherent-state QKD optical pulses beyond sending-or-not-sending when claiming side-channel-free source security.
@@ -197,6 +197,12 @@
 - **WHY:** Even extensive pre-seizure corroboration and active physical surveillance across multiple motels cannot validate an unlawful warrantless physical seizure, resulting in reversible trial error when the seized objects are not suppressed.
 - **PROOF:** United States v. William Edward Hayes, Jr., 518 F.2d 675 (6th Cir. 1975) (holding failure to suppress seized physical objects was reversible error) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `INTEL-113` — security_clearance_polygraph_liability (`PRIMARY`)
+- **DON'T:** NEVER apply for a CIA clearance and confess an undisclosed felony during the polygraph because the examiner assures you 'we are looking for honest people and will help you get through it'.
+- **WHEN:** When a federal clearance polygrapher opens with rapport-building assurances that perfection is unnecessary and urges full disclosure of past crimes to clear the test.
+- **WHY:** A CIA polygrapher is a federal officer with no amnesty shield for felonies; rather than helping you 'get through it', they immediately report the confession to the FBI, triggering criminal arrest as you leave.
+- **PROOF:** John Kiriakou on Dalton Fischer Podcast citing a 25-year veteran CIA polygrapher whose applicant confessed to a murder in Syracuse and was arrested by the FBI walking out of the polygraph office. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
+
 ### `INTEL-001` — compartmentalization_opsec (`ENCYC`)
 - **DON'T:** NEVER grant a single counterintelligence officer unsegmented access to both foreign human-asset identities and sensitive technical-collection or nuclear war plans.
 - **WHEN:** Structuring internal access privileges for counterintelligence officers and federal agents across human-source rosters, strategic defense plans, and high-cost technical collection infrastructure.
@@ -359,7 +365,7 @@
 - **WHY:** Observable external events expose likely message semantics; correlating traffic bursts with operational context supplies known-plaintext cribs that compromise the underlying encryption system.
 - **PROOF:** In historical cryptanalysis, traffic analysis paired with specific operational context enables analysts to make an inspired guess establishing a short "crib" that seeds a known-plaintext attack against encrypted communications. ([source](https://en.wikipedia.org/wiki/Traffic_analysis))
 
-## Tier A — Empirical Failure Modes & Postmortems (42)
+## Tier A — Empirical Failure Modes & Postmortems (50)
 
 ### `INTEL-046` — osint_query_suggestion_forensics (`PRIMARY`)
 - **DON'T:** DO NOT audit person-related search query suggestions using standard full-text bias metrics that ignore brief user perception.
@@ -565,6 +571,54 @@
 - **WHY:** Law enforcement databases omit real-time behavioral and location indicators—such as live location check-ins, vehicle photographs, active communications, and social associates—leaving investigators blind to current movements and additional unidentified victims.
 - **PROOF:** Christine Talley (My OSINT Training, part 1), certified crime and intelligence analyst on a sheriff's department human trafficking task force, explained that backgrounding suspects and victims solely in law enforcement sources caused her to completely ignore their digital footprint and miss real-time social media check-ins, photos, and communications. ([source](https://www.youtube.com/watch?v=CpxfgmCEYew))
 
+### `INTEL-111` — polygraph_physiological_regulation (`PRIMARY`)
+- **DON'T:** DO NOT mentally simulate or ponder disturbing polygraph questions (such as imagining what killing someone feels like) instead of staring at a fixed speck on the wall and answering strictly 'yes' or 'no'.
+- **WHEN:** When wired to a CIA security-clearance polygraph (for ~20 minutes) in a bare white observation room and asked emotionally jarring yes/no questions.
+- **WHY:** The polygraph cannot read thoughts and only measures heart rate, respiration, and fingertip sweating; visualizing disturbing scenarios triggers involuntary autonomic spikes that register as deception reactions.
+- **PROOF:** John Kiriakou on Dalton Fischer Podcast recounting CIA psychiatrist Dr. Jerry Post's pre-polygraph guidance for the white-room exam wired with blood-pressure cuff, fingertip sweat electrodes, breathing belt, and ankle sensors. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
+
+### `INTEL-116` — clearance_reinvestigation_polygraph (`PRIMARY`)
+- **DON'T:** NEVER assume a 5-year security reinvestigation polygraph exempts lifestyle conduct or that an examiner's 'everybody does it, just tell me to get past it' prompt grants safe harbor.
+- **WHEN:** During a 5-year CIA reinvestigation polygraph after the standard pre-hire and 3-year lifestyle question blocks are dropped and the examiner asks if anything important was left out.
+- **WHY:** Examiners deliberately replace dropped lifestyle checklists with an open-ended catch-all and feigned empathy ('just so we can get past it') to surface disqualifying leverage; any admission triggers immediate badge revocation and removal from headquarters.
+- **PROOF:** John Kiriakou on Dalton Fischer Podcast recounting how a 25-year CIA polygrapher used an open-ended closing question and fake normalization ('everybody does it') during a 5-year reinvestigation to elicit a janitor's bestiality admission, resulting in immediate badge confiscation. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
+
+### `INTEL-117` — intelligence_mirror_imaging (`PRIMARY`)
+- **DON'T:** NEVER forecast an adversary's or foreign government's decision by reasoning 'if I were them, I would...' or projecting your own economic cost-benefit framework onto their leadership.
+- **WHEN:** When estimating whether a foreign regime or competitor will take a high-cost strategic action, even when their public platform signals intent (e.g., the BJP campaigning openly on nuclear assertiveness).
+- **WHY:** Analysts assumed US economic sanctions would deter India's BJP government, missing that Hindu nationalist pride and prestige outweighed economic logic; projecting your own values blindsides you to the adversary's actual incentives.
+- **PROOF:** Stephen Petro breaking down Richards Heuer's 'Psychology of Intelligence Analysis' and Admiral David Jeremiah's postmortem of the May 1998 Indian nuclear tests in the Rajasthan desert. ([source](https://www.youtube.com/watch?v=NMElghTG_kI))
+
+### `INTEL-118` — intelligence_collection_triage (`PRIMARY`)
+- **DON'T:** NEVER let a high-level strategic assumption (such as 'sanctions will deter them') put intelligence analysts off alert so raw imagery and collection sit unexamined before an event.
+- **WHEN:** When technical collection assets (such as overhead satellite imagery) are active over a target whose behavior your strategic consensus deems unlikely.
+- **WHY:** Prior disbelief suppresses collection review and alert posture, causing unambiguous tactical warning signs—such as test-site preparations captured 6 hours before five nuclear detonations—to sit unanalyzed until the crisis hits.
+- **PROOF:** Stephen Petro citing Admiral David Jeremiah's postmortem on the May 1998 Indian nuclear tests, where a US spy satellite photographed test preparations 6 hours before detonation but imagery went unexamined. ([source](https://www.youtube.com/watch?v=NMElghTG_kI))
+
+### `INTEL-119` — intelligence_hypothesis_falsification (`PRIMARY`)
+- **DON'T:** NEVER lock onto the first plausible hypothesis (satisficing) and test it only with confirming examples without writing down the exact observable evidence that would force you to change your mind.
+- **WHEN:** When diagnosing an ambiguous political or operational situation where an established mental model (e.g., 'regimes with loyal militaries do not fall to uprisings') seems reasonable.
+- **WHY:** Hunting only for confirming patterns misses falsifying ground truth—just as analysts ignored mosque organizing, bazaar merchant funding, and oil-sector strikes before the Shah fell, and subjects testing 8-10-14 miss that 'any ascending numbers' (3-5-7) fits.
+- **PROOF:** Stephen Petro reviewing Richards Heuer's 'Psychology of Intelligence Analysis' on the 1978 CIA assessment that Iran was 'not in a revolutionary or even a pre-revolutionary situation' and the 2-4-6 sequence experiment (testing 8-10-14 instead of 3-5-7). ([source](https://www.youtube.com/watch?v=NMElghTG_kI))
+
+### `INTEL-120` — analysis_of_competing_hypotheses (`PRIMARY`)
+- **DON'T:** NEVER rank competing intelligence hypotheses by tallying supporting facts instead of building an Analysis of Competing Hypotheses (ACH) matrix to eliminate theories with inconsistencies.
+- **WHEN:** When evaluating multiple plausible explanations for ambiguous intelligence where individual clues seem to fit your preferred story.
+- **WHY:** Confirming evidence is analytically weak because the same fact is usually consistent with multiple hypotheses; only disconfirming evidence eliminates false theories, so the surviving judgment must be the one with the fewest inconsistencies, not the most confirmations.
+- **PROOF:** Stephen Petro explaining Richards Heuer's 1970s CIA Analysis of Competing Hypotheses (ACH) matrix method (hypotheses across top, evidence down side marked consistent, inconsistent, or N/A). ([source](https://www.youtube.com/watch?v=NMElghTG_kI))
+
+### `INTEL-121` — intelligence_vividness_bias (`PRIMARY`)
+- **DON'T:** NEVER allow a senior commander's vivid narrative or dramatic anecdote to override statistical base rates and quantitative signals intelligence such as a 200% logistics traffic surge.
+- **WHEN:** When a compelling first-hand briefing or salient narrative frames how analysts interpret incoming SIGINT, captured documents, and troop-buildup metrics.
+- **WHY:** Vivid stories cognitively overpower abstract statistics, leading analysts to explain away a 200% truck-traffic increase on the Ho Chi Minh Trail, captured countrywide offensive plans, and mass troop buildups right up until simultaneous attacks hit over 100 cities.
+- **PROOF:** Stephen Petro citing Richards Heuer's 'vividness criterion' on General Westmoreland's late-1967 Vietnam briefing preceding the Jan 30, 1968 Tet Offensive across 100+ cities, plus higher smoking rates among psychiatrists/dermatologists vs. radiologists/oncologists. ([source](https://www.youtube.com/watch?v=NMElghTG_kI))
+
+### `INTEL-122` — intelligence_information_paradox (`PRIMARY`)
+- **DON'T:** NEVER keep gathering additional variables or intelligence reports once you hold the minimum data needed for a judgment, expecting extra volume to fix accuracy rather than inflate overconfidence.
+- **WHEN:** When analysts or decision-makers already possess minimum decision-grade data on a complex target and demand more reporting to 'be sure' before concluding.
+- **WHY:** Beyond ~5 key variables, added data fails to improve accuracy while driving steep overconfidence because a flawed interpretive framework simply filters every new report to reinforce itself—producing catastrophically wrong, high-confidence failures like the 2003 Iraq WMD estimate.
+- **PROOF:** Stephen Petro citing Richards Heuer's 'information paradox' study of 8 experienced horse-race handicappers (calibrated at 5 variables, overconfident with flat accuracy at 40 variables) and the 2003 Iraq WMD assessment. ([source](https://www.youtube.com/watch?v=NMElghTG_kI))
+
 ### `INTEL-028` — counterintelligence_mole_hunt (`ENCYC`)
 - **DON'T:** NEVER assume classified strategic weapons R&D or allied intelligence services are secure against deep penetration without sustained SIGINT monitoring.
 - **WHEN:** Protecting foundational defense R&D (e.g., nuclear weapons programs) and senior diplomatic/intelligence corps where ideological or covert foreign networks bypass standard physical screening.
@@ -613,13 +667,31 @@
 - **WHY:** Kompromat is routinely outright forged (or selectively obtained from intelligence agencies) and is primarily deployed to exert coercive influence or discredit targets in smear campaigns rather than for financial extortion.
 - **PROOF:** Soviet and post-Soviet "dark PR" / kompromat operational history. ([source](https://en.wikipedia.org/wiki/Kompromat))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (9)
+## Tier B — Behavioral, Cognitive & Social Mechanics (12)
 
 ### `INTEL-095` — iot_isp_incentive_deadlock (`PRIMARY`)
 - **DON'T:** DO NOT assume either ISPs or end users will proactively secure consumer IoT devices in network-perimeter or botnet-pivot threat models.
 - **WHEN:** When modeling residential IoT compromise risk, upstream malicious-traffic filtering, or ecosystem-level IoT defense responsibilities.
 - **WHY:** Empirical stakeholder evidence reveals a mutual-inaction deadlock: securing IoT devices is neither users' nor ISPs' operational priority; users wait on government regulation and ISP traffic filtering (even expressing willingness to pay for monitoring), while ISPs lack effective filtering technology, executive buy-in, and customer communication channels.
 - **PROOF:** Internet Service Providers' and Individuals' Attitudes, Barriers, and Incentives to Secure IoT (2022), drawing on 27 Japanese ISPs, 20 interviews, 328 survey respondents, and two government-ISP workshops, confirmed neither ISPs nor individuals prioritize IoT security due to externalized barriers and missing tooling. ([source](http://arxiv.org/abs/2210.02137v1))
+
+### `INTEL-112` — polygraph_interrogation_tactics (`PRIMARY`)
+- **DON'T:** DO NOT panic, rationalize, or volunteer unasked admissions when a CIA polygrapher pauses to 'consult a boss' and claims your chart is reacting to a specific question.
+- **WHEN:** During a polygraph break or post-test confrontation when the examiner accuses you of sweating or reacting to a routine topic such as credit card responsibility.
+- **WHY:** Polygraphers deliberately deploy fabricated reaction claims ('throwing a turd') even when charts are clean to gauge composure and rattle candidates into nervous over-sharing or false confessions.
+- **PROOF:** John Kiriakou on Dalton Fischer Podcast describing his first CIA polygraph where the examiner claimed he reacted to 'credit card usage' despite paying his balance in full monthly—later confirmed as a standard provocation tactic. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
+
+### `INTEL-114` — intelligence_recruitment_screening (`PRIMARY`)
+- **DON'T:** NEVER boast about or admit to violent crimes during CIA security screening under the delusion that intelligence officers want 'wet work' operators and will be impressed.
+- **WHEN:** During pre-employment CIA polygraph or suitability interviews when candidates try to project toughness or covert-action fitness.
+- **WHY:** Admitting violent crimes disqualifies you from clearance and triggers federal law-enforcement referral rather than operational prestige, ending your candidacy on the spot.
+- **PROOF:** John Kiriakou on Dalton Fischer Podcast quoting a 25-year CIA polygrapher who saw numerous applicants admit to felonies including murder believing it proved readiness for agency 'wet work'. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
+
+### `INTEL-115` — intelligence_assessment_interviews (`PRIMARY`)
+- **DON'T:** DO NOT interpret zero facial feedback, ignored greetings, or abrupt cutoffs during CIA psychological and headquarters panel interviews as failure or try to fill the silence by over-explaining.
+- **WHEN:** When questioned by silent, unreactive CIA assessment panels or multiple headquarters offices that withhold social cues and stop you from deliberating.
+- **WHY:** Interviewers intentionally suppress feedback and cut off rehearsed pauses to observe your uncalibrated 'raw state'; rushing to chatter, justify answers, or improvise rapport distorts your baseline and hurts your evaluation.
+- **PROOF:** John Kiriakou on Dalton Fischer Podcast describing his 15-minute Vienna panel (psychologist, psychiatrist, anthropologist) that cut him off mid-thought and four HQ interviews with zero feedback, which HR Director 'Bob' explained was meant to keep him in his 'raw state'. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
 
 ### `INTEL-036` — analytical_presentation (`ENCYC`)
 - **DON'T:** DO NOT render unverified oral informant descriptions as polished computer-generated imagery (CGI) for diplomatic or public persuasion.

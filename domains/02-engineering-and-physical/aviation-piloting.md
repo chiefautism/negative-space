@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`268` constraints)
+# Piloting, IFR/IMC & ATC (`314` constraints)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (236)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (268)
 
 ### `AVIA-006` — aircraft_turnaround_maintenance_isolation (`PRIMARY`)
 - **DON'T:** Do NOT re-engage a tagged-out circuit breaker on a faulted dual-channel FQIS processor during an aircraft turnaround to verify an earlier diagnosis without restoring single-channel isolation (or grounding the aircraft if gauges remain blank).
@@ -1217,6 +1217,198 @@
 - **WHY:** Pulling up is the natural human intuition in a crisis, and under high stress poorly conditioned pilots revert to that reflex; pitching up increases angle of attack, deepens the stall instead of unloading the wing to regain airspeed, and causes fatal loss-of-control crashes.
 - **PROOF:** HN Veteran skookumchuck in 'The Colgan Air disaster was a milestone in aviation safety' explaining stall-induced pull-up reversion at the air-carrier level. ([source](https://news.ycombinator.com/item?id=19144957))
 
+### `AVIA-270` — blind_lubrication_purge_verification (`PRIMARY`)
+- **DON'T:** NEVER consider a blind grease-fitting lubrication complete merely because the grease gun clicked onto the nipple and you squeezed the handle.
+- **WHEN:** When lubricating recessed tail or flight-control fittings through small access holes where you cannot directly see your hand or the joint.
+- **WHY:** Feeling the gun click only tells you what your hand did, not whether new grease displaced old grease inside the bearing; dry spots let load-bearing threads wear down to 90% loss until catastrophic failure, so you must verify clean grease purging from every joint using a mirror and flashlight.
+- **PROOF:** Shiftworth account of lead mechanic Bev sending the mechanic back up in sleet with a mirror and flashlight until clean grease visibly pushed out of every tail joint, contrasted with Alaska Flight 261. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-271` — critical_wear_measurement_tooling (`PRIMARY`)
+- **DON'T:** DO NOT rely on shop-fabricated measuring fixtures instead of the manufacturer's specified tooling for critical wear limits.
+- **WHEN:** When measuring end-play or thread wear on flight-critical assemblies such as a horizontal stabilizer jackscrew nut during a heavy check.
+- **WHY:** Non-OEM fixtures yield inconsistent readings across technicians and shifts (reading right on the 0.040-inch limit on one check and safely inside it on a repeat check), allowing fatally degraded hardware to be certified airworthy.
+- **PROOF:** Shiftworth breakdown of the September 1997 Oakland heavy check on the Alaska Airlines MD-83 jackscrew nut (0.040-inch wear limit), where investigators found the hangar used a self-made fixture that did not match the OEM's. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-272` — shift_handover_disposition_override (`PRIMARY`)
+- **DON'T:** DO NOT cross out another shift's component replacement order based on a lower repeat measurement without resolving the discrepancy and notifying the originating lead.
+- **WHEN:** When picking up an open heavy-check write-up on a borderline wear item across a shift change under parts delays or schedule pressure.
+- **WHY:** Drawing a line through a replacement card (such as a $60,000 jackscrew assembly) and re-measuring it within limits masks active wear progression and leaves the originating lead believing the part was changed, culminating in in-flight structural failure.
+- **PROOF:** Shiftworth account of Oakland lead mechanic John Liotine's September 27, 1997 order to replace the MD-83 jackscrew nut, which a graveyard-shift lead lined out after repeat measurements without informing Liotine. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-275` — night_shift_fatigue_signoff (`PRIMARY`)
+- **DON'T:** DO NOT work consecutive double night shifts or sign maintenance cards when fatigue erases your short-term memory of what you just fastened.
+- **WHEN:** When taking heavy overtime on overnight hangar or line shifts where sleep averages five hours a day or less.
+- **WHY:** Severe sleep deprivation makes mechanics re-read job cards from the top and lose track of whether a panel was fastened today or yesterday, creating acute risk of missed fasteners on the jet and catastrophic accidents off-shift.
+- **PROOF:** Shiftworth account of night-shift mechanics averaging ~5 hours of sleep, where Nico held a pen over a panel sign-off asking 'Did I just do that, or was that yesterday?' before a double-shift crash ended his career. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-276` — post_shift_commute_fatigue_safety (`PRIMARY`)
+- **DON'T:** DO NOT drive home after an overnight double shift with only a saucer-sized peephole scraped through a frosted windshield while exhausted.
+- **WHEN:** When leaving the hangar at dawn in freezing conditions after working straight through an overnight double shift.
+- **WHY:** Microsleep can hit within a mile of your driveway while restricted windshield visibility removes peripheral road cues, causing severe off-road crashes and permanent hand injuries that destroy the fine tactile dexterity needed for blind access work.
+- **PROOF:** Shiftworth account of mechanic Nico scraping a saucer-sized frost hole after working straight through a Tuesday November double shift, then falling asleep a mile from home and crushing his right hand in a ditch crash. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-277` — fan_cowl_unattended_securing (`PRIMARY`)
+- **DON'T:** NEVER leave engine fan cowl doors resting slightly apart on small props instead of securing them fully open on stays or latching them closed.
+- **WHEN:** When pausing mid-task on under-wing engine servicing (such as checking IDG oil) to go fetch missing tools or fluids from stores.
+- **WHY:** Partially propped fan cowl doors look nearly closed from a distance while all four bottom latches hang unfastened; pre-flight walk-arounds miss the gap, and takeoff airflow rips both doors off, severing fuel lines and sparking an in-flight fire.
+- **PROOF:** Overdue Work Order / AAIB investigation of the May 24, 2013 London Heathrow British Airways A319 (G-EUOE) emergency, where unlatched cowls tore off at takeoff and damaged a fuel pipe, causing an engine fire. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-278` — cockpit_placard_and_open_entry_discipline (`PRIMARY`)
+- **DON'T:** DO NOT walk away from an incomplete engine servicing task without installing required cockpit warning notices and logging an open defect entry.
+- **WHEN:** When interrupting a scheduled line check mid-procedure because specialized servicing equipment (like an IDG oil gun) is missing from your van.
+- **WHY:** Relying solely on an unfinished weekly check card without cockpit placards or an explicit open defect entry removes both crew-facing alerts and task tracking, allowing paperwork to be closed prematurely on an unlatched aircraft.
+- **PROOF:** Overdue Work Order / AAIB report on the Heathrow A319 emergency: technicians omitted the manual's cockpit warning notices and made no separate open log entry for low IDG oil levels when leaving stand 513. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-279` — aircraft_registration_stand_verification (`PRIMARY`)
+- **DON'T:** DO NOT begin or resume maintenance on an aircraft at a parking stand without physically verifying its tail registration against your work order.
+- **WHEN:** When returning from a break or equipment run to service one of multiple similar airliners parked on adjacent ramp stands (e.g., A319 and A321 at Terminal 5).
+- **WHY:** Familiarity with previously serviced aircraft and overnight fatigue cause crews to stop at the wrong stand, leading them to verify and close up an already-serviced jet while certifying paperwork for the jet still sitting unlatched.
+- **PROOF:** Overdue Work Order / AAIB investigation of Heathrow May 2013: two technicians drove past A319 Oscar Echo at stand 513, stopped at A321 X-ray India at stand 517 they had worked earlier, and latched the wrong jet. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-282` — under_cowl_walkaround_blindspot (`PRIMARY`)
+- **DON'T:** DO NOT count on a pilot or pushback tug walk-around to catch unfastened under-cowl latches on low-slung jet engines.
+- **WHEN:** When evaluating the safety risk of leaving low-clearance under-wing engine fan cowl doors unlatched prior to morning departure.
+- **WHY:** Under-wing engine nacelles sit so close to the tarmac that mechanics must lie down to fasten the bottom latches; from standing walk-around height, protruding handles and panel gaps go unnoticed until takeoff aerodynamic loads rip the doors off.
+- **PROOF:** Overdue Work Order / AAIB finding on Heathrow A319 (G-EUOE): both the co-pilot and tug driver walked around the jet and missed protruding latch handles and a panel gap visible in training photos. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-283` — crew_room_logbook_signoff (`PRIMARY`)
+- **DON'T:** DO NOT sign off completed maintenance task cards in the crew room without confirming the physical technical log on the correct aircraft.
+- **WHEN:** When closing out line maintenance or fluid-servicing paperwork after leaving the ramp and returning to the maintenance office.
+- **WHY:** Completing paperwork remotely in the crew room severs the physical check between tail registration, unused consumables, and the tech log—allowing mechanics to legally release an unlatched aircraft while thinking they finished it on the ramp.
+- **PROOF:** Overdue Work Order / AAIB Heathrow A319 case: A321 X-ray India's tech log had already gone to the office, so the crew returned unused oil and signed off Oscar Echo's weekly check back in the crew room. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-284` — single_point_flight_control_actuation (`PRIMARY`)
+- **DON'T:** DO NOT underestimate thread wear on a single-point flight-control actuator like a horizontal stabilizer jackscrew nut under overnight turnaround pressure.
+- **WHEN:** When inspecting or servicing primary pitch-trim actuators on commercial aircraft (such as MD-83s) compressed into overnight checks before morning departure.
+- **WHY:** On jackscrew-actuated tails, the nut threads are the sole load path controlling pitch attitude; once stripped threads allow the nut to separate from the screw, aerodynamic forces jam or free-float the stabilizer beyond pilot recovery.
+- **PROOF:** Mayday: Air Disaster ('Science of Disaster') analysis of Alaska Airlines Flight 261 (Jan 31, 2000), where the MD-83 horizontal stabilizer jackscrew unmated completely from its stripped nut, killing all 88 aboard. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-285` — flight_control_jackscrew_lubrication (`PRIMARY`)
+- **DON'T:** NEVER stretch inspection and greasing intervals on non-redundant flight-control jackscrews from 500-700 hours to 2,000-2,500 hours while doubling daily fleet utilization.
+- **WHEN:** Setting lubrication and inspection intervals for single-point-of-failure stabilizer jackscrews with no backup mechanism on high-utilization fleets.
+- **WHY:** Extending greasing cycles to 2,000-2,500 hours strips away protective lubrication barriers, allowing metal-to-metal contact and catastrophic wear on a non-redundant control component with no mechanical backup.
+- **PROOF:** Mayday: Science of Disaster ("The Consequences Of Overlooking Aviation Maintenance And Repair") postmortem on Alaska Airlines MD-80/MD-83 jackscrew failures, where six of 34 MD-80s failed inspection after intervals were stretched from 500-700 hours to 2,500 hours. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-288` — airframe_structural_splice_repair (`PRIMARY`)
+- **DON'T:** NEVER splice a cracked rear pressure bulkhead using a single row of rivets when the structural repair requires two rows of rivets.
+- **WHEN:** Performing unscheduled sheet-metal splice repairs on a pressurized cabin bulkhead after a runway tail-strike incident.
+- **WHY:** Cabin pressurization repeatedly loads the bulkhead against the unpressurized tail section; a single rivet row concentrates cyclic stress, fatiguing and rupturing the splice so cabin air blasts into the hollow tail fin, tears it off, and severs all four hydraulic lines.
+- **PROOF:** Mayday: Science of Disaster investigation of Japan Airlines Flight 123 (Boeing 747), where a tail-strike bulkhead repair performed seven years earlier used one row of rivets instead of two. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-289` — pressurization_cycle_fatigue_tracking (`PRIMARY`)
+- **DON'T:** NEVER estimate the fatigue life of a structural fuselage repair by calendar years alone on aircraft flying short-haul domestic routes.
+- **WHEN:** Evaluating structural repair durability or inspection frequency on widebody jets operated on high-frequency domestic legs rather than long-haul routes.
+- **WHY:** Short domestic hops rack up multiple takeoffs, landings, and cabin pressurization cycles per day, pushing marginal structural repairs past their cycle fatigue limit years earlier than long-range fleet averages suggest.
+- **PROOF:** Mayday: Science of Disaster postmortem on JAL Flight 123, noting the repaired 747 accumulated over 12,000 pressurization cycles in 7 years of short domestic flights, exceeding the splice's ~10,000-cycle limit. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-290` — ndt_structural_bulkhead_inspection (`PRIMARY`)
+- **DON'T:** NEVER rely exclusively on visual inspection—even after stripping cabin wall insulation—to rule out fatigue inside a repaired pressure bulkhead seam.
+- **WHEN:** Conducting heavy-check inspections of previously spliced pressure bulkheads and overlapping structural seams.
+- **WHY:** A missing inner rivet row and subsurface metal fatigue cracks hidden between spliced bulkhead layers produce no obvious external cue during visual checks until explosive structural failure occurs.
+- **PROOF:** Mayday: Science of Disaster analysis of JAL Flight 123, explaining how detailed visual inspections during seven years of heavy maintenance checks with insulation removed failed to spot the missing rivet row and growing bulkhead fatigue. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-291` — turbine_borescope_inspection (`PRIMARY`)
+- **DON'T:** NEVER clear a turbine engine on external checks alone without borescoping internal rotor blades for missing material, hot-spot burn-through, and radial or axial cracks.
+- **WHEN:** Performing scheduled or unscheduled internal gas-path inspections on commercial turbofan engines in the hangar.
+- **WHY:** Thermal hot-spot wear, chipped blade material, and radial or axial fatigue cracks develop deep inside the rotor stages invisible from outside, and any missed blade crack can cause catastrophic in-flight failure.
+- **PROOF:** Mayday: Science of Disaster hangar walkthrough with Southwest Airlines maintenance inspectors using flexible borescope cameras on jet engine rotor blades. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-292` — propeller_blade_fatigue_triage (`PRIMARY`)
+- **DON'T:** DO NOT overlook concentric beach marks radiating from a flat fracture origin or dismiss prior identical propeller failures in the fleet as isolated events.
+- **WHEN:** Inspecting turboprop propeller assemblies or investigating blade failures when the same blade model has already fractured on earlier flights.
+- **WHY:** A flat fracture face with concentric beach marks signals progressive fatigue cracking rather than sudden overload; treating earlier fleet fractures as one-offs allows identical fatigue cracks to sever a blade in flight and cripple aircraft control.
+- **PROOF:** Mayday: Science of Disaster interview with NTSB propeller maintenance group lead Jim Hookey on Atlantic Southeast Airlines Flight 529 (Embraer Brasilia), where an identical propeller blade had failed 17 months earlier in Canada and Brazil. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-293` — aircraft_fastener_parts_verification (`PRIMARY`)
+- **DON'T:** NEVER pick replacement airframe fasteners by matching the old bolts removed from the aircraft instead of verifying the official parts catalog.
+- **WHEN:** Sourcing replacement bolts after removing damaged hardware during an unscheduled or overnight structural installation.
+- **WHY:** Previously installed hardware may already be out of spec (the old 7D windshield bolts were 0.1 inch short yet held for four years), so matching the removed sample propagates prior errors or leads to substituting an even weaker fastener when stock runs low.
+- **PROOF:** Small Mistakes, Big Disasters ("84 Wrong Bolts Sucked a Pilot Out of His Plane") postmortem of British Airways Flight 5390 (BAC One-Eleven), where the maintenance manager matched removed 7D bolts that were already 0.1 inch too short. ([source](https://www.youtube.com/watch?v=QpV98LHY3QY))
+
+### `AVIA-294` — fastener_bin_identification (`PRIMARY`)
+- **DON'T:** NEVER select structural bolts by eye in dim lighting or from faded storage bin labels without wearing required reading glasses and checking exact part codes.
+- **WHEN:** Pulling small-tolerance structural hardware from unstaffed parts stores or poorly lit bins with worn labels.
+- **WHY:** Critical structural bolts can differ by just 0.026 inches in diameter (less than a credit card's thickness), making visual side-by-side comparison without corrective lenses and legible labels virtually guaranteed to mispick undersized hardware.
+- **PROOF:** Small Mistakes, Big Disasters account of the BA 5390 BAC One-Eleven windshield replacement, where the manager went to an unstaffed cross-airport parts store with dim light, faded labels, and no reading glasses, grabbing 84 8C bolts instead of 8D or 7D. ([source](https://www.youtube.com/watch?v=QpV98LHY3QY))
+
+### `AVIA-295` — fastener_torque_and_thread_fit (`PRIMARY`)
+- **DON'T:** NEVER assume a bolt is the right diameter just because it threads smoothly into the nut and causes your torque-limiting screwdriver to slip or click.
+- **WHEN:** Driving countersunk windshield or structural fasteners with a torque-limiting driver when an undersized diameter shares the target thread pitch.
+- **WHY:** Matching thread pitch lets an undersized bolt engage and then slip inside the nut before reaching design clamping load, mimicking the feel of a calibrated driver slipping at target torque and leaving the panel unable to resist flight loads.
+- **PROOF:** Small Mistakes, Big Disasters technical breakdown of BA 5390, showing 8C bolts shared the same thread spacing as 8D bolts, allowing them to screw in and slip inside the nut while feeling identical to the screwdriver's torque clutch. ([source](https://www.youtube.com/watch?v=QpV98LHY3QY))
+
+### `AVIA-298` — required_inspection_items_pressurization (`PRIMARY`)
+- **DON'T:** NEVER allow one mechanic to self-inspect and release an externally bolted, non-plug pressurized windshield without a second-person check or ground pressure test.
+- **WHEN:** Replacing outward-mounted cockpit windshields or pressure-vessel panels where cabin differential pressure pushes directly against the fasteners.
+- **WHY:** Unlike inward-seating plug windows tightened by cabin pressure, outward-mounted panels load every bolt in tension as altitude increases; without independent verification or ground pressure testing, installation defects blow the window out on first climb.
+- **PROOF:** Small Mistakes, Big Disasters postmortem of BA 5390, noting the 60-lb BAC One-Eleven windshield was bolted from the outside rather than seated like a plug, had no duplicate inspection requirement, and received no ground pressure test before blowing out at 17,300 ft under >5,000 lbs of force. ([source](https://www.youtube.com/watch?v=QpV98LHY3QY))
+
+### `AVIA-300` — helicopter_ground_resonance_recovery (`PRIMARY`)
+- **DON'T:** DO NOT stay on the ground or hesitate to pick up into a hover if ground resonance starts while sufficient rotor RPM is available.
+- **WHEN:** During startup, liftoff, touchdown, or immediately after setting a three-or-more-bladed articulated-rotor helicopter down when unusual rocking and vibration begins and hover RPM is available.
+- **WHY:** On the ground, rotor vibrations bounce through the airframe and landing gear at matching natural frequencies, amplifying in a positive-feedback ping-pong loop that destroys the airframe in seconds; breaking ground contact removes the landing gear bounce path and immediately stops the resonance.
+- **PROOF:** Fly High with Caro The Pilot on Helicopter Ground Resonance, citing the 2012 Para, Brazil Eurocopter AS350 medevac helicopter destruction and recovery procedure. ([source](https://www.youtube.com/watch?v=CyM2RplP6CU))
+
+### `AVIA-301` — helicopter_ground_resonance_recovery (`PRIMARY`)
+- **DON'T:** DO NOT attempt to pick up off the ground if ground resonance begins when rotor RPM is too low to sustain a hover; instead shut off the engine and apply the rotor brake immediately.
+- **WHEN:** During engine startup or shutdown on a helicopter with three or more articulated blades when ground resonance develops below hover-capable rotor RPM.
+- **WHY:** Without sufficient rotor RPM the aircraft cannot break ground contact to interrupt the coupled rotor-to-landing-gear oscillation loop, leaving the fuselage rocking violently on the ground until the rotor and airframe shake apart; only cutting engine power and braking the rotor arrests the energy buildup.
+- **PROOF:** Fly High with Caro The Pilot on Helicopter Ground Resonance recovery when insufficient RPM is available to hover. ([source](https://www.youtube.com/watch?v=CyM2RplP6CU))
+
+### `AVIA-302` — helicopter_ground_resonance_prevention (`PRIMARY`)
+- **DON'T:** DO NOT apply abrupt or uneven cyclic or collective inputs while on the ground, or perform hard or bumpy running landings in an articulated-rotor helicopter.
+- **WHEN:** During ground operations, running landings on rough terrain, or touchdowns in a helicopter with three or more blades and lead-lag drag hinges.
+- **WHY:** An abrupt control input or landing impact bump displaces the articulated blades unevenly around their lead-lag hinges, shifting the rotor center of gravity off the rotational axis so unbalanced centrifugal forces feed directly into the landing gear and ignite ground resonance.
+- **PROOF:** Fly High with Caro The Pilot on Helicopter Ground Resonance triggers (unintended rotor inputs, hard landings, and running landings on bumpy terrain). ([source](https://www.youtube.com/watch?v=CyM2RplP6CU))
+
+### `AVIA-303` — helicopter_rotor_and_gear_airworthiness (`PRIMARY`)
+- **DON'T:** DO NOT operate a three-or-more-bladed articulated helicopter with defective lead-lag dampers, poorly serviced landing-gear shock absorbers, uneven tire pressures, or uncorrected blade ice, moisture, or track-and-balance anomalies.
+- **WHEN:** During preflight inspection and maintenance release before ground runs or landings, especially in frost, snow, moisture, or gusty conditions.
+- **WHY:** Faulty drag dampers let blades space unevenly off symmetry while uneven mass from frost, moisture, or debris throws the rotor out of track and balance; combined with degraded gear damping or uneven tire pressure, the landing gear and rotor couple at the same frequency and escalate into destructive ground resonance.
+- **PROOF:** Fly High with Caro The Pilot breakdown of rotor drag-hinge dampers, 120-degree blade spacing, track-and-balance ice/moisture asymmetry, shock absorber maintenance, and tire pressure factors in ground resonance. ([source](https://www.youtube.com/watch?v=CyM2RplP6CU))
+
+### `AVIA-305` — helicopter_vortex_ring_state_recovery (`PRIMARY`)
+- **DON'T:** DO NOT raise the collective to stop an unexpected descent when the helicopter starts shuddering abnormally, controls go sloppy, and uncommanded yawing begins at low airspeed.
+- **WHEN:** During a slow approach or out-of-ground-effect hover below effective translational lift (under ~30 knots in a Robinson) with a sink rate above 300 ft/min and over 20% power.
+- **WHY:** Because blade roots sit at the highest angle of incidence due to washout twist, upward airflow through the inner rotor disc during Vortex Ring State stalls the blade root; pulling up collective increases pitch and angle of attack further, deepening the root stall and accelerating the fall.
+- **PROOF:** Fly High with Caro The Pilot on Vortex Ring State, detailing the steep tree-lined garden approach scenario and rotor blade root washout stall physics. ([source](https://www.youtube.com/watch?v=LrNf2ZzjfHo))
+
+### `AVIA-306` — helicopter_approach_profile_management (`PRIMARY`)
+- **DON'T:** DO NOT decelerate below effective translational lift (around 30 knots in a Robinson) while maintaining a descent rate greater than 300 feet per minute with more than 20% power applied.
+- **WHEN:** Flying steep approaches over obstacles like trees, tailwind approaches, or descending under power toward a confined landing zone.
+- **WHY:** Entering the simultaneous regime of airspeed below effective translational lift, sink rate exceeding 300 ft/min, and power above 20% traps the helicopter inside its own downwash, forming a self-reinforcing turbulent vortex ring around the rotor that destroys lift and causes uncontrollable yaw and rapid descent.
+- **PROOF:** Fly High with Caro The Pilot Golden Rule for avoiding Vortex Ring State (reduce descent rate below 300 ft/min before reducing airspeed below 30 knots) and 3-condition threshold. ([source](https://www.youtube.com/watch?v=LrNf2ZzjfHo))
+
+### `AVIA-308` — helicopter_vuichard_recovery_technique (`PRIMARY`)
+- **DON'T:** DO NOT apply a fixed Robinson-style right-cyclic and left-pedal Vuichard recovery input blindly across different helicopter models without accounting for main-rotor rotation direction.
+- **WHEN:** Executing a lateral Vuichard VRS escape maneuver across helicopters with opposite main-rotor rotation and power-pedal polarity (e.g., Robinson vs. Lama).
+- **WHY:** The Vuichard technique uses tail-rotor thrust combined with matching cyclic to slide sideways out of the vortex ring; because a Lama's power pedal is opposite to a Robinson's, applying the wrong pedal and cyclic direction fights tail-rotor thrust instead of accelerating laterally into clean air.
+- **PROOF:** Fly High with Caro The Pilot demonstrating the Vuichard Recovery Aviation Safety Foundation technique (up collective + left pedal + right cyclic in a Robinson vs. exiting left in a Lama). ([source](https://www.youtube.com/watch?v=LrNf2ZzjfHo))
+
+### `AVIA-309` — helicopter_vortex_ring_state_recovery (`PRIMARY`)
+- **DON'T:** DO NOT pull up on the collective immediately after lowering it and pitching forward during a standard VRS recovery before forward airspeed builds and shuddering clears.
+- **WHEN:** Recovering from Vortex Ring State using the standard lower-collective and forward-cyclic dive maneuver when sufficient altitude exists.
+- **WHY:** Raising collective before forward cyclic accelerates the rotor disc out of the turbulent downwash ring re-stalls the inner blades and traps the helicopter back inside the vortex, whereas holding the forward attitude briefly lets airspeed build and clears the disc into clean airflow before climbing out.
+- **PROOF:** Fly High with Caro The Pilot citing the helicoptertrainingvideos.com 6,000 ft VRS training demo ("lower collective, hold that attitude for a second, wait for it, airspeed's building, keep the trim, right pedal, now up collective"). ([source](https://www.youtube.com/watch?v=LrNf2ZzjfHo))
+
+### `AVIA-310` — helicopter_dynamic_rollover_mechanics (`PRIMARY`)
+- **DON'T:** DO NOT rely on lowering the collective or applying counter-cyclic to save a helicopter once the center of gravity has crossed over the hooked skid's pivot point.
+- **WHEN:** During a takeoff or slope/snag liftoff where one skid is caught on the ground and roll angle progresses past the critical balance point into static rollover.
+- **WHY:** While counter-cyclic and lowering collective arrest dynamic rollover before the center of mass crosses the fulcrum, once the center of gravity passes over the pivot point gravity itself pulls the airframe over so neither dropping collective nor full opposite cyclic can flatten the helicopter back onto its skids.
+- **PROOF:** Pilot Yellow explaining the boundary between dynamic rollover (recoverable with counter-cyclic and lower collective) and static rollover (CG past pivot point). ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
+### `AVIA-311` — helicopter_takeoff_and_hover_check (`PRIMARY`)
+- **DON'T:** DO NOT yank into a maximum-power takeoff or push forward cyclic immediately after lifting into a low hover without first rising slowly to a ~3-foot hover and confirming both skids are completely free.
+- **WHEN:** Taking off from logs, brush, snow, ice, mud, wet freezing concrete, or unimproved pads after setting down or unloading passengers.
+- **WHY:** A flexible branch, log snag, mud suction, or frozen surface can hook over or hold one skid and flex upward invisibly during a low hover; applying max power and forward cyclic while tethered pivots the helicopter violently around the hooked skid toward the ground.
+- **PROOF:** Pilot Yellow lakeside log-landing story at 150-200 flight hours where a long flexible branch hooked over his skid flexed into the hover and pitched him nose-down/left on max-power takeoff until the branch broke. ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
+### `AVIA-313` — helicopter_dynamic_rollover_recovery (`PRIMARY`)
+- **DON'T:** DO NOT continue pulling collective or hesitate to lower it if you feel or see one skid rising while the opposite skid remains anchored to the ground.
+- **WHEN:** At the moment of liftoff when asymmetric skid release or uncommanded rolling begins around a grounded skid.
+- **WHY:** Continuing to add collective increases the rolling moment around the pinned skid pivot, rapidly driving the center of mass toward and past the critical rollover angle in a fraction of a second instead of letting the aircraft settle squarely back down.
+- **PROOF:** Pilot Yellow in-cockpit demonstration deliberately holding the right skid down while lifting the left skid to show how continuing to pull collective rotates the helicopter around the pinned skid. ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
 ### `AVIA-001` — aircraft_fuel_systems (`ENCYC`)
 - **DON'T:** DO NOT feed an engine from an empty fuel tank while usable fuel remains in another tank, and DO NOT equate fuel-system power loss solely with empty tanks.
 - **WHEN:** In-flight engine power loss or stoppage in multi-tank internal-combustion aircraft with fuel still aboard.
@@ -1421,7 +1613,7 @@
 - **WHY:** Radiation inversions and local terrain obstacles decouple air layers, creating steep changes in wind speed or direction over a short vertical or horizontal distance that abruptly alter aircraft control response.
 - **PROOF:** Radiation-inversion vertical wind shear under clear skies and calm winds ([source](https://en.wikipedia.org/wiki/Wind_shear))
 
-## Tier A — Empirical Failure Modes & Postmortems (20)
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `AVIA-224` — airline_maintenance_procedures_compliance (`PRIMARY`)
 - **DON'T:** DO NOT adopt an unapproved structural maintenance shortcut simply because competing airlines use it without incident.
@@ -1519,6 +1711,66 @@
 - **WHY:** Because pilots must log minimum monthly hours in the specific aircraft type to keep their license valid—and renting a 737 out-of-pocket is prohibitively expensive—indebted pilots get trapped into accepting $0/hour or sub-living-wage jobs just to retain currency.
 - **PROOF:** HN Veteran Someone detailing the 737 currency-hour and $100,000 training-debt trap in 'The Colgan Air disaster was a milestone in aviation safety'. ([source](https://news.ycombinator.com/item?id=19144957))
 
+### `AVIA-269` — maintenance_job_card_compliance (`PRIMARY`)
+- **DON'T:** DO NOT skip reading any step on a maintenance job card, even for routine tasks you think you know by heart.
+- **WHEN:** When performing any scheduled or unscheduled airframe or powerplant task on an aircraft, regardless of how many times you have done it before.
+- **WHY:** Relying on memory causes technicians to miss subtle procedural steps, tooling requirements, or inspection tolerances, turning a familiar component swap into an unairworthy sign-off.
+- **PROOF:** Shiftworth practitioner account of lead mechanic Bev's rule on first-night tire change: every job has a card with steps, and mechanics spend longer preparing and reading than turning wrenches. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-273` — work_order_follow_through (`PRIMARY`)
+- **DON'T:** DO NOT assume that writing a replacement order on a paper work card and moving on guarantees the part will actually be replaced.
+- **WHEN:** When ordering replacement of an expensive or long-lead flight-critical component that sits right at the wear limit during a multi-shift heavy check.
+- **WHY:** Subsequent shifts facing parts shortages or impending return-to-service deadlines can legally re-measure the part, cancel the order on paper, and release the aircraft without ever notifying the mechanic who flagged it.
+- **PROOF:** Shiftworth analysis of Oakland lead mechanic John Liotine, who wrote up the Alaska MD-83 jackscrew nut replacement with an inspector's co-signature yet trusted the paperwork to carry it through and never learned it was overridden. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-280` — state_mismatch_sanity_check (`PRIMARY`)
+- **DON'T:** DO NOT rationalize away an unexpected aircraft condition—like doors you left open now appearing fastened—before checking the tail registration.
+- **WHEN:** When returning from the parts room or tool crib and finding that the panel, latch, or fluid reading you left open is suddenly secured or normal.
+- **WHY:** Inventing explanations ('someone else must have closed it') conceals the immediate clue that you are standing beside the wrong aircraft, causing you to skip re-opening/servicing the actual aircraft assigned to your work order.
+- **PROOF:** Overdue Work Order analysis of Heathrow May 2013: upon reaching A321 X-ray India and finding the fan cowls closed and oil normal, technicians tried to explain it away instead of matching the tail number to the work order. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-281` — independent_verification_work_order_check (`PRIMARY`)
+- **DON'T:** DO NOT perform a mutual or second-person verification of another technician's latches without holding and checking the active work order yourself.
+- **WHEN:** When driving in convoy or acting as the second pair of eyes to inspect engine cowl latches or panels fastened by a partner.
+- **WHY:** Following a partner's lead vehicle without independently matching the work order to the airframe's tail number causes both inspectors to doubly certify the wrong aircraft while leaving the target aircraft unlatched.
+- **PROOF:** Overdue Work Order breakdown of Heathrow May 2013: both technicians followed the same van route to stand 517 and meticulously cross-checked each other's front and rear cowl latches on the wrong airplane. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-286` — maintenance_program_intervals (`PRIMARY`)
+- **DON'T:** NEVER treat FAR maintenance minimums as an operational target ceiling when economic pressure tempts management to stretch inspection intervals.
+- **WHEN:** Operating commercial airliners under tight cost competition where extending checks from 400 to 500+ hours yields immediate labor and downtime savings.
+- **WHY:** Regulations define only the absolute floor of safety; running at that floor eliminates safety margins and eats through protective barriers before wear or defects are caught.
+- **PROOF:** Mayday: Science of Disaster analysis of Alaska Airlines cutting maintenance regimes during the 1990s recession to operate at the bare minimum of Federal Aviation Regulations. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-287` — maintenance_record_compliance (`PRIMARY`)
+- **DON'T:** NEVER falsify maintenance logs or sign off inspection and greasing tasks as completed when turnaround or schedule pressure prevented doing the work.
+- **WHEN:** Working under heavy airline schedule pressure to release aircraft quickly during tight turnaround windows.
+- **WHY:** Signing off unperformed lubrication or inspection steps leaves real mechanical degradation untracked in computer and paper logs, allowing critical components to fail silently between scheduled checks.
+- **PROOF:** Mayday: Science of Disaster investigator interviews with Alaska Airlines mechanics who reported extreme pressure to keep planes flying and falsified maintenance records instead of completing MD-80 inspections. ([source](https://www.youtube.com/watch?v=9kxxd3bDS7c))
+
+### `AVIA-297` — ergonomic_access_visual_verification (`PRIMARY`)
+- **DON'T:** NEVER install or sign off countersunk airframe fasteners from a misplaced work stand where awkward reach or your own hand blocks sight of bolt-head seating depth.
+- **WHEN:** Installing flush or countersunk structural fasteners around cockpit windshields or curved fuselage noses at night.
+- **WHY:** Obstructed line-of-sight hides unmistakable visual cues—such as smaller bolt heads sinking too deep into countersinks—that would immediately expose undersized fasteners before sign-off.
+- **PROOF:** Small Mistakes, Big Disasters report on BA 5390, noting the undersized 8C bolt heads sat visibly too deep in their windshield holes, but the poorly positioned platform forced the mechanic to stretch across the nose with his hand blocking his view. ([source](https://www.youtube.com/watch?v=QpV98LHY3QY))
+
+### `AVIA-304` — helicopter_landing_site_selection (`PRIMARY`)
+- **DON'T:** DO NOT set down routinely on slopes, bumpy ground, or hard slick non-absorbent surfaces in strong gusty winds without treating the touchdown as a high-risk ground resonance event.
+- **WHEN:** Landing an articulated-rotor helicopter on sloped, uneven, slick, or rigid ground during strong and gusty wind conditions.
+- **WHY:** Hard, slick, or sloped surfaces fail to absorb airframe vibrations and cause uneven gear contact on touchdown, reflecting rotor-induced oscillations back up through the landing gear in phase with blade lead-lag motion and triggering rapid destructive rocking.
+- **PROOF:** Fly High with Caro The Pilot warning on slopes, hard slick non-absorbent terrains, bumpy ground, and strong gusty winds triggering ground resonance. ([source](https://www.youtube.com/watch?v=CyM2RplP6CU))
+
+### `AVIA-307` — helicopter_confined_area_approach (`PRIMARY`)
+- **DON'T:** DO NOT execute steep downwind/tailwind approaches or vertical out-of-ground-effect descents when operating hot, high, or heavy with minimal power margin.
+- **WHEN:** Approaching confined landing areas surrounded by obstacles or hovering out of ground effect without confirmed upwind alignment and power reserve.
+- **WHY:** A tailwind erodes translational airspeed relative to the airmass while steep or vertical descents under high power push the rotor into its own recirculating downwash, and limited power reserves eliminate the margin needed to escape an incipient Vortex Ring State.
+- **PROOF:** Fly High with Caro The Pilot on Vortex Ring State risk factors (tailwind approaches, high-angled approaches, OGE vertical descents, and hot/high/heavy low power margin). ([source](https://www.youtube.com/watch?v=LrNf2ZzjfHo))
+
+### `AVIA-312` — helicopter_confined_area_takeoff (`PRIMARY`)
+- **DON'T:** DO NOT pull collective rapidly during liftoff without testing gently with subtle cyclic and pedal inputs to feel whether both skids are rising cleanly and evenly.
+- **WHEN:** Initiating liftoff from snow, wet or icy concrete, soft mud or swamp, rocks, or timber where one skid may freeze, sink, or wedge beneath an obstacle.
+- **WHY:** Rapid collective application turns a caught skid into an instant fulcrum with high upward thrust, accelerating roll rate past the critical angle before the pilot can react, whereas a slow collective lift with light cyclic/pedal feel reveals binding early enough to lower collective safely.
+- **PROOF:** Pilot Yellow demonstration and prevention briefing with Simon on slow collective lift, pedal/cyclic feel test, and skid-snag surfaces (snow, freezing wet concrete, mud, logs, rocks). ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
 ### `AVIA-041` — atmospheric_performance (`ENCYC`)
 - **DON'T:** DO NOT use indicated airspeed (IAS) as a direct proxy for true airspeed (TAS) margins at high density altitude.
 - **WHEN:** Hot, humid, or low-pressure atmospheric conditions producing elevated density altitude
@@ -1543,7 +1795,7 @@
 - **WHY:** Even before hydrodynamic separation occurs, surface water acts as a lubricant between tire rubber and pavement, measurably diminishing friction and directional/braking traction.
 - **PROOF:** Wet-pavement boundary lubrication traction loss ([source](https://en.wikipedia.org/wiki/Aquaplaning))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (12)
+## Tier B — Behavioral, Cognitive & Social Mechanics (16)
 
 ### `AVIA-229` — crew_resource_management_control_transfer (`PRIMARY`)
 - **DON'T:** DO NOT allow both the Pilot Flying and Pilot Monitoring to fight the flight controls simultaneously during an unexpected roll upset.
@@ -1586,6 +1838,30 @@
 - **WHEN:** Transitioning military-trained pilots into multi-crew civilian airline operations or pairing junior first officers with authoritarian captains.
 - **WHY:** Over-strong cultural or military respect for rank conditions subordinates to comply with dangerous instructions rather than challenge errors, while higher military risk tolerance erodes conservative civilian safety margins.
 - **PROOF:** HN Veteran eshvk in 'Asiana Airlines Boeing 777 crashes at SFO' analyzing military hierarchy deference and risk acceptance in civilian crashes. ([source](https://news.ycombinator.com/item?id=5999662))
+
+### `AVIA-274` — seniority_deference_signoff_challenge (`PRIMARY`)
+- **DON'T:** DO NOT silently accept a closed-out defect write-up just because a mechanic with twenty years of seniority signed it 'within limits'.
+- **WHEN:** When a wear defect you documented on a structural or door component is closed out without repair on a later shift before you can follow up.
+- **WHY:** Assuming veterans automatically know something you do not prevents junior mechanics from challenging rushed or fixture-flawed re-measurements, leaving degraded components in active passenger service.
+- **PROOF:** Shiftworth practitioner account of writing up a worn cargo door hinge only to find it closed 'within limits, okay to continue' a few nights later and hesitating to challenge senior mechanics. ([source](https://www.youtube.com/watch?v=-LHX81YYqlQ))
+
+### `AVIA-296` — maintenance_parts_authority_bias (`PRIMARY`)
+- **DON'T:** NEVER override a parts-store clerk's catalog-backed callout for a specified fastener just because the wrong bolts you removed held the assembly in service before.
+- **WHEN:** Receiving conflicting part-number guidance from a stores specialist while trying to finish an overnight job quickly.
+- **WHY:** Trusting "it held for 4 years" over specialist parts knowledge discards an active safety barrier, driving the mechanic to hunt for scarce wrong-spec stock and ultimately substitute even thinner 8C bolts.
+- **PROOF:** Small Mistakes, Big Disasters account of BA 5390, where the first parts-store clerk explicitly told the maintenance manager the BAC One-Eleven windshield required 8D bolts, not the 7D bolt he brought in. ([source](https://www.youtube.com/watch?v=QpV98LHY3QY))
+
+### `AVIA-299` — post_repair_discrepancy_escalation (`PRIMARY`)
+- **DON'T:** NEVER rationalize a fastener mismatch spotted on a sister aircraft of the same type as "built differently" without immediately re-inspecting the earlier job before it flies.
+- **WHEN:** Discovering different hardware specifications while performing the exact same repair on a second aircraft of the same fleet type while the first aircraft is still grounded.
+- **WHY:** Explaining away conflicting fastener sizes across identical airframes as minor fleet variation suppresses a critical last-chance warning, allowing an airframe with 84 undersized bolts to launch into pressurized flight.
+- **PROOF:** Small Mistakes, Big Disasters account of BA 5390, where the manager changed another BAC One-Eleven windshield the next night, saw it used 8D bolts, assumed the two planes were built differently, and let the first jet depart hours later to suffer an in-flight blowout. ([source](https://www.youtube.com/watch?v=QpV98LHY3QY))
+
+### `AVIA-314` — helicopter_preflight_hazard_mindset (`PRIMARY`)
+- **DON'T:** DO NOT assume your skids are clear on takeoff simply because the landing spot looks flat or benign—even in an open grassy field, expect a skid to be snagged on every liftoff.
+- **WHEN:** Before every takeoff after landing on natural terrain, wet concrete in freezing weather, logs, grass, or unimproved pads.
+- **WHY:** Dynamic rollover catches pilots off guard precisely when they stop expecting a snag (such as after a seemingly solid log landing or on innocent-looking grass or wet pavement that freezes a skid down), leading to an aggressive takeoff input instead of a guarded slow pickup.
+- **PROOF:** Pilot Yellow concluding takeaway from his near-rollover accident ("expect that that skid stuck to the ground even if you're in a nice grassy field area... it's in those instances where you don't expect it that's when dynamic rollover will get you"). ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
 
 ### `AVIA-045` — cockpit_automation_human_factors (`ENCYC`)
 - **DON'T:** DO NOT bind identical operator control gestures to multiple different responses governed by a system state outside the operator's current locus of attention.

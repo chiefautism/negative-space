@@ -1,4 +1,4 @@
-# Apparel, Textiles & Consumer Goods (`147` constraints)
+# Apparel, Textiles & Consumer Goods (`191` constraints)
 
 > Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -677,7 +677,7 @@
 - **WHY:** Even high-affinity dye-fibre combinations suffer degraded fastness if downstream processing techniques or chemical auxiliaries weaken the dye-fibre binding force.
 - **PROOF:** Textile dyeing mechanics establishing that colour fastness depends jointly on dye-fibre binding force, processing techniques, and chemical/auxiliary selection. ([source](https://en.wikipedia.org/wiki/Colour_fastness))
 
-## Tier A — Empirical Failure Modes & Postmortems (33)
+## Tier A — Empirical Failure Modes & Postmortems (74)
 
 ### `CPG-059` — digital_textile_tileability (`PRIMARY`)
 - **DON'T:** NEVER use unmodified pre-trained image classifiers or generic texture quality losses to enforce textile texture tileability.
@@ -817,6 +817,252 @@
 - **WHY:** The mixed-integer conic reformulation via affine recourse adaptation is provably exact only for a single product; in multi-product assortments with spillovers it yields an approximation rather than an exact global optimum.
 - **PROOF:** Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), affine recourse adaptation mixed-integer conic theorem. ([source](http://arxiv.org/abs/2611.16778v1))
 
+### `CPG-148` — apparel_tech_pack_file_security (`PRIMARY`)
+- **DON'T:** DO NOT send native Adobe Illustrator (.ai) files or unlocked Excel BOM/measurement spreadsheets to garment factories.
+- **WHEN:** When transmitting finalized garment tech packs, graded measurement sheets, and bills of materials to external manufacturers.
+- **WHY:** Factories can modify measurements or specs inside unlocked Excel sheets without authorization, causing silent spec drift, and retain editable Illustrator source files that undermine your control over your own design documentation.
+- **PROOF:** Apparel Entrepreneurship ("How To Make The Perfect Tech Pack For Your Clothing Brand") advises exporting Illustrator files as PDFs and locking Excel sheets so suppliers cannot alter specs or take source-file ownership. ([source](https://www.youtube.com/watch?v=6KE1_7UJBjQ))
+
+### `CPG-150` — apparel_sampling_change_control (`PRIMARY`)
+- **DON'T:** DO NOT rush an undecided tech pack to a factory intending to iterate design choices through post-send revisions.
+- **WHEN:** When preparing initial development tech packs prior to sample room kickoff, where each sample round takes 3-4 weeks.
+- **WHY:** Post-send dabbling forces cascading updates across the merchandiser, technician, pattern maker, sample room manager, costing department, and sewers—multiplying errors and adding 4-5 weeks per extra sample round at 2-3x bulk unit cost.
+- **PROOF:** Apparel Entrepreneurship ("How To Make The Perfect Tech Pack For Your Clothing Brand") details that samples cost 2-3x bulk price and take 3-4 weeks plus 1 week review, while constant changes disrupt six factory roles. ([source](https://www.youtube.com/watch?v=6KE1_7UJBjQ))
+
+### `CPG-151` — apparel_tech_pack_style_scoping (`PRIMARY`)
+- **DON'T:** DO NOT share one tech pack across garments with identical silhouettes if they use different fabrics, print types, or product numbers.
+- **WHEN:** When developing multiple styles on the same base body block that differ in material composition, print method, or SKU number.
+- **WHY:** Although colorways belong in a single tech pack, different base fabrics and print constructions require distinct BOMs, material specs, and construction instructions; combining separate product numbers into one file causes factories to mix specs across styles.
+- **PROOF:** Apparel Entrepreneurship ("How To Make The Perfect Tech Pack For Your Clothing Brand") gives the example of an identical t-shirt in cotton/placement-print vs. recycled-poly/all-over-print requiring two separate tech packs, while colorways stay in one. ([source](https://www.youtube.com/watch?v=6KE1_7UJBjQ))
+
+### `CPG-152` — tech_pack_print_formatting (`PRIMARY`)
+- **DON'T:** DO NOT use custom or decorative fonts in tech packs, and NEVER omit page numbering on any artboard.
+- **WHEN:** When laying out multi-page PDF tech packs that overseas factory teams will print and circulate on the production floor.
+- **WHY:** Overseas factory computers often lack decorative fonts and corrupt text rendering even in PDFs, while unnumbered printed sheets prevent merchandisers and sample rooms from noticing a missing page or referencing exact pages in fit comments.
+- **PROOF:** Apparel Entrepreneurship ("How To Make The Perfect Tech Pack For Your Clothing Brand") specifies timeless fonts like Helvetica or Arial and page numbers on every artboard so factories spot missing printed pages immediately. ([source](https://www.youtube.com/watch?v=6KE1_7UJBjQ))
+
+### `CPG-153` — technical_flat_sketching (`PRIMARY`)
+- **DON'T:** DO NOT use color fills or visual clutter on the primary technical overview flat sketch instead of a clean black-and-white line drawing.
+- **WHEN:** When building the main garment construction flat sketch in Illustrator to communicate seams, folds, hardware pullers, and logo placements.
+- **WHY:** Color fills and decorative shading obscure seam lines, folds, stitch details, and hardware pullers on printed factory copies, forcing sample makers to guess structural construction.
+- **PROOF:** Apparel Entrepreneurship ("How To Make The Perfect Tech Pack For Your Clothing Brand") keeps the page-2 overview sketch strictly black-and-white so every seam, fold, puller, and label placement reads cleanly. ([source](https://www.youtube.com/watch?v=6KE1_7UJBjQ))
+
+### `CPG-154` — apparel_tech_pack_ambiguity (`PRIMARY`)
+- **DON'T:** DO NOT leave unspecified details in a tech pack hoping the factory will improvise unless you explicitly mark that exact callout for their suggestion.
+- **WHEN:** When writing construction callouts for trims, finishes, or edge details where you either want exact execution or factory engineering input.
+- **WHY:** Unmarked gaps look like omissions rather than intentional design freedom, causing factories either to guess inconsistently across samples or stall waiting for clarification, whereas explicitly labeled prompts direct supplier problem-solving only to that feature.
+- **PROOF:** Apparel Entrepreneurship ("How To Make The Perfect Tech Pack For Your Clothing Brand") states: "Never leave room for interpretation unless that is intentional... state 'please suggest a solution for this collar ending'." ([source](https://www.youtube.com/watch?v=6KE1_7UJBjQ))
+
+### `CPG-155` — apparel_tech_pack_sketch_annotations (`PRIMARY`)
+- **DON'T:** DO NOT send bare line-art flats or inspirational photos (such as Instagram screenshots) without arrow callouts and written construction annotations.
+- **WHEN:** When creating the sketch pages of an apparel tech pack across front, back, side, and highlighted detail views.
+- **WHY:** Unannotated line art and reference photos conceal internal construction, seam finishes, and pocket/trim details, forcing factory pattern makers and sewers to invent construction methods that diverge from your design intent.
+- **PROOF:** Rakkesh (The Fashion Operations, "Tech Pack Basics for Fashion Startups") explains that startups repeatedly receive bad samples because they send bare line drawings or Instagram photos lacking text-and-arrow detail callouts. ([source](https://www.youtube.com/watch?v=FL4Ma_9ezo4))
+
+### `CPG-156` — garment_spec_measurements (`PRIMARY`)
+- **DON'T:** DO NOT submit a measurement sheet containing only basic length and width without fit hang-points, fastening clearances, treatment locations, and fall/fill specs.
+- **WHEN:** When drafting garment spec sheets and fit intent (oversized, regular, or tight) for tops, dresses, or bottoms prior to sampling.
+- **WHY:** Omitting body hang-points (shoulder, neck, armhole, front/back crotch rise), zipper/button donning clearances, treatment placements, or hem/flare fullness forces the factory to invent proportions—often yielding garments that cannot even be put on.
+- **PROOF:** Rakkesh (The Fashion Operations, "Tech Pack Basics for Fashion Startups") divides specs into four mandatory parts and notes that omitting fastening clearances frequently produces samples that are physically unwearable. ([source](https://www.youtube.com/watch?v=FL4Ma_9ezo4))
+
+### `CPG-157` — garment_hardware_bom_specs (`PRIMARY`)
+- **DON'T:** DO NOT list garment hardware like buttons or zippers generically without specifying exact type, unit count, and physical size measurements.
+- **WHEN:** When specifying closures, fasteners, and metal or plastic trims in a garment tech pack bill of materials.
+- **WHY:** Without exact hardware type, quantity, and dimensional measurements, the sample room defaults to assumptions and installs whatever generic stock zippers or buttons are closest at hand, altering both drape and function.
+- **PROOF:** Rakkesh (The Fashion Operations, "Tech Pack Basics for Fashion Startups") warns that failing to specify exact count, kind, and size measurements for buttons and zippers pushes factories into arbitrary stock substitutions. ([source](https://www.youtube.com/watch?v=FL4Ma_9ezo4))
+
+### `CPG-158` — woven_fabric_specification (`PRIMARY`)
+- **DON'T:** DO NOT specify woven fabrics solely by fiber name (e.g., "cotton" or "cotton lycra") without yarn count/denier and warp/weft thread density, or an 8x8 inch swatch.
+- **WHEN:** When sourcing woven natural-fiber (cotton, linen) or man-made-fiber fabrics in a garment tech pack.
+- **WHY:** Generic fiber labels cover huge ranges of weight, sheerness, and handfeel (such as 40s vs. 60s cotton lycra); without yarn count or denier plus reed-and-pick threads per inch, factories guess the weave structure and deliver the wrong fabric weight.
+- **PROOF:** Rakkesh (The Fashion Operations, "Tech Pack Basics for Fashion Startups") cites specs like "40s x 40s / 92 x 80" for cotton, denier (g per 9,000 m, e.g., 120D/160D) for synthetics, or an 8x8 inch physical cutting. ([source](https://www.youtube.com/watch?v=FL4Ma_9ezo4))
+
+### `CPG-159` — knit_fabric_specification (`PRIMARY`)
+- **DON'T:** DO NOT specify knitted fabrics solely by GSM weight without fiber content, yarn size, wales per inch, and courses per inch.
+- **WHEN:** When specifying jersey, interlock, or other knitted textiles for cut-and-sew apparel sampling.
+- **WHY:** The same GSM target can be knitted from different yarn gauges and stitch densities, resulting in unintended stretch recovery, opacity, and surface handfeel unless yarn size, wales per inch, and courses per inch (or a physical swatch) are specified.
+- **PROOF:** Rakkesh (The Fashion Operations, "Tech Pack Basics for Fashion Startups") states that knitted fabric specs require yarn size, wales per inch, courses per inch, and fiber content alongside GSM. ([source](https://www.youtube.com/watch?v=FL4Ma_9ezo4))
+
+### `CPG-160` — apparel_color_specification (`PRIMARY`)
+- **DON'T:** DO NOT specify garment or trim colors with plain-text shade names like "brown" instead of a six-digit Pantone code or explicit physical swatch reference.
+- **WHEN:** When assigning dye shades or colorway changes for fabrics, prints, and trims in a factory tech pack.
+- **WHY:** Verbal color names span dozens of conflicting hues and values, and uncalibrated monitor previews differ across facilities; without a six-digit Pantone code or physical swatch match instruction, mills dye off-tone samples.
+- **PROOF:** Rakkesh (The Fashion Operations, "Tech Pack Basics for Fashion Startups") notes that "brown has many shades" and insists on giving a six-digit Pantone color book number or specifying exact swatch color matching. ([source](https://www.youtube.com/watch?v=FL4Ma_9ezo4))
+
+### `CPG-161` — apparel_print_repeat_specs (`PRIMARY`)
+- **DON'T:** DO NOT send patterned or all-over print artwork to a manufacturer without specifying the exact length and width of the print repeat.
+- **WHEN:** When developing printed textiles or patterned garments where a mill or printer must scale and tile artwork across fabric yardage.
+- **WHY:** Without explicit repeat length and width dimensions, the printer cannot determine motif scale or step-and-repeat spacing, producing oversized, undersized, or misaligned print repeats on finished samples.
+- **PROOF:** Rakkesh (The Fashion Operations, "Tech Pack Basics for Fashion Startups") states that factories cannot replicate a print unless both the length and width repeat measurements are provided. ([source](https://www.youtube.com/watch?v=FL4Ma_9ezo4))
+
+### `CPG-162` — apparel_sourcing_supplier_discovery (`PRIMARY`)
+- **DON'T:** DO NOT jump onto Alibaba and message random factories before defining whether you need a blank decorator, custom cut-and-sew factory, or specialist manufacturer.
+- **WHEN:** Starting supplier outreach on B2B marketplaces for a new clothing line or garment drop.
+- **WHY:** Blank providers only need mockups for in-house print or embroidery, whereas cut-and-sew and specialized denim/knitwear factories build from scratch; messaging random factories creates capability mismatches, wasted sampling fees, and scam exposure.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") contrasting blank+print providers, full custom cut-and-sew factories, and specialized denim/knitwear/moto factories before starting outreach. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-163` — apparel_sourcing_capital_allocation (`PRIMARY`)
+- **DON'T:** DO NOT spend $5,000 on sampling budgets or fly overseas to go door-to-door in China under the belief that industry connections are mandatory to find a top factory.
+- **WHEN:** Launching an independent apparel brand with limited startup capital and zero pre-existing factory contacts.
+- **WHY:** Following outdated 2020-2022 gatekeeping advice burns critical startup cash on travel and excessive sampling before validating product demand, while remote vetting can secure top-tier suppliers capable of scaling a brand to six figures per month.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") scaling Tame Psychotic to six figures per month with zero prior industry connections, zero overseas trips, and far less than $5,000 in sampling spend. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-164` — apparel_sourcing_trade_assurance (`PRIMARY`)
+- **DON'T:** NEVER place sample or bulk orders with an Alibaba apparel factory that lacks both the Verified Supplier and Trade Assurance checkmarks under its listing name.
+- **WHEN:** Vetting overseas clothing manufacturers on Alibaba prior to sending funds or initiating sampling.
+- **WHY:** Without verified Trade Assurance coverage, you lose platform-backed protection against fraud and defective production, leaving you with no enforcement mechanism to recover money or demand remakes if a factory scams you.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") detailing how to verify Alibaba suppliers using the Verified Supplier and Trade Assurance badge to prevent scams. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-165` — apparel_sourcing_pakistan_payment_risk (`PRIMARY`)
+- **DON'T:** NEVER pay upfront for a bulk production run from a Pakistan manufacturer (or any country lacking Trade Assurance) without independent payment protection.
+- **WHEN:** Placing a bulk apparel purchase order in Pakistan to access lower MOQs and cheaper per-unit garment pricing.
+- **WHY:** Because Pakistan suppliers lack Trade Assurance, once bulk payment is sent the factory has zero financial obligation to refund or remake ruined inventory, leading to total capital write-offs like Marshall Crews' $30,000 bulk order loss in October 2023.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") recounting being scammed for $30,000 in October 2023 when a paid Pakistan bulk order arrived completely defective with no refund or free remake. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-166` — apparel_sourcing_sample_gate (`PRIMARY`)
+- **DON'T:** NEVER approve or fund a bulk production order with an apparel manufacturer after receiving flawed or poor-quality pre-production samples.
+- **WHEN:** Evaluating initial samples from a low-MOQ overseas factory before committing to bulk manufacturing.
+- **WHY:** Sample defects indicate systemic factory control issues that multiply at bulk scale; Marshall Crews proceeded after bad samples in December 2024 and received an entire bulk shipment ruined by dye bleeding, widespread stains, and poor packaging.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") describing his December 2024 Pakistan factory experience where bad samples were followed by a bulk shipment ruined by dye bleed, staining, and poor packaging. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-167` — apparel_sourcing_regional_capability (`PRIMARY`)
+- **DON'T:** DO NOT expect Pakistan factories to match Chinese screen printing, cotton quality, hardware, or machinery standards simply because they offer lower MOQs and unit prices.
+- **WHEN:** Comparing garment manufacturing quotes between Pakistan and China for custom apparel lines.
+- **WHY:** Pakistan is a younger manufacturing market with less mature machinery, different cotton sourcing, and different printing methods and factory conditions, so its lower MOQs and prices reflect narrower technical capabilities that cannot replicate China's finish.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") comparing mature Chinese supply chains against Pakistan's younger apparel factories, different cotton/screen printing, and lower-MOQ positioning. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-169` — apparel_sourcing_us_cut_and_sew_economics (`PRIMARY`)
+- **DON'T:** DO NOT pay domestic US cut-and-sew factory rates under the assumption that higher manufacturing cost translates to higher garment quality than China.
+- **WHEN:** Comparing domestic US cut-and-sew production quotes against overseas Chinese factories for custom garments.
+- **WHY:** US factories lack the domestic machinery, facilities, and supply scale to manufacture at Chinese quality levels and must import trim and materials from China anyway, making US production far more expensive merely to match China's baseline quality.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") explaining why US cut-and-sew factories charge steep premiums simply because they lack equipment at scale and must import supplies from China. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-171` — apparel_sourcing_tariff_reaction (`PRIMARY`)
+- **DON'T:** DO NOT abandon overseas manufacturing or lock into high-cost US cut-and-sew production out of panic over elevated import tariffs.
+- **WHEN:** Making long-term apparel sourcing and factory relocation decisions during US import tariff spikes.
+- **WHY:** The US lacks the industrial manufacturing capacity to supply domestic apparel brands at scale, making sustained high tariffs economically untenable; shifting to expensive domestic factories permanently damages unit margins over a temporary tariff cycle.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") explaining that high US tariffs on Chinese-made goods are structurally unsustainable because the US lacks domestic manufacturing capacity. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-172` — apparel_sourcing_price_tier_alignment (`PRIMARY`)
+- **DON'T:** DO NOT pair a premium high-cost manufacturer with a budget retail price point (e.g., $40 hoodies), or a cheap low-tier factory with a premium price point (e.g., $80 hoodies).
+- **WHEN:** Matching a clothing manufacturer's capability and pricing tier to your brand's target retail price.
+- **WHY:** Using a high-end factory for $40 retail hoodies leaves no viable margin, while using a budget factory for $80 hoodies produces cheap fabric and construction that fails customer expectations at checkout.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") illustrating factory-to-MSRP alignment using $40 budget hoodies versus $80 premium hoodies. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-173` — apparel_sourcing_beginner_complexity (`PRIMARY`)
+- **DON'T:** DO NOT start a new clothing brand with complex custom cut-and-sew, avant-garde, or specialized denim/knitwear pieces instead of blanks or simple silhouettes.
+- **WHEN:** Designing and sourcing your first apparel collections before gaining production and tech-pack experience.
+- **WHY:** Complex specialized garments have dozens of construction and wash failure points where beginners routinely ruin orders; starting with local blank decorators (needing only mockups, no tech packs) or simple cut-and-sew basics limits costly production mistakes.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") advising beginners to start with local blank providers (mockups only, no tech packs) for tees/hats/beanies/shorts or simple cut-and-sew pieces rather than specialized garments. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-174` — shoemaking_last_fitting (`PRIMARY`)
+- **DON'T:** DO NOT attempt to draft or build lightweight flat shoes without a properly fitted three-dimensional shoe last.
+- **WHEN:** Constructing lightweight historical or modern flat-soled shoes that rely on upper tension rather than heavy lacing or tall shafts to stay on the foot.
+- **WHY:** Without a solid last matching your foot width and toe shape, you cannot tension and mold the upper snugly around the foot's contours, producing an ill-fitting shoe that slips and flops off during normal walking.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') states that a shoe last is a 100% requirement for flat shoes so the lighter-weight upper can be shaped snugly around the foot instead of flopping around and falling off. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-175` — leather_cutting_blade_maintenance (`PRIMARY`)
+- **DON'T:** NEVER cut shoemaking leather with a disposable X-Acto knife, and NEVER resume cutting after setting your shoemaker's knife down for 5 minutes without stropping it first.
+- **WHEN:** Cutting dense outsole, insole, or vegetable-tanned upper leather at the bench, including returning to work after brief pauses.
+- **WHY:** X-Acto blades lack the stiffness and edge retention for heavy leather and cannot be honed on a stone or strop; any dullness forces excessive hand pressure to push through the hide, causing the blade to skip and slice your hand.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') warns that X-Acto blades are neither sharp enough nor resharpenable, and advises stropping a shoemaker's knife every single time—even after putting it down for just five minutes—because fighting a dull blade causes accidents. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-176` — shoemaking_hammer_surface_care (`PRIMARY`)
+- **DON'T:** NEVER strike metal hardware or rough surfaces with your shoemaking hammer, and NEVER use a hammer whose face has nicks or lacks a mirror polish.
+- **WHEN:** Peening lasted upper pleats, flattening leather seams, or hammering cemented soles down onto the shoe last.
+- **WHY:** Striking metal or abrasive surfaces dents and scores the polished steel face of the hammer, and every microscopic burr or blemish transfers directly as permanent gouges and texture marks into soft or dampened leather.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') stresses keeping the cobbler's hammer face mirror-shiny with zero blemishes and never striking metal or rough objects with it. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-177` — leather_bench_surface_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT cut leather directly on bare workbench surfaces, and NEVER reuse a leather-cutting board for food preparation afterward.
+- **WHEN:** Setting up a cutting station for patterns, sole bends, and upper leather with a sharp shoemaker's knife.
+- **WHY:** Cutting through leather onto hard wood, stone, or metal immediately rolls and dulls a freshly stropped knife edge, while shoemaking cements, dyes, and tanning residues permanently contaminate porous cutting boards.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') specifies using a self-healing mat or permanently retired cutting board under leather so you neither damage the bench nor dull your shoemaker's knife, and warns against ever returning that board to food use. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-178` — shoemaking_lasting_hardware (`PRIMARY`)
+- **DON'T:** NEVER drive iron lasting tacks into wet leather; use brass tacks instead to prevent permanent staining.
+- **WHEN:** Temporarily tacking dampened vegetable-tanned uppers or soaked outsole leather onto a wooden shoe last.
+- **WHY:** Water in wet leather triggers a chemical reaction between the iron tack and leather tannins, leaving irreversible dark iron-tannate stains and rust rings around every tack hole, whereas brass stays non-staining.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') uses brass tacks instead of iron tacks specifically because iron tacks leave dark marks in leather whenever the leather is wet. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-179` — shoemaking_tack_sizing (`PRIMARY`)
+- **DON'T:** DO NOT buy short lasting tacks when selecting a single tack length; pick one size longer to penetrate the full leather stack.
+- **WHEN:** Purchasing lasting tacks to secure thick outsole leather and lasted upper margins onto a wooden last.
+- **WHY:** Undersized tacks bottom out inside the combined thickness of the outsole, insole, and lasted upper without biting adequately into the last wood, causing the sole to pull free under lasting or hammering forces.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') recommends buying one size up if you only buy one tack length so the tacks actually pass through the entire leather stack and hold the sole down to the last. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-180` — shoemaking_upper_leather_selection (`PRIMARY`)
+- **DON'T:** DO NOT choose chrome-tanned leather over vegetable-tanned goat or calf when hand-lasting uppers around complex last curves.
+- **WHEN:** Selecting upper hides for bespoke or historical shoes that must stretch smoothly over compound toe boxes and curved waists.
+- **WHY:** Chrome-tanned leather resists plastic deformation and lacks the natural stretch of vegetable-tanned leather, forcing excessive wetting and aggressive pulling just to avoid puckers and pleats over tight last contours.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') avoids chrome-tanned leather for uppers because it lacks veg-tan's stretch and give, forcing her to wet it heavily just to coax it over complex last shapes. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-181` — shoemaking_progression_scoping (`PRIMARY`)
+- **DON'T:** DO NOT attempt a boot or a fully hand-stitched heeled shoe for your first shoemaking project; start with a cemented flat shoe.
+- **WHEN:** Building your first pair of handmade leather shoes while still learning lasting tension, upper patterning, and sole attachment.
+- **WHY:** Boots introduce complex ankle and shaft fitting geometry, while full hand-welting and heel building multiply specialized tool demands and failure modes, overwhelming beginners before they master basic lasting and sole bonding.
+- **PROOF:** Nicole Rudolph ('How to Make Regency & Victorian Shoes: Beginner Shoemaking') advises beginners against starting with hand-stitched heeled shoes (as she did) or boots ('boots get complicated, boots get weird'), recommending cemented flat shoes first. ([source](https://www.youtube.com/watch?v=2LK7893xLI0))
+
+### `CPG-182` — leather_stitch_construction (`PRIMARY`)
+- **DON'T:** DO NOT rely on two-thread machine lockstitching for high-abrasion, load-bearing straps like dog collars or heavy belts when single-thread saddle stitching is viable.
+- **WHEN:** Sewing everyday-wear leather goods such as dog collars, harnesses, or belts exposed to constant abrasion and tensile load.
+- **WHY:** Because a machine lockstitch twists two separate threads together inside the leather thickness, a single abraded or snagged stitch can unravel a long run of the seam, whereas a hand saddle stitch isolates every hole independently.
+- **PROOF:** J.H.Leather ('How to Hand Stitch Leather - Saddle Stitch Tutorial') explains that machine lockstitching uses two interlocking threads that can unzip along the seam if a loose thread is pulled, whereas single-thread hand saddle stitching holds each stitch independently on high-wear dog collars. ([source](https://www.youtube.com/watch?v=MFDo-dtr9mk))
+
+### `CPG-183` — saddle_stitch_thread_prep (`PRIMARY`)
+- **DON'T:** NEVER hand-stitch leather with raw unwaxed linen thread without drawing it through beeswax and rubbing the wax into the fibers.
+- **WHEN:** Preparing linen thread prior to locking it onto harness needles for hand saddle stitching.
+- **WHY:** Unwaxed linen fibers fuzz, fray, and snag inside tight awl holes under repeated pulling friction, weakening the thread core and leaving the seam vulnerable to moisture degradation.
+- **PROOF:** J.H.Leather ('How to Hand Stitch Leather - Saddle Stitch Tutorial') runs double-arm-length cuts of linen thread through beeswax multiple times and works it in through the fingers to smooth loose fibers and add protective sealing. ([source](https://www.youtube.com/watch?v=MFDo-dtr9mk))
+
+### `CPG-184` — saddle_stitch_needle_locking (`PRIMARY`)
+- **DON'T:** DO NOT leave thread unsecured in a saddle-stitch needle eye or tie a knot at the eye; pierce the thread twice in an S-shape and pull it over the eye.
+- **WHEN:** Threading both ends of a waxed stitching thread onto harness needles for two-needle saddle stitching.
+- **WHY:** Un-locked thread slips straight out of the eye as soon as a needle binds in a tight leather hole, while a traditional knot adds bulk behind the eye that jams in pricking-iron holes and tears the stitch channel.
+- **PROOF:** J.H.Leather ('How to Hand Stitch Leather - Saddle Stitch Tutorial') locks waxed thread onto each needle by passing an inch through the eye, piercing the thread twice into an S-shape, and sliding it down over the eye so the needle cannot fall off. ([source](https://www.youtube.com/watch?v=MFDo-dtr9mk))
+
+### `CPG-185` — saddle_stitch_tension_geometry (`PRIMARY`)
+- **DON'T:** DO NOT alternate needle entry order arbitrarily or omit casting the thread tail over the second needle during a saddle stitch.
+- **WHEN:** Pulling two needles through each pre-punched hole along a structural or decorative hand-stitched leather seam.
+- **WHY:** Varying which needle crosses underneath or skipping the final thread-loop cast flips the internal twist inside individual holes, breaking the consistent slanted rhythm into an uneven, jagged stitch line.
+- **PROOF:** J.H.Leather ('How to Hand Stitch Leather - Saddle Stitch Tutorial') teaches entering from the left, crossing the right needle underneath, passing it back through, and popping the thread tail over that needle specifically so all stitches slant uniformly. ([source](https://www.youtube.com/watch?v=MFDo-dtr9mk))
+
+### `CPG-186` — saddle_stitch_termination (`PRIMARY`)
+- **DON'T:** NEVER end a saddle-stitch run with zero backstitches or an even integer number of backstitches; finish with exactly one and a half backstitches.
+- **WHEN:** Locking off the end of a saddle-stitch line or ending a thread length mid-project before splicing a new thread.
+- **WHY:** Trimming flush without backstitching lets seam tension pull the last stitches open, while an integer number of full backstitches leaves the two tails exiting opposite sides of the leather, exposing a cut end on the show face.
+- **PROOF:** J.H.Leather ('How to Hand Stitch Leather - Saddle Stitch Tutorial') terminates seams with 1.5 backstitches (one whole stitch back, then only the right-hand needle back through) to lock the seam and put both thread ends on the backside before trimming. ([source](https://www.youtube.com/watch?v=MFDo-dtr9mk))
+
+### `CPG-187` — bespoke_sole_pattern_allowance (`PRIMARY`)
+- **DON'T:** NEVER cut your final outsole or welt pattern directly from the bare last-bottom tape pattern without adding ~0.5 cm of heel allowance after lasting.
+- **WHEN:** Drafting outsole and welt patterns from a taped last bottom for shoes built with internal heel counters and stiffeners.
+- **WHY:** Inserting a heel counter and stiffener inside the upper adds bulk at the heel seat and elongates the lasted bottom by roughly 0.5 cm, leaving an unadjusted sole pattern too short at the back of the shoe.
+- **PROOF:** Kpomo Bespoke ('Leather Shoe making Tutorial: 5 Useful Tips for Custom Sole Construction') demonstrates that adding a heel counter and stiffener during lasting elongates the back region by roughly 0.5 cm, requiring an added heel extension on the sole pattern before fixing the welt. ([source](https://www.youtube.com/watch?v=lia99592NHQ))
+
+### `CPG-188` — bespoke_welt_joint_allowance (`PRIMARY`)
+- **DON'T:** DO NOT cut a shoe welt strip flush to the exact measured sole perimeter before cementing; leave a few millimeters of extra length for an overlap joint.
+- **WHEN:** Measuring, cutting, and cementing a leather welt strip around the perimeter of a custom shoe outsole.
+- **WHY:** Cutting a welt to exact perimeter length with a butt joint leaves no margin for flexing or curve compression; bending the sole pulls the start and end of the welt apart and opens a visible gap.
+- **PROOF:** Kpomo Bespoke ('Leather Shoe making Tutorial: 5 Useful Tips for Custom Sole Construction') warns to leave a few millimeters extra on the welt before cutting so the ends overlap and leave zero gap when the sole bends. ([source](https://www.youtube.com/watch?v=lia99592NHQ))
+
+### `CPG-189` — bespoke_heel_breast_finishing (`PRIMARY`)
+- **DON'T:** NEVER cement or attach a shaped heel to the outsole before finishing and smoothing the inside breast face of the heel.
+- **WHEN:** Preparing stacked or shaped heels for final adhesive bonding to the underside of a custom outsole.
+- **WHY:** Once the heel is cemented onto the outsole, the concave inner breast junction is physically blocked by the outsole waist, making it impossible to sand or smooth cleanly without ripping the heel back off.
+- **PROOF:** Kpomo Bespoke ('Leather Shoe making Tutorial: 5 Useful Tips for Custom Sole Construction') warns never to forget smoothing the inside part of the heel prior to sole attachment, calling it a costly mistake he made multiple times that leaves no fix except removing the heel. ([source](https://www.youtube.com/watch?v=lia99592NHQ))
+
+### `CPG-190` — bespoke_heel_pitch_calibration (`PRIMARY`)
+- **DON'T:** NEVER choose a custom heel stack height arbitrarily without first measuring the shoe last's built-in heel lift with a toe-tilt balance check.
+- **WHEN:** Setting the target heel height for a custom shoe constructed on a fixed-geometry wooden or plastic last.
+- **WHY:** Every last is carved for a specific heel pitch and toe spring; building a heel taller or shorter than that measured lift misaligns the sole tread plane, causing the finished shoe to rock and tip forward or backward.
+- **PROOF:** Kpomo Bespoke ('Leather Shoe making Tutorial: 5 Useful Tips for Custom Sole Construction') tilts the last forward over a pencil to measure its natural heel lift and matches the heel height to that measurement so the finished shoe does not tip too far forward or backward. ([source](https://www.youtube.com/watch?v=lia99592NHQ))
+
+### `CPG-191` — bespoke_sole_welt_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT stitch a shoe outsole solely to a decorative faux welt without catching both the insole and the lasted upper edge in the seam.
+- **WHEN:** Sole-stitching custom shoes built with a cemented decorative welt around the outsole perimeter.
+- **WHY:** A faux welt provides zero structural load path by itself, so stitching only through the outsole and welt leaves the entire bottom bonded solely by glue, allowing the welt to tear out and the sole to delaminate in wear.
+- **PROOF:** Kpomo Bespoke ('Leather Shoe making Tutorial: 5 Useful Tips for Custom Sole Construction') stresses marking stitch holes to catch outsole, faux welt, insole, and upper together so the welt never pulls out and the sole never pulls off. ([source](https://www.youtube.com/watch?v=lia99592NHQ))
+
 ### `CPG-019` — apparel_sizing_and_grading (`ENCYC`)
 - **DON'T:** NEVER treat nominal ready-to-wear clothing size labels as fixed anthropometric measurements across eras or brands.
 - **WHEN:** Pattern grading, historical fit comparison, or cross-brand apparel specification in the US and UK markets.
@@ -877,7 +1123,25 @@
 - **WHY:** Offenders steal receipt tape to fabricate returns or use another customer's receipt to pick an item directly off the store shelf and return it at the counter for fraudulent cash or credit.
 - **PROOF:** Deloitte and Appriss Retail (2024) $103 billion US return fraud loss estimate and National Retail Federation / Happy Returns (2025) 9% fraudulent return finding. ([source](https://en.wikipedia.org/wiki/Return_fraud))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+
+### `CPG-149` — apparel_tech_pack_ownership (`PRIMARY`)
+- **DON'T:** DO NOT hand off raw hand sketches to a manufacturer expecting them to draft the formal tech pack for you.
+- **WHEN:** When initiating custom garment development with a cut-and-sew manufacturer before formal technical packs exist.
+- **WHY:** Once a factory translates rough sketches into their internal technical packet, the factory owns those production documents and decides what goes into them, leaving the brand unable to enforce exact specs or port production cleanly to another factory.
+- **PROOF:** Apparel Entrepreneurship ("How To Make The Perfect Tech Pack For Your Clothing Brand") warns that when factories translate hand sketches into tech packs, the factory owns the documents and the brand loses spec control. ([source](https://www.youtube.com/watch?v=6KE1_7UJBjQ))
+
+### `CPG-168` — apparel_sourcing_china_quality_myth (`PRIMARY`)
+- **DON'T:** DO NOT reject Chinese clothing manufacturers based on the misconception that 'Made in China' means cheap, low-quality garments compared to US production.
+- **WHEN:** Selecting a manufacturing country for custom cut-and-sew apparel while weighing perceived brand prestige against build quality.
+- **WHY:** China is the most matured apparel manufacturing hub globally (second only to Italy in craftsmanship) with unmatched fabric, hardware, and equipment ecosystems; ruling out China forces you into higher-cost regions with inferior supply depth.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") drawing on direct manufacturing experience across China, Vietnam, Pakistan, and the US to show China's unmatched quality and supply depth behind only Italy. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
+
+### `CPG-170` — apparel_sourcing_freight_and_origin_label (`PRIMARY`)
+- **DON'T:** DO NOT select US cut-and-sew manufacturing solely for the 'Made in the US' label or to avoid overseas transit times and shipping expenses.
+- **WHEN:** Weighing domestic US garment production against China or Pakistan on lead times, freight costs, and marketing value.
+- **WHY:** The 'Made in the US' claim carries negligible weight compared to actual garment quality, air freight is available from overseas factories when speed matters, and domestic factory-to-warehouse shipping still incurs freight fees that erase most perceived savings.
+- **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") noting that 'Made in the US' carries zero weight over build quality, air freight works from overseas, and domestic factory shipping still costs money. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
 
 ### `CPG-029` — apparel_sizing_and_grading (`ENCYC`)
 - **DON'T:** DO NOT inflate core numerical apparel sizes upward without reserving 0, 00, and subzero size grades when serving naturally petite demographics.

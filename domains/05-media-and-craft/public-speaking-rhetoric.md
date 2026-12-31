@@ -1,4 +1,4 @@
-# Public Speaking & Rhetoric (`89` constraints)
+# Public Speaking & Rhetoric (`121` constraints)
 
 > Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -143,7 +143,7 @@
 - **WHY:** Even though the licensed firm itself performs legitimate audit and attest work, regulators evaluate the public impression created across the entire shared brand prefix and reject the name if consumers could infer unlicensed affiliates are licensed.
 - **PROOF:** McGladrey & Pullen v. Bd. of Certified (N.C. Ct. App. 2005-07-19): Despite McGladrey & Pullen, LLP being a licensed NC CPA firm and including 'Certified Public Accountants' in the proposed name, the Board, Superior Court, and Court of Appeals barred the 'RSM' prefix under N.C. Admin. Code Tit. 21, 8N.0307. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (27)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `SPEAK-036` — persuasion_propagation_evaluation (`PRIMARY`)
 - **DON'T:** DO NOT rely on conversational persuasion-susceptibility scores to predict or bound downstream task-execution drift after persuasive dialogue.
@@ -241,6 +241,90 @@
 - **WHY:** When the teleprompter loses sync, an unprepared speaker loses sight of the flow, visibly struggles, turns away from the audience, cannot regain composure, and can end up abandoning the stage mid-talk.
 - **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') breaks down director Michael Bay's onstage teleprompter desync, where losing sync caused visible panic, loss of composure, and an abrupt stage exit. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
 
+### `SPEAK-090` — standup_corporate_booking_timing (`PRIMARY`)
+- **DON'T:** DO NOT perform a stand-up comedy set at 2:00 PM at the end of a multi-day technical or business conference when attendees just want to leave.
+- **WHEN:** When booking or walking into a daytime corporate or technology conference slot after several days of serious business sessions.
+- **WHY:** Audiences at the end of a three-day business conference are mentally fatigued and eager to go home, leaving zero baseline comedic energy or patience for stand-up riffs, so even serviceable material lands flat and triggers immediate flop sweat.
+- **PROOF:** Impractical Jokers (truTV) 'Sal's Unfunniest Stand-Up' punishment, where the cast deliberately books Sal Vulcano at 2:00 PM on day three of the Advanced Learning Institute technology conference because it is 'every comic's nightmare.' ([source](https://www.youtube.com/watch?v=HcIoFm8dl3U))
+
+### `SPEAK-097` — comedy_practice_without_game_tape (`PRIMARY`)
+- **DON'T:** DO NOT treat comedic delivery or stage speaking as an untrainable innate talent and skip recording and reviewing your performances like game tape.
+- **WHEN:** When developing a stand-up, improv, or keynote speaking routine from scratch without natural 'class clown' instincts.
+- **WHY:** Relying purely on spontaneity or personality traits leaves timing, dead spots, and weak tags unfixed across shows; without structured rehearsal cadence and post-show tape review, beginners repeat the exact same timing errors indefinitely.
+- **PROOF:** Andrew Tarvin (TEDxTAMU 'The Skill of Humor'), explaining how an introverted computer-science engineer went from bombing in college improv to 1,000+ shows by practicing three times a week, holding Monday reviews, and watching shows 'as if it was game tape.' ([source](https://www.youtube.com/watch?v=MdZAMSyn_As))
+
+### `SPEAK-103` — unvetted_stream_of_consciousness_policy_pitches (`PRIMARY`)
+- **DON'T:** DO NOT announce unvetted, stream-of-consciousness ideas to a live audience the instant they occur to you without stress-testing second-order economic effects.
+- **WHEN:** When proposing bold solutions or policy promises on stage, in a debate, or during a high-stakes pitch.
+- **WHY:** Blurting out raw 'high people ideas' like bringing manufacturing jobs back without accounting for labor costs allows any sharp critic or comic to dismantle the claim in one line ('So iPhones can be $9,000?'), destroying credibility.
+- **PROOF:** Dave Chappelle (Stand Up Comedy on Donald Trump, The Open Mic Vault), dissecting impromptu promises to bring manufacturing jobs back from China without thinking through the resulting '$9,000 iPhone' price shock. ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-104` — debate_fact_checking_false_causal_counts (`PRIMARY`)
+- **DON'T:** NEVER make sweeping demographic or policy generalizations in a debate when simple arithmetic on the underlying incidents contradicts your exclusion criteria.
+- **WHEN:** When justifying a blanket restriction or broad generalization using high-profile incidents during a speech or debate.
+- **WHY:** An opponent or comedian can instantly neutralize your entire argument using basic counting—showing that none of the cited cases even match the target group you proposed banning—leaving the claim exposed as sloppy and indefensible.
+- **PROOF:** Dave Chappelle (Stand Up Comedy on Donald Trump, The Open Mic Vault), dismantling a proposed Muslim travel ban by counting 17 US mass shootings (4 by Muslims, 0 from the 7 banned countries, 13 by white perpetrators). ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-105` — performer_alienating_core_paying_demographic (`PRIMARY`)
+- **DON'T:** DO NOT propose or enact policies or rhetoric that ban or alienate a major paying segment of your own audience or market.
+- **WHEN:** When managing audience composition, pricing, or public positioning as a touring performer or public figure.
+- **WHY:** Even aside from ethics, excluding a primary demographic directly craters your revenue floor; as Chappelle notes, banning white audience members to appease another group would drop his gate to $1,800 and wreck his bottom line.
+- **PROOF:** Dave Chappelle (Stand Up Comedy on Donald Trump, The Open Mic Vault), illustrating why banning a demographic from a show is economically suicidal: 'If there were no white people here tonight, I might leave this bitch with $1,800.' ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-108` — executive_communications_gatekeeping (`PRIMARY`)
+- **DON'T:** NEVER permit unscreened incoming calls from external leaders to route directly through a general switchboard to a public principal without protocol vetting.
+- **WHEN:** When newly installed in a high-profile public or political role where unvetted callers can trigger diplomatic or PR incidents.
+- **WHY:** Without a gatekeeper screening calls and flagging existing policy constraints such as the U.S. One-China policy, a principal can pick up an unbriefed call from someone like the leader of Taiwan and ignite immediate media and diplomatic backlash.
+- **PROOF:** Dave Chappelle (The Open Mic Vault, "Dave Chappelle Talks About Donald Trump") analyzing how Donald Trump took a post-election congratulatory call from Taiwan through the Trump Tower switchboard without any advisor blocking or briefing him. ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-109` — persuasive_speech_messaging (`PRIMARY`)
+- **DON'T:** DO NOT overload a persuasive speech with multiple competing theses instead of condensing the entire address into one repeatable anchor message.
+- **WHEN:** When drafting a keynote, campaign speech, or high-stakes pitch that audiences need to recall months or years later.
+- **WHY:** Multi-point arguments blur together in listeners' memories and drop conversion, whereas condensing the entire thesis into one concise anchor repeated deliberately—like JFK repeating "We choose to go to the moon" three times—locks in long-term recall.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use") citing Tony Blair's "Third Way", Obama's "Yes, we can", JFK repeating "We choose to go to the moon" three times, and Cicero's "Leave Rome" to Catiline. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-110` — persuasive_speech_structure (`PRIMARY`)
+- **DON'T:** DO NOT end a persuasive pitch immediately after stating the problem and your solution without adding visualization of the future and concrete action steps.
+- **WHEN:** When structuring a persuasive presentation or policy speech intended to move an audience from passive agreement to action.
+- **WHY:** Stopping after problem-and-solution leaves the audience intellectually nodding without emotional urgency or a clear next move; Monroe's Motivated Sequence requires walking listeners through problem, solution, visualized outcome, and concrete actions.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use") detailing Monroe's Motivated Sequence used from Martin Luther King Jr. to modern political speakers. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-113` — rhetorical_cadence_tricolon (`PRIMARY`)
+- **DON'T:** NEVER deliver a climactic applause line as a two-item pair or trailing four-part list when you can structure it as a three-part list (three-column tricolon).
+- **WHEN:** When writing closing lines or emotional peaks in a live speech where you want guaranteed audience applause.
+- **WHY:** Two-part phrasing sounds unfinished and four-part lists overstay rhythmic expectations, so audiences hesitate; a three-part cadence creates a sense of completeness that reliably triggers applause.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use") illustrating the three-column applause trigger with "the representative of a family in grief and a country in mourning before a world in shock" and "Friends, Romans, countrymen". ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-114` — rhetorical_antithesis_contrast (`PRIMARY`)
+- **DON'T:** DO NOT state a defining principle or mission statement flatly on its own without pairing it with an explicit "not this, but that" contrast.
+- **WHEN:** When crafting the memorable centerpiece line of a persuasive address or rallying oration.
+- **WHY:** Uncontrasted statements sound generic and slide past listeners, whereas pairing what you reject against what you demand ("ask not what your country can do for you" / "bury Caesar, not praise him") creates sharp rhetorical tension that sticks.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use") citing JFK's "Ask not what your country can do for you..." and Shakespeare's Mark Antony ("I've come to bury Caesar, not to praise him"). ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-115` — rhetorical_parallel_refrain (`PRIMARY`)
+- **DON'T:** DO NOT vary the closing words across a sequence of parallel examples when building rhythmic outrage or emotional escalation; repeat the exact refrain.
+- **WHEN:** When delivering a rapid multi-part indictment or historical list in a live speech to heighten audience intensity.
+- **WHY:** Swapping out the ending phrase on each beat resets the rhythmic buildup and dilutes emotional impact, whereas hammering the identical closing words after every clause compounds the crowd's intensity with each repetition.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) quoting the escalating sequence ending every sentence with the exact same words: "send you to Korea, you bled... Germany, you bled... South Pacific, you bled." ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-117` — crisis_qa_under_fire (`PRIMARY`)
+- **DON'T:** NEVER blurt out an immediate reactive answer when hit with an aggressive trap question under live fire; pause silently first and expose the questioner's cards.
+- **WHEN:** When facing hostile press interviews, town halls, or adversarial Q&A where the questioner is trying to spring a verbal trap.
+- **WHY:** Answering immediately under adrenaline locks you into the questioner's trap and surrenders control of the exchange, whereas shutting up first buys thinking time to call out the questioner's hidden motive and defuse the ambush.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) describing how trained speakers sustain heavy fire by first shutting up, thinking, and revealing the questioner's cards ("I know what you are doing, you're not going to catch me"). ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-118` — media_bridging_technique (`PRIMARY`)
+- **DON'T:** DO NOT answer a loaded hypothetical or gotcha interview question directly on the reporter's terms instead of acknowledging it and bridging to your message.
+- **WHEN:** When an interviewer presses a damaging binary hypothetical (such as governing on a one-vote margin) during a press conference or broadcast interview.
+- **WHY:** Accepting the reporter's hypothetical premise forces you to defend an awkward edge case and creates damaging soundbites, whereas a brief acknowledgment followed by a bridge ("Leadership is about taking the right decisions") keeps you on message.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) demonstrating the acknowledge-and-bridge maneuver on the question "If you win by only one vote, will you carry on as Prime Minister?" ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-119` — live_debate_counterattack (`PRIMARY`)
+- **DON'T:** NEVER stay on pure defense when an opponent attacks you in a live debate; bridge by counter-attacking the attacker first and then selling your message.
+- **WHEN:** When taking a direct personal or record attack from a rival on stage during a live debate.
+- **WHY:** Spending debate clock time defending yourself signals weakness and concedes the opponent's framing—"if you defend yourself, you're already losing"—whereas counter-attacking first flips defensive pressure back onto the rival before you pitch.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) contrasting media bridging with debate bridging: "If you defend yourself, you're already losing" so speakers counter-attack the attacker and then sell. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
 ### `SPEAK-001` — audience_calibration (`ENCYC`)
 - **DON'T:** NEVER calibrate slide density and pacing solely to peer experts when presenting to mixed cohorts containing students, children, or elderly participants.
 - **WHEN:** Cross-generational, educational, or public briefings where elderly listeners, students, or children must process new declarative information in real time.
@@ -307,7 +391,7 @@
 - **WHY:** Middle-position items receive neither the cumulative rehearsal advantage that encodes opening items into long-term memory (primacy effect) nor the active working-memory persistence and immediate temporal-context cueing that preserve closing items (recency effect), yielding the lowest recall accuracy in the sequence.
 - **PROOF:** Hermann Ebbinghaus's self-experimental free-recall serial-position studies establishing the U-shaped primacy and recency recall curve. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (39)
+## Tier B — Behavioral, Cognitive & Social Mechanics (57)
 
 ### `SPEAK-048` — cross_cultural_qa_interpretation (`PRIMARY`)
 - **DON'T:** DO NOT interpret "doubt" as skepticism or distrust—or ask "any doubts?" to US/UK rooms—during international Q&A.
@@ -398,6 +482,114 @@
 - **WHEN:** When taking your place in front of an audience immediately prior to opening a presentation or pitch.
 - **WHY:** Communication starts before you open your mouth because the audience forms its first impression from your posture and stance; starting with weak posture damages credibility before your first sentence lands.
 - **PROOF:** Stanford Graduate School of Business ('Make Body Language Your Superpower') presenter Colin states that 'communication begins before you even open your mouth to speak' because posture and position establish the audience's first impression. ([source](https://www.youtube.com/watch?v=cFLjudWTuGQ))
+
+### `SPEAK-091` — standup_opening_mic_check_filler (`PRIMARY`)
+- **DON'T:** NEVER open a stand-up set with 'Is this on?' mic-check banter or generic small-talk puns like 'You guys here for business? Funny business?'
+- **WHEN:** During the first 15 seconds on stage when establishing frame control and authority with a skeptical or cold room.
+- **WHY:** Starting with hesitant tech-check questions and low-effort groan puns signals amateur insecurity and forces the room into polite pity laughs rather than genuine comedy tension, immediately ceding stage authority before your real material begins.
+- **PROOF:** Impractical Jokers (truTV) 'Sal's Unfunniest Stand-Up', where Murr explicitly directs Sal Vulcano to bomb by opening with 'Hey. Is this on?' followed by 'You guys here for business? Funny business?' to establish an awkward amateur frame. ([source](https://www.youtube.com/watch?v=HcIoFm8dl3U))
+
+### `SPEAK-092` — standup_punchline_omission_setup_only (`PRIMARY`)
+- **DON'T:** NEVER deliver an observational setup or subvert a cliché stereotype into a flat literal statement without an actual punch line.
+- **WHEN:** When riffing on relatable everyday topics like conference calls, family quirks, or driving stereotypes in front of a live audience.
+- **WHY:** Comedy relies on misdirection and tension release; stating a literal truism ('when you have meetings, it's probably much more effective communicating') or canceling the expected twist ('women are bad drivers—I'm here to tell you they're not') leaves the room in dead silence or groans.
+- **PROOF:** Impractical Jokers (truTV) 'Sal's Unfunniest Stand-Up', where Sal is instructed 'Never get to punch lines' and kills the room with flat non-jokes about conference calls, waiting for the bathroom with three sisters, and women drivers. ([source](https://www.youtube.com/watch?v=HcIoFm8dl3U))
+
+### `SPEAK-093` — standup_hack_tropes_and_dated_impressions (`PRIMARY`)
+- **DON'T:** DO NOT fall back on generic hack tropes ('women be shopping'), unmotivated racial generalizations, or dated celebrity impressions unrelated to your premise.
+- **WHEN:** When trying to fill time or win back a cooling corporate or general-admission audience mid-set.
+- **WHY:** Relying on tired clichés, out-of-nowhere demographic pandering ('Asians, right?'), or random dated impressions (like an Arnold Schwarzenegger onion-ring bit) triggers visible skin-crawling awkwardness and makes the room turn against you instead of earning laughs.
+- **PROOF:** Impractical Jokers (truTV) 'Sal's Unfunniest Stand-Up', where Murr feeds Sal hacky lines ('women be shopping', 'Asians, right? I have an Asian wife') and a random Arnold Schwarzenegger onion-ring impression, causing the business audience to visibly turn on him. ([source](https://www.youtube.com/watch?v=HcIoFm8dl3U))
+
+### `SPEAK-094` — standup_telegraphing_time_fill_and_bombing (`PRIMARY`)
+- **DON'T:** NEVER announce how much time you have left to burn or openly tell the audience you are bombing or just trying to fill the slot.
+- **WHEN:** When your set is dying on stage, laughs are drying up, and you still have many minutes remaining on the clock.
+- **WHY:** Saying 'I just got about 22 minutes left, just trying to fill the time here' or 'I just dropped a bomb on you' breaks the fourth wall of competence, confirms the audience's discomfort, and destroys any remaining goodwill or recovery path.
+- **PROOF:** Impractical Jokers (truTV) 'Sal's Unfunniest Stand-Up', where Sal tells the visibly uncomfortable conference room 'I just got about 22 minutes left, just trying to fill the time here' and 'I just dropped a bomb on you' while the cast remarks 'my skin is crawling.' ([source](https://www.youtube.com/watch?v=HcIoFm8dl3U))
+
+### `SPEAK-095` — standup_self_deprecating_crowd_work_miss (`PRIMARY`)
+- **DON'T:** DO NOT fish for applause or tribal call-and-response with an off-tone demographic label ('Where are my single booze bags at?') that alienates a professional room.
+- **WHEN:** During crowd work in a sober, daytime, or corporate environment where attendees are protecting their professional image.
+- **WHY:** Nobody in a business setting wants to publicly self-identify with a stigmatized label in front of peers and colleagues, leaving your call-out hanging in silence ('Nobody? Just me.') and magnifying your isolation on stage.
+- **PROOF:** Impractical Jokers (truTV) 'Sal's Unfunniest Stand-Up', where Sal asks the afternoon business-conference crowd 'Where my single booze bags at?' and gets dead silence followed by 'Nobody? Just me.' ([source](https://www.youtube.com/watch?v=HcIoFm8dl3U))
+
+### `SPEAK-096` — improv_conversational_dead_end_blocking (`PRIMARY`)
+- **DON'T:** DO NOT respond to small-talk or conversational bids with closed-ended agreement; always apply 'Yes, and' to accept and heighten the premise.
+- **WHEN:** When navigating awkward networking small talk (such as weather comments) or building momentum during unscripted live speaking.
+- **WHY:** Flatly agreeing or giving a one-word reply terminates the conversational thread and forces both speakers back into awkward silence, whereas accepting the premise and adding an exploratory question ('Yes, and if you weren't here, how would you enjoy it?') uncovers real personal hooks.
+- **PROOF:** Andrew Tarvin (TEDxTAMU 'The Skill of Humor', drawing on UCB/Second City/ComedySportz improv methodology) demonstrating how 'Yes, and' turns a dead-end 'how about this weather?' remark into a meaningful conversation. ([source](https://www.youtube.com/watch?v=MdZAMSyn_As))
+
+### `SPEAK-098` — audience_context_niche_jargon_misfit (`PRIMARY`)
+- **DON'T:** DO NOT lead with domain-specific insider jargon or math/technical wordplay when trying to charm or persuade a non-technical listener in a social setting.
+- **WHEN:** When opening a high-stakes social or persuasive interaction (such as flirting at a bar or pitching a general audience) outside your technical tribe.
+- **WHY:** Confidence in an irrelevant domain—like dropping 'vertical asymptote' or 'opposite over hypotenuse' lines to a stranger—creates immediate cognitive friction and confusion ('What did you just say?'), causing the listener to disengage and ask you to leave.
+- **PROOF:** Andrew Tarvin (TEDxTAMU 'The Skill of Humor'), recounting how delivering math pickup lines ('Are you a vertical asymptote?', 'opposite over hypotenuse') with full confidence at a bar got him blank stares and told 'I think you should probably leave.' ([source](https://www.youtube.com/watch?v=MdZAMSyn_As))
+
+### `SPEAK-099` — character_sketch_half_commitment (`PRIMARY`)
+- **DON'T:** NEVER half-commit to a comedic character, voice, or absurd premise out of self-consciousness in front of an audience.
+- **WHEN:** When delivering sketch comedy, roleplay, or an exaggerated illustrative bit during a talk or performance.
+- **WHY:** Audiences mirror the speaker's comfort level; signaling embarrassment or hesitation breaks the illusion of the bit immediately, whereas total deadpan commitment (as in SNL, Key & Peele, or Monty Python) makes even absurd premises land.
+- **PROOF:** Andrew Tarvin (TEDxTAMU 'The Skill of Humor'), citing Saturday Night Live, Key & Peele, and Monty Python to show that sketch premises only work when the performer commits completely to the character. ([source](https://www.youtube.com/watch?v=MdZAMSyn_As))
+
+### `SPEAK-100` — comedy_instinct_staircase_wit_abandonment (`PRIMARY`)
+- **DON'T:** DO NOT conclude you lack comedic or persuasive instinct just because your sharpest comeback or line arrives hours later ('staircase wit').
+- **WHEN:** After a live Q&A, debate, or social interaction where you think of the ideal witty response only after leaving the room.
+- **WHY:** Treating delayed 'staircase wit' as proof you are unfunny causes speakers to stop attempting humor altogether, when in reality delayed generation proves the pattern-recognition instinct already exists and only needs repetition to compress latency into real time.
+- **PROOF:** Andrew Tarvin (TEDxTAMU 'The Skill of Humor'), using his delayed math-bar comeback ('you're way above average, don't be mean') to explain why 'staircase wit' indicates nascent comedic instinct that speeds up with practice. ([source](https://www.youtube.com/watch?v=MdZAMSyn_As))
+
+### `SPEAK-101` — crisis_leadership_leaking_panic_to_dependents (`PRIMARY`)
+- **DON'T:** NEVER vent private existential fears, scary intelligence briefings, or personal financial panic out loud to an audience or dependents who rely on you for stability.
+- **WHEN:** When addressing the public, employees, or family members as the designated leader during a high-uncertainty crisis.
+- **WHY:** A leader's job in turbulence is to project calm composure—just like a flight attendant in rough air; admitting 'you don't know how scary the things I read in my briefings are' or dumping rent panic on dependents strips away psychological safety and triggers collective terror.
+- **PROOF:** Dave Chappelle (Stand Up Comedy on Donald Trump, The Open Mic Vault), comparing a leader sweating and saying 'You don't know how scary the things I read in my briefings are' to a sweating flight attendant in turbulence or a parent telling kids they are 3 months behind on rent. ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-102` — press_briefing_demanding_silence_from_media (`PRIMARY`)
+- **DON'T:** DO NOT publicly tell journalists or critics at a press conference to 'stop finding things out' when under scrutiny.
+- **WHEN:** During an adversarial press briefing or public Q&A while facing investigative scrutiny.
+- **WHY:** Explicitly asking the press to stop investigating broadcasts guilt and panic directly to both the media and the public, guaranteeing intensified scrutiny and becoming an instant comedic and rhetorical punchline.
+- **PROOF:** Dave Chappelle (Stand Up Comedy on Donald Trump, The Open Mic Vault), highlighting Trump telling gathered media to 'stop finding shit out' at a press conference as a glaring public-speaking tell that he is 'bugging.' ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-106` — media_framing_extremities_as_norm (`PRIMARY`)
+- **DON'T:** DO NOT mistake sensationalized media coverage of fringe extremities for the baseline sentiment of the broader audience you are addressing.
+- **WHEN:** When calibrating tone, empathy, or persuasive framing for a diverse national or general audience.
+- **WHY:** Media ecosystems amplify edge-case outrage as if it represents everyone; speaking as though the entire room holds extreme positions alienates the majority of listeners who are keeping a cool head and merely want mutual respect.
+- **PROOF:** Dave Chappelle (Stand Up Comedy on Donald Trump, The Open Mic Vault), warning that 'the media is trying to make us believe that the extremities amongst us are the norms' while most people keep a cool head. ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-107` — executive_negotiation_gatekeeping (`PRIMARY`)
+- **DON'T:** NEVER allow the opposing side in a high-stakes contract or Hollywood meeting to excuse your trusted gut-check ally from the room before you sign.
+- **WHEN:** When walking into an unfamiliar high-stakes business or entertainment deal meeting where the counterparty asks your companion to step outside.
+- **WHY:** Opposing negotiators isolate principals in unfamiliar rooms to apply social pressure toward hasty signatures; keeping an unintimidated ally inside gives you an independent read of the room's intent before signing papers.
+- **PROOF:** Dave Chappelle (The Open Mic Vault, "Dave Chappelle Talks About Donald Trump") recounting bringing his street friend Mac Mittens into Hollywood business meetings, refusing requests to excuse him, and waiting for his signal before signing. ([source](https://www.youtube.com/watch?v=cXJVlTdkqN8))
+
+### `SPEAK-111` — audience_persuasion_storytelling (`PRIMARY`)
+- **DON'T:** DO NOT build a call-to-action speech solely on raw facts and analytical evidence without anchoring them to emotion and named individuals in the room.
+- **WHEN:** When trying to mobilize an audience to take action rather than merely inform them in a high-stakes address.
+- **WHY:** Facts force audiences into slow cognitive processing that stalls momentum, whereas human stories and spotlighting real guests in the audience bypass analytical friction and immediately move listeners to action.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use") explaining why U.S. State of the Union speeches seat and name individual guests to stand and receive applause. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-112` — rhetorical_word_choice (`PRIMARY`)
+- **DON'T:** DO NOT use ideologically polarizing or negatively loaded labels like "capitalism" when a positive totemic alternative like "free-market system" conveys the concept.
+- **WHEN:** When framing economic, social, or policy positions for a mixed or persuadable audience during a speech.
+- **WHY:** Negatively charged terminology triggers automatic emotional resistance before your reasoning is processed, whereas totemic words such as "resilience", "compassion", or "free-market system" evoke positive emotional reflexes.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use") contrasting "capitalism" (negative connotation) with positive totemic framing like "free-market system", "progressive", "sustainability", and "resilience". ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-116` — charismatic_speech_framing (`PRIMARY`)
+- **DON'T:** DO NOT anchor a charismatic rallying speech in the past or speak from detached authority without hitting all five charismatic frames including "I'm one of you".
+- **WHEN:** When attempting to inspire loyalty and collective mobilization from a large audience as a leader.
+- **WHY:** Focusing backward or lecturing from above breaks emotional identification with listeners; charismatic rhetoric requires combining future focus, group identity, individual reference, shared values, and personal solidarity ("I've been there").
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) breaking down the five mandatory frames of charismatic speeches: future, group, individuals, values, and personal "I've been there / I'm one of you" solidarity. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-120` — persuasion_illusory_truth_repetition (`PRIMARY`)
+- **DON'T:** DO NOT introduce a complex policy slogan once and assume listeners will evaluate it on merit; repeat a simple sticky phrase relentlessly to build cognitive fluency.
+- **WHEN:** When competing for belief and recall among busy audiences who lack time to audit detailed proposals.
+- **WHY:** Novel concepts require mental effort to process and get dismissed or forgotten, whereas repeating a digestible slogan exploits the illusory-truth effect—familiarity reduces cognitive friction and causes listeners to assign truth to the claim.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) explaining the illusory-truth effect with Donald Trump's repeated "drain the swamp" slogan catching on purely through repetition. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
+
+### `SPEAK-121` — debate_credibility_defense (`PRIMARY`)
+- **DON'T:** NEVER assume an opponent's claim will self-destruct in the public's mind simply because the fabrication is colossal and obviously false.
+- **WHEN:** When countering a rival in public debate or campaigning who makes audacious, sweeping falsehoods to time-constrained audiences.
+- **WHY:** Busy listeners lack time to verify detailed programs and suffer an incredulity bias—"it's impossible that person is lying so colossally, I wouldn't do it"—causing massive falsehoods to pass unpunished unless actively dismantled.
+- **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) identifying the "size of the lie" and voter time scarcity as core reasons politicians get away with twisting reality. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
 
 ### `SPEAK-012` — Agenda Setting & Strategic Framing (`ENCYC`)
 - **DON'T:** DO NOT reflexively brand every comparative counter-example as "whataboutism" to silence context that challenges selectively framed talking points.

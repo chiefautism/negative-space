@@ -1,4 +1,4 @@
-# Procurement & Vendor Management (`69` constraints)
+# Procurement & Vendor Management (`99` constraints)
 
 > Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -215,7 +215,7 @@
 - **WHY:** Under UCC Article 9 (D.C. Code § 28:9-105(1)(d)), a guarantor who holds no ownership interest in the collateral is still legally a 'debtor' entitled to prior notice of a foreclosure sale under § 28:9-504(3); failing to notify the guarantor defeats enforcement of the guaranty for the deficiency balance.
 - **PROOF:** HEW Federal Credit Union v. Battle (D.C. Ct. App.): HEW sold a repossessed 1988 Porsche for $12,000 without prior notice to guarantor Sharon Battle and lost its $23,683.34 deficiency claim on summary judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (49)
 
 ### `PROC-028` — saas_automation_unbundling_pricing (`PRIMARY`)
 - **DON'T:** NEVER build core operational workflows on a SaaS vendor's bundled automation features without contractual protection against future per-event metering.
@@ -288,6 +288,114 @@
 - **WHEN:** When procuring hosting for global load balancing or traffic-routing infrastructure across PaaS vendors versus commodity VPS providers.
 - **WHY:** Load balancers multiply pass-through network volume; deploying them on PaaS hosts with expensive traffic rates (such as Fly.io) turns bandwidth into a runaway cost center compared to pairing commodity VPS nodes with provider load balancers on DigitalOcean or Hetzner.
 - **PROOF:** DollarDeploy practitioner report rejecting Fly.io for load-balancing workloads due to prohibitive traffic costs, choosing DigitalOcean and Hetzner VPS load balancers instead. ([source](https://news.ycombinator.com/item?id=43570749))
+
+### `PROC-070` — enterprise_software_rfp_requirements (`PRIMARY`)
+- **DON'T:** DO NOT include generic commodity workflows (e.g., "create a sales order") in an enterprise software RFP; include only differentiating requirements with exact field-level capture details.
+- **WHEN:** When authoring business requirements for an ERP, CRM, or HCM vendor RFP to distinguish between competing systems.
+- **WHY:** Every mainstream ERP system handles commodity workflows and will mark them "Yes", flooding the scorecard with undifferentiated positive responses while obscuring whether the software can capture your organization's unique operational data and edge cases.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") warning that generic requirements like "create a sales order" fail to differentiate ERP systems because every platform covers commodity functions. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-071` — enterprise_software_rfp_scoring (`PRIMARY`)
+- **DON'T:** DO NOT distribute an enterprise software RFP as an unweighted flat requirement list without classifying items into deal-breaker showstoppers, mid-tier priorities, and low priorities.
+- **WHEN:** When structuring the requirement matrix and scoring rubric before issuing an enterprise software RFP to vendors.
+- **WHY:** Without explicit priority tiers and scoring weights, minor cosmetic features carry the same weight as mission-critical showstoppers, enabling an architecturally unsuitable vendor to win on raw aggregate score.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") advising buyers to explicitly tier requirements into showstoppers, moderate priorities, and low priorities so responses can be weighted. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-072` — enterprise_software_rfp_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT treat a vendor's written "Yes" response on an RFP matrix—even if they claim to meet nearly all (e.g., 98) requirements—as proof of fit without testing how well they execute each workflow.
+- **WHEN:** When evaluating written RFP matrices where multiple competing software vendors all answer "Yes" to core business requirements.
+- **WHY:** Vendors err on the side of claiming "Yes" whenever their platform can technically cover a requirement via clunky workarounds or heavy configuration, hiding stark differences in native usability and maintenance burden across vendors.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") explaining that vendors routinely check "Yes" if software can cover a requirement in any roundabout way, masking huge capability gaps behind identical "Yes" answers. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-073` — enterprise_software_vendor_demos (`PRIMARY`)
+- **DON'T:** NEVER let enterprise software vendors run an unscripted "bells and whistles" sales pitch during RFP demos; mandate scripted day-in-the-life operational scenarios tailored to your business.
+- **WHEN:** When scheduling and running product demonstrations with shortlisted ERP, CRM, or HCM vendors during an RFP cycle.
+- **WHY:** Open-ended vendor demos spotlight polished UI strengths while steering away from broken end-to-end transitions, preventing buyers from catching inflated written RFP coverage claims before contract award.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") advising buyers to replace standard vendor sales demos with specific day-in-the-life scenarios to validate written RFP claims. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-074` — enterprise_software_rfp_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT base an enterprise software selection solely on vendor RFP answers and demos without cross-checking against objective third-party requirement comparison data.
+- **WHEN:** When synthesizing evaluation findings across competing ERP, CRM, or HCM vendors to make a final procurement recommendation.
+- **WHY:** Both written RFP matrices and vendor-led demos come from self-interested sellers trying to win the deal, baking systematic optimism bias into the business case unless calibrated against independent quantitative benchmarks.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") warning that RFP responses and demos are inherently biased sales inputs and citing Third Stage's 30,000+ requirement quantitative comparison database as an objective benchmark. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-075` — enterprise_software_risk_audit (`PRIMARY`)
+- **DON'T:** DO NOT sign off on a software evaluation that uncovers zero weaknesses or gaps in your leading candidate—even if your organization is already leaning heavily toward Vendor A.
+- **WHEN:** When conducting final vendor due diligence or validating a pre-favored ERP/SI selection prior to contract execution.
+- **WHY:** Every enterprise system has functional blind spots; failing to surface weaknesses means you relied on biased vendor inputs, leaving you unprepared for the exact gaps that drive budget overruns and schedule delays during implementation.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") noting that when clients pre-favor Vendor A and find no weaknesses, it signals a shallow, biased evaluation that blinds them to implementation risks. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-076` — system_integrator_tco_analysis (`PRIMARY`)
+- **DON'T:** DO NOT compare system integrator (SI) or vendor implementation quotes on headline price without normalizing underlying assumptions and adding excluded buyer-side workstreams (data migration, data cleansing, OCM, BPI).
+- **WHEN:** When building a Total Cost of Ownership (TCO) comparison across bids from software vendors, third-party resellers, and system integrators.
+- **WHY:** SI bids assume best-case timelines and silently shift heavy workstreams like data cleansing, migration, organizational change management, and process improvement onto the buyer, causing unnormalized TCO models to grossly understate real project spend.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") warning that SI proposals use rose-colored assumptions and routinely exclude data migration, data cleansing, organizational change management, and business process improvement from TCO. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-077` — system_integrator_tco_analysis (`PRIMARY`)
+- **DON'T:** DO NOT award an implementation contract to a vendor submitting an outlier low-ball bid (e.g., 2x to 3x cheaper than competing bids) when their platform also ranks lowest in functional fit.
+- **WHEN:** When reconciling implementation proposals where a low-fit software bidder quotes dramatically less than better-fitting peers.
+- **WHY:** Lower software fit forces heavier customization and longer deployment timelines, meaning the weakest-fit system should cost more to implement; an outlier low-ball bid 2–3x below peers indicates omitted scope or unrealistic assumptions that erupt into costly change orders post-signing.
+- **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") explaining that when the least-fit software vendor bids 2–3x lower than competitors on implementation, the quote contradicts customization reality and signals missing scope. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-080` — total_cost_of_ownership_sourcing (`PRIMARY`)
+- **DON'T:** NEVER award a sourcing contract on a lower unit sticker price (e.g., $0.50 per unit cheaper) without calculating quarterly freight, variable customs charges, inventory holding cost, and stockout exposure.
+- **WHEN:** When evaluating a cheaper-per-unit overseas supplier with long transit times against a higher-unit-price local or consolidated-warehousing vendor.
+- **WHY:** A seemingly attractive $0.50 per-unit discount is rapidly erased by hidden logistics overhead such as $12,000/quarter in freight and customs fees, while long overseas lead times bloat inventory holding costs and amplify late-delivery stockout risk.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") overseas vs. local supplier comparison showing a $0.50/unit price advantage wiped out by $12,000 per quarter in freight and customs plus holding and stockout costs. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-081` — logistics_sla_contracting (`PRIMARY`)
+- **DON'T:** DO NOT write subjective quality phrasing ("good service and timely deliveries") into logistics SLAs; lock down measurable numerical thresholds (e.g., 98% on-time delivery, same-day pre-noon dispatch, <1% damage returns).
+- **WHEN:** When drafting service level agreements for last-mile delivery or third-party fulfillment partners.
+- **WHY:** Qualitative SLA language gives suppliers infinite wiggle room to dispute what counts as "timely" or "good", eliminating objective accountability and leaving the buyer with no enforceable remedy when delivery delays or transit damage spike.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") e-commerce last-mile delivery SLA example replacing "good service and timely deliveries" with 98% OTD, same-day pre-noon dispatch, and <1% damage returns. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-083` — procurement_contract_documentation (`PRIMARY`)
+- **DON'T:** NEVER rely on a supplier's verbal commitment to hold prices for 12 months ("No worries, I'll remember you said that"); immediately route the commitment into a numbered contract clause revision (e.g., Clause 3.1) for legal execution.
+- **WHEN:** When a supplier verbally agrees to a 12-month price freeze, rebate, or commercial concession during a negotiation call.
+- **WHY:** Verbal commitments have no legal standing; account reps change roles, memories fade, and without a formal clause amendment in the signed contract, the supplier can impose uncontested price increases mid-term.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") documentation role-play emphasizing that verbal 12-month price-lock promises have zero legal standing unless formalized by legal into Clause 3.1. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-086` — negotiation_closing_execution (`PRIMARY`)
+- **DON'T:** DO NOT end a negotiation agreed in principle with open-ended sign-offs ("Okay, I guess we're done, talk soon"); confirm exact ownership and calendar deadlines for drafting and legal review (e.g., draft Friday, legal review Monday).
+- **WHEN:** At the conclusion of a supplier negotiation after pricing, KPIs, and commercial terms have been agreed in principle.
+- **WHY:** Leaving next steps ambiguous kills execution momentum, creates confusion over who owns the redline draft, delays contract signature, and allows agreed commercial concessions to unravel before execution.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") closing role-play contrasting "Okay, I guess we're done. Talk soon" against explicit milestone locking ("draft by Friday; legal team review by Monday"). ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-087` — recurring_spend_negotiation_strategy (`PRIMARY`)
+- **DON'T:** DO NOT use distributive win-lose hard bargaining when negotiating recurring or periodic supply requirements.
+- **WHEN:** When sourcing products or services that your organization will require periodically beyond a single one-time purchase.
+- **WHY:** Distributive win-lose tactics force disadvantage onto the supplier for short-term cost savings, working completely opposite to supplier relationship management and undermining supplier development and supply continuity for future periodic orders.
+- **PROOF:** Supply Chain Doctrine ('Negotiation in Procurement Management | Negotiation Strategies') states that distributive win-lose hard bargaining works completely opposite to supplier relationship management and applies only when a product or service is strictly a one-time requirement with no future need. ([source](https://www.youtube.com/watch?v=dwUnMOaUjGI))
+
+### `PROC-088` — procurement_contract_closure (`PRIMARY`)
+- **DON'T:** DO NOT treat a procurement negotiation as closed without formalizing quantity and quality performance in a signed contract and issuing a purchase order.
+- **WHEN:** During the closure phase after bargaining packaging design, order quantities, or lead times with a supplier.
+- **WHY:** Leaving negotiated terms unformalized without locking in expected product quantity and quality performance, executing a signed contract, and sharing a purchase order fails to bind delivery obligations and threatens uninterrupted material flow.
+- **PROOF:** Supply Chain Doctrine ('Negotiation in Procurement Management | Negotiation Strategies') specifies that closure requires formalizing and locking in expected quantity and quality performance, signing a contract, and sharing a purchase order with the supplier. ([source](https://www.youtube.com/watch?v=dwUnMOaUjGI))
+
+### `PROC-089` — precontract_representation_risk (`PRIMARY`)
+- **DON'T:** DO NOT make false or unverified factual statements during pre-contract supplier negotiations on the assumption that pre-signing talk is non-binding.
+- **WHEN:** During pre-contract negotiation rounds while exchanging proposals and commercial positions prior to formal offer and acceptance.
+- **WHY:** Statements made before entering a contract constitute legal representations; if any turn out to be false, they legally become misrepresentation, creating legal exposure and damaging the commercial basis of the resulting contract.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply') warns that statements exchanged before offer and acceptance are legal representations that turn into actionable misrepresentation if false. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-091` — contract_implementation_handoff (`PRIMARY`)
+- **DON'T:** DO NOT treat signing the negotiated agreement as the end of procurement work while neglecting operational implementation.
+- **WHEN:** Immediately after concluding commercial negotiation terms and executing an agreement with a supplier.
+- **WHY:** The signed agreement itself is only part of the negotiation outcome; the most important aspect is how the terms are actually implemented, and weak operational follow-through causes negotiated savings, service levels, and protections to fail in execution.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply') stresses that the agreement is only part of the outcome and that the most important aspect of any negotiation is how it is implemented. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-092` — competitive_bidding_selection (`PRIMARY`)
+- **DON'T:** DO NOT default to direct commercial negotiation when competitive bidding can extract supplier terms more effectively.
+- **WHEN:** When sourcing goods or services in a competitive supplier market where multiple qualified vendors can bid against an RFQ or tender.
+- **WHY:** Treating bilateral negotiation as the default path for every purchase wastes negotiation effort and forfeits the market tension of competitive bidding, which often achieves the buyer's objective without protracted bargaining.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply') points out that negotiation is not the only way to obtain terms from suppliers, highlighting competitive bidding as a primary alternative. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-098` — internal_demand_management (`PRIMARY`)
+- **DON'T:** DO NOT engage external suppliers or issue RFQs before negotiating needs and high-level specifications internally with requesting stakeholders.
+- **WHEN:** At the initial stage of the procurement cycle when internal departments submit purchase requests (such as laptops) prior to market engagement.
+- **WHY:** Skipping internal demand-management negotiation locks bloated or gold-plated stakeholder preferences into external RFQs, forfeiting the primary upstream opportunity to reduce total cost before supplier bargaining begins.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply') stresses that procurement starts with internal demand-management negotiation over stakeholder needs and specifications—citing department laptop requests—as the main opportunity to reduce cost. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
 
 ### `PROC-007` — aerospace_subcontracting (`ENCYC`)
 - **DON'T:** DO NOT roll out a prototype airframe lacking major operating systems while simultaneously relying on unprecedented global subcontractor dispersion and novel composite/electrical integration.
@@ -403,13 +511,85 @@
 - **WHY:** Incoterms do not themselves conclude a contract, determine price payable, currency, or credit terms, or select governing law; relying on a bare Incoterm leaves essential commercial and legal terms undefined and forces fallback to statutory rules such as CISG Article 66.
 - **PROOF:** ICC Incoterms 2020 scope rules and CISG Article 66 supplementation for inadequate Incoterms specifications. ([source](https://en.wikipedia.org/wiki/Incoterms))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (15)
 
 ### `PROC-036` — vendor_proprietary_metric_upsell (`PRIMARY`)
 - **DON'T:** NEVER adopt a SaaS vendor's proprietary, vendor-invented diagnostic metrics into procurement KPIs or alerting baselines without independent verification.
 - **WHEN:** When evaluating observability or analytics platforms that package proprietary scoring visualizations alongside standard telemetry.
 - **WHY:** Vendors fabricate non-standard metrics (such as "un-monetized requests/second") paired with vendor-authored thresholds that frame normal traffic as a critical operational defect—whose packaged fix is conveniently sold by the same vendor for an additional licensing fee.
 - **PROOF:** Practitioner dissection of observability vendors bundling fabricated metrics like "un-monetized requests/second" and self-serving threshold analyses to sell paid add-on licenses. ([source](https://news.ycombinator.com/item?id=38086082))
+
+### `PROC-078` — supplier_contract_renegotiation (`PRIMARY`)
+- **DON'T:** DO NOT open a supplier contract renewal with vague complaints ("deliveries were sometimes late"); confront the supplier with exact historical delay metrics (e.g., Q3 delays rising from 3 to 7 days) paired with next-year volume growth.
+- **WHEN:** When renegotiating an incumbent supplier agreement after a year of delivery slippage and cost escalation.
+- **WHY:** Vague, unquantified complaints frame the conversation as subjective friction rather than measurable breach, allowing the supplier to deflect accountability and withhold schedule guarantees or pricing concessions.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") role-play on a packaging material renewal, contrasting vague delay complaints against exact Q3 delay telemetry (3 to 7 days) and 15% scaling forecasts. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-079` — supplier_relationship_leverage (`PRIMARY`)
+- **DON'T:** DO NOT dismiss a supplier's verified upstream cost pressures ("we can't help that, absorb the cost"); trade operational concessions like partial shipments or extended lead times to preserve unit pricing.
+- **WHEN:** When an incumbent supplier raises verified fuel, labor, or capacity constraints during contract price negotiations.
+- **WHY:** Refusing to adjust non-price operational levers forces unmitigated margin compression onto the supplier, which destroys goodwill and pushes your account to the back of the queue for priority capacity, crisis allocation, and flexible payment terms.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") role-play on fuel and labor cost pressures, warning that forcing raw cost absorption forfeits priority capacity, crisis support, and extended payment terms. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-082` — live_supplier_negotiation_tactics (`PRIMARY`)
+- **DON'T:** DO NOT break strategic silence with self-sabotaging price concessions ("Actually, never mind, we could increase the price slightly") right after a supplier floats a conditional match (e.g., matching price for +10% volume).
+- **WHEN:** During live commercial negotiations immediately after a supplier proposes a conditional price-match or pauses to gauge your reaction.
+- **WHY:** Filling silence with unprompted concessions relieves the psychological pressure on the supplier, signaling eagerness and voluntarily surrendering margin you were already close to winning.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") live negotiation role-play showing how talking past a supplier's 10%-volume price-match offer talks the buyer out of a favorable deal. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-084` — supplier_batna_leverage (`PRIMARY`)
+- **DON'T:** NEVER disclose to an incumbent supplier that you have no fallback ("You're our only supplier, we have no choice"); benchmark a competing quote (e.g., 8% lower) and reference your BATNA calmly while expressing preference to stay.
+- **WHEN:** When renewing a contract with a critical incumbent supplier where switching carries operational friction.
+- **WHY:** Admitting sole-source dependence strips away all competitive leverage, encouraging the incumbent to enforce unilateral price hikes and rigid terms because they know you cannot credibly walk away.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") BATNA role-play contrasting the desperate admission "You're our only supplier" against citing a competing vendor's 8% lower benchmark. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-085` — strategic_supplier_relationship_mgmt (`PRIMARY`)
+- **DON'T:** DO NOT threaten to walk away aggressively ("If this doesn't go our way, we'll walk—plenty of fish in the sea") when negotiating multi-year strategic logistics or warehousing partnerships.
+- **WHEN:** When negotiating multi-year operational agreements (such as a 3-year warehousing and distribution contract) that require shared KPIs and forecasting integration.
+- **WHY:** Adversarial walk-away ultimatums alienate strategic partners, causing them to withhold collaborative forecasting tools, process innovation, and operational flexibility during downstream supply chain disruptions.
+- **PROOF:** 10 Min For Supply Chain ("Purchasing Negotiation Skills : Do's & Don'ts") 3-year warehousing and distribution negotiation example warning that aggressive ultimatums destroy shared forecasting and long-term flexibility. ([source](https://www.youtube.com/watch?v=Dv5JAR1sgaU))
+
+### `PROC-090` — negotiation_walkaway_discipline (`PRIMARY`)
+- **DON'T:** DO NOT enter supplier negotiations assuming a signed deal is mandatory instead of maintaining a firm walk-away position.
+- **WHEN:** When exchanging offers around diverging buyer and supplier positions where proposed compromises fail to meet your requirements.
+- **WHY:** Believing negotiation must always produce a supply deal pressures buyers into bad compromises; recognizing that the outcome can be an agreement to walk away prevents locking the organization into unfavorable terms.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply') emphasizes that an agreement does not mean getting what you wanted and that holding a walk-away position is a valid and often necessary solution. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-093` — negotiation_timing_leverage (`PRIMARY`)
+- **DON'T:** DO NOT initiate supplier negotiations immediately when simply waiting and doing nothing will improve your bargaining position.
+- **WHEN:** When market conditions, internal demand timelines, or external shifts are moving in your favor if engagement is deferred.
+- **WHY:** Bargaining prematurely locks your team into weaker initial leverage and invites unnecessary concessions, whereas passive waiting naturally strengthens your position before any offer is exchanged.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply'), citing Lewicki, Saunders, Barry, and Minton ('Essentials of Negotiation'), advises avoiding negotiation whenever waiting and doing nothing will improve your position. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-094` — supplier_bad_faith_screening (`PRIMARY`)
+- **DON'T:** DO NOT continue negotiating with a supplier or counterparty that acts in bad faith or engages in unethical behavior.
+- **WHEN:** When supplier conduct during sourcing or pre-contract discussions reveals deception, bad-faith tactics, or unethical practices.
+- **WHY:** Commercial negotiation depends on good-faith resolution of diverging interests; bargaining with an unethical or bad-faith party exposes the buyer to manipulation, unfulfilled promises, and wasted cycle time on an untrustworthy relationship.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply'), citing Lewicki, Saunders, Barry, and Minton ('Essentials of Negotiation'), states that negotiation should be avoided if the other party acts in bad faith or unethically. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-095` — negotiation_effort_triage (`PRIMARY`)
+- **DON'T:** DO NOT launch a formal negotiation when the objective can be achieved without negotiating or is not worth the time and effort.
+- **WHEN:** When evaluating minor purchases or straightforward terms where the expected upside is smaller than the transaction cost of bargaining.
+- **WHY:** Expending commercial negotiation bandwidth on low-value objectives or issues achievable directly consumes scarce procurement time and delays higher-impact deals for negligible net return.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply'), citing Lewicki, Saunders, Barry, and Minton, warns to avoid negotiation if you can achieve the objective without it or if the objective is not worth the time and effort. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-096` — batna_downside_protection (`PRIMARY`)
+- **DON'T:** DO NOT enter a supplier negotiation when you risk losing too much by negotiating or already hold compelling walk-away alternatives.
+- **WHEN:** When your organization possesses a strong alternative to a negotiated agreement or faces disproportionate exposure from bargaining.
+- **WHY:** Negotiating from a position where engagement risks major downside or dilutes a superior walk-away alternative gives the counterparty unnecessary leverage to extract concessions you never needed to offer.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply'), citing Lewicki, Saunders, Barry, and Minton, specifies avoiding negotiation when you have compelling alternatives (a strong walk-away position) or risk losing too much by negotiating. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-097` — strategic_supplier_alliances (`PRIMARY`)
+- **DON'T:** DO NOT use adversarial short-range tactics when negotiating strategic collaborations such as joint ventures, R&D co-investment, or system integration.
+- **WHEN:** During senior-level strategic negotiations defining long-range company direction, supply chain partnerships, or joint capability development.
+- **WHY:** Strategic negotiations determine mutual competitive advantage and shared long-term direction; applying win-lose pressure instead of integrative collaboration destroys partner alignment and blocks joint value creation.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply') explains that strategic negotiations—such as joint ventures, supply chain strategy formulation, R&D co-investment, and system integration—must be integrative and collaborative rather than adversarial. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-099` — tactical_sla_price_bargaining (`PRIMARY`)
+- **DON'T:** DO NOT treat day-to-day tactical negotiations over unit prices, service levels, incentives, penalties, or disputes as non-adversarial.
+- **WHEN:** During operational tactical negotiations covering supply contract pricing, SLA targets, penalty clauses, or commercial dispute resolution.
+- **WHY:** At the tactical level both parties compete to maximize their own share of value gains and minimize their own share of risk; assuming benign win-win cooperation leaves your company absorbing hidden commercial risk and worse pricing.
+- **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply') characterizes tactical day-to-day negotiations on prices, service levels, incentives, penalties, and disputes as adversarial win-lose battles over value gains and risk allocation. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
 
 ### `PROC-026` — agency_governance (`ENCYC`)
 - **DON'T:** DO NOT assign a single agent or contractor to act for multiple principals without unified governance alignment.

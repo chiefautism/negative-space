@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`109` constraints)
+# Law, Contracts & Corporate Governance (`137` constraints)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (95)
 
 ### `LAW-002` — botanical_misbranding_enforcement (`PRIMARY`)
 - **DON'T:** Do not treat a wrong-blend botanical swap (e.g., herbal tea packed inside a decaf spice tea tin) as a harmless non-allergen cosmetic defect when undeclared botanicals contradict the labeled ingredient statement.
@@ -383,6 +383,102 @@
 - **WHY:** Because the agreement entitles the buyer to a fixed daily gas volume at the fixed Commodity Charge with discretion to resell to third parties, losses from the seller's undelivered supply during a 5x–10x market spike constitute compensable direct benefit-of-the-bargain damages rather than disclaimed consequential "lost profits," resulting in reversal of summary judgment for the seller.
 - **PROOF:** Cherokee County Cogeneration Partners, L.P. v. Dynegy Marketing & Trade, 305 S.W.3d 309 (Tex. App.—Houston [14th Dist.] Dec. 22, 2009) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `LAW-110` — trial_direct_examination (`PRIMARY`)
+- **DON'T:** NEVER ask leading questions—or sneak a leading premise inside a 'what if anything' framing—when examining your own witness in chief.
+- **WHEN:** Conducting examination-in-chief (direct examination) of your own client or a friendly witness at trial to establish contested facts.
+- **WHY:** Suggesting the answer to a friendly witness violates non-leading chief-examination rules and invites an immediate objection; even a 'what if anything' preamble fails if it embeds descriptive leading cues, blocking or tainting the witness's testimony.
+- **PROOF:** BlackBeltBarrister in 'Chief Evidence & Cross Examination EXPLAINED by British Barrister!' warns that 'what if anything' is not a get-out-of-jail-free card if you add leading tails such as 'what if anything did you notice that was very strange about this guy's face'. ([source](https://www.youtube.com/watch?v=gib1wj5oUIM))
+
+### `LAW-111` — trial_cross_examination (`PRIMARY`)
+- **DON'T:** DO NOT argue to a judge or jury that a witness was wrong, mistaken, misremembered, or lied unless you first put that challenge directly to the witness in cross-examination.
+- **WHEN:** Cross-examining an opposing witness whose accuracy, memory, or truthfulness you intend to attack later before the judge or jury.
+- **WHY:** Failing to confront the witness with your contrary case denies them an opportunity to respond and breaches advocate ethics rules, legally barring you from telling the judge or jury in submissions that the witness was wrong or deceitful.
+- **PROOF:** BlackBeltBarrister in 'Chief Evidence & Cross Examination EXPLAINED by British Barrister!' explains the international rule across England, Wales, and other jurisdictions that failing to put your challenge to the witness bars that closing assertion under ethical codes of conduct. ([source](https://www.youtube.com/watch?v=gib1wj5oUIM))
+
+### `LAW-114` — trial_redirect_examination (`PRIMARY`)
+- **DON'T:** DO NOT introduce fresh topics during re-examination (redirect) that did not arise directly out of the opponent's cross-examination.
+- **WHEN:** Conducting re-examination (redirect) of your own witness or client immediately after opposing counsel concludes cross-examination.
+- **WHY:** Redirect exists solely to clarify or rehabilitate matters raised on cross-examination; attempting to plug omissions from examination-in-chief that were never touched in cross exceeds permitted scope and gets shut down on objection.
+- **PROOF:** BlackBeltBarrister in 'Chief Evidence & Cross Examination EXPLAINED by British Barrister!' states that re-examination/redirect is strictly limited to matters arising out of cross-examination so the witness can respond to allegations put there. ([source](https://www.youtube.com/watch?v=gib1wj5oUIM))
+
+### `LAW-117` — trial_objections_procedure (`PRIMARY`)
+- **DON'T:** DO NOT address trial objections to opposing counsel, and DO NOT proceed until the judge states an explicit 'Sustained' or 'Overruled' ruling on the record.
+- **WHEN:** Making an evidentiary or procedural objection while opposing counsel is questioning a witness or offering evidence at trial.
+- **WHY:** Directing objections at the opposing lawyer breaches courtroom protocol, while resuming testimony without an explicit judicial ruling leaves no clear 'Sustained' or 'Overruled' determination in the transcript, failing to exclude the evidence or preserve error.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' instructs litigants to stand, direct objections strictly to the Judge, and ensure the Judge actually rules so the record is clear. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-118` — trial_hearsay_evidence (`PRIMARY`)
+- **DON'T:** DO NOT assume written witness statements or documents are exempt from hearsay, and DO NOT skip objecting when a witness volunteers unsolicited hearsay.
+- **WHEN:** Evaluating written bystander statements offered for their truth or listening to live witness answers during direct or cross-examination.
+- **WHY:** Out-of-court assertions offered to prove the truth of the matter asserted—whether written by a non-testifying bystander or volunteered spontaneously by a witness—enter the evidentiary record unchecked without cross-examination unless you timely object.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' notes that pro se litigants routinely miss that written bystander statements are hearsay and must object both to hearsay-seeking questions and unsolicited hearsay answers. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-120` — trial_exhibit_foundation (`PRIMARY`)
+- **DON'T:** DO NOT attempt to admit a photograph into evidence without testimony proving personal presence, accurate depiction, an unaltered original copy, and materiality to the legal claim.
+- **WHEN:** Seeking to admit photographic (or audio/video) exhibits such as scene or injury photos during a trial or evidentiary hearing.
+- **WHY:** Merely handing over a relevant photo without authenticating testimony from a witness present when it was taken—confirming it accurately depicts the scene with no edits or alterations and ties to the disputed claim—fails foundation and excludes the exhibit.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' sets out the R.A.M. (Relevant, Authentic, Material) foundation for injury photos, requiring presence when taken, accurate depiction, no edits/deletions, and link to the claimed injury. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-121` — trial_digital_evidence_foundation (`PRIMARY`)
+- **DON'T:** DO NOT try to admit text messages or social media messages using only photo-style accuracy testimony without also establishing who authored the messages.
+- **WHEN:** Offering printouts or screenshots of text messages or social media chats into evidence at a hearing or trial.
+- **WHY:** Even if a screenshot is relevant, material, and unaltered, failing to lay additional foundation establishing authorship leaves the messages unauthenticated and inadmissible against an objection.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' specifies that text and social media messages require full R.A.M. foundation like photos plus explicit proof of authorship to satisfy authenticity. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-122` — courtroom_exhibit_protocol (`PRIMARY`)
+- **DON'T:** DO NOT attempt to hand an exhibit to the judge before first showing that exhibit to opposing counsel.
+- **WHEN:** Presenting any document, photograph, or physical exhibit to the bench for inspection or admission during a hearing or trial.
+- **WHY:** Bypassing opposing counsel violates mandatory adversarial disclosure and inspection rules, causing the judge to refuse the document and halt proceedings while the opponent inspects it.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' explicitly instructs in rapid-fire courtroom tips: 'Don't try to hand the Judge an exhibit that you haven't shown to opposing counsel.' ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-125` — trial_direct_examination_prep (`PRIMARY`)
+- **DON'T:** DO NOT put a client or friendly witness on the stand for direct examination without walking through every exhibit you plan to introduce and its purpose beforehand.
+- **WHEN:** Preparing a client or friendly witness to authenticate and testify about contract exhibits during direct examination at trial.
+- **WHY:** An unprepared witness who denies recognizing or understanding your own exhibit on direct examination fails to lay evidentiary foundation, disrupts your case narrative, and destroys their credibility in front of the judge or jury.
+- **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) warns that if counsel asks a client "have you seen this document before?" during direct examination and the unprepared client answers "No, I never seen it before," it creates a disastrous trial surprise. ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-126` — deposition_impeachment_prep (`PRIMARY`)
+- **DON'T:** NEVER take the witness stand at trial without first re-reading your entire prior deposition transcript and flagging any inaccuracies or changed memories to your attorney.
+- **WHEN:** Preparing to give live trial testimony in a breach-of-contract or business litigation case where prior depositions or sworn interrogatory answers exist.
+- **WHY:** Opposing counsel hunts for any discrepancy between live testimony and prior sworn deposition or interrogatory answers to impeach your credibility on cross-examination, whereas warning your attorney beforehand lets them rehabilitate the testimony on direct.
+- **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) emphasizes reviewing your deposition transcript before trial so counsel can rehabilitate any statement that was misconstrued or remembered differently before opposing counsel uses it for impeachment. ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-127` — hearsay_evidence_admissibility (`PRIMARY`)
+- **DON'T:** DO NOT testify to what a non-party third person told you the opposing side was going to do instead of limiting testimony to personal knowledge or the opposing party's own statements.
+- **WHEN:** Examining a witness or testifying at a contract trial about statements concerning breach, non-performance, or refusal to pay.
+- **WHY:** Testifying to out-of-court statements by non-party third parties triggers an immediate hearsay objection that the court will sustain, stripping key proof of breach from the record while direct party statements would have been admitted as statements against interest.
+- **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) contrasts saying "I heard from Johnny that the opposing party was going to breach" (excluded as inadmissible hearsay) against testifying that the opposing party directly told you they would not fulfill the contract or pay (admissible as a statement against interest). ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-129` — witness_recollection_refresh (`PRIMARY`)
+- **DON'T:** NEVER guess at dates, figures, or contract communications under oath when you cannot recall the answer; state "I do not remember" and use a document to refresh recollection.
+- **WHEN:** Blanking on specific details, numbers, or communications under the stress of live direct or cross-examination at trial.
+- **WHY:** Guessing under penalty of perjury locks you into inaccurate sworn statements that opposing counsel will immediately contradict using emails, financial records, or your deposition transcript to destroy your credibility.
+- **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) advises witnesses not to guess under oath on direct or cross-examination, but instead say "I do not remember at this point" and reference an email or financial statement to refresh recollection. ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-132` — elements_of_proof_mapping (`PRIMARY`)
+- **DON'T:** DO NOT construct a trial argument around general wrongdoing or only a subset of elements while leaving any single required legal element unproved.
+- **WHEN:** Structuring the theory of a prosecution, civil claim, or defense at trial where the law defines discrete statutory or common-law elements.
+- **WHY:** Winning four out of five required elements still loses the case completely because failing to establish even a single legal element—or failing to knock out one element on defense—decides the ultimate verdict as a matter of law.
+- **PROOF:** BlackBeltBarrister illustrates with the five elements of theft that if the defense shows reasonable grounds to believe the accused had permission to take and return an item, both dishonesty and intent to permanently deprive fail, collapsing the entire prosecution. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
+
+### `LAW-133` — criminal_plea_advice_ethics (`PRIMARY`)
+- **DON'T:** NEVER advise a client to plead guilty—or refuse to advance their instructed defense—merely because you personally disbelieve their story or view it as far-fetched when they categorically maintain innocence.
+- **WHEN:** Advising a criminal defendant on plea selection when the client's factual account appears implausible against strong opposing evidence, yet the client denies committing the offense.
+- **WHY:** Pressuring a client who maintains factual innocence into an early guilty plea violates counsel's professional duty; counsel may candidly warn of evidentiary risks, but cannot override categorical instructions of innocence with personal disbelief.
+- **PROOF:** BlackBeltBarrister explains that even when defense counsel advises a client that their far-fetched defense is unlikely to succeed against the evidence, if the client categorically insists they did not commit the offense, counsel's duty is to advise a not-guilty plea and present the instructed case. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
+
+### `LAW-134` — opinion_evidence_admissibility (`PRIMARY`)
+- **DON'T:** DO NOT rely on counsel's personal opinion or lay assertions in court to establish facts, reasonableness, or damages outside narrow statutory and evidentiary exceptions.
+- **WHEN:** Making submissions or presenting evidence on liability, excessive force, or settlement valuation in court proceedings.
+- **WHY:** Substituting counsel's personal belief for objective precedent, studies, or properly qualified expert testimony fails to advance the legal argument and gets dismissed as unsupported opinion by the tribunal.
+- **PROOF:** BlackBeltBarrister states that personal opinions carry zero advocacy weight in court except for a victim's subjective fear where relevant to the offense, qualified expert opinion (such as a 30-year 6th-degree black belt on martial-arts self-defense force), or counsel's required opinion for court approval of an infant settlement. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
+
+### `LAW-135` — statutory_definition_precedent (`PRIMARY`)
+- **DON'T:** DO NOT assume an everyday tool or item satisfies or escapes a statutory definition based on common-sense appearance without checking binding case precedent on that exact object.
+- **WHEN:** Charging, defending, or conceding statutory element coverage involving everyday objects under specialized criminal or regulatory statutes.
+- **WHY:** Judicial precedent draws technical statutory boundaries that diverge from everyday intuition; proceeding under the wrong statutory classification (e.g., pointed article vs. offensive weapon for self-defense) results in failure to prove the charged offense.
+- **PROOF:** BlackBeltBarrister cites precedent under Section 139 of the Criminal Justice Act 1988 holding that a butter knife is a bladed article whereas a screwdriver is not a pointed article, making the specific charged offense dependent on that precedent. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
+
 ### `LAW-001` — audit_independence_governance (`ENCYC`)
 - **DON'T:** DO NOT yield to client executive pressure to ignore high-risk accounting practices or reporting irregularities during an external audit.
 - **WHEN:** When serving as external auditor for a major corporate client whose management pushes aggressive accounting treatments or conceals risk from its audit committee.
@@ -479,7 +575,7 @@
 - **WHY:** Because trade secrets have no formal registration, protection lasts indefinitely only so long as the information remains non-public, not readily ascertainable, and actively guarded via NDAs and secrecy measures; any lapse destroys trade-secret status and forfeits misappropriation remedies.
 - **PROOF:** Legal framework for trade secret protection (e.g., Coca-Cola formula, KFC recipe, Zildjian cymbal formula), where indefinite protection persists only while secrecy and NDAs are maintained. ([source](https://en.wikipedia.org/wiki/Trade_secret))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (35)
 
 ### `LAW-045` — contract_drafting (`PRIMARY`)
 - **DON'T:** DO NOT draft commercial contracts with center-embedded clauses and archaic boilerplate ("Party of the first part") solely because judges and opposing lawyers can parse them.
@@ -625,6 +721,60 @@
 - **WHY:** Without an active sales channel or cross-domain referral partners, billable engineering stalls between engagements because sourcing qualified retainer clients demands more hours and effort than fulfilling the contracts themselves.
 - **PROOF:** HN Veteran pythonbase (15 years contracting) in 'Ask HN: How do you start contracting?' (id=29864014) reports that finding clients—especially monthly retainer clients—requires more work than the actual engineering task and recommends cross-selling partnerships in marketing, business dev, and finance. ([source](https://news.ycombinator.com/item?id=29864014))
 
+### `LAW-112` — trial_cross_examination (`PRIMARY`)
+- **DON'T:** DO NOT ask open-ended questions starting with who, what, where, when, why, how, describe, or explain during cross-examination of an adverse witness.
+- **WHEN:** Cross-examining an opposing party or adverse witness whose certainty or factual account you are trying to undermine at trial.
+- **WHY:** Open questions hand narrative control back to an adverse witness, allowing them to explain away inconsistencies, volunteer damaging context, or reinforce their own credibility instead of giving constrained confirmations.
+- **PROOF:** BlackBeltBarrister in 'Chief Evidence & Cross Examination EXPLAINED by British Barrister!' instructs advocates to strip out who/what/where/when/why/how/describe in cross-examination and use closed tag questions ('that's right, isn't it'). ([source](https://www.youtube.com/watch?v=gib1wj5oUIM))
+
+### `LAW-113` — trial_cross_examination (`PRIMARY`)
+- **DON'T:** DO NOT jump straight to asking an interested witness to concede your ultimate conclusion in cross-examination without first locking in incremental closed factual premises.
+- **WHEN:** Cross-examining a complainant or interested party on a contested ultimate point such as eyewitness identification certainty.
+- **WHY:** An interested witness desperately wants to confirm their claim and will flatly deny the conclusion question; without prior locked-in factual admissions creating a logical inference, you are left with a bare denial that helps the opponent.
+- **PROOF:** BlackBeltBarrister in 'Chief Evidence & Cross Examination EXPLAINED by British Barrister!' demonstrates locking in closed visibility steps (late at night, dark, busy street, passing vehicles, rain, glasses) before asking 'you cannot be 100% certain', noting complainants usually deny the conclusion itself. ([source](https://www.youtube.com/watch?v=gib1wj5oUIM))
+
+### `LAW-115` — pro_se_trial_preparation (`PRIMARY`)
+- **DON'T:** DO NOT improvise pro se narrative testimony by 'telling your story' without first writing out explicit element-by-element questions and answers.
+- **WHEN:** Preparing to testify in the narrative as a self-represented (pro se) plaintiff or defendant without co-counsel questioning you.
+- **WHY:** Without another person guiding you, narrative testimony makes you misspeak, lose your place, or omit essential facts required to prove your claim's legal elements (or disprove the plaintiff's elements), causing you to lose an otherwise winnable case.
+- **PROOF:** Matthew Harris Law, PLLC (12 years trial experience) in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' explains that pro se litigants ruin winnable cases by winging a story instead of drafting Q&As rolled into statements proving every legal element. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-116` — trial_cross_examination (`PRIMARY`)
+- **DON'T:** DO NOT pack multiple facts into a single cross-examination question; restrict every leading question to exactly one fact.
+- **WHEN:** Framing leading questions ('Isn't it true that...', 'You'd agree with me that...') during cross-examination of an adverse witness.
+- **WHY:** Bundling multiple facts into one question lets a hostile witness reject the whole premise over one disputed detail, forfeiting clean 'yes' admissions on the individual uncontested facts and muddying the record.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' states that 'the best cross-examination only asks one fact per question' and advises asking more short questions to maximize 'yes' answers. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-119` — trial_objections_procedure (`PRIMARY`)
+- **DON'T:** DO NOT let a witness's non-responsive dodge or unsolicited extra commentary pass unchallenged; object 'non-responsive' and re-ask the original question.
+- **WHEN:** Questioning an opposing or evasive witness who avoids answering the specific question asked or volunteers additional unrequested narrative.
+- **WHY:** If you accept an evasive or padded answer without a non-responsive objection, the witness's extraneous commentary remains in evidence against you and the record lacks a direct answer to the material fact you needed to establish.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' warns that failing to object non-responsive lets extraneous unhelpful information into evidence while leaving your question unanswered until you re-ask it. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-123` — courtroom_exhibit_protocol (`PRIMARY`)
+- **DON'T:** DO NOT arrive at a hearing with unprinted, unlabeled, or unnumbered exhibits, or without a printed Exhibit List for the judge and court reporter.
+- **WHEN:** Preparing documentary, photographic, or digital exhibits ahead of a contested court hearing or trial.
+- **WHY:** Fumbling and scribbling exhibit labels mid-hearing wastes bench time, frustrates the judge, and causes the court reporter and judge to lose track of which exhibits were offered or admitted in the official record.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' warns that scribbling on exhibits delays the court and that a printed Exhibit List is necessary so the Court Reporter and Judge can track every referenced exhibit. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-130` — trial_settlement_posture (`PRIMARY`)
+- **DON'T:** DO NOT treat the start of trial—or even the rendering of a verdict—as a legal cutoff that ends settlement negotiations.
+- **WHEN:** Litigating a breach-of-contract case after pre-trial mediation has failed and trial proceedings are underway or concluded.
+- **WHY:** Trial is a live event where surprise witness admissions or weak testimony rapidly shift leverage; treating trial as an all-or-nothing point of no return causes parties to miss favorable mid-trial or post-verdict off-ramps.
+- **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) notes that even after mediation fails and trial begins, parties can still settle at any moment before verdict and can even negotiate modified settlement terms after a verdict is rendered. ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-131` — client_document_context_briefing (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on subpoenaed documents, emails, and text messages to reconstruct a dispute timeline without debriefing the client on the lived context behind those messages.
+- **WHEN:** Piecing together the factual chronology and trial strategy of a contract dispute from emails, text logs, and third-party subpoenas.
+- **WHY:** Written messages omit unwritten understandings, prior conversations, and surrounding context that documents alone never reveal, leaving trial counsel vulnerable to misinterpreting key exhibits and getting ambushed by the opposing narrative.
+- **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) explains that attorneys reading text messages and subpoenaed records after the fact cannot reconstruct the true context as accurately as the client who lived through the communications. ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-137` — cctv_evidence_forensic_scrutiny (`PRIMARY`)
+- **DON'T:** DO NOT assume surveillance CCTV evidence has modern 4K smartphone clarity or continuous video without auditing its frame rate, resolution, color mode, monitor size, and weather conditions.
+- **WHEN:** Evaluating or cross-examining on surveillance video offered to establish identity or actions in litigation or criminal defense.
+- **WHY:** Low frame rates (e.g., one still every 3–5 seconds), low-resolution non-HD sensors, monochrome output, and rain leave critical gaps between frames and blur facial/body features, making positive identification vulnerable to systematic dismantling on cross-examination.
+- **PROOF:** BlackBeltBarrister contrasts modern 4K phone cameras with real-world CCTV evidence that frequently consists of small 12-inch pixelated black-and-white monitors capturing one still frame every 3 to 5 seconds in poor weather, missing the exact moment in question. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
+
 ### `LAW-048` — contract_risk_allocation (`ENCYC`)
 - **DON'T:** DO NOT grant a contractual indemnity without expressly defining the triggering events and capping maximum financial compensation.
 - **WHEN:** When agreeing as an indemnitor (or principal indemnifying an agent) to hold another party harmless against third-party or operational losses.
@@ -637,7 +787,7 @@
 - **WHY:** Altered or misleading records fail judicial scrutiny during discovery, creating severe legal and regulatory scandal.
 - **PROOF:** Australia & New Zealand Banking Group (ANZ) scandal involving misleading file notes in the Financial Ombudsman Service presented to the Supreme Court of Victoria. ([source](https://en.wikipedia.org/wiki/List_of_corporate_collapses_and_scandals))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `LAW-099` — employment_contract_negotiation (`PRIMARY`)
 - **DON'T:** NEVER passively sign an unreasonable contract of adhesion sprung at the last minute of hiring without calling out the late-stage disruption and demanding redlines or walking away.
@@ -656,6 +806,24 @@
 - **WHEN:** Working long-term as an embedded contractor or consultant alongside full-time employees inside a large enterprise or S&P 500 company.
 - **WHY:** Unlike FTEs insulated by internal politics and multi-cycle review processes, contractors have zero organizational buffer, so even a temporary drop in tangible output triggers silent contract non-renewal.
 - **PROOF:** HN Veteran aconsult1 (15+ years contracting at an S&P 500 company) in 'Ask HN: How do you start contracting?' (id=29864014) contrasts FTE politics and reviews against contracting's 'eat what you kill' reality where output quality is the sole measure and any failure means non-renewal. ([source](https://news.ycombinator.com/item?id=29864014))
+
+### `LAW-124` — courtroom_decorum_procedure (`PRIMARY`)
+- **DON'T:** DO NOT leave your seat to approach the judge's bench or witness stand without first asking the judge for permission, and DO NOT show anger or argue after an adverse objection ruling.
+- **WHEN:** Conducting examinations, moving around the well of the courtroom, or receiving rulings from the bench during a trial or hearing.
+- **WHY:** Approaching the bench or witness unannounced triggers courtroom security and protocol reprimands, while visibly reacting or arguing over an adverse ruling alienates the judge and jury and derails your presentation of the remaining elements.
+- **PROOF:** Matthew Harris Law, PLLC in '4 Crucial Testimony Tips Every Pro Se Litigant Needs' warns pro se litigants always to ask permission before approaching the bench/witness, stand when addressing the Court, and accept objection rulings without showing emotion. ([source](https://www.youtube.com/watch?v=nSWI2ZMo1iQ))
+
+### `LAW-128` — witness_cross_examination_discipline (`PRIMARY`)
+- **DON'T:** NEVER volunteer unasked explanations, background context, or clarifications on the witness stand, and DO NOT try to help opposing counsel complete or fix their questions.
+- **WHEN:** Testifying under oath during direct or cross-examination at trial under opposing counsel's questioning.
+- **WHY:** Volunteering unrequested facts hands opposing counsel free admissions, new impeachment targets, and harmful lines of questioning they would otherwise have missed, while rescuing poorly phrased cross-examination questions forfeits protective boundaries.
+- **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) instructs witnesses during direct and cross-examination to answer only the exact question asked, never volunteer unrequested information, and never answer a question opposing counsel failed to ask. ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-136` — cross_examination_premise_stacking (`PRIMARY`)
+- **DON'T:** NEVER lead a cross-examination line with the ultimate disputed conclusion (such as asking a witness to admit they cannot identify someone on CCTV) before locking down granular factual concessions.
+- **WHEN:** Cross-examining an adverse witness or officer to undermine an identification or factual conclusion they are committed to defending.
+- **WHY:** Asking the ultimate disputed question first invites a flat denial that damages your momentum, whereas stacking undeniable micro-premises first forces the witness into an inescapable logical box where denying the final inference appears implausible to the factfinder.
+- **PROOF:** BlackBeltBarrister demonstrates cross-examining on CCTV by first securing five narrow admissions—12-inch monitor, black-and-white image, 1 frame every 5 seconds, rain, and non-HD camera—before putting the final identification conclusion, noting a witness will never agree to the final question upfront. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
 
 ### `LAW-063` — cognitive_biases (`ENCYC`)
 - **DON'T:** DO NOT treat uncorroborated human memory recall as a faithful record under memory bias.

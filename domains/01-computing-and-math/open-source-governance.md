@@ -1,4 +1,4 @@
-# Open Source & Platform Governance (`71` constraints)
+# Open Source & Platform Governance (`78` constraints)
 
 > Maintainer burnout, XZ-style social engineering, license wars & bus factor  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -125,7 +125,7 @@
 - **WHY:** A patient adversary running a multi-year campaign ('Jia Tan') can embed a highly obfuscated exploit into routine releases, giving anyone holding a specific private key remote code execution through OpenSSH (CVSS 10.0).
 - **PROOF:** CVE-2024-3094 XZ Utils backdoor in versions 5.6.0 and 5.6.1 introduced in February 2024 by 'Jia Tan' and discovered on 29 March 2024 by Andres Freund. ([source](https://en.wikipedia.org/wiki/XZ_Utils_backdoor))
 
-## Tier A — Empirical Failure Modes & Postmortems (43)
+## Tier A — Empirical Failure Modes & Postmortems (50)
 
 ### `OSS-013` — adoption_vs_maintainer_friction (`PRIMARY`)
 - **DON'T:** Do NOT either dismiss workplace-blocking terminology changes solely on a maintainer's personal view or force non-functional breaking renames without accounting for veteran contributor friction.
@@ -312,6 +312,48 @@
 - **WHEN:** When provisioning developer workstations or infrastructure under policies requiring strictly free and open-source software.
 - **WHY:** Official install guides can omit upstream FOSS project attribution and direct users under proprietary-looking Terms and Conditions to platform installers that bundle non-open-source components.
 - **PROOF:** Open Source StackExchange report in "Is Docker still free and open source?" where Docker CE install instructions omitted Moby and linked proprietary-looking terms and conditions. ([source](https://opensource.stackexchange.com/questions/5436/is-docker-still-free-and-open-source))
+
+### `OSS-072` — oss_dependency_curation (`PRIMARY`)
+- **DON'T:** DO NOT adopt GitHub repositories written to "scratch an itch" into production without vetting maintenance and hygiene.
+- **WHEN:** When selecting third-party open-source packages from GitHub or registries to save development time.
+- **WHY:** Single-purpose repositories published without long-term maintenance or security hygiene often gain accidental adoption; downstream teams inherit unmaintained code with no security triage or lifecycle support.
+- **PROOF:** David Nalley (former ASF President, AWS Open Source Strategy) on ProdSec Decoded noting developers routinely pull GitHub code built to scratch an individual itch that was never intended for widespread use, creating uncurated exposure. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
+
+### `OSS-073` — oss_vulnerability_lifecycle_governance (`PRIMARY`)
+- **DON'T:** NEVER assume an upstream security patch eliminates exposure without tracking and upgrading your Maven Central or npm dependency versions.
+- **WHEN:** When consuming open-source libraries from public package repositories after a critical CVE patch is released.
+- **WHY:** Fast upstream remediation does not update downstream build pipelines automatically; lacking dependency state governance leaves systems pulling and deploying known-vulnerable versions for months after a fix ships.
+- **PROOF:** David Nalley on ProdSec Decoded citing Log4Shell: Log4j maintainers published the patch in ~10 days, yet months later 30% of all Log4j downloads from Maven Central were still for vulnerable versions. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
+
+### `OSS-074` — oss_dependency_abandonment_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT leave third-party open-source dependencies unmonitored after integration without checking whether upstream maintainers have abandoned them.
+- **WHEN:** When operating long-lived production codebases that rely on external open-source packages integrated months or years earlier.
+- **WHY:** Without continuous inventory tracking, a project can silently lose active maintainers while staying embedded in production builds, leaving future vulnerabilities unpatched and forcing emergency migrations.
+- **PROOF:** David Nalley on ProdSec Decoded explaining that industry dependency governance fails both on unpatched CVEs and on failing to notice when integrated dependencies have been abandoned with nobody paying attention. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
+
+### `OSS-075` — oss_dependency_sprawl_attack_surface (`PRIMARY`)
+- **DON'T:** DO NOT accumulate hundreds or 1,200+ open-source dependencies without governance tooling sized to manage that external attack surface.
+- **WHEN:** When scaling software projects that rapidly add external libraries across transitive dependency trees.
+- **WHY:** Dependency management and vulnerability remediation complexity grows faster than first-party code complexity, turning a 1,200-dependency footprint into an uncurated attack surface teams cannot track or patch.
+- **PROOF:** David Nalley on ProdSec Decoded highlighting codebases carrying 1,200 open-source dependencies where managing the dependency attack surface is far more complex than the proprietary code written in-house. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
+
+### `OSS-076` — oss_maintainer_threat_modeling (`PRIMARY`)
+- **DON'T:** DO NOT assume an open-source project's threat model is limited to its intended use case when distributing via Linux distros, Maven Central, or npm.
+- **WHEN:** When maintaining open-source libraries published through Linux distributions or public package registries like Maven Central and npm.
+- **WHY:** Because maintainers do not control downstream distribution channels, their code gets repurposed into safety-critical or embedded hardware (e.g., medical devices and appliances), exposing the library to attack surfaces the authors never modeled.
+- **PROOF:** David Nalley on ProdSec Decoded recounting how Log4Shell revealed Log4j running inside phlebotomy machines and refrigerators—hardware contexts the authors never anticipated because distribution occurred through external package ecosystems. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
+
+### `OSS-077` — oss_downstream_consumer_responsibility (`PRIMARY`)
+- **DON'T:** NEVER rely on open-source authors to know about or secure your downstream deployment when embedding libraries without a commercial contract.
+- **WHEN:** When integrating uncontracted open-source components into commercial software, appliances, or critical infrastructure.
+- **WHY:** Upstream authors lack any registry of downstream consumers or operational contexts; expecting them to anticipate your environment's risk profile creates an unowned security gap that only consumer-side curation can close.
+- **PROOF:** David Nalley on ProdSec Decoded contrasting commercial software with open source: there is no permission step or contractual relationship, and authors have zero visibility into who consumes their package or why. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
+
+### `OSS-078` — ai_vibe_coding_sdlc_governance (`PRIMARY`)
+- **DON'T:** DO NOT ship "yolo mode" vibe-coded AI output past one- or two-prompt prototypes without upfront design and lifecycle controls for agentic work.
+- **WHEN:** When moving AI-assisted or parallel agentic coding workflows from quick hackathon prototypes into sustained software engineering.
+- **WHY:** Speedy generation of quasi-useful artifacts masks missing architecture and security design; carrying unreviewed prompt-generated code into production breaks traditional transactional code review and lifecycle trust assumptions.
+- **PROOF:** David Nalley on ProdSec Decoded warning about "yolo mode" vibe coding: single-prompt generation produces quasi-useful games like Pong easily, but scaling past novel demos fails without upfront goal definition and adapted SDLC governance. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
 
 ### `OSS-014` — community_moderation (`ENCYC`)
 - **DON'T:** DO NOT expose a norm-governed community to continuous, unthrottled mass onboarding via commercial gateways while relying solely on informal peer self-moderation.

@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`100` constraints)
+# Power Grids, Blackouts & Dams (`143` constraints)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (103)
 
 ### `GRID-001` — backup_power_flood_resilience (`PRIMARY`)
 - **DON'T:** Do NOT mount emergency backup power generators on low concrete foundations (such as 2 feet above grade) at sites with a history of repeated flooding.
@@ -257,6 +257,222 @@
 - **WHY:** Connected equipment is engineered around strict nominal voltage and 60 Hz/50 Hz frequency tolerances; voltage excursions cause destructive brownouts or surges, while frequency deviations corrupt oscillation-counting timing hardware and destabilize connected loads.
 - **PROOF:** Practical Engineering ("How Does the Power Grid Work?") detailing the grid's power-quality mandate, noting that voltage swings cause damaging brownouts or surges and many devices count AC oscillations to keep time. ([source](https://www.youtube.com/watch?v=v1BMWczn7JM))
 
+### `GRID-101` — nuclear_decay_heat_cooling (`PRIMARY`)
+- **DON'T:** NEVER treat a scrammed nuclear reactor as thermally safe without continuous active water cooling.
+- **WHEN:** Immediately following an automatic or manual reactor scram triggered by a grid disturbance or turbine trip.
+- **WHY:** Radioactive fission byproducts continue decaying and generating ~6% of full thermal power right after shutdown (~180 MWt on a 3,000 MWt core), ~1% (~30 MWt) at one hour—enough to boil ~40 tons of water per hour—and ~0.33% (~10 MWt) at 72 hours, so halting coolant flow boils water away and uncovers the fuel.
+- **PROOF:** Fault Margin ('What Happens to Nuclear Plants When the Power Grid Dies?') detailing how nine US reactors scrammed within seconds during the August 14, 2003 blackout yet still required continuous emergency diesel pump cooling to remove ~30 MW of decay heat at one hour. ([source](https://www.youtube.com/watch?v=HiP8Iof3NV8))
+
+### `GRID-102` — nuclear_common_mode_backup_isolation (`PRIMARY`)
+- **DON'T:** DO NOT place emergency diesel generators, electrical switchgear, and DC battery banks within the same physical hazard envelope or flood elevation.
+- **WHEN:** Designing or auditing on-site backup power architecture for nuclear safety trains against external natural hazards.
+- **WHY:** Redundant backup trains sharing one common vulnerability fail simultaneously under a single external event; losing both AC diesels and DC battery/switchgear power eliminates both motive pumping power and control-room instrumentation, leaving operators blind to core state.
+- **PROOF:** Fault Margin ('What Happens to Nuclear Plants When the Power Grid Dies?') citing the March 11, 2011 Fukushima Daiichi disaster, where the tsunami flooded diesels, electrical switchgear, and batteries simultaneously within an hour, causing loss of cooling and three reactor core meltdowns. ([source](https://www.youtube.com/watch?v=HiP8Iof3NV8))
+
+### `GRID-105` — nuclear_grid_black_start_prohibition (`PRIMARY`)
+- **DON'T:** NEVER attempt to black-start a dead transmission grid using a nuclear reactor or restart a scrammed unit into an unstable grid.
+- **WHEN:** Restoring bulk power system generation following a wide-area regional grid blackout.
+- **WHY:** Nuclear plants require stable external offsite power to run large restart loads and maintain safe reactor operation; energizing into an unstable or dead grid risks immediate protection trips and secondary transients, forcing nuclear units to stay offline until black-start units stabilize the grid.
+- **PROOF:** Fault Margin ('What Happens to Nuclear Plants When the Power Grid Dies?') noting that a nuclear plant cannot restart itself into a dead grid and that by the morning after the August 14, 2003 Northeast blackout, not a single nuclear restart had even been scheduled. ([source](https://www.youtube.com/watch?v=HiP8Iof3NV8))
+
+### `GRID-107` — grid_state_estimator_topology_sync (`PRIMARY`)
+- **DON'T:** NEVER rely on manual phone-call updates to feed external transmission line outages into a reliability coordinator's State Estimator.
+- **WHEN:** Operating real-time wide-area grid monitoring across interconnected reliability coordinator and control area boundaries.
+- **WHY:** Raw SCADA measurements contain errors and timing skew; when external line trips are missing from the State Estimator's topology model, its mathematical solver cannot reconcile inconsistent inputs and fails to converge, blinding downstream contingency tools until manual troubleshooting catches up.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') citing the US-Canada 240-page task force report on MISO's State Estimator failing to converge from ~noon onward on August 14, 2003 because two external line trips lacked automatic data links. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-108` — grid_rtca_n_minus_1_blindness (`PRIMARY`)
+- **DON'T:** DO NOT treat a grid operating forecast as safe or 'in the green' while Real-Time Contingency Analysis (RTCA) is offline or non-convergent.
+- **WHEN:** Managing bulk transmission flows during high peak demand and multiple forced generator outages.
+- **WHY:** Grid flows shift across all parallel paths with every generation or load change; without active N-1 contingency simulations running on live State Estimator data, operators cannot identify which single line or unit trip will trigger an uncontrollable cascading failure.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') explaining how MISO's RTCA stayed offline until ~2 minutes before the cascade began, preventing MISO from seeing its N-1 vulnerability or issuing warnings to FirstEnergy. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-109` — reactive_power_long_distance_import (`PRIMARY`)
+- **DON'T:** NEVER attempt to solve a local voltage collapse by importing reactive power (VARs) over long-distance transmission lines.
+- **WHEN:** Supplying heavy inductive motor loads (such as millions of air conditioners) on hot summer peak afternoons.
+- **WHY:** High-voltage transmission lines possess inherent series inductance that consumes reactive power as current travels along them; trying to wheel VARs from distant generators compounds line current and losses while failing to support local bus voltage, requiring local capacitor banks or local excitation instead.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') explaining why FirstEnergy suffered low voltages in Cleveland despite heavy real-power imports from the south while at least four local capacitor banks were out of service. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-110` — generator_overexcitation_var_trip (`PRIMARY`)
+- **DON'T:** DO NOT over-excite a local power plant generator past its protection limits to compensate for out-of-service capacitor banks.
+- **WHEN:** Squeezing emergency reactive power (VARs) from remaining online generators during a local voltage depression.
+- **WHY:** Pushing excitation beyond safe electrical or thermal limits triggers the generator's internal protection circuit, tripping the unit completely offline; losing a critical local voltage-support generator forces even heavier real and reactive power demands onto stressed transmission lines.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') detailing how FirstEnergy pushed Eastlake Unit 5 to supply VARs with four capacitor banks out, tripping its internal protection at ~1:30 PM and removing a vital Cleveland voltage source. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-113` — transmission_thermal_sag_vegetation (`PRIMARY`)
+- **DON'T:** NEVER permit tree limbs inside transmission line clearance envelopes calculated for peak thermal sag under high current and zero wind.
+- **WHEN:** Operating heavily loaded overhead transmission corridors on hot, still summer afternoons with minimal convective cooling.
+- **WHY:** Resistive heating combined with hot ambient air and zero wind causes conductors to thermally elongate and sag closer to the ground; once one loaded line sags into a tree and trips, current redistributes onto parallel lines (jumping 70% to 88%+), heating and sagging them into trees in a domino cascade.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') tracing the sequential sag-into-tree faults on August 14, 2003: Harding-Chamberlin (~3:00 PM), Hanna-Juniper (surging from 70% to 88% capacity, tripping ~3:30 PM), and Star-South Canton (>100% capacity, locking out at 3:40 PM). ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-114` — unmonitored_auto_recloser_lockout (`PRIMARY`)
+- **DON'T:** DO NOT allow repeated automatic circuit-breaker recloser operations on a transmission line to go uninvestigated as normal transient clears.
+- **WHEN:** Monitoring overloaded overhead transmission lines equipped with automatic reclosers during peak thermal conditions.
+- **WHY:** Auto-reclosers re-energize a line after transient faults, masking recurring physical contact such as thermal sag into vegetation; each trip-and-reclose stresses equipment until the breaker hits its lockout limit (e.g., third trip), permanently severing the corridor and dumping load onto lower-voltage 138 kV sub-transmission lines.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') noting that the overloaded Star-South Canton line tripped and auto-reclosed twice before locking out permanently on its third sag-into-tree fault at 3:40 PM, unnoticed due to dead alarms. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-115` — transmission_line_thermal_sag (`PRIMARY`)
+- **DON'T:** DO NOT run overhead transmission lines near peak current ratings without maintaining vegetation clearance below maximum thermal sag.
+- **WHEN:** During peak electrical demand when high current flows through overhead conductors in warm ambient conditions.
+- **WHY:** Line resistance converts excess current into heat, causing metal conductors to thermally expand and sag downward into tree limbs, creating a low-resistance ground fault, arcing fires, and massive current spikes that trip or damage equipment.
+- **PROOF:** Practical Engineering (Grady) in "How Power Blackouts Work" explaining resistive heating sag into tree limbs, corroborated by Scale & What If citing three 345 kV lines sagging into trees during the August 14, 2003 Northeast blackout. ([source](https://www.youtube.com/watch?v=R_HGnc63QKU))
+
+### `GRID-116` — power_system_relay_protection (`PRIMARY`)
+- **DON'T:** NEVER rely solely on overcurrent trip thresholds for grid protection without differential current and frequency monitoring.
+- **WHEN:** When configuring protective relays for substations, feeders, and interconnected transmission lines.
+- **WHY:** High-current sensors cannot distinguish legitimate heavy loads from ground leaks or loss of synchronization; without differential current checks (comparing current in vs. out) and frequency monitoring, hidden faults and out-of-step components damage hardware before amps trip.
+- **PROOF:** Practical Engineering (Grady) in "How Power Blackouts Work" explaining why amp-only breakers miss hidden faults without differential current and frequency synchronization relays. ([source](https://www.youtube.com/watch?v=R_HGnc63QKU))
+
+### `GRID-117` — grid_contingency_isolation (`PRIMARY`)
+- **DON'T:** NEVER trip or isolate a transmission line operating near peak capacity without accounting for instant load redistribution onto parallel lines.
+- **WHEN:** During peak load periods when parallel transmission corridors are already running close to their thermal or stability limits.
+- **WHY:** Isolating one faulted line automatically dumps its entire electrical load across the remaining parallel corridors, pushing those lines past their limits and triggering sequential trips in a runaway cascading blackout.
+- **PROOF:** Practical Engineering (Grady) in "How Power Blackouts Work" demonstrating parallel line overload after single-line isolation and citing the 2003 U.S. Northeast and Ontario blackout. ([source](https://www.youtube.com/watch?v=R_HGnc63QKU))
+
+### `GRID-118` — frequency_response_governors (`PRIMARY`)
+- **DON'T:** DO NOT rely on mechanical turbine governors or human dispatchers to arrest grid frequency collapse within the first 2 seconds of a major trip.
+- **WHEN:** Immediately after a large generator or major transmission corridor trips offline and supply drops below demand.
+- **WHY:** Grid wires store almost zero energy, so in seconds 0-2 only the swing equation and spinning turbine kinetic energy govern RoCoF; governors only respond at 2-10 seconds (NERC BAL-003), and boiler pressure and water columns carry mechanical lag that lets frequency keep falling.
+- **PROOF:** Scale & What If in "What Happens in 100 Seconds Without Electricity?" analyzing the sub-2-second swing equation window versus 2-10 second NERC BAL-003 governor lag. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-119` — under_frequency_load_shedding (`PRIMARY`)
+- **DON'T:** NEVER delay or disable automatic under-frequency load shedding (10-30% customer shedding under NERC PRC-006) as 60 Hz frequency approaches 58.5 Hz.
+- **WHEN:** At 10-30 seconds into a severe generation deficit when primary governor response fails to stop frequency from sliding past 59.3 Hz toward 58.5 Hz.
+- **WHY:** Between 58.0 and 58.5 Hz, long low-pressure steam turbine blades suffer violent resonant vibration off design frequency; plant protection relays automatically trip generators offline to save multi-million-dollar steel rotors, removing more supply and guaranteeing total grid collapse.
+- **PROOF:** Scale & What If in "What Happens in 100 Seconds Without Electricity?" detailing NERC PRC-006 step trip points (59.3 Hz down to 58.5 Hz) and low-pressure steam turbine blade resonance. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-120` — ems_situational_awareness (`PRIMARY`)
+- **DON'T:** DO NOT leave congested 345 kV corridors uncurtailed when Energy Management System (EMS) alarm software freezes or reactive voltage support trips offline.
+- **WHEN:** During high summer load when a major reactive-support generator trips and control room EMS alarms become unresponsive.
+- **WHY:** Operators lose visibility into mounting overloads as lines sag into vegetation; in the August 14, 2003 blackout, failing to shed just 1,500 MW in northern Ohio before the Sammis-Star 345 kV line tripped turned a local tree-trimming failure into a 61.8 GW blackout across 50 million people.
+- **PROOF:** Scale & What If citing the DOE/FERC/NERC joint task force report on the August 14, 2003 Northeast blackout (FirstEnergy Eastlake Unit 5 trip, frozen EMS alarm software, and Sammis-Star 345 kV trip). ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-121` — zone3_distance_relay_protection (`PRIMARY`)
+- **DON'T:** DO NOT leave Zone 3 impedance relays set so that heavy power surges paired with depressed voltage are misclassified as local short circuits.
+- **WHEN:** During severe transmission contingencies when tripping a major corridor forces massive current onto parallel lines and drags bus voltage down.
+- **WHY:** Low voltage divided by high load current mimics fault impedance to Zone 3 relays, causing healthy parallel lines and generators to false-trip; in 2003 this mechanism knocked 531 generating units across 263 power plants offline in roughly three minutes.
+- **PROOF:** Scale & What If citing the DOE/FERC/NERC investigation of the August 14, 2003 Northeast blackout following the Sammis-Star 345 kV line trip. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-122` — inverter_ride_through_compliance (`PRIMARY`)
+- **DON'T:** NEVER connect utility-scale solar, wind, or battery parks using legacy grid-following inverters without NERC PRC-024 and PRC-029 ride-through compliance.
+- **WHEN:** On grids with high inverter-based resource penetration experiencing overvoltage, weak reactive margins, or rapid frequency swings.
+- **WHY:** Legacy grid-following inverters automatically disconnect during sharp voltage or frequency transients, amplifying the initial power loss faster than relays can react; during the April 28, 2025 Spain and Portugal blackout, 15,000 MW tripped in 5 seconds and 31 GW hit 0 Hz in 27 seconds.
+- **PROOF:** Scale & What If citing the March 2026 ENTSO-E expert panel final report on the April 28, 2025 Iberian blackout and NERC PRC-024 / PRC-029 ride-through mandates. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-123` — grid_inertia_management (`PRIMARY`)
+- **DON'T:** NEVER retire heavy synchronous coal, gas, hydro, or nuclear spinning mass without replacing lost rotational inertia via synchronous condensers or grid-forming storage.
+- **WHEN:** When transitioning an interconnection toward inverter-based generation while maintaining system stability against sudden N-1 contingencies.
+- **WHY:** Stripping physical rotational inertia shrinks the survival window between a minor fault and total collapse from minutes to seconds (pushing RoCoF past 1 Hz/s, as in Iberia's 27-second collapse), leaving mechanical governors and load-shedding relays too slow to catch the drop.
+- **PROOF:** Scale & What If comparing the 3-minute 2003 steam-grid collapse against the 27-second 2025 Iberian collapse (>1 Hz/s RoCoF) and explaining synchronous condensers and grid-forming inverters. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-124` — nuclear_edg_decay_heat_cooling (`PRIMARY`)
+- **DON'T:** NEVER rely on offsite grid recovery or slow-starting backup diesels exceeding 10 seconds to cool a nuclear core after reactor scram.
+- **WHEN:** Immediately after a grid collapse triggers automated control rod insertion (under 3 seconds) and loss of offsite power at a nuclear plant.
+- **WHY:** Halting fission does not stop radioactive fission product decay heat; without emergency diesel generators cranking on compressed air, isolating safety buses, reaching rated speed and voltage, and loading cooling pumps within 10 seconds (backed by 7-day underground fuel), core coolant circulation is lost.
+- **PROOF:** Scale & What If detailing U.S. NRC emergency diesel generator 10-second loading standards and the nine U.S. reactors that tripped during the August 2003 Northeast blackout. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-125` — nuclear_station_blackout_flex (`PRIMARY`)
+- **DON'T:** NEVER treat a 4-to-8-hour station blackout battery and steam-pump coping window as sufficient without hardened FLEX portable pumps and generators (>72 hours).
+- **WHEN:** During a total station blackout where both offsite transmission and all onsite emergency diesel generators fail simultaneously.
+- **WHY:** As the 2011 Fukushima Daiichi disaster proved, regional catastrophes outlast 4-to-8-hour DC battery coping windows (10 CFR 50.63); without rugged portable FLEX equipment (NRC Order EA-12-049) in hardened bunkers and National SAFER Response Center support, core and spent fuel pool cooling fails.
+- **PROOF:** Scale & What If reviewing 10 CFR 50.63, Regulatory Guide 1.155, the 2011 Fukushima Daiichi station blackout, and NRC Order EA-12-049 (FLEX). ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-126` — hyperscale_datacenter_backup_cooling (`PRIMARY`)
+- **DON'T:** DO NOT assume UPS batteries and standby diesel generators protect hyperscale AI data centers if backup cooling chillers fail to restart cleanly.
+- **WHEN:** During a grid voltage collapse when city-scale data center loads transfer onto uninterruptible batteries and standby diesel generators.
+- **WHY:** Even if compute racks stay powered through the UPS-to-diesel transition, any failure or delay in chiller restart causes server rack temperatures to spike within minutes, triggering emergency thermal shutdowns.
+- **PROOF:** Scale & What If in "What Happens in 100 Seconds Without Electricity?" examining hyperscale AI data center power and chiller restart failure modes. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-127` — black_start_energization_sequence (`PRIMARY`)
+- **DON'T:** NEVER attempt to restart large coal, gas, or nuclear steam plants directly or energize multiple unloaded high-voltage lines simultaneously during a black start.
+- **WHEN:** After a continental or regional grid hits 0 Hz and dispatchers begin restoring power from a dead interconnection.
+- **WHY:** Steam plants suffer the black start paradox—requiring hundreds of MW of external AC for boiler feedwater pumps, ID fans, circulators, and exciters—so hydro or battery-cranked aero-derivative gas turbines must energize one unloaded HV line at a time in strict sequence to prevent transformer magnetizing inrush currents and voltage spikes.
+- **PROOF:** Scale & What If explaining the black start paradox, hydro/aero-derivative cranking, and sequential single-line energization, reinforced by Practical Engineering on black start unisolation order. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-128` — cold_load_pickup_restoration (`PRIMARY`)
+- **DON'T:** NEVER close too many distribution feeders simultaneously when reconnecting darkened neighborhoods after a blackout.
+- **WHEN:** During grid restoration after power plants are synchronized and operators begin re-energizing residential and commercial distribution feeders.
+- **WHY:** Outages destroy normal appliance cycling diversity so every thermostat, heat pump, AC, and water heater demands power at once while motors draw 3-5x normal running current at startup; that cold load pickup inrush spike drags frequency right back down and blacks out the newly rebuilt island.
+- **PROOF:** Scale & What If in "What Happens in 100 Seconds Without Electricity?" analyzing cold load pickup 3-5x motor startup inrush and island re-collapse. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-129` — grid_forming_virtual_inertia (`PRIMARY`)
+- **DON'T:** DO NOT expect standard grid-following storage or inverter systems to stabilize a black-started island or dead grid lacking an external voltage waveform.
+- **WHEN:** When using utility-scale battery energy storage systems to stabilize weak grids or support system restoration without spinning fossil turbines.
+- **WHY:** Passive grid-following inverters merely track an existing sine wave and drop out or fail to establish frequency and voltage stability; only grid-forming inverters that actively synthesize an alternating voltage waveform can inject virtual inertia electronically.
+- **PROOF:** Scale & What If contrasting passive grid-following inverters against next-generation grid-forming battery storage inverters for fast frequency response and virtual inertia. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-130` — transmission_relay_protection (`PRIMARY`)
+- **DON'T:** DO NOT leave protective relay settings unverified on critical transmission corridors when running the grid near maximum capacity.
+- **WHEN:** Operating an interconnected AC transmission grid at peak seasonal demand, such as during an extreme cold snap.
+- **WHY:** A single misconfigured relay tripping one key transmission line under maximum load can trigger cascading breaker trips across interconnected lines and collapse service for tens of millions of customers.
+- **PROOF:** Practical Engineering (Grady) in 'What Is A Black Start Of The Power Grid?': cites the November 9, 1965 blackout where on a freezing evening at maximum grid capacity, a single misconfigured relay tripped a key transmission breaker and cascaded into an outage for over 30 million people. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-131` — power_plant_black_start_bootstrapping (`PRIMARY`)
+- **DON'T:** NEVER assume a large coal, gas, or nuclear baseload power plant can self-start from zero without an external cranking power source.
+- **WHEN:** Planning or executing power plant restarts during a widespread blackout after large baseload units have tripped offline.
+- **WHY:** Large plants consume 5 to 10 percent of their generated electricity (such as 18 MW at a quarter of nameplate capacity) just to power auxiliaries and excitation, requiring more than 100 typical standby generators if unsupported.
+- **PROOF:** Practical Engineering (Grady) in 'What Is A Black Start Of The Power Grid?': notes power plants consume 5 to 10 percent of the electricity they generate (18 MW at a quarter nameplate capacity for his nearest plant, over 100 standby generators) and must bootstrap from designated blackstart sources. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-133` — grid_black_start_cranking_paths (`PRIMARY`)
+- **DON'T:** DO NOT energize a transmission cranking path from a blackstart source before substations along the route disconnect their transformers.
+- **WHEN:** Routing startup power from a designated blackstart generator over transmission lines to crank a large offline baseload plant.
+- **WHY:** If intermediate substation transformers remain connected, the small blackstart source inadvertently tries to energize entire cities along the path and immediately collapses under the excessive load.
+- **PROOF:** Practical Engineering (Grady) in 'What Is A Black Start Of The Power Grid?': explains that all substations along a predetermined cranking path must disconnect their transformers to isolate transmission lines before energizing them from a blackstart source. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-135` — synchronous_generator_excitation (`PRIMARY`)
+- **DON'T:** DO NOT spin a synchronous generator rotor without excitation current expecting voltage output, or ignore the mechanical load excitation adds.
+- **WHEN:** Bringing a synchronous three-phase generator online and ramping rotor field current with a prime mover.
+- **WHY:** Without rotor excitation current there is no magnetic field and two inert coils spin with zero power output; increasing excitation builds voltage but immediately imposes heavy mechanical drag on the prime mover.
+- **PROOF:** Practical Engineering (Grady) modified 3-phase car alternator model power plant demonstration: shows zero voltage with unexcited brushes and sharply rising mechanical drag on the prime mover as excitation current increases. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-136` — grid_island_synchronization (`PRIMARY`)
+- **DON'T:** NEVER close a breaker connecting two energized grid islands or a generator to the grid while their AC waveforms are out of sync.
+- **WHEN:** Interconnecting separately blackstarted grid islands or paralleling an online generator onto a live transmission system.
+- **WHY:** Closing out of sync forces magnetic fields to equalize current instantaneously so the generators jerk and fight each other like motors, producing violent power surges and severe equipment damage.
+- **PROOF:** Practical Engineering (Grady) dual-plant model demonstration: switching two out-of-sync island generators together makes them jerk and try to drive each other like motors, which would cause tremendous equipment damage at real plant scale. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-137` — synchroscope_breaker_closing (`PRIMARY`)
+- **DON'T:** DO NOT close a synchronization breaker merely because the synchroscope needle passes straight up while still rotating.
+- **WHEN:** Manually synchronizing a power plant or island grid to the main grid using a synchroscope or phase-difference lamp.
+- **WHY:** A moving needle proves the two systems are still spinning at different frequencies; closing before the needle both stops moving and points straight up (or the phase lamp stays dark) causes destructive power surges across the breaker.
+- **PROOF:** Practical Engineering (Grady) synchroscope and phase-light walkthrough: explains operators had to match both frequency and phase so the synchroscope needle both stopped moving and pointed directly up (or a phase light stayed off) before closing the breaker. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-138` — cold_load_pickup_restoration (`PRIMARY`)
+- **DON'T:** DO NOT reconnect all residential and commercial distribution loads at once after an extended blackout without staged load pickup.
+- **WHEN:** Restoring customer service after a prolonged summer or winter outage while newly restarted generation capacity is still tight.
+- **WHY:** Loss of appliance duty-cycle diversity causes every air conditioner, furnace, fridge, freezer, and water heater to start simultaneously, compounded by inductive motor inrush currents (e.g., 28 A startup vs 4 A no-load) that spike demand.
+- **PROOF:** Practical Engineering (Grady) restoration load analysis: demonstrates a table saw inductive motor drawing 28 amps at startup before settling to 4 amps, explaining why simultaneous post-outage startup of air conditioners, fridges, furnaces, and water heaters creates enormous initial demand. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-139` — nuclear_decay_heat_natural_circulation (`PRIMARY`)
+- **DON'T:** NEVER stop maintaining cool feedwater in nuclear steam generators after an automatic shutdown when primary coolant pumps lose power.
+- **WHEN:** Managing reactor decay heat cooling after an automatic 2–3 second shutdown during an offsite or total station blackout.
+- **WHY:** Shut-down fuel continues generating decay heat; natural circulation replaces powered coolant pumps only while steam generators remain filled with cool water, otherwise heat-transport heavy water boils away and damages fuel.
+- **PROOF:** Canadian Nuclear Safety Commission (CNSC) in 'Understanding Nuclear Power Plants: Total Station Blackout': explains that after automatic 2–3 second shutdown, natural circulation cools decay heat only as long as steam generators are kept filled with cool water. ([source](https://www.youtube.com/watch?v=vggzl9OngaM))
+
+### `GRID-140` — spent_fuel_pool_cooling_shielding (`PRIMARY`)
+- **DON'T:** DO NOT leave nuclear spent fuel pools unmonitored or unreplenished with manual makeup water during a prolonged total station blackout.
+- **WHEN:** Operating a nuclear station during a multi-day total station blackout with irradiated fuel stored in pools (6 to 10 years post-use).
+- **WHY:** Even large spent fuel pool water volumes slowly heat up from decay heat when active cooling power is lost; failing to manually add water risks uncovering the fuel, losing both cooling and radiation shielding.
+- **PROOF:** Canadian Nuclear Safety Commission (CNSC) in 'Understanding Nuclear Power Plants: Total Station Blackout': notes spent fuel sits in pools for 6 to 10 years for cooling and radiation shielding, and during a total station blackout workers must manually add water as it slowly heats up. ([source](https://www.youtube.com/watch?v=vggzl9OngaM))
+
+### `GRID-141` — nuclear_station_blackout_mitigation (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on fixed onsite standby and emergency generators without staged portable pumps, generators, and fire-truck injection.
+- **WHEN:** Preparing nuclear station blackout defenses against severe external hazards such as extreme flooding or a 15 m tsunami.
+- **WHY:** Extreme common-cause flooding can knock out offsite power, unit generation, and fixed standby/emergency generators simultaneously, leaving battery instrumentation, gravity reserve tanks, and portable fire-truck/pump water injection as the essential barrier against core boil-off.
+- **PROOF:** Canadian Nuclear Safety Commission (CNSC) in 'Understanding Nuclear Power Plants: Total Station Blackout': cites the 2011 Fukushima Daiichi 15 m tsunami flooding all power sources and details Canada's post-Fukushima layer of portable pumps, portable generators, and fire trucks. ([source](https://www.youtube.com/watch?v=vggzl9OngaM))
+
+### `GRID-142` — candu_calandria_vault_emergency_injection (`PRIMARY`)
+- **DON'T:** NEVER abandon emergency water injection after heat-transport heavy water boils away; immediately supply fire-truck water to the calandria and vault.
+- **WHEN:** Mitigating a beyond-design-basis total station blackout after limited fuel damage occurs and the 250,000 L calandria starts heating.
+- **WHY:** Even after heat-transport boil-off, the 250,000 L calandria and 500,000 L reactor vault provide major cooling buffers; failing to inject emergency water into them allows complete evaporation, core collapse, and fuel melting onto the concrete slab.
+- **PROOF:** Canadian Nuclear Safety Commission (CNSC) in 'Understanding Nuclear Power Plants: Total Station Blackout': emphasizes across successive stages (250,000 L calandria heating, heavy water boiling, and 500,000 L vault heating) that supplying water via fire trucks stops core collapse. ([source](https://www.youtube.com/watch?v=vggzl9OngaM))
+
+### `GRID-143` — nuclear_containment_pressure_relief (`PRIMARY`)
+- **DON'T:** DO NOT allow reactor building pressure to climb unchecked during severe heavy-water boil-off without passive relief and controlled filtered venting.
+- **WHEN:** Managing containment integrity in a severe total station blackout as boiling heavy water releases radioactive steam into the reactor building.
+- **WHY:** Unrelieved steam and hot gas overpressure risks breaching containment and causing unfiltered releases; engaging passive dowsing sprays (single-unit) or vacuum building relief (multi-unit) plus post-evacuation controlled filtered venting reduces pressure and radiation release.
+- **PROOF:** Canadian Nuclear Safety Commission (CNSC) in 'Understanding Nuclear Power Plants: Total Station Blackout': details passive dowsing tank spray (single-unit), vacuum building relief (multi-unit), and post-evacuation controlled filtered venting to reduce pressure and radiation release. ([source](https://www.youtube.com/watch?v=vggzl9OngaM))
+
 ### `GRID-007` — grid_communications_resilience (`ENCYC`)
 - **DON'T:** DO NOT depend on short-wave (HF) radio as an unbacked emergency communication link for daylight-side grid or remote energy operations during active solar cycles.
 - **WHEN:** Solar flare electromagnetic bursts irradiating the daylight side of Earth's upper atmosphere with extreme ultraviolet (EUV) and X-ray radiation.
@@ -407,7 +623,7 @@
 - **WHY:** Geomagnetically induced currents energize long metallic conductors directly to hazardous potentials and currents, igniting facility fires and electrocuting operators at terminals.
 - **PROOF:** Carrington Event (September 1859), which disabled parts of the US telegraph network, started fires, and electrically shocked telegraph operators. ([source](https://en.wikipedia.org/wiki/Geomagnetic_storm))
 
-## Tier A — Empirical Failure Modes & Postmortems (33)
+## Tier A — Empirical Failure Modes & Postmortems (39)
 
 ### `GRID-056` — adversarial_substation_hardening (`PRIMARY`)
 - **DON'T:** NEVER rely on deterministic load-based (DLB) station hardening against adaptive adversaries even when it matches minimax performance on average.
@@ -535,6 +751,42 @@
 - **WHY:** Unlike water or gas utilities, an AC grid cannot buffer electricity in pipes for later use; unannounced consumer load changes must be matched instantaneously by online dispatch and spinning reserves, or voltage and frequency immediately degrade.
 - **PROOF:** Practical Engineering ("How Does the Power Grid Work?") emphasizing that electricity is consumed the microsecond it is generated and utilities receive zero prior warning when consumers turn on devices. ([source](https://www.youtube.com/watch?v=v1BMWczn7JM))
 
+### `GRID-103` — station_blackout_dc_load_shedding (`PRIMARY`)
+- **DON'T:** DO NOT leave non-essential DC loads energized during a Station Blackout while relying on steam-driven turbine pumps.
+- **WHEN:** Operating a nuclear plant after losing both offsite grid power and all on-site emergency AC diesel generators.
+- **WHY:** Steam-driven decay-heat pumps require no AC motor because reactor steam spins the turbine, but their controls and key valves still depend on finite station battery banks; failing to shed non-essential loads exhausts amp-hours before cooling can be restored.
+- **PROOF:** Fault Margin ('What Happens to Nuclear Plants When the Power Grid Dies?') explaining 1988 federal Station Blackout coping rules (4–8 hours) and noting operators strip non-essential DC loads to stretch battery amp-hours, which enabled a steam-driven pump at one Fukushima unit to run nearly three days. ([source](https://www.youtube.com/watch?v=HiP8Iof3NV8))
+
+### `GRID-104` — nuclear_portable_flex_staging (`PRIMARY`)
+- **DON'T:** NEVER rely solely on fixed installed safety equipment without hardened, diversely stored portable pumps, generators, and pre-built plant tie-in connections.
+- **WHEN:** Preparing nuclear stations for extended loss of all AC power (ELAP) caused by beyond-design-basis natural disasters.
+- **WHY:** Fixed on-site backups can all be destroyed simultaneously by a severe earthquake or flood; without hardened portable FLEX gear on site (Phase 2) and standardized external tie-in points for off-site 24-hour fly-in/truck-in SAFER equipment (Phase 3), operators cannot sustain core cooling once installed batteries deplete.
+- **PROOF:** Fault Margin ('What Happens to Nuclear Plants When the Power Grid Dies?') citing the NRC's March 2012 post-Fukushima FLEX order and the two National SAFER Response Centers in Memphis, TN and Phoenix, AZ built to deliver portable generators, pumps, and hoses to any US plant within 24 hours. ([source](https://www.youtube.com/watch?v=HiP8Iof3NV8))
+
+### `GRID-106` — emergency_diesel_fuel_logistics (`PRIMARY`)
+- **DON'T:** DO NOT assume a 7-day on-site diesel reserve guarantees multi-week blackout survival when regional fuel pipelines fail.
+- **WHEN:** Planning extended station-blackout logistics for nuclear units running emergency diesel generators and portable FLEX pumps.
+- **WHY:** Every backup layer—on-site EDGs, portable diesel pumps, and external resupply trucks—depends on refined diesel fuel; a concurrent regional pipeline outage can exhaust commercial fuel deliveries across an entire region within days, severing resupply before grid restoration completes.
+- **PROOF:** Fault Margin ('What Happens to Nuclear Plants When the Power Grid Dies?') highlighting the 7-day federal EDG fuel guidance alongside the 2021 pipeline shutdown that cut ~45% of East Coast fuel for five days and ran gas stations dry across the Southeast. ([source](https://www.youtube.com/watch?v=HiP8Iof3NV8))
+
+### `GRID-111` — scada_alarm_stall_it_silo (`PRIMARY`)
+- **DON'T:** NEVER troubleshoot a hung control-room SCADA or alarm computer system in IT without immediately alerting live grid operators.
+- **WHEN:** Experiencing EMS/SCADA display freezes, infinite loops, or unacknowledged alarm queue stalls during active grid operations.
+- **WHY:** Control room operators rely on event-driven alarms rather than continuously watching every voltage and current trace; if IT investigates a silent alarm freeze without telling operators, operators drive blind—like watching a fuel gauge stuck on 'full'—missing consecutive line trips until cascade.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') reporting that FirstEnergy's alarm system stalled in an infinite loop at ~2:15 PM and IT staff knew and troubleshot it without notifying operators, leaving them blind during three line trips. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-132` — black_start_resource_designation (`PRIMARY`)
+- **DON'T:** DO NOT designate standard wind turbines or solar plants as primary blackstart sources unless specifically configured for 24/7 dispatch.
+- **WHEN:** Selecting and maintaining designated blackstart generation assets across a regional grid restoration plan.
+- **WHY:** Most wind and solar installations are not configured for blackstart operation and do not produce power 24/7, risking loss of cranking power before baseload plants can spin up and stabilize.
+- **PROOF:** Practical Engineering (Grady) in 'What Is A Black Start Of The Power Grid?': contrasts hydropower blackstart sources with wind turbines and solar plants, noting most are not set up for blackstart because they do not produce power 24/7. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-134` — black_start_islanding_sequence (`PRIMARY`)
+- **DON'T:** DO NOT attempt to re-energize an entire collapsed grid simultaneously instead of sequentially bootstrapping isolated islands.
+- **WHEN:** Restoring service after a region-wide blackout when only small blackstart generators (e.g., 12 MW gas units or hydro) are initially available.
+- **WHY:** Because it takes power to make power, trying to pick up a wide interconnected area at once exceeds limited blackstart capacity; restoration must step up card-by-card from small units to larger stations and then cities.
+- **PROOF:** Practical Engineering (Grady) in 'What Is A Black Start Of The Power Grid?': recounts the 1965 restoration starting from a single 12 MW gas generator in Southampton, NY to restart Long Island plants, then NYC, then 30 million customers, and demonstrates blackstarting individual islands. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
 ### `GRID-044` — energy_infrastructure_governance (`ENCYC`)
 - **DON'T:** DO NOT conceal adverse geological appraisals or dismiss danger signals to avoid halting hydroelectric reservoir filling.
 - **WHEN:** Public-works or monopoly utility oversight of major hydroelectric impoundments facing contested geotechnical warnings.
@@ -606,3 +858,11 @@
 - **WHEN:** Main phase of severe geomagnetic storms when enhanced ring currents weaken Earth's dayside magnetic field and solar wind pressure compresses the magnetopause inward.
 - **WHY:** Dayside field weakening and magnetopause compression shift auroral, GIC, ionospheric scintillation, and magnetic-compass disturbance regimes far equatorward of normal high-latitude boundaries, invalidating compass headings and mid-latitude risk exclusions.
 - **PROOF:** 1989 geomagnetic storm (aurorae observed as far south as Texas alongside Quebec power collapse) and Carrington Event (September 1859). ([source](https://en.wikipedia.org/wiki/Geomagnetic_storm))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+
+### `GRID-112` — control_room_dismissing_field_calls (`PRIMARY`)
+- **DON'T:** DO NOT dismiss repeated external phone reports of voltage swings and relay trips merely because local control-room displays show no alarms.
+- **WHEN:** Receiving urgent anomaly calls from neighboring plants, substations, or customers while control-room telemetry appears quiet.
+- **WHY:** Automation bias toward seemingly clean local screens hides silent EMS/SCADA telemetry or alarm failures; discounting corroborated field reports—such as neighboring power plants reporting bouncing transformer meters and relay trips—wastes the final minutes available for emergency load shedding before cascade.
+- **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') quoting call transcripts where FirstEnergy operators discounted low-voltage reports until a nearby nuclear plant warned repeatedly of bouncing meters, voltage spikes, relay trips, and imminent loss of survival. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
