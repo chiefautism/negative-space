@@ -1,9 +1,9 @@
-# Corporate Accounting & Tax Audits (`44` constraints)
+# Corporate Accounting & Tax Audits (`71` constraints)
 
 > WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
 
 ### `ACCT-040` — opex_to_capex_reclassification_fraud (`PRIMARY`)
 - **DON'T:** NEVER reclassify recurring operating costs that have historically been expensed as capital expenditures to disguise declining operating performance across fiscal quarters.
@@ -34,6 +34,168 @@
 - **WHEN:** When an audited registered broker-dealer maintains an interpartnership account or funds flow with a related unregistered investment vehicle and a commonly controlled investment advisor.
 - **WHY:** Auditing only the regulated broker-dealer while leaving the interpartnership account with an unregistered affiliate unexamined allows multi-entity fraudsters to conceal a Ponzi scheme across entity boundaries for over a decade (1996–2009) behind an unqualified audit opinion, exposing the auditor to § 10(b) and aiding-and-abetting litigation even where the pleaded audit omissions are ultimately characterized as negligent 'shoddy' auditing rather than scienter-level recklessness.
 - **PROOF:** Iowa Public Employees' Retirement System v. Deloitte & Touche LLP (S.D.N.Y. 2013-09-27, denying reconsideration of 919 F. Supp. 2d 321): Paul Greenwood and Stephen Walsh ran a multimillion-dollar Ponzi scheme (1996–2009) using registered broker-dealer WG Trading Company, LP (WGTC), registered investment advisor Westridge Capital Management, Inc. (WCM), and unregistered investment vehicle WG Trading Investors, L.P. (WGTI), while auditor Deloitte & Touche issued a clean opinion on WGTC without auditing the WGTC–WGTI interpartnership account. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-045` — debt_classification (`PRIMARY`)
+- **DON'T:** NEVER classify revolving credit borrowings as long-term debt when the credit agreement pairs a subjective acceleration clause with a traditional lock-box arrangement, even if stated maturity or automatic renewal extends beyond 12 months.
+- **WHEN:** Classifying revolving credit facility balances on the consolidated balance sheet where cash receipts sweep through a lock-box and the lender holds a subjective acceleration clause.
+- **WHY:** Under US GAAP (ASC 470-10-45-5), combining a subjective acceleration clause with a lock-box arrangement that automatically applies customer remittances to pay down the revolver makes the obligation effectively callable on demand, forcing short-term debt classification and triggering Item 4.02 non-reliance even when total liabilities, net income, equity, and cash flows are unchanged.
+- **PROOF:** Star Equity Holdings, Inc. (CIK 0000707388, Form 8-K filed 2021-03-29) restated all periods from March 31, 2019 onward after reclassifying its Sterling National Bank revolver (maturing March 2024) and EdgeBuilder/Glenbrook Gerber Finance revolver (automatic annual renewal) from long-term to short-term debt due to paired subjective acceleration clauses and lock-box requirements. ([source](https://www.sec.gov/Archives/edgar/data/707388/000092189521000879/form8k09271004_03302021.htm))
+
+### `ACCT-046` — equity_investment_measurement (`PRIMARY`)
+- **DON'T:** NEVER route unrealized gains or losses on equity securities into Other Comprehensive Income (OCI) instead of Net Income merely because the shares sit in a third-party trust account under a contractual sale lock-up.
+- **WHEN:** Accounting for mark-to-market fair value changes on equity investments subject to transfer lock-ups or held in third-party escrow/trust accounts under ASU 2016-01 (ASC 321 / Subtopic 825-10).
+- **WHY:** ASU 2016-01 eliminated available-for-sale OCI treatment for equity investments; contractual lock-ups and external trust custody do not exempt the investment from fair-value-through-net-income recognition, so booking unrealized swings to OCI misstates net income (loss) and forces an Item 4.02 restatement despite zero impact on cash or liquidity.
+- **PROOF:** Black Ridge Oil & Gas, Inc. (CIK 0001490161, Form 8-K filed 2020-05-15) restated its FY2019 Form 10-K and Q3 2019 Form 10-Q under ASU 2016-01 (Subtopic 825-10) after auditor M&K CPAS, PLLC determined that unrealized gains/losses on Allied Esports Entertainment, Inc. shares held in a Continental Stock trust account under lock-up until August 2020 had to be recognized in net income rather than OCI. ([source](https://www.sec.gov/Archives/edgar/data/1490161/000168316820001630/brog_8k.htm))
+
+### `ACCT-047` — cash_flow_statement_classification (`PRIMARY`)
+- **DON'T:** NEVER net losses on the disposal of assets against capital expenditure cash outflows in Investing Activities instead of adding those non-cash losses back in Operating Activities on the Statement of Cash Flows.
+- **WHEN:** Preparing the indirect-method Consolidated Statement of Cash Flows for a period containing fixed-asset disposals and capital expenditures.
+- **WHY:** A loss on disposal is a non-cash charge embedded in net income, not an investing cash inflow or CapEx reduction; subtracting it from investing CapEx outflows simultaneously understates investing cash outflows and overstates operating cash outflows (or understates operating cash inflows), triggering an Item 4.02 restatement even with zero impact on ending cash or the income statement.
+- **PROOF:** BRC Inc. (CIK 0001891101, Form 8-K filed 2024-03-06) declared non-reliance on its Q3 2023 Form 10-Q because reporting asset disposal losses as a reduction to capital expenditure cash outflows overstated cash used in operating activities and understated cash used in investing activities by $4.4 million for the nine months ended September 30, 2023. ([source](https://www.sec.gov/Archives/edgar/data/1891101/000114036124011734/ef20023446_8k.htm))
+
+### `ACCT-048` — cash_flow_noncash_capex (`PRIMARY`)
+- **DON'T:** NEVER apply unverified accrual-subtraction formulas for non-cash capital expenditures in the cash flow bridge without reconciling unpaid PP&E additions directly between Investing CapEx and Operating working capital.
+- **WHEN:** Adjusting Consolidated Statement of Cash Flows operating and investing sections for capital expenditures accrued in accounts payable or accrued liabilities at period end.
+- **WHY:** Miscalculating the change in unpaid capital expenditures fails to strip non-cash CapEx out of Investing Activities and misstates the Accounts Payable working-capital adjustment in Operating Activities by an equal and offsetting amount, distorting Operating Cash Flow and Free Cash Flow metrics while leaving total cash unchanged.
+- **PROOF:** BRC Inc. (CIK 0001891101, Form 8-K filed 2024-03-06) restated its Q3 2023 Form 10-Q cash flow statement after discovering that an incorrect calculation method for the non-cash portion of capital expenditures overstated cash used in operating activities and understated cash used in investing activities by approximately $2.3 million. ([source](https://www.sec.gov/Archives/edgar/data/1891101/000114036124011734/ef20023446_8k.htm))
+
+### `ACCT-049` — cash_flow_fx_reconciliation (`PRIMARY`)
+- **DON'T:** NEVER park unrealized foreign-exchange gains and losses inside the bottom 'Effect of exchange rate changes on cash' cash-flow line instead of reconciling them within 'Net cash flows used in operating activities'.
+- **WHEN:** Preparing consolidated statements of cash flows under the indirect method when subsidiaries or monetary balances generate unrealized foreign currency remeasurement gains or losses.
+- **WHY:** Only the translation effect of exchange rate changes on cash and cash equivalents held in foreign currencies belongs in the bottom cash-reconciliation line; non-cash unrealized FX transaction/remeasurement gains and losses included in net loss must be reversed inside Operating Activities, or Operating Cash Flow is materially misstated even though ending cash and the balance sheet are unaffected.
+- **PROOF:** SmartKem, Inc. (CIK 0001817760, Form 8-K filed 2022-08-15) issued an Item 4.02 non-reliance notice covering its FY2021 Form 10-K and Form 10-Qs from March 31, 2021 through March 31, 2022 because placing unrealized FX gains/losses in 'Effect of exchange rate changes on cash' instead of operating cash flows overstated net cash used in operating activities across every period. ([source](https://www.sec.gov/Archives/edgar/data/1817760/000110465922091420/tm2223484-1_8k.htm))
+
+### `ACCT-050` — consolidation_intercompany_eliminations (`PRIMARY`)
+- **DON'T:** NEVER skip intercompany elimination entries on the Consolidated Statement of Operations on the rationale that offsetting revenue and cost-of-sales errors leave Net Income and EPS unchanged.
+- **WHEN:** Consolidating parent and subsidiary income statements where entities buy and sell inventory or services across consolidated group members.
+- **WHY:** Materiality under SEC Staff Accounting Bulletin No. 99 is evaluated line-by-line and quantitatively/qualitatively on top-line revenue and gross margin metrics, not solely on bottom-line net income; failing to eliminate intra-group sales against cost of sales artificially inflates revenue and distorts gross margin percentages, forcing an Item 4.02 restatement.
+- **PROOF:** Coffee Holding Co., Inc. (CIK 0001007019, Form 8-K filed 2023-01-25) declared non-reliance on its FY2020 financial statements (included in its FY2021 Form 10-K) and filed a Form 10-K/A restatement after missed intercompany eliminations overstated both net sales and cost of sales by approximately $8.3 million, despite zero impact on net income, EPS, balance sheet, equity, or cash flows. ([source](https://www.sec.gov/Archives/edgar/data/1007019/000149315223002481/form8-k.htm))
+
+### `ACCT-051` — equity_issuance_costs (`PRIMARY`)
+- **DON'T:** NEVER capitalize or net general operating costs against equity proceeds as stock issuance costs when issuing convertible preferred stock.
+- **WHEN:** Allocating legal, advisory, or administrative expenditures incurred alongside a convertible preferred stock financing on interim or annual financial statements.
+- **WHY:** Only specific incremental costs directly attributable to a successful equity offering may reduce additional paid-in capital/proceeds; classifying ongoing or non-incremental expenses as issuance costs shifts period expenses off the income statement into equity, understating operating loss and triggering an Item 4.02 restatement despite zero change in cash.
+- **PROOF:** Titan Pharmaceuticals, Inc. (CIK 0000910267, Form 8-K filed 2024-04-01) issued an Item 4.02 non-reliance notice on its Q3 2023 Form 10-Q after year-end audit review revealed $406,000 had been inappropriately classified as equity issuance costs for Series AA Convertible Preferred Stock instead of operating expense for the three- and nine-month periods ended September 30, 2023. ([source](https://www.sec.gov/Archives/edgar/data/910267/000182912624002106/titanpharma_8k.htm))
+
+### `ACCT-052` — rd_prepaid_cutoff (`PRIMARY`)
+- **DON'T:** NEVER expense upfront vendor or clinical service payments immediately into R&D during quarterly closes without testing whether future economic benefits require Prepaid Asset capitalization.
+- **WHEN:** Recording R&D vendor retainers, clinical trial deposits, or advance service billings during interim quarterly closes before goods are delivered or services performed.
+- **WHY:** Cash disbursement does not govern expense recognition under accrual GAAP; expensing unconsumed advances front-loads R&D burn into earlier quarters and understates current/other assets on the balance sheet, forcing multi-quarter Item 4.02 restatements at year-end audit even when ending cash is identical.
+- **PROOF:** Annovis Bio, Inc. (CIK 0001477845, Form 8-K filed 2023-03-06) declared non-reliance on all three 2022 Form 10-Q filings (March 31, June 30, and September 30, 2022) after its year-end close revealed material amounts had been expensed as R&D that should have been classified as prepaid assets and other assets. ([source](https://www.sec.gov/Archives/edgar/data/1477845/000110465923029078/tm238624d1_8k.htm))
+
+### `ACCT-053` — investment_impairment_timing (`PRIMARY`)
+- **DON'T:** NEVER defer an investment impairment charge to the current fiscal year when investee financial deterioration and growth shortfalls already evidenced impairment in an earlier audited period.
+- **WHEN:** Evaluating an equity or cost-method investment for impairment after observing slower-than-expected growth or financial distress at the investee.
+- **WHY:** Recording a catch-up impairment in the period management finally writes off the asset violates period cutoff when objective indicators of other-than-temporary impairment existed earlier, corrupting both the historical year's earnings and the current year's earnings (creating a false swing across periods) and triggering a material weakness and Item 4.02 restatement.
+- **PROOF:** Central Vermont Public Service Corp (CIK 0000018808, Form 8-K filed 2006-03-14) had to restate its FY2004 Form 10-K and revise its 2005 earnings release after determining that its subsidiary Eversant's Q4 2005 impairment of its remaining $1.4 million investment in The Home Service Store, Inc. ($0.8 million after-tax) should have been recorded in 2002, shifting $0.8 million of earnings from 2002 to 2005. ([source](https://www.sec.gov/Archives/edgar/data/18808/000001880806000036/fnl8k.htm))
+
+### `ACCT-054` — balance_sheet_and_cash_flow_classification (`PRIMARY`)
+- **DON'T:** NEVER dismiss long-term-to-short-term debt and deferred-tax balance sheet reclassifications or investing cash-flow misclassifications as immaterial solely because debt covenants remain unbroken.
+- **WHEN:** Assessing materiality of current-versus-noncurrent debt, deferred tax, and available-for-sale securities cash flow misclassifications across comparative 10-K periods.
+- **WHY:** Working capital ratios, current liquidity metrics, and investing cash flow composition are primary decision inputs for investors independent of technical loan-covenant default thresholds; shifting $10.8M+ between long-term and short-term obligations distorts liquidity analysis and mandates restatement alongside material weakness disclosure.
+- **PROOF:** Central Vermont Public Service Corp (CIK 0000018808, Form 8-K filed 2006-03-14) restated its 2004 balance sheet and 2003-2004 cash flow statements to reclassify $10.8 million of long-term debt to short-term, ~$3.0 million of deferred income taxes from long-term to short-term, and available-for-sale securities within investing cash flows, even after determining debt covenants were unaffected. ([source](https://www.sec.gov/Archives/edgar/data/18808/000001880806000036/fnl8k.htm))
+
+### `ACCT-055` — lease_accounting_asc842 (`PRIMARY`)
+- **DON'T:** NEVER omit right-of-use (ROU) assets and corresponding lease liabilities for operating office leases from the year-end balance sheet under ASC 842.
+- **WHEN:** Closing annual or interim financial statements under ASC 842 while occupying leased office or commercial space under a multi-period lease agreement.
+- **WHY:** Leaving operating lease commitments off-balance-sheet understates both total assets (ROU asset) and total liabilities (lease liability) and invalidates MD&A liquidity and contractual-obligation disclosures, forcing an Item 4.02 restatement even though operating cash flows and cash balances are unaffected.
+- **PROOF:** Veroni Brands Corp. (CIK 0001693690, Form 8-K filed 2021-08-19) was advised by auditor M&K CPA, PLLC to restate its FY2019 Form 10-K and Q1 2020 Form 10-Q after failing to record the right-of-use asset and lease liability for its office lease at 2275 Half Day Road in 2019. ([source](https://www.sec.gov/Archives/edgar/data/1693690/000149315221020659/form8-k.htm))
+
+### `ACCT-056` — debt_to_equity_conversion_cutoff (`PRIMARY`)
+- **DON'T:** NEVER book the conversion of a convertible promissory note into common stock in the prior fiscal year before the legal conversion event actually occurs in the subsequent period.
+- **WHEN:** Recording debt extinguishments or promissory note conversions into common shares near fiscal year-end or quarter-end.
+- **WHY:** Backdating a subsequent-period debt-to-equity conversion into the prior balance sheet date prematurely extinguishes notes payable and artificially inflates stockholders' equity and share count as of year-end, distorting solvency and leverage ratios across both the prior 10-K and subsequent 10-Q.
+- **PROOF:** Veroni Brands Corp. (CIK 0001693690, Form 8-K filed 2021-08-19) restated its FY2019 Form 10-K and Q1 2020 Form 10-Q because it erroneously recorded the conversion of a promissory note into common stock in 2019 when the conversion actually took place in early 2020. ([source](https://www.sec.gov/Archives/edgar/data/1693690/000149315221020659/form8-k.htm))
+
+### `ACCT-057` — loan_system_cutover_controls (`PRIMARY`)
+- **DON'T:** NEVER go live with a new loan management system across quarterly closes without parallel-testing the allowance for bad debts and uncollectible-interest calculation rules against legacy accounting outputs.
+- **WHEN:** Migrating consumer credit or installment-loan subledgers to a new loan management system during an active SEC reporting year.
+- **WHY:** Defects in subledger uncollectible-interest reversal and bad-debt allowance formulas simultaneously corrupt top-line finance-charge revenue and bad-debt expense across multiple interim periods, forcing Item 4.02 non-reliance on previously issued 10-Qs and earnings releases even when cash flow statements are unaffected.
+- **PROOF:** Conn's, Inc. (CIK 0001223389, Form 8-K filed 2020-04-14) declared Item 4.02 non-reliance on its three- and nine-month interim financials ended October 31, 2019 after year-end close with Ernst & Young LLP uncovered errors in finance charges/other revenues and provision for bad debts caused by an allowance-for-bad-debts and uncollectible-interest bug in its newly implemented loan management system. ([source](https://www.sec.gov/Archives/edgar/data/1223389/000122338920000015/a8-k13120earningsrelease.htm))
+
+### `ACCT-058` — sec_filing_audit_compliance (`PRIMARY`)
+- **DON'T:** NEVER file required year-end annual financial statements marked as unaudited or without completed audit sign-off, regardless of filing-deadline pressure.
+- **WHEN:** Submitting annual Form 10-K or year-end financial statements required under Exchange Act reporting rules.
+- **WHY:** Year-end financial statements lacking required independent audit examination are legally deficient under SEC reporting rules and cannot be relied upon by investors, automatically signaling a material weakness in disclosure controls and internal control over financial reporting (ICFR) and mandating Item 4.02 non-reliance and amended filings.
+- **PROOF:** Vortex Blockchain Technologies, Inc. (CIK 0001577882, Form 8-K filed 2020-06-22) was advised by M&K CPAS, PLLC to restate reports covering December 31, 2018 through December 31, 2019 because required audited year-end reports had been erroneously filed as unaudited alongside misclassified depreciable assets and equity, resulting in ineffective ICFR and disclosure controls. ([source](https://www.sec.gov/Archives/edgar/data/1577882/000157788220000014/vortex8knonreliance_8k.htm))
+
+### `ACCT-059` — convertible_debt_derivatives (`PRIMARY`)
+- **DON'T:** NEVER omit fair-value measurement and separate classification for warrants and embedded derivative features on convertible debt on the assumption that non-cash adjustments leave cash and total assets untouched.
+- **WHEN:** Accounting for convertible debt issuances that include attached warrants or embedded conversion/redemption features requiring bifurcation and fair-value measurement under ASC 815 / ASC 480.
+- **WHY:** Failing to bifurcate and mark warrants and embedded derivatives to fair value misstates debt discount amortization, derivative liabilities, stockholders' equity, and non-operating fair-value gain/loss in the income statement; zero impact on cash or total assets does not prevent materiality or an Item 4.02 restatement alongside a material weakness in disclosure controls.
+- **PROOF:** iCoreConnect Inc. (CIK 0001906133, Form 8-K filed 2025-05-30) declared Item 4.02 non-reliance on its September 30, 2024 Form 10-Q after audit discussions with Marcum LLP confirmed it had to restate to fair-value and classify warrant and embedded derivative features on its convertible debt, even though cash, cash equivalents, and total assets were unchanged. ([source](https://www.sec.gov/Archives/edgar/data/1906133/000147793225004246/icct_8k.htm))
+
+### `ACCT-060` — spac_temporary_equity_classification (`PRIMARY`)
+- **DON'T:** NEVER classify any portion of SPAC IPO or overallotment redeemable common stock as permanent equity based on a charter's $5,000,001 minimum net tangible assets threshold.
+- **WHEN:** Accounting for SPAC public common stock subject to possible redemption upon future events outside the issuer's control under ASC 480-10-S99.
+- **WHY:** Because redemption is triggered by events outside the SPAC's control, ASC 480-10-S99 requires 100% of redeemable shares to be carried in temporary equity at redemption value; excluding a charter net-tangible-asset slice misstates permanent vs. mezzanine equity, APIC, and accumulated deficit, invalidating the IPO balance sheet and subsequent 10-Qs.
+- **PROOF:** Global Consumer Acquisition Corp (CIK 0001846288, SEC Form 8-K filed 2021-11-24) restated its June 28, 2021 balance sheet and June 30, 2021 Form 10-Q after initially carving out permanent equity under its $5,000,001 charter threshold instead of recording all redeemable shares in temporary equity against APIC, accumulated deficit, and common stock. ([source](https://www.sec.gov/Archives/edgar/data/1846288/000110465921143642/tm2133749d1_8ka.htm))
+
+### `ACCT-061` — spac_eps_allocation (`PRIMARY`)
+- **DON'T:** NEVER reclassify SPAC redeemable common shares from permanent equity to temporary equity without recalculating and reallocating net income or loss in EPS across share classes.
+- **WHEN:** Restating or adjusting balance sheet equity classification between permanent equity and ASC 480-10-S99 temporary equity for redeemable SPAC shares.
+- **WHY:** Changing redeemable common stock to temporary equity alters the contractual participation rights and two-class/proportional earnings allocation mechanics; leaving historical EPS unadjusted leaves reported net income or loss per share misallocated across classes even though net income itself did not change.
+- **PROOF:** Global Consumer Acquisition Corp (CIK 0001846288, SEC Form 8-K filed 2021-11-24) was forced to restate its earnings per share calculation to allocate net income (loss) proportionally evenly in connection with reclassifying its redeemable common stock to temporary equity. ([source](https://www.sec.gov/Archives/edgar/data/1846288/000110465921143642/tm2133749d1_8ka.htm))
+
+### `ACCT-062` — spv_debt_omission (`PRIMARY`)
+- **DON'T:** NEVER omit a subsidiary or special-purpose vehicle note obligation from consolidated liabilities when its governing agreement or amendment establishes a prior effective interest accrual date.
+- **WHEN:** Consolidating SPVs or executing debt amendments where contractual interest accrual dates back to an earlier fiscal period.
+- **WHY:** Effective interest commencement signals an existing substantive obligation in that prior period; omitting the SPV note understates consolidated debt and accrued interest expense across all intervening audited periods and invalidates registration statement financials under Item 4.02.
+- **PROOF:** Allarity Therapeutics, Inc. (ALLR, CIK 0001860657, SEC Form 8-K filed 2022-04-18) concluded that a note accruing interest effective April 6, 2018 should have been recorded as a liability of OV-SPV2 in 2018, forcing restatement of its 2019 and 2020 audited financials in its Form S-1 and triggering an additional ICFR material weakness. ([source](https://www.sec.gov/Archives/edgar/data/1860657/000121390022020426/ea158533-8k_allarity.htm))
+
+### `ACCT-063` — deferred_tax_valuation_allowance (`PRIMARY`)
+- **DON'T:** NEVER understate the valuation allowance against deferred tax assets arising from net operating losses without robust positive realizability evidence.
+- **WHEN:** Evaluating recoverability of deferred tax assets (DTAs) from net operating losses (NOLs) in loss-making entities during annual audits or Form S-1 filings.
+- **WHY:** Over-optimistic DTA realizability assumptions leave the valuation allowance too low, artificially inflating net deferred tax assets and understating income tax expense; once audit scrutiny overturns the forecast, multi-year audited financial statements become non-reliant and ICFR fails.
+- **PROOF:** Allarity Therapeutics, Inc. (ALLR, CIK 0001860657, SEC Form 8-K filed 2022-04-18) determined that its valuation allowance on deferred tax assets relating to net operating losses was understated in 2019 and 2020, contributing to non-reliance on two years of audited consolidated financial statements. ([source](https://www.sec.gov/Archives/edgar/data/1860657/000121390022020426/ea158533-8k_allarity.htm))
+
+### `ACCT-064` — warrant_liability_materiality (`PRIMARY`)
+- **DON'T:** NEVER treat equity-versus-liability misclassification of warrants measured at fair value as immaterial solely because cash, marketable securities, and cash runway are unaffected.
+- **WHEN:** Evaluating materiality of misclassified equity-linked warrants that require mark-to-market liability remeasurement at each balance sheet date.
+- **WHY:** Non-cash mark-to-market swings on liability-classified warrants directly distort total liabilities, shareholders' equity, and non-operating fair-value gain/loss on the income statement; zero impact on cash or liquidity runway does not prevent an Item 4.02 non-reliance determination across every affected 10-K and 10-Q.
+- **PROOF:** Unity Biotechnology, Inc. (UBX, CIK 0001463361, SEC Form 8-K filed 2024-03-20) had to restate five periods (FY 2022 Form 10-K and Q3 2022, Q1 2023, Q2 2023, Q3 2023 Form 10-Qs) because August 2022 warrants were misclassified as equity rather than fair-value liabilities, even though cash balances and Q3 2025 cash runway were completely unchanged. ([source](https://www.sec.gov/Archives/edgar/data/1463361/000095017024034175/ubx-20240319.htm))
+
+### `ACCT-065` — stock_award_timing_and_disclosures (`PRIMARY`)
+- **DON'T:** NEVER issue interim Form 10-Q financial statements with unverified stock award grant timing or valuation inputs or omit required stock option disclosures.
+- **WHEN:** Preparing quarterly Form 10-Q financial statements and footnotes for periods containing new or modified equity-based compensation awards.
+- **WHY:** Incorrect grant-date timing alters the underlying fair-value measurement date for stock-based compensation expense, while omitted option disclosures violate GAAP footnote completeness; together they render interim filings materially misleading and perpetuate ICFR material weaknesses.
+- **PROOF:** PreAxia Health Care Payment Systems Inc. (PAXH, CIK 0001350156, SEC Form 8-K filed 2026-04-21) declared non-reliance on its Q1 Form 10-Q for the three months ended August 31, 2025 due to material errors in stock award valuation and timing plus missing option disclosures, continuing its reported material weakness in ICFR. ([source](https://www.sec.gov/Archives/edgar/data/1350156/000107997326000518/paxh_8k.htm))
+
+### `ACCT-066` — sec_filing_delisting_cascade (`PRIMARY`)
+- **DON'T:** NEVER rely on a Form 12b-25 late-filing notice to protect exchange listing compliance when an open Item 4.02 accounting review prevents timely Form 10-Q filing.
+- **WHEN:** Managing SEC periodic reporting deadlines while an Item 4.02 non-reliance review or restatement investigation remains unresolved at quarter-end.
+- **WHY:** Form 12b-25 grants only a brief fixed extension (5 calendar days for a 10-Q), which forensic accounting reviews routinely exceed; missing the extended deadline automatically breaches exchange timely-filing covenants (e.g., Nasdaq Rule 4310(c)(14)) and forces delisting deficiency notices and extension hearings.
+- **PROOF:** Ixia (CIK 0001120295, SEC Form 8-K filed 2006-11-13) disclosed that its ongoing Item 4.02(a) accounting review prevented filing its Q3 2006 Form 10-Q by November 9, 2006 or even within the Form 12b-25 grace window ending November 14, 2006, triggering anticipated Nasdaq Marketplace Rule 4310(c)(14) delisting proceedings. ([source](https://www.sec.gov/Archives/edgar/data/1120295/000095012406006799/v25163e8vk.htm))
+
+### `ACCT-067` — billing_code_revenue_controls (`PRIMARY`)
+- **DON'T:** NEVER transition medical or diagnostic billing to a new billing code without re-engineering and testing revenue recognition and liability accrual controls for the new billing mechanics.
+- **WHEN:** Implementing new healthcare/diagnostic billing practices or transitioning assays to a new Proprietary Laboratory Analyses (PLA) code.
+- **WHY:** A billing code change alters payer reimbursement rates, collection expectations, and refund/payback obligations; legacy revenue recognition controls lack the precision to capture revised variable consideration and payer liabilities, simultaneously inflating AR/revenue and suppressing other liabilities.
+- **PROOF:** Exagen Inc. (XGN, CIK 0001274737, SEC Form 8-K filed 2022-11-14) overstated revenue by $1.4 million and accounts receivable by $0.9 million while understating other liabilities by $0.5 million in its June 30, 2022 Form 10-Q due to inadequate control precision during its transition to the PLA billing code for AVISE CTD. ([source](https://www.sec.gov/Archives/edgar/data/1274737/000127473722000070/exdx-20221114.htm))
+
+### `ACCT-068` — multi_offering_warrant_classification (`PRIMARY`)
+- **DON'T:** NEVER default warrants issued across heterogeneous equity offerings to permanent equity classification without per-issuance liability and fair-value remeasurement testing.
+- **WHEN:** Accounting for warrants bundled into repeated common public offerings and preferred registered direct offerings across multiple quarters.
+- **WHY:** Different offering structures introduce distinct settlement, anti-dilution, or fundamental-transaction clauses that preclude equity classification; applying a blanket equity template across deals causes compounding balance-sheet and fair-value remeasurement errors across consecutive 10-Ks and 10-Qs.
+- **PROOF:** Agile Therapeutics Inc. (AGRX, CIK 0001261249, SEC Form 8-K filed 2023-02-27) had to restate FY 2021 and Q1-Q3 2022 financial statements after improperly recording warrants as equity across three distinct offerings: an October 2021 common stock public offering, a March 2022 preferred stock registered direct offering, and a July 2022 common stock public offering. ([source](https://www.sec.gov/Archives/edgar/data/1261249/000155837023002116/agrx-20230223x8k.htm))
+
+### `ACCT-069` — subsidiary_rollforward_tieout (`PRIMARY`)
+- **DON'T:** NEVER finalize or file interim Form 10-Q financial statements when a subsidiary's trial balance undistributed profits roll-forward fails to reconcile to the prior audited year-end balance.
+- **WHEN:** Consolidating foreign or operating subsidiaries' interim trial balances following the close of an audited fiscal year.
+- **WHY:** If a subsidiary's beginning retained earnings/undistributed profits do not tie exactly to the prior audited ending balance, prior-period adjustments, unposted audit entries, or local ledger drift leak into current-year equity and operations, corrupting both the balance sheet and statement of operations.
+- **PROOF:** Fortune Valley Treasures, Inc. (FVTI, CIK 0001626745, SEC Form 8-K filed 2025-01-13) declared non-reliance on its March 31, 2024 and June 30, 2024 Form 10-Qs after discovering trial balance discrepancies including an undistributed profits mismatch at subsidiary Dongguan Fusheng Drinking Water Co., Ltd. relative to December 31, 2023 audited ending balances. ([source](https://www.sec.gov/Archives/edgar/data/1626745/000149315225001916/form8-k.htm))
+
+### `ACCT-070` — lease_straightline_cutoff (`PRIMARY`)
+- **DON'T:** NEVER recognize full monthly lease revenue or expense direct costs upfront in the billing month for mid-month leases solely because early termination does not entitle the lessee to a refund.
+- **WHEN:** Recognizing revenue and direct costs on month-to-month equipment leases commencing throughout a calendar month under ASC 840 or ASC 842.
+- **WHY:** Contractual entitlement to the full monthly payment regardless of early termination does not accelerate the lease service period; both ASC 840 and ASC 842 mandate straight-line (daily pro-rata) recognition of lease revenue and matching deferral of direct costs across month-end.
+- **PROOF:** Viemed Healthcare, Inc. (VMD, CIK 0001729149, SEC Form 8-K filed 2020-03-03) restated its Q2 and Q3 2019 financial statements after recognizing full monthly durable medical equipment rental revenue in the billing month instead of deferring and recognizing both net revenues and associated direct costs on a daily pro-rata (straight-line) basis under ASC 840 and ASC 842. ([source](https://www.sec.gov/Archives/edgar/data/1729149/000172914920000002/form8-kq42019earningsrelea.htm))
+
+### `ACCT-071` — immaterial_policy_drift (`PRIMARY`)
+- **DON'T:** NEVER leave a flawed revenue cutoff or accrual policy uncorrected merely because its cumulative misstatement was immaterial in prior reporting periods.
+- **WHEN:** Reviewing recurring revenue or expense cutoff exceptions that passed materiality thresholds in earlier quarters or fiscal years.
+- **WHY:** An accounting policy error that stays below quantitative materiality at lower volume or steady growth silently compounds; as lease volume or mid-month billing timing shifts, the exact same unfixed policy breaches materiality and forces a formal Item 4.02 non-reliance restatement.
+- **PROOF:** Viemed Healthcare, Inc. (VMD, CIK 0001729149, SEC Form 8-K filed 2020-03-03) noted that its improper full-month billing recognition for mid-month leases caused immaterial errors across Q1-Q3 2018, FY 2018, and Q1 2019 before escalating into a material Item 4.02 restatement for Q2 and Q3 2019. ([source](https://www.sec.gov/Archives/edgar/data/1729149/000172914920000002/form8-kq42019earningsrelea.htm))
 
 ### `ACCT-001` — audit_cutoff_forensics (`ENCYC`)
 - **DON'T:** DO NOT rely on point-in-time published balance-sheet snapshots to verify deleveraging without auditing post-publication cash borrowings and repurchases of recently "sold" assets.

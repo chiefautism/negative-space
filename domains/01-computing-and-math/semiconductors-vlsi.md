@@ -1,9 +1,9 @@
-# Semiconductors, VLSI & ASIC Tape-Out (`87` constraints)
+# Semiconductors, VLSI & ASIC Tape-Out (`88` constraints)
 
 > CDC metastability, hold-time violations, antenna effect, electromigration & yield  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (68)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
 
 ### `VLSI-008` — gpu_fault_modeling (`PRIMARY`)
 - **DON'T:** Do NOT model GPU Silent Data Corruption or validate hardware resilience using single-bit-flip fault injection alone.
@@ -256,6 +256,12 @@
 - **WHEN:** When sizing copper trace widths for sustained current (e.g., 400 mA) via IPC ampacity nomographs inside elevated-ambient enclosures such as 80 C.
 - **WHY:** Because copper conductor temperature must not exceed 105 C, an 80 C ambient leaves less than 25 C of allowable self-heating (105 C - 80 C), requiring the 20 C rise curve and wider traces; sizing from a higher delta-T curve pushes total trace temperature past the 105 C ceiling.
 - **PROOF:** electronics.SE question "Standard PCB trace widths?" (+52 answer applying the IPC nomograph at 80 C ambient to cap allowable rise under 25 C via the 20 C curve) ([source](https://electronics.stackexchange.com/questions/5403/standard-pcb-trace-widths))
+
+### `VLSI-088` — bga_packaging_thermal_cycling (`PRIMARY`)
+- **DON'T:** NEVER rigidly couple a low-CTE silicon chip package to a higher-CTE PCB solely through uncompliant BGA solder balls across high power-cycling regimes.
+- **WHEN:** When designing or selecting ball grid array (BGA) semiconductor packages for devices subject to repeated power-on heating and power-off cooling thermal cycles.
+- **WHY:** Because the embedded silicon chip gives the chip package a lower coefficient of thermal expansion (CTE) than the host printed circuit board (PCB), repeated heating and cooling causes the package and PCB to expand at significantly different rates, wrenching the intervening solder balls out of shape and back until solder ball failure breaks electrical and mechanical connections and fails the device.
+- **PROOF:** Tessera, Inc. v. Micron Technology, Inc. (E.D. Tex. Mar. 22, 2006), construing U.S. Patent Nos. 5,679,977, 5,852,326, 6,133,627, 6,433,419, and 6,465,893 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `VLSI-001` — clock_domain_crossing (`ENCYC`)
 - **DON'T:** NEVER connect a single-bit or multi-bit signal directly from one clock domain to another without synchronizing it to the destination clock domain.

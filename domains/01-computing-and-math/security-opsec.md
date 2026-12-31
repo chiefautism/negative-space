@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`208` constraints)
+# Cybersecurity, AppSec & OpSec (`308` constraints)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (196)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (282)
 
 ### `SEC-001` — access_control (`PRIMARY`)
 - **DON'T:** Do not conflate authentication with authorization or assume an authenticated user is permitted to invoke every reachable resource or action.
@@ -1097,6 +1097,522 @@
 - **WHY:** Unterminated or strategically placed comment delimiters cause downstream clients to misparse comments as active fields or commands, bypassing warnings or executing unintended actions.
 - **PROOF:** CWE-151 / CVE-2002-0001 (command execution from unterminated address-list comment), CVE-2004-0162, & CVE-2004-1686 ([source](https://cwe.mitre.org/data/definitions/151.html))
 
+### `SEC-223` — microarchitectural_state_cleanup (`PRIMARY`)
+- **DON'T:** NEVER assume microcode assists or speculative loads leave CPU buffers clean
+- **WHEN:** Running multi-tenant or privilege-separated workloads on speculative CPUs
+- **WHY:** Residual microarchitectural state from speculative load value injection persists across execution boundaries and leaks sensitive data through timing side-channels.
+- **PROOF:** CWE-1342 / CVE-2020-0551 (Load Value Injection speculative execution side-channel) ([source](https://cwe.mitre.org/data/definitions/1342.html))
+
+### `SEC-224` — supply_chain_eol_components (`PRIMARY`)
+- **DON'T:** DO NOT ship products containing end-of-support third-party components
+- **WHEN:** Integrating external subsystems into network-exposed appliances or IoT devices
+- **WHY:** Unmaintained dependencies cannot receive security updates when downstream command-injection flaws emerge, leaving deployed fleets permanently exposed to botnet compromise.
+- **PROOF:** CWE-1357 / CVE-2020-9054 (NAS OS command injection on end-of-support devices) ([source](https://cwe.mitre.org/data/definitions/1357.html))
+
+### `SEC-225` — downstream_control_neutralization (`PRIMARY`)
+- **DON'T:** NEVER forward unescaped terminal escapes or protocol markers to downstream sinks
+- **WHEN:** Logging untrusted input or passing upstream fields to mail or shell interpreters
+- **WHY:** Downstream parsers and terminals treat unneutralized control sequences, MIME headers, or redirection symbols as active commands rather than inert text data.
+- **PROOF:** CWE-138 / CVE-2003-0020 (terminal escape sequences in logs), CVE-2001-0677, CVE-2000-0703 ([source](https://cwe.mitre.org/data/definitions/138.html))
+
+### `SEC-226` — physical_fault_injection_hardening (`PRIMARY`)
+- **DON'T:** NEVER rely on software checks alone for secure boot without anti-glitch hardware
+- **WHEN:** Enforcing boot integrity or protecting eFuse secrets on physically accessible hardware
+- **WHY:** Artificially induced voltage or clock faults disrupt instruction execution flow, allowing physical attackers to skip verification branches and read protected secrets.
+- **PROOF:** CWE-1384 / CVE-2019-17391 (secure boot bypass and eFuse read via missing anti-glitch protection) ([source](https://cwe.mitre.org/data/definitions/1384.html))
+
+### `SEC-227` — websocket_origin_validation (`PRIMARY`)
+- **DON'T:** NEVER omit strict Origin validation or use substring checks on WebSockets
+- **WHEN:** Exposing authenticated WebSocket endpoints including localhost developer services
+- **WHY:** Browsers attach ambient credentials to cross-site WebSocket handshakes; missing or substring-based Origin checks permit Cross-Site WebSocket Hijacking.
+- **PROOF:** CWE-1385 / CVE-2018-6651 (substring Origin bypass), CVE-2020-25095, CVE-2018-14730 ([source](https://cwe.mitre.org/data/definitions/1385.html))
+
+### `SEC-228` — windows_junction_toctou (`PRIMARY`)
+- **DON'T:** NEVER let privileged Windows services follow unverified junctions or mount points
+- **WHEN:** Performing file reads, writes, or deletions as SYSTEM in user-accessible directories
+- **WHY:** Low-privilege users can interpose directory junctions or hard links during temporary-file races, redirecting privileged file operations outside the intended sphere.
+- **PROOF:** CWE-1386 / CVE-2021-26426 (SYSTEM deletion via junction), CVE-2020-0863, CVE-2019-1161 ([source](https://cwe.mitre.org/data/definitions/1386.html))
+
+### `SEC-229` — mixed_radix_ip_parsing (`PRIMARY`)
+- **DON'T:** DO NOT assume decimal-only parsing when validating zero-prefixed numeric inputs
+- **WHEN:** Validating IPv4 strings or numeric identifiers before ACL checks or outbound fetches
+- **WHY:** Parser mismatches between decimal validators and octal-interpreting network stacks allow zero-prepended addresses to evade access controls and trigger SSRF.
+- **PROOF:** CWE-1389 / CVE-2021-29921 (Python stdlib SSRF), CVE-2021-28918, CVE-2021-29662 ([source](https://cwe.mitre.org/data/definitions/1389.html))
+
+### `SEC-230` — authentication_bypass_logic (`PRIMARY`)
+- **DON'T:** NEVER validate login identities with unanchored regexes or skip MFA under SSO
+- **WHEN:** Integrating OAuth/CAS identity providers or custom token authentication flows
+- **WHY:** Unanchored email regexes allow unintended identity matches, while skipping second-factor checks for federated logins or using predictable timestamps collapses auth guarantees.
+- **PROOF:** CWE-1390 / CVE-2022-30034 (unanchored OAuth email regex), CVE-2022-35248, CVE-2024-48445 ([source](https://cwe.mitre.org/data/definitions/1390.html))
+
+### `SEC-231` — cryptographic_prng_fallback (`PRIMARY`)
+- **DON'T:** NEVER fall back silently to Math.random() or deterministic seeds for secrets
+- **WHEN:** Generating cryptographic keys, wallet seeds, or utility passwords in software
+- **WHY:** Replacing failed CSPRNG calls with low-entropy or deterministic generators instead of failing closed yields predictable credentials and colliding keys.
+- **PROOF:** CWE-1391 / REF-1374 (JS crypto wallet Math.random() fallback), CVE-2022-29965 ([source](https://cwe.mitre.org/data/definitions/1391.html))
+
+### `SEC-232` — default_secret_fallbacks (`PRIMARY`)
+- **DON'T:** DO NOT fall back to hardcoded default secrets when environment variables are unset
+- **WHEN:** Bootstrapping session cookies, signing keys, or admin interfaces from configuration
+- **WHY:** Silent fallback to public default keys or cookies lets unauthenticated attackers forge valid sessions or claim admin access whenever deployment config is omitted.
+- **PROOF:** CWE-1392 / CVE-2021-41192 (default secret/cookie fallback when env vars unset), CVE-2022-30270 ([source](https://cwe.mitre.org/data/definitions/1392.html))
+
+### `SEC-233` — shared_static_crypto_keys (`PRIMARY`)
+- **DON'T:** NEVER embed shared static private keys or default SSH keys across installations
+- **WHEN:** Provisioning appliances, cluster managers, or TLS/SSH endpoints at build time
+- **WHY:** Extracting one static master, TLS private, or authorized SSH key from a single image compromises traffic confidentiality or root access across every deployed unit.
+- **PROOF:** CWE-1394 / CVE-2010-2306 (shared static SSL keys), CVE-2018-3825, CVE-2016-1561 ([source](https://cwe.mitre.org/data/definitions/1394.html))
+
+### `SEC-234` — record_delimiter_injection (`PRIMARY`)
+- **DON'T:** NEVER concatenate user fields into delimited records without neutralizing separators
+- **WHEN:** Serializing structured user attributes or privilege fields into flat text records
+- **WHY:** Embedded field separators, whitespace, or line breaks cause downstream parsers to split one value into extra records or elevated privilege fields.
+- **PROOF:** CWE-140 / CVE-2003-0307 (field separator privilege injection), CVE-2001-0527, CVE-2000-0293 ([source](https://cwe.mitre.org/data/definitions/140.html))
+
+### `SEC-235` — insecure_resource_initialization (`PRIMARY`)
+- **DON'T:** DO NOT initialize security registers or library paths from writable locations
+- **WHEN:** Initializing hardware protection buses or loading runtime localization assets
+- **WHY:** Fault injection during flash-backed register initialization or hard-coded user-writable paths leaves memory buses unprotected or exposes lookups to untrusted search-path spoofing.
+- **PROOF:** CWE-1419 / CVE-2020-27211 (memory bus protection init), CVE-2023-25815 (C:\ search path) ([source](https://cwe.mitre.org/data/definitions/1419.html))
+
+### `SEC-236` — transient_execution_covert_channels (`PRIMARY`)
+- **DON'T:** NEVER rely on architectural branch checks alone to guard secrets during speculation
+- **WHEN:** Executing sensitive memory reads near conditional branches or self-modifying code
+- **WHY:** Branch mispredictions and machine clears transiently execute forbidden operations on sensitive data, leaving observable covert-channel footprints before rollback.
+- **PROOF:** CWE-1420 / CVE-2017-5753 (conditional branch), CVE-2021-0089 (machine clear), CVE-2022-0002 ([source](https://cwe.mitre.org/data/definitions/1420.html))
+
+### `SEC-237` — microarchitectural_transient_execution (`PRIMARY`)
+- **DON'T:** NEVER assume faults or aborts block transient loads from forwarding stale data
+- **WHEN:** When CPU microcode assists, faults, or fast store forwarding occur across security domains
+- **WHY:** Faulting or predicted transient loads can forward stale or wrong store data to dependent instructions, leaking victim secrets via covert channels.
+- **PROOF:** CWE-1422, CVE-2020-0551, CVE-2020-8698 ([source](https://cwe.mitre.org/data/definitions/1422.html))
+
+### `SEC-238` — microarchitectural_predictor_isolation (`PRIMARY`)
+- **DON'T:** NEVER share branch or return predictor state across privilege or VM boundaries
+- **WHEN:** When executing across process, kernel, or VM boundaries on CPUs with shared BTB, BHB, or RSB
+- **WHY:** Untrusted code can train shared indirect branch history or cause RSB underflows to steer victim transient execution past barriers and leak secrets.
+- **PROOF:** CWE-1423, CVE-2017-5754, CVE-2022-0001, CVE-2022-29901 ([source](https://cwe.mitre.org/data/definitions/1423.html))
+
+### `SEC-239` — genai_output_validation (`PRIMARY`)
+- **DON'T:** NEVER render or execute generative AI outputs relying solely on input validation
+- **WHEN:** When integrating LLM or ML model responses into browser DOMs or privileged sinks
+- **WHY:** Input checks do not constrain stochastic model outputs, allowing unescaped generated markup or commands to trigger downstream XSS or policy bypasses.
+- **PROOF:** CWE-1426, CVE-2024-3402 ([source](https://cwe.mitre.org/data/definitions/1426.html))
+
+### `SEC-240` — llm_prompt_isolation (`PRIMARY`)
+- **DON'T:** NEVER concatenate untrusted external data directly into privileged LLM prompt directives
+- **WHEN:** When an LLM pipeline ingests user text, emails, or RAG context alongside tool-calling or code-gen prompts
+- **WHY:** Models lack native separation between system directives and data, letting untrusted input override control flow to trigger SSRF, RCE, or prompt leakage.
+- **PROOF:** CWE-1427, CVE-2023-32786, CVE-2024-5184, CVE-2024-5565 ([source](https://cwe.mitre.org/data/definitions/1427.html))
+
+### `SEC-241` — hardware_interface_error_signaling (`PRIMARY`)
+- **DON'T:** NEVER silently discard failed integrity checks in hardware root-of-trust interfaces
+- **WHEN:** When a silicon RoT or hardware bus interface processes memory requests with integrity verification
+- **WHY:** Omitting synchronous failure feedback causes downstream logic to accept unverified memory transactions and continue processing corrupted or attacker data.
+- **PROOF:** CWE-1429, REF-1468 ([source](https://cwe.mitre.org/data/definitions/1429.html))
+
+### `SEC-242` — structured_record_delimiting (`PRIMARY`)
+- **DON'T:** NEVER write unneutralized upstream input into delimiter-separated flat-file records
+- **WHEN:** When serializing external fields into line- or character-delimited persistent data stores
+- **WHY:** Unescaped record or field separators inside user fields are parsed as structural boundaries, allowing attackers to forge arbitrary records or privileges.
+- **PROOF:** CWE-143, CVE-2004-1982, CVE-2001-0527 ([source](https://cwe.mitre.org/data/definitions/143.html))
+
+### `SEC-243` — hardware_synthesis_verification (`PRIMARY`)
+- **DON'T:** NEVER rely solely on RTL simulation to certify security invariants of synthesized hardware
+- **WHEN:** When HDL designs implement address calculation, program-counter updates, or debug-load paths
+- **WHY:** Synthesis tools can interpret HDL constructs differently from simulators, producing netlists with incomplete loads, bad addresses, or broken control flow.
+- **PROOF:** CWE-1461, CVE-2025-51677, CVE-2025-51678, CVE-2025-51679 ([source](https://cwe.mitre.org/data/definitions/1461.html))
+
+### `SEC-244` — session_lifecycle_management (`PRIMARY`)
+- **DON'T:** NEVER treat client-side session clearing as logout or omit absolute session expiration
+- **WHEN:** When issuing and terminating authenticated user sessions across web or API backends
+- **WHY:** Client-only logout leaves server session tokens valid for replay, and omitting absolute or idle TTLs grants indefinite access on stolen tokens.
+- **PROOF:** CWE-1462, CVE-2020-6291, CVE-2021-38869, CVE-2019-12421 ([source](https://cwe.mitre.org/data/definitions/1462.html))
+
+### `SEC-245` — credential_rotation_session_revocation (`PRIMARY`)
+- **DON'T:** NEVER keep pre-existing authenticated sessions active after a password or credential change
+- **WHEN:** When a user updates their password, username, or primary authentication credentials
+- **WHY:** Leaving prior session tokens valid after credential rotation defeats account-recovery containment and lets an attacker retain persistent access.
+- **PROOF:** CWE-1466, CVE-2022-21652, CVE-2025-24859 ([source](https://cwe.mitre.org/data/definitions/1466.html))
+
+### `SEC-246` — credential_expiration_validation (`PRIMARY`)
+- **DON'T:** NEVER accept tokens or invitations without strictly validating expiration timestamps and types
+- **WHEN:** When verifying bearer tokens, certificates, or pending invitations on inbound requests
+- **WHY:** Skipping expiry checks or allowing loose type comparisons (e.g., array vs scalar) lets attackers bypass lifetime enforcement with expired credentials.
+- **PROOF:** CWE-1469, CVE-2024-8642, CVE-2023-48220, CVE-2026-66400 ([source](https://cwe.mitre.org/data/definitions/1469.html))
+
+### `SEC-247` — stream_terminator_neutralization (`PRIMARY`)
+- **DON'T:** NEVER forward unquoted body data containing protocol end-of-message terminators
+- **WHEN:** When transmitting user-supplied payloads across delimited streaming or mail protocols
+- **WHY:** Unescaped terminator sequences mid-payload cause downstream parsers to truncate messages early or misalign framing, enabling corruption or injection.
+- **PROOF:** CWE-147, CVE-2000-0319, CVE-2000-0320, CVE-2001-0996 ([source](https://cwe.mitre.org/data/definitions/147.html))
+
+### `SEC-248` — parser_differential_control (`PRIMARY`)
+- **DON'T:** NEVER validate security-sensitive formats with a parser whose grammar differs from the consumer
+- **WHEN:** When multiple components parse a shared specification like HTML/DOM or structured messages
+- **WHY:** A permissive downstream parser can accept malformed tags or syntax that an upstream validator ignores or rejects, bypassing content inspection.
+- **PROOF:** CWE-1471, CVE-2026-83611 ([source](https://cwe.mitre.org/data/definitions/1471.html))
+
+### `SEC-249` — credential_ttl_sizing (`PRIMARY`)
+- **DON'T:** NEVER mint authentication or password-reset tokens without short, policy-bound expirations
+- **WHEN:** When generating session tokens, device auth tokens, or password-reset credentials
+- **WHY:** Tokens with absent or over-long lifetimes outlive intended sessions and recovery windows, expanding exposure to brute-force or token interception.
+- **PROOF:** CWE-1472, CVE-2026-96616, CVE-2026-33707, CVE-2026-26342 ([source](https://cwe.mitre.org/data/definitions/1472.html))
+
+### `SEC-250` — security_data_transformation (`PRIMARY`)
+- **DON'T:** NEVER deploy WAFs or URL normalizers whose transformations alter downstream semantics
+- **WHEN:** When parsing HTTP multipart bodies or normalizing URLs before routing or inspection
+- **WHY:** Non-equivalent parsing of edge cases like leading whitespace or multipart boundaries makes security filters inspect different data than backends run.
+- **PROOF:** CWE-1474, CVE-2022-48279, CVE-2022-24723 ([source](https://cwe.mitre.org/data/definitions/1474.html))
+
+### `SEC-251` — security_metadata_propagation (`PRIMARY`)
+- **DON'T:** NEVER transfer files or delegate tokens without propagating origin marks and expiry state
+- **WHEN:** When extracting archives on Windows or forwarding identity tokens across service boundaries
+- **WHY:** Dropping Zone.Identifier streams or token expiry metadata strips trust boundaries, letting untrusted files or expired tokens run unchecked downstream.
+- **PROOF:** CWE-1475, CVE-2026-58052, CVE-2025-50328, CVE-2026-44394 ([source](https://cwe.mitre.org/data/definitions/1475.html))
+
+### `SEC-252` — bus_interconnect_write_protocol (`PRIMARY`)
+- **DON'T:** NEVER speculatively propagate bus write requests without enforcing timely manager completion
+- **WHEN:** When designing multi-manager shared on-chip interconnects such as AXI bus fabrics
+- **WHY:** Propagating a write request before data arrives without timeout or completion enforcement lets a stalled or malicious manager lock the shared bus.
+- **PROOF:** CWE-1476, REF-1586 ([source](https://cwe.mitre.org/data/definitions/1476.html))
+
+### `SEC-253` — parser_quoting_neutralization (`PRIMARY`)
+- **DON'T:** NEVER pass user-supplied quoted strings to query engines without balancing and neutralizing quote delimiters
+- **WHEN:** Parsing structured queries, headers, or mail fields containing user-controlled quote characters
+- **WHY:** Unclosed, duplicate, or misplaced quotes desynchronize parser state between security scanners and execution engines, causing crashes or filter bypasses.
+- **PROOF:** CWE-149; CVE-2004-0956 (unclosed double quote in MATCH AGAINST crashes database); CVE-2003-1016 (missing or duplicate quotes bypass AV inspection). ([source](https://cwe.mitre.org/data/definitions/149.html))
+
+### `SEC-254` — escape_sequence_sanitization (`PRIMARY`)
+- **DON'T:** DO NOT strip ANSI escape sequences only for UI display while passing the raw string downstream
+- **WHEN:** Rendering untrusted filenames or messages in approval dialogs or invoking CLI tools like mail from privileged wrappers
+- **WHY:** Display-only sanitization hides control characters from the user while downstream terminals or non-interactive programs execute the retained escape sequences.
+- **PROOF:** CWE-150; CVE-2024-27936 (dialog strips ANSI escapes from filename display while preserving raw escapes in target path); CVE-2002-0542; CVE-2000-0703. ([source](https://cwe.mitre.org/data/definitions/150.html))
+
+### `SEC-255` — comment_delimiter_parsing (`PRIMARY`)
+- **DON'T:** NEVER allow unvalidated comment delimiters to pass between upstream validators and downstream parsers
+- **WHEN:** Forwarding RFC822 headers, address lists, or structured inputs across multi-stage parsers
+- **WHY:** Improperly terminated or misaligned comment markers cause downstream parsers to reinterpret comment payloads as active directives or suppress security warnings.
+- **PROOF:** CWE-151; CVE-2002-0001 (unterminated address-list comment triggers mail client command execution); CVE-2004-0162; CVE-2004-1686. ([source](https://cwe.mitre.org/data/definitions/151.html))
+
+### `SEC-256` — macro_expansion_boundary (`PRIMARY`)
+- **DON'T:** NEVER trust clients to expand macros or evaluate macro tokens embedded inside untrusted comments
+- **WHEN:** Processing templates, comments, or protocol messages in systems supporting macro evaluation
+- **WHY:** Server-side expansion of user-supplied macros or trusting client-side expansion lets attackers inject tokens that leak sensitive internal or database state.
+- **PROOF:** CWE-152; CVE-2002-0770 (server trusts client macro expansion, exposing data); CVE-2008-2018 (comment containing macro extracts sensitive database records). ([source](https://cwe.mitre.org/data/definitions/152.html))
+
+### `SEC-257` — variable_delimiter_injection (`PRIMARY`)
+- **DON'T:** NEVER pass strings containing variable delimiters like $ or % into wildcard or shell expansion functions
+- **WHEN:** Forwarding user input to shells, environment-aware evaluators, or glob/wildcard routines
+- **WHY:** Unneutralized variable delimiters trigger unintended environment lookups or command substitution when downstream evaluators expand variables during matching.
+- **PROOF:** CWE-154; CVE-2005-0129 (% variable expanded by wildcard function into disallowed commands); CVE-2002-0770. ([source](https://cwe.mitre.org/data/definitions/154.html))
+
+### `SEC-258` — wildcard_expansion_safety (`PRIMARY`)
+- **DON'T:** DO NOT allow unescaped wildcard characters in file lookup paths or authorization filters
+- **WHEN:** Resolving filenames, enforcing path allowlists/denylists, or passing arguments to glob-expanding APIs
+- **WHY:** Downstream globbing expands wildcards into unauthorized file listings, bypasses exact-match access checks, or generates oversized strings causing DoS.
+- **PROOF:** CWE-155; CVE-2002-0433 (web server enumerates files via *.ext); CVE-2002-1010 (wildcard bypasses file restrictions); CVE-2001-0334 (wildcard expansion DoS). ([source](https://cwe.mitre.org/data/definitions/155.html))
+
+### `SEC-259` — whitespace_canonicalization (`PRIMARY`)
+- **DON'T:** NEVER assume security scanners and downstream parsers normalize anomalous whitespace identically
+- **WHEN:** Inspecting MIME headers, email envelopes, or protocol tokens ahead of heterogeneous clients
+- **WHY:** RFC-violating extra or missing spaces create parser differentials that evade inspection or trigger superlinear CPU consumption in header parsers.
+- **PROOF:** CWE-156; CVE-2002-0637 (extra/missing whitespace bypasses virus protection); CVE-2004-0942 (space-laden MIME lines cause CPU exhaustion); CVE-2003-1015. ([source](https://cwe.mitre.org/data/definitions/156.html))
+
+### `SEC-260` — paired_delimiter_bounds (`PRIMARY`)
+- **DON'T:** DO NOT allocate or copy delimited tokens without verifying the closing paired delimiter exists
+- **WHEN:** Parsing bracketed, parenthesized, or quoted fields into fixed-size memory buffers or ASTs
+- **WHY:** A missing closing delimiter causes length scans or copy loops to overrun intended field boundaries, resulting in memory corruption or crashes.
+- **PROOF:** CWE-157; CVE-2005-2933 (mailbox name with opening quote and no closing quote causes buffer overflow); CVE-2000-1165; CVE-2004-0956. ([source](https://cwe.mitre.org/data/definitions/157.html))
+
+### `SEC-261` — null_byte_truncation (`PRIMARY`)
+- **DON'T:** NEVER pass strings containing NUL bytes across high-level runtime to C-string API boundaries
+- **WHEN:** Validating file paths, extensions, or themes in length-prefixed languages before native filesystem calls
+- **WHY:** Upstream validators check the full string suffix while downstream C APIs stop at the embedded NUL byte, bypassing extension checks and exposing source files.
+- **PROOF:** CWE-158; CVE-2008-1284 (NUL byte in theme name worsens directory traversal); CVE-2005-2008 and CVE-2005-3293 (trailing NUL leaks source code). ([source](https://cwe.mitre.org/data/definitions/158.html))
+
+### `SEC-262` — leading_path_root_neutralization (`PRIMARY`)
+- **DON'T:** DO NOT accept server-supplied filenames without stripping leading path roots or drive indicators
+- **WHEN:** Client applications downloading files or writing outputs using names returned by untrusted servers
+- **WHY:** A leading slash or root prefix overrides the intended download directory, causing the client to overwrite arbitrary filesystem locations.
+- **PROOF:** CWE-160; CVE-2002-1345 (multiple FTP clients write arbitrary files when server responses supply leading absolute paths). ([source](https://cwe.mitre.org/data/definitions/160.html))
+
+### `SEC-263` — repeated_leading_slash_bypass (`PRIMARY`)
+- **DON'T:** NEVER enforce URL path access controls without collapsing repeated leading slash characters first
+- **WHEN:** Evaluating prefix-based authorization rules on HTTP request paths before server normalization
+- **WHY:** Literal prefix checks fail to match paths with extra leading slashes while the downstream server normalizes them to the restricted target resource.
+- **PROOF:** CWE-161; CVE-2002-1238 (HTTP requests with multiple leading slashes such as ///file/ bypass server access restrictions). ([source](https://cwe.mitre.org/data/definitions/161.html))
+
+### `SEC-264` — trailing_delimiter_bypass (`PRIMARY`)
+- **DON'T:** NEVER match file extensions or protected route suffixes without stripping trailing slashes, backslashes, and spaces
+- **WHEN:** Routing requests to handlers or enforcing authentication by exact file extension or path suffix
+- **WHY:** Trailing special characters defeat exact suffix matching in auth/handler dispatchers while the underlying filesystem still resolves and serves the raw file.
+- **PROOF:** CWE-162; CVE-2004-0847 (trailing backslash or %5C bypasses .NET .aspx auth); CVE-2002-1451 (trailing +); CVE-2001-0446 (trailing / leaks .jsp source). ([source](https://cwe.mitre.org/data/definitions/162.html))
+
+### `SEC-265` — multiple_trailing_element_bypass (`PRIMARY`)
+- **DON'T:** DO NOT block directory listings or file handlers using single-character trailing trims when multiple trailing slashes or dots work
+- **WHEN:** Canonicalizing request URIs or filesystem paths with single-pass suffix checks
+- **WHY:** Removing or checking only one trailing slash or dot leaves residual delimiters that bypass handler rules and expose directory listings.
+- **PROOF:** CWE-163; CVE-2002-1078 (multiple trailing slashes trigger web server directory listing); CVE-2004-0281 (multiple trailing dots expose listing). ([source](https://cwe.mitre.org/data/definitions/163.html))
+
+### `SEC-266` — missing_delimiter_dos (`PRIMARY`)
+- **DON'T:** NEVER block indefinitely waiting for protocol terminators or assume required field separators are present
+- **WHEN:** Reading network requests or delimited protocol frames from untrusted peers without timeouts or separator guards
+- **WHY:** Omitting expected terminators or separators either stalls connection handlers indefinitely or causes unguarded parser dereferences to crash.
+- **PROOF:** CWE-166; CVE-2002-1532 (HTTP GET missing \r\n\r\n causes indefinite wait blocking other users); CVE-2002-1362 and CVE-2002-0729 (missing separator crashes). ([source](https://cwe.mitre.org/data/definitions/166.html))
+
+### `SEC-267` — extra_delimiter_filter_bypass (`PRIMARY`)
+- **DON'T:** DO NOT use single-pass tag stripping or naive regex matching that fails on doubled leading angle brackets
+- **WHEN:** Filtering HTML/script tags using blocklist matching or non-recursive tag removal before browser rendering
+- **WHY:** An extra leading delimiter causes the filter to miss or only partially strip the tag, leaving an intact executable <script payload for the browser.
+- **PROOF:** CWE-167; CVE-2000-0116 and CVE-2001-1157 (extra < before SCRIPT tag bypasses XSS prevention); CVE-2002-2086 (cleansing error on <script). ([source](https://cwe.mitre.org/data/definitions/167.html))
+
+### `SEC-268` — null_termination_invariants (`PRIMARY`)
+- **DON'T:** NEVER assume string or argument arrays remain null-terminated after truncation, fault paths, or untrusted exec calls
+- **WHEN:** Handling C strings, argv[] arrays, or partial I/O across interrupted operations and error-recovery branches
+- **WHY:** Error paths or untrusted callers that skip writing the terminating NUL cause subsequent reads or copies to overrun buffer bounds.
+- **PROOF:** CWE-170; CVE-2000-0312 (unterminated argv[] passed to invoked program); CVE-2003-0777 and CVE-2004-1072 (interrupted/faulted step omits NUL, expanding buffer). ([source](https://cwe.mitre.org/data/definitions/170.html))
+
+### `SEC-269` — double_decoding (`PRIMARY`)
+- **DON'T:** NEVER decode user-supplied URL or parameter strings more than once across parsing and sanitization layers.
+- **WHEN:** When input passes through a security filter or router before a downstream handler applies another decoding pass.
+- **WHY:** The validation pass inspects still-encoded tokens and sees benign data, while the second decode reconstructs restricted delimiters or code syntax after all checks have passed.
+- **PROOF:** CWE-174; CVE-2004-1315 (double-decoded highlight parameter enabling PHP execution), CVE-2004-1939 (XSS filter bypass), CVE-2001-0333 (double-encoded directory traversal). ([source](https://cwe.mitre.org/data/definitions/174.html))
+
+### `SEC-270` — unicode_url_normalization (`PRIMARY`)
+- **DON'T:** DO NOT evaluate path-confinement or handler-dispatch rules on raw URLs before normalizing all Unicode encodings.
+- **WHEN:** When a web server or router accepts non-ASCII or malformed Unicode-encoded characters in request URIs.
+- **WHY:** Security checks matching ASCII path separators or extensions miss equivalent Unicode-encoded forms, allowing downstream OS or runtime decoders to resolve paths outside the web root or expose server-side source files.
+- **PROOF:** CWE-176; CVE-2000-0884 (arbitrary file read outside web root via malformed Unicode URLs), CVE-2001-0709 (ASP source code disclosure via Unicode-encoded URLs). ([source](https://cwe.mitre.org/data/definitions/176.html))
+
+### `SEC-271` — url_hex_decoding_order (`PRIMARY`)
+- **DON'T:** NEVER check filesystem paths for traversal sequences before percent-hex URL decoding is fully resolved.
+- **WHEN:** When request paths or file parameters may contain percent-encoded hexadecimal byte sequences.
+- **WHY:** Literal string matching fails to recognize hex-encoded dot and separator characters, so traversal segments pass validation intact and are subsequently decoded by the filesystem or framework.
+- **PROOF:** CWE-177; CVE-2000-0900, CVE-2005-2256, and CVE-2004-2121 (hex-encoded path traversal variants bypassing literal path checks). ([source](https://cwe.mitre.org/data/definitions/177.html))
+
+### `SEC-272` — case_sensitive_handler_dispatch (`PRIMARY`)
+- **DON'T:** DO NOT dispatch executable server-side file handlers using case-sensitive extension matching on case-insensitive filesystems.
+- **WHEN:** When an application server maps filetype handlers by exact extension case while the underlying filesystem resolves mixed-case filenames.
+- **WHY:** Requesting an uppercase variant of a dynamic extension misses the execution handler and falls back to the default static text handler, serving uncompiled server-side source code directly to the client.
+- **PROOF:** CWE-178; CVE-2000-0499, CVE-2000-0497, and CVE-2000-0498 (uppercase JSP extension bypassing execution handler and exposing source code as text). ([source](https://cwe.mitre.org/data/definitions/178.html))
+
+### `SEC-273` — validate_before_canonicalize (`PRIMARY`)
+- **DON'T:** NEVER run authentication, path, or SQL security checks before all canonicalization and charset conversions complete.
+- **WHEN:** When inputs undergo filename transformation, path canonicalization, or database character-set conversion after ingestion.
+- **WHY:** Post-validation mutations alter extensions or consume escape characters during charset conversion, turning a previously validated input into an unescaped query or unauthorized file reference.
+- **PROOF:** CWE-180; CVE-2003-0332 (filename extension modified after security check to bypass auth), CVE-2002-0802 (database charset conversion consuming escape character for SQL injection), CVE-2002-0433. ([source](https://cwe.mitre.org/data/definitions/180.html))
+
+### `SEC-274` — validate_before_filtering (`PRIMARY`)
+- **DON'T:** DO NOT validate input invariants prior to executing character-stripping or sanitization filters.
+- **WHEN:** When an application removes disallowed or invalid characters from path or command inputs during processing.
+- **WHY:** Validating before stripping allows attackers to separate dangerous tokens with invalid filler characters; once the filter removes the filler, adjacent characters fuse into valid traversal sequences.
+- **PROOF:** CWE-181; CVE-2002-0934 and CVE-2003-0282 (invalid characters placed between dots are stripped post-validation, assembling directory traversal sequences). ([source](https://cwe.mitre.org/data/definitions/181.html))
+
+### `SEC-275` — single_pass_sanitization_collapse (`PRIMARY`)
+- **DON'T:** NEVER rely on a single non-recursive string-removal pass to neutralize multi-character dangerous sequences.
+- **WHEN:** When sanitizing paths or inputs by deleting traversal tokens or redundant separators in one pass.
+- **WHY:** Removing an inner disallowed substring causes surrounding characters to collapse together into a new instance of the forbidden sequence or an unintended absolute path.
+- **PROOF:** CWE-182; CVE-2004-0815 (path collapse into absolute path), CVE-2005-3123 (removal of parent/duplicate tokens collapsing into traversal path), CVE-2002-0325. ([source](https://cwe.mitre.org/data/definitions/182.html))
+
+### `SEC-276` — permissive_security_allowlist (`PRIMARY`)
+- **DON'T:** DO NOT populate deserialization, sandbox, or pipeline allowlists with broad default or convenience classes and methods.
+- **WHEN:** When enforcing trust boundaries via explicit allowlists for object deserialization, CI/CD scripting, or sandboxed execution.
+- **WHY:** Including even one assumed-safe gadget class or reflection helper in a permissive allowlist gives untrusted callers a reachable execution path to bypass the entire sandbox or deserialization boundary.
+- **PROOF:** CWE-183; CVE-2019-12799 (deserialization bypass via assumed-trusted class), CVE-2019-10458 (CI/CD script restriction bypass via allowlist), CVE-2017-1000095 (sandbox bypass via default allowlisted methods). ([source](https://cwe.mitre.org/data/definitions/183.html))
+
+### `SEC-277` — incomplete_platform_denylist (`PRIMARY`)
+- **DON'T:** NEVER rely on a denylist of known bad characters or path patterns as a primary defense against injection or traversal.
+- **WHEN:** When filtering file paths or shell arguments across cross-platform runtimes such as Windows/POSIX or LLM agent tools.
+- **WHY:** Denylists routinely omit platform-specific separators, relative segments, or unenumerated shell metacharacters, leaving direct paths to arbitrary file deletion or OS command injection.
+- **PROOF:** CWE-184; CVE-2024-4315 (LLM API denylist omitting Windows backslash separator enabling LFI/file deletion), CVE-2024-6091 (AI agent platform omitting internal dot-slash leading to OS command injection), CVE-2024-44335. ([source](https://cwe.mitre.org/data/definitions/184.html))
+
+### `SEC-278` — unanchored_validation_regex (`PRIMARY`)
+- **DON'T:** NEVER omit start-of-string and end-of-string anchors in regular expressions used for input validation or routing.
+- **WHEN:** When validating structured identifiers, IP addresses, or access-controlled paths with regular expressions.
+- **WHY:** Unanchored patterns match any string containing a valid value as a substring or prefix, allowing attackers to append shell metacharacters, wrap trusted values, or prepend extra slashes to bypass rules.
+- **PROOF:** CWE-185; CVE-2002-2109 (unanchored regex allowing spoofed values with trusted substrings), CVE-2005-1949 (IP regex missing end anchor allowing appended shell metacharacters), CVE-2001-1072 (multiple leading slashes bypassing regex). ([source](https://cwe.mitre.org/data/definitions/185.html))
+
+### `SEC-279` — overly_restrictive_extension_regex (`PRIMARY`)
+- **DON'T:** DO NOT enforce security policies using end-of-string extension regexes when the server evaluates multi-extension filenames.
+- **WHEN:** When an upstream filter checks trailing file extensions while a web server like Apache resolves earlier extensions.
+- **WHY:** A regex anchored strictly to the final extension ignores filenames with an extra trailing suffix, allowing uploaded or requested files to bypass the filter while still being executed by the server's handler equivalence rules.
+- **PROOF:** CWE-186; CVE-2005-1604 (multi-extension filename bypassing strict trailing PHP regex while still parsed as PHP by Apache). ([source](https://cwe.mitre.org/data/definitions/186.html))
+
+### `SEC-280` — partial_string_comparison (`PRIMARY`)
+- **DON'T:** NEVER use prefix-only, bounded-length, or partial-token string comparisons for access control, parsing, or TLS validation.
+- **WHEN:** When comparing directory paths, protocol command arguments, or non-FQDN URIs against TLS certificate hostnames.
+- **WHY:** Examining only a prefix or partial segment causes restricted directories sharing a public prefix, truncated commands, or partial hostnames to falsely match trusted values, causing auth bypass, OOB corruption, or cert spoofing.
+- **PROOF:** CWE-187; CVE-2014-6394 (restricted directory access via partial prefix match), CVE-2004-1012 (IMAP parser partial command match causing OOB corruption), CVE-2004-0765 (non-FQDN hostname TLS certificate spoofing). ([source](https://cwe.mitre.org/data/definitions/187.html))
+
+### `SEC-281` — integer_underflow_length_math (`PRIMARY`)
+- **DON'T:** NEVER subtract header sizes or offsets from untrusted packet lengths without first verifying the minuend is greater or equal.
+- **WHEN:** When computing remaining payload or buffer lengths from network packets or user-controlled length fields.
+- **WHY:** An untrusted length smaller than the subtracted constant underflows below zero, wrapping unsigned counters to near-maximum values or producing negative signed lengths that corrupt downstream bounds checks.
+- **PROOF:** CWE-191; CVE-2004-0816 (firewall integer underflow via malformed packet), CVE-2004-1002 (packet with invalid length), CVE-2005-0199 (long input causing incorrect length calculation). ([source](https://cwe.mitre.org/data/definitions/191.html))
+
+### `SEC-282` — integer_coercion_error_masking (`PRIMARY`)
+- **DON'T:** DO NOT cast, truncate, or coerce signed error-returning integers into narrower or unsigned types before checking for errors.
+- **WHEN:** When propagating return codes, sizes, or offsets across functions with mismatched signedness or integer bit-widths.
+- **WHY:** Type coercion strips the sign bit or truncates sentinel values, converting a negative error code into a valid or large positive integer that bypasses error handling and triggers out-of-bounds memory writes.
+- **PROOF:** CWE-192; CVE-2022-2639 (integer coercion error masking negative error return and leading to CWE-787 out-of-bounds write). ([source](https://cwe.mitre.org/data/definitions/192.html))
+
+### `SEC-283` — helpdesk_social_engineering (`PRIMARY`)
+- **DON'T:** NEVER authenticate internal employees or authorize remote-access tool sessions based on inbound caller ID matching your main corporate phone number.
+- **WHEN:** When employees or helpdesk staff handle inbound phone requests for credential resets, MFA enrollment, or remote support access.
+- **WHY:** Threat actors spoof the organization's main corporate telephone number and impersonate internal personnel to trick employees into granting remote access and valid credentials, enabling server-level exfiltration of patient, employee, and credentialed provider data.
+- **PROOF:** Astrana Health, Inc. (ASTH) Form 8-K (filed 2026-09-23): attackers spoofed the company's main corporate telephone number and impersonated personnel to gain unauthorized system access, forcing credential resets, remote-access tool restrictions, clean-backup restores, and a material-incident determination. ([source](https://www.sec.gov/Archives/edgar/data/1083446/000110465926109813/asth-20260922x8k.htm))
+
+### `SEC-284` — vulnerability_disclosure_opsec (`PRIMARY`)
+- **DON'T:** NEVER store details of unpatched or undisclosed product vulnerabilities on the same engineering knowledge management platform as general source development.
+- **WHEN:** When engineering teams track pre-disclosure vulnerability research, patches, or security advisories alongside internal product development environments.
+- **WHY:** A threat actor maintaining long-term persistent access to the product development network and engineering wiki exfiltrates both source code and pre-patch vulnerability documentation simultaneously, handing adversaries ready-made exploit targets before fixes ship.
+- **PROOF:** F5, Inc. (FFIV) Form 8-K (filed 2025-10-15): a nation-state actor maintained long-term persistent access to the BIG-IP product development environment and engineering knowledge management platform, exfiltrating BIG-IP source code and information about undisclosed vulnerabilities under active work. ([source](https://www.sec.gov/Archives/edgar/data/1048695/000104869525000149/ffiv-20251015.htm))
+
+### `SEC-285` — engineering_data_segregation (`PRIMARY`)
+- **DON'T:** NEVER store customer-specific production configurations or implementation architectures inside internal engineering wikis or knowledge management systems.
+- **WHEN:** When support, field engineering, or R&D teams document customer deployments for troubleshooting outside hardened CRM or support-case vaults.
+- **WHY:** Even when CRM, financial, and support-case systems remain completely uncompromised, persistent access to lower-tier engineering knowledge platforms exposes bespoke customer topologies and implementation details to external adversaries.
+- **PROOF:** F5, Inc. (FFIV) Form 8-K (filed 2025-10-15): despite zero evidence of compromise to CRM, financial, support case management, or iHealth systems, files exfiltrated from F5's engineering knowledge management platform exposed configuration or implementation details for a subset of customers. ([source](https://www.sec.gov/Archives/edgar/data/1048695/000104869525000149/ffiv-20251015.htm))
+
+### `SEC-286` — persistent_apt_containment (`PRIMARY`)
+- **DON'T:** DO NOT treat uncompromised CI/CD build pipelines or absence of source-code tampering as evidence that an APT intrusion caused no downstream customer exposure.
+- **WHEN:** When investigating long-term persistent access inside software-vendor development networks and triaging customer notification obligations.
+- **WHY:** Nation-state actors can conduct silent read-only espionage over months without modifying a single commit or build artifact, harvesting proprietary source code, undisclosed vulnerability records, and customer configurations while supply-chain integrity checks remain clean.
+- **PROOF:** F5, Inc. (FFIV) Form 8-K (filed 2025-10-15): independent cybersecurity reviews validated no modification to F5's source code or build and release pipelines, yet persistent read access still exfiltrated BIG-IP source code, undisclosed bug data, and customer implementation files. ([source](https://www.sec.gov/Archives/edgar/data/1048695/000104869525000149/ffiv-20251015.htm))
+
+### `SEC-287` — vendor_incident_monitoring (`PRIMARY`)
+- **DON'T:** NEVER close incident response or clear patient/customer data exposure based on a software vendor's initial "no evidence of compromise" forensic update.
+- **WHEN:** When a third-party SaaS provider or multi-tenant software vendor discloses a security incident while its forensic investigation remains ongoing.
+- **WHY:** Multi-tenant vendor forensic attribution often lags initial intrusion detection by half a year or more; relying on preliminary negative findings prematurely ends breach-notification readiness, credit-monitoring planning, and regulatory preservation.
+- **PROOF:** The Oncology Institute, Inc. (TOI) Form 8-K (filed 2026-05-22): in a Nov 6, 2025 voluntary disclosure its software vendor could not confirm any patient PI compromise, but over six months later (May 20, 2026) Kroll notified TOI that unauthorized access to patient-data systems had occurred. ([source](https://www.sec.gov/Archives/edgar/data/1799191/000107997326000721/toi_8k.htm))
+
+### `SEC-288` — third_party_saas_resilience (`PRIMARY`)
+- **DON'T:** DO NOT assume third-party SaaS incident recovery is complete when primary DMS/CRM login access returns while downstream integrations remain unverified.
+- **WHEN:** When enterprise revenue workflows depend on a core multi-module SaaS platform (DMS, CRM, inventory, leads) and third-party API integrations.
+- **WHY:** Even after primary portal access is restored, broken lead-management modules, inventory feeds, and third-party application integrations prolong operational degradation for weeks, compounding revenue loss and manual transaction overhead across locations.
+- **PROOF:** Sonic Automotive, Inc. (SAH) Form 8-K/A (filed 2024-08-05): following the June 19, 2024 CDK Global cyberattack, even after DMS and CRM access returned, broken customer-lead apps, inventory management apps, and third-party integrations disrupted operations throughout July and cut Q2 GAAP diluted EPS by ~$0.64 (vs. $1.18 reported). ([source](https://www.sec.gov/Archives/edgar/data/1043509/000104350924000063/sah-20240705.htm))
+
+### `SEC-289` — it_ot_segmentation (`PRIMARY`)
+- **DON'T:** NEVER couple global manufacturing, sterilization, and distribution-center fulfillment to a shared corporate IT network plane without locally autonomous fallback.
+- **WHEN:** When operating multi-site physical manufacturing, medical sterilization, and high-volume order fulfillment dependent on centralized operating applications.
+- **WHY:** A single corporate IT intrusion or containment network outage simultaneously blinds factory scheduling, sterilization operations, and order-shipping workflows worldwide, causing multi-week supply disruptions severe enough to break quarterly and full-year financial guidance.
+- **PROOF:** Boston Scientific Corp (BSX) Form 8-K (filed 2026-09-08): the August 25, 2026 IT network outage blocked operating systems and business applications, halting manufacturing, sterilization, and customer order shipping globally and forcing BSX to warn it is unlikely to meet Q3 and full-year 2026 net sales growth and adjusted EPS guidance. ([source](https://www.sec.gov/Archives/edgar/data/885725/000088572526000059/bsx-20260907.htm))
+
+### `SEC-290` — ot_containment_blast_radius (`PRIMARY`)
+- **DON'T:** DO NOT allow industrial plant operations to share unisolated trust boundaries with corporate IT systems that require emergency offline containment during breaches.
+- **WHEN:** When an enterprise operates heavy manufacturing facilities whose production applications sit on or adjacent to corporate IT networks.
+- **WHY:** When a threat actor compromises corporate IT, incident responders cannot guarantee lateral containment without taking potentially affected applications offline, forcing management to proactively halt physical production across multiple industrial plants.
+- **PROOF:** Nucor Corp (NUE) Form 8-K/A (filed 2025-06-20): illegal access to corporate IT systems and emergency offline containment limited access to IT applications supporting facility operations, forcing Nucor to temporarily and proactively halt production operations at various steel-making locations. ([source](https://www.sec.gov/Archives/edgar/data/73309/000119312525143135/d926586d8ka.htm))
+
+### `SEC-291` — containment_business_continuity (`PRIMARY`)
+- **DON'T:** NEVER rely on ad-hoc offline workarounds and emergency Internet isolation as a non-material containment posture for reporting-dependent business applications.
+- **WHEN:** When incident response requires severing Internet connectivity and shutting down internal servers to evict an unauthorized third party.
+- **WHY:** Even when manual offline workarounds sustain certain physical operations, prolonged loss of interconnected business applications and financial/operating reporting systems accumulates operational friction that crosses into material business disruption within weeks.
+- **PROOF:** Crimson Wine Group, Ltd (CWGL) Form 8-K/A (filed 2024-07-25): after initially being unable to assess materiality on July 5, CWGL determined on July 25 that shutting down systems to isolate operations from the Internet and losing access to financial/operating reporting apps likely had a material impact despite offline workarounds. ([source](https://www.sec.gov/Archives/edgar/data/1562151/000156215124000032/cwgl-20240725.htm))
+
+### `SEC-292` — recovery_time_objective (`PRIMARY`)
+- **DON'T:** DO NOT assume restricting a breached IT environment to "essential business operations" ensures rapid restoration of financial and operating reporting systems.
+- **WHEN:** When recovering from file-encryption ransomware where forensic containment restricts IT access while systems are rebuilt.
+- **WHY:** Forensic investigation, credential hardening, and clean restoration create a multi-week recovery tail where secondary corporate applications—especially financial close and operating reporting pipelines—remain inaccessible long after initial triage.
+- **PROOF:** ENGlobal Corp (ENGC) Form 8-K/A (filed 2025-01-27): after detecting data-file encryption on November 25, 2024 and restricting IT access to contain the breach, ENGlobal lost access to business applications supporting corporate functions and financial/operating reporting for approximately six weeks. ([source](https://www.sec.gov/Archives/edgar/data/933738/000165495425000798/eng_8ka.htm))
+
+### `SEC-293` — breach_litigation_materiality (`PRIMARY`)
+- **DON'T:** NEVER equate zero operational or financial-reporting downtime with low breach severity or negligible legal exposure when PII/PHI is exfiltrated.
+- **WHEN:** When unauthorized actors exfiltrate patient, employee, or provider records without encrypting servers or disrupting business-system availability.
+- **WHY:** Pure-exfiltration extortion threats trigger statutory breach-notification duties and immediate plaintiff-bar filings—within days of an initial Form 8-K—exposing the organization to negligence class actions even with uninterrupted system uptime.
+- **PROOF:** Nutex Health Inc. (NUTX) Form 8-K (filed 2026-08-31): despite zero material impact on operations or financial reporting systems, attackers threatened to post exfiltrated PII/PHI externally, and Haley v. Nutex Health, Inc. (Case No. 4:26-cv-07197, S.D. Tex.) was filed Aug 27—three days after the Aug 24 Prior 8-K. ([source](https://www.sec.gov/Archives/edgar/data/1479681/000162828026059602/nutx-20260831.htm))
+
+### `SEC-294` — logistics_peripheral_resilience (`PRIMARY`)
+- **DON'T:** DO NOT omit auxiliary fulfillment workflows like billing and shipping-label generation from isolated immutable backup and continuity drills.
+- **WHEN:** When designing ransomware recovery plans focused primarily on core ERP databases or manufacturing floor uptime.
+- **WHY:** Modern intrusions steal and destroy data rather than merely encrypting it, and losing auxiliary billing or label-making systems stalls customer deliveries and creates prolonged forensic PII-triage liability even when core operations continue.
+- **PROOF:** UFP Technologies, Inc. (UFPT) Form 8-K (filed 2026-02-24): the Feb 14, 2026 cyber incident stole or destroyed company data and impaired billing and label making for customer deliveries across many IT systems, requiring contingency plan execution even though overall operations continued. ([source](https://www.sec.gov/Archives/edgar/data/914156/000162828026011152/ufpt-20260219.htm))
+
+### `SEC-295` — double_extortion_triage (`PRIMARY`)
+- **DON'T:** NEVER close an encryption-ransomware incident upon verifying backup restoration and data integrity without completing full file-level exfiltration forensics.
+- **WHEN:** When threat actors deploy encryption across corporate IT systems and backups successfully restore internal application availability.
+- **WHY:** Actors combine encryption with silent exfiltration of files containing personal information; even after attacker eviction and full integrity verification of restored backups, unmapped PII scope inside stolen files leaves regulatory and notification liability unresolved.
+- **PROOF:** Brandywine Realty Trust (BDN) Form 8-K/A (filed 2024-05-28): after detecting May 1, 2024 encryption and exfiltration, BDN removed the third party, restored access, and confirmed data completeness and integrity, yet its investigation into the scope of personal information in exfiltrated files remained ongoing weeks later. ([source](https://www.sec.gov/Archives/edgar/data/790816/000119312524147625/d774339d8ka.htm))
+
+### `SEC-296` — incident_recovery_and_eradication (`PRIMARY`)
+- **DON'T:** NEVER restore a compromised web server from backups directly onto the existing hosting infrastructure before auditing and patching the initial access vector.
+- **WHEN:** After a public-facing web property suffers defacement or unauthorized file modification and clean pre-incident backups are available.
+- **WHY:** Restoring data from backups leaves the underlying server, credentials, or platform vulnerability intact, allowing the attacker to immediately re-exploit the same entry point and re-deface the site, forcing an emergency full takedown and migration onto a new server and hosting platform.
+- **PROOF:** Wytec International, Inc. Form 8-K (2025-08-29) and Form 8-K/A (2026-02-03): after wytecintl.com was defaced on August 25, 2025 and restored from backups, the bad actor defaced the website again, forcing a takedown and full rebuild on a new server and hosting platform. ([source](https://www.sec.gov/Archives/edgar/data/1560143/000168316826000732/wytec_8ka1.htm))
+
+### `SEC-297` — forensic_attribution_and_remediation (`PRIMARY`)
+- **DON'T:** DO NOT condition platform rebuilds, hosting migrations, or security hardening timelines on law enforcement identifying the threat actor.
+- **WHEN:** Following an unattributed website compromise or extortionless defacement where the attacker makes no contact or ransom demand.
+- **WHY:** External attackers frequently leave zero attribution trail and never initiate contact, causing law enforcement investigations to close without identifying a source; delaying architectural replacement until attribution arrives leaves production assets exposed or offline.
+- **PROOF:** Wytec International, Inc. Form 8-K/A (2026-02-03): authorities closed the investigation into the August 25, 2025 wytecintl.com defacement without identifying the source, and the bad actor made no contact with the company. ([source](https://www.sec.gov/Archives/edgar/data/1560143/000168316826000732/wytec_8ka1.htm))
+
+### `SEC-298` — business_continuity_blast_radius (`PRIMARY`)
+- **DON'T:** NEVER assume a marketing website compromise has zero near-term commercial impact just because internal back-office IT systems remain separate.
+- **WHEN:** Operating a public web domain that supports registration, communications, or credibility for time-bound live seminars or client events.
+- **WHY:** Taking a defaced domain offline behind a temporary static placeholder breaks active customer-facing workflows and reputational trust right before scheduled milestones, forcing outright cancellation of commercial events and compounding financial losses.
+- **PROOF:** Wytec International, Inc. Form 8-K (2025-08-29): taking wytecintl.com offline on August 25, 2025 behind a temporary page after repeated defacement forced the company to cancel a seminar scheduled for September 2, 2025. ([source](https://www.sec.gov/Archives/edgar/data/1560143/000168316825006583/wytec_8k.htm))
+
+### `SEC-299` — perimeter_vendor_supply_chain (`PRIMARY`)
+- **DON'T:** DO NOT treat commercially managed third-party firewall services as immune to untargeted exploitation or omit them from ransomware blast-radius plans.
+- **WHEN:** Relying on a commercially available third-party firewall service provider to protect internal IT and manufacturing networks.
+- **WHY:** Attackers opportunistically scan and exploit vulnerabilities across commercial firewall fleets without targeting the victim specifically, pivoting directly through the perimeter into internal communications, shipping, receiving, and manufacturing production.
+- **PROOF:** Data I/O Corporation Form 8-K (2025-09-10): the August 16, 2025 ransomware incident was not targeted and originated from a vulnerability of a commercially available third-party firewall service provider, disrupting communications, shipping, receiving, and manufacturing. ([source](https://www.sec.gov/Archives/edgar/data/351998/000165495425010613/daio_8k.htm))
+
+### `SEC-300` — sec_materiality_and_cost_accounting (`PRIMARY`)
+- **DON'T:** NEVER classify a contained ransomware outage as financially immaterial solely because zero customer revenue was lost during downtime.
+- **WHEN:** Evaluating SEC Form 8-K Item 1.05 financial materiality for an issuer after external incident response and system restoration complete.
+- **WHY:** Third-party forensic investigation, remediation, and IT restoration expenses hit operating expenses immediately in the quarter incurred and can independently create a material impact on financial condition and results of operations even with zero lost sales.
+- **PROOF:** Data I/O Corporation Form 8-K (2025-09-10): despite reporting that no revenue appeared lost from its August 16, 2025 ransomware incident, Data I/O estimated $388,000 in Q3 2025 remediation, restoration, and investigation expenses likely to materially impact financial condition and results of operations. ([source](https://www.sec.gov/Archives/edgar/data/351998/000165495425010613/daio_8k.htm))
+
+### `SEC-301` — double_extortion_materiality_escalation (`PRIMARY`)
+- **DON'T:** NEVER treat an initial non-material ransomware encryption assessment at a subsidiary as final before ruling out delayed data exfiltration or unauthorized disclosure.
+- **WHEN:** Detecting localized file encryption at an international subsidiary where core business operations initially appear undisrupted during containment.
+- **WHY:** Threat actors frequently follow initial encryption with unauthorized disclosure of exfiltrated corporate data days later; once disclosure surfaces, a previously non-material operational event escalates into a material cybersecurity incident triggering SEC Item 1.05 reporting and statutory breach notices.
+- **PROOF:** Trio-Tech International Form 8-K (2026-03-20): management initially determined a March 11, 2026 Singapore subsidiary ransomware file-encryption event was not material, but reversed course after unauthorized disclosure of company data occurred on March 18, 2026. ([source](https://www.sec.gov/Archives/edgar/data/732026/000143774926009193/trt20260320_8k.htm))
+
+### `SEC-302` — cyber_liquidity_and_debt_covenants (`PRIMARY`)
+- **DON'T:** NEVER size cyber incident working-capital reserves assuming cash inflows resume on the same schedule as front-line product production and delivery.
+- **WHEN:** Recovering from a network-wide ransomware encryption event in a leveraged enterprise reliant on automated back-office billing and collections.
+- **WHY:** Even after primary production and distribution restart, multi-week delays in restoring automated client billing, collections, and vendor payments starve short-term liquidity while insurance reimbursements lag retainers, forcing emergency lender and landlord payment waivers to fund remediation.
+- **PROOF:** Lee Enterprises, Inc. Form 8-K (2025-03-06): over a month after its February 3, 2025 attack, production had resumed while client billing, collections, and vendor payments remained delayed, forcing Lee to obtain March 2025 interest and lease waivers from sole lender BH Finance LLC and BH Media Group. ([source](https://www.sec.gov/Archives/edgar/data/58361/000162828025010944/lee-20250212.htm))
+
+### `SEC-303` — forensic_pii_discovery_latency (`PRIMARY`)
+- **DON'T:** DO NOT promise customers, regulators, or investors a definitive PII exposure determination on the same timeline as core application recovery.
+- **WHEN:** Responding to a combined encryption-and-exfiltration attack where threat actors removed files prior to containment.
+- **WHY:** Restoring encrypted production systems takes priority to resume operations, whereas file-level forensic inspection to determine whether exfiltrated archives contain personally identifiable information requires weeks of analysis after operational recovery.
+- **PROOF:** Lee Enterprises, Inc. Form 8-K (2025-03-06): by March 6, 2025—over four weeks after the February 3, 2025 encryption and exfiltration attack—all products were being produced and distributed, yet forensic analysis of whether PII was taken still required several additional weeks. ([source](https://www.sec.gov/Archives/edgar/data/58361/000162828025010944/lee-20250212.htm))
+
+### `SEC-304` — post_ransomware_degraded_operations (`PRIMARY`)
+- **DON'T:** NEVER equate resuming product production and distribution with full operational recovery after enterprise workflow automation has been encrypted.
+- **WHEN:** Operating under manual workarounds while third-party security vendors rebuild encrypted back-office and production automation.
+- **WHY:** Losing automated scheduling and enterprise workflows compresses operating timelines, forcing reduced product depth while leaving multi-week backlogs across client invoicing, accounts receivable collections, and vendor disbursements.
+- **PROOF:** Lee Enterprises, Inc. Form 8-K (2025-03-06): despite producing and distributing all products by March 6, 2025 following the February 3, 2025 attack, Lee suffered limited product depth due to tightened schedules alongside ongoing delays in billing, collections, and vendor payments. ([source](https://www.sec.gov/Archives/edgar/data/58361/000162828025010944/lee-20250212.htm))
+
+### `SEC-305` — exfiltration_scope_verification (`PRIMARY`)
+- **DON'T:** DO NOT conflate zero ongoing unauthorized network activity and full global operational restart with knowing the scope of exfiltrated data.
+- **WHEN:** All attacker sessions have been evicted and global manufacturing and commercial sites are fully operational after a multi-day intrusion.
+- **WHY:** Immediate global network isolation stops active lateral movement within hours, but reconstructing what files were staged and exfiltrated prior to containment relies on slow post-incident forensic review that persists weeks after operations normalize.
+- **PROOF:** West Pharmaceutical Services, Inc. Form 8-K (2026-05-20): although no unauthorized activity was observed after May 5, 2026 and all global manufacturing and commercial sites were fully operational by May 20, the investigation into the extent of exfiltrated data remained ongoing. ([source](https://www.sec.gov/Archives/edgar/data/105770/000010577026000077/wst-20260507.htm))
+
+### `SEC-306` — it_ot_containment_coupling (`PRIMARY`)
+- **DON'T:** NEVER assume manufacturing production, shipping, and receiving can keep running independently when enterprise IT networks must be severed for containment.
+- **WHEN:** Executing an emergency network-wide offline isolation protocol in a global manufacturing enterprise after ransomware device encryption.
+- **WHY:** Physical plant production, shipping, and receiving rely on shared enterprise IT infrastructure; pulling the network offline immediately halts logistics and production with an indeterminate full-restoration timeline while preliminary forensics uncover taken files.
+- **PROOF:** Sensata Technologies Holding plc Form 8-K (2025-04-09): proactively taking its network offline after the April 6, 2025 ransomware encryption disrupted shipping, receiving, and manufacturing production with an unknown full-restoration timeline, while preliminary forensics found files were taken. ([source](https://www.sec.gov/Archives/edgar/data/1477294/000147729425000047/st-20250406.htm))
+
+### `SEC-307` — regulatory_disclosure_and_materiality (`PRIMARY`)
+- **DON'T:** DO NOT treat an initial expectation of immateriality for the current quarter as a permanent safe harbor while exfiltrated files remain unreviewed.
+- **WHEN:** Filing an initial SEC Form 8-K Item 1.05 within days of a ransomware incident where preliminary forensics indicate files were taken.
+- **WHY:** Prior closed-quarter results remain insulated and near-term disruption may look contained, yet unreviewed exfiltrated files can trigger statutory individual and regulatory notifications and reverse the company's materiality determination later.
+- **PROOF:** Sensata Technologies Holding plc Form 8-K (2025-04-09): despite expecting Q1 2025 results within or above guidance and initially not expecting material Q2 2025 impact, Sensata disclosed that ongoing review of taken files could trigger individual/regulatory notifications and a future materiality determination. ([source](https://www.sec.gov/Archives/edgar/data/1477294/000147729425000047/st-20250406.htm))
+
+### `SEC-308` — regulatory_notification_timing (`PRIMARY`)
+- **DON'T:** NEVER delay notifying federal, state, and consumer-protection regulators until forensic investigators produce conclusive root-cause evidence.
+- **WHEN:** Experiencing a material operational cyber outage affecting manufacturing, shipping, and back-office systems under statutory notice regimes.
+- **WHY:** Initial forensic triage frequently yields no conclusive evidence during the first week of an outage, whereas statutory law-enforcement and consumer-protection notification clocks run independently and expose the company to compliance penalties if delayed.
+- **PROOF:** National Presto Industries, Inc. Form 8-K (2025-03-06): five days after its March 1, 2025 cyber outage, despite identifying no conclusive forensic evidence yet, the company had already notified law enforcement and initiated federal, state, and consumer-protection regulatory notices. ([source](https://www.sec.gov/Archives/edgar/data/80172/000143774925006475/npk20250306_8k.htm))
+
 ### `SEC-008` — applied_crypto_padding (`ENCYC`)
 - **DON'T:** DO NOT expose distinguishable padding-validation feedback (explicit errors or side-channel differences) when decrypting unauthenticated ciphertext.
 - **WHEN:** Symmetric CBC-mode decryption or RSA PKCS #1 v1.5 decryption endpoints that process attacker-submitted ciphertexts.
@@ -1181,7 +1697,7 @@
 - **WHY:** Because the initial HTTP request and redirect are unauthenticated and unencrypted, an active intermediary can intercept the redirect and keep the session in cleartext.
 - **PROOF:** HTTP-to-HTTPS redirects enable SSL-stripping downgrade attacks during the unprotected initial connection. ([source](https://en.wikipedia.org/wiki/Downgrade_attack))
 
-## Tier A — Empirical Failure Modes & Postmortems (11)
+## Tier A — Empirical Failure Modes & Postmortems (23)
 
 ### `SEC-126` — application_security (`PRIMARY`)
 - **DON'T:** DO NOT deploy security-by-design abstractions (such as parameter binding frameworks) to teams without developer comprehension and dedicated testing budgets.
@@ -1231,6 +1747,78 @@
 - **WHY:** Web browsers cache Basic Auth credentials for at least the window/process lifetime (and permanently if saved by the user) and automatically attach them to every subsequent request to the server, enabling silent Cross-Site Request Forgery (CSRF) and credential theft by other users on shared machines—neither of which HTTPS prevents.
 - **PROOF:** "Is BASIC-Auth secure if done over HTTPS?" details how browser caching and optional permanent storage of Basic Auth credentials allow silent reuse via CSRF and theft on shared machines despite TLS. ([source](https://security.stackexchange.com/a/990))
 
+### `SEC-209` — oauth2_authentication_misuse (`PRIMARY`)
+- **DON'T:** NEVER use plain OAuth 2.0 authorization codes or access tokens plus a user-profile API lookup as proof of user authentication instead of OpenID Connect.
+- **WHEN:** Building a "Login with Site B" authentication flow on Relying Party A using Site B's OAuth 2.0 API.
+- **WHY:** An OAuth 2.0 authorization_code or access_token only proves delegated authorization to read Site B's resources, not that the presenter authenticated to Site A; any malicious app previously granted OAuth access by the victim on Site B can mint a valid authorization_code or token for that victim and replay it to Site A, causing A to query B for user_id and log the attacker in as the victim.
+- **PROOF:** OAuth 2.0 Confused Deputy / Access-Token Replay Impersonation (Security StackExchange practitioner dissection of cross-client authorization_code replay on Login-with-Provider flows). ([source](https://security.stackexchange.com/questions/133065/why-is-it-a-bad-idea-to-use-plain-oauth2-for-authentication))
+
+### `SEC-210` — oauth2_csrf_state_binding (`PRIMARY`)
+- **DON'T:** DO NOT process an OAuth 2.0 redirection callback without verifying a unique, session-bound state parameter generated for the initiating user agent.
+- **WHEN:** Implementing an OAuth 2.0 client redirection URI endpoint that exchanges an authorization code for an access token.
+- **WHY:** Without a state token tied to private initiating-session material (such as a hash of the user's session key), an attacker can start an OAuth flow, trap the provider redirect, obtain an authorization URL or code tied to the attacker's own resource account, and lure a logged-in victim into loading that callback, binding the attacker's external resource token to the victim's client session.
+- **PROOF:** draft-ietf-oauth-v2-30 Section 10.12 (OAuth 2.0 CSRF against client redirection URI binding attacker resources to victim sessions). ([source](https://security.stackexchange.com/questions/20187/oauth2-cross-site-request-forgery-and-state-parameter))
+
+### `SEC-211` — oauth_open_redirect_exfiltration (`PRIMARY`)
+- **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
+- **WHEN:** Serving post-login or utility redirect routes on the same domain registered as an authorized OAuth/OpenID redirect_uri.
+- **WHY:** An attacker can initiate a valid OAuth request pointing redirect_uri at the trusted client domain's open-redirect endpoint; the IdP delivers the victim's auth code or token to the whitelisted domain, which blindly copies those URL parameters onto the outgoing redirect to evil.com, allowing the attacker to extract user data or hijack the victim's account on the client site.
+- **PROOF:** "Covert Redirect" vulnerability technical analysis (Danny Thorpe, 2014) demonstrating parameter-copying open redirects leaking OAuth codes/tokens. ([source](https://security.stackexchange.com/questions/57143/can-someone-explain-the-covert-redirect-vulnerability-in-oauth-and-openid))
+
+### `SEC-212` — oauth_provider_redirect_misconfiguration (`PRIMARY`)
+- **DON'T:** DO NOT leave the domain-specific redirect URI field blank in third-party OAuth application settings such as Facebook Login app configurations.
+- **WHEN:** Configuring an OAuth relying-party application on an identity provider portal where the redirect URI setting is optional.
+- **WHY:** When the application's domain-specific redirect field is left empty in Facebook's app configuration, Facebook itself acts as an open redirect during user login processing, enabling third parties to abuse the trusted provider's authorization URL to bounce victims and exfiltrate authorization flows to attacker domains.
+- **PROOF:** Facebook OAuth blank-redirect-field open redirect behavior documented in the Covert Redirect practitioner analysis. ([source](https://security.stackexchange.com/questions/57143/can-someone-explain-the-covert-redirect-vulnerability-in-oauth-and-openid))
+
+### `SEC-213` — spa_pkce_enforcement (`PRIMARY`)
+- **DON'T:** NEVER deploy Single-Page Applications using the OAuth 2.0 Implicit flow or a bare Authorization Code flow without the PKCE extension.
+- **WHEN:** Authorizing users in public browser-based apps or native apps that cannot safely hold a static client_secret.
+- **WHY:** Implicit flow leaks access tokens directly into redirect URLs, browser history, and web server logs, while plain Authorization Code flow without PKCE (RFC 7636) lets any malicious client that intercepts the authorization_code exchange it for an access token because the authorization server cannot cryptographically verify that the redeeming instance initiated the flow.
+- **PROOF:** OAuth 2.0 for Browser-Based Apps Best Current Practice (Jan 2019, Section 7.1) and PKCE specification RFC 7636. ([source](https://security.stackexchange.com/questions/182873/why-isnt-pkce-encouraged-for-single-page-apps))
+
+### `SEC-214` — refresh_token_channel_isolation (`PRIMARY`)
+- **DON'T:** NEVER transmit OAuth refresh_tokens to resource servers, over plain HTTP, or inside client-accessible cookies on non-HTTPS pages.
+- **WHEN:** Architecting API authentication that combines short-lived access tokens with long-lived refresh tokens across multiple services.
+- **WHY:** Resource servers have a much wider, less hardened attack surface where tokens routinely leak into query-parameter log files, beta app bugs, non-HTTPS JS SDK cookies, or cleartext HTTP sniffs; confining refresh_token exchange strictly to the authorization server over enforced HTTPS prevents resource-server leaks from granting long-term account access.
+- **PROOF:** OAuth 2.0 access_token vs refresh_token channel-isolation security model (Security StackExchange practitioner analysis of token exposure paths). ([source](https://security.stackexchange.com/questions/87119/how-secure-are-expiring-tokens-and-refresh-tokens))
+
+### `SEC-215` — access_token_lifetime_bounds (`PRIMARY`)
+- **DON'T:** DO NOT issue non-expiring ("good-till-revoked") access tokens without refresh tokens to clients interacting with distributed resource servers.
+- **WHEN:** Designing OAuth 2.0 token lifecycles for web, mobile, or multi-service API consumers.
+- **WHY:** A single good-till-revoked access_token sent across every API endpoint turns any incidental disclosure—such as a logged query string on an insecure resource server or a cleartext HTTP hop—into permanent, unrevoked account compromise, whereas short-lived access tokens force expiration before leaked tokens can be exploited long-term.
+- **PROOF:** OAuth 2.0 expiring-token and refresh-token threat dissection comparing 1-hour access + refresh tokens against indefinite access tokens. ([source](https://security.stackexchange.com/questions/87119/how-secure-are-expiring-tokens-and-refresh-tokens))
+
+### `SEC-216` — refresh_token_breach_detection (`PRIMARY`)
+- **DON'T:** DO NOT allow old access tokens to remain valid after refresh or ignore refresh-token calls arriving before the current access token expires.
+- **WHEN:** Operating an API backend that issues short-lived access tokens and long-lived refresh tokens to mobile or client apps.
+- **WHY:** Without invalidating previously minted access tokens upon refresh, a compromised refresh token lets an attacker silently mint parallel sessions undetected; invalidating prior access tokens forces the attacker and legitimate client to repeatedly kick each other out via pre-expiration refreshes, giving the API a clear breach signal to revoke the refresh token immediately.
+- **PROOF:** Refresh-token compromise detection mechanism via single-active-chain invalidation and pre-expiry refresh collision detection (Security StackExchange). ([source](https://security.stackexchange.com/questions/113273/how-does-a-refresh-token-help))
+
+### `SEC-217` — oauth_token_database_rehydration (`PRIMARY`)
+- **DON'T:** DO NOT persist third-party OAuth access tokens in your application database solely to re-inject them into user cookies after cookies are cleared.
+- **WHEN:** Implementing third-party OAuth logins where users may clear browser cookies and return to the application.
+- **WHY:** Re-hydrating a stored privileged OAuth token into a returning user's cookies requires proving the returning visitor's identity first, forcing you to build and secure a redundant local password layer just to hand back an access token they already granted while turning your database and disk-backed session storage into a high-value plaintext token target.
+- **PROOF:** OAuth 2.0 database token-storage and cookie-rehydration anti-pattern dissection (Security StackExchange practitioner analysis). ([source](https://security.stackexchange.com/questions/72475/should-we-store-accesstoken-in-our-database-for-oauth2))
+
+### `SEC-218` — browser_token_storage_csrf (`PRIMARY`)
+- **DON'T:** NEVER store API authentication tokens in browser cookies for client-side SPAs without pairing every state-changing call with a CSRF synchronizer token.
+- **WHEN:** Storing bearer authentication tokens in the browser for JavaScript-driven WebAPI calls (e.g., AngularJS or BackboneJS apps).
+- **WHY:** Browsers automatically transmit cookies on every matching request regardless of initiating origin, exposing API endpoints to Cross-Site Request Forgery unless an additional synchronizer token is managed in JavaScript and verified server-side, whereas HTML5 Web Storage requires explicit JS code to attach the token header.
+- **PROOF:** Browser authentication storage CSRF vulnerability comparison (Cookies vs HTML5 Web Storage in client-side-only JS frameworks). ([source](https://security.stackexchange.com/questions/80727/best-place-to-store-authentication-tokens-client-side))
+
+### `SEC-219` — email_recovery_takeover_chain (`PRIMARY`)
+- **DON'T:** DO NOT rely on automated email-based password resets when users sign up with disposable or aging third-party email accounts without secondary protections.
+- **WHEN:** Operating account-recovery workflows for web applications where users reuse passwords or abandon old email addresses.
+- **WHY:** Automated email password resets reduce every downstream account's security to the lifecycle of its recovery inbox; an attacker can re-register an expired email account (as occurred in the Twitter executive breach via an expired Hotmail address) to reset passwords and exploit password reuse across linked services.
+- **PROOF:** Twitter upper-management compromise via expired Hotmail account takeover and password reuse (Security StackExchange practitioner case citation). ([source](https://security.stackexchange.com/questions/4032/isnt-oauth-openid-facebook-connect-and-others-crazy-from-a-security-standpoi))
+
+### `SEC-221` — client_key_silent_assertion_xss (`PRIMARY`)
+- **DON'T:** NEVER allow client-side browser identity keys or JavaScript cryptographic shims to sign login assertions without an explicit, consistent user consent prompt.
+- **WHEN:** Deploying browser-resident private-key authentication or JS-shimmed client signing schemes on web applications.
+- **WHY:** If client-side private keys can execute signing operations silently on script invocation, any XSS flaw, malicious ad, or third-party widget can induce the browser to sign and submit a valid logon ticket without user awareness, while inconsistent cross-browser signing prompts condition users into approving spoofed login dialogs.
+- **PROOF:** BrowserID/Persona private-key signing and XSS/rogue-widget silent logon-ticket forgery analysis (Security StackExchange). ([source](https://security.stackexchange.com/questions/5323/what-are-the-downsides-of-browserid-persona-compared-to-openid-oauth-facebook))
+
 ### `SEC-131` — input_handling_logging (`ENCYC`)
 - **DON'T:** DO NOT evaluate untrusted log strings as dynamic directory or naming lookups (such as JNDI/LDAP) inside logging frameworks.
 - **WHEN:** Application logging pipelines that record user-controlled strings using frameworks with active lookup interpolation.
@@ -1249,10 +1837,22 @@
 - **WHY:** Browsers automatically attach session cookies to cross-origin requests from hidden forms, image tags, or scripts, allowing a malicious site to abuse the server's trust in the user's browser.
 - **PROOF:** CSRF exploits force authenticated users' browsers to submit unintended state-changing or data-leaking requests without user knowledge. ([source](https://en.wikipedia.org/wiki/Cross-site_request_forgery))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `SEC-137` — password_policy (`PRIMARY`)
 - **DON'T:** DO NOT enforce rigid password complexity and expiration policies that sacrifice human memorability for theoretical guessing resistance.
 - **WHEN:** When designing password policies for average human users who must remember credentials.
 - **WHY:** By AviD's Rule of Usability ("security at the expense of usability comes at the expense of security"), forcing unmemorizable complexity drives users to physically bypass the control by writing their passwords down and taping them to their screens.
 - **PROOF:** "XKCD #936: Short complex password, or long dictionary passphrase?" notes that strict IT password complexity policies frequently result in users writing down passwords and taping them to their monitors. ([source](https://security.stackexchange.com/a/6116))
+
+### `SEC-220` — sso_origin_phishing_conditioning (`PRIMARY`)
+- **DON'T:** NEVER prompt users for third-party identity provider credentials (such as Facebook or Google passwords) on your own website's origin instead of redirecting.
+- **WHEN:** Integrating "Login with Google/Facebook" authentication into websites or client applications.
+- **WHY:** Collecting IdP credentials on a relying site's own URL breaks the core OAuth/OpenID guarantee that users can verify the IdP's authoritative origin in the browser address bar, grants the relying site direct access to raw user passwords, and trains users to ignore URL mismatches on real phishing pages.
+- **PROOF:** Federated SSO origin-verification failure and phishing conditioning dissection (Security StackExchange practitioner analysis). ([source](https://security.stackexchange.com/questions/153446/is-authentication-using-facebook-google-considered-good-practice))
+
+### `SEC-222` — unverified_account_gating (`PRIMARY`)
+- **DON'T:** DO NOT grant unverified accounts access to meaningful application features—and DO NOT falsely report invalid credentials when the submitted password is correct.
+- **WHEN:** Handling login attempts by registered users who submit valid credentials before clicking their email verification link.
+- **WHY:** Permitting unverified sessions to use sensitive features enables abuse of unowned email addresses, while lying with an "incorrect username or password" error after valid password entry breaks user trust without preventing enumeration (the caller already proved password knowledge); signing into a feature-locked state with a re-send activation prompt prevents both failures.
+- **PROOF:** Unverified-account state-machine and anti-enumeration trade-off analysis (Security StackExchange practitioner consensus). ([source](https://security.stackexchange.com/questions/213715/the-most-secure-way-to-handle-someone-forgetting-to-verify-their-account))

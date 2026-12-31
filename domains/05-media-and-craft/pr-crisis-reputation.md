@@ -1,9 +1,9 @@
-# PR Crises & Reputation Warfare (`62` constraints)
+# PR Crises & Reputation Warfare (`115` constraints)
 
 > Streisand traps, non-apologies, SLAPP backfires & fabrication scandals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
 
 ### `PR-041` — federal_antislapp_jurisdiction (`PRIMARY`)
 - **DON'T:** NEVER rely on the District of Columbia anti-SLAPP statute to obtain dismissal or attorney's fees when defending a defamation suit in D.C. federal court.
@@ -137,6 +137,156 @@
 - **WHY:** The editor's deposition admission of concern over the headline-to-article discrepancy combined with the publisher's disbelief in the literal murder accusation provides clear and convincing evidence for jurors to find actual malice, defeating defense summary judgment.
 - **PROOF:** Kaelin v. Globe Communications Corp., 162 F.3d 1036 (9th Cir. 1998) (National Examiner publisher did not believe cops thought Kaelin committed the murders, and its editor testified at deposition he was concerned the front-page headline did not accurately reflect the page 17 article). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `PR-079` — unverified_investigative_reporting (`PRIMARY`)
+- **DON'T:** NEVER broadcast a source's unverified suspicion as a declarative factual accusation naming an individual, assuming a correction broadcast days later will prevent a defamation suit.
+- **WHEN:** When covering an ongoing dispute where a party is only investigating a possible error and third-party responsibility (such as a surveyor's boundary mistake) has not been ruled out.
+- **WHY:** Converting a source's preliminary inquiry into a flat on-air assertion of wrongdoing creates a provably false defamatory statement if an independent actor caused the error; broadcasting a follow-up correction two days later clarifying the true culprit does not erase the prior publication or stop the named party from suing for defamation.
+- **PROOF:** Diamond v. American Family Corp., 186 Ga. App. 681 (Ga. Ct. App. 1988): WTOC-TV learned Hardee's was investigating whether it paid for county land and broadcast that broker Bob Diamond "sold a bigger tract of land than his client actually owned," when a surveyor had placed stakes 10 feet over the line; a Dec. 7 correction did not prevent Diamond's defamation action. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-080` — workplace_termination_defamation (`PRIMARY`)
+- **DON'T:** NEVER treat internal employee-to-manager written misconduct reports and HR termination labels as categorically immune from compensatory and punitive defamation damages.
+- **WHEN:** When documenting coworker allegations (such as selling company incentive items) or activity-report falsification charges inside an organization to justify discharging an employee.
+- **WHY:** Even when statements originate as internal written reports from coworkers to a division manager and form the basis of a corporate discharge reason, they remain actionable as defamation when proved at trial, exposing both the corporate employer and individual managers/reporters to compensatory and punitive damages.
+- **PROOF:** Gibson v. Philip Morris, Inc., 685 N.E.2d 638 (Ill. App. Ct. 1997): Appellate Court affirmed bench-trial compensatory and punitive defamation damages against Philip Morris and three employees/managers after discharging Gibson for "falsification and selling incentive items" based on written coworker statements about Marlboro belt buckles at a yard sale. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-081` — private_figure_actual_malice_shield (`PRIMARY`)
+- **DON'T:** NEVER assume a news story's "public or general concern" importance forces a private-figure defamation plaintiff to prove New York Times actual malice.
+- **WHEN:** When publishing defamatory reporting about a private individual who happens to be connected to a newsworthy event of public or general concern.
+- **WHY:** Under Gertz v. Robert Welch, Inc., newsworthiness or public concern alone does not elevate a private individual into a public figure; the publisher cannot demand clear-and-convincing proof of knowledge of falsity to defeat liability on summary judgment or directed verdict, leaving the publisher exposed to an adverse defamation verdict.
+- **PROOF:** Phillips v. Evening Star Newspaper Co., 424 A.2d 78 (D.C. 1980): D.C. Court of Appeals held the trial court correctly applied Gertz v. Robert Welch, Inc., 418 U.S. 323, in rejecting the Washington Evening Star's argument that public-concern coverage required actual malice, upholding denial of summary judgment and directed verdict (with a $1 jury verdict). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-082` — official_pronouncement_privilege_limits (`PRIMARY`)
+- **DON'T:** DO NOT rely on an "accurate report of an official pronouncement" defense to win pretrial dismissal when reporting governmental responses triggered by a private individual's conduct.
+- **WHEN:** When a media defendant seeks summary judgment or a directed verdict claiming its story merely reported an official governmental pronouncement about a private citizen.
+- **WHY:** Merely framing a story as an accurate report of an official pronouncement concerning governmental activity does not automatically establish a dispositive privilege as a matter of law; if the privilege does not cover the statement as published, pretrial summary judgment and directed verdict motions fail and the claim reaches a jury.
+- **PROOF:** Phillips v. Evening Star Newspaper Co., 424 A.2d 78 (D.C. 1980): D.C. Court of Appeals affirmed the denial of the newspaper's summary judgment and directed verdict motions despite its alternative defense that it accurately reported an official pronouncement concerning governmental activity taken in response to Phillips's action. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-083` — libel_litigation_publication_proof (`PRIMARY`)
+- **DON'T:** NEVER call defense witnesses who testify to facts establishing publication after the plaintiff has failed to prove publication in their case-in-chief.
+- **WHEN:** When defending a publisher in a libel jury trial where the plaintiff's own evidence has left publication by the defendant unproved or weakly supported.
+- **WHY:** Appellate review evaluates the entire trial record rather than isolating the plaintiff's case-in-chief; testimony elicited from the defense's own witnesses that confirms publication supplies the missing element of the plaintiff's prima facie case and cures the defect, allowing an adverse libel verdict to be affirmed.
+- **PROOF:** Stahl v. Press Publishing Co. (Pa. Jan. 2, 1915): Supreme Court of Pennsylvania affirmed the libel judgment, holding that even if the plaintiff failed to prove publication of the libel, "such proof was found in the testimony of the witnesses called by the defendant." ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-084` — libel_trial_subpoena_waiver (`PRIMARY`)
+- **DON'T:** NEVER acquiesce in or suggest a trial judge's sua sponte subpoena duces tecum compelling a corporate officer to prove publication and expect to challenge it on appeal.
+- **WHEN:** During a defamation trial against a corporate publisher where the court proposes compelling an officer to verify publication of the disputed issue.
+- **WHY:** Defense acquiescence or suggestion recorded at trial forfeits any appellate complaint against the subpoena, and trial judges independently hold authority to direct a subpoena duces tecum sua sponte whenever necessary to establish a material fact such as publication.
+- **PROOF:** Stahl v. Press Publishing Co. (Pa. Jan. 2, 1915): Supreme Court of Pennsylvania rejected the publisher's challenge to the trial judge's sua sponte subpoena duces tecum of a company officer to prove publication because defense counsel had not objected and had actually suggested it, and the judge acted within proper discretion. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-085` — retail_theft_accusation_slander (`PRIMARY`)
+- **DON'T:** NEVER accuse a departing customer of theft in front of staff or at a service counter without verifying whether the item was brought into the store from home.
+- **WHEN:** When store personnel confront a shopper carrying an unbagged item matching store merchandise in a parking lot or near a checkout or manager counter.
+- **WHY:** Publicly declaring at a manager's counter that the customer took the item out of the store without paying—when the customer brought an old remnant from home to match a replacement—constitutes a slanderous accusation of theft that defeats defense summary judgment on both conditional privilege and lack-of-damages grounds.
+- **PROOF:** Cousins v. T.G. & Y. Stores Co., 514 So. 2d 904 (Ala. 1987): Supreme Court of Alabama reversed summary judgment for the store and employee after the employee stopped a customer at his truck, brought him back to the manager's counter, and accused him of taking a foam weather-stripping remnant brought from home without paying. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-086` — fair_report_privilege_discovery (`PRIMARY`)
+- **DON'T:** NEVER concede discovery of internal newsroom investigative files to test "actual malice" when moving to dismiss under the fair report privilege.
+- **WHEN:** When a public figure sues an investigative journalist or media outlet over stories summarizing pleadings and documents filed in existing lawsuits, and seeks discovery before dismissal.
+- **WHY:** Actual malice is not an element of the fair report privilege; the privilege turns on whether the broadcast is a fair and accurate report of official court filings rather than the reporter's subjective state of mind, so compelling or surrendering investigative files to hunt for actual malice is legal error.
+- **PROOF:** Glenn R. Funk v. Scripps Media, Inc., No. M2017-00256-COA-R3-CV (Tenn. Ct. App. Nov. 30, 2017): Tennessee Court of Appeals reversed an order compelling production of the defendants' investigative files, holding that actual malice is not an element of the Tennessee fair report privilege and compelling discovery on that theory was error. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-087` — defamation_pleading_waiver (`PRIMARY`)
+- **DON'T:** NEVER rely on qualified privilege as your defense theory or demand a qualified-privilege jury instruction after pleading only a general denial or negative pregnant.
+- **WHEN:** When drafting the responsive pleading (answer or amended answer) for a corporate defendant facing a slander claim arising out of an internal workplace investigation.
+- **WHY:** Qualified privilege is an affirmative defense that must be specifically pleaded; framing an answer as a general denial using negative pregnants or vague confession-and-avoidance language fails to put privilege in issue, forfeiting any right to challenge the omission of qualified privilege from the jury charge on appeal.
+- **PROOF:** Cleveland Railway Co. v. Kilbane (Ohio Ct. App. May 25, 1925): Ohio Court of Appeals rejected the railway's qualified-privilege appeal following $2,500 slander and $1,250 false-imprisonment verdicts because its amended answer used a general denial with negative pregnants and did not assert qualified privilege specifically. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-088` — internal_investigation_defamation (`PRIMARY`)
+- **DON'T:** NEVER detain an employee incommunicado and repeatedly brand them a "thief" in front of corporate officers and counsel during an unsubstantiated investigation.
+- **WHEN:** When company investigators or management interview and search an employee suspected of theft or embezzlement without physical proof or pending criminal charges.
+- **WHY:** Holding the employee under an asserted arrest for hours, partially disrobing them to search for evidence, and repeatedly calling them a thief before the treasurer, superintendent, and company attorney—only to find nothing and bring no charges—exposes the company to combined slander and false-imprisonment jury verdicts.
+- **PROOF:** Cleveland Railway Co. v. Kilbane (Ohio Ct. App. May 25, 1925): Company detectives detained a 58-year-old conductor from 10 a.m. to 8 p.m. (released at 5 p.m. with no charges), partially unclothed him, and officers repeatedly called him a thief in front of the treasurer, superintendent, and attorney, resulting in $2,500 slander and $1,250 false-imprisonment judgments. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-089` — judicial_proceedings_reporting_privilege (`PRIMARY`)
+- **DON'T:** NEVER treat the judicial-proceedings reporting privilege as a blanket shield against compensatory damages when trade articles negligently mischaracterize civil litigation.
+- **WHEN:** When business or trade publications publish articles recounting a former executive's stock or settlement litigation and corporate asset-sale disputes.
+- **WHY:** Reports of judicial proceedings lose protection when they depart from privileged accuracy and reflect publisher negligence; failing to sustain the judicial-proceedings privilege leaves the publisher liable for full actual damages even in commercial or corporate dispute coverage.
+- **PROOF:** Levine v. CMP Publications, Inc., 738 F.2d 660 (5th Cir. 1984): Rejecting CMP's defense that two articles about Levine's Diecomp/MTI litigation were privileged reports of judicial proceedings, the Fifth Circuit affirmed the jury's $267,501 award of actual damages. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-090` — multi_article_malice_exposure (`PRIMARY`)
+- **DON'T:** NEVER assume the absence of actual malice in a first article either eliminates compensatory liability or shields a follow-up second article from punitive damages.
+- **WHEN:** When a publisher faces a multi-article defamation suit where negligence is shown and a second follow-up article repeats or escalates the disputed claims.
+- **WHY:** Actual malice is unnecessary to sustain actual damages where negligence suffices, and each publication is evaluated separately for malice; proving no actual malice in the first article reverses punitive damages only in part while leaving actual damages intact and exposing the second article to independent punitive liability.
+- **PROOF:** Levine v. CMP Publications, Inc., 738 F.2d 660 (5th Cir. 1984): Fifth Circuit reversed punitive damages ($125,000 award) only in part—solely as to the first of two articles for lack of actual malice—while affirming the full $267,501 actual damages judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-091` — indirect_imputation_libel (`PRIMARY`)
+- **DON'T:** NEVER assume phrasing a news item to avoid a "direct and open charge" protects a publisher from libel when the article's general tenor conveys dishonesty.
+- **WHEN:** When editing sensitive news reports about legal proceedings or personal conduct by using oblique, suggestive, or indirect wording rather than explicit accusations.
+- **WHY:** Courts determine libelous meaning from a publication's general tenor rather than isolated literal clauses; if readers taking the terms in their ordinary acceptation receive a degrading imputation—or perceive the subject as dishonest or dishonorable—however indirectly conveyed, the writing is actionable as libel.
+- **PROOF:** Todd v. Every Evening Printing Co. (Del. Super. Ct. Mar. 20, 1907): Charging the jury (citing Rice v. Simmons, 2 Harr. 429), Judge Pennewill instructed that a writing need not contain a "direct and open charge" and is libelous if its general tenor in ordinary acceptation conveys a degrading imputation or represents the person as dishonest or dishonorable. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-092` — defamatory_medical_implication (`PRIMARY`)
+- **DON'T:** NEVER pair an unverified toxicology finding like methadone detection with editorial gloss calling it a drug used in heroin-addict withdrawal in an internal report.
+- **WHEN:** When corporate agents write, publish, or deliver a workplace medical or rule-violation report after a drug test.
+- **WHY:** Joining a methadone test report with a statement that it is a synthetic drug commonly used to treat heroin addicts brands the subject a narcotics user, supporting jury findings of falsity, proximate reputational injury, malice, and $150,000 in compensatory damages.
+- **PROOF:** Houston Belt & Terminal Railway Co. v. Wherry, 548 S.W.2d 743 (Tex. Civ. App. 1976): jury found the Railroad falsely stated in writing that Wherry was a narcotics user violating Rule G and acted with malice, awarding $150,000 compensatory damages. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-093` — corporate_vicarious_libel_liability (`PRIMARY`)
+- **DON'T:** DO NOT assume a corporate publisher escapes libel liability because the plaintiff dismisses the originating physician or individual author before verdict.
+- **WHEN:** When agents and employees write, publish, and circulate a defamatory disciplinary report in the course and scope of their employment.
+- **WHY:** Dismissing an individual employee-author at the close of evidence leaves the employer exposed under respondeat superior for the written statement published and delivered by its remaining agents within their scope of employment.
+- **PROOF:** Houston Belt & Terminal Railway Co. v. Wherry, 548 S.W.2d 743 (Tex. Civ. App. 1976): Wherry dismissed his claim against Dr. Robins at close of evidence, yet the Railroad remained liable for $150,000 based on reports written and delivered by its agents in the scope of employment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-094` — late_tribunal_privilege_pleading (`PRIMARY`)
+- **DON'T:** NEVER rely on a late trial amendment claiming absolute quasi-judicial board privilege to immunize pre-hearing workplace accusations circulated internally.
+- **WHEN:** When an organization distributes false narcotics-use accusations outside or prior to a formal Public Law Board hearing, brief, appeal, or award.
+- **WHY:** Qualified privilege collapses once a jury finds malice, and a trial amendment invoking absolute privilege for formal tribunal filings does not retroactively shield extra-procedural written reports that injured reputation beforehand.
+- **PROOF:** Houston Belt & Terminal Railway Co. v. Wherry, 548 S.W.2d 743 (Tex. Civ. App. 1976): despite qualified-privilege defenses and a trial amendment asserting absolute privilege for Public Law Board proceedings, the jury found malice and $150,000 in compensatory damages. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-095` — public_figure_actual_malice_threshold (`PRIMARY`)
+- **DON'T:** NEVER litigate a defamation claim for a prominent former legislator or noted scholar solely on proof that the published statements are false and defamatory.
+- **WHEN:** When the defamation plaintiff is a person of state, national, or international prominence, former legislator, or established public-importance professor.
+- **WHY:** Constitutional limits imposed by the U.S. Supreme Court on state libel law bar recovery for untruthful and defamatory statements unless the public plaintiff proves defendants acted with knowledge of falsity or reckless disregard of truth or falsity.
+- **PROOF:** Rose v. Koch, 154 N.W.2d 409 (Minn. 1967): Minnesota Supreme Court held former state representative and prominent University of Minnesota sociology professor Arnold Rose could not recover without proof of knowing falsity or reckless disregard. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-096` — unconstitutional_malice_jury_instruction (`PRIMARY`)
+- **DON'T:** DO NOT allow a civil libel jury to award general or punitive damages to a public figure under instructions that misstate the constitutional burden of proof.
+- **WHEN:** When charging a jury in a libel action brought by a public official or prominent public figure against organizational and individual publishers.
+- **WHY:** Even after a jury returns both general and punitive damages against multiple defendants, any defect in instructing the jury on the plaintiff's constitutional burden to prove knowing falsity or reckless disregard invalidates the verdict on appeal.
+- **PROOF:** Rose v. Koch, 154 N.W.2d 409 (Minn. 1967): general and punitive damages awarded against Christian Research, Inc. and Gerda Koch failed appellate review because the trial court's jury instructions on the actual-malice burden of proof were not constitutionally correct. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-097` — police_incident_report_conflation (`PRIMARY`)
+- **DON'T:** NEVER report that a private citizen was arrested, charged with assault, or booked on a sworn warrant based solely on reading a police incident report.
+- **WHEN:** When a newsroom reporter reviews weekend police incident report forms with an officer and writes a crime-blotter article naming a private citizen.
+- **WHY:** An incident report records only a complaint, not a warrant, arrest, or criminal charge; publishing a fabricated arrest and warrant as fact withstands appellate challenges on actual malice and clear-and-convincing standards, affirming both actual and punitive damages.
+- **PROOF:** Deloach v. the Beaufort Gazette, 281 S.C. 474, 316 S.E.2d 139 (1984): reporter reviewed a weekend incident report from a scuffle where no warrant was sworn and no arrest occurred, yet published Deloach was arrested on a warrant; actual and punitive damages were affirmed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-098` — police_attributed_false_arrest_shield (`PRIMARY`)
+- **DON'T:** DO NOT assume attributing a false arrest and sworn warrant to "police reported" insulates a newsroom from actual and punitive libel damages.
+- **WHEN:** When a publication prints a private citizen's full name, age, and residential address alongside an unverified arrest claim credited to police sources.
+- **WHY:** Adding "police reported" after reviewing raw incident reports with a lieutenant does not cure publishing a nonexistent arrest and warrant, leaving the outlet exposed to affirmed general verdicts for both actual and punitive damages.
+- **PROOF:** Deloach v. the Beaufort Gazette, 281 S.C. 474, 316 S.E.2d 139 (1984): article stating "Keith Deloach, 21, of Jones' Trailer Park was arrested on a warrant signed by Kim Mickel... police reported" lost on appeal, affirming actual and punitive damages. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-099` — companion_privacy_claim_exposure (`PRIMARY`)
+- **DON'T:** NEVER treat a companion invasion-of-privacy count as harmless boilerplate when defending a false-arrest crime report about a private citizen.
+- **WHEN:** When a private citizen sues a newspaper for both libel and invasion of privacy arising out of the same inaccurate crime-blotter publication.
+- **WHY:** When an invasion-of-privacy claim rests on the same false-arrest factual publication as libel, both causes of action feed a single general verdict for actual and punitive damages that survives appellate challenge to fault standards.
+- **PROOF:** Deloach v. the Beaufort Gazette, 281 S.C. 474, 316 S.E.2d 139 (1984): plaintiff pleaded libel and invasion of privacy bottomed on the false arrest article and won a general verdict for actual and punitive damages affirmed by the Supreme Court of South Carolina. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-100` — government_inspection_libel_suit_futility (`PRIMARY`)
+- **DON'T:** DO NOT sue a newspaper for libel over substantially true coverage of official municipal health-inspection citations and food-license withholding.
+- **WHEN:** When city health inspectors cite a food business for sanitary code violations and withhold its license, and a paper reports those governmental findings.
+- **WHY:** The privilege to report governmental affairs and the constitutional right to publish substantial truth override even extreme reputational damage from published findings of mice, flies, and uncleanliness, overturning a $150,000 jury verdict on appeal.
+- **PROOF:** Lulay v. Peoria Journal-Star, Inc., 34 Ill. 2d 112, 214 N.E.2d 746 (1966): Illinois Supreme Court reversed a $150,000 ($60,000 compensatory, $90,000 punitive) verdict after Hausam's Market was cited for 48 sanitary violations including mice and flies and denied a food license. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-101` — constitutional_issue_preservation_for_appeal (`PRIMARY`)
+- **DON'T:** NEVER fail to raise and secure trial-court rulings on constitutional governmental-reporting privilege and substantial-truth defenses in press libel trials.
+- **WHEN:** When defending a media organization at trial against a commercial plaintiff seeking compensatory and punitive damages for regulatory-inspection coverage.
+- **WHY:** Having the trial court rule on First/Fourteenth Amendment and state constitutional privilege and substantial-truth defenses preserves direct state supreme court appellate jurisdiction to reverse adverse compensatory and punitive verdicts.
+- **PROOF:** Lulay v. Peoria Journal-Star, Inc., 34 Ill. 2d 112, 214 N.E.2d 746 (1966): trial court's rejection of governmental-affairs privilege and substantial truth under Illinois and U.S. Constitutions vested direct Illinois Supreme Court jurisdiction, reversing the $150,000 judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-102` — ambiguous_innocent_construction_gamble (`PRIMARY`)
+- **DON'T:** NEVER publish ambiguous phrasing in a sensitive letter relying on an innocent alternative reading to defeat a defamation claim as a matter of law.
+- **WHEN:** When written correspondence or public statements are uncertain in meaning and capable of both an innocent interpretation and a defamatory construction.
+- **WHY:** Courts direct juries to construe words in the natural and obvious sense recipients would most likely understand; whenever an actionable construction is possible alongside an innocent one, the jury decides whether the words applied to and defamed the plaintiff.
+- **PROOF:** Miller v. Donovan (N.Y. Sup. Ct. Mar. 15, 1896): Justice Giegerich instructed the jury that if words are ambiguous and capable of an actionable construction alongside an innocent sense, the jury decides upon all circumstances what sense was used. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-103` — private_letter_copy_republication_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume distributing or procuring publication of merely a copy of a damaging letter avoids written-libel liability for business or occupational harm.
+- **WHEN:** When an individual or entity publishes or procures the publication of a copy of a letter criticizing a person, corporation, or business occupation.
+- **WHY:** Unlike mere spoken remarks, any unprivileged writing, printing, or procured copy of a letter that tends to injure a living person or corporation in business or occupation—or expose them to hatred, contempt, or ridicule—constitutes actionable libel.
+- **PROOF:** Miller v. Donovan (N.Y. Sup. Ct. Mar. 15, 1896): suit targeted publishing and procuring publication of a letter copy; court defined libel to cover any unprivileged writing tending to injure a person, corporation, or association in business or occupation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
 ### `PR-001` — cross_border_media_law (`ENCYC`)
 - **DON'T:** NEVER assume factual truth or purely spoken delivery shields reputation-injuring statements from civil or criminal defamation liability across jurisdictions.
 - **WHEN:** Publishing, broadcasting, or speaking critically across international borders or targeting heads of state, state symbols, armed forces, the judiciary, or religions.
@@ -185,13 +335,145 @@
 - **WHY:** Pilots encountering repeated automated nosedives lack system awareness to diagnose the malfunction; withholding the system's identity even after an initial crash destroys regulatory and operator trust, leading to repeat fatalities, global fleet grounding, and FAA authority revocation.
 - **PROOF:** Boeing's 2016 FAA-approved omission of MCAS from the 737 MAX aircrew flight manual and post-Lion Air Flight 610 (October 2018) failure to reveal MCAS until pilots demanded explanation, culminating in 346 deaths across two crashes and global grounding. ([source](https://en.wikipedia.org/wiki/Boeing_737_MAX_groundings))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (50)
 
 ### `PR-039` — disclosure_intake_noreply_loop (`PRIMARY`)
 - **DON'T:** NEVER send security or incident disclosure auto-responses from a noreply@ address while instructing the reporter to reply to the email.
 - **WHEN:** When operating public-facing security, privacy, or crisis-intake mailboxes that handle external researcher or press inquiries.
 - **WHY:** Reporters attempting to supply additional evidence or coordinate remediation reply to the unmonitored noreply@ address, silently dropping follow-ups and pushing them toward public write-ups that expose both the underlying flaw and the company's broken intake process.
 - **PROOF:** Surebet247 disclosure case in Troy Hunt's "The Difficulty of Disclosure, Surebet247 and the Streisand Effect" (HN item 21989422), where the company's auto-reply from noreply@surebet247.com stated "To add additional comments, please reply to this email". ([source](https://news.ycombinator.com/item?id=21989422))
+
+### `PR-063` — counter_messaging_persuasion (`PRIMARY`)
+- **DON'T:** NEVER pair affiliative engagement ("contact", such as liking a user's posts) with exclusively opposing counter-messaging ("arguing") when engaging entrenched online critics.
+- **WHEN:** Running automated or outreach persuasion campaigns targeting polarized social-media echo chambers (e.g., anti-immigration Twitter users).
+- **WHY:** In a longitudinal Twitter field experiment, accounts that liked subjects' posts while posting only opposing ("arguing") content performed worst of all treatments and consistently triggered a backfire effect relative to the control group, increasing extreme-language usage rather than moderating views.
+- **PROOF:** Mitigating the Backfire Effect Using Pacing and Leading (arXiv:2008.00049v1, longitudinal Twitter field experiment) ([source](http://arxiv.org/abs/2008.00049v1))
+
+### `PR-064` — narrative_repositioning (`PRIMARY`)
+- **DON'T:** DO NOT confront echo-chamber audiences solely with opposing viewpoints from the outset without first pacing their existing stance before gradually leading toward the target message.
+- **WHEN:** Executing multi-touch narrative-shift or counter-polarization outreach on microblogging networks where users rarely encounter opposing opinions.
+- **WHY:** Direct exposure to opposing views in echo chambers yields minimal persuasion and induces a backfire effect that entrenches original beliefs; persuasion was most effective only when bots first posted stance-aligned ("pacing") content before gradually introducing opposing ("leading") messages paired with contact.
+- **PROOF:** Mitigating the Backfire Effect Using Pacing and Leading (arXiv:2008.00049v1, longitudinal Twitter field experiment) ([source](http://arxiv.org/abs/2008.00049v1))
+
+### `PR-065` — crisis_response_counterspeech (`PRIMARY`)
+- **DON'T:** NEVER deploy LLM-generated contextualized counterspeech that directly quotes or references the specific content of an offender's hateful post in public replies.
+- **WHEN:** Running automated or AI-assisted public counterspeech interventions on X/Twitter against users who posted hateful or abusive content.
+- **WHY:** Directly referencing the content of a user's hostile post triggers psychological reactance; in a pre-registered Twitter/X field experiment (N=2,664), LLM-generated contextualized counterspeech failed to improve effectiveness over generic messages and risked backfiring, whereas non-contextualized warning-of-consequences replies significantly reduced hate speech.
+- **PROOF:** Contextualized counterspeech generated by Generative AI may backfire (arXiv:2411.14986v3, N=2,664 pre-registered Twitter/X field experiment) ([source](http://arxiv.org/abs/2411.14986v3))
+
+### `PR-066` — fact_checking_misinformation (`PRIMARY`)
+- **DON'T:** NEVER attach a free, error-prone automated fact-checking label to articles of intermediate reliability when manual verification is costly and truthful articles are weakly informative.
+- **WHEN:** Operating a sequential social-learning feed where users observe predecessors' likes/dislikes and decide whether to pay the cost of accurate manual fact-checking.
+- **WHY:** Errors from the automated tool mislead agents who would otherwise have paid for perfectly accurate manual verification; the paper formally proves that adding the imperfect tool strictly lowers social welfare (correct cascade probability) for intermediate-reliability articles when truthful articles are not sufficiently informative and manual checking is costly.
+- **PROOF:** When Imperfect Automated Fact-Checking Backfires: Social Learning in the Presence of Misinformation (arXiv:2611.08053v1) ([source](http://arxiv.org/abs/2611.08053v1))
+
+### `PR-067` — automated_content_moderation (`PRIMARY`)
+- **DON'T:** DO NOT ship an automated fact-checking classifier into a social-learning feed without verifying its accuracy exceeds the threshold needed to outperform manual-only checking on average.
+- **WHEN:** Deploying cheap, imperfect automated verification signals alongside costly manual fact-checking in feeds driven by sequential user like/dislike cascades.
+- **WHY:** Although wider fact-checking helps some users escape wrong cascades, automated misclassifications simultaneously divert cautious users away from accurate manual checks; simulations show adding the automated tool outperforms manual-only checking on average only above a strict accuracy threshold.
+- **PROOF:** When Imperfect Automated Fact-Checking Backfires: Social Learning in the Presence of Misinformation (arXiv:2611.08053v1) ([source](http://arxiv.org/abs/2611.08053v1))
+
+### `PR-068` — crisis_monitoring_detection (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on post text, static network structure, or raw interaction counts to detect emerging media controversies without measuring ascending gradients of likes.
+- **WHEN:** Running automated controversy or PR-backlash detection pipelines across Chinese or English online news and social-media comment threads.
+- **WHY:** Ideological backfire conflicts produce an "ascending gradient of likes" (replies receiving more likes than their parent comments) and reply-count gradients between neighboring tiers; multi-algorithm evaluations across Chinese and English media show these gradient features significantly outperform textual, structural, and standard interactive features.
+- **PROOF:** Backfire Effect Reveals Early Controversy in Online Media (arXiv:2403.02708v2, cross-platform Chinese and English media evaluation) ([source](http://arxiv.org/abs/2403.02708v2))
+
+### `PR-069` — journalism_comment_triage (`PRIMARY`)
+- **DON'T:** DO NOT wait for high top-level post volume before triaging an incipient media backlash when reply-to-parent like inversion already appears in early comment tiers.
+- **WHEN:** Monitoring nascent online news discussions or brand threads where only sparse early reactions or a small number of hot items exist.
+- **WHY:** Because the backfire effect drives counter-engagement in lower reply tiers, ascending like and reply gradients between adjacent tiers emerge immediately and sustain strong controversy-detection performance even when only minimal early thread data is available.
+- **PROOF:** Backfire Effect Reveals Early Controversy in Online Media (arXiv:2403.02708v2) ([source](http://arxiv.org/abs/2403.02708v2))
+
+### `PR-070` — online_reputation_systems (`PRIMARY`)
+- **DON'T:** NEVER display aggregated online reputation scores or historical feedback profiles without explicit graphical time cues indicating the recency of past records.
+- **WHEN:** Designing or auditing reputation dashboards, credibility profiles, or candidate-evaluation interfaces where older ratings remain visible alongside current activity.
+- **WHY:** In a lab study of 335 participants, reputation systems that omitted visible temporal context failed to make evaluators aware of obsolete reputation; evaluators treated outdated negative history as currently relevant, lowering decision efficiency and harming individuals' long-term career prospects, whereas graphical time cues mitigated the distortion.
+- **PROOF:** Oblivion of Online Reputation: How Time Cues Improve Online Recruitment (arXiv:2005.06302v1, lab study with 335 participants) ([source](http://arxiv.org/abs/2005.06302v1))
+
+### `PR-071` — misinformation_correction (`PRIMARY`)
+- **DON'T:** NEVER broadcast uniform social-correction replies to misinformation posts without first scoring replier user attributes and reply linguistic/engagement features for backfire risk.
+- **WHEN:** Deploying or moderating counter-misinformation reply campaigns on X (formerly Twitter) where targeted posters or users respond publicly to corrective messages.
+- **WHY:** Across 55,549 triples of misinformation posts, counter-misinformation replies, and subsequent user responses on X, replies bifurcate into corrective, neutral, or backfire outcomes determined significantly by reply linguistic/engagement features and replier user attributes (predictable at 0.816 F1), so unscreened corrections risk triggering backfire.
+- **PROOF:** Corrective or Backfire: Characterizing and Predicting User Response to Social Correction (arXiv:2403.04852v1, 55,549 X/Twitter triples, 0.816 F1 prediction model) ([source](http://arxiv.org/abs/2403.04852v1))
+
+### `PR-072` — polarization_and_echo_chambers (`PRIMARY`)
+- **DON'T:** DO NOT assume that exposing networked audiences to opposing viewpoints in ungrounded social feeds will automatically moderate opinions toward consensus.
+- **WHEN:** Modeling public-opinion shifts or designing cross-cutting media exposure interventions in social networks lacking an external ground-truth reality anchor.
+- **WHY:** When biased assimilation (adopting opinions similar to one's own) operates alongside the backfire effect (further entrenching in one's stance when exposed to opposite opinions) without grounding in a known reality, cross-cutting exposure can drive opinions into extreme polarization rather than moderation.
+- **PROOF:** Opinion Dynamics with Backfire Effect and Biased Assimilation (arXiv:1903.11535v1) ([source](http://arxiv.org/abs/1903.11535v1))
+
+### `PR-073` — corrective_news_backfire_risk (`PRIMARY`)
+- **DON'T:** NEVER withhold authoritative news denials of viral misinformation solely on the assumption that debunking triggers diffusion-level backfire
+- **WHEN:** When false claims (such as COVID-19 vaccine shedding) circulate inside a polarized two-pole social-media repost network prior to mainstream media rebuttal
+- **WHY:** Empirical repost-network analysis across 109,170 posts and 478,089 reposts found no diffusion-level backfire in anti-vaccine repost activity after news coverage denied shedding; instead, overall topic volume declined and anti-vaccine repost participation fell more sharply than pro-vaccine participation
+- **PROOF:** Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1, 2024 X dataset of 109,170 posts and 478,089 reposts) ([source](http://arxiv.org/abs/2610.40677v1))
+
+### `PR-074` — polarized_correction_kpi_design (`PRIMARY`)
+- **DON'T:** DO NOT design or evaluate corrective crisis communications around converting strongly committed opponents into corrective amplifiers
+- **WHEN:** Operating in a two-pole polarized discourse network where entrenched anti-claim and pro-claim clusters already control repost diffusion
+- **WHY:** User transition analysis before and after corrective news coverage showed post-denial shifts were not driven by conversion of strongly anti-vaccine users; corrective information reshaped participant composition via opponent withdrawal and bystander entry rather than cross-pole conversion
+- **PROOF:** Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1, user transition analysis) ([source](http://arxiv.org/abs/2610.40677v1))
+
+### `PR-075` — post_rebuttal_silence_attribution (`PRIMARY`)
+- **DON'T:** DO NOT treat a sharp drop in hostile cluster repost participation after corrective news as proof that core opponents changed their minds
+- **WHEN:** Interpreting social-listening metrics after news denials when anti-claim repost activity contracts faster than pro-claim activity
+- **WHY:** Transition tracking of Japanese vaccine-shedding discourse showed that anti-vaccine supporters withdrew from repost activity rather than converting to pro-vaccine diffusion, meaning visible repost decay reflects silent disengagement while core opponents remain unconverted
+- **PROOF:** Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1) ([source](http://arxiv.org/abs/2610.40677v1))
+
+### `PR-076` — bystander_mobilization_targeting (`PRIMARY`)
+- **DON'T:** DO NOT focus corrective messaging exclusively on vocal opponent clusters while neglecting previously non-expressive bystanders
+- **WHEN:** Publishing authoritative denials or scientific corrections into a polarized social-media ecosystem with latent silent observers
+- **WHY:** Post-denial resilience in pro-vaccine repost diffusion was driven by previously non-expressive users entering pro-vaccine reposting rather than by opponent conversion, making silent bystanders the primary lever for reshaping active participant composition
+- **PROOF:** Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1) ([source](http://arxiv.org/abs/2610.40677v1))
+
+### `PR-077` — misinformation_keyword_telemetry (`PRIMARY`)
+- **DON'T:** DO NOT use unclustered keyword-mention counts for a contested rumor term as a proxy for misinformation spread across social platforms
+- **WHEN:** Measuring crisis trajectory or misinformation prevalence on X across multi-month windows containing both rumor claims and media rebuttals
+- **WHY:** Posts containing the exact Japanese term for vaccine shedding split into a two-pole repost network of pro-vaccine and anti-vaccine clusters; unclustered volume counts conflate newly entering corrective bystanders with anti-claim spread and hide asymmetric cluster decline
+- **PROOF:** Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1, 109,170-post keyword corpus) ([source](http://arxiv.org/abs/2610.40677v1))
+
+### `PR-078` — asymmetric_polarization_decay (`PRIMARY`)
+- **DON'T:** DO NOT forecast symmetric disengagement across opposing ideological poles as overall controversy volume declines after media denials
+- **WHEN:** Modeling post-rebuttal share of voice in a two-pole repost network following authoritative news coverage denying a viral health claim
+- **WHY:** After news coverage denying shedding, overall topic activity declined asymmetrically: repost participation in the anti-vaccine cluster dropped more sharply than in the pro-vaccine cluster due to simultaneous anti-claim withdrawal and non-expressive user entry
+- **PROOF:** Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1) ([source](http://arxiv.org/abs/2610.40677v1))
+
+### `PR-106` — prestige_board_credibility_shielding (`PRIMARY`)
+- **DON'T:** DO NOT substitute celebrity or national-security board prestige for domain-qualified technical validation in press and investor narratives
+- **WHEN:** When pitching regulated, high-stakes hardware or biotech products to journalists, investors, and partners before peer-reviewed verification exists
+- **WHY:** Illustrious non-domain figures dazzle press and legacy networks into amplifying grandiose claims, creating a fragile $10 billion hype bubble that collapses catastrophically into fraud liability and patient-safety scandals the moment investigative reporting checks underlying lab performance.
+- **PROOF:** Theranos stacking its board with Henry Kissinger, James Mattis, and George P. Shultz while its Edison blood analyzer failed investigative scrutiny by The Wall Street Journal ([source](https://www.youtube.com/watch?v=jIqF95qiQSs))
+
+### `PR-107` — hyperbolic_tech_metaphor_claims (`PRIMARY`)
+- **DON'T:** NEVER anchor public messaging on consumer-gadget analogies and absolute superlatives for unproven medical or safety-critical products
+- **WHEN:** When founder-led PR campaigns seek mainstream magazine covers and disruption-narrative coverage for regulated clinical diagnostics
+- **WHY:** Labeling an unvalidated analyzer with consumer-tech metaphors and absolute superlatives sets a falsifiable benchmark that invites investigative journalists and whistleblowers (such as Tyler Shultz) to expose every discrepancy between pinprick-testing promises and actual patient-endangering outcomes.
+- **PROOF:** Elizabeth Holmes calling the Theranos Edison blood analyzer "the iPod of healthcare" and "the most important thing humanity has ever built" prior to WSJ's fraud exposé ([source](https://www.youtube.com/watch?v=jIqF95qiQSs))
+
+### `PR-112` — litigation_threat_pr_escalation (`PRIMARY`)
+- **DON'T:** DO NOT weaponize threats of public reputation smearing or heavy-handed set/project takeovers while simultaneously fighting a public PR war
+- **WHEN:** When a high-profile collaborator uses clout to override directors, scripts, or budgets during production disputes
+- **WHY:** Documented threats to smear a counterparty or hijack creative and costume budgets convert private production friction into actionable legal claims of extortion and breach of contract, enabling massive counterclaims that cement a public image of bullying power abuse.
+- **PROOF:** Justin Baldoni's $400 million counterclaim alleging Blake Lively added nearly $500,000 to costume budgets, rewrote scripts, and threatened a smear campaign, plus Ryan Reynolds confronting him on set ([source](https://www.youtube.com/watch?v=zkjn-FaOEzs))
+
+### `PR-113` — competitive_parity_claim_concealment (`PRIMARY`)
+- **DON'T:** DO NOT market a modified product as requiring zero retraining or behaving identically to its predecessor just to match a rival's sales pitch
+- **WHEN:** When a manufacturer rushes an engineering workaround under fierce market-share pressure to neutralize a competitor's efficiency advantage
+- **WHY:** Promising seamless drop-in compatibility forces teams to hide new automated control behaviors (like MCAS) from manuals and training; when faulty sensor inputs trigger uncommanded nose-down pitch, operators cannot diagnose the undocumented system in the quick reference handbook, causing fatal crashes and fleet groundings.
+- **PROOF:** Boeing positioning the 737 MAX 8 to match the Airbus A320neo's minimal-retraining pitch while omitting MCAS behavior from the quick reference handbook prior to Lion Air 610 (189 deaths) and Ethiopian Airlines 302 (157 deaths) ([source](https://www.youtube.com/watch?v=H2tuKiiznsY))
+
+### `PR-114` — derivative_certification_overreach (`PRIMARY`)
+- **DON'T:** DO NOT leverage expedited or legacy-derivative regulatory approval pathways for hardware whose physical geometry changed aerodynamic behavior
+- **WHEN:** When re-engining or modifying a legacy platform alters mounting geometry and flight dynamics relative to the baseline certified model
+- **WHY:** Treating a physically altered platform as a minor derivative to avoid full recertification leaves critical failure modes under-examined and exposes both the manufacturer and the regulator to catastrophic liability and credibility collapse once operational failures occur.
+- **PROOF:** Boeing mounting larger engines higher on the 737 MAX 8 wing due to low ground clearance and the FAA facing scrutiny over rushing certification before Lion Air 610 and Ethiopian Airlines 302 crashed ([source](https://www.youtube.com/watch?v=H2tuKiiznsY))
+
+### `PR-115` — post_crisis_minimization_messaging (`PRIMARY`)
+- **DON'T:** DO NOT frame catastrophic safety-critical failures primarily as minor software-aggression tweaks after fatal accidents reveal systemic disclosure gaps
+- **WHEN:** When a company responds publicly after fleet-wide groundings and regulatory scrutiny over rushed certification and missing handbook procedures
+- **WHY:** Downplaying an undisclosed flight-control hazard as merely needing a "less aggressive" patch and belated training reinforces the public and regulatory narrative that competitive speed was prioritized over transparency, deepening FAA certification scrutiny rather than restoring trust.
+- **PROOF:** Boeing's post-grounding response promising a software update to make MCAS "less aggressive" and added pilot training after Lion Air 610 and Ethiopian Airlines 302 killed 346 people combined ([source](https://www.youtube.com/watch?v=H2tuKiiznsY))
 
 ### `PR-009` — airline_customer_crisis_management (`ENCYC`)
 - **DON'T:** NEVER summon airport security to physically and involuntarily remove an already-boarded, seated passenger to make room for deadheading airline employees.
@@ -355,13 +637,49 @@
 - **WHY:** Reframing via competitor attacks and category-wide risk functions as deceptive spin to divert public attention rather than remediating the defect, branding the company as disingenuous and manipulative once exposed.
 - **PROOF:** PR "spin" reframing tactic documented in *Spin (propaganda)*, where companies whose top-selling product has a significant safety problem attack competitors' safety or category-wide risks using catchy slogans or sound bites. ([source](https://en.wikipedia.org/wiki/Spin_%28propaganda%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `PR-040` — streisand_suppression_backlash (`PRIMARY`)
 - **DON'T:** NEVER initiate legal suppression or public takedown demands against obscure, legally published material whose visibility you want minimized.
 - **WHEN:** When embarrassing records, photos, or disclosures currently have negligible organic reach and no ongoing harm that outweighs mass publicity.
 - **WHY:** Coercive concealment attempts inherently create a visible conflict that acts as an attention magnet, triggering the Streisand effect so that orders of magnitude more people seek out and amplify the material than if no suppression action had been taken.
 - **PROOF:** Barbra Streisand California coastal photo suppression case and Surebet247 disclosure backlash cited in HN discussion of "The Difficulty of Disclosure, Surebet247 and the Streisand Effect" (HN item 21989422). ([source](https://news.ycombinator.com/item?id=21989422))
+
+### `PR-104` — censorship_streisand_backfire (`PRIMARY`)
+- **DON'T:** DO NOT justify banning or suppressing a book or film publicly under the institutional framing of "protection"
+- **WHEN:** When an institution, ratings board, or state office seeks to eliminate public access to controversial media or ideas
+- **WHY:** Framing suppression as "protection" signals to the public that the suppressed work holds dangerous, forbidden truth—turning obscurity into high-status curiosity, driving underground copying and leaks, eroding institutional trust, and immortalizing the target as a cultural symbol.
+- **PROOF:** 1989 global bans and death-threat campaign against Salman Rushdie's The Satanic Verses, 70 years of Soviet underground samizdat copying, and the German ratings board block of Citizen Vigilante ([source](https://www.youtube.com/watch?v=MhJ-yBgi41A))
+
+### `PR-105` — reputational_self_martyrdom (`PRIMARY`)
+- **DON'T:** NEVER attempt to erase an opposing work from official channels once leaks or underground distribution can preserve it
+- **WHEN:** When a reputational or ideological adversary has produced text or media that can be copied or shared peer-to-peer outside official distribution
+- **WHY:** Official channel deletion cannot destroy copies already circulating informally; instead, the removal act itself creates a permanent historical record of institutional insecurity and disgust while ensuring the suppressed artifact outlives the censor's credibility.
+- **PROOF:** May 10, 1933 Berlin Opernplatz (now Bebelplatz) book burnings of 20,000 volumes by Einstein, Freud, and Heine, and Soviet samizdat literature outlasting the state censorship apparatus ([source](https://www.youtube.com/watch?v=MhJ-yBgi41A))
+
+### `PR-108` — tonal_mismatch_promo_campaign (`PRIMARY`)
+- **DON'T:** DO NOT import upbeat, playful, lifestyle-branding promo templates onto projects centered on trauma or serious interpersonal conflict
+- **WHEN:** When marketing a film, product, or public initiative whose core subject matter involves heavy emotional or domestic-drama themes
+- **WHY:** Borrowing a viral, carefree promotional playbook for a serious drama triggers immediate audience revulsion for trivializing the subject matter, shattering the star's cultivated likability and giving critics an opening to reframe the talent as shallow and tone-deaf.
+- **PROOF:** Blake Lively promoting Justin Baldoni's It Ends With Us by attempting to copy the lighthearted "girly fun" marketing culture of Barbie ([source](https://www.youtube.com/watch?v=zkjn-FaOEzs))
+
+### `PR-109` — crisis_humor_deflection (`PRIMARY`)
+- **DON'T:** NEVER deploy ironic or self-deprecating comedy on national broadcast platforms to address active, high-stakes legal or workplace-misconduct disputes
+- **WHEN:** When a public figure with an established "nice guy" comedic brand faces active lawsuits involving extortion, defamation, or alleged trauma
+- **WHY:** Joking about an ongoing traumatic or litigiously serious dispute violates audience expectations of proportionality, flipping a previously bulletproof "affable" persona overnight into perceived callous arrogance and manipulative clout.
+- **PROOF:** Ryan Reynolds publicly joking on Saturday Night Live during the $400 million It Ends With Us legal feud with Justin Baldoni ([source](https://www.youtube.com/watch?v=zkjn-FaOEzs))
+
+### `PR-110` — coupled_brand_contagion (`PRIMARY`)
+- **DON'T:** DO NOT market two partners, executives, or co-founders as an inseparable "dream team" without crisis-isolation boundaries
+- **WHEN:** When two public figures intertwine their social media personas, cross-promote ventures, and share crisis representation
+- **WHY:** Tightly coupled co-branding guarantees symmetric reputational contagion: an on-set dispute, budget overreach, or legal retaliation targeting one partner immediately drags the other—and their publicist—into the same blast radius, compounding public backlash across both fanbases.
+- **PROOF:** Justin Baldoni's $400 million lawsuit naming Blake Lively, Ryan Reynolds, and publicist Leslie Sloane together after years of joint "power couple" social media branding ([source](https://www.youtube.com/watch?v=zkjn-FaOEzs))
+
+### `PR-111` — archival_contradiction_vulnerability (`PRIMARY`)
+- **DON'T:** NEVER build a public persona on "humble, next-door" relatability if unscripted past interviews document prickly or controlling behavior
+- **WHEN:** When a celebrity or executive enters an active PR war where adversaries and online audiences scrutinize past media appearances
+- **WHY:** Once a crisis punctures the rehearsed facade, online audiences mine archival press junkets for hypocrisy; resurfaced clips of past aggression gain viral confirmation bias ("it doesn't have to be true, it just has to stick"), destroying the synthetic "down-to-earth" narrative.
+- **PROOF:** Old prickly and aggressive interviews of Blake Lively resurfacing during the It Ends With Us backlash alongside scrutiny of her 2012 marriage at a former slave plantation ([source](https://www.youtube.com/watch?v=zkjn-FaOEzs))
 
 ### `PR-036` — crisis_apology_rhetoric (`ENCYC`)
 - **DON'T:** NEVER use receiver-blaming conditional phrasing such as "I'm sorry you feel that way" in a public apology.

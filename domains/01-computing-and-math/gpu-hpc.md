@@ -1,4 +1,4 @@
-# GPU Kernels, HPC & ML Infra (`55` constraints)
+# GPU Kernels, HPC & ML Infra (`87` constraints)
 
 > Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -173,7 +173,7 @@
 - **WHY:** The memory management unit raises a page-fault exception that traps to the operating system kernel to install the virtual mapping and potentially load the page contents from disk backup.
 - **PROOF:** MMU page-fault exception kernel trap and disk-backing load latency ([source](https://en.wikipedia.org/wiki/Page_fault))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+## Tier A — Empirical Failure Modes & Postmortems (55)
 
 ### `HPC-038` — nccl_grouped_collective_ordering (`PRIMARY`)
 - **DON'T:** DO NOT assume NCCL command group submission order determines collective execution order or share aliased buffers across concurrent CUDA streams without distinguishing matching from execution semantics.
@@ -270,6 +270,198 @@
 - **WHEN:** When resharding model weights between distributed training and rollout generation process groups at multi-hundred-GPU scale (e.g., 256-GPU DeepSeek-V3 RL steps).
 - **WHY:** Gather-then-broadcast funnels all network injection through a single root rank and forces transfer of full gathered weights that destination ranks do not need for their local shards; in 256-GPU DeepSeek-V3 NeMo-RL runs, this inflates weight-sync latency to 5.78 s (vs 2.77 s) and consumes 29.4% of RL step time.
 - **PROOF:** NCCL M2N: A Layout- and Topology-Aware Collective for Distributed Tensor Resharding — DeepSeek-V3 on 256 GPUs in NeMo-RL: legacy all-gather + broadcast takes 29.4% of RL step time (5.78 s vs 2.77 s weight-sync time). ([source](http://arxiv.org/abs/2610.07516v1))
+
+### `HPC-056` — kv_cache_prefix_hashing (`PRIMARY`)
+- **DON'T:** DO NOT insert partial KV cache blocks into the prefix hash table or evict middle-of-prefix blocks on standard contiguous attention kernels.
+- **WHEN:** Implementing or configuring hash-based automatic prefix caching (APC) in vLLM with standard prefix attention kernels.
+- **WHY:** Partial blocks have incomplete token sets that cannot be safely shared by prefix hash across requests, while evicting an arbitrary block in the middle of a cached prefix creates gapped token layouts ("ooooxxxxxooooxxx") that standard attention kernels cannot compute without a sparse-gap kernel.
+- **PROOF:** vllm-project/vllm#2614 ([RFC] Automatic Prefix Caching) design notes specifying hash(prefix tokens, tokens in this block), keeping partial blocks out of the hash table, and noting gapped "ooooxxxxxooooxxxoooxxxooooxxx" attention kernel requirements. ([source](https://github.com/vllm-project/vllm/issues/2614))
+
+### `HPC-057` — fp8_moe_tensor_parallelism (`PRIMARY`)
+- **DON'T:** DO NOT run FP8-quantized MoE models with a tensor parallel degree that shrinks per-shard gate/up output_size below divisibility by block_n=128.
+- **WHEN:** Serving Qwen3MoE FP8 checkpoints in vLLM at high tensor parallelism (e.g., --tensor-parallel-size 8) without --enable-expert-parallel.
+- **WHY:** Tensor-parallel sharding divides the MoE gate and up projection dimensions across ranks; at TP=8, the per-rank output_size drops to 192, which fails the FP8 weight quantization block alignment check (192 % 128 != 0) in create_weights (fp8.py:477) and raises a ValueError.
+- **PROOF:** vllm-project/vllm#17327 ValueError in vllm/model_executor/layers/quantization/fp8.py:477 ("The output_size of gate's and up's weight = 192 is not divisible by weight quantization block_n = 128"), resolved by TP=4 or TP=8 with --enable-expert-parallel. ([source](https://github.com/vllm-project/vllm/issues/17327))
+
+### `HPC-058` — fp8_qkv_weight_sharding (`PRIMARY`)
+- **DON'T:** DO NOT deploy FP8 dense Qwen3 models on vLLM v0.8.4 without upgrading to v0.8.5 or newer.
+- **WHEN:** Loading FP8 dense Qwen3 weights under tensor-parallel sharding on vLLM v0.8.4.
+- **WHY:** In v0.8.4, load_qkv_weight in vllm/model_executor/parameter.py:149 invokes param_data.narrow(self.output_dim, shard_offset, ...) with an out-of-bounds shard_offset (e.g., 2048 against a valid range of [-18, 18]), crashing model loading with an IndexError.
+- **PROOF:** vllm-project/vllm#17327 IndexError in vllm/model_executor/parameter.py:149 ("start out of range (expected to be in range of [-18, 18], but got 2048)") on vLLM v0.8.4. ([source](https://github.com/vllm-project/vllm/issues/17327))
+
+### `HPC-059` — blackwell_cuda_build_isolation (`PRIMARY`)
+- **DON'T:** NEVER install precompiled vLLM wheels or skip python use_existing_torch.py when building vLLM for NVIDIA RTX 5080 or RTX 5090 Blackwell GPUs.
+- **WHEN:** Deploying vLLM on consumer Blackwell GPUs (RTX 5080/5090) inside an NGC PyTorch container (nvcr.io/nvidia/pytorch:25.02-py3).
+- **WHY:** Precompiled vLLM wheels lack CUDA 12.8 and PyTorch 2.6 nvcc support required to compile kernels for Blackwell architectures, and running setup.py develop without use_existing_torch.py causes pip dependencies to overwrite the container's Blackwell-compatible PyTorch build.
+- **PROOF:** vllm-project/vllm#14452 Blackwell setup guide requiring CUDA 12.8 + PyTorch 2.6 container, vLLM commit >= ed6ea06, and python use_existing_torch.py prior to setup.py develop. ([source](https://github.com/vllm-project/vllm/issues/14452))
+
+### `HPC-060` — spec_decode_noncausal_attention (`PRIMARY`)
+- **DON'T:** DO NOT route non-causal or sliding-window DFlash speculative decoding workloads through TRTLLM, CuteDSL, or XQA attention backends in vLLM.
+- **WHEN:** Serving DFlash speculative decoding models (e.g., Qwen3-8B-DFlash, Gemma4 DFlash, MiMo-V2.5-Pro-FP4-DFlash) including FP8 KV-cache setups.
+- **WHY:** DFlash requires non-causal decode-style attention and/or sliding-window attention; TRTLLM lacks decode-optimized DFlash kernels (forcing fallback to TRTLLM-gen causal prefill on Blackwell), while FlashInfer's CuteDSL and Hopper XQA custom-mask kernels are not integrated into vLLM—only FlashInfer's default cutlass backend supports non-causal DFlash prefills.
+- **PROOF:** vllm-project/vllm#46105 ([Tracking][Spec Decode] DFlash Bring-Up Tracker) referencing flashinfer#3570 (TRTLLM pending decode kernels) and vllm#43081 enabling FlashInfer default cutlass backend. ([source](https://github.com/vllm-project/vllm/issues/46105))
+
+### `HPC-061` — chunked_prefill_feature_conflict (`PRIMARY`)
+- **DON'T:** DO NOT enable prefix caching, sliding window attention, or multi-LoRA while chunked prefill remains active on Meta Llama 3.1 models.
+- **WHEN:** Serving Llama 3.1 models in vLLM where chunked prefill is enabled by default alongside prefix caching, sliding window, or multi-LoRA.
+- **WHY:** vLLM's chunked prefill scheduler and attention execution path are incompatible with prefix caching, sliding window attention, and multi-LoRA; you must set --enable-chunked-prefill=false and lower --max-model-len (e.g., 4096) if full-context prefill without chunking causes CUDA OOM.
+- **PROOF:** vllm-project/vllm#6689 ([Model] Meta Llama 3.1 Know Issues & FAQ) documenting incompatibility and requiring --enable-chunked-prefill=false with optional --max-model-len=4096. ([source](https://github.com/vllm-project/vllm/issues/6689))
+
+### `HPC-062` — llama3_rope_scaling_validation (`PRIMARY`)
+- **DON'T:** DO NOT serve Meta Llama 3.1 checkpoints with vLLM earlier than v0.5.3.post1 or Hugging Face transformers earlier than 4.43.1.
+- **WHEN:** Loading Llama 3.1 model configs containing extended llama3 rope_scaling metadata (rope_type, low_freq_factor, high_freq_factor).
+- **WHY:** Older vLLM and transformers releases expect legacy rope_scaling dicts with only 'type' and 'factor' fields, causing model initialization to abort with KeyError: 'type' or ValueError when encountering Llama 3.1's five-field rope_scaling schema.
+- **PROOF:** vllm-project/vllm#6689 reporting KeyError: 'type' (fixed in vLLM v0.5.3.post1) and ValueError on rope_scaling dict fields (requiring transformers >= 4.43.1). ([source](https://github.com/vllm-project/vllm/issues/6689))
+
+### `HPC-063` — pipeline_parallel_sampling_seed (`PRIMARY`)
+- **DON'T:** DO NOT rely on per-request random seeds for deterministic sampling when running vLLM with pipeline parallelism.
+- **WHEN:** Serving requests with per-request seed parameters on multi-stage pipeline-parallel vLLM deployments.
+- **WHY:** Per-request random seed propagation and RNG state handling do not function across pipeline-parallel worker stages in vLLM, breaking deterministic per-request seeding.
+- **PROOF:** vllm-project/vllm#6689 and cross-referenced vllm-project/vllm#6449 noting per-request random seed does not work with pipeline parallel deployments. ([source](https://github.com/vllm-project/vllm/issues/6689))
+
+### `HPC-064` — attention_sinks_gpu_arch_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT deploy models that use attention sinks (e.g., openai/gpt-oss-120b) on Ada Lovelace GPUs (RTX 4090) using vLLM's V1 FlashAttention backend.
+- **WHEN:** Launching models with attention sinks on 2x RTX 4090 48GB GPUs using --tensor-parallel-size 2 and Ray distributed executor.
+- **WHY:** Attention sinks in vLLM's V1 FlashAttention backend require FlashAttention 3 (Hopper+), which is unsupported on Ada Lovelace (RTX 4090); RayWorkerWrapper fails load_model with "AssertionError: Sinks are only supported in FlashAttention 3" and can deadlock distributed execution.
+- **PROOF:** vllm-project/vllm#22331 RayWorkerWrapper load_model AssertionError ("Sinks are only supported in FlashAttention 3") on 2x RTX 4090 48GB serving openai/gpt-oss-120b. ([source](https://github.com/vllm-project/vllm/issues/22331))
+
+### `HPC-065` — kv_cache_warmup_logprobs_oom (`PRIMARY`)
+- **DON'T:** DO NOT assume vLLM's startup KV-cache memory profiling prevents CUDA OOM when serving requests with large logprobs counts.
+- **WHEN:** Running evaluation or production workloads requesting many logprobs (e.g., lm-eval-harness MMLU or ARC benchmarks) near KV-cache capacity.
+- **WHY:** vLLM computes available KV-cache blocks by measuring peak activation memory during a warmup long prefill without logprobs; at runtime, large logprobs allocations add unbudgeted VRAM pressure outside scheduler control, triggering CUDA OOM and AsyncEngineDeadError.
+- **PROOF:** vllm-project/vllm#5907 ([Bug]: TRACKING ISSUE: CUDA OOM with Logprobs) linking #5890, #5060 (AsyncEngineDeadError), and lm-eval-harness MMLU/ARC OOM failures. ([source](https://github.com/vllm-project/vllm/issues/5907))
+
+### `HPC-066` — rlhf_colocated_sleep_wakeup_oom (`PRIMARY`)
+- **DON'T:** NEVER call inference_engine.wake_up() across both weights and KV cache while FSDP training weights remain on the same GPU for NCCL weight sync.
+- **WHEN:** Running colocated RLHF pipelines (e.g., verl fsdp_vllm sharding manager) updating vLLM weights on GPU without CPU offloading on large models (e.g., 32B).
+- **WHY:** Calling monolithic wake_up() before load_weights() forces the GPU to hold three full footprints simultaneously—old discarded vLLM weights, reallocated KV cache, and the new FSDP state_dict—causing CUDA OOM unless weights are woken up separately via wake_up(tags=("weights",)) and updated in-place before allocating KV cache.
+- **PROOF:** vllm-project/vllm#15254 documenting verl fsdp_vllm.py:94 (volcengine/verl#302) triple-allocation OOM during RLHF weight update. ([source](https://github.com/vllm-project/vllm/issues/15254))
+
+### `HPC-067` — colocated_engine_vram_budget (`PRIMARY`)
+- **DON'T:** DO NOT co-locate multiple vLLM server processes on the same GPU with low --gpu-memory-utilization (e.g., 0.4) without verifying post-weight KV cache headroom.
+- **WHEN:** Running multiple vLLM containers pinned to the same GPU (--gpus '"device=1"') or setting --gpu-memory-utilization 0.4 with --max-model-len 4096/8192 on vLLM >= 0.2.5.
+- **WHY:** vLLM sizes each engine's budget as a fraction of total GPU memory minus weights and warmup activation memory; when weights and warmup activations consume >= 40% of VRAM (especially with higher memory overhead in vLLM >= 0.2.5), initialization fails with "ValueError: No available memory for the cache blocks" even though substantial GPU VRAM remains free.
+- **PROOF:** vllm-project/vllm#2248 ValueError ("No available memory for the cache blocks") when running NumbersStation/nsql-llama-2-7B at --gpu-memory-utilization 0.4 alongside defog/sqlcoder2 on device=1. ([source](https://github.com/vllm-project/vllm/issues/2248))
+
+### `HPC-068` — multimodal_cuda_graph_limits (`PRIMARY`)
+- **DON'T:** DO NOT launch Llama-3.2 Vision models in vLLM with CUDA graphs active, multi-image/interleaved prompts, or on non-NVIDIA GPUs.
+- **WHEN:** Serving meta-llama/Llama-3.2-11B-Vision-Instruct or 90B-Vision-Instruct in vLLM.
+- **WHY:** Initial vLLM support for Llama-3.2 Vision requires --enforce-eager to bypass CUDA graph capture incompatibilities, caps batch concurrency (--max-num-seqs 16 for 11B, 32 for 90B), executes only on NVIDIA GPUs, and supports only a single leading image per prompt (rejecting multiple or interleaved images).
+- **PROOF:** vllm-project/vllm#8826 (Llama3.2 Vision Model: Guides and Issues) specifying --enforce-eager, single leading image constraint, NVIDIA-only support, and max-num-seqs limits. ([source](https://github.com/vllm-project/vllm/issues/8826))
+
+### `HPC-069` — cuda_oom_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER trust PyTorch's CUDA OOM 'already allocated', 'cached', and 'free' GiB counters as proof that a small tensor allocation can succeed.
+- **WHEN:** When debugging RuntimeError: CUDA out of memory in multi-hour training jobs using torch.multiprocessing.Queue workers or external profilers.
+- **WHY:** PyTorch's caching allocator metrics only reflect its own tracked tensor pool; external CUDA contexts, IPC/multiprocessing overhead, or allocator fragmentation can cause a tiny 12.50 MiB cudaMalloc inside model forward() to fail even when the OOM message reports 8.57 MiB allocated, 4.68 MiB cached, and 9.28 GiB free on a 10.92 GiB GPU.
+- **PROOF:** pytorch/pytorch#16417: Training failed with 'RuntimeError: CUDA out of memory. Tried to allocate 12.50 MiB (GPU 0; 10.92 GiB total capacity; 8.57 MiB already allocated; 9.28 GiB free; 4.68 MiB cached)'. ([source](https://github.com/pytorch/pytorch/issues/16417))
+
+### `HPC-070` — streaming_multiprocessing_oom (`PRIMARY`)
+- **DON'T:** NEVER assume a lightweight model that passes early batches with ample VRAM headroom is safe from sudden CUDA OOM hours later when fed via torch.multiprocessing.Queue.
+- **WHEN:** When streaming large datasets (e.g., ~70 GiB of text) line-by-line through torch.multiprocessing.Queue iterators under memory_profiler in multi-hour GPU training runs.
+- **WHY:** Long-running streaming pipelines combining multiprocessing.Queue preprocessing with memory_profiler can run cleanly for hours before abruptly failing on a minimal 12.50 MiB allocation inside model forward(), making short initial smoke runs blind to delayed multi-hour CUDA memory exhaustion.
+- **PROOF:** pytorch/pytorch#16417: Lightweight model training on ~70 GiB of text with torch.multiprocessing.Queue and memory_profiler crashed with CUDA OOM (12.50 MiB requested) only after 3 hours of training. ([source](https://github.com/pytorch/pytorch/issues/16417))
+
+### `HPC-071` — cuda_async_illegal_memory_access (`PRIMARY`)
+- **DON'T:** NEVER rely on short deterministic runs or pure-PyTorch nn.Module layers to rule out 'CUDA error: an illegal memory access was encountered'.
+- **WHEN:** When running standard GPU tensor pipelines combining nn.Conv1d, nn.MaxPool1d, repeat, torch.cat, and transpose().contiguous() (e.g., PointNet segmentation).
+- **WHY:** Asynchronous GPU kernel execution can trigger out-of-bounds memory accesses stochastically without any regular step pattern; standard built-in ops can surface 'CUDA error: an illegal memory access was encountered' randomly across runs, masking the fault without synchronous launch checking.
+- **PROOF:** pytorch/pytorch#21819: Standard PointNet InstanceSeg module using Conv1d, F.relu, MaxPool1d, repeat, cat, and transpose(2,1).contiguous() hit 'RuntimeError: CUDA error: an illegal memory access was encountered' randomly with no regular pattern. ([source](https://github.com/pytorch/pytorch/issues/21819))
+
+### `HPC-072` — cuda_availability_vs_kernel_image (`PRIMARY`)
+- **DON'T:** NEVER treat torch.cuda.is_available() == True as proof that the installed PyTorch binary contains executable CUDA kernels for the target GPU.
+- **WHEN:** When deploying prebuilt PyTorch CUDA wheels (e.g., PyTorch 1.3.1 built with CUDA 10.1) onto older NVIDIA GPUs (e.g., GeForce GTX 780).
+- **WHY:** torch.cuda.is_available() only verifies CUDA driver/device visibility rather than SASS/PTX kernel image compatibility; execution immediately crashes on the first GPU kernel dispatch with 'RuntimeError: CUDA error: no kernel image is available for execution on the device'.
+- **PROOF:** pytorch/pytorch#31285: On Windows 10 with GeForce GTX 780 and driver 441.22, PyTorch 1.3.1 (CUDA 10.1) returned True from torch.cuda.is_available() and then crashed on torch.tensor([1.0, 2.0]).cuda() with 'no kernel image is available for execution on the device'. ([source](https://github.com/pytorch/pytorch/issues/31285))
+
+### `HPC-073` — cuda_tensor_repr_kernel_launch (`PRIMARY`)
+- **DON'T:** NEVER print, log, or evaluate __repr__ on a CUDA tensor as a kernel-free inspection when GPU kernel compatibility is unverified.
+- **WHEN:** When running interactive REPL, debugger, or print-debugging statements on CUDA tensors (e.g., torch.tensor([1.0, 2.0]).cuda()) before verifying kernel execution.
+- **WHY:** Evaluating Tensor.__repr__ invokes torch._tensor_str._str -> torch.isfinite -> (tensor == tensor) & (tensor.abs() != inf) -> torch.masked_select, which dispatches multiple CUDA kernels on the device and crashes immediately if no matching kernel image exists.
+- **PROOF:** pytorch/pytorch#31285: Stack trace of 'torch.tensor([1.0, 2.0]).cuda()' crashed inside torch/tensor.py __repr__ -> _tensor_str._str -> functional.py isfinite -> masked_select with 'no kernel image is available for execution on the device'. ([source](https://github.com/pytorch/pytorch/issues/31285))
+
+### `HPC-074` — cuda_wheel_sm_arch_mismatch (`PRIMARY`)
+- **DON'T:** NEVER expect reinstalling NVIDIA drivers, Anaconda, or conda cudatoolkit to fix 'CUDA error: no kernel image is available for execution on the device'.
+- **WHEN:** When a prebuilt PyTorch wheel fails with 'no kernel image is available' on a GPU whose compute capability was dropped from that CUDA wheel build.
+- **WHY:** Compiled SASS/PTX kernel images for supported SM architectures are baked into the PyTorch wheel at build time; reinstalling host NVIDIA drivers (e.g., 441.22) or conda cudatoolkit packages cannot supply missing compute-capability kernels to PyTorch's precompiled extensions.
+- **PROOF:** pytorch/pytorch#31285: Uninstalling and reinstalling Anaconda, NVIDIA drivers (441.22), and cudatoolkit left PyTorch 1.3.1 (CUDA 10.1) failing with the exact same 'no kernel image is available for execution on the device' error on GeForce GTX 780. ([source](https://github.com/pytorch/pytorch/issues/31285))
+
+### `HPC-075` — windows_native_dll_resolution (`PRIMARY`)
+- **DON'T:** NEVER assume 'import torch' on Windows Anaconda will identify the missing CUDA, MKL, or MSVC runtime library when native dynamic linking breaks.
+- **WHEN:** When importing PyTorch in a Windows Python/Anaconda environment with missing, shadowed, or incompatible native shared-library dependencies.
+- **WHY:** torch/__init__.py executes 'from torch._C import *' at module import time; if any transitive DLL required by the _C extension cannot be resolved by the Windows loader, import aborts with the opaque 'ImportError: DLL load failed: The specified module could not be found' without naming the missing dependency.
+- **PROOF:** pytorch/pytorch#4518: Running 'import torch' in Anaconda on Windows failed at torch/__init__.py line 76 ('from torch._C import *') with 'ImportError: DLL load failed: The specified module could not be found'. ([source](https://github.com/pytorch/pytorch/issues/4518))
+
+### `HPC-076` — dataloader_fork_pin_memory_leak (`PRIMARY`)
+- **DON'T:** NEVER combine DataLoader with both num_workers > 0 and pin_memory=True across multi-epoch fork-based runs without guarding Caffe2 pthreadpool state.
+- **WHEN:** When iterating a multi-worker DataLoader (e.g., num_workers=2) with pin_memory=True across multiple epochs on Linux (e.g., Ubuntu 18.04, PyTorch 1.9.0.dev).
+- **WHY:** Initializing pin_memory/tensor execution in the parent process activates Caffe2's pthreadpool; when subsequent epochs fork new DataLoader workers, each child inherits an already-initialized pthreadpool across fork(), emitting '[W pthreadpool-cpp.cc:88] Warning: Leaking Caffe2 thread-pool after fork' in every worker.
+- **PROOF:** pytorch/pytorch#57273: DataLoader(FakeData(transform=ToTensor()), num_workers=2, pin_memory=True) emitted two 'Leaking Caffe2 thread-pool after fork' warnings per epoch from epoch 2 through epoch 5, while num_workers=0 or pin_memory=False produced zero warnings. ([source](https://github.com/pytorch/pytorch/issues/57273))
+
+### `HPC-077` — dataloader_single_epoch_smoke_blindspot (`PRIMARY`)
+- **DON'T:** NEVER clear a DataLoader(num_workers>0, pin_memory=True) pipeline for fork-safety using only a 1-epoch smoke test.
+- **WHEN:** When validating multi-worker DataLoader pipelines with pin_memory=True on POSIX systems that spawn workers via fork() between epochs.
+- **WHY:** During epoch 1, the parent process has not yet left an initialized Caffe2 pthreadpool prior to the initial worker fork, so epoch 1 completes silently; the 'Leaking Caffe2 thread-pool after fork' failure only triggers on epoch 2 and every subsequent epoch when workers are re-forked.
+- **PROOF:** pytorch/pytorch#57273: Output log shows 'epoch 1:' completed with zero warnings, whereas 'epoch 2:' through 'epoch 5:' each printed two '[W pthreadpool-cpp.cc:88] Warning: Leaking Caffe2 thread-pool after fork' warnings. ([source](https://github.com/pytorch/pytorch/issues/57273))
+
+### `HPC-078` — double_reverse_autodiff_jvp_oom (`PRIMARY`)
+- **DON'T:** NEVER compute Jacobian-vector products (JVPs) on GPU neural networks by simulating forward-mode autodiff with two nested reverse-mode passes.
+- **WHEN:** When computing JVPs or forward-mode directional derivatives on GPU models (even architectures as small as AlexNet) without native forward-mode AD.
+- **WHY:** Emulating forward-mode autodiff via double reverse-mode differentiation constructs and retains higher-order backward computation graphs across all intermediate activations in GPU VRAM, blowing past device memory limits even on AlexNet whereas true forward-mode AD avoids retaining the reverse tape.
+- **PROOF:** pytorch/pytorch#10223: Simulating forward-mode autodiff by running reverse-mode twice to compute a Jacobian-vector product caused the GPU to run out of memory on AlexNet. ([source](https://github.com/pytorch/pytorch/issues/10223))
+
+### `HPC-079` — apple_silicon_mps_inference (`PRIMARY`)
+- **DON'T:** DO NOT route HuggingFace BERT inference (batch size 64) to PyTorch's `mps` backend on M1 Apple Silicon assuming GPU availability guarantees a speedup over CPU.
+- **WHEN:** Running Transformer/BERT sequence inference on Apple Silicon M1 (`macOS 12.3 arm64`) with PyTorch `mps` backend (`1.12.0.dev20220518`) where `torch.backends.mps.is_available()` is `True`.
+- **WHY:** Even when MPS is properly hooked up and drives the GPU to 98.8% utilization and 15711 mW power draw in `powermetrics`, inefficient backend kernel execution causes a ~2x latency regression compared to CPU (36.00 s vs 18.38 s).
+- **PROOF:** pytorch/pytorch#77799: `BertForSequenceClassification` (`bert-base-cased`, batch 64, 100 `timeit` iterations under `torch.no_grad()`) on M1 Mac Pro (macOS 12.3 arm64, PyTorch `1.12.0.dev20220518`) ran in 36.00 s on `mps` vs 18.38 s on CPU (and 0.82 s on CUDA 11.6 A10G), despite 98.8% GPU utilization and 15711 mW GPU power draw. ([source](https://github.com/pytorch/pytorch/issues/77799))
+
+### `HPC-080` — apple_silicon_ane_offload (`PRIMARY`)
+- **DON'T:** DO NOT assume enabling PyTorch `mps` or compiling PyTorch from source with `Accelerate.framework` BLAS on Apple Silicon arm64 offloads neural network inference to the Apple Neural Engine (ANE).
+- **WHEN:** Deploying PyTorch models on Apple Silicon M1 hardware (`arm64`) using `torch.device("mps")` or source builds linked against `Accelerate.framework`.
+- **WHY:** PyTorch's `mps` and `Accelerate.framework` paths execute on the Apple GPU and CPU BLAS respectively without dispatching ops to the ANE module, leaving ANE power consumption at zero and denying any ANE acceleration.
+- **PROOF:** pytorch/pytorch#77799: Building PyTorch `1.12.0.dev20220518` from source on M1 Mac Pro (`macOS 12.3 arm64`, `Clang 13.1.6`) selected `Accelerate.framework` as BLAS in CMake logs, yet `powermetrics` during BERT `mps` inference showed 15711 mW GPU power and zero ANE power consumption. ([source](https://github.com/pytorch/pytorch/issues/77799))
+
+### `HPC-081` — apple_silicon_source_build (`PRIMARY`)
+- **DON'T:** DO NOT rebuild PyTorch nightly from source on macOS arm64 expecting local Clang/Accelerate compilation to eliminate `mps` Transformer inference regressions present in nightly wheels.
+- **WHEN:** Debugging a severe `mps` vs CPU inference slowdown on macOS 12.3 arm64 using PyTorch `1.12.0.dev20220518` nightly binaries.
+- **WHY:** The 2x MPS slowdown stems from the underlying MPS kernel implementation rather than binary packaging or missing local compiler flags, so compiling from source with Clang and Accelerate.framework reproduces the exact same regression.
+- **PROOF:** pytorch/pytorch#77799: Author built PyTorch from source on macOS 12.3 arm64 (`Clang 13.1.6`, `Accelerate.framework`) and observed zero performance difference vs `1.12.0.dev20220518` nightly (still ~36.00 s vs 18.38 s CPU). ([source](https://github.com/pytorch/pytorch/issues/77799))
+
+### `HPC-082` — cuda_arch_wheel_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT deploy NVIDIA Ampere GPUs (`sm_86`, e.g., GeForce RTX 3080) with PyTorch wheels built against CUDA 10.2, even if `compute_37` PTX is listed in the build's supported capabilities.
+- **WHEN:** Provisioning PyTorch environments on Ampere-architecture GPUs (`sm_86`) using default `cudatoolkit 10.2` channels or CUDA 10.2 wheels.
+- **WHY:** PyTorch CUDA 10.2 builds lack `sm_86` SASS binaries and CUDA 11.x runtime support, and PyTorch rejects `sm_86` compatibility despite `compute_37` PTX inclusion, causing immediate runtime failure on any CUDA execution.
+- **PROOF:** pytorch/pytorch#45028: GeForce RTX 3080 (`sm_86`) failed at runtime on PyTorch with `torch.cuda_version == '10.2'` (`sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 compute_37`), throwing `GeForce RTX 3080 with CUDA capability sm_86 is not compatible with the current PyTorch installation` until replaced with a CUDA 11.x wheel. ([source](https://github.com/pytorch/pytorch/issues/45028))
+
+### `HPC-083` — pytorch_dtype_dispatch_gaps (`PRIMARY`)
+- **DON'T:** DO NOT assume the presence of a dtype attribute in PyTorch's public Python API (such as `torch.complex64` or `torch.complex128`) means basic tensor constructors or operations work for that dtype.
+- **WHEN:** Using newly introduced or experimental PyTorch dtypes (`torch.complex64`, `torch.complex128`) in tensor creation or downstream kernels without verifying kernel registration.
+- **WHY:** PyTorch deliberately merges dtype enum/API symbols ahead of backend kernel implementations so external libraries can target them, causing even basic tensor allocation calls like `torch.zeros` to raise `RuntimeError` by default.
+- **PROOF:** pytorch/pytorch#755: After `PR #11173` added `torch.complex64` and `torch.complex128` dtypes to PyTorch, calling `torch.zeros({2,2}, dtype=torch.complex64)` still threw `RuntimeError: complex64 not supported by PyTorch`. ([source](https://github.com/pytorch/pytorch/issues/755))
+
+### `HPC-084` — pytorch_cpp_extension_abi (`PRIMARY`)
+- **DON'T:** DO NOT build long-lived out-of-tree PyTorch C++ kernel extensions inheriting internal dispatch classes like `TypeDefault` expecting C++ API stability across PyTorch releases.
+- **WHEN:** Implementing custom dtypes or large kernel suites outside PyTorch core via C++ dispatch inheritance (`TypeDefault`) to avoid upstream review bottlenecks.
+- **WHY:** PyTorch core makes no stability guarantee on internal C++ APIs and defers extension hooks across major releases (e.g., PyTorch 1.0), so upstream C++ refactors break out-of-tree extension builds and dispatch overrides.
+- **PROOF:** pytorch/pytorch#755: Out-of-repo complex kernel extension (`Roger-luo/pytorch-complex`) inheriting `TypeDefault` (`PR #11013`) was explicitly warned that PyTorch may make breaking changes in the C++ API and that required hooks would not ship with PyTorch 1.0. ([source](https://github.com/pytorch/pytorch/issues/755))
+
+### `HPC-085` — pytorch_cpu_half_precision (`PRIMARY`)
+- **DON'T:** DO NOT rely on PyTorch native CPU `half` (`float16`) tensors having functional operator parity beyond minimal allocation when models fall back from GPU to CPU.
+- **WHEN:** Running mixed-precision or `float16` (`half`) PyTorch tensor workloads that execute or fall back onto CPU tensors.
+- **WHY:** Native CPU `half` tensor support in PyTorch covers only minimal basic operations like allocation rather than full compute kernels, causing unsupported-dtype failures when fp16 tensors touch CPU execution paths.
+- **PROOF:** pytorch/pytorch#755: Core maintainer design specification explicitly characterized PyTorch's native support for CPU half tensors as "extremely impoverished", citing it as the baseline for minimal allocation-only dtype support. ([source](https://github.com/pytorch/pytorch/issues/755))
+
+### `HPC-086` — pytorch_parallel_scan_primitives (`PRIMARY`)
+- **DON'T:** DO NOT assume PyTorch provides a native general parallel associative scan primitive (like `jax.lax.associative_scan`) or that third-party `lxxue/prefix_sum` supports arbitrary associative binary operators.
+- **WHEN:** Porting parallel state-space model filtering/smoothing (e.g., parallel Kalman smoothers) or CRF algorithms from JAX/TFP into PyTorch.
+- **WHY:** Without native parallel associative scan for arbitrary binary operators, `lxxue/prefix_sum` cannot express non-additive associative transitions, forcing sequential loops over time steps or custom CUDA kernel development.
+- **PROOF:** pytorch/pytorch#95408: PyTorch lacked a native parallel associative scan equivalent to `jax.lax.associative_scan` or `tfp.math.scan_associative`, and external package `lxxue/prefix_sum` was limited strictly to plain prefix sums rather than general binary operators for CRFs or parallel Kalman smoothing. ([source](https://github.com/pytorch/pytorch/issues/95408))
+
+### `HPC-087` — rocm_windows_framework_gap (`PRIMARY`)
+- **DON'T:** DO NOT assume AMD's release of ROCm support for Windows (`docs.amd.com`) enables PyTorch GPU execution on Windows AMD GPUs.
+- **WHEN:** Planning PyTorch GPU training or inference deployments on Windows hosts equipped with AMD GPUs based on AMD ROCm Windows documentation.
+- **WHY:** Vendor driver/SDK availability for ROCm on Windows does not imply PyTorch backend compilation or wheel distribution for Windows ROCm, leaving PyTorch unable to target AMD GPUs on Windows.
+- **PROOF:** pytorch/pytorch#106608: Even after AMD published official ROCm Windows support documentation on `docs.amd.com`, PyTorch still lacked Windows AMD GPU support (`ROCm & Windows Support` remained an open feature request). ([source](https://github.com/pytorch/pytorch/issues/106608))
 
 ### `HPC-027` — cache_coherency (`ENCYC`)
 - **DON'T:** DO NOT place independently read-only or thread-private data inside the same cache block as data actively mutated by another processor.

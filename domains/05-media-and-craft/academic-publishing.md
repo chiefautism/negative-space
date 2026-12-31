@@ -1,9 +1,93 @@
-# Academic Research & Peer Review (`63` constraints)
+# Academic Research & Peer Review (`94` constraints)
 
 > HARKing, predatory journals, salami slicing, paper mills & replication crises  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (15)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
+
+### `ACAD-064` — academic_plagiarism_bar_discipline (`PRIMARY`)
+- **DON'T:** NEVER plagiarize published works in an academic degree thesis while holding a professional license on the assumption that non-practice scholarship escapes bar discipline.
+- **WHEN:** When a licensed attorney or regulated professional submits an academic degree thesis (such as an LL.M. thesis) outside active client representation.
+- **WHY:** Knowing plagiarism in an academic thesis constitutes conduct involving dishonesty, fraud, deceit, or misrepresentation under attorney ethics rules (Illinois Code of Professional Responsibility DR 1-102(A)(4)), exposing the licensee to formal bar disciplinary prosecution, potential suspension recommendations (such as a six-month suspension), and public censure by the state Supreme Court.
+- **PROOF:** In re Lamberis, 93 Ill. 2d 222, 443 N.E.2d 549 (Ill. 1982): Practicing Illinois attorney plagiarized two published works in a 1978 Northwestern LL.M. thesis after a 1977 thesis rejection; held to violate DR 1-102(A)(4) and publicly censured after the Review Board recommended a six-month suspension. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-065` — retraction_public_records_exposure (`PRIMARY`)
+- **DON'T:** NEVER assume postpublication correspondence with academic journals and university officials over retracted papers is shielded from public-records disclosure at a public institution.
+- **WHEN:** When a public-university researcher has articles retracted by journals over plagiarism or citation concerns and a watchdog files a public-records request.
+- **WHY:** Postpublication communications between a public-university faculty member, university administrators, and academic journals are targeted under state public-records laws (California Public Records Act, Gov. Code § 7920.000 et seq.), and suing the university and watchdog to enjoin disclosure triggers anti-SLAPP motions capable of reversing trial-court protective orders on appeal.
+- **PROOF:** Iloh v. Regents of the University of California, No. G061238 (Cal. Ct. App. Aug. 24, 2023): After journals retracted UCI professor Constance Iloh's papers for possible plagiarism or inaccurate citation references, the Center for Scientific Integrity requested her postpublication communications via CPRA and moved to strike her anti-disclosure petition under anti-SLAPP, winning appellate reversal and remand. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-066` — post_award_degree_revocation (`PRIMARY`)
+- **DON'T:** NEVER assume a conferred graduate degree is immune from administrative revocation for thesis data fabrication or requires a judicial lawsuit to rescind.
+- **WHEN:** When post-graduation evidence emerges that a degree holder fabricated underlying research data in a master's or doctoral thesis.
+- **WHY:** Public university governing boards (such as the University of Michigan Board of Regents) retain administrative authority under state law to rescind an already-awarded degree procured by thesis fraud without filing a court proceeding, stripping the academic credential retroactively once fraud is established.
+- **PROOF:** Crook v. Baker, 813 F.2d 88 (6th Cir. 1987): University of Michigan Board of Regents rescinded Wilson W. Crook III's already-awarded Master of Science degree after discovering fabricated data in his thesis; Sixth Circuit vacated district court relief and held the Regents had authority to revoke the degree. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-067` — academic_misconduct_due_process (`PRIMARY`)
+- **DON'T:** NEVER revoke a conferred academic degree for thesis fraud without disclosing supporting documents, permitting a written reply, and holding a committee hearing with counsel.
+- **WHEN:** When a public university investigates and adjudicates post-award thesis data fabrication charges that can result in degree rescission.
+- **WHY:** Although an ad hoc faculty committee need not itself recommend the revocation penalty before intermediate authorities and the governing board act on the fraud finding, omitting document disclosure, reply opportunity, or a formal hearing with counsel invites due process invalidation—whereas providing them defeats § 1983 and injunctive challenges.
+- **PROOF:** Crook v. Baker, 813 F.2d 88 (6th Cir. 1987): An Ad Hoc Disciplinary Committee furnished Crook with supporting fraud documents, received his written reply, and held a hearing where he was accompanied by his attorney before the Regents rescinded his M.S. degree; Sixth Circuit held the procedure satisfied due process. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-068` — bar_admission_plagiarism_disclosure (`PRIMARY`)
+- **DON'T:** NEVER omit an academic plagiarism finding or honor-board stipulation from a bar admission application, even if the offense occurred in a single elective course paper.
+- **WHEN:** When a law or LL.M. graduate applies for bar admission after receiving an honor-board probable-cause notice or signing a disposition stipulation for a plagiarized class paper.
+- **WHY:** Deliberately failing to disclose a material academic-dishonesty stipulation requested on a bar application constitutes independent professional misconduct sustained by disciplinary referees, exposing even an already-admitted attorney to Grievance Committee proceedings to revoke bar admission under Judiciary Law § 90(2).
+- **PROOF:** In re Harper (N.Y. App. Div. July 22, 1996): Applicant submitted Prof. Richard Goldsmith's published Energy Law Journal article under a new title in a Pace LL.M. class, signed an Honor Board Stipulation of Disposition, and omitted it from his NY Bar application; Special Referee sustained Charge One and the Grievance Committee moved to revoke admission under Judiciary Law § 90(2). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-069` — grant_application_plagiarism (`PRIMARY`)
+- **DON'T:** NEVER reuse text from a colleague's NIH grant application in your own competing institutional grant submission without explicit authorization and attribution.
+- **WHEN:** When a medical or academic researcher prepares a new center or project grant proposal (such as CEGIB) alongside colleagues holding prior NIH grant text.
+- **WHY:** Textual overlap with a colleague's NIH grant application triggers formal plagiarism accusations and non-renewal of the researcher's medical-school contract, and federal 42 U.S.C. § 1983 due process challenges to that non-renewal are subject to dismissal affirmed on appeal.
+- **PROOF:** C. Helm v. Allison Ratterman, No. 17-6367 (6th Cir. June 18, 2019): University of Louisville School of Medicine declined to renew Dr. C. William Helm's contract after colleague Dr. Doug Taylor accused him of plagiarizing part of Taylor's NIH grant application in Helm's CEGIB grant submission; Sixth Circuit affirmed dismissal of Helm's § 1983 due process claims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-070` — misconduct_investigation_disclosure (`PRIMARY`)
+- **DON'T:** NEVER assume university officials who defeat federal § 1983 due process claims in a grant-plagiarism non-renewal are insulated from state-law fraud-by-omission liability.
+- **WHEN:** When university administrators investigate intra-institutional grant-plagiarism allegations and execute a faculty contract non-renewal.
+- **WHY:** Even when federal constitutional due process claims under 42 U.S.C. § 1983 fail at the pleading stage, omitting or concealing material facts during the plagiarism investigation or non-renewal process keeps state-law fraud-by-omission claims viable against university officials past dismissal on appeal.
+- **PROOF:** C. Helm v. Allison Ratterman, No. 17-6367 (6th Cir. June 18, 2019): While affirming dismissal of Dr. Helm's 42 U.S.C. § 1983 due process claims against University of Louisville officials, the Sixth Circuit reversed dismissal of his state-law fraud-by-omission and remaining state-law claims and remanded for further proceedings. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-071` — collaborative_lab_plagiarism (`PRIMARY`)
+- **DON'T:** NEVER copy or share prose sections across individual lab reports simply because the underlying laboratory experiment was assigned and performed as a group.
+- **WHEN:** When students conduct a collaborative laboratory experiment as a team but course rules mandate individual analysis papers upon completion.
+- **WHY:** Identical text across lab partners' individual submissions triggers immediate Honor Code plagiarism adjudication, failing course grades, revocation of Latin Honors, community service, and career-long academic probation—while civil challenges to those sanctions fail on demurrer when the college adheres to its internal hearing procedures.
+- **PROOF:** Reardon v. Allegheny College (Pa. Super. Ct. June 1, 2007): After a group biology lab experiment requiring individual analysis papers, Reardon and lab partner Reilly submitted papers with identical sections; the College Judicial Board failed Reardon, stripped Latin Honors, and placed her on probation, and the trial court dismissed her civil suit with prejudice on demurrer. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-072` — journalism_fair_use_summary_judgment (`PRIMARY`)
+- **DON'T:** NEVER rely on a fair-use defense for one concededly lifted passage to win summary judgment when the article also exhibits multiple similarities of expression to the source book.
+- **WHEN:** When a magazine or news publisher concedes access to a copyrighted book, admits quoting one passage as fair use, and faces claims over additional similar expressions.
+- **WHY:** Conceded access paired with an admitted quotation and multiple similarities of expression creates triable factual disputes over where the expressions originated and whether the borrowing exceeded fair use, defeating summary judgment and forcing the publisher into trial.
+- **PROOF:** Winwar v. Time, Inc. (S.D.N.Y. Mar. 14, 1949): Time conceded access to "George Sand & Her Times" and admitted taking one passage under fair use while exhibiting additional similarities of expression; District Judge Goddard denied summary judgment so origination and fair use would be determined at trial. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-073` — narrative_vs_scientific_plagiarism (`PRIMARY`)
+- **DON'T:** NEVER invoke the scientific-principle stereotyped-language plagiarism defense to excuse similar phrasing borrowed from an historical narrative or non-technical book.
+- **WHEN:** When a journalist or publisher defends against copyright-infringement or plagiarism allegations arising from an historical narrative rather than a scientific treatise.
+- **WHY:** Unlike expressions of scientific principles that must necessarily be stated in more or less stereotyped language (where Ricker v. General Electric Co. weakens the plagiarism inference), historical narratives allow broad expressive variety, leaving similarities of expression fully exposed to plagiarism liability.
+- **PROOF:** Winwar v. Time, Inc. (S.D.N.Y. Mar. 14, 1949): Court distinguished Ricker v. General Electric Co., 162 F.2d 141 (2d Cir.), holding that Ricker's rule weakening the inference of plagiarism for scientific principles necessarily stated in stereotyped language does not apply to an historical narrative ("George Sand & Her Times"). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-074` — investigative_journalism_prepublication (`PRIMARY`)
+- **DON'T:** NEVER send pre-publication letters repeating third-party fraud accusations to a researcher's employer and ignore counsel's requests for supporting sources before publishing.
+- **WHEN:** When an investigative reporter prepares a scientific-misconduct article quoting peer accusations and solicits comment from the researcher and employing university.
+- **WHY:** Sending urgent letterhead questions repeating third-party claims of knowing scientific misconduct and fraud to both the researcher and their institution, while failing across three rounds of correspondence to substantiate claims or answer counsel's requests to cite inaccuracies before front-page publication, directly precipitates federal defamation litigation.
+- **PROOF:** Croce v. N.Y. Times Co. (S.D. Ohio Nov. 6, 2018): Reporter James Glanz sent Ohio State and Dr. Carlo Croce a 25-paragraph letterhead inquiry quoting Dr. Sanders's scientific-misconduct and fraud accusation, left three rounds of counsel requests for supporting information unanswered, and published front-page articles triggering federal defamation claims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-075` — editorial_submission_quarantine (`PRIMARY`)
+- **DON'T:** NEVER retain an unoptioned manuscript in company files or circulate a mimeographed synopsis review to staff writers after declining the purchase option.
+- **WHEN:** When a publisher or studio reviews a commissioned or submitted story under an option agreement stating that non-exercise confers no right, title, or interest.
+- **WHY:** Keeping the unoptioned synopsis and full script in corporate files and distributing a lot-wide mimeographed review across staff writers and producers establishes corporate access and internal dissemination, exposing the publisher or studio to a jury damages award for plagiarism and unauthorized use of literary property.
+- **PROOF:** Burtis v. Universal Pictures Co., Inc., 40 Cal. 2d 823 (Cal. 1953): Universal declined a $3,250 purchase option on Burtis's 20,000-word "Manhattan Masquerade" under a "no right, title or interest" clause, retained the synopsis and script in its files, circulated a mimeographed review to all writers and producers on the lot, and suffered a jury damages verdict for unauthorized use of literary property. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-076` — academic_plagiarism_whistleblower_litigation (`PRIMARY`)
+- **DON'T:** NEVER rely on a federal First Amendment damages suit against public university officials or trustees to remedy retaliation after reporting colleague plagiarism.
+- **WHEN:** When a faculty member at a US public university reports alleged colleague plagiarism and seeks monetary damages after receiving a terminal contract or non-renewal.
+- **WHY:** In federal civil rights litigation against public university actors, Eleventh Amendment immunity shields state university defendants from suit while department chairs can invoke qualified immunity against First Amendment damages claims, leaving the whistleblower without damages relief and forcing a mid-litigation theory change.
+- **PROOF:** Feldman v. Ho, 171 F.3d 494 (7th Cir. 1999), citing interlocutory appeal Feldman v. Bahn, 12 F.3d 730 (7th Cir. 1993) (holding some university defendants protected by the Eleventh Amendment and department chair Chung-Wu Ho immune from damages on a First Amendment claim). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACAD-077` — academic_authorship_dispute_litigation (`PRIMARY`)
+- **DON'T:** DO NOT initiate First Amendment retaliation litigation over false joint-authorship or plagiarism disputes assuming a fast resolution within an academic career timeline.
+- **WHEN:** When an untenured assistant professor challenges a spring non-renewal or terminal contract tied to internal accusations of colleague plagiarism or false joint-paper authorship.
+- **WHY:** Interlocutory immunity appeals and forced post-immunity theory recasting stretch academic retaliation suits far beyond the underlying appointment; here litigation outlasted the plaintiff's four-year faculty stint by more than double, running from a spring 1990 non-renewal to a March 1999 appellate decision.
+- **PROOF:** Feldman v. Ho, 171 F.3d 494 (7th Cir. 1999) (noting First Amendment litigation over Marcus Feldman's spring 1990 non-renewal after four years of teaching lasted twice as long as his University stint, forcing him to recast his claim from plagiarism protection to a colleague's false joint-authorship claim). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `ACAD-001` — academic_integrity_ip (`ENCYC`)
 - **DON'T:** DO NOT assume that copying or passing off another person's ideas, expressions, or phrasing is safe from sanctions merely because it avoids legal copyright infringement.
@@ -95,7 +179,7 @@
 - **WHY:** Scholars note that invalid imputations of guilt or liability under the prosecutor's fallacy encompass flawed statistical inferences that cannot be reduced solely to missing base rates or arithmetic errors in Bayes's theorem.
 - **PROOF:** Post-1987 legal-statistics analyses of William C. Thompson and Edward Schumann's prosecutor's fallacy framework ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (45)
+## Tier A — Empirical Failure Modes & Postmortems (59)
 
 ### `ACAD-042` — erratum_to_retraction_escalation (`PRIMARY`)
 - **DON'T:** NEVER assume an image error in a published biomedical paper will remain contained as a minor correction or erratum rather than escalating to full retraction.
@@ -228,6 +312,90 @@
 - **WHEN:** When submitting experimental or calculated materials-science datasets reporting optical constants and gamma-ray attenuation metrics across glass or alloy series.
 - **WHY:** Numeric physical-property tables are audited post-publication by third-party domain sleuths on PubPeer for unphysical trends, internal inconsistencies, or fabricated attenuation curves, invalidating the characterization conclusions and causing retraction years later.
 - **PROOF:** Evaluation of optical and gamma ray shielding features for tungsten-based bismuth borate glasses (Optical Materials, published 5/20/2020, retracted 11/26/2025 for Concerns/Issues about Data, Investigation by Third Party, and Unreliable Results and/or Conclusions; PubPeer 54326D08C09D872667D5256BB371F7). ([source](https://doi.org/10.1016/j.optmat.2020.109981))
+
+### `ACAD-078` — conflict_of_interest_confidentiality (`PRIMARY`)
+- **DON'T:** DO NOT proceed with reviewing a manuscript—or study its technical details—when your own group has an unpublished paper duplicating the same results, and NEVER incorporate anything from it into your own draft.
+- **WHEN:** When invited to referee an un-preprinted submission whose results independently duplicate an unpublished manuscript your own research group is actively writing.
+- **WHY:** Proceeding creates an acute conflict of interest because your review impacts a direct competitor's priority and your future relationship with that group, while reading the manuscript exposes you to privileged unpublished material that contaminates your own paper under peer-review confidentiality rules.
+- **PROOF:** Academia.SE Q80595 (+177 answer / 270 question): "A paper I received to review has (independently) duplicated work that we are writing up. How to proceed in light of peer-review confidentiality?" — establishes that fearing review impact on future relations creates an active COI requiring withdrawal and strict isolation from Paper B's contents. ([source](https://academia.stackexchange.com/questions/80595/a-paper-i-received-to-review-has-independently-duplicated-work-that-we-are-wri))
+
+### `ACAD-079` — peer_review_plagiarism_escalation (`PRIMARY`)
+- **DON'T:** DO NOT escalate suspected referee plagiarism of a rejected manuscript without dated correspondence sent exclusively to the original handling editor who processed that submission.
+- **WHEN:** When your rejected manuscript's exact proof or distinctive phrasing appears later in a third party's publication and you suspect the blind referee.
+- **WHY:** Under blind refereeing, only the original handling editor knows the referee's identity; approaching any other editor or sending allegations without dated electronic/printed correspondence prevents verification and risks the editor dismissing you as a troublemaker or shielding a colleague.
+- **PROOF:** Academia.SE Q3124 (+95 answer / 155 question): "What to do if a referee plagiarises the result after rejecting a paper?" — details a math manuscript rejected after 15 months whose exact proof wording later appeared in a book, and warns that blind refereeing leaves only the original handling editor able to identify the referee (though an editor who disbelieves you or protects a friend can still label you a "bad, crazy person"). ([source](https://academia.stackexchange.com/questions/3124/what-to-do-if-a-referee-plagiarises-the-result-after-rejecting-a-paper))
+
+### `ACAD-081` — editorial_integrity_scooping (`PRIMARY`)
+- **DON'T:** NEVER reject a submitted manuscript as an editor or reviewer and then independently publish a faster or better algorithm solving the same problem you learned from that submission.
+- **WHEN:** When acting as handling associate editor or referee on a weak submission and discovering a simpler or asymptotically better algorithm for the authors' problem.
+- **WHY:** Submissions under editorial handling are privileged information; rejecting the paper with vague criticism and publishing your improved method first preempts the original authors from revising their own project and converts gatekeeping authority into unearned priority.
+- **PROOF:** Academia.SE Q99487 (+222 answer / 136 question): "I am an editor for a lousy paper and I found a better algorithm than theirs. Must I share it with them?" — confirms that rejecting a weak paper (even when brute force beats their algorithm) and publishing the improved solution independently is unethical scooping using privileged editorial access. ([source](https://academia.stackexchange.com/questions/99487/i-am-an-editor-for-a-lousy-paper-and-i-found-a-better-algorithm-than-theirs-mus))
+
+### `ACAD-082` — manuscript_resubmission (`PRIMARY`)
+- **DON'T:** NEVER submit an essentially unchanged manuscript to a second journal after receiving detailed peer-review critiques without addressing the issues or providing a point-by-point disagreement rebuttal.
+- **WHEN:** When resubmitting a manuscript to a new journal after an earlier venue returned actionable major-revision or rejection referee reports.
+- **WHY:** Narrow specialist reviewer pools frequently route the resubmission back to the exact same volunteer referee, who can alert both editors, attach the prior review, and trigger immediate ethical rejection for wasting unpaid reviewer labor.
+- **PROOF:** Academia.SE Q7200 (+96 answer / 133 question): "Asked again to review a paper, when the authors don't wish to modify it" — documents a reviewer receiving the exact same unchanged manuscript weeks later at a second journal and attaching the prior two-page review to recommend rejection to both editors. ([source](https://academia.stackexchange.com/questions/7200/asked-again-to-review-a-paper-when-the-authors-dont-wish-to-modify-it))
+
+### `ACAD-083` — unpublished_priority_disputes (`PRIMARY`)
+- **DON'T:** DO NOT escalate to the Editor-in-Chief without a formal appeal—and DO NOT conceal the rumor when resubmitting elsewhere—after a rejection citing an unseen, unpublished competing manuscript.
+- **WHEN:** When an Associate Editor rejects your paper because one referee claims an earlier-submitted, unpublished manuscript elsewhere covers a similar idea.
+- **WHY:** Writing to the EiC without an actual appeal fails to overturn the decision, while omitting the rumored overlap when resubmitting leaves the next journal blind-sided if the same referee or competing manuscript surfaces again without your record of independent derivation.
+- **PROOF:** Academia.SE Q107067 (+133 answer / 114 question): "Editor rejected manuscript claiming it is similar to a not-yet-published manuscript (that I haven't seen). How to proceed?" — advises placing independence on record with the AE without futilely writing the EiC, revising, and disclosing the rumored unobtainable submission to the next editor. ([source](https://academia.stackexchange.com/questions/107067/editor-rejected-manuscript-claiming-it-is-similar-to-a-not-yet-published-manuscr))
+
+### `ACAD-085` — ai_assisted_peer_review (`PRIMARY`)
+- **DON'T:** NEVER ignore a suspected AI-generated peer review even when the editorial decision is a fair revision, and NEVER frame your alert to the editor as a protest of the decision.
+- **WHEN:** When one of your returned referee reports exhibits signs of being LLM-generated from the abstract while another fair review results in a revision decision.
+- **WHY:** Staying silent leaves editors unaware that a referee may have leaked your unpublished IP into a third-party AI tool's training pipeline in breach of confidentiality, whereas protesting the revision decision distracts from the integrity report and antagonizes the editor.
+- **PROOF:** Academia.SE Q204370 (+125 answer / 104 question): "What should I do if I suspect one of the journal reviews I got is AI-generated?" — highlights that pasting a manuscript into a 3rd-party AI breaches reviewer confidentiality and risks training-data IP leakage, while editors rarely audit reviews for AI unless explicitly alerted alongside a non-protesting revision commitment. ([source](https://academia.stackexchange.com/questions/204370/what-should-i-do-if-i-suspect-one-of-the-journal-reviews-i-got-is-ai-generated))
+
+### `ACAD-086` — citation_ethics (`PRIMARY`)
+- **DON'T:** NEVER omit citations to relevant paywalled literature from an academic manuscript on open-access or anti-paywall principles.
+- **WHEN:** When preparing a computer science or academic submission whose relevant prior work is published behind publisher paywalls.
+- **WHY:** Reviewers evaluate scholarly completeness rather than publisher business models; omitting foundational paywalled references violates academic attribution duties and triggers direct rejection recommendations until the missing citations are restored.
+- **PROOF:** Academia.SE Q62999 (+186 answer / 100 question): "Is it OK to refuse to cite paywalled papers?" — establishes that CS reviewers treat missing key literature as an author failure and will recommend rejection until proper citations are supplied regardless of paywall status. ([source](https://academia.stackexchange.com/questions/62999/is-it-ok-to-refuse-to-cite-paywalled-papers))
+
+### `ACAD-087` — proof_presentation_and_appeals (`PRIMARY`)
+- **DON'T:** DO NOT resubmit a rejected mathematical paper unchanged to a new journal on the assumption that a referee who falsely claimed your proof is wrong was a uniquely incompetent outlier.
+- **WHEN:** When a journal rejects your paper because a referee misread your theorem statements or claimed valid proofs were wrong or trivial.
+- **WHY:** Editorial appeals after rejection almost never succeed, and if an attentive specialist referee failed to follow your proof's correctness and significance, future readers and subsequent referees will misread the same presentation bottlenecks unless you substantially clarify the exposition.
+- **PROOF:** Academia.SE Q75798 (+207 answer / 95 question): "Referee says the proof is wrong, but it is not, what to do?" — warns that appeals rarely reverse rejections and that a shallow or misunderstanding referee is a direct proxy for post-publication readers, mandating major exposition rewrites before resubmission. ([source](https://academia.stackexchange.com/questions/75798/referee-says-the-proof-is-wrong-but-it-is-not-what-to-do))
+
+### `ACAD-089` — language_and_accessibility_bias (`PRIMARY`)
+- **DON'T:** NEVER recommend rejecting a computer science or technical paper solely because its foundational references are published in a non-English language or are unavailable online.
+- **WHEN:** When reviewing an interdisciplinary technical manuscript whose sound methodology relies heavily on offline or non-English literature (e.g., German engineering papers).
+- **WHY:** Accessibility or translation of valid, properly cited prior literature is the burden of the reader rather than the author; rejecting valid work because the referee cannot read the reference language injects arbitrary linguistic gatekeeping into peer review.
+- **PROOF:** Academia.SE Q96968 (+248 answer / 82 question): "Is it acceptable to use non-English references in a computer science paper?" — stops a reviewer about to reject an interdisciplinary CS paper with 18 of 30 references in offline German, establishing that translating/verifying cited literature is the reader's responsibility. ([source](https://academia.stackexchange.com/questions/96968/is-it-acceptable-to-use-non-english-references-in-a-computer-science-paper))
+
+### `ACAD-090` — rebuttal_strategy (`PRIMARY`)
+- **DON'T:** NEVER insert snide attribution in the manuscript body (e.g., noting a citation was added because "an anonymous reviewer seemed fond of it") to distance yourself from an inapplicable reviewer-requested citation.
+- **WHEN:** When a referee demands you rework your paper around or cite an ultra-specific paper that does not actually apply to your problem.
+- **WHY:** Embedding passive-aggressive remarks about anonymous reviewers pollutes the archival text and antagonizes the referee who holds sign-off power, whereas politely declining the citation with a reasoned explanation in the private rebuttal letter keeps the manuscript clean without compliance theater.
+- **PROOF:** Academia.SE Q117054 (+185 answer / 82 question): "Is it okay to mention we're citing an article only because a reviewer told us to?" — establishes that authors are not obliged to incorporate every referee suggestion and should omit the irrelevant paper while politely explaining why in the rebuttal letter. ([source](https://academia.stackexchange.com/questions/117054/is-it-okay-to-mention-were-citing-an-article-only-because-a-reviewer-told-us-to))
+
+### `ACAD-091` — peer_review_intellectual_property (`PRIMARY`)
+- **DON'T:** DO NOT disclose an independent, non-trivial superior solution directly inside an anonymous referee report expecting credit beyond an anonymous acknowledgment.
+- **WHEN:** When refereeing a journal submission that solves an important problem with a complex, mediocre method and you discover a much simpler, higher-performing alternative.
+- **WHY:** Anonymous referee reports confer no authorship or priority; embedding a complete breakthrough (e.g., a 5-line solution with a half-page proof) in the report forfeits your own publishable credit in exchange for at most an unattributed acknowledgment.
+- **PROOF:** academia.SE 'During review, I found a superior solution. What now?' (+81 Q / +63 A): referee found a 5-line / half-page-proof alternative to a 1-page / 5-page-proof method; top answer advises withholding the new ideas from the referee report. ([source](https://academia.stackexchange.com/questions/48074/during-review-i-found-a-superior-solution-what-now))
+
+### `ACAD-092` — peer_review_editorial_integrity (`PRIMARY`)
+- **DON'T:** DO NOT withhold valid technical criticisms or recommend accepting a flawed manuscript as-is simply so you can publish a superior solution of your own afterward.
+- **WHEN:** When reviewing a submission that exhibits questionable assumptions or mediocre performance warranting major revision, and you independently conceive a better method.
+- **WHY:** Suppressing genuine critique to fast-track an opponent's paper violates referee impartiality and allows unvetted shortcomings or questionable parameter choices into the published record instead of forcing the authors to address them.
+- **PROOF:** academia.SE 'During review, I found a superior solution. What now?' (+63 top answer): warns against Option B ('recommend published as is, then write a paper of my own') and instructs referees not to hide opinions about the authors' shortcomings. ([source](https://academia.stackexchange.com/questions/48074/during-review-i-found-a-superior-solution-what-now))
+
+### `ACAD-093` — peer_review_priority_disputes (`PRIMARY`)
+- **DON'T:** DO NOT block acceptance or claim separate publishable credit for a simpler solution if the authors reproduce it merely by responding to your standard technical criticisms.
+- **WHEN:** When you omit your own solution from a referee report, critique the submission's weaknesses, and the authors' revised version independently arrives at your better solution.
+- **WHY:** If ordinary constructive criticism enables the authors to derive the improvement themselves, your parallel insight added no critical distinct value beyond standard refereeing, so pursuing a competing paper or blocking acceptance creates an unjustified priority clash.
+- **PROOF:** academia.SE 'During review, I found a superior solution. What now?' (+63 top answer): states that if responding to criticism leads the authors to replicate the better solution, the referee 'did not add critical value' and should recommend accepting the modified version. ([source](https://academia.stackexchange.com/questions/48074/during-review-i-found-a-superior-solution-what-now))
+
+### `ACAD-094` — peer_review_publication_timing (`PRIMARY`)
+- **DON'T:** DO NOT publish a separate paper on a superior solution conceived during peer review without verifying preprint status and getting external guidance on submission timing.
+- **WHEN:** When your refereeing produces a publishable revised manuscript that still does not replicate your superior solution and you prepare your own solution for publication.
+- **WHY:** When the original authors have not circulated a public preprint, publishing an improvement inspired while refereeing their confidential manuscript risks violating peer-review confidentiality and creating an ethical dispute over priority timing.
+- **PROOF:** academia.SE 'During review, I found a superior solution. What now?' (+63 top answer): instructs seeking other opinions on publication timing if the revised paper lacks the superior solution, noting it is ideal only if the authors already circulated a preprint. ([source](https://academia.stackexchange.com/questions/48074/during-review-i-found-a-superior-solution-what-now))
 
 ### `ACAD-016` — academic_authorship (`ENCYC`)
 - **DON'T:** DO NOT claim or grant academic authorship solely for writing an entire scholarly manuscript without participating in at least one other research phase.
@@ -367,7 +535,25 @@
 - **WHY:** Once a measure becomes a target, actors optimize directly for the indicator rather than the underlying reality, causing the observed statistical regularity to collapse.
 - **PROOF:** Charles Goodhart's 1975 article on United Kingdom monetary policy establishing Goodhart's law. ([source](https://en.wikipedia.org/wiki/Goodhart%27s_law))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+
+### `ACAD-080` — reviewer_role_separation (`PRIMARY`)
+- **DON'T:** DO NOT fold personal complaints about authors misgendering you in a revision response letter into your official scientific peer-review report on the manuscript.
+- **WHEN:** When authors refer to an anonymous reviewer using incorrect gendered pronouns (e.g., "his concerns") in their response letter while the manuscript text itself is neutral.
+- **WHY:** Peer-review authority covers only the academic value and scientific correctness of the manuscript; mixing personal or activist grievances about author communicative blips into the review blurs your official mandate and prompts editors to discount your feedback.
+- **PROOF:** Academia.SE Q119396 (+167 answer / 142 question): "Should I simply ignore it if authors assume that I'm male in their response to my review of their article?" — distinguishes reviewing the paper's scientific correctness from policing the authors' communicative behavior, requiring any pronoun remark to be flagged separately to the editor outside the reviewer role. ([source](https://academia.stackexchange.com/questions/119396/should-i-simply-ignore-it-if-authors-assume-that-im-male-in-their-response-to-m))
+
+### `ACAD-084` — dual_use_ethics_review (`PRIMARY`)
+- **DON'T:** DO NOT attempt to persuade authors to abandon harmful or unethical dual-use research (such as autonomous armed-drone targeting) through iterative peer-review dialogue or paper shepherding.
+- **WHEN:** When assigned to review a manuscript whose core application violates fundamental ethical boundaries (e.g., autonomous lethal military drone targeting without ethical discussion).
+- **WHY:** Authors who submit fully developed systems are too invested to be talked out of their premise during review; writing a detailed technical critique legitimizes and advances the work instead of prompting the editor to reject it on ethical grounds.
+- **PROOF:** Academia.SE Q144863 (+103 answer / 111 question): "Ethical concerns regarding the review of a paper on autonomous armed drones" — cites a shepherd's failed multi-round attempt to convince invested authors, concluding reviewers must withdraw and send a formal rejection letter to the editor citing broader ethics without a detailed technical review. ([source](https://academia.stackexchange.com/questions/144863/ethical-concerns-regarding-the-review-of-a-paper-on-autonomous-armed-drones))
+
+### `ACAD-088` — blind_review_anonymity (`PRIMARY`)
+- **DON'T:** NEVER answer an author who asks whether you reviewed their paper with a rule-citing refusal like "I am not allowed to tell you" if you want to remain anonymous.
+- **WHEN:** When an author casually asks you in person after publication whether you served as an anonymous referee on their paper.
+- **WHY:** Citing a confidentiality prohibition leaks one bit of information—implying you actually have a secret to keep and confirming your identity—whereas a uniform policy refusal ("I never tell people whether I did or did not review their papers") or clear humor reveals zero information.
+- **PROOF:** Academia.SE Q87393 (+117 answer / 88 question): "What to answer an author asking me if I reviewed his/her paper?" — explains that saying "I am not allowed to tell you" immediately confirms you were the reviewer, recommending instead a blanket policy statement or obvious non-serious deflection. ([source](https://academia.stackexchange.com/questions/87393/what-to-answer-an-author-asking-me-if-i-reviewed-his-her-paper))
 
 ### `ACAD-039` — cognitive_bias_methodology (`ENCYC`)
 - **DON'T:** NEVER design experiments or evidence searches solely to gather data confirming a preferred hypothesis while ignoring alternative hypotheses.

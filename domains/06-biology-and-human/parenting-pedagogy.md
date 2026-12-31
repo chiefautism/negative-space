@@ -1,9 +1,9 @@
-# Parenting & Child Development (`63` constraints)
+# Parenting & Child Development (`97` constraints)
 
 > Whole-language failures, learned helplessness, fixed-mindset praise & SIDS  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (10)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `PED-056` — education_research_statistics (`PRIMARY`)
 - **DON'T:** NEVER fit single-level linear or logistic regression models to nested student-within-course datasets expecting a post hoc statistical fix.
@@ -22,6 +22,96 @@
 - **WHEN:** Reporting quantitative usability benchmarks from small-cohort teacher and student educational technology evaluations.
 - **WHY:** A numerical audit of MetaSEE reconstructed a student SUS mean of 67.50 from published item frequencies that contradicted the paper's reported 79.38, while an incomplete teacher item distribution made it impossible to verify or recover the teacher group's true mean at all.
 - **PROOF:** Designing Collaborative Virtual Environments for Software Engineering Education (MetaSEE SUS 67.50 vs. 79.38 numerical audit) ([source](http://arxiv.org/abs/2611.14578v1))
+
+### `PED-064` — special_education_medical_accommodations (`PRIMARY`)
+- **DON'T:** NEVER maintain a medically fragile student requiring gastrostomy-tube (G-tube) feedings in a school program without a legally compliant G-tube feeding protocol.
+- **WHEN:** When a school district places or serves a disabled student who depends on gastrostomy-tube (G-tube) feedings under an IDEA educational program.
+- **WHY:** Failing to provide a legally adequate way to administer G-tube feedings denies the student a free appropriate public education (FAPE) in the least restrictive environment under the IDEA, triggering administrative liability, ADA/Section 504 claims, and attorneys' fee exposure.
+- **PROOF:** T.B. v. San Diego Unified School District, No. 12-56060 (9th Cir. Nov. 19, 2015) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-065` — iep_extended_school_year_continuity (`PRIMARY`)
+- **DON'T:** DO NOT assume compliant programming in prior or subsequent school years excuses a FAPE gap during an interim academic year or summer periods.
+- **WHEN:** When a school district delivers multi-year special-education services under the IDEA spanning consecutive school years and intervening summers.
+- **WHY:** Hearing officers and federal courts adjudicate FAPE compliance independently for each school year and summer period; delivering FAPE in 2002–2003 and 2004–2005 does not cure or insulate a district's failure to provide FAPE during 2003–2004 or two intervening summers.
+- **PROOF:** Brennan v. Regional School District No. 1 Board of Education, 531 F. Supp. 2d 245 (D. Conn. 2008) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-066` — after_school_custody_dismissal (`PRIMARY`)
+- **DON'T:** NEVER run an elementary after-school homework program with a sign-in-only sheet that allows young children to come and go freely or self-dismiss without adult pickup verification.
+- **WHEN:** When supervising elementary-aged children (such as second graders) in a community-center after-school program operating into evening dusk (4:00–5:30 p.m.) near roadways.
+- **WHY:** A passive sign-in log without checkout or adult-release controls creates an illusion of custodial care while allowing young children to exit unaccompanied or rely informally on older siblings, directly exposing them to fatal pedestrian-vehicle collisions after leaving the building.
+- **PROOF:** Nawuoh v. Venice Ashby Community Center (E.D. Pa. July 20, 2011), arising from the Dec. 6, 2007 fatal vehicle strike of second-grader Emerson Nawuoh ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-067` — iep_surrogate_parent_advocacy (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on school district administrators during IEP development to represent a disabled child's interests without independent parent or surrogate-parent advocacy.
+- **WHEN:** When an IEP team formulates an Individualized Educational Program for a handicapped child under federal special-education funding mandates amid competing district budget demands.
+- **WHY:** IEP team interests are structurally non-identical: school administrators must weigh district-wide economic impacts and resource demands across all students, creating fiscal pressure against individualized services unless an independent parent or surrogate parent advocates solely for the child's best interests.
+- **PROOF:** Oklahoma Attorney General Opinion No. (1979) (Apr. 30, 1979), analyzing IEP conflicts under P.L. 94-142 (20 U.S.C. § 1401 et seq.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-068` — school_violence_legal_remedies (`PRIMARY`)
+- **DON'T:** DO NOT plead a wrongful-death school-shooting lawsuit against a public school district solely under federal Section 1983 affirmative-protection theories and state tort law while omitting state-constitutional claims.
+- **WHEN:** When seeking damages after a non-student assailant fatally shoots a student inside a public school in a state with statutory school-district tort immunity (such as Texas).
+- **WHY:** Federal courts recognize no Fourteenth Amendment right not to be placed in danger of deadly violence at school or general right to affirmative school protection under § 1983, while state immunity statutes bar tort claims—leaving plaintiffs with zero damage remedy when state-constitutional claims are omitted.
+- **PROOF:** Johnson v. Dallas Independent School District, No. 93-1214 (5th Cir. Nov. 16, 1994) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-069` — idea_pendency_placement_funding (`PRIMARY`)
+- **DON'T:** DO NOT terminate public funding for a disabled child's pendency placement via an adverse administrative pendency order before the underlying IDEA due process complaint is finally adjudicated.
+- **WHEN:** When parents of a disabled student (such as a child with a serious brain injury) file an IDEA due process complaint disputing appropriate placement and seek stay-put pendency funding.
+- **WHY:** Under IDEA pendency jurisprudence, a school district cannot cut off funding for the child's established pendency placement while the appropriateness dispute is pending; an adverse pendency order is subject to a federal preliminary injunction vacating it and ordering continued public funding through final adjudication.
+- **PROOF:** Navarro Carrilo v. New York City Department of Education (June 13, 2019), granting preliminary injunction funding M.G.'s pendency placement at iBrain ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-070` — special_education_disability_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT omit a formal Specific Learning Disability (SLD) evaluation for a struggling student or assume a favorable administrative Hearing Officer decision shields the IEP on appeal.
+- **WHEN:** When a student displays indicators of a specific learning disability and a school district defends its evaluation and FAPE compliance under the IDEA.
+- **WHY:** Failing to evaluate the child for a specific learning disability violates the IDEA and constitutes a denial of FAPE; on judicial review, the district court will reverse a Hearing Officer's erroneous ruling for the school board, grant summary judgment to the parents, and invite statutory attorneys' fees petitions under 20 U.S.C. § 1415(i)(3)(B).
+- **PROOF:** D.B. v. Bedford County School Board, 708 F. Supp. 2d 564 (W.D. Va. 2010) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-071` — idea_judicial_review_record_discipline (`PRIMARY`)
+- **DON'T:** DO NOT attempt to inject unsubmitted additional evidence or late supplemental exhibits into federal IDEA summary judgment briefing without proper procedural grounds.
+- **WHEN:** When parents appeal an IDEA due process Hearing Officer decision to federal district court and litigate cross-motions for summary judgment.
+- **WHY:** District courts confine summary judgment review to the properly constituted administrative record and authorized submissions; late or procedurally improper additional evidence and supplemental exhibits are vulnerable to motions to strike and denial of leave to file.
+- **PROOF:** D.B. v. Bedford County School Board, 708 F. Supp. 2d 564 (W.D. Va. 2010), granting Defendant's motion to strike Plaintiffs' additional evidence and denying leave to file supplemental exhibits ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-072` — idea_parent_cooperation_reimbursement (`PRIMARY`)
+- **DON'T:** NEVER obstruct or stall a school system's IEP development process before unilaterally placing a disabled child in a private school if seeking IDEA reimbursement or compensatory education.
+- **WHEN:** When parents participate in formulating an IDEA Individualized Education Program (IEP) and subsequently place the child unilaterally in a private school seeking public reimbursement.
+- **WHY:** If parental obstruction causes the school district's proposed IEP to remain incomplete, courts examine extrinsic evidence to find that the district would have provided a satisfactory IEP had the process run its course, forfeiting both private-placement tuition reimbursement and compensatory education benefits.
+- **PROOF:** C.G. ex rel. A.S. v. Five Town Community School District, 513 F.3d 279 (1st Cir. 2008) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-073` — idea_litigation_mootness_transfer (`PRIMARY`)
+- **DON'T:** DO NOT transfer a disabled child to a new school district and agree to a new IEP while an appeal over the prior district's IEP is pending if you require a live appellate ruling on that IEP.
+- **WHEN:** When parents appeal an administrative special-education board and district court ruling challenging a prior school year's IEP to a federal court of appeals.
+- **WHY:** Enrolling the student in a different school district and consenting to a new IEP for the upcoming year extinguishes any live controversy over the former district's prospective program, rendering the appeal moot and forcing the appellate court to vacate the lower order.
+- **PROOF:** Brown v. Bartholomew Consolidated School Corp., 442 F.3d 588 (7th Cir. 2006) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-074` — foster_care_peer_abuse_liability (`PRIMARY`)
+- **DON'T:** NEVER leave minor children held involuntarily in state foster-care custody exposed to a known risk of child-on-child sexual abuse without protective separation or supervision.
+- **WHEN:** When state child-welfare employees oversee minor children placed involuntarily in foster-care custody and know of a substantial risk of child-on-child sexual abuse.
+- **WHY:** Involuntary state custody triggers a Fourteenth Amendment substantive due process duty to protect the children's physical safety; deliberate indifference to a known substantial risk of peer sexual abuse violates clearly established constitutional rights, stripping caseworkers of qualified immunity in individual-capacity § 1983 suits.
+- **PROOF:** H.A.L. ex rel. Lewis v. Foltz, 551 F.3d 1227 (11th Cir. 2008) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-075` — child_neglect_mens_rea_causation (`PRIMARY`)
+- **DON'T:** DO NOT equate generalized household filth or un-vacuumed carpets with criminal recklessness or an affirmative causal act in a child medication-ingestion fatality without proof of how the pill became accessible.
+- **WHEN:** When prosecuting or adjudicating caregiver criminal liability after a crawling child ingests a fatal prescription pill in a dirty home where pills were stored in a child-proof vial on a high closet shelf.
+- **WHY:** Speculating that a stray pill fell onto an un-vacuumed carpet does not prove an affirmative harmful act or criminal recklessness; relying on deplorable kitchen, bathroom, or carpet conditions without causal evidence connecting housekeeping to pill access results in vacatur of the conviction.
+- **PROOF:** People v. Murphy, No. 331620 (Mich. Ct. App. Sept. 19, 2017) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-076` — idea_annual_iep_renewal (`PRIMARY`)
+- **DON'T:** DO NOT skip creating an Individualized Education Program (IEP) for a new school year on the basis that the district already offered a valid IEP for the preceding school year.
+- **WHEN:** When a school district satisfies its IDEA obligation by offering an IEP for one academic year (e.g., 2010–2011) and enters the subsequent school year (e.g., 2011–2012).
+- **WHY:** The IDEA imposes a distinct annual duty to have a current IEP in place; even when a court confirms the district satisfied its obligations by offering a valid IEP for the prior year, failing to create an IEP for the new school year violates the IDEA.
+- **PROOF:** District of Columbia v. Vinyard, No. 12-1604 (D.D.C. Sept. 22, 2013) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-077` — daycare_pickup_highway_tort_duty (`PRIMARY`)
+- **DON'T:** DO NOT base a highway collision negligence claim against an in-home daycare on children gathering near its driveway.
+- **WHEN:** When litigating or assessing daycare third-party tort liability for a pickup-hour motor vehicle crash on an adjacent public road.
+- **WHY:** Under Minnesota appellate precedent, a licensed in-home daycare operator owes no legal duty to passing motorists on an adjacent county highway to prevent daycare children from gathering on or near the driveway, even if a parent driving to pick up children claims the children distracted her before colliding with another vehicle; summary judgment for the daycare operator will be affirmed.
+- **PROOF:** Kuhl v. Heinen, 672 N.W.2d 590 (Minn. Ct. App. 2003) — summary judgment affirmed for licensed in-home daycare operator Elenore Torborg after a 5:00 p.m. SUV-motorcycle collision on County Road 71. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PED-078` — daycare_unwitnessed_injury_liability (`PRIMARY`)
+- **DON'T:** NEVER assume a daycare or primary caregiver escapes negligence liability for a child's head injury solely due to lacking eyewitnesses.
+- **WHEN:** When defending a childcare center or evaluating supervision liability for an unwitnessed traumatic head injury noticed at pickup.
+- **WHY:** A factfinder can hold a daycare center and primary caregiver liable for negligence as a substantial factor in causing traumatic head injuries even without eyewitnesses or medical proof of exact timing and mechanism, where circumstantial baseline-versus-pickup evidence—such as the child's head being fine at drop-off, red and wet at pickup, and the caregiver acting 'nervous or weird'—outweighs a defense theory of prior at-home injury.
+- **PROOF:** Spath v. Storybook Child Care, Inc. (N.Y. App. Div. Mar. 25, 2016) — affirmed Monroe County bench-trial liability order against Storybook Child Care, Inc. and caregiver Michael Ross despite zero eyewitnesses and undetermined medical timing or mechanism. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `PED-001` — infant_safety_pediatrics (`ENCYC`)
 - **DON'T:** NEVER violently shake an infant or child under five years old, even without blunt impact.
@@ -65,7 +155,7 @@
 - **WHY:** The triad can arise from non-abusive mechanisms—including respiratory abnormalities causing hypoxia and brain swelling, naturally occurring retinal hemorrhage, or non-specific intracranial pathology—while independent-witness shaking cases show lower triad rates and retinal hemorrhage odds (78–85% AHT vs. 5% non-AHT) rely on contested methodology.
 - **PROOF:** 2023 evidence-based medicine review of SBS/AHT finding the diagnostic triad insufficient to infer shaking or abuse. ([source](https://en.wikipedia.org/wiki/Shaken_baby_syndrome))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (32)
 
 ### `PED-052` — crisis_youth_stress_psychology (`PRIMARY`)
 - **DON'T:** DO NOT model or triage learner stress in humanitarian crises as purely emotional symptoms without addressing structural barriers.
@@ -102,6 +192,72 @@
 - **WHEN:** Running synchronous paired modeling or shared simulation tasks on desktop or notebook computers in browser-based multiuser virtual environments.
 - **WHY:** In MetaSEE's platform study of six teachers and eight paired students using desktop or notebook keyboards and mice, participants recognized shared-modeling value but encountered persistent navigation, interaction, visualization readability, and distraction breakdowns that degrade collaborative task execution.
 - **PROOF:** Designing Collaborative Virtual Environments for Software Engineering Education (MetaSEE principal platform study, 6 teachers and 4 student pairs) ([source](http://arxiv.org/abs/2611.14578v1))
+
+### `PED-079` — adolescent_honesty_discipline (`PRIMARY`)
+- **DON'T:** NEVER punish a teenager for past deception immediately after they voluntarily confess it and invite you to meet the person involved.
+- **WHEN:** When a dependent teen who hid a relationship voluntarily discloses the truth, invites guardian oversight, and shares contact details.
+- **WHY:** In operant conditioning, punishment suppresses the behavior that immediately preceded it; penalizing a voluntary confession teaches the teen that openness triggers immediate pain while continued secrecy avoids consequences until an involuntary crisis forces exposure.
+- **PROOF:** Parenting.SE #34191: 16-year-old lied about seeing a female friend to meet an 18-year-old boyfriend, then confessed to her 24-year-old guardian, invited them to dinner, and offered his parents' phone number. ([source](https://parenting.stackexchange.com/questions/34191/should-i-punish-my-teenage-sister-whom-i-have-full-custody-of-for-lying-to-me))
+
+### `PED-085` — rule_loophole_lawyering (`PRIMARY`)
+- **DON'T:** NEVER issue detailed step-by-step procedural commands or debate literal wording technicalities with a loophole-seeking child outside emergencies.
+- **WHEN:** When an older child routinely exploits semantic edge cases ("well you said it THIS way") to dodge tasks despite clearly knowing the parent's intent.
+- **WHY:** Over-specified rules function like brittle contracts whose corner cases invite adversarial exploitation; arguing literal phrasing rewards the child's game of proving the parent inarticulate, whereas stating the desired end-state intention removes loopholes entirely.
+- **PROOF:** Parenting.SE #14003: An 8-year-old systematically ignored or argued every instruction by finding technical phrasing faults; shifting from specific steps to intent statements ("the kitchen needs to be clean") eliminated the quibbling surface. ([source](https://parenting.stackexchange.com/questions/14003/how-should-i-handle-an-8-year-old-lawyering-and-quibbling))
+
+### `PED-086` — monetized_behavior_fines (`PRIMARY`)
+- **DON'T:** NEVER levy arbitrary cash fines against children as a punishment for non-financial infractions like rudeness, swearing, hitting, or late schoolwork.
+- **WHEN:** When disciplining children for interpersonal, moral, or academic misbehavior by confiscating $1 to $25 from their personal money.
+- **WHY:** Pricing non-financial misbehavior turns moral rules into purchasable fees, teaching children that bad conduct is acceptable if they can pay the fine, that equally priced offenses are equally wrong, and that wealth or higher income entitles someone to bypass rules or police others.
+- **PROOF:** Parenting.SE #28127: Parent systematically confiscated inconsistent sums ($1 for swearing/chore refusal up to $25 for rudeness) across homeschooled children, creating distorted monetary equivalences for moral and behavioral boundaries. ([source](https://parenting.stackexchange.com/questions/28127/what-are-the-legal-emotional-and-or-behavioral-repercussions-of-confiscating-m))
+
+### `PED-089` — pediatric_behavioral_red_flags (`PRIMARY`)
+- **DON'T:** NEVER treat a 5-year-old's persistent animal cruelty and poor eye contact as ordinary "strong-willed" defiance solvable with timeouts and lectures.
+- **WHEN:** When a young child fears punishment yet repeatedly commits prohibited acts, flaunts them afterward, avoids eye contact, and continues hurting animals.
+- **WHY:** Harming animals and avoiding eye contact at age five are distinct clinical red flags outside normal boundary-testing; escalating home punishments or verbal explanations delays early pediatric and specialist assessment while maladaptive patterns entrench.
+- **PROOF:** Parenting.SE #1925: A 5-year-old boy feared punishment yet flagrantly repeated forbidden behaviors, struggled with eye contact, and continued hurting animals despite timeouts and redirection; a 32-year veteran elementary teacher flagged immediate pediatric referral. ([source](https://parenting.stackexchange.com/questions/1925/how-can-we-discipline-a-strong-willed-misbehaving-5-year-old))
+
+### `PED-091` — toddler_timeout_enforcement (`PRIMARY`)
+- **DON'T:** NEVER leave a 2.5-year-old unsupervised during a timeout or react verbally, playfully, or angrily when returning them after they walk away.
+- **WHEN:** When a toddler intermittently gets up and leaves a timeout spot, laughing or watching to provoke a reaction from the parent.
+- **WHY:** At 2.5 years old, toddlers lack self-regulation to remain seated unsupervised and test whether walking away turns timeout into an engaging chase or emotional interaction; only immediate, silent physical replacement paired with resetting the full timer extinguishes the game.
+- **PROOF:** Parenting.SE #12224: A 2.5-year-old repeatedly walked away from timeouts to turn replacement into a game; silent, calm resetting of the child and timer under direct supervision removes the interactive payoff. ([source](https://parenting.stackexchange.com/questions/12224/my-child-is-ignoring-my-timeouts-and-walking-away-from-them-what-are-some-optio))
+
+### `PED-092` — peer_bullying_intervention (`PRIMARY`)
+- **DON'T:** NEVER try to stop peer bullying by coaching your child to be nicer or more confident, nor rely on the bully respecting institutional rules.
+- **WHEN:** When your child is being actively targeted by peer bullies in school, clubs, or community settings and parents debate how to intervene.
+- **WHY:** Bullies act for self-gratification and disregard facility rules and social niceties, so altering the victim's demeanor leaves the aggressor's behavior unchecked; meanwhile, confronting the bully's parents without preparing for adult conflict can escalate hostility and retaliation.
+- **PROOF:** Parenting.SE #379: Practitioner dissection notes that victims are not the root cause of bullying—bullies target for self-gratification regardless of rules, and naive parent-to-parent appeals frequently trigger defensive adult conflict. ([source](https://parenting.stackexchange.com/questions/379/how-to-respond-if-my-child-is-picked-on-by-other-children))
+
+### `PED-093` — adolescent_task_initiation (`PRIMARY`)
+- **DON'T:** DO NOT demand an adolescent clean an accumulated multi-day quarantine mess completely alone without task-decomposition scaffolding.
+- **WHEN:** When a teenager exits a 10-day solo basement quarantine leaving compounded waste such as rotting sink food and floor garbage.
+- **WHY:** Without a map/reduce strategy to split a massive mess into smaller tasks, the teen perceives the cleanup as an impossible monolithic obstacle and gives up entirely instead of making incremental progress.
+- **PROOF:** Parenting.SE Q40065 ("Should a teenager coming out of quarantine be held responsible to clean up after themself?"): almost-15-year-old isolated 10 days left rotting food floating in sink; +49 answer warns solo cleanup risks abandonment of an "impossible" task. ([source](https://parenting.stackexchange.com/questions/40065/should-a-teenager-coming-out-of-quarantine-be-held-responsible-to-clean-up-after))
+
+### `PED-094` — parental_scaffolding_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT take over the majority of a teenager's cleanup when stepping in to help them tackle an overwhelming accumulated mess.
+- **WHEN:** When supporting a teenager who is paralyzed by the scale of a multi-day mess they created during extended solo occupancy.
+- **WHY:** Doing everything for the teenager prevents them from practicing how to shrink an obstacle measurably over time while retaining primary ownership, turning parental backup into an evasion of responsibility.
+- **PROOF:** Parenting.SE Q40065 +49 answer: explicitly states parental help "doesn't imply doing everything" and the teenager "needs to take the lead, or at least do the majority of the work" to learn obstacle-breaking skills. ([source](https://parenting.stackexchange.com/questions/40065/should-a-teenager-coming-out-of-quarantine-be-held-responsible-to-clean-up-after))
+
+### `PED-095` — timeout_environment_design (`PRIMARY`)
+- **DON'T:** DO NOT keep using a designated punishment corner or timeout spot once the children demonstrate that they enjoy staying in it.
+- **WHEN:** When enforcing timeout or exclusion boundaries on children who are actively testing limits to discover what behavior is allowed.
+- **WHY:** Timeout relies on removing the child from the current activity to a setting where there is no fun; if the designated corner is enjoyable or stimulating, exclusion stops functioning as a deterrent and ceases to set boundaries.
+- **PROOF:** Parenting.SE Q51 ("What are some suggestions for punishing a child?"): parent reports boundary-pushing daughters "seem to enjoy this corner"; +32 answer specifies timeout must be "where its' no fun." ([source](https://parenting.stackexchange.com/questions/51/what-are-some-suggestions-for-punishing-a-child))
+
+### `PED-096` — timeout_timer_contingency (`PRIMARY`)
+- **DON'T:** DO NOT allow a timeout clock to keep counting down when a child leaves the exclusion zone before the audible alarm sounds.
+- **WHEN:** When applying a timed exclusion (one minute per year of age) to children who resist and fight against being excluded.
+- **WHY:** Children actively fight exclusion once they realize they are being removed; letting elapsed time count after an escape teaches them that exiting the zone defeats or shortens the consequence instead of enforcing the boundary.
+- **PROOF:** Parenting.SE Q51 +32 answer: notes children "fight against it when they realise they're being excluded" and instructs "If they leave the 'exclusion zone', put them back and start the timer again." ([source](https://parenting.stackexchange.com/questions/51/what-are-some-suggestions-for-punishing-a-child))
+
+### `PED-097` — privilege_removal_limits (`PRIMARY`)
+- **DON'T:** NEVER withhold food or water as a "removal of privileges" consequence for boundary-pushing or misbehavior.
+- **WHEN:** When escalating consequences past verbal warnings and timeouts to temporary privilege withdrawal alongside TV or bedtime stories.
+- **WHY:** Unlike discretionary privileges such as television or bedtime stories, food and water are essential physiological needs; making sustenance contingent on behavior crosses basic care boundaries.
+- **PROOF:** Parenting.SE Q51 +32 answer on privilege removal explicitly draws the hard boundary: "No food at all is going too far - they still need food and water!" ([source](https://parenting.stackexchange.com/questions/51/what-are-some-suggestions-for-punishing-a-child))
 
 ### `PED-008` — assessment_cognitive_load (`ENCYC`)
 - **DON'T:** NEVER make negative group stereotypes salient while framing difficult, high-stakes tasks as diagnostic of innate ability.
@@ -193,7 +349,7 @@
 - **WHY:** Although targets may internalize positive labels, subsequent researchers have repeatedly failed to replicate Rosenthal and Jacobson's original finding of a strong, statistically significant Pygmalion effect, making expectation-only interventions unreliable.
 - **PROOF:** Failed social-psychology replications of Robert Rosenthal and Lenore Jacobson's "Pygmalion in the Classroom". ([source](https://en.wikipedia.org/wiki/Pygmalion_effect))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (32)
+## Tier B — Behavioral, Cognitive & Social Mechanics (40)
 
 ### `PED-023` — adolescent_discipline (`PRIMARY`)
 - **DON'T:** DO NOT punish an adolescent for prior lying at the moment they voluntarily confess it to bring you into the situation honestly.
@@ -356,6 +512,54 @@
 - **WHEN:** Sequencing K-12 physical science curricula where downstream standards depend on mastery of foundational physics concepts.
 - **WHY:** Cross-state analysis of US national and four state standards shows these three pivotal conceptual areas harbor deep student misconceptions that resist conventional instruction, leaving flawed conceptual building blocks that corrupt comprehension of later science topics built atop them.
 - **PROOF:** Connecting Three Pivotal Concepts in K-12 Science State Standards and Maps of Conceptual Growth to Research in Physics Education ([source](http://arxiv.org/abs/1603.06024v1))
+
+### `PED-080` — post_trauma_adolescent_therapy (`PRIMARY`)
+- **DON'T:** DO NOT abandon mandatory professional counseling because a traumatized pre-teen threatens to sit silently and refuse to speak in sessions.
+- **WHEN:** When a child exhibits sudden hostility, blame, and defiance after surviving a severe family trauma involving death or brain injury while maintaining external functioning.
+- **WHY:** Unresolved survivor's guilt and abandonment grief get projected onto the surviving parent, making solo parental intervention ineffective; meanwhile, sitting silently in a therapy room for 50 minutes creates intense boredom that experienced clinicians use to break stonewalling.
+- **PROOF:** Parenting.SE #27477: 12-year-old who escaped a fatal crash with only a broken foot (father killed, brother brain-damaged, mother comatose) turned hostile at home while keeping straight A's and threatened "don't expect me to say a word" in counseling. ([source](https://parenting.stackexchange.com/questions/27477/what-to-do-with-my-pre-teen-daughter-who-has-been-out-of-control-since-a-severe))
+
+### `PED-081` — coparent_discipline_asymmetry (`PRIMARY`)
+- **DON'T:** NEVER step in to enforce non-safety discipline on behalf of a co-parent who shares rewards equally while deliberately delegating all punishments to you.
+- **WHEN:** When one parent refuses to enforce agreed rules around a young child because the other parent is present and will act as the "bad guy" anyway.
+- **WHY:** Covering for an avoidant partner institutionalizes a good-cop/bad-cop split that erodes marital equity and concentrates the child's resentment onto one parent; only leaving the avoidant parent alone in friction-prone routines forces them to own boundary enforcement.
+- **PROOF:** Parenting.SE #30348: Mother agreed on timeouts and toy removal for a 5-year-old boy and gave half the rewards, but explicitly withheld all discipline reasoning "since you'll do it anyway, I won't risk being disliked." ([source](https://parenting.stackexchange.com/questions/30348/wife-agrees-with-parenting-but-is-intentionally-less-strict))
+
+### `PED-082` — proportional_teen_consequences (`PRIMARY`)
+- **DON'T:** NEVER stack unrelated bans like confiscating phones or television onto consequences for a severe teen driving infraction.
+- **WHEN:** When disciplining a teenager after a dangerous driving offense such as extreme speeding in a residential curve where the banned device was not involved.
+- **WHY:** Unrelated punishments disconnect the consequence from safe driving judgment, modeling parental shock rather than reasonableness; piling on excessive blanket restrictions also incentivizes the teen to use future driving independence to put distance between herself and controlling parents.
+- **PROOF:** Parenting.SE #31510: Parents whose 16-year-old drove 46 mph in a 20 mph curved residential zone restricted her permit, banned TV, and confiscated her phone outside school despite the phone playing no role in the violation. ([source](https://parenting.stackexchange.com/questions/31510/my-16-year-old-daughter-got-a-speeding-ticket))
+
+### `PED-083` — extrinsic_monetary_bribery (`PRIMARY`)
+- **DON'T:** NEVER offer upfront cash bribes or charge bed-rent fees to persuade young children to perform baseline daily routines or chores.
+- **WHEN:** When establishing normal expectations with a preschool or early-elementary child, such as sleeping in their own bed or picking up household messes.
+- **WHY:** Upfront cash incentives destroy the expectation that good behavior is the baseline norm; once the child grasps the transactional leverage, they refuse compliance unless paid, locking the household into an escalating extortion dynamic that is hard to reverse.
+- **PROOF:** Parenting.SE #1: Parent paid a 5.5-year-old $1 per night to sleep in her own bed, charged $1 rent when she slept in the parents' bed, and paid $1 to pick up a sibling's Lego messes. ([source](https://parenting.stackexchange.com/questions/1/is-bribing-children-with-cash-incentives-a-good-idea))
+
+### `PED-084` — parental_authority_framing (`PRIMARY`)
+- **DON'T:** NEVER justify morning commands to a young child with "because I'm an adult and you are a kid" or try to operate as their peer friend.
+- **WHEN:** When a preschooler directly challenges why a parent can issue binding daily routines like getting ready for school while the child cannot command the parent.
+- **WHY:** An age-rank tautology reads to a 5-year-old as arbitrary personal whim with no real reason behind it, triggering immediate defiance and shutdown; framing rules as external societal constraints that govern adults too (work vs. school) preserves legitimate authority.
+- **PROOF:** Parenting.SE #39267: When a 5-year-old asked why her parent could dictate her morning routine and received "Because I'm an adult and you are a kid," she rejected the answer as invalid and refused to cooperate or go to preschool. ([source](https://parenting.stackexchange.com/questions/39267/how-to-answer-my-5-year-old-why-i-can-tell-her-what-she-has-to-do-and-why-she-c))
+
+### `PED-087` — toddler_peer_socialization (`PRIMARY`)
+- **DON'T:** DO NOT sever friendships with older children's families or micromanage play after a toddler mimics impulsive pushing or kicking from peers.
+- **WHEN:** When a 2.5-year-old returns from group play with older children exhibiting heightened pushing, hitting, or defiant facial mimicry.
+- **WHY:** Over-policing peer play or isolating the child blocks natural reciprocal feedback (experiencing how pushing feels when returned) and stalls emotional learning, while fixating on where the habit was copied misses the developmental self-assertion behind it.
+- **PROOF:** Parenting.SE #33964: After a 2-day trip with three 5-year-old girls, both a 2.5-year-old and a 3-year-old began pushing and kicking 5x more at home, prompting parents to consider cutting off the families. ([source](https://parenting.stackexchange.com/questions/33964/how-can-i-undo-the-bad-behavior-my-2-5-year-old-daughter-learned-from-5-year-old))
+
+### `PED-088` — extended_family_authority_boundaries (`PRIMARY`)
+- **DON'T:** NEVER withhold complaints from your spouse to avoid putting them "in the middle" when their parent repeatedly undermines your authority in front of your children.
+- **WHEN:** When a grandparent shouts at one parent, overrides timeouts with cuddles, or lures kids away with sweets whenever the other spouse is absent.
+- **WHY:** Concealing the sabotage leaves the targeted parent isolated for years while teaching the children to disregard that parent's authority; because the offending grandparent is the spouse's own parent, unified boundary enforcement is impossible without the spouse directly confronting them.
+- **PROOF:** Parenting.SE #14064: For four years a maternal grandmother shouted at the father, interrupted him, and cuddled children out of timeouts when the mother was absent, while the father avoided telling his wife to spare her conflict. ([source](https://parenting.stackexchange.com/questions/14064/should-i-stop-my-mother-in-law-visiting-when-she-doesnt-respect-me-as-the-fathe))
+
+### `PED-090` — toddler_independent_play_scaffolding (`PRIMARY`)
+- **DON'T:** DO NOT abruptly withdraw attention from an overtired, high-need toddler or isolate them in their room without scaffolding gradual solo play and emotion words.
+- **WHEN:** When a nearly 3-year-old escalates to hitting, throwing, or deliberately soiling pants whenever exhausted parents disengage or talk to each other.
+- **WHY:** Deliberate provocation like pooping in pants signals attachment panic and an inability to self-regulate or name emotions; sudden withdrawal confirms fears of losing the parent, whereas micro-departures (stepping away while talking and returning within seconds to minutes) build confidence to play alone.
+- **PROOF:** Parenting.SE #20490: Nearly 3-year-old boy played with parents for hours until they tired or spoke to each other, then hit, threw objects, and deliberately pooped in his underpants when disengaged or put in his room. ([source](https://parenting.stackexchange.com/questions/20490/3-year-old-boy-wants-constant-attention-hits-and-deliberately-poops-in-underpan))
 
 ### `PED-040` — family_systems_parentification (`ENCYC`)
 - **DON'T:** NEVER require a young child to provide and prepare family meals alone or shoulder adult household maintenance burdens.

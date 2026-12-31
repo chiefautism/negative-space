@@ -1,9 +1,9 @@
-# Intelligence, OSINT & Counterintel (`58` constraints)
+# Intelligence, OSINT & Counterintel (`84` constraints)
 
 > Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (33)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `INTEL-044` — comsec_qkd_side_channels (`PRIMARY`)
 - **DON'T:** NEVER modulate coherent-state QKD optical pulses beyond sending-or-not-sending when claiming side-channel-free source security.
@@ -40,6 +40,162 @@
 - **WHEN:** Minimizing secondary-transmitter power near a primary user in IRS-aided cognitive radio systems with imperfect cascaded channels.
 - **WHY:** Cascaded CSI uncertainties degrade optimization feasibility rates and elevate minimum transmit power; unless bounded or statistical CSI error models are enforced via robust constraints (such as Schur's complement, general sign-definiteness, or inverse Chi-square bounds), secondary beams risk breaching primary-user interference caps or failing feasibility.
 - **PROOF:** Robust Beamforming Design for Intelligent Reflecting Surface Aided Cognitive Radio Systems with Imperfect Cascaded CSI (arXiv:2004.04595v4) ([source](http://arxiv.org/abs/2004.04595v4))
+
+### `INTEL-059` — covert_comms_opsec (`PRIMARY`)
+- **DON'T:** NEVER route covert international communications through toll-fraud or billing-bypass devices like a telephone blue box from a personal residence.
+- **WHEN:** When placing sensitive or clandestine cross-border calls (e.g., to foreign political or militant headquarters) from domestic residential lines.
+- **WHY:** Private telephone company fraud investigators detect signaling anomalies, trace the bypassed call destinations, and refer the resulting evidence and call logs directly to federal customs and intelligence investigators, blowing the entire communications channel.
+- **PROOF:** United States v. Paul Ajlouny, 629 F.2d 830 (2d Cir. Aug. 29, 1980): New York Telephone Co. blue-box fraud investigation traced calls from Ajlouny's residence to PLO headquarters in Beirut and notified U.S. Customs. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-060` — counterintel_cover_compromise (`PRIMARY`)
+- **DON'T:** NEVER contact a private corporate fraud investigator to halt an inquiry by claiming the probe is blowing your cover or endangering lives.
+- **WHEN:** When an illicit or anomalous activity triggers a routine private-sector or regulatory investigation that intersects with covert operations.
+- **WHY:** Private investigators have no legal duty to maintain cover, can record the conversation, and can hand the tape directly to federal agents—turning an uncharged billing inquiry into self-incriminating evidence of clandestine foreign contact.
+- **PROOF:** United States v. Paul Ajlouny, 629 F.2d 830 (2d Cir. Aug. 29, 1980): Ajlouny's recorded call warning a phone company investigator that the blue-box probe was 'blowing his cover' and endangering lives in Israel and the U.S. was played for Customs agent Stephen Rogers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-061` — counterintel_false_flag_detection (`PRIMARY`)
+- **DON'T:** NEVER telephone a foreign adversary's embassy directly from a military installation or domestic line assuming unmonitored initial contact.
+- **WHEN:** When cleared or active-duty personnel attempt to initiate contact with a rival intelligence service or foreign diplomatic mission.
+- **WHY:** Counterintelligence units (such as the Naval Investigative Service and FBI) monitor calls to hostile embassies, immediately identify the caller as a national-security risk, and deploy false-flag undercover agents posing as foreign intelligence officers to elicit criminal acts.
+- **PROOF:** United States v. Anzalone, 43 M.J. 322 (C.A.A.F. Sept. 29, 1995): After a Marine corporal at MCAS Yuma twice telephoned the Soviet Embassy in November 1990, NIS detected the calls and an FBI agent approached him posing as Soviet officer 'Mikhail (Mike).' ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-062` — undercover_sting_liability (`PRIMARY`)
+- **DON'T:** DO NOT rely on factual impossibility as a defense to conspiracy or attempted conspiracy when the purported co-conspirator is an undercover agent.
+- **WHEN:** When evaluating criminal exposure under the UCMJ or in false-flag counterintelligence operations where all foreign handlers are government agents.
+- **WHY:** Under UCMJ Article 80, an apparent agreement with an undercover agent posing as a foreign intelligence officer constitutes attempted conspiracy, and factual impossibility of completing a real conspiracy with a foreign power does not bar conviction.
+- **PROOF:** United States v. Anzalone, 43 M.J. 322 (C.A.A.F. Sept. 29, 1995): Court of Appeals for the Armed Forces held factual impossibility does not preclude attempted conspiracy under UCMJ Article 80 when the purported co-conspirator is an undercover FBI agent. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-063` — technical_surveillance_fourth_amendment (`PRIMARY`)
+- **DON'T:** NEVER deploy infrared thermal-imaging devices against a private residence without a search warrant, even with corroborating utility-bill anomalies.
+- **WHEN:** During domestic surveillance investigations using heat-sensing or infrared detection tools to infer indoor illicit activity inside a home.
+- **WHY:** Warrantless infrared thermal surveillance of a home reveals interior heat patterns not exposed to the public and constitutes an unconstitutional search under the Fourth Amendment and state constitutional privacy provisions, forcing reversal of convictions.
+- **PROOF:** State v. Young, 123 Wash. 2d 173, 867 P.2d 593 (Wash. Feb. 10, 1994): Warrantless DEA infrared thermal scan of Young's home—despite an anonymous tip, covered basement windows, and 6 years of high power records—violated Wash. Const. art. I, § 7 and the Fourth Amendment, reversing conviction. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-064` — electronic_surveillance_taint (`PRIMARY`)
+- **DON'T:** NEVER use or conceal warrantless Fourth Amendment-violative electronic surveillance in criminal investigations expected to result in prosecution.
+- **WHEN:** When investigative agencies conduct electronic eavesdropping without lawful authorization and later bring criminal charges based on parallel or derivative leads.
+- **WHY:** Post-conviction revelation of unlawful electronic surveillance taints the evidentiary record and compels appellate remand to the trial court for adversarial hearings to adjudicate whether any government evidence supporting conviction was the product of illegal surveillance.
+- **PROOF:** Alderman v. United States, 394 U.S. 165 (U.S. Mar. 24, 1969): Disclosure of electronic surveillance potentially violating the Fourth Amendment after convictions were affirmed required Supreme Court remand to the District Court to determine evidentiary taint. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-065` — fisa_702_evidentiary_suppression (`PRIMARY`)
+- **DON'T:** DO NOT assume tardy government notice or delayed disclosure of FISA Section 702-derived evidence will automatically result in suppression.
+- **WHEN:** When litigating or assessing criminal exposure involving intelligence collected under Section 702 of the Foreign Intelligence Surveillance Act.
+- **WHY:** Courts deny motions to suppress tardily disclosed FISA Section 702 information unless the challenging party affirmatively demonstrates concrete prejudice and shows the delayed notice stemmed from prosecutorial misconduct.
+- **PROOF:** United States v. Mohamed Mohamud, No. 14-30217 (9th Cir. Dec. 5, 2016): Panel affirmed denial of motion to suppress tardily disclosed FISA § 702 evidence because Mohamud showed no prejudice and no prosecutorial misconduct. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-066` — counterterrorism_sting_entrapment (`PRIMARY`)
+- **DON'T:** DO NOT expect aggressive undercover facilitation in a counterterrorism sting to establish entrapment as a matter of law or due process dismissal.
+- **WHEN:** When government undercover operatives actively shape, supply, or escalate an operational plot involving a suspect with prior ideological or operational intent.
+- **WHY:** As long as the record allows a reasonable jury to find the target was predisposed to commit the offense, aggressive sting conduct falls short of outrageous government conduct violating due process and defeats an entrapment-as-a-matter-of-law defense.
+- **PROOF:** United States v. Mohamed Mohamud, No. 14-30217 (9th Cir. Dec. 5, 2016): Ninth Circuit rejected entrapment-as-a-matter-of-law and due process overreach challenges to an aggressive bomb-plot sting because a jury could find predisposition. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-067` — technical_collection_discovery_protection (`PRIMARY`)
+- **DON'T:** DO NOT turn over technical specifications of undercover surveillance transmitters in criminal discovery without first moving for a protective order.
+- **WHEN:** When undercover operations rely on covert audio or RF transmitters whose frequencies, modulation, or hardware capabilities are requested in trial discovery.
+- **WHY:** Unprotected disclosure exposes sensitive law-enforcement technical collection capabilities and countermeasures to adversaries, whereas seeking a district court protective order legally forecloses defense discovery of transmitter technical data.
+- **PROOF:** United States v. James C. Panas, 738 F.2d 278 (8th Cir. Aug. 1, 1984): Eighth Circuit affirmed district court's Protective Order foreclosing discovery of technical data for the transmitter used by undercover agents. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-068` — intelligence_foia_compliance (`PRIMARY`)
+- **DON'T:** NEVER assert a blanket no-responsive-records response to FOIA requests on intelligence surveillance policies without documenting an adequate search.
+- **WHEN:** When intelligence or DOJ legal offices (e.g., NSA, OLC) move for summary judgment on FOIA requests seeking legal opinions or guidance on sensitive surveillance targets.
+- **WHY:** Courts deny agency summary judgment in part whenever declarations fail to demonstrate an adequate search across relevant repositories or fail to adequately explain the methodology and basis for the search.
+- **PROOF:** Leopold v. National Security Agency, No. 14-cv-805 (D.D.C. July 31, 2015): Court denied NSA and OLC summary judgment in part on FOIA requests regarding surveillance of federal and state judges where agencies failed to conduct or explain an adequate search. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-069` — insider_threat_reporting_compliance (`PRIMARY`)
+- **DON'T:** NEVER fail to report an unofficial contact with a citizen of a foreign adversary state on the assumption that non-espionage interactions carry no liability.
+- **WHEN:** When cleared military or defense personnel interact with nationals of designated adversarial states (e.g., the Soviet Union) outside official channels.
+- **WHY:** Failure to report foreign contact is independently prosecuted as a separate criminal offense (such as UCMJ Article 92), compounding exposure alongside any conspiracy, unauthorized receipt of defense documents, or attempted espionage counts.
+- **PROOF:** United States v. Wilmoth (U.S. Navy-Marine Corps Ct. Mil. Rev. Dec. 23, 1991): Accused was convicted not only of attempted espionage and conspiracy, but also separately under UCMJ Article 92 for failing to report a contact with a Soviet citizen (35-year adjudged sentence, reduced to 15 years by pretrial agreement). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-070` — insider_espionage_sentencing_exposure (`PRIMARY`)
+- **DON'T:** NEVER assume post-arrest cooperation or Sentencing Guidelines grouping arguments will prevent an upward departure for extraordinary abuse of trust by an intelligence officer.
+- **WHEN:** When a sworn federal counterintelligence or law-enforcement officer (e.g., an FBI special agent) faces sentencing under 18 U.S.C. § 794 for espionage offenses.
+- **WHY:** Sworn oaths of office and secrecy agreements establish an exceptional fiduciary duty whose betrayal justifies an upward sentencing departure for extraordinary abuse of trust, while conspiracy and attempted espionage counts need not group and post-arrest cooperation does not compel a downward departure.
+- **PROOF:** United States v. Earl Edwin Pitts, 176 F.3d 239 (4th Cir. May 4, 1999): Fourth Circuit affirmed sentence rejecting grouping of conspiracy and attempted espionage under 18 U.S.C. § 794, affirming upward departure for extraordinary abuse of trust as an FBI agent, and denying downward departure for post-arrest cooperation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-071` — espionage_bail_flight_risk (`PRIMARY`)
+- **DON'T:** NEVER assume substantial pretrial bail guarantees continued release pending appeal after an espionage conviction involving a foreign national.
+- **WHEN:** When a non-citizen lacking permanent domestic residence is convicted of transmitting classified information to foreign diplomats or a non-extraditing state.
+- **WHY:** Under 18 U.S.C. § 3148, conviction establishes substantial evidence of guilt and severe sentence exposure, and the absence of permanent U.S. ties or government mechanisms to compel return from the destination country (e.g., Vietnam) compels immediate bail revocation.
+- **PROOF:** Truong Dinh Hung v. United States, 439 U.S. 1326 (Aug. 4, 1978): Despite $250,000 pretrial bail, District Court revoked bail immediately upon espionage conviction because Truong was a Vietnamese citizen without permanent U.S. residence who transmitted secrets to the Vietnamese Ambassador in Paris and the U.S. had no means to procure his return from Vietnam. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-072` — espionage_pretrial_detention_classification (`PRIMARY`)
+- **DON'T:** NEVER classify an espionage conspiracy charge under 18 U.S.C. § 794 as non-capital for bail purposes simply because prosecutors disclaim seeking death.
+- **WHEN:** When litigating pretrial detention or bail eligibility under the Bail Reform Act for defendants indicted under 18 U.S.C. § 794.
+- **WHY:** Courts treat 18 U.S.C. § 794 espionage conspiracy counts as capital offenses as a matter of statutory classification regardless of the government's disclaimer of intent to seek the death penalty, triggering stricter detention standards and repeated bail denials.
+- **PROOF:** United States v. Michelson, 607 F. Supp. 693 (E.D.N.Y. Apr. 30, 1985): Following United States v. Kostadinov, 721 F.2d 411, 412 (2d Cir. 1983), court held Count One under 18 U.S.C. § 794 charged a capital offense notwithstanding the government's death-penalty disclaimer and denied bail. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-073` — corporate_labor_espionage_liability (`PRIMARY`)
+- **DON'T:** NEVER direct a supervisory employee to conduct espionage on union organizing meetings or terminate that supervisor for refusing to spy.
+- **WHEN:** When private employers run internal counter-organizing or workforce intelligence operations during a union organizing campaign.
+- **WHY:** Although supervisors normally fall outside NLRA employee protections, enlisting a supervisor in union espionage and firing them for refusal unlawfully interferes with employees' statutory rights under NLRA § 8(a)(1) (29 U.S.C. § 158(a)(1)), resulting in an enforceable reinstatement order.
+- **PROOF:** Howard Johnson Company v. National Labor Relations Board, 702 F.2d 1 (1st Cir. Mar. 2, 1983): First Circuit enforced NLRB order finding § 8(a)(1) violations and ordering immediate unconditional reinstatement of supervisor Sandra Paquin after the company tried to enlist her in espionage of Teamsters Local 364 meetings and fired her for refusing. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-074` — residential_curtilage_surveillance (`PRIMARY`)
+- **DON'T:** DO NOT enter private residential property without a warrant to inspect or photograph potential violations for local ordinance enforcement.
+- **WHEN:** When conducting visual intelligence gathering or photographic documentation of targets located on private residential premises outside open fields.
+- **WHY:** Entering private residential property where a reasonable expectation of privacy exists without a warrant violates Fourth Amendment protections; lawful warrantless observation is restricted to public streets or open-field areas.
+- **PROOF:** Arkansas Attorney General Opinion (2006-09-01, Opinion No. to State Representative Bill Sample regarding Mountain Pine police inspections) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-075` — concealed_video_consent_boundary (`PRIMARY`)
+- **DON'T:** NEVER install a concealed television camera for warrantless foreign intelligence surveillance in a site lacking a consenting human observer.
+- **WHEN:** When planning warrantless surreptitious video collection inside a private location without invoking Presidential foreign-affairs powers.
+- **WHY:** Warrantless concealed television surveillance is only defensible without Presidential authorization when limited to recording what a consenting individual present at the site can see; absent consent, it constitutes an unlawful intrusion.
+- **PROOF:** DOJ OLC Memorandum Opinion 78-3 (1978-01-25), "Warrantless Foreign Intelligence Surveillance—Use of Television—Beepers" ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-076` — optical_magnification_threshold (`PRIMARY`)
+- **DON'T:** DO NOT deploy cameras or optical aids such as binoculars to capture sights invisible to the unaided human eye without a warrant or Presidential authority.
+- **WHEN:** When conducting remote or concealed visual surveillance of a target site where unaided human vision cannot resolve the observed activity.
+- **WHY:** Even in contexts where plain view or site consent might otherwise apply, using optical devices or cameras to record details not visible to an unaided human eye crosses into a Fourth Amendment search requiring a warrant or Presidential authorization.
+- **PROOF:** DOJ OLC Memorandum Opinion 78-3 (1978-01-25) citing United States v. Kim, 415 F. Supp. 1252 (D. Ha. 1976) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-077` — executive_beeper_tv_authorization (`PRIMARY`)
+- **DON'T:** DO NOT execute warrantless foreign intelligence surveillance using concealed television cameras or tracking beepers without case-by-case Attorney General approval.
+- **WHEN:** When deploying surreptitious TV cameras or location-detection beepers in foreign intelligence operations without a judicial warrant.
+- **WHY:** Because both techniques surreptitiously extract information without subject knowledge or consent, warrantless deployment is unlawful unless the President invokes constitutional foreign-affairs powers and delegates case-by-case approval to the Attorney General.
+- **PROOF:** DOJ OLC Memorandum Opinion 78-3 (1978-01-25), Section I ("Warrantless Foreign Intelligence Surveillance—Use of Television—Beepers") ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-078` — border_watchlist_companion_opsec (`PRIMARY`)
+- **DON'T:** NEVER travel under an assumed name in the same vehicle as a companion whose true identity carries prior customs or border-computer flags.
+- **WHEN:** When crossing an international port of entry under cover or assumed identity as part of a multi-occupant vehicle party.
+- **WHY:** A single passenger's prior border infraction triggers port-of-entry database alerts such as the customs CADPIN printout, causing agents to initiate continuous physical surveillance on the entire vehicle and all assumed-name occupants.
+- **PROOF:** United States v. Brett Allen Bursey and Frances Rutledge Elliott, 491 F.2d 531 (5th Cir. 1974) (Pat Panella CADPIN trigger at Roma, TX port of entry) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-079` — post_border_automobile_searches (`PRIMARY`)
+- **DON'T:** DO NOT treat a port-of-entry database hit, continuous motel surveillance, and an informant tip as blanket authority for warrantless inland vehicle searches.
+- **WHEN:** When customs agents track a flagged vehicle from a border port of entry to a local motel and conduct subsequent automobile searches.
+- **WHY:** Relying on prior border database hits and post-entry surveillance without establishing valid Fourth Amendment grounds for each subsequent vehicle search invalidates the seizures and forces appellate reversal of resulting convictions.
+- **PROOF:** United States v. Brett Allen Bursey and Frances Rutledge Elliott, 491 F.2d 531 (5th Cir. 1974) (reversing 21 U.S.C.A. 841(a) convictions over two unconstitutional auto searches) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-080` — alias_drop_financial_attribution (`PRIMARY`)
+- **DON'T:** NEVER sign money orders or traceable payment instruments in your true name to pay for shipments sent to an alias post office box.
+- **WHEN:** When procuring or receiving cross-border shipments through a cover identity or pseudonymous post office box.
+- **WHY:** Signing the payment instrument in a real name creates an indisputable documentary bridge connecting the sender's true identity directly to the pseudonymous post office box and the foreign supplier.
+- **PROOF:** United States v. Juvenal Martinez Alvarado, 321 F.2d 336 (2d Cir. 1963) ($80 money order signed by Alvarado tied to "Luis Sanchez" PO box) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-081` — pocket_litter_alias_compromise (`PRIMARY`)
+- **DON'T:** DO NOT transcribe cover names and dead-drop or post office box addresses onto disposable pocket litter carried by operational personnel.
+- **WHEN:** When sharing or memorizing pseudonymous receiving addresses such as covert post office boxes among operational co-conspirators.
+- **WHY:** Writing the alias name and box number on everyday items like a matchbook cover turns transient pocket litter into admissible physical evidence linking the carrier directly to the clandestine drop under Abel precedent.
+- **PROOF:** United States v. Juvenal Martinez Alvarado, 321 F.2d 336 (2d Cir. 1963) (matchbook cover bearing "Luis Sanchez" PO box, citing Abel v. United States, 362 U.S. 217) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-082` — international_air_parcel_controlled_delivery (`PRIMARY`)
+- **DON'T:** NEVER assume sealed international air parcel post reaches a domestic alias post office box without prior customs inspection and resealing.
+- **WHEN:** When shipping concealed contraband or sensitive items from a foreign origin via air parcel post to a domestic post office box.
+- **WHY:** Customs officials can open international air parcel post during routine entry examination, discover contents, reseal and forward the parcel for normal postal delivery, and place the destination box under live surveillance to catch recipients.
+- **PROOF:** United States v. Juvenal Martinez Alvarado, 321 F.2d 336 (2d Cir. 1963) (Florida customs air-parcel inspection, reseal, and NY PO box surveillance) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-083` — hotel_guest_registry_linkage (`PRIMARY`)
+- **DON'T:** DO NOT register at commercial lodging under true city-of-origin records when arriving for clandestine meetings expected to involve visitors from that region.
+- **WHEN:** When traveling from a specific metropolitan area to conduct covert transactions where adversaries or investigators may already know the participants' origin.
+- **WHY:** Investigators with a tip about incoming participants from a target city routinely audit hotel guest registries, immediately matching home-address entries such as suburban Virginia to Washington, D.C. and triggering multi-subject surveillance.
+- **PROOF:** United States v. William Edward Hayes, Jr., 518 F.2d 675 (6th Cir. 1975) (DEA Holiday Inn registry check matching Jose Ringgold of Alexandria, VA to D.C. area tip) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INTEL-084` — corroborated_surveillance_suppression (`PRIMARY`)
+- **DON'T:** DO NOT assume reliable informant tips, undercover confirmation, hotel registry matches, and active physical surveillance excuse warrantless physical seizures.
+- **WHEN:** When investigators combine undisclosed informant intelligence, undercover sightings, lodging checks, and multi-suspect motel surveillance prior to seizing physical evidence.
+- **WHY:** Even extensive pre-seizure corroboration and active physical surveillance across multiple motels cannot validate an unlawful warrantless physical seizure, resulting in reversible trial error when the seized objects are not suppressed.
+- **PROOF:** United States v. William Edward Hayes, Jr., 518 F.2d 675 (6th Cir. 1975) (holding failure to suppress seized physical objects was reversible error) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `INTEL-001` — compartmentalization_opsec (`ENCYC`)
 - **DON'T:** NEVER grant a single counterintelligence officer unsegmented access to both foreign human-asset identities and sensitive technical-collection or nuclear war plans.

@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`153` constraints)
+# Piloting, IFR/IMC & ATC (`222` constraints)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (144)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (213)
 
 ### `AVIA-006` — aircraft_turnaround_maintenance_isolation (`PRIMARY`)
 - **DON'T:** Do NOT re-engage a tagged-out circuit breaker on a faulted dual-channel FQIS processor during an aircraft turnaround to verify an earlier diagnosis without restoring single-channel isolation (or grounding the aircraft if gauges remain blank).
@@ -664,6 +664,420 @@
 - **WHEN:** Immediately following an intentional or unexpected aerotow rope release during a steep turning climb.
 - **WHY:** A glider leveling wings straight ahead out of a left-turning tow becomes co-altitude and convergent if the tow pilot reverses into a right breakaway turn after release; losing continuous visual separation on breakaway creates an immediate head-on or crossing Near Mid-Air Collision vector.
 - **PROOF:** NASA ASRS ACN 3534 (Immediately after tow release in a steep left turn, student glider pilot leveled wings straight ahead while the tow plane turned right onto a collision course, forcing an evasive pitch-up as the tow plane passed underneath in a Near Mid-Air Collision). ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-154` — tailwheel_ground_handling (`PRIMARY`)
+- **DON'T:** DO NOT apply heavy or aggressive wheel brakes while turning in a tailwheel aircraft—use only feather-light brake pressure until rolling straight.
+- **WHEN:** Exiting a runway onto a taxiway at excess taxi speed in a conventional-gear (tailwheel) aircraft while initiating or holding a turn.
+- **WHY:** Because main wheels sit forward of the center of gravity, strong braking creates a nose-down pitching moment around the main axle; combined with lateral turning inertia, the tail lifts violently, causing a propeller strike and flipping the aircraft inverted.
+- **PROOF:** NASA ASRS ACN 20001: solo tailwheel pilot exited onto Taxiway XX in a left turn, braked too hard to slow down, lifted the tail, struck the prop, and flipped the airplane upside down. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-155` — cockpit_smoke_oxygen_crm (`PRIMARY`)
+- **DON'T:** NEVER mix cockpit speaker audio with headset audio between pilots after donning quick-donning oxygen masks during a smoke or fumes emergency.
+- **WHEN:** At low altitude shortly after takeoff (e.g., 500 ft AGL) when smoke or burning odors trigger oxygen mask use and an immediate emergency return.
+- **WHY:** Oxygen mask regulator noise and speaker/headset channel mismatch degrade intra-cockpit voice clarity right when pilots must rapidly coordinate ATC priority handling, cabin checks, and FMGC direct-to diversion inputs.
+- **PROOF:** NASA ASRS ACN 20003: A319 Captain on oxygen and cockpit speaker struggled to communicate with the First Officer on oxygen and headset after smelling smoke at 500 ft on takeoff, compounding FMGC diversion workload. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-156` — icing_non_normal_approach_workload (`PRIMARY`)
+- **DON'T:** NEVER press straight down a tight downwind arrival toward final while simultaneously troubleshooting a closed-bleed anti-ice duct failure in icing conditions.
+- **WHEN:** Descending on a STAR or downwind leg below 8,000 ft in IMC icing conditions when an ANTI-ICE DUCT warning closes the anti-ice bleeds and forces a QRH non-normal checklist.
+- **WHY:** Concurrent descent management, QRH troubleshooting confusion, and querying cabin crew for wing-ice checks saturate both Pilot Flying and Pilot Monitoring, causing an unstabilized approach that forces a go-around in icing conditions.
+- **PROOF:** NASA ASRS ACN 20005: CRJ-900 crew experienced ANTI-ICE DUCT warning and bleed closure at 8,000 ft / 210 IAS in IMC with frost on wings; QRH distraction on downwind produced an unstabilized approach and go-around. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-157` — fatigue_ramp_taxi_clearance (`PRIMARY`)
+- **DON'T:** NEVER taxi onto a terminal ramp or toward an assigned gate without explicit clearance and visible ground marshallers, wands, or active gate guidance.
+- **WHEN:** Arriving at the end of a severely disrupted, fatiguing duty day involving unplanned deicing, negated holdover times, and mid-arrival schedule changes.
+- **WHY:** Acute mental fatigue and schedule frustration induce expectation bias toward the briefed gate, causing crews to cross onto an unmonitored, completely dark, unstaffed ramp without clearance and risk ground conflicts.
+- **PROOF:** NASA ASRS ACN 20006: air carrier crew after snow-squall deicing delays and an overnight reassignment taxied onto the ramp without clearance toward an empty, unlit Gate X with no rampers or wands. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-158` — low_visibility_prm_monitoring (`PRIMARY`)
+- **DON'T:** NEVER wait until inside the 1-mile Transfer Control Point to intervene on erratic localizer tracking during a low-visibility ILS PRM approach.
+- **WHEN:** Monitoring or flying an ILS PRM approach in 1 SM / 300 ft ceiling weather when an aircraft oscillates north and south of the localizer outside the 1-mile TCP.
+- **WHY:** Failure of the final monitor to transmit before the 1-mile TCP allows lateral drift inside 1 mile (e.g., 1,400 ft) where an aircraft can align with a parallel taxiway and miss the first tower go-around call, leaving only ASDE-X AMASS alerts.
+- **PROOF:** NASA ASRS ACN 20007: ATL ILS PRM Runway 9R arrival with silent A80 monitor drifted south inside 1 mile aligned for Taxiway R and missed the initial tower go-around call until ASDE-X AMASS alerted. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-159` — tis_evasive_maneuver_lag (`PRIMARY`)
+- **DON'T:** NEVER select a blind evasive turn direction based solely on a TIS traffic dot when fast-maneuvering aerobatic traffic is behind your aircraft.
+- **WHEN:** Flying VFR holds near civil airports where military or aerobatic aircraft are maneuvering unannounced on UNICOM and TIS shows a co-altitude target behind you.
+- **WHY:** TIS update latency lags behind rapid aerobatic bank and altitude reversals, collapsing the displayed target into an ambiguous co-altitude dot over your ownship with zero reliable cue on whether to climb, descend, or turn left or right.
+- **PROOF:** NASA ASRS ACN 20008: VFR instructor in a practice hold south of CPK saw TIS jump from 1,000 ft high behind them to a co-altitude blob hovering over ownship from silent military T-6 aerobatics, unable to tell which way to evade until spotting the T-6 banking away 10 seconds later. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-160` — instrument_approach_traffic_conflict (`PRIMARY`)
+- **DON'T:** NEVER continue descending on an ATC-cleared instrument approach waiting for TRACON to cancel your clearance when a 12 o'clock TA shows co-altitude traffic.
+- **WHEN:** Approaching the Final Approach Fix on an ATC-cleared GPS/instrument approach while cockpit traffic displays show a yellow TA within 100 ft at 12 o'clock.
+- **WHY:** Controller workload or inexperience can delay approach cancellation or climb vectors past loss of separation; immediate pilot action to arrest descent and turn off final is required to avoid a head-on mid-air collision.
+- **PROOF:** NASA ASRS ACN 20009: C310 cleared for GPS approach received a G500 TXI/GTN 750 yellow TA at 12 o'clock (-100 ft) before the FAF with no ATC intervention; arresting descent and turning 30 degrees right put the conflict directly under the left wing. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-161` — night_visual_mountain_glideslope_capture (`PRIMARY`)
+- **DON'T:** NEVER set the Final Approach Fix minimum altitude and arm early glideslope capture on a night visual base turn in mountainous terrain without verifying intermediate ridge elevations.
+- **WHEN:** Turning base 4 to 5 miles outside the FAF at night into an unfamiliar high-terrain airport (e.g., RNO Runway 16R) on a visual approach backed by an ILS.
+- **WHY:** Misinterpreting glideslope intercept geometry while descending to the FAF minimum (6,400 ft at DICEY) before reaching the FAF lets early glideslope capture descend the aircraft toward un-briefed intermediate terrain (a 6,219 ft hill between TAKLE and DICEY).
+- **PROOF:** NASA ASRS ACN 20010: crew flying night visual to RNO 16R dialed 6,400 ft and armed approach 4-5 miles outside DICEY, capturing glideslope through 7,000 ft and triggering EGPWS Terrain and Tower low-altitude alerts over a 6,219 ft hill. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-162` — parallel_runway_hold_short_geometry (`PRIMARY`)
+- **DON'T:** NEVER advance past intermediate hold-short markings onto short taxiway stubs between closely spaced parallel runways without explicit ATC approval.
+- **WHEN:** Taxiing a large transport aircraft between parallel runways (e.g., MDW Taxiway Echo E1/E2/E3 between Runway 31R and Runway 31C) for departure.
+- **WHY:** The fuselage length of air-carrier aircraft exceeds the buffer between parallel runway edges, so lining up on E3 without approval leaves the tail fouling the Runway 31R landing zone while traffic is cleared to land on 31R.
+- **PROOF:** NASA ASRS ACN 20012: MDW First Officer reported ~90% of Captains unaware of the Company Safety Alert routinely line up on Taxiway E3 without ATC approval, leaving aircraft inside the 31R approach/landing zone while GA traffic lands on 31R. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-163` — autothrottle_lvl_chg_alt_hold_trap (`PRIMARY`)
+- **DON'T:** NEVER manually retard autothrottles to idle in LVL CHG and then snap into ALT HOLD without immediately verifying thrust recovery and airspeed trend.
+- **WHEN:** Intercepting an approach early in a B737NG with Flaps 5, open speed window, and autothrottles engaged, then arresting a LVL CHG descent into ALT HOLD to honor an airspace floor.
+- **WHY:** Pulling thrust to idle during LVL CHG and abruptly switching to ALT HOLD while heads-down reprogramming VNAV path leaves high-drag flaps out at idle/low thrust, bleeding airspeed rapidly (180 to 155 kts) as pitch holds altitude.
+- **PROOF:** NASA ASRS ACN 20013: B737NG FO on HYDRR1 arrival to PHX 25L retarded throttles to idle in LVL CHG at Flaps 5/180 kts, leveled at 3,900 ft in ALT HOLD for Class B, and bled down to ~155 kts while setting up VNAV until pushing throttles to stops. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-164` — convective_missed_approach_trap (`PRIMARY`)
+- **DON'T:** NEVER initiate an approach inside the FAF when severe convective cells sit on the departure end of the runway, eliminating a safe windshear go-around corridor.
+- **WHEN:** Approaching an airport with active windshear alerts on final while radar paints severe thunderstorm/microburst cells along the missed-approach path.
+- **WHY:** Encountering windshear inside the FAF (+20/-10 kt surge, flap overspeed, and GPWS pull-up) traps the crew between an unsafe go-around directly into microbursts and forcing an unstabilized, flap-overspeeded landing.
+- **PROOF:** NASA ASRS ACN 20014: air carrier crew on IAH approach inside FAF hit EGPWS windshear (+20/-10 kts, flap overspeed, GPWS pull-up) and continued an unstabilized landing because severe weather sat off the opposite side of the airport. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-165` — simulated_imc_briefing_stepdown (`PRIMARY`)
+- **DON'T:** NEVER brief an instrument approach plate while already under view-limiting foggles and descend straight to circling minimums at an outer intersection.
+- **WHEN:** Conducting simulated instrument training approaches (e.g., VOR circle-to-land) under foggles when navigating past outer approach fixes toward the airport.
+- **WHY:** Briefing charts under foggles degrades spatial and stepdown comprehension while removing outside visual height references, causing premature descent to the circling minimum (540 ft) before reaching the missed-approach/circling segment.
+- **PROOF:** NASA ASRS ACN 20015: pilot shooting simulated VOR 24 circle Runway 14 at MJX briefed the plate under foggles and descended to the 540 ft circling minimum around AYCEE intersection until the instructor ordered an immediate climb. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-166` — vfr_flight_following_handoff_vector (`PRIMARY`)
+- **DON'T:** NEVER execute an ATC collision-avoidance turn while descending on VFR flight following across a sector handoff without visually confirming the traffic's actual position and altitude.
+- **WHEN:** Immediately after an enroute radar handoff while initiating a VFR descent and receiving a Mode C traffic call and small heading vector from the new controller.
+- **WHY:** Controller handoff miscorrelation or stale/misread Mode C data can report traffic at the wrong clock bearing and altitude (e.g., 9,500 ft at 12 o'clock when actually ~8,600 ft at 10 o'clock), causing an avoidance turn to vector you directly into an NMAC.
+- **PROOF:** NASA ASRS ACN 20016: BE36 handed off between OAK Center controllers descending below 9,000 ft was told traffic was 12 o'clock at 9,500 Mode C and given a 15-degree left turn, passing within 100 ft laterally and 200 ft above a Cessna at 10 o'clock. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-167` — frozen_gps_moving_map_airspace (`PRIMARY`)
+- **DON'T:** NEVER climb above an overlying Class B airspace floor relying solely on an EFB or glide-computer moving map without verifying live map rotation during circling turns.
+- **WHEN:** Thermalling or circling in a glider near or beneath a Class B airspace shelf (e.g., 3,500 ft MSL) while depending on GPS moving-map boundaries and audible airspace alerts.
+- **WHY:** Silent GPS signal loss freezes the moving map at the last valid fix outside the Class B lateral boundary and disables audible airspace warnings, letting a climb above the floor penetrate Class B undetected until the pilot notices the map no longer rotates.
+- **PROOF:** NASA ASRS ACN 20017: Mini-LAK glider pilot thermalling near ZZZ1 3,500 ft Class B shelf climbed to 4,000-4,100 ft because the glide computer map froze outside lateral boundaries after GPS signal loss. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-168` — emergency_diversion_mel_pressurization (`PRIMARY`)
+- **DON'T:** NEVER assume the nearest airport on an FMS alternate divert page is open, staffed, or reachable via ACARS during an enroute MEL-degraded depressurization.
+- **WHEN:** Cruising with one air conditioning pack deferred under MEL when the remaining pack fails, forcing an emergency descent to 10,000 ft without SATCOM.
+- **WHY:** FMS divert pages surface physical proximity rather than real-time tower/airport staffing hours, while low-altitude terrain or sparse datalink coverage blocks ACARS dispatch coordination, costing critical time and fuel before re-routing to a staffed field.
+- **PROOF:** NASA ASRS ACN 20018: Boeing 757 with a MEL-deferred right A/C pack lost its left pack valve at FL300, descended to 10,000 ft without SATCOM or ACARS coverage, and had to abandon its initial FMS nearest-divert choice (ZZZZ) when ATC advised it was unstaffed and closed until later. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-169` — radar_departure_release_expectation_bias (`PRIMARY`)
+- **DON'T:** NEVER treat an initial climbing Mode C hit or standard LOA climb ceiling as proof a hustled departure is climbing above Minimum IFR Altitude.
+- **WHEN:** Receiving radar handoff of a departure released by a busy tower under visual separation where an LOA requires climbing to 14,000 ft across high-MIA terrain.
+- **WHY:** Tower time pressure to launch ahead of an arrival induces a pilot-tower altitude readback error (e.g., 4,000 ft instead of 14,000 ft), while an intermediate Mode C readout (4,100 ft) confirms the controller's expectation bias of a continuing climb and masks a level-off below the 6,000 ft MIA.
+- **PROOF:** NASA ASRS ACN 20019: Center controller missed a departure checking in level at 4,000 ft—below the 6,000 ft Minimum IFR Altitude—after Tower rushed its release and a 4,100 ft Mode C hit reinforced expectations of the LOA-mandated 14,000 ft climb. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-170` — unstabilized_approach_fms_resequencing (`PRIMARY`)
+- **DON'T:** NEVER disconnect the autopilot to force a tailwind inbound turn at idle thrust to capture glideslope after an FMS mis-sequences abeam the runway.
+- **WHEN:** Cleared for an ILS approach while passing abeam the airport with a tailwind, high groundspeed, and an FMS that prematurely sequences to the runway.
+- **WHY:** Stopping the turn with HDG mode and fighting to resequence the FMS delays course alignment, while turning inbound manually at idle thrust without a procedure turn bleeds airspeed rapidly during descent in an attempt to meet the 1,000 ft AGL stabilization gate, triggering a stick shaker.
+- **PROOF:** NASA ASRS ACN 20021: ERJ crew cleared for an ILS abeam the airport encountered premature FMS runway sequencing, skipped a procedure turn, and turned inbound manually at idle thrust with a tailwind to force glideslope capture, resulting in a speed deviation, stick shaker, and go-around. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-171` — oceanic_datalink_cpdlc_ui_error (`PRIMARY`)
+- **DON'T:** NEVER step away from an oceanic datalink sector after issuing a flight-level clearance without confirming SEND executed rather than VHF selection.
+- **WHEN:** Transmitting an oceanic boundary altitude change on an Ocean21/ATOP workstation shortly before a controller relief break.
+- **WHY:** Pressing VHF instead of SEND on the ATOP interface fails to transmit the CPDLC clearance to the aircraft while leaving the controller convinced the descent was issued, causing the flight to cross the oceanic FIR boundary at the wrong flight level.
+- **PROOF:** NASA ASRS ACN 20022: ZNY Ocean21/ATOP controller hit VHF instead of SEND on a B767 FL340-to-FL310 descent clearance before taking a break, causing an airspace boundary altitude error into Santa Maria (LPAZ); multiple CPCs reported making the identical ATOP VHF-vs-SEND mistake. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-172` — sid_chart_dme_transcription_error (`PRIMARY`)
+- **DON'T:** NEVER fly initial SID turn points from a handwritten scratchpad note or unhighlighted multi-departure chart without directly verifying the active DME.
+- **WHEN:** Executing a complex initial climb departure procedure containing multiple overlapping transitions and closely numbered DME turn fixes (e.g., 2.5 vs 4.5 DME).
+- **WHY:** Dense multi-procedure charts induce visual transposition between adjacent DME numbers, and relying on an FO's pre-copied note propagates the wrong fix into cockpit execution, delaying the initial climb turn by miles and risking airspace or traffic conflict.
+- **PROOF:** NASA ASRS ACN 20023: Crew flying the LGA5 Whitestone climb misread the crowded Jeppesen chart and relied on the FO's wrong DME note, turning to 040 at 4.5 DME instead of 2.5 DME until queried by ATC. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-173` — ground_pushback_wet_apron_clearance (`PRIMARY`)
+- **DON'T:** NEVER continue an aircraft pushback across a wet ramp when surface glare obscures the painted clearance lines, even with two wing walkers posted.
+- **WHEN:** Pushing back a low-wing/underwing-engine airliner on a wet apron adjacent to staged baggage tugs and carts.
+- **WHY:** Water sheen hides the painted safety limit line used by the tug driver for lateral wingtip and engine clearance, allowing the tug to swing the wing and engine pylon directly over occupied ground equipment despite wing-walker presence.
+- **PROOF:** NASA ASRS ACN 20026: A320 pushback with two wing walkers swung the left wing directly over two tugs and baggage carts—narrowly missing the left engine and personnel—because the tug driver could not see the wet painted clearance line. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-174` — flight_duty_period_dispatch_coercion (`PRIMARY`)
+- **DON'T:** NEVER accept a dispatcher's optimistic half-time ground-turn estimate or verbal takeoff-time legality claim when block time exceeds your remaining FDP limit.
+- **WHEN:** Operating a late multi-segment airline rotation with single-digit minutes remaining before Max Wheels Up Time against a hard Flight Duty Period cutoff.
+- **WHY:** Dispatch compresses planned load/unload durations to half normal to mask impending duty-time overruns and misrepresents wheels-up cutoffs (claiming takeoff at XJ:00 is legal when a 49-minute leg ends past XJ:30), coercing crews into illegal FAR duty extensions under threat of stranding.
+- **PROOF:** NASA ASRS ACN 20027: With 6 minutes before Max Wheels Up Time for a 49-minute block leg ending past the XJ:30 FDP limit, Dispatch assumed half-time loading and falsely told the crew an XJ:00 takeoff was legal, resulting in an involuntary FDP extension. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-175` — multiengine_prop_governor_vibration_triage (`PRIMARY`)
+- **DON'T:** NEVER continue a takeoff after a multi-second engine power-up lag, nor repeatedly test a prop RPM setting that triggers severe airframe vibration in climb.
+- **WHEN:** Operating a twin-engine piston aircraft where throttle response lags on takeoff power-up and prop reduction to cruise-climb RPM induces severe vibration.
+- **WHY:** An initial throttle lag signals a fuel, governor, or propeller anomaly masked at static full-forward prop settings, and repeatedly pulling props back into the resonant vibration band stresses the failing powerplant until uncommanded 150 RPM surges develop on short final.
+- **PROOF:** NASA ASRS ACN 20028: Cessna twin crew continued takeoff after a 5-second right-engine power lag, repeatedly tested 2450 RPM cruise-climb despite severe vibration that only stopped at full-forward props, and suffered twice-commanded 150 RPM surges on short final. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-176` — parallel_runway_hold_short_incursion (`PRIMARY`)
+- **DON'T:** NEVER assume an aircraft exiting a parallel runway onto a crossing runway will hold short of your active runway during your landing flare and rollout.
+- **WHEN:** Landing on a parallel runway intersected by a crossing runway/exit (e.g., BOS 4L/33R) while preceding traffic exits the adjacent parallel runway.
+- **WHY:** Pilots focused on runway exit and after-landing flow routinely overshoot intermediate hold-short bars on intersecting runways, entering the active parallel runway at touchdown speed and forcing emergency maximum braking to stop before downstream runway intersections.
+- **PROOF:** NASA ASRS ACN 20029: ERJ-170 landing BOS 4L had to apply heavy braking to stop near Taxiway Quebec short of 33L when a Gulfstream exiting 4R onto 33R crossed onto 4L despite Tower hold-short and STOP instructions. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-177` — atc_loa_vs_airspace_design_mismatch (`PRIMARY`)
+- **DON'T:** NEVER assume published STAR floor altitudes guarantee procedural separation from neighboring departures unless the matching departure cap is codified in the active LOA.
+- **WHEN:** Opening or working enroute sectors beneath newly redesigned arrival STARs where departures climb out from an adjacent ATC facility.
+- **WHY:** If airspace offices omit the designed departure route and altitude ceiling (e.g., over GRD at 16,000 ft) from the inter-facility Letter of Agreement, the adjacent center climbs departures straight into the STAR's "at or above 17,000 ft" stream, forcing tactical stop-offs and vectors.
+- **PROOF:** NASA ASRS ACN 20030: ZTL Center had to cap a KCAE departure at 16,000 ft and vector it clear of KCLT BANKR STAR arrivals because ZTL's Airspace office omitted the GRD/16,000 ft procedural separation rule from the ZTL-ZJX Letter of Agreement. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-178` — uncoordinated_tracon_visual_runway_conflict (`PRIMARY`)
+- **DON'T:** NEVER clear an IFR arrival for an unadvertised or non-standard runway visual approach without explicit Tower coordination during runway closures.
+- **WHEN:** TRACON feeds a towered airport whose primary runway is closed by a disabled aircraft while Tower shifts IFR departures to an intersecting runway.
+- **WHY:** Without verbal TRACON-Tower coordination, Tower launches IFR departures from the newly active intersecting runway/intersection at the exact moment TRACON routes a visual arrival to a conflicting runway, producing an immediate airborne separation breakdown.
+- **PROOF:** NASA ASRS ACN 20031: After RWY 16 closed at HPN for a flat-tire aircraft, Tower launched an IFR departure off RWY 29 intersection A while N90/LGA TRACON simultaneously cleared an uncoordinated IFR visual approach to RWY 11, forcing an immediate turn-away. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-179` — combined_frequency_hearback_readback_gap (`PRIMARY`)
+- **DON'T:** NEVER initiate an adjacent-facility landline coordination call immediately after issuing a descent clearance on combined frequencies without verifying full readback.
+- **WHEN:** Working combined radar/TRACON frequencies with multiple aircraft checked in and an adjacent-sector handoff coordination pending.
+- **WHY:** Diverting attention to the landline masks a partial or wrong-aircraft readback on the combined frequency, allowing a different inbound aircraft to execute the lower altitude clearance (3,000 ft) and descend below the Minimum Vectoring Altitude (3,400 ft MVA).
+- **PROOF:** NASA ASRS ACN 20033: PIT TRACON controller on combined frequencies cleared departing Aircraft Y to 3,000 ft, immediately picked up the landline to YNG Approach, and missed inbound Aircraft X taking the clearance and descending to 3,300 ft inside JST's 3,400 ft MVA. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-180` — late_runway_swap_before_takeoff_checklist (`PRIMARY`)
+- **DON'T:** NEVER call for the "below the line" Before Takeoff checklist or roll onto the runway while either pilot is heads-down updating FMS runway and V-speed data.
+- **WHEN:** Taxiing out at a multi-parallel airport after back-to-back runway reassignments (e.g., 25L to 25R) followed by an immediate line-up-and-wait or rolling takeoff clearance.
+- **WHY:** Re-entering flight plan data and performance V-speeds consumes pilot-monitoring bandwidth across the normal "above the line" configuration check, so calling "below the line" prematurely and rolling straight out of the taxiway turn skips flap/slat deployment until the takeoff warning horn sounds on thrust advance.
+- **PROOF:** NASA ASRS ACN 35000: At LAX after two 25L/25R swaps, the crew ran the "below the line" checklist while the FO re-entered 25R FMS/V-speeds, accepted takeoff clearance mid-turn from Taxiway B, and triggered the zero-flaps/slats takeoff warning horn at 10-15 kt. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-181` — atc_runway_status_verification (`PRIMARY`)
+- **DON'T:** NEVER clear an aircraft for approach based on an absent web NOTAM and an unverified after-hours phone confirmation when AWOS and the pilot report the airport closed.
+- **WHEN:** When an inbound flight reports an active AWOS closure broadcast or ambiguous-time NOTAM (missing Local vs. Zulu designator) that conflicts with ATC's online NOTAM display.
+- **WHY:** Web NOTAM portals can lag or omit local closures, and generic after-hours telephone transfers (answering "Oakland airport" instead of confirming Oakland Troy/VLL) fail to reach active airfield operations, sending landing traffic onto a closed runway occupied by men and equipment.
+- **PROOF:** NASA ASRS ACN 35001 (D21 TRACON / VLL Oakland Troy Airport): TRACON supervisor saw no FAA website NOTAM and got a "Yes" from an after-hours phone transfer answering "Oakland airport", clearing the aircraft despite AWOS closure broadcast and forcing a go-around on UNICOM due to men and equipment on the runway. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-182` — flight_dispatch_diversion_control (`PRIMARY`)
+- **DON'T:** DO NOT omit an amended dispatch release, fuel recalculation, or weather and NOTAM packet solely because a close-proximity diversion flight has already touched down.
+- **WHEN:** When an air carrier flight (such as a CRJ-700) diverts to a nearby alternate for an abnormal condition like an uncorrectable fuel imbalance and lands before dispatch paperwork finishes.
+- **WHY:** Updating only the computer flight record and notifying the diversion station leaves the legal dispatch release unamended for the actual destination and bypasses required fuel-burn, weather, and NOTAM verification under operational control procedures.
+- **PROOF:** NASA ASRS ACN 35003 (CRJ-700 uncorrectable fuel imbalance diversion): Dispatcher updated the computer and notified the diversion station, then skipped amending the release, computing fuel, and sending weather/NOTAMs upon seeing the aircraft had already landed, later recognizing all three remained mandatory. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-183` — cabin_security_deplanement_control (`PRIMARY`)
+- **DON'T:** NEVER allow a passenger who has already deplaned up the jetway to step back onto the aircraft to retrieve a forgotten bag, even when cabin crew want to avoid passenger conflict.
+- **WHEN:** During post-flight deplanement at the gate after passengers have exited the cabin and entered the jetway, regardless of prior crew briefings.
+- **WHY:** Once a passenger exits the sterile aircraft boundary into the jetway, unverified re-entry violates company security policy and FAR compliance; flight attendants yielding to "just left a bag" requests to avoid confrontation silently defeat explicit flight-deck briefings.
+- **PROOF:** NASA ASRS ACN 35005 (A319 parked post-flight): Captain explicitly briefed the 1st Flight Attendant that deplaned passengers could not re-board, yet the FA admitted a female passenger who had gone up the jetway to retrieve a bag without challenging her until the Captain intervened. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-184` — ils_glideslope_automation_monitoring (`PRIMARY`)
+- **DON'T:** NEVER leave an autopilot-coupled ILS approach unmonitored at glideslope capture on facilities with known glideslope anomalies such as TEB Runway 19.
+- **WHEN:** When established on the localizer at 2,000 ft inside TUGGZ with autopilot engaged awaiting glideslope capture on the TEB ILS Runway 19 approach.
+- **WHY:** Disturbed glideslope guidance at known-problem facilities commands an abrupt, uncommanded autopilot pitch-up at capture, causing a sudden altitude excursion and unstabilized approach unless the crew immediately overrides automation and flies a visual path backed by the localizer.
+- **PROOF:** NASA ASRS ACN 35007 (TEB ILS Runway 19 inside TUGGZ): Medium transport established level at 2,000 ft with autopilot engaged experienced an abrupt, unexpected climb upon glideslope capture, requiring immediate manual override and visual/localizer tracking; noted as a known TEB users-group hazard. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-185` — avionics_power_cycle_dispatch (`PRIMARY`)
+- **DON'T:** DO NOT accept an aircraft for takeoff after critical PFD or ND flags (such as red MAG and FD annunciations) merely because a maintenance-advised shutdown and power reset cleared the warning on the ground.
+- **WHEN:** During taxi or pre-departure troubleshooting when primary flight/navigation display or heading/attitude flags appear and disappear following a full aircraft electrical shutdown and restart.
+- **WHY:** A cold shutdown and restart clears latched fault annunciations without fixing underlying Status Display Unit (SDU) or sensor degradation, allowing dual-side intermittent blackouts of both Captain and First Officer PFDs/NDs to recur during climbout and force an abnormal air return.
+- **PROOF:** NASA ASRS ACN 35008 (BE-400 PFD/ND & SDU failure): Red MAG and FD flags appeared on Captain's PFD/ND during taxi and cleared after a maintenance-advised complete shutdown and restart, only for both Captain and First Officer SDUs to fail intermittently during climbout and force a return to departure. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-186` — fms_runway_change_takeoff_abort (`PRIMARY`)
+- **DON'T:** NEVER advance thrust levers from FLEX to TOGA and continue a takeoff roll after a Master Caution "ding" at thrust application by assuming only a flex temperature dropped out.
+- **WHEN:** During a takeoff roll initiated shortly after a late runway-change entry in the FMS/MCDU (such as switching from SFO 28L to 28R while holding short or lining up).
+- **WHY:** An incomplete or unexecuted runway-change input in the FMS can wipe all takeoff V-speeds from the PFD upon thrust engagement and trigger the Master Caution; pushing to TOGA without diagnosing the alert leaves the crew accelerating past V1/V2 with blank V-speed bugs and invalid performance cues.
+- **PROOF:** NASA ASRS ACN 35011 (A320 SFO Runway 28L to 28R): First Officer did not fully complete the FMS runway-change entry; setting MAN/FLEX triggered a Master Caution "ding" and purged PFD V-speeds, while the Captain assumed only flex dropped out, selected TOGA, and passed ~160 kt before V-speed loss was announced. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-187` — maintenance_ots_work_package_control (`PRIMARY`)
+- **DON'T:** DO NOT return a disabled aircraft from an unscheduled Out-of-Service (OTS) maintenance event to service without generating and releasing an OTS Bill of Work (BOW) work-package when no scheduled check covers it.
+- **WHEN:** When a revenue aircraft becomes disabled between scheduled checks (such as a hydraulic leak the day after Periodic Service release) and cannot be assigned a trip until repaired.
+- **WHY:** Treating an unscheduled disabling defect as an informal repair outside both a scheduled check BOW and an OTS BOW bypasses mandatory maintenance work-package tracking and formal OTS Release controls specified in the carrier Procedures Manual.
+- **PROOF:** NASA ASRS ACN 35012 (B767-300 hydraulic leak OTS): Aircraft placed OTS one day after Periodic Service release and returned to service the next morning with no OTS Bill of Work generated, violating Procedures Manual chapters requiring a BOW/OTS work-package and release for disabled aircraft lacking a scheduled check. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-188` — vfr_traffic_pattern_sequencing (`PRIMARY`)
+- **DON'T:** NEVER assume the first landing traffic you sight ahead in a mixed left- and right-traffic pattern is the aircraft immediately preceding your sequence number.
+- **WHEN:** When flying as #3 (or later) to land on a runway simultaneously fed by opposing left and right VFR traffic patterns where preceding aircraft may extend downwind for spacing.
+- **WHY:** An aircraft cleared #2 in the opposite pattern that extends downwind creates a spatial gap behind #1, causing #3 to lock onto #1 visually, misidentify it as #2, and overtake the unseen #2 aircraft from above directly over the runway threshold.
+- **PROOF:** NASA ASRS ACN 35013 (Cessna 172 critical ground conflict): #2 C172 in left traffic extended downwind behind a #1 Cherokee in right traffic; #3 Cessna apparently mistook the Cherokee for #2 and overtook the C172 from above 15-20 ft over the runway numbers until Tower ordered a go-around. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-189` — fms_nav_database_cycle_verification (`PRIMARY`)
+- **DON'T:** DO NOT depart or accept a "descend via" STAR clearance without verifying the active FMS navigation database effective dates match the current cycle, even if the procedure name matches.
+- **WHEN:** During preflight FMS setup and STAR/arrival transitions around navigation database cycle changeover dates when both current and next cycles reside in the FMS.
+- **WHY:** An inadvertently selected future database cycle can preserve the exact STAR identifier while relocating key waypoints to completely different coordinates, silently steering the aircraft off the published arrival while preventing in-flight database reversion until landing.
+- **PROOF:** NASA ASRS ACN 35014 (STAR lateral deviation): Crew cleared on [STAR 1] displayed the correct STAR name in the FMS yet tracked southeast off course because the next database cycle was active (which moved [waypoint ZZZ1] southeast for [STAR 2]), and the FMS barred switching databases back until on the ground. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-190` — mel_dispatch_physical_verification (`PRIMARY`)
+- **DON'T:** NEVER accept verbal maintenance assurances that abnormal hardware states "will clear once airborne" to release an aircraft under an active MEL placard without verifying exact MEL switch and light criteria.
+- **WHEN:** During preflight under a MEL-placarded system (such as Forward Equipment Cooling Supply Fan in STBY) when walkaround or flight-deck checks reveal contradictory physical signs.
+- **WHY:** Reliance on undocumented mechanic claims ("normal for the placard") masks improper valve configuration and total cooling-airflow loss—evidenced by hot flight-deck temperatures, illuminated VALVE lights, open valves with zero airflow, and heavy pack water drainage—forcing an airborne emergency return.
+- **PROOF:** NASA ASRS ACN 35015 (B767-300 FWD EQPT COOLING MEL): Despite a hot cockpit, illuminated VALVE light, open cooling valve with zero airflow, and large pack water drainage, maintenance told the crew this was normal and would resolve airborne; the crew departed and had to declare an emergency and return. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-191` — atc_automated_handoff_verification (`PRIMARY`)
+- **DON'T:** NEVER assume an accepted automated radar handoff in an aircraft's data block was taken by the intended downstream sector without verifying the receiving sector's identifier.
+- **WHEN:** During high-workload enroute climb, descent, and crossing-traffic vectoring as an aircraft with an interim altitude approaches a complex multi-sector boundary.
+- **WHY:** Automated handoff logic can initiate and complete a handoff to an adjacent unintended sector (e.g., WRN instead of DKK); under split attention, mistaking the accepted status for the expected sector leaves the aircraft crossing boundaries uncoordinated and causes an airspace incursion.
+- **PROOF:** NASA ASRS ACN 35016 (ZOB Center airspace incursion): Managing crossing DTW/BUF climbs and descents, the controller saw an automated handoff accepted on Air Carrier X at interim FL270, presumed DKK Sector had taken it, and missed that it auto-handed off to WRN Sector, causing an airspace incursion. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-192` — flight_control_fod_recurrence_triage (`PRIMARY`)
+- **DON'T:** DO NOT close out or defer repeated flight-control deflection discrepancies after autopilot disconnect without opening and inspecting internal control-run access panels for trapped tools or FOD.
+- **WHEN:** Whenever a pilot reports abnormal control-surface deflection upon autopilot disconnect—especially when prior logbook entries document the same unresolved discrepancy.
+- **WHY:** Left-behind tools inside control-run panels (such as a flashlight) can physically jam or sever against moving linkages without disabling autopilot servos on the ground check, allowing an uncommanded aileron deflection hazard to persist across multiple revenue flights.
+- **PROOF:** NASA ASRS ACN 35017 (B757 aileron FOD jam): Crew experienced an aileron deflection upon autopilot disconnect at 1,500 ft AGL; maintenance duplicated the fault at the gate and extracted a severed flashlight from an access panel after two earlier logbook entries had already reported the same discrepancy. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-193` — vfr_weather_diversion_commitment (`PRIMARY`)
+- **DON'T:** NEVER abort an active weather turnaround mid-retreat to climb back over the top of a storm system in VFR hoping to find an opening near your destination.
+- **WHEN:** In mountain GA VFR cruise after already encountering MVFR and rime icing (-20C at 14,500 ft) when a single-app preflight (ForeFlight plus webcams) missed in-flight icing.
+- **WHY:** Familiarity complacency and the visual illusion of clear airspace "on top" at higher altitude (17,500 ft) entice pilots to reverse a sound escape decision and fly above closing cloud decks, trapping the VFR flight into inadvertent IMC and an airspace incursion.
+- **PROOF:** NASA ASRS ACN 35018 (GA VFR-into-IMC mountain flight): After ForeFlight and live webcams missed icing and the pilot encountered MVFR and light rime icing at 14,500 ft (-20C), the pilot initially turned back, then reversed course again at 17,500 ft to go "over the top", resulting in VFR-into-IMC and an airspace incursion. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-194` — visual_approach_obstacle_clearance (`PRIMARY`)
+- **DON'T:** NEVER accept an ATC direct-to-FAF vector and descent clearance for a visual approach without cross-checking Safety Alert obstacle pages along the off-airway direct track.
+- **WHEN:** When vectored from off-course toward an instrument final approach fix (FAF) for a visual approach near high terrain or tall man-made towers.
+- **WHY:** Clearing an aircraft direct to the FAF (e.g., MCDEN at 3,000 ft MSL) from an oblique sector routes it straight over obstacles (such as a 2,049 ft MSL tower SE of MCDEN); maintaining obstacle clearance forces an excessively high approach, while descending early after receiving visual clearance risks an EGPWS warning or obstacle conflict if the crew is task-saturated.
+- **PROOF:** NASA ASRS ACN 35019: Air carrier crew vectored from the southeast for BHM Runway 6 visual approach was cleared direct MCDEN at 3,000 ft, routing directly over a 2,049 ft MSL tower; crew caught it via the Safety Alert Page and requested direct CEMPO instead. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-195` — vfr_tfr_airspace_avoidance (`PRIMARY`)
+- **DON'T:** NEVER extend a local VFR pattern flight into an unplanned cross-country route relying solely on GPS airspace boundary displays without checking active TFRs along the new path.
+- **WHEN:** When improvising a VFR diversion or sightseeing leg in complex terminal airspace where Class B shelves overlie busy general-aviation corridors.
+- **WHY:** Pilot attention fixates on avoiding static charted Class B and Class D boundaries on a panel or portable GPS, leaving active temporary VIP TFRs unchecked; when a TFR's vertical ceiling (e.g., 4,100 ft MSL) abuts the base of overlying Class B airspace, the compressed vertical corridor leaves no unbriefed VFR transit margin and causes an airspace violation.
+- **PROOF:** NASA ASRS ACN 35020: A PA28 pilot who originally planned pattern touch-and-goes extended to Gila Bend, E63, and back toward FFZ using a Garmin 695 to avoid GYR, GEU, and Class B, inadvertently entering an active VIP TFR up to 4,100 ft MSL between Phoenix and Scottsdale. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-196` — visual_approach_clearance_phraseology (`PRIMARY`)
+- **DON'T:** DO NOT engage Heading mode and turn toward the final approach course after reporting the airfield in sight unless ATC explicitly issues an unambiguous visual approach clearance with join terms.
+- **WHEN:** During an initial approach descent off a STAR when Approach Control queries airfield sight and the crew anticipates an imminent turn onto final.
+- **WHY:** Ambiguous ATC phrasing following a field-in-sight report can cause both pilots to misinterpret a traffic or position call as a visual approach clearance even without an assigned join heading; turning autonomously to intercept final creates a lateral track and altitude deviation that conflicts with ATC's intended southerly intercept vector and 5,000 ft restriction.
+- **PROOF:** NASA ASRS ACN 35021: On the EAGUL 6 Arrival into Sky Harbor passing DERVL (~5,300 ft), a B737 crew reported the field in sight, believed they were cleared for the Runway 26 visual, and turned in Heading mode to 230; ATC queried their heading, stated they were not cleared for the visual, and issued a southerly vector at 5,000 ft. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-197` — parallel_runway_hold_short_markings (`PRIMARY`)
+- **DON'T:** NEVER assume the first hold-short line encountered after crossing a parallel runway is the trailing clear-of-runway marking without verifying whether a shared mid-field pad has a relocated hold line.
+- **WHEN:** When taxiing across one parallel runway into a closely spaced intermediate run-up pad toward a second parallel runway, especially in reduced visibility or at diagram hot spots.
+- **WHY:** Airport surface markings can be repositioned—such as moving the second runway's hold-short line into the middle of the run-up pad—before the published airport diagram reflects the change; when hold-short lines sit at equal spacing on opposite sides in low visibility, exiting crews mistake the entry hold-short line for the second runway as the exit line of the runway just crossed, causing a runway incursion.
+- **PROOF:** NASA ASRS ACN 35022: At SFF, a crew cleared to Runway 22R via D-B-A crossed Runway 22L intending to hold in the run-up pad, but crossed past the Runway 22R hold-short line that had been moved into the middle of the pad (unmarked on the chart) and had to make an immediate U-turn. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-198` — circling_missed_approach_atc_separation (`PRIMARY`)
+- **DON'T:** NEVER issue an IFR clearance over an adjacent VOR assuming a preceding aircraft on a circling VOR approach is diverging straight-in until confirming it has landed or its missed approach track is clear.
+- **WHEN:** When holding VFR-to-IFR departure or approach traffic over a VOR while another IFR aircraft executes a circling approach and potential missed approach at a nearby underlying airport.
+- **WHY:** An aircraft cleared for a VOR circling approach (e.g., VOR-A to KOKB circling to Runway 24) can appear to descend away from the VOR initially, only to reverse course onto short final for the opposite runway and execute the published missed approach back toward the VOR—placing it head-on or in conflict with newly cleared IFR traffic departing the same VOR.
+- **PROOF:** NASA ASRS ACN 35023: SoCal TRACON held Aircraft Y VFR over OCN VOR above Aircraft X on the KOKB VOR-A approach; as ATC cleared Y IFR into CRQ once X descended SE out of 2,500 ft, X circled under 1,800 ft overcast to Runway 24 and flew the published missed approach east-to-west back toward OCN VOR into Y. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-199` — nmac_radio_reporting_phraseology (`PRIMARY`)
+- **DON'T:** NEVER report an airborne drone or traffic conflict to ATC using informal descriptions without explicitly stating the words "near miss" on the initial radio transmission if formal ATC NMAC logging is required.
+- **WHEN:** Immediately after experiencing a close airborne traffic or UAV conflict during approach or terminal operations when reporting to Tower.
+- **WHY:** ATC facility reporting criteria can hinge on explicit keyword triggers in the pilot's initial radio transmission; omitting the literal phrase "near miss" allows Tower to decline filing an official near-miss report even when a drone passes within 100 ft below the nose on final approach, forcing flight crew and dispatch to file separately.
+- **PROOF:** NASA ASRS ACN 35025: An Airbus Captain on visual approach to SAN Runway 27 at 1,200 ft MSL passed less than 100 ft above a drone after REEBO and immediately reported it to Tower; the SAN Tower Controller later stated she would not file a near-miss report because the initial radio call did not include the exact phrase "near miss". ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-200` — fms_managed_descent_monitoring (`PRIMARY`)
+- **DON'T:** NEVER treat a pre-descent MCDU and ND profile check as a guarantee that FMS managed descent will honor STAR altitude constraints without active vertical monitoring approaching each fix.
+- **WHEN:** During an automated FMS managed-mode arrival descent toward a published crossing altitude restriction (e.g., 11,000 ft at KRANN).
+- **WHY:** Even when both pilots verify the arrival restriction on the MCDU and ND prior to top-of-descent with autopilot engaged in managed mode, uncommanded or unexplained vertical profile deviations can drive the aircraft below the crossing altitude prior to the fix; failing to monitor altitude continuously delays autopilot disconnect and recovery climb.
+- **PROOF:** NASA ASRS ACN 35027: On the KRANN 3 arrival into BOS with AP2 in FMS managed altitude/airspeed, an A319 crew verified the 11,000 ft / 270 KIAS KRANN constraint on ND and MCDU, yet the aircraft descended below 11,000 ft to ~10,300 ft prior to KRANN with no identified procedural or equipment fault. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-201` — ramp_pushback_no_headset_ops (`PRIMARY`)
+- **DON'T:** NEVER initiate or assume normal ramp pushback coordination when lightning is near the airport without confirming whether "No Headset" ramp procedures are active and establishing positive stop-signal authority.
+- **WHEN:** During gate pushback into an active ramp alley or taxiway environment when local lightning has prompted unannounced ground-crew safety protocols.
+- **WHY:** When ground operations switch to "No Headset" procedures due to lightning without advising the flight deck, ramp crews can abruptly push the aircraft into the alley without cockpit or Ground Control clearance; with no headset comms, the Captain cannot halt the tug, while Ground frequency congestion delays warning inbound taxiing aircraft forced to yield.
+- **PROOF:** NASA ASRS ACN 35029: A B737 ramp crew abruptly initiated an unauthorized pushback into the alley without communicating with the Captain because ZZZ Ramp had switched to unannounced "No Headset" operations for lightning; frequency congestion prevented warning Ground Control while an inbound aircraft on Taxiway Y had to yield. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-202` — bleed_air_odor_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER dismiss a strong cockpit odor detected at takeoff powerup as external exhaust simply because it dissipates during climbout, nor rely on APU bleed as a permanent fix.
+- **WHEN:** When an acrid or oil-like cabin or cockpit odor appears during high-thrust takeoff powerup, fades in climb, and the aircraft continues toward cruise and idle descent.
+- **WHY:** Internal engine-oil bleed contamination can clear or thin out at sustained climb thrust and airflow and then resurface during low-thrust idle descent (e.g., below 23,000 ft) and spread into the passenger cabin; switching bleed source to the APU may suppress the smell for only a few minutes before contamination returns.
+- **PROOF:** NASA ASRS ACN 35030: A B737 crew noted a strong cockpit odor during takeoff powerup that dissipated in climbout, continued flight, and experienced the odor returning during idle descent below 23,000 ft and entering the cabin; starting APU bleed below 17,000 ft helped only for a few minutes, and maintenance later serviced engine oil and washed the engines. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-203` — low_altitude_handoff_radar_radio_gaps (`PRIMARY`)
+- **DON'T:** NEVER clear an aircraft direct off-airway into a low-altitude sector with known radar and VHF blind spots, nor assume radar proximity equals airway establishment without verbal confirmation.
+- **WHEN:** During inter-facility ATC handoffs below FL140/14,000 ft in fringe-coverage airspace where radio communications are scratchy and radar coverage is limited.
+- **WHY:** Issuing direct off-airway clearances when the receiving sector requires airway routing for low-altitude radar coverage forces last-second re-routing in poor radio reception; because degraded VHF audio causes fix misidentification (e.g., mistaking a request for "Bard"/BZA), unverified radar appearance can mask that the aircraft is off-airway right before radar contact drops.
+- **PROOF:** NASA ASRS ACN 35031: During a Nellis-to-ZLA16 handoff of a Shorts 330 at 13,000 ft where radar and radio coverage below 140 are poor, Nellis cleared the aircraft direct CLARR instead of requested V135; although the target looked on-airway, verbal check revealed it was not established on V135 and scratchy audio caused fix confusion over "Bard" (BZA). ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-204` — uncontrolled_airport_helicopter_conflicts (`PRIMARY`)
+- **DON'T:** NEVER treat a silent CTAF frequency and a clear hold-short visual scan as proof that the runway corridor is free of low-level crossing rotorcraft during takeoff roll.
+- **WHEN:** When departing a non-towered airport where helicopters operate from ramps or pads across the active runway.
+- **WHY:** Helicopters air-taxiing laterally across an airfield at ~50 ft AGL without transmitting on CTAF can remain unseen from the hold-short line and enter the runway centerline right as fixed-wing traffic reaches rotation speed, leaving minimal margin for a high-speed rejected takeoff.
+- **PROOF:** NASA ASRS ACN 35032: After repeated CTAF calls and confirming a silent frequency and clear visual check at hold-short of Runway 1, a crew accelerated to rotation speed when a non-communicating R44 helicopter air-taxied across the runway at 50 ft AGL toward east parking, forcing an immediate rejected takeoff. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-205` — hydraulic_leak_synoptic_false_recovery (`PRIMARY`)
+- **DON'T:** NEVER stop troubleshooting at a benign Level 1 hydraulic QRH message without checking reservoir synoptics for active depletion, nor trust a post-shutoff quantity jump as system recovery.
+- **WHEN:** In cruise when a minor hydraulic annunciation appears whose QRH lists no immediate actions, and pumps are subsequently turned off after observing falling reservoir quantity.
+- **WHY:** A Level 1 annunciation can precede any low-quantity warning while a hydraulic leak rapidly drains the reservoir (e.g., 4.5 to 0.1 gal); shutting off the pumps can cause an unpressurized quantity rebound (e.g., jumping to 12.0 gal) that mimics fluid restoration, yet re-engaging pumps for approach still triggers system failure and leaves the aircraft without nose-wheel steering after landing.
+- **PROOF:** NASA ASRS ACN 35033: At FL380 after a Level 1 #3 Hydraulic Elev annunciation whose QRH had no steps, a crew checked the Hydraulic Synoptic, saw #3 reservoir drop from 4.5 to 0.1 gal, and shut off #3 pumps—whereupon quantity displayed 12.0 gal within 2 minutes; re-engaging pumps at 5,000 ft triggered Hyd 3 Fail and lost nose-wheel steering after landing, requiring a tow. ([source](https://huggingface.co/datasets/elihoole/asrs-aviation-reports))
+
+### `AVIA-206` — convective_weather_structural_failure (`PRIMARY`)
+- **DON'T:** NEVER fly a light piston aircraft into moderate rain and heavy turbulence near thunderstorms while relying on an ARTCC clearance to keep you clear of convective cells.
+- **WHEN:** En route operations in light single-engine piston aircraft (e.g., Piper PA-24-180) under ARTCC control near thunderstorm activity.
+- **WHY:** Moderate rain and heavy turbulence near thunderstorms can exceed structural airframe limits and trigger sudden inflight structural breakup before the pilot can exit the cell, and an ARTCC clearance provides no physical guarantee against convective encounters.
+- **PROOF:** Hensley v. United States, 728 F. Supp. 716 (S.D. Fla. 1989): Piper PA-24-180 (N7554P) suffered fatal inflight structural failure near Pomona, NJ shortly after reporting moderate rain and heavy turbulence while handled by New York ARTCC. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-207` — low_visibility_fog_smoke_approach (`PRIMARY`)
+- **DON'T:** NEVER press a low-visibility approach into smoke and ground fog or attempt to salvage a bounced touchdown after receiving repeated FAA controller visibility warnings.
+- **WHEN:** Unscheduled or charter transport approaches (e.g., DC-3) into fields actively reported by FAA controllers as obscured by smoke and ground fog.
+- **WHY:** Smoke and ground fog strip visual runway and depth cues during flare; attempting to force a landing after ATC fog warnings causes a bounced touchdown that escalates into a catastrophic crash on the runway, killing crew and passengers.
+- **PROOF:** In Re Air Crash Disaster at New Orleans (Moisant Field), 544 F.2d 270 (6th Cir. 1976): Unscheduled DC-3 charter warned several times by FAA controllers of smoke and ground fog crashed after bouncing off the runway at Moisant Field, killing all 3 crew and 13 of 24 passengers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-208` — partial_runway_construction_rollout (`PRIMARY`)
+- **DON'T:** NEVER touch down on an airport runway whose approach end looks clear without checking closure NOTAMs and full-length surface conditions for far-end construction.
+- **WHEN:** Arriving at airports where multi-day construction has torn up only the far half of the primary runway while leaving the threshold end unobstructed.
+- **WHY:** Touching down safely on an unobstructed first half does not protect the rollout; at high landing speed the aircraft enters torn-up construction on the far half, collapsing the nose wheel, causing major airframe damage ($214,528), and saddling the pilot with 25% comparative negligence.
+- **PROOF:** Brooks v. United States, 695 F.2d 984 (5th Cir. 1983): Pilot landed at Calhoun County Airport (Port Lavaca, TX) four days after far-half construction began; nose wheel collapsed on the torn-up second half ($214,528 damage), with 25% comparative fault assigned to plaintiffs. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-209` — runway_closure_notam_liability (`PRIMARY`)
+- **DON'T:** DO NOT treat simply logging an airport FBO's runway-closure NOTAM request as fulfilling FAA warning duties while runway surface construction remains active.
+- **WHEN:** FAA air traffic and flight-service personnel handling FBO-requested runway-closure NOTAMs during ongoing airport construction.
+- **WHY:** Merely receiving and filing a closure NOTAM requested by the airport FBO does not immunize the government if operational warning or NOTAM handling fails; the United States was apportioned 75% of the $214,528 causal negligence for the resulting nose-wheel collapse.
+- **PROOF:** Brooks v. United States, 695 F.2d 984 (5th Cir. 1983): Calhoun County Airport FBO requested and filed a runway-closure NOTAM on Jan. 10, 1977, yet the United States was apportioned 75% causal negligence for the Jan. 14 landing accident on torn-up pavement. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-210` — ems_medevac_fuel_exhaustion (`PRIMARY`)
+- **DON'T:** NEVER launch an urgent EMS helicopter medevac flight over coastal water without verified round-trip and reserve fuel margins regardless of patient-transfer urgency.
+- **WHEN:** Emergency medical evacuation (air-carrier) helicopter dispatches crossing open coastal waters such as Casco Bay.
+- **WHY:** Under patient-transfer time pressure, insufficient fuel for the coastal leg causes total fuel exhaustion and engine power loss over open water, resulting in an unrecoverable water impact and passenger fatalities.
+- **PROOF:** Echo, Inc. v. Hinson, 48 F.3d 8 (1st Cir. 1995): Emergency medical evacuation helicopter dispatched to fly a burn victim from Ellsworth, Maine to Portland ran out of fuel, lost engine power, and crashed into Casco Bay, killing three passengers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-211` — air_carrier_split_entity_revocation (`PRIMARY`)
+- **DON'T:** NEVER rely on splitting aircraft ownership and medical staffing into a separate company while consolidating management and chief-pilot roles to shield an air carrier certificate.
+- **WHEN:** Commercial air-ambulance operations where a separate entity owns the helicopter and employs medical crew while contracting pilots under one person's air carrier certificate.
+- **WHY:** Holding president, director of operations, director of maintenance, and chief pilot roles in one person while splitting aircraft ownership (Airmed) and pilot supply (Echo) fails to shield the air carrier certificate; after a fatal fuel-exhaustion crash, FAA emergency revocation was upheld by the NTSB and First Circuit.
+- **PROOF:** Echo, Inc. v. Hinson, 48 F.3d 8 (1st Cir. 1995): Airmed owned the helicopter and medical staff while Echo supplied pilots under its certificate (with one person serving as president, DO, DOM, and chief pilot); after a fatal fuel-exhaustion crash, FAA emergency certificate revocation was upheld by the NTSB and First Circuit. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-212` — dual_control_bfr_pic_attribution (`PRIMARY`)
+- **DON'T:** NEVER conduct a Biennial Flight Review in a side-by-side dual-control airplane without contemporaneous proof establishing which pilot is manipulating the controls.
+- **WHEN:** Dual-instruction or Biennial Flight Review flights in side-by-side dual-control trainers (e.g., Piper PA-38 Tomahawk) with two certificated pilots aboard.
+- **WHY:** Because side-by-side dual flight controls permit either the CFI/owner or the private pilot to fly the airplane, a fatal crash leaves no admissible evidence of who held the controls at impact, defeating negligence claims against the other pilot's estate on summary judgment.
+- **PROOF:** Friesen-Hall v. Colle, 270 Kan. 611, 17 P.3d 349 (Kan. 2001): Piper PA-38 Tomahawk crashed during Kimbrough's BFR with CFI/owner Hall; summary judgment for defendant estate was upheld because dual controls prevented proving which occupant was piloting at the time of the crash. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-213` — out_of_service_runway_charting (`PRIMARY`)
+- **DON'T:** NEVER keep an approach to an out-of-service runway listed in published aeronautical materials where low-altitude final segments pass near guy-wired towers.
+- **WHEN:** Aeronautical charting, publication, and FAA approach-plate maintenance for regional airports with closed runways and adjacent tower obstacles.
+- **WHY:** Publishing materials that list an approach to a runway that is actually out of service directs arriving aircraft along unguarded low-altitude paths into hazards such as guy wires on microwave communications towers, producing fatal crashes and FTCA negligent-publication claims.
+- **PROOF:** Schalliol v. Fare, 206 F. Supp. 2d 689 (E.D. Pa. 2002): Aircraft attempting to land near Somerset, KY collided with a microwave communications tower guy wire and crashed; FTCA claims cited negligent publication of materials listing an approach to an out-of-service runway. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-214` — published_approach_obstacle_verification (`PRIMARY`)
+- **DON'T:** NEVER fly a published runway approach without independently verifying the target runway is in service and checking the approach corridor for guy-wired communications towers.
+- **WHEN:** Executing a published landing approach into an unfamiliar regional airport surrounded by tall obstacles such as microwave communications towers.
+- **WHY:** Relying on a published approach listing when the target runway is actually out of service puts the aircraft on a low-altitude trajectory where thin microwave-tower guy wires intersect the descent path, causing catastrophic impact loss.
+- **PROOF:** Schalliol v. Fare, 206 F. Supp. 2d 689 (E.D. Pa. 2002): Airplane landing at an airport near Somerset, KY struck a guy wire on a microwave communications tower and crashed while flying an approach listed in published materials to a runway that was not in service. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-215` — non_english_balloon_landing_briefing (`PRIMARY`)
+- **DON'T:** NEVER launch a commercial hot air balloon flight carrying non-English-speaking passengers without ensuring comprehensible landing-brace instructions and controlled descent arrest.
+- **WHEN:** Multi-passenger commercial balloon tours carrying international, non-English-speaking passengers toward fence-bounded landing sites.
+- **WHY:** When a pilot fails to slow descent and has not delivered pre-launch landing instructions understood by non-English-speaking passengers, passengers cannot brace for basket impact into ground fences, suffering severe limb fractures.
+- **PROOF:** Grotheer v. Escape Adventures, Inc. (Cal. Ct. App. 5th Dist. 2017): Non-English-speaking German passenger suffered a fractured leg when a balloon basket carrying 8–9 people crash-landed into a fence after alleged failure to slow descent and give safe pre-launch landing instructions. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-216` — balloon_common_carrier_assumption_of_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume a commercial sightseeing hot air balloon operator is legally classified as a common carrier owed a heightened duty of care under California law.
+- **WHEN:** Negligence and injury litigation arising from crash landings of recreational sightseeing hot air balloon rides in California.
+- **WHY:** California courts hold that a balloon tour operator is not a common carrier subject to a heightened duty of care under Cal. Civ. Code § 2100 and that primary assumption of risk bars ordinary landing-impact claims, eliminating heightened-duty recovery.
+- **PROOF:** Grotheer v. Escape Adventures, Inc. (Cal. Ct. App. 5th Dist. 2017): Appellate court held a balloon tour company is not a common carrier under Cal. Civ. Code § 2100 and affirmed summary judgment for defendants based on primary assumption of risk. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-217` — vfr_route_ceiling_verification_duty (`PRIMARY`)
+- **DON'T:** NEVER depart or continue a VFR-only flight into deteriorating cloud ceilings or visibility assuming ATC or the government shares responsibility for your VFR route compliance.
+- **WHEN:** Cross-country flights conducted by private pilots restricted to Visual Flight Rules (VFR) privileges near marginal ceilings or visibility.
+- **WHY:** VFR pilots are legally prohibited from flying in IFR cloud-ceiling and visibility conditions and bear the affirmative legal duty to verify VFR conditions across the entire route or plan VFR detours; entering IMC results in fatal crashes where estates fail to prove government FTCA liability.
+- **PROOF:** Pierce v. United States, 679 F.2d 617 (6th Cir. 1982): Following fatal crash of VFR-only private pilot Richard Pierce, Sixth Circuit affirmed judgment for the United States, holding VFR pilots cannot fly in IFR conditions and must ascertain VFR ceilings and visibility along the entire route or detours. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-218` — ifr_approach_fog (`PRIMARY`)
+- **DON'T:** DO NOT treat clear, calm en-route VFR skies as assurance of safe visual transition at decision height when dense fog is moving onto the destination airport.
+- **WHEN:** Conducting an ATC-cleared IFR instrument approach in a single-engine aircraft after a short flight in clear skies while dense fog moves in from the east.
+- **WHY:** Advancing dense coastal fog can abruptly engulf the aircraft at decision height with soupy visibility, causing loss of visual references and a fatal crash into wooded terrain near the runway within seconds.
+- **PROOF:** Worthington v. United States, 21 F.3d 399 (11th Cir. 1994), reversing 807 F.Supp. 1545 (S.D.Ga. 1992) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-219` — atc_comparative_negligence (`PRIMARY`)
+- **DON'T:** DO NOT assume under Florida tort law in FTCA suits that a pilot's fatal error at decision height supersedes prior ATC negligence as the sole proximate cause.
+- **WHEN:** Litigating or assessing government air traffic controller liability under the FTCA (28 U.S.C. §§ 1346(b), 2671-2680) following an IFR decision-height crash in Florida.
+- **WHY:** The Eleventh Circuit reversed a bench-trial defense judgment holding the pilot solely liable, ruling that under Florida negligence principles the pilot's intervening actions at decision height did not automatically supersede ATC negligence to absolve the United States.
+- **PROOF:** Worthington v. United States, 21 F.3d 399 (11th Cir. 1994), reversing 807 F.Supp. 1545 (S.D.Ga. 1992) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-220` — final_approach_terrain_clearance (`PRIMARY`)
+- **DON'T:** NEVER wander off the published instrument approach procedure after receiving final approach clearance near mountainous terrain.
+- **WHEN:** Flying a single-engine aircraft cleared for final approach into an airport adjacent to mountain ridges such as Frederick, Maryland near the Blue Ridge Mountains.
+- **WHY:** Deviating from the published approach procedure forfeits procedure-protected obstacle clearance and caused a Piper PA-28 to impact the Blue Ridge Mountains at Gambrill State Park.
+- **PROOF:** Spring v. United States, 833 F. Supp. 575 (E.D. Va. 1993) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-221` — ftca_multistate_atc_choice_of_law (`PRIMARY`)
+- **DON'T:** DO NOT assume the law of the state where an approach control facility is located governs substantive liability or wrongful death damages in a cross-border crash.
+- **WHEN:** Handling an FTCA claim where alleged ATC negligence occurred at facilities in one or more jurisdictions (e.g., Dulles Approach in Virginia) and the crash occurred in another state (Maryland).
+- **WHY:** Under FTCA lex loci delicti, the crash state's substantive law governs liability and the measure of wrongful-death damages (barring parents from recovering nonpecuniary losses for adult children), whereas lex fori governs only procedural remedies.
+- **PROOF:** Spring v. United States, 833 F. Supp. 575 (E.D. Va. 1993) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AVIA-222` — faa_chart_tort_choice_of_law (`PRIMARY`)
+- **DON'T:** DO NOT assume issue-by-issue depecage will let plaintiffs apply District of Columbia substantive law to an FAA-chart claim when the crash occurred elsewhere.
+- **WHEN:** Litigating multi-state aviation wrongful-death claims against the United States over an FAA chart published in Washington, D.C. in a forum whose conflict rules follow Indiana law.
+- **WHY:** The Indiana Supreme Court held that Indiana rejects depecage and the Restatement (Second) policy-analysis component, creating a true conflict with D.C. choice-of-law rules and preventing fragmented issue-by-issue application of D.C. law.
+- **PROOF:** Simon v. United States, 805 N.E.2d 798 (Ind. 2004) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `AVIA-001` — aircraft_fuel_systems (`ENCYC`)
 - **DON'T:** DO NOT feed an engine from an empty fuel tank while usable fuel remains in another tank, and DO NOT equate fuel-system power loss solely with empty tanks.

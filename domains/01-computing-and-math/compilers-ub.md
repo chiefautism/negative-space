@@ -1,9 +1,9 @@
-# Compilers, UB & Formal Verification (`166` constraints)
+# Compilers, UB & Formal Verification (`179` constraints)
 
 > Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (136)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (145)
 
 ### `COMP-006` — compiler_backend_testing (`PRIMARY`)
 - **DON'T:** Do NOT rely on generic end-to-end fuzzing or unconstrained IR mutations to test compiler backend code generation and instruction selection.
@@ -641,6 +641,60 @@
 - **WHY:** Type confusion causes reads past smaller backing buffers in native code or numeric coercion bypasses in dynamic equality checks.
 - **PROOF:** CWE-843 / CVE-2011-0611 & CVE-2025-32352: size inconsistency enabled code execution; PHP MD5 numeric coercion bypassed auth. ([source](https://cwe.mitre.org/data/definitions/843.html))
 
+### `COMP-168` — opaque_types_and_lifetimes (`PRIMARY`)
+- **DON'T:** NEVER accept return-position `impl Trait` opaque types without filtering captured lifetimes and checking for self-referential recursion and invalid nesting.
+- **WHEN:** Implementing existential `impl Trait` return types in a compiler type checker with generic parameters and lifetime elision.
+- **WHY:** Existential return types conceal concrete underlying types; without explicit lifetime filtering (#44725) and cycle/nesting validation, the compiler accepts unsound out-of-scope lifetimes (#46541), fails to catch infinitely recursive types (#38064), accepts invalid nested `impl Trait` (#48072), and ICEs on elision or universal/existential combinations.
+- **PROOF:** rust-lang/rust#34511 (issues #46541 out-of-scope lifetimes, #38064 undetected infinitely recursive types, PR #48072 nested impl Trait, and ICEs #43396, #46685, #46464) ([source](https://github.com/rust-lang/rust/issues/34511))
+
+### `COMP-171` — rust_memory_model_and_aliasing (`PRIMARY`)
+- **DON'T:** NEVER use `static mut` for global mutable state when interior mutability inside a `Sync`-abstracted `static` (`UnsafeCell` / `SyncUnsafeCell`) can guard accesses.
+- **WHEN:** Holding mutable global state or implementing custom synchronization wrappers for statics in Rust.
+- **WHY:** Taking references to `static mut` forces the programmer to prove that every borrow anywhere in the program is globally non-reentrant—an almost impossible invariant even in mature crates like `lazy-static`—whereas `static` with `UnsafeCell`/`SyncUnsafeCell` only requires reentrancy-freedom at actual synchronized data accesses.
+- **PROOF:** rust-lang/rust#53639 and lazy-static.rs#117 (reentrancy UB analysis motivating `SyncUnsafeCell` in PR #95438) ([source](https://github.com/rust-lang/rust/issues/53639))
+
+### `COMP-172` — rust_soundness_trust_boundaries (`PRIMARY`)
+- **DON'T:** NEVER assume safe OS filesystem APIs (`File::open`, `OpenOptions::open`) preserve memory safety or try to patch them by blocklisting `/proc` paths.
+- **WHEN:** Defining or auditing safe-vs-unsafe language trust boundaries for filesystem I/O on OSes that expose process memory files like `/proc/self/mem`.
+- **WHY:** Safe Rust with zero `unsafe` code can open `/proc/self/mem` for writing, seek to a stack variable's address cast from a raw pointer, and overwrite arbitrary process memory; blocklisting `/proc` path prefixes fails because symlinks created anywhere on the filesystem can resolve to `/proc/self/mem`.
+- **PROOF:** rust-lang/rust#32670 (zero-`unsafe` arbitrary memory overwrite via `OpenOptions::open("/proc/self/mem")`, `seek`, and `write`) ([source](https://github.com/rust-lang/rust/issues/32670))
+
+### `COMP-173` — compiler_codegen_and_alias_analysis (`PRIMARY`)
+- **DON'T:** NEVER enable LLVM `noalias` emission on mutable references unconditionally without verifying LLVM optimizer passes against miscompilation regressions.
+- **WHEN:** Lowering exclusive mutable borrow semantics (`&mut T`) to LLVM IR `noalias` pointer/argument attributes in a compiler codegen backend.
+- **WHY:** Repeated LLVM bugs in handling mutable `noalias` annotations caused silent miscompilations of valid Rust programs, forcing `rustc` to disable mutable `noalias` by default via `-Zmutable-noalias=no` across multiple release cycles before re-enabling it.
+- **PROOF:** rust-lang/rust#54878 (tracking re-enablement after `-Zmutable-noalias=no` default in PR #54639 and earlier LLVM noalias regression #31681) ([source](https://github.com/rust-lang/rust/issues/54878))
+
+### `COMP-174` — const_eval_and_static_allocation (`PRIMARY`)
+- **DON'T:** NEVER emit unnamed nested allocations to LLVM when lowering `&mut` references inside `static` or `static mut` item initializers.
+- **WHEN:** Supporting `&mut T` in `const`/`static` contexts where one `static mut` item is initialized from another (`static mut BAR = FOO`).
+- **WHY:** If `static mut FOO: &'static mut i32 = &mut 42` contains an unnamed inner allocation and `static mut BAR: &'static mut i32 = FOO` reuses it, LLVM duplicates the inner mutable allocation instead of aliasing the single target; nested static allocations must carry names relative to their original static item so LLVM neither duplicates nor deduplicates them.
+- **PROOF:** rust-lang/rust#57349 and #79738 (LLVM duplication of inner `&mut i32` across `static mut FOO` and `static mut BAR`) ([source](https://github.com/rust-lang/rust/issues/57349))
+
+### `COMP-175` — const_eval_and_interning (`PRIMARY`)
+- **DON'T:** NEVER rely on the declared static Rust type structure to drive `const` result interning when `transmute` is allowed in `const` evaluation.
+- **WHEN:** Interning final evaluated allocations and values in a CTFE engine that permits both `&mut` references and `transmute` inside `const` blocks.
+- **WHY:** Because `const` `transmute` can reinterpret arbitrary memory representations across unrelated types, an interner that inspects the declared outer type to decide allocation mutability or equivalence misclassifies reinterpreted data and corrupts const-allocation invariants, requiring type-independent interning.
+- **PROOF:** rust-lang/rust#57349 (`const` interning over-reliance on types with `const` `transmute`, fixed in PR #119044) ([source](https://github.com/rust-lang/rust/issues/57349))
+
+### `COMP-177` — ffi_and_abi_soundness (`PRIMARY`)
+- **DON'T:** NEVER call a C-compatible variadic function across FFI unless caller and callee agree on both variadicity and the exact count of fixed arguments.
+- **WHEN:** Declaring `extern` bindings or invoking `c_variadic` (`...`) functions across Rust/C FFI boundaries.
+- **WHY:** Target ABIs pass variadic and non-variadic calls using distinct register-saving, stack-spilling, and vector-count conventions anchored to the fixed parameter boundary; any mismatch in variadicity or fixed-argument count between caller and callee causes misread registers/stack slots and undefined behavior.
+- **PROOF:** rust-lang/rust#44930 (RFC 2137 ABI compatibility UB requirement on variadicity and fixed argument count agreement) ([source](https://github.com/rust-lang/rust/issues/44930))
+
+### `COMP-178` — ffi_and_abi_soundness (`PRIMARY`)
+- **DON'T:** DO NOT pass a `VaList` produced under one calling convention (such as `sysv64` on Linux) into an `extern` function expecting a different ABI like `extern "win64"`.
+- **WHEN:** Forwarding `VaList` values across `extern` functions with explicit platform calling conventions in C-variadic FFI code.
+- **WHY:** Each calling convention defines its own incompatible `VaList` memory layout and register-save-area offsets; passing a Linux `sysv64` `VaList` to an `extern "win64"` signature silently mismatches the underlying ABI representation and corrupts variadic argument extraction.
+- **PROOF:** rust-lang/rust#44930 (unresolved cross-ABI `VaList` issue passing Linux `sysv64` `VaList` into `extern "win64"` `fn foo(_: VaList)`) ([source](https://github.com/rust-lang/rust/issues/44930))
+
+### `COMP-179` — ffi_and_abi_soundness (`PRIMARY`)
+- **DON'T:** NEVER allow a `VaList` created inside a C-variadic function to carry an unanchored lifetime that lets it outlive its originating function invocation.
+- **WHEN:** Type-checking and lifetime-lowering `VaList<'_>` parameters or locals in C-compatible variadic functions.
+- **WHY:** A `VaList` references stack slots and caller-argument save areas tied to the active variadic call frame; if the compiler fails to synthesize an internal lifetime bounding `VaList<'_>` to that function call, the `VaList` can escape via return values or closures and cause dangling stack-frame UB.
+- **PROOF:** rust-lang/rust#44930 (RFC 2137 requirement that the compiler internally determine `VaList<'_>` lifetime so it cannot outlive its creating variadic function) ([source](https://github.com/rust-lang/rust/issues/44930))
+
 ### `COMP-001` — algorithms_and_invariants (`ENCYC`)
 - **DON'T:** NEVER execute binary search on an unsorted array.
 - **WHEN:** Searching an array of n elements via midpoint comparison and half-interval elimination prior to sorting.
@@ -821,7 +875,7 @@
 - **WHY:** Unlike implementation-defined behavior (which defers to ABI/platform docs), UB imposes zero requirements on the language implementation, legally permitting arbitrary miscompilation or "nasal demons" across compilers, flags, or runs.
 - **PROOF:** C specification Undefined Behavior ("nasal demons", comp.std.c) contrasted with unspecified behavior and ABI/translator-governed implementation-defined behavior. ([source](https://en.wikipedia.org/wiki/Undefined_behavior))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (34)
 
 ### `COMP-064` — language_design (`PRIMARY`)
 - **DON'T:** Do not design or demand C++ to abolish all undefined behavior, implementation-defined behavior, and portability differences to emulate one fixed virtual machine (e.g., 32-bit x86 Linux) forever.
@@ -954,6 +1008,30 @@
 - **WHEN:** Building stringification or logging utilities (e.g., stringify) where integers may need decimal, hex, or padded outputs like "%08x".
 - **WHY:** Specializing on static type T forces every value of T into one global format, compelling wrapper templates (HexInt<T>), creator helpers (hexint), and partial specializations that inflate compile times and pollute debugger traces with template noise.
 - **PROOF:** C++ FQA [35.8]: stringify template specialization forcing HexInt<T> wrapper, hexint() creator, and partial specialization for hex output ([source](https://yosefk.com/c++fqa/templates.html))
+
+### `COMP-167` — type_inference_and_editions (`PRIMARY`)
+- **DON'T:** NEVER switch unconstrained type-variable fallback for diverging expressions (!) from () to ! globally outside an edition migration.
+- **WHEN:** Stabilizing the never type (!) in a type checker whose inference engine historically falls back unconstrained diverging branches to ().
+- **WHY:** Existing code relies on diverging expressions defaulting to () when type inference leaves variables unconstrained; switching fallback to ! globally breaks compiling crates, forcing Rust to revert stabilization PR #65355 via #67224 over regressions #66757 and #67225 and gate the switch on Rust 2024 plus future-compatibility warnings.
+- **PROOF:** rust-lang/rust#35121 (PR #65355 reverted by PR #67224 due to regressions #66757 and #67225; staged via Rust 2024 #123748 and PR #141937) ([source](https://github.com/rust-lang/rust/issues/35121))
+
+### `COMP-169` — stdlib_synchronization_and_allocators (`PRIMARY`)
+- **DON'T:** NEVER allocate a standard library lock implementation's wait-queue table through the user-overridable global allocator.
+- **WHEN:** Implementing std::sync::{Mutex, RwLock, Condvar} in user space (such as parking_lot's global hash table) in a language supporting custom global allocators.
+- **WHY:** Custom global allocators defined by user programs routinely synchronize internally using standard library locks; if the standard library's locks call back into the global allocator to allocate their wait-queue hash table, locking requires allocating and allocating requires locking, producing a cyclic deadlock.
+- **PROOF:** rust-lang/rust#93740 (cyclic dependency blocker analysis for replacing std::sync locks with parking_lot in PR #56410) ([source](https://github.com/rust-lang/rust/issues/93740))
+
+### `COMP-170` — stdlib_synchronization_and_movability (`PRIMARY`)
+- **DON'T:** NEVER wrap non-movable OS primitives like `pthread_mutex_t` inline inside movable language lock types without heap indirection.
+- **WHEN:** Designing standard library `Mutex`, `RwLock`, or `Condvar` abstractions in a language with move-by-default value semantics.
+- **WHY:** Primitives such as `pthread_mutex_t` cannot be relocated in memory after initialization, so embedding them directly in a movable struct violates their address-stability invariant; avoiding this forces `Box` heap allocation and pointer indirection on every lock and blocks `const` constructors for `static` locks.
+- **PROOF:** rust-lang/rust#93740 (analysis of `pthread_mutex_t` non-movability forcing `Box` indirection and preventing `const` constructors in `std::sync`) ([source](https://github.com/rust-lang/rust/issues/93740))
+
+### `COMP-176` — type_system_and_normalization (`PRIMARY`)
+- **DON'T:** NEVER eagerly normalize type-level constant expressions or associated-type projections everywhere during typechecking before equality or layout demands it.
+- **WHEN:** Resolving associated types (`<T as Trait>::AssocType`) and unevaluated const generics (`[T; {1+1}]`) in a compiler type checker.
+- **WHY:** Eager normalization forces enclosing definitions to evaluate type-level constants they contain immediately, triggering cyclic dependency errors between a constant and its parent item—so severe that a one-line fix for #43408 breaks `libcore` compilation—whereas deferring normalization until type unification or miri/codegen layout avoids the cycle.
+- **PROOF:** rust-lang/rust#60471 and #72219 (eager constant normalization cycle breaking `libcore` when attempting to fix #43408) ([source](https://github.com/rust-lang/rust/issues/60471))
 
 ### `COMP-059` — algorithms_and_invariants (`ENCYC`)
 - **DON'T:** DO NOT default to binary search over linear search on small arrays, or over hash tables for pure exact-match lookups.

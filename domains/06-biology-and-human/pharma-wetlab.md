@@ -1,15 +1,57 @@
-# Pharma Manufacturing & Wet-Lab (`46` constraints)
+# Pharma Manufacturing & Wet-Lab (`53` constraints)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
 
 ### `LAB-001` — adulterated_supplement_api_screening (`PRIMARY`)
 - **DON'T:** Do NOT wholesale or retail "sexual enhancement" chocolates (e.g., Rhino-branded 10X chocolate bars) on vendor ingredient claims alone without independent analytical testing (LC-MS/HPLC) for undeclared PDE-5 inhibitors like Tadalafil.
 - **WHEN:** Sourcing or distributing over-the-counter "male sexual enhancement" confectionery products packed in retail 12-piece boxes.
 - **WHY:** Illicit manufacturers spike "natural" sexual enhancement chocolates with undeclared synthetic PDE-5 inhibitors (Tadalafil) to force acute efficacy; undetected APIs expose consumers—especially those taking nitrates—to life-threatening hypotension and trigger Class I FDA recalls.
 - **PROOF:** FDA Food Recall H-0276-2027 (Class I): USA LESS Inc. recalled "Original Rhino Choco VIP 10X Sexual Enhancement Chocolate for Men" (10g, 12 pc packages, UPC 724087947668) due to the presence of the undeclared prescription drug ingredient Tadalafil. ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0276-2027))
+
+### `LAB-047` — device_component_change_control (`PRIMARY`)
+- **DON'T:** NEVER substitute a critical device component such as a feedthrough supplier in deviation from approved PMA Supplement manufacturing and design specifications.
+- **WHEN:** When manufacturing Class III or PMA-approved medical devices under an active PMA Supplement specifying component suppliers and design configurations.
+- **WHY:** Deviating from manufacturing and design requirements in an approved PMA Supplement (e.g., swapping from the PA & E feedthru to the AstroSeal feedthru) removes federal express-preemption protection under Riegel and exposes the manufacturer to actionable parallel state-law tort claims.
+- **PROOF:** Purchase ex rel. Purchase-Weatherly v. Advanced Bionics, LLC (W.D. Tenn., Aug. 4, 2011) — HiRes90K PMA Supplement 30 deviation from PA & E feedthru to AstroSeal feedthru. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAB-048` — cgmp_design_validation_testing (`PRIMARY`)
+- **DON'T:** DO NOT release finished medical devices incorporating a modified subassembly without testing finished units under actual or simulated use conditions per 21 C.F.R. § 820.30(g).
+- **WHEN:** When a finished device incorporates a new or changed component (such as an alternate feedthrough) subject to FDA Quality System Regulation design validation.
+- **WHY:** Omitting actual- or simulated-use testing on finished devices violates the specific mandate of 21 C.F.R. § 820.30(g), which—unlike generic CGMP clauses—establishes a concrete federal requirement supporting non-preempted parallel liability claims.
+- **PROOF:** Purchase ex rel. Purchase-Weatherly v. Advanced Bionics, LLC (W.D. Tenn., Aug. 4, 2011) — failure to test finished HiRes90K devices with AstroSeal feedthrus under 21 C.F.R. § 820.30(g). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAB-049` — pharmacy_compounding_new_drug_status (`PRIMARY`)
+- **DON'T:** NEVER assume pharmacy-compounded formulations are excluded from FDCA "new drug" classification or automatically exempt from adulteration and misbranding enforcement.
+- **WHEN:** When compounding human or animal drug preparations under the Federal Food, Drug, and Cosmetic Act (21 U.S.C. §§ 300–399a).
+- **WHY:** Compounded drugs qualify as "new drugs" under the FDCA as a matter of law and only receive exemption from adulteration, misbranding, and new-drug-approval mandates if they strictly satisfy every statutory condition in 21 U.S.C. §§ 353a and 360b(a).
+- **PROOF:** Medical Center Pharmacy v. Eric Holder, Jr., No. 10-50031 (5th Cir., Feb. 25, 2011) — holding compounded drugs are "new drugs" exempt only upon compliance with 21 U.S.C. §§ 353a and 360b(a). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAB-050` — generic_formulation_premarket_clearance (`PRIMARY`)
+- **DON'T:** DO NOT market a generic suspension using the same active ingredient as an FDA-approved reference drug without obtaining independent premarketing clearance.
+- **WHEN:** When manufacturing or distributing an unapproved animal drug formulation that copies the active ingredient of an already FDA-approved product.
+- **WHY:** Sharing an active ingredient (nitrofurantoin) with an approved drug (Dantafur) or claiming general recognition as safe and effective does not remove "new animal drug" status under 21 U.S.C. § 321(w); lacking clearance under 21 U.S.C. § 360b(b) renders both finished batches and manufacturing materials adulterated and subject to condemnation and seizure.
+- **PROOF:** United States v. Undetermined Quantities of Various Articles of Drug ... Equidantin Nitrofurantoin Suspension, 675 F.2d 994 (8th Cir., Apr. 15, 1982) — condemnation and seizure of Equidantin and manufacturing materials affirmed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAB-051` — sterilization_equipment_cgmp_classification (`PRIMARY`)
+- **DON'T:** NEVER manufacture or distribute surgical-instrument sterilization equipment outside FDA medical-device CGMP (21 U.S.C. § 360j(f)(1)(A)) and registration/listing controls (21 U.S.C. § 352(o)).
+- **WHEN:** When building, marketing, or selling equipment intended to sterilize surgical instruments in interstate commerce.
+- **WHY:** Instrument sterilizers fall within the statutory definition of a "device" under 21 U.S.C. § 321(h), so omitting device CGMP compliance and § 352(o) regulatory requirements renders them adulterated and misbranded, triggering civil seizure, condemnation, permanent injunction, and criminal contempt prosecution.
+- **PROOF:** United States v. 22 Rectangular or Cylindrical Finished Devices, 714 F.Supp. 1159 (D. Utah 1989) & contempt order (D. Utah, June 26, 1996) — STER-O-LIZERs by Halogenic Products Co. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAB-052` — fdca_enforcement_equitable_restitution (`PRIMARY`)
+- **DON'T:** DO NOT assume FDCA enforcement liability for violative health or enzymatic-extract products is capped at product seizure or prospective injunctive relief.
+- **WHEN:** When manufacturing or distributing dietary supplements, topical creams, or enzymatically hydrolyzed extracts found in violation of the FDCA (21 U.S.C. § 301 et seq.).
+- **WHY:** District courts possess broad equitable authority under the FDCA to order full consumer restitution against violating manufacturers and responsible corporate officers, converting regulatory noncompliance into retrospective financial disgorgement.
+- **PROOF:** United States v. Lane Labs-USA Inc., 427 F.3d 219 (3d Cir., Oct. 21, 2005) — affirming court jurisdiction to order consumer restitution over BeneFin, SkinAnswer, and MGN-3. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAB-053` — analytical_qc_quantitative_assay (`PRIMARY`)
+- **DON'T:** DO NOT substitute qualitative analyte-presence testing across multi-bag samples for a quantitative assay when compliance or grading depends on a pure-weight threshold.
+- **WHEN:** When a regulatory or statutory standard specifies threshold limits on a "pure weight" (active-ingredient mass) basis rather than an "aggregate weight" basis.
+- **WHY:** Qualitative identification confirming an analyte is present in some unknown amount across sampled lots cannot establish that the threshold pure mass was met, legally foreclosing proof of any quantity above minute amounts.
+- **PROOF:** People v. Davis (N.Y. County Ct., Sept. 5, 1978) — State Police chemist's qualitative confirmation across 20 bags without quantitative analysis foreclosed conviction under pure-weight Penal Law §§ 221.25/221.55. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `LAB-002` — antimicrobial_stewardship (`ENCYC`)
 - **DON'T:** DO NOT overuse broad-spectrum antimicrobials in clinical practice or agriculture where narrow-spectrum therapy and hygiene controls suffice

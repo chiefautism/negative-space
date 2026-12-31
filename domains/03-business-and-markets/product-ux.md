@@ -1,4 +1,4 @@
-# Product Design, UX & Human Factors (`63` constraints)
+# Product Design, UX & Human Factors (`81` constraints)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -17,7 +17,7 @@
 - **WHY:** Allergic shoppers rely on standardized ingredient and "Contains" panels to verify safety—especially given widespread gluten-free and alternative-flour tortillas—so omitting "wheat" from the ingredient block breaks the consumer safety lookup path regardless of the front title.
 - **PROOF:** FDA Food Recall H-0231-2027 (Class II): Even though the retail package was named "Tortilleria Salazar Flour Tortillas" (24 oz flexible plastic bag, UPC 7 503007 867025), Salazar Tortilleria, LLC had to recall it because the ingredient statement omitted "wheat." ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0231-2027))
 
-## Tier A — Empirical Failure Modes & Postmortems (37)
+## Tier A — Empirical Failure Modes & Postmortems (55)
 
 ### `UX-003` — accessibility_forms (`PRIMARY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.
@@ -186,6 +186,114 @@
 - **WHEN:** When designing multi-page corporate or content websites that keep a persistent brand logo in the header.
 - **WHY:** Self-perpetuating web convention plus the logo's semantic role as site identity conditions visitors from any deep page context to click the logo to return to the starting point; unlinked logos feel broken and strand users lacking a Home link.
 - **PROOF:** Archived Yahoo! snapshots show clickable home-linked logos dating back to October 1996, and JonW's survey found roughly 63% of top websites omit an explicit Home button and rely on the logo instead. ([source](https://ux.stackexchange.com/a/81736))
+
+### `UX-064` — payment_form_card_type_selector (`PRIMARY`)
+- **DON'T:** NEVER require users to manually pick their credit card brand (Visa, MasterCard) via buttons or dropdowns on a payment form when BIN prefixes already identify it.
+- **WHEN:** Online credit card checkout forms unless locked into a legacy Payment Service Provider (PSP) or Internet Merchant Account (IMA) template that mandates it.
+- **WHY:** Leading digits (4 for Visa, 5 for MasterCard) deterministically identify the card network; forcing an extra manual selection adds redundant clicks and friction at checkout, increasing payment abandonment instead of confirming the detected brand inline as the user types.
+- **PROOF:** ux.stackexchange.com/questions/51346 (+508 votes), citing Designmodo's "The Ultimate UX Design of: the Credit Card Payment Form" and Amazon's 3-field payment form pattern. ([source](https://ux.stackexchange.com/questions/51346/why-do-credit-card-forms-ask-for-visa-mastercard-etc))
+
+### `UX-065` — animated_form_container_state_loss (`PRIMARY`)
+- **DON'T:** NEVER place form inputs inside rotating or animated 3D container faces that reject keystrokes or lose entered values whenever a face is not actively visible.
+- **WHEN:** Novelty multi-face or spatial signup forms (such as rotating cubes or animated transitions) where inputs leave the active viewport during user entry.
+- **WHY:** Users continue typing into a focused or recently viewed input as the interface rotates; blocking input or unmounting non-visible faces silently drops keystrokes and wipes partial entries, forcing users to rediscover missing data when the face rotates back.
+- **PROOF:** Working prototype usability failure documented in ux.stackexchange.com/questions/11229 (+300 votes) alongside Luke Wroblewski's gradual engagement guidance. ([source](https://ux.stackexchange.com/questions/11229/is-this-rotating-cube-interface-user-friendly))
+
+### `UX-066` — confirmation_dialog_button_copy (`PRIMARY`)
+- **DON'T:** NEVER label confirmation or alert dialog buttons with generic "OK" or "Yes"/"No" text when a specific action verb (such as Format, Delete, or Log Out) can be used.
+- **WHEN:** Any modal alert, confirmation prompt, or destructive action dialog (e.g., disk formatting, record deletion, session logout).
+- **WHY:** Users habitually skip explanatory dialog body text and look straight at the buttons; "OK" is ambiguous between confirming the operation and acknowledging a negative warning, whereas an explicit verb directly on the control guarantees users understand the consequence even out of context.
+- **PROOF:** ux.stackexchange.com/questions/9946 (+492 votes), citing Lukas Mathis ("Nobody reads your dialog boxes"), Microsoft UI Guidelines, and Apple Human Interface Guidelines. ([source](https://ux.stackexchange.com/questions/9946/should-i-use-yes-no-or-ok-cancel-on-my-message-box))
+
+### `UX-067` — optional_radio_button_escape_hatch (`PRIMARY`)
+- **DON'T:** NEVER omit an explicit "Not Applicable" or blank-equivalent option from an HTML radio button group when the underlying form field is optional.
+- **WHEN:** Web forms using native HTML `<input type="radio">` groups for non-required fields where a user may click an option by mistake.
+- **WHY:** Browsers model HTML radio buttons after mechanical preset buttons that cannot be unchecked by clicking them again; once a user misclicks any option in an optional radio group without a blank/N/A choice, they are permanently trapped with a non-empty value they never intended to submit.
+- **PROOF:** Client production incident reported in ux.stackexchange.com/questions/13511 (+155 votes) on removing "Not Applicable" from a non-required HTML radio group. ([source](https://ux.stackexchange.com/questions/13511/why-is-it-impossible-to-deselect-html-radio-inputs))
+
+### `UX-068` — form_label_alignment_eyetracking (`PRIMARY`)
+- **DON'T:** NEVER left-align label text when placing labels in a column to the left of form input fields.
+- **WHEN:** Desktop or wide-screen web forms using horizontal side-by-side layouts with labels positioned to the left of input controls.
+- **WHY:** Varying label word lengths create wide, irregular whitespace gaps between left-aligned labels and the input field border, increasing eye saccade travel distance and imposing substantially higher cognitive workload than top-aligned or right-aligned labels.
+- **PROOF:** Matteo Penzo's July 2006 eyetracking study "Label Placement in Forms" (via Luke Wroblewski, April 2007), cited in ux.stackexchange.com/questions/8873 (+121 votes). ([source](https://ux.stackexchange.com/questions/8873/why-might-right-aligned-field-labels-be-better))
+
+### `UX-069` — credit_card_field_splitting (`PRIMARY`)
+- **DON'T:** NEVER split a 16- or 17-digit credit card number into four separate 4-digit input fields with automatic focus jumping between boxes.
+- **WHEN:** Credit card entry forms used across desktop browsers and mobile touch keyboards.
+- **WHY:** On desktop, auto-advance collides with users reflexively pressing Tab after 4 digits, skipping focus into the 3rd field; on mobile, jumping focus across inputs closes and reopens the virtual keyboard with a jarring layout flash, causing taps for the 5th digit to miss or drop keystrokes compared to a single spaced input.
+- **PROOF:** Baymard Institute mobile usability research and ux.stackexchange.com/questions/98914 (+247 votes). ([source](https://ux.stackexchange.com/questions/98914/splitting-credit-card-number-fields-into-four-different-inputs))
+
+### `UX-070` — disabled_submit_button_validation (`PRIMARY`)
+- **DON'T:** NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types.
+- **WHEN:** Multi-field forms using inline validation where untouched required fields do not yet display error messages.
+- **WHY:** Because un-interacted fields display no error indicators, disabling the Continue button strands users on an unresponsive control with no hint as to what is missing or invalid; disabled submit gates only succeed on minimal single-purpose screens (like password creation) with live checklist feedback.
+- **PROOF:** Usability testing observation and Nielsen's "Visibility of System Status" heuristic cited in ux.stackexchange.com/questions/73728 (+75/+111 votes). ([source](https://ux.stackexchange.com/questions/73728/should-form-continue-button-be-disabled-if-validation-is-incomplete))
+
+### `UX-071` — mandatory_binary_checkbox_ambiguity (`PRIMARY`)
+- **DON'T:** NEVER use a single standalone checkbox to capture a mandatory binary Yes/No question in a form.
+- **WHEN:** Large or compliance-critical forms where every binary question must be explicitly answered before progression.
+- **WHY:** An unchecked single checkbox collapses two distinct states—an intentional "No" and an unanswered/forgotten question—into the same false value, preventing validation from detecting whether the user actually read and answered the mandatory prompt.
+- **PROOF:** ux.stackexchange.com/questions/124127 (+238 votes) comparison of two-state checkboxes vs. three-state (null/true/false) Yes/No radio groups. ([source](https://ux.stackexchange.com/questions/124127/what-is-better-yes-no-radio-or-simple-checkbox))
+
+### `UX-072` — placeholder_hint_focus_clearing (`PRIMARY`)
+- **DON'T:** NEVER clear an input's placeholder hint text immediately on focus before the user types their first character.
+- **WHEN:** Form inputs that rely on placeholder text to communicate formatting expectations or entry examples to users.
+- **WHY:** Keyboard users tab into an input before reading its placeholder, and mouse users often click before finishing reading; erasing the placeholder on focus strips away the format hint at the exact moment the user pauses inside the focused field to decide what to type.
+- **PROOF:** ux.stackexchange.com/questions/21299 (+97 votes) comparison of focus-clear vs. first-keypress-clear browsers and W3C placeholder specification. ([source](https://ux.stackexchange.com/questions/21299/removing-placeholder-text-on-focus))
+
+### `UX-073` — international_personal_name_parsing (`PRIMARY`)
+- **DON'T:** NEVER split personal names into rigid First Name / Last Name inputs or parse a single name box back into first/last components for international users.
+- **WHEN:** Scheduling, registration, or contact-management web forms serving diverse names with titles, particles, or multi-word family names.
+- **WHY:** Assumptions behind Western first/last splits fail on names like "Joe De Maggio", "Dr. Chopra", or "Ms Sally Ann Mc Dumont", breaking heuristic string-splitting into contact databases and corrupting greetings; W3C recommends storing Full Name plus an explicit "What should we call you?" field instead.
+- **PROOF:** W3C Internationalization guide "Personal names around the world" cited in ux.stackexchange.com/questions/15770 (+120 votes). ([source](https://ux.stackexchange.com/questions/15770/merging-firstname-last-name-into-one-field))
+
+### `UX-074` — readonly_field_affordance_mismatch (`PRIMARY`)
+- **DON'T:** NEVER render permanently uneditable data inside a read-only input textbox instead of displaying it as plain text.
+- **WHEN:** Settings, profile, or detail forms displaying fields that are never editable by any user regardless of role or permissions.
+- **WHY:** Textbox borders and form-field chrome create a strong visual affordance signaling editability; placing immutable data inside a read-only input misleads users into clicking and attempting to edit the value, causing unnecessary confusion when the field refuses input.
+- **PROOF:** ux.stackexchange.com/questions/84715 (+73 votes) analysis of immutable system values in forms. ([source](https://ux.stackexchange.com/questions/84715/should-read-only-text-appear-as-plain-text-or-in-a-read-only-textbox))
+
+### `UX-075` — multi_column_complex_form_scanning (`PRIMARY`)
+- **DON'T:** NEVER arrange independent form fields into multi-column (2- or 4-column) layouts merely to eliminate vertical scrolling and pack fields above the fold.
+- **WHEN:** Large enterprise or CRM data-entry forms where stakeholders request multi-column grids to fill horizontal whitespace.
+- **WHY:** Multi-column grids of unrelated fields break top-to-bottom eye scanning and tab flow, causing users to skip fields or misinterpret reading order; horizontal grouping improves usability only when fields belong to one atomic logical unit (such as street/city/postal components) or use expandable optional sections.
+- **PROOF:** ux.stackexchange.com/questions/46019 (+77 votes) analysis of single-column vs. 2/4-column layouts in complex CRM forms. ([source](https://ux.stackexchange.com/questions/46019/what-is-the-best-way-to-deal-with-very-complex-forms))
+
+### `UX-076` — continuous_autosave_commit_boundary (`PRIMARY`)
+- **DON'T:** NEVER replace explicit Save/Cancel buttons with continuous unfocus (blur) auto-save on entity-creation or high-stakes record-editing forms.
+- **WHEN:** Web application CRUD forms where users either create new database entities (e.g., contacts) or edit existing multi-field records.
+- **WHY:** In Create mode, typing a single field and navigating away persists an unwanted partial orphan record in the system; in Edit mode, typing into the wrong field immediately overwrites the existing record, destroying the user's ability to discard edits and reload before explicit Save commitment.
+- **PROOF:** ux.stackexchange.com/questions/109147 (+118 votes) failure analysis of Create and Edit modes under field-blur auto-save. ([source](https://ux.stackexchange.com/questions/109147/does-a-form-with-continuous-save-need-a-save-button))
+
+### `UX-077` — ipv4_segmented_octet_auto_advance (`PRIMARY`)
+- **DON'T:** NEVER split an IPv4 input into four 3-digit-capped octet fields for expert data entry.
+- **WHEN:** When building forms where IT administrators or frequent operators rapidly type dotted-quad IPv4 addresses.
+- **WHY:** Fast typists rely on immediate muscle-memory backspacing to fix fat-fingered digits; typing "1912" instead of "192" hits the 3-digit field limit or auto-advances focus, so pressing Backspace twice and typing "2" leaves "12" or "191" with an empty second box instead of "192".
+- **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): expert IPv4 form entry breakdown showing typing "1912" instead of "192" followed by double Backspace and "2" produces "12" or strands "191" in box 1 with an empty box 2. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
+
+### `UX-078` — ipv4_segmented_clipboard_tab_breakage (`PRIMARY`)
+- **DON'T:** DO NOT split a dotted-quad IPv4 address across four separate HTML input elements.
+- **WHEN:** When users copy-paste full IP addresses from configs/terminals or navigate high-volume forms via Tab.
+- **WHY:** Separate fields break native single-string clipboard paste across the four octets and create inconsistent Tab key traversal, forcing operators out of fast keyboard workflows into manual octet-by-octet selection and entry.
+- **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): multi-field Option 1 and Option 2 IPv4 inputs fail for IT administrators because copy-and-paste and Tab traversal behave unpredictably across separated octet inputs. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
+
+### `UX-079` — ipv4_static_delimiter_delete_collision (`PRIMARY`)
+- **DON'T:** NEVER place visual period or space separators outside segmented IPv4 inputs that swallow or ignore typed dots.
+- **WHEN:** When expert users accustomed to dotted-quad notation type IPv4 addresses at full speed into segmented fields.
+- **WHY:** Operators reflexively type "." between octets; when the segmented field ignores or swallows the period, their muscle memory immediately presses Delete/Backspace to undo the perceived mistake, accidentally erasing the last valid digit of the octet instead.
+- **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): Option 2 (visual period- or space-separated segmented boxes) causes users who reflexively type a period and then hit DEL to erase an octet digit instead. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
+
+### `UX-080` — keystroke_modal_validation_interruption (`PRIMARY`)
+- **DON'T:** NEVER trigger modal alerts, popups, or focus-stealing errors on invalid keystrokes during rapid text entry.
+- **WHEN:** When validating structured inputs where users type fast enough to self-correct adjacent-key slips via muscle memory.
+- **WHY:** A user who types "19w" instead of "192" has already initiated a reflexive Backspace-then-"2" correction; an immediate alert or modal dialog steals focus mid-correction, interrupting perception-action flow and eating or misdirecting corrective keystrokes.
+- **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): popping up a "Numbers only!" alert/modal on typing "19w" instead of "192" trips users mid-muscle-memory correction; validation should wait until submit or render unobtrusively elsewhere on the page. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
+
+### `UX-081` — ipv4_strict_dot_delimiter_rejection (`PRIMARY`)
+- **DON'T:** DO NOT reject IPv4 inputs solely because octets are separated by spaces or hyphens instead of periods.
+- **WHEN:** When parsing single-field IPv4 address inputs entered manually by IT administrators or pasted from varied sources.
+- **WHY:** Forcing strict "." delimiters in a single text box rejects unambiguous four-octet inputs like "1-2-3-4" or "1 2 3 4" during fast entry, creating avoidable validation failures where simple separator normalization would succeed.
+- **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): single-field IPv4 entry (Option 3) should accept "1-2-3-4" or "1 2 3 4" rather than strictly rejecting non-period separators. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
 
 ### `UX-004` — alerting_human_factors (`ENCYC`)
 - **DON'T:** DO NOT flood clinical or industrial workspaces with continuous auditory alarms across multiple co-located monitoring devices.

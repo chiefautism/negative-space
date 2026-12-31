@@ -1,9 +1,9 @@
-# Music Production & Audio Mastering (`56` constraints)
+# Music Production & Audio Mastering (`98` constraints)
 
 > Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
 
 ### `AUDIO-050` — floating_point_audio_distribution (`PRIMARY`)
 - **DON'T:** NEVER distribute masters with peaks above 0 dBFS in fixed-point integer PCM if downstream clipping recovery is required.
@@ -16,6 +16,102 @@
 - **WHEN:** When integrating deep neural networks into closed-loop audio signal processing such as hearing-aid algorithms or speech enhancement.
 - **WHY:** Suboptimal or non-ideal sampling layers inside closed-loop DNN architectures introduce severe spurious tonal and aliasing artifacts that degrade perceptual sound quality across feedback iterations; an artifact-free architecture (dCoNNear) eliminates these architecture-induced tonal and aliasing distortions while faithfully simulating biophysical auditory processing.
 - **PROOF:** dCoNNear: An Artifact-Free Neural Network Architecture for Closed-loop Audio Signal Processing (arXiv:2501.04116v3) ([source](http://arxiv.org/abs/2501.04116v3))
+
+### `AUDIO-057` — compulsory_mechanical_licensing (`PRIMARY`)
+- **DON'T:** DO NOT delay filing a Copyright Office 'notice of use' after granting an initial phonorecord license on a 1909-Act musical composition.
+- **WHEN:** When a music publisher has copyrighted a composition under the 1909 Copyright Act (17 U.S.C. §§ 1(e), 101(e)) and licenses a first record label to manufacture and distribute phonograph records.
+- **WHY:** Under 17 U.S.C. §§ 1(e) and 101(e), a publisher's delay in filing the statutory 'notice of use' in the Copyright Office after its initial license (such as Norbay's 13-month lag after licensing Mercury Records) led the district court to enter summary judgment barring all infringement relief—forfeiting both the two-cent statutory per-record royalty and treble damages against an unlicensed second label.
+- **PROOF:** Norbay Music, Inc. v. King Records, Inc., 290 F.2d 617 (2d Cir. 1961) (citing district court summary judgment at 185 F. Supp. 253, 255, barring all statutory royalty and treble-damage relief for 'Slow Walk' due to delayed Copyright Office notice of use). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-058` — label_bankruptcy_royalty_risk (`PRIMARY`)
+- **DON'T:** NEVER assign outright copyright ownership in your masters or compositions to a record label in exchange solely for an unsecured contractual promise of future royalties.
+- **WHEN:** When a recording artist or producer signs a recording or publishing deal transferring copyright ownership to a record company that later enters Chapter 11 bankruptcy as a debtor-in-possession.
+- **WHY:** In Chapter 11 reorganization, the bankrupt label as debtor-in-possession can use the Bankruptcy Code to reject its executory recording and royalty contracts with the artist while still transferring and selling the previously acquired copyrights to a rival record company—stripping the creator of both ongoing contract royalties and ownership.
+- **PROOF:** Jeffrey J. Thompkins v. Lil' Joe Records, Inc., 476 F.3d 1294 (11th Cir. 2007) (bankruptcy court confirmed reorganization rejecting all artist royalty contracts while selling the transferred copyrights to Lil' Joe Records). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-059` — infringement_damages_accounting (`PRIMARY`)
+- **DON'T:** DO NOT assume a music copyright infringement dispute ends financially once a trial court rules on liability for a composition's melody.
+- **WHEN:** When a released song is adjudicated to infringe an earlier copyrighted composition and enters post-liability damages accounting across multiple entities and appeals.
+- **WHY:** Determining and apportioning profits, cross-entity rights, and remands after an adverse liability verdict creates a multi-decade financial overhang that outlasts ordinary album cycles—leaving the songwriter and publishing companies locked in ongoing damages litigation more than 15 years after the initial liability judgment.
+- **PROOF:** ABKCO Music, Inc. v. Harrisongs Music, Ltd. (2d Cir. Sept. 5, 1991) (1971 Bright Tunes suit over 'My Sweet Lord' vs. 'He's So Fine' yielded a 1976 liability ruling at 420 F. Supp. 177, with damages still litigated and remanded over 15 years later). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-060` — management_settlement_conflict (`PRIMARY`)
+- **DON'T:** NEVER let your business manager or their in-house counsel manage your copyright infringement defense while simultaneously negotiating to acquire the plaintiff's catalog.
+- **WHEN:** When an artist or music entity faces a composition infringement suit and delegates litigation control and settlement buyout talks to an external business manager.
+- **WHY:** A business manager who learns your defense posture through their General Counsel while negotiating to purchase the claimant's company or copyright holds lethal leverage if your management relationship collapses—turning your former manager into the plaintiff prosecuting the infringement claim against you.
+- **PROOF:** ABKCO Music, Inc. v. Harrisongs Music, Ltd., 722 F.2d 988 (2d Cir. 1983) (ABKCO/Allen Klein handled Harrison's defense in Bright Tunes' 'He's So Fine' suit and negotiated to buy Bright Tunes, then became opposing plaintiff after falling out with The Beatles). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-061` — publisher_registration_standing (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on a music publisher's copyright registration to preserve your own statutory standing to sue infringers after assigning composition rights for royalties.
+- **WHEN:** When a songwriter assigns musical composition rights to a publisher in exchange for royalties, leaves copyright registration in the publisher's hands, and later attempts to sue third-party infringers directly.
+- **WHY:** Assigning copyright ownership for a royalty stream while relying on the publisher's registration exposes the songwriter or their estate to a threshold Copyright Act statutory-standing barrier—forcing protracted federal appellate litigation over whether a royalty-holding author can even bring an infringement suit.
+- **PROOF:** Ronald Louis Smith, Jr. v. Harry Wayne Casey, No. 13-12351 (11th Cir. Jan. 22, 2014) (appeal turning on whether an author who assigned rights for royalties may rely on his publisher's copyright registration for standing to sue over late-1970s recordings). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-062` — self_plagiarism_after_assignment (`PRIMARY`)
+- **DON'T:** NEVER reuse the core melodic hook, groove, or musical arrangement from an earlier song with new lyrics after granting exclusive copyright rights in that earlier song to a publisher or label.
+- **WHEN:** When a songwriter has granted exclusive copyright rights in an existing composition to a label or publisher for royalties and later writes and distributes a new track on another label.
+- **WHY:** Granting exclusive rights divests the original creator of legal ownership of that musical expression; even though you wrote the original hit, the copyright assignee can sue both you and your new distributor for copyright infringement if the later song is substantially similar to the earlier music with new words.
+- **PROOF:** Fantasy, Inc. v. Fogerty, 664 F. Supp. 1345 (N.D. Cal. 1987) (Fantasy sued composer John Fogerty and Warner Bros. Records alleging his 1984 song 'The Old Man Down the Road' infringed his 1970 'Run Through the Jungle,' whose exclusive rights he had granted to Fantasy's predecessors). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-063` — catalog_chain_of_title (`PRIMARY`)
+- **DON'T:** DO NOT leave copyright assignments and corporate successor transfers undocumented across defunct or wholly owned label entities when shelving older catalog tracks.
+- **WHEN:** When a producer or label owner reorganizes older music imprints into a new corporate entity and attempts 15 to 20 years later to enforce rights in a track that draws renewed commercial interest.
+- **WHY:** Passing decades and informal transitions across multiple closely held imprints obscure corporate succession and ownership records, allowing an opposing publisher to win summary judgment dismissing both copyright infringement and accounting claims when a track suddenly becomes valuable.
+- **PROOF:** Big East Entertainment, Inc. v. Zomba Enterprises, Inc., 453 F. Supp. 2d 788 (S.D.N.Y. 2006) (summary judgment dismissing infringement and accounting claims by 2002-incorporated successor to B-Boy Records, Rock Candy Records, and Rock Candy Music in a 15-year-old dispute over 20-year-old compositions). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-064` — retroactive_coauthor_clearance (`PRIMARY`)
+- **DON'T:** NEVER rely on a retroactive copyright ownership transfer from one co-author after release to cure an unauthorized use or sample against another co-author.
+- **WHEN:** When a track incorporating a co-authored song has already been commercially released without clearance from all co-authors and the label or producers seek a post-hoc fix from one collaborator.
+- **WHY:** Obtaining a retroactive transfer from a single co-author after infringement has accrued does not automatically extinguish the non-consenting co-author's claim—exposing the performing artist, co-producers, and major publishing and distribution entities to federal appellate infringement litigation.
+- **PROOF:** Davis v. Blige, 505 F.3d 90 (2d Cir. 2007) (appellate question of first impression whether one song co-author's infringement action against Mary J. Blige, producers, Universal, and Warner-Tamerlane can be defeated by a retroactive ownership transfer from another co-author). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-065` — physical_promotional_licensing (`PRIMARY`)
+- **DON'T:** DO NOT rely on federal copyright infringement claims against downstream resellers to enforce bundling or promotional-channel restrictions on physical records.
+- **WHEN:** When a music copyright holder licenses a commercial partner to press physical phonorecords solely for distribution as a bundled promotional premium with another retail product.
+- **WHY:** Under the Copyright Act's first-sale principle (17 U.S.C. § 1), once the copyright owner authorizes the sale or disposition of physical records, copyright law gives zero further control over how purchasers unbundle or resell those individual copies; failing to sue the direct licensee for breach of contract leaves no viable copyright claim against downstream retailers.
+- **PROOF:** Burke & Van Heusen, Inc. v. Arrow Drug, Inc., 233 F. Supp. 881 (E.D. Pa. 1964) (summary judgment for drug retailer that unbundled and resold LP records licensed to Beecham Products solely as a shampoo premium, because plaintiff pleaded copyright infringement rather than breach of contract). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-066` — royalty_assignment_renewal_scope (`PRIMARY`)
+- **DON'T:** NEVER sign a sweeping assignment of 'all rights, title and interest' in a song's royalties assuming copyright renewal-term royalties remain yours unless 'renewal' is named.
+- **WHEN:** When a songwriter has already transferred worldwide copyright and all renewal rights to a publisher for royalties and later executes a general assignment of interest in that song to a third party.
+- **WHY:** Because the publisher already holds the statutory copyright and renewal rights, the songwriter retains only a contractual royalty right—so a subsequent broad assignment of 'all of my rights, title and interest' in the song transfers both domestic and foreign renewal-term royalties to the assignee and their heirs even without mentioning copyright renewal.
+- **PROOF:** Yount v. Acuff Rose-Opryland (9th Cir. Dec. 24, 1996) (reversing domestic-royalty award to songwriter Yount and affirming foreign-royalty award to assignee's heirs for 'Release Me' despite his 1958 assignment omitting any mention of the copyright renewal term). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-067` — pro_blanket_direct_licensing (`PRIMARY`)
+- **DON'T:** DO NOT model 100% direct-licensing deals with BMI songwriters or publishers as reducing your BMI adjustable-fee blanket license (AFBL) obligation to zero.
+- **WHEN:** When a commercial music service or venue operator negotiates direct public-performance licenses from individual composers or publishers under a BMI Consent Decree Adjustable-Fee Blanket License.
+- **WHY:** Under the AFBL fee structure, the Direct License Ratio discount applies only to the spread between the maximum Blanket Fee and the minimum Floor Fee (Blanket Fee minus Floor Fee); the non-reducible Floor Fee per location remains payable to BMI even if you directly license 100% of the BMI repertoire you perform.
+- **PROOF:** Broadcast Music, Inc. v. DMX, Inc., 726 F. Supp. 2d 355 (S.D.N.Y. 2010) (BMI Consent Decree rate proceeding establishing that the AFBL Floor Fee is owed per location even if DMX directly licensed all BMI music it performed). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-068` — remaster_copyright_eligibility (`PRIMARY`)
+- **DON'T:** NEVER treat remastered editions of pre-1972 sound recordings as categorically eligible for new copyright protection that defeats underlying state-law claims as a matter of law.
+- **WHEN:** When distributing, broadcasting, or defending unlicensed exploitation of remastered pre-1972 master recordings against original rightsholders.
+- **WHY:** In reversing summary judgment for CBS, the Ninth Circuit held that the district court erred in finding no genuine issue of material fact regarding the copyright eligibility of remastered sound recordings distributed by CBS, preserving potential liability under state-law copyrights for recordings originally fixed before 1972.
+- **PROOF:** ABS Entm't, Inc. v. CBS Corp., 900 F.3d 1113 (9th Cir. 2018) (reversing Central District of California summary judgment on remastered pre-1972 sound recordings). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-069` — broadcast_monitoring_evidentiary_proof (`PRIMARY`)
+- **DON'T:** DO NOT assume third-party broadcast airplay reports or audio-engineering expert testimony can be excluded to obtain summary judgment of non-infringement on sampled performances.
+- **WHEN:** When litigating or defending state-law copyright infringement claims over radio or broadcast performances using airplay sample logs and expert audio analysis.
+- **WHY:** The Ninth Circuit held that the district court abused its discretion by excluding ABS's expert Paul Geluso, excluding Triton Reports as evidence of CBS's California performances of pre-1972 recordings, and granting partial summary judgment of no infringement for the samples in those reports.
+- **PROOF:** ABS Entm't, Inc. v. CBS Corp., 900 F.3d 1113 (9th Cir. 2018) (reversing exclusion of expert Paul Geluso and Triton Reports). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-070` — composition_renewal_jurisdiction (`PRIMARY`)
+- **DON'T:** NEVER plead formal Copyright Act infringement or declaratory-judgment claims in federal court when no infringement occurred or is threatened and the real dispute is song-renewal title.
+- **WHEN:** When contesting ownership of an undivided interest in musical composition renewal copyrights and accounting for exploitation royalties already pending in state court.
+- **WHY:** Where undisputed facts show no acts committed or threatened that violate the copyrights and the hard core of the claim is title to an undivided one-third interest in renewal terms, formal Copyright Act allegations fail to state a federal claim and lack federal subject-matter jurisdiction.
+- **PROOF:** T.B. Harms Co. v. Eliscu, 226 F. Supp. 337 (S.D.N.Y. 1964) (dismissing federal complaint filed seven weeks after New York Supreme Court title and accounting suit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-071` — a_and_r_producer_royalty_contracts (`PRIMARY`)
+- **DON'T:** NEVER rely on an in-house A&R or producer album-royalty letter when employment is at-will and royalties require initial release during employment plus dual signing-and-recording contact.
+- **WHEN:** When negotiating or enforcing a label employment offer letter granting a percentage-of-retail royalty on albums embodying masters recorded for the label.
+- **WHY:** Under Angel Records' June 3, 1993 agreement, the 1% retail royalty triggered only on albums initially released during employment for artists where the employee served as both (i) primary A&R signing contact and (ii) primary A&R contact during recording, while either party could terminate the at-will employment at any time for any reason.
+- **PROOF:** McAnany v. Angel Records, Inc., 216 F. Supp. 2d 335 (S.D.N.Y. 2002) (June 3, 1993 Angel/EMI Classics Director of A&R letter agreement terms). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUDIO-072` — producer_royalty_summary_judgment (`PRIMARY`)
+- **DON'T:** DO NOT submit a later affidavit contradicting your earlier sworn statement to defeat summary judgment on an unjust-enrichment claim for album producer royalties.
+- **WHEN:** When opposing a Federal Rule of Civil Procedure 56 partial summary judgment motion in a dispute over unpaid producer royalties on a commercial album release.
+- **WHY:** A plaintiff cannot manufacture a genuine issue of material fact precluding Rule 56 summary judgment by offering an affidavit that contradicts an earlier sworn statement, causing dismissal of the unjust-enrichment claim for producer royalties.
+- **PROOF:** McAnany v. Angel Records, Inc., 216 F. Supp. 2d 335 (S.D.N.Y. 2002) (granting partial summary judgment on producer royalties for the album "Chant"). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `AUDIO-001` — acoustics_and_loudspeakers (`ENCYC`)
 - **DON'T:** DO NOT combine coherent acoustic waves or loudspeaker electrical signals across shared frequency bands without controlling relative phase alignment.
@@ -143,7 +239,7 @@
 - **WHY:** Even when rumble lies below human hearing thresholds, the sub-bass mechanical energy causes intermodulation that modulates the amplitude of higher audible frequencies; weighted curves mask it, requiring unweighted measurement and a phono rumble filter.
 - **PROOF:** Unweighted rumble response curve measurement and phono pre-amplifier rumble filtering preventing infrasonic intermodulation. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (50)
 
 ### `AUDIO-026` — mixing_eq_dsp (`PRIMARY`)
 - **DON'T:** Do not apply standard minimum-phase EQ cuts to carve low-end frequencies on overlapping bass and kick tracks without switching to linear-phase mode or checking post-EQ phase correlation.
@@ -271,6 +367,138 @@
 - **WHY:** Class imbalance and noisy labels bottleneck audio tagging far more than raw parameter count; an 81M-parameter attention system scored only 0.439 mAP on AudioSet, whereas a 13.6M-parameter EfficientNet trained with PSLA (ImageNet pretraining, balanced sampling, data augmentation, label enhancement, and model aggregation) reached 0.444 single-model and 0.474 ensemble mAP.
 - **PROOF:** PSLA: Improving Audio Tagging with Pretraining, Sampling, Labeling, and Aggregation (arXiv:2102.01243v3) ([source](http://arxiv.org/abs/2102.01243v3))
 
+### `AUDIO-073` — subtractive_eq_and_masking (`PRIMARY`)
+- **DON'T:** NEVER leave unfiltered low-end below 60–80 Hz on non-bass instruments or overlap identical frequency bands across competing tracks in a mix.
+- **WHEN:** When mixing multi-track arrangements (such as hip-hop beats) that sound muffled and soft despite pushing the master meter into the red.
+- **WHY:** Colliding waveforms across overlapping frequency bands cause destructive phase interference that dulls the sound, while unfiltered sub-60–80 Hz rumble on non-bass tracks consumes master-bus headroom without adding audible loudness.
+- **PROOF:** Reason Mixer 14:2 hip-hop beat postmortem where tracks hitting the red still sounded dull and soft until sub-bass highs above 80–120 Hz and non-sub lows below 60–80 Hz were EQ'd out and crowded bands panned apart. ([source](https://sound.stackexchange.com/questions/26162/reason-why-do-my-songs-sound-dull-and-soft))
+
+### `AUDIO-075` — peak_normalization_export (`PRIMARY`)
+- **DON'T:** DO NOT enable DAW peak normalization on export expecting it to tame loud transients or increase perceived loudness like compression or limiting.
+- **WHEN:** When exporting a track (e.g., an .aiff bounce in Ableton Live) that contains wide dynamic range or sharp transient peaks.
+- **WHY:** Peak normalization raises the gain of the entire track uniformly until the single loudest peak hits full scale without clipping; unlike compression or limiting, it leaves relative dynamics completely unchanged and cannot boost average loudness beyond that single peak's headroom.
+- **PROOF:** Ableton Live .aiff export misconception where users expect the Normalize toggle to act as a compressor/limiter on peaks rather than applying destructive uniform linear gain to the bounced file. ([source](https://sound.stackexchange.com/questions/25915/what-exactly-does-it-mean-to-normalize-a-track-how-it-is-done))
+
+### `AUDIO-076` — podcast_vocal_filtering (`PRIMARY`)
+- **DON'T:** NEVER apply a low-pass filter at 11 kHz or invert high-pass and low-pass filter cutoffs when cleaning up spoken-word podcast vocal tracks.
+- **WHEN:** When setting up EQ cleanup filters for spoken-word podcast voice tracks (e.g., alongside an 80 Hz / 60 Hz rumble cut in Audacity).
+- **WHY:** A low-pass filter passes low frequencies and attenuates everything above the cutoff; rolling off above 11 kHz strips upper-harmonic vocal air and presence, making voices sound like an old-timey telephone conversation instead of leaving highs intact unless specifically harsh.
+- **PROOF:** Audacity multi-voice podcast workflow critique where cutting everything above 11 kHz turns dialogue into a telephone recording, whereas proper cleanup only high-passes mic boom and rumble below 60 Hz. ([source](https://sound.stackexchange.com/questions/27088/editing-mastering-workflow-for-a-podcast))
+
+### `AUDIO-077` — podcast_dialogue_spatialization (`PRIMARY`)
+- **DON'T:** DO NOT add artificial reverb or stereo panning to spoken-word voice tracks when editing and mixing a podcast.
+- **WHEN:** When mixing a spoken-word podcast with multiple voice tracks and intro/outro music for conversational intelligibility.
+- **WHY:** Reverb simulates a physical acoustic space that makes spoken dialogue sound artificial compared to dry radio/TV broadcast voices, while stereo panning splits speakers off-center instead of keeping a consistent mono voice image.
+- **PROOF:** Radio, television, and multi-podcast production standard: broadcast dialogue uses dry mono voice tracks with no reverb or stereo panning. ([source](https://sound.stackexchange.com/questions/27088/editing-mastering-workflow-for-a-podcast))
+
+### `AUDIO-078` — stereo_phase_vectorscope (`PRIMARY`)
+- **DON'T:** NEVER judge stereo phase cancellation by inspecting a full-spectrum broadband Lissajous vectorscope plot of a complete complex mix.
+- **WHEN:** When diagnosing stereo phase correlation and cancellation on a multi-instrument mix or master using a 45-degree-rotated vectorscope.
+- **WHY:** Phase relationships are strictly wavelength-dependent, so in broadband audio some frequency bands are in phase while others are 90 or 180 degrees out of phase simultaneously, turning a full-mix Lissajous display into an unreadable blur that hides horizontal L=-R cancellation.
+- **PROOF:** iZotope Ozone 4 vectorscope analysis showing that complex broadband content produces a messy plot because wavelength-dependent phase varies by frequency, requiring narrow-band or single-frequency inspection for horizontal (L=-R) cancellation. ([source](https://sound.stackexchange.com/questions/25725/how-to-read-and-use-a-phase-vectorscope))
+
+### `AUDIO-079` — dynamics_expansion_vs_gating (`PRIMARY`)
+- **DON'T:** NEVER deploy an outright hard noise gate to silence idle vocal breaths on tracks recorded in an ideal or characterful acoustic room.
+- **WHEN:** When reducing distracting idle vocalist breaths or inter-phrase noise on tracks captured with valuable natural room ambiance.
+- **WHY:** A hard gate completely mutes the signal below threshold, sucking out the attendant ambient room tone during silences and creating jarring, unnatural drop-outs that destroy track coherence compared to a downward expander.
+- **PROOF:** Vocal breath-taming practice using Ableton Live's multiband expander instead of a gate so the recorded room tone/silence bed remains coherent between phrases. ([source](https://sound.stackexchange.com/questions/25270/in-which-situations-is-audio-expansion-applied-opposite-of-compressors))
+
+### `AUDIO-080` — mastering_multiband_compression (`PRIMARY`)
+- **DON'T:** NEVER rely on multiband compression in a DAW mastering chain as a substitute for fixing poor balance inside the multi-track mix.
+- **WHEN:** When building a DAW mastering signal path with pre/post dynamics EQ, multiband compression, and a final limiter.
+- **WHY:** Multiband compression on a summed 2-track master acts only as a coarse band-aid for localized tonal flaws (like smoothing one problematic frequency band prior to heavy EQ); using it to compensate for unbalanced mix stems compromises dynamic integrity.
+- **PROOF:** DAW mastering chain breakdown (Sonitus multiband / ReaXComp before limiter) noting that multiband usage shrinks as incoming mix quality rises and is reserved mostly for smoothing a single band before heavy corrective EQ. ([source](https://sound.stackexchange.com/questions/25968/what-is-a-good-mastering-chain-to-use-in-a-daw))
+
+### `AUDIO-081` — bass_harmonic_translation (`PRIMARY`)
+- **DON'T:** NEVER limit an electronic bassline strictly to pure sine-wave sub frequencies without layering or harmonic distortion.
+- **WHEN:** When designing or mixing sub-bass lines (e.g., house/EDM) that must remain audible on small consumer speakers such as laptops and phones.
+- **WHY:** Small drivers like MacBook Pro laptop speakers physically roll off sub-bass fundamental frequencies; without upper harmonics created via saturation, distortion, or mid-range oscillator layering, listeners hear no bassline at all and the track sounds flat.
+- **PROOF:** EDM/house bass translation failure on MacBook Pro laptop speakers where pure sine-wave sub-bass sounded punchy on monitors and headphones but vanished completely on laptop speakers until upper harmonics/saw layers were added. ([source](https://sound.stackexchange.com/questions/22219/bassline-not-audible-on-laptop-speakers))
+
+### `AUDIO-082` — metal_kick_drum_separation (`PRIMARY`)
+- **DON'T:** DO NOT let heavy rhythm guitars duplicate the kick drum's key low and click frequency pockets without carving them out and high-passing non-sub tracks.
+- **WHEN:** When mixing dense rock or metal bands where the kick drum gets buried despite fader adjustments.
+- **WHY:** Guitars occupying the kick's resonant body ('woof') and beater attack ('click') frequencies mask the drum in the mix, while un-high-passed low end below 30–60 Hz across all tracks muddies the sub region and steals master-out headroom.
+- **PROOF:** Metal mixing diagnosis (contrasting Slipknot 'click' and Dimmu Borgir 'woof' vs Meshuggah) showing kick drums disappear until non-sub tracks are lo-cut at 30–60 Hz, guitar overlap is notched (e.g., Logic Match EQ), and a dissimilar kick sample is layered. ([source](https://sound.stackexchange.com/questions/23053/getting-the-kick-drum-to-really-come-out-in-the-mix))
+
+### `AUDIO-083` — clipping_waveform_forensics (`PRIMARY`)
+- **DON'T:** NEVER assume 'diagonal clipping' (sloped flat-tops) on a finished master waveform is a master-bus limiter bug or lossy platform encoding artifact.
+- **WHEN:** When inspecting mastered commercial or self-produced waveforms exhibiting tilted flat-top peaks across CD rips and YouTube streams.
+- **WHY:** Linearly summing an already clipped or hard-limited high-frequency instrument onto an unclipped low-frequency bass waveform forces the clipped flat-tops to follow the slope of the bass curve, proving the clipping occurred upstream on an individual stem rather than at the master output or transcoder.
+- **PROOF:** Waveform forensic check comparing a 2002 pop CD rip against its YouTube Vevo stream: identical diagonal flat-tops occurred because a clipped high-frequency brass waveform was summed onto an unclipped triangular low-frequency bass waveform during mixing. ([source](https://sound.stackexchange.com/questions/39465/diagonal-clipping-in-recent-pop-music-productions))
+
+### `AUDIO-084` — subsonic_vinyl_and_headroom_limits (`PRIMARY`)
+- **DON'T:** NEVER leave un-attenuated sub-30 Hz or uncentered/out-of-phase extreme bass energy in a final mix bound for vinyl lacquer cutting or tight digital peak ceilings.
+- **WHEN:** When finalizing a mix/master destined for vinyl pressing or maximizing headroom inside a fixed digital 0 dBFS ceiling.
+- **WHY:** Extreme low frequencies carry far more energy than treble and generate large groove excursions—especially when uncentered or out of phase—throwing the playback stylus out of the vinyl groove, shrinking lacquer cut volume and side playback duration, and burning digital headroom on inaudible sub-30 Hz energy.
+- **PROOF:** Vinyl cutting and digital ceiling physics: extreme/out-of-phase sub-bass throws turntable needles out of the groove, cuts lacquer volume and record-side length, and wastes digital 0 dBFS headroom below ~30 Hz. ([source](https://sound.stackexchange.com/questions/34710/why-some-people-high-pass-and-low-pass-in-final-mixing-and-why-some-dont))
+
+### `AUDIO-085` — broadcast_master_bus_restraint (`PRIMARY`)
+- **DON'T:** DO NOT apply broad corrective EQ or compression to the main output bus in a film or television mix to compensate for track-level imbalances.
+- **WHEN:** When mixing dialogue, ADR, VO, and stems for television or film under strict network level and dynamic-range regulations (e.g., -10 dBFS ceiling).
+- **WHY:** Piling EQ and compression onto the summed 5.1 or stereo output bus forces all mix elements to modulate each other and muddies the final program instead of isolating fixes cleanly to individual tracks and reserving the master bus for a protective peak limiter.
+- **PROOF:** Broadcast television final-mix practice restricting EQ and compression to individual tracks/stems and using only a -10 dBFS peak limiter on the master bus, noting that needing more bus processing signals a broken mix and muddies the output. ([source](https://sound.stackexchange.com/questions/1984/do-you-do-any-mastering-to-your-film-mixes))
+
+### `AUDIO-086` — red_book_cd_master_verification (`PRIMARY`)
+- **DON'T:** NEVER archive or ship your sole audio master on a physical Red Book Audio CD, nor verify a burned CD against source WAVs without compensating for the 2-second Red Book pause.
+- **WHEN:** When backing up final audio masters or performing bit-for-bit verification of a burned master CD prior to pressing-plant replication.
+- **WHY:** Cross-interleaved Reed-Solomon code (CIRC) firmware silently corrects or interpolates low-level disc errors until damage exceeds recovery, drive mechanics themselves introduce read errors, and Red Book's mandatory 2-second pause offsets ripped sample boundaries against original WAVs unless manually aligned to exact start and end samples.
+- **PROOF:** Red Book Audio CD error-checking mechanics: CIRC firmware masks low-level bit errors until read failure, CD drives/scratches corrupt bits, and Red Book's mandatory 2-second pause shifts sample alignment—making checksummed zipped CD images on redundant HDD/flash/online storage mandatory. ([source](https://sound.stackexchange.com/questions/27058/how-to-check-a-master-audio-cd-for-errors))
+
+### `AUDIO-087` — parallel_compression (`PRIMARY`)
+- **DON'T:** DO NOT judge an aux-send parallel compressor by pushing up its fader or muting/unmuting the return without loudness matching.
+- **WHEN:** When blending a downward-compressed parallel aux return with an uncompressed dry track in a console or DAW.
+- **WHY:** Adding the dry and compressed signals boosts sub-threshold levels by 6 dB and tapers above threshold without ever reaching 0 dB gain, creating pure upward level boost. Because louder audio sounds subjectively better, pushing or muting the aux makes it impossible to distinguish true tonal improvement from loudness bias.
+- **PROOF:** Dan Worrall's PluginDoctor transfer-graph demonstration in "The Correct Way To Do Parallel Compression" showing +6 dB sub-threshold summation that never returns to zero boost. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-088` — parallel_compression (`PRIMARY`)
+- **DON'T:** DO NOT attempt to loudness-compensate an aux-send parallel compressor by manually feathering the dry channel fader down as you push the aux fader up.
+- **WHEN:** When routing multiple source channels into a shared parallel compression aux bus or mixing in-the-box with a mouse and keyboard.
+- **WHY:** Manual counter-riding of two faders cannot deliver accurate or repeatable level matching across varying gain reduction, becomes unworkable when multiple channels feed one shared parallel compressor, and is physically impossible to perform simultaneously with a mouse and keyboard.
+- **PROOF:** Dan Worrall's mixing-surface analysis in "The Correct Way To Do Parallel Compression" detailing why manual dual-fader feathering fails in multi-send and mouse-and-keyboard workflows. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-089` — parallel_compression (`PRIMARY`)
+- **DON'T:** DO NOT dial in an inline compressor's dry/wet Mix knob before calibrating the 100%-wet makeup gain to match the dry bypass loudness.
+- **WHEN:** When using a parallel-capable compressor plugin whose output/makeup gain sits prior to the dry/wet Mix control (such as the Tube-Tech CL 1B).
+- **WHY:** Gain reduction makes the wet branch quieter than the dry signal; without pre-mix makeup calibration, a 12 o'clock (50%) Mix setting mostly outputs dry audio and every audible parallel ratio gets compressed into the top sliver of the Mix knob.
+- **PROOF:** Dan Worrall's Tube-Tech CL 1B calibration walkthrough in "The Correct Way To Do Parallel Compression" showing uncalibrated heavy gain reduction bunching all useful Mix settings at the top of the knob. ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-090` — gain_staging (`PRIMARY`)
+- **DON'T:** NEVER use a compressor's makeup gain as a creative mix-balance fader or rely on an output gain placed after the dry/wet Mix blend for wet calibration.
+- **WHEN:** When configuring a parallel compressor plugin where you need to sweep dry/wet ratios freely while keeping bypass comparisons level-matched.
+- **WHY:** If the output knob still changes volume at 100% dry, you cannot calibrate the wet branch independently to equalize 12 o'clock Mix loudness, and repurposing makeup gain for creative track balance destroys bypass level matching and forces manual re-compensation on every Mix change.
+- **PROOF:** Dan Worrall's comparison of the Tube-Tech CL 1B (pre-mix output gain silent at 100% dry plus sidebar auto-level matching) against Softube's VCA compressor in "The Correct Way To Do Parallel Compression". ([source](https://www.youtube.com/watch?v=NFxHKq_E3Ac))
+
+### `AUDIO-091` — equalization_masking (`PRIMARY`)
+- **DON'T:** DO NOT try to achieve mix separation solely by boosting key frequencies on a target instrument without cutting those frequencies from competing tracks.
+- **WHEN:** When multiple instruments in a summed stereo mix share overlapping spectral regions and obscure each other's parts.
+- **WHY:** Because all instruments collapse into one combined stereo waveform where separation exists only as a listener's psychoacoustic parsing cue, boosting a buried part without carving overlapping frequencies out of competing instruments leaves partial ownership ambiguous and degrades clarity.
+- **PROOF:** Dan Worrall's psychoacoustic clarity breakdown in "The Magic Separation Trick All The Pros Use" explaining summed-waveform partial ambiguity and subtractive frequency carving. ([source](https://www.youtube.com/watch?v=KKAzSsTmdMY))
+
+### `AUDIO-093` — live_monitor_engineering (`PRIMARY`)
+- **DON'T:** DO NOT wait for a live stage monitor wedge or fill to break into audible feedback ringing before identifying and attenuating the resonant frequency.
+- **WHEN:** When dialing in monitor wedges, drum fills, or side fills on a live stage with open microphones.
+- **WHY:** Waiting until a room or wedge resonance actually rings out lets destructive acoustic feedback erupt during performance; effective monitor engineering requires identifying the exact threatening frequency band before oscillation begins.
+- **PROOF:** Dan Worrall's live monitor engineering account in "The Magic Separation Trick All The Pros Use" stressing pre-ring frequency identification before feedback actually breaks out. ([source](https://www.youtube.com/watch?v=KKAzSsTmdMY))
+
+### `AUDIO-094` — live_monitor_engineering (`PRIMARY`)
+- **DON'T:** DO NOT mix live monitors without first pumping pink noise through every wedge, drum fill, and side fill to verify speaker health and cabinet resonances.
+- **WHEN:** When ringing out and verifying multiple monitor enclosures (wedges, drum fills, side fills) prior to a live performance.
+- **WHY:** Without running pink noise against an internalized flat pink-noise reference, failed high-frequency drivers or severe box resonances (such as a wild 800 Hz drum-fill honk) remain hidden until live instruments trigger harsh tonal imbalances.
+- **PROOF:** Dan Worrall's live monitor check workflow in "The Magic Separation Trick All The Pros Use" catching missing high frequencies and an 800 Hz drum-fill honk via pink noise. ([source](https://www.youtube.com/watch?v=KKAzSsTmdMY))
+
+### `AUDIO-096` — mix_bus_processing (`PRIMARY`)
+- **DON'T:** DO NOT withhold punch, energy, or bus compression from your mix bus assuming the mastering engineer can add the same energy without compromising mix balance.
+- **WHEN:** When shaping macro punch and density while you still have live fader access to individual stems and tracks inside the mix session.
+- **WHY:** Applying energy-boosting dynamics to a stereo master shifts relative instrument balances and forces the mastering engineer into a compromise, whereas applying those identical settings on the mix bus lets you keep all the punch while adjusting bass or snare faders to preserve balance.
+- **PROOF:** Dan Worrall's demonstration in "How to (Maybe) Master Your Own Mixes" revealing his "mastering chain" was actually his mix-bus chain, allowing bass/snare fader compensation impossible on a stereo print. ([source](https://www.youtube.com/watch?v=vgtB1lYMbTU))
+
+### `AUDIO-098` — mastering_workflow (`PRIMARY`)
+- **DON'T:** DO NOT patch subtle or multi-element mix flaws using stereo mastering EQ or multiband compression tricks when you can recall the original DAW mix project.
+- **WHEN:** When next-day fresh-ears listening during self-mastering uncovers complex balance or frequency issues beyond a simple global tonal tilt.
+- **WHY:** Processing a summed stereo bounce affects all instruments simultaneously and forces collateral tonal compromises, wasting time on stereo workarounds when modern DAW full recall lets you fix the exact offending tracks cleanly at the source.
+- **PROOF:** Dan Worrall's DAW-recall workflow in "How to (Maybe) Master Your Own Mixes" rejecting stereo mastering patches for complex flaws and reducing his actual mastering chain to just a limiter (plus occasional high shelf). ([source](https://www.youtube.com/watch?v=vgtB1lYMbTU))
+
 ### `AUDIO-022` — amplification_and_loudspeakers (`ENCYC`)
 - **DON'T:** DO NOT rely solely on listening by ear to verify that an amplifier is operating free of waveform clipping.
 - **WHEN:** Setting maximum output gain on an amplifier near its voltage or current limits where distortion has not yet become audibly obvious.
@@ -313,7 +541,7 @@
 - **WHY:** Low-quality ball bearings and light platters fail to suppress vibration from the centre bearing, drive pulleys/belts, and disc irregularities—unlike slide bearings and heavier platters—injecting continuous deep resonant rumble into the signal path.
 - **PROOF:** Turntable mechanical drive noise comparing ball-bearing rumble against slide bearings and heavy-platter damping. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (9)
 
 ### `AUDIO-037` — loud_monitoring_ear_fatigue_bias (`PRIMARY`)
 - **DON'T:** DO NOT judge final mix balances solely at loud studio monitor playback levels without checking at barely audible volume.
@@ -326,6 +554,30 @@
 - **WHEN:** During live attended mix reviews with a client, producer, or director paying per hour or per minute.
 - **WHY:** Messing with subtle adjustments the client cannot hear wastes expensive session time and triggers impatience, damaging the client relationship; dropping a marker to fix offline protects both craft and trust.
 - **PROOF:** Attended mix-session practitioner protocol: logging markers for unperceived millisecond timing or slight excess-bass edits and executing them during client breaks or before final print. ([source](https://sound.stackexchange.com/questions/7795/mixing-with-the-client-how-to-deal-with-the-nitty-gritty))
+
+### `AUDIO-074` — monitor_spl_and_ear_fatigue (`PRIMARY`)
+- **DON'T:** NEVER mix or master continuously at high studio monitor SPL without dropping the control-room volume to barely audible levels for balance checks.
+- **WHEN:** During extended mixing or mastering sessions on nearfield studio monitors targeting general consumer playback levels.
+- **WHY:** Normal hearing rapidly adapts to high ambient SPL and fatigues faster, creating an illusory emotional impact at loud volumes that tricks you into repeatedly turning up the knob while hiding level imbalances that fail at moderate listening levels.
+- **PROOF:** Studio monitor mixing practice on M-Audio BX8 monitors showing that cranking volume induces rapid ear fatigue and auditory adaptation while barely audible playback exposes unintentionally loud channels. ([source](https://sound.stackexchange.com/questions/25900/what-is-the-best-volume-to-work-with-studio-monitors))
+
+### `AUDIO-092` — ear_training_monitoring (`PRIMARY`)
+- **DON'T:** NEVER leave an EQ boost or cut static while judging whether a frequency band sounds excessive or deficient in an instrument or mix.
+- **WHEN:** When auditioning narrow or broad frequency bands (such as 100 Hz, 500 Hz, or 1 kHz) to decide on corrective EQ moves.
+- **WHY:** Auditory adaptation rapidly acclimates your ears to a static tonal shift, causing the boost or cut to sound normal and masking whether the frequency is actually over- or under-represented unless you alternate between boosting and cutting.
+- **PROOF:** Dan Worrall's ear-training protocol in "The Magic Separation Trick All The Pros Use" requiring alternation between cuts and boosts so ears do not adapt and stop hearing changes. ([source](https://www.youtube.com/watch?v=KKAzSsTmdMY))
+
+### `AUDIO-095` — mastering_workflow (`PRIMARY`)
+- **DON'T:** DO NOT treat heavy mix-bus limiting, clipping, or OTT chains dialed in during your mixdown session as mastering simply because they hit release LUFS.
+- **WHEN:** When working digitally where mix bounces and final distributor masters share identical WAV sample rates and bit depths.
+- **WHY:** Because physical-format conversion barriers no longer enforce a separate mastering stage, calling an in-session -2 LUFS mix-bus chain "mastered" eliminates the fresh-ears temporal separation needed to verify whether the track is genuinely ready for release.
+- **PROOF:** Dan Worrall's mix-vs-master distinction in "How to (Maybe) Master Your Own Mixes" showing a mix bounced through three OTTs and two Pro-Ls at -2 LUFS integrated remains a mix until next-day fresh-ears review. ([source](https://www.youtube.com/watch?v=vgtB1lYMbTU))
+
+### `AUDIO-097` — mastering_workflow (`PRIMARY`)
+- **DON'T:** DO NOT bounce your own mix and attempt to master it on the same day in the same studio without stepping away until at least the next day.
+- **WHEN:** When self-mastering your own mix using the same monitors, room acoustics, and auditory system used during mixdown.
+- **WHY:** Monitoring through identical speakers and room acoustics with the same fatigued ears and brain supplies zero fresh perspective, leaving you deaf to balance and tonal errors that only become obvious on another day with fresh ears.
+- **PROOF:** Dan Worrall's self-mastering rule in "How to (Maybe) Master Your Own Mixes" stating that same-room/same-monitor self-mastering yields new perspective only on another day with fresh ears. ([source](https://www.youtube.com/watch?v=vgtB1lYMbTU))
 
 ### `AUDIO-032` — recording_contracts (`ENCYC`)
 - **DON'T:** DO NOT sign a 360 deal expecting to retain traditional recording-contract control over non-recorded artist income streams.

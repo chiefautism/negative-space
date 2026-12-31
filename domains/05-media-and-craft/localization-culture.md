@@ -1,9 +1,9 @@
-# Localization, Unicode & Culture (`62` constraints)
+# Localization, Unicode & Culture (`87` constraints)
 
 > Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (18)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `LOC-049` — machine_translation_invertibility (`PRIMARY`)
 - **DON'T:** NEVER use round-trip back-translation as an automated fidelity check or assume machine translation is mathematically invertible.
@@ -22,6 +22,48 @@
 - **WHEN:** Authoring, parsing, or validating linguistic interlinear morphemic glosses in documentation, corpora, or NLP datasets.
 - **WHY:** Under the Leipzig Glossing Rules, hyphens strictly align 1-to-1 with segmentable source morphemes while periods join multiple target gloss elements fused into a single source morpheme; violating hyphen parity or adding trailing dots on abbreviations corrupts morphological segmentation alignment.
 - **PROOF:** Leipzig Glossing Rules cited on Linguistics.SE ('Where this notation comes from and what it means'), contrasting 'am-ō' -> 'love-1P.SING.PRES' and 'çık-mak' -> 'come.out-INF' and flagging non-standard trailing periods like 'plr.'. ([source](https://linguistics.stackexchange.com/questions/28868/where-this-notation-comes-from-and-what-it-means))
+
+### `LOC-081` — courtroom_simultaneous_interpretation (`PRIMARY`)
+- **DON'T:** NEVER have an in-court interpreter re-translate recorded foreign-language video testimony live from scratch during jury deliberations without a fixed transcript or standardized rendering.
+- **WHEN:** When a foreign-language (Spanish) videotaped interview is played at trial via simultaneous oral interpretation and later replayed at the jury's request during deliberations.
+- **WHY:** Simultaneous oral interpretation of recorded audio/video is not deterministic across separate playbacks; during deliberations in Moreno v. State, the interpreter shifted the victim's Spanish statement from "after what happened" to "after that," introducing an evidentiary discrepancy into jury deliberations and prompting a defense accuracy objection.
+- **PROOF:** Moreno v. State, 553 S.E.2d 387, 251 Ga. App. 352 (Ga. Ct. App. 2001) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LOC-082` — legal_translation_harmless_error (`PRIMARY`)
+- **DON'T:** DO NOT expect minor lexical drift between an interpreter's trial translation and deliberation re-translation to win appellate reversal without demonstrating materiality.
+- **WHEN:** When appealing a Georgia trial court's decision to allow a jury to hear a slightly altered live re-translation of a recorded Spanish interview during deliberations.
+- **WHY:** Trial judges hold broad discretion over what evidence is admitted for jury review, and appellate courts affirm absent an abuse of discretion; the Georgia Court of Appeals held that changing "after what happened" to "after that" was not materially different and therefore not reversible error.
+- **PROOF:** Moreno v. State, 553 S.E.2d 387, 251 Ga. App. 352 (Ga. Ct. App. 2001) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LOC-083` — criminal_procedure_interpreter_entitlement (`PRIMARY`)
+- **DON'T:** DO NOT assume higher fluency in a non-English language legally entitles a criminal defendant to an interpreter throughout an entire proceeding under Texas Art. 38.30.
+- **WHEN:** When a Texas criminal defendant is more fluent in Spanish than English during a guilty-plea proceeding where the defendant demonstrates an ability to speak and understand English.
+- **WHY:** Tex. Code Crim. Proc. art. 38.30 mandates a sworn interpreter only when it is determined that the accused "does not understand and speak the English language"; under Flores v. State and Cantu v. State, greater fluency in Spanish alone does not trigger continuous interpreter entitlement if English comprehension is shown.
+- **PROOF:** Cantu v. State, 716 S.W.2d 688 (Tex. App. Corpus Christi 1986) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LOC-084` — criminal_plea_language_access (`PRIMARY`)
+- **DON'T:** DO NOT proceed through English plea questioning and admonishments without requesting translation if an interpreter is present on standby and full comprehension is lacking.
+- **WHEN:** When a trial court provides a standby interpreter at a plea hearing, instructs the accused to ask for interpretation whenever anything is unclear, translates the indictment on request, and conducts subsequent admonishments in English.
+- **WHY:** Once the court expressly invites the accused to request Spanish interpretation as needed, reads the indictment in Spanish upon request, and receives responsive answers to English plea admonishments without further translation requests, an appellate claim challenging the lack of an interpreter during the remainder of the proceedings fails.
+- **PROOF:** Cantu v. State, 716 S.W.2d 688 (Tex. App. Corpus Christi 1986) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LOC-085` — forensic_translation_audit (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on the written English trial transcript or assume appellate counsel will preserve interpreter-error claims without reviewing the original trial audio recording.
+- **WHEN:** When auditing or challenging the accuracy of courtroom interpretation of non-English (Hmong) witness testimony after a criminal jury conviction.
+- **WHY:** The written trial transcript preserves only the English output of the court interpreters rather than the source-language Hmong testimony, so three bilingual Hmong experts on remand had to examine both the audio tape and the transcript to identify translation problems—and appellate counsel omitted the issue on direct appeal, forcing the defendant to raise it in a pro se supplemental brief.
+- **PROOF:** State v. Her, 510 N.W.2d 218 (Minn. Ct. App. 1994) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LOC-086` — court_and_agency_interpreters (`PRIMARY`)
+- **DON'T:** NEVER rely on an inmate's native Spanish language alone to establish a right to an interpreter in a New York prison disciplinary hearing
+- **WHEN:** During New York Department of Correctional Services disciplinary proceedings and subsequent CPLR article 78 judicial review under 7 NYCRR 253.2 and 254.2 when institutional records mark the inmate as bilingual and staff testify to English-only communication
+- **WHY:** Under 7 NYCRR 253.2 and 254.2, an interpreter is legally mandated only when an inmate cannot understand English, not as a native-language accommodation. When a correction counselor testifies to communicating solely in English and prison records list the inmate as bilingual, the court finds sufficient English fluency to understand and knowledgeably participate, rejecting the procedural challenge and confirming the disciplinary determination.
+- **PROOF:** Rodriguez v. Murphy (N.Y. App. Div. June 23, 2005), citing 7 NYCRR 253.2, 254.2, Matter of Wan Zhang v. Murphy (1 AD3d 784), and Matter of Santiago v. Goord (253 AD2d 970) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LOC-087` — bilingual_educational_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT formulate an Individualized Education Program (IEP) or move for dismissal while leaving an ordered bilingual psychoeducational and speech/language evaluation unfunded or uncompleted
+- **WHEN:** When a public school district under the Individuals with Disabilities Education Act (IDEA, 20 U.S.C. § 1414(a)(2)(A)) is subject to an administrative Hearing Officer's Decision (HOD) ordering bilingual psychoeducational and speech/language evaluations
+- **WHY:** Failing to conduct a hearing-officer-ordered bilingual psychoeducational evaluation and subsequently failing to fund independent bilingual psychoeducational and speech/language evaluations under applicable reimbursement schedules (such as DCPS Superintendent's Directive 530.6) leaves the resulting IEP unsupported by full and appropriate evaluations under 20 U.S.C. § 1414(a)(2)(A). That evidentiary gap states a viable Free Appropriate Public Education (FAPE) denial claim under the IDEA, defeating the school district's motion to dismiss or for summary judgment.
+- **PROOF:** Flores ex rel. J.F. v. District of Columbia, 437 F. Supp. 2d 22 (D.D.C. June 15, 2006), Civil Action No. 05-653(RBW) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `LOC-001` — bidi_text_rendering (`ENCYC`)
 - **DON'T:** NEVER render right-to-left (RTL) scripts such as Hebrew, Arabic, Urdu, or Persian using a unidirectional left-to-right (LTR) text engine.
@@ -113,7 +155,7 @@
 - **WHY:** Only the first 128 Unicode code points match single-byte ASCII; all higher code points encode across two to four 8-bit code units, so byte-indexed truncation splits multi-byte sequences and corrupts characters.
 - **PROOF:** UTF-8 variable-width 1-to-4-byte encoding vs. 128-character ASCII compatibility subset. ([source](https://en.wikipedia.org/wiki/UTF-8))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (39)
 
 ### `LOC-050` — literary_register_adaptation (`PRIMARY`)
 - **DON'T:** NEVER flatten embedded liturgical or archaic language layers into uniform modern target prose when translating multi-register works.
@@ -162,6 +204,114 @@
 - **WHEN:** Debugging sense-selection errors in hybrid or rule-augmented machine translation pipelines between structurally distant languages like English and Japanese.
 - **WHY:** Syntactic trees constrain phrase boundaries and grammatical roles, not lexical polysemy; whenever meaning depends on discourse context or common-sense world knowledge, pure parse-tree rules cannot select the correct target sense without downstream semantic/pragmatic interpretation.
 - **PROOF:** Linguistics.SE MT architecture discussion ('Does translation software use syntactic trees?') explaining why parse trees cannot resolve semantic ambiguity without pragmatic context and world knowledge. ([source](https://linguistics.stackexchange.com/questions/6595/does-translation-software-use-syntactic-trees))
+
+### `LOC-063` — nmt_beam_search_decoding (`PRIMARY`)
+- **DON'T:** NEVER use a fixed-width beam size in left-to-right NMT decoding without score-adaptive candidate pruning.
+- **WHEN:** When decoding left-to-right neural machine translation outputs under latency or compute budgets.
+- **WHY:** A fixed candidate count wastes compute expanding hypotheses whose scores are much worse than the current best while dropping near-best hypotheses outside the top-k cutoff; simply increasing beam size slows decoding, whereas score-dependent variable candidate sizing prevents wasted expansion without quality loss.
+- **PROOF:** Beam Search Strategies for Neural Machine Translation (arXiv:1702.01806v2): variable score-dependent candidate sizing achieved up to 43% decoder speedup on German-English and Chinese-English without losing translation quality. ([source](http://arxiv.org/abs/1702.01806v2))
+
+### `LOC-064` — mt_evaluation_corpus_sampling (`PRIMARY`)
+- **DON'T:** NEVER evaluate MT system robustness using only random corpus samples without explicit style-guide taxonomy coverage.
+- **WHEN:** When benchmarking large-scale MT systems under a fixed evaluation segment budget across locale conventions.
+- **WHY:** Random samples inherit the distributional artifacts of how the corpus was assembled rather than spanning rule-governed conventions (terminology, punctuation, currency formatting) and context-dependent phenomena (tone, honorifics, document-level coherence), causing evaluations to miss rare categories, fail to recover true system rankings, or signal differences where none exist.
+- **PROOF:** TACTICS: Taxonomy-Aware Intelligent Corpus Sampling for Machine Translation (arXiv:2609.17956v3): random sampling failed to guarantee coverage across rule-governed and contextual phenomena across four translation directions. ([source](http://arxiv.org/abs/2609.17956v3))
+
+### `LOC-065` — mt_benchmark_subset_selection (`PRIMARY`)
+- **DON'T:** DO NOT rely on lexical or embedding-based subset selection alone when sampling MT evaluation sets for rare categories.
+- **WHEN:** When curating a fixed-budget MT evaluation subset intended to cover rare linguistic categories and document coherence.
+- **WHY:** Lexical and embedding-based selectors optimize surface or semantic diversity without targeting explicit locale style-guide taxonomy categories, underrepresenting rare rule-governed and contextual edge cases that actually separate MT systems in production.
+- **PROOF:** TACTICS: Taxonomy-Aware Intelligent Corpus Sampling for Machine Translation (arXiv:2609.17956v3): taxonomy-aware optimization outperformed both lexical and embedding-based selection on rare-category coverage across four directions. ([source](http://arxiv.org/abs/2609.17956v3))
+
+### `LOC-066` — mt_stale_preference_dpo (`PRIMARY`)
+- **DON'T:** NEVER run standard DPO on legacy human post-edits from an older MT model after upgrading to a stronger base model.
+- **WHEN:** When aligning an upgraded MT model using historical post-edits generated from a weaker predecessor system.
+- **WHY:** Under the Stale Preference problem, the newer base model may already surpass the legacy post-edits; standard sequence-level DPO increases the likelihood of inferior legacy post-edits, erodes existing model quality, and lacks the per-token control needed to fix localized translation errors.
+- **PROOF:** StalePO: Anchored Token-Level Preference Optimization using Legacy Post-Edits in Machine Translation (arXiv:2609.16340v1): standard DPO degrades upgraded models on English-to-Hindi and English-to-Turkish localization data under the Stale Preference problem. ([source](http://arxiv.org/abs/2609.16340v1))
+
+### `LOC-067` — mt_stalepo_ablation_coupling (`PRIMARY`)
+- **DON'T:** DO NOT apply downward likelihood movement, base-response anchoring, or token-level KL penalties in isolation on stale MT post-edits.
+- **WHEN:** When optimizing an MT policy using legacy human post-edits where fresh preference collection is prohibitively expensive.
+- **WHY:** Ablations demonstrate that each mechanism in isolation leaves model performance indistinguishable from the base model; downward likelihood movement on both responses, anchoring to the policy's own base response, and token-level KL constraints are jointly necessary to convert stale feedback into style and fluency gains.
+- **PROOF:** StalePO (arXiv:2609.16340v1): isolated ablations are indistinguishable from the base model, whereas combining all three increases segments passing all LLM-as-judge MQM checks by 14.9 pp (En-Hi) and 4.6 pp (En-Tr), and human checks by 13.8 pp (En-Hi). ([source](http://arxiv.org/abs/2609.16340v1))
+
+### `LOC-068` — smt_divergent_word_order (`PRIMARY`)
+- **DON'T:** DO NOT train hierarchical SMT baselines without semantically enriched target-side syntactic tags on divergent-order pairs.
+- **WHEN:** When building statistical machine translation systems for low-resource languages with word order differing from English.
+- **WHY:** Linguistically naive phrase or hierarchical models (such as Hiero) lack joint syntactic and semantic constraints on the target side, preventing accurate structural reordering and sense selection across divergent word-order language pairs.
+- **PROOF:** Semantically-Informed Syntactic Machine Translation: A Tree-Grafting Approach (arXiv:1409.7085v1): linguistically naive Hiero baseline significantly trailed semantically-informed syntactic tree-grafting on the NIST 2009 Urdu-English task. ([source](http://arxiv.org/abs/1409.7085v1))
+
+### `LOC-069` — mt_discourse_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT omit Rhetorical Structure Theory (RST) parse-tree nuclearity from MT evaluation metrics when targeting human correlation.
+- **WHEN:** When developing or combining automatic MT evaluation metrics for segment-level and system-level alignment with human judgments.
+- **WHY:** Existing lexical and sentence-level MT metrics miss sentence-level discourse structure; evaluating RST parse-tree similarity via all-subtree kernels shows discourse structure provides complementary signal, and nuclearity carries stronger quality signal than relation type alone.
+- **PROOF:** Discourse Structure in Machine Translation Evaluation (arXiv:1710.01504v1): combining RST all-subtree kernels improved human judgment correlation across metrics (supporting WMT-14 winner DiscoTKparty), with nuclearity proving more useful than relation type. ([source](http://arxiv.org/abs/1710.01504v1))
+
+### `LOC-070` — slavic_long_distance_agreement (`PRIMARY`)
+- **DON'T:** NEVER use pure phrase-based SMT for morphologically rich Slavic languages when long-distance agreement is required.
+- **WHEN:** When translating from English into morphologically rich Slavic languages such as Croatian with sentence-level agreement dependencies.
+- **WHY:** Pure phrase-based SMT only models short phrase-level dependencies and breaks down on long-distance sentence-level morphological agreement, producing more than double the errors of neural MT; additionally, evaluation requires a Slavic-tailored MQM taxonomy rather than generic error categories.
+- **PROOF:** Quantitative Fine-Grained Human Evaluation of Machine Translation Systems: a Case Study on English to Croatian (arXiv:1802.01451v1): NMT reduced pure phrase-based SMT MQM errors by 54%, with phrase-based SMT specifically failing on long-distance sentence-level agreement. ([source](http://arxiv.org/abs/1802.01451v1))
+
+### `LOC-071` — nmt_adversarial_keyword_injection (`PRIMARY`)
+- **DON'T:** NEVER assume preserved source-sentence semantic similarity protects NMT models from targeted output keyword injection.
+- **WHEN:** When running neural machine translation models on untrusted external inputs without adversarial robustness defenses.
+- **WHY:** Adversaries can solve a joint optimization combining an adversarial loss and a source-similarity loss via gradient projection in embedding space, crafting minor input perturbations that preserve source-domain similarity while forcing a predefined target keyword into the translated output.
+- **PROOF:** Targeted Adversarial Attacks against Neural Machine Translation (arXiv:2303.01068v1): embedding-space gradient projection injected predefined keywords into >75% of translations while preserving source similarity, outperforming Seq2Sick. ([source](http://arxiv.org/abs/2303.01068v1))
+
+### `LOC-072` — llm_domain_terminology_post_editing (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on MT from scratch or unguided automatic post-editing with LLMs for specialized technical terminology.
+- **WHEN:** When translating specialized technical domains with LLMs where consistent domain terminology is mandatory.
+- **WHY:** Even state-of-the-art pre-trained LLMs make domain terminology and translation errors at inference time; without first-pass human error markings paired with retrieved post-edited translation memory (PE-TM) examples, unguided automatic post-editing fails to focus corrections on the actual erroneous terms.
+- **PROOF:** Prompting Large Language Models with Human Error Markings for Self-Correcting Machine Translation (arXiv:2406.02267v1): prompting LLMs with human-marked errors plus retrieved PE-TM examples consistently beat both automatic PE (APE) and MT from scratch. ([source](http://arxiv.org/abs/2406.02267v1))
+
+### `LOC-073` — unicode_homograph_attack_detection (`PRIMARY`)
+- **DON'T:** NEVER classify visual Unicode homograph domain attacks using only single-character Structural Similarity Index (SSIM) features.
+- **WHEN:** When building automated detection systems to identify visually forged internationalized homograph domain names.
+- **WHY:** Evaluating single-character visual similarity in isolation misses multi-character sequential patterns across the domain string, resulting in higher false-positive rates and lower detection accuracy than combining single-character SSIM with character N-gram sequence features in an ensemble model.
+- **PROOF:** Improving Homograph Attack Classification (arXiv:2009.08006v1): augmenting Thao et al. (IFIP SEC'19) single-character SSIM features with 199 N-gram features via ensemble learning improved accuracy by 1.81% and cut false-positive rate by 2.15%. ([source](http://arxiv.org/abs/2009.08006v1))
+
+### `LOC-074` — language_variety_disambiguation (`PRIMARY`)
+- **DON'T:** NEVER collapse national or closely related language varieties into a single undifferentiated MT target class.
+- **WHEN:** When translating into national dialects or standardized varieties such as European/Brazilian Portuguese, European/Canadian French, Croatian/Serbian, or Indonesian/Malay.
+- **WHY:** Treating distinct language varieties as a single class forces the model to conflate divergent spelling, lexical, and grammatical conventions, producing inconsistent mixed-variety outputs; varieties must be distinguished explicitly as separate tasks within a shared-representation multilingual setup.
+- **PROOF:** Neural Machine Translation into Language Varieties (arXiv:1811.01064v1): showed commercial MT systems mix varieties when modeling them as one class, whereas distinct variety modeling in shared multilingual training improved BLEU across pt-PT/pt-BR, fr-FR/fr-CA, hr/sr, and id/ms. ([source](http://arxiv.org/abs/1811.01064v1))
+
+### `LOC-075` — interactive_nmt_online_adaptation (`PRIMARY`)
+- **DON'T:** DO NOT deploy NMT models in static offline mode for interactive human post-editing in specialized domains like patents.
+- **WHEN:** When integrating NMT into interactive computer-assisted translation workflows where post-editors repeatedly correct domain texts.
+- **WHY:** A static NMT model fails to incorporate immediate user corrections across consecutive segments, forcing post-editors to repeatedly fix the same domain-specific errors and resulting in significantly higher human effort (hTER, hBLEU, KSMR) and worse alignment with professional translations.
+- **PROOF:** A User-Study on Online Adaptation of Neural Machine Translation to Human Post-Edits (arXiv:1712.04853v3): 29-subject patent study (~4,500 interactions) proved online adaptation significantly reduced hTER, hBLEU, and KSMR effort and improved BLEU/TER over static NMT. ([source](http://arxiv.org/abs/1712.04853v3))
+
+### `LOC-076` — low_resource_distant_pair_ape (`PRIMARY`)
+- **DON'T:** NEVER rely exclusively on unadapted zero-shot or pivot NMT outputs for under-resourced, distant non-English language pairs.
+- **WHEN:** When translating low-resource, non-English-centric distant language pairs in specific genres such as Arabic-to-Japanese news.
+- **WHY:** Domain-agnostic zero-shot and pivot translation models suffer quality degradation on distant, under-resourced pairs lacking large direct parallel corpora; adapting their outputs via automatic post-editing (APE) trained on a smaller direct domain parallel corpus is necessary to close the quality gap.
+- **PROOF:** Simple Automatic Post-editing for Arabic-Japanese Machine Translation (arXiv:1907.06210v1): domain/genre-agnostic zero-shot and pivoting baselines lagged well-supported pairs on Arabic news to Japanese until adapted with direct parallel data via simple APE. ([source](http://arxiv.org/abs/1907.06210v1))
+
+### `LOC-077` — nmt_encoder_representation_analysis (`PRIMARY`)
+- **DON'T:** DO NOT assume Transformer NMT encoders outperform recurrent NMT encoders on syntactic structure representation solely because they capture stronger lexical semantics.
+- **WHEN:** Selecting between Transformer and recurrent NMT architectures or probing encoder hidden states for syntactic vs. lexical properties
+- **WHY:** Lexical semantic clustering in Transformer encoder hidden states does not automatically translate into superior syntactic representation; relying on Transformer encoders under the assumption of uniform syntactic superiority risks mischaracterizing or under-capturing underlying syntactic structure compared to recurrent encoders.
+- **PROOF:** An Intrinsic Nearest Neighbor Analysis of Neural Machine Translation Architectures (arXiv:1907.03885v1): intrinsic nearest-neighbor evaluation of encoder hidden states against word embeddings, WordNet entries, and syntactic structures showed Transformers are superior at lexical semantics but not necessarily better at capturing underlying syntax. ([source](http://arxiv.org/abs/1907.03885v1))
+
+### `LOC-078` — rnn_encoder_directional_asymmetry (`PRIMARY`)
+- **DON'T:** DO NOT treat forward and backward recurrent NMT encoder layers as symmetric sources for word semantics versus contextual features.
+- **WHEN:** Extracting, probing, or pooling hidden states from a bidirectional/recurrent NMT encoder for lexical semantic vs. contextual representations
+- **WHY:** Forward and backward recurrent layers specialize asymmetrically during NMT encoding—the backward layer retains stronger word-level semantic alignment while the forward layer encodes broader context—so pooling them blindly or tapping the forward layer for word semantics degrades semantic signal fidelity.
+- **PROOF:** An Intrinsic Nearest Neighbor Analysis of Neural Machine Translation Architectures (arXiv:1907.03885v1): nearest-neighbor inspection of recurrent encoder hidden states found that the backward recurrent layer learns more about word semantics whereas the forward recurrent layer encodes more context. ([source](http://arxiv.org/abs/1907.03885v1))
+
+### `LOC-079` — specialized_domain_llm_translation (`PRIMARY`)
+- **DON'T:** DO NOT deploy baseline LLMs for specialized medical machine translation on the assumption that high-resource general-domain MT performance transfers over.
+- **WHEN:** Evaluating or deploying general-purpose baseline LLMs instead of standard NMT models for specialized-domain (e.g., medical) translation workloads
+- **WHY:** Although baseline LLMs perform strongly on high-resource language pairs and general domains, they lose accuracy in specialized domains where domain-specific phrasing and strict terminology consistency are required, causing them to underperform standard NMT baselines.
+- **PROOF:** Instruction-tuned Large Language Models for Machine Translation in the Medical Domain (arXiv:2408.16440v2): empirical comparison reports that in specialized domains such as medical translation, baseline LLMs exhibit lower performance than standard neural machine translation models. ([source](http://arxiv.org/abs/2408.16440v2))
+
+### `LOC-080` — medical_terminology_instruction_tuning (`PRIMARY`)
+- **DON'T:** DO NOT fine-tune or run LLMs on medical translation without injecting specialized medical dictionary terminology into instruction-formatted training data.
+- **WHEN:** Adapting LLMs for specialized medical translation where consistent rendering of domain terminology is required by translators, researchers, or end users
+- **WHY:** Terminology consistency is critical in specialized domains and baseline LLMs lack sufficient grounding in domain lexicons; omitting dictionary-derived terminology from instruction-formatted fine-tuning datasets leaves translation quality and terminology consistency significantly below terminology-tuned instruction LLMs.
+- **PROOF:** Instruction-tuned Large Language Models for Machine Translation in the Medical Domain (arXiv:2408.16440v2): introducing terminology from specialized medical dictionaries into instruction-formatted fine-tuning datasets yields instruction-tuned LLMs that significantly outperform baseline LLMs on automatic metrics. ([source](http://arxiv.org/abs/2408.16440v2))
 
 ### `LOC-016` — date_time_localization (`ENCYC`)
 - **DON'T:** DO NOT serialize cross-border protocol dates using regional notations or legacy RFC 822 email strings instead of ISO 8601 / RFC 3339.

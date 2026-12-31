@@ -1,9 +1,9 @@
-# Food Safety, Agriculture & Ecology (`72` constraints)
+# Food Safety, Agriculture & Ecology (`106` constraints)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
 
 ### `AGRI-001` — appliance-thermodynamics (`PRIMARY`)
 - **DON'T:** DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
@@ -101,6 +101,132 @@
 - **WHY:** Ice crystal expansion ruptures plant cell walls, releasing trapped water upon thawing; unthawed pieces quench pan temperature while squeezed/unsqueezed leafy greens release excess moisture that boils/steams the pan and halts Maillard browning for everything added with or after them.
 - **PROOF:** "What are some good ways to treat frozen vegetables such that they behave like fresh vegetables when stir frying them?" explains: 'half frozen vegetables will cool your pan too much... Water expands when it freezes, rupturing cell walls... On the rare occasions I use frozen spinach I will squeeze the hell out of it after thawing as it's water-logged... Water is the enemy of getting color... You want the vegetables to be mostly cooked by the time you put the spinach in as the water will put an end to any browning.' ([source](https://cooking.stackexchange.com/a/97019))
 
+### `AGRI-073` — foodborne_illness_causation (`PRIMARY`)
+- **DON'T:** NEVER rely on subjective off-taste reports alone to establish foodborne illness causation when prior 48-hour poultry exposures, conflicting symptom-onset timelines, or normal clinical lab panels exist
+- **WHEN:** Investigating or litigating acute gastrointestinal illness attributed to a specific restaurant meal within 48 hours of consuming other potentially high-risk meats or poultry
+- **WHY:** Inconsistent onset timelines combined with unexcluded prior high-risk meals (e.g., turkey or chicken within 24-48 hours), preexisting inflammatory comorbidities, and normal emergency-room bloodwork break the causal chain and defeat plaintiff proof of foodborne causation at trial.
+- **PROOF:** Greenup v. Roosevelt (La. Ct. App., Mar. 20, 2019): plaintiff claimed illness after three bites of weird-tasting potato salad, but contradictory onset testimony (evening vs. 4-5 p.m.), prior turkey sandwich and chicken breast meals, and normal Touro ER lab panels resulted in involuntary dismissal with prejudice. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-074` — herbicide_volatilization_drift (`PRIMARY`)
+- **DON'T:** NEVER assume avoiding direct overspray prevents broadleaf crop injury when applying dicamba-based herbicides such as Banvel or Marksman near fruits or vegetables
+- **WHEN:** Applying plant-growth-regulator herbicides containing dicamba near broadleaf fruit or vegetable farms under warm temperatures or wind
+- **WHY:** High temperatures, wind, and application mechanics drive two distinct off-target escape vectors—physical droplet spray drift during application and post-application volatilization—causing dicamba to contact neighboring broadleaf crops and induce leaf cupping plus stem curling and twisting.
+- **PROOF:** Kleiss v. Cassida, 297 Ill. App. 3d 165, 696 N.E.2d 1271 (Ill. App. Ct. 1998): spraying dicamba herbicides (Banvel and Marksman) on neighboring fields damaged 185 acres of grain, fruit, and vegetable crops via off-target leaf cupping and stem curling/twisting. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-075` — gmo_supply_chain_segregation (`PRIMARY`)
+- **DON'T:** NEVER release or distribute a restricted genetically modified crop trait into open seed and grain channels without closed-loop physical segregation
+- **WHEN:** Commercializing or planting genetically modified grain varieties in commodity agricultural regions sharing elevators, transport, or pollination corridors
+- **WHY:** Once unsegregated GM grain enters commingled bulk handling and storage infrastructure, it contaminates the aggregate national commodity supply, depressing baseline market prices and imposing systemic testing, segregation, and handling costs on growers who never planted the trait.
+- **PROOF:** In re StarLink Corn Products Liability Litigation, 212 F. Supp. 2d 828, MDL No. 1403 (N.D. Ill. 2002): dissemination of GM StarLink corn by Aventis CropScience and Garst Seed contaminated the entire U.S. corn supply, triggering 15 consolidated MDL lawsuits by non-StarLink growers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-076` — rte_meat_post_lethality_contamination (`PRIMARY`)
+- **DON'T:** NEVER treat supplier pre-cooked ready-to-eat meats as immune from facility-level pathogenic bacterial contamination during downstream unpacking, glazing, and repackaging
+- **WHEN:** Operating post-cook processing lines that unpack pre-cooked hams or turkey products, apply glazes via shared conveyor equipment, and repackage for freezing
+- **WHY:** Even when incoming meats arrive fully cooked from suppliers, post-lethality exposure on shared conveyor and glazing surfaces creates a cross-contamination vector capable of seeding pathogenic bacteria across multiple consecutive production runs before freezing.
+- **PROOF:** HoneyBaked Foods, Inc. v. Affiliated FM Insurance Co., 757 F. Supp. 2d 738 (N.D. Ohio 2010): cooked spiral-sliced hams and turkey breasts unpacked, glazed on a conveyor system, repackaged, and frozen tested positive for pathogenic bacteria across multiple runs, causing roughly $8 million in losses. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-077` — food_contamination_insurance_exclusions (`PRIMARY`)
+- **DON'T:** NEVER rely on a standard all-risk commercial property insurance policy to indemnify food-processing production losses caused by pathogenic bacterial contamination
+- **WHEN:** Structuring risk transfer or commercial property coverage for meat, poultry, or ready-to-eat food manufacturing facilities
+- **WHY:** Despite the broad "all-risk" label, embedded contamination exclusions in commercial property policies can strip coverage for the entire multi-million-dollar loss from ruined production runs unless specialized contamination or recall coverage is separately secured.
+- **PROOF:** HoneyBaked Foods, Inc. v. Affiliated FM Insurance Co., 757 F. Supp. 2d 738 (N.D. Ohio 2010): insurer Affiliated FM denied HoneyBaked's ~$8 million bacterial-contamination loss under policy exclusions, and the federal court granted summary judgment in part for the insurer. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-078` — pesticide_drift_statutory_notice (`PRIMARY`)
+- **DON'T:** NEVER file a civil crop-damage lawsuit over agricultural chemical drift without first serving strict statutory notice by certified mail where required by state pesticide law
+- **WHEN:** Seeking civil property damages for off-target agricultural herbicide drift in jurisdictions with statutory pesticide-damage notice prerequisites
+- **WHY:** Courts enforce statutory certified-mail notice mandates strictly even when the plaintiff pleads a general civil property-damage claim rather than an administrative enforcement action under the agricultural code, resulting in complete dismissal regardless of underlying drift merits.
+- **PROOF:** Laufer v. Doe, 2020 ND 159 (N.D. July 22, 2020): North Dakota Supreme Court affirmed dismissal of a farmer's herbicide-drift property-damage suit because he failed to notify the applicator by certified mail under N.D.C.C. § 4.1-33-18(1). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-079` — aerial_applicator_drift_coverage (`PRIMARY`)
+- **DON'T:** NEVER assume deleting specific exclusions from an aerial crop-dusting insurance policy narrows remaining chemical-drift exclusions or guarantees state-mandated drift coverage
+- **WHEN:** Procuring or reviewing aircraft chemical-applicator liability policies filed with state agriculture departments to satisfy statutory drift-coverage licensing requirements
+- **WHY:** Removing unrelated policy exclusions does not contract the plain scope of a surviving chemical-drift exclusion; even when the policy was accepted for commercial crop-dusting licensing, the surviving exclusion still bars indemnification when off-target drift damages third-party crops.
+- **PROOF:** Ryan v. Mountain States Helicopter, Inc., 107 Idaho 150, 686 P.2d 95 (Idaho Ct. App. 1984): appellate court vacated summary judgment for the aerial applicator, holding that deleting certain policy exclusions left a remaining exclusion intact and chemical-drift damage uncovered despite Idaho licensing proof-of-insurance rules. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-080` — pesticide_warehouse_fire_remediation_liability (`PRIMARY`)
+- **DON'T:** NEVER rely on upstream pesticide manufacturers or wholesale distributors as a financial backstop for soil and groundwater remediation after an insolvent retailer warehouse fire
+- **WHEN:** Regulating retail agricultural chemical storage facilities or allocating emergency environmental cleanup liability when a dealer holds insufficient assets or insurance
+- **WHY:** Fire at an agricultural retail warehouse releases stored pesticides into air, soil, and groundwater, and when the retailer is financially unable to remediate, statutory cost-recovery claims against upstream manufacturers and distributors fail and are enjoined, stranding remediation costs with public agencies.
+- **PROOF:** Tessman Seed & Chemical Co. v. State (Minn. Ct. App. Mar. 26, 1991): after a fire at Lund's Farmer Seed and Nursery caused $470,000 in pesticide cleanup costs and the retailer could not pay, the court permanently enjoined the State from recovering remediation costs or penalties from five manufacturers and one distributor under Minn.Stat. § 18B.01, subd. 23. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-081` — legacy_orchard_land_conversion (`PRIMARY`)
+- **DON'T:** NEVER convert former commercial fruit-orchard acreage into residential housing without comprehensive pre-development environmental soil testing and remediation
+- **WHEN:** Developing, subdividing, or permitting residential neighborhoods on land with historical mid-twentieth-century commercial orchard operations
+- **WHY:** Historical orchard pesticide and chemical residues persist in surface and subsurface soils for decades after agricultural operations cease, exposing residential developers, intervening landowners, and approving municipalities to toxic-tort and environmental cleanup litigation once homes are occupied.
+- **PROOF:** Bonnieview Homeowners Ass'n v. Woodmont Builders, L.L.C., 655 F. Supp. 2d 473 (D.N.J. 2009): residential subdivision built on land where a fruit orchard operated in the mid-twentieth century suffered persistent environmental contamination, triggering multi-party federal litigation by homeowners against builders, prior owners, and the township. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-082` — seed_treatment_visual_contrast_safety (`PRIMARY`)
+- **DON'T:** NEVER formulate a hopper-box seed-treatment pesticide in a color matching regional soils where applicators handle treated seed directly during planting
+- **WHEN:** Designing dry or hopper-box agricultural seed-treatment formulations poured onto seeds at the planter box immediately before field planting
+- **WHY:** Matching local soil coloration defeats human visual hazard detection on bare skin and clothing during field refilling, preventing applicators from recognizing dermal contamination or washing off toxic residue promptly even when label warnings mandate protective gear.
+- **PROOF:** Wuebker v. Wilbur-Ellis Co., 418 F.3d 883 (8th Cir. 2005): farmer became seriously ill after applying Agrox Premiere hopper-box seed treatment whose coloration matched local soil, preventing users from distinguishing toxic pesticide from dirt on their skin. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-083` — fifra_tort_preemption_limits (`PRIMARY`)
+- **DON'T:** NEVER assume FIFRA labeling approval, EPA coloration-rule compliance, or an applicator's failure to wear label-mandated PPE preempts state-law defective-design pesticide claims
+- **WHEN:** Assessing product-liability exposure for EPA-registered seed-treatment pesticides whose physical formulation creates non-label safety hazards
+- **WHY:** Federal preemption under FIFRA and 40 C.F.R. § 153.155(b) shields compliant labeling requirements rather than physical product-design defects such as soil-matching dye choice, leaving manufacturers exposed to state-law design-defect, implied-warranty, and recklessness suits even when users omit mandated PPE.
+- **PROOF:** Wuebker v. Wilbur-Ellis Co., 418 F.3d 883 (8th Cir. 2005): Eighth Circuit reversed summary judgment for the manufacturer, holding that FIFRA (7 U.S.C. §§ 136-136y) and EPA regulation 40 C.F.R. § 153.155(b) did not preempt state-law defective-design, implied-warranty, and recklessness claims despite the plaintiff's failure to wear label-instructed protective gear. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-084` — foodservice_salmonella_liability (`PRIMARY`)
+- **DON'T:** DO NOT prepare or serve stuffed bell peppers without rigorous Salmonella contamination safeguards across restaurant food preparation.
+- **WHEN:** When commercial restaurants prepare and serve multi-ingredient stuffed produce dishes such as stuffed bell peppers to patrons.
+- **WHY:** Salmonella contamination in prepared stuffed bell peppers triggers next-day gastrointestinal illness (nausea, stomach cramps, diarrhea, vomiting, fever) across multiple patrons, leading to outbreak litigation, settlements, and affirmed general and special damages awards against the restaurant and its reinsurer.
+- **PROOF:** Mayeux v. ROCKY & CARLO, INC., 984 So.2d 177 (La. Ct. App. Apr. 23, 2008), No. 2007-CA-0687 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-085` — foodborne_litigation_causation (`PRIMARY`)
+- **DON'T:** NEVER assume post-outbreak surgical events such as an appendectomy will be compensated as Salmonella-linked damages without persuading the trial court of causation.
+- **WHEN:** During tort damages adjudication and appellate review following a restaurant-linked Salmonella outbreak.
+- **WHY:** Appellate courts review trial-court general and special damages awards for error or abuse of discretion, affirming bounded awards even when an injured patron appeals claiming a subsequent appendectomy was causally connected to the Salmonella poisoning.
+- **PROOF:** Mayeux v. ROCKY & CARLO, INC., 984 So.2d 177 (La. Ct. App. Apr. 23, 2008) (affirming trial court general and special damages despite plaintiff's appendectomy causation appeal) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-086` — structural_pesticide_application (`PRIMARY`)
+- **DON'T:** NEVER openly spray toxic structural or termite pesticide chemicals onto interior environmental surfaces or uncontained exterior portions of a dwelling.
+- **WHEN:** When licensed termite and pest-control operators treat residential buildings under Federal, Maryland, or West Virginia pesticide laws.
+- **WHY:** Openly spraying toxic pesticides onto interior environmental surfaces and exterior building portions violates federal and state pesticide laws, permanently destroys the structure's suitability as a residential dwelling, ruins interior personal property, and exposes occupants to serious health hazards.
+- **PROOF:** Bentz v. Mutual Fire, Marine & Inland Insurance Co., 83 Md. App. 524, 575 A.2d 795 (Md. Ct. Spec. App. June 29, 1990) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-087` — pest_control_agency_oversight (`PRIMARY`)
+- **DON'T:** DO NOT delegate pre-move-in or repeat residential pesticide treatments to agents without verifying full statutory compliance on every application visit.
+- **WHEN:** When a licensed pest-control company sends an agent to treat a newly purchased residence immediately before occupancy and during follow-up visits.
+- **WHY:** Negligent or reckless pre-occupancy spraying by an agent followed by repeat chemical applications permanently contaminates the premises before move-in, destroys personal possessions subsequently placed inside, and embroils the pest-control operator and insurers in declaratory-judgment coverage litigation.
+- **PROOF:** Bentz v. Mutual Fire, Marine & Inland Insurance Co., 83 Md. App. 524, 575 A.2d 795 (Md. Ct. Spec. App. June 29, 1990) (applications on June 17, 1982 and April 6, 1983 by agent Ricky French) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-088` — agricultural_pesticide_labor_compliance (`PRIMARY`)
+- **DON'T:** NEVER employ 10- and 11-year-old hand harvesters on short-season crops treated with Captan or Benomyl without submitting objective no-adverse-effect data.
+- **WHEN:** When berry growers or agricultural employers seek FLSA short-season hand-harvesting waivers under 29 U.S.C.A. § 213(c)(4)(A) on pesticide-treated fields.
+- **WHY:** Although FLSA amendments barred virtually all agricultural employment under age 12 and later permitted narrow short-season waivers, 29 U.S.C.A. § 213(c)(4)(A)(iii) strictly conditions any waiver on applicant-submitted objective data proving to the Secretary of Labor that the exact type and level of pesticides like Captan and Benomyl will not adversely affect the children's health and well-being.
+- **PROOF:** Washington State Farm Bureau v. Marshall, U.S. Court of Appeals for the Ninth Circuit (Aug. 13, 1980), construing 29 U.S.C.A. § 213(c)(4)(A)(iii) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-089` — pesticide_regulatory_deference (`PRIMARY`)
+- **DON'T:** DO NOT rely on federal district-court injunctions to override the Secretary of Labor's pesticide-safety rules for child agricultural harvesting waivers.
+- **WHEN:** When agricultural associations challenge Labor Department rules blocking waivers for children harvesting crops treated with Captan and Benomyl.
+- **WHY:** Appellate courts reverse permanent injunctions invalidating the Secretary of Labor's implementing rules when the district court relies on erroneous legal conclusions and improperly substitutes its judgment for the Secretary's statutory safety assessment, constituting an abuse of discretion.
+- **PROOF:** Washington State Farm Bureau v. Marshall, U.S. Court of Appeals for the Ninth Circuit (Aug. 13, 1980) (reversing permanent injunction for Washington and Oregon berry growers) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-090` — seafood_chemical_adulteration (`PRIMARY`)
+- **DON'T:** DO NOT assume persistent environmental DDT and dieldrin residues in wild-caught smoked fish fall outside FDCA section 201(s) food-additive enforcement.
+- **WHEN:** When commercial fish processors smoke or distribute Great Lakes chubs containing environmental residues of DDT and dieldrin.
+- **WHY:** Federal enforcement under the Federal Food, Drug, and Cosmetic Act treats DDT and dieldrin residues in smoked chubs as raising statutory "food additive" liability under section 201(s), placing Great Lakes fish harvests under statutory adulteration exposure and potential elimination from the food supply.
+- **PROOF:** United States v. Ewig Bros. Co., Inc. and United States v. Vita Food Products of Illinois, Inc., 502 F.2d 715 (7th Cir. Aug. 28, 1974) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-091` — fishery_supply_chain_risk (`PRIMARY`)
+- **DON'T:** NEVER base a commercial fish-processing supply chain on Great Lakes chubs without accounting for basin-wide DDT and dieldrin adulteration exposure.
+- **WHEN:** When sourcing freshwater fish from regional basins impacted by persistent organochlorine contamination for interstate food distribution.
+- **WHY:** Because environmental DDT and dieldrin accumulate across the entire regional watershed, statutory adulteration classification threatens not merely isolated lots but all Great Lakes fish with sweeping administrative authority to remove the entire regional catch from the food supply.
+- **PROOF:** United States v. Ewig Bros. Co., Inc. and United States v. Vita Food Products of Illinois, Inc., 502 F.2d 715 (7th Cir. Aug. 28, 1974), Nos. 73-1008, 73-1454 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-092` — poultry_salmonella_quarantine (`PRIMARY`)
+- **DON'T:** DO NOT assume uninfected healthy eggs across affiliated poultry farms are exempt from USDA APHIS restrictions once Salmonella infestation is suspected.
+- **WHEN:** When multi-farm egg producers face USDA APHIS communicable-disease suspicion of selling Salmonella-infested eggs.
+- **WHY:** USDA APHIS regulations enacted to prevent the spread of communicable diseases in poultry impose movement restrictions and egg diversion even on healthy eggs across multiple company farms (such as three Rose Acre Indiana facilities), disrupting normal table-egg marketing across unaffected flocks.
+- **PROOF:** Rose Acre Farms, Inc. v. United States, U.S. Court of Federal Claims (Feb. 22, 2007) (three Indiana farms restricted under USDA APHIS Salmonella regulations) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AGRI-093` — agricultural_takings_liability (`PRIMARY`)
+- **DON'T:** DO NOT treat USDA APHIS Salmonella egg-diversion mandates as automatically compensable Fifth Amendment regulatory takings without proving severe Penn Central impact.
+- **WHEN:** When poultry producers sue the United States for multi-million-dollar losses ($6M+ claimed) caused by federal Salmonella egg-diversion regulations.
+- **WHY:** The Federal Circuit reversed a plaintiff takings victory and required rigorous determination of actual economic impact balanced against public vs. private interests under Penn Central, leaving egg producers exposed to uncompensated diversion losses where the government establishes minimal net loss or valid public-health police-power action.
+- **PROOF:** Rose Acre Farms, Inc. v. United States, 53 Fed.Cl. 504 (2002), 55 Fed.Cl. 643 (2003), rev'd, 373 F.3d 1177 (Fed. Cir. 2004), on remand Fed. Cl. (Feb. 22, 2007) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
 ### `AGRI-002` — aquatic_ecology (`ENCYC`)
 - **DON'T:** DO NOT discharge uncontrolled agricultural fertilizer runoff, sewage, or industrial nutrient wastewater into watersheds draining into rivers or lakes.
 - **WHEN:** Applying crop fertilizers or discharging sewage/industrial effluent in catchments subject to rain runoff into freshwater or coastal water bodies.
@@ -161,7 +287,7 @@
 - **WHY:** Because microbial thermal death scales logarithmically with temperature, even a small drop in cooking temperature leaves orders-of-magnitude more viable bacterial cells surviving in the finished food.
 - **PROOF:** Wikipedia (Danger zone (food safety)): "A logarithmic relationship exists between microbial cell death and temperature, so a small decrease of cooking temperature can result in considerable numbers of cells surviving the process." ([source](https://en.wikipedia.org/wiki/Danger_zone_%28food_safety%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (57)
 
 ### `AGRI-029` — cookware-maintenance (`PRIMARY`)
 - **DON'T:** DO NOT dry-heat a non-stick pan without adding a small amount of oil first.
@@ -318,6 +444,84 @@
 - **WHEN:** When preparing commercially fortified white rice in contexts where added micronutrient content must be preserved.
 - **WHY:** Fortification minerals and vitamins are applied during processing such that rinsing the grains prior to cooking strips and washes away the added nutrients before the rice is cooked.
 - **PROOF:** Cooking.SE +38 answer on rice fortification stating that washing fortified rice removes added nutrients. ([source](https://cooking.stackexchange.com/questions/73475/why-should-or-shouldnt-we-wash-rice-before-cooking))
+
+### `AGRI-094` — greenhouse_whitefly_control (`PRIMARY`)
+- **DON'T:** DO NOT rely on a single soap-solution spray or water rinse to eliminate Greenhouse Whitefly (Trialeurodes vaporariorum) on herbs.
+- **WHEN:** Treating herb, tomato, or cucurbit foliage showing clouds of 1–2 mm white flies and leaf-underside eggs.
+- **WHY:** Spraying disturbs flying adults into dispersing temporarily while soap suppression lasts only about one day, leaving immobile scale larvae attached to leaf undersides to repopulate, drain sap, and vector plant viruses.
+- **PROOF:** Gardening.SE #761 ("How do I get rid of white flies on my basil?"): practitioner trial on basil and Potentilla seedlings confirmed soap sprays suppressed Trialeurodes vaporariorum for only ~1 day before infestations returned from underside scale larvae. ([source](https://gardening.stackexchange.com/questions/761/how-do-i-get-rid-of-white-flies-on-my-basil))
+
+### `AGRI-095` — aquatic_larvicide_application (`PRIMARY`)
+- **DON'T:** DO NOT pour cooking vegetable oil into fountains or bird baths as a DIY surface barrier against mosquito larvae.
+- **WHEN:** Controlling floating mosquito larvae in stagnant ornamental fountains, ponds, or bird baths without chemical pesticides.
+- **WHY:** Unlike horticultural spray oil or mineral oil that spreads into a microscopically thin anoxic sheen, vegetable oil beads up on the water surface—leaving open air for larval breathing tubes—and turns rancid.
+- **PROOF:** Gardening.SE #1039 ("How do I keep mosquitos out of my fountain?"): user application of vegetable oil beaded up on the surface, fouled the water cosmetically and went rancid, whereas mineral/horticultural oils or Bti dunks target surface-breathing larvae cleanly. ([source](https://gardening.stackexchange.com/questions/1039/how-do-i-keep-mosquitos-out-of-my-fountain))
+
+### `AGRI-096` — nocturnal_seedling_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT stop nocturnal seedling-predator inspections at 9–10 PM or attribute stem chewing solely to visible slugs.
+- **WHEN:** Diagnosing mass overnight loss of young vegetable seedlings in densely planted, mulched, or damp garden beds.
+- **WHY:** Millipedes hide just beneath the soil surface by day and emerge later at night (around 12:30 AM) than early-evening slug sweeps; removing only slugs leaves garden debris and damp breeding pockets intact for subterranean millipedes to chew seedlings to the ground.
+- **PROOF:** Gardening.SE #1750 ("How do I deal with millipedes eating my vegetable seedlings?"): 9–10 PM patrols caught only 1–2 slugs while 100+ seedlings were chewed to the ground, and a 12:30 AM inspection caught ~10 millipedes actively feeding. ([source](https://gardening.stackexchange.com/questions/1750/how-do-i-deal-with-millipedes-eating-my-vegetable-seedlings))
+
+### `AGRI-097` — detritivore_bed_management (`PRIMARY`)
+- **DON'T:** DO NOT spare dense millipede populations in greenhouse or emergent seedling beds on the assumption that detritivores only eat dead matter.
+- **WHEN:** Managing high-density millipede populations in vegetable beds or enclosed greenhouse seedling trays.
+- **WHY:** Although millipedes aid decomposition in compost piles, high-density populations switch to live plant tissue, stripping outer stem layers and damaging leaves and plant apices of emergent seedlings far outweighing any soil-detritus benefit.
+- **PROOF:** Gardening.SE #1776 ("Are millipedes good or bad for the garden?"): practitioner synthesis noting millipedes strip outer young stem layers, leaves, and plant apices in greenhouses and vegetable patches when numbers are high. ([source](https://gardening.stackexchange.com/questions/1776/are-millipedes-good-or-bad-for-the-garden))
+
+### `AGRI-098` — wildlife_crop_deterrence (`PRIMARY`)
+- **DON'T:** NEVER deploy talk-radio deterrents in sweet corn more than 1–2 weeks before harvest, and NEVER substitute music stations or crushed garlic.
+- **WHEN:** Protecting ripening sweet corn patches from nocturnal raccoons without installing physical exclusion fencing.
+- **WHY:** Raccoons ignore crushed garlic (which deters rabbits) and music broadcasts immediately, and although all-night talk radio mimics human presence temporarily, intelligent raccoons habituate within ~2 weeks once they realize no humans are present and resume bending stalks to strip cobs.
+- **PROOF:** Gardening.SE #3122 ("How do I prevent raccoons from eating my corn?"): crushed garlic failed to save a single corn cob from stalk-bending raccoons, and practitioner timing rules restrict all-night talk radio to the final 1–2 weeks pre-harvest. ([source](https://gardening.stackexchange.com/questions/3122/how-do-i-prevent-raccoons-from-eating-my-corn))
+
+### `AGRI-099` — tomato_irrigation_physiology (`PRIMARY`)
+- **DON'T:** DO NOT flood drought-stressed tomatoes with heavy water surges or apply high fertilizer once fruits begin ripening.
+- **WHEN:** Managing sun-exposed, maturing tomato vines after dry spells or during sharp day-night temperature swings.
+- **WHY:** Sudden water uptake or late-season fertilization forces rapid internal expansion of ripening fruit faster than the skin can stretch, splitting the epidermis into open wounds that admit mold spores and trigger on-vine rot.
+- **PROOF:** Gardening.SE #20535 ("Why are my tomatoes cracking and what can I do?"): heavy rescue watering ("watering the hell out of them") on sun-baked Zone 7 tomatoes still produced pre-ripening skin cracks followed by mold entry and vine rot. ([source](https://gardening.stackexchange.com/questions/20535/why-are-my-tomatoes-cracking-and-what-can-i-do))
+
+### `AGRI-100` — container_soil_hydration (`PRIMARY`)
+- **DON'T:** DO NOT apply shallow, frequent waterings that keep indoor potting soil continuously wet instead of deep watering after partial drying.
+- **WHEN:** Watering indoor potted houseplants in plastic containers with low airflow or limited natural light.
+- **WHY:** Continuously wet topsoil fosters surface mold, fungus-feeding insects, and stem-base browning (collar rot), while superficial top-watering that fails to reach drainage holes restricts roots to the surface and drives chronic plant stress and disease.
+- **PROOF:** Gardening.SE #1562 ("My indoor plant has an orange mold-like substance..."): continuously damp office-cube potting mix developed orange surface mold, white soil bugs, and early stem-base browning characteristic of impending collar rot. ([source](https://gardening.stackexchange.com/questions/1562/my-indoor-plant-has-an-orange-mold-like-substance-growing-on-it-and-has-tiny-whi))
+
+### `AGRI-101` — container_root_pest_control (`PRIMARY`)
+- **DON'T:** DO NOT rely on surface bug sprays to stop subterranean larvae consuming transplanted flowerbox roots and lower stems.
+- **WHEN:** Treating windowsill flowerboxes or seedling containers showing withered root-hair collapse prior to leaf consumption.
+- **WHY:** Larvae hatching in unsterilized soil feed underground on roots and lower stems until plants collapse—shielded from foliar bug sprays—and successfully pupate into adults, requiring physical transplantation into sterilized potting soil.
+- **PROOF:** Gardening.SE #1222 ("How do I identify and eradicate the pest... in my flowerbox?"): bug sprays failed to halt larvae that reduced Phlox drummondii roots and lower stems to withered hairs and matured into adults. ([source](https://gardening.stackexchange.com/questions/1222/how-do-i-identify-and-eradicate-the-pest-that-is-destroying-the-plants-in-my-flo))
+
+### `AGRI-102` — beneficial_insect_identification (`PRIMARY`)
+- **DON'T:** DO NOT spare shiny bright-orange, ladybug-shaped beetles on cucurbit vines under the assumption they are beneficial aphid predators.
+- **WHEN:** Scouting pumpkin or cucurbit leaves where glossy orange, black-eyed hemispherical beetles coincide with leaf chewing.
+- **WHY:** The red pumpkin beetle (Aulacophora foveicollis) mimics a ladybug's rounded silhouette while lacking black-spotted red elytra, so misidentifying and tolerating it as a biocontrol ally leaves an aggressive herbivorous pest free to devour foliage.
+- **PROOF:** Gardening.SE #38156 ("Are these bright orange bugs with beady black eyes ladybugs?"): bright-orange beetles initially spared on pumpkin leaves for aphid control were identified as destructive red pumpkin beetles (Aulacophora foveicollis). ([source](https://gardening.stackexchange.com/questions/38156/are-these-bright-orange-bugs-with-beady-black-eyes-ladybugs))
+
+### `AGRI-103` — orchard_borer_management (`PRIMARY`)
+- **DON'T:** DO NOT ignore 2–3 cm black-and-white beetles on stone-fruit branches merely because the canopy shows no immediate visible damage.
+- **WHEN:** Inspecting apricot or other stone-fruit trees in arid Mediterranean or Middle Eastern orchards during egg-laying season.
+- **WHY:** Capnodis tenebrionis (Peach Flatheaded Rootborer) adults strip cortex, leafstalks, and fruit buds while larvae bore through roots to kill saplings and cause mass defoliation; failing to irrigate during oviposition preserves eggs in dry soil.
+- **PROOF:** Gardening.SE #1132 ("Is this beetle on my apricot tree a pest?"): 2–3 cm black-and-white beetles on an asymptomatic Mediterranean apricot tree were identified as Capnodis tenebrionis, a destructive stone-fruit rootborer whose eggs are destroyed by oviposition-period irrigation. ([source](https://gardening.stackexchange.com/questions/1132/is-this-beetle-on-my-apricot-tree-a-pest))
+
+### `AGRI-104` — urban_garden_pest_attribution (`PRIMARY`)
+- **DON'T:** DO NOT attribute overnight defoliation of non-fruiting herbs to rats solely from nearby droppings without nocturnal verification.
+- **WHEN:** Investigating stripped leaves and buds on balcony ornamentals or herbs (e.g., Holy Basil, Money Plant) visited by multiple urban species.
+- **WHY:** Rats rarely consume non-fruiting foliage unless starved and typically visit balconies for pet food, birdseed, or food scraps, causing misguided controls against rats while squirrels or pigeons actually strip the leaves.
+- **PROOF:** Gardening.SE #27092 ("Keeping rats from eating my plants"): practitioner dissection showed rat droppings near stripped Holy Basil and Money Plant likely reflected food-scrap foraging while squirrels or pigeons were probable foliage culprits requiring night watch confirmation. ([source](https://gardening.stackexchange.com/questions/27092/keeping-rats-from-eating-my-plants))
+
+### `AGRI-105` — livestock_browse_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT expect unlimited free-choice hay to prevent free-ranging goats from devouring ornamental shrubs and flowering garden plants.
+- **WHEN:** Allowing domestic goats out of their pen into yards containing flowering perennials, shrubs, or young trees.
+- **WHY:** Unlike grazing sheep or cattle, goats are evolutionary browsers (closer to deer) that seek dietary variety and preferentially target woody shoots, stems, and flowers over grass hay regardless of caloric fullness.
+- **PROOF:** Gardening.SE #4757 ("Keeping goats from eating my plants"): goats supplied with unlimited free-choice hay in their pen still heavily targeted yard flowering plants because browsers preferentially select woody shoots and stems over hay. ([source](https://gardening.stackexchange.com/questions/4757/keeping-goats-from-eating-my-plants))
+
+### `AGRI-106` — ant_aphid_mutualism (`PRIMARY`)
+- **DON'T:** DO NOT treat an aphid outbreak solely on the foliage while an active ant column is tending the infested plant.
+- **WHEN:** Applying organic or biological pest control to potted or garden plants with visible ant trails running to aphid colonies.
+- **WHY:** Mutualistic ants actively farm aphids for honeydew and replenish colonies wiped off stems or leaves, rendering foliar-only aphid eradication futile until the ant nest itself is destroyed.
+- **PROOF:** Gardening.SE #4166 ("Ants and aphids - which should I fight first"): distinct ant trails up an aphid-infested pot plant indicate ant farming, where tackling aphids first fails because ants immediately replace the lost aphids. ([source](https://gardening.stackexchange.com/questions/4166/ants-and-aphids-which-should-i-fight-first))
 
 ### `AGRI-027` — agronomy (`ENCYC`)
 - **DON'T:** DO NOT plant a single crop species continuously on the same field without temporal crop rotation or spatial polyculture/intercropping.

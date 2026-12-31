@@ -1,4 +1,4 @@
-# Investing, Trading & Financial Risk (`105` constraints)
+# Investing, Trading & Financial Risk (`119` constraints)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -419,7 +419,7 @@
 - **WHY:** Compliance alumni understand exact surveillance thresholds and computer-access blind spots; when unauthorized or unhedged positions implode, the bank's own established control failures can legally strip it of civil recourse against the trader.
 - **PROOF:** Jérôme Kerviel worked in Société Générale's middle-office compliance department from 2000 before being promoted to its Paris Delta One trading team in 2005; after a €4.9 billion trading loss in January 2008 involving breach-of-trust and illegal computer-access charges, a French jurisdiction established Société Générale's own control wrongs, leading the Cour de cassation to cancel the €4.9 billion sanction on Kerviel. ([source](https://en.wikipedia.org/wiki/2008_Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale_trading_loss))
 
-## Tier A — Empirical Failure Modes & Postmortems (36)
+## Tier A — Empirical Failure Modes & Postmortems (50)
 
 ### `FIN-055` — corporate_finance (`PRIMARY`)
 - **DON'T:** DO NOT repeatedly issue large amounts of overvalued company stock to finance acquisitions of other companies.
@@ -600,6 +600,90 @@
 - **WHEN:** When backtesting EOD execution on free Yahoo/Google daily OHLC data using limit or market-on-close orders.
 - **WHY:** Daily OHLC bars erase the intraday price action and book depth needed to distinguish execution slippage (cost above mid) from tracking slippage (fill vs. close); attempting to buy near the close during upward intraday momentum forces aggressive order enrichment deep into the ask book, creating asymmetric slippage that flat penalties or OHLC formulas miss.
 - **PROOF:** quant.SE "How to simulate slippage" breakdown of execution vs. tracking slippage, EOD book-crossing enrichment vs. standing-order tracking error, and failure of analytic OHLC slippage models under upward vs. downward momentum. ([source](https://quant.stackexchange.com/questions/1264/how-to-simulate-slippage))
+
+### `FIN-106` — short_selling_recall (`PRIMARY`)
+- **DON'T:** NEVER hold short equity positions in heavily shorted stocks assuming you control when to cover the borrowed shares
+- **WHEN:** Shorting equities with elevated short interest where float availability can tighten rapidly
+- **WHY:** Brokers and clearing houses owe zero leeway on share loans and can recall borrowed stock at any moment; if buyers corner the float, forced buy-ins compel covering at arbitrary squeeze prices while borrow interest accrues.
+- **PROOF:** GameStop (GME) short squeeze above $300 where retail buying cornered float and forced short buy-ins ([source](https://money.stackexchange.com/questions/135411/can-someone-explain-the-gme-short-squeeze-situation-to-a-non-stock-trader))
+
+### `FIN-107` — startup_equity_dilution (`PRIMARY`)
+- **DON'T:** DO NOT accept startup equity or minority shares while surrendering voting rights without explicit anti-dilution protections
+- **WHEN:** Holding minority stock or employee options in a private corporation or acquisition-driven company
+- **WHY:** Private corporations face lighter SEC regulation than listed firms, and a 50%+1 voting majority can legally authorize new share issuances or structured buyouts that dilute non-voting minority ownership stakes toward zero.
+- **PROOF:** Eduardo Saverin dilution in Facebook Inc. combined with a buyout and dot-com bubble stock-issuance delistings ([source](https://money.stackexchange.com/questions/10904/if-a-startup-can-always-issue-new-shares-what-value-is-there-to-stocks-options))
+
+### `FIN-108` — short_volatility_tail_risk (`PRIMARY`)
+- **DON'T:** NEVER sell naked straddles or naked strangles instead of butterflies or iron condors to bet on price stagnation
+- **WHEN:** Structuring neutral, range-bound options trades expecting low realized volatility before expiration
+- **WHY:** Naked short straddles and strangles retain open-ended risk past strike plus or minus credit received, whereas adding outer long wings (butterfly or iron condor) caps worst-case loss at a defined strike width.
+- **PROOF:** Practitioner comparison of uncovered short straddle/strangle tail losses against wing-hedged iron condors and butterflies ([source](https://money.stackexchange.com/questions/130340/how-do-i-bet-that-a-stock-price-will-not-move))
+
+### `FIN-109` — option_expiration_liquidity (`PRIMARY`)
+- **DON'T:** NEVER hold out-of-the-money options into the final day expecting to exit via an open-market salvage sale
+- **WHEN:** Holding OTM option contracts within roughly one day of expiration after the underlying failed to cross the strike
+- **WHY:** Near-expiry OTM options commonly lose all market-maker and buyer demand, leaving $0.00 bids so you cannot sell to close even for $0.01 and must absorb 100% premium expiration loss.
+- **PROOF:** OTM call contracts one day before expiration failing to fill even at $0.01 due to empty bid books ([source](https://money.stackexchange.com/questions/98422/my-out-of-the-money-call-options-are-near-expiration-and-wont-sell-in-the-open))
+
+### `FIN-110` — mna_equity_vesting (`PRIMARY`)
+- **DON'T:** DO NOT assume unvested RSUs or employee stock options will automatically accelerate or vest identically upon an acquisition
+- **WHEN:** Evaluating compensation or buyout outcomes while holding unvested RSUs or employee options in an acquired public firm
+- **WHY:** Only negotiated Change-in-Control (CIC) provisions in the original grant agreement guarantee immediate vesting; standard employee grants are frequently converted at the deal price onto a new schedule with adjusted units and strikes.
+- **PROOF:** M&A employee grant treatment split between executive Change-in-Control (CIC) clauses and regular schedule conversion ([source](https://money.stackexchange.com/questions/1465/what-typically-happens-to-unvested-stock-during-an-acquisition))
+
+### `FIN-111` — dividend_capture_arbitrage (`PRIMARY`)
+- **DON'T:** NEVER execute a naive dividend-capture trade by buying shares right before ex-dividend and selling immediately after
+- **WHEN:** Trading equities around an announced dividend ex-date expecting risk-free cash yield on top of constant share price
+- **WHY:** On the ex-dividend open, the exchange price adjusts downward by the dividend cash outflow, leaving the shareholder with unchanged pre-tax total value rather than free arbitrage profit.
+- **PROOF:** Nokia (NOK) closing at 9.31 before a 5% dividend and automatically opening at 8.86 on the ex-dividend date ([source](https://money.stackexchange.com/questions/8165/please-explain-the-relationship-between-dividend-amount-stock-price-and-option))
+
+### `FIN-112` — mna_option_settlement (`PRIMARY`)
+- **DON'T:** NEVER hold options through a pending all-cash corporate buyout without verifying exchange special settlement rules and exercise deadlines
+- **WHEN:** Holding long-dated OTM or ITM equity options on a target company undergoing an all-cash acquisition
+- **WHY:** In an all-cash buyout, target shares cease to exist rather than converting into acquirer options, pinning stock near the deal price so higher strikes expire worthless while ITM holders risk missing broker/CBOE special exercise cutoffs.
+- **PROOF:** Google all-cash acquisition of Motorola ($38 buyout example stranding $40 calls vs $30 calls) and CBOE special settlement rules ([source](https://money.stackexchange.com/questions/10277/what-happens-to-options-if-a-company-is-acquired-bought-out))
+
+### `FIN-113` — deep_itm_option_exit (`PRIMARY`)
+- **DON'T:** DO NOT exercise a profitable in-the-money call option early to take profits when you can sell to close at or above parity
+- **WHEN:** Closing a long call that has moved deep ITM before expiration when bid prices reflect full intrinsic parity
+- **WHY:** Exercising forfeits remaining time value and requires full cash or margin to hold 100 shares per contract with extra commissions, whereas STC captures intrinsic plus time value unless bids trade below parity—and holding at delta ~1.00 exposes gains 1:1 to reversal.
+- **PROOF:** August $27 call bought at $0.80 rising to $8.00 intrinsic ($7.20 net) at $35 stock price with delta near 1.00 ([source](https://money.stackexchange.com/questions/96320/a-beginner-question-on-call-option))
+
+### `FIN-114` — cash_secured_put_assignment (`PRIMARY`)
+- **DON'T:** NEVER write put options as a share-acquisition discount strategy unless you are prepared for early assignment and losses below effective cost
+- **WHEN:** Selling American-style puts below spot price to collect premium while targeting share ownership
+- **WHY:** Put buyers can exercise early anytime before expiry, forcing you to buy 100 shares at the full strike price even if the market drops far beneath strike minus premium, capping gain at the premium while downside remains unbuffered.
+- **PROOF:** Writing $20 puts for $2.00 premium on a $25 stock obligating a $2,000 purchase even if shares crash below $18.00 ([source](https://money.stackexchange.com/questions/730/how-can-put-options-be-used-to-buy-shares-at-a-lower-price))
+
+### `FIN-115` — long_put_cost_drag (`PRIMARY`)
+- **DON'T:** DO NOT buy standalone put options to express a modest short thesis without verifying the underlying drop required to overcome premium cost
+- **WHEN:** Expressing a bearish directional view on volatile equities where implied volatility prices rich put premiums
+- **WHY:** Unlike short sales that profit on small price declines, long puts impose a steep upfront insurance cost—requiring the stock to fall substantially (e.g., 20% in the TSLA comparison) just to reach breakeven.
+- **PROOF:** TSLA put-vs-short comparison where put option cost consumed ~20% of total zero-bound short profit ([source](https://money.stackexchange.com/questions/96889/why-do-speculators-short-sell-a-stock-when-they-wish-to-go-short-rather-than-pu))
+
+### `FIN-116` — special_dividend_early_exercise (`PRIMARY`)
+- **DON'T:** NEVER hold short deep-in-the-money American call positions across an ex-dividend date for a large special cash dividend
+- **WHEN:** Trading or shorting deep-ITM American call options or spreads immediately before a large special dividend ex-date
+- **WHY:** Call holders who exercise before the ex-date capture the cash dividend (e.g., $2/share on an 8% DISH payout) ahead of the ex-dividend share drop, triggering mass early exercise, overnight open-interest collapse, and assignment on short call legs.
+- **PROOF:** DISH 1/21/2012 $5/$2.5c credit spread dropping from 52,000 hourly volume and ~550 OI to dead overnight on 2011-11-15 $2/share special ex-dividend ([source](https://money.stackexchange.com/questions/129670/how-is-it-possible-that-these-deep-itm-stock-options-on-dish-went-from-52-000-vo))
+
+### `FIN-117` — futures_gap_debt_risk (`PRIMARY`)
+- **DON'T:** NEVER assume a stop-loss order caps your maximum loss to posted account equity when trading leveraged futures contracts
+- **WHEN:** Holding leveraged index or commodity futures positions across volatile market sessions or overnight gaps
+- **WHY:** Futures carry no structural risk limiter; a sharp gap up or down executes past your resting stop-loss price, wiping out deposited margin capital and leaving you legally liable for deficit debt.
+- **PROOF:** CFTC-regulated futures leverage analysis showing large gaps blowing past stops into negative account debt ([source](https://money.stackexchange.com/questions/131073/why-are-options-more-popular-than-futures-among-retail-investors))
+
+### `FIN-118` — black_scholes_american_pricing (`PRIMARY`)
+- **DON'T:** DO NOT use the standard European Black-Scholes formula unmodified to value American-style options or stocks paying known discrete cash dividends
+- **WHEN:** Pricing equity options with continuous early-exercise rights or near-term known dollar cash dividend payouts
+- **WHY:** Closed-form Black-Scholes assumes point-in-time European settlement and proportional dividends, omitting early-exercise value and discrete cash dividend drops that require binomial lattices, finite-difference grids, or American adjustments.
+- **PROOF:** Black-Scholes European point-in-time derivation vs Merton early-exercise tweaks and lattice/grid methods for discrete cash dividends ([source](https://money.stackexchange.com/questions/8898/does-the-black-scholes-model-apply-to-american-style-options))
+
+### `FIN-119` — naked_call_asymmetry (`PRIMARY`)
+- **DON'T:** NEVER treat selling naked call options as carrying risk mechanics comparable to selling naked put options
+- **WHEN:** Writing uncovered short options on equities capable of multi-hundred-percent upward moves
+- **WHY:** Equities cannot fall below $0, capping naked put losses at roughly 100% of strike value, whereas stocks can rally 100% to 1000%+ above strike, exposing naked call sellers and their clearing brokers to unbounded losses.
+- **PROOF:** INO $10 naked call unlimited upside loss profile contrasted with $10 naked put loss bounded at zero equity value ([source](https://money.stackexchange.com/questions/124650/why-do-some-brokers-allow-selling-naked-put-options-but-not-naked-call-options))
 
 ### `FIN-053` — asset_liability_management (`ENCYC`)
 - **DON'T:** NEVER fund surging, flight-risk commercial deposits with long-term fixed-rate securities parked in hold-to-maturity (HTM) accounting to chase yield during a low-rate cycle.

@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`77` constraints)
+# Surgery, Anesthesia & Diagnostics (`115` constraints)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (93)
 
 ### `SURG-003` — clinical_protocol_implementation (`PRIMARY`)
 - **DON'T:** Do NOT assume strong clinical trial evidence alone will cause hospitals to adopt a surgical checklist into routine operating-room care.
@@ -244,6 +244,234 @@
 - **WHEN:** At post-EVAR follow-up imaging (e.g., 6 months after AneurX stent-grafting) when nephrogram-phase asymmetry progresses relative to the prior angiogram despite sac regression (4.4 cm to 3.7 cm).
 - **WHY:** Unaddressed progressive renal artery stenosis can advance to complete renal artery occlusion within a single month, forcing higher-risk rescue angioplasty and stenting of a totally occluded vessel followed within days by syncope, falls, and fatal intracranial hemorrhage.
 - **PROOF:** FDA MAUDE Death Report 2953200-2008-00068 (AneuRx AAAdvantage Stent Graft System): at 6-month follow-up, AAA shrank from 4.4 cm to 3.7 cm with no endoleaks while nephrogram-phase asymmetry showed progressing renal artery stenosis; one month later the left renal artery was completely occluded, forcing rescue angioplasty/stenting followed within a week by syncope, a fall, and fatal left frontal-temporal hemorrhagic contusion. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1000528))
+
+### `SURG-078` — robotic_stapler_wrist_integrity (`PRIMARY`)
+- **DON'T:** NEVER operate a robotic Curved-Tip Stapler 45 straight-wristed after distal impact, 40% initialization stall, or backend grinding noise.
+- **WHEN:** When a robotic Curved-Tip Stapler 45 stalls near 40% initialization with coupling clamp resistance or emits backend screeching/grinding noise after suspected distal mishandling.
+- **WHY:** Excessive distal force bends or fractures the yaw plate web outward toward the clamp cardan; even if the stapler subsequently passes initialization and operates with a straight wrist, cardan-to-yaw-plate contact grinds metal and sheds metallic particulate onto the wrist inside the surgical field.
+- **PROOF:** FDA MAUDE 2955842-2020-10433: Intuitive failure analysis measured 175 mNm coupling clamp jam resistance at 40% initialization failure and confirmed a broken, outwardly bent yaw plate rubbing the clamp cardan and shedding metal particulate onto the wrist during straight-wrist clamping and unclamping. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10008216))
+
+### `SURG-079` — circular_stapler_anvil_reopening (`PRIMARY`)
+- **DON'T:** DO NOT reopen the wingnut of a circular stapler to correct a bowel kink after closing to the green firing indicator.
+- **WHEN:** During laparoscopic rectal anastomosis after mating the anvil to the circular stapler shaft and rotating the wingnut closed until the green mark is visible.
+- **WHY:** Reversing the wingnut to open the closed stapler releases seating tension on the mated anvil head and causes the anvil to tilt prematurely inside the bowel lumen, mechanically trapping the assembly so it cannot be withdrawn without resecting the bowel segment.
+- **PROOF:** FDA MAUDE 1219930-2008-00160: During a laparoscopic rectal procedure, reopening the wingnut after closing to the green mark to fix a bowel kink caused the anvil to tilt, forcing tissue resection to extract the anvil and stapler. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1001043))
+
+### `SURG-080` — robotic_stapler_reload_verification (`PRIMARY`)
+- **DON'T:** NEVER assume full staple-row deployment from intact cartridge appearance or completed knife transection on a robotic Stapler 45 reload.
+- **WHEN:** After firing a robotic Stapler 45 reload even when no visible cartridge, knife, or pusher damage is observed during the procedure.
+- **WHY:** Proximal leadscrew thread damage can prevent the shuttle from driving consecutive outer-row pushers upward, leaving multiple staples completely pristine and undeployed inside the cartridge while the rest of the staple line and knife cut proceed normally.
+- **PROOF:** FDA MAUDE 2955842-2020-10440: Engineering evaluation of a Green Stapler 45 reload confirmed five outer-row pushers never moved upward (X-ray showed pristine staples) due to proximal leadscrew thread damage despite undamaged pushers, cartridge, and knife. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10016073))
+
+### `SURG-081` — chemotherapy_tissue_stapling (`PRIMARY`)
+- **DON'T:** DO NOT rely on zero stapler error alerts, intact staple shapes, or single-layer suture closure alone when firing a robotic Stapler 60 across chemotherapy-exposed gastric wall.
+- **WHEN:** During the 4th or 5th firing of a robotic Stapler 60 on neoadjuvant chemotherapy-exposed stomach wall tissue without buttress reinforcement.
+- **WHY:** Chemotherapy-exposed gastric wall can sustain a focal staple-line hole without generating clamping faults, stapler error alerts, or malformed staples, and simple intraoperative suturing of the visible defect fails to prevent a severe delayed postoperative anastomotic leak.
+- **PROOF:** FDA MAUDE 2955842-2020-10441: On the 4th to 5th fire on chemotherapy-exposed stomach wall with no buttress, errors, or malformed staples, a staple-line hole occurred that was sutured closed yet resulted in a postoperative anastomotic leak requiring EndoVac therapy, 10 ICU days, and 3 extra weeks of hospitalization. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10016320))
+
+### `SURG-082` — trocar_sleeve_jaw_clearance (`PRIMARY`)
+- **DON'T:** NEVER fire an endoscopic linear stapler whose jaws resisted full opening upon passage through a laparoscopic trocar sleeve.
+- **WHEN:** During laparoscopic gastric bypass or GI stapling immediately after passing an endoscopic stapler through a trocar sleeve when the jaws fail to open completely.
+- **WHY:** Mechanical binding or deformation incurred while forcing restricted jaws open misaligns the anvil-cartridge closure geometry, causing complete failure of staple closure and formation upon firing and forcing additional gastric resection with a replacement stapler.
+- **PROOF:** FDA MAUDE 1219930-2008-00173: In a laparoscopic gastric bypass, stapler jaws failed to open fully after trocar sleeve insertion; after the user forced them open and fired, staples neither closed nor formed, requiring a new stapler and additional stomach resection. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002007))
+
+### `SURG-083` — stapler_chassis_reuse_after_misfire (`PRIMARY`)
+- **DON'T:** DO NOT install a second loading unit onto the same surgical stapler chassis after an abnormal firing sound or open-staple misfire.
+- **WHEN:** Immediately after actuating a multi-fire surgical stapler during gastrectomy or GI anastomosis produces an abnormal noise alongside open, deformed staples.
+- **WHY:** Abnormal actuation noise coupled with open, deformed staples indicates a structural alignment or firing-drive fault in the reusable stapler body rather than the single cartridge, so loading a second cartridge onto the same chassis reproduces the identical misfire.
+- **PROOF:** FDA MAUDE 1219930-2008-00174: During a gastrectomy, an abnormal noise preceded open, deformed staples; firing a second loading unit on the same device reproduced the exact same failure, extending surgery by 1.5 hours and forcing laparoscopic hand-sewn anastomosis. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002008))
+
+### `SURG-084` — thoracoscopic_overlapping_staple_fires (`PRIMARY`)
+- **DON'T:** NEVER fire a third consecutive stapler load of the same reload lot across the same already-stapled lung parenchyma during VATS wedge resection.
+- **WHEN:** During video-assisted thoracoscopic (VATS) lung wedge resection after two prior firings from the same reload lot on the same portion of lung tissue.
+- **WHY:** Cumulative tissue thickness, prior staple interference, or lot-specific reload dysfunction prevents staple formation while the integrated knife still cleanly transects the lung parenchyma, creating an unsealed cut lung surface that forces emergent open thoracotomy.
+- **PROOF:** FDA MAUDE 1219930-2008-00175: During VATS wedge resection, after two loads of the same lot on the same lung segment, the third firing cut lung tissue without forming staples, forcing emergent formal thoracotomy, linear stapler correction, and Thoracic ICU admission. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002009))
+
+### `SURG-085` — asymmetric_staple_line_extraction (`PRIMARY`)
+- **DON'T:** DO NOT forcibly pull or extract a surgical stapler that meets resistance after failing to cut tissue or stapling only one side.
+- **WHEN:** During colon resection immediately after firing when inspection or withdrawal resistance reveals incomplete tissue cutting and unilateral stapling.
+- **WHY:** Uncut tissue bridges and unilaterally deployed staples tether the colonic wall to the stapler jaws; applying traction to force extraction tears the bowel wall, causing moderate hemorrhage and forcing conversion to an open manual anastomosis.
+- **PROOF:** FDA MAUDE 1219930-2008-00171: During colon resection, a stapler failed to cut tissue and stapled only one side; difficult extraction tore the patient's tissue with moderate blood loss, forcing conversion to open manual anastomosis. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002010))
+
+### `SURG-086` — pre_application_safety_lock_fracture (`PRIMARY`)
+- **DON'T:** NEVER force insertion of a surgical stapler through narrow gynecologic or pelvic anatomy when introduction resistance is encountered.
+- **WHEN:** During gynecologic or tight pelvic access when advancing the surgical stapler shaft into the operative field meets mechanical resistance.
+- **WHY:** Excessive axial or bending force during difficult introduction can fracture the stapler's security lock prior to tissue clamping, causing the device to jam internally during use and risking iatrogenic fistula formation such as a vaginal fistula.
+- **PROOF:** FDA MAUDE 1219930-2008-00172: In a GYN procedure where introduction was difficult, the security lock broke and the instrument jammed inside the patient (believed broken prior to or during introduction), extending surgery ~30 minutes with suspected vaginal fistula. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002011))
+
+### `SURG-087` — circular_stapler_incomplete_cut_rescue (`PRIMARY`)
+- **DON'T:** NEVER attempt blind or forceful transanal withdrawal of a fired circular EEA stapler when an uncut proximal colon bridge traps the head.
+- **WHEN:** After firing a circular end-to-end anastomosis stapler in low anterior resection when part of the proximal colon remains uncut and immobilizes the device.
+- **WHY:** An intact proximal colonic bridge anchors the anvil/housing assembly across the staple ring; pulling against the uncut tissue risks tearing the bowel, requiring anvil detachment to remove the stapler body and resection of trapped proximal and distal colon to redo the anastomosis.
+- **PROOF:** FDA MAUDE 2647580-2008-00091: In a low anterior resection EEA, uncut proximal colon prevented stapler removal; the surgeon had to detach the anvil to extract the stapler, then resect both distal and proximal colon to retrieve the anvil and create a second anastomosis. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002012))
+
+### `SURG-088` — circular_anastomosis_donut_false_reassurance (`PRIMARY`)
+- **DON'T:** NEVER accept complete tissue donuts and a visible Mylar-ring cut as proof of staple integrity after a high-force or silent circular stapler firing.
+- **WHEN:** During laparoscopic sigmoidectomy after firing a circular stapler that required excessive handle force, failed to close the firing handle completely, or lacked audible feedback.
+- **WHY:** The circular blade can still sever the Mylar ring and produce two intact tissue donuts even when incomplete handle stroke leaves staples only half-closed instead of proper B-shapes, creating a false-normal visual check that leaks on air-testing and forces open conversion.
+- **PROOF:** FDA MAUDE 1219930-2008-00170: In a laparoscopic sigmoidectomy with excessive firing force, incomplete handle closure, and no audible feedback, Mylar-ring cut and donuts were complete, yet air-leak testing bubbled from half-closed non-B-shaped staples, forcing open conversion. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002013))
+
+### `SURG-089` — loose_staple_cavity_retention (`PRIMARY`)
+- **DON'T:** NEVER conclude a pelvic stapling procedure without cavity inspection and retrieval after a stapler fails to deploy staples into tissue.
+- **WHEN:** During low anterior resection immediately after firing a surgical stapler that fails to form or anchor staples in the target tissue.
+- **WHY:** When staple formation fails completely rather than jamming inside the cartridge, loose unformed staples can spill directly out of the cartridge into the pelvic or peritoneal cavity, leaving retained metallic foreign bodies unless systematically retrieved.
+- **PROOF:** FDA MAUDE 2647580-2008-00090: During a low anterior resection, the stapler failed to staple and dropped its staples loose into the patient's cavity, requiring intraoperative retrieval that extended surgery by ~30 minutes. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002014))
+
+### `SURG-090` — circular_stapler_anvil_coupling (`PRIMARY`)
+- **DON'T:** DO NOT reuse an already-deployed OrVil anvil with an EEAXL25 stapler after a failed coupling attempt on a standard EEA25 stapler
+- **WHEN:** Laparoscopic gastric banding or upper GI anastomosis when switching from a short-shaft EEA25 to an extended-length EEAXL25 after failed anvil-to-center-rod mating
+- **WHY:** Failed laparoscopic mating attempts with an undersized stapler can compromise or misalign the OrVil anvil interface, causing repeat docking failure even with an extended-reach EEAXL25 and forcing open laparotomy with full OrVil replacement and multi-hour operative delay.
+- **PROOF:** FDA MAUDE 1219930-2008-00169 (mdrfoi__id=1002015): During laparoscopic gastric banding, the OrVil failed to connect to an EEA25 and then failed a second attempt with an EEAXL25 using the same OrVil, forcing laparotomy, placement of a new OrVil with a new EEAXL25, and a 3.5-hour surgical extension. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002015))
+
+### `SURG-091` — circular_stapler_extraction (`PRIMARY`)
+- **DON'T:** NEVER withdraw a circular stapler through a sigmoid anastomosis under blind traction without verifying unobstructed release of the freshly stapled tissue ring
+- **WHEN:** Immediately after firing and achieving a complete circular transection cut during colorectal or sigmoid anastomosis construction
+- **WHY:** Even after complete circular knife transection, withdrawal friction or anvil-head hang-up against the newly formed staple line can shear the freshly stapled bowel wall, destroying anastomotic integrity and forcing segmental re-resection and re-anastomosis.
+- **PROOF:** FDA MAUDE 1219930-2008-00168 (mdrfoi__id=1002016): During a sigmoid resection, the circular stapler achieved a complete transection cut of the anastomosis, yet upon removing the device the tissue tore, requiring resection of the damaged segment, re-anastomosis with a new instrument, and 1 hour of added surgery. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002016))
+
+### `SURG-092` — circular_stapler_incomplete_transection (`PRIMARY`)
+- **DON'T:** DO NOT pull a circular stapler free by force when resistance indicates an incomplete circular knife cut across the anastomotic ring
+- **WHEN:** Circular stapler withdrawal following firing in bowel resection when tactile resistance or partial tissue tethering signals incomplete 360-degree transection
+- **WHY:** An incomplete circular blade stroke (such as 5/8 of the circumference) leaves the uncut tissue sector mechanically anchored around the stapler housing; applying extraction force avulses and tears the anastomotic margin, sacrificing bowel length and mandating a lower resection.
+- **PROOF:** FDA MAUDE 1219930-2008-00167 (mdrfoi__id=1002019): During a bowel resection, the circular stapler knife cut only 5/8 of the anastomosis; pulling the instrument off the tissue damaged the bowel wall and forced a lower resection to construct a new anastomosis. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002019))
+
+### `SURG-093` — laparoscopic_stapler_misfire_recovery (`PRIMARY`)
+- **DON'T:** NEVER blindly fire a second identical laparoscopic stapler after an initial cartridge divides non-thickened colon without forming any staples
+- **WHEN:** Laparoscopic colonic transection when opening the jaws after firing reveals zero formed staples despite normal, non-thickened tissue thickness
+- **WHY:** Repeating the same laparoscopic stapling approach after an unexplained zero-staple deployment exposes the patient to a second unstapled division and compounded hemorrhage, rapidly exhausting laparoscopic control and forcing emergent open laparotomy.
+- **PROOF:** FDA MAUDE 1219930-2008-00164 (mdrfoi__id=1002020): During laparoscopic sigmoid transection without thickened tissue in the cartridge jaws, firing a new cartridge formed zero staples with <250 cc bleeding; a second instrument reproduced the exact zero-staple failure, forcing conversion to open laparotomy and adding 1 hour. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002020))
+
+### `SURG-094` — hepatic_vascular_stapling (`PRIMARY`)
+- **DON'T:** DO NOT fire a surgical staple load adjacent to the inferior vena cava during hepatic lobectomy without positive physical clearance and vascular shielding
+- **WHEN:** Parenchymal or vascular pedicle division during right hepatic lobectomy in close anatomical proximity to the retrohepatic inferior vena cava
+- **WHY:** Staple legs or the advancing stapler tip/load operating near an unshielded vena cava wall can perforate the high-flow low-pressure venous wall, creating life-threatening hemorrhage that requires immediate vascular repair to prevent permanent injury.
+- **PROOF:** FDA MAUDE 1219930-2008-00120 (mdrfoi__id=1003831): During a right hepatic lobectomy, a disposable surgical stapler (North Haven USS) caused a hole in the vena cava attributed to the staple load, requiring surgical intervention to prevent permanent damage. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1003831))
+
+### `SURG-095` — stapler_mechanical_integrity (`PRIMARY`)
+- **DON'T:** NEVER close an operative field after stapler firing without inspecting the withdrawn stapler knife blade and locking mechanism for structural completeness
+- **WHEN:** Any thoracic or thoracoabdominal stapling procedure prior to surgical closure, especially after high-force or awkward-angle firings
+- **WHY:** Internal fracture of the stapler blade and locking mechanism can leave millimeter-to-centimeter sharp metallic components in situ undetected; delayed radiographic discovery forces a high-morbidity re-operation or permanent retention when extraction risk exceeds retention risk.
+- **PROOF:** FDA MAUDE 1219930-2008-00132 (mdrfoi__id=1003848): On post-operative follow-up chest X-ray, a retained 1 cm x 7 mm x 2 mm piece of stapler blade and locking mechanism was discovered inside the patient and judged riskier to extract than to leave permanently in place. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1003848))
+
+### `SURG-096` — circular_stapler_anvil_rescue (`PRIMARY`)
+- **DON'T:** NEVER pull an intact circular stapler assembly across an anastomotic lip when the anvil hangs up during low anterior resection withdrawal
+- **WHEN:** Low anterior resection when a circular stapler anvil snags on the colorectal anastomotic lip and resists standard axial withdrawal
+- **WHY:** Levering or pulling the coupled anvil-shaft unit against a deep pelvic anastomotic lip concentrates shear directly on the fresh staple ring, risking disruption or leak; uncoupling the anvil in situ allows independent, atraumatic retrieval with graspers.
+- **PROOF:** FDA MAUDE 1219930-2008-00180 (mdrfoi__id=1004730): During a low anterior resection, the circular stapler anvil caught on the anastomotic lip and could not be removed; detaching the anvil from the device shaft and extracting it separately with graspers prevented blood loss and staple-line leak at a cost of 40 added minutes. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004730))
+
+### `SURG-097` — pelvic_stapler_jam_release (`PRIMARY`)
+- **DON'T:** DO NOT cut a locked stapler off the bowel wall in deep pelvic surgery without immediate proximal control and planned re-stapling of the divided margin
+- **WHEN:** Deep rectal resection when a fired linear or transverse stapler fails to unclamp/open in the narrow pelvic cavity
+- **WHY:** When a jammed stapler must be severed free from clamped rectum in a confined pelvis, releasing or transecting across the locked jaws breaches the sealed bowel lumen, producing immediate fecal/enteric leakage unless controlled and re-closed with a replacement stapler.
+- **PROOF:** FDA MAUDE 1219930-2008-00182 (mdrfoi__id=1004732): During a deep rectum resection, the stapler could not be opened after firing; cutting the instrument off the bowel caused bowel leakage and required a new instrument to re-close the tissue, extending surgery by 30 minutes. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004732))
+
+### `SURG-098` — stapler_cartridge_reload_protocol (`PRIMARY`)
+- **DON'T:** NEVER reload a fresh staple cartridge into the same stapler chassis after a prior firing produces malformed non-B-shaped staples
+- **WHEN:** Colectomy or GI anastomosis immediately after observing malformed staples lacking proper "B" closure and anastomotic separation on a fired load
+- **WHY:** A deformed anvil pocket, misaligned firing cam, or compromised stapler jaw gap persists across reloads on the same chassis, causing a fresh SULU cartridge to replicate malformed staple geometry and fail hemostasis/anastomotic apposition again.
+- **PROOF:** FDA MAUDE 2647580-2008-00107 (mdrfoi__id=1004733): During a colectomy, fired staples were malformed with no "B" formation and the anastomosis fell apart; inserting a new load produced the identical non-"B" failure, forcing use of a third load and adding 2 hours of OR time. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004733))
+
+### `SURG-099` — multi_fire_anastomosis_traceability (`PRIMARY`)
+- **DON'T:** DO NOT fire multiple stapler models and heterogeneous manufacturing lots across multi-segment colon resections without per-line device mapping and leak verification
+- **WHEN:** Multi-segment colorectal resections employing multiple linear and transverse staplers (e.g., GIA 3.8 mm and TA 3.5 mm) across mixed lots and shelf ages
+- **WHY:** Combining numerous staple lines from multiple devices and multi-year manufacturing lots without intraoperatively mapping and testing each line prevents post-leak root-cause localization and leaves defects across different staple heights or aged reloads undetected until re-operation.
+- **PROOF:** FDA MAUDE 2647580-2008-00106 (mdrfoi__id=1004735): Following resection of the sigmoid, descending, and transverse colon using 9 staplers/SULUs across 5 lots (GIA6038L and TA6035S/L, with manufacturing dates spanning 11/2003 to 11/2007), the patient required re-operation for a staple-line leak whose originating staple line could not be identified. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004735))
+
+### `SURG-100` — gastric_sleeve_stapling (`PRIMARY`)
+- **DON'T:** NEVER continue sequential stapler firings down a gastric sleeve line using additional identical instruments after the first stapler cuts tissue without deploying staples
+- **WHEN:** Sleeve gastrectomy when the initial stapler firing divides gastric tissue without staple deployment or formation
+- **WHY:** Repeatedly applying additional instruments of the same configuration after an unstapled gastric division multiplies full-thickness tissue defects along the greater curvature, rendering tubular sleeve reconstruction impossible and forcing conversion to formal gastrectomy with anastomosis.
+- **PROOF:** FDA MAUDE 1219930-2008-00185 (mdrfoi__id=1004739): During a sleeve gastrectomy, the stapler cut and damaged tissue without stapling; the operator repeated firings with two additional instruments that all failed identically, destroying the sleeve and forcing conversion to a gastrectomy with anastomosis. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004739))
+
+### `SURG-101` — circular_stapler_shaft_sizing (`PRIMARY`)
+- **DON'T:** DO NOT attempt minimally invasive upper-GI circular anastomosis with a standard-length EEA25 stapler when anatomical reach requires an extended-length shaft
+- **WHEN:** Minimally invasive or laparoscopic gastrectomy requiring deep or high intra-abdominal circular anvil-to-head coupling
+- **WHY:** An undersized stapler shaft cannot reach the placed anvil without excessive tissue tension or loss of visualization, making intracorporeal anvil-to-center-rod docking physically impossible and forcing unplanned open laparotomy with major operative delay.
+- **PROOF:** FDA MAUDE 1219930-2008-00178 (mdrfoi__id=1004771): During a gastrectomy, an EEA25 stapler proved too short for the operator to connect the anvil to the head of the device, forcing conversion to open surgery and extending operating time by 2 hours. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004771))
+
+### `SURG-102` — eea_anastomosis_verification (`PRIMARY`)
+- **DON'T:** NEVER clear an end-to-end stapled anastomosis solely on intact tissue donuts when handle squeeze resistance was abnormally high during firing.
+- **WHEN:** Low anterior resection with end-to-end anastomosis using a circular disposable stapler where handle actuation feels stiff despite normal-thickness tissue.
+- **WHY:** Abnormal handle resistance reflects mechanical binding or incomplete stroke delivery across the anvil-cartridge interface, which can still punch out intact-looking proximal/distal tissue donuts while leaving the distal staple line uncut and staples malformed, causing an occult anastomotic leak unless challenged with a formal leak test and direct distal inspection.
+- **PROOF:** FDA MAUDE 1219930-2008-00196 (North Haven - USS Disposable Surgical Stapler): during low anterior resection, tissue was not overly thick yet handle squeeze was hard; removed donuts appeared normal, but the distal staple line remained uncut and a leak test exposed two malformed staples requiring manual suturing and a 30-minute delay. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004925))
+
+### `SURG-103` — stapler_tissue_thickness_compatibility (`PRIMARY`)
+- **DON'T:** NEVER assume effortless EEA handle squeeze guarantees complete circular tissue transection when firing over a thick edge pre-stapled by a curved cutter.
+- **WHEN:** Anterior resection performing an end-to-end anastomosis with an EEA stapler over a thick tissue margin previously closed by a curved cutter.
+- **WHY:** A thickened, pre-stapled curved-cutter edge can exceed the effective blade-to-cut-ring shear capacity without transmitting obvious tactile resistance to the handle, allowing the operator to complete a smooth stroke that leaves an uncut tissue bridge across the lumen and forces manual division, suture repair, and fecal diversion.
+- **PROOF:** FDA MAUDE 1219930-2008-00195 (North Haven - USS Disposable Surgical Stapler): during anterior resection after suturing/stapling with a curved cutter leaving a thick tissue edge, the EEA handle squeezed without difficulty yet left an uncut tissue bridge requiring manual division, oversewing, and creation of a temporary colostomy. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004927))
+
+### `SURG-104` — staple_height_selection (`PRIMARY`)
+- **DON'T:** NEVER substitute a 4.8 mm staple-height EEA25 circular stapler where a 3.5 mm staple-height EEA2535 is required for a gastrojejunostomy.
+- **WHEN:** Laparoscopic gastric bypass constructing a 25 mm circular stapled gastrojejunostomy in standard-thickness gastric-jejunal tissue.
+- **WHY:** Closed 4.8 mm staples leave excessive tissue gap on wall thickness sized for 3.5 mm staples, failing to compress submucosal vessels sufficiently for hemostasis; the staple line appears intact initially but bleeds profusely postoperatively, precipitating hemorrhagic shock and cardiac arrest requiring open reoperation.
+- **PROOF:** FDA MAUDE 1219930-2008-00192 (North Haven - USS Disposable Surgical Stapler): during laparoscopic gastric bypass, using an EEA25 with 4.8 mm staples instead of an EEA2535 with 3.5 mm staples caused severe postoperative gastrojejunostomy bleeding, patient code, and emergent open laparotomy to oversew the anastomosis. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004982))
+
+### `SURG-105` — staple_line_extrusion_failure (`PRIMARY`)
+- **DON'T:** NEVER rely solely on focal suture oversewing to salvage a staple line after tissue visibly squeezes out of the jaws during firing.
+- **WHEN:** Sigmoid resection where bowel tissue extrudes laterally or slips out of the stapler jaws during clamp closure or firing actuation.
+- **WHY:** Extruded tissue cannot receive uniform B-form staple compression across the intended seromuscular purchase, leaving structurally weak or ischemic margins along the staple line; superficial suture reinforcement over a failed firing masks underlying disruption that breaks down within hours postoperatively under luminal pressure.
+- **PROOF:** FDA MAUDE 1219930-2008-00187 (North Haven - USS Disposable Surgical Stapler): during sigmoid resection, tissue squeezed out during stapler firing and caused staple-line failure; despite intraoperative suturing of the staple line, the anastomosis broke down and leaked 6 hours postoperatively, requiring a 2.5-hour reoperation with 250 cc blood loss. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004929))
+
+### `SURG-106` — anastomotic_tension_mobilization (`PRIMARY`)
+- **DON'T:** NEVER engage and clamp a circular stapler across a colonic anastomosis before completing full tension-free mobilization of the colon.
+- **WHEN:** Colonic resection preparing to approximate proximal and distal bowel ends with a circular anastomotic stapler.
+- **WHY:** Clamping the stapler while the proximal colon remains tethered puts mechanical traction directly across the engaged bowel wall and mesentery, forcing subsequent mobilization maneuvers to tug on a fixed device-tissue junction and predisposing the staple line to mucosal/vascular tearing and delayed hemorrhage.
+- **PROOF:** FDA MAUDE 1219930-2008-00191 (North Haven - USS Disposable Surgical Stapler): during colon resection, after applying the circular stapler the surgeon observed the anastomosis was being pulled and had to mobilize the colon afterward; the patient developed ICU rectal bleeding 5-6 hours postoperatively requiring return to the OR. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004981))
+
+### `SURG-107` — post_anastomosis_hemorrhage_screening (`PRIMARY`)
+- **DON'T:** NEVER treat intact anastomotic donuts and a negative air leak test as ruling out delayed anastomotic hemorrhage when pre-existing bleeding or anastomotic tension occurred.
+- **WHEN:** Post-anastomotic intraoperative verification after a colorectal resection complicated by pre-application bleeding or anastomotic traction.
+- **WHY:** Air insufflation tests transmural pneumostatic seal and donut inspection confirms circumferential tissue capture, neither of which detects unsecured intraluminal submucosal bleeding or traction-injured staple-line vessels that can tamponade transiently under spasm and re-bleed massively 5-6 hours postoperatively in the ICU.
+- **PROOF:** FDA MAUDE 1219930-2008-00191 (North Haven - USS Disposable Surgical Stapler): despite confirmed normal donuts and a negative air leak test during colon resection where prior bleeding and anastomotic pulling had occurred, the patient developed acute rectal bleeding in the ICU 5-6 hours later requiring reoperation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004981))
+
+### `SURG-108` — duodenal_purse_string_tearing (`PRIMARY`)
+- **DON'T:** NEVER fire a purse-stringed circular anvil inside the duodenum for a hemi-double gastroduodenostomy without assessing distal duodenal wall strain.
+- **WHEN:** Laparoscopy-assisted distal gastrectomy performing a hemi-double-stapled gastroduodenostomy with a purse-string and circular anvil seated on the duodenum.
+- **WHY:** The thin-walled, less-compliant distal duodenum is vulnerable to radial stretching and shear around a rigid anvil shoulder and purse-string cinch during approximation and firing, causing a 5-8 mm full-thickness tear distal to the staple line that invalidates the anastomosis and forces further resection.
+- **PROOF:** FDA MAUDE 1219930-2008-00190 (North Haven - USS Disposable Surgical Stapler): during laparoscopy-assisted distal gastrectomy with purse-string and anvil placed on the duodenum for hemi-double anastomosis, firing produced a 5-8 mm tear on the distal duodenum requiring additional resection, manual suturing, and 30 extra minutes of surgery. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004932))
+
+### `SURG-109` — double_stapled_cross_firing (`PRIMARY`)
+- **DON'T:** NEVER fire an EEA circular stapler across a colon stump closed with a TA linear stapler without having a backup stapler ready for simultaneous staple-and-cut failure.
+- **WHEN:** Low anterior resection performing a double-stapled end-to-end anastomosis by firing a circular EEA stapler through a colon stump closed with a TA linear stapler.
+- **WHY:** Crossing a pre-existing TA titanium staple line alters local tissue compression and blade load; if the EEA firing mechanism fails to overcome the resistance or jams against the linear staple row, both staple formation and circular knife transection fail simultaneously, stalling the anastomosis mid-procedure.
+- **PROOF:** FDA MAUDE 1219930-2008-00188 (North Haven - USS Disposable Surgical Stapler): during low anterior resection with end-to-end anastomosis after closing the colon with a TA stapler, firing the EEA stapler resulted in neither staple formation nor tissue cutting, requiring a new instrument to complete the anastomosis. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004930))
+
+### `SURG-110` — intraluminal_anvil_impaction (`PRIMARY`)
+- **DON'T:** NEVER persist with repeated transrectal extraction attempts when a curved intraluminal stapler jams and leaves its anvil stuck in the rectum.
+- **WHEN:** Rectal end-to-end anastomosis (such as colostomy reversal) where a curved intraluminal stapler jams on firing and the anvil detaches into the rectum.
+- **WHY:** Fracture and dislodgement of the internal plastic cut-ring inside the anvil mechanically locks the anvil against the rectal wall or staple line; forceful repeated transrectal tugging fails to release the wedged hardware and progressively macerates the fragile rectal stump, turning a reversible takedown into repeat fecal diversion or risking permanent colostomy.
+- **PROOF:** FDA MAUDE MW5005743 (Ethicon Endo-Surgery Curved Intraluminal Stapler): during colostomy reversal, mechanism misfire/jamming broke the anvil's internal plastic ring and lodged the anvil in the rectum; multiple failed transrectal removal attempts macerated tissue, forcing surgical takedown and a second temporary colostomy to avoid a permanent colostomy. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1005330))
+
+### `SURG-111` — retained_anvil_extraction_audit (`PRIMARY`)
+- **DON'T:** NEVER close the abdomen or conclude a stapled colon resection without visually verifying the anvil remains attached to the extracted EEA shaft.
+- **WHEN:** Immediately upon withdrawing a circular anastomotic stapler from the colon or rectum after firing an end-to-end anastomosis.
+- **WHY:** Anvil detachment from the trocar shaft can occur silently during extraction through a tight staple ring or narrow lumen; if not detected on the instrument tray immediately, the metallic anvil can migrate or become obscured behind mucosal folds/stool where even rescue colonoscopy fails to locate it.
+- **PROOF:** FDA MAUDE 1219930-2008-00189 (North Haven - USS Disposable Surgical Stapler): during colon resection, upon withdrawing the circular stapler after anastomosis, the anvil detached and remained stuck in the colon; subsequent colonoscopy failed to locate the retained anvil. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004931))
+
+### `SURG-112` — incarcerated_stapler_release (`PRIMARY`)
+- **DON'T:** NEVER yank a disposable surgical stapler out of the bowel when its mechanism locks onto the tissue after firing.
+- **WHEN:** Colon resection where a fired disposable surgical stapler refuses to release or slide free from the stapled bowel tissue.
+- **WHY:** Post-firing incarceration occurs when malformed staples, un-retracted pins/knife, or jammed jaws bridge across intact tissue; applying axial extraction traction against an anchored jaw risks avulsing the bowel wall or tearing the mesentery, whereas sharp manual division of the captured tissue safely frees the device for hand-sewn repair.
+- **PROOF:** FDA MAUDE 2647580-2008-00111 (Ponce - USS Disposable Surgical Stapler): during colon resection, the stapler became stuck in the patient after firing; the operator had to manually cut the entrapped tissue to extract the device and complete the anastomosis with manual sutures. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004926))
+
+### `SURG-113` — laparoscopic_cartridge_shearing (`PRIMARY`)
+- **DON'T:** NEVER pull forcefully on a laparoscopic linear stapler whose jaws closed without engaging staples; assume the cartridge can shear off the shaft in situ.
+- **WHEN:** Laparoscopic appendectomy or tubular organ transection where trigger actuation closes the stapler jaws without deploying staples.
+- **WHY:** A closed but un-fired cartridge may remain mechanically wedged onto tissue or jammed against the anvil channel; applying withdrawal torque can fracture the cartridge-to-shaft coupling and leave a free-floating or tissue-pinned foreign body in the abdomen unless resected en bloc with a second proximal stapler firing and verified via cavity sweep.
+- **PROOF:** FDA MAUDE MW5094491 (Covidien Surgical Stapler): during laparoscopic appendectomy, pulling the trigger closed the jaws without firing staples, and attempting to remove the stapler snapped the cartridge off the shaft inside the abdomen; the surgeon had to fire a second stapler proximal to the detached cartridge to remove both the appendix and cartridge together. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10055842))
+
+### `SURG-114` — intraoperative_blade_fracture (`PRIMARY`)
+- **DON'T:** NEVER treat an incomplete laparoscopic stapler firing as a benign jam without checking both for a snapped internal blade and an unstapled bowel defect.
+- **WHEN:** Laparoscopic gastric bypass or bowel transection when a stapler experiences abnormal firing interruption or partial cut/staple failure.
+- **WHY:** Excessive load during the cutting stroke can fracture the internal knife blade while decoupling staple formation, leaving both a sharp metallic fragment inside the peritoneal/luminal space and a full-thickness unstapled enterotomy that will cause peritonitis or retained-instrument injury if not immediately retrieved and sutured.
+- **PROOF:** FDA MAUDE 1219930-2008-00119 (North Haven - USS Disposable Surgical Stapler): during laparoscopic gastric bypass, firing the stapler caused the internal blade to snap off inside the patient while leaving an unstapled hole in the bowel, requiring foreign-body retrieval, suture closure, and a 15-minute OR delay (MedWatch codes for cuts/tears by device). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1006359))
+
+### `SURG-115` — pre_fire_jaw_entrapment (`PRIMARY`)
+- **DON'T:** NEVER close surgical stapler jaws during gastrectomy before visually confirming adjacent small bowel is completely clear of the clamp path.
+- **WHEN:** Positioning and closing a surgical stapler across gastric tissue during gastrectomy in proximity to mobile small bowel loops.
+- **WHY:** The mechanical advantage of stapler jaw closure alone—prior to safety release or trigger firing—exerts enough focal crush and shear stress to lacerate seromuscular and full-thickness small bowel wall caught in the heel or tip of the jaws, creating an iatrogenic enterotomy before a single staple is deployed.
+- **PROOF:** FDA MAUDE 1219930-2008-00197 (North Haven - USS Disposable Surgical Stapler): during gastrectomy, even before the stapler was fired, a segment of small bowel was pinched by the closing device and torn, forcing abandonment of the stapler and conversion to manual suturing. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1004924))
 
 ### `SURG-001` — anesthesiology (`ENCYC`)
 - **DON'T:** NEVER administer triggering volatile anesthetic agents or succinylcholine to patients susceptible to malignant hyperthermia.

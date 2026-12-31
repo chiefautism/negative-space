@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`67` constraints)
+# Orbital Mechanics & Spacecraft (`78` constraints)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (50)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`PRIMARY`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -94,6 +94,72 @@
 - **WHEN:** When operating orbital particle or radiation detectors through regions of unknown or potentially extreme ambient flux.
 - **WHY:** Intense trapped radiation (such as the Van Allen belts) can overwhelm the detector until it stops registering counts altogether, causing sensor saturation to masquerade as an absence of radiation.
 - **PROOF:** Explorer 1 Van Allen radiation belts discovery when the onboard detector stopped registering radiation ([source](https://space.stackexchange.com/questions/67977/has-a-space-mission-ever-failed-due-to-an-incorrect-understanding-of-physics))
+
+### `SPACE-068` — captive_reinsurance_arbitration_stay (`PRIMARY`)
+- **DON'T:** DO NOT file a parallel state-court declaratory judgment action to resolve facultative reinsurance obligations for an aerospace/satellite captive insurer while an underlying international arbitration is pending.
+- **WHEN:** When facultative reinsurers dispute coverage under aviation/aerospace/satellite liability policies issued through a manufacturer's wholly owned captive insurer that is already engaged in international arbitration.
+- **WHY:** Overlapping factual and coverage issues plus discovery complications between the court action and the international arbitration justify staying the declaratory judgment suit until arbitration concludes, as appellate review defers to the trial court's stay discretion.
+- **PROOF:** Certain Underwriters at Lloyd's, London v. The Boeing Co. & Astro Ltd., 895 N.E.2d 940 (Ill. App. Ct. June 30, 2008): circuit court stayed Reinsurers' declaratory judgment action against Boeing and captive insurer Astro pending international arbitration, and the Illinois Appellate Court affirmed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-069` — transponder_equipment_lease_litigation (`PRIMARY`)
+- **DON'T:** DO NOT rely on summary judgment to enforce multi-million-dollar damages under a pre-launch satellite transponder bridge-loan and equipment-lease structure when determinative transaction questions remain open.
+- **WHEN:** When financing pre-launch satellite transponder purchases ($19M total with periodic bridge loans and a 10-year equipment lease acting as a security arrangement) and moving for summary judgment damages.
+- **WHY:** Multi-party equipment-lease security arrangements for unlaunched transponders generate dense evidentiary disputes across thousands of record pages; if even determinative factors leave unanswered factual questions, an appellate court will vacate a multi-million-dollar summary judgment award.
+- **PROOF:** Nationwide Life Insurance v. Bankers Leasing Ass'n (2d Cir. July 1, 1999): Second Circuit vacated a $5,478,207 summary judgment damages award arising from a $19M Lifetime/GE Americom two-transponder purchase and BLA 10-year equipment lease despite a 2,331-page appendix. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-070` — commercial_shuttle_manifest_policy_risk (`PRIMARY`)
+- **DON'T:** DO NOT treat a scheduled "Firm Launch Date" under a NASA Launch Services Agreement for a shared government vehicle as immunity against executive-branch commercial manifest bans.
+- **WHEN:** When a commercial telecommunications satellite operator contracts with NASA under a multi-year Launch Services Agreement for shared Space Shuttle flights without "Shuttle unique" or national-security/foreign-policy status.
+- **WHY:** Following a catastrophic launch failure (Challenger 51-L), a Presidential directive can order NASA to discontinue commercial satellite Shuttle launches except for Shuttle-unique or national-security/foreign-policy payloads, stranding scheduled commercial payloads like ASC-2 ($26,838,000 launch fee) and leaving Count I subject to dismissal for failure to state a claim.
+- **PROOF:** American Satellite Co. v. United States (Ct. Cl. June 26, 1990): after NASA scheduled a Jan. 27, 1987 Firm Launch Date for ASC-2 under LSA No. 1306-002, the Sept. 25, 1986 Presidential directive ended commercial Shuttle launches and the Court of Claims dismissed Count I under RUSCC 12(b)(4). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-071` — launch_vehicle_defect_disclosure (`PRIMARY`)
+- **DON'T:** DO NOT assume a government launch provider's continued flight scheduling or public silence confirms that contractor-reported solid rocket booster design defects have been resolved or disclosed.
+- **WHEN:** When flying commercial satellites as shared payloads on a government launch vehicle whose solid-propellant booster contractor has privately briefed the agency on potential design flaws.
+- **WHY:** Even after a propulsion contractor presents faulty solid-propellant booster design information to launch-agency headquarters, the agency may neither mandate design changes before subsequent flights nor inform commercial payload customers or the public, exposing shared-manifest spacecraft to catastrophic launch-system failure.
+- **PROOF:** American Satellite Co. v. United States (Ct. Cl. June 26, 1990): Contel ASC alleged Morton Thiokol presented faulty solid-booster design data to NASA HQ on Aug. 19, 1985 (prior to ASC-1's Aug. 27, 1985 launch), yet NASA required no changes and did not notify Contel ASC before Challenger 51-L failed on Jan. 28, 1986. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-072` — satellite_carrier_copyright_exemption (`PRIMARY`)
+- **DON'T:** DO NOT sue an FCC-licensed satellite and microwave common carrier for copyright public performance on partial summary judgment on the premise that out-of-market TV retransmission strips its statutory carrier exemption.
+- **WHEN:** When a copyright holder challenges an FCC-licensed communications common carrier that converts broadcast television signals to microwave and relays them via satellite outside the stations' local service areas.
+- **WHY:** Treating satellite/microwave common-carrier signal retransmission as an unexempt public performance under copyright law failed at the appellate level, where the Second Circuit reversed partial summary judgment that had denied the carrier exemption.
+- **PROOF:** Eastern Microwave, Inc. v. Doubleday Sports, Inc., 691 F.2d 125 (2d Cir. Oct. 13, 1982): Second Circuit reversed partial summary judgment holding that an FCC-licensed common carrier retransmitting TV signals via microwave and satellite was not an exempt carrier. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-073` — upper_stage_motor_warranty_scope (`PRIMARY`)
+- **DON'T:** NEVER rely on an express warranty limited to "defects in material, labor, and manufacture" and drawing/spec compliance to recover from an upper-stage motor vendor when satellites fail to reach geostationary orbit.
+- **WHEN:** When procuring solid upper-stage motors (such as Star 48 motors for a Shuttle Payload Assist Module) to propel satellites to ~22,000 nmi geosynchronous orbit without an express mission-performance warranty.
+- **WHY:** Two satellites failing to reach their intended geosynchronous orbit does not by itself prove breach of a warranty restricted to manufacturing/material/labor defects and contract drawing compliance; if the vendor complied with specifications and no manufacturing defect is proven at trial, warranty recovery fails completely.
+- **PROOF:** McDonnell Douglas Corp. v. Thiokol Corp., 124 F.3d 1173 (9th Cir. Sept. 15, 1997): after two satellites launched with Star 48 PAM motors failed to reach geosynchronous orbit, McDonnell Douglas lost an 11-day bench trial and the Ninth Circuit affirmed judgment for Thiokol. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-074` — geostationary_slot_lease_insolvency (`PRIMARY`)
+- **DON'T:** NEVER treat leased geostationary orbital slots or late-stage Chapter 11 slot-lessor settlements as secure once a satellite communications operator faces involuntary bankruptcy and Chapter 7 conversion.
+- **WHEN:** When a satellite operator leasing geostationary orbital slots from an external slot-holder (such as Tongasat) enters involuntary Chapter 11 and subsequently converts to Chapter 7 liquidation.
+- **WHY:** Conversion to Chapter 7 replaces the Chapter 11 trustee and can derail an unexecuted settlement with the slot lessor, leaving the estate entangled in >$2.4M claims, declaratory actions alleging pre-petition slot-lease termination, automatic-stay violation counterclaims, and ~$425,000 preference litigation.
+- **PROOF:** In the Matter of Rimsat, Ltd., 224 B.R. 685 (Bankr. N.D. Ind. Sept. 11, 1997): on the date Rimsat converted from Chapter 11 to Chapter 7, a near-settlement with slot lessor Tongasat (>$2.4M claim, pre-petition termination suit, stay counterclaim, ~$425k preference claim) had not closed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-075` — nasa_launch_contract_foia_disclosure (`PRIMARY`)
+- **DON'T:** NEVER assume Contract Line Item Prices (CLINs) in a NASA commercial launch vehicle procurement contract are automatically protected from public release under FOIA Exemption 4.
+- **WHEN:** When a launch vehicle contractor sells rockets and launch services (such as Delta II) to NASA and later challenges a FOIA disclosure decision via a reverse-FOIA APA suit.
+- **WHY:** Even when a contractor argues that CLIN pricing constitutes privileged commercial or financial information or trade secrets under FOIA Exemption 4, NASA's administrative decision to release those CLINs can survive arbitrary-and-capricious APA review on summary judgment, exposing unit launch pricing to competitors.
+- **PROOF:** McDonnell Douglas Corp. v. NASA, 895 F. Supp. 319 (D.D.C. June 30, 1995): court denied McDonnell Douglas Aerospace's summary judgment motion and granted summary judgment to NASA permitting FOIA release of Delta II Contract Line Item Prices (CLINs). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-076` — intergovernmental_launch_patent_jurisdiction (`PRIMARY`)
+- **DON'T:** DO NOT file patent infringement claims against a foreign spacecraft builder in federal district court when the spacecraft is launched from a U.S. spaceport under an intergovernmental agreement.
+- **WHEN:** When a patent holder asserts U.S. spacecraft-control patents against a foreign contractor building scientific satellites for a foreign government for launch from Cape Canaveral under a bilateral U.S. agreement.
+- **WHY:** Under 28 U.S.C. § 1498(a), U.S. involvement in launching the foreign spacecraft pursuant to a written intergovernmental agreement causes the patented system to be "used by or for the United States," divesting federal district courts of subject-matter jurisdiction in favor of the exclusive jurisdiction of the Court of Claims.
+- **PROOF:** Hughes Aircraft Co. v. Messerschmitt-Boelkow-Blohm, GmbH, 625 F.2d 580 (5th Cir. Sept. 8, 1980): Fifth Circuit affirmed summary judgment that spin-stabilized control patents on German-built Helios solar-orbiting spacecraft launched from Cape Canaveral fell under 28 U.S.C. § 1498(a) exclusive Court of Claims jurisdiction. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-077` — mss_spectrum_milestone_sharing (`PRIMARY`)
+- **DON'T:** DO NOT rely on satellite-sharing agreements with a competing licensee to satisfy initial FCC buildout milestone conditions on a 2 GHz Mobile Satellite Service (MSS) license.
+- **WHEN:** When FCC-authorized 2 GHz MSS licensees face strict first-milestone deadlines intended to ensure speedy delivery of satellite service and attempt to meet them via capacity/satellite-sharing contracts.
+- **WHY:** The FCC enforces milestone conditions strictly to prevent spectrum warehousing and ensure speedy deployment; entering satellite-sharing agreements with another licensee (such as ICO) rather than meeting independent construction/buildout obligations is rejected as non-compliant, and the D.C. Circuit will uphold the FCC's rejection.
+- **PROOF:** ICO Global Communications (Holdings) Ltd. v. FCC, 428 F.3d 264 (D.C. Cir. Oct. 28, 2005): D.C. Circuit affirmed the FCC's Constellation/Mobile Order (19 FCC Rcd 11,631) finding that satellite-sharing agreements with ICO failed to satisfy the first 2 GHz MSS license milestone. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPACE-078` — satellite_service_acceleration_damages (`PRIMARY`)
+- **DON'T:** DO NOT withhold payment for rendered satellite communications services on the assumption that a Non-Exclusive Service Agreement bars contract acceleration damages as a matter of law.
+- **WHEN:** When a satellite communications customer refuses to pay after the provider has performed its obligations under a Non-Exclusive Service Agreement and seeks partial summary judgment against acceleration damages.
+- **WHY:** Challenging a satellite provider's right to recover contract acceleration damages as unavailable as a matter of law under a Non-Exclusive Service Agreement failed on partial summary judgment, leaving the defaulting customer exposed to accelerated multi-period contract liability.
+- **PROOF:** Intelsat USA Sales Corp. v. Juch-Tech, Inc., Civ. A. No. 10-2095 (D.D.C. June 30, 2014): court denied defendant customer Juch-Tech's motion for partial summary judgment seeking to bar Intelsat Sales from recovering contract acceleration damages under the Non-Exclusive Service Agreement. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `SPACE-002` — atmospheric_entry_edl (`ENCYC`)
 - **DON'T:** DO NOT deploy parachutes or air brakes on a reentering crewed spacecraft before atmospheric drag slows it to subsonic speed.

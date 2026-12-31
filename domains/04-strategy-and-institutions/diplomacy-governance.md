@@ -1,9 +1,9 @@
-# Governance, Diplomacy & Institutions (`52` constraints)
+# Governance, Diplomacy & Institutions (`87` constraints)
 
 > Emergency-power capture, kleptocracy, sovereign defaults & voting traps  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (31)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `GOV-042` — arrow_intransitive_all_cycle (`PRIMARY`)
 - **DON'T:** NEVER assume that dropping transitivity while preserving Arrow's remaining fairness axioms—even with voter indifference allowed—leaves partial global ranking structure intact
@@ -64,6 +64,174 @@
 - **WHEN:** Designing a Generalized Social Welfare Function (GSWF) over k >= 3 alternatives that enforces IIA while allowing a small probability delta of non-transitive (cyclic) outcomes.
 - **WHY:** By the tight quantitative Arrow theorem (combining Bonami-Beckner hypercontractivity and Borell's reverse hypercontractive inequality on the discrete cube), keeping non-transitivity probability at or below delta(epsilon) = C * epsilon^3 forces the GSWF to lie within epsilon distance of either a dictatorship or a Unanimity violation, collapsing egalitarian aggregation at cubic scaling.
 - **PROOF:** A tight quantitative version of Arrow's impossibility theorem (2010): tight delta(epsilon) = C * epsilon^3 bound up to log factors via Bonami-Beckner and Borell reverse hypercontractivity on the discrete cube. ([source](http://arxiv.org/abs/1003.3956v1))
+
+### `GOV-053` — icsid_award_enforcement (`PRIMARY`)
+- **DON'T:** DO NOT petition a U.S. federal court to dismiss an ICSID arbitral award enforcement action by re-litigating whether the ICSID tribunal had jurisdiction under the underlying bilateral investment treaty.
+- **WHEN:** Enforcing or opposing an ICSID arbitral award in U.S. federal court under 22 U.S.C. § 1650a(a) full-faith-and-credit mandates.
+- **WHY:** Congress mandated full faith and credit for ICSID awards under 22 U.S.C. § 1650a(a), and binding D.C. Circuit precedent requires federal courts to defer to ICSID's own arbitrability determinations, foreclosing collateral jurisdictional dismissal motions by the sovereign respondent.
+- **PROOF:** Tethyan Copper Company Pty Limited v. Islamic Republic of Pakistan, Case No. 1:19-cv-02424 (TNM) (D.D.C. Mar. 10, 2022): Pakistan's motion to dismiss enforcement of a $6 billion ICSID award under the 1998 Pakistan-Australia BIT for lack of ICSID jurisdiction was denied due to D.C. Circuit deference to ICSID arbitrability determinations. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-054` — icsid_enforcement_stays (`PRIMARY`)
+- **DON'T:** NEVER assume pending ICSID annulment or modification proceedings will keep U.S. federal enforcement of an arbitral award stayed once ICSID's automatic provisional stays expire.
+- **WHEN:** A sovereign respondent seeks to pause U.S. federal recognition and enforcement under 22 U.S.C. § 1650a(a) while pursuing post-award ICSID remedies.
+- **WHY:** While ICSID annulment or modification filings trigger automatic provisional stays that a district court initially applies, once those provisional stays expire the sovereign must affirmatively establish entitlement to a further stay, or the court will deny the stay and proceed toward enforcement.
+- **PROOF:** Tethyan Copper Company Pty Limited v. Islamic Republic of Pakistan, Case No. 1:19-cv-02424 (TNM) (D.D.C. Mar. 10, 2022): Two years after the enforcement petition and over a decade after arbitration began, all ICSID automatic provisional stays had expired and the court denied Pakistan's renewed stay request. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-055` — fsia_interpleader_jurisdiction (`PRIMARY`)
+- **DON'T:** DO NOT assume that a foreign sovereign's participation as a claimant to court-held interpleader funds allows competing claimants to maintain cross-complaints against the sovereign.
+- **WHEN:** Competing private claimants file cross-claims against a foreign state in a U.S. interpleader action over funds deposited in the court's possession.
+- **WHY:** Presence of the disputed res in the U.S. court's custody and the sovereign's claim to those interpleader funds do not automatically confer subject-matter or personal jurisdiction over affirmative cross-complaints against the foreign state, exposing the cross-complaint to complete dismissal under Fed.R.Civ.P. 12(b)(1), 12(b)(2), and 12(c).
+- **PROOF:** Lord Day & Lord v. Socialist Republic of Vietnam, 134 F.Supp.2d 549 (S.D.N.Y. Mar. 27, 2001): Reinsurers (Swiss Re, AGF, GMA) filed a cross-complaint against Vietnam over court-held interpleader funds from a 1970 rice cargo loss, and Vietnam's Rule 12(b)(1), (b)(2), and (c) motion to dismiss was granted in its entirety. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-056` — fsia_expropriation_exception (`PRIMARY`)
+- **DON'T:** NEVER invoke the FSIA expropriation exception under 28 U.S.C. § 1605(a)(3) for assets nationalized abroad without establishing both sovereign-instrumentality control and U.S. commercial activity.
+- **WHEN:** Suing a foreign state and state-owned enterprises over physical assets expropriated outside the United States after commercial-activities contract claims have failed.
+- **WHY:** When expropriated property remains abroad, 28 U.S.C. § 1605(a)(3) requires proving not only an international-law taking, but also that the property is presently owned or operated by an agency or instrumentality of the foreign state that itself engages in commercial activity in the United States; rhetoric or mere state seizure is insufficient.
+- **PROOF:** Helmerich & Payne Int'l Drilling Co. v. Bolivarian Republic of Venezuela, Case No. 11-cv-01735 (CRC) (D.D.C. May 13, 2016): After the D.C. Circuit (784 F.3d 804, 808) eliminated Plaintiffs' commercial-activities breach-of-contract claim over 11 nationalized drilling rigs, the surviving expropriation claim depended on satisfying § 1605(a)(3)'s agency-ownership and U.S.-commercial-activity prongs. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-057` — fsia_default_judgment_durability (`PRIMARY`)
+- **DON'T:** NEVER treat an uncontested default judgment against a non-appearing foreign sovereign as permanently locked in against subsequent jurisdictional attack.
+- **WHEN:** A plaintiff obtains an FSIA default judgment after a foreign state declines to appear, and intervening appellate or Supreme Court precedent narrows sovereign-immunity exceptions.
+- **WHY:** A foreign sovereign can enter a special appearance years later solely to contest subject-matter jurisdiction—potentially backed by a U.S. Statement of Interest—and if intervening precedent removes subject-matter jurisdiction, the court must vacate the default judgment and dismiss the entire action.
+- **PROOF:** Von Dardel v. Union of Soviet Socialist Republics, 736 F.Supp. 1 (D.D.C. Mar. 9, 1990): After ignoring the 1984 suit and suffering a 1985 default judgment (623 F.Supp. 246), the USSR entered a special appearance in 1989 with U.S. support citing Amerada Hess, causing the court to vacate the default judgment and dismiss. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-058` — fsia_exclusivity_atca (`PRIMARY`)
+- **DON'T:** DO NOT rely on the Alien Tort Claims Act (28 U.S.C. § 1350) to establish subject-matter jurisdiction over a foreign state outside the exceptions of the FSIA.
+- **WHEN:** Litigating international-law torts or unlawful seizures directly against a foreign sovereign in U.S. federal court.
+- **WHY:** Under Supreme Court precedent in Argentine Republic v. Amerada Hess Shipping Corp., 488 U.S. 428 (1989), the FSIA (28 U.S.C. § 1330 et seq.) is the sole basis for obtaining jurisdiction over a foreign state, rendering § 1350 Alien Tort Claims Act jurisdictional theories void and forcing dismissal.
+- **PROOF:** Von Dardel v. Union of Soviet Socialist Republics, 736 F.Supp. 1 (D.D.C. Mar. 9, 1990): Judge Parker's 1985 finding of jurisdiction under both the FSIA and the Alien Tort Claims Act (28 U.S.C. § 1350) for Raoul Wallenberg's seizure was overturned and the complaint dismissed under Amerada Hess. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-059` — fsia_substantive_law_litigation (`PRIMARY`)
+- **DON'T:** NEVER assume U.S. federal law supplies the substantive cause of action in an FSIA expropriation suit or that sovereign-expropriation litigation resolves within a single appellate cycle.
+- **WHEN:** Litigating equity expropriation and withheld-dividend claims against a foreign state in U.S. federal court after overcoming threshold immunity barriers.
+- **WHY:** Even when FSIA jurisdiction and act-of-state challenges are overcome, plaintiffs may have to establish an actionable merits claim under the foreign sovereign's own domestic law while enduring repeated remands and multi-decade appellate attrition before collecting a judgment.
+- **PROOF:** McKesson Corp. v. Islamic Republic of Iran, 752 F.Supp.2d 12 (D.D.C. Nov. 19, 2010): Suit over Iran's 1979 expropriation of Pak Dairy interest spanned 28 years and five D.C. Circuit appeals before the court entered a $43,980,205.58 judgment specifically on McKesson's Iranian law causes of action. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-060` — fsia_commercial_direct_effect (`PRIMARY`)
+- **DON'T:** DO NOT assume that paying detention or release fees from a U.S. bank account for property seized abroad establishes FSIA subject-matter jurisdiction over a foreign state or its airport authority.
+- **WHEN:** A U.S. entity sues a foreign state and a statutory state-owned enterprise for foreign conversion of an asset after wiring ransom or release fees from the United States.
+- **WHY:** When the underlying seizure and conversion occur abroad at the hands of a foreign corporate instrumentality created by governmental decree, merely funding the release payment from a U.S. bank account and arguing state attribution failed to persuade the district court that FSIA subject-matter jurisdiction existed.
+- **PROOF:** Antares Aircraft, L.P. v. Federal Republic of Nigeria, 948 F.2d 90 (2d Cir. Oct. 28, 1991): The S.D.N.Y. dismissed Antares's conversion action against Nigeria and the Nigerian Airports Authority for lack of FSIA subject-matter jurisdiction despite Antares's NY principal place of business and payment of fees from its NY bank account. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-061` — fsia_venue_selection (`PRIMARY`)
+- **DON'T:** NEVER file an FSIA suit against a foreign state and its state agencies in a U.S. plaintiff's preferred federal district without satisfying FSIA venue rules.
+- **WHEN:** Bringing an international-law property taking claim against a foreign sovereign and its state agencies over cultural or physical assets located abroad.
+- **WHY:** Filing in an improper venue forces transfer to the District of Columbia under 28 U.S.C. § 1406(a) before the initial court will even reach threshold FSIA immunity, act-of-state, or forum non conveniens motions, adding years of procedural delay and briefing.
+- **PROOF:** Agudas Chasidei Chabad v. Russian Federation, 466 F. Supp. 2d 6 (D.D.C. Dec. 4, 2006): After NY nonprofit Chabad filed suit against Russia in C.D. Cal. in Nov. 2004, C.D. Cal. declined to rule on FSIA, act-of-state, and forum non conveniens motions and transferred the case to D.D.C. under 28 U.S.C. § 1406(a). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-062` — fsia_implied_waiver (`PRIMARY`)
+- **DON'T:** NEVER treat a foreign government's diplomatic assurances or extradition understandings with the U.S. Department of State as an implicit waiver of FSIA sovereign immunity.
+- **WHEN:** Suing a foreign sovereign in U.S. federal court for alleged post-extradition abuses or breaches of diplomatic commitments made to U.S. officials.
+- **WHY:** Courts construe FSIA implied waivers strictly around three recognized categories (such as agreeing to U.S. arbitration or filing a responsive pleading without raising immunity); bilateral diplomatic communications with the State Department do not express intent to submit to U.S. judicial jurisdiction.
+- **PROOF:** Barapind v. Government of the Republic of India, No. 14-16983 (9th Cir. Dec. 21, 2016): Affirming dismissal for lack of subject-matter jurisdiction, the Ninth Circuit held India's alleged violation of a diplomatic understanding with the U.S. State Department against post-extradition torture was not an implied waiver of sovereign immunity. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-063` — nato_sofa_ftca_exclusivity (`PRIMARY`)
+- **DON'T:** DO NOT sue a NATO ally directly under the FSIA for noncommercial torts committed by its visiting military servicemen on U.S. soil.
+- **WHEN:** A civilian injured in the United States by foreign military personnel of a NATO sending state seeks tort damages in U.S. federal court.
+- **WHY:** The North Atlantic Treaty Organization Status of Forces Agreement (NATO-SOFA, 4 U.S.T. 1792, TIAS No. 2846) supersedes FSIA jurisdiction for such torts and makes a suit against the United States under the Federal Tort Claims Act (28 U.S.C. § 2671 et seq.) the plaintiff's exclusive tort remedy, requiring jurisdictional dismissal of the foreign sovereign.
+- **PROOF:** Moore v. The United Kingdom, 384 F.3d 1079 (9th Cir. Sept. 23, 2004): Following a Tacoma, Washington bar fight involving British military personnel, the Ninth Circuit affirmed dismissal of Moore's FSIA claim against the UK for lack of jurisdiction because NATO-SOFA makes an FTCA suit against the U.S. exclusive. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-064` — ftca_foreign_country_exception (`PRIMARY`)
+- **DON'T:** NEVER assume Federal Tort Claims Act suits arising from U.S. government negligence in Antarctica avoid the FTCA's "foreign country" exception simply because Antarctica has no sovereign government.
+- **WHEN:** Bringing an FTCA wrongful-death or negligence action against the United States based on acts or omissions occurring in Antarctica.
+- **WHY:** Because the United States is immune from suit absent unequivocal statutory consent, federal courts construe the FTCA's "foreign country" exception to bar claims arising in Antarctica despite its stateless status, triggering Rule 12 dismissal.
+- **PROOF:** Smith v. United States, 953 F.2d 1116 (9th Cir. Dec. 24, 1991): Affirming Rule 12 dismissal (702 F. Supp. 1480), the Ninth Circuit held that a wrongful death FTCA claim alleging U.S. negligent acts or omissions in Antarctica is barred by the statute's "foreign country" exception. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-065` — fsia_jurisdictional_gatekeeping (`PRIMARY`)
+- **DON'T:** DO NOT rely on indisputable moral entitlement or historical atrocity severity to survive threshold FSIA subject-matter-jurisdiction challenges in U.S. federal court.
+- **WHEN:** Filing historical property-seizure or restitution claims against a foreign state in U.S. courts under the FSIA.
+- **WHY:** Federal courts treat FSIA jurisdiction as a strict statutory needle through layered exceptions and exceptions-to-exceptions; even when a sovereign's atrocities and the plaintiff's moral right to compensation are undisputed, failure to clear binding statutory-exception precedent mandates dismissal for lack of subject-matter jurisdiction.
+- **PROOF:** Heller v. Republic of Hungary, Civil Action No. 21-cv-1739 (BAH) (D.D.C. July 18, 2022): Chief Judge Howell acknowledged Holocaust survivors' clear moral entitlement to compensation for WWII property seizures by Hungary, yet dismissed because plaintiffs could not thread FSIA's statutory exceptions and exceptions-to-exceptions under binding precedent. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-066` — fsia_removal_waiver (`PRIMARY`)
+- **DON'T:** NEVER treat a contractual clause placing jurisdiction in "any court of competent jurisdiction within the United States" as a waiver of a foreign state instrumentality's right to remove a state-court action to federal court.
+- **WHEN:** When a foreign state agency or instrumentality removes a state-court contract or liquidation lawsuit to federal court and the plaintiff moves to remand based on general U.S. forum-selection language.
+- **WHY:** Agencies and instrumentalities of foreign states hold a statutory right to remove state-court suits to federal court; generic phrasing accepting "any court of competent jurisdiction within the United States" does not waive that removal right, so a district court order remanding the case to state court on a waiver theory is reversible error.
+- **PROOF:** In re Delta America Re Insurance Co. (Morgan v. National Distillers & Chemical Corp.), 900 F.2d 890 (6th Cir. 1990) (reversing district court remand of Kentucky Insurance Commissioner liquidator's contract suit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-067` — ftca_sovereignless_territory (`PRIMARY`)
+- **DON'T:** DO NOT bring a Federal Tort Claims Act suit against the United States for negligent acts or omissions occurring in Antarctica on the premise that a sovereignless region is not a "foreign country."
+- **WHEN:** When pursuing wrongful-death or personal-injury tort claims against the United States under 28 U.S.C. §§ 1346(b), 2671-2680 arising from acts or omissions in Antarctica.
+- **WHY:** The FTCA's foreign-country exception, 28 U.S.C. § 2680(k), bars jurisdiction over "[a]ny claim arising in a foreign country," and the Supreme Court held that the FTCA does not apply to Antarctica—a sovereignless region without civil tort law of its own—requiring dismissal for lack of subject-matter jurisdiction.
+- **PROOF:** Smith v. United States, Supreme Court (March 8, 1993) (affirming dismissal under 28 U.S.C. § 2680(k) of wrongful-death suit for carpenter who fell into an Antarctic crevasse). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-068` — ftca_federal_outpost_nexus (`PRIMARY`)
+- **DON'T:** NEVER assume that federal agency administration and U.S. contractor operations at an Antarctic research station bring off-route field hazards within the Federal Tort Claims Act's waiver of sovereign immunity.
+- **WHEN:** When a U.S. federal agency (such as the National Science Foundation) runs an Antarctic outpost through U.S. contractors and a claimant alleges negligent failure to warn of terrain hazards beyond marked paths.
+- **WHY:** Even when the decedent worked at McMurdo Station for a National Science Foundation contractor and the claim alleges U.S. negligence in failing to warn of crevasses between McMurdo Station and Scott Base, FTCA coverage turns on territorial scope and § 2680(k), which exclude Antarctica entirely.
+- **PROOF:** Smith v. United States, Supreme Court (March 8, 1993) (affirming 702 F. Supp. 1480 and 953 F.2d 1116 dismissals despite National Science Foundation station operations at McMurdo Station and U.S. contractor employment). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-069` — ftca_domicile_venue_trap (`PRIMARY`)
+- **DON'T:** DO NOT rely on FTCA plaintiff-residence venue in a domestic federal district court to establish subject-matter jurisdiction over tortious acts or omissions that occurred outside U.S. territorial sovereignty.
+- **WHEN:** When a U.S.-resident estate representative files an FTCA action in their home federal district court for an injury or death occurring exclusively in Antarctica.
+- **WHY:** Filing in the plaintiff's home judicial district under FTCA venue rules does not cure a lack of subject-matter jurisdiction under 28 U.S.C. § 2680(k); where the allegedly negligent act or omission occurred exclusively in Antarctica, the domestic district court must still dismiss the complaint.
+- **PROOF:** Smith v. United States, Supreme Court (March 8, 1993) (District of Oregon action filed by Oregon-resident widow dismissed for lack of subject-matter jurisdiction under 28 U.S.C. § 2680(k)). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-070` — diplomatic_recognition_immunity (`PRIMARY`)
+- **DON'T:** NEVER assume that filing a breach-of-contract suit and attaching U.S. assets of an unrecognized foreign government while diplomatic relations are severed prevents subsequent sovereign-immunity dismissal if recognition resumes.
+- **WHEN:** When a commercial plaintiff sues a foreign state whose diplomatic relations with the United States are interrupted at filing, and the U.S. recognizes that government before the sovereign's dismissal motion is decided.
+- **WHY:** Even though diplomatic relations were interrupted when the state-court suit and asset attachment were initiated, subsequent U.S. recognition of the foreign government and resumption of diplomatic relations prior to adjudication triggers sovereign immunity from process without consent, forcing vacatur of the attachment and dismissal.
+- **PROOF:** Oliver American Trading Co. v. Government of the United States of Mexico, 5 F.2d 659 (2d Cir. 1924) ($1,164,348.90 contract suit and Oct. 1922 attachment dismissed after U.S. recognized Mexico before dismissal motion was decided). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-071` — sovereign_attachment_vacatur (`PRIMARY`)
+- **DON'T:** DO NOT count on a New York state-court attachment of a foreign sovereign's tangible personal property and credits to survive removal and sustain merits jurisdiction.
+- **WHEN:** When attempting to obtain quasi-in-rem leverage or compel appearance in a contract dispute by attaching a foreign nation's U.S.-sited tangible personal property and credits at suit commencement.
+- **WHY:** A foreign state can appear specially in state court, remove the case to federal district court, and move on sovereign-immunity grounds to vacate both the attachment and any levy executed thereunder while declining further jurisdiction, wiping out the plaintiff's security.
+- **PROOF:** Oliver American Trading Co. v. Government of the United States of Mexico, 5 F.2d 659 (2d Cir. 1924) (S.D.N.Y. vacated prior NY Supreme Court attachment, set aside levies thereunder, declined jurisdiction, and dismissed). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-072` — sovereign_special_appearance (`PRIMARY`)
+- **DON'T:** NEVER enter a general appearance when defending a foreign sovereign against state-court attachment and summons; maintain sequential special appearances in state court and post-removal federal court.
+- **WHEN:** When a foreign sovereign is served by attachment of property and summons in state court and seeks to remove to federal court and dismiss for sovereign immunity without consenting to jurisdiction.
+- **WHY:** Because an independent sovereign nation is immune from court process except upon its consent, entering a general appearance risks submitting to jurisdiction; appearing specially to move to vacate and dismiss in state court, removing, and appearing specially in federal court to obtain a show-cause rule preserves immunity.
+- **PROOF:** Oliver American Trading Co. v. Government of the United States of Mexico, 5 F.2d 659 (2d Cir. 1924) (Mexico appeared specially in NY Supreme Court to move to vacate/dismiss, removed to S.D.N.Y., and appeared specially to procure dismissal). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-073` — treaty_annuity_limitations (`PRIMARY`)
+- **DON'T:** NEVER assume that treaty obligations promising "annual payments in perpetuity" or framed as fiduciary and statutory breaches override statutory time bars in monetary claims against the United States.
+- **WHEN:** When an indigenous nation or treaty successor seeks monetary damages in the Court of Federal Claims for long-suspended perpetual treaty annuities cut off over a century earlier.
+- **WHY:** Even when historic treaties (1795-1833) ceded Great Lakes aboriginal land rights in exchange for perpetual annual payments and statutory/fiduciary duties are alleged, an action for unpaid annuities brought over a century later remains subject to statutory time-bar rules and fails on limitations grounds.
+- **PROOF:** Pottawatomi Nation in Canada v. United States, Court of Federal Claims (Dec. 14, 1992) (denying reconsideration and holding plaintiff's 1795-1833 treaty-annuity damages claim time-barred). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-074` — cross_border_treaty_appropriations (`PRIMARY`)
+- **DON'T:** DO NOT assume that Congressional appropriations or Interior Department debt reports recognizing unpaid treaty annuities for a domestic U.S. tribal band preserve or fund claims for cross-border bands living in Canada.
+- **WHEN:** When treaty signatories split geographically across an international border and Congress later investigates or appropriates unpaid annuities solely for the band residing inside the United States.
+- **WHY:** Federal authorities cut off annuities after 1838 to bands that refused to move west or moved to Canada; although Congress accepted a 1908 Interior report finding $447,339 owed to the U.S.-resident Wisconsin Band, zero funds were appropriated for the Canadian Pottawatomies, leaving the Canadian band's later claim time-barred.
+- **PROOF:** Pottawatomi Nation in Canada v. United States, Court of Federal Claims (Dec. 14, 1992) (contrasting 1908 Interior report finding $447,339 owed to U.S. Wisconsin Band with zero appropriations for Canadian Pottawatomies). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-075` — conditional_treasury_credit_tolling (`PRIMARY`)
+- **DON'T:** NEVER rely on a conditional Congressional Treasury credit contingent on tribal relocation as an unconditional waiver of treaty relocation conditions or indefinite tolling of judicial claims.
+- **WHEN:** When Congress rejects an executive forfeiture ruling and directs the Treasury to hold unpaid treaty funds to a band's credit "until it moved west," and claimants instead remain unmoved or relocate abroad.
+- **WHY:** While Congress rejected the Interior Secretary's forfeiture ruling via an 1864 $10,000 appropriation, keeping unpaid annuities in the Treasury conditioned on moving west of the Mississippi neither disbursed funds to bands that moved to Canada nor prevented the Canadian nation's subsequent damages suit from being ruled time-barred.
+- **PROOF:** Pottawatomi Nation in Canada v. United States, Court of Federal Claims (Dec. 14, 1992) (discussing 1864 $10,000 conditional Treasury credit for Wisconsin Band and holding Canadian band's claim time-barred). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-076` — cardinal_voting_equivalence (`PRIMARY`)
+- **DON'T:** NEVER adopt negative voting (-1/0/+1) expecting different mathematical outcomes or Condorcet compliance compared to positive range voting (1-to-3).
+- **WHEN:** Designing multi-candidate public elections where voters may cast +1, 0, or -1 ballots in place of positive cardinal scores.
+- **WHY:** Adding a constant offset maps (-1, 0, +1) identically to (1, 2, 3), leaving all candidate rankings and exact vote-total margins unchanged while still failing both the Condorcet and Majority criteria and biasing abstaining voters toward the middle score (0) as inaction.
+- **PROOF:** 3,500-voter affine-shift counterexample across four parties (Gaullists 500 vs 7,500; Socialists 1,000 vs 8,000; Communists 25 vs 7,025; National Front -100 vs 6,900) demonstrating identical margins under [-1,1] and [1,3] range voting. ([source](https://politics.stackexchange.com/questions/40672/has-negative-voting-ever-been-officially-implemented-in-elections-or-seriously))
+
+### `GOV-080` — fptp_vote_splitting_iia (`PRIMARY`)
+- **DON'T:** NEVER use single-vote First-Past-the-Post (FPTP) plurality in elections with three or more candidates when ideological allies may run simultaneously.
+- **WHEN:** Single-winner elections restricting each voter to a single non-transferable mark in a field containing two ideologically proximate candidates or a minor spoiler.
+- **WHY:** Because un-transferred votes are wasted, two candidates sharing the same 60% majority split 30%-30% and lose to a 40% candidate opposed by the majority, and a minor 4% candidate drawing solely from a 47% frontrunner flips victory to a 49% rival in violation of Independence of Irrelevant Alternatives.
+- **PROOF:** Plurality IIA counterexamples: 60% majority split (Candidate A 30%, Candidate B 30%, Candidate C 40% wins) and 4% spoiler flip (Candidate A 47%, spoiler B 4%, Candidate C 49% wins). ([source](https://politics.stackexchange.com/questions/1/what-are-the-disadvantages-of-first-past-the-post-electoral-systems))
+
+### `GOV-084` — arrows_theorem_ranked_systems (`PRIMARY`)
+- **DON'T:** NEVER promise that switching to a ranked-order voting system eliminates majority-loser outcomes or strategic vulnerability across three or more candidates.
+- **WHEN:** Designing non-dictatorial ordinal (ranked-preference) collective choice rules over three or more alternatives.
+- **WHY:** By Arrow's Impossibility Theorem, any non-dictatorial ranked system satisfying unanimity (Pareto) must violate Independence of Irrelevant Alternatives (IIA), allowing shifts in voters' rankings of a third candidate (Carl) to flip the group winner from a 60%-preferred Alice to Bob.
+- **PROOF:** Arrow's Impossibility Theorem applied to ordinal ranked systems (showing 60% Alice-over-Bob preference reversed to a Bob victory upon Carl's entry, which IRV reduces but cannot eliminate). ([source](https://politics.stackexchange.com/questions/2/why-cant-voting-be-fair-if-there-are-more-than-two-alternatives))
+
+### `GOV-085` — ballot_traceability_coercion_oracle (`PRIMARY`)
+- **DON'T:** NEVER issue verifiable vote-tracking receipts, GUIDs, or public-ledger proofs allowing individual voters to confirm how their specific ballot was cast in a public election.
+- **WHEN:** Designing digital, cryptographic, or blockchain-based voting systems for high-stakes political elections subject to bribery or voter coercion.
+- **WHY:** Any credential or transaction ID enabling a voter to trace their cast vote becomes a coercion and vote-buying oracle that attackers can steal, extort, or pay to inspect, destroying ballot secrecy; conversely, issuing multiple plausible-deniability decoy IDs destroys the voter's ability to verify which vote was actually counted.
+- **PROOF:** Cryptographic secret-ballot vs. individual-traceability impossibility in public-ledger/GUID e-voting designs and the self-verification breakdown of decoy plausible-deniability IDs. ([source](https://politics.stackexchange.com/questions/13519/is-it-possible-to-use-blockchain-or-public-ledgers-for-voting))
+
+### `GOV-086` — turnout_quorum_election_paralysis (`PRIMARY`)
+- **DON'T:** NEVER set a high turnout quorum (such as >50% of registered voters) as a hard validity threshold in two-round elections without expecting repeated cycle invalidations.
+- **WHEN:** Presidential or national runoff elections governed by constitutional turnout-validity mandates in polities with voter fatigue or boycott incentives.
+- **WHY:** If second-round participation falls below the statutory quorum of registered voters, the entire electoral procedure is legally invalidated and must be repeated from scratch, creating constitutional deadlock until the threshold is lowered.
+- **PROOF:** Article 81 of the Constitution of North Macedonia and its 31st Amendment (2009), which had to lower the second-round presidential turnout quorum from 50% to 40% of registered voters. ([source](https://politics.stackexchange.com/questions/60313/is-there-an-operating-political-system-in-which-an-election-can-be-invalidated-b))
 
 ### `GOV-001` — constitutional_checks (`ENCYC`)
 - **DON'T:** NEVER enact broad executive decree authority ("enabling acts") allowing the cabinet or head of government to make and enforce laws while bypassing both the legislature and head-of-state veto.
@@ -191,7 +359,7 @@
 - **WHY:** Under largest remainders (new states paradox) or STV, a new party winning zero seats still perturbs remainders or transfer thresholds enough to shift seats between unrelated parties—a failure avoided by divisor methods and proportional approval.
 - **PROOF:** The new states paradox in largest-remainders party-list PR and spoiler seat shifts in STV (RCV-PR), compared against divisor methods and proportional approval. ([source](https://en.wikipedia.org/wiki/Spoiler_effect))
 
-## Tier A — Empirical Failure Modes & Postmortems (20)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `GOV-037` — sovereign_uncertainty_premia (`PRIMARY`)
 - **DON'T:** DO NOT model or price sovereign default risk and bond spreads assuming investors trust a single known state-probability distribution
@@ -222,6 +390,48 @@
 - **WHEN:** Valuing counterparty credit and funding exposures on interest-rate and foreign exchange derivatives exposed to systemic crises or sovereign default tail events
 - **WHY:** Linear correlation fails to capture wrong-way risk during sovereign defaults, where counterparty credit quality deteriorates at the exact moment derivative exposure spikes, severely underpricing CVA and FVA unless probability-weighted tail events are added explicitly.
 - **PROOF:** "Wrong-way risk in credit and funding valuation adjustments" — tail-event probability-weighted CVA/FVA model applied to sovereign default scenarios for interest-rate and foreign exchange derivatives ([source](http://arxiv.org/abs/1208.5382v1))
+
+### `GOV-077` — gerrymandering_single_member_districts (`PRIMARY`)
+- **DON'T:** DO NOT rely on independent redistricting commissions or neutral algorithms on single-member districts to eliminate gerrymandering or ensure proportional representation.
+- **WHEN:** Apportioning legislative seats across single-winner geographic districts in populations that exhibit partisan residential clustering or unequal district sizes.
+- **WHY:** Voters geographically self-gerrymander into concentrated precincts, and single-member plurality treats a 50.001% bare majority identically to an 80% landslide while erasing large local minorities (e.g., 40% opposition voters) and granting equal floor votes to representatives of vastly unequal populations.
+- **PROOF:** US House apportionment disparity between Montana (994,000 residents per representative with ~40% unrepresented Democratic minority) and Rhode Island 1st District (526,000 residents per representative). ([source](https://politics.stackexchange.com/questions/59204/how-could-i-build-a-political-system-immune-to-gerrymandering-yet-still-giving-l))
+
+### `GOV-078` — irv_competitive_spoiler (`PRIMARY`)
+- **DON'T:** NEVER assume Instant-Runoff Voting (IRV) eliminates the spoiler effect or prevents two-party convergence once third-party candidates become competitive.
+- **WHEN:** Multi-candidate elections using sequential lowest-first elimination (IRV) where a rising third-party challenger wins enough first-choice votes to rival a major coalition partner.
+- **WHY:** While IRV protects sincere votes for fringe candidates who are eliminated first, a competitive third-party candidate siphons first-preference votes from the voter's second-choice mainstream candidate, causing that mainstream candidate to be eliminated early and handing the final round to the voter's most-disliked opponent.
+- **PROOF:** Instant-Runoff Voting (IRV) competitive-third-party elimination reversal and persistent two-party domination observed across countries that have adopted IRV. ([source](https://politics.stackexchange.com/questions/14582/what-arguments-are-there-against-ranked-choice-voting))
+
+### `GOV-079` — confederation_unanimity_deadlock (`PRIMARY`)
+- **DON'T:** NEVER require unanimous sub-unit consent for constitutional amendments while denying a federal center independent taxation, judiciary, and law-enforcement powers.
+- **WHEN:** Drafting founding charters or governance treaties for multi-state federations or confederations facing cross-border trade, fiscal, or security crises.
+- **WHY:** Unanimous amendment rules create permanent veto deadlock against structural repairs, while lacking federal courts, tax-levying authority, and enforcement mechanisms allows constituent states to disregard central laws with impunity and leaves the center helpless during internal armed insurrections.
+- **PROOF:** Failure of the US Articles of Confederation, where unanimous state amendment consent prevented reform and left the federal government unable to respond to the rebellion in Massachusetts. ([source](https://politics.stackexchange.com/questions/59810/what-are-the-fundamental-reasons-for-indirect-presidential-vote-in-the-us))
+
+### `GOV-081` — electoral_reform_incumbent_trap (`PRIMARY`)
+- **DON'T:** DO NOT expect a ruling majority party to enact proportional representation simply because its broader ideological bloc loses plurality-split elections.
+- **WHEN:** Legislatures under regional plurality rules where a single-party winner exercises statutory control over electoral-system reform.
+- **WHY:** Regional plurality grants winning parties massive seat-to-vote amplification—and retains inflated seat shares even in defeat—so once a party wins power under the existing rules, its leadership loses all institutional incentive to replace the distortion that produced its majority.
+- **PROOF:** UK Labour Party seat-vs-vote bonuses under FPTP: 63% of seats on 43% vote (1997), 63% on 41% (2001), 55% on 35% (2005), and 40% of seats on 29% vote even in defeat (2010). ([source](https://politics.stackexchange.com/questions/62114/why-doesnt-the-uk-labour-party-push-for-proportional-representation))
+
+### `GOV-082` — mmp_overhang_leveling_bloat (`PRIMARY`)
+- **DON'T:** NEVER combine un-reclaimed single-member district overhang seats with sub-national leveling seats in Mixed-Member Proportional (MMP) parliaments without a hard seat cap or overhang offset.
+- **WHEN:** MMP electoral systems where parties can win more geographic constituencies than their proportional list share and compensatory seats are calculated separately per state.
+- **WHY:** When a party wins more direct district seats than its proportional entitlement (overhang seats) and retains them, compensatory seats must be added to all other parties to restore proportionality; performing this allocation independently across 16 states compounds overhang creation and triggers runaway legislative expansion.
+- **PROOF:** 2017 German Bundestag expansion from its 598-seat baseline (299 districts + 299 list) to 631 seats and then 709 seats (+12%) driven by overhang and state-level leveling seats. ([source](https://politics.stackexchange.com/questions/25493/why-is-the-new-german-parliament-12-bigger))
+
+### `GOV-083` — closed_primary_moderation_penalty (`PRIMARY`)
+- **DON'T:** DO NOT retain closed partisan primaries when institutional stability requires legislators who can build cross-party coalitions and survive general-electorate moderation.
+- **WHEN:** Legislative elections in jurisdictions with polarized party bases where primary turnout is dominated by the most ideologically committed party members.
+- **WHY:** Closed primaries force incumbents to win a majority solely among rigid party-base voters who penalize bipartisan or moderate voting records, purging broad-coalition lawmakers before they can ever reach the general electorate.
+- **PROOF:** Senator Lisa Murkowski's 2010 Republican closed-primary defeat in Alaska, which motivated Alaska Ballot Measure 2 replacing party primaries with non-partisan top-4 jungle primaries plus RCV. ([source](https://politics.stackexchange.com/questions/62878/how-did-alaska-change-its-primary-system-recently-and-was-it-to-dilute-the-po))
+
+### `GOV-087` — two_round_runoff_weak_mandate (`PRIMARY`)
+- **DON'T:** DO NOT assume a two-round top-two runoff guarantees a strong governing mandate or elects the Condorcet consensus winner.
+- **WHEN:** Direct executive elections (such as France or Ukraine) where all candidates run in Round 1 and only the top two advance to a head-to-head Round 2.
+- **WHY:** A Condorcet winner who beats every rival head-to-head can be eliminated in a fragmented Round 1; Round-1 frontrunners face supporter complacency and voter fatigue in Round 2; and a 20%-base finalist can win Round 2 purely because the remaining 40% rate them marginally less awful than a 40%-base opponent, yielding a fragile mandate.
+- **PROOF:** Structural failure modes of two-round top-two runoff systems (used in France and Ukraine): Round-1 Condorcet elimination, Round-2 turnout drop, and 20%-base least-bad victory. ([source](https://politics.stackexchange.com/questions/72564/what-are-the-disadvantages-to-2-round-elections-where-the-top-candidates-from-th))
 
 ### `GOV-022` — alliance_diplomacy (`ENCYC`)
 - **DON'T:** DO NOT settle a treaty ally's territorial dispute in a great-power summit that excludes both the target state and its mutual-defense allies.

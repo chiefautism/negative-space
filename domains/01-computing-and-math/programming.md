@@ -1,4 +1,4 @@
-# Programming & Distributed Systems (`267` constraints)
+# Programming & Distributed Systems (`310` constraints)
 
 > Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -959,7 +959,7 @@
 - **WHY:** A single intermediate conversion to a signed 32-bit integer truncates or overflows timestamps past 19 January 2038 back into negative values regardless of the host architecture's 64-bit native word size.
 - **PROOF:** Year 2038 persistence finding: software on 64-bit systems remains vulnerable if it converts a timestamp to a signed 32-bit integer at any point, and such truncation paths are hard to locate. ([source](https://en.wikipedia.org/wiki/Year_2038_problem))
 
-## Tier A — Empirical Failure Modes & Postmortems (108)
+## Tier A — Empirical Failure Modes & Postmortems (149)
 
 ### `PROG-115` — api-design (`PRIMARY`)
 - **DON'T:** NEVER break backward compatibility or alter existing fields in a producer's published DTO contract when downstream microservices consume it independently.
@@ -1603,8 +1603,268 @@
 - **WHY:** Property lookup invokes ECMA-262 7.1.13 ToObject on primitives, silently wrapping 1 into a Number wrapper object so (1).__proto__ returns [Number: 0], (1).__proto__.__proto__ returns {}, and only the third hop reaches null.
 - **PROOF:** wtfjs "Accessing prototypes with __proto__" example: (1).__proto__ evaluates to [Number: 0] and (1).__proto__.__proto__.__proto__ evaluates to null (ECMA-262 B.2.2.1 & 7.1.13). ([source](https://github.com/denysdovhan/wtfjs))
 
+### `PROG-268` — builtin_shadowing (`PRIMARY`)
+- **DON'T:** NEVER assign a variable using the name of a Python built-in function such as list.
+- **WHEN:** When naming local or module variables in Python scopes where built-in functions may be called later.
+- **WHY:** Assigning to a built-in identifier overwrites the reference to the built-in function in that scope, so any subsequent call to that built-in (potentially hundreds of lines later) invokes the bound value instead and fails with a TypeError such as "'list' object is not callable".
+- **PROOF:** Assigning list = [1, 2, 3] followed by cars = list() raises TypeError: 'list' object is not callable (Python Documentation: Built-in functions). ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/assigning_to_builtin.rst))
+
+### `PROG-269` — exception_clause_ordering (`PRIMARY`)
+- **DON'T:** NEVER place a base-class except clause like Exception before a more specific subclass clause like ZeroDivisionError.
+- **WHEN:** When handling multiple exception types in a single Python try-except block with inheritance relationships.
+- **WHY:** Python evaluates except clauses linearly from top to bottom and executes the first clause whose type is the raised exception or any of its base classes, skipping all subsequent clauses and rendering downstream subclass handlers like ZeroDivisionError permanently unreachable.
+- **PROOF:** In try: 5 / 0 except Exception: ... except ZeroDivisionError: ..., the ZeroDivisionError branch is unreachable dead code because ZeroDivisionError subclasses Exception. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/bad_except_clauses_order.rst))
+
+### `PROG-270` — python2_super_invocation (`PRIMARY`)
+- **DON'T:** NEVER pass self as the first argument to Python 2.x super() instead of the child class type.
+- **WHEN:** When calling super(ChildClass, self) in Python 2.x single-inheritance class methods.
+- **WHY:** In Python 2.x, super() requires the current child class object as its first argument and the instance reference self as its second argument; swapping them to super(self, Square) causes Python to raise a TypeError at runtime and abort initialization.
+- **PROOF:** Calling super(self, Square).__init__(length, length) inside Square.__init__ raises TypeError at runtime so print(s.area) never executes. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/bad_first_argument_given_to_super.rst))
+
+### `PROG-271` — loop_else_semantics (`PRIMARY`)
+- **DON'T:** NEVER attach an else clause to a Python for or while loop unless the loop body contains a break statement.
+- **WHEN:** When using a loop-else construct to handle the not-found or fallback case after searching an iterable.
+- **WHY:** Python executes a loop's else clause whenever the loop terminates normally by exhausting its sequence; without a break statement to exit early on a match, the sequence always becomes empty and the else block executes unconditionally on every run.
+- **PROOF:** contains_magic_number(range(10), 5) without break prints both "This list contains the magic number" and "This list does NOT contain the magic number." ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/else_clause_on_loop_without_a_break_statement.rst))
+
+### `PROG-272` — context_manager_protocol (`PRIMARY`)
+- **DON'T:** NEVER define a context manager __exit__ method without accepting the three exception arguments after self.
+- **WHEN:** When implementing __enter__ and __exit__ on a Python class used in a with statement.
+- **WHY:** Python's with-statement protocol invokes EXPRESSION.__exit__(exception_type, exception_value, traceback) on block exit; if __exit__ lacks those three parameters after self, the signature violates the context management protocol and __exit__ fails to run cleanup or handle exceptions such as ZeroDivisionError.
+- **PROOF:** Python Language Reference context management protocol: Rectangle.__exit__ missing (exception_type, exception_value, traceback) is never called as expected when divide_by_zero triggers ZeroDivisionError. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/exit_must_accept_three_arguments.rst))
+
+### `PROG-273` — object_initialization (`PRIMARY`)
+- **DON'T:** NEVER return a computed value explicitly from a Python class __init__ method.
+- **WHEN:** When implementing __init__ to initialize instance attributes on newly allocated Python objects.
+- **WHY:** __init__ is invoked automatically solely to initialize instance state on newly allocated memory; adding an explicit return value like return self.area triggers an "Explicit return in __init__" error instead of delegating computed values to a method or @property.
+- **PROOF:** Rectangle.__init__ executing return self.area triggers the "Explicit return in __init__" error and must be moved to a @property method. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/explicit_return_in_init.rst))
+
+### `PROG-274` — future_imports (`PRIMARY`)
+- **DON'T:** NEVER place a from __future__ import statement after any executable non-docstring statement in a module.
+- **WHEN:** When enabling future-version language behavior such as division via __future__ imports in a Python module.
+- **WHY:** Allowing __future__ mid-file would split a single module between incompatible old and new semantics (e.g., 8 / 7 yielding 1 before the import and 1.1428571428571428 after), so Python rejects non-leading __future__ imports with a SyntaxError and halts execution.
+- **PROOF:** Placing print(8 / 7) before from __future__ import division raises SyntaxError and halts execution. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/future_import_is_not_the_first_statement.rst))
+
+### `PROG-275` — method_decorators (`PRIMARY`)
+- **DON'T:** NEVER define a parameterless or instance-independent method inside a class without @staticmethod or @classmethod.
+- **WHEN:** When adding utility or class-level logic inside a Python class definition that does not reference self.
+- **WHY:** A method without self or cls and without @staticmethod or @classmethod creates an ambiguous definition flagged as "Method could be a function" because Python cannot treat it cleanly as a static helper or a classmethod receiving cls.
+- **PROOF:** Rectangle.area(width, height) without @staticmethod and Rectangle.print_class_name() without @classmethod and cls raise "Method could be a function". ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/method_could_be_a_function.rst))
+
+### `PROG-276` — method_binding_parameters (`PRIMARY`)
+- **DON'T:** NEVER omit the explicit self or cls first parameter when defining Python instance methods or @classmethod methods.
+- **WHEN:** When writing an instance method or @classmethod that accesses instance or class attributes in Python.
+- **WHY:** Python does not inject implicit instance or class references into method bodies behind the scenes; omitting self or cls leaves self or cls undefined inside the method body and breaks attribute/class lookup.
+- **PROOF:** Defining def area(): return self.area or @classmethod def print_class_name(): print(cls) leaves self and cls undefined inside the method body. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/method_has_no_argument.rst))
+
+### `PROG-277` — python2_super_arguments (`PRIMARY`)
+- **DON'T:** NEVER call zero-argument super() in Python 2.x code instead of passing the child class and self.
+- **WHEN:** When invoking parent methods via super() in Python 2.x or codebases targeting Python 2.x compatibility.
+- **WHY:** Python 2.x super() requires at least one argument (the child class type, plus self for bound access); invoking zero-argument super() raises a TypeError at runtime and prevents the parent initializer from running.
+- **PROOF:** PyLint E1004 (missing-super-argument): super().__init__(length, length) in Square.__init__ raises TypeError at runtime in Python 2.x. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/missing_argument_to_super.rst))
+
+### `PROG-278` — mutable_default_arguments (`PRIMARY`)
+- **DON'T:** NEVER use a mutable list or dictionary literal as a default parameter value in a Python function definition.
+- **WHEN:** When a function parameter defaults to an empty container meant to be fresh on each call.
+- **WHY:** Python creates a single persistent list or dictionary object once and reuses that same object across every subsequent call that omits the argument, causing mutations from prior calls to accumulate and leak into future calls.
+- **PROOF:** def append(number, number_list=[]): accumulates state across calls: append(5) returns [5], append(7) returns [5, 7], and append(2) returns [5, 7, 2]. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/mutable_default_value_as_argument.rst))
+
+### `PROG-279` — bare_except_clauses (`PRIMARY`)
+- **DON'T:** NEVER write a bare except: clause without specifying explicit exception types in Python.
+- **WHEN:** When guarding operations like division with try-except blocks to handle specific runtime failures.
+- **WHY:** An untyped except: catches unrelated programming errors (such as passing a string to division and raising TypeError) alongside the anticipated failure (ZeroDivisionError), silently masking bugs and discarding all exception type and argument diagnostics.
+- **PROOF:** In divide(a, b), bare except: result = None hides TypeError when b is a string alongside ZeroDivisionError, losing e.args and error identity. ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/correctness/no_exception_type_specified.rst))
+
+### `PROG-280` — django_path_settings (`PRIMARY`)
+- **DON'T:** DO NOT use backslashes (`\`) in Django path settings (`STATICFILES_DIRS`, `TEMPLATE_DIRS`, `DATABASES[...]['NAME']`, or `FIXTURE_DIRS`), even on Windows.
+- **WHEN:** Configuring filesystem path settings in Django `settings.py`, including deployments running on Windows hosts.
+- **WHY:** Django explicitly requires forward slashes (`/`) across these path settings regardless of OS; using Windows-style backslashes violates Django's settings contract and breaks template, fixture, static file, and database path resolution.
+- **PROOF:** Django Settings documentation (`TEMPLATE_DIRS`, `FIXTURE_DIRS`, `STATICFILES_DIRS`, `HOST`) documented in `quantifiedcode/python-anti-patterns` (`not_using_forward_slashes.rst`). ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/django/all/correctness/not_using_forward_slashes.rst))
+
+### `PROG-281` — django_model_fields (`PRIMARY`)
+- **DON'T:** NEVER define nullable boolean columns using `models.NullBooleanField()` in Django models; use `models.BooleanField(null=True)` instead.
+- **WHEN:** Authoring or maintaining Django database models on Django 2.1+ that require a tri-state boolean (`True`, `False`, `NULL`).
+- **WHY:** `models.NullBooleanField()` was superseded by `BooleanField(null=True)` in Django 2.1, deprecated in Django 3.1, and completely removed in Django 4.0, causing `AttributeError` failures and broken migrations on any Django 4.0+ upgrade.
+- **PROOF:** Django 3.1 Model Field Reference (`NullBooleanField` deprecation and Django 4.0 removal), documented in `quantifiedcode/python-anti-patterns` (`using_null_boolean_field.rst`). ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/django/all/correctness/using_null_boolean_field.rst))
+
+### `PROG-282` — django_orm_projections (`PRIMARY`)
+- **DON'T:** NEVER iterate over an unprojected `Model.objects.all()` QuerySet when your view or loop only reads a small subset of model fields.
+- **WHEN:** Querying Django models that contain many columns or millions of rows when only specific fields (e.g., `car.make`) are needed.
+- **WHY:** Evaluating a standard Django QuerySet emits `SELECT <all columns>` and caches every column of every matching row in memory upon iteration, inflating database I/O, network transfer, and view latency instead of restricting SQL projection via `.values()` or `.values_list()`.
+- **PROOF:** Django ORM `SELECT make, model, wheels, ... FROM vehicles_cars` full-column fetch analysis in `quantifiedcode/python-anti-patterns` (`inefficient_database_queries.rst`). ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/django/all/performance/inefficient_database_queries.rst))
+
+### `PROG-283` — django_host_header_security (`PRIMARY`)
+- **DON'T:** NEVER leave `ALLOWED_HOSTS` empty (`[]`) or unset in Django `settings.py` when `DEBUG = False` in production.
+- **WHEN:** Deploying a Django application with `DEBUG = False` behind web servers or reverse proxies handling external HTTP requests.
+- **WHY:** Without an explicit `ALLOWED_HOSTS` allowlist when `DEBUG = False`, attackers can send requests with forged HTTP `Host` headers to poison web caches and inject malicious domain links into generated password-reset emails.
+- **PROOF:** Django Settings documentation (`ALLOWED_HOSTS`) host-header cache and password-reset poisoning mechanism in `quantifiedcode/python-anti-patterns` (`allowed_hosts_setting_missing.rst`). ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/django/all/security/allowed_hosts_setting_missing.rst))
+
+### `PROG-284` — django_secret_management (`PRIMARY`)
+- **DON'T:** NEVER hardcode Django's `SECRET_KEY` literal inside `settings.py`, commit it to source control, or reuse the production key outside production.
+- **WHEN:** Configuring `SECRET_KEY` in a Django project stored in version control or deployed across dev, staging, and production environments.
+- **WHY:** Publishing `SECRET_KEY` in `settings.py` or sharing it outside production allows anyone with repository or non-production environment access to extract the signing key, compromising cryptographic protections that rely on it; load it at runtime via `os.environ['SECRET_KEY']` or a restricted file.
+- **PROOF:** Django Deployment Checklist (`SECRET_KEY` exposure rule) documented in `quantifiedcode/python-anti-patterns` (`django_secrect_key_published.rst`). ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/django/all/security/django_secrect_key_published.rst))
+
+### `PROG-285` — django_static_media_isolation (`PRIMARY`)
+- **DON'T:** NEVER point `STATIC_ROOT` and `MEDIA_ROOT` to the same filesystem directory in Django `settings.py`.
+- **WHEN:** Configuring `STATIC_ROOT` and `MEDIA_ROOT` for a Django application that serves both collected static assets and user-uploaded media files.
+- **WHY:** Sharing one directory between `STATIC_ROOT` and `MEDIA_ROOT` mixes trusted static assets with untrusted user uploads—recreating Django's legacy `MEDIA_ROOT` static-fallback security exposure—and triggers Django's built-in validation checks to reject the configuration.
+- **PROOF:** Django Settings documentation (`MEDIA_ROOT` vs `STATIC_ROOT` validation and security implications) in `quantifiedcode/python-anti-patterns` (`same_value_for_media_root_and_static_root.rst`). ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/django/all/security/same_value_for_media_root_and_static_root.rst))
+
+### `PROG-286` — django_settings_configuration (`PRIMARY`)
+- **DON'T:** NEVER assign identical URL prefixes to STATIC_URL and MEDIA_URL in Django settings.py.
+- **WHEN:** When configuring static asset and user-uploaded media serving in a Django project settings module.
+- **WHY:** Pointing both STATIC_URL and MEDIA_URL to the same path (such as /static) violates Django's required separation between application static files and user-uploaded media, causing URL routing and security boundary collisions between STATIC_ROOT and MEDIA_ROOT assets.
+- **PROOF:** quantifiedcode/python-anti-patterns src/django/all/security/same_value_for_media_url_and_static_url.rst and Django 1.8 Settings Documentation (MEDIA_URL and MEDIA_ROOT) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/django/all/security/same_value_for_media_url_and_static_url.rst))
+
+### `PROG-289` — python_module_imports (`PRIMARY`)
+- **DON'T:** NEVER use wildcard imports of the form from module import * in Python source files.
+- **WHEN:** When importing functions, classes, or constants from standard library or third-party modules into a module namespace.
+- **WHY:** Wildcard imports dump an unbounded, opaque set of symbols into the importing module's namespace, preventing Python static validators from detecting undefined names and obscuring which module actually defines any given symbol.
+- **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/from_module_import_all_used.rst (from math import * defeating validator undefined-name checks) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/from_module_import_all_used.rst))
+
+### `PROG-290` — python_module_imports (`PRIMARY`)
+- **DON'T:** DO NOT use bare from module import Name when the imported identifier collides with a built-in or existing local symbol.
+- **WHEN:** When importing module-specific symbols whose names match built-ins or other objects in scope, such as asyncio.TimeoutError.
+- **WHY:** Direct symbol binding silently overwrites or collides with the existing name in the current module namespace and strips away the parent module context at call sites, whereas importing the module (or an alias like import multiprocessing as mp) keeps every reference qualified.
+- **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/from_module_import_all_used.rst (from asyncio import TimeoutError name collision example) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/from_module_import_all_used.rst))
+
+### `PROG-291` — python_resource_management (`PRIMARY`)
+- **DON'T:** NEVER open files with a bare open() call and a trailing manual f.close() instead of a with context manager.
+- **WHEN:** When reading or writing files in Python 2.5+ where operations between open() and close() can raise exceptions.
+- **WHY:** If any exception (such as ZeroDivisionError) is raised before the manual f.close() line is reached, execution exits the block without closing the handle, bypassing __exit__() cleanup and causing file handle/memory leaks or file corruption.
+- **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/not_using_with_to_open_files.rst and effbot "Understanding Python's with statement" ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/not_using_with_to_open_files.rst))
+
+### `PROG-292` — python_error_handling (`PRIMARY`)
+- **DON'T:** NEVER return None as an error sentinel from a function whose normal return contract is a value type like str, list, tuple, or dict.
+- **WHEN:** When a function encounters invalid arguments, a failed precondition (such as a wrong password), or a runtime failure.
+- **WHY:** Returning mixed types forces every caller into defensive is None / type checks before operating on the result; if a caller omits the check, None propagates into downstream string formatting or container operations instead of failing explicitly via an exception like ValueError.
+- **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/returning_more_than_one_variable_type_from_function_call.rst (get_secret_code returning None vs raising ValueError) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/returning_more_than_one_variable_type_from_function_call.rst))
+
+### `PROG-293` — python_state_management (`PRIMARY`)
+- **DON'T:** NEVER share or mutate state across functions using module-level variables modified via the global statement.
+- **WHEN:** When multiple functions (such as geometry or state-computing routines) read and overwrite shared module variables.
+- **WHY:** Mutating globals inside functions creates hidden cross-call side effects where one function acts on a global before another sets it or silently overwrites values read elsewhere (as when area(3, 4) permanently alters global WIDTH and HEIGHT), forcing readers to trace every function and module.
+- **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/using_the_global_statement.rst (area/perimeter mutating global WIDTH and HEIGHT) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/using_the_global_statement.rst))
+
+### `PROG-294` — python2_memory_performance (`PRIMARY`)
+- **DON'T:** NEVER call .items() to iterate over large dictionaries in Python 2.x when .iteritems() is available.
+- **WHEN:** When running loops over large dictionaries (such as millions of entries) under Python 2.x.
+- **WHY:** In Python 2.x, dict.items() eagerly materializes and stores the entire list of (key, value) pairs in memory (~1.6 GB for a 10M-entry dict) before the for loop can even begin iterating, whereas PEP 234 iterator-based dict.iteritems() streams pairs lazily using roughly 50% less memory (~800 MB).
+- **PROOF:** PEP 234 (Iterators) and quantifiedcode/python-anti-patterns src/performance/not_using_iteritems_to_iterate_large_dict.rst (~1.6GB items() vs ~800MB iteritems() on 10M-entry dict) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/performance/not_using_iteritems_to_iterate_large_dict.rst))
+
+### `PROG-295` — python_data_structures (`PRIMARY`)
+- **DON'T:** NEVER use key in list for membership testing on collections when a set or dict lookup can be used instead.
+- **WHEN:** When checking whether a target value exists inside a collection of n items, especially inside loops or on large collections.
+- **WHY:** Evaluating key in list performs an O(n) linear scan that iterates through the list and compares elements one by one until a match or the end is reached, whereas converting the collection to a set or dict enables direct hash-based lookup without iterating through every item.
+- **PROOF:** quantifiedcode/python-anti-patterns src/performance/using_key_in_list_to_check_if_key_is_contained_in_a_list.rst (O(n) linear scan vs direct set lookup) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/performance/using_key_in_list_to_check_if_key_is_contained_in_a_list.rst))
+
+### `PROG-296` — python_code_execution_security (`PRIMARY`)
+- **DON'T:** NEVER dynamically execute strings containing Python source code via the exec statement or function.
+- **WHEN:** When logic can be expressed as normal Python functions or structured control flow instead of runtime string evaluation.
+- **WHY:** Composing strings of Python code and passing them to exec enables arbitrary runtime code execution, creating security exposure while defeating static analysis, readability, and unit testability compared to direct function definitions.
+- **PROOF:** PyLint W0122 (exec-used) and Python 2 Language Reference ("The exec statement") via quantifiedcode/python-anti-patterns src/security/use_of_exec.rst ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/security/use_of_exec.rst))
+
+### `PROG-297` — singleton_pattern_abuse (`PRIMARY`)
+- **DON'T:** DO NOT implement application-wide single-instance caches or managers using the Singleton design pattern (private constructor, global static accessor, implicit program-exit lifetime).
+- **WHEN:** Designing an application component such as a config store or server-state cache where only one instance is needed at runtime.
+- **WHY:** Hiding the constructor behind a global static accessor prevents using interfaces or subclassing, couples every consumer to concrete global state, blocks test faking/mocking, and forces extensive locking if mutable state is accessed concurrently.
+- **PROOF:** SoftwareEngineering.SE 'So Singletons are bad, then what?' (+903): thick-client server-state cache implemented as a Singleton manager breaks abstract/interface substitution, subclassing, and unit-test mocking. ([source](https://softwareengineering.stackexchange.com/questions/40373/so-singletons-are-bad-then-what))
+
+### `PROG-298` — tramp_data_coupling (`PRIMARY`)
+- **DON'T:** DO NOT pass 'tramp data' parameters verbatim through intermediate functions in a multi-layer call chain solely to feed a deeply nested callee.
+- **WHEN:** Refactoring away global variables or hardcoded constants across a legacy call stack of three or more intermediate functions.
+- **WHY:** Threading unused parameters through intermediaries couples unrelated method signatures to distant data semantics, pollutes intermediate namespaces with extra type imports, and rigidifies the entire call chain against refactoring.
+- **PROOF:** SoftwareEngineering.SE 'Is there a name for the (anti-) pattern of passing parameters that will only be used several levels deep in the call chain?' (+229): higherlevel(newParam)->level1(newParam)->level2(newParam)->level3(newParam) global-removal refactor. ([source](https://softwareengineering.stackexchange.com/questions/335005/is-there-a-name-for-the-anti-pattern-of-passing-parameters-that-will-only-be))
+
+### `PROG-299` — magic_strings (`PRIMARY`)
+- **DON'T:** NEVER pass raw, unvalidated 'magic string' literals across function boundaries to select behaviors or represent discrete domain variants in compiled languages.
+- **WHEN:** Implementing branching logic, state identifiers, or API options in compiled codebases where valid values belong to a known finite set.
+- **WHY:** Compilers cannot verify string contents against valid variants, so typos like 'barr' silently fail at runtime, callers cannot discover valid inputs without reading the implementation, and global Find & Replace corrupts unrelated sites that coincidentally share the literal.
+- **PROOF:** SoftwareEngineering.SE 'What is wrong with magic strings?' (+273): passing func("barr") instead of func("bar") bypasses compile-time validation and breaks under global Find & Replace collisions. ([source](https://softwareengineering.stackexchange.com/questions/365339/what-is-wrong-with-magic-strings))
+
+### `PROG-300` — exceptions_as_control_flow (`PRIMARY`)
+- **DON'T:** NEVER throw exceptions to drive normal finite-state-machine transitions or expected MVC controller routing instead of returning a result value.
+- **WHEN:** Designing state machines, telephony handlers, or MVC controller action methods that route execution based on valid user inputs.
+- **WHY:** Exceptions are designed to abort when a routine lacks context to handle an anomaly or must prevent data corruption; using them for expected transitions forces callers to intercept non-error control paths via catch blocks and obscures actual failure handling.
+- **PROOF:** SoftwareEngineering.SE 'Are exceptions as control flow considered a serious antipattern?' (+195): telephony FSM and MVC void action methods throwing StateTransitionException instead of returning a ViewResult. ([source](https://softwareengineering.stackexchange.com/questions/189222/are-exceptions-as-control-flow-considered-a-serious-antipattern-if-so-why))
+
+### `PROG-301` — exception_swallowing (`PRIMARY`)
+- **DON'T:** NEVER catch and swallow bug-induced ('boneheaded') exceptions or fatal runtime errors like OutOfMemory inside business logic to simulate graceful degradation.
+- **WHEN:** Writing server-side request handlers or enterprise services that already sit behind a framework thread-isolation boundary or load balancer.
+- **WHY:** Suppressing bug-induced exceptions converts loud, immediately detectable failures into silent wrong answers or corrupted state with severe downstream financial impact, whereas letting the request crash allows the framework or load balancer to return a safe HTTP 500.
+- **PROOF:** SoftwareEngineering.SE 'Why should boneheaded exceptions not be caught, especially in server code?' (+246): enterprise server failure analysis referencing Eric Lippert's 'Vexing exceptions' and Spring/load-balancer 500 propagation. ([source](https://softwareengineering.stackexchange.com/questions/403318/why-should-boneheaded-exceptions-not-be-caught-especially-in-server-code))
+
+### `PROG-302` — utility_module_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT dump unrelated, single-use functions or static methods with mutable static state into a catch-all 'helpers' or 'utils' file.
+- **WHEN:** Extracting shared transformations (object key omission, string formatting, URL construction) into utility modules across JS, Java, or C# projects.
+- **WHY:** Unthemed helper files accumulate dead or single-use functions into an unnavigable 'kitchen drawer', and storing static state inside static utility methods breaks referential transparency, destroying testability and safe reuse.
+- **PROOF:** SoftwareEngineering.SE 'Is putting general-use functions in a helpers file an anti-pattern or code smell?' (+102): 'kitchen drawer' utility-file degradation contrasted with pure, tightly themed classes like Java/C# Math. ([source](https://softwareengineering.stackexchange.com/questions/422907/is-putting-general-use-functions-in-a-helpers-file-an-anti-pattern-or-code-sme))
+
+### `PROG-303` — dependency_bloat (`PRIMARY`)
+- **DON'T:** DO NOT import, configure, and write type adapters for an entire external framework or library solely to replace two lines of straightforward business logic.
+- **WHEN:** Deciding whether to pull in an external library or framework for a small, self-contained transformation or utility operation.
+- **WHY:** Instantiating a heavy framework, converting domain types to its interface, and maintaining the dependency adds disproportionate configuration complexity and upgrade liability compared to owning two transparent lines of local code.
+- **PROOF:** SoftwareEngineering.SE 'What's the name of the antipattern opposite to reinventing the wheel?' (+51): Golden Hammer / xkcd 801 dependency bloat wrapping two lines of logic under heavy abstraction layers. ([source](https://softwareengineering.stackexchange.com/questions/347328/whats-the-name-of-the-antipattern-opposite-to-reinventing-the-wheel))
+
+### `PROG-304` — database_retry_loops (`PRIMARY`)
+- **DON'T:** NEVER wrap a failing database connection call in an unbounded retry loop like while(!$conn) to paper over connection timeouts or pool exhaustion.
+- **WHEN:** Handling database connection failures or timeouts in client/server code when the database server is near or at its connection limit.
+- **WHY:** Brute-force retrying without backoff or error diagnosis piles new connection attempts onto an already saturated database server, exacerbating connection-pool exhaustion while masking the root cause of the timeouts.
+- **PROOF:** SoftwareEngineering.SE 'Which things instantly ring alarm bells when looking at code?' (+129): production PHP snippet `while(!$conn) { $conn = mysql_connect(...); }` hammering an overloaded MySQL instance. ([source](https://softwareengineering.stackexchange.com/questions/14297/which-things-instantly-ring-alarm-bells-when-looking-at-code))
+
+### `PROG-305` — code_comment_hygiene (`PRIMARY`)
+- **DON'T:** NEVER write inline comments that merely paraphrase what the code syntax executes, and NEVER modify an algorithm without updating or removing its accompanying rationale comment.
+- **WHEN:** Authoring or refactoring non-trivial algorithms, performance optimizations, or decision branches in shared codebases.
+- **WHY:** Comments describing mechanics duplicate readable code without explaining intent, and leaving old rationale comments intact after swapping or fixing an algorithm creates stale comments that actively deceive future maintainers about why the code behaves as it does.
+- **PROOF:** SoftwareEngineering.SE 'Comments are a code smell' (+166): analysis of how redundant 'what' comments add noise while unmaintained comments after algorithm edits become misleading stale artifacts. ([source](https://softwareengineering.stackexchange.com/questions/1/comments-are-a-code-smell))
+
+### `PROG-306` — eav_schema_design (`PRIMARY`)
+- **DON'T:** DO NOT model core or frequently queried relational domain attributes with an Entity-Attribute-Value (EAV) schema instead of standard typed columns.
+- **WHEN:** Designing relational database tables for entities like products that share common queryable attributes alongside sparse per-category properties.
+- **WHY:** Storing attributes as generic key-value rows destroys relational query optimization, causing severe performance collapse on multi-attribute or ill-defined queries while enabling ad-hoc data practices that overwhelm subsequent maintainers.
+- **PROOF:** SoftwareEngineering.SE 'EAV - is it really bad in all scenarios?' (+124): e-commerce product catalog analysis noting severe query degradation on ill-defined queries and maintainability collapse. ([source](https://softwareengineering.stackexchange.com/questions/93124/eav-is-it-really-bad-in-all-scenarios))
+
+### `PROG-307` — output_parameter_mutation (`PRIMARY`)
+- **DON'T:** NEVER mutate incoming method parameters to act as 'output arguments' in object-oriented languages when the method can return the constructed or converted result directly.
+- **WHEN:** Writing object-oriented converters, mappers, or helper methods in languages like Java that support returning rich objects directly.
+- **WHY:** Callers assume function arguments are read-only inputs; mutating an argument in place forces every reader to inspect the callee signature and body to track hidden side effects, causing cognitive breaks and unexpected aliasing bugs.
+- **PROOF:** SoftwareEngineering.SE 'Is modifying an incoming parameter an antipattern?' (+94): Java converter `void MyObject2OtherObject(MyObject mo, OtherObject oo)` flagged against Clean Code output-argument rules. ([source](https://softwareengineering.stackexchange.com/questions/245767/is-modifying-an-incoming-parameter-an-antipattern))
+
+### `PROG-308` — field_scope_abuse (`PRIMARY`)
+- **DON'T:** NEVER declare an instance field on a class merely to share temporary scratch state across methods when the value does not persist between calls.
+- **WHEN:** Writing class methods in stateful OOP languages like Java where multiple methods temporarily instantiate and use the same helper type.
+- **WHY:** Promoting local variables to instance fields makes methods non-reentrant under recursion or multithreading, leaks stale state across calls if reinitialization is omitted, bloats every instance's memory footprint, and forces readers to audit all methods for aliasing.
+- **PROOF:** SoftwareEngineering.SE 'Name for this antipattern? Fields as local variables' (+89): Java class `Foo` storing `private Bar bar` and clearing `bar = null` in `MethodA` and `MethodB`. ([source](https://softwareengineering.stackexchange.com/questions/163163/name-for-this-antipattern-fields-as-local-variables))
+
+### `PROG-309` — orm_impedance_mismatch (`PRIMARY`)
+- **DON'T:** NEVER adopt an Object-Relational Mapper (ORM) as a substitute for understanding the underlying relational database's data types, transactions, integrity constraints, and contention semantics.
+- **WHEN:** Using an ORM to bridge object-oriented application code with a relational database in production systems.
+- **WHY:** Fundamental object-relational impedance mismatch in data types, structural integrity, manipulation, and transaction semantics means ignoring database mechanics causes subtle data-integrity, locking, and query-performance failures that the ORM abstraction cannot hide.
+- **PROOF:** SoftwareEngineering.SE 'Is ORM an Anti-Pattern?' (+93): analysis of object-relational impedance mismatch across types, integrity, transactions, and contention. ([source](https://softwareengineering.stackexchange.com/questions/120321/is-orm-an-anti-pattern))
+
+### `PROG-310` — idempotent_api_naming (`PRIMARY`)
+- **DON'T:** NEVER name an idempotent check-and-act operation with an unconditional action verb like startHttpServer instead of ensureHttpServerIsRunning or makeSureHttpServerIsRunning.
+- **WHEN:** Exposing high-level API methods that inspect current state and perform an initialization or startup step only if not already active.
+- **WHY:** An imperative name like `startHttpServer` signals to callers that each invocation spawns a new server—prompting redundant external state-tracking—while hiding that the operation may return before asynchronous startup has fully stabilized.
+- **PROOF:** SoftwareEngineering.SE 'Term (or pattern?) for Do something if it's not already done' (+128): colleague dispute over `startHttpServer` silently no-oping when a server is already running. ([source](https://softwareengineering.stackexchange.com/questions/356347/term-or-pattern-for-do-something-if-its-not-already-done))
+
 ### `PROG-142` — payment_disbursement_validation (`ENCYC`)
 - **DON'T:** DO NOT execute automated benefit or payment disbursement runs without validating destination account numbers before sending payments.
 - **WHEN:** When building or operating automated social-service or financial disbursement software (such as Germany's A2LL system).
 - **WHY:** Disbursing funds without strict pre-execution account-number validation sends real payment batches to invalid accounts, producing large-scale administrative and payment errors.
 - **PROOF:** A2LL system (Germany, 2004): software for handling unemployment and social services presented errors with large-scale consequences, including sending payments to invalid account numbers. ([source](https://en.wikipedia.org/wiki/List_of_software_bugs))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+
+### `PROG-287` — python_dynamic_attributes (`PRIMARY`)
+- **DON'T:** NEVER populate Python object attributes dynamically by looping over input dictionaries with setattr(self, key, value).
+- **WHEN:** When mapping structured input dictionaries onto a class instance in __init__ or data-loading helpers.
+- **WHY:** Dynamic setattr binding leaves zero lexical occurrences of the resulting attribute names in source code, defeating grep/ack_grep searches and static refactoring tools when engineers later need to trace where an instance attribute originates.
+- **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/dynamically_creating_names.rst (MyAwesomeClass setattr loop over data_dict) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/dynamically_creating_names.rst))
+
+### `PROG-288` — python_dynamic_attributes (`PRIMARY`)
+- **DON'T:** NEVER synthesize counter-indexed fallback attribute names like setattr(self, 'unknown' + str(counter), value) for unrecognized keys.
+- **WHEN:** When ingesting dictionaries that contain unexpected keys outside an expected allowlist such as data_list.
+- **WHY:** Concatenating a runtime counter onto a string prefix creates opaque, order-dependent attributes (unknown0, unknown1) whose mapping to input keys depends on dict iteration order and cannot be statically traced or audited later instead of keeping data in a dict or list.
+- **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/dynamically_creating_names.rst (unknown0/unknown1 counter-indexed setattr example) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/dynamically_creating_names.rst))

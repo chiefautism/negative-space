@@ -1,4 +1,4 @@
-# Sales, Pricing & Negotiations (`119` constraints)
+# Sales, Pricing & Negotiations (`144` constraints)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -179,7 +179,7 @@
 - **WHY:** Extreme quota pressure decouples rep incentives from genuine customer demand, driving frontline staff to fabricate unauthorized accounts or add-ons; clients discover unexpected fees, cards, or credit lines, triggering regulatory enforcement, massive civil/criminal liability, and decade-long reputational collapse.
 - **PROOF:** Wells Fargo cross-selling scandal (2016–2018): millions of unauthorized checking/savings accounts and credit lines created under aggressive internal cross-sell goals resulted in US$185M in CFPB/regulatory fines in 2016 and an estimated $2.7B in civil and criminal suits by late 2018. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
 
-## Tier A — Empirical Failure Modes & Postmortems (75)
+## Tier A — Empirical Failure Modes & Postmortems (92)
 
 ### `SALES-010` — agency_unit_economics_pricing (`PRIMARY`)
 - **DON'T:** Do not accept performance-marketing clients on percentage-of-ad-spend pricing without a hard "greater-of" minimum retainer floor and a minimum monthly ad-spend threshold.
@@ -523,6 +523,108 @@
 - **WHY:** Under identical bargaining rules, forcing agents to write their own short running notes turns agreement into the norm, whereas supplying the exact same notes ready-made in context produces zero improvement over memoryless deadlock.
 - **PROOF:** Diversity Without Fidelity: A Solver-Sampler Mismatch in Multi-Agent LLM Negotiation Simulation (self-written running notes make agreement the norm, whereas supplying identical notes ready-made changes nothing). ([source](http://arxiv.org/abs/2604.11840v3))
 
+### `SALES-120` — early_price_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT state a specific target price or historical rate during initial discovery before the buyer is invested in your fit.
+- **WHEN:** Early-stage discovery or qualification calls when a buyer asks for exact pricing or rate expectations before buying into value.
+- **WHY:** Naming an exact figure before establishing differentiated fit turns your number into a hard ceiling that can only be negotiated downward, whereas forcing the buyer to name their budget first creates a floor that can only move upward; early qualification should use only a walk-away ballpark to filter out dead-end budgets.
+- **PROOF:** Workplace.SE "Does the first person to mention a number in a salary negotiation lose?" (20-year contractor practitioner dissection, +258 votes): once you give a specific number, "it can only go down," whereas making the counterparty state their offer first means "it can only go up." ([source](https://workplace.stackexchange.com/questions/183/does-the-first-person-to-mention-a-number-in-a-salary-negotiation-lose))
+
+### `SALES-123` — bad_faith_counter_offers (`PRIMARY`)
+- **DON'T:** DO NOT accept a last-minute price match from an incumbent buyer who previously claimed you were capped out or unqualified for more.
+- **WHEN:** When you present a significantly higher competing offer and the incumbent buyer suddenly reverses prior "top of band" denials.
+- **WHY:** An instant reversal after repeatedly claiming zero budget or insufficient qualifications proves the earlier cap was bad-faith anchoring rather than a true constraint, locking you into a relationship where fair pricing requires constant threats of defection.
+- **PROOF:** Workplace.SE "Ways to respond when HR says your market salary range research isn't correct?" (+371 answer): manager repeatedly claimed the employee lacked credentials and was at the top of the pay band, then texted back in one minute to match a 50% higher outside offer. ([source](https://workplace.stackexchange.com/questions/123968/ways-to-respond-when-hr-says-your-market-salary-range-research-isnt-correct))
+
+### `SALES-124` — buyer_formula_objections (`PRIMARY`)
+- **DON'T:** NEVER argue against or try to audit a buyer's opaque internal "pricing formula" or standardized compensation rubric during a deal.
+- **WHEN:** When procurement or HR cites a proprietary formula, level grid, or survey benchmark to defend a below-target offer.
+- **WHY:** Debating their internal methodology surrenders frame control and traps you into arguing for an exception inside black-box rules; if the formula is truly rigid it will not change for your logic, and if they want the deal they will quietly adjust their subjective input scores to reach your walk-away price.
+- **PROOF:** Workplace.SE "The mysterious salary formula" (+267 answer): advises "Don't try to argue with their reasoning," noting that if they genuinely want the deal they can make you fit their "formula" simply by tweaking their subjective assessments of the inputs. ([source](https://workplace.stackexchange.com/questions/90229/the-mysterious-salary-formula))
+
+### `SALES-127` — invoicing_and_scope_discipline (`PRIMARY`)
+- **DON'T:** DO NOT omit delivered hours or extra labor from a client invoice as an unmentioned goodwill discount.
+- **WHEN:** When invoicing time-and-materials or milestone delivery where actual hours worked exceed the initial estimate.
+- **WHY:** Silently eating unbilled hours gives away margin without creating recorded reciprocity, anchors the buyer to an artificially low effort-to-cost baseline, and provides zero protection against aggressive rate-cut demands on the next invoice cycle.
+- **PROOF:** Workplace.SE "Client wants to reduce hourly rate at the start of a new project" (+303 answer / +115 question): freelancer worked 53 hours, billed 43 without a contract, and the client immediately sought to cut the $20/hr rate in half. ([source](https://workplace.stackexchange.com/questions/95022/client-wants-to-reduce-hourly-rate-at-the-start-of-a-new-project))
+
+### `SALES-128` — discounting_and_rate_defense (`PRIMARY`)
+- **DON'T:** DO NOT accept a client's "budget problems" mid-project rate cut (e.g., halving hourly rate for 3 months) for identical deliverables.
+- **WHEN:** When a satisfied client demands a steep temporary discount citing budget constraints without reducing scope or value delivered.
+- **WHY:** Your delivery value has not declined; conceding to manufactured budget pressure without removing corresponding scope proves your margin is elastic and trains the client to extract recurring discounts through future budget claims.
+- **PROOF:** Workplace.SE "Client wants to reduce hourly rate at the start of a new project" (+303 answer): identifies "budget problems" as a pure negotiating tactic and warns "if you bend once, they'll know that you can be bent again in the future." ([source](https://workplace.stackexchange.com/questions/95022/client-wants-to-reduce-hourly-rate-at-the-start-of-a-new-project))
+
+### `SALES-129` — historical_price_disclosure (`PRIMARY`)
+- **DON'T:** NEVER disclose—and especially never inflate—your current compensation or historical cost floor during price discovery, nor submit pay stubs as proof.
+- **WHEN:** When a buyer or recruiter asks for your prior rate/salary or demands historical pay sheets to anchor a new offer.
+- **WHY:** Historical compensation is used solely to probe "how low you will go" rather than what the new scope is worth; inflating that number creates a documentary verification trap if they demand proof, while debating the request cedes frame control instead of flatly refusing and restricting talks to ask vs. offer.
+- **PROOF:** Workplace.SE "Falsely claimed current salary higher than actual in an interview and now I'm being asked for a salary sheet" (+229 answer): candidate inflated historical pay, got trapped by a pay-stub verification demand, and top answer advises flat refusal ("no I will not give you my pay sheet"). ([source](https://workplace.stackexchange.com/questions/94865/falsely-claimed-current-salary-higher-than-actual-in-an-interview-and-now-im-be))
+
+### `SALES-130` — upsell_and_tier_economics (`PRIMARY`)
+- **DON'T:** DO NOT accept a nominal tier upgrade or expanded responsibility package whose net cash economics decrease due to lost variable pay.
+- **WHEN:** When a counterparty pitches a higher title or broader scope ("opens new doors") while removing overtime or variable compensation.
+- **WHY:** Separating title prestige from total take-home economics masks an effective price cut while codifying expanded duties you may have absorbed informally; additionally, accepting verbal approval from a mid-level manager without HR or upper-management sign-off leaves agreed economics unenforceable.
+- **PROOF:** Workplace.SE "I'm being promoted and my salary is going to decrease" (+149 answer / +108 question): eliminating ~10% overtime for a smaller base raise reduced total monthly pay for expanded management duties; answer dismisses "opens new doors" as "hogwash" and stresses getting executive/HR written sign-off. ([source](https://workplace.stackexchange.com/questions/75288/im-being-promoted-and-my-salary-is-going-to-decrease))
+
+### `SALES-131` — bait_and_switch_renegotiation (`PRIMARY`)
+- **DON'T:** DO NOT honor original pricing when a counterparty injects previously excluded senior deliverables into scope between signature and start.
+- **WHEN:** During the interim after signing an agreement—especially before forfeiting existing revenue—when the buyer adds back excluded scope.
+- **WHY:** By expanding the deliverable list after signature, the counterparty has already unilaterally reopened the contract; feeling obligated to honor your original price while they rewrite their side enables a deliberate bait-and-switch, particularly once your outside fallback has been terminated.
+- **PROOF:** Workplace.SE "Accepted offer letter, position changed" (+168 answer / +94 question): weekly post-acceptance emails added back senior duties initially confirmed out-of-scope; answer flags this as counterparty-initiated renegotiation and "deliberate bait and switch tactics." ([source](https://workplace.stackexchange.com/questions/131279/accepted-offer-letter-position-changed))
+
+### `SALES-132` — enterprise_precedent_objections (`PRIMARY`)
+- **DON'T:** DO NOT try to talk an enterprise buyer out of a "we cannot set a precedent" objection using persuasion or fairness arguments.
+- **WHEN:** When a large organization invokes rigid grade spreadsheets or precedent policies to justify an offer below your walk-away price.
+- **WHY:** Persuasion cannot overcome a structural willingness-to-pay mismatch; debating policy signals flexibility on your floor and wastes cycles, whereas calmly restating your target number, offering confidentiality, and walking with an open callback preserves price integrity.
+- **PROOF:** Workplace.SE "How to answer to the 'We do not want to create any precedent' argument in salary negotiation?" (+127 answer): instructs responding to "That would set precedent" strictly with "I won't tell anyone, I want X" and walking with "call me if you change your mind." ([source](https://workplace.stackexchange.com/questions/146529/how-to-answer-to-the-we-do-not-want-to-create-any-precedent-argument-in-salary))
+
+### `SALES-134` — intermediary_price_gating (`PRIMARY`)
+- **DON'T:** DO NOT obey an external agency recruiter's instruction to avoid discussing compensation directly with the hiring company during interviews.
+- **WHEN:** When interviewing for a role sourced through an external staffing agency (e.g., Vitamin T, Creative Circle, Aquent) that claims it handles all salary talks.
+- **WHY:** External agency recruiters optimize for closing a placement quickly rather than maximizing your compensation; ceding direct price discovery strips you of anchoring power with the hiring decision-maker and lets the intermediary return an offer below both your explicit target and the published job description.
+- **PROOF:** Workplace.SE Q#93146 (+81 question / +140 top answer): candidate told not to discuss salary during interviews later received an offer lower than both their stated target and the published job description. ([source](https://workplace.stackexchange.com/questions/93146/appropriate-to-ask-a-recruiter-to-go-back-and-negotiate-salary-again))
+
+### `SALES-135` — intermediary_renegotiation_bypass (`PRIMARY`)
+- **DON'T:** NEVER insist that a reluctant external recruiter renegotiate on your behalf after she delivers a below-floor offer and claims the salary is already decided.
+- **WHEN:** When a third-party agency recruiter returns an offer below your stated salary floor and job description range and refuses to go back to the client.
+- **WHY:** Pressuring a gatekeeper who refuses to re-open terms traps your negotiation inside an intermediary incentivized to close the existing offer; politely telling her to step aside and negotiating directly with the hiring company removes the bottleneck without burning bridges and lets you verify whether the cap is real before declining.
+- **PROOF:** Workplace.SE Q#93146 (+140 top answer): practitioner consensus to politely instruct the external recruiter to stay out of the discussion and negotiate directly with the hiring company (or decline if truly fixed) rather than forcing the recruiter to re-pitch. ([source](https://workplace.stackexchange.com/questions/93146/appropriate-to-ask-a-recruiter-to-go-back-and-negotiate-salary-again))
+
+### `SALES-136` — performance_price_concessions (`PRIMARY`)
+- **DON'T:** DO NOT offer to take a lower salary as a bargaining chip to keep your job when placed on a Performance Improvement Plan.
+- **WHEN:** When you are placed on a formal PIP due to output, speed, or multitasking gaps, particularly after receiving only a nominal raise such as 1.3%.
+- **WHY:** Employers place workers on a PIP for performance and role-fit deficits rather than labor cost—a 1.3% prior raise confirms budget is not the bottleneck—so offering a price cut fails to satisfy HR's termination criteria, cannot make the PIP go away, and wastes scarce time during the countdown.
+- **PROOF:** Workplace.SE Q#81228 (+81 question / +81 top answer): 55-year-old QA engineer on a PIP after a 1.3% raise advised that asking for a lower salary is almost certainly a waste of time because PIPs address performance, not money. ([source](https://workplace.stackexchange.com/questions/81228/im-on-a-pip-but-really-need-this-job-should-i-ask-for-a-lower-salary))
+
+### `SALES-137` — pip_dual_track_exit (`PRIMARY`)
+- **DON'T:** NEVER postpone external job hunting or skip executing every PIP deliverable to the letter once you are placed on a formal PIP.
+- **WHEN:** When put on a formal HR-backed Performance Improvement Plan while hoping to retain employment or preserve future references.
+- **WHY:** In most companies a PIP is an HR-mandated pre-termination formality whose outcome is already settled; delaying your job search leaves you stranded when terminated, while half-hearted PIP execution forfeits both the slim chance of retention and the goodwill required for a positive post-exit recommendation.
+- **PROOF:** Workplace.SE Q#81228 (+81 top answer): practitioner guidance documenting that PIPs are usually an inevitable HR formality before firing, requiring immediate external interviewing alongside strict on-time completion of every PIP requirement to salvage a reference. ([source](https://workplace.stackexchange.com/questions/81228/im-on-a-pip-but-really-need-this-job-should-i-ask-for-a-lower-salary))
+
+### `SALES-140` — enterprise_product_marketing (`PRIMARY`)
+- **DON'T:** DO NOT staff enterprise B2B software product marketing without frontline account executive or sales management context.
+- **WHEN:** When product marketing is responsible for equipping an enterprise software sales team with deal collateral and rep training.
+- **WHY:** Marketers who have never sold struggle to grasp what an enterprise sales team actually needs in live deals, causing them to ship irrelevant materials and trainings that fail to enable reps.
+- **PROOF:** Chris Orlob (Gong Senior Director of Product Marketing, ex-InsideSales.com Regional Sales Manager) in Revenue Summit Interview Series: stating non-selling product marketers fail in enterprise software when equipping sales teams with irrelevant materials or trainings. ([source](https://www.youtube.com/watch?v=Obq8fmnHxeM))
+
+### `SALES-141` — product_data_content_marketing (`PRIMARY`)
+- **DON'T:** DO NOT market a B2B SaaS product by pitching the product itself when proprietary product data can drive the narrative.
+- **WHEN:** When building top-of-funnel LinkedIn content and sales enablement ammunition for a data-generating B2B software platform.
+- **WHY:** Talking directly about the product restricts content to self-promotion, whereas extracting insights from the product's own data enables viral LinkedIn distribution and markets the product without explicitly talking about it.
+- **PROOF:** Gong's LinkedIn content strategy discussed by Gaetano (Sales Hacker) and Chris Orlob in Revenue Summit Interview Series: driving viral top-of-funnel reach by publishing data generated by the product without talking about the product. ([source](https://www.youtube.com/watch?v=Obq8fmnHxeM))
+
+### `SALES-142` — vertical_content_marketing_hiring (`PRIMARY`)
+- **DON'T:** DO NOT transfer a content marketing manager between totally different industries expecting cross-domain effectiveness.
+- **WHEN:** When hiring or reassigning B2B content producers for top-of-funnel and mid-funnel demand generation in a specialized market.
+- **WHY:** Effective B2B content requires deep, slowly accumulated understanding of how a specific market works, exact buyer pain points, and the exact language buyers use—domain fluency that generalist writing skill cannot replace across unrelated industries.
+- **PROOF:** Chris Orlob in Revenue Summit Interview Series (part 2): rejecting the generic 'content marketing manager' title because moving across totally different industries fails without long-built market, pain-point, and buyer-language fluency. ([source](https://www.youtube.com/watch?v=Obq8fmnHxeM))
+
+### `SALES-143` — sales_conversation_telemetry (`PRIMARY`)
+- **DON'T:** DO NOT run B2B sales execution purely as intuition and art without granular conversation-level data.
+- **WHEN:** When managing a B2B sales team's messaging, rep conversations, and conversion performance across the pipeline.
+- **WHY:** Relying solely on intuition leaves sales teams operating like pre-internet marketers—pushing outreach and simply hoping it works—with no granular data to diagnose which sales conversations succeed or fail.
+- **PROOF:** Chris Orlob in Revenue Summit Interview Series (part 2): comparing intuition-only sales teams to marketers 20 years ago who launched campaigns with zero granular headline or conversion data and simply hoped things worked. ([source](https://www.youtube.com/watch?v=Obq8fmnHxeM))
+
 ### `SALES-021` — brand_differentiation (`ENCYC`)
 - **DON'T:** NEVER allow product differentiation, brand attributes, or trademarks to erode into genericized equivalents in buyers' perception.
 - **WHEN:** Selling a branded or differentiated offering in a market shifting from monopolistic competition toward perfect competition.
@@ -631,7 +733,7 @@
 - **WHY:** Agents rationally optimize the rewarded proxy rather than the principal's net outcome, deliberately manufacturing the underlying problem to farm payouts (the cobra effect); terminating the program then dumps accumulated inventory and leaves the problem worse than baseline.
 - **PROOF:** Wikipedia 'Perverse incentive': British Raj Delhi cobra bounty caused locals to breed cobras for income and release them once the bounty was canceled, increasing wild snakes; similarly seen in the 1902 Great Hanoi Rat Massacre 1-cent tail bounty. ([source](https://en.wikipedia.org/wiki/Perverse_incentive))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (15)
+## Tier B — Behavioral, Cognitive & Social Mechanics (23)
 
 ### `SALES-080` — closing_commitments (`PRIMARY`)
 - **DON'T:** Do not phrase an urgent, deadline-bound commitment or payment request as a "yes" question when you can flip it into a no-oriented question ("Are you against...").
@@ -692,6 +794,54 @@
 - **WHEN:** When deploying or testing LLMs with reasoning modes enabled as stakeholder or negotiator samplers in deal-making simulations.
 - **WHY:** Reasoning mode induces plausible-looking varied moves, frequent concessions, and distinct paths every run while failing to close deals in 15 of 15 runs; trajectory diversity checks pass models whose outcome distribution never changes because solver strength does not predict sampler fidelity.
 - **PROOF:** Diversity Without Fidelity: A Solver-Sampler Mismatch in Multi-Agent LLM Negotiation Simulation (with reasoning on, one model family varied moves and conceded in most runs yet ended without agreement in 15 of 15 runs). ([source](http://arxiv.org/abs/2604.11840v3))
+
+### `SALES-121` — lowball_counter_handling (`PRIMARY`)
+- **DON'T:** NEVER immediately justify your price or offer a concession the moment a buyer presents an unacceptably low offer.
+- **WHEN:** Immediately after a counterparty puts a below-target price or rate on the table during active negotiation.
+- **WHY:** Jumping straight into defensive arguments or counter-proposals relieves the buyer's discomfort and signals willingness to meet halfway, whereas deliberate silence and visible disappointment force the buyer to fill the vacuum with budget-squeeze concessions before you expend any leverage.
+- **PROOF:** Workplace.SE "Does the first person to mention a number in a salary negotiation lose?" (+258 answer): responding to a low offer solely with silence, "Hmmm", and a downcast expression yielded "instant improvements" from the counterparty. ([source](https://workplace.stackexchange.com/questions/183/does-the-first-person-to-mention-a-number-in-a-salary-negotiation-lose))
+
+### `SALES-122` — boundary_and_ultimatum_framing (`PRIMARY`)
+- **DON'T:** DO NOT issue explicit ultimatums or threaten legal/regulatory action to force a counterparty to fix a breach or bad condition.
+- **WHEN:** When a counterparty creates an unacceptable or unlawful operating condition that you want corrected without triggering immediate rupture.
+- **WHY:** Explicit demands and legal threats trigger defensive ego lock-in and adversarial escalation, lowering the chance of voluntary compliance; framing the boundary calmly in writing as a personal "deal-breaker" signals willingness to walk without making hostile demands, while external enforcement should be executed rather than threatened.
+- **PROOF:** Workplace.SE "How do I professionally let my manager know I'll quit over cigarette smoke in the office?" (+216 answer): warns "Be careful of ultimatums" and "Don't threaten lawsuits or regulatory committees," prescribing written "deal-breaker" framing instead. ([source](https://workplace.stackexchange.com/questions/138634/how-do-i-professionally-let-my-manager-know-ill-quit-over-cigarette-smoke-in-th))
+
+### `SALES-125` — leverage_and_switching_costs (`PRIMARY`)
+- **DON'T:** DO NOT reveal personal financial obligations, fixed debt commitments, or limited outside mobility to a counterparty during active tenure.
+- **WHEN:** When requesting financial verification or negotiating renewals with a counterparty who holds pricing power over your primary cashflow.
+- **WHY:** Once the counterparty knows your exact fixed obligations, loan lock-in, and lack of local alternatives, they infer your switching cost is prohibitive and lose economic incentive to increase compensation regardless of performance.
+- **PROOF:** Workplace.SE "Is it ethical for an Employer to use personal (financial) information in negotiating salary?" (+109 answer / +123 question): after employee requested mortgage paperwork, the CEO denied a raise despite strong performance because existing pay was "more than enough" to cover living costs. ([source](https://workplace.stackexchange.com/questions/67231/is-it-ethical-for-an-employer-to-use-personal-financial-information-in-negotia))
+
+### `SALES-126` — post_signature_term_erosion (`PRIMARY`)
+- **DON'T:** DO NOT stay silent and absorb a unilateral price cut imposed immediately after signing an agreement out of fear of rocking the boat.
+- **WHEN:** When a counterparty announces a unilateral rate reduction shortly after contract signature and after you withdrew competing deals.
+- **WHY:** Silent compliance does not earn goodwill—it signals that you are a pushover whose signed terms can be unilaterally altered without pushback, creating an enduring impression that degrades your leverage in every subsequent renewal or upsell.
+- **PROOF:** Workplace.SE "Company cuts my salary immediately after I sign the offer letter" (+147 answer): warns that saying nothing after a 10% post-signature cut makes you "seem like a pushover" and permanently weakens future promotion and compensation leverage. ([source](https://workplace.stackexchange.com/questions/159926/company-cuts-my-salary-immediately-after-i-sign-the-offer-letter))
+
+### `SALES-133` — competitive_leverage_deployment (`PRIMARY`)
+- **DON'T:** NEVER cite a competing offer as leverage unless you are fully prepared to walk away immediately, nor ask for +25% above market without scope justification.
+- **WHEN:** When deploying an external competing offer to extract an out-of-band price increase from a current client or employer paid near market.
+- **WHY:** If the counterparty refuses to match and you stay anyway, your negotiation credibility is permanently destroyed; furthermore, managers rarely hold discretionary budget authority for a 25% above-market premium unless it is tied to formal scope expansion or tier reclassification.
+- **PROOF:** Workplace.SE "Do I mention a competing offer when negotiating a raise?" (+57 answer / +82 question): stresses "To be successful in negotiation you need to be able to walk away" and notes a manager cannot grant a 25% above-market jump without title or responsibility justification. ([source](https://workplace.stackexchange.com/questions/33457/do-i-mention-a-competing-offer-when-negotiating-a-raise))
+
+### `SALES-138` — trial_capacity_mispricing (`PRIMARY`)
+- **DON'T:** NEVER sustain 60-hour workweeks just to pass a contract-to-permanent trial period for a role requiring fast context-switching you cannot maintain long-term.
+- **WHEN:** When evaluating or surviving a contract-to-permanent conversion where baseline deliverables demand extreme overtime or heavy multitasking.
+- **WHY:** Over-delivering during a trial via unsustainable 60-hour weeks masks a structural throughput mismatch and anchors management on inflated output; once burnout sets in post-conversion and hours normalize, the visible drop in delivery triggers a PIP and eventual exit.
+- **PROOF:** Workplace.SE Q#81228 (+81): QA programmer worked 60-hour weeks to pass contract-to-permanent trial, burned out after permanent conversion, and was placed on a PIP for failing to sustain multi-tasking output. ([source](https://workplace.stackexchange.com/questions/81228/im-on-a-pip-but-really-need-this-job-should-i-ask-for-a-lower-salary))
+
+### `SALES-139` — manager_authority_misread (`PRIMARY`)
+- **DON'T:** DO NOT rely on a likable, newly certified manager's goodwill to save your role once she initiates her first formal PIP without understanding your technical workflow.
+- **WHEN:** When reporting to a friendly, newly certified first-time manager (e.g., a new PM lacking domain depth) who places you on a PIP.
+- **WHY:** Personal warmth from an inexperienced manager creates false security; because she lacks the technical fluency to recalibrate role fit informally and is managing her first PIP inside standard HR guardrails, her helpfulness cannot override the formal termination trajectory already in motion.
+- **PROOF:** Workplace.SE Q#81228 (+81): employee trusted a 'very reasonable' newly certified PM who had 'no idea how programmers work' and had never managed a team or PIP before, yet still faced an HR-driven pre-termination PIP. ([source](https://workplace.stackexchange.com/questions/81228/im-on-a-pip-but-really-need-this-job-should-i-ask-for-a-lower-salary))
+
+### `SALES-144` — linkedin_connection_outreach (`PRIMARY`)
+- **DON'T:** DO NOT send an immediate sales pitch right after a B2B prospect accepts your LinkedIn connection request.
+- **WHEN:** When initiating outbound social outreach to a B2B buyer or executive immediately upon connecting on LinkedIn.
+- **WHY:** Opening with an immediate sales pitch violates the low-friction social norm of accepting a LinkedIn connection; prospects may leave the connection intact rather than disconnecting, but will refuse to respond.
+- **PROOF:** Chris Orlob in Revenue Summit Interview Series (part 3): explicitly warning viewers that he connects openly on LinkedIn unless sent an immediate sales pitch, to which he will not respond. ([source](https://www.youtube.com/watch?v=Obq8fmnHxeM))
 
 ### `SALES-087` — negotiation_framing (`ENCYC`)
 - **DON'T:** NEVER frame a SaaS price change, renewal adjustment, or contract trade-off as a loss relative to the buyer's status quo when an equivalent gain framing is possible.

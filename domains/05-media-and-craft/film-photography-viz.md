@@ -1,9 +1,147 @@
-# Film, Photography & Data Viz (`58` constraints)
+# Film, Photography & Data Viz (`151` constraints)
 
 > 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (21)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+
+### `VIS-075` — film_distribution_secondary_liability (`PRIMARY`)
+- **DON'T:** DO NOT operate a BitTorrent tracker or indexing website linking to unauthorized film or TV swarms under the assumption that never hosting video files shields you from liability.
+- **WHEN:** When running media-sharing infrastructure, torrent trackers, or web portals that connect users to copyrighted television or film files without studio authorization.
+- **WHY:** Copyright liability attaches to anyone who knowingly induces, causes, or materially contributes to unauthorized reproduction and distribution; tracking and indexing swarms without hosting media payloads still triggers statutory damages and permanent federal injunctions.
+- **PROOF:** Disney Enterprises, Inc. v. Delane, 446 F. Supp. 2d 402 (D. Md. 2006) — operator of BitTorrent trackers and www.btefnet.net suffered default judgment, statutory damages, and a permanent injunction for facilitating distribution of 11 copyrighted TV programs. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-076` — pre_release_film_copyright_collateral (`PRIMARY`)
+- **DON'T:** NEVER treat pre-general-release screenings or private commercial dealings in an unreleased motion picture as divestive publications that void common-law copyright or impair a film security interest under the 1909 Act.
+- **WHEN:** When evaluating chain-of-title, lender security interests, or public-domain status for pre-1978 motion pictures governed by the 1909 Copyright Act before general release.
+- **WHY:** Under 17 U.S.C. §§ 10 and 26 (1909 Act), non-general pre-release acts do not constitute divestive publication; the film retains common-law copyright until general release, at which point publishing with requisite notice formalities secures statutory copyright and defeats breach claims premised on lost collateral.
+- **PROOF:** American Vitagraph, Inc. v. Levy, 659 F.2d 1023 (9th Cir. 1981) — reversed declaratory judgment on 'Hooray for Hollywood', holding pre-1976 acts were not divestive publications and statutory copyright attached at its 1976 general release with proper notice. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-077` — film_adaptation_clearance_litigation (`PRIMARY`)
+- **DON'T:** DO NOT rely on Rule 56(f) discovery requests to keep a meritless copyright infringement suit against a motion picture alive when a direct comparison of the works shows no substantial similarity.
+- **WHEN:** When litigating or defending copyright and overlapping common-law tort claims alleging that a feature film or novelization copied an existing literary work.
+- **WHY:** Courts resolve substantial similarity directly on summary judgment by comparing the works themselves; absent substantial similarity, discovery cannot manufacture actionable copying, common-law tort lookalikes face Copyright Act preemption, and defendants may move for § 505 attorneys' fees.
+- **PROOF:** Whitehead v. Paramount Pictures Corp., 53 F. Supp. 2d 38 (D.D.C. 1999) — court rejected plaintiff's Rule 56(f) discovery motion and granted summary judgment to studios on 'Bad Company' and 'Mission: Impossible' for lack of substantial similarity. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-078` — mass_doe_bittorrent_enforcement (`PRIMARY`)
+- **DON'T:** NEVER bundle dozens or thousands of unrelated BitTorrent swarm IP addresses into a single mass copyright lawsuit to evade filing fees and extract quick settlements via subpoena embarrassment.
+- **WHEN:** When enforcing film copyrights (especially adult or sensitive titles) against anonymous peer-to-peer file sharers identified only by IP addresses.
+- **WHY:** Federal courts treat single-swarm mass Doe lawsuits aimed at coercing settlements through reputational shame rather than serving process and litigating as abusive copyright trolling, quashing unfettered early-discovery subpoenas and severing or dismissing claims for improper joinder and fee evasion.
+- **PROOF:** Third Degree Films v. Does 1-47 (D. Mass. Oct. 2, 2012) — Judge Young scrutinized adult-film subpoena demands over titles like 'Big Butt Oil Orgy 2' and noted courts nationwide are eradicating mass Doe joinder for improper joinder and filing-fee evasion. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-079` — stock_photography_agency_standing (`PRIMARY`)
+- **DON'T:** DO NOT sue publishers or licensees on behalf of represented photographers using nonexclusive stock-agency representation agreements that omit an exclusive license to authorize photograph uses.
+- **WHEN:** When a stock photography agency enforces copyright claims in federal court over licensed or over-run textbook and editorial photography.
+- **WHY:** Under the Copyright Act, only legal or beneficial copyright owners have standing to sue; unlike exclusive-agency grants in Minden Pictures, a nonexclusive representation agreement conveys no exclusive right under § 106, resulting in complete summary-judgment dismissal for lack of standing.
+- **PROOF:** DRK Photo v. McGraw-Hill Global Education Holdings, LLC, No. 15-15106 (9th Cir. Sept. 12, 2017) — affirmed summary judgment against stock agency because nonexclusive representation agreements did not confer an exclusive license or legal-owner standing. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-080` — copyright_claim_assignment_standing (`PRIMARY`)
+- **DON'T:** NEVER rely on after-the-fact photographer assignment agreements that transfer only the right to sue on already-accrued infringement claims to cure a licensing agency's lack of copyright standing.
+- **WHEN:** When a photo agency, studio, or visual-asset aggregator discovers past unauthorized use and seeks retroactive assignments from creators before filing suit.
+- **WHY:** Under Silvers v. Sony Pictures (en banc) applied in DRK Photo, the bare right to sue for accrued copyright infringement is not an exclusive statutory right under the Copyright Act and cannot be assigned separately from underlying ownership, leaving the assignee without standing to sue.
+- **PROOF:** DRK Photo v. McGraw-Hill Global Education Holdings, LLC, No. 15-15106 (9th Cir. Sept. 12, 2017) — held under Silvers v. Sony Pictures Entm't, Inc., 402 F.3d 881, that photographer assignments transferring only the right to sue on accrued claims conferred zero standing. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-081` — copyright_judgment_bankruptcy_risk (`PRIMARY`)
+- **DON'T:** NEVER assume Chapter 7 bankruptcy will discharge a statutory-damages judgment for willful film or media copyright infringement merely because the rightsholder proved no actual damages.
+- **WHEN:** When a video duplicator, distributor, or visual-media business faces or files bankruptcy after an adverse statutory-damages judgment for willful infringement.
+- **WHY:** Willful copyright infringement is a categorically harmful invasion of property rights; a statutory-damages award constitutes a nondischargeable 'willful and malicious injury' under 11 U.S.C. § 523(a)(6) without requiring any proof of actual financial damages, locking in personal debt post-bankruptcy.
+- **PROOF:** Albarran v. New Form, Inc. (In re Albarran), 347 B.R. 369 (9th Cir. B.A.P. 2006) — affirmed nondischargeability of an $893,077.11 willful film infringement statutory-damages judgment despite lack of actual-damages proof. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-082` — willful_duplication_intent_proof (`PRIMARY`)
+- **DON'T:** DO NOT assume that duplicating copyrighted motion pictures without completed proof of sale avoids the subjective 'willful and malicious' intent standard for nondischargeable liability.
+- **WHEN:** When an operator reproduces copyrighted home-video or film titles while holding actual knowledge of the copyright owner's interest.
+- **WHY:** Actual knowledge of the creditor's copyright at the time of unauthorized duplication establishes 'substantial certainty' of resultant harm to the owner's property interest, satisfying § 523(a)(6) subjective willfulness even without proof that the duplicated copies were sold.
+- **PROOF:** Albarran v. New Form, Inc. (In re Albarran), 347 B.R. 369 (9th Cir. B.A.P. 2006) — rejected debtors' argument that mere duplication without proof of sale failed subjective willfulness where they knew of the creditor's copyright interest. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-083` — photographic_subject_protection_limits (`PRIMARY`)
+- **DON'T:** NEVER claim copyright monopoly over a real-world physical sculpture or landmark you photographed so as to block film sequences that depict the same subject from different visual treatments.
+- **WHEN:** When a photographer asserts copyright over film footage depicting a preexisting public statue or subject made famous by the photographer's still image.
+- **WHY:** Copyright in a photograph protects only the photographer's original expressive choices (lighting, angle, framing, timing), not the underlying subject itself; motion-picture sequences capturing the same subject without copying those protected elements fail substantial similarity as a matter of law.
+- **PROOF:** Leigh v. Warner Brothers, Inc., 212 F.3d 1210 (11th Cir. 2000) — affirmed summary judgment for Warner Brothers on movie sequences of the Bird Girl statue because the film sequences were not substantially similar to the protected elements of Jack Leigh's book-cover photograph. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-084` — film_promotional_still_clearance (`PRIMARY`)
+- **DON'T:** DO NOT clear a feature film's promotional single-frame still images solely because the motion picture itself avoids infringing an iconic reference photograph of the same subject.
+- **WHEN:** When a studio creates key art, posters, or single-frame promotional stills depicting a recognizable subject closely associated with a prior licensed or famous photograph.
+- **WHY:** Unlike moving film sequences that diverge in framing and pacing, static promotional single-frame images can closely mirror a photograph's protected composition and lighting; because substantial similarity is generally a jury fact question, promotional stills face trial even when the film wins summary judgment.
+- **PROOF:** Leigh v. Warner Brothers, Inc., 212 F.3d 1210 (11th Cir. 2000) — reversed summary judgment for Warner Brothers on promotional single-frame images of the Bird Girl statue, holding a reasonable jury could find them substantially similar to Leigh's protected photographic elements. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-085` — photograph_trademark_source_use (`PRIMARY`)
+- **DON'T:** NEVER assume a photograph's commercial fame or book-cover prominence automatically creates Lanham Act trademark rights without prior use of that image as a source identifier for other works.
+- **WHEN:** When a photographer asserts Lanham Act trademark infringement against a studio or brand reusing the visual motif of a famous photograph.
+- **WHY:** Trademark protection requires proof that the image functioned as a source-identifying mark for the photographer's other goods or services prior to the defendant's use; without such prior trademark use, even broad discovery cannot rescue a Lanham Act claim from summary judgment.
+- **PROOF:** Leigh v. Warner Brothers, Inc., 212 F.3d 1210 (11th Cir. 2000) — affirmed summary judgment against Jack Leigh's Lanham Act claims and denied extra discovery because prior evidence was insufficient to establish the Bird Girl photo as a source-identifying trademark. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-086` — educational_broadcast_archiving_risk (`PRIMARY`)
+- **DON'T:** DO NOT systematically videotape copyrighted educational broadcasts off the air and circulate copies across school districts for delayed viewing under the belief that nonprofit educational status prevents immediate injunctions.
+- **WHEN:** When a nonprofit educational agency or media library records broadcast films off-air and distributes physical or digital copies for delayed classroom playback without licenses.
+- **WHY:** Rightsholders producing and licensing educational films can immediately obtain federal Temporary Restraining Orders freezing existing tapes and distribution records alongside accelerated discovery, exposing systemic off-air copying libraries to injunction, impoundment, destruction, and statutory damages.
+- **PROOF:** Encyclopaedia Britannica Educational Corp. v. Crooks, 447 F. Supp. 243 (W.D.N.Y. 1978) — court granted a TRO (on a $10,000 bond) barring nonprofit BOCES from destroying videotapes and distribution records of off-air taped educational films and ordered accelerated discovery. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-087` — commercial_arcade_public_performance (`PRIMARY`)
+- **DON'T:** NEVER rely on defeating a finding of 'willful' copyright infringement to escape heavy statutory damages when exhibiting copyrighted films in commercial video arcade booths without a public-performance sub-license.
+- **WHEN:** When an adult-entertainment or commercial venue exhibits films on premises in arcade booths or viewing rooms without obtaining public-performance rights.
+- **WHY:** The Copyright Act grants an exclusive right to perform films publicly under 17 U.S.C. § 101 et seq.; even if a trial judge grants JNOV overturning a jury's willfulness verdict, non-willful unauthorized public performance still triggers substantial per-film statutory damages affirmed on appeal.
+- **PROOF:** Video Views, Inc. v. Studio 21, Ltd., 925 F.2d 1010 (7th Cir. 1991) — Seventh Circuit affirmed $5,000 statutory damages per infringed film against Studio 21 despite the district court granting JNOV overturning the jury's finding of willfulness. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-088` — film_first_sale_doctrine (`PRIMARY`)
+- **DON'T:** DO NOT rely on post-sale use or resale restrictions in a first-sale film distribution contract to sue buyers or secondary dealers for copyright infringement.
+- **WHEN:** When a copyright holder transfers physical copies of a motion picture in a lawful first sale under 17 U.S.C. § 1(a) and § 27 with contractual resale limits.
+- **WHY:** Under the first sale doctrine (17 U.S.C. § 27), the exclusive right to vend extends only to the first sale of a lawfully obtained copy, extinguishing copyright control over further sales; disregarding contractual resale restrictions creates no infringement liability for the buyer or secondary-market purchasers.
+- **PROOF:** American International Pictures, Inc. v. Foreman (5th Cir. 1978), citing Burke & Van Heusen, Inc. v. Arrow Drug, Inc., 233 F.Supp. 881 (E.D. Pa. 1964) and Independent News Co. v. Williams, 293 F.2d 510 (3d Cir. 1961). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-089` — secondary_film_burden_of_proof (`PRIMARY`)
+- **DON'T:** NEVER assume mere physical possession of secondary-market 16mm film prints carries a presumption of lawful first-sale acquisition that defeats infringement claims.
+- **WHEN:** When operating a secondary-market physical film dealership or defending a 17 U.S.C. § 1(a) vending-right infringement lawsuit over studio catalog prints.
+- **WHY:** In consolidated suits by seven major distributors over 120 motion pictures against 16 MM Film-land, the Fifth Circuit reversed the district judge who had ruled for the dealer by relying on weak plaintiff evidence and a presumption that defendant's possession was lawful to find no proof of non-first-sale.
+- **PROOF:** American International Pictures, Inc. v. Foreman (5th Cir. 1978), reversing the district court judgment for 16 MM Film-land across consolidated infringement claims covering 120 motion pictures. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-090` — copyright_jury_pleading_equity (`PRIMARY`)
+- **DON'T:** DO NOT combine prayers for injunctive relief, an accounting of profits, and damages in an undifferentiated copyright complaint if you seek a jury trial.
+- **WHEN:** When drafting federal copyright infringement complaints where Seventh Amendment and Rule 38 jury trial rights may be challenged by a motion to strike.
+- **WHY:** Under Arnstein v. Twentieth Century Fox Film Corp. as summarized in Berlin v. Club 100, Inc., a complaint praying jointly for injunctive relief, accounting of profits, and damages is treated as primarily invoking equitable jurisdiction, eliminating the jury trial right reserved for actions at law.
+- **PROOF:** Berlin v. Club 100, Inc. (D. Mass. 1951), applying Arnstein v. Twentieth Century Fox Film Corporation, 3 F.R.D. 58. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-091` — copyright_jury_count_separation (`PRIMARY`)
+- **DON'T:** NEVER plead infringement damages and injunctive relief inside the same unified paragraph or count when preserving a Seventh Amendment jury trial right.
+- **WHEN:** When seeking both monetary damages and injunctive relief in federal copyright litigation while preserving a Rule 38 jury demand on infringement.
+- **WHY:** Per Bruckman v. Hollzer and Frazier / Tynan v. R. K. O. Radio Pictures cited in Berlin v. Club 100, Inc., the jury right on infringement survives only if damages and injunctive relief are pleaded as separate causes of action in separate paragraphs (tried to the jury first) or if injunctive relief is waived.
+- **PROOF:** Berlin v. Club 100, Inc. (D. Mass. 1951), contrasting Bruckman v. Hollzer, 152 F.2d 730 (9th Cir.) with Frazier v. New England Newspaper Publishing Co., 1 F.R.D. 734 and Tynan v. R. K. O. Radio Pictures, 77 F.Supp. 238. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-092` — wholesale_visual_design_liability (`PRIMARY`)
+- **DON'T:** NEVER roll out wholesale-sourced patterned apparel or visual-design goods across retail stores without independent copyright clearance of the surface design.
+- **WHEN:** When a retailer procures patterned garments or visual merchandise from a third-party wholesaler for multi-store commercial distribution.
+- **WHY:** Sourcing garments from a wholesale vendor (Selective Knitwear, Inc.) provides no immunity against direct retail copyright infringement liability; selling 52,800 sweaters bearing the copyrighted Damask design across 2,200 stores for 11 weeks yielded an amended judgment exceeding $630,000 against K-Mart.
+- **PROOF:** In Design v. K-Mart Apparel Corp. (2d Cir. 1994-01-05), holding K-Mart liable for >$630,000 in amended judgment after purchasing 52,800 Damask-design sweaters from Selective Knitwear, Inc. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-093` — lapsed_line_exclusive_license_risk (`PRIMARY`)
+- **DON'T:** DO NOT assume a copyrighted surface design is abandoned or clear for commercial production merely because the exclusive licensee ceased selling that line.
+- **WHEN:** When evaluating commercial clearance of an existing apparel or textile pattern after a prior licensee's retail run has ended.
+- **WHY:** Although exclusive licensee Hukafit stopped selling Damask-design sweaters in 1986 under its 1984 exclusive license from Rogers Knitwear, its enforceable copyright rights remained intact, allowing it to sue K-Mart in November 1987 for wholesale-purchased garments and obtain a >$630,000 trial judgment.
+- **PROOF:** In Design v. K-Mart Apparel Corp. (2d Cir. 1994-01-05), where Hukafit (exclusively licensed in 1984) stopped selling Damask sweaters in 1986 yet won liability against K-Mart's 1987–1988 rollout. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-094` — infringement_markdown_proof_burden (`PRIMARY`)
+- **DON'T:** DO NOT rely on general corporate markdown policies at a copyright damages trial without concrete unit-level proof of actual discounted revenue reductions.
+- **WHEN:** When an adjudged retail infringer seeks to prove discounted sales or deductible expenses to reduce gross revenue in a copyright damages accounting.
+- **WHY:** Because K-Mart failed at trial to substantiate how its routine markdown policy actually lowered revenues on 52,800 sweaters initially priced at $19.97, the district court omitted retail discounting entirely from the damages calculation and entered an amended judgment exceeding $630,000 prior to appeal.
+- **PROOF:** In Design v. K-Mart Apparel Corp. (2d Cir. 1994-01-05), noting K-Mart tried unsuccessfully at trial to show how its markdown policy reduced revenues on 52,800 sweaters priced initially at $19.97. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-095` — retail_discount_damages_remand (`PRIMARY`)
+- **DON'T:** DO NOT compute a retail infringer's copyright damages solely from initial list prices while excluding established retail markdown and clearance discounting practices.
+- **WHEN:** When calculating gross revenues and deductible expenses from retail sales of infringing design merchandise in a copyright damages trial.
+- **WHY:** Even where markdowns serve routine retail logistics—keeping inventories low, clearing shelf space, and preventing supply-pipeline plugging—excluding retail discounting from the damages computation created reversible error forcing the Second Circuit to remand the >$630,000 judgment.
+- **PROOF:** In Design v. K-Mart Apparel Corp. (2d Cir. 1994-01-05), remanding the district court's >$630,000 damages award for failing to include retail discounting on 52,800 infringing sweaters. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-096` — legacy_film_sync_home_video_scope (`PRIMARY`)
+- **DON'T:** DO NOT rely on pre-home-video motion picture music licenses lacking explicit future-media clauses to release films internationally on video formats without clearance.
+- **WHEN:** When distributing archival motion pictures containing legacy-licensed music internationally on newer consumer formats such as videocassette and laser disc.
+- **WHY:** Because Igor Stravinsky's 1939 license authorized distribution of The Rite of Spring "in the motion picture" Fantasia without specifying later video formats, the copyright assignee challenged Disney's foreign videocassette and laser disc distribution and won partial summary judgment in the district court declaring the release unauthorized.
+- **PROOF:** Boosey & Hawkes Music Publishers, Ltd. v. The Walt Disney Co., 145 F.3d 481 (2d Cir. 1998), detailing the district court's partial summary judgment declaring Disney's video-format release of Fantasia unauthorized under Stravinsky's 1939 license. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-097` — film_character_music_video_injunction (`PRIMARY`)
+- **DON'T:** NEVER manufacture, advertise, or release a commercial music video trading on a copyrighted film series' signature character and title motif without a license.
+- **WHEN:** When producing or distributing music videos or tie-in audiovisual works referencing an active film franchise's distinctive principal character (e.g., during a sequel release window).
+- **WHY:** Because Freddy Krueger is the principal copyrightable element of New Line's Nightmare on Elm Street series (Nightmare I–IV), releasing the unauthorized music video "A Nightmare on My Street" enabled New Line to secure a Rule 65 preliminary injunction barring manufacturing, advertising, distribution, sale, and broadcast/telecast exhibition during litigation.
+- **PROOF:** New Line Cinema Corp. v. Bertlesman Music Group, Inc., 693 F. Supp. 1517 (S.D.N.Y. 1988), granting a Rule 65 preliminary injunction halting Zomba and D.J. Jazzy Jeff and the Fresh Prince's "A Nightmare on My Street" video. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `VIS-001` — camera_optics (`ENCYC`)
 - **DON'T:** DO NOT image sharp dark-to-bright luminance boundaries through uncorrected dispersive refractive lens elements.
@@ -131,7 +269,7 @@
 - **WHY:** Flicker detectability shifts with seven distinct parameters (modulation frequency, modulation depth, mean/peak intensity, wavelength, retinal photoreceptor distribution, light/dark adaptation, and age/sex/fatigue), so a rate steady under one condition flickers under another.
 - **PROOF:** Critical flicker frequency (CFF) 7-parameter dependence ([source](https://en.wikipedia.org/wiki/Flicker_fusion_threshold))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (102)
 
 ### `VIS-041` — snow_flash_background_contrast (`PRIMARY`)
 - **DON'T:** DO NOT use on-axis camera flash to photograph falling snow when aiming downward at the ground or shooting against a close background.
@@ -241,6 +379,414 @@
 - **WHY:** Using Auto White Balance lets the camera vary the color temperature rendered as neutral gray from shot to shot, breaking consistency across the set. Without a single fixed non-auto white balance setting on every frame (even if slightly inaccurate), you cannot apply one uniform correction to the whole batch.
 - **PROOF:** Photo.SE "What is the meaning of \"white balance\"?" — top answer notes that batch correction requires using the same non-auto white balance setting across all shots (even if slightly off) instead of AWB ([source](https://photo.stackexchange.com/questions/3037/what-is-the-meaning-of-white-balance))
 
+### `VIS-059` — vlm_misleader_detection (`PRIMARY`)
+- **DON'T:** DO NOT apply a single uniform prompt template across both design and reasoning visual misleader categories in VLM chart auditing.
+- **WHEN:** When screening charts with vision-language models such as GPT-4V, GPT-4o, or GPT-4o mini for visual misinformation across mixed failure taxonomies.
+- **WHY:** Prompting strategies exhibit opposing performance profiles by misleader type: adding few-shot examples alongside definitions improves detection of reasoning misleaders, whereas guided zero-shot with definitions outperforms few-shot on design misleaders, so one uniform prompt degrades accuracy on half the taxonomy.
+- **PROOF:** Can GPT-4 Models Detect Misleading Visualizations? (experimental comparison across four prompting conditions on tweet-visualization pairs using GPT-4V, 4o, and 4o mini) ([source](http://arxiv.org/abs/2408.12617v1))
+
+### `VIS-060` — vlm_misleader_detection (`PRIMARY`)
+- **DON'T:** NEVER deploy naive zero-shot VLM prompting without explicit misleader definitions for automated fact-checking of public-crisis charts.
+- **WHEN:** When building automated visual-misinformation detectors for high-stakes social media charts during elections or public health crises.
+- **WHY:** Without explicit definitions of visual misleaders in the prompt, GPT-4V, GPT-4o, and GPT-4o mini achieve only moderate baseline accuracy and miss subtle deceptive encodings that guided zero-shot definitions expose.
+- **PROOF:** Can GPT-4 Models Detect Misleading Visualizations? (naive zero-shot vs guided zero-shot and guided few-shot ablation on tweet-visualization pairs) ([source](http://arxiv.org/abs/2408.12617v1))
+
+### `VIS-062` — visual_variable_encoding (`PRIMARY`)
+- **DON'T:** DO NOT treat pattern and texture as interchangeable atomic visual variables when encoding multi-dimensional data onto chart or map marks.
+- **WHEN:** When designing patterned fills, textured marks, or cartographic symbols to encode quantitative or categorical attributes.
+- **WHY:** Pattern is a composite visual variable built from structured groups of graphic primitives; conflating its dimensions blurs three orthogonal encoding channels—spatial arrangement of primitives, appearance relationships among primitives, and individual primitive retinal variables—producing ambiguous marks.
+- **PROOF:** Reframing Pattern: A Comprehensive Approach to a Composite Visual Variable (cross-disciplinary review and three-set composite pattern formalization) ([source](http://arxiv.org/abs/2508.02639v3))
+
+### `VIS-063` — timeseries_scale_encoding (`PRIMARY`)
+- **DON'T:** DO NOT deploy order-of-magnitude horizon graphs that split mantissa and exponent when the viewer's primary task is global trend detection.
+- **WHEN:** When visualizing time-series datasets spanning several orders of magnitude primarily to help analysts spot overall temporal trends.
+- **WHY:** Although splitting value v = m * 10^e into separate mantissa and exponent encodings boosts point identification, discrimination, and estimation, empirical user evaluation shows traditional horizon graphs achieve superior performance on trend-detection tasks.
+- **PROOF:** Reclaiming the Horizon: Novel Visualization Designs for Time-Series Data with Large Value Ranges (empirical user study across identification, discrimination, estimation, and trend detection) ([source](http://arxiv.org/abs/2307.10278v2))
+
+### `VIS-064` — timeseries_scale_encoding (`PRIMARY`)
+- **DON'T:** DO NOT rely on classic horizon graphs or standard log-line charts when analysts must read, compare, or estimate values across orders of magnitude.
+- **WHEN:** When designing time-series visualizations spanning multiple orders of magnitude for point value identification, discrimination, or estimation.
+- **WHY:** Standard horizon and log-line encodings compress or fold wide dynamic ranges in ways that obscure exact numerical magnitude; explicitly decomposing v = m * 10^e in an order-of-magnitude horizon graph yields equal or better error, confidence, and response time on identification, discrimination, and estimation.
+- **PROOF:** Reclaiming the Horizon: Novel Visualization Designs for Time-Series Data with Large Value Ranges (empirical comparison against classic horizon graphs and log-line charts) ([source](http://arxiv.org/abs/2307.10278v2))
+
+### `VIS-065` — scatterplot_regression_perception (`PRIMARY`)
+- **DON'T:** NEVER rely on visual inspection by eye to validate whether an Ordinary Least Squares (OLS) linear regression line accurately fits scatterplot data.
+- **WHEN:** When practitioners visually inspect a plotted linear trendline over a scatterplot to verify model fit or reject a candidate regression.
+- **WHY:** Human viewers instinctively judge point-to-line fit using orthogonal distances (ODR) rather than vertical distances (OLS) and exhibit a systematic bias toward slopes that are too steep, causing them to misvalidate accurate OLS lines and accept overly steep fits.
+- **PROOF:** Beware of Validation by Eye: Visual Validation of Linear Trends in Scatterplots (Experiment 1 showing ODR mental model and too-steep slope bias) ([source](http://arxiv.org/abs/2407.11625v2))
+
+### `VIS-066` — scatterplot_regression_perception (`PRIMARY`)
+- **DON'T:** DO NOT assume that adding confidence intervals, bounding boxes, or residual error lines makes visual validation of scatterplot slopes accurate.
+- **WHEN:** When augmenting regression scatterplots with standard uncertainty overlays to help users validate linear trendlines visually.
+- **WHY:** In controlled experiments testing error lines, bounding boxes, and confidence intervals, error lines reduced directional validation bias but none of the visual overlays produced the expected improvement in overall slope-validation accuracy.
+- **PROOF:** Beware of Validation by Eye: Visual Validation of Linear Trends in Scatterplots (Experiment 2 testing error lines, bounding boxes, and confidence intervals) ([source](http://arxiv.org/abs/2407.11625v2))
+
+### `VIS-067` — scatterplot_regression_perception (`PRIMARY`)
+- **DON'T:** DO NOT treat a user's ability to visually sketch a trendline as proof they can accurately validate a pre-drawn regression line on the same scatterplot.
+- **WHEN:** When designing interactive analytics workflows or evaluations that conflate visual slope estimation with visual slope verification.
+- **WHY:** Empirical testing demonstrates that human accuracy for visually validating a displayed regression slope (accepting a shown line) is lower than accuracy for visually estimating a slope (fitting a line to points), even though both suffer from steep-slope bias.
+- **PROOF:** Beware of Validation by Eye: Visual Validation of Linear Trends in Scatterplots (Experiment 1 comparing visual estimation vs visual validation accuracy) ([source](http://arxiv.org/abs/2407.11625v2))
+
+### `VIS-068` — surface_projection_distortion (`PRIMARY`)
+- **DON'T:** DO NOT use global spherical or planar unwrapping alone to clear occlusions on complex 3D surfaces in mission-critical visual inspection.
+- **WHEN:** When visualizing occluded local regions of interest on complex organic or anatomical 3D meshes such as brain cortex, colon walls, or molecular surfaces.
+- **WHY:** Global planar and spherical projections remove occlusions only by distorting surrounding geometry and destroying global spatial context; conformal local parameterization via extrinsic dynamic Ricci flow is needed to expose an ROI without breaking overall geometric context.
+- **PROOF:** LMap: Shape-Preserving Local Mappings for Biomedical Visualization (evaluations on multimodal brain visualization, virtual colonoscopy, and molecular surfaces) ([source](http://arxiv.org/abs/1809.06442v2))
+
+### `VIS-069` — temporal_hypergraph_layout (`PRIMARY`)
+- **DON'T:** DO NOT split overview predictions and granular interaction inspection into disconnected views without semantic zoom when visualizing temporal hypergraphs.
+- **WHEN:** When building visual analytics interfaces for multi-entity temporal hypergraph models across biology, network traffic, or social communication data.
+- **WHY:** Flattening N-ary edges into pairwise graphs loses higher-order interaction structure, while jumping between uncoupled overview and detail views forces cognitively demanding context switches and breaks scalability unless unified via matrix reordering and multi-level semantic zoom.
+- **PROOF:** Visual Analytics for Temporal Hypergraph Model Exploration (Hyper-Matrix formative evaluation with law enforcement experts on forum communication data) ([source](http://arxiv.org/abs/2008.07299v2))
+
+### `VIS-070` — chart_agent_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT score conversational visual analytics outputs using surface-similarity NLG metrics or expect fixed reference benchmarks to cover production.
+- **WHEN:** When evaluating LLM-generated visualizations and accompanying natural-language explanations produced from open-ended analytical queries.
+- **WHY:** Reference benchmarks are expensive to author, unavailable in live production, and cannot enumerate all valid visual-textual answers, while surface-similarity NLG baselines fail to catch structurally grounded mismatches between data, chart encoding, intent, and explanation.
+- **PROOF:** Lexara-RF: Reference-Free Metrics for Evaluating Conversational Visual Analytics Agents (evaluation on human-rated CVA corpus across 13 consistency, intent, and design-validity checks) ([source](http://arxiv.org/abs/2609.17842v1))
+
+### `VIS-071` — cylindrical_surface_flattening (`PRIMARY`)
+- **DON'T:** NEVER place arbitrary seam cuts when flattening deformable cylindrical 3D structures into 2D inspection views across multiple scan poses.
+- **WHEN:** When generating 2D flattened renderings and cross-pose registrations for cylindrical anatomy such as supine and prone virtual colonoscopy CT scans.
+- **WHY:** Arbitrary cutting trajectories on curved folded surfaces introduce severe 2D flattening distortion and break correspondence between deformed poses; cuts must be anchored to intrinsic surface features such as Fiedler vector level-set fold segmentation.
+- **PROOF:** Corresponding Supine and Prone Colon Visualization Using Eigenfunction Analysis and Fold Modeling (20 manually labeled datasets and supine-prone registration evaluation) ([source](http://arxiv.org/abs/1810.08850v1))
+
+### `VIS-072` — vlm_chart_comprehension (`PRIMARY`)
+- **DON'T:** DO NOT query multimodal LLMs directly for end-to-end chart answers without forcing an intermediate structured data-extraction and verification step.
+- **WHEN:** When using frontier multimodal models such as Claude-3.7-sonnet, GPT-4.5 preview, or Gemini-2.0-pro to interpret complex charts on visualization literacy tasks.
+- **WHY:** Direct end-to-end visual QA causes models to misread encoded values and chart elements; enforcing explicit data extraction, verification, and analysis before answering raises VLAT scores by 21.8% on GPT-4.5, 13.5% on Claude-3.7, and 9.4% on Gemini-2.0.
+- **PROOF:** Charts-of-Thought: Enhancing LLM Visualization Literacy Through Structured Data Extraction (VLAT benchmark evaluation showing Claude-3.7 reaching 50.17 vs 28.82 human baseline) ([source](http://arxiv.org/abs/2508.04842v1))
+
+### `VIS-073` — mllm_chart_visual_qa (`PRIMARY`)
+- **DON'T:** NEVER rely on direct end-to-end MLLM visual QA over potentially misleading charts without applying table-based QA or redrawing the visualization.
+- **WHEN:** When running multimodal large language models for automated QA on charts or visual data graphics that may distort underlying data.
+- **WHY:** MLLM QA accuracy on misleading visualizations that distort underlying data collapses on average to the random baseline, even for models improving steadily on standard benchmarks; among six inference-time defenses tested, only table-based QA and redrawing the visualization recovered accuracy (up to 19.6 percentage points) without degrading performance on non-misleading charts.
+- **PROOF:** Protecting multimodal large language models against misleading visualizations (arXiv:2502.20503v6) ([source](http://arxiv.org/abs/2502.20503v6))
+
+### `VIS-074` — visualization_benchmark_eval (`PRIMARY`)
+- **DON'T:** DO NOT treat steady accuracy gains on standard chart benchmarks as proof that an MLLM can reliably interpret distorted or misleading visualizations.
+- **WHEN:** When evaluating, selecting, or certifying MLLMs for automated chart understanding using standard non-misleading benchmark suites.
+- **WHY:** Standard chart-understanding benchmarks hide catastrophic fragility to visual data distortion: MLLMs exhibiting steady gains on standard benchmarks drop on average to random-baseline QA accuracy on misleading visualizations, causing silent near-random failures when deployed on real-world distorted charts.
+- **PROOF:** Protecting multimodal large language models against misleading visualizations (arXiv:2502.20503v6) ([source](http://arxiv.org/abs/2502.20503v6))
+
+### `VIS-098` — cmyk_black_formulation (`PRIMARY`)
+- **DON'T:** NEVER specify pure K-only black (C:0 M:0 Y:0 K:100) for solid black areas or backgrounds in CMYK print layouts.
+- **WHEN:** Preparing artwork for offset or commercial CMYK printing where deep, uniform black coverage is expected on paper.
+- **WHY:** Single-plate 100% K ink forms a very thin coating that is partially absorbed into paper fibers, allowing the white substrate to show through and rendering the area as dark gray rather than true black on press.
+- **PROOF:** GraphicDesign StackExchange Q#2984 ("What kind of black should I use when designing for CMYK print?"): 0/0/0/100 prints as dark gray and requires a built rich black such as 60/60/40/100 or 40/30/30/100. ([source](https://graphicdesign.stackexchange.com/questions/2984/what-kind-of-black-should-i-use-when-designing-for-cmyk-print))
+
+### `VIS-099` — cmyk_ink_coverage (`PRIMARY`)
+- **DON'T:** NEVER apply the [Registration] swatch to artwork elements or exceed 300% total CMYK ink coverage in rich black mixes.
+- **WHEN:** Building rich blacks or dark fills in InDesign or Illustrator for commercial press output on standard paper stocks.
+- **WHY:** The [Registration] swatch outputs 100% ink on all four CMYK plates plus every spot color plate, exceeding substrate absorption capacity. Unabsorbed ink sits on top of the paper, creating a bronze sheen ("bronzing") and failing to dry properly, delaying the press job.
+- **PROOF:** GraphicDesign StackExchange Q#2984 ("What kind of black should I use when designing for CMYK print?"): exceeding 300% total ink or using [Registration] (100% CMYK plus all spot plates) causes bronzing and incomplete drying. ([source](https://graphicdesign.stackexchange.com/questions/2984/what-kind-of-black-should-i-use-when-designing-for-cmyk-print))
+
+### `VIS-100` — prepress_soft_proofing (`PRIMARY`)
+- **DON'T:** DO NOT leave InDesign or Illustrator "Appearance of Black" preferences set to display all blacks identically as rich black during print prepress.
+- **WHEN:** Soft-proofing CMYK print layouts containing mixed 100% K objects and built rich-black backgrounds on a monitor.
+- **WHY:** Displaying all blacks "as black" masks the visual difference between 0/0/0/100 K-only gray and multi-plate rich black on screen, hiding tonal seams between adjacent black elements until the job is printed on paper.
+- **PROOF:** GraphicDesign StackExchange Q#2984 ("What kind of black should I use when designing for CMYK print?"): practitioners must configure "Appearance of Black" to display and print blacks "accurately" to avoid costly press errors. ([source](https://graphicdesign.stackexchange.com/questions/2984/what-kind-of-black-should-i-use-when-designing-for-cmyk-print))
+
+### `VIS-101` — cmyk_color_separation (`PRIMARY`)
+- **DON'T:** NEVER attempt to produce neutral black in print using 100% Cyan, Magenta, and Yellow without Black (K) ink.
+- **WHEN:** Mixing or separating dark neutral tones for physical subtractive ink-on-paper CMYK printing rather than additive RGB screens.
+- **WHY:** Physical CMY pigments and paper substrates contain impurities that prevent complete wavelength cancellation, yielding an inconsistent muddy brownish hue instead of black while laying down 300% total wet ink that impairs drying and coverage.
+- **PROOF:** GraphicDesign StackExchange Q#668 ("What's the difference between CMYK Black and RGB Black"): pure CMY mixing produces an inconsistent muddy brown due to pigment and paper impurities and creates drying issues from 300% ink load. ([source](https://graphicdesign.stackexchange.com/questions/668/whats-the-difference-between-cmyk-black-and-rgb-black))
+
+### `VIS-102` — rgb_to_cmyk_black_generation (`PRIMARY`)
+- **DON'T:** NEVER place default-converted RGB(0,0,0) screenshots alongside K-only (0,0,0,100) black text in CMYK print without tuning Black Generation.
+- **WHEN:** Converting dark-background UI screenshots from RGB to CMYK in Photoshop for printed manuals or books containing black body text.
+- **WHY:** Standard ICC RGB-to-CMYK conversion splits RGB(0,0,0) into a composite rich black (e.g., 63/52/51/100) whose halftone screen appearance looks washed out and muddy dark gray when juxtaposed directly against solid CMYK(0,0,0,100) text unless Black Generation is maximized for the target media.
+- **PROOF:** GraphicDesign StackExchange Q#176 ("How do I make screenshots look good when printed in CMYK?"): default conversion maps RGB(0,0,0) to rich black ~CMYK(63,52,51,100) which prints washed-out gray next to plain black text unless Custom CMYK Black Generation is set to Maximum. ([source](https://graphicdesign.stackexchange.com/questions/176/how-do-i-make-screenshots-look-good-when-printed-in-cmyk))
+
+### `VIS-103` — large_format_resolution (`PRIMARY`)
+- **DON'T:** NEVER size large-format wall graphics or banners (e.g., 3m x 5m) at 300 PPI or confuse printer DPI with source image PPI.
+- **WHEN:** Preparing raster artwork for wall-sized graphics, trade-show banners, or signage viewed from 3 to 6 meters (10-20 feet) away.
+- **WHY:** Halftone dot visibility scales with viewing distance (10 LPI is imperceptible at 6 m; 50 LPI at 3 m), and print fidelity only requires 1.5x-2x the target LPI in PPI. Authoring multi-meter canvases at 300 PPI balloons bitmap file sizes to unmanageable levels for zero visual gain.
+- **PROOF:** GraphicDesign StackExchange Q#487 ("What resolution should a large format artwork for print be?"): cites halftone visibility study (10+ LPI at 20 ft/6m; 50+ LPI at 10 ft/3m) and the 1.5x-2x LPI-to-PPI sampling rule. ([source](https://graphicdesign.stackexchange.com/questions/487/what-resolution-should-a-large-format-artwork-for-print-be))
+
+### `VIS-104` — print_typography_resolution (`PRIMARY`)
+- **DON'T:** NEVER rasterize small body type or solid one-color line art into a 300 PPI bitmap file for print.
+- **WHEN:** Preparing print layouts containing small text or crisp single-color line illustrations for commercial offset printing.
+- **WHY:** The 300 PPI rule of thumb applies only to continuous-tone CMYK halftone imagery; on sharp, high-contrast edges such as small type and one-color line art, 300 PPI lacks edge fidelity and produces soft or stair-stepped outlines unless kept vector or set to 600+ PPI.
+- **PROOF:** GraphicDesign StackExchange Q#26354 ("I need to print an image at a certain size"): 300 PPI is too low for fine type detail; fine type must be vector-typeset (Illustrator/InDesign) or rasterized at >= 600 PPI for line art and small text. ([source](https://graphicdesign.stackexchange.com/questions/26354/i-need-to-print-an-image-at-a-certain-size-what-dimensions-and-resolution-shoul))
+
+### `VIS-105` — substrate_resolution_limits (`PRIMARY`)
+- **DON'T:** NEVER supply 300+ PPI high-resolution raster artwork to newsprint presses expecting sharper reproduction.
+- **WHEN:** Preparing photographs or illustrations for high-speed printing on uncoated, porous newsprint stock (or screen printing > 300 PPI).
+- **WHY:** Cheaper, porous newsprint paper exhibits severe ink-bleed as fibers absorb ink, physically spreading dots and obliterating fine detail above roughly 200 PPI/DPI (and ~85 LPI), turning excess image density into muddy ink buildup.
+- **PROOF:** GraphicDesign StackExchange Q#26354 & Q#487: newsprint ink-bleed caps effective resolution at 200 DPI maximum, with presses running halftone screens as coarse as 85 LPI. ([source](https://graphicdesign.stackexchange.com/questions/26354/i-need-to-print-an-image-at-a-certain-size-what-dimensions-and-resolution-shoul))
+
+### `VIS-106` — prepress_file_delivery (`PRIMARY`)
+- **DON'T:** NEVER deliver raw .psd files or assume generic bleed and PDF settings without querying the print vendor's template, stock, and PDF/X spec.
+- **WHEN:** Finalizing print-ready deliverables for an external commercial print shop with specific presses, finishing trim, and paper stocks.
+- **WHY:** Raster .psd files hinder prepress edits and bloat storage, cost-cutting shops shrink standard bleed margins to reduce paper waste, gloss versus matte stocks shift rendered color output, and non-PDF/X exports (e.g., failing to match PDF/X-1a) trigger preflight rejections.
+- **PROOF:** GraphicDesign StackExchange Q#21497 ("What should you ask the printer?"): print shop practitioner flags .psd handoffs, cost-driven shop bleed reductions, gloss-vs-matte stock color shifts, and specific PDF/X-1a export requirements. ([source](https://graphicdesign.stackexchange.com/questions/21497/what-should-you-ask-the-printer))
+
+### `VIS-107` — print_production_pricing (`PRIMARY`)
+- **DON'T:** NEVER drop occasional CMYK/color interior pages into a black-and-white print layout without verifying imposition and pricing tiers with the printer.
+- **WHEN:** Designing multi-page booklets, catalogs, or manuals budgeted as black-and-white print runs while adding sparse color accents.
+- **WHY:** Press imposition constraints and stock segregation between B&W and color presses cause print shops to reclassify and bill the entire B&W run as full-color CMYK (or force separate inserts) when even a few interior pages contain color.
+- **PROOF:** GraphicDesign StackExchange Q#21497 ("What should you ask the printer?"): print shop confirms that even a few color interior pages in a B&W job can reclassify the entire job as full-color CMYK or restrict paper stock. ([source](https://graphicdesign.stackexchange.com/questions/21497/what-should-you-ask-the-printer))
+
+### `VIS-108` — duplex_print_registration (`PRIMARY`)
+- **DON'T:** NEVER leave PDF viewer "auto-center" or automatic margin-compensation enabled when calibrating two-sided (duplex) multi-up sheet alignment.
+- **WHEN:** Printing two-sided cards or multi-up layouts (e.g., 5x2 cards on A4) where front and back artwork must register accurately.
+- **WHY:** The PDF viewer's "auto-center" option overrides explicit page coordinates to compensate for asymmetric hardware printer margins, silently neutralizing manual layout nudges and locking front and back sheets in consistent misregistration.
+- **PROOF:** GraphicDesign StackExchange Q#19031 ("Two-sided printing: exact positioning?"): 5x2 A4 duplex cards stayed persistently misaligned despite manual coordinate nudges until PDF "auto-center" was disabled. ([source](https://graphicdesign.stackexchange.com/questions/19031/two-sided-printing-exact-positioning))
+
+### `VIS-109` — design_ip_and_licensing (`PRIMARY`)
+- **DON'T:** NEVER bundle designer-licensed third-party fonts or assets directly into a client native-file IP transfer as if ownership transfers.
+- **WHEN:** Delivering editable native source files (InDesign, Illustrator, layered PSD) and intellectual property rights to a client after project completion.
+- **WHY:** Third-party commercial font and stock licenses belong solely to the purchasing designer and are legally non-transferable; handing them over breaches license terms unless separate client licenses are bought and included with the native-file buyout.
+- **PROOF:** GraphicDesign StackExchange Q#8478 ("Charging an Intellectual Property transfer fee for design work"): designers cannot legally transfer font licenses and must purchase separate client licenses plus native-file buyout fees (~3x design fee). ([source](https://graphicdesign.stackexchange.com/questions/8478/charging-an-intellectual-property-transfer-fee-for-design-work))
+
+### `VIS-110` — prepress_liability_signoff (`PRIMARY`)
+- **DON'T:** NEVER release a print job to press after client copy revisions without explicit written approval stating the final proof is approved for production.
+- **WHEN:** Sending print layouts (catalogs, menus, brochures) to press after a client has made iterative copy changes up to the deadline.
+- **WHY:** If the client is not given a frozen post-edit proof with an explicit written sign-off gate ("good for production"), legal and financial responsibility for typographical or factual mistakes in client-supplied copy reverts to the designer for the cost of reprinting.
+- **PROOF:** GraphicDesign StackExchange Q#53386 ("Who is responsible for text mistakes in a print project?"): without documented final-proof sign-off after iterative edits, financial liability for errors—even in client-supplied text—falls on the designer. ([source](https://graphicdesign.stackexchange.com/questions/53386/who-is-responsible-for-text-mistakes-in-a-print-project))
+
+### `VIS-111` — prepress_specifications (`PRIMARY`)
+- **DON'T:** NEVER start layout or submit print artwork before verifying the publisher or printer's exact size, resolution, color space, and bleed specs.
+- **WHEN:** Preparing poster, magazine, billboard, or commercial print files for an external publisher or prepress house.
+- **WHY:** Non-conforming files either trigger expensive, time-consuming prepress corrections before press, or are pushed through raw and print too dark, too light, color-shifted, or distorted to fit the media.
+- **PROOF:** Graphic Design SE Q#2023 (+22 answer) identifies wrong size, resolution, color space, and bleed specs as the #1 prepress complaint causing costly rework or dark, color-shifted, and distorted prints. ([source](https://graphicdesign.stackexchange.com/questions/2023/what-are-common-mistakes-that-you-see-in-professional-designs))
+
+### `VIS-112` — fold_and_bindery_creep (`PRIMARY`)
+- **DON'T:** DO NOT lay out multi-fold brochures or stitched booklets with uniform geometric panels without compensating for paper thickness.
+- **WHEN:** Designing multi-fold print pieces or folded-and-stitched booklets on physical paper stock.
+- **WHY:** Physical paper thickness consumes inner-panel width across successive folds and saddle-stitches, causing text and graphics to fail to fit or land misaligned relative to fold lines and trim edges.
+- **PROOF:** Graphic Design SE Q#2023 (+22 answer) documents multi-fold and folded-and-stitched booklet layouts failing to fit or misaligning when designers omit printer-confirmed fold allowances for paper thickness. ([source](https://graphicdesign.stackexchange.com/questions/2023/what-are-common-mistakes-that-you-see-in-professional-designs))
+
+### `VIS-113` — headline_typography_kerning (`PRIMARY`)
+- **DON'T:** NEVER accept font or software default kerning on display headlines without manually inspecting and adjusting individual letter pairs.
+- **WHEN:** Typesetting display headlines on posters, ads, or large-format print layouts in design software.
+- **WHY:** Software and font default kerning tables mis-space at least one or two letter pairs roughly 90% of the time, visibly breaking headline rhythm and reducing visual impact to a tenth of properly kerned type.
+- **PROOF:** Graphic Design SE Q#2023 (+22 answer) reports that default kerning is wrong 90% of the time on at least one or two letter pairs and cuts poorly kerned headline impact to one-tenth. ([source](https://graphicdesign.stackexchange.com/questions/2023/what-are-common-mistakes-that-you-see-in-professional-designs))
+
+### `VIS-114` — cmyk_white_ink_printing (`PRIMARY`)
+- **DON'T:** DO NOT expect standard CMYK presses or arbitrary 5-color offset printers to print white ink onto dark paper stock.
+- **WHEN:** Designing dark-stock print pieces such as dark business cards with white text or graphics.
+- **WHY:** CMYK subtractive inks contain no white pigment, conventional Pantone swatch systems include no standard white ink, and having a 5-color press does not mean a shop stocks or runs white ink.
+- **PROOF:** Graphic Design SE Q#3000 (+24 answer) confirms white cannot be printed with CMYK, Pantone swatch books have no conventional white ink, and 5-color press capacity alone does not indicate white-ink capability. ([source](https://graphicdesign.stackexchange.com/questions/3000/how-can-i-have-prints-with-white-ink))
+
+### `VIS-115` — offset_white_ink_opacity (`PRIMARY`)
+- **DON'T:** NEVER budget or schedule a single offset ink pass when printing liquid white ink onto dark card stock.
+- **WHEN:** Specifying liquid white offset ink on dark-colored paper or business card stock.
+- **WHY:** Conventional printable white inks are inherently translucent rather than opaque, so a single pass lets the dark substrate bleed through and almost always requires multiple passes to build ink density.
+- **PROOF:** Graphic Design SE Q#3000 (+24 answer) explains that the few available white offset inks are too translucent for most jobs and almost always require more than one pass on dark stock to build density. ([source](https://graphicdesign.stackexchange.com/questions/3000/how-can-i-have-prints-with-white-ink))
+
+### `VIS-116` — press_contamination_white_ink (`PRIMARY`)
+- **DON'T:** DO NOT treat offset white ink as a normal spot-color run without accounting for surgical press-wash surcharges and contamination risk.
+- **WHEN:** Quoting or scheduling conventional offset press runs that load white ink onto rollers and blankets.
+- **WHY:** Any microscopic trace of prior colored ink left on press blankets or rollers visibly taints white ink, forcing press operators to perform surgical cleaning beforehand and charge heavy surcharges.
+- **PROOF:** Graphic Design SE Q#3000 (+24 answer) notes that trace ink contamination makes defects glaringly visible in white, forcing surgical cleaning of blankets and rollers and steep printer charges. ([source](https://graphicdesign.stackexchange.com/questions/3000/how-can-i-have-prints-with-white-ink))
+
+### `VIS-117` — metallic_ink_uncoated_stock (`PRIMARY`)
+- **DON'T:** NEVER specify neutral Pantone metallic inks on colored, uncoated matte stock with tooth expecting a bright metallic sheen or solid light contrast.
+- **WHEN:** Printing offset light-colored text or graphics on colored, textured, uncoated matte paper stock.
+- **WHY:** Uncoated matte paper fibers and surface tooth absorb the ink vehicle and kill metallic sheen, while limited metallic ink opacity yields at best a pale gray unless backed by white underprinting or multiple passes.
+- **PROOF:** Graphic Design SE Q#3000 (+24 answer) details that neutral Pantone metallics on colored uncoated matte stock with tooth lose all metallic sheen, give only pale gray, and often need white underprinting or multiple passes. ([source](https://graphicdesign.stackexchange.com/questions/3000/how-can-i-have-prints-with-white-ink))
+
+### `VIS-118` — opaque_white_finishing_selection (`PRIMARY`)
+- **DON'T:** DO NOT use conventional offset liquid ink when a design requires crisp, truly opaque white typography on dark stock.
+- **WHEN:** Producing small business cards or print collateral on dark paper requiring high-contrast opaque white text.
+- **WHY:** Offset white inks lack sufficient pigment opacity and suffer from substrate show-through and trace contamination, whereas thermography and white foil stamping deposit solid, opaque white surface layers.
+- **PROOF:** Graphic Design SE Q#3000 (+24 answer) advises bypassing translucent offset white ink in favor of thermography or white foil stamping whenever genuine opaque white on dark stock is needed. ([source](https://graphicdesign.stackexchange.com/questions/3000/how-can-i-have-prints-with-white-ink))
+
+### `VIS-119` — spot_white_layer_preparation (`PRIMARY`)
+- **DON'T:** NEVER flatten thermography or white-ink elements into the base artwork layers without isolating them on a dedicated spot layer.
+- **WHEN:** Preparing Adobe Creative Suite print files for thermography or white-ink production.
+- **WHY:** Press and finishing workflows separate specialty plates identically to a spot varnish; merged artwork cannot be plated independently for the white pass or thermographic powder application.
+- **PROOF:** Graphic Design SE Q#3000 (+24 answer) specifies placing white text or graphics for thermography or white stamping on a dedicated layer named "White" in the same manner as a spot varnish. ([source](https://graphicdesign.stackexchange.com/questions/3000/how-can-i-have-prints-with-white-ink))
+
+### `VIS-120` — foil_stamping_file_separation (`PRIMARY`)
+- **DON'T:** DO NOT deliver only a composite multi-layer design file to a foil-stamping vendor without confirming whether they require a standalone foil-only file.
+- **WHEN:** Exporting production files for white foil stamping on dark or uncoated card stock.
+- **WHY:** Foil stamping houses make physical stamping dies from isolated vector artwork and generally prefer a separate file containing solely the foil portion rather than stripping layers out of composite print files.
+- **PROOF:** Graphic Design SE Q#3000 (+24 answer) states that while white elements go on a "White" spot layer, foil stamping houses generally prefer a separate file containing only the foil portion. ([source](https://graphicdesign.stackexchange.com/questions/3000/how-can-i-have-prints-with-white-ink))
+
+### `VIS-121` — color_grading_controls (`PRIMARY`)
+- **DON'T:** NEVER use Y-only Lift/Gamma/Gain contrast sliders in DaVinci Resolve expecting the same color vibrancy as YRGB adjustments.
+- **WHEN:** Adjusting primary contrast or shadow density via Lift, Gamma, or Gain sliders in DaVinci Resolve.
+- **WHY:** Unlike linked YRGB adjustments that scale luminance and chroma channels together, Y-only contrast alters luminance alone, which perceptually diminishes color saturation and yields muted saturation rather than preserving colorfulness.
+- **PROOF:** DaVinci Resolve v14 Manual, "Primary Grading Controls -> Color Wheels Palette -> RGB Lift/Gamma/Gain Sliders" (p. 725), states that Y-only contrast increases produce perceptually diminished color saturation. ([source](https://video.stackexchange.com/questions/22509/davinci-resolve-difference-between-adjusting-y-or-yrgb))
+
+### `VIS-122` — davinci_resolve_pipeline (`PRIMARY`)
+- **DON'T:** DO NOT apply RGB Mixer or color-grading transforms directly to raw DaVinci Resolve test pattern generators.
+- **WHEN:** Testing or calibrating RGB Mixer matrices or color transforms against built-in Resolve generators such as EBU color bars.
+- **WHY:** DaVinci Resolve protects built-in test pattern generators from direct manipulation in the Color page, silently preventing channel-mixing transforms from executing until the generator is wrapped in a Compound Clip.
+- **PROOF:** DaVinci Resolve color-blindness matrix testing using the built-in EBU color bar generator confirms Resolve protects test patterns from direct manipulation unless wrapped inside a Compound Clip. ([source](https://video.stackexchange.com/questions/33793/change-color-to-look-as-how-a-color-blind-person-sees))
+
+### `VIS-123` — color_management (`PRIMARY`)
+- **DON'T:** NEVER execute RGB Mixer channel-remapping matrices in an unmanaged gamma space or with "Preserve Luminance" enabled when simulating protanopia.
+- **WHEN:** Applying linear channel-mixing matrices in DaVinci Resolve to simulate red-green color blindness across stills or video sources.
+- **WHY:** Without DaVinci YRGB Color Managed and an accurate source input color space, the RGB Mixer matrix operates in a non-linear encoding rather than linear light, while leaving "Preserve Luminance" checked distorts the simulated dichromat output.
+- **PROOF:** DaVinci Resolve protanopia simulation (`R=0.5,G=0.5,B=0.0` for R and G outputs) required DaVinci YRGB Color Managed (Rec.709 output, sRGB input for JPEG) and unchecking "Preserve Luminance" to match reference protanopia images. ([source](https://video.stackexchange.com/questions/33793/change-color-to-look-as-how-a-color-blind-person-sees))
+
+### `VIS-124` — nle_roundtrip (`PRIMARY`)
+- **DON'T:** NEVER export an XML timeline of segmented subclips from Final Cut Pro X to DaVinci Resolve if you expect unified source-clip handling.
+- **WHEN:** Round-tripping an edit between Final Cut Pro X and DaVinci Resolve after cutting a long master clip into multiple timeline segments.
+- **WHY:** XML round-tripping splits each FCPX timeline segment into a separate clip instance inside Resolve instead of keeping one unified master clip, fragmenting grading across cuts unless proxy/master source files are graded first and overwritten by exact source filename.
+- **PROOF:** Blackmagic Cinema Camera RAW DNG round-trip workflow between FCPX and DaVinci Resolve documented that segmenting a master clip in FCPX before XML transfer makes Resolve treat every cut as an individual clip, requiring an upfront Source Filename render-and-overwrite workflow via an "Edit Media" folder. ([source](https://video.stackexchange.com/questions/20015/should-i-do-color-grading-in-fcpx-or-round-trip-do-davinci-resolve))
+
+### `VIS-125` — color_grading_controls (`PRIMARY`)
+- **DON'T:** NEVER leave Contrast Pivot at the default 0.5 midpoint on predominantly dark or bright footage, or use Pivot instead of Gamma to adjust midtones.
+- **WHEN:** Stretching contrast on low-key dark shots, high-key bright shots, or images whose tones cluster at extremes.
+- **WHY:** Contrast expands tones away from the pivot point: a fixed 0.5 pivot darkens and crushes shadows in dark footage, whereas shifting Pivot only flips tones inside the narrow moved band and barely moves midtone detail compared to Gamma controls.
+- **PROOF:** DaVinci Resolve Guide definition of Pivot and practitioner contrast testing show default 0.5 crushes dark-scene shadows, while shifting Pivot (e.g., 0.5 to 0.4) has little visible effect when pixels already sit at bright/dark extremes. ([source](https://video.stackexchange.com/questions/16421/what-is-pivot-in-color-grading))
+
+### `VIS-126` — display_calibration (`PRIMARY`)
+- **DON'T:** DO NOT shift your grade toward blue or grade on a blue-reduced screen to compensate for consumer "low blue light" filters.
+- **WHEN:** Color-grading video for public distribution when viewers may have Night Shift or blue-light reduction enabled.
+- **WHY:** Most blue-reduction modes attenuate the blue channel; subtracting orange/red or grading on a blue-reduced monitor compounds channel loss, darkens overall image luminance, and corrupts color balance on normal calibrated screens.
+- **PROOF:** Color-grading analysis of low-blue-light displays confirms compensating against blue-channel attenuation lowers image brightness and ruins standard viewing, whereas studios grade exclusively on 10-bit calibrated monitors. ([source](https://video.stackexchange.com/questions/32253/color-correct-to-compensate-for-low-blue))
+
+### `VIS-127` — color_management (`PRIMARY`)
+- **DON'T:** NEVER choose a camera RAW debayer or export color space solely to match the reference mode of your preview monitor.
+- **WHEN:** Configuring color space and gamma when exporting camera RAW files (e.g., Canon Cinema RAW to ProRes 4444) on an HDR/wide-gamut monitor.
+- **WHY:** Color pipeline transforms depend on camera recording settings, on-set lighting, embedded looks, OS ICC profiles, NLE color management, SMPTE surround specs, and delivery format; matching only monitor mode breaks upstream mathematical consistency.
+- **PROOF:** Apple Pro XDR HDR (P3-ST 2084) and Canon Cinema RAW Development ProRes 4444 pipeline analysis warning against selecting DCI-P3 purely from display specs without accounting for capture, NLE, viewing-room, and delivery parameters. ([source](https://video.stackexchange.com/questions/30886/correct-gamma-for-smpte-st-2084-eotf))
+
+### `VIS-128` — color_management (`PRIMARY`)
+- **DON'T:** DO NOT interpret or export camera RAW footage into Rec.709 upstream when your final master targets DCI-P3 or HDR delivery.
+- **WHEN:** Transcoding camera RAW files into intermediate ProRes 4444 masters for projects delivering to DCI-P3 theatrical or HDR formats.
+- **WHY:** Rec.709 has a smaller color gamut and dynamic range than DCI-P3 or HDR; baking RAW into Rec.709 upstream discards wide-gamut and high-luminance headroom and permanently bottlenecks downstream grading.
+- **PROOF:** Canon Cinema RAW Development to ProRes 4444 export guidance noting upstream Rec.709 acts as a bottleneck for theatrical DCI-P3 and HDR deliveries. ([source](https://video.stackexchange.com/questions/30886/correct-gamma-for-smpte-st-2084-eotf))
+
+### `VIS-129` — media_metadata (`PRIMARY`)
+- **DON'T:** NEVER rely on mediainfo stream metadata alone to verify whether transcoded or third-party footage is natively Rec.709.
+- **WHEN:** Checking color space, bit depth, or chroma subsampling on footage from mixed camera manufacturers or transcoded deliverables.
+- **WHY:** Different camera manufacturers embed inconsistent metadata tags, and transcoding pipelines overwrite or strip container/stream headers, causing mediainfo output to misrepresent the true capture color space or bit depth.
+- **PROOF:** Canon EOS 4000D H.264 MOV inspection guidance noting `mediainfo --Output="Video;%ColorSpace%"` differs across camera manufacturers and is frequently altered whenever video files are transcoded. ([source](https://video.stackexchange.com/questions/33252/how-can-i-know-my-if-footage-is-rec-709-or-not-right-out-of-the-camera))
+
+### `VIS-130` — color_scopes (`PRIMARY`)
+- **DON'T:** DO NOT diagnose separated horizontal bands in Premiere Pro's Lumetri waveform or histogram scopes as 8-bit quantization banding.
+- **WHEN:** Evaluating graded footage in Premiere Pro's Lumetri Scopes overlay across waveform and histogram panels.
+- **WHY:** Combined Lumetri scope views plot the white/grey luminance channel alongside separate color-difference and RGB channel traces, which visually separate into layered bands even when the video signal has smooth tonal gradation and no 8-bit banding.
+- **PROOF:** Premiere Pro Lumetri Scopes diagnostic showing apparent waveform "banding" is the distinct white/grey luminance trace and color-difference/RGB channel traces, not an 8-bit artifact. ([source](https://video.stackexchange.com/questions/23072/banding-in-waveform-monitor))
+
+### `VIS-132` — nle_roundtrip (`PRIMARY`)
+- **DON'T:** NEVER confirm Premiere Pro's "Make Offline" dialog before relinking graded clips without selecting "Leave Media Files on Disk".
+- **WHEN:** Taking edited timeline clips offline in Adobe Premiere Pro to relink them to graded renders from DaVinci Resolve.
+- **WHY:** Premiere Pro's "Make Offline" prompt includes an option that deletes underlying media from storage; missing or skipping "Leave Media Files on Disk" irreversibly destroys the original source files before relinking.
+- **PROOF:** Adobe Premiere CC 2015.2 + DaVinci Resolve 12 batch-replacement workflow warning that failing to choose "Leave Media Files on Disk" in the Make Offline dialog permanently deletes the source files. ([source](https://video.stackexchange.com/questions/18286/how-do-i-batch-replace-video-clips-in-premiere-to-graded-copies-from-da-vinci))
+
+### `VIS-133` — nle_roundtrip (`PRIMARY`)
+- **DON'T:** NEVER rename base clip filenames when rendering graded replacement clips in DaVinci Resolve for Premiere Pro batch relinking.
+- **WHEN:** Rendering graded clips in DaVinci Resolve to batch-replace source media in an active Premiere Pro cut via "Relink others automatically" or folder replacement.
+- **WHY:** Although Premiere's relinker tolerates different container extensions (such as `.mxf` replaced with `.avi`), batch matching strictly requires identical base filenames and breaks across the timeline if Resolve appends suffixes or alters names.
+- **PROOF:** Adobe Premiere CC 2015.2 + DaVinci Resolve 12 relinking workflow confirming `Relink others automatically` tolerates container changes (e.g., MXF to AVI) only when graded files keep exact original filenames. ([source](https://video.stackexchange.com/questions/18286/how-do-i-batch-replace-video-clips-in-premiere-to-graded-copies-from-da-vinci))
+
+### `VIS-134` — camera_log_profiles (`PRIMARY`)
+- **DON'T:** DO NOT shoot in DJI D-Cinelike without budgeting post-production grading/LUTs, or expect D-Log-level shadow recovery from it.
+- **WHEN:** Selecting flat color profiles on consumer drones (such as DJI Mavic Air) in high-contrast or shadow-heavy environments.
+- **WHY:** D-Cinelike flattens contrast near log so ungraded footage looks washed out unless converted back toward Rec.709 via LUT/grading, and unlike full D-Log it protects highlights at the expense of poor shadow detail recovery.
+- **PROOF:** DJI Mavic Air D-Cinelike vs. Mavic 2 Pro D-Log field comparison establishing that D-Cinelike requires post Rec.709 grading/LUT conversion and exhibits weak shadow recovery compared to D-Log. ([source](https://video.stackexchange.com/questions/28264/what-exactly-is-d-cinelike))
+
+### `VIS-135` — grading_environment (`PRIMARY`)
+- **DON'T:** NEVER grade in an edit room whose ambient bulb Kelvin temperature mismatches your calibrated monitor or whose brightness deviates from ~70% of monitor luminance.
+- **WHEN:** Configuring ambient room lighting around a calibrated grading monitor for white-balance and exposure decisions.
+- **WHY:** A Kelvin mismatch between ambient bulbs and monitor white point, or overly dim/blinding ambient brightness relative to the display, induces involuntary visual chromatic and luminance adaptation that skews color and contrast judgments.
+- **PROOF:** Color-grading suite setup specification requiring Spyder monitor calibration, room lighting at ~70% of monitor brightness, and 5600K room bulbs to match a 5600K monitor so eyes do not "play tricks on you". ([source](https://video.stackexchange.com/questions/21414/color-grading-basics))
+
+### `VIS-136` — grading_environment (`PRIMARY`)
+- **DON'T:** NEVER light a color-grading suite with low-CRI (<90) lamps—even at 6500K—when referencing physical colors or working under ambient desk illumination.
+- **WHEN:** Selecting 6500K ambient lighting for a color-correction suite where desk surfaces, hands, or real-world color references remain visible.
+- **WHY:** Working in total darkness causes severe eye strain, yet low-CRI 6500K bulbs omit spectral wavelengths and distort the reflected colors of your hands, keyboard, desk, and real-world references in your field of view, corrupting chromatic adaptation and driving inaccurate screen grades.
+- **PROOF:** Color-grading suite lighting analysis explaining that 6500K CRI >= 90 lamps are required because total darkness causes eye stress while low-CRI light on hands, keyboard, and physical objects (e.g., skin tones, tomatoes) distorts color perception and forces wrong screen edits. ([source](https://video.stackexchange.com/questions/29154/why-a-color-grading-suite-needs-high-cri-lamps))
+
+### `VIS-137` — interior_location_lighting (`PRIMARY`)
+- **DON'T:** NEVER rig or evaluate cinema lighting inside a residential location while overhead house lights remain turned on.
+- **WHEN:** When transforming plain-walled residential or office interiors into cinematic scenes using window natural light and motivated film fixtures.
+- **WHY:** Domestic fixtures flood plain walls with flat, unmotivated ambient spill that washes out natural window directionality and destroys foreground-to-background depth, yielding a muddy, flat video look.
+- **PROOF:** Film Riot ("How to Make Any Location Cinematic", DP Daniel Ruth): turning on the house lights in a plain white-walled home looked "vomit inducing bad" until every practical house light was shut off first. ([source](https://www.youtube.com/watch?v=jAbBRdRthLE))
+
+### `VIS-138` — exposure_and_nd_filtration (`PRIMARY`)
+- **DON'T:** NEVER attempt wide-aperture shallow depth-of-field separation in bright window-lit interiors without internal or external ND filters.
+- **WHEN:** When shooting in bright natural-light interiors or daylight exteriors where a shallow stop is required to separate the subject from plain background walls.
+- **WHY:** Without ND attenuation to cut incoming light before the sensor, bright window or outdoor luminance forces you to close down the iris to avoid clipping, widening depth of field and locking distracting flat walls into sharp focus.
+- **PROOF:** Film Riot ("How to Make Any Location Cinematic"): using the Canon C70 in a bright window-lit house required engaging internal NDs to hold a wide shallow stop and separate Justin from plain background walls. ([source](https://www.youtube.com/watch?v=jAbBRdRthLE))
+
+### `VIS-139` — atmospheric_haze_grading (`PRIMARY`)
+- **DON'T:** DO NOT deploy atmospheric haze on set without preserving dynamic range headroom and re-introducing contrast in the color grade.
+- **WHEN:** When adding light or heavy haze to create depth and light shafts around windows or practicals in interior scenes.
+- **WHY:** Suspended haze droplets scatter directional key and window light into shadow areas across the frame, compressing dynamic range by lifting black levels and washing out image contrast unless counterbalanced in post.
+- **PROOF:** Film Riot ("How to Make Any Location Cinematic", DP Daniel Ruth): comparing un-hazed vs. light and heavy hazed interior frames showed reduced contrast in both haze levels that required shooting Log/RAW and compensating in the grade. ([source](https://www.youtube.com/watch?v=jAbBRdRthLE))
+
+### `VIS-140` — day_for_night_framing (`PRIMARY`)
+- **DON'T:** NEVER allow an unblocked daylight window to enter the frame when executing an interior day-for-night shot via camera darkening.
+- **WHEN:** When faking a dark night interior during midday by using ambient window bounce for room fill and stopping/darkening camera exposure.
+- **WHY:** Darkening camera settings scales ambient indoor spill down to night levels, but exterior daylight luminance outside a visible window remains orders of magnitude brighter and exposes as daytime, immediately breaking the night illusion.
+- **PROOF:** Film Riot ("How to Make Any Location Cinematic", DP Daniel Ruth): middle-of-the-day hallway thriller setup used window ambience darkened via camera settings, noted as playing convincingly as night "as long as we don't show a window". ([source](https://www.youtube.com/watch?v=jAbBRdRthLE))
+
+### `VIS-141` — low_key_delivery_compression (`PRIMARY`)
+- **DON'T:** DO NOT deliver or evaluate ultra-dark low-key thriller footage solely through low-resolution or low-bitrate web streams below 4K.
+- **WHEN:** When publishing or reviewing dark, shadow-heavy scenes with subtle practical falloff and near-black gradients on streaming platforms like YouTube.
+- **WHY:** Aggressive lossy compression on sub-4K streams allocates insufficient bits to low-luminance shadow regions, causing severe macroblocking, posterization, and banding that obliterate subtle light falloff.
+- **PROOF:** Film Riot ("How to Make Any Location Cinematic"): during the dark Fincher-style hallway flashlight scene, the host issued an explicit PSA warning viewers to watch in 4K to avoid YouTube compression destroying the dark shots. ([source](https://www.youtube.com/watch?v=jAbBRdRthLE))
+
+### `VIS-142` — on_set_lighting_workflow (`PRIMARY`)
+- **DON'T:** NEVER tune light softness, color temperature, intensity, or cuts/flags before locking in the physical light direction on set.
+- **WHEN:** When rigging and dialing in a multi-attribute lighting setup under production time constraints on set.
+- **WHY:** Direction governs the core emotional mood and shadow geometry of the scene while requiring the heaviest physical stand, power, and grip relocation; dialing secondary attributes first wastes rigging time that must be redone if direction is wrong.
+- **PROOF:** Luc Ung ("Lighting for Film: The Complete Beginner's Guide", NYU lessons from John Crawford & Gordon Arkenberg): specifies the strict attribute order—Direction, Quality, Color, Intensity, Cut/Shape—because direction takes longest to adjust on set. ([source](https://www.youtube.com/watch?v=0CEVwgxs5XY))
+
+### `VIS-143` — front_light_background_spill (`PRIMARY`)
+- **DON'T:** NEVER position a front light low near lens axis when you need to keep the background behind your subject dark.
+- **WHEN:** When front-lighting a subject in front of a nearby wall or backdrop where subject-to-background contrast separation is required.
+- **WHY:** A low on-axis beam travels along the same plane toward both subject and background, giving no geometric angle for a topper flag or net to slice off the upper beam hitting the wall without simultaneously darkening the subject.
+- **PROOF:** Luc Ung ("Lighting for Film: The Complete Beginner's Guide"): explains that darkening a background with a front light requires rigging the fixture high enough to insert a "topper" flag or net above the subject's beam path. ([source](https://www.youtube.com/watch?v=0CEVwgxs5XY))
+
+### `VIS-144` — portrait_key_lighting (`PRIMARY`)
+- **DON'T:** NEVER light subjects who have deep-set eye sockets with an un-filled high butterfly key light.
+- **WHEN:** When shooting close-ups or portraits using centered high-angle downward butterfly lighting on talent with prominent brow ridges or deep eye sockets.
+- **WHY:** Steep downward front illumination projects the brow bone shadow directly across the eye sockets, plunging the eyes into dark shadow pockets that obscure gaze and expression unless bounced upward from beneath the chin.
+- **PROOF:** Luc Ung ("Lighting for Film: The Complete Beginner's Guide"): explicitly warns that butterfly lighting "doesn't look appealing on all faces," citing deep eye sockets as a failure case requiring a bounce board underneath talent. ([source](https://www.youtube.com/watch?v=0CEVwgxs5XY))
+
+### `VIS-145` — backlight_flare_control (`PRIMARY`)
+- **DON'T:** NEVER place an unflagged backlight low near lens-axis height behind the subject unless intentional lens flare is desired.
+- **WHEN:** When adding a rim or shoulder backlight directly behind talent to separate them from a darker background.
+- **WHY:** Light rays aimed horizontally from behind the subject strike the front lens elements directly or at grazing angles, causing internal reflections that produce unwanted glare, veiling contrast loss, and optical flare.
+- **PROOF:** Luc Ung ("Lighting for Film: The Complete Beginner's Guide"): notes that unless purposely trying to flare the lens, backlights must be rigged high enough and pointed downward to prevent unwanted flare or glare. ([source](https://www.youtube.com/watch?v=0CEVwgxs5XY))
+
+### `VIS-146` — key_light_elevation (`PRIMARY`)
+- **DON'T:** NEVER rig key lights horizontally at subject eye level near background walls when seeking naturalistic interior lighting.
+- **WHEN:** When lighting actors inside rooms with visible walls behind them and aiming for natural, unforced shadow placement.
+- **WHY:** Horizontal beams project the actor's silhouette directly across vertical background walls, creating distracting shadows rather than dropping shadows naturally onto the floor out of frame like overhead sun or practicals.
+- **PROOF:** Luc Ung ("Lighting for Film: The Complete Beginner's Guide"): advises keeping lights high up and angled down regardless of direction so shadows fall naturally onto the ground and avoid visible shadows on walls. ([source](https://www.youtube.com/watch?v=0CEVwgxs5XY))
+
+### `VIS-147` — high_contrast_exposure (`PRIMARY`)
+- **DON'T:** NEVER expose your camera for an indoor subject first before protecting bright background windows or exterior highlights.
+- **WHEN:** When filming subjects indoors near daylight windows or high-luminance exterior backgrounds.
+- **WHY:** Human visual attention automatically locks onto the brightest region of a frame; exposing for an unlit indoor subject blows out background windows into an overexposed white distraction, whereas stopping down for the environment first lets you light the subject up cleanly.
+- **PROOF:** Full Time Filmmaker ("Top 10 Lighting Mistakes Beginners Make", Parker Walbeck & DP/gaffer Brady Bessette): Mistake #1—exposing for the subject blows out windows; stopping down for the window first and keying the subject keeps both balanced. ([source](https://www.youtube.com/watch?v=yu_pjAyW-xM))
+
+### `VIS-148` — contrast_ratio_and_shadows (`PRIMARY`)
+- **DON'T:** NEVER attempt to eliminate all shadows across a frame when shooting dramatic, thriller, or horror storytelling.
+- **WHEN:** When setting contrast ratios and fill levels for narrative genres that depend on tension, mood, or visual depth.
+- **WHY:** Uniform shadowless high-key lighting strips directional falloff from faces and surfaces, flattening three-dimensional volume into a sitcom-like plane and undermining the emotional tension created by controlled highlight-to-shadow contrast ratios.
+- **PROOF:** Full Time Filmmaker ("Top 10 Lighting Mistakes Beginners Make", Parker Walbeck & Brady Bessette): warns that rookies mistakenly try to erase all shadows, flattening 3D depth that belongs only in lighthearted comedies like The Office rather than thrillers/dramas. ([source](https://www.youtube.com/watch?v=yu_pjAyW-xM))
+
+### `VIS-149` — overhead_lighting_placement (`PRIMARY`)
+- **DON'T:** NEVER position a key light straight overhead of a subject when you need clear eye readability and non-menacing character tone.
+- **WHEN:** When lighting character dialogue or portraits where audience connection to the actor's eyes is required rather than thriller menace.
+- **WHY:** Vertical top-down illumination blocks light from reaching the orbits beneath the brow ridge, producing dark "raccoon eyes" that obscure gaze direction and telegraph menace, secrecy, or emotional detachment.
+- **PROOF:** Full Time Filmmaker ("Top 10 Lighting Mistakes Beginners Make", Brady Bessette): notes straight overhead lighting creates "raccoon eyes" that hide the eyes for menacing thriller villains, while under-lighting flips tone into ghost-story horror. ([source](https://www.youtube.com/watch?v=yu_pjAyW-xM))
+
+### `VIS-150` — modifier_distance_physics (`PRIMARY`)
+- **DON'T:** NEVER place a 3-to-5-foot diffused light 10 to 20 feet away from a subject expecting soft, flattering light quality.
+- **WHEN:** When lighting wider shots where fixtures must stay pushed far back outside camera frame boundaries.
+- **WHY:** Light softness depends on the source's angular size relative to the subject rather than its absolute physical dimensions; moving a 3–5 ft softbox 10–20 ft back shrinks its apparent angle into a small, hard point source with sharp shadow edges.
+- **PROOF:** Full Time Filmmaker ("Top 10 Lighting Mistakes Beginners Make", Brady Bessette): highlights beginners putting 3–5 ft diffusers 10–20 ft away and losing softness, explaining why big movie sets rig massive diffusion frames for wide shots. ([source](https://www.youtube.com/watch?v=yu_pjAyW-xM))
+
+### `VIS-151` — iso_and_moody_exposure (`PRIMARY`)
+- **DON'T:** NEVER crank camera ISO as a first resort or intentionally underexpose on set to capture a dark, moody scene.
+- **WHEN:** When shooting low-key dark scenes or dim interiors, even on high-native-ISO cinema cameras such as the Sony FX3.
+- **WHY:** Starving the sensor of physical photon flux degrades signal-to-noise ratio and compresses shadow tonal steps; shooting dark scenes bright on set with added light yields a clean, noise-free signal that holds intact when pulled down in post-production.
+- **PROOF:** Full Time Filmmaker ("Top 10 Lighting Mistakes Beginners Make", Brady Bessette): cautions against defaulting to 12,800 ISO on an FX3, noting dark moody films are actually lit brightly on set for a clean sensor exposure and darkened in post. ([source](https://www.youtube.com/watch?v=yu_pjAyW-xM))
+
 ### `VIS-022` — camera_optics (`ENCYC`)
 - **DON'T:** DO NOT aim multi-element zoom lenses toward the Sun or bright light sources without a lens hood or shade.
 - **WHEN:** Outdoor or backlit photography/cinematography with the Sun or bright lights in or near the frame.
@@ -337,7 +883,19 @@
 - **WHY:** Tracking alters spacing uniformly over all characters in a run rather than adjusting individual glyph pairs, failing to equalize the two-dimensional blank area between asymmetric character pairs.
 - **PROOF:** Tracking-vs-kerning unequal pair-area spacing error ([source](https://en.wikipedia.org/wiki/Kerning))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+
+### `VIS-061` — chart_multilingual_localization (`PRIMARY`)
+- **DON'T:** DO NOT localize data visualizations for non-English audiences by solely translating text labels while leaving English-centric chart conventions intact.
+- **WHEN:** When designing or adapting charts and visual analytics interfaces for linguistically diverse or underrepresented non-English communities.
+- **WHY:** Information visualization reasoning is coupled to natural-language structure rather than English-only defaults; naive string translation ignores how non-English languages shape visual data interpretation and can miscommunicate or harm underrepresented populations.
+- **PROOF:** Beyond English: Centering Multilingualism in Data Visualization (case study on how two non-English languages interplay with data visualization reasoning in Madagascar) ([source](http://arxiv.org/abs/2309.06659v2))
+
+### `VIS-131` — perceptual_color (`PRIMARY`)
+- **DON'T:** NEVER try to make low-light gold surfaces look golden by shifting the target RGB values in isolation without contrasting surrounding colors.
+- **WHEN:** Color-grading dimly lit interior scenes where metallic gold surfaces render as greenish-brown.
+- **WHY:** Gold is not a standalone RGB color; human vision perceives color and metallic sheen on a relative basis, so shifting the object's hue alone without complementary contrasting colors around it fails to read as gold.
+- **PROOF:** Low-light church/temple gold grading analysis and Archimedes Lab relative color perception optical illusion reference showing isolated RGB shifts fail without complementary contrasting surroundings. ([source](https://video.stackexchange.com/questions/16631/how-to-color-grade-gold))
 
 ### `VIS-038` — data_visualization (`ENCYC`)
 - **DON'T:** DO NOT assume an accurately plotted statistical graph prevents viewers from deriving false conclusions.

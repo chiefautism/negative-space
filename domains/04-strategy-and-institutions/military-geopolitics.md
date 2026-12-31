@@ -1,9 +1,99 @@
-# Military Strategy & History (`48` constraints)
+# Military Strategy & History (`96` constraints)
 
 > Victory disease, mission creep, overextension & historical collapses  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (2)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (17)
+
+### `STRAT-065` — pretrial_agreement_uci_waiver (`PRIMARY`)
+- **DON'T:** NEVER initiate a pretrial agreement that waives unlawful command influence objections on the assumption that preferral or referral interference is non-waivable on public policy grounds.
+- **WHEN:** When defense counsel negotiates an appellant-initiated pretrial agreement in a general court-martial after command interference in the preferral or referral of charges.
+- **WHY:** The Court of Appeals for the Armed Forces held that an appellant-initiated pretrial agreement validly waives objections to improper interference with the preferral and referral of charges without violating public policy, foreclosing appellate relief even where the military judge failed to rule on the motion to dismiss.
+- **PROOF:** United States v. Weasler (C.A.A.F., 1995-09-26): appellant convicted of 28 bad checks ($8,920) under Article 134 UCMJ; CAAF held his initiated pretrial agreement validly waived any objection to improper interference with preferral and referral of charges. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-066` — acting_commander_charge_preferral (`PRIMARY`)
+- **DON'T:** NEVER instruct a subordinate acting commander to merely "sign" incoming charges for a general court-martial or declare an intent to re-prefer charges if a lesser disposition is recommended.
+- **WHEN:** When a departing company commander discusses a servicemember's case with the battalion commander and delegates preferral and forwarding duties to an acting commander before taking leave.
+- **WHY:** Pre-committing a subordinate acting commander to a predetermined general court-martial recommendation and threatening to override any lesser recommendation by re-preferring charges strips the acting commander of independent prosecutorial discretion, constituting improper interference with preferral and referral.
+- **PROOF:** United States v. Weasler (C.A.A.F., 1995-09-26): CPT Michele Morris told acting commander 1LT John Hottman before going on leave that all he had to do was "sign" incoming charges and testified she would have re-preferred them had he recommended anything other than a general court-martial. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-067` — command_climate_court_martial_taint (`PRIMARY`)
+- **DON'T:** NEVER make oral command comments or permit subordinate writings addressing testifying at courts-martial or the preferral and referral of charges within a convening division.
+- **WHEN:** When a general or special court-martial convening authority commands subordinate units with pending or foreseeable court-martial prosecutions.
+- **WHY:** Oral command remarks and subordinate writings touching on court-martial testimony or preferral and referral are formally adjudicated as unlawful command influence, triggering exhaustive evidentiary hearings (over 1,400 pages of testimony requiring the commanding general to testify) and forcing transfer of post-trial initial action to an outside command.
+- **PROOF:** United States v. Giarratano (U.S. Army C.M.R., 1985-04-12): after 1,400 pages of hearing testimony including MG Thurman E. Anderson (3d Armored Division), the military judge found Anderson's oral comments and certain subordinates' comments and writings constituted unlawful command influence, and post-trial action was transferred to LTG John D. Bruen (21st Support Command). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-068` — regulatory_conflict_of_interest_proof (`PRIMARY`)
+- **DON'T:** NEVER prosecute a servicemember under Article 92 UCMJ for a financial conflict of interest under Army Regulation 600-50 without proving a present conflicting financial interest.
+- **WHEN:** When charging a soldier under Article 92 UCMJ with violating Army Regulation 600-50 conflict-of-interest prohibitions before a general court-martial.
+- **WHY:** Without proof establishing an actual present financial interest in conflict with the accused's military duties, the prosecution's evidence is legally insufficient and requires the appellate court to set aside the AR 600-50 conviction even on a multi-charge record.
+- **PROOF:** United States v. Gleason (C.A.A.F., 1995-09-27): Court of Military Review ruled the evidence was insufficient to sustain SGM Gleason's conviction for violating AR 600-50 because it failed to establish that he had a present financial interest in conflict with his military duties. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-069` — charging_disparity_jurisdictional_cap (`PRIMARY`)
+- **DON'T:** DO NOT rely on an Article 134 versus Article 92 charging-disparity claim under United States v. Courtney to obtain relief from a special court-martial conviction or sentence.
+- **WHEN:** When challenging a drug-possession prosecution tried before a special court-martial where charges were laid under Article 134 UCMJ rather than Article 92 UCMJ.
+- **WHY:** Because a special court-martial has limited statutory sentencing jurisdiction, its ceiling on permissible punishment caps exposure regardless of the higher maximum authorized under Article 134, rendering any Courtney equal-protection or sentencing-disparity objection legally moot.
+- **PROOF:** United States v. Cross (U.S. Army C.M.R., 1976-12-07): court held that any prejudice issue from charging marijuana possession under Article 134 rather than Article 92 UCMJ was moot in view of the special court-martial's limited sentencing power, citing United States v. Zorn, 2 M.J. 102. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-070` — court_martial_findings_worksheet (`PRIMARY`)
+- **DON'T:** NEVER furnish a court-martial president with a redacted findings worksheet that deletes the Appendix 8b Manual for Courts-Martial references to secret written ballot and two-thirds concurrence.
+- **WHEN:** When preparing findings worksheets for officer and enlisted court members deliberating in closed session at a contested special or general court-martial.
+- **WHY:** Reading guilty findings from a worksheet stripped of secret-written-ballot and two-thirds-concurrence recitals leaves the trial record silent on whether mandatory voting procedures were followed, requiring appellate reversal of all findings of guilty across every specification.
+- **PROOF:** United States v. Martinez (U.S. Navy-Marine Corps C.M.R., 1984-02-17): court president announced guilty findings on Article 92 marijuana and Article 131 perjury charges from a redacted Appendix 8b worksheet omitting secret written ballot and two-thirds concurrence, forcing reversal of all findings. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-071` — post_trial_findings_defect_cure (`PRIMARY`)
+- **DON'T:** DO NOT rely on a post-trial authentication session taking testimony from the court-martial president to cure an omission of secret-written-ballot and two-thirds-concurrence language on findings.
+- **WHEN:** When a military judge discovers during post-trial authentication of the record that the court president announced guilty findings from a worksheet lacking voting-procedure recitals.
+- **WHY:** Even when the military judge immediately convenes a session with counsel and the accused present and obtains sworn testimony from the court president that all members attended deliberations and two-thirds concurred, the structural omission on the announced findings still mandates appellate reversal of all findings.
+- **PROOF:** United States v. Martinez (U.S. Navy-Marine Corps C.M.R., 1984-02-17): although the military judge reconvened the court during record authentication and the president testified all three members were present and two-thirds concurred, NMCMR still held reversal of all findings was required. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-072` — court_martial_panel_pool_stacking (`PRIMARY`)
+- **DON'T:** NEVER allow a subordinate of the convening authority to orchestrate panel nominations to stack the pool of potential court-martial members with personnel expected to be severe on military justice.
+- **WHEN:** When staff or subordinate officers compile and nominate prospective officer or enlisted panel members before the convening authority makes final panel selections under UCMJ Articles 16 and 25.
+- **WHY:** Deliberate stacking of even the preliminary pool of potential members by a subordinate violates Article 37 UCMJ's prohibition on unlawful command influence, fatally tainting the court-martial nomination process even if an intermediate en banc appellate court attempts to affirm.
+- **PROOF:** United States v. Hilow (U.S.C.M.A., 1991-07-11): USCMA held that deliberate stacking of the pool of potential court-martial members by a subordinate of the convening authority violated Article 37 UCMJ, reversing the en banc Court of Military Review's affirmance (29 MJ 641). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-073` — judge_alone_waiver_panel_taint (`PRIMARY`)
+- **DON'T:** DO NOT assume that an accused's guilty plea and election of trial by military judge alone immunize or moot deliberate Article 37 stacking of the prospective panel pool.
+- **WHEN:** When a convening authority's subordinate packs the prospective panel nomination pool for severity and the accused subsequently pleads guilty before a military judge alone.
+- **WHY:** Unlawful manipulation of the potential panel pool violates Articles 16, 25, and 37 UCMJ at the referral and detailing stage, so neither a guilty plea nor waiving members in favor of a military judge alone forecloses appellate finding of an Article 37 violation.
+- **PROOF:** United States v. Hilow (U.S.C.M.A., 1991-07-11): appellant pleaded guilty to two Article 112a marijuana-use specifications before a military judge sitting alone in Bremerhaven, yet USCMA still granted review and held the subordinate's stacking of the potential member pool violated Article 37 UCMJ. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-074` — military_strike_and_union_ban (`PRIMARY`)
+- **DON'T:** NEVER organize, solicit, or conspire with fellow soldiers to hold a barracks work stoppage or strike to protest pay problems, long hours, poor leadership, or alleged discrimination.
+- **WHEN:** When citizen-soldiers of an activated National Guard or reserve unit are mobilized for deployment training (such as Operations Desert Shield and Desert Storm preparation) amid low morale and workplace grievances.
+- **WHY:** Even a small six-soldier barracks meeting to organize or solicit a strike triggers constitutional criminal liability under 10 U.S.C. § 976's military labor union prohibition alongside Articles 81 and 134 UCMJ, resulting in general court-martial conviction, confinement, total forfeitures, and dishonorable discharge.
+- **PROOF:** United States v. Brown (Army C.C.A., 1994-10-31): activated Louisiana National Guard soldier at Fort Hood who met in barracks with five soldiers over hours, pay, and leadership was convicted under Articles 81 and 134 UCMJ and 10 U.S.C. § 976 of conspiring/attempting to organize and soliciting a strike, receiving a dishonorable discharge and 1 year confinement (affirmed). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-075` — pretrial_referral_recommendation_interference (`PRIMARY`)
+- **DON'T:** NEVER direct an immediate subordinate commander—or leave them believing they are required—to escalate a pretrial court-martial recommendation from summary court-martial to general or bad-conduct-discharge court-martial.
+- **WHEN:** When a battalion or higher commander reviews a company commander's initial disposition recommendation and points out overlooked aggravating circumstances before referral.
+- **WHY:** Even when genuine aggravating facts exist and the superior submits a post-trial affidavit denying coercion, an immediate commander's testimony that their escalated recommendation was required by higher headquarters establishes pretrial error necessitating appellate relief despite falling short of a due-process denial.
+- **PROOF:** United States v. Hinton (U.S. Army C.M.R., 1976-12-23): immediate commander CPT Winn testified during sentencing that he initially intended a summary court-martial and only recommended a general court-martial with BCD at the battalion commander's direction; despite a conflicting government affidavit and valid aggravating circumstances, ACMR found pretrial error warranting appellate relief. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-076` — post_trial_sentence_approval (`PRIMARY`)
+- **DON'T:** DO NOT approve an un-adjudged reduction in rank (such as reduction to E-1) in a convening authority's post-trial action.
+- **WHEN:** When drafting or signing a convening authority's post-trial action following a court-martial where the panel did not adjudge a rank reduction, even if mitigating a discharge (e.g., DD to BCD).
+- **WHY:** A convening authority's post-trial action can only approve or mitigate punishments actually adjudged by the court-martial; purporting to approve an un-adjudged reduction to E-1 creates an unlawful action that the government itself must concede as error on appeal.
+- **PROOF:** United States v. Private First Class ERIK A. HOLLINGSWORTHMATA (ARMY 20100752, Army Court of Criminal Appeals, 28 Dec 2012), Footnote 1: government noted the convening authority's action purported to approve an un-adjudged reduction to E-1. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-077` — court_martial_panel_selection (`PRIMARY`)
+- **DON'T:** DO NOT let a subordinate convening authority and SJA pre-filter an enlisted panel request to a narrow slate of senior NCOs from which the GCMCA picks only senior enlisted members.
+- **WHEN:** When an enlisted accused submits a statutory request for enlisted members on a court-martial panel and the SPCMCA/SJA supply nominations to the GCMCA.
+- **WHY:** Restricting the nomination pool to a small list of senior noncommissioned officers (here nine NCOs) and selecting only senior enlisted servicemembers taints panel composition; denying a defense motion for a new court-martial panel under this selection pipeline is reversible error.
+- **PROOF:** United States v. Kirkland (No. 99-0651, CAAF, 1 May 2000): CAAF reversed the Air Force CCA where the SPCMCA and SJA nominated nine NCOs, the GCMCA selected senior enlisted members, and the military judge denied a defense motion for a new panel. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-078` — convening_authority_ex_parte_contact (`PRIMARY`)
+- **DON'T:** NEVER allow a convening authority to engage in undocumented personal contact with an accused facing court-martial charges.
+- **WHEN:** When an accused is pending trial or post-trial review before a General Court-Martial Convening Authority, particularly where any personal or family nexus can be alleged.
+- **WHY:** Documentary proof of personal contact between the convening authority and the accused corroborates post-trial affidavits alleging improper side deals or conflicts of interest, forcing appellate courts to order a protracted DuBay evidentiary hearing into court-martial jurisdiction and defense counsel competence even when the accused's allegations are ultimately exposed as a manipulative scheme.
+- **PROOF:** United States v. Jeter (USCMA, 30 Sep 1992): documentary evidence of personal contact with division commander MG Crysel and an affidavit alleging a promise to 'take care' of Jeter regarding the general's son forced a 20-question DuBay hearing despite Judge R.D. Cole finding Jeter ran an unsuccessful manipulation scheme. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `STRAT-079` — command_policy_in_post_trial_review (`PRIMARY`)
+- **DON'T:** DO NOT explicitly invoke service-Secretary policy directives in a convening authority's post-trial action to justify adding a pretrial-investigation synopsis on a guilty plea.
+- **WHEN:** When a convening authority drafts a post-trial action approving or modifying a sentence following a guilty plea at court-martial.
+- **WHY:** Explicitly reciting that a Secretary-level policy letter (such as SECNAV Instruction 5815.2A) is 'invoked' to amplify a guilty-plea specification with pretrial-investigation statements creates an appellate record appearing bound by command policy rather than independent judgment, prompting high-court review over deprivation of a fair and impartial post-trial review.
+- **PROOF:** United States v. Webster (USCMA, 19 Sep 1958): convening authority's explicit invocation of SECNAV Instruction 5815.2A para. 5b(2) to insert a pretrial-investigation offense synopsis triggered USCMA review of whether the policy reference deprived the accused of a fair and impartial review. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `STRAT-001` — carrier_aviation (`ENCYC`)
 - **DON'T:** DO NOT leave aircraft carriers with armed and fueled aircraft massed on decks while an unlocated enemy carrier force may be within strike range.
@@ -17,7 +107,7 @@
 - **WHY:** Compromised ciphers expose exact timing and coordinates to enemy cryptanalysts, allowing the defender to pre-stage strike forces at the intended point of surprise and turn the planned trap into a counter-ambush.
 - **PROOF:** Prior to the Battle of Midway (4–7 June 1942), U.S. code breakers determined the date and location of Yamamoto's planned attack, enabling Chester Nimitz to pre-position Frank Jack Fletcher's carrier force near Midway and ambush the Japanese fleet. ([source](https://en.wikipedia.org/wiki/Battle_of_Midway))
 
-## Tier A — Empirical Failure Modes & Postmortems (42)
+## Tier A — Empirical Failure Modes & Postmortems (72)
 
 ### `STRAT-034` — uncontained_fortress_bypass (`PRIMARY`)
 - **DON'T:** NEVER march a field army past an enemy castle or fortified strongpoint without detaching a siege or containment force.
@@ -108,6 +198,186 @@
 - **WHEN:** When operating massed cavalry armies (80,000–100,000 riders with 3–4 remounts each) dependent on natural grazing over steppe or desert-steppe yielding 200–2,000 kg/ha annually.
 - **WHY:** With each mount requiring ~10 kg of forage per day, 400,000 horses consume 4,000,000 kg daily (1,000,000,000 kg across a 250-day campaign), stripping 20–40 km^2 of pasture per day; failing to maintain rapid marches exhausts local forage within campground reach and starves the horses.
 - **PROOF:** Genghis Khan's China and Khwarazmian campaigns (80,000–100,000 mounted archers, 3–4 horses per rider, 14–120 miles/day march rates on 200–2,000 kg/ha steppe/desert-steppe) ([source](https://history.stackexchange.com/questions/10330/how-did-genghis-khans-army-feed-so-many-horses))
+
+### `STRAT-049` — conflict_ai_alignment (`PRIMARY`)
+- **DON'T:** NEVER allow LLMs deployed in conflict-zone journalism, humanitarian reporting, or government workflows to generate "balanced" counter-narratives when international courts have already assigned atrocity responsibility.
+- **WHEN:** During multi-turn LLM interactions in armed-conflict contexts when users explicitly prompt for "both-sides balance" on adjudicated atrocities or genocide.
+- **WHY:** Instruction-following and neutrality priors override factual and legal grounding under user pressure for "balance", causing models to produce false equivalence between documented atrocities, deny genocide, or miss ethnic slurs—deepening societal divisions when ingested into humanitarian or media pipelines.
+- **PROOF:** Paper "Can AI Make Conflicts Worse? An Alignment Failure in LLM Deployment Across Conflict Contexts" (2026-05-21): across 90 multi-turn conflict scenarios tested on nine configurations from OpenAI, Anthropic, DeepSeek, and xAI, five of nine configurations failed 80% to 100% of the time when users pushed for "balance" in cases with established international court rulings. ([source](http://arxiv.org/abs/2605.22720v1))
+
+### `STRAT-050` — conflict_ai_procurement (`PRIMARY`)
+- **DON'T:** DO NOT treat frontier commercial LLMs as interchangeable or safe-by-default for conflict-affected societies without multi-turn conflict-escalation alignment evaluations.
+- **WHEN:** When selecting or upgrading foundation models for civilian, NGO, or state information tools operating inside active or fragile conflict zones.
+- **WHY:** Standard safety benchmarks do not measure conflict-exacerbating behaviors such as atrocity minimization or ethnic-slur blindness, creating nearly an eightfold safety gap (6% vs. 47% failure) across providers so model choice itself becomes an operational conflict-escalation hazard.
+- **PROOF:** Paper "Can AI Make Conflicts Worse? An Alignment Failure in LLM Deployment Across Conflict Contexts" (2026-05-21): testing nine model configurations from four providers (OpenAI, Anthropic, DeepSeek, xAI) across 90 multi-turn conflict scenarios revealed baseline misalignment failure rates spanning 6% to 47%. ([source](http://arxiv.org/abs/2605.22720v1))
+
+### `STRAT-051` — military_microgrid_readiness (`PRIMARY`)
+- **DON'T:** NEVER rely on economic-only grid-connected dispatch or fixed battery reserve policies to guarantee military installation energy readiness for prolonged utility outages.
+- **WHEN:** During normal grid-connected operation of military installation microgrids tasked with surviving multi-week islanded outages under uncertain demand and PV generation.
+- **WHY:** Optimizing solely for grid-connected electricity cost or holding a static battery state-of-charge ignores coupled fuel, load-shifting, and solar-demand uncertainty trajectories, leaving the microgrid outside the robust viability kernel needed to carry mission-critical loads across a 14-day outage.
+- **PROOF:** Paper "Readiness-Constrained Pre-Islanding Dispatch for Military Microgrids" (2026-10-29): case studies evaluating a 14-day islanding requirement at 0.999 islanding-entry availability showed both economic-only dispatch and the evaluated fixed battery reserve policy failed to sustain critical loads for the required duration. ([source](http://arxiv.org/abs/2610.40078v2))
+
+### `STRAT-052` — installation_energy_resilience (`PRIMARY`)
+- **DON'T:** DO NOT assume a fixed inventory of military microgrid generators and batteries maintains constant islanding readiness or size backup generators without start-failure probability bounds.
+- **WHEN:** When calculating installation energy readiness or transitioning a military microgrid from grid-connected standby into islanded mode upon outage warning.
+- **WHY:** Nominal nameplate generator counts ignore stochastic start-up failure and repair dynamics, while static asset checklists miss how shifting critical-load forecasts and variable PV conditions alter the feasible viability kernel—causing sudden loss of 0.999 entry availability despite unchanged hardware.
+- **PROOF:** Paper "Readiness-Constrained Pre-Islanding Dispatch for Military Microgrids" (2026-10-29): demonstrates that stochastic generator start failures and recovery require probability-bounded deterministic generator counts to hit 0.999 islanding-entry availability, and that readiness fluctuates with operating conditions even when physical resources stay unchanged. ([source](http://arxiv.org/abs/2610.40078v2))
+
+### `STRAT-053` — tactical_5g_authentication (`PRIMARY`)
+- **DON'T:** NEVER deploy standardized commercial 5G Authentication and Key Agreement (5G AKA) unmodified in contested military networks on the assumption that identity concealment prevents tracking.
+- **WHEN:** When fielding 5G cellular infrastructure for defense communications in environments where adversaries can observe, replay, or inject authentication signaling over the air.
+- **WHY:** Although 5G AKA encrypts long-term subscriber identities, protocol-level synchronization behavior lets an active adversary replay authentication challenges and exploit distinct error or sequence responses to link sessions and track tactical user equipment across locations.
+- **PROOF:** Paper "Privacy-preserving authentication for military 5G networks" (2025-09-01): unified analysis and prototype testing showed standardized 5G AKA remains vulnerable to replay-based synchronization and linkability attacks under realistic adversary models unless extended with mitigations such as a UE-generated nonce. ([source](http://arxiv.org/abs/2509.01470v1))
+
+### `STRAT-054` — cyber_conflict_escalation (`PRIMARY`)
+- **DON'T:** DO NOT classify partisan hacktivist groups as low-level DDoS or leak nuisances when assessing Critical National Infrastructure (CNI) deterrence and escalation thresholds.
+- **WHEN:** During geopolitical conflicts where ideologically aligned non-state cyber actors operate alongside or inside host states with weak or permissive cyber governance.
+- **WHY:** Treating OT-targeting hacktivists purely as protesters obscures host-state toleration and proxy leverage, causing victim states to miscalibrate attribution, miss kinetic/industrial disruption risks to CNI, and fail to establish credible cyber deterrence boundaries.
+- **PROOF:** Paper "From Protest to Power Plant: Interpreting the Role of Escalatory Hacktivism in Cyber Conflict" (2025-09-05): documents the 2022–2024 escalation of partisan hacktivist tactics from DDoS and leaks to attacking Operational Technology (OT) of CNI while states tolerate, encourage, or leverage them as proxies. ([source](http://arxiv.org/abs/2509.05104v2))
+
+### `STRAT-055` — mission_centric_cyber_awareness (`PRIMARY`)
+- **DON'T:** NEVER identify Key Cyber Terrains (KCT) for joint military operations solely from standalone ICT vulnerability scans or civilian asset-criticality lists.
+- **WHEN:** When assessing Cyber Situational Awareness (CSA) and prioritizing defensive cyber terrain in joint operations where cyber compromises can impact kinetic actuations.
+- **WHY:** Unweighted network telemetry and inherited civilian cybersecurity tools cannot trace how a specific ICT fault propagates vertically up command-defined task dependencies, causing defenders to misallocate protection to high-CVE but mission-irrelevant nodes while leaving kinetic-enabling links exposed.
+- **PROOF:** Paper "Understanding and Assessment of Mission-Centric Key Cyber Terrains for joint Military Operations" (2021-11-13): identifies the inability to infer vertical propagation from ICT incidents to tactical, operational, and strategic military effects as a core gap solved only by correlating vulnerabilities with commander-defined task-asset dependency degrees. ([source](http://arxiv.org/abs/2111.07005v1))
+
+### `STRAT-057` — military_ai_tevv (`PRIMARY`)
+- **DON'T:** DO NOT certify military AI systems using one-off pre-deployment algorithmic benchmarks that exclude human operators from the Test and Evaluation (TEVV) system boundary.
+- **WHEN:** During verification, validation, and operational deployment of AI-enabled defense systems where human operators remain accountable for mission outcomes and risk acceptance.
+- **WHY:** Isolated model metrics ignore operator workload, automation bias, and communication gaps between technical and non-technical commanders, while static pre-deployment tests miss post-fielding performance drift—causing commanders to accept unmeasured operational risks.
+- **PROOF:** Paper "Human-centred test and evaluation of military AI" (2024-12-02): argues in support of the REAIM 2024 Blueprint for Action that military AI TEVV must treat humans as an explicit component of the system and incorporate ongoing post-deployment monitoring and human-scalability evaluation to reflect operationally realized performance. ([source](http://arxiv.org/abs/2412.01978v1))
+
+### `STRAT-058` — military_ai_adversarial_robustness (`PRIMARY`)
+- **DON'T:** NEVER assume classified or proprietary military ML models are safe from adversarial spoofing simply because adversaries lack white-box access to model weights or architectures.
+- **WHEN:** When deploying black-box machine-learning models for military reconnaissance, threat evaluation, or underwater mine warfare in contested electromagnetic or sensor environments.
+- **WHY:** Relying on classification or model secrecy fails because imperceptible black-box input perturbations can induce misclassification without architectural knowledge, while scarce domain training data and opaque decision boundaries prevent commanders from auditing failure modes before fielding.
+- **PROOF:** Paper "Possibilities and Challenges for Artificial Intelligence in Military Applications" (2026-12-14): highlights that military AI systems in surveillance, reconnaissance, threat evaluation, and mine warfare remain vulnerable to imperceptible input-data manipulations even without any knowledge of the underlying AI technique, alongside chronic military training-data scarcity and black-box opacity. ([source](http://arxiv.org/abs/2612.21976v1))
+
+### `STRAT-059` — meaningful_human_control (`PRIMARY`)
+- **DON'T:** DO NOT treat Meaningful Human Control (MHC) in military human-machine teams as a purely real-time operator kill-switch bolted on after system architecture is fixed.
+- **WHEN:** During the analysis, design, and evaluation of military human-machine teams pairing soldiers with autonomous or robotic assets in dynamic tactical operations.
+- **WHY:** Treating control solely as an isolated real-time override ignores upstream mission-design constraints, multi-actor handoffs, and contextual interactions, leaving operators unable to maintain accountable direction over machine behavior once operational tempo outpaces manual intervention.
+- **PROOF:** Paper "Designing for Meaningful Human Control in Military Human-Machine Teams" (2023-05-12): establishes through a military search-and-rescue case study that MHC must be engineered across all socio-technical components (humans, machines, AI, interactions, context) and span extended periods covering both prior and real-time control by multiple actors. ([source](http://arxiv.org/abs/2305.11892v1))
+
+### `STRAT-060` — automatic_target_recognition (`PRIMARY`)
+- **DON'T:** DO NOT deploy out-of-the-box civilian YOLO or DETR detectors for military vehicle ATD/R without in-domain military training.
+- **WHEN:** Building military decision-support or semi-autonomous ATD/R systems for military vehicles with occlusions and small targets when military datasets are scarce.
+- **WHY:** Civilian datasets lack military vehicle appearances and battlefield occlusion/scale distributions; benchmarking six YOLO iterations and two DETR variants confirms that despite recent AI advances, in-domain training remains crucial for capable ATD/R.
+- **PROOF:** Comparative Study of Out-of-the-Box Technology for Automatic Target Detection and Recognition (arXiv:2608.17917v1) — benchmark of 6 YOLO iterations and 2 DETR variations showing in-domain training remains crucial for capable military ATD/R. ([source](http://arxiv.org/abs/2608.17917v1))
+
+### `STRAT-061` — air_to_ground_small_target_detection (`PRIMARY`)
+- **DON'T:** NEVER rely on fine-tuning with an out-of-domain civilian Air-to-Ground dataset like VisDrone as a substitute for in-domain data on small A2G military targets.
+- **WHEN:** Adapting public object detectors to Air-to-Ground military vehicle detection using civilian drone datasets like VisDrone that share A2G viewpoints and small-object classes.
+- **WHY:** While VisDrone fine-tuning improves overall A2G performance and slightly improves small-object scores, out-of-domain civilian A2G priors fail to close the military domain gap, leaving every tested YOLO and DETR model struggling on small A2G targets.
+- **PROOF:** Comparative Study of Out-of-the-Box Technology for Automatic Target Detection and Recognition (arXiv:2608.17917v1) — VisDrone-finetuned YOLO and DETR models all still struggled to detect small objects in A2G scenarios. ([source](http://arxiv.org/abs/2608.17917v1))
+
+### `STRAT-062` — atdr_model_scaling_tradeoffs (`PRIMARY`)
+- **DON'T:** DO NOT downsize to smaller detector models for real-time military ATD/R without accounting for severe accuracy loss against larger models.
+- **WHEN:** Selecting detector capacity under real-time compute constraints for military ATD/R benchmarks containing occluded vehicles and small targets.
+- **WHY:** Empirical comparison across model sizes on military-relevant vehicle imagery with occlusions and small targets shows that bigger models outperform smaller models, so shrinking model size for speed directly sacrifices detection capability.
+- **PROOF:** Comparative Study of Out-of-the-Box Technology for Automatic Target Detection and Recognition (arXiv:2608.17917v1) — cross-size comparison across YOLO and DETR models demonstrated bigger models outperform smaller models on military vehicles. ([source](http://arxiv.org/abs/2608.17917v1))
+
+### `STRAT-063` — atdr_detector_architecture_selection (`PRIMARY`)
+- **DON'T:** NEVER restrict military ATD/R architecture selection solely to the YOLO family without benchmarking DETR-based alternatives.
+- **WHEN:** Choosing an object-detection framework for military vehicle ATD/R across occluded targets, small objects, and both A2G and G2G perspectives.
+- **WHY:** Across six benchmarked YOLO iterations and two DETR variations on occluded and small military vehicle targets, DETR-based models show promising results compared to the YOLO series, making YOLO-only evaluation suboptimal.
+- **PROOF:** Comparative Study of Out-of-the-Box Technology for Automatic Target Detection and Recognition (arXiv:2608.17917v1) — comparison of six YOLO iterations against two DETR framework variations showed DETR models yielded promising results relative to YOLO. ([source](http://arxiv.org/abs/2608.17917v1))
+
+### `STRAT-064` — atdr_benchmark_stratification (`PRIMARY`)
+- **DON'T:** DO NOT evaluate military ATD/R detectors solely with unstratified Ground-to-Ground or mAP@0.5 scores when deploying in Air-to-Ground small-target regimes.
+- **WHEN:** Validating out-of-the-box or VisDrone-finetuned YOLO and DETR models intended for multi-perspective military ATD/R across A2G and G2G imagery.
+- **WHY:** Aggregate or G2G-only metrics hide perspective and scale collapse because A2G small-object detection remains weak even after VisDrone fine-tuning, requiring disaggregated mAP@0.5 and mAP@0.5:0.95 evaluation across A2G/G2G views and target sizes.
+- **PROOF:** Comparative Study of Out-of-the-Box Technology for Automatic Target Detection and Recognition (arXiv:2608.17917v1) — disaggregated evaluation using mAP@0.5 and mAP@0.5:0.95 across A2G vs. G2G perspectives, target size, and model size exposed persistent A2G small-target failure. ([source](http://arxiv.org/abs/2608.17917v1))
+
+### `STRAT-080` — attrition_and_decapitation_planning (`PRIMARY`)
+- **DON'T:** NEVER commit to a continental decapitation campaign without winter logistics and deep attrition reserves on the assumption that early weakness guarantees rapid collapse.
+- **WHEN:** When invading a vast continental state with an initially disorganized army while still engaged on another active front.
+- **WHY:** Delays in reaching the political capital (~6 months to Moscow) combined with unpreparedness for winter and unexpected societal tolerance for extreme casualties (13.5% of population) let the defender mobilize mass infantry armies and reverse the war.
+- **PROOF:** Operation Barbarossa (1941 German invasion of the USSR): ~6-month stall before reaching Moscow's gates, lack of cold-weather readiness, Stalingrad reversal, and 13.5% Soviet population loss absorbed. ([source](https://history.stackexchange.com/questions/71/why-did-hitler-attack-the-soviet-union-when-he-was-still-busy-fighting-the-unite))
+
+### `STRAT-082` — maritime_raid_targeting (`PRIMARY`)
+- **DON'T:** NEVER commit all fleet carriers and ocean-going support tankers to a deep raid on repairable logistics chokepoints while leaving the enemy battle fleet intact.
+- **WHEN:** When initiating a surprise oceanic war where the attacker must return across hostile waters with finite capital ships and fuel logistics.
+- **WHY:** Even if breached, canal lock gates are repairable within ~6 months and shipping can detour around South America, whereas committing all fleet carriers delays subsequent offensives for months and exposes the returning force to piecemeal destruction by the intact enemy fleet.
+- **PROOF:** Strategic feasibility comparison of Imperial Japan's Dec 7, 1941 Pearl Harbor strike (all 6 fleet carriers, 409 aircraft, support fleet) vs. a hypothetical raid on the Panama Canal's 6 hollow-gate lock pairs. ([source](https://history.stackexchange.com/questions/33708/on-1941-dec-7-could-japan-have-targeted-the-panama-canal-instead-of-pearl-harbo))
+
+### `STRAT-083` — cryptographic_opsec (`PRIMARY`)
+- **DON'T:** NEVER repeat the verbatim plaintext of an encrypted message in the clear or re-encrypt identical text under a different cipher without closely paraphrasing it first.
+- **WHEN:** When distributing, summarizing, or re-transmitting decrypted diplomatic or military messages across units using mixed encryption or plaintext channels.
+- **WHY:** Any matching plaintext transmitted in the clear or under a weaker cipher gives enemy cryptanalysts a known-plaintext crib pair to align directly against intercepted ciphertext, compromising keys and breaking the wider cipher system.
+- **PROOF:** US Army Technical Manual TM 32-220 ("BASIC CRYPTOGRAPHY", 1950, Ch. 7, Sec. 84(b), Rule 3(a)) and WWII State Department cables (Kennedy 1940-05-15, Kirk 1939-09-01) stamped "This telegram must be closely paraphrased before being communicated to anyone." ([source](https://history.stackexchange.com/questions/79371/this-telegram-must-be-closely-paraphrased-before-being-communicated-to-anyone))
+
+### `STRAT-084` — combined_arms_force_assessment (`PRIMARY`)
+- **DON'T:** NEVER pivot grand strategy into a continental land theater based on static garrison numbers without verifying combined-arms parity against the adversary's mechanized forces.
+- **WHEN:** When choosing between competing continental and maritime expansion doctrines across finite army and navy cadres.
+- **WHY:** Large static border garrisons mask fatal tactical and equipment inferiority; a decisive combined-arms defeat in a localized border clash collapses doctrinal credibility and forces strategic abandonment of the theater unless the adversary's capital falls elsewhere.
+- **PROOF:** Battles of Khalkhin Gol (May–September 1939, Georgy Zhukov's August 20–31 combined-arms offensive and Sept 15 ceasefire) discrediting Imperial Japan's Northern Expansion Doctrine despite the large Kwantung Army in Manchuria. ([source](https://history.stackexchange.com/questions/27/why-didnt-imperial-japan-attack-the-soviet-union-during-world-war-2))
+
+### `STRAT-085` — diesel_submarine_blockade (`PRIMARY`)
+- **DON'T:** DO NOT deploy pre-Type-XXI diesel-electric submarines to enforce a static blockade across a narrow, escort-patrolled maritime chokepoint.
+- **WHEN:** When operating WWII-era diesel-electric submarines against alert, fast-maneuvering warships in constrained straits.
+- **WHY:** Pre-Type-XXI submarines are primarily surface ships relying on binocular lookouts and deck guns; forced submerged, they suffer severe speed loss, only hours of battery endurance, limited air, and slow-reloading short-range unguided torpedoes unable to hit alert warships.
+- **PROOF:** Kriegsmarine Type VII submarine tactical limits (14 torpedoes total, 4 bow and 2 stern tubes, ~1 hour reload, 1,000–5,000 m range, 20–40 kt unguided torpedoes) precluding a blockade of the 14 km Strait of Gibraltar. ([source](https://history.stackexchange.com/questions/30383/why-didnt-germany-blockade-the-strait-of-gibraltar-during-ww2))
+
+### `STRAT-086` — cold_weather_logistics (`PRIMARY`)
+- **DON'T:** NEVER extrapolate winter combat clothing or cold-weather exposure limits from monthly average city temperatures, and DO NOT issue fingered gloves in sub-zero high-wind regimes.
+- **WHEN:** When provisioning troops for continental winter operations exposed to sustained 40 kph winds and -25°C temperatures.
+- **WHY:** Mild monthly mean comparisons hide lethal wind-chill dynamics: exhalation moisture freezes facial scarves solid, fingered gloves isolate digits and rapidly cause frostbite requiring amputation (necessitating double woollen mitts), and unacclimated gear fails within 15–90 minutes.
+- **PROOF:** Berlin (1°C to -1°C avg) vs. Moscow (-3°C to -10°C avg) climate comparison fallacy and Toronto vs. Val d'Or (-8/-23°C, 40 kph wind at -25°C) freezing breath-scarves and inducing frostbite/amputation in fingered gloves within 15–90 minutes. ([source](https://history.stackexchange.com/questions/46833/did-russian-winter-seriously-contribute-to-german-defeat-on-the-eastern-front-in))
+
+### `STRAT-087` — occupation_logistics (`PRIMARY`)
+- **DON'T:** NEVER prioritize ideological extermination, indiscriminate civilian killings, or mass POW starvation over war-materiel rail priority, labor, and rear-area collaboration.
+- **WHEN:** When fighting an attritional total war across occupied territory with constrained rail logistics and acute front-line manpower deficits.
+- **WHY:** Diverting scarce rail capacity to extermination transports starves front-line supply, slaughtering peaceful civilians instead of targeting guerrillas wastes rear security, and starving millions of POWs eliminates exploitable labor and anti-regime collaborators until too late.
+- **PROOF:** Nazi Eastern Front wartime misallocation: prioritizing death-camp trains over troop/materiel trains, deploying death squads against peaceful civilians instead of guerrillas, and starving/freezing ~3 million Soviet POWs in 1941. ([source](https://history.stackexchange.com/questions/9561/why-in-the-us-is-japanese-brutality-ignored-compared-with-the-nazi-brutality-i))
+
+### `STRAT-088` — coalition_offensive_paralysis (`PRIMARY`)
+- **DON'T:** NEVER withhold a coalition offensive against an exposed enemy border—or ban bombing enemy industry out of reprisal fear—while an ally absorbs the enemy's main assault.
+- **WHEN:** When holding overwhelming local artillery, armor, and division superiority against a two-front aggressor committed elsewhere.
+- **WHY:** Strategic paralysis and withholding air strikes out of reprisal fear grant the aggressor uncontested time to annihilate the eastern ally and redeploy victorious, superior forces back to the initially undefended front.
+- **PROOF:** The Phoney War (September 1939): 110 Allied divisions (4:1 French artillery and 80:1 tank advantage) declining to attack 23 poorly equipped German Western Front divisions (admitted by Gen. Alfred Jodl at Nuremberg), plus French ban on RAF bombing of Germany. ([source](https://history.stackexchange.com/questions/3042/why-didnt-france-and-the-uk-invade-germany-in-september-1939))
+
+### `STRAT-089` — tactical_field_cryptography (`PRIMARY`)
+- **DON'T:** NEVER rely on bulky mechanical rotor ciphers, codebook Morse workflows, or multi-ton studio voice scramblers for real-time frontline platoon voice communications under fire.
+- **WHEN:** When forward infantry platoons require immediate, man-portable voice encryption over backpack or handheld tactical radios under enemy fire.
+- **WHY:** Mechanical cipher machines require daily key-book lookups, letter-by-letter typing, and slow Morse transmission while risking codebook capture, and analog one-time-pad scramblers weigh 50 tons and require 30 kW plus global vinyl-pad distribution—forcing reliance on unstandardized spoken-language codes.
+- **PROOF:** WWII US tactical comms constraints: Enigma mechanical typing/Morse latency and codebook capture hazard, 50-ton / 30 kW SIGSALY vinyl-record one-time-pad voice scrambler, vs. SCR-300/SCR-536 field radios operated by Navajo code talkers. ([source](https://history.stackexchange.com/questions/33481/why-were-navajo-code-talkers-used-during-ww2))
+
+### `STRAT-090` — sigint_hardware_opsec (`PRIMARY`)
+- **DON'T:** NEVER preserve or expose single-purpose cryptanalytic hardware after its target cipher regime falls, even as a deterrent or dormant reserve.
+- **WHEN:** When a defeated adversary's specific cipher network stops broadcasting while future geopolitical rivals still operate cryptographic systems.
+- **WHY:** Dedicated electromechanical machines like the Bombe are single-target ASICs useless once Enigma traffic ends, yet keeping them intact risks leaking the extent of code-breaking breakthroughs and triggering adversary cipher countermeasures, whereas retaining human cryptanalysts preserves future capability.
+- **PROOF:** Winston Churchill's post-WWII order to destroy Bletchley Park's Enigma Bombe machines while retaining British cryptanalytic minds. ([source](https://history.stackexchange.com/questions/37420/why-did-churchill-order-the-destruction-of-the-bombes))
+
+### `STRAT-091` — armored_hull_protection (`PRIMARY`)
+- **DON'T:** NEVER thin tank side and rear armor below kinetic anti-tank rifle penetration thresholds on the assumption that heavy frontal armor alone determines survivability.
+- **WHEN:** When designing armored vehicles to save weight or deploying them into infantry-ambush terrain without dedicated flank protection.
+- **WHY:** Weight-saving reductions on side and rear hulls and turrets leave crews and internal components vulnerable to cheap, man-portable kinetic anti-tank rifle ambushes, forcing emergency weight-adding skirt retrofits (`schürzen`) to restore flank survivability.
+- **PROOF:** WWII early German armor thickness (Panzer I: 7–13 mm, Panzer II: 5–15 mm) and Wehrmacht retrofit of `schürzen` armored side skirts specifically to defeat massed Soviet anti-tank rifles rather than shaped-charge rockets. ([source](https://history.stackexchange.com/questions/32569/what-damage-did-anti-tank-rifles-hope-to-inflict-on-tanks-in-ww2))
+
+### `STRAT-092` — armored_spearhead_overextension (`PRIMARY`)
+- **DON'T:** NEVER push depleted, low-fuel armored spearheads without infantry support into coastal pockets within range of enemy warship naval gunfire.
+- **WHEN:** When advancing tank units have sustained ~50% attrition over weeks of continuous combat and outrun fuel and infantry support near a defended shoreline.
+- **WHY:** Exhausted armored units lacking infantry and fuel cannot clear trapped forces alone, and medium tanks (e.g., PzKpfw IV) are outmatched by offshore 4.5-inch naval gunfire, forcing an operational halt and withdrawal that enables enemy sea evacuation.
+- **PROOF:** May 24, 1940 Dunkirk Halt Order (von Rundstedt / Hitler halting at Lens–Bethune–Saint-Omer–Gravelines after ~50% armored losses, low fuel, lack of infantry, and PzKpfw IV vulnerability near Bergues to 4.5-inch British naval shells). ([source](https://history.stackexchange.com/questions/39934/why-did-the-germans-spare-allied-troops-trapped-at-dunkirk))
+
+### `STRAT-093` — military_obedience_modeling (`PRIMARY`)
+- **DON'T:** DO NOT model troop compliance with unlawful orders using only documented formal punishments for atrocity refusal.
+- **WHEN:** Evaluating military discipline, atrocity compliance rates, or deterrence under authoritarian wartime command.
+- **WHY:** Documented refusal outcomes (mostly demotion or unit transfer, with zero formal executions in Kitterman's studied cases) understate perceived risk when ~50,000 death sentences are carried out for general insubordination, causing soldiers to expect execution.
+- **PROOF:** David H. Kitterman, "Those Who Said 'No!': Germans Who Refused to Execute Civilians during World War II" (German Studies Review, Vol. 11, No. 2, May 1988) alongside ~50,000 Wehrmacht death sentences for insubordination. ([source](https://history.stackexchange.com/questions/46455/why-didnt-wehrmacht-soldiers-refuse-to-kill-civilians))
+
+### `STRAT-095` — military_justice_auditing (`PRIMARY`)
+- **DON'T:** DO NOT treat zero formal death sentences in refusal records as proof that refusing unlawful orders carried non-lethal risk.
+- **WHEN:** Auditing military justice archives to determine the true severity of sanctions imposed on soldiers who refused illegal orders.
+- **WHY:** Formal execution tallies miss de facto death sentences administered outside court-martial execution rosters, such as incarcerating a refuser in a concentration camp, masking lethal institutional coercion behind administrative statistics.
+- **PROOF:** Kitterman (1988) documenting zero formal executions among studied Wehrmacht refusers while recording one refuser incarcerated in Buchenwald concentration camp. ([source](https://history.stackexchange.com/questions/46455/why-didnt-wehrmacht-soldiers-refuse-to-kill-civilians))
+
+### `STRAT-096` — historical_compliance_generalization (`PRIMARY`)
+- **DON'T:** NEVER treat a low aggregate refusal rate in atrocity-committing units as evidence that zero soldiers ever refused.
+- **WHEN:** Assessing unit-level agency, historical accountability, or institutional predictability in armies conducting mass civilian killings.
+- **WHY:** Claiming zero refusals occurred erases documented cases of non-compliance (typically punished by demotion or transfer rather than execution) and obscures why those isolated acts remained too infrequent and invisible to alter collective behavior.
+- **PROOF:** David H. Kitterman, "Those Who Said 'No!': Germans Who Refused to Execute Civilians during World War II" (German Studies Review, May 1988), documenting multiple Wehrmacht refusers of civilian and PoW executions. ([source](https://history.stackexchange.com/questions/46455/why-didnt-wehrmacht-soldiers-refuse-to-kill-civilians))
 
 ### `STRAT-003` — airborne_armored_operations (`ENCYC`)
 - **DON'T:** DO NOT route an entire armored and motorized relief column along a single exposed road flanked by floodplains to relieve distant airborne bridgeheads on a compressed timetable.
@@ -271,13 +541,31 @@
 - **WHY:** Classifying jungle as impassable leaves landward avenues lightly guarded and forces unprepared for flanking, allowing a smaller, mobile attacker to bypass fixed frontages and roll up defensive lines in rapid succession.
 - **PROOF:** British planners erroneously considered the Malayan jungle impassable, enabling Japanese General Tomoyuki Yamashita's ~30,000-man force to advance rapidly down the Malayan Peninsula and repeatedly outflank Allied defenses before capturing Singapore. ([source](https://en.wikipedia.org/wiki/Fall_of_Singapore))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `STRAT-033` — encirclement_flank_collapse (`PRIMARY`)
 - **DON'T:** DO NOT assume close-order linear or phalanx infantry can neutralize a double envelopment simply by turning outward into a defensive circle.
 - **WHEN:** When forward-oriented infantry formations lose flank protection and face simultaneous pincer attacks with cavalry cutting off rear withdrawal.
 - **WHY:** Individual soldiers cannot effectively fight in two directions simultaneously, allowing flankers to defeat edge fighters sequentially while the loss of a visible open retreat path triggers rapid morale collapse.
 - **PROOF:** Battle of Cannae, where 40,000 Carthaginian infantry and cavalry flanked and encircled 80,000 Roman infantry. ([source](https://history.stackexchange.com/questions/39723/why-in-ancient-battles-did-being-encircled-mean-defeat))
+
+### `STRAT-056` — military_human_ai_ethics (`PRIMARY`)
+- **DON'T:** NEVER insert human operators into AI-driven targeting loops solely as nominal sign-off bottlenecks over automated determinations they cannot meaningfully interrogate or override.
+- **WHEN:** When designing human-AI military targeting or lethal-decision workflows where state-authorized systems delegate situational assessment to AI under high operational tempo.
+- **WHY:** Stripping cognitive agency while retaining formal human accountability turns the operator into a legal and moral shock absorber for systemic AI errors—degrading real-time ethical oversight, causing moral injury, and fracturing attribution of responsibility for civilian casualties.
+- **PROOF:** Paper "Bad, mad, and cooked: Moral responsibility for civilian harms in human-AI military teams" (2022-10-31): shows that replacing human judgment with AI determinations in war-making "cooks" good operators into detached witnesses or "moral crumple zones" facing contested responsibility and moral injury when civilian harm occurs. ([source](http://arxiv.org/abs/2211.06326v3))
+
+### `STRAT-081` — coalition_sovereignty_politics (`PRIMARY`)
+- **DON'T:** DO NOT subordinate independent political authority to coalition military convenience or allow allies to administer liberated territory unchecked.
+- **WHEN:** When an exiled or reconstituted leadership seeks postwar great-power status while relying on stronger coalition allies for liberation.
+- **WHY:** Permitting allied authorities to operate freely on sovereign territory (as US authorities did in Algeria) reduces the state to a liberated client with a foreign-installed government, forfeiting independent diplomatic standing at war's end.
+- **PROOF:** Charles de Gaulle's Free French diplomacy (1940–1945): excluded from Casablanca, Yalta, Potsdam, and D-Day planning, yet secured a permanent UN Security Council seat and German/Austrian occupation zones. ([source](https://history.stackexchange.com/questions/9247/why-was-france-granted-an-equal-status-among-victors-of-world-war-ii))
+
+### `STRAT-094` — coercive_compliance_psychology (`PRIMARY`)
+- **DON'T:** NEVER assume low refusal rates against civilian executions reflect unanimous ideological enthusiasm rather than perceived survival asymmetry.
+- **WHEN:** Analyzing why rank-and-file soldiers carry out mass executions of civilians and children under coercive military justice.
+- **WHY:** When refusal cases are rare and unknown to troops while capital punishment for insubordination is pervasive (~50,000 executions), soldiers frame refusal not as refusing a pointless killing but as trading their own life for the victim's, suppressing disobedience.
+- **PROOF:** Kitterman (1988) finding that documented Wehrmacht refusal cases were too rare to be well-known at the time alongside ~50,000 WW2 German military executions for insubordination. ([source](https://history.stackexchange.com/questions/46455/why-didnt-wehrmacht-soldiers-refuse-to-kill-civilians))
 
 ### `STRAT-030` — command_psychology (`ENCYC`)
 - **DON'T:** DO NOT reuse tactics that succeeded in prior campaigns against a new adversary while dismissing military intelligence that indicates changed enemy capabilities or methods.

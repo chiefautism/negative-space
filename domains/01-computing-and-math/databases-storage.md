@@ -1,9 +1,9 @@
-# Database Internals & Storage (`156` constraints)
+# Database Internals & Storage (`207` constraints)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (119)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (139)
 
 ### `DB-002` — agentic_filesystem_crash_testing (`PRIMARY`)
 - **DON'T:** Do not apply traditional file-system crash-consistency checkers blindly to LLM agent workloads without mapping system calls to agent runtime tool-call semantics.
@@ -461,6 +461,126 @@
 - **WHY:** PostgreSQL parses (and plans) the entire LANGUAGE sql function body at once before execution begins, so the INSERT acquires a RowExclusiveLock on the table during parsing prior to LOCK TABLE running; LOCK TABLE then becomes a lock-escalation attempt from RowExclusiveLock to ExclusiveLock, causing concurrent calls to deadlock.
 - **PROOF:** dba.SE thread "Simultaneous calls to the same function: how are deadlocks occurring?" quoting Tom Lane's pgsql-bugs confirmation on new_customer(bytea) LANGUAGE sql ([source](https://dba.stackexchange.com/questions/108290/simultaneous-calls-to-the-same-function-how-are-deadlocks-occurring))
 
+### `DB-161` — referential_integrity (`PRIMARY`)
+- **DON'T:** NEVER rely on FOREIGN KEY DDL clauses in SQLite to enforce referential integrity without explicitly activating enforcement.
+- **WHEN:** Using stock SQLite (3.6.19+) with default runtime and compile-time configuration on schemas containing FOREIGN KEY constraints.
+- **WHY:** SQLite parses FOREIGN KEY syntax silently while keeping enforcement disabled by default to preserve legacy databases, so invalid references pass unchecked unless activated at runtime via PRAGMA foreign_keys or at compile time via -DSQLITE_DEFAULT_FOREIGN_KEYS=1.
+- **PROOF:** SQLite Quirks §4 ("Foreign Key Enforcement Is Off By Default", SQLite 3.6.19, 2009-10-14; PRAGMA foreign_keys / -DSQLITE_DEFAULT_FOREIGN_KEYS=1) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-162` — legacy_schema_migration (`PRIMARY`)
+- **DON'T:** DO NOT enable foreign key enforcement blindly on legacy SQLite databases that already contain FOREIGN KEY DDL.
+- **WHEN:** Activating PRAGMA foreign_keys or compiling with -DSQLITE_DEFAULT_FOREIGN_KEYS=1 against pre-existing or unvalidated SQLite database files.
+- **WHY:** Because SQLite parsed foreign key syntax long before version 3.6.19 added enforcement and leaves enforcement off by default specifically to avoid breaking legacy databases, existing databases can harbor incorrect foreign key constraints that break once enforcement is enabled.
+- **PROOF:** SQLite Quirks §4 (legacy databases containing incorrect FOREIGN KEY constraints parsed before SQLite 3.6.19 enforcement) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-163` — primary_key_nullability (`PRIMARY`)
+- **DON'T:** DO NOT omit NOT NULL on PRIMARY KEY columns in standard SQLite rowid tables expecting NULLs to be rejected.
+- **WHEN:** Defining non-INTEGER PRIMARY KEY columns in standard SQLite tables without WITHOUT ROWID or STRICT modifiers.
+- **WHY:** Due to a documented historical bug preserved for backwards compatibility, a SQLite PRIMARY KEY behaves like a UNIQUE constraint that allows NULL column values unless explicit NOT NULL constraints are added to each PRIMARY KEY column.
+- **PROOF:** SQLite Quirks §5 ("PRIMARY KEYs Can Sometimes Contain NULLs": acknowledged historical oversight/bug preserved for backwards compatibility) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-164` — rowid_aliasing (`PRIMARY`)
+- **DON'T:** DO NOT insert NULL into an INTEGER PRIMARY KEY column expecting a constraint failure or a stored NULL value.
+- **WHEN:** Inserting rows with explicit NULL values into a SQLite column declared as INTEGER PRIMARY KEY.
+- **WHY:** Unlike other PRIMARY KEY declarations, an INTEGER PRIMARY KEY column is an alias for ROWID and must always be a non-NULL integer, causing SQLite to intercept any inserted NULL and automatically convert it into a unique integer.
+- **PROOF:** SQLite Quirks §5 (Exceptions: INTEGER PRIMARY KEY aliases ROWID and converts inserted NULL into a unique integer) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-165` — strict_table_migration (`PRIMARY`)
+- **DON'T:** NEVER assume nullable PRIMARY KEY behavior in legacy SQLite tables remains valid under WITHOUT ROWID or STRICT.
+- **WHEN:** Converting standard SQLite rowid tables with PRIMARY KEY columns (lacking NOT NULL) into WITHOUT ROWID or STRICT tables.
+- **WHY:** Because WITHOUT ROWID and STRICT were introduced after SQLite discovered the nullable PRIMARY KEY bug, those table modes disallow NULLs in PRIMARY KEYs, breaking schemas or workloads that depended on the buggy legacy rowid table behavior.
+- **PROOF:** SQLite Quirks §5 (WITHOUT ROWID and STRICT tables disallow NULLs in PRIMARY KEY, unlike legacy rowid tables) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-166` — aggregation_query_semantics (`PRIMARY`)
+- **DON'T:** DO NOT rely on SQLite to reject aggregate queries whose output columns omit both aggregate functions and GROUP BY.
+- **WHEN:** Executing or porting SQL aggregate queries containing GROUP BY clauses in SQLite without external SQL linting.
+- **WHY:** While most SQL implementations forbid referencing ordinary columns not wrapped in aggregate functions or named in the GROUP BY clause, SQLite permits non-aggregate, ungrouped result columns in aggregate queries without raising an error.
+- **PROOF:** SQLite Quirks §6 ("Aggregate Queries Can Contain Non-Aggregate Result Columns That Are Not In The GROUP BY Clause") ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-167` — object_storage_metadata_coupling (`PRIMARY`)
+- **DON'T:** NEVER assume MergeTree data in S3, GCS, or Azure object storage is self-contained or recoverable via bucket-only backups and ATTACH.
+- **WHEN:** When storing MergeTree table parts on object storage while keeping local metadata files on disk in open-source ClickHouse.
+- **WHY:** Data is split across local disk metadata files and remote S3 objects; S3 data is not self-contained, so tables cannot be attached from object storage without the local metadata files, and backups must separately capture both non-transactional sources to remain recoverable.
+- **PROOF:** ClickHouse/ClickHouse#54644 (MergeTree over S3 improvements RFC) ([source](https://github.com/ClickHouse/ClickHouse/issues/54644))
+
+### `DB-168` — zero_copy_replication_consistency (`PRIMARY`)
+- **DON'T:** NEVER rely on zero-copy replication for production consistency on S3-backed MergeTree tables with local metadata files.
+- **WHEN:** When running replicated MergeTree tables across multiple replicas sharing object storage via zero-copy replication.
+- **WHY:** Every table modification must synchronize two different non-transactional media—local metadata files on disk and data objects in S3—causing consistency problems and documented comp-s3 bugs under zero-copy replication.
+- **PROOF:** ClickHouse/ClickHouse#54644 citing comp-s3 zero-copy replication reliability bugs ([source](https://github.com/ClickHouse/ClickHouse/issues/54644))
+
+### `DB-181` — wal_checkpoint_art_index_corruption (`PRIMARY`)
+- **DON'T:** NEVER co-open the same DuckDB database file from a second independent DuckDB engine instance in the same OS process while an open writer has an uncheckpointed WAL on a table with a secondary ART index.
+- **WHEN:** Using DuckDB >= 1.4.0 in-process with multiple independent DuckDB database instances against one file that has `CREATE INDEX` secondary ART indexes and committed, uncheckpointed WAL inserts.
+- **WHY:** DuckDB's database-file lock is per-PID, so a second independent engine in the same process bypasses file locking and checkpoints the pending WAL via a buggy >= 1.4.0 serialization path, persisting corrupt secondary ART index bytes to disk so all future read-only opens silently return 0 rows on index scans.
+- **PROOF:** duckdb/duckdb#23788: On DuckDB >= 1.4.0 (tested on 1.4.1, 1.5.1, and 1.5.4), checkpointing a pending WAL from a second in-process engine corrupts the persisted secondary ART index so `SELECT count(*) FROM t WHERE a = 1` returns 0 rows via Index Scan while `SELECT count(*) FROM t` returns 2 and `PRAGMA disable_optimizer` returns 1. ([source](https://github.com/duckdb/duckdb/issues/23788))
+
+### `DB-182` — sql_binder_alias_shadowing (`PRIMARY`)
+- **DON'T:** NEVER reuse an upstream or joined table column name as a lateral SELECT alias referenced by subsequent expressions in the same SELECT projection list.
+- **WHEN:** Writing queries with lateral column alias references in the SELECT list over joins or wide/evolving Parquet schemas where a joined relation may define a column with the same identifier.
+- **WHY:** DuckDB's binder resolves an identifier in `"myInt" + 1` to the joined table's column before the locally defined SELECT alias, silently computing downstream expressions against stale or unrelated joined values without raising an ambiguity error.
+- **PROOF:** duckdb/duckdb#13991: In DuckDB 1.1.0, `"importantDate".YEAR() AS "myInt", "myInt"+1 AS "myIntPlusOne"` joined against `CTE_years` containing a column `"myInt"` (100, 200, 300) outputs `myInt=2.022` alongside `myIntPlusOne=101` instead of `2023`. ([source](https://github.com/duckdb/duckdb/issues/13991))
+
+### `DB-183` — concurrent_pragma_execution_deadlock (`PRIMARY`)
+- **DON'T:** NEVER mutate `PRAGMA THREADS` concurrently on another connection while worker threads are executing `GROUP BY ALL` / `ORDER BY` queries with `PRAGMA PERFECT_HT_THRESHOLD` configured.
+- **WHEN:** Running multi-threaded embedded DuckDB C++ connections against a shared `DuckDB` instance where one thread dynamically alters `PRAGMA THREADS` while another runs grouped/ordered queries.
+- **WHY:** Changing the global thread pool configuration concurrently with query execution using perfect hash aggregation / sorting enters a lock-ordering deadlock between thread-pool reconfiguration and query worker synchronization.
+- **PROOF:** duckdb/duckdb#5435: Concurrent C++ `std::thread` execution of `PRAGMA THREADS=4;` alongside `PRAGMA PERFECT_HT_THRESHOLD=32; SELECT 1 FROM t0 GROUP BY ALL ORDER BY c0;` triggers a reproducible execution deadlock. ([source](https://github.com/duckdb/duckdb/issues/5435))
+
+### `DB-184` — catalog_concurrent_ddl_race (`PRIMARY`)
+- **DON'T:** NEVER issue concurrent `CREATE TABLE` DDL statements containing `USING COMPRESSION RLE` and colliding `CONSTRAINT` names across threads on the same DuckDB database instance.
+- **WHEN:** Executing concurrent `CREATE TABLE` / `CREATE TABLE AS` DDL operations from multiple threads sharing a single in-process `duckdb::DuckDB` instance.
+- **WHY:** Concurrent DDL mutations on catalog entries and table constraints race without sufficient synchronization on catalog entry lifetimes/state, triggering undefined behavior (UBSAN failure) in catalog access.
+- **PROOF:** duckdb/duckdb#5435: Two threads concurrently running `CREATE TABLE t2 (c2 DOUBLE CONSTRAINT k2 USING COMPRESSION RLE, c0 INT CONSTRAINT k2 CHECK ((1 LIKE '1')));` and `CREATE TABLE t0 AS ...` intermittently trigger a UBSAN catalog entry race condition error. ([source](https://github.com/duckdb/duckdb/issues/5435))
+
+### `DB-195` — raft_state_machine_auth_replication (`PRIMARY`)
+- **DON'T:** NEVER rely on matching raftIndex and raftAppliedIndex across etcd3 members as proof of KV state parity when authentication is enabled, or silently drop applied commands on auth-revision lag.
+- **WHEN:** Multi-node etcd3 clusters running with authentication enabled (observed in v3.4.3 and reported across all etcd3 versions).
+- **WHY:** A follower whose auth revision lags behind the leader fails to apply incoming Raft commands while still advancing raftIndex and raftAppliedIndex to match the leader (392), leaving its MVCC revision stuck behind (revision 1 vs 11) with missing keys and divergent dbSize.
+- **PROOF:** etcd-io/etcd#11651 (TencentCloud k8s cluster on etcd 3.4.3: all 3 nodes reported raftIndex=392 and raftAppliedIndex=392, yet node-2 remained at revision=1 with missing keys while node-1/node-3 were at revision=11). ([source](https://github.com/etcd-io/etcd/issues/11651))
+
+### `DB-197` — mvcc_snapshot_restore_monotonicity (`PRIMARY`)
+- **DON'T:** NEVER restore an etcd snapshot into a live client ecosystem like Kubernetes without bumping the MVCC revision and marking pre-restore history compacted.
+- **WHEN:** Disaster recovery using etcdutl snapshot restore after cluster failure where clients hold cached MVCC revisions and active watches.
+- **WHY:** A plain snapshot restore rewinds the cluster MVCC revision back to the backup point without breaking active watches or invalidating intermediate revisions, violating etcd's monotonic revision guarantee and leaving clients silently desynchronized across backup-to-restore gaps.
+- **PROOF:** etcd-io/etcd#16028 and kubernetes/kubernetes#118501 (required adding --bump-revision and --mark-compacted flags to etcdutl snapshot restore and explicit watch-break notifications, backported to v3.4 and v3.5). ([source](https://github.com/etcd-io/etcd/issues/16028))
+
+### `DB-199` — cluster_upgrade_membership_recovery (`PRIMARY`)
+- **DON'T:** NEVER assume a rolling minor-version upgrade of etcd will cleanly recover only active cluster members from the backend membership store.
+- **WHEN:** Upgrading a multi-node etcd cluster from v3.5.25 to v3.6.6 on nodes whose backend store retains historical membership records.
+- **WHY:** Upon restart after upgrading the first node, etcd 3.6's membership recovery reads stale member records out of the store alongside active ones, injecting duplicate member IDs that share identical node names, peer URLs, and client URLs.
+- **PROOF:** etcd-io/etcd#20967 (upgrading node3 of a 5-node cluster from 3.5.25 to 3.6.6 caused membership/cluster.go:297 to recover duplicate member IDs fc2bc6ba22cf8949 and 2c242739ba404a36 both mapped to https://node1:2380). ([source](https://github.com/etcd-io/etcd/issues/20967))
+
+### `DB-201` — power_loss_bbolt_freelist_corruption (`PRIMARY`)
+- **DON'T:** NEVER assume a 3-node etcd 3.4.2 cluster can recover automatically from simultaneous abrupt power loss across all hosts without external backups.
+- **WHEN:** Simultaneous ungraceful power loss across all members of a 3-node etcd v3.4.2 cluster backed by bbolt.
+- **WHY:** Abrupt power loss can corrupt bbolt freelist metadata across multiple members simultaneously (triggering freepages: failed to get all reachable pages on startup) while leaving other members without a matching snapshot file on disk, bricking quorum completely.
+- **PROOF:** etcd-io/etcd#11949 (after simultaneous host power-off on etcd 3.4.2, member01 failed with failed to find database snapshot file while member02 and member03 both failed with freepages: failed to get all reachable pages). ([source](https://github.com/etcd-io/etcd/issues/11949))
+
+### `DB-202` — defrag_directory_fsync_durability (`PRIMARY`)
+- **DON'T:** NEVER mark an online or offline backend defragmentation rename durable after syncing only the temporary database file without fsyncing its parent directory.
+- **WHEN:** Compacting/defragmenting bbolt via backend.finishDefrag (both blocking and non-blocking defrag) or opening snapshot backends on crash-prone filesystems.
+- **WHY:** Calling tmpdb.Sync() followed by os.Rename(tdbp, dbp) makes the file contents durable but leaves the directory entry update unsynced; if a crash occurs before directory metadata is flushed, the member reboots on the pre-defrag db file and silently loses all writes committed after defrag.
+- **PROOF:** etcd-io/etcd#22998 (backend.finishDefrag at server/storage/backend/backend.go#L586-L594 omits directory fsync after os.Rename, unlike WAL and SaveDBFrom; same gap noted in OpenSnapshotBackend via #22498/#22518). ([source](https://github.com/etcd-io/etcd/issues/22998))
+
+### `DB-203` — crash_recovery_index_wal_skew (`PRIMARY`)
+- **DON'T:** NEVER run etcd --force-new-cluster directly on a surviving member's data directory if its bbolt consistent index may be ahead of its WAL.
+- **WHEN:** Recovering a crashed follower where an immediate bbolt commit (such as a delete) advanced the backend consistent index past the last entry saved to the WAL.
+- **WHY:** Although a normal restart tolerates and replays backend-ahead-of-WAL state, --force-new-cluster triggers a raft loadState panic (state.commit N is out of range) on the first boot and leaves startup state so every subsequent boot fails fatally with wal: slice bounds out of range, permanently bricking the node despite intact data in member/snap/db.
+- **PROOF:** etcd-io/etcd#22646 (reproduced deterministically with raftBeforeSave failpoint + put/delete + kill -9: --force-new-cluster panicked in loadState and left the member permanently unbootable with wal: slice bounds out of range). ([source](https://github.com/etcd-io/etcd/issues/22646))
+
+### `DB-204` — snapshot_directory_fsync_ordering (`PRIMARY`)
+- **DON'T:** NEVER record or process a Raft snapshot in the WAL before fsyncing the member/snap directory after renaming the synced *.snap.db file into it.
+- **WHEN:** A lagging or newly rejoined follower receives a database snapshot over Raft on filesystems without ordered metadata journaling (e.g., ext2 or LazyFS).
+- **WHY:** If Snapshotter.SaveDBFrom syncs *.snap.db and renames it into member/snap without fsyncing the directory, a power loss can preserve the WAL snapshot record while losing the *.snap.db directory entry, causing etcd to panic on restart with failed to find database snapshot file (snap: snapshot file doesn't exist).
+- **PROOF:** etcd-io/etcd#22340 (reproduced on AWS EC2 with non-journaled ext2 EBS using sysrq-trigger abrupt reboot after *.snap.db rename: WAL retained the snapshot record while the file entry vanished, panicking etcd on restart). ([source](https://github.com/etcd-io/etcd/issues/22340))
+
+### `DB-205` — crash_recovery_linearizability_fsync (`PRIMARY`)
+- **DON'T:** NEVER assume a committed, client-acknowledged CAS transaction in etcd 3.5.3 remains durable and linearizable if all nodes crash and lose un-fsynced page-cache writes.
+- **WHEN:** A 5-node etcd v3.5.3 cluster subjected to simultaneous node kills under a filesystem that drops un-fsynced data on crash (LazyFS).
+- **WHY:** A revision-guarded kv transaction can commit, return ok, and remain visible to reads for >=690ms while still relying on un-fsynced data on disk; when all nodes are killed and restarted simultaneously, the committed write vanishes (nil), allowing later writers to violate serializability.
+- **PROOF:** etcd-io/etcd#14143 (Jepsen/LazyFS test on 5-node etcd 3.5.3: CAS append [:append 233 4] succeeded and was readable for >=690ms, then disappeared to nil after full-cluster kill/restart, breaking serializability). ([source](https://github.com/etcd-io/etcd/issues/14143))
+
 ### `DB-001` — acid_vs_base_architecture (`ENCYC`)
 - **DON'T:** DO NOT expect immediate consistency from BASE NoSQL stores or partial-state availability from ACID SQL databases.
 - **WHEN:** When querying or failing transactions across ACID SQL engines versus BASE NoSQL engines.
@@ -719,7 +839,7 @@
 - **WHY:** Crash and transaction recovery depend on the append-only auxiliary log already residing on stable storage; if database files are altered prior to durable log writes, a crash before log flush leaves unrecoverable partial or lost updates.
 - **PROOF:** Write-ahead logging (WAL) ordering invariant: changes are first recorded in an append-only disk-resident log on stable storage before database writes. ([source](https://en.wikipedia.org/wiki/Write-ahead_logging))
 
-## Tier A — Empirical Failure Modes & Postmortems (37)
+## Tier A — Empirical Failure Modes & Postmortems (68)
 
 ### `DB-084` — consensus_cluster_sizing (`PRIMARY`)
 - **DON'T:** Do not deploy an even number of nodes (such as 4 nodes) in a majority-quorum consensus cluster like etcd or ZooKeeper.
@@ -942,3 +1062,189 @@
 - **WHEN:** Multiple threads perform single-row MERGE ... WITH (HOLDLOCK) upserts alongside deletes on a volatile heap table (no clustered index)
 - **WHY:** Serializable key-range locks do not exist for heap tables, so when a heap scan occurs SQL Server takes an IX lock followed by an object-level X lock across the entire heap, forcing heavy serialization and deadlocks even when each transaction touches only one row.
 - **PROOF:** dba.SE thread "MERGE deadlocking prevention" on heap table [Cache] with two unique nonclustered indexes where single-row MERGE deadlocked via IX followed by object-level X locks ([source](https://dba.stackexchange.com/questions/187776/merge-deadlocking-prevention))
+
+### `DB-157` — query_identifier_resolution (`PRIMARY`)
+- **DON'T:** NEVER name a SQLite table column TRUE or FALSE in schemas queried with boolean literals.
+- **WHEN:** Executing queries on SQLite 3.23.0 or newer that reference TRUE or FALSE in expressions against tables containing columns named TRUE or FALSE.
+- **WHY:** Although SQLite 3.23.0 introduced TRUE and FALSE as keyword aliases for integers 1 and 0, backwards compatibility forces SQLite to resolve TRUE and FALSE as column identifiers whenever columns with those names exist, silently evaluating the column values instead of boolean constants.
+- **PROOF:** SQLite Quirks §3.1 (SQLite 3.23.0, 2018-04-02 backwards-compatibility rule: columns named TRUE or FALSE override keyword literals) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-158` — sql_dialect_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT use unquoted TRUE or FALSE boolean keywords in SQL targeting SQLite versions older than 3.23.0.
+- **WHEN:** Running SQL queries or schema scripts containing TRUE or FALSE literals on SQLite builds released before version 3.23.0 (2018-04-02).
+- **WHY:** SQLite has no separate BOOLEAN datatype and only added recognition of TRUE and FALSE keywords as aliases for integer values 1 and 0 in version 3.23.0, so older SQLite engines do not recognize TRUE and FALSE as boolean literals.
+- **PROOF:** SQLite Quirks §3.1 (TRUE and FALSE keyword aliases introduced in SQLite 3.23.0 on 2018-04-02) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-159` — datatype_representation (`PRIMARY`)
+- **DON'T:** DO NOT assume SQLite stores or enforces a distinct BOOLEAN datatype separate from integer values 1 and 0.
+- **WHEN:** Porting schemas, ORMs, or application validation from SQL databases with native BOOLEAN types into SQLite.
+- **WHY:** SQLite lacks a separate BOOLEAN datatype and normally represents TRUE and FALSE as integers 1 and 0, meaning callers or serialization layers expecting a distinct boolean storage type encounter integer values instead.
+- **PROOF:** SQLite Quirks §3.1 ("No Separate BOOLEAN Datatype": TRUE and FALSE represented as integers 1 and 0) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-160` — schema_type_enforcement (`PRIMARY`)
+- **DON'T:** DO NOT omit column datatypes in SQLite CREATE TABLE definitions if downstream consumers require typed columns.
+- **WHEN:** Creating SQLite tables with untyped column lists such as CREATE TABLE t1(a,b,c,d); without explicit datatypes.
+- **WHY:** Because SQLite treats column datatypes as optional, columns declared without a datatype have no type assigned at all, allowing any value of any type to be stored in those columns without constraint.
+- **PROOF:** SQLite Quirks §3.3 ("The datatype is optional", CREATE TABLE t1(a,b,c,d);) ([source](https://www.sqlite.org/quirks.html))
+
+### `DB-169` — semistructured_variant_column_reads (`PRIMARY`)
+- **DON'T:** DO NOT read a Variant column bare or via ::Type cast when only one subcolumn branch is needed or variant types lack a common supertype.
+- **WHEN:** When querying ClickHouse Variant(T1, T2, ...) columns serialized as separate option streams plus a discriminator stream.
+- **WHY:** Accessing the column bare resolves the least common type of all variant types and throws an exception if none exists, while ::Type casting reads every variant subcolumn stream and converts values instead of reading only the target stream as Nullable via tuple-like c.Type access.
+- **PROOF:** ClickHouse/ClickHouse#54864 (RFC: Semistructured Columns, Section 2) ([source](https://github.com/ClickHouse/ClickHouse/issues/54864))
+
+### `DB-170` — semistructured_merge_type_coercion (`PRIMARY`)
+- **DON'T:** NEVER expect background MergeTree merges to unify or convert conflicting data types stored inside JSON or Variant subcolumns.
+- **WHEN:** When inserting heterogeneous JSON paths or mixed types into JSON or Variant columns across multiple MergeTree parts.
+- **WHY:** Different types inside variants are never converted during part merges; merges only extend the variant data types by collecting more observed types, leaving all type conversion strictly to INSERT and SELECT execution.
+- **PROOF:** ClickHouse/ClickHouse#54864 (RFC: Semistructured Columns, Section 3) ([source](https://github.com/ClickHouse/ClickHouse/issues/54864))
+
+### `DB-171` — json_dynamic_column_analysis_overhead (`PRIMARY`)
+- **DON'T:** NEVER query non-static column names on tables with JSON columns expecting untouched JSON columns to be skipped during query analysis.
+- **WHEN:** When a MergeTree table contains JSON columns (enabling canHaveDynamicColumns) and a query references any column absent from the static schema.
+- **WHY:** Because JSON columns act as opaque placeholders for dynamic subcolumns, querying any column not in the static schema triggers reading the path-and-type index stream of every JSON column in the table during query analysis.
+- **PROOF:** ClickHouse/ClickHouse#54864 (RFC: Semistructured Columns, Section 3) ([source](https://github.com/ClickHouse/ClickHouse/issues/54864))
+
+### `DB-172` — mvcc_mergetree_part_versioning (`PRIMARY`)
+- **DON'T:** NEVER allow background merges or mutations to overlap source part sets with active transactions or target uncommitted future parts.
+- **WHEN:** When operating part-level MVCC transactions (mintid/maxtid) with Snapshot Isolation on MergeTree tables alongside ALTERs and background merges.
+- **WHY:** Snapshot Isolation requires forbidding concurrent merging or mutating operations with overlapping source part sets to uphold transactional ALTER conflict guarantees, and forbidding merges/mutations on future parts because creation of a future part can still be rolled back.
+- **PROOF:** ClickHouse/ClickHouse#22086 ([RFC] Limited support for transactions in MergeTree tables) ([source](https://github.com/ClickHouse/ClickHouse/issues/22086))
+
+### `DB-173` — special_mergetree_tx_conflicts (`PRIMARY`)
+- **DON'T:** NEVER assume concurrent INSERT transactions are automatically conflict-free in ReplacingMergeTree or CollapsingMergeTree tables.
+- **WHEN:** When running concurrent transactional INSERTs under part-level MVCC Snapshot Isolation on special *MergeTree table engines.
+- **WHY:** While plain MergeTree INSERTs append disjoint new data parts without modifying existing objects, ReplacingMergeTree, CollapsingMergeTree, and related special engines introduce write-write semantics nuances across logically overlapping rows in separate parts.
+- **PROOF:** ClickHouse/ClickHouse#22086 ([RFC] Limited support for transactions in MergeTree tables) ([source](https://github.com/ClickHouse/ClickHouse/issues/22086))
+
+### `DB-174` — mergetree_transaction_query_scope (`PRIMARY`)
+- **DON'T:** DO NOT execute non-transactional queries inside an active MergeTree transaction block expecting automatic out-of-band execution.
+- **WHEN:** When running queries inside an explicit MVCC transaction whose Context carries a transaction ID (tid) for supported SELECT and INSERT operations.
+- **WHY:** Part-level MVCC visibility via mintid/maxtid only covers supported transactional operations (such as SELECT and INSERT), so attempting to execute any non-transactional query inside the transaction throws an exception.
+- **PROOF:** ClickHouse/ClickHouse#22086 ([RFC] Limited support for transactions in MergeTree tables) ([source](https://github.com/ClickHouse/ClickHouse/issues/22086))
+
+### `DB-175` — mergetree_insert_atomicity_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT treat multi-block, multi-partition, Materialized View-cascading, or Distributed INSERTs as atomic without explicit transaction support.
+- **WHEN:** When inserting more than one block, spanning multiple partitions, writing to tables with dependent Materialized Views, or inserting via Distributed tables without transaction support.
+- **WHY:** Without transactional support, multi-block, multi-partition, dependent Materialized View, multi-table, and Distributed INSERTs are not atomic as a single unit, and consecutive SELECT queries are not guaranteed to read from one consistent snapshot.
+- **PROOF:** ClickHouse/ClickHouse#32513 (Roadmap 2022: Support for Transactions) ([source](https://github.com/ClickHouse/ClickHouse/issues/32513))
+
+### `DB-176` — lightweight_delete_masks (`PRIMARY`)
+- **DON'T:** DO NOT use MergeTree Lightweight DELETE (delete-masks) for frequent OLTP-rate row updates and deletes.
+- **WHEN:** When designing workloads that perform frequent row-level mutations on MergeTree tables using delete-mask Lightweight DELETE.
+- **WHY:** Using delete-masks makes mutations lighter than full part rewrites, yet it explicitly does not enable frequent OLTP-style UPDATE/DELETE workloads on MergeTree storage.
+- **PROOF:** ClickHouse/ClickHouse#32513 (Roadmap 2022: Lightweight DELETE) ([source](https://github.com/ClickHouse/ClickHouse/issues/32513))
+
+### `DB-177` — query_connection_loss_cancellation (`PRIMARY`)
+- **DON'T:** DO NOT run long-running interactive INSERT ... SELECT queries from fragile client connections expecting execution to survive disconnect by default.
+- **WHEN:** When executing long-running INSERT ... SELECT over an interactive session prior to ClickHouse 26.8 or without background-finish enabled.
+- **WHY:** ClickHouse attempts to send progress packets or read incoming cancellation packets over the client socket, catches a connection-loss exception, and terminates the query; even with background continuation, SELECT queries returning rows or INSERTs requiring client data cannot continue after disconnect.
+- **PROOF:** ClickHouse/ClickHouse#49683 (resolved by #112816 in 26.8.1.1697) ([source](https://github.com/ClickHouse/ClickHouse/issues/49683))
+
+### `DB-178` — refreshable_materialized_views (`PRIMARY`)
+- **DON'T:** DO NOT use Refreshable Materialized Views for incremental time-partition imports, multi-query batch jobs, or cluster-coordinated scheduling.
+- **WHEN:** When automating periodic data transformations using CREATE MATERIALIZED VIEW ... REFRESH schedules in ClickHouse.
+- **WHY:** Refreshable Materialized Views run a single query and atomically replace the target table, explicitly excluding incremental partition-by-time imports, multi-query batch jobs, and cluster-wide job coordination; additionally, aligned schedules without RANDOMIZE FOR jitter risk DoSing upstream data sources.
+- **PROOF:** ClickHouse/ClickHouse#33919 (Refreshable Materialized Views RFC, Out of scope & Proposed solution) ([source](https://github.com/ClickHouse/ClickHouse/issues/33919))
+
+### `DB-179` — promql_range_vector_execution (`PRIMARY`)
+- **DON'T:** DO NOT translate PromQL rate() or increase() over columnar ClickHouse storage as unordered SQL aggregation.
+- **WHEN:** When querying or implementing PromQL rate and increase functions over time-series data stored in ClickHouse tables.
+- **WHY:** Functions such as rate and increase operate on potentially huge range-vectors and depend on the order of elements inside each range-vector, breaking naive unordered columnar aggregation and requiring ordered series handling plus fingerprint/tag-index table separation.
+- **PROOF:** ClickHouse/ClickHouse#57545 (Support for PromQL) ([source](https://github.com/ClickHouse/ClickHouse/issues/57545))
+
+### `DB-180` — final_clause_index_pruning (`PRIMARY`)
+- **DON'T:** DO NOT assume PREWHERE or secondary indices are applied alongside the FINAL clause on ClickHouse versions prior to the 2025 Roadmap fixes.
+- **WHEN:** When querying deduplicating or collapsing MergeTree tables using SELECT ... FINAL combined with PREWHERE or secondary data-skipping indices on releases before #70210 and #70292.
+- **WHY:** Support for PREWHERE with FINAL (#70210) and secondary indices with FINAL (#70292) was only introduced in the 2025 Roadmap cycle, so earlier versions do not leverage PREWHERE or secondary index filtering when FINAL is specified.
+- **PROOF:** ClickHouse/ClickHouse#74046 (Roadmap 2025: #70210 PREWHERE with FINAL, #70292 secondary indices with FINAL) ([source](https://github.com/ClickHouse/ClickHouse/issues/74046))
+
+### `DB-185` — parquet_s3_optimizer_double_scan (`PRIMARY`)
+- **DON'T:** NEVER run unmaterialized `QUALIFY ROW_NUMBER() OVER (...) = 1` directly against wide S3-hosted Parquet tables in DuckDB 1.5.0 without isolating the scan in a `MATERIALIZED` CTE.
+- **WHEN:** Querying wide (~90-column) S3-backed Parquet datasets in DuckDB 1.5.0 using top-1 deduplication via `QUALIFY ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...) = 1`.
+- **WHY:** DuckDB 1.5.0's optimizer rewrites `ROW_NUMBER() ... = 1` into an `arg_max` + `HASH_GROUP_BY` -> `SEMI JOIN` plan that scans the remote Parquet files twice, and the second full-column scan bypasses range-request coalescing to issue individual HTTP GETs per column chunk per row group.
+- **PROOF:** duckdb/duckdb#21348: Upgrading from DuckDB 1.4.4 to 1.5.0 on a 39-file, ~90-column S3 hive-partitioned Parquet dataset spiked S3 HTTP GETs from 81 (11.6s) to 4,214 (31.5s), whereas adding a `MATERIALIZED` CTE reduced requests to 214. ([source](https://github.com/duckdb/duckdb/issues/21348))
+
+### `DB-186` — s3_recursive_globbing_amplification (`PRIMARY`)
+- **DON'T:** NEVER leave `s3_allow_recursive_globbing` at its default enabled state when running hive-partitioned `QUALIFY` / `SEMI JOIN` queries over S3 Parquet prefixes in DuckDB 1.5.0.
+- **WHEN:** Querying hive-partitioned Parquet layouts on S3 in DuckDB 1.5.0 where partition pruning regressions (#21347) or multi-probe plans inspect remote object keys.
+- **WHY:** Recursive S3 globbing combined with hive partition pruning regressions discovers and probes excess remote Parquet files during scan planning and execution, nearly quadrupling wall-clock latency compared to disabling recursive globbing.
+- **PROOF:** duckdb/duckdb#21348: Even with a `MATERIALIZED` CTE in DuckDB 1.5.0, leaving `s3_allow_recursive_globbing` enabled yielded 214 S3 GETs in 41.4s; setting `s3_allow_recursive_globbing=false` dropped requests to 82 and wall clock to 11.5s. ([source](https://github.com/duckdb/duckdb/issues/21348))
+
+### `DB-187` — gcs_httpfs_glob_latency (`PRIMARY`)
+- **DON'T:** NEVER rely on DuckDB's native `httpfs` `read_blob` with GCS HMAC credentials to scan multi-level wildcard glob paths across GCS Parquet buckets when throughput matters.
+- **WHEN:** Reading or downloading wildcard-matched objects from Google Cloud Storage (`gs://.../pattern=*/.../*.parquet`) in Python DuckDB using `INSTALL httpfs` and `TYPE GCS` HMAC secrets.
+- **WHY:** DuckDB's native `httpfs` globbing and sequential GCS HMAC fetch path incurs roughly 6x slower execution than registering `fsspec`/`gcsfs` and up to 20x slower execution than concurrent GCloud REST API transfers.
+- **PROOF:** duckdb/duckdb#15140: Five iterations of `SELECT * FROM read_blob("gs://.../pattern=*/.../*.parquet")` took 496.5s (~100s/run) via `httpfs` + GCS `CREATE SECRET`, versus 84.2s (~17s/run) via `register_filesystem(filesystem("gs"))` (`fsspec`/`gcsfs`) and ~5s concurrent via GCloud REST API. ([source](https://github.com/duckdb/duckdb/issues/15140))
+
+### `DB-188` — catalog_ddl_if_exists_type_mismatch (`PRIMARY`)
+- **DON'T:** NEVER execute `DROP TABLE IF EXISTS <name>` in DuckDB without verifying that `<name>` is not already bound to a `VIEW` in the catalog.
+- **WHEN:** Running idempotent DDL cleanup or schema-migration scripts in DuckDB where an identifier may previously have been created as a `VIEW` instead of a `TABLE`.
+- **WHY:** The `IF EXISTS` guard only suppresses errors when the object name is absent from the catalog; when a catalog entry exists with a different object type (`View` vs `Table`), DuckDB throws a `CatalogException` and aborts the statement.
+- **PROOF:** duckdb/duckdb#13620: Running `CREATE TABLE t1 (i integer); CREATE VIEW v1 AS SELECT * FROM t1; DROP TABLE IF EXISTS v1;` in DuckDB v1.0.1-dev2361 fails with `Catalog Error: Existing object ... is of type View, trying to replace with type Table`. ([source](https://github.com/duckdb/duckdb/issues/13620))
+
+### `DB-189` — csv_encodings_fullwidth_corruption (`PRIMARY`)
+- **DON'T:** NEVER ingest Windows-1251 CSV files using `read_csv(..., encoding = 'windows-1251-2000')` with the `encodings` extension without verifying delimiter tokenization and digit decoding.
+- **WHEN:** Using DuckDB's `encodings` extension (`INSTALL encodings; LOAD encodings;`) to parse `cp1251` CSV files via `read_csv` with `encoding = 'windows-1251-2000'` and ASCII delimiters like `;`.
+- **WHY:** The `windows-1251-2000` transcoding path maps ASCII digits and punctuation (`;`, `,`, `.`) to Unicode fullwidth codepoints before CSV delimiter detection runs, so the ASCII `delim` fails to match and every row is emitted as a single unparsed string column.
+- **PROOF:** duckdb/duckdb#19267: In DuckDB v1.4.0 (via JDBC/DBeaver), loading a cp1251 CSV (`1,4;1,4;Інсуліни`) with `encodings` and `encoding='windows-1251-2000', delim=';'` decodes ASCII bytes to fullwidth Unicode (`１，４；１，４；Інсуліни`) and collapses all fields into a single column. ([source](https://github.com/duckdb/duckdb/issues/19267))
+
+### `DB-190` — window_sort_oom_despite_temp_spill (`PRIMARY`)
+- **DON'T:** NEVER assume setting `temp_directory`, capping `memory_limit` below 50% of host RAM, and lowering `threads` guarantees spill-safe execution for `QUALIFY row_number() OVER (...)` plus `ORDER BY` on high-core Linux servers.
+- **WHEN:** Executing multi-threaded window `ROW_NUMBER()` + `QUALIFY` + `ORDER BY` materializations in DuckDB 0.9.2 on high-memory Linux instances even when `temp_directory` and conservative `memory_limit` settings are configured.
+- **WHY:** Multi-threaded window partitioning and final sorting attempt large contiguous block allocations (`~13.2 MB`) that fail to spill or fall back gracefully under the buffer manager's memory accounting, triggering an OOM abort even while hundreds of gigabytes of system RAM remain unused.
+- **PROOF:** duckdb/duckdb#9880: In DuckDB 0.9.2 on a 64-vCPU / 500GB RAM GCP Linux host with `SET threads TO 16`, `SET memory_limit = '200GB'`, and `SET temp_directory='tmp'`, a `CREATE TABLE ... AS SELECT ... QUALIFY row_number() OVER (PARTITION BY A, B ORDER BY C DESC) <= 5 ORDER BY A, B, D ASC` query aborted with `Out of Memory Error: Failed to allocate block of 13230080 bytes` despite 300GB free RAM. ([source](https://github.com/duckdb/duckdb/issues/9880))
+
+### `DB-191` — csv_gzip_decompression_memory_wall (`PRIMARY`)
+- **DON'T:** NEVER stream-convert high-compression-ratio `.csv.gz` archives to `.parquet` in DuckDB when the uncompressed CSV payload approaches or exceeds available memory.
+- **WHEN:** Running compressed `.csv.gz` to `.parquet` conversion pipelines in DuckDB where the gzip file looks small on disk (e.g., 1GB) but expands 100x upon decompression.
+- **WHY:** Because the conversion path reads the uncompressed CSV stream into memory rather than streaming bounded chunks end-to-end, memory consumption scales with the decompressed CSV size rather than the compressed `.csv.gz` file size and exhausts RAM.
+- **PROOF:** duckdb/duckdb#2816: Converting a 1GB `.csv.gz` archive representing 100GB of uncompressed CSV into `.parquet` fails unless the uncompressed CSV size is `<<` than available RAM because the uncompressed data is buffered in memory. ([source](https://github.com/duckdb/duckdb/issues/2816))
+
+### `DB-192` — s3_remote_database_attach_failure (`PRIMARY`)
+- **DON'T:** NEVER assume `ATTACH 's3://bucket/path/db.duckdb' AS ... (READ_ONLY)` can directly mount a remote DuckDB database file on S3 using `httpfs` and `SET s3_*` settings.
+- **WHEN:** Attempting to attach an existing `.duckdb` database file stored on Amazon S3 via `ATTACH 's3://...' (READ_ONLY)` after configuring `httpfs` session variables.
+- **WHY:** The `ATTACH` storage opener fails to resolve or open the S3 URI as an existing database file in read-only mode and aborts immediately with a catalog existence error rather than mounting the remote database.
+- **PROOF:** duckdb/duckdb#10409: On DuckDB v0.9.3-dev3121 with `httpfs` installed/loaded and `s3_region`/`s3_access_key_id`/`s3_secret_access_key` configured, `attach 's3://bucket/path/to/test.duckdb' as test (READ_ONLY)` fails with `Catalog Error: Cannot open database "s3://bucket/path/to/test.duckdb" in read-only mode: database does not exist`. ([source](https://github.com/duckdb/duckdb/issues/10409))
+
+### `DB-193` — sql_sampling_precedence (`PRIMARY`)
+- **DON'T:** NEVER assume DuckDB USING SAMPLE executes after WHERE like LIMIT, nor expect consistent WHERE ordering across JOIN and non-JOIN queries
+- **WHEN:** Writing DuckDB SQL queries that combine USING SAMPLE with a WHERE filter, with or without a JOIN clause
+- **WHY:** Without a JOIN, DuckDB evaluates USING SAMPLE immediately after FROM and before WHERE even though syntax forces it after WHERE/GROUP BY; selective filters then drop the sampled rows and yield empty results, whereas adding a JOIN flips precedence to FROM -> JOIN -> WHERE -> USING SAMPLE.
+- **PROOF:** duckdb/duckdb#10988 (reproduced): FROM df SELECT df.i WHERE df.i > 8 USING SAMPLE 1 on range(10) returns no rows most of the time, unlike LIMIT 1 which always returns 1 row. ([source](https://github.com/duckdb/duckdb/issues/10988))
+
+### `DB-194` — sql_aggregation_sampling_order (`PRIMARY`)
+- **DON'T:** DO NOT append USING SAMPLE after GROUP BY in DuckDB expecting post-aggregation sampling equivalent to LIMIT
+- **WHEN:** Executing DuckDB aggregate queries that combine GROUP BY (including GROUP BY ()) with a trailing USING SAMPLE N clause
+- **WHY:** Despite syntactic placement after GROUP BY and before LIMIT, DuckDB semantically evaluates USING SAMPLE before GROUP BY in single-table queries (FROM -> USING SAMPLE -> WHERE -> GROUP BY -> LIMIT), causing aggregates like sum() to run over only the sampled subset and emit random partial results.
+- **PROOF:** duckdb/duckdb#10988 (reproduced): FROM df SELECT sum(df.i) GROUP BY () USING SAMPLE 1 on range(10) produces random outputs from sampled rows rather than the full-table sum returned by LIMIT 1. ([source](https://github.com/duckdb/duckdb/issues/10988))
+
+### `DB-196` — wal_syscall_observability (`PRIMARY`)
+- **DON'T:** DO NOT equate normal WAL fsync latency metrics with healthy WAL I/O while diagnosing Raft leader instability or BoltDB commit spikes.
+- **WHEN:** Raft/WAL storage engines instrumented only for fsync duration when experiencing frequent leader changes and multi-second BoltDB commit stalls.
+- **WHY:** The write() syscall inside WAL encoder.encode precedes fsync() and can stall for seconds due to Linux kernel or filesystem bugs while WAL fsync metrics stay normal (<=70ms) and goroutine CPU appears idle, hiding the exact I/O stall starving Raft heartbeats.
+- **PROOF:** etcd-io/etcd#17615 (BoltDB commits spiked up to 4s and triggered constant leader changes while WAL fsync never exceeded 70ms; biolatency/ext4slower traced the stall to a kernel write() syscall bug fixed by kernel upgrade). ([source](https://github.com/etcd-io/etcd/issues/17615))
+
+### `DB-198` — raft_membership_quorum_trap (`PRIMARY`)
+- **DON'T:** NEVER add a voting member with an unverified or unreachable peer URL to a single-node Raft cluster before the new peer is ready to join.
+- **WHEN:** Expanding a 1-node etcd cluster to 2 members via etcdctl member add --peer-urls when the second member is offline or misconfigured.
+- **WHY:** Adding a second voting member immediately raises Raft quorum from 1 to 2; if the peer URL is wrong (e.g. client port 22379 or wrong scheme) or unreachable, the cluster loses quorum instantaneously and blocks all subsequent Raft proposals, including etcdctl member update to fix the URL.
+- **PROOF:** etcd-io/etcd#6420 (adding member 6cba1075ac9d26b5 with typoed --peer-urls=https://localhost:22379 to a 1-node cluster immediately caused subsequent etcdctl member update to fail with context deadline exceeded). ([source](https://github.com/etcd-io/etcd/issues/6420))
+
+### `DB-200` — quorum_loss_offline_recovery (`PRIMARY`)
+- **DON'T:** DO NOT attempt online etcdctl membership repairs or blindly run --force-new-cluster on an arbitrary survivor after irreparable majority quorum loss.
+- **WHEN:** Disasters where a majority of Raft voting members are permanently destroyed (e.g., 3 of 5 nodes lost) leaving multiple survivors.
+- **WHY:** Online etcdctl commands require Raft quorum and fail permanently when a majority is gone, while invoking --force-new-cluster on one of multiple remaining survivors without inspecting stored revisions via etcdutl snapshot status risks electing a stale node and discarding committed writes held by another survivor.
+- **PROOF:** etcd-io/etcd#17638 (documents why online recovery procedures fail after permanent majority loss and why 2-of-5 survivor recovery requires offline revision inspection via etcdutl snapshot status and offline dataDir membership edits). ([source](https://github.com/etcd-io/etcd/issues/17638))
+
+### `DB-206` — consensus_fsync_durability (`PRIMARY`)
+- **DON'T:** NEVER assume default non-serializable etcd reads remain linearizable when storage can drop un-fsynced writes across node kills.
+- **WHEN:** Running a 5-node etcd 3.5.3 cluster under concurrent revision-guarded writes, node kills, and loss of un-fsynced writes (e.g. Jepsen lazyfs).
+- **WHY:** Losing un-fsynced writes when nodes are killed allows committed state observed by a prior linearizable read to vanish on recovery, causing a subsequent non-serializable read nearly five seconds later to return a pre-write value.
+- **PROOF:** etcd-io/etcd#14140: Under Jepsen --lazyfs --nemesis kill on etcd 3.5.3, tx T3 appended 16 (guarded by revision equality) and T4 read [... 15 16], yet T2 starting ~5s after T4 completed read stale [... 15] without using serializable reads. ([source](https://github.com/etcd-io/etcd/issues/14140))
+
+### `DB-207` — watch_liveness_failover (`PRIMARY`)
+- **DON'T:** DO NOT rely on default etcd v3 watches to time out and surface an error when an endpoint freezes or loses connectivity silently.
+- **WHEN:** Running ETCDCTL_API=3 etcdctl watch (or default v3 watch streams) against an etcd server that becomes unresponsive (e.g. SIGSTOP) without closing the socket.
+- **WHY:** When the server process is frozen via SIGSTOP or suffers complete silent connectivity loss without failing the stream, the watch blocks indefinitely instead of timing out, preventing callers from propagating errors and retrying against healthy endpoints.
+- **PROOF:** etcd-io/etcd#8980: Running ETCDCTL_API=3 etcdctl watch --prefix "" and sending SIGSTOP to etcd causes the watch to block forever instead of failing after a timeout. ([source](https://github.com/etcd-io/etcd/issues/8980))

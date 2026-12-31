@@ -1,9 +1,9 @@
-# Railways, Signaling & Freight (`41` constraints)
+# Railways, Signaling & Freight (`65` constraints)
 
 > Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
 
 ### `RAIL-037` — shoving_movement_point_protection (`PRIMARY`)
 - **DON'T:** NEVER execute a shoving movement in yard or wye trackage without a crew member positioned on or at the leading end of the movement.
@@ -34,6 +34,150 @@
 - **WHEN:** When a passenger/commuter operator moves over a freight-maintained Class 1 yard lead (e.g., NIRC/Metra on SOO-maintained 2 LEAD) even at <= 4 mph
 - **WHY:** A switch that is damaged or out of adjustment (FRA cause T311) fails to maintain proper switch-point fit and flangeway alignment, triggering a derailment even at 0-4 mph yard lead speeds and generating $42,903 in total reported damage across the tenant-host maintenance boundary.
 - **PROOF:** FRA Form 54 Report NIRCMRA007720070328 (Metra/NIRC accident MRA0077, SOO maintenance 200943, Franklin Park IL, 2007-03-28): derailment on 2 LEAD (Class 1, max 4 mph) caused by FRA T311 (Switch damaged or out of adjustment), $700 track and $42,903 total damage. ([source](https://data.transportation.gov/Railroads/Rail-Equipment-Accident-Incident-Data-Form-54-/85tf-25kj))
+
+### `RAIL-042` — grade_crossing_training_duty (`PRIMARY`)
+- **DON'T:** NEVER assume the diversity of grade-crossing collision scenarios relieves a railroad of its FELA duty to train conductors on injury mitigation.
+- **WHEN:** Operating trains over grade crossings where conductor-occupied cabs face foreseeable highway vehicle collisions.
+- **WHY:** Under FELA (45 USC § 51 et seq.), grade-crossing accidents are undisputedly foreseeable workplace hazards; arguing that no single training fits every collision variety does not erase the railroad's baseline duty to provide reasonable protective training, defeating summary judgment.
+- **PROOF:** Norfolk Southern Railway Co. v. Zeagler (Supreme Court of Georgia, 2013-09-23; aff'g 317 Ga. App. 302, 730 S.E.2d 657): reversed summary judgment for railroad on conductor William Zeagler's FELA failure-to-train claim after a logging-truck grade-crossing collision. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-043` — fra_fela_training_preclusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on Federal Railroad Administration (FRA) regulations to preempt or preclude an employee's FELA failure-to-train claim.
+- **WHEN:** Defending FELA crew-injury suits alleging inadequate grade-crossing collision training on FRA-regulated rail lines.
+- **WHY:** FRA safety regulations do not preempt or preclude federal statutory negligence claims under FELA, leaving railroads exposed to jury determinations on whether reasonable training could have avoided or reduced conductor injuries in foreseeable collisions.
+- **PROOF:** Norfolk Southern Railway Co. v. Zeagler (Supreme Court of Georgia, 2013-09-23): held on certiorari that conductor Zeagler's FELA failure-to-train claim is neither preempted nor precluded by FRA regulations. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-044` — frsa_fela_yard_switch_preclusion (`PRIMARY`)
+- **DON'T:** DO NOT treat Federal Railroad Safety Act (FRSA) compliance or regulations as a bar against FELA negligence liability for yard switch injuries.
+- **WHEN:** Litigating FELA claims arising from manual yard switch throws, nocturnal locomotive herding, or railroad-tie trip hazards in yards.
+- **WHY:** Applying POM Wonderful v. Coca-Cola Co. (2014), the Federal Railroad Safety Act of 1970 (49 U.S.C. § 20101 et seq.) and its promulgated regulations do not preclude federal FELA claims, leaving railroads liable for multi-million-dollar verdicts when yard switches and tie hazards injure workers.
+- **PROOF:** Fair v. BNSF Railway Co. (California Court of Appeal, 2015-06-30): rejected BNSF's FRSA preclusion defense and upheld a $3,216,000 FELA verdict for herder Delton R. Fair injured throwing yard switch 5176 at 1:30 a.m. in Fresno and falling onto a railroad tie edge. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-045` — downhill_reverse_curve_overspeed (`PRIMARY`)
+- **DON'T:** NEVER maintain excessive speed or refuse to brake when entering a known steep downhill grade leading into curves and a reverse curve.
+- **WHEN:** Operating a locomotive-hauled passenger or mail train down a familiar steep grade containing sequential curves and reverse-curve transitions.
+- **WHY:** Running an engine downhill at extraordinary speed without decelerating prevents lateral flange and track guidance recovery when exiting a curve into a reverse curve, throwing the train off the rails into trackside structures, killing passengers, and triggering felony gross-negligence liability for the conductor in charge.
+- **PROOF:** People v. Román Seda (Supreme Court of Puerto Rico, 1947-02-06): upheld a 3-year penitentiary felony gross-negligence conviction under § 328 of the Penal Code after mail train No. 3 failed to slow on the familiar "Cuesta Vieja" grade, derailed exiting a curve into a reverse curve, and hit a wall, tree, and house, killing passengers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-046` — unlit_tender_night_backing (`PRIMARY`)
+- **DON'T:** NEVER back a locomotive tender-first across an unflagged public grade crossing at night without rear lighting on the tender.
+- **WHEN:** Executing nocturnal tender-first locomotive movements over public grade crossings near ambient building floodlights.
+- **WHY:** Sounding a locomotive whistle 600–700 feet back does not compensate for an unlit trailing tender; motorists misinterpret distant whistle acoustics as a train a mile away and cannot visually separate a dark tender from background building floodlights even after slowing near the tracks, causing crossing impacts.
+- **PROOF:** Missouri Pacific Rr., Thompson, Trustee v. Byrd (Supreme Court of Arkansas, 1943-11-22): jury awarded $250 damages against railroad after an unlit backing locomotive tender with no crossing flagman struck a nearly stopped truck whose driver heard an earlier whistle 600–700 feet away and saw only building floodlights 200–300 feet distant. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-047` — siding_uncoupled_car_escape (`PRIMARY`)
+- **DON'T:** NEVER leave freight cars stored on a mainline-connected siding unverified after switching impacts where pushed cars strike standing cars without coupling.
+- **WHEN:** Storing loaded freight cars on sidings connected to main tracks carrying behind-schedule passenger trains at high speed.
+- **WHY:** When pushed cars impact standing cars on a siding without coupling, the mechanical jar can overcome set handbrakes and initiate rolling; unarrested cars that subsequently escape onto the main line create an undetected obstruction for fast, late-running passenger trains, causing fatal main-track collisions.
+- **PROOF:** Norfolk & Western Railway Co. v. Cromer's Administrator (Supreme Court of Virginia, 1903-06-25; prior appeal 99 Va. 763): pushed coke cars failed to couple and jarred seven ore cars into motion on a siding Saturday, and escaped freight cars from that siding collided Monday with a high-speed behind-time westbound passenger train, killing fireman Cromer. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-048` — fela_overspeed_discharge_causation (`PRIMARY`)
+- **DON'T:** DO NOT assume an engineer's Board-upheld discharge for overspeed bars FELA recovery when track defects coincide with a curve derailment.
+- **WHEN:** Defending FELA derailment suits on sharp, downhill, superelevated curves where both train overspeed and a broken rail segment are present.
+- **WHY:** Under FELA's relaxed causation standard ("caused in whole or in part"), administrative discipline upheld by the Railway Adjustment Board for exceeding the speed limit does not foreclose tort recovery if a broken rail or curve geometry concurrently contributed to the derailment.
+- **PROOF:** Southern Ry. Co. v. Roberts (Supreme Court of Alabama, 1979-12-21, 380 So. 2d 774): despite engineer John H. Roberts's dismissal for overspeed being upheld by the Railway Adjustment Board after a derailment near Old Fort on a sharp downhill 1-inch superelevated curve with a 7-foot broken rail, a FELA jury awarded him $100,000. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-049` — broken_rail_post_test_destruction (`PRIMARY`)
+- **DON'T:** NEVER destroy a broken rail recovered from a derailment scene after internal testing while injury or manufacturer claims remain unresolved.
+- **WHEN:** Performing post-derailment metallurgical testing on fractured rail sections where cause-versus-effect is contested in FELA or third-party claims.
+- **WHY:** Destroying the fractured rail after unilateral testing strips opposing litigants and rail manufacturers of physical fracture-surface evidence needed to distinguish pre-existing rail failure from derailment-induced breakage, undermining third-party claims and prejudicing the railroad before a jury.
+- **PROOF:** Southern Ry. Co. v. Roberts (Supreme Court of Alabama, 1979-12-21, 380 So. 2d 774): a 7-foot broken rail at the derailment site was disputed as cause versus effect, U.S. Steel won summary judgment, and Southern's destruction of the allegedly defective rail after internal testing was raised in the $100,000 FELA verdict appeal. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-050` — partial_air_brake_downgrade_consist (`PRIMARY`)
+- **DON'T:** NEVER rely on crew opinion that partial air-brake equipment on a mixed-coupler train is sufficient to control downgrade curve operations.
+- **WHEN:** Operating freight consists downgrade into curves with air brakes and modern couplers on only a subset of cars while trailing cars remain old-style.
+- **WHY:** Witness opinion testimony that braking on the engine and fewer than half the cars was "sufficient to control" the consist cannot defeat negligence as a matter of law when actual failure to stop produces a curve derailment, leaving braking adequacy for the jury.
+- **PROOF:** Wright v. Southern Railroad (Supreme Court of North Carolina, 1900-11-27): freight train running 18 mph downgrade with air brakes and Janney couplers on only the engine and 4 of 9 cars derailed at a curve, sending 8 cars down an embankment and killing the sole brakeman; reversed directed verdict despite conductor's sufficiency opinion. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-051` — same_track_following_radio_gap (`PRIMARY`)
+- **DON'T:** NEVER rely on radioed stop notices and post-signal visual sighting to safely follow a stopped train on the same track at 40+ mph.
+- **WHEN:** Following a preceding train on the same main track after a passing move when the lead train halts unexpectedly to secure car hardware.
+- **WHY:** Passing a controlling signal standard at ~42 mph after receiving a radioed stop warning leaves insufficient sight and stopping distance once the halted consist comes into view; emergency braking only cuts speed to ~15 mph prior to rear-end collision, causing crew jump injuries.
+- **PROOF:** Zavorka v. Union Pacific Railroad (Colorado Court of Appeals, 1984-07-26, 690 P.2d 1285): lead train stopped near Granite to secure an open car door and radioed Zavorka's engineer, yet Zavorka's train passed the controlling signal standard at ~42 mph, spotted the stopped train too late, slowed only to ~15 mph before impact, and injured brakeman Zavorka jumping. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-052` — passive_crossing_row_obstruction_speed (`PRIMARY`)
+- **DON'T:** DO NOT operate irregular-schedule freight trains at unreduced speed across passive grade crossings with overgrown right-of-way sightline obstructions.
+- **WHEN:** Running irregularly scheduled freight trains over highway crossings lacking bells, drop gates, or watchmen where right-of-way vegetation or berms block views.
+- **WHY:** Irregular schedules remove motorist timing expectations while weeds, adjacent buildings, and overgrown dirt bumpers on the railroad right-of-way occlude approaching trains until vehicles enter the crossing, rendering unreduced freight speed jury-triable as unreasonable negligence.
+- **PROOF:** Albaugh v. Pennsylvania R. (D.D.C., 1954-03-24): denied railroad's directed-verdict motion under Maryland law where an irregularly scheduled freight train struck a truck at an unguarded New Midway crossing lacking bells, drop gates, or watchmen and obstructed by weeds, buildings, and an overgrown right-of-way dirt bumper. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-053` — whistle_post_negative_testimony_dispute (`PRIMARY`)
+- **DON'T:** DO NOT assume an engineer's affirmative whistle-post testimony establishes adequate crossing warning as a matter of law against an attentive driver's negative testimony.
+- **WHEN:** Litigating grade-crossing collisions where the train engineer claims whistle-post horn/bell activation while an injured motorist testifies listening and hearing nothing.
+- **WHY:** Testimony from a driver who actively listened for crossing signals and heard none directly conflicts with the engineer's affirmative whistle-post account rather than failing as passive inattention, preventing directed verdict on warning adequacy.
+- **PROOF:** Albaugh v. Pennsylvania R. (D.D.C., 1954-03-24): truck driver Albaugh's testimony that he listened for signals and heard none, opposed by the engineer's testimony of sounding bell and horn at the whistle post, created a triable jury issue defeating directed verdict. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-054` — freight_brake_bleeding (`PRIMARY`)
+- **DON'T:** NEVER order or permit a trainman to descend a side ladder to manually bleed sticking air brakes on a moving train at night without confirming bridge and trestle clearance.
+- **WHEN:** Operating a multi-car air-braked freight consist at low speed in darkness when wheel or brake squealing signals an unreleased car piston after an engineer control-lever release fails.
+- **WHY:** Climbing over car tops and descending a side ladder in darkness forces the trainman to judge ground continuity from partial silhouettes while the consist continues rolling onto open-deck bridges or trestles lacking side shoulders, turning a routine bleed-rod pull into a fatal drop through the bridge structure.
+- **PROOF:** Bohm v. Chicago, Milwaukee & St. Paul Railway Co., 200 N.W. 804 (Minn. Nov. 21, 1924): conductor directed the rear brakeman at night to bleed squealing brakes on the second car ahead of the caboose while moving slowly, and the brakeman stepped off the ladder and fell through a bridge. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-055` — night_dismount_inspection (`PRIMARY`)
+- **DON'T:** NEVER step off a railcar side ladder during night operations based on dark silhouettes without first lowering a lantern below the bottom rung to verify solid footing.
+- **WHEN:** Descending a freight car side ladder in cloudy darkness or unlit right-of-way conditions while the train is moving slowly over potential bridges, culverts, or voids.
+- **WHY:** A lantern carried at arm height illuminates the car side rather than the drop zone below the sill, causing dark bridge voids and trackside shadows to mimic solid earthen banks; premature dismount without downward illumination drops the crew member through open bridge framing and defeats recovery via JNOV.
+- **PROOF:** Bohm v. Chicago, Milwaukee & St. Paul Railway Co., 200 N.W. 804 (Minn. Nov. 21, 1924): brakeman descending a car ladder with a lantern hung on his arm mistook a dark shape for an earthen bank, failed to lower his lantern to inspect beneath him, fell through a bridge, and had his verdict overturned by JNOV. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-056` — pneumatic_brake_release (`PRIMARY`)
+- **DON'T:** DO NOT resume train movement after an intermediate crossing stop when an earlier sticking air brake re-squeals without confirming cylinder release while stationary.
+- **WHEN:** Restarting a freight consist at night after stopping at a railroad crossing when a car previously bled for engineer-lever release failure begins squealing again.
+- **WHY:** An air piston that already failed to release on departure exhibits recurring sticking after intermediate stops; pulling away before verifying cylinder release forces trainmen to traverse car tops and hang from side ladders in motion at night to actuate the side bleed rod across uninspected structures.
+- **PROOF:** Bohm v. Chicago, Milwaukee & St. Paul Railway Co., 200 N.W. 804 (Minn. Nov. 21, 1924): brakes on the second car ahead of the caboose stuck and were bled leaving Austin, re-stuck upon restarting two miles later at a crossing stop, and forced the hazardous night climb over moving cars. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-057` — track_subgrade_drainage (`PRIMARY`)
+- **DON'T:** NEVER operate trains over track segments where saturated subgrade and ballast allow mud and water to pump up onto cross-ties under axle loads.
+- **WHEN:** Running locomotives and loaded railcars over low-lying, poorly drained, or boggy roadbeds where moisture softens the soil supporting cross-ties.
+- **WHY:** Waterlogged, yielding subgrade compresses unevenly under heavy dynamic axle loads, pumping mud slurry around the cross-ties and losing vertical and lateral rail support so gauge and cross-level distort abruptly, derailing the train and establishing prima facie negligent roadbed maintenance.
+- **PROOF:** Jones v. Willcox (S.C. Feb. 10, 1908): witness J.H. Freeman testified 20-30 minutes after the Dec. 3, 1904 Georgetown logging-train derailment that mud and water slushed up onto the cross-ties where wheel marks left the track, sustaining a $7,500 wrongful-death verdict for engineer James A. Jones. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-058` — turnout_frog_integrity (`PRIMARY`)
+- **DON'T:** DO NOT leave a defective or worn turnout frog in service where wheel flanges can climb and scar across the frog point.
+- **WHEN:** Routing trains through switch turnouts, especially where yielding track or curved alignment increases lateral flange pressure against the frog point.
+- **WHY:** A damaged or defective frog point fails to channel wheel flanges cleanly into the proper flangeway, letting heavy wheel flanges climb up and cut across the frog point so wheels drop off the railhead directly onto cross-ties immediately past the frog.
+- **PROOF:** Jones v. Willcox (S.C. Feb. 10, 1908): post-derailment inspection revealed wheel marks on cross-ties immediately beyond the frog and heavy flange-like marks running directly across the point of the frog at the derailment origin. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-059` — curve_geometry_superelevation (`PRIMARY`)
+- **DON'T:** NEVER combine tight-radius double or reverse curves with insufficient outer-rail superelevation on active running track.
+- **WHEN:** Constructing or maintaining curved switch approaches and reverse-curve alignment transitions carrying locomotives and loaded cars.
+- **WHY:** Short-radius reverse curves impose rapid lateral centrifugal reversal while cant deficiency on the under-elevated outer rail prevents gravitational balancing of lateral forces, overloading outer-rail wheel flanges and compounding derailment risk when combined with worn frogs or soft ties.
+- **PROOF:** Jones v. Willcox (S.C. Feb. 10, 1908): fatal derailment negligence complaint pleaded a double/reverse curve with overly short radii and insufficient outer-rail elevation alongside a defective frog and boggy track leading to engineer Jones's death ($7,500 verdict). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-060` — rerailing_brake_authority (`PRIMARY`)
+- **DON'T:** NEVER perform car rerailing maneuvers with a track replacer when the train's air pump is defective and unable to charge or apply air brakes promptly.
+- **WHEN:** Using locomotive traction and mechanical replacer shoes to pull a derailed boxcar back onto the rails at a switch or siding.
+- **WHY:** A faulty air pump strips the engineer of immediate pneumatic braking authority to arrest movement once wheels mount or slip off the replacer, converting minor unexpected roll into an unarrested high-mass crush hazard around the rerailing equipment.
+- **PROOF:** Missouri & North Arkansas Railroad v. Clayton (Ark. Jan. 23, 1911): conductor I.G. Clayton's left foot was crushed beneath a replacer at Baker's Switch—requiring foot and lower-leg amputation—because a defective air pump prevented prompt air-brake application to stop the train. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-061` — equipment_defect_disclosure (`PRIMARY`)
+- **DON'T:** DO NOT dispatch a train or assign field rerailing duties with a known defective air pump without disclosing the braking impairment to the conductor and crew.
+- **WHEN:** Operating freight consists where management knows locomotive air-braking appliances are degraded while ground crews may execute switching or rerailing tasks.
+- **WHY:** Ground crews position themselves and judge safe clearance margins based on intact pneumatic stopping response; concealing a known air-pump defect eliminates their safety buffer during close-quarters work and strips the carrier of assumed-risk legal defenses.
+- **PROOF:** Missouri & North Arkansas Railroad v. Clayton (Ark. Jan. 23, 1911): railroad knew the air pump was defective while conductor Clayton did not, defeating the railroad's assumption-of-risk and contributory-negligence defenses after his leg amputation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-062` — rerailing_pinch_zone (`PRIMARY`)
+- **DON'T:** NEVER position feet or lower extremities beneath or beside a rerailing frog/replacer during a live locomotive pull, even when air braking is expected.
+- **WHEN:** Re-railing derailed freight rolling stock using portable replacer castings placed between wheelsets and running rails under active traction.
+- **WHY:** High eccentric flange and wheel loads cause replacer shoes to kick, tilt, or settle abruptly into ballast and ties while braking lag allows continued wheel travel, pinning any foot near the casting edge under multi-ton steel before a stop command takes effect.
+- **PROOF:** Missouri & North Arkansas Railroad v. Clayton (Ark. Jan. 23, 1911): while attempting to re-rail a boxcar at Baker's Switch, conductor Clayton's left foot was caught beneath the replacer and crushed, necessitating amputation of the foot and lower leg. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-063` — motorcar_visibility_dispatch (`PRIMARY`)
+- **DON'T:** NEVER furnish or dispatch a track motorcar for on-track inspection or maintenance travel with a fogged windshield that impairs forward lookout.
+- **WHEN:** Deploying lightweight track motorcars or signal-maintainer vehicles on active rails where operators rely solely on visual scanning to detect small track debris.
+- **WHY:** Unlike heavy locomotives, lightweight motorcars lack the wheel load to crush or kick rigid debris off the railhead; even partial windshield fogging reduces obstacle detection distance below stopping distance, directly causing derailments and establishing carrier negligence under FELA.
+- **PROOF:** Donald J. Ennis v. Seaboard Coast Line Railroad Co., 451 F.2d 568 (5th Cir. Nov. 30, 1971): railroad was held negligent under FELA for furnishing signal maintainer Ennis a motorcar with a fogged windshield that impaired lookout before derailing on a terra cotta pipe. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-064` — adjacent_yard_fod_hazard (`PRIMARY`)
+- **DON'T:** DO NOT operate lightweight track motorcars past adjacent industrial or building-supply yards without heightened forward scanning for spilled material fouling the rails.
+- **WHEN:** Running track maintenance motorcars on lines bordered by private industrial sidings, construction yards, or material-handling facilities.
+- **WHY:** Rigid foreign objects such as terra cotta pipe migrating from adjacent supply yards create low-profile derailment wedges on the railhead that easily launch lightweight motorcars off the track if crew lookout is split or visually degraded.
+- **PROOF:** Donald J. Ennis v. Seaboard Coast Line Railroad Co., 451 F.2d 568 (5th Cir. Nov. 30, 1971): motorcar carrying signal maintainer Ennis and his assistant derailed after striking a piece of terra cotta pipe on the tracks that had come from an adjacent building supply company. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-065` — fela_comparative_fault_allocation (`PRIMARY`)
+- **DON'T:** NEVER impute a co-worker's lookout failure to reduce an injured rail employee's FELA recovery or treat contributory negligence as a complete bar.
+- **WHEN:** Apportioning fault in FELA (45 U.S.C. Sec. 51 et seq.) actions where an injured employee, a co-worker, and a carrier equipment defect jointly contributed to an on-track accident.
+- **WHY:** FELA abolishes contributory negligence as an absolute bar and limits damage reduction strictly to the proportion of negligence personally attributable to the plaintiff; conflating a co-worker's negligence with the plaintiff's own fault corrupts the apportionment ratio and triggers appellate reversal and remand.
+- **PROOF:** Donald J. Ennis v. Seaboard Coast Line Railroad Co., 451 F.2d 568 (5th Cir. Nov. 30, 1971): district court found plaintiff and his co-worker both failed to observe the terra cotta pipe; Fifth Circuit reversed and remanded because the trial court may have improperly allocated chargeable negligence between plaintiff and railroad under 45 U.S.C. Sec. 51 et seq. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `RAIL-001` — air_brake_failsafe_logic (`ENCYC`)
 - **DON'T:** NEVER design or configure a railway air brake system so that positive air-line pressure is required to apply the brakes rather than to release them.

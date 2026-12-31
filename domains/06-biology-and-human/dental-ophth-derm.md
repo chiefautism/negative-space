@@ -1,9 +1,303 @@
-# Dentistry, Ophthalmology & Derm (`54` constraints)
+# Dentistry, Ophthalmology & Derm (`103` constraints)
 
 > Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (22)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
+
+### `CLIN-055` — strabismus_wrong_eye_hospital_liability (`PRIMARY`)
+- **DON'T:** NEVER rely on a hospital's lack of an eye-marking protocol alone to hold the hospital liable when a retained surgeon operates on the contralateral eye for strabismus
+- **WHEN:** Suing a hospital for ordinary negligence or vicarious malpractice after an independent eye surgeon operates on the left eye instead of the right for intermittent exotropia
+- **WHY:** Under New York law, a non-employee surgeon's alleged error cannot be imputed to the hospital unless the procedure was so contraindicated by normal practice that ordinary prudence required staff inquiry; where operating on either or both eyes fits the standard of care for intermittent exotropia and the surgeon asserts a deliberate choice, omitting an opposing expert affidavit results in summary judgment dismissal
+- **PROOF:** Bailey v. Owens, N.Y. App. Div. (Apr. 19, 2005), citing Walter v. Betancourt, 283 A.D.2d 223 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-056` — strabismus_informed_consent_scope (`PRIMARY`)
+- **DON'T:** DO NOT expect a lack-of-informed-consent claim against a hospital to survive when the strabismus consent form authorizes surgery 'on one or both eyes in an attempt to align them'
+- **WHEN:** Challenging or auditing surgical authorization after a strabismus operation for intermittent exotropia is performed on the unintended eye at a hospital
+- **WHY:** A signed consent form expressly authorizing surgery 'on one or both eyes in an attempt to align them' legally encompasses either eye, leaving no evidence that hospital staff knew or should have known the independent surgeon lacked consent and mandating dismissal of the informed-consent claim against the hospital
+- **PROOF:** Bailey v. Owens, N.Y. App. Div. (Apr. 19, 2005), citing Hill v. St. Clare's Hosp., 67 N.Y.2d 72 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-057` — facial_laser_resurfacing_thin_skin (`PRIMARY`)
+- **DON'T:** NEVER continue full-facial laser resurfacing over previously laser-resurfaced facial zones once abnormally thin skin is observed intraoperatively
+- **WHEN:** Performing repeat facial laser resurfacing (such as alongside a neck TCA peel for color matching) years after prior laser resurfacing of the forehead, peri-oral area, crow's feet, and lower eyelids
+- **WHY:** Previously laser-treated facial skin can remain severely thinned years after the initial procedure (over two and a half years later in McMichael); applying further resurfacing laser energy to thinned dermal zones risks thermal burning and permanent scarring, forcing intraoperative abandonment of those zones
+- **PROOF:** Beth McMichael v. Eli Howell, M.D., No. 2004-CA-01525-SCT (Miss. June 2, 2005) (1997 resurfacing followed by aborted Sept. 23, 1999 repeat zones) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-058` — laser_resurfacing_expert_testimony (`PRIMARY`)
+- **DON'T:** DO NOT pursue a facial laser-resurfacing malpractice, informed-consent, or failure-to-perform-agreed-services lawsuit without supporting expert medical testimony
+- **WHEN:** Litigating a dermatologic or cosmetic facial laser-resurfacing claim alleging undisclosed surgical risks, incomplete treatment, and breach of the standard of care
+- **WHY:** Even when a physician aborts portions of an agreed full-facial laser resurfacing intraoperatively over thin skin, allegations of inadequate risk disclosure, non-performance, and standard-of-care departure cannot reach a jury without expert medical testimony, resulting in summary judgment for the physician
+- **PROOF:** Beth McMichael v. Eli Howell, M.D., No. 2004-CA-01525-SCT (Miss. June 2, 2005) (summary judgment affirmed) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-059` — oculoplastic_non_examining_expert (`PRIMARY`)
+- **DON'T:** DO NOT rely on excluding an opposing oculoplastic surgery expert witness solely because that expert never personally examined the plaintiff
+- **WHEN:** Litigating or defending a medical malpractice trial over corrective eyelid ptosis surgery (such as a Fasanella-Servat procedure)
+- **WHY:** Trial courts may properly admit defense expert testimony evaluating surgical judgment and standard of care in a Fasanella-Servat ptosis repair without a personal physical examination of the patient, meaning an objection grounded solely in lack of examination fails on appeal
+- **PROOF:** Swink v. Cooper, 881 P.2d 1277 (Haw. Ct. App. 1994) (affirming admission of defense expert Dr. James Carraway's testimony) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-060` — state_hospital_ophthalmology_immunity (`PRIMARY`)
+- **DON'T:** DO NOT prosecute a pediatric ophthalmology malpractice or punitive-damages claim against a state-hospital physician without overcoming sovereign immunity
+- **WHEN:** Filing suit for alleged unnecessary or grossly negligent strabismus (esotropia) surgery performed by an ophthalmologist employed at a state medical center
+- **WHY:** Physicians practicing at state hospitals (such as the University of Mississippi Medical Center) are protected by sovereign immunity for clinical care within their state employment; even if a trial court denies summary judgment on claims of unnecessary cosmetic surgery and gross negligence, an appellate court will reverse and render final judgment for the physician
+- **PROOF:** The Estate of Samuel Johnson, M.D. v. Chatelain, 943 So. 2d 684 (Miss. 2006) (reversing denial of summary judgment) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-061` — ophthalmology_specialist_standard_of_care (`PRIMARY`)
+- **DON'T:** NEVER attempt to establish ophthalmology malpractice liability without affirmatively proving the standard of care practiced within the ophthalmology specialty
+- **WHEN:** Prosecuting a medical malpractice suit against an ophthalmologist for vision loss where the alleged negligence raises issues peculiar to ophthalmology
+- **WHY:** Under La. R.S. 9:2794(A)(1), whenever a defendant practices a medical specialty and the alleged acts involve specialty-specific judgment, the plaintiff bears the statutory burden of proving the degree of care ordinarily exercised within that exact specialty; failing that proof mandates dismissal with prejudice regardless of unilateral blindness
+- **PROOF:** McCarter v. Lawton, La. Ct. App. (July 21, 2010), applying La. R.S. 9:2794 and Pfiffner v. Correa, 643 So. 2d 1228 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-062` — blepharoplasty_lagophthalmos_disclosure (`PRIMARY`)
+- **DON'T:** NEVER perform bilateral blepharoplasty excising upper and lower eyelid skin, tissue, and fat without disclosing lagophthalmos risk and assessing postoperative lid closure
+- **WHEN:** Performing bilateral cosmetic or corrective blepharoplasty and conducting early postoperative follow-up examinations
+- **WHY:** Excising excess skin, tissue, and fat from both upper and lower eyelids can prevent complete eyelid closure (lagophthalmos) and trigger upper-lid spasms upon attempted closure, forcing the patient to tape eyelids shut to sleep; omitting lagophthalmos from preoperative risk disclosure or missing postoperative closure complaints drives severe malpractice liability
+- **PROOF:** Cline v. William H. Friedman & Associates, Inc., 882 S.W.2d 754 (Mo. Ct. App. 1994) ($536,750 trial judgment after post-blepharoplasty lagophthalmos) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-063` — optometric_elevated_iop_referral (`PRIMARY`)
+- **DON'T:** NEVER leave a patient with above-normal intraocular pressure on a routine multi-year optometric checkup cycle without immediate ophthalmologist referral or early repeat glaucoma testing
+- **WHEN:** Conducting a routine periodic optometric eye examination (such as an employer-sponsored biennial exam) that detects intraocular pressure beyond the normal range
+- **WHY:** Intraocular pressure beyond the normal range is a clinical warning sign of glaucoma; failing to refer the patient to an ophthalmologist or schedule an early repeat pressure test leaves glaucoma undiagnosed and untreated across the multi-year recall gap, allowing progression to severe glaucoma
+- **PROOF:** Morgan v. Taylor, 434 Mich. 180, 451 N.W.2d 852 (Mich. 1990) (elevated IOP noted March 7, 1981 without referral; severe glaucoma found Aug. 18, 1983) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-064` — optometry_continuing_service_limitations (`PRIMARY`)
+- **DON'T:** DO NOT assume a two-year medical-malpractice statute of limitations bars a missed-glaucoma-referral claim merely because over two years passed between routine biennial eye exams
+- **WHEN:** Evaluating statute-of-limitations accrual for an optometry malpractice claim under a 'discontinues treating or otherwise serving' statute when exams recur under an ongoing optical plan
+- **WHY:** Where a patient receives recurring routine eye examinations every two years from the same optical-services provider under a continuing group contract, the provider may not have 'discontinued treating or otherwise serving' the patient after the missed-referral exam, causing an appellate reversal of a limitations dismissal
+- **PROOF:** Morgan v. Taylor, 434 Mich. 180, 451 N.W.2d 852 (Mich. 1990) (reversing Court of Appeals limitations bar) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-065` — lasik_appeal_evidentiary_transcripts (`PRIMARY`)
+- **DON'T:** NEVER appeal a LASIK malpractice defense verdict based on improper closing remarks by opposing counsel without including the full evidentiary trial transcripts in the appellate record
+- **WHEN:** Seeking a new trial on appeal after an adverse jury verdict in an ophthalmology/LASIK malpractice case based on improper defense summation or brief jury deliberations
+- **WHY:** Even when an appellate court agrees that defense counsel's closing remarks were improper, the absence of trial transcripts covering the evidentiary record prevents the court from weighing the relative strengths of both sides' cases to find prejudicial error, and short jury deliberations alone do not prove manifest injustice
+- **PROOF:** Forrestt v. Koch, 122 Conn. App. 99, 996 A.2d 1236 (Conn. App. Ct. 2010) (affirming defense verdict for ophthalmologist Paul S. Koch) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-066` — post_cataract_infection_rule213_disclosure (`PRIMARY`)
+- **DON'T:** DO NOT withhold blood-test diagnostic or causation opinions from pretrial discovery disclosures expecting to introduce them at a post-cataract-infection malpractice trial
+- **WHEN:** Preparing medical expert or laboratory-test evidence for trial in an Illinois medical negligence suit over delayed diagnosis of post-cataract-surgery eye infection
+- **WHY:** Under Illinois Supreme Court Rule 213 (134 Ill. 2d R. 213), opinions not disclosed in pretrial discovery are barred at trial; failing to disclose opinions derived from the patient's blood tests results in exclusion of that evidence and affirmance of a defense verdict
+- **PROOF:** Kotvan v. Kirk, 321 Ill. App. 3d 733, 747 N.E.2d 1045 (Ill. App. Ct. 2001) (upholding Rule 213 bar on undisclosed blood-test opinions) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-067` — ophthalmology_malpractice_procedure (`PRIMARY`)
+- **DON'T:** DO NOT withhold or delay filing formal Pa.R.C.P. 1042.3(a) certificates of merit beyond 60 days after filing a cataract malpractice complaint (or omit a Rule 1042.3(d) extension motion) merely because an ophthalmologist's supporting expert report was already obtained pre-suit.
+- **WHEN:** When prosecuting a Pennsylvania ophthalmology malpractice action (e.g., visual acuity loss following cataract surgery) drafted with a pre-suit specialist expert report.
+- **WHY:** Possessing an unfiled ophthalmologist expert report does not satisfy Pa.R.C.P. 1042.3(a); once the 60-day window expires without a certificate of merit or a Rule 1042.3(d) extension motion, defendants can immediately enter a Rule 1042.6 praecipe for judgment of non pros, forcing costly equitable open/strike litigation and interlocutory appellate delays.
+- **PROOF:** Czerniak v. Longshore (Bucks County Court of Common Pleas, July 25, 2007): plaintiff drafted complaint with Dr. John Lombardo's ophthalmology expert report after May 16, 2003 cataract visual-acuity loss, missed the 60-day Pa.R.C.P. 1042.3(a)/(d) deadline, and suffered a July 25, 2005 Pa.R.C.P. 1042.6 judgment of non pros by Doylestown Surgery Center. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-068` — cataract_surgery_consent_indication (`PRIMARY`)
+- **DON'T:** DO NOT rely on defensible intra-operative surgical execution alone to insulate an ophthalmologist from cataract malpractice liability when recommending elective cataract extraction at a routine annual checkup.
+- **WHEN:** When a long-term treating ophthalmologist recommends cataract surgery at an annual exam and intra-operative nuclear dislodgement into the vitreous leads to failed debris removal and total monocular vision loss.
+- **WHY:** Negligent surgical recommendation and lack of informed consent are legally severable from intra-operative technical negligence; even after a jury returns a defense verdict on all counts, a trial justice can uphold the verdict on surgical performance while granting a new trial on negligent recommendation and lack of informed consent.
+- **PROOF:** Kenny v. Wepman, 753 A.2d 924 (R.I. June 19, 2000): after August 24, 1995 cataract surgery caused nuclear debris to dislodge into the vitreous and total left-eye vision loss, the jury found for Barry Wepman, M.D., but the trial justice granted a new trial on negligent recommendation of surgery and lack of informed consent. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-069` — optometry_eighth_amendment_liability (`PRIMARY`)
+- **DON'T:** NEVER expect an Eighth Amendment § 1983 deliberate-indifference claim against a prison optometrist (O.D.) or physician (M.D.) to survive summary judgment without affirmative evidence of the clinician's subjective knowledge of the serious medical condition.
+- **WHEN:** When litigating or evaluating a constitutional § 1983 deliberate-indifference claim against correctional eye-care or medical clinicians (M.D./O.D.) for an inmate's unaddressed medical condition.
+- **WHY:** Under Eighth Amendment deliberate-indifference doctrine, objective seriousness or a missed clinical diagnosis is legally insufficient by itself; without record evidence that the treating M.D. or O.D. subjectively knew about the serious medical condition, summary judgment for the clinicians is affirmed.
+- **PROOF:** Richard S. Johnson v. Moises Quinones, M.D.; Joseph Morris, O.D., 145 F.3d 164 (4th Cir. May 12, 1998): Fourth Circuit affirmed summary judgment for the prison physician and optometrist because inmate Johnson produced no evidence that the doctors subjectively knew about his serious medical condition. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CLIN-070` — implant_shelf_life_compliance (`PRIMARY`)
+- **DON'T:** NEVER install an endosseous dental implant past its labeled expiration date, even when intraoral primary stability reaches 35 N.cm.
+- **WHEN:** During surgical placement when stock inspection shows an expired package date, even in Bone Type II sites yielding normal primary stability.
+- **WHY:** Out-of-date packaging and surface integrity compromise biological integration regardless of mechanical tightness; achieving 35 N.cm primary stability did not prevent complete non-osseointegration within 1 month.
+- **PROOF:** FDA MAUDE 3008261720-2020-02045: Neodent endosseous implant installed after expiration date in Bone Type II with 35 N.cm primary stability suffered non-osseointegration at ~1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000370))
+
+### `CLIN-071` — implant_bone_quality_selection (`PRIMARY`)
+- **DON'T:** DO NOT select an implant design unindicated for Bone Type II simply because the fixture achieves 45 N.cm of primary stability at seating.
+- **WHEN:** When choosing an endosseous dental implant geometry for a dense Bone Type II osteotomy such as anterior region FDI 21.
+- **WHY:** High mechanical insertion torque (45 N.cm) masks the mismatch between the implant macro-design and dense Type II bone physiology, resulting in early biological non-osseointegration within 1 month.
+- **PROOF:** FDA MAUDE 3008261720-2020-02130: Neodent implant of unrecommended design for Bone Type II at FDI 21 reached 45 N.cm primary stability yet failed osseointegration at 1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000592))
+
+### `CLIN-072` — dense_bone_drill_protocol (`PRIMARY`)
+- **DON'T:** NEVER deviate from the manufacturer-recommended drill sequence in Bone Type II, even if the altered osteotomy yields 40 N.cm primary stability.
+- **WHEN:** During osteotomy preparation in dense Bone Type II posterior sites (e.g., FDI 36) where clinicians modify drill order to gain insertion torque.
+- **WHY:** An off-protocol drill sequence in dense Type II bone generates deceptive 40 N.cm mechanical stability while impairing osteotomy-to-fixture healing mechanics, causing non-osseointegration within 1 month.
+- **PROOF:** FDA MAUDE 3008261720-2020-02125: Neodent implant placed at FDI 36 in Bone Type II using a non-recommended drill sequence achieved 40 N.cm primary stability but failed osseointegration at 1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000628))
+
+### `CLIN-073` — soft_bone_drill_protocol (`PRIMARY`)
+- **DON'T:** DO NOT substitute an off-protocol drill sequence in Bone Type III sites to force 40 N.cm primary stability at premolar regions like FDI 34.
+- **WHEN:** During osteotomy preparation in lower-density Bone Type III sites (e.g., FDI 34) when attempting to boost mechanical fixation via non-standard drilling.
+- **WHY:** Although 40 N.cm mechanical stability is initially recorded, deviating from the calibrated drill sequence in softer Type III bone prevents durable secondary integration and leads to non-osseointegration by ~3 months.
+- **PROOF:** FDA MAUDE 3008261720-2020-02119: Neodent implant at FDI 34 in Bone Type III placed with a non-recommended drill sequence reached 40 N.cm primary stability but failed osseointegration at almost 3 months. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000781))
+
+### `CLIN-074` — primary_stability_grafting (`PRIMARY`)
+- **DON'T:** DO NOT rely on simultaneous bone grafting to compensate for marginal 25 N.cm primary stability in Bone Type II molar sites like #3.
+- **WHEN:** When placing an endosseous implant into a Bone Type II molar site (#3) alongside a bone graft and primary stability measures only 25 N.cm.
+- **WHY:** Particulate bone grafting cannot rescue insufficient 25 N.cm initial mechanical fixation during early healing in molar sites, leading to non-osseointegration at 3 months and 16 days.
+- **PROOF:** FDA MAUDE 3008261720-2020-02282: Neodent implant installed in region #3 (Bone Type II) with bone graft placement and 25 N.cm primary stability exhibited non-osseointegration at 3 months and 16 days. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000498))
+
+### `CLIN-075` — site_bone_volume_assessment (`PRIMARY`)
+- **DON'T:** DO NOT attempt final implant placement in deficient anterior sites such as site 7 lacking sufficient bone volume without staging grafting first.
+- **WHEN:** When preparing to insert a dental implant into an anterior site (e.g., site 7) where bone volume is insufficient for primary stability.
+- **WHY:** Inadequate host bone volume prevents achieving primary mechanical stability at installation, forcing immediate surgical abandonment, implant removal, and delayed site grafting for a second-stage procedure.
+- **PROOF:** FDA MAUDE 0001038806-2020-00738: Biomet 3i dental implant could not be placed in site 7 due to insufficient bone, forcing intraoperative removal and site grafting for future placement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000750))
+
+### `CLIN-076` — implant_driver_interface (`PRIMARY`)
+- **DON'T:** NEVER continue applying rotational torque through an internal-hex dental implant once driver slippage or rounding begins at sites like site 15.
+- **WHEN:** During surgical seating or torque tightening of an internal-hex implant (e.g., Zimmer Dental at site 15) when interface engagement degrades.
+- **WHY:** Rounding and stripping the internal hex destroys the mechanical drive geometry needed to seat or retrieve the fixture cleanly, forcing invasive explantation that damages the implant and necessitates bone grafting.
+- **PROOF:** FDA MAUDE 0002023141-2020-00814: Zimmer Dental implant at site 15 suffered a confirmed stripped/rounded internal hex, requiring traumatic removal that heavily modified the fixture and site grafting. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000785))
+
+### `CLIN-077` — implant_lot_fracture_quarantine (`PRIMARY`)
+- **DON'T:** DO NOT continue using remaining implants from a manufacturing lot that has an existing confirmed fixture fracture complaint at sites like site 20.
+- **WHEN:** When managing surgical implant inventory or investigating a severe structural fixture fracture where complaint history shows another fracture in the same lot.
+- **WHY:** Deploying fixtures from a lot with confirmed fracture malfunctions risks catastrophic in-situ implant fracture, requiring surgical explantation with adhered bone, site grafting, and an additional patient procedure.
+- **PROOF:** FDA MAUDE 0002023141-2020-00813: Zimmer Dental implant at site 20 was removed due to severe fracture (confirmed malfunction, 1 other fracture complaint on same lot), requiring grafting and re-operation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000704))
+
+### `CLIN-078` — acute_peri_implant_infection (`PRIMARY`)
+- **DON'T:** DO NOT dismiss early post-operative local infection at sites like ADA 26 during week 1, as it drives non-osseointegration within 7 days.
+- **WHEN:** During the immediate 7-day post-operative window after endosseous dental implant installation at sites such as ADA 26.
+- **WHY:** Acute surgical-site bacterial contamination triggers rapid local infection that destroys early peri-implant bone healing before biological attachment forms, causing complete non-osseointegration within 7 days.
+- **PROOF:** FDA MAUDE 3008261720-2020-02057: Neodent implant installed at intraoral region ADA 26 developed local infection and non-osseointegration just 7 days post-installation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000446))
+
+### `CLIN-079` — delayed_peri_implant_infection (`PRIMARY`)
+- **DON'T:** DO NOT treat endosseous implants past the 6-month healing window as immune to infection-driven osseointegration loss at sites like ADA 26.
+- **WHEN:** Beyond 6 months post-installation (specifically 6 months and 13 days) if localized infection develops around an endosseous dental implant.
+- **WHY:** Even after surviving the initial multi-month healing phase, localized peri-implant infection degrades bone-to-implant contact and forces late loss of osseointegration past the 6-month mark.
+- **PROOF:** FDA MAUDE 3008261720-2020-02052: Neodent implant at ADA 26 experienced local infection and loss of osseointegration 6 months and 13 days after installation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000393))
+
+### `CLIN-080` — long_term_type_iii_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT end longitudinal stability monitoring at 1 year for dental implants placed in Bone Type III sites such as ADA 20.
+- **WHEN:** During multi-year follow-up approaching 2 years after implant placement in lower-density Bone Type III patients.
+- **WHY:** Lower-density Type III bone remains susceptible to late structural breakdown under cumulative functional load, producing delayed loss of osseointegration nearly 2 years after apparently successful placement.
+- **PROOF:** FDA MAUDE 3008261720-2020-02095: Neodent implant installed in intraoral region ADA 20 in a patient with Bone Type III suffered loss of osseointegration almost 2 years post-installation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000568))
+
+### `CLIN-081` — postmarket_device_traceability (`PRIMARY`)
+- **DON'T:** NEVER return an explanted implant for warranty or MDR analysis without verifying the physical item matches the guarantee form's reported item and lot.
+- **WHEN:** When a dental clinic ships a failed explanted fixture back to the manufacturer alongside a product warranty or complaint form for lot evaluation.
+- **WHY:** A mismatch between the returned physical implant and the catalog/lot entry on the complaint form invalidates lot-level traceability, causing the manufacturer to discard the lot number from production-record investigation.
+- **PROOF:** FDA MAUDE 3008261720-2020-02122: Explanted item received by Neodent differed from the item listed on the complainant's guarantee form, forcing the manufacturer to exclude the lot number from evaluation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000745))
+
+### `CLIN-082` — phakic_iol_undersized_low_vault (`PRIMARY`)
+- **DON'T:** DO NOT retain an undersized 12.1 mm phakic implantable collamer lens (ICL) once postoperative low vault is identified.
+- **WHEN:** Implanting a posterior-chamber phakic ICL (e.g., 12.1 mm VICMO12.1, -11.00 D) in high myopia.
+- **WHY:** An insufficient overall lens length relative to posterior-chamber width produces inadequate vaulting over the crystalline lens, creating persistent anterior-segment clearance failure that does not self-correct over months and requires surgical explantation and exchange for a longer-length ICL.
+- **PROOF:** FDA MAUDE 2023826-2020-00991: a 12.1 mm STAAR VICMO12.1 (-11.00 D) ICL implanted in OD developed low vault and required surgical exchange for a longer-length lens the following year to resolve the problem. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001067))
+
+### `CLIN-083` — phakic_toric_iol_oversized_excessive_vault (`PRIMARY`)
+- **DON'T:** DO NOT leave an oversized 12.6 mm phakic toric ICL in situ when excessive vault develops postoperatively.
+- **WHEN:** Implanting a toric posterior-chamber phakic ICL (e.g., 12.6 mm VTICMO12.6, -7.5/1.5/093) for myopic astigmatism.
+- **WHY:** Excessive overall lens diameter relative to the patient's posterior-chamber anatomy bows the collamer optic forward into an excessively high vault, risking anterior-chamber crowding and requiring complete explantation and replacement with a shorter-length toric ICL rather than conservative observation.
+- **PROOF:** FDA MAUDE 2023826-2020-00992: a 12.6 mm STAAR VTICMO12.6 (-7.5/1.5/093) toric ICL implanted in OS produced excessive vault and required surgical exchange for a shorter-length lens to resolve. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001301))
+
+### `CLIN-084` — lasik_flap_striae_postop_repositioning (`PRIMARY`)
+- **DON'T:** NEVER assume pre-procedure excimer laser verification guarantees flap integrity, and DO NOT delay lifting and stretching when POD-1 flap striae appear.
+- **WHEN:** Post-LASIK Day-1 examination after treatment on a verified powered surgical laser (e.g., Wavelight GmbH).
+- **WHY:** Corneal flap striae are mechanical flap-repositioning failures independent of laser beam calibration or DHR conformance; leaving striae unaddressed lets epithelial remodeling lock in optical wrinkles, forcing early flap lift and stretching (POD 2) and coinciding with severe dry eye by POD 12 requiring cyclosporine and hourly tears.
+- **PROOF:** FDA MAUDE 3003288808-2020-00323: despite pre-treatment Wavelight laser verification, the right eye developed flap striae on Day 1 requiring surgical flap lift and stretching on Day 2, followed by Day-12 dry eyes treated with cyclosporine BID and hourly preservative-free tears. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001421))
+
+### `CLIN-085` — lasik_fellow_eye_severe_dry_eye (`PRIMARY`)
+- **DON'T:** DO NOT withhold aggressive dry-eye prophylaxis in a LASIK fellow eye merely because the laser passed daily verification and no flap striae occurred.
+- **WHEN:** Bilateral LASIK postoperative recovery around Day 12 following verified excimer laser ablation.
+- **WHY:** Even when laser calibration and technical service checks show zero abnormalities and no mechanical flap striae are reported in that eye, corneal denervation and tear-film disruption from bilateral ablation can trigger acute dry eye by POD 12 requiring immunomodulatory cyclosporine emulsion and hourly preservative-free lubrication.
+- **PROOF:** FDA MAUDE 3003288808-2020-00324: after verified Wavelight LASIK treatment without reported flap striae in OS, the patient developed dry eyes 12 days post-op requiring cyclosporine ophthalmic emulsion BID and hourly preservative-free artificial tears. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001416))
+
+### `CLIN-086` — dental_implant_carrier_release_binding (`PRIMARY`)
+- **DON'T:** DO NOT seat a mounted tapered screw-vent implant without checking carrier-implant torque and axial alignment to prevent intra-op mount lockup.
+- **WHEN:** Installing a tapered screw-vent dental implant with an attached carrier/mount in moderate Type II bone (e.g., site #14).
+- **WHY:** A mount-implant interface that engages and disengages normally on the bench can bind clinically under insertion torque or off-axis seating in Type II bone; failure of the carrier to release forces immediate implant removal, aborts the surgery, and requires scheduling a repeat placement appointment.
+- **PROOF:** FDA MAUDE 0002023141-2020-00817: a Zimmer Tapered Screw-Vent implant (TSVTWB8) mount failed to release at tooth site #14 in Type II bone, forcing a second appointment for re-placement even though returned hardware passed functional disengagement testing. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001358))
+
+### `CLIN-087` — dental_implant_drill_sequence_type2_bone (`PRIMARY`)
+- **DON'T:** NEVER equate 45 N·cm primary insertion torque in Type II bone with a forgiving osteotomy when deviating from the manufacturer's drill sequence.
+- **WHEN:** Preparing an endosseous dental implant osteotomy in favorable Type II bone using a modified or non-recommended drill sequence.
+- **WHY:** High primary stability (45 N·cm) achieved with an off-protocol drill sequence gives false intraoperative reassurance while inducing excessive interfacial compression, microfracture, or mismatched bone-to-implant contact along the osteotomy wall, culminating in early non-osseointegration within roughly 1 month.
+- **PROOF:** FDA MAUDE 3008261720-2020-02112 (corroborated by 3008261720-2020-02108 and 3008261720-2020-02117): Neodent implants placed in Type II bone with 45 N·cm primary stability using a non-recommended drill sequence failed osseointegration at ~1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001094))
+
+### `CLIN-088` — dental_implant_thermal_osteonecrosis_type1 (`PRIMARY`)
+- **DON'T:** NEVER skip or alter the recommended stepped osteotomy drill sequence in dense cortical Type I bone (e.g., mandibular molar #30).
+- **WHEN:** Drilling dense Type I cortical bone in mandibular posterior sites (#30) prior to endosseous implant placement.
+- **WHY:** Dense, poorly vascularized Type I bone generates high frictional heat during non-standard drill sequencing; even when 40 N·cm primary stability is attained, intra-operative bone overheating causes thermal osteonecrosis of the osteotomy rim and rapid non-osseointegration within 1 month.
+- **PROOF:** FDA MAUDE 3008261720-2020-02079: at region #30 in Type I bone, a non-recommended drill sequence caused bone overheating despite 40 N·cm primary stability, resulting in non-osseointegration at ~1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001952))
+
+### `CLIN-089` — dental_implant_immediate_type1_late_loss (`PRIMARY`)
+- **DON'T:** DO NOT combine immediate implant placement in Type I bone with an off-protocol drill sequence, even when 50 N·cm primary stability is achieved.
+- **WHEN:** Performing immediate endosseous implant placement in dense Type I cortical bone with high insertion torque (50 N·cm).
+- **WHY:** High initial mechanical lock-in (50 N·cm) in immediate Type I sockets prepared with an altered drill sequence does not guarantee durable biological integration; cortical remodeling around a compromised osteotomy bed can culminate in delayed loss of osseointegration years after installation.
+- **PROOF:** FDA MAUDE 3008261720-2020-02090: an immediate Neodent implant placed in Type I bone with 50 N·cm primary stability using a non-recommended drill sequence suffered late loss of osseointegration 6 years post-installation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001842))
+
+### `CLIN-090` — dental_implant_explant_lot_traceability (`PRIMARY`)
+- **DON'T:** NEVER submit a returned explanted dental implant whose physical identity mismatches the item and lot logged on the complaint/guarantee form.
+- **WHEN:** Documenting and returning a failed dental implant to the manufacturer for MDR and guarantee root-cause investigation.
+- **WHY:** When the returned implant does not match the item declared on the guarantee form, the manufacturer explicitly excludes the reported lot number from DHR review, blinding post-market surveillance to real batch defects or recall signals.
+- **PROOF:** FDA MAUDE 3008261720-2020-02090: Neodent evaluation found the returned item differed from the item reported on the complainant's guarantee form, causing the lot number to be excluded from investigation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001842))
+
+### `CLIN-091` — dental_implant_immediate_type1_late_fracture (`PRIMARY`)
+- **DON'T:** DO NOT assume immediate implant placement in dense Type I mandibular premolar bone (FDI 34) with 40 N·cm stability protects against late fixture fracture.
+- **WHEN:** Immediate endosseous implant placement in dense Type I mandibular premolar sites (FDI 34) achieving 40 N·cm primary stability.
+- **WHY:** Rigid cortical anchorage in Type I bone combined with post-extraction socket geometry and cyclic occlusal loading concentrates bending stress at the implant collar/body over time, leading to structural metal fatigue and catastrophic fixture fracture years after initial integration.
+- **PROOF:** FDA MAUDE 3008261720-2020-02087: an immediate Neodent implant placed at FDI 34 in Type I bone with 40 N·cm primary stability fractured nearly 4 years post-installation. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001782))
+
+### `CLIN-092` — dental_implant_type4_intraop_stability_abort (`PRIMARY`)
+- **DON'T:** NEVER proceed to final implant seating in insufficient Type IV bone without confirming adequate bone quality/quantity and primary stability.
+- **WHEN:** Installing an endosseous dental implant in a site presenting compromised bone quality and quantity (Bone Type IV).
+- **WHY:** Thin cortical plates and sparse trabecular architecture in Type IV bone cannot mechanically engage standard implant threads during seating, causing immediate rotational or axial instability that forces intraoperative removal and abandonment of the implant.
+- **PROOF:** FDA MAUDE 3008261720-2020-02093: the dentist had to remove the Neodent implant during installation surgery because insufficient bone quality/quantity (Type IV bone) prevented achieving primary stability. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001886))
+
+### `CLIN-093` — dental_implant_low_torque_type4_grafted_maxilla (`PRIMARY`)
+- **DON'T:** DO NOT leave a maxillary molar (#3) implant in place with only 15 N·cm primary stability in grafted Type IV bone expecting bone grafting to rescue integration.
+- **WHEN:** Simultaneous implant placement and bone grafting in insufficient Type IV posterior maxillary bone (tooth #3) yielding <= 15 N·cm insertion torque.
+- **WHY:** A particulate or simultaneous bone graft provides no initial mechanical stabilization in porous Type IV maxillary bone; at 15 N·cm insertion torque, physiological micromotion disrupts both graft maturation and osteogenesis on the implant surface, ending in non-osseointegration by 6 months.
+- **PROOF:** FDA MAUDE 3008261720-2020-02076: a Neodent implant placed at region #3 with Type IV bone, bone graft, and 15 N·cm primary stability exhibited non-osseointegration at nearly 6 months. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10001991))
+
+### `CLIN-094` — dental_implant_bone_type_selection (`PRIMARY`)
+- **DON'T:** NEVER equate high insertion torque (e.g., 45 N.cm) with osseointegration safety when placing an implant design not indicated for Bone Type I.
+- **WHEN:** Placing endosseous dental implants in dense cortical Bone Type I (e.g., mandibular site #19) during osteotomy seating.
+- **WHY:** Dense Type I cortical bone has sparse vascularity and low compliance; driving an unindicated thread/macro geometry to 45 N.cm crushes osteocytes and compresses cortical capillaries, producing localized avascular necrosis and early non-osseointegration within 1 month despite strong initial mechanical lock.
+- **PROOF:** FDA MAUDE 3008261720-2020-02073 (Neodent - JJGC S.A. endosseous dental implant): installed in intraoral region #19 in a patient with Bone Type I using an implant design not recommended for that bone quality; despite achieving 45 N.cm primary stability, non-osseointegration occurred 1 month post-insertion. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002017))
+
+### `CLIN-095` — osteotomy_thermal_control (`PRIMARY`)
+- **DON'T:** NEVER drill an osteotomy or seat an endosseous dental implant without thermal control and irrigation sufficient to prevent bone overheating.
+- **WHEN:** Preparing implant osteotomies and inserting fixtures into dense bone prior to the 2-month osseointegration healing phase.
+- **WHY:** Frictional heat during drilling or high-resistance insertion denatures bone collagen and induces thermal osteonecrosis along the osteotomy walls, triggering persistent postoperative pain, fibrous encapsulation instead of bone apposition, and pre-loading non-osseointegration within 2 months.
+- **PROOF:** FDA MAUDE 3008261720-2020-02183 (JJGC S.A. endosseous dental implant): surgery in region 27# / FDI 43 had documented bone overheating, resulting in patient pain and verified non-osseointegration almost 2 months after placement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002133))
+
+### `CLIN-096` — implant_lot_traceability (`PRIMARY`)
+- **DON'T:** NEVER place or explant an endosseous dental implant without preserving verified batch/lot identification and returning the failed device.
+- **WHEN:** Performing dental implant surgery or managing early pre-loading failures (e.g., immediate extraction-site mobility) requiring complaint investigation.
+- **WHY:** Missing batch numbers and unreturned explants prevent manufacturer quality systems from distinguishing lot-specific surface or sterilization defects from surgical site failures, leaving potentially defective inventory untracked and blocking definitive root-cause closure.
+- **PROOF:** FDA MAUDE 3008261720-2020-02181 (JJGC S.A. endosseous dental implant): immediate extraction-site placement failed with mobility and verified non-osseointegration, but the batch number could not be verified due to incomplete or missing information and/or product from the customer. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002164))
+
+### `CLIN-097` — immediate_extraction_implant_loading (`PRIMARY`)
+- **DON'T:** DO NOT rely on favorable Bone Type II classification to guarantee pre-loading stability or osseointegration in an immediate extraction site.
+- **WHEN:** Inserting endosseous dental implants directly into fresh extraction sockets in Bone Type II patients during the 4-month pre-loading healing period.
+- **WHY:** Immediate extraction sockets contain coronal jump gaps, irregular socket walls, and active bundle-bone resorption that undermine uniform bone-to-implant contact; even in healthy Type II bone, micromotion or incomplete socket fill leads to silent fibrous encapsulation and mobility by 4 months.
+- **PROOF:** FDA MAUDE 3008261720-2020-02176 (JJGC S.A. endosseous dental implant): immediate implant placed into an extraction site in a patient with Bone Type II exhibited mobility and verified non-osseointegration 4 months post-insertion before occlusal loading. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002187))
+
+### `CLIN-098` — phakic_icl_sizing_vault (`PRIMARY`)
+- **DON'T:** NEVER undersize a phakic toric Collamer intraocular lens (e.g., 12.6 mm VTICM5_12.6) when sulcus sizing indicates a longer lens length.
+- **WHEN:** Selecting phakic toric ICL length for high-myopia astigmatism corrections (e.g., -10.5 D sphere / 1.5 D cylinder) intended for multi-year intraocular stability.
+- **WHY:** Insufficient overall lens length reduces outward haptic compression in the ciliary sulcus; over years of physiological sulcus and crystalline-lens adaptation, central vault drops progressively toward the natural lens and effective lens position shifts, inducing refractive drift that requires surgical exchange to a longer lens.
+- **PROOF:** FDA MAUDE 2023826-2020-00994 (STAAR Surgical phakic toric ICL VTICM5_12.6, -10.5/1.5/49 OD): implanted in 2017 and required surgical exchange in 2020 due to low vault and refractive change over time; replacing it with a longer-length lens resolved the problem. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002296))
+
+### `CLIN-099` — phakic_icl_explantation_handling (`PRIMARY`)
+- **DON'T:** DO NOT extract or handle a phakic Collamer intraocular lens with direct footplate traction through a tight incision during lens exchange.
+- **WHEN:** Explanting a chronically seated phakic toric ICL (e.g., 3 years post-implant) for low vault and packaging it in a moist micro-centrifuge vial for evaluation.
+- **WHY:** Hydrated Collamer haptics have low tensile tear strength compared to rigid PMMA loops; pulling an anchored or flexed footplate through an undersized incision or clamping it directly with forceps shears the haptic, risking retained intraocular polymer fragments and confounding post-market device inspection.
+- **PROOF:** FDA MAUDE 2023826-2020-00994 (STAAR Surgical phakic toric ICL VTICM5_12.6 OD): explanted ~3 years post-implantation for low vault and refractive change and returned in a micro-centrifuge vial with moisture; manufacturer visual inspection revealed a torn haptic. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002296))
+
+### `CLIN-100` — phakic_icl_long_term_surveillance (`PRIMARY`)
+- **DON'T:** DO NOT stop monitoring vault and refraction after the early postoperative period in eyes with structurally intact phakic toric ICLs.
+- **WHEN:** Managing high-myopia astigmatism patients (e.g., -11.5 D / 1.0 D / 18 deg) implanted with 12.6 mm phakic Collamer lenses beyond 2 to 3 years post-op.
+- **WHY:** Even without any structural damage or manufacturing defect in the Collamer optic or haptics, multi-year anatomical remodeling and borderline sizing cause progressive vault collapse and gradual refractive change over ~3 years, requiring delayed surgical lens upsizing.
+- **PROOF:** FDA MAUDE 2023826-2020-00995 (STAAR Surgical phakic toric ICL VTICM5_12.6, -11.5/1.0/18 OS): implanted in 2017 and exchanged in 2020 for a longer-length lens due to low vault and refractive change over time, despite returned lens showing zero visible structural damage. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002391))
+
+### `CLIN-101` — posterior_mandible_bone_density (`PRIMARY`)
+- **DON'T:** DO NOT assume mandibular first molar (#30) sites possess dense cortical bone without adjusting implant protocols and healing timelines for Bone Type III.
+- **WHEN:** Installing endosseous dental implants in posterior mandibular region #30 when site bone quality is Bone Type III over a 3-month healing interval.
+- **WHY:** Low-density trabecular Bone Type III in the posterior mandible offers lower initial mechanical interlocking and sparser osteoconductive scaffolding than Type I/II cortex, causing standard 3-month integration milestones to fail via non-osseointegration before loading.
+- **PROOF:** FDA MAUDE 3008261720-2020-02105 (Neodent - JJGC S.A. endosseous dental implant): installed in intraoral region #30 in a patient presenting Bone Type III, resulting in verified non-osseointegration 3 months post-insertion. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002499))
+
+### `CLIN-102` — implant_bone_coverage_and_augmentation (`PRIMARY`)
+- **DON'T:** NEVER leave any portion of an endosseous dental implant surface exposed outside bone at closure in an augmented or bone-deficient site.
+- **WHEN:** Placing dental implants in sites with inadequate bone quality/quantity and prior bone augmentation (e.g., mandibular premolar ADA #20).
+- **WHY:** Micro-textured implant surfaces left uncovered by bone cannot osseointegrate and immediately become high-surface-area bacterial colonization traps adjacent to poorly vascularized graft bone, triggering rapid infection, peri-implantitis, mobility, and total failure within 1 month.
+- **PROOF:** FDA MAUDE 3008261720-2020-02171 (JJGC S.A. endosseous dental implant): inserted in ADA #20 with previous bone augmentation, inadequate bone quality/quantity, and implant surface not completely covered with bone; patient experienced infection, peri-implantitis, mobility, and non-osseointegration within 1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002529))
+
+### `CLIN-103` — peri_implantitis_patient_selection (`PRIMARY`)
+- **DON'T:** DO NOT proceed with implant placement into a previously augmented, bone-deficient ridge while the patient maintains only fair oral hygiene.
+- **WHEN:** Evaluating candidates for endosseous implant surgery in sites with inadequate bone quality/quantity following prior bone augmentation.
+- **WHY:** Fair oral hygiene sustains elevated peri-incisional biofilm burden; when paired with diminished vascularity and compromised volume in a previously augmented ridge, early bacterial ingress overwhelms local healing defenses and produces acute peri-implantitis, infection, mobility, and non-osseointegration in under 1 month.
+- **PROOF:** FDA MAUDE 3008261720-2020-02171 (JJGC S.A. endosseous dental implant): placed in ADA #20 in a patient with fair oral hygiene, inadequate bone quality/quantity, and prior bone augmentation; acute peri-implantitis, infection, mobility, and non-osseointegration were verified within ~1 month. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002529))
 
 ### `CLIN-001` — Aesthetic Dermatology & Facial Injections (`ENCYC`)
 - **DON'T:** NEVER inject hydrogel or pulverized-graft dermal fillers intravascularly or with pressure driving retrograde arterial flow in facial vascular territories.

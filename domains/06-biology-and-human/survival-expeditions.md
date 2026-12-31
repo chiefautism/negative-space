@@ -1,4 +1,4 @@
-# Survival & Extreme Environments (`101` constraints)
+# Survival & Extreme Environments (`129` constraints)
 
 > Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
@@ -479,7 +479,7 @@
 - **WHY:** Giardia duodenalis cysts survive for nearly three months in cold water; once ingested, they cause steatorrhea, abdominal pain, malabsorption, dehydration, and weight loss lasting 2–6+ weeks after a 1–3 week incubation.
 - **PROOF:** Global epidemiological records reporting ~280 million symptomatic giardiasis cases in 2013 (up to 7% infection rates in developed and 30% in developing regions) driven by fecal-oral contamination and ~3-month cyst persistence in cold water. ([source](https://en.wikipedia.org/wiki/Giardiasis))
 
-## Tier A — Empirical Failure Modes & Postmortems (14)
+## Tier A — Empirical Failure Modes & Postmortems (39)
 
 ### `SURV-044` — backcountry_water_treatment (`PRIMARY`)
 - **DON'T:** DO NOT boil cloudy or sediment-laden water without pre-filtering particulates through tightly-woven fabric or a pump filter
@@ -547,6 +547,156 @@
 - **WHY:** When border authorities require immediate removal (often the next day after airport detention), the airline places you on its first available flight back to origin and immediately bills you at walk-up removal rates—which can cost 10 times your original return ticket.
 - **PROOF:** Travel.SE question "Refused entry into Schengen after Ryanair checked passport": passenger held overnight in Kaunas airport and deported the next day to London was immediately charged 10x their original return ticket price by Ryanair. ([source](https://travel.stackexchange.com/questions/74295/refused-entry-into-schengen-after-ryanair-checked-passport-now-the-airline-want))
 
+### `SURV-102` — ice_water_rescue (`PRIMARY`)
+- **DON'T:** DO NOT enter ice-cold water to swim out and rescue a submerged victim before exhausting Talk, Reach, Throw, and Row options.
+- **WHEN:** When a hiking companion falls fully into an ice-cold still body of water such as a winter lake.
+- **WHY:** Entering frigid water yourself immediately exposes a second person to cold-water immersion and incapacitation, turning a single-victim emergency into a dual casualty when shore-based Talk, Reach (with a branch), Throw (rope or flotation device), Row, or Go-for-help options have not been exhausted in order.
+- **PROOF:** Public Safety Training Academy five-step water rescue sequence (Talk, Reach, Throw, Row, Go) cited in Outdoors SE Q1221 ([source](https://outdoors.stackexchange.com/questions/1221/falling-into-an-ice-cold-body-of-water))
+
+### `SURV-103` — hypothermia_field_monitoring (`PRIMARY`)
+- **DON'T:** DO NOT let a hypothermic casualty fall asleep while awaiting Search and Rescue or during field stabilization.
+- **WHEN:** When managing a conscious hypothermic patient in cold backcountry conditions, even when staying put for SAR evacuation.
+- **WHY:** Sleep reduces internal metabolic calorie burn and therefore decreases endogenous heat production when the casualty needs thermal output most, while loss of full consciousness prevents rescuers from reliably assessing neurological deterioration.
+- **PROOF:** Dr. Murray Hamlett cold-weather medicine lecture guidance cited in Outdoors SE Q3804 ([source](https://outdoors.stackexchange.com/questions/3804/is-it-ever-safe-to-let-a-hypothermic-person-sleep))
+
+### `SURV-104` — severe_hypothermia_handling (`PRIMARY`)
+- **DON'T:** DO NOT give hot fluids orally, attempt aggressive active rewarming, or force physical movement in a severely hypothermic casualty.
+- **WHEN:** When a casualty has progressed beyond mild/moderate shivering into severe hypothermia approaching semi-consciousness or unconsciousness.
+- **WHY:** Excessive movement in severe hypothermia precipitates physiological shock, while oral hot fluids or rapid non-gradual rewarming interventions used in mild cases become hazardous when the patient requires gradual stabilization and professional medical care.
+- **PROOF:** Outdoors SE Q245 severe hypothermia protocol ("Do not administer hot fluids... Do not make the patient move too much, or you will send the body into shock") ([source](https://outdoors.stackexchange.com/questions/245/how-should-i-treat-hypothermia))
+
+### `SURV-105` — cold_water_immersion (`PRIMARY`)
+- **DON'T:** DO NOT swim vigorously to stay warm after falling into cold water unless a shore, raft, or overturned boat is immediately reachable.
+- **WHEN:** When immersed in cold water beyond immediate reach of a dry exit or boat, particularly while wearing a life jacket.
+- **WHY:** Swimming diverts metabolic energy to locomotion and rapidly accelerates heat loss from arm and leg muscles into surrounding water despite creating a false sensation of warmth; once limb muscles cool and stiffen, swimming becomes impossible and survival time shrinks compared to remaining still in the Heat Escape Lessening Position.
+- **PROOF:** Marine cold-water immersion survival guidance and Heat Escape Lessening Position (HELP) physiology cited in Outdoors SE Q21529 ([source](https://outdoors.stackexchange.com/questions/21529/why-is-traditional-marine-advice-to-stay-still-rather-than-swim-vigorously-if))
+
+### `SURV-106` — hypothermia_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER rely on a standard drugstore oral thermometer to diagnose or rule out hypothermia in cold backcountry weather.
+- **WHEN:** When evaluating yourself or a partner for suspected early-stage hypothermia in freezing, windy outdoor conditions.
+- **WHY:** Most over-the-counter oral thermometers are inaccurate below 34.4 °C (93.9 °F), ambient cold chills the device and mouth, and local surface variations require a rectal, esophageal, or bladder probe—while individual baseline temperature differences make single readings inferior to observing clinical symptoms.
+- **PROOF:** Outdoors SE Q19896 field test at 30°F/0°C and 34.4 °C (93.9 °F) over-the-counter thermometer accuracy limit ([source](https://outdoors.stackexchange.com/questions/19896/using-a-thermometer-for-hypothermia-diagnosis-in-backcountry))
+
+### `SURV-107` — field_rewarming_packaging (`PRIMARY`)
+- **DON'T:** DO NOT default to stripping a victim and sharing one sleeping bag for body-to-body warming when insulation and heat packs are available.
+- **WHEN:** When packaging a wet hypothermic casualty in the field with access to a tarp, sleeping pads, multiple sleeping bags, and hot water bottles or heat pads.
+- **WHY:** Modern wilderness medicine replaced shared-bag body warming with a 1-person thermal burrito / hyper-wrap (tarp, 1–2 ground pads, 3 stacked sleeping bags, and non-scalding heat bottles at armpits, crotch, and feet), which blocks conductive ground heat loss and delivers sustained external heat without exposing a rescuer.
+- **PROOF:** Alpine Institute 1-person thermal burrito / hyper-wrap protocol cited in Outdoors SE Q1957 ([source](https://outdoors.stackexchange.com/questions/1957/preferred-way-to-wrap-someone-with-hypothermia))
+
+### `SURV-108` — hypothermia_neurovascular_failure (`PRIMARY`)
+- **DON'T:** NEVER assume a cold-exposed teammate who complains of overheating or starts removing layers is actually warming up or safe.
+- **WHEN:** During moderate-to-severe hypothermia in prolonged cold exposure or unplanned high-altitude bivouacs.
+- **WHY:** Sustained peripheral vasoconstriction eventually exhausts glucose energy stores in vascular smooth muscle, causing the constricted vessels to fatigue, relax, and vasodilate; warm core blood rushes to the extremities, creating an illusion of burning up ("paradoxical undressing") that causes the victim to shed clothing and accelerate fatal core cooling.
+- **PROOF:** Mount Everest Camp III–IV bivouac paradoxical undressing incident and vascular smooth-muscle fatigue mechanism in Outdoors SE Q6491 ([source](https://outdoors.stackexchange.com/questions/6491/is-paradoxical-undressing-a-stage-beyond-hypothermia))
+
+### `SURV-109` — post_immersion_dekit (`PRIMARY`)
+- **DON'T:** DO NOT strip wet clothing off an ice-water immersion victim while exposed to open wind, rain, or snow without shelter or a windbreak.
+- **WHEN:** Immediately after extracting a soaked survivor from icy water in windy, wet, or snowy conditions.
+- **WHY:** Stripping wet layers in direct wind and precipitation exposes wet skin to rapid convective and evaporative heat loss; mountain medicine guidance requires moving immediately to nearby shelter or forming a windbreak with teammates and backpacks before changing into dry clothes.
+- **PROOF:** Swiss Association for Mountain Medicine / Swiss Alpine Club post-immersion shelter-first protocol cited in Outdoors SE Q10484 ([source](https://outdoors.stackexchange.com/questions/10484/hypothermia-prevention-post-ice-water-fall))
+
+### `SURV-111` — hypothermia_environmental_triggers (`PRIMARY`)
+- **DON'T:** DO NOT dismiss hypothermia prevention or delay dry-layering merely because ambient air temperatures feel mild or above freezing.
+- **WHEN:** Whenever exposed in the wilderness with wet clothing and wind, regardless of mild ambient air temperatures.
+- **WHY:** The primary drivers of wilderness hypothermia are moisture and wind rather than sub-freezing air alone; failing to regulate moisture-retaining layers and stop immediately when wet and chilled allows insidious cooling to advance until cognitive judgment fails.
+- **PROOF:** Practitioner wet-and-wind hypothermia trigger rule ("wet and wind, doesn't matter how warm it is outside") in Outdoors SE Q19944 ([source](https://outdoors.stackexchange.com/questions/19944/self-diagnosis-of-hypothermia-onset))
+
+### `SURV-112` — severe_hypothermia_evacuation (`PRIMARY`)
+- **DON'T:** NEVER rely on body-to-body rewarming as a sufficient treatment for a moderately-to-severely hypothermic patient whose shivering has stopped.
+- **WHEN:** When a patient stops shivering after prior uncontrollable shivering, declines into stupor, and exhibits pale skin, blue lips, and weak pulse.
+- **WHY:** Once shivering ceases and responsiveness declines, the victim can no longer rewarm themselves through internal metabolic processes; skin-to-skin body heat is too weak to meaningfully rewarm significant hypothermia in the field and at best slows further cooling while immediate medical evacuation is arranged.
+- **PROOF:** Wilderness First Aid severity boundary for ceased shivering and body-to-body rewarming insufficiency in Outdoors SE Q3786 ([source](https://outdoors.stackexchange.com/questions/3786/can-body-to-body-rewarming-be-used-as-a-last-resort-treatment-of-hypothermia))
+
+### `SURV-113` — hypothermia_peripheral_handling (`PRIMARY`)
+- **DON'T:** DO NOT rub, vigorously massage, or roughly handle the arms and legs of a hypothermic casualty to warm them up.
+- **WHEN:** When administering emergency field care to a hypothermic victim while awaiting hospital evacuation.
+- **WHY:** Rough physical handling or rubbing the victim's cold arms and legs worsens their hypothermic condition instead of restoring safe warmth, whereas gentle handling, shelter, and insulating blankets prevent further heat loss until medical rewarming.
+- **PROOF:** GlobalAging hypothermia emergency handling warning ("do not handle the person roughly. Rubbing the person's arms and legs... can make the problem worse") in Outdoors SE Q4314 ([source](https://outdoors.stackexchange.com/questions/4314/recovering-from-hypothermia))
+
+### `SURV-114` — conductive_water_cooling (`PRIMARY`)
+- **DON'T:** NEVER equate moderately cool or 87°F (30°C) water exposure with safe 70°F (20°C) air thermal equilibrium during passive outdoor immersion.
+- **WHEN:** When entering outdoor lakes, streams, or cold pools at high altitude or cool temperatures without sustained vigorous activity.
+- **WHY:** Water conducts heat several hundred times faster than air, so even 87°F water cools a passive body faster than 70°F air (where heat loss roughly equals ~75 W generation); colder immersion rapidly induces peripheral vasoconstriction, loss of fine motor knot-tying ("fumbles"), and drunk-like cognitive failure ("mumbles").
+- **PROOF:** Water-vs-air thermal conductivity comparison (87°F pool water vs 70°F / 75 W air balance) and "stumbles, fumbles, mumbles" progression in Outdoors SE Q21366 ([source](https://outdoors.stackexchange.com/questions/21366/bathing-outdoors-in-low-temperature-high-altitude-environment))
+
+### `SURV-115` — post_disaster_river_crossing (`PRIMARY`)
+- **DON'T:** NEVER attempt to swim or paddle an inflatable or makeshift raft across a wide, deep winter river after a major earthquake destroys a bridge.
+- **WHEN:** When evacuating on foot across a ~300 m deep river in winter after a magnitude 7+ earthquake knocks out the local bridge.
+- **WHY:** In addition to lethal winter cold-water immersion, an earthquake strong enough to collapse a bridge turns even a calm river deadly via aftershock wave surges, heavy downstream rubble, potentially energized submerged bridge power lines, and seismically altered riverbeds that generate unpredictable currents.
+- **PROOF:** Post-M7+ earthquake winter river crossing failure analysis (aftershock waves, submerged power cables, debris, shifted riverbed) in Outdoors SE Q21496 ([source](https://outdoors.stackexchange.com/questions/21496/what-is-the-best-way-to-cross-a-wide-river-in-winter))
+
+### `SURV-116` — alpine_trauma_triage (`PRIMARY`)
+- **DON'T:** DO NOT attempt improvised backcountry reduction of a dislocated knee or elbow using simple joint-relocation assumptions.
+- **WHEN:** When triaging acute joint dislocations while stranded on a snowy mountain far from definitive medical care.
+- **WHY:** Unlike shoulder, ankle, finger, or toe dislocations that are relatively straightforward to relocate and stabilize with supportive bandages, knee or elbow dislocations typically involve concurrent torn ligaments that make isolated field treatment extraordinarily painful and prone to failure.
+- **PROOF:** Winter mountain trauma triage distinction (knee/elbow concurrent ligament tears vs shoulder/ankle/digit dislocations) in Outdoors SE Q25031 ([source](https://outdoors.stackexchange.com/questions/25031/how-to-maximize-survival-stranded-on-a-snowy-mountain))
+
+### `SURV-117` — high_altitude_acclimatization (`PRIMARY`)
+- **DON'T:** NEVER treat Base Camp (~5,300 m / 17,500 ft) as a benign staging zone free of life-threatening altitude illness.
+- **WHEN:** Staging or acclimatizing at high-altitude base camps above 2,500 m (8,200 ft), particularly around Everest Base Camp at ~17,500 ft.
+- **WHY:** Physiological hypoxic changes begin at 2,500 m, and by 17,500 ft air molecules are twice as far apart (half the oxygen available); climbers already develop acute mountain sickness (AMS) that can escalate to fatal HAPE or HACE at base camp before even entering the upper route.
+- **PROOF:** Dr. Emily Johnston (wilderness emergency physician, 3x Everest summiter) clinical breakdown of Everest Base Camp physiology and HAPE/HACE cases in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-118` — expedition_sanitation_hydration (`PRIMARY`)
+- **DON'T:** DO NOT underestimate crowded base-camp sanitation or valley-ascent GI pathogens as minor stomach upsets during acclimatization.
+- **WHEN:** Flying into high-altitude trailheads, ascending crowded trek valleys, and living in high-density expedition base camps such as Everest Base Camp (~17,500 ft).
+- **WHY:** High climber density degrades camp sanitation and transmits gastrointestinal pathogens causing nausea, vomiting, and diarrhea; acute fluid and electrolyte depletion at 17,500 ft compounds altitude dehydration and undermines physiological stamina before high-camp rotations.
+- **PROOF:** Dr. Emily Johnston identification of sanitation-driven GI illness (nausea, vomiting, diarrhea) after flying in and trekking up-valley as one of Everest Base Camp's biggest medical problems in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-119` — icefall_medevac_logistics (`PRIMARY`)
+- **DON'T:** NEVER depend on conventional helicopter landing rescues inside active, fractured glacial icefalls like the Khumbu Icefall.
+- **WHEN:** Transiting steep, actively shifting glacial icefall terrain characterized by deep crevasses and overhanging seracs (e.g., Everest's Khumbu Icefall).
+- **WHY:** A constantly moving river of fractured ice leaves no flat surface where a helicopter can land, and overhanging serac/avalanche hazards make even risky short-haul extractions unlikely while climbers remain exposed to falling ice and crevasse falls.
+- **PROOF:** 2014 Khumbu Icefall avalanche killing 16 people and Dr. Emily Johnston's assessment of helicopter landing impossibility and unlikely short-haul rescue in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-120` — altitude_illness_triage (`PRIMARY`)
+- **DON'T:** NEVER dismiss mild early Acute Mountain Sickness ("just feeling off at altitude") and keep ascending above high camps.
+- **WHEN:** A climber shows early AMS symptoms while staging or ascending toward high camps such as Everest Camp 3 or Camp 4.
+- **WHY:** HAPE and HACE are difficult to diagnose early and sit on a rapid physiological continuum; ignoring early AMS allows hypoxia-driven cerebral vasodilation to swell the brain inside the rigid skull until the only pressure escape is downward herniation through the base of the skull, which is fatal without immediate descent.
+- **PROOF:** Dr. Emily Johnston clinical explanation of HACE ("walnut in a shell" skull pressure forcing brain downward through the skull base) in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-121` — hyperbaric_chamber_operation (`PRIMARY`)
+- **DON'T:** NEVER leave an altitude-sick climber unattended inside a pressurized Gamow bag without continuous manual pumping at 10–20 strokes per minute.
+- **WHEN:** Treating severe altitude illness in situ inside an airtight portable hyperbaric chamber (Gamow bag) when high winds or terrain at camps like Camp 3 block immediate descent.
+- **WHY:** Because the bag is airtight to over-pressurize and simulate lower altitude, stopping the 10–20 pumps/minute airflow halts fresh-air delivery and CO2 expulsion, causing lethal carbon dioxide accumulation and suffocation of the patient inside.
+- **PROOF:** Dr. Emily Johnston live demonstration and protocol warning for portable hyperbaric Gamow bag pumping (10–20 times/min to prevent suffocation) in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-122` — hyperbaric_chamber_contraindications (`PRIMARY`)
+- **DON'T:** DO NOT zip an actively vomiting or panicked claustrophobic patient into a sealed Gamow bag without airway-risk mitigation and continuous monitoring.
+- **WHEN:** Deploying a portable airtight hyperbaric chamber for emergency altitude stabilization when descent is temporarily impossible.
+- **WHY:** The enclosure must stay airtight to sustain internal overpressure, trapping emesis or panic inside a confined pressurized sleeve where a vomiting or severely claustrophobic patient cannot easily clear their airway or exit without losing therapeutic pressure.
+- **PROOF:** Dr. Emily Johnston operational caution on airtight Gamow bag hazards for claustrophobic or vomiting patients in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-123` — death_zone_physiology (`PRIMARY`)
+- **DON'T:** NEVER expect cuts, infections, or acute illness to stabilize or heal while resting at Camp 4 or above 26,000 ft (~8,000 m).
+- **WHEN:** Operating in the Death Zone above 26,000 ft (10,000 ft above the ~16,000 ft human habitation ceiling), such as Everest Camp 4 and the summit ridge.
+- **WHY:** Above 16,000 ft the body can no longer maintain physiological equilibrium, and at 26,000 ft tissue repair and immune recovery cease—cuts fail to heal and acute illness continuously worsens rather than resolving, turning static rest at high camp into progressive breakdown.
+- **PROOF:** Dr. Emily Johnston physiological breakdown of Everest Camp 4 (26,000 ft Death Zone vs. 16,000 ft human habitation ceiling) in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-124` — ocular_uv_protection (`PRIMARY`)
+- **DON'T:** NEVER expose eyes to high-altitude UV glare without protective eyewear on approach or acclimatization days before a summit push.
+- **WHEN:** Moving across snow and ice at extreme altitude, particularly on days preceding narrow, exposed upper-mountain traverses above Everest's South Col.
+- **WHY:** UV keratitis (snow blindness) develops with a next-day latency—corneal UV burns accumulated one day erupt the following day as severe sand-in-eyes pain and involuntary eyelid closure, leaving a climber blind on exposed upper-mountain terrain where guiding or rescuing a non-sighted person is nearly impossible.
+- **PROOF:** Dr. Emily Johnston explanation of delayed-onset UV keratitis ("the next day... won't even be able to open your eyes") and unrescuable blindness above the South Col in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-125` — summit_window_bottlenecks (`PRIMARY`)
+- **DON'T:** DO NOT commit to a summit bid during a scarce single-day weather window without margin for fixed-line queues and extended Death Zone dwell time.
+- **WHEN:** Climbing seasons with very few clear weather days that compress hundreds of summit-bound climbers onto the same 8,000 m route simultaneously.
+- **WHY:** Few usable summit days concentrate climbers into stationary bottlenecks ("traffic jams") above 26,000 ft, multiplying dwell time in the Death Zone where exhaustion, dehydration, and hypoxia rapidly outpace physiological and supplemental reserves.
+- **PROOF:** 2023 Everest fatality spike analysis by Dr. Emily Johnston linking fewer seasonal summit days to summit traffic jams and compounded exhaustion/dehydration in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-127` — winter_ridge_turnaround_discipline (`PRIMARY`)
+- **DON'T:** NEVER continue ascending an exposed winter alpine ridge toward the summit after falling significantly behind schedule.
+- **WHEN:** Winter high-altitude ridge ascents (such as Großglockner in January) once delayed progress leaves the team exposed on the upper ridge as temperatures fall and winds build.
+- **WHY:** Schedule slippage pushes climbers into late-day temperature drops and intensifying upper-ridge winds at maximum elevation, exhausting metabolic reserves until a team member succumbs to immobilizing hypothermia just short of the summit with no viable retreat margin.
+- **PROOF:** January 2025 Großglockner winter disaster resulting in the hypothermia death of Kerstin Gurtner just below the summit (documented in "The Mount Grossglockner Hiking Disaster"). ([source](https://www.youtube.com/watch?v=yihs_k-0G1c))
+
+### `SURV-128` — hypothermia_casualty_management (`PRIMARY`)
+- **DON'T:** DO NOT leave an exhausted, non-ambulatory hypothermic partner alone in freezing upper-ridge wind to go seek help.
+- **WHEN:** A climbing partner becomes critically exhausted and hypothermic high on an exposed winter mountain (e.g., just below the Großglockner summit in January) and can no longer walk.
+- **WHY:** An immobilized, hypothermic climber abandoned without active shelter or partner support in sub-freezing ridge winds rapidly loses remaining core heat and dies before external rescue can arrive, while exposing the departing partner to criminal negligence scrutiny and trial.
+- **PROOF:** Death of Kerstin Gurtner on Großglockner (January 2025) and subsequent Austrian criminal investigation and trial of Thomas P. after leaving her alone below the summit. ([source](https://www.youtube.com/watch?v=yihs_k-0G1c))
+
 ### `SURV-047` — mountaineering_route_rigging (`ENCYC`)
 - **DON'T:** DO NOT commit a high-altitude summit push reliant solely on fixed rope lines anchored through an overhead serac or ice-avalanche choke point for the return descent.
 - **WHEN:** Ascending above a narrow overhead-ice constriction (such as K2's Bottleneck) where fixed lines serve as the descent corridor.
@@ -565,7 +715,7 @@
 - **WHY:** Multi-year ice entrapment turns micronutrient gaps and container contamination into slow, compounding physiological failure—scurvy, zinc deficiency/lead toxicity, and inadequate thermal insulation—leaving survivors physically depleted before an overland evacuation march even begins.
 - **PROOF:** Franklin's lost expedition (1845–1848): HMS Erebus and HMS Terror became icebound in Victoria Strait for over a year; inadequate clothing/nutrition, scurvy, hypothermia, starvation, and lead poisoning or zinc deficiency killed all 129 officers and men. ([source](https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (8)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
 
 ### `SURV-053` — urban_travel_safety (`PRIMARY`)
 - **DON'T:** DO NOT walk barefoot on sun-heated pavement or urban streets expecting foot toughening alone to prevent injury
@@ -614,3 +764,21 @@
 - **WHEN:** Using an unlit outdoor pool lacking depth markings or warning signs while distracted by party revelry at night.
 - **WHY:** A physical diving board creates a powerful behavioral cue for deep water, while poor lighting, missing warning signage, and party distraction prevent guests from recognizing a four-foot basin before diving into severe neck trauma.
 - **PROOF:** Rowland v. Colquitt (Ga. Ct. App. 1994) — poorly lit 4-foot pool fitted with diving board and no warning signs during revelrous party ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SURV-110` — hypothermia_cognitive_impairment (`PRIMARY`)
+- **DON'T:** NEVER trust your own subjective thermal comfort or judgment to self-diagnose hypothermia onset while traveling solo.
+- **WHEN:** When hiking or traveling solo in cold, wet, or windy wilderness conditions compounded by fatigue, hunger, or adrenaline.
+- **WHY:** Cognitive judgment is among the first faculties degraded by early hypothermia, causing victims to remain oblivious to textbook uncontrollable shivering and insist they feel warm and fine—meaning anyone waiting for self-awareness to intervene has already lost reliable decision-making capacity.
+- **PROOF:** First-hand hypothermia denial episode ("I'm fine, I don't feel cold at all" while shaking uncontrollably) documented in Outdoors SE Q19944 ([source](https://outdoors.stackexchange.com/questions/19944/self-diagnosis-of-hypothermia-onset))
+
+### `SURV-126` — summit_fever_psychology (`PRIMARY`)
+- **DON'T:** NEVER treat commercial fixed-line infrastructure on Everest as a safety net that neutralizes ego-driven "box-checking" summit pushes.
+- **WHEN:** Inexperienced climbers driven by status milestones ("cocktail-party bragging rights") attempt high-altitude 8,000 m peaks equipped with commercial guiding and fixed infrastructure.
+- **WHY:** Lower per-capita mortality than peaks like Annapurna plus heavy fixed infrastructure creates a false sense of security; combined with status compulsion and the seductive euphoria at high altitude, inexperienced climbers override physical warning signs until exhaustion and dehydration turn fatal.
+- **PROOF:** Dr. Emily Johnston critique of inexperienced "box checkers" and the seductive pull of extreme altitude contributing to 2023 Everest fatalities in WIRED "All The Ways Mt. Everest Can Kill You". ([source](https://www.youtube.com/watch?v=QT-VO1uRanM))
+
+### `SURV-129` — asymmetric_partnership_leadership (`PRIMARY`)
+- **DON'T:** NEVER let an uncredentialed partner's informal "take-charge" role override a novice's winter-specific skill gap on severe alpine routes.
+- **WHEN:** Mixed-experience pairs (an experienced but uncertified climber and a fit partner with limited high-altitude winter experience) undertake severe winter climbs after prior joint successes.
+- **WHY:** Physical fitness and earlier shared climbs breed mutual overconfidence while the habitual leader's informal authority suppresses risk checks, exposing the less-experienced climber to unrecoverable winter conditions and placing legal/moral responsibility on the de-facto leader in subsequent proceedings.
+- **PROOF:** Trial statements in the 2025 Großglockner Kerstin Gurtner case regarding uncertified climber Thomas P.'s habitual take-charge role over less winter-experienced partner Kerstin G. ([source](https://www.youtube.com/watch?v=yihs_k-0G1c))

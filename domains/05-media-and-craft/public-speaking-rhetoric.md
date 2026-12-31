@@ -1,15 +1,147 @@
-# Public Speaking & Rhetoric (`57` constraints)
+# Public Speaking & Rhetoric (`79` constraints)
 
 > Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (1)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
 
 ### `SPEAK-056` — mission_critical_voice_protocol (`PRIMARY`)
 - **DON'T:** NEVER say "Repeat" to ask a speaker to restate an unclear transmission over tactical, aviation, or operational voice radio.
 - **WHEN:** When operating over military, emergency, or disciplined voice-procedure radio nets where prowords carry binding operational semantics.
 - **WHY:** In formal voice procedure, "Say again" requests retransmission of the last message, whereas "Repeat" is a reserved command meaning repeat the previous artillery fire mission; using conversational "repeat" on a live net risks triggering an unintended fire command or halting operations.
 - **PROOF:** Standard military and radio voice procedure prowords ("Say again" vs. "Repeat" artillery fire command) documented in English.SE "Why use the word 'copy' in 'do you copy that'?". ([source](https://english.stackexchange.com/questions/24061/why-use-the-word-copy-in-do-you-copy-that))
+
+### `SPEAK-058` — commercial_persuasion_vetting_claims (`PRIMARY`)
+- **DON'T:** NEVER advertise that service providers entering customers' homes are background-checked when only business owners or principals are vetted.
+- **WHEN:** When crafting persuasive broadcast advertisements or consumer marketing for home-service referral marketplaces or contractor networks.
+- **WHY:** Implying universal vetting when only the owner or principal of an independently-owned business undergoes a criminal background check deceives consumers under California's False Advertising Law (Bus. & Prof. Code § 17500) and Unfair Competition Law (§ 17200), triggering affirmed preliminary injunctions barring broadcasts without mandatory disclaimers.
+- **PROOF:** P. ex rel. Gascon v. HomeAdvisor, Inc., No. A154960 (Cal. Ct. App. June 5, 2020) (affirming preliminary injunction) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-059` — false_light_defamation_pleading (`PRIMARY`)
+- **DON'T:** DO NOT plead false-light invasion of privacy in Texas to bypass defamation's established procedural safeguards against media reporting.
+- **WHEN:** When challenging unflattering newspaper or media accounts of criminal history or public-record conduct under Texas tort law.
+- **WHY:** The Texas Supreme Court refuses to recognize the tort of false-light invasion of privacy because it substantially duplicates defamation while stripping away defamation's procedural limitations and defenses.
+- **PROOF:** Cain v. Hearst Corp., 878 S.W.2d 577 (Tex. 1994) (answering Fifth Circuit certified question in the negative) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-060` — judicial_campaign_speech_regulation (`PRIMARY`)
+- **DON'T:** DO NOT draft or enforce judicial campaign speech bans that punish public communications without requiring knowing or reckless falsity.
+- **WHEN:** When framing ethics canons, debate rules, or disciplinary standards governing public campaign advertising by judicial candidates.
+- **WHY:** Broad prohibitions on campaign speech (like original Michigan Code of Judicial Conduct Canon 7(B)(1)(d)) are facially unconstitutional; courts narrow them to statements made knowingly or with reckless disregard for falsity and reject discipline where communications are supported by reasonable facts and are not false.
+- **PROOF:** In re Chmura, 464 Mich. 58, 626 N.W.2d 876 (2001) (applying narrowing construction from Chmura I, 461 Mich. 517, 608 N.W.2d 31) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-061` — paid_spokesperson_product_disparagement (`PRIMARY`)
+- **DON'T:** NEVER make false or misleading comparative failure claims about a rival's product while acting as a paid competitor spokesperson.
+- **WHEN:** When delivering persuasive technical presentations, municipal pitches, or industry advocacy comparing competing products (such as PVC vs. HDPE pipe).
+- **WHY:** Even when a state-law trade libel claim is dismissed on summary judgment, false or misleading representations about a competitor's product reliability (such as rapid crack propagation behavior) establish affirmative Lanham Act § 1125(a)(1) false-advertising liability on summary judgment, exposing the spokesperson to injunctions and attorneys' fees.
+- **PROOF:** Underground Solutions, Inc. v. Palermo (N.D. Ill. May 17, 2016) (granting partial summary judgment on Lanham Act liability) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-062` — anonymous_online_disparagement (`PRIMARY`)
+- **DON'T:** NEVER assume online anonymity shields factual commercial disparagement or misconduct accusations from compelled court unmasking.
+- **WHEN:** When posting pseudonymous factual allegations of commercial misconduct or impropriety on public financial forums or internet message boards.
+- **WHY:** The First Amendment provides only a qualified, not absolute, privilege against compelled discovery of anonymous speakers' identities; once a plaintiff produces summary-judgment-level prima facie evidence that the statement was made, false, defamatory, and caused actual harm, a court can compel the ISP or platform to reveal the speaker's identity.
+- **PROOF:** Reunion Industries Inc. v. Doe 1 (Pa. Ct. Com. Pl. Allegheny Cnty. Mar. 5, 2007), applying Melvin v. Doe, 49 Pa. D. & C.4th 449 (2000) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-063` — promotional_consent_order_compliance (`PRIMARY`)
+- **DON'T:** DO NOT relabel prohibited simulated checks as 'travel checks' or 'cash-convertible bonds' in direct-mail sweepstakes promotions.
+- **WHEN:** When designing persuasive sweepstakes mailers while subject to an FTC consent order barring 'simulated checks' or 'any confusingly simulated item of value.'
+- **WHY:** FTC consent orders prohibit functional equivalents regardless of rebranding; distributing items labeled 'TRAVEL CHECK' or 'CASH-CONVERTIBLE BOND' triggers federal enforcement actions seeking injunctive relief and civil penalties under FTC Act §§ 5(l) and 16(a)(1).
+- **PROOF:** United States v. Reader's Digest Ass'n, Inc., 464 F. Supp. 1037 (D. Del. 1978, amended Mar. 20, 1979) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-064` — protest_banner_misleading_attribution (`PRIMARY`)
+- **DON'T:** NEVER display giant inflammatory accusations at a neutral third-party site while burying the actual dispute target in tiny fine print.
+- **WHEN:** When staging public protest banners near a neutral facility (such as a hospital maternity ward) to publicize a dispute with an unrelated subcontractor.
+- **WHY:** Displaying 12-inch red capital letters reading 'THIS MEDICAL FACILITY IS FULL OF RATS' above a 2-inch handwritten subcontractor name at foot level deceives passersby and patients into believing the neutral facility is infested or culpable, stripping the speech of Norris-LaGuardia Act (28 U.S.C. §§ 101-115) protection and sustaining a preliminary injunction restricting the banner.
+- **PROOF:** San Antonio Community Hospital v. Southern California District Council of Carpenters (9th Cir. Sept. 8, 1997) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-065` — editorial_visual_reuse_and_proofing (`PRIMARY`)
+- **DON'T:** NEVER reuse archival portraits of living people for stigmatizing articles without written consent or skip inspecting final printer proofs.
+- **WHEN:** When selecting file photographs to illustrate sensitive or stigmatizing journalism (such as child pornography) and relying on a printer to mask faces.
+- **WHY:** Republishing a high-school student's old file photo with 'rated x' across the face after failing to verify that the printer obeyed instructions on the mechanical to obliterate the face defeats summary dismissal and sends both libel and N.Y. Civil Rights Law §§ 50-51 unauthorized-use privacy claims to trial.
+- **PROOF:** Fils-Aime v. Enlightenment Press, Inc. (N.Y. App. Term Sept. 19, 1986) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-066` — dramatized_true_story_marketing (`PRIMARY`)
+- **DON'T:** NEVER promote a commercialized dramatization as a 'true story' when competing commercially against an authorized life-story rights holder.
+- **WHEN:** When marketing biographical films or narrative media based on real individuals whose life-story rights are owned by a third party.
+- **WHY:** Advertising a dramatized film (such as War Dogs) as the 'true story' of the subject's path exposes the distributor to plausible false-advertising and unfair-competition claims that survive Rule 12(b)(6) motions to dismiss.
+- **PROOF:** Incarcerated Entertainment, LLC v. Warner Bros. Pictures (M.D. Fla. May 10, 2017) (denying motion to dismiss) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-067` — vindictive_defamation_vs_prior_restraint (`PRIMARY`)
+- **DON'T:** NEVER utter vindictive slurs accusing a professional of criminal dishonesty expecting an unproved truth defense to avert civil damages.
+- **WHEN:** When publicly attacking a professional's integrity (calling an attorney 'a crook') out of personal revenge to humiliate and ruin their practice.
+- **WHY:** Where a defendant pleads truth as the sole defense and fails to prove it, vindictive defamatory statements intended to destroy professional reputation result in affirmed and increased civil damages ($1,500 raised to $4,500), even while permanent injunctions barring future speech trigger separate prior-restraint scrutiny.
+- **PROOF:** Greenberg v. Burglass, 254 La. 1019, 229 So. 2d 83 (La. 1969) (denying cert on damages while limiting review to prior-restraint injunction) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-068` — conditional_price_match_advertising (`PRIMARY`)
+- **DON'T:** NEVER reference 'invoice price' or advertise 'price matching' in commercial pitches without disclosing all dealer-imposed limitations.
+- **WHEN:** When crafting persuasive retail or automotive advertisements, price guarantees, or sales promotions subject to state dealer regulations.
+- **WHY:** State regulations prohibiting motor vehicle ads from referring to 'invoice price' or mentioning price matching without full disclosure of dealer limitations withstand First Amendment, equal protection, and privileges-and-immunities challenges, subjecting violators to administrative discipline.
+- **PROOF:** Adams Ford Belton, Inc. v. Missouri Motor Vehicle Commission, 946 S.W.2d 199 (Mo. 1997) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-069` — political_falsehood_statute_overbreadth (`PRIMARY`)
+- **DON'T:** DO NOT enforce political-campaign falsehood bans that omit reputational harm, exempt candidate self-lies, or ignore serious public impact.
+- **WHEN:** When drafting or enforcing election-speech statutes, debate codes, or administrative sanctions against false statements about an opponent's voting record.
+- **WHY:** Under First Amendment strict scrutiny, a ban like RCW 42.17.530(1)(a) is unconstitutionally overbroad and not narrowly tailored if it punishes non-defamatory speech without requiring reputational damage, allows candidates to proclaim falsehoods about themselves without penalty, and applies without requiring serious adverse consequences to the public.
+- **PROOF:** Rickert v. Public Disclosure Commission (Wash. Ct. App. Sept. 7, 2005) (holding RCW 42.17.530(1)(a) unconstitutional) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-070` — patron_hostile_speech_liability (`PRIMARY`)
+- **DON'T:** NEVER treat a manager's racial slurs toward a patron as legally insulated just because slander and emotional-distress claims fail
+- **WHEN:** When a business manager directs racial slurs at a minority patron alongside ad hoc rules, longer waits, or higher fees
+- **WHY:** Even if slander, false light, and IIED/NIED claims are dismissed under Rule 12(b)(6), explicit slurs reported to management paired with unequal service sustain racial discrimination and negligent hiring, training, and supervision claims into discovery.
+- **PROOF:** Warren v. Warrior Golf Capital, LLC (E.D. Tenn. 2015-08-25): GM John Stallings directed racial slurs at patron Edward Warren alongside higher fees and ad hoc dress rules; slander, false light, and IIED were dismissed, but racial discrimination and negligent hiring/training/supervision survived to discovery. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-071` — speech_tort_pleading_selection (`PRIMARY`)
+- **DON'T:** DO NOT plead a public-accommodation manager's racial slurs as fraud, slander, false light, or consumer-protection claims without independent tort elements
+- **WHEN:** When challenging verbal abuse and disparate treatment at a commercial venue in federal civil litigation
+- **WHY:** Lumping discriminatory slurs into ill-fitting speech and deception torts fails at the Rule 12(b)(6) pleading stage; the court dismissed all six counts (fraud, malicious harassment, false light, slander, IIED/NIED, and Tennessee Consumer Protection Act) while advancing only discrimination and negligent supervision.
+- **PROOF:** Warren v. Warrior Golf Capital, LLC (E.D. Tenn. 2015-08-25): District Judge Pamela L. Reeves dismissed claims for fraud, malicious harassment, false light invasion of privacy, slander, IIED/NIED, and Tennessee Consumer Protection Act for failure to state a claim. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-072` — regulated_venue_commercial_signage (`PRIMARY`)
+- **DON'T:** NEVER assume large exterior signs stating only product types, hours, or entrances are exempt from size, count, and content caps at adult venues
+- **WHEN:** When designing outdoor promotional signage or storefront messaging for a sexually oriented business in regulated jurisdictions
+- **WHY:** Courts balance the business's commercial free-speech interest against the State's interest in curbing adverse secondary effects, upholding statutory caps on sign size, number, and content even for basic informational displays.
+- **PROOF:** Hamilton Amusement Center v. Verniero, 156 N.J. 254, 716 A.2d 1137 (1998): Supreme Court of New Jersey affirmed that N.J.S.A. 2C:34-7c, restricting the size, number, and content of signs advertising products, hours, and entrances at Video Express and co-plaintiff adult stores, does not violate federal or state free-speech guarantees. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-073` — secondary_effects_vagueness_challenges (`PRIMARY`)
+- **DON'T:** DO NOT rely on void-for-vagueness arguments to invalidate adult-business sign limits that specify size, count, and content bounds
+- **WHEN:** When mounting constitutional or appellate arguments against statutory signage restrictions aimed at adverse secondary effects
+- **WHY:** Where a statute pairs defined restrictions on sign size, number, and content with the State's secondary-effects rationale, both state and federal free-speech and void-for-vagueness challenges fail on appellate review.
+- **PROOF:** Hamilton Amusement Center v. Verniero, 156 N.J. 254, 716 A.2d 1137 (1998): Supreme Court of New Jersey affirmed 298 N.J.Super. 230, holding N.J.S.A. 2C:34-7c is neither unconstitutional under free-speech guarantees nor void for vagueness. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-074` — public_advocacy_satire_exposure (`PRIMARY`)
+- **DON'T:** NEVER enter public-policy press interviews or legislative lobbying expecting libel, privacy, or IIED torts to block crude personal caricature
+- **WHEN:** When an organizer pickets businesses, lobbies legislators, and gives photographed newspaper interviews in a contentious public debate
+- **WHY:** Public advocacy draws vitriolic counter-speech and degrading visual parody that trial courts readily dismiss under libel, invasion-of-privacy, and intentional infliction of emotional distress doctrines rather than treating hyperbole as actionable defamation.
+- **PROOF:** Ault v. Hustler Magazine, Inc. (9th Cir. 1988-10-25): After anti-pornography organizer Peggy Ault picketed stores, lobbied, and gave a Willamette Week interview, Hustler named her 'Asshole of the Month' with a superimposed photo and called her a 'crackpot' and 'deluded busybody'; the district court dismissed her privacy, libel, and IIED claims (affirmed in part, reversed in part on appeal). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-075` — defamation_overpleading_sanctions (`PRIMARY`)
+- **DON'T:** DO NOT retaliate against harsh media polemics by piling on scattershot torts or suing out-of-state publishers without personal jurisdiction
+- **WHEN:** When litigating against a national publication and its principals over an offensive feature attacking your public advocacy
+- **WHY:** Stacking unsupported counts (obscenity, trespass, conversion, First Amendment interference) and naming corporate principals without personal jurisdiction invites dismissal of the claims and defendants plus monetary sanctions against both client and counsel.
+- **PROOF:** Ault v. Hustler Magazine, Inc. (9th Cir. 1988-10-25): District court dismissed Ault's invasion of privacy, libel, IIED, trespass, and conversion claims, dismissed Larry Flynt and L.F.P., Inc. for lack of personal jurisdiction, and awarded sanctions against Ault and her attorney (Ninth Circuit affirmed in part and reversed in part). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-076` — categorical_product_critique_defamation (`PRIMARY`)
+- **DON'T:** NEVER compress a nuanced technical report on commercial equipment into a blanket broadcast claim that the product 'does not work'
+- **WHEN:** When scripting persuasive investigative journalism or public product critiques about industrial machinery in mass media
+- **WHY:** In libel law, liability turns on whether the core 'sting' of the statement is false; if substantial evidence contradicts an unqualified 'does not work' summary and shows lost profits, a seven-figure jury verdict will stand.
+- **PROOF:** Lundell Mfg. Company v. ABC, Inc. (8th Cir. 1996-10-15): ABC's World News Tonight reported Lundell's garbage recycling machine 'does not work'; the Eighth Circuit reversed JMOL and reinstated a >$1M jury libel verdict because substantial evidence showed the 'sting' of the statement was false. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-077` — libel_sting_lost_profits_jmol (`PRIMARY`)
+- **DON'T:** DO NOT count on post-verdict judgment as a matter of law to erase a commercial defamation award once falsity of the sting and lost profits reach a jury
+- **WHEN:** When defending a mass-broadcast negative product statement after a jury awards damages for lost sales
+- **WHY:** Appellate review reverses a trial court's JMOL whenever the trial record contains substantial evidence that the defamatory 'sting' was false and evidence supporting lost-profits damages, reinstating the full jury verdict.
+- **PROOF:** Lundell Mfg. Company v. ABC, Inc. (8th Cir. 1996-10-15): District court set aside a >$1M libel verdict and lost-profits award via JMOL, and the Eighth Circuit reversed on both falsity of the 'sting' and lost-profits evidence. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-078` — licensed_profession_prefix_cobranding (`PRIMARY`)
+- **DON'T:** NEVER prepend a non-licensed affiliate's or network's acronym before a licensed firm's title when non-licensed entities share that prefix
+- **WHEN:** When branding or renaming a licensed CPA firm that operates in an Alternative Business Structure with consulting or finance affiliates
+- **WHY:** Professional licensing boards enforce strict anti-deception rules (N.C. Admin. Code Tit. 21, 8N.0307) and ban shared prefixes like 'RSM' because they can mislead the public into believing every affiliate using that prefix is a lawful CPA firm.
+- **PROOF:** McGladrey & Pullen v. Bd. of Certified (N.C. Ct. App. 2005-07-19): Court of Appeals affirmed the NC CPA Board's declaratory ruling rejecting a rename to 'RSM McGladrey & Pullen, LLP, Certified Public Accountants' under N.C. Admin. Code Tit. 21, 8N.0307 because 'RSM' was shared with non-CPA affiliate RSM McGladrey, Inc. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-079` — credential_suffix_deception_cure (`PRIMARY`)
+- **DON'T:** DO NOT assume appending 'Certified Public Accountants' to a co-branded firm name cures public deception caused by an affiliated non-CPA prefix
+- **WHEN:** When seeking regulatory approval to signal global network ties in a licensed professional firm's official public name
+- **WHY:** Even though the licensed firm itself performs legitimate audit and attest work, regulators evaluate the public impression created across the entire shared brand prefix and reject the name if consumers could infer unlicensed affiliates are licensed.
+- **PROOF:** McGladrey & Pullen v. Bd. of Certified (N.C. Ct. App. 2005-07-19): Despite McGladrey & Pullen, LLP being a licensed NC CPA firm and including 'Certified Public Accountants' in the proposed name, the Board, Superior Court, and Court of Appeals barred the 'RSM' prefix under N.C. Admin. Code Tit. 21, 8N.0307. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ## Tier A — Empirical Failure Modes & Postmortems (25)
 

@@ -1,9 +1,99 @@
-# Poker, Betting & Tail Risk (`56` constraints)
+# Poker, Betting & Tail Risk (`114` constraints)
 
 > Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
+
+### `RISK-066` — strict_local_martingale_bsde (`PRIMARY`)
+- **DON'T:** NEVER assume uniqueness of BSDE pricing or quasi-linear PDE viscosity solutions when the driving local martingale lacks a Lyapunov function.
+- **WHEN:** Solving BSDEs with integrable terminal conditions and bounded-z-growth generators driven by a strict local martingale.
+- **WHY:** Without a Lyapunov function ensuring a true martingale, the BSDE admits at least two Lp-integrable (0<p<1) solutions—a class D solution and a strictly dominating non-class-D solution—which generate distinct viscosity solutions to the associated quasi-linear PDE.
+- **PROOF:** On backward stochastic differential equations and strict local martingales (arXiv:1105.2973v4) ([source](http://arxiv.org/abs/1105.2973v4))
+
+### `RISK-071` — skill_contest_constitutional_safe_harbor (`PRIMARY`)
+- **DON'T:** DO NOT rely on a "game of skill" constitutional defense for real-money contests unless prizes are predetermined and fixed by a neutral operator.
+- **WHEN:** When structuring or defending skill-influenced wagering formats (such as fantasy sports or tournament pools) against state constitutional gambling bans like NY Const. art. I, § 9.
+- **WHY:** Under the White v. Cuomo demarcation, participant skill alone does not exempt a contest from constitutional gambling prohibitions if the operator acts as an interested counterparty rather than a neutral operator or pays variable, non-predetermined prizes.
+- **PROOF:** Jennifer White v. Andrew Cuomo (New York Court of Appeals, 2022-03-22): The court held NY Const. art. I, § 9's gambling ban did not cover Article 14 Interactive Fantasy Sports specifically because contestants exercise substantial skill influence over outcomes and receive predetermined fixed prizes from a neutral operator. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-072` — venue_rake_double_clawback (`PRIMARY`)
+- **DON'T:** NEVER collect a percentage rake from poker or card-game winners as a venue proprietor in jurisdictions with statutory loser-recovery clawbacks.
+- **WHEN:** When hosting or profiting from unlicensed poker, drawpoker, or card games in jurisdictions with double-damages gaming statutes (e.g., Laws of Oregon 1876 / O.C.L.A. §§ 23-928, 64-102).
+- **WHY:** Collecting a percentage of winners' pots establishes that the game was played for the proprietor's benefit, exposing the venue owner—alongside the dealer and winning players—to statutory civil liability for double (2x) every losing player's total losses across all sessions.
+- **PROOF:** Lairmore v. Drake and Borough (Oregon Supreme Court, 1948-12-09): Tiny's Cafe proprietors who took a percentage of card-game winnings faced 38 causes of action under Oregon O.C.L.A. § 64-102 for twice the plaintiff's losses, and the Oregon Supreme Court reversed a directed verdict for defendants. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-073` — gambling_credit_draft_unenforceability (`PRIMARY`)
+- **DON'T:** DO NOT cash commercial drafts or partnership checks to supply gambling cash or chips expecting judicial collection upon dishonor.
+- **WHEN:** When a gaming-house manager or creditor advances money or chips against checks or drafts (even partnership-drawn drafts payable to "Cash") used for gambling.
+- **WHY:** Courts classify advancing money or chips for gambling purposes as a transaction contra bonos mores (against good morals), voiding enforceability of the negotiable drafts and barring recovery against both the individual bettor and the commercial partnership.
+- **PROOF:** West v. Loe Pipe Yard (Louisiana Court of Appeal, 1960-12-19): Famous Corner gambling-house assistant manager W. T. West cashed nine Loe Pipe Yard partnership drafts totaling $5,000 payable to "Cash" for Bert Loe's gambling chips/funds and had his recovery suit dismissed as contra bonos mores. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-074` — bookmaking_proceeds_laundering_exposure (`PRIMARY`)
+- **DON'T:** NEVER cycle illegal bookmaking proceeds through >$10,000 financial transfers or laundering transactions while keeping betting ledgers and tax filings.
+- **WHEN:** When running an illegal wagering or bookmaking operation whose proceeds are routed into financial transactions or >$10,000 monetary transfers.
+- **WHY:** Each financial transaction promoting an illegal gambling business or moving over $10,000 of criminally derived property stacks separate federal counts under 18 U.S.C. §§ 1956(a)(1)(A)(i) and 1957 onto § 1955, multiplying prison exposure while tax returns and seized gambling records serve as admissible trial evidence.
+- **PROOF:** United States v. Robert Mick, 263 F.3d 553 (6th Cir. 2001): Admitted bookmaker convicted on 1 count under 18 U.S.C. § 1955, 1 count under § 1952(a)(3), 59 counts of money laundering under § 1956(a)(1)(A)(i), and 11 counts under § 1957 (sentenced to 57 months prison), with tax returns and gambling records admitted at trial. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-075` — liquor_license_social_pool_exception (`PRIMARY`)
+- **DON'T:** DO NOT allow non-social walk-ins, commercial entities, or professional gamblers to join sports pools kept visibly on liquor-licensed premises.
+- **WHEN:** When maintaining a sports bracket or pool grid on premises governed by state liquor-gambling bans (e.g., Colorado C.R.S. §§ 12-47-901(5), 18-10-102(2)(d)).
+- **WHY:** Permitting visiting inspectors or unvetted patrons to enter a visible bar pool immediately triggers license-suspension enforcement unless all three statutory exclusion prongs are met: incidental to a bona fide social relationship, natural-person-only participation, and zero direct or indirect professional gambling.
+- **PROOF:** Leichliter v. State Liquor Licensing Authority (Colorado Court of Appeals, 2000-01-20): Allowing visiting Liquor Authority investigators to join a back-bar NCAA basketball pool grid triggered a liquor-license suspension order under C.R.S. § 12-47-901(5), which was overturned only because the pool satisfied the § 18-10-102(2)(d) bona fide social relationship exception. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-076` — cardroom_shill_tax_deduction_trap (`PRIMARY`)
+- **DON'T:** NEVER fund cardroom shills by absorbing their losses and splitting their winnings assuming net shill losses are deductible business expenses under 26 U.S.C. § 162(a).
+- **WHEN:** When a locally legal poker or card club derives revenue from table rentals and food while employing house shills to start or sustain games.
+- **WHY:** Even though shills keep tables active for table-rental revenue and must vacate seats for paying patrons, funding their chips, absorbing their losses, and splitting their wins exposes the club to IRS reclassification under 26 U.S.C. § 165(d), capping wagering loss deductions strictly at wagering gains rather than offsetting ordinary rental income.
+- **PROOF:** Irving Nitzberg and Sid Miller v. Commissioner of Internal Revenue, 580 F.2d 357 (9th Cir. 1978): Operators of the locally legal Avalon Club (lo-ball draw poker and pan) funded shills with chips, absorbed losses, and split winnings, prompting IRS litigation to reclassify the net losses from § 162(a) business expenses to § 165(d) wagering losses deductible only to the extent of gains. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-077` — amusement_video_poker_liquor_ban (`PRIMARY`)
+- **DON'T:** DO NOT deploy "no-payout" video poker or blackjack machines on liquor-licensed premises assuming zero-payout programming bypasses gaming-device bans.
+- **WHEN:** When placing video card or dice machines (video poker, blackjack, hi-low) in alcohol-licensed establishments under regulations like N.J.A.C. 13:2-23.7.
+- **WHY:** Liquor regulators prohibit video poker machines even when programmed to pay out nothing of value because minimal coordinative-skill requirements invite side-betting between players and observers, and machines can be reprogrammed after placement to award payouts.
+- **PROOF:** Rosenkranz v. Vassallo (N.J. Super. Ct. App. Div., 1984-01-25): New Jersey ABC Bulletin No. 2430, Item 3 barred video poker, blackjack, dice, and hi-low machines from liquor-licensed premises under N.J.A.C. 13:2-23.7 regardless of non-payout programming due to observer side-betting susceptibility and post-placement reprogrammability. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-078` — interstate_odds_line_search_probable_cause (`PRIMARY`)
+- **DON'T:** NEVER purchase, resell, or exchange out-of-state "line" or "odds" information while taking bets on out-of-state sporting events.
+- **WHEN:** When operating a bookmaking setup with repeat bettors wagering on out-of-state events or downstream bookies buying odds feeds.
+- **WHY:** Repeat bettors wagering on out-of-state events combined with downstream bookies buying out-of-state "line" or "odds" data furnish sufficient informant corroboration for federal/state agents to establish probable cause, raid the premises, seize betting paraphernalia, and secure bookmaking convictions.
+- **PROOF:** State v. Harrison (Court of Appeals of Washington, 1971-06-14): Sworn informant reports of 1–1.5 years of bets on out-of-state horse races plus purchases of out-of-state "line" or "odds" information established probable cause for a Seattle apartment search warrant, paraphernalia seizure, and bookmaking convictions for Harrison and Winkler. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-079` — fixed_bet_double_cross_trap (`PRIMARY`)
+- **DON'T:** NEVER stake bankroll on an ostensibly fixed "sure-thing" bet believing insiders are letting you fleece third-party bettors risk-free.
+- **WHEN:** When solicited as a nominal bettor or financial backer in a purportedly rigged match or wager promising "easy money" with no downside.
+- **WHY:** Confidence syndicates routinely bait greedy outsiders with a fake "sure thing" so the backer becomes the actual mark ("lamb for the sacrifice") in a deeper double-cross, while committing funds to an illegal conspiracy triggers the in pari delicto (potior est conditio defendentis) defense against judicial recovery.
+- **PROOF:** Auxer v. Llewellyn (Appellate Court of Illinois, 1908-08-10): Auxer joined a purported fake-fight conspiracy expecting $300 "easy money" at zero risk against Bloomington bettors, only to discover the real conspiracy had selected him as "the lamb... for the sacrifice" and face a Circuit Court directed verdict under in pari delicto. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-080` — poker_debt_tainted_negotiable_paper (`PRIMARY`)
+- **DON'T:** DO NOT advance cash on or accept assignment of third-party checks backed solely by oral assurances without verifying the underlying consideration.
+- **WHEN:** When cashing, discounting, or taking assignment of third-party checks payable "for cash" or to your business on the strength of the payee's trade story and the drawer's oral promise.
+- **WHY:** If the check actually originated from a poker loss or gambling loan, the drawer's oral assurance of payment at maturity offers zero protection against next-day repudiation, dragging even innocent holders and downstream assignees without notice into dishonor and collection litigation.
+- **PROOF:** Hurlburt v. Straub (West Virginia Supreme Court, 1903-12-05): Drawer Charles Straub gave P. L. Bartlett a $500 check for a poker loss/loan, orally assured jeweler George Loar he would pay it at maturity despite having no bank funds, then repudiated it the next morning, leaving Loar Bros. and assignees Hurlburt & Sons unpaid despite lacking notice of the poker game. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-081` — telephone_wagering_wiretap_conspiracy (`PRIMARY`)
+- **DON'T:** NEVER place, accept, or coordinate illegal wagers over telephone lines linked to a central bookmaking operation.
+- **WHEN:** When communicating wagers or betting instructions over telephone lines with an operation exposed to 18 U.S.C. §§ 1084(a) (Wire Act) and 1955 enforcement.
+- **WHY:** Court-authorized wiretaps on a central bookmaker's phones sweep in every inbound and outbound caller, converting even minor 1-to-2-count participants into prosecutable defendants for Wire Act violations (§ 1084(a)), aiding and abetting (§ 2), and conspiracy (§ 371).
+- **PROOF:** United States v. Southard (First Circuit, 1983-01-28): Court-authorized wiretaps on central figures Brian's and Kachougian's telephones plus home searches produced convictions across multiple defendants—including peripheral actors named in only one or two counts—under 18 U.S.C. §§ 1955, 1084(a), 2, and 371. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-082` — poker_loser_statutory_clawback (`PRIMARY`)
+- **DON'T:** DO NOT run or win cash poker sessions at or above low statutory thresholds ($10 per sitting) assuming settled losses are immune from loser lawsuits.
+- **WHEN:** When operating a poker room or winning pots where state statutes grant losers recovery above a low threshold (e.g., $10 at any time or sitting under Illinois Criminal Code § 132).
+- **WHY:** Losers who pay $10 or more from a single sitting can sue in general assumpsit ("money had and received") without even pleading the gambling statute specifically, overcoming technical pleading objections and indirect-recipient variance defenses to claw back full losses.
+- **PROOF:** Zeller v. White (Appellate Court of Illinois, 1903-01-27): Saloon-upstairs poker operator Jacob Zeller suffered an $870 judgment under Illinois Criminal Code § 132 ($10 loss threshold) via general assumpsit pleading, with the appellate court rejecting his failure-to-cite-statute and indirect-loss variance objections. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-083` — private_home_basement_game_liability (`PRIMARY`)
+- **DON'T:** DO NOT host basement card or dice games in a private home with casual acquaintances or outside dealers assuming residential privacy grants immunity.
+- **WHEN:** When equipping a private residence with card or dice tables and inviting casual acquaintances or prospective dealers to play even modest stakes ($22).
+- **WHY:** Residential privacy does not bar criminal liability: a single undercover guest asking to shoot dice in a private basement establishes multi-count "common gambler" and "possession of gambling devices" convictions for the host and gambling convictions for participating and watching players.
+- **PROOF:** State v. Coleman, 1 Wn. App. 315, 461 P.2d 351 (Wash. Ct. App. 1969): After hosting a $22 craps game in his private basement for an undercover officer recruited as a construction worker/prospective dealer, Coleman was convicted of 4 counts of being a common gambler (RCW 9.47.010) and 3 counts of possessing gambling devices (RCW 9.47.030), while guests Priest and Goree were convicted of gambling. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-084` — stakeholder_sure_thing_cabal_fraud (`PRIMARY`)
+- **DON'T:** NEVER finance a "sure-thing" match-fixing wager through a stakeholder who charges compensation specifically because the contest is fixed rather than square.
+- **WHEN:** When persistently solicited to bankroll a purportedly thrown sporting match where a stakeholder demands a fee solely for handling a "sure-thing" bet.
+- **WHY:** A stakeholder demanding special compensation for a "sure-thing" contest signals an organized cabal of shill bettors and athletes whose incentives make it more profitable for the athlete to double-cross the backer, ensuring the outside financier is the real target fleeced.
+- **PROOF:** Falkenberg v. Allen (Supreme Court of Oklahoma, 1907-02-13): A confidence cabal including stakeholder Falkenberg (who acted free for "square" races but demanded compensation for a "sure-thing" race) and sprinter Beatty solicited farmer-banker Allen four times to fund a purportedly thrown foot race rigged to fleece Allen. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `RISK-001` — auctions_and_adverse_selection (`ENCYC`)
 - **DON'T:** NEVER bid average-quality prices in an asymmetric-information market where quality is private to the seller without verification or screening.
@@ -155,7 +245,7 @@
 - **WHY:** Fat-tailed distributions exhibit vastly larger skewness or kurtosis than normal or exponential distributions because of slow tail decay (e.g., power-law or log-normal), causing thin-tailed models to mischaracterize extreme tail behavior.
 - **PROOF:** Fat-tailed distribution characterization (power-law and log-normal empirical tail decay across physics, earth sciences, economics, and political science). ([source](https://en.wikipedia.org/wiki/Fat-tailed_distribution))
 
-## Tier A — Empirical Failure Modes & Postmortems (15)
+## Tier A — Empirical Failure Modes & Postmortems (53)
 
 ### `RISK-043` — mtt_late_registration_stack_depth (`PRIMARY`)
 - **DON'T:** DO NOT delay tournament entry until the tail end of late registration when you hold a skill edge over the field
@@ -235,6 +325,234 @@
 - **WHY:** Playing speculative hands when deep in a weak variant drags you into unfamiliar multi-street spots where opponents bleed your stack before your strong rotations return, whereas refusing to steal when short-stacked lets blinds and antes eliminate you passively.
 - **PROOF:** Mixed-game H.O.R.S.E. strategy analysis for a Stud-weak player: playing ultra-tight starting hands avoids negative-EV post-street Stud decisions while preserving chips for strong rotations (Hold'em, O8, Razz, Stud8), except when short-stacked where stack size dictates taking Stud steal spots. ([source](https://poker.stackexchange.com/questions/844/how-to-play-online-horse-tournament-when-you-lack-knowledge-in-one-of-the-games))
 
+### `RISK-057` — bet_sizing_equilibrium (`PRIMARY`)
+- **DON'T:** DO NOT reuse unrestricted or fixed-limit continuous poker Nash equilibrium profiles in games with bounded variable bet sizes.
+- **WHEN:** Computing bluffing, balancing, and calling frequencies in imperfect-information poker with variable but capped bet sizes.
+- **WHY:** Both the bettor's and caller's Nash equilibrium strategy profiles depend directly on the bet-size limits and only converge to other continuous poker variants as those limits approach extreme values, so mismatched limits miscalibrate bluff-to-value and calling thresholds.
+- **PROOF:** Limit Continuous Poker: A Variant of Continuous Poker with Limited Bet Sizes (arXiv:2606.01390v1) ([source](http://arxiv.org/abs/2606.01390v1))
+
+### `RISK-058` — abstraction_exploitability (`PRIMARY`)
+- **DON'T:** NEVER assume a poker bot trained by solving an abstracted game tree is a close Nash equilibrium approximation in full no-limit hold'em.
+- **WHEN:** Deploying or benchmarking heads-up no-limit Texas hold'em bots built via game-tree state or action abstraction.
+- **WHY:** Game abstraction collapses strategically distinct hands and bet sizes into coarse buckets, and Local Best Response measurements show that existing abstraction-based poker programs remain remarkably poor Nash equilibrium approximations with large exploitable weaknesses.
+- **PROOF:** Equilibrium Approximation Quality of Current No-Limit Poker Bots (arXiv:1612.07547v2) ([source](http://arxiv.org/abs/1612.07547v2))
+
+### `RISK-059` — exploitability_auditing (`PRIMARY`)
+- **DON'T:** DO NOT skip exploitability auditing of large imperfect-information poker bots merely because exact best-response computation is intractable.
+- **WHEN:** Evaluating strategic soundness in large games like heads-up no-limit Texas hold'em where full best-response traversal is computationally infeasible.
+- **WHY:** Without a computationally cheap Local Best Response lower bound on the best-response value, severe equilibrium approximation errors remain invisible in head-to-head self-play or tournament matches, leaving bots exposed to targeted local exploitation.
+- **PROOF:** Equilibrium Approximation Quality of Current No-Limit Poker Bots (arXiv:1612.07547v2) ([source](http://arxiv.org/abs/1612.07547v2))
+
+### `RISK-060` — correlated_ruin_dynamics (`PRIMARY`)
+- **DON'T:** DO NOT apply independent-increment gambler's ruin formulas to sequences with serial outcome correlation, push/delay states, or competing pattern bets.
+- **WHEN:** Estimating bankroll ruin probability or expected survival duration for correlated random walks with increments {1,-1} or delayed {1,0,-1}.
+- **WHY:** Serial correlation between consecutive outcomes, zero-increment delay steps, and pattern-betting dependencies alter stopping-time distributions, causing standard i.i.d. formulas to misstate both ruin probability and expected game duration compared to Optional Stopping on the correlated-walk martingale.
+- **PROOF:** Martingale Approach to Gambler's Ruin Problem for Correlated Random Walks (arXiv:2501.10302v2) ([source](http://arxiv.org/abs/2501.10302v2))
+
+### `RISK-061` — ratcheted_bankroll_drain (`PRIMARY`)
+- **DON'T:** DO NOT use unconstrained return-maximizing or reversible-drawdown wagering policies when bankroll consumption obligations are ratcheted.
+- **WHEN:** Managing a risk-bearing bankroll whose consumption or withdrawal rate forms a non-decreasing ratcheted process.
+- **WHY:** Because a ratcheted consumption rate cannot be scaled back after adverse variance, unadjusted aggressive risk-taking elevates the probability that portfolio drawdowns cross the ruin threshold before wealth recovers to support the locked-in outflow rate.
+- **PROOF:** Minimizing the Probability of Ruin when Consumption is Ratcheted (arXiv:0806.2358v1) ([source](http://arxiv.org/abs/0806.2358v1))
+
+### `RISK-062` — path_dependent_ruin (`PRIMARY`)
+- **DON'T:** DO NOT replace path-dependent lifetime ruin constraints with terminal-horizon utility or end-of-period risk checks when bankruptcy is absorbing.
+- **WHEN:** Optimizing ongoing consumption and risky allocation over a horizon truncated at the minimum of bankruptcy and death.
+- **WHY:** Lifetime ruin probability acts as a risk measure over the entire sample path of the wealth process rather than its final value, so strategies validated only on terminal distributions can suffer intermediate bankruptcy exits before the target horizon.
+- **PROOF:** Maximizing Utility of Consumption Subject to a Constraint on the Probability of Lifetime Ruin (arXiv:1206.6268v1) ([source](http://arxiv.org/abs/1206.6268v1))
+
+### `RISK-063` — parisian_ruin_control (`PRIMARY`)
+- **DON'T:** DO NOT assume classical smooth HJB verification or standard comparison principles hold when minimizing discounted exponential Parisian ruin.
+- **WHEN:** Controlling surplus under mean-variance-priced risk transfer where ruin occurs if a below-zero excursion outlasts an exponential clock.
+- **WHY:** The Hamilton-Jacobi-Bellman equation for discounted exponential Parisian ruin exhibits a discontinuous Hamiltonian, which breaks classical comparison-principle proofs and requires constructing the unique viscosity solution via stochastic Perron's method.
+- **PROOF:** Minimizing the Discounted Probability of Exponential Parisian Ruin via Reinsurance (arXiv:2001.08344v2) ([source](http://arxiv.org/abs/2001.08344v2))
+
+### `RISK-064` — adaptive_measurement_kelly (`PRIMARY`)
+- **DON'T:** DO NOT lock into the classical static-basis Kelly betting strategy when the bettor can adaptively steer observation settings across sequential trials.
+- **WHEN:** Wagering on a sequential stream of quantum spin-1/2 or state-dependent trials where measurement directions are updated from prior outcomes.
+- **WHY:** Progressively adjusting measurement directions as information accrues changes the achievable outcome probabilities and raises the portfolio growth rate, causing the true optimal adaptive strategy to diverge from and outperform the classical Kelly strategy.
+- **PROOF:** A quantum double-or-nothing game: The Kelly Criterion for Spins (arXiv:2308.01305v1) ([source](http://arxiv.org/abs/2308.01305v1))
+
+### `RISK-065` — kelly_variable_payoff (`PRIMARY`)
+- **DON'T:** NEVER plug the constant average payoff of a variable-payoff bet into the classical Kelly formula to size your wager.
+- **WHEN:** Sizing repeated positive-edge bets whose return multiple or payoff is stochastic rather than fixed.
+- **WHY:** Under variable payoffs, the true growth-optimal Kelly fraction solves an integral equation and is strictly smaller than the classical Kelly fraction for the same constant average payoff, so using the mean payoff systematically overbets and degrades log-wealth growth.
+- **PROOF:** Kelly criterion for variable pay-off (arXiv:1411.3615v1) ([source](http://arxiv.org/abs/1411.3615v1))
+
+### `RISK-067` — multi_asset_martingale_hedging (`PRIMARY`)
+- **DON'T:** DO NOT apply single-asset Martingale Optimal Transport bounds to contingent payoffs that depend on multiple correlated risk factors.
+- **WHEN:** Constructing robust pricing bounds or hedging portfolios from vectorial marginal distributions over multiple underlying asset prices.
+- **WHY:** Single-asset MOT ignores cross-asset joint martingale couplings; multi-asset payoffs require solving the infinite-dimensional linear program of Vectorial Martingale Optimal Transport (VMOT) and using its dual optimizer to form valid hedging portfolios.
+- **PROOF:** Geometry of vectorial martingale optimal transportations and duality (arXiv:1611.01496v4) ([source](http://arxiv.org/abs/1611.01496v4))
+
+### `RISK-068` — extremal_martingale_correlation (`PRIMARY`)
+- **DON'T:** DO NOT assume benign or moderate cross-factor correlation when evaluating worst-case expectations over multiple martingales with fixed marginals.
+- **WHEN:** Stress-testing joint multi-asset martingale payoffs against distance-type cost functions under marginal constraints.
+- **WHY:** Primal optimizers in Vectorial Martingale Optimal Transport must exhibit an extremal conditional correlation structure across the multiple martingales, meaning average-correlation assumptions systematically understate worst-case joint risk.
+- **PROOF:** Geometry of vectorial martingale optimal transportations and duality (arXiv:1611.01496v4) ([source](http://arxiv.org/abs/1611.01496v4))
+
+### `RISK-069` — exploitative_rl_memory (`PRIMARY`)
+- **DON'T:** NEVER deploy a memoryless single-hand Nash-equilibrium RL agent when your objective is to maximize expected utility against suboptimal opponents.
+- **WHEN:** Playing sequential imperfect-information poker matches against weak or suboptimal in-distribution and out-of-distribution opponents.
+- **WHY:** A pure Nash equilibrium policy only guarantees minimax protection rather than maximal exploitation; without cross-hand history reasoning (such as a hierarchical transformer encoder over prior hands) and training against a diverse pool of exploitable opponents, the agent fails to detect and punish opponent leaks.
+- **PROOF:** AlphaExploitem: Going Beyond the Nash Equilibrium in Poker by Learning to Exploit Suboptimal Play (arXiv:2605.09150v1) ([source](http://arxiv.org/abs/2605.09150v1))
+
+### `RISK-070` — exploitative_policy_robustness (`PRIMARY`)
+- **DON'T:** DO NOT train an exploitative poker agent exclusively on weak opponent pools without verifying zero performance degradation against Nash equilibrium opponents.
+- **WHEN:** Modifying RL poker training pipelines to deviate from Nash-equilibrium play in pursuit of opponent exploitation.
+- **WHY:** Deviating blindly from Nash equilibrium to chase weak-player leaks risks overfitting to specific opponent errors and sacrificing baseline equilibrium robustness unless the agent maintains performance parity when facing Nash-equilibrium opponents.
+- **PROOF:** AlphaExploitem: Going Beyond the Nash Equilibrium in Poker by Learning to Exploit Suboptimal Play (arXiv:2605.09150v1) ([source](http://arxiv.org/abs/2605.09150v1))
+
+### `RISK-086` — sample_size_variance_diagnosis (`PRIMARY`)
+- **DON'T:** NEVER diagnose your win-rate standard deviation as a strategic leak or alter your playstyle based on a ~7,000-hand live sample.
+- **WHEN:** Tracking live 1/2 NL cash play over roughly 35 four-hour sessions (30–50 hands/hour) and observing seemingly elevated hourly volatility.
+- **WHY:** At ~7,000 hands the sample is far too small to approximate a normal distribution, making empirical standard deviation unreliable for separating personal leaks from baseline NL cash variance (~90bb/100 in 6-max, ~80bb/100 in full ring).
+- **PROOF:** Live 1/2 NL TAG tracking case (35 four-hour sessions, $34.42/hr win rate, $157.67 SD over ~7,000 hands) dissected against baseline ~80-90bb/100 hand volatility. ([source](https://poker.stackexchange.com/questions/373/optimal-win-rate-standard-deviation))
+
+### `RISK-087` — online_bankroll_custody (`PRIMARY`)
+- **DON'T:** NEVER keep your entire poker bankroll parked inside an online poker site wallet when deposits and withdrawals carry zero fees.
+- **WHEN:** Managing an online poker bankroll on a platform where you can freely withdraw excess funds and redeposit on demand.
+- **WHY:** Holding 100% of your roll on-site exposes your total capital to Poker Black Friday-style regulatory freezes and removes the friction barrier against instant infinite rebuys while tilted, whereas keeping only a fraction online forces a cooling-off pause to redeposit.
+- **PROOF:** Poker Black Friday US account freeze precedent paired with Poker.SE bankroll segregation practice restricting on-site balances to a fraction of total roll. ([source](https://poker.stackexchange.com/questions/2832/storing-bankroll-on-poker-sites))
+
+### `RISK-089` — multitabling_bankroll_scaling (`PRIMARY`)
+- **DON'T:** NEVER multi-table online cash games using a single-table bankroll (or a thin 20-buy-in roll) without adding at least one extra buy-in per additional simultaneous table.
+- **WHEN:** Scaling from one table to multiple simultaneous online NLH tables at the same stake while aiming to keep risk of ruin low.
+- **WHY:** Splitting attention across simultaneous tables degrades per-table decision quality, lowering your win rate (EV) while raising variance across concurrent stacks; a 20-buy-in cushion leaves excessive bust risk unless backed by a 25–40 buy-in base plus one buy-in per extra table.
+- **PROOF:** PocketFives multi-table bankroll scaling rule (25-40 buy-ins baseline plus 1 buy-in per extra table) contrasted against a 20-buy-in $400 roll at $0.05/$0.10 NLH. ([source](https://poker.stackexchange.com/questions/2639/bank-roll-management-multiple-tables))
+
+### `RISK-090` — session_stop_loss_rule (`PRIMARY`)
+- **DON'T:** NEVER enforce a rigid single-buy-in dollar stop-loss or constantly monitor your session profit-and-loss mid-game while your edge and composure remain intact.
+- **WHEN:** Playing live cash games (e.g., $2/$3 NL with a $200 buy-in) after losing a big pot due to variance against weaker opponents.
+- **WHY:** Watching your up/down dollar total distracts attention from active hand decisions, and quitting solely because you hit -$200 forces you to abandon soft tables or fish opponents who got lucky before you can recover EV—whereas quitting should be gated by mental-state degradation, not a fixed dollar loss.
+- **PROOF:** Live $2/$3 AUD casino stop-loss critique ($200 buy-in with rigid -$200 stop-loss after a +$50 peak) demonstrating premature departure from soft lineups and cognitive distraction. ([source](https://poker.stackexchange.com/questions/6050/bankroll-strategy))
+
+### `RISK-091` — cash_table_ratholing (`PRIMARY`)
+- **DON'T:** NEVER pocket chips or cash out part of your active cash-game stack mid-session to lock up profits while continuing to play at the table.
+- **WHEN:** Playing a live or online No-Limit Hold'em cash game after running your stack well above the table's maximum buy-in (e.g., $1,000 stack at $1/$2 $200 max).
+- **WHY:** Removing chips from an active cash-game table ('ratholing' / going south) violates standard cardroom rules designed to keep won money in play, resulting at minimum in forced sit-out penalties or table sanctions.
+- **PROOF:** $1/$2 NLH ($200 max buy-in) scenario where attempting to pocket part of a $1,000 stack triggers anti-ratholing cardroom penalties. ([source](https://poker.stackexchange.com/questions/6008/should-i-ever-reduce-cash-out-money-from-my-stack-when-playing-nl-holden-cash))
+
+### `RISK-092` — stack_depth_reloading (`PRIMARY`)
+- **DON'T:** NEVER leave your online cash-game stack below the table maximum buy-in without auto-reloading when you hold a post-flop skill edge.
+- **WHEN:** Playing online cash games where your stack drops below 100bb/max buy-in and you have an edge over opponents in multi-street post-flop play.
+- **WHY:** Playing short-stacked caps the maximum pot size you can win from weaker deep-stacked opponents; conversely, only players uncomfortable with post-flop complexity benefit from staying shorter to simplify trees into shove-or-fold spots.
+- **PROOF:** Online auto-reload analysis showing that failing to top off shrinks maximum value extraction with an edge, while PokerTracker removes manual bankroll-tracking friction. ([source](https://poker.stackexchange.com/questions/5633/for-online-play-what-are-the-benefits-of-reloading-your-stack-below-a-certain-li))
+
+### `RISK-093` — discounted_chip_laundering (`PRIMARY`)
+- **DON'T:** NEVER buy large-denomination casino chips or gaming tickets at a discount from another player or stranger to cash out at the cage.
+- **WHEN:** Approached in a poker room by an acquaintance or stranger offering high-value chips or sports/slot tickets below face value.
+- **WHY:** Large casino chips carry embedded RFID tags; if the chip was stolen or tied to tax evasion or money laundering, presenting it at the cage makes you unable to prove legitimate provenance and turns you into a criminal accessory or suspect.
+- **PROOF:** Poker-room discounted chip/ticket hustle dissection citing RFID-tracked high-denomination chips and a $100K ticket cash-out scheme exposing the buyer to theft and money-laundering liability. ([source](https://poker.stackexchange.com/questions/9649/if-someone-offers-you-a-large-casino-chip-at-a-discount-should-you-take-them-up))
+
+### `RISK-095` — small_sample_strategy_overfit (`PRIMARY`)
+- **DON'T:** NEVER overhaul your core poker strategy in response to a 5-session streak of heaters and downswings.
+- **WHEN:** Evaluating whether your game is winning or broken immediately after several volatile sessions (e.g., +$3,781 followed by -$1,840).
+- **WHY:** Five live sessions are statistically meaningless noise; making drastic strategic pivots before accumulating at least 100 live sessions or 100,000 online hands causes you to abandon sound lines over normal variance instead of incrementally fixing real leaks.
+- **PROOF:** 5-session heater/downswing case (+373, +3781, +852, -760, -1840) countered by the >=100 live sessions / >=100k online hands threshold for evaluating true win rate. ([source](https://poker.stackexchange.com/questions/10927/how-to-recover-from-big-losses-and-stop-chasing))
+
+### `RISK-098` — unproven_winrate_bankroll_sizing (`PRIMARY`)
+- **DON'T:** NEVER adopt aggressive 20–40 buy-in cash or 50–100 buy-in tournament bankroll rules when transitioning from soft home games to online pools without a proven online win rate.
+- **WHEN:** Moving from casual friend house games into tougher online poker pools as a developing or student player.
+- **WHY:** Aggressive buy-in sizing assumes an established winning edge; in tougher online fields where a newcomer is actually losing or high-variance, a thin 20–40 buy-in cushion guarantees rapid bustouts, repeated redeposits, and tilt, whereas a 100–200 cash / 100–1,000 MTT buffer absorbs variance while learning.
+- **PROOF:** Undergrad home-game-to-online bankroll transition case ('down down down' online after house-game wins) contrasting 20-40 aggressive vs 100-200 cash / 100-1000 tournament safer sizing. ([source](https://poker.stackexchange.com/questions/10391/how-to-manage-money-in-the-early-stages-of-a-poker-journey))
+
+### `RISK-099` — satellite_structure_blind_entry (`PRIMARY`)
+- **DON'T:** NEVER enter multi-step poker satellites blindly without first observing the blind pace and projected post-break average stack depth.
+- **WHEN:** Planning a satellite qualification campaign (e.g., toward a major live event like the PCA on a $1,000 budget).
+- **WHY:** Blindly buying into hyper-fast or low-entry initial steps traps you in <10BB lottery shove-fests where post-flop skill edge is neutralized, while jumping into overly expensive steps makes you play scared money relative to your bankroll.
+- **PROOF:** PokerStars PCA $1,000 satellite campaign dissection warning against entering unmonitored <10BB post-second-break shove-fests vs skill-playable qualifier levels. ([source](https://poker.stackexchange.com/questions/8070/sensible-plan-to-satellite-myself-into-the-pca))
+
+### `RISK-100` — home_game_chip_purchase_ratholing (`PRIMARY`)
+- **DON'T:** NEVER buy chips directly from a home-game chip leader when the chip case runs empty unless that cash remains visibly in play on the table.
+- **WHEN:** Running out of physical chips in a late-night home cash game and buying chips from a big stack with cash (e.g., €10).
+- **WHY:** If the chip leader pockets the €10 cash instead of leaving it on the table as active stack value, €10 of liquidity is silently removed from the game (effective ratholing), causing chips and total cash pot reconciliation to break at cashout.
+- **PROOF:** Home-game chip-shortage €10 buy-in incident requiring the chip leader to keep the €10 cash playing on the table so total table chips and cash remain balanced. ([source](https://poker.stackexchange.com/questions/11375/the-poker-chips-in-the-case-are-all-gone-can-i-buy-some-from-my-fellow-player))
+
+### `RISK-101` — preflop_solver_modeling (`PRIMARY`)
+- **DON'T:** DO NOT use standard raked-game GTO preflop solutions as your literal baseline when analyzing or playing loose live multiway cash games.
+- **WHEN:** Setting up postflop solver baselines for deep-stacked live cash tables (e.g., 300-400bb effective) where players overcall preflop opens.
+- **WHY:** Raked-game GTO trees heavily penalize cold-calling and force tight preflop folds, which understates how wide live opponents enter pots; without switching to a wider defense model (such as chipEV/no-rake), downstream multiway equity and c-bet frequencies become severely miscalibrated.
+- **PROOF:** GTOWizard ("Why Everyone Punts in Multiway Pots (and How to Fix It)"): Analyzing a $10/$20 7-max 400bb live game with KJcc, the coach switches to a no-rake chipEV solution because raked GTO ranges fold far too tight compared to live cold-calling pools. ([source](https://www.youtube.com/watch?v=KAASuvslFkU))
+
+### `RISK-102` — multiway_oop_cbetting (`PRIMARY`)
+- **DON'T:** NEVER fire a large (~80% pot) continuation bet out of position in a multiway pot on a middling connected texture like J93 rainbow.
+- **WHEN:** Acting as the preflop aggressor out of position on a J93 rainbow flop facing two or more tight cold-calling ranges.
+- **WHY:** Out of position against multiple tight ranges, even AA holds only ~67% equity and checking still puts substantial money into the pot; betting 80% pot bleeds EV with most hands because only overpairs and select bluffs (like KQ) want that sizing, immediately telegraphing a narrow, polarized range to attentive callers.
+- **PROOF:** GTOWizard ("Why Everyone Punts in Multiway Pots (and How to Fix It)"): On J93 rainbow after UTG opens 3x (13% range) and HJ/BTN/SB enter, UTG's 80% pot ($200) c-bet loses massive EV across almost the entire range where the solver checks 100%. ([source](https://www.youtube.com/watch?v=KAASuvslFkU))
+
+### `RISK-103` — mtt_bankroll_risk_management (`PRIMARY`)
+- **DON'T:** NEVER optimize tournament stake selection solely for raw hourly EV without formally bounding variance and risk of ruin.
+- **WHEN:** Allocating a finite bankroll across multi-table tournaments where you hold a positive edge but face high field-size variance.
+- **WHY:** Maximizing raw income pushes buy-in sizing too aggressively relative to bankroll depth, guaranteeing that normal downswings force you either out of action or down significantly in stakes—inflicting a far steeper long-term EV loss than playing within variance-bounded limits.
+- **PROOF:** GTOWizard ("Maximize Your Winnings: Bankroll Management Tips for MTTs"): Manuel (Fimo) notes that even highly skilled winning players routinely go broke or get forced down stakes—one of the largest EV cuts possible—when pursuing raw earnings without variance calculators like PrimeDope. ([source](https://www.youtube.com/watch?v=oj423z7xB1Q))
+
+### `RISK-104` — mtt_bankroll_risk_management (`PRIMARY`)
+- **DON'T:** DO NOT minimize MTT bankroll risk unconditionally by perpetually under-staking yourself or selling off excessive action.
+- **WHEN:** Deciding tournament stake levels or staking splits when you already have an edge and a bankroll capable of absorbing calculated variance.
+- **WHY:** Risk minimization contradicts earnings optimization: playing far below your variance-adjusted bankroll threshold or giving away too much equity via action sales artificially caps your hourly win rate and wastes the compounding value of your edge.
+- **PROOF:** GTOWizard ("Maximize Your Winnings: Bankroll Management Tips for MTTs"): Manuel (Fimo) warns that optimizing purely to minimize risk causes +EV players to play too low or sell too much action, cutting hourly income to an unnecessarily low level. ([source](https://www.youtube.com/watch?v=oj423z7xB1Q))
+
+### `RISK-105` — preflop_positional_defense (`PRIMARY`)
+- **DON'T:** DO NOT apply the "loose-passive calling is a fish leak" heuristic to Big Blind preflop defense facing an open raise.
+- **WHEN:** Evaluating or constructing your own preflop calling frequency from the Big Blind against an open raise when facing favorable pot odds.
+- **WHY:** Unlike open-limping or cold-calling too wide from early and middle positions, the Big Blind closes the action with discounted pot odds; forcing a tight-aggressive-only filter there surrenders profitable equity realization on hands that are mathematically required to call passively.
+- **PROOF:** Dan "Jungleman" Cates ("The Blueprint to Exploit Most Poker Players"): While defining loose-passive preflop play as the telltale fish trait, Cates explicitly notes that in the big blind you are supposed to play loose-passive with a wide range of hands. ([source](https://www.youtube.com/watch?v=RuZMlaX4_AQ))
+
+### `RISK-106` — exploitative_fold_discipline (`PRIMARY`)
+- **DON'T:** NEVER call down light or hero-call when a confirmed loose-passive ("goldfish") player suddenly raises or bets aggressively.
+- **WHEN:** Facing a raise or uncharacteristic postflop bet from a passive recreational opponent who predominantly check-calls and check-folds.
+- **WHY:** Loose-passive players overwhelmingly take passive check-call lines with medium-strength hands and lack creative bluffing frequencies; when they break character to raise or lead aggressively, their range is heavily skewed toward strong made hands that crush bluff-catchers.
+- **PROOF:** Dan "Jungleman" Cates ("The Blueprint to Exploit Most Poker Players"): On loose-passive players at $1/$2 and $2/$5 live, Cates warns: "almost never if they raise run the hell away. If they bet, be afraid," noting creative aggressive bluffs from them are rare. ([source](https://www.youtube.com/watch?v=RuZMlaX4_AQ))
+
+### `RISK-107` — exploitative_multi_street_bluffing (`PRIMARY`)
+- **DON'T:** DO NOT give up passively on the river after firing a delayed turn c-bet against a non-stationary loose-passive player.
+- **WHEN:** Holding air after raising preflop, checking through the flop, and getting called on a low turn (e.g., a 2) by a loose-passive opponent who is not a pure calling station.
+- **WHY:** Loose-passive players enter pots and peel early streets with weak, bloated ranges ("a steaming pile of crap") that cannot withstand sustained pressure; stopping after a single turn bet lets them realize cheap equity or win with weak high cards instead of folding on the river.
+- **PROOF:** Dan "Jungleman" Cates ("The Blueprint to Exploit Most Poker Players"): Cates demonstrates that after raising preflop and checking back the flop vs a loose-passive caller, a 1/3 pot turn delayed c-bet on a 2 followed by a river barrel succeeds on ~90% of rivers. ([source](https://www.youtube.com/watch?v=RuZMlaX4_AQ))
+
+### `RISK-108` — exploitative_multi_street_bluffing (`PRIMARY`)
+- **DON'T:** NEVER run a delayed turn c-bet and river bluff sequence against a true calling station or on high broadway river cards like a Queen.
+- **WHEN:** Considering a multi-street delayed c-bet bluff on turn and river when the villain never folds weak pairs/ace-high or when a Queen hits the river.
+- **WHY:** Stationary calling stations refuse to fold regardless of street pressure, turning bluff barrels into pure chip burn, while high broadway rivers like a Queen directly hit the passive caller's wide preflop and checked-flop range, collapsing your river fold equity.
+- **PROOF:** Dan "Jungleman" Cates ("The Blueprint to Exploit Most Poker Players"): Cates explicitly distinguishes calling stations (check 6-high on turn instead of bluffing) and notes river follow-up bluffs perform wildly better on low bricks like a 3 than on a Queen. ([source](https://www.youtube.com/watch?v=RuZMlaX4_AQ))
+
+### `RISK-109` — thin_value_extraction (`PRIMARY`)
+- **DON'T:** DO NOT check back medium-strength top/second pairs for pot control on checked-through flops against loose-passive fish.
+- **WHEN:** In position (e.g., BTN vs BB) with a hand like QT on a low turn after raising preflop and checking back the flop against a loose-passive opponent.
+- **WHY:** Although strong regulars force you to check even hands like Kings for range protection, loose-passive fish arrive with far wider, weaker ranges than theory permits, inflating QT's showdown equity so checking back forfeits two streets of profitable thin value.
+- **PROOF:** Dan "Jungleman" Cates ("The Blueprint to Exploit Most Poker Players"): Cates contrasts checking a King vs a strong regular with betting QT on turn and river for paper-thin value against a fish on BTN vs BB after a checked flop. ([source](https://www.youtube.com/watch?v=RuZMlaX4_AQ))
+
+### `RISK-110` — exploitative_preflop_isolation (`PRIMARY`)
+- **DON'T:** DO NOT passively over-limp or flat-call behind loose-passive players instead of isolating and 3-betting wide with your stronger hands.
+- **WHEN:** Facing an open or limp from a confirmed loose-passive player who enters too many pots and avoids 4-betting or postflop aggression.
+- **WHY:** Flatting passively invites other players into cheap multiway pots, shrinking your equity realization and letting the fish see flops cheaply instead of trapping their weak, dominated range in inflated heads-up pots where they over-call and fold later.
+- **PROOF:** Dan "Jungleman" Cates ("The Blueprint to Exploit Most Poker Players"): Cates emphasizes isolating and 3-betting wide against loose-passive players so you play more heads-up pots against someone playing far too many hands and rarely fighting back. ([source](https://www.youtube.com/watch?v=RuZMlaX4_AQ))
+
+### `RISK-111` — solver_study_methodology (`PRIMARY`)
+- **DON'T:** NEVER stop a solver hand review after checking only whether your single exact combo matched GTO EV in isolation.
+- **WHEN:** Reviewing played hands in a GTO solver to evaluate decision quality on turn or river spots where mixed actions show near-zero EV gaps.
+- **WHY:** Individual combos frequently mix with negligible EV differences (e.g., shoving vs checking QJs on the river), giving a false "well played" signal while concealing systemic range-level errors across your entire hand matrix.
+- **PROOF:** GTOWizard / Uri Peleg ("How to Study Poker Like a Pro With Uri Peleg"): Reviewing QJs on T93r-Th-As ($10/$20 3-bet pot), Peleg shows that checking only QJs hides the fact that the solver leads OESDs ~95% and gutshots 77% on the turn instead of check-raising. ([source](https://www.youtube.com/watch?v=Nf1u7z6FpKo))
+
+### `RISK-112` — spr_draw_construction (`PRIMARY`)
+- **DON'T:** DO NOT default to checking open-ended straight draws out of position to check-raise after a checked flop in a shallow-SPR 3-bet or 4-bet pot.
+- **WHEN:** Playing OOP as the preflop caller on the turn in a shallow-SPR 3-bet or 4-bet pot after the in-position aggressor checked back the flop.
+- **WHY:** At shallow stack-to-pot ratios, draws to the nuts lose implied-odds leverage because too little money remains behind; bloating the pot via check-raise hurts nut draws that prefer a single bet or keeping chips behind, while weaker top-pair draws like AJ take the check-raise slots because top pair suffices at low SPR.
+- **PROOF:** GTOWizard / Uri Peleg ("How to Study Poker Like a Pro With Uri Peleg"): On T93r -> turn Th in a 3-bet pot OOP after flop checks through, QJs (OESD) leads almost pure rather than check-raising, whereas a 300bb deep SRP sim actually checks QJs. ([source](https://www.youtube.com/watch?v=Nf1u7z6FpKo))
+
+### `RISK-113` — river_bluff_frequency_budgeting (`PRIMARY`)
+- **DON'T:** NEVER bluff every plausible missed straight draw on the river when there are no busted flush draws to absorb your bluff frequency.
+- **WHEN:** Reaching a river where all straight draws missed on a rainbow/non-flush-draw flop so your range lacks busted flush draws as natural give-ups.
+- **WHY:** Without busted flush draws filling the surrender bucket, your air range is oversaturated with missed straight draws and king-highs; finding a plausible story to bluff every combo massively over-bluffs, forcing you to discard ~75% of air combos instead.
+- **PROOF:** GTOWizard / Uri Peleg ("How to Study Poker Like a Pro With Uri Peleg"): On T93r-Th-As where all straight draws brick and no flush draw existed, Peleg shows you must give up ~75% of air/king-high combos (QJ, KJ, KQ, 86, 76) despite each looking tempting. ([source](https://www.youtube.com/watch?v=Nf1u7z6FpKo))
+
+### `RISK-114` — blocker_indifference_vs_humans (`PRIMARY`)
+- **DON'T:** DO NOT ignore key value-hand blockers (such as blocking trips) on the river just because a GTO solver outputs suit-indifferent bluff EVs.
+- **WHEN:** Selecting river bluff-shove combos on a paired board against human opponents when solver outputs show minimal EV differences between blocker and non-blocker suits.
+- **WHY:** A solver achieves suit indifference only by manipulating the defender's exact suit combinations across calls and folds (such as J9o, AJs, and AQo) in the opposite direction; human opponents fail to rebalance suit-by-suit, making trips blockers strictly superior in practice.
+- **PROOF:** GTOWizard / Uri Peleg ("How to Study Poker Like a Pro With Uri Peleg"): On T93r-Th-As, solver makes QJ bluff suits indifferent only by precisely splitting calling/folding suits on J9o, AJs, and AQo—an adjustment Peleg notes naive humans will not make. ([source](https://www.youtube.com/watch?v=Nf1u7z6FpKo))
+
 ### `RISK-026` — advantage_play (`ENCYC`)
 - **DON'T:** NEVER bet flat amounts or maintain invariant playing decisions in blackjack regardless of the running count of high- versus low-valued cards dealt.
 - **WHEN:** Playing multi-hand blackjack from a depleting shoe where remaining deck composition shifts player versus dealer edge.
@@ -247,7 +565,7 @@
 - **WHY:** Static payouts leave the bookmaker holding unhedged directional exposure to the event outcome instead of locking in guaranteed risk-free vigorish across balanced offsetting stakes.
 - **PROOF:** Bookmaker line-adjustment risk management practice for offsetting wagers ([source](https://en.wikipedia.org/wiki/Vigorish))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (16)
+## Tier B — Behavioral, Cognitive & Social Mechanics (21)
 
 ### `RISK-030` — bet_sizing_and_value (`PRIMARY`)
 - **DON'T:** Do not justify a poker bet by cut-and-pasting the phrase "bet for value" without verifying that worse hands will actually call and that checking does not extract higher value.
@@ -290,6 +608,36 @@
 - **WHEN:** Facing inexperienced or recreational opponents who enter pots with wide uncondensed ranges and overvalue one-pair hands
 - **WHY:** Novice opponents fail to narrow ranges street-by-street and refuse to fold weak made hands or off-odds draws, causing fold-equity bluffs to get hero-called by mediocre pairs while leaving thin value bets and heavy draw-charging uncollected.
 - **PROOF:** Live NLHE novice-player analysis documents regular reads failing when a rookie bets big on a flush-board turn with a mediocre pair or slow-plays a full house, because novices carry arbitrarily wide ranges, refuse to fold weak made hands like top-pair-top-kicker, and call big draw bets without direct or implied odds. ([source](https://poker.stackexchange.com/questions/736/dealing-with-rookie-novice-players))
+
+### `RISK-085` — tournament_stake_demotion (`PRIMARY`)
+- **DON'T:** NEVER refuse to drop down in tournament buy-in stakes when your bankroll falls below your buy-in floor (e.g., staying in $1 MTTs on a $40 roll instead of dropping to $0.50).
+- **WHEN:** Playing multi-table tournaments after a downswing shrinks your bankroll below a 60-buy-in threshold for your current stake.
+- **WHY:** Ego causes players to view moving down as career regression, leaving them under-rolled so normal tournament variance wipes out the remaining bankroll before a recovery run can materialize.
+- **PROOF:** Poker.SE practitioner rule on tournament bankroll ladders (60 buy-ins baseline, 150 buy-ins to step up permanently): keeping a $40 roll in $1 buy-ins instead of dropping to $0.50 leads players to go broke. ([source](https://poker.stackexchange.com/questions/718/what-is-a-proper-starting-bankroll))
+
+### `RISK-088` — bankroll_accounting_leakage (`PRIMARY`)
+- **DON'T:** NEVER cash out monthly profits while topping up losses from outside income if you intend to move up in stakes.
+- **WHEN:** Operating on a recurring monthly poker budget (e.g., $100/month) rather than maintaining a segregated, self-contained bankroll.
+- **WHY:** Constantly pulling winnings out and injecting fresh monthly cash prevents honest cashflow and win-rate auditing, creating a psychological crutch ('it resets next month') that rationalizes negative-EV calls and masks strategic leaks.
+- **PROOF:** Monthly-reset $100 poker budget failure analysis showing that unsegregated inflows/outflows conceal negative-EV calls and prevent stake-progression readiness. ([source](https://poker.stackexchange.com/questions/4354/bankroll-management-on-a-monthly-budget))
+
+### `RISK-094` — unbudgeted_rebuy_liquidity (`PRIMARY`)
+- **DON'T:** NEVER carry unbudgeted spare cash to a poker venue or tap a home-game line of credit after busting your planned session buy-in.
+- **WHEN:** Experiencing a tournament bustout or cash-game loss while frustrated and tempted to chase losses immediately.
+- **WHY:** Immediate access to unallocated liquidity (such as extra cash meant for a friend or open home-game credit) bypasses session loss caps and enables impulsive, out-of-bankroll chasing across unfamiliar stakes (e.g., jumping into $1/$2 after busting a tournament).
+- **PROOF:** Tilt-chasing postmortem where spare $500 cash after a tournament bustout led to a -$760 loss and a home-game line of credit escalated a session loss to -$1,840. ([source](https://poker.stackexchange.com/questions/10927/how-to-recover-from-big-losses-and-stop-chasing))
+
+### `RISK-096` — microstakes_utility_apathy (`PRIMARY`)
+- **DON'T:** DO NOT evaluate betting decisions by the nominal dollar size of microstakes pots once the cash sums begin to feel trivial.
+- **WHEN:** Grinding microstakes cash games ($0.01/$0.02 or $0.02/$0.05) after an initial winning stretch makes small dollar profits lose subjective utility.
+- **WHY:** Measuring pots in tiny dollar amounts rather than big-blind or chip score units induces boredom and apathy, causing players to play increasingly weak hands and punt away their edge instead of building repeatable habits that transfer to higher stakes.
+- **PROOF:** Microstakes utility decay report where a winning $0.01/$0.02 and $0.02/$0.05 player repeatedly lost their roll once small dollar wins triggered loose hand selection. ([source](https://poker.stackexchange.com/questions/6893/decrease-in-utility-playing-in-same-stakes-i-stop-caring-about-the-amount-of-wi))
+
+### `RISK-097` — asymmetric_session_quitting (`PRIMARY`)
+- **DON'T:** NEVER cut winning cash-game sessions short to lock in a fixed profit target while staying longer in losing sessions to recoup losses.
+- **WHEN:** Deciding when to end a $1/$2 NLHE session based on current session profit or deficit rather than table EV and personal focus.
+- **WHY:** Session-level profit targets have zero effect on true hourly expectation and invert optimal game selection—forcing you to leave profitable +EV lineups where you are playing well and remain trapped in -EV games where you are outplayed, tilted, or even cheated.
+- **PROOF:** $1/$2 NLHE session-cashout analysis demonstrating that win-locking / loss-chasing systematically lowers long-term hourly win rate by shrinking +EV hours and expanding -EV hours. ([source](https://poker.stackexchange.com/questions/5814/amount-to-cashout-when-building-a-bankroll))
 
 ### `RISK-028` — ambiguity_aversion (`ENCYC`)
 - **DON'T:** DO NOT choose a prospect with lower utility solely because its risk probabilities are transparent and calculable over an ambiguous alternative with unknown probabilities.

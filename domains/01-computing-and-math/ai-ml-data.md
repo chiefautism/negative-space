@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`242` constraints)
+# AI, Machine Learning & Data Science (`273` constraints)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (144)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (146)
 
 ### `AIML-001` — agent_cot_monitoring (`PRIMARY`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -803,6 +803,18 @@
 - **WHY:** Decoupling algorithmic price-optimization constraints from consumer-facing marketing promises systematically under-delivers the advertised discount, creating provable deceptive-conduct liability and exposing the business to multi-million-dollar Federal Court penalties.
 - **PROOF:** HD-INC-078 (2023, Australia): An insurer promised loyalty discounts while a pricing algorithm capped them, and the Federal Court imposed what was then a record $40 million penalty. ([source](https://huggingface.co/datasets/saffronandindia/ai-incident-library))
 
+### `AIML-245` — training_data_inversion (`PRIMARY`)
+- **DON'T:** NEVER expose model training data or unconfigured confidence outputs that allow model inversion.
+- **WHEN:** When deploying proprietary ML or LLM classifiers and generative models accessible to external queries.
+- **WHY:** Disclosed training artifacts enable model extraction and inversion attacks that reconstruct sensitive inputs and bypass downstream security filters.
+- **PROOF:** CVE-2019-20634 (Proof Pudding attack), where disclosed training data enabled model extraction, inversion, and email filter bypass. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM02_SensitiveInformationDisclosure.md))
+
+### `AIML-254` — hallucination_liability (`PRIMARY`)
+- **DON'T:** NEVER ship unverified LLM answers as binding policy, legal citations, or medical guidance.
+- **WHEN:** When deploying customer-facing chatbots or decision-support workflows in regulated or high-liability domains.
+- **WHY:** Statistical token completion fabricates plausible falsehoods, and user overreliance converts hallucinations into binding legal or clinical harm.
+- **PROOF:** Air Canada chatbot misinformation lawsuit (BBC, Feb 2024) and ChatGPT fabricated legal cases cited in court (LegalDive). ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM09_Misinformation.md))
+
 ### `AIML-032` — exploratory_data_analysis (`ENCYC`)
 - **DON'T:** NEVER rely solely on summary descriptive statistics or Pearson correlation coefficients to model data without inspecting graphical plots.
 - **WHEN:** Exploratory data analysis and regression modeling before choosing a linear model or interpreting correlation coefficients.
@@ -869,7 +881,7 @@
 - **WHY:** Shared non-stationarity (unit roots) or multiplication by a common lurking factor (such as price level) forces both series to co-move over time, producing statistically significant linear regression evidence between causally unrelated variables.
 - **PROOF:** Time-series econometrics establishes that any two nominal economic variables exhibit spurious regression because each equals a real variable multiplied by the common price level, creating linear correlation with zero causal link. ([source](https://en.wikipedia.org/wiki/Spurious_relationship))
 
-## Tier A — Empirical Failure Modes & Postmortems (84)
+## Tier A — Empirical Failure Modes & Postmortems (113)
 
 ### `AIML-123` — bi_dashboard_adoption (`PRIMARY`)
 - **DON'T:** Do not build permanent, ongoing user-facing analytics dashboards before validating recurring analytical demand via one-off analyses or raw data exports.
@@ -1326,6 +1338,180 @@
 - **WHEN:** When benchmarking jurisdictions, engineering tabular ML features, or tracking longitudinal trends using composite indices combining disparate policy or socioeconomic metrics.
 - **WHY:** A statutory rule or anomaly affecting a single constituent variable--such as laws mandating women's parliamentary representation in China and Pakistan under the UN Gender Inequality Index (GII)--can swing the composite score far upward, masking poor performance on all other variables and invalidating peer comparisons.
 - **PROOF:** United Nations Gender Inequality Index (GII) distortion in which China and Pakistan outperform otherwise comparable countries due to statutory parliamentary gender quotas. ([source](https://github.com/Quartz/bad-data-guide#an-index-masks-underlying-variation))
+
+### `AIML-243` — prompt_injection_defenses (`PRIMARY`)
+- **DON'T:** DO NOT rely on Retrieval-Augmented Generation or fine-tuning as a boundary against prompt injection.
+- **WHEN:** When processing untrusted user prompts or external documents ingested into an LLM context window.
+- **WHY:** Models parse instructions and untrusted data in a single token stream, so grounding or fine-tuning cannot separate control logic from injected directives.
+- **PROOF:** OWASP LLM01:2025 Prompt Injection notes research shows RAG and fine-tuning do not fully mitigate prompt injection vulnerabilities. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM01_PromptInjection.md))
+
+### `AIML-244` — indirect_prompt_injection (`PRIMARY`)
+- **DON'T:** NEVER assume content invisible or unreadable to human reviewers is inert when parsed by an LLM.
+- **WHEN:** When an LLM application ingests external files, web pages, or multimodal inputs via indirect pipelines.
+- **WHY:** Tokenizers and parsers process hidden or non-human-visible text identically to normal text, allowing external sources to redirect model execution.
+- **PROOF:** OWASP LLM01:2025 Prompt Injection documents that imperceptible inputs still alter model behavior once parsed. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM01_PromptInjection.md))
+
+### `AIML-246` — training_data_sanitization (`PRIMARY`)
+- **DON'T:** DO NOT ingest unsanitized user interaction logs into model training or fine-tuning corpora.
+- **WHEN:** When building continuous feedback loops or retraining pipelines from production LLM chat histories.
+- **WHY:** Models memorize and later emit PII, credentials, or confidential business data entered by earlier users, and system prompt bans fail under injection.
+- **PROOF:** OWASP LLM02:2025 Sensitive Information Disclosure warns unsanitized user data enters training weights and leaks across sessions. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM02_SensitiveInformationDisclosure.md))
+
+### `AIML-247` — pretrained_model_supply_chain (`PRIMARY`)
+- **DON'T:** DO NOT rely on static code inspection alone to trust third-party pre-trained models or LoRA adapters.
+- **WHEN:** When integrating open-access weights, PEFT adapters, or on-device models from public model hubs.
+- **WHY:** Model weights are binary black boxes where hidden backdoors and biases evade static review, creating sleeper behaviors or supply-chain compromises.
+- **PROOF:** OWASP LLM03:2025 Supply Chain highlights that binary model weights from LoRA and PEFT hubs defeat static inspection. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM03_SupplyChain.md))
+
+### `AIML-248` — model_deserialization_security (`PRIMARY`)
+- **DON'T:** NEVER load unverified serialized model artifacts using unsafe formats such as Python pickle.
+- **WHEN:** When pulling pre-trained checkpoints or fine-tuned weights from shared repositories or open-source hubs.
+- **WHY:** Malicious pickling embeds executable payloads inside model files that trigger arbitrary code execution immediately upon deserialization.
+- **PROOF:** OWASP LLM04:2025 Data and Model Poisoning flags malicious pickling executing harmful code at model load time. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM04_DataModelPoisoning.md))
+
+### `AIML-249` — training_data_poisoning (`PRIMARY`)
+- **DON'T:** DO NOT assume normal benchmark accuracy rules out triggered sleeper backdoors in external datasets.
+- **WHEN:** When curating web-scraped pre-training, fine-tuning, or embedding corpora from third-party sources.
+- **WHY:** Split-view or frontrunning poisoning leaves normal behavior intact until a specific trigger activates malicious output, evading standard evals.
+- **PROOF:** OWASP LLM04:2025 cites Split-View Data Poisoning and Frontrunning Poisoning (Hacker Summer Camp 2023) creating sleeper agents. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM04_DataModelPoisoning.md))
+
+### `AIML-250` — llm_output_sanitization (`PRIMARY`)
+- **DON'T:** NEVER pass raw LLM output directly into eval, system shells, unparameterized SQL, or file path builders.
+- **WHEN:** When wiring LLM completions into backend execution engines, databases, or browser-rendered templates.
+- **WHY:** Prompt-controlled text crosses trust boundaries unescaped, enabling remote code execution, SQL injection, path traversal, or browser XSS.
+- **PROOF:** OWASP LLM05:2025 Improper Output Handling documents RCE via exec/eval, SQLi from unparameterized queries, and XSS via unescaped Markdown. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM05_ImproperOutputHandling.md))
+
+### `AIML-251` — agent_least_privilege (`PRIMARY`)
+- **DON'T:** NEVER grant LLM agent plugins write, delete, or leftover trial capabilities when read-only suffices.
+- **WHEN:** When attaching third-party tools, skills, or multi-agent extensions to an autonomous LLM workflow.
+- **WHY:** Benign hallucinations, ambiguous prompts, or peer-agent injections trigger destructive state changes across every exposed tool permission.
+- **PROOF:** OWASP LLM06:2025 Excessive Agency documents dropped development plugins and over-scoped repository extensions enabling unauthorized deletion. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM06_ExcessiveAgency.md))
+
+### `AIML-252` — system_prompt_secrets_and_auth (`PRIMARY`)
+- **DON'T:** NEVER store credentials, internal DB architecture, or authorization enforcement inside a system prompt.
+- **WHEN:** When designing multi-role LLM applications, tool-calling agents, or gated enterprise assistants.
+- **WHY:** System prompts are extractable via model probing, turning embedded secrets into direct compromise and exposing missing backend session or auth checks.
+- **PROOF:** OWASP LLM07:2025 System Prompt Leakage stresses system prompts are not secrets and cannot replace backend authorization controls. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM07_SystemPromptLeakage.md))
+
+### `AIML-253` — rag_multitenant_isolation (`PRIMARY`)
+- **DON'T:** NEVER share a vector store across tenants or permission tiers without enforced retrieval access controls.
+- **WHEN:** When building multi-tenant RAG pipelines that index sensitive, copyrighted, or user-scoped documents.
+- **WHY:** Unscoped similarity retrieval leaks cross-tenant context into responses, and raw embeddings remain vulnerable to source-text inversion attacks.
+- **PROOF:** OWASP LLM08:2025 Vector and Embedding Weaknesses documents cross-context leaks, federation conflicts, and embedding inversion attacks. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM08_VectorAndEmbeddingWeaknesses.md))
+
+### `AIML-255` — inference_cost_and_dos_bounds (`PRIMARY`)
+- **DON'T:** NEVER expose cloud LLM inference endpoints without strict token-length caps, rate limits, and budget quotas.
+- **WHEN:** When operating metered pay-per-use LLM APIs or variable-length context windows on public endpoints.
+- **WHY:** Attackers trigger Denial of Wallet and resource exhaustion via variable-length floods, continuous context overflows, and high-complexity queries.
+- **PROOF:** OWASP LLM10:2025 Unbounded Consumption identifies Denial of Wallet (DoW), variable-length input floods, and continuous input overflow. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM10_UnboundedConsumption.md))
+
+### `AIML-256` — model_extraction_throttling (`PRIMARY`)
+- **DON'T:** DO NOT allow unmonitored bulk API querying of proprietary model outputs without extraction controls.
+- **WHEN:** When exposing a commercial or proprietary LLM via API to external or untrusted developer accounts.
+- **WHY:** Automated querying harvests synthetic training pairs to fine-tune shadow replicas, stealing intellectual property and eroding model integrity.
+- **PROOF:** OWASP LLM10:2025 Unbounded Consumption documents API model extraction and functional model replication via synthetic training data. ([source](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM10_UnboundedConsumption.md))
+
+### `AIML-257` — time_series_cross_validation (`PRIMARY`)
+- **DON'T:** NEVER use unordered k-fold cross-validation where future time blocks appear in training folds to evaluate earlier held-out folds.
+- **WHEN:** Selecting or validating models on intrinsically ordered multi-period time series (e.g., 6 years of 5-minute samples) where new patterns emerge mid-series.
+- **WHY:** If a structural pattern emerges in year 3 and persists through years 4-6, unordered folds train on years 3-6 and leak that future regime backward when scoring years 1-2, inflating CV accuracy and hiding sample-size dependence that forward-chaining exposes.
+- **PROOF:** 6-year 5-minute semi-Markov cross-validation analysis showing [1,2,3,4,6]->[5] leaks year 3-6 patterns backward, requiring forward chaining [1]->[2] through [1..5]->[6]. ([source](https://stats.stackexchange.com/questions/14099/using-k-fold-cross-validation-for-time-series-model-selection))
+
+### `AIML-258` — online_outlier_detection (`PRIMARY`)
+- **DON'T:** NEVER compute outlier thresholds using whole-series standard deviation or MAD directly on raw periodic or drifting time-series values.
+- **WHEN:** Running live outlier detection over accumulating historical metrics that contain periodicity (e.g., 10-minute network bandwidth) or non-periodic trend drift.
+- **WHY:** Seasonal cycles and non-stationary trends dominate global variance and MAD, burying true anomalies or flooding false alarms; you must subtract robust trend and seasonal components first (periodic robust STL or loess) and score residuals via 1.5*IQR quartile limits.
+- **PROOF:** tsoutliers practitioner routine for 10-minute network bandwidth and routing telemetry using robust periodic stl or loess decomposition before 1.5*IQR residual bounds. ([source](https://stats.stackexchange.com/questions/1142/simple-algorithm-for-online-outlier-detection-of-a-generic-time-series))
+
+### `AIML-259` — spectral_seasonality_detection (`PRIMARY`)
+- **DON'T:** NEVER inspect a periodogram or FFT power spectrum for seasonal periods on a time series without preliminary trend removal and optional differencing.
+- **WHEN:** Using automated or visual power-spectrum screening (periodogram) on regular time-series observations to uncover cyclic or multi-seasonal frequencies.
+- **WHY:** Unremoved overall trends and serial correlation dump dominant power into low frequencies of the autocovariance Fourier transform, confounding and masking genuine seasonal spikes such as dual periods 12 and 52.
+- **PROOF:** Welch-windowed unit-area periodogram analysis of a 365-point daily series where preliminary detrending reveals hidden periods 12 and 52 invisible in the raw waveform. ([source](https://stats.stackexchange.com/questions/16117/what-method-can-be-used-to-detect-seasonality-in-data))
+
+### `AIML-260` — operational_anomaly_alerting (`PRIMARY`)
+- **DON'T:** NEVER rely on static average-based alerting thresholds for operational time series with strong diurnal and weekly seasonality.
+- **WHEN:** Alerting on sudden drops or spikes in persistent, high-seasonality server telemetry (e.g., 15-minute connected visitor or customer counts).
+- **WHY:** Predictable hourly and day-of-week load swings repeatedly cross fixed global averages, causing constant false positives; alerts must threshold one-step prediction errors e_t = y_t - y_hat_t against residual variance sigma_epsilon from a SAR or ARMAX model with calendar dummies.
+- **PROOF:** NOC 15-minute visitor-count Graphite alerting analysis replacing static avg thresholds with SAR(1)(24) and ARMAX residual |e_t| > 3*sigma_epsilon bounds. ([source](https://stats.stackexchange.com/questions/152644/what-algorithm-should-i-use-to-detect-anomalies-on-time-series))
+
+### `AIML-261` — time_series_comparison (`PRIMARY`)
+- **DON'T:** NEVER compare two time series solely via marginal mean or distribution tests without aligning them to a common measurement frequency and testing shared dynamic parameters.
+- **WHEN:** Testing whether two time series share the same values and trends when observations may differ in sampling cadence or contain temporal memory and level shifts.
+- **WHY:** Testing raw marginal means or distributions overlooks unequal measurement spacing, temporal autocorrelation, and level shifts; valid comparison requires a common measurement frequency and an F-test comparing a global ARIMA/trend-with-level-shifts model against separate per-series fits.
+- **PROOF:** Practitioner time-series comparison protocol requiring common-frequency alignment and nested global vs per-series ARIMA/multi-trend regression F-test. ([source](https://stats.stackexchange.com/questions/19103/how-to-statistically-compare-two-time-series))
+
+### `AIML-262` — moving_average_artifacts (`PRIMARY`)
+- **DON'T:** NEVER treat an empirical MA(q) autocorrelation signature as proof of a physical moving-average process when data underwent temporal averaging, smoothing, or interpolation.
+- **WHEN:** Modeling time series produced by averaging sub-period observations (e.g., weekly averages of daily IID returns), smoothing/interpolation pipelines, or unobserved overlapping shocks.
+- **WHY:** Temporal aggregation of daily IID shocks mathematically generates an MA(4) correlation artifact with zero physical MA mechanism, and smoothing, interpolation, or unobserved multi-vintage shocks (such as overlapping coupon campaigns) induce MA(q) structure purely via data manipulation or misspecification.
+- **PROOF:** Weekly average stock returns computed from daily IID(0, sigma^2) returns creating a pure statistical MA(4) artifact, alongside multi-vintage coupon and storm-shock sales examples. ([source](https://stats.stackexchange.com/questions/45026/real-life-examples-of-moving-average-processes))
+
+### `AIML-263` — sequence_model_architecture (`PRIMARY`)
+- **DON'T:** NEVER treat a sliding-window feedforward neural network of lag width t as equivalent to a recurrent neural network for sequence dependencies exceeding t steps.
+- **WHEN:** Training neural networks on sequential forecasting problems where relevant historical events can occur more than t timesteps prior to the target.
+- **WHY:** Feeding a fixed t-lag sliding window into a feedforward ANN or regression model creates a strict Markov chain of order t where dependencies beyond t steps cannot be represented, whereas recurrent hidden states propagate memory across arbitrary horizons (at the cost of harder training).
+- **PROOF:** Structural contrast between fixed lag-2 sliding-window feedforward mapping and recurrent hidden state h^i = sigma(W_1*x^i + W_r*h^{i-1}) proving the strict order-t Markov cutoff. ([source](https://stats.stackexchange.com/questions/8000/proper-way-of-using-recurrent-neural-network-for-time-series-analysis))
+
+### `AIML-264` — automated_period_detection (`PRIMARY`)
+- **DON'T:** NEVER use raw correlogram autocorrelation peak-picking as a generic automated period detector on noisy, arbitrary time series.
+- **WHEN:** Implementing an assumption-free automated periodicity detector over heterogeneous time series corrupted by heavy noise.
+- **WHY:** Heavy noise and unremoved trends corrupt lag-by-lag autocorrelation peaks across the correlogram, causing unstable or wrong period estimates; detrending and locating the dominant spectral density peak via AR spectrum estimation (spec.ar) is substantially more robust.
+- **PROOF:** Practitioner evaluation of generic discover_period(v) routines showing correlogram peak-picking fails under heavy noise compared to detrended spec.ar spectral density estimation. ([source](https://stats.stackexchange.com/questions/1207/period-detection-of-a-generic-time-series))
+
+### `AIML-265` — automated_period_detection (`PRIMARY`)
+- **DON'T:** NEVER extract period via round(1 / freq[which.max(spec$spec)]) blindly without detrending, thresholding noise power, and handling zero-frequency Inf peaks.
+- **WHEN:** Computing integer seasonal periods programmatically from spec.ar spectral density estimates on arbitrary numeric vectors.
+- **WHY:** Pure noise produces spurious low-amplitude peaks and residual low-frequency trend places the global spectral maximum at freq = 0, causing 1/freq to return Inf; automated detectors must enforce a minimum spectral power floor and fall back to the first upward inflection when period == Inf.
+- **PROOF:** find.freq v2 R implementation guarding max(spec$spec) > 10 and branching on if (period == Inf) via which(diff(spec$spec) > 0) to skip zero-frequency trend peaks. ([source](https://stats.stackexchange.com/questions/1207/period-detection-of-a-generic-time-series))
+
+### `AIML-266` — count_data_integrity_forensics (`PRIMARY`)
+- **DON'T:** NEVER accept suspiciously flat daily event-count trajectories as natural unmanipulated data without testing residual dispersion via a parametric Poisson bootstrap.
+- **WHEN:** Auditing reported daily count series (such as regional epidemic case counts hovering near ~100/day) that appear unnaturally smooth for potential administrative tampering.
+- **WHY:** Natural count data follows Poisson variance equal to the mean (sigma ~ 10 at count ~ 100), so roughly a third of points must deviate by over 10 unless domain-implausible extreme serial correlation exists; overfit GLM residual variance of 0.05-0.10 against 2,000 Poisson bootstrap draws flags artificial smoothing.
+- **PROOF:** Krasnodar Krai daily COVID-19 case audit (April 29-May 19) showing overfit Poisson GLM logit residual variance of 0.05-0.10 across 2,000 parametric Poisson bootstrap replicates. ([source](https://stats.stackexchange.com/questions/467704/a-chart-of-daily-cases-of-covid-19-in-a-russian-region-looks-suspiciously-level))
+
+### `AIML-267` — irregular_time_series (`PRIMARY`)
+- **DON'T:** NEVER fit standard equidistant discrete-time models assuming unit-step transitions directly to irregularly spaced event or measurement timestamps.
+- **WHEN:** Modeling stochastic processes recorded as (value, timestamp) pairs at uneven intervals t_1 < t_2 < ... < t_n where step size t_i - t_{i-1} varies.
+- **WHY:** Equidistant discrete models specify only a single unit-lag conditional kernel P^1, whereas irregular observations require an entire family of conditional distributions P^{t_i - t_{i-1}} indexed by exact elapsed time, necessitating continuous-time models such as SDEs.
+- **PROOF:** Conditional joint distribution derivation P^{t_i - t_{i-1}} demonstrating discrete P^1 breakdown on irregular gaps and requiring continuous-time SDE dX_t = a(X_t)dt + b(X_t)dB_t. ([source](https://stats.stackexchange.com/questions/33796/is-there-any-gold-standard-for-modeling-irregularly-spaced-time-series))
+
+### `AIML-268` — state_space_vs_arima (`PRIMARY`)
+- **DON'T:** NEVER design complex custom state-space or Kalman Filter models instead of parsimonious ARIMA when you lack validated prior knowledge of the process structure.
+- **WHEN:** Selecting a modeling framework for regular time series without structural breaks or strong domain priors on latent dynamics.
+- **WHY:** Whereas ARIMA acts as a parsimonious universal approximator with well-studied diagnostics, casting an unknown process into a rich custom state-space formulation introduces unnecessary hidden states, harder parameter calibration, and poorly understood behavior across operating regimes.
+- **PROOF:** Practitioner trade-off analysis of state-space/Kalman Filters vs ARIMA detailing unnecessary hidden states, calibration difficulty, and unstudied behavior of complex custom formulations. ([source](https://stats.stackexchange.com/questions/78287/what-are-disadvantages-of-state-space-models-and-kalman-filter-for-time-series-m))
+
+### `AIML-269` — short_time_series_forecasting (`PRIMARY`)
+- **DON'T:** NEVER deploy ARIMA or multi-parameter forecasting models on short time series (T <= 20) without out-of-sample benchmarking against historical mean, median, and random walk.
+- **WHEN:** Forecasting univariate time series with 20 or fewer observations where individual data points exert extreme leverage on fitted parameters.
+- **WHY:** On T <= 20 observations, complex models severely overfit single points and inflate out-of-sample error variance, frequently losing in both average accuracy and robustness to simple benchmarks like the historical mean, historical median, or last-value random walk.
+- **PROOF:** Practitioner analysis for T <= 20 univariate series showing complex ARIMA overfitting to single points versus historical mean, median, and random walk accuracy and error variance. ([source](https://stats.stackexchange.com/questions/135061/best-method-for-short-time-series))
+
+### `AIML-270` — short_time_series_forecasting (`PRIMARY`)
+- **DON'T:** NEVER select forecasting models on short time series using in-sample fit, and DO NOT use AIC when evaluating non-likelihood baselines like historical median or random walk.
+- **WHEN:** Comparing ARIMA or parametric forecasters against robust heuristic baselines on short univariate series (T <= 20).
+- **WHY:** In-sample fit provides zero guidance on out-of-sample forecasting accuracy and rewards overfitting, while AIC cannot score non-likelihood estimators like the historical median or random walk; only out-of-sample time-series cross-validation evaluates all candidate methods fairly.
+- **PROOF:** Short-series model selection critique citing Rob Hyndman on in-sample fit failure and AIC's incompatibility with median and random-walk benchmarks, recommending time-series CV. ([source](https://stats.stackexchange.com/questions/135061/best-method-for-short-time-series))
+
+### `AIML-271` — conditional_volatility_modeling (`PRIMARY`)
+- **DON'T:** NEVER fit a standalone GARCH(r,s) variance model to raw series Y_t or treat ARMA and GARCH as mutually exclusive alternatives when conditional mean structure exists.
+- **WHEN:** When modeling univariate return or time-series processes (Y_t) that exhibit both conditional-mean dynamics and time-varying conditional volatility.
+- **WHY:** GARCH(r,s) specifies only the conditional variance V(Y_t | I_t) = V(epsilon_t | I_t) = sigma_t^2 for zero-mean innovations epsilon_t = sigma_t * Z_t satisfying E(epsilon_t | I_t) = 0; omitting an ARMA(p,q) conditional-mean specification E(Y_t | I_t) conflates mean predictability with innovation variance instead of jointly modeling ARMA(p,q)-GARCH(r,s).
+- **PROOF:** Stats.SE #41509 ('What is the difference between GARCH and ARMA?', +63 votes) shows ARMA(p,q) models E(Y_t | I_t) while GARCH(r,s) models V(Y_t | I_t) = V(epsilon_t | I_t) = sigma_t^2, and both compose into ARMA(p,q)-GARCH(r,s) with E(epsilon_t | I_t) = 0. ([source](https://stats.stackexchange.com/questions/41509/what-is-the-difference-between-garch-and-arma))
+
+### `AIML-272` — time_series_clustering (`PRIMARY`)
+- **DON'T:** NEVER use index-aligned Euclidean k-means longitudinal clustering (such as the R `kml` package) to cluster time series by time-translated local curve shapes.
+- **WHEN:** When clustering time series whose defining cluster patterns are local minima or maxima occurring at shifted time points (time translations) across curves.
+- **WHY:** The default `kml` distance d(y_i, y_j) = sqrt(t^-1 * sum_{k=1}^t (y_{ik} - y_{jk})^2) pairs observations strictly at identical time indices k; while effective for global polynomial growth shapes, it penalizes phase/time translations of local extrema and fails to group shifted curves with identical local shapes.
+- **PROOF:** Stats.SE #3331 ('Is it possible to do time-series clustering based on curve shape?', +34 votes) explicitly warns that `kml`'s default Euclidean trajectory distance works on polynomial growth curves but is unsuited for detecting local minima/maxima differing by a time translation. ([source](https://stats.stackexchange.com/questions/3331/is-it-possible-to-do-time-series-clustering-based-on-curve-shape))
+
+### `AIML-273` — functional_data_clustering (`PRIMARY`)
+- **DON'T:** DO NOT apply fixed-grid Euclidean trajectory clustering (such as `kml`) to sparsely observed or irregularly sampled stochastic processes.
+- **WHEN:** When trajectories are sampled sparsely or at irregular observation times across individuals rather than on a shared discrete grid of t time points.
+- **WHY:** Fixed-grid k-means clustering represents each individual strictly as an aligned vector y_i = (y_{i1}, ..., y_{it}) and only patches missing indices via Gower adjustment and nearest-neighbor imputation, whereas irregular/sparse stochastic processes lack a common aligned grid and require functional model-based clustering such as PACE.
+- **PROOF:** Stats.SE #3331 cites Peng and Müller (2008, 'Distance-based clustering of sparsely observed stochastic processes, with applications to online auctions', Annals of Applied Statistics 2:1056) and the PACE toolbox for irregularly sampled trajectories, contrasting them with `kml`'s fixed-t Gower-adjusted Euclidean clustering. ([source](https://stats.stackexchange.com/questions/3331/is-it-possible-to-do-time-series-clustering-based-on-curve-shape))
 
 ### `AIML-122` — adversarial_ml (`ENCYC`)
 - **DON'T:** NEVER deploy standard IID-trained classifiers (such as linear spam filters) in adversarial settings under the assumption that test inputs follow the training distribution.

@@ -1,9 +1,9 @@
-# Robotics, Control & Autonomous Vehicles (`71` constraints)
+# Robotics, Control & Autonomous Vehicles (`81` constraints)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (50)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
 
 ### `ROBO-003` — adaptive_control (`PRIMARY`)
 - **DON'T:** DO NOT assume online Nelder-Mead simplex auto-tuning of servo PID gains converges to a true stationary optimum.
@@ -184,6 +184,66 @@
 - **WHEN:** Controlling an unmanned aerial vehicle using 1 Hz GPS alongside 3-axis accelerometer, gyro, magnetometer, horizon sensor, and downward ultrasound.
 - **WHY:** A 1 Hz GPS update is far too slow for flight stabilization—even 50 Hz sense-calculate-output loops cannot keep a quadcopter stable—leaving the controller without timely position/orientation/altitude estimates unless software filtering (e.g., a Kalman filter) fuses all raw sensors at full loop rate.
 - **PROOF:** Multi-sensor UAV Kalman filter state reduction from 14-15 raw channels to 7 pose states (Robotics StackExchange #285) ([source](https://robotics.stackexchange.com/a/285))
+
+### `ROBO-072` — surgical_robot_fault_recovery (`PRIMARY`)
+- **DON'T:** DO NOT deploy a teleoperated surgical robot in an operating room without an immediately available manual non-robotic instrument fallback
+- **WHEN:** During live minimally invasive procedures where a console-controlled surgical robot encounters runtime fault states
+- **WHY:** In-procedure controller error lockups can remain unrecoverable even after an on-site manufacturer representative intervenes in the operating room, forcing immediate mid-case abandonment of the robot and conversion to conventional laparoscopic tools to complete the operation.
+- **PROOF:** Mracek v. Bryn Mawr Hospital (3d Cir. Jan. 28, 2010) — da Vinci robot displayed 'error' messages during a June 9, 2005 prostatectomy, could not be restored by the surgical team or an Intuitive Surgical rep in the OR, and required switching to laparoscopic equipment ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-073` — robot_malfunction_liability (`PRIMARY`)
+- **DON'T:** NEVER rely solely on mid-surgery robotic error messages and post-operative patient complications to survive summary judgment on strict malfunction liability
+- **WHEN:** When litigating or defending strict malfunction liability claims arising from an intra-operative robotic system failure followed by medical complications
+- **WHY:** Merely showing that a surgical robot displayed error messages, failed to restart, forced laparoscopic conversion, and preceded post-operative harm (such as gross hematuria, hospitalization, erectile dysfunction, and groin pain) does not establish the defect elements required to defeat summary judgment.
+- **PROOF:** Mracek v. Bryn Mawr Hospital (3d Cir. Jan. 28, 2010, aff'g 610 F. Supp. 2d 401) — Third Circuit affirmed summary judgment for Intuitive Surgical on strict malfunction liability despite mid-prostatectomy da Vinci error lockup and post-op complications ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-074` — product_design_standards_liability (`PRIMARY`)
+- **DON'T:** NEVER treat compliance with published industry safety standards as a dispositive legal defense against negligent product-design duty claims
+- **WHEN:** When designing, certifying, or defending physical electromechanical hardware in negligence-based product-design tort litigation
+- **WHY:** Courts evaluate negligent-design duty under a risk-utility balancing test in which compliance with industry standards is only one relevant factor and is explicitly non-dispositive, leaving compliant designs exposed to liability if risk outweighs utility.
+- **PROOF:** Jablonski v. Ford Motor Co., 2011 IL 110096 (Ill. Sup. Ct. Sept. 22, 2011) — Illinois Supreme Court held that duty analysis in negligent-product-design cases encompasses risk-utility balancing and industry-standard compliance is not dispositive ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-075` — actuated_guard_fault_operation (`PRIMARY`)
+- **DON'T:** DO NOT continue operating motorized cutting machinery after observing that its retractable safety guard sticks or returns slowly
+- **WHEN:** During repeated field operation of powered hardware equipped with spring- or mechanically actuated blade or hazard guards
+- **WHY:** Continuing to run equipment with a sticking guard leaves the active cutting element exposed between passes, causing severe operator injury while undermining subsequent negligence and breach-of-warranty claims when the user knowingly bypassed return or repair.
+- **PROOF:** James A. McKinnon v. Skil Corporation, 638 F.2d 270 (1st Cir. Jan. 14, 1981) — professional floor installer observed sticking lower blade guard on Skil Model 559 Type 5 saw across prior uses without returning or complaining, was injured, and lost at jury verdict ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-076` — robotics_ip_commercialization (`PRIMARY`)
+- **DON'T:** NEVER assign industrial robot IP under a fully integrated royalty-contingent purchase contract without explicit covenants to patent, manufacture, and market
+- **WHEN:** When transferring ownership of a specialized robotic system design in exchange for an upfront payment plus contingent per-unit sales royalties
+- **WHY:** A fully integrated Design Purchase Agreement that conditions additional compensation on unit sales imposes no implied obligation on the buyer to patent, manufacture, or market the robot, allowing the buyer to sell zero units for years with zero royalty liability.
+- **PROOF:** Oliver v. Flow International Corp., 155 P.3d 140 (Wash. Ct. App. Dec. 18, 2006) — summary judgment affirmed for buyer who paid $150,000 upfront for Hydrogear's ultra-high-pressure water-jet tank-cleaning Robot and owed no royalties after selling zero units over three years ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-077` — surgical_robot_fda_controls (`PRIMARY`)
+- **DON'T:** DO NOT operate or oversee electrified teleoperated surgical robot platforms without sufficient internal controls enforcing FDA regulatory compliance
+- **WHEN:** When directors and senior officers manage FDA-regulated robotic surgical systems whose remotely actuated instruments carry electrical charges inside patients
+- **WHY:** Knowingly failing to comply with FDA regulations and failing to maintain internal FDA-compliance controls—especially alongside insider stock sales—exposes leadership to surviving FRCP 23.1 and 12(b)(6) shareholder derivative fiduciary-duty lawsuits.
+- **PROOF:** In re Intuitive Surgical Shareholder Derivative Litigation (N.D. Cal. Nov. 16, 2015) — Judge Davila denied defendants' FRCP 23.1 and 12(b)(6) motion to dismiss claims alleging knowing FDA noncompliance, inadequate internal controls on the da Vinci system, and insider trading ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-078` — drone_advisory_litigation_jurisdiction (`PRIMARY`)
+- **DON'T:** NEVER plead direct FACA claims, Declaratory Judgment Act claims, or direct APA claims against the FAA Drone Advisory Committee entity itself
+- **WHEN:** When litigating transparency or statutory compliance disputes arising from FAA advisory bodies integrating drones into the National Airspace System
+- **WHY:** Federal courts lack subject-matter jurisdiction over standalone FACA claims, DJA claims, and APA claims brought directly against the Drone Advisory Committee itself, resulting in threshold jurisdictional dismissal.
+- **PROOF:** Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court dismissed EPIC's FACA claims, DJA claim, and APA claims against the DAC for lack of subject-matter jurisdiction ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-079` — drone_committee_open_meetings (`PRIMARY`)
+- **DON'T:** DO NOT rely on APA open-meetings claims to challenge closed-door deliberations of FAA Drone Advisory Committee subcommittees or task groups
+- **WHEN:** When seeking judicial review of secret or non-public meetings held by Drone Advisory Committee subcommittees (DACSC) or task groups
+- **WHY:** Federal courts dismiss APA open-meetings claims targeting closed-door meetings of DAC subcommittees and task groups for lack of subject-matter jurisdiction, blocking litigation aimed at forcing open attendance.
+- **PROOF:** Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court held it lacked subject-matter jurisdiction over EPIC's APA open-meetings claims challenging secret meetings of the DACSC and three 2017–2018 DAC task groups ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-080` — drone_subcommittee_public_records (`PRIMARY`)
+- **DON'T:** DO NOT use APA public-records claims to compel document disclosures from Drone Advisory Committee subcommittees (DACSC) or task groups
+- **WHEN:** When demanding records under FACA transparency rules from subordinate working bodies of an FAA UAS airspace-integration advisory committee
+- **WHY:** Unlike claims targeting the parent Drone Advisory Committee's public-records duties, APA claims aimed at the public-records obligations of the DAC Subcommittee and DAC task groups fail to state a cognizable claim and are dismissed.
+- **PROOF:** Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court held EPIC's complaint failed to state a claim as to the public-records obligations of the DACSC and the three DAC task groups ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-081` — drone_advisory_records_exposure (`PRIMARY`)
+- **DON'T:** NEVER assume FACA jurisdictional bars shield the parent FAA Drone Advisory Committee's public-records obligations from APA judicial review
+- **WHEN:** When FAA or DOT officials govern parent-level UAS National Airspace System advisory committees (such as the DAC) and withhold committee records
+- **WHY:** Even though direct FACA, DJA, open-meetings, and subcommittee claims are dismissed, federal courts recognize a cognizable APA claim against agency defendants for the parent Drone Advisory Committee's failure to satisfy public-records obligations.
+- **PROOF:** Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court denied dismissal in part, holding EPIC stated a cognizable APA claim regarding the parent DAC's alleged failure to comply with public-records obligations ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `ROBO-001` — actuators_and_materials (`ENCYC`)
 - **DON'T:** NEVER model ferromagnetic, ferroelectric, elastomer, or shape-memory alloy components as memoryless single-valued functions.

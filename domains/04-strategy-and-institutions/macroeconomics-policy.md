@@ -1,4 +1,4 @@
-# Macroeconomics & Public Policy (`64` constraints)
+# Macroeconomics & Public Policy (`83` constraints)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -149,7 +149,7 @@
 - **WHY:** Because the intrinsic value of the "good" money exceeds its legally fixed face value while the debased "bad" money is overvalued at par, holders hoard, melt, or export the good money and spend only the bad money, driving good money out of circulation.
 - **PROOF:** Gresham-Copernicus Law (named by Henry Dunning Macleod in 1857 after Sir Thomas Gresham's Tudor coinage warnings to Queen Elizabeth; defined by Nicolaus Copernicus and observed since Classical Antiquity). ([source](https://en.wikipedia.org/wiki/Gresham%27s_law))
 
-## Tier A — Empirical Failure Modes & Postmortems (36)
+## Tier A — Empirical Failure Modes & Postmortems (55)
 
 ### `ECON-024` — capital_taxation (`PRIMARY`)
 - **DON'T:** DO NOT cut long-term capital gains tax rates expecting to raise net national savings in a fully leveraged economy.
@@ -294,6 +294,120 @@
 - **WHEN:** When interpreting quasi-experimental minimum-wage studies (e.g., border fast-food DiDs) measured shortly after a statutory wage hike.
 - **WHY:** Short-run labor demand elasticities understate long-run responsiveness because firms take years to substitute capital for labor and adjust entry/exit; large minimum-wage increases can therefore cause severe long-term employment losses invisible in short-horizon DiDs.
 - **PROOF:** Critique of Card and Krueger (AER 1994, 'Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania') by Isaac Sorkin and Jonathan Meer & Jeremy West ('Effects of the Minimum Wage on Employment Dynamics'). ([source](https://economics.stackexchange.com/questions/47/unemployment-and-the-minimum-wage-what-are-the-main-counter-arguments-to-card))
+
+### `ECON-065` — fiscal_spillover_channels (`PRIMARY`)
+- **DON'T:** DO NOT treat informal cross-border cryptocurrency remittance channels as a major leakage neutralizing direct domestic fiscal stimulus.
+- **WHEN:** When modeling international spillovers from sudden direct fiscal transfers (such as US stimulus checks) across high-income economies.
+- **WHY:** Transaction-level difference-in-differences identification of cross-border crypto vehicle flows shows only a sharp, temporary outflow spike bounded above at 2.52% of fiscal expenditure, making informal remittance leakage modest.
+- **PROOF:** "Fiscal Spillovers through Informal Financial Channels" (2025-08-08) places a 2.52% upper bound on US stimulus check spillovers through bilateral cross-border crypto vehicle outflows. ([source](http://arxiv.org/abs/2508.06662v1))
+
+### `ECON-066` — hank_debt_liquidity_modeling (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on micro-level household heterogeneity moments to calibrate fiscal inflation and determinacy in 2-asset HANK models.
+- **WHEN:** When using analytically tractable or quantitative two-asset Heterogeneous Agent New Keynesian (HANK) models to evaluate monetary-fiscal interactions.
+- **WHY:** Household heterogeneity shapes the liquidity value of public debt without pinning it down, so asset-market assumptions unrelated to standard micro moments generate wildly disparate predictions for inflation, model determinacy, and fiscal self-financing unless disciplined by macro evidence on public debt and treasury returns.
+- **PROOF:** "How much inflation can fiscal policy create? Separating household heterogeneity and liquidity" (2024-03-01) demonstrates disparate 2-asset HANK fiscal-inflation and determinacy outcomes across micro-moment-equivalent asset market assumptions. ([source](http://arxiv.org/abs/2403.00471v3))
+
+### `ECON-067` — fiscal_last_mile_inflation (`PRIMARY`)
+- **DON'T:** DO NOT assume that disciplining public-debt liquidity with treasury-return data eliminates persistent last-mile inflation after large fiscal shocks.
+- **WHEN:** When forecasting post-shock disinflation paths following large fiscal expansions in macro-disciplined two-asset HANK frameworks.
+- **WHY:** Calibrating the liquidity channel to macro evidence on public debt and treasury returns moderates the inflationary impact of public debt dynamics but leaves it non-negligible, still generating persistently elevated last-mile inflation.
+- **PROOF:** "How much inflation can fiscal policy create? Separating household heterogeneity and liquidity" (2024-03-01) shows that even macro-disciplined public-debt liquidity dynamics produce persistently elevated "last mile" inflation after large fiscal shocks. ([source](http://arxiv.org/abs/2403.00471v3))
+
+### `ECON-068` — nonlinear_nk_determinacy (`PRIMARY`)
+- **DON'T:** NEVER rely on local Blanchard-Kahn uniqueness to certify global equilibrium determinacy under passive monetary and positive-feedback fiscal policy.
+- **WHEN:** When analyzing a nonlinear New Keynesian model with costly price adjustment under passive monetary policy and an active fiscal rule whose response to government liabilities is positive yet below the steady-state real interest rate.
+- **WHY:** Even when local Blanchard-Kahn conditions hold, multiple off-saddle inflation trajectories still satisfy the private sector's transversality condition and converge asymptotically to the central bank's target rate, creating global indeterminacy.
+- **PROOF:** "Fiscal Dominance and Global Determinacy" (2026-10-23) proves local Blanchard-Kahn uniqueness fails to rule out multiple off-saddle target-converging inflation paths when the fiscal response to liabilities is positive but below the steady-state real interest rate. ([source](http://arxiv.org/abs/2610.32963v1))
+
+### `ECON-069` — fiscal_dominance_regime_design (`PRIMARY`)
+- **DON'T:** DO NOT expect global equilibrium determinacy in nonlinear New Keynesian models outside a pure fiscal dominance regime with zero debt feedback.
+- **WHEN:** When ruling out self-fulfilling hyperinflations, liquidity traps, and off-saddle inflation paths in nonlinear New Keynesian monetary-fiscal models.
+- **WHY:** Active monetary/passive fiscal regimes permit global indeterminacy with liquidity traps and self-fulfilling hyperinflations, and even weak positive fiscal feedback allows off-saddle paths; only primary surpluses set independently of real liabilities force off-saddle paths to violate transversality, no-Ponzi, or feasibility.
+- **PROOF:** "Fiscal Dominance and Global Determinacy" (2026-10-23) shows that only pure fiscal dominance with liability-independent primary surpluses pins down a unique initial inflation jump onto the saddle path via the government debt valuation equation. ([source](http://arxiv.org/abs/2610.32963v1))
+
+### `ECON-070` — hyperinflation_singularity_estimation (`PRIMARY`)
+- **DON'T:** DO NOT collapse primitive model parameters into composite groups when estimating hyperinflation finite-time singularities from noisy price indices.
+- **WHEN:** When fitting power-law adaptive-expectations hyperinflation models (such as Sornette-Takayasu-Zhou) to measured consumer price index time series.
+- **WHY:** Combining theoretical parameters obscures how price-index measurement errors propagate into the estimated critical crash time, preventing unambiguous uncertainty quantification via Monte Carlo simulation.
+- **PROOF:** "Finite-time singularity in the evolution of hyperinflation episodes" (2008-02-25) re-parameterizes the Sornette-Takayasu-Zhou model explicitly in uncombined parameters for Weimar Germany, Peru, Greece, Yugoslavia, and Zimbabwe. ([source](http://arxiv.org/abs/0802.3553v1))
+
+### `ECON-071` — hyperinflation_lucas_critique (`PRIMARY`)
+- **DON'T:** NEVER fit a single time-invariant nonlinear-feedback parameter set across an entire hyperinflation episode spanning monetary or fiscal policy shifts.
+- **WHEN:** When calibrating power-law nonlinear-feedback (NLF) hyperinflation models across multi-year episodes interrupted by stabilization or policy reforms.
+- **WHY:** Policy regime changes alter private agents' inflation feedback behavior mid-episode—consistent with the Lucas critique—invalidating constant-parameter trajectories and critical-time crash forecasts.
+- **PROOF:** "Hyperinflation in Brazil, Israel, and Nicaragua revisited" (2016-01-01) shows Brazil's hyperinflation time series cannot be fit with a unique parameter set due to policy-induced structural breaks. ([source](http://arxiv.org/abs/1601.00092v3))
+
+### `ECON-072` — hyperinflation_singularity_degeneracy (`PRIMARY`)
+- **DON'T:** DO NOT force a finite-time singularity crash date from a power-law nonlinear-feedback model when estimation drives the exponent beta toward zero.
+- **WHEN:** When applying finite-time singularity hyperinflation models to milder or slower-accelerating hyperinflationary episodes (such as Israel).
+- **WHY:** As the nonlinear feedback exponent approaches zero, the power-law singularity degenerates into a linear feedback formulation that mathematically admits no finite-time critical crash date.
+- **PROOF:** "Hyperinflation in Brazil, Israel, and Nicaragua revisited" (2016-01-01) demonstrates that fitting Israel's weaker hyperinflation yields beta -> 0, collapsing to linear feedback with no predictable crash time t_c. ([source](http://arxiv.org/abs/1601.00092v3))
+
+### `ECON-073` — hyperinflation_regime_crossover (`PRIMARY`)
+- **DON'T:** DO NOT interpret empirical price paths as uncontaminated finite-time singularities when a cross-over to a stationary inflation regime is underway.
+- **WHEN:** When diagnosing super-exponential hyperinflationary divergence using generalized Cagan positive-feedback ODEs or discrete double-exponential approximations.
+- **WHY:** An emerging cross-over toward a stationary regime significantly contaminates super-exponential growth, causing deviations from pure power-law singularity dynamics observed in terminal crashes.
+- **PROOF:** "Finite-Time Singularity Signature of Hyperinflation" (2003-01-06) contrasts clean singularity fits in Germany, Hungary, Peru, and Bolivia against stationary-regime contamination in Brazil, Israel, and Nicaragua. ([source](http://arxiv.org/abs/physics/0301007v1))
+
+### `ECON-074` — subnational_fiscal_asymmetry (`PRIMARY`)
+- **DON'T:** DO NOT assume local governments respond symmetrically to positive and negative windfalls from volatile tax bases by smoothing both equally.
+- **WHEN:** When modeling subnational fiscal policy reactions to large, rare, volatile revenue shocks (such as immovable property gains taxes).
+- **WHY:** Asymmetric fiscal conservatism leads local policymakers to smooth positive revenue windfalls while absorbing negative revenue shocks through expenditure cuts rather than symmetric borrowing or reserve drawdowns.
+- **PROOF:** "The fiscal response to revenue shocks" (2021-01-19) uses post-double-selection LASSO on Zurich property gains tax shocks to show positive shocks are smoothed while negative shocks trigger spending cuts. ([source](http://arxiv.org/abs/2101.07661v1))
+
+### `ECON-075` — small_open_economy_multipliers (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate North American small-open-economy spending multipliers directly to euro area small open economies without local SVAR-IV identification.
+- **WHEN:** When calibrating two-year cumulative government spending multipliers for euro area small open economies or accounting for systematic endogenous fiscal policy.
+- **WHY:** Using trading-partner output forecast errors as an external instrument to isolate systematic fiscal policy reveals a two-year cumulative multiplier near 0.5 in euro area small open economies versus roughly 1.0 in Canada, creating twofold stimulus overestimation if ported unadjusted.
+- **PROOF:** "Identification of fiscal SVAR-IVs in small open economies" (2024-06-20) estimates baseline two-year cumulative spending multipliers of ~1 for Canada versus ~0.5 for euro area small open economies. ([source](http://arxiv.org/abs/2406.14382v2))
+
+### `ECON-076` — fiscal_crisis_risk_indicators (`PRIMARY`)
+- **DON'T:** DO NOT rely on single-dimensional trade complexity indexes alone to predict or mitigate national fiscal crisis vulnerability.
+- **WHEN:** When evaluating sovereign fiscal crisis probabilities or designing structural resilience policies across developing and developed economies.
+- **WHY:** Individual trade or research complexity metrics fail as robust standalone predictors of fiscal instability; across 230+ national crises, only the joint interaction of trade and research complexity significantly lowers crisis probability, leaving one-dimensional economies vulnerable.
+- **PROOF:** "Multidimensional Economic Complexity and Fiscal Crises" (2024-11-04) applies hazard duration analysis to over 230 national fiscal crises (1995-2021) showing standalone complexity indexes lack robustness without trade-research interaction. ([source](http://arxiv.org/abs/2411.02027v1))
+
+### `ECON-077` — zlb_fiscal_austerity_traps (`PRIMARY`)
+- **DON'T:** DO NOT enforce rigid debt-targeting fiscal rules during deflationary slumps when nominal interest rates hit a binding lower bound.
+- **WHEN:** When nominal monetary policy is constrained at the effective lower bound in economies populated by finite-horizon overlapping-generations agents.
+- **WHY:** Under debt-targeting rules, forward-looking agents anticipate post-slump fiscal austerity following deflationary downturns, depressing demand and exacerbating self-fulfilling liquidity traps.
+- **PROOF:** "Fiscal Stimulus of Last Resort" (2021-04-06) proves that debt-targeting rules heighten self-fulfilling liquidity-trap risk at the nominal lower bound due to anticipated post-deflation austerity. ([source](http://arxiv.org/abs/2104.02753v1))
+
+### `ECON-078` — zlb_fiscal_overstimulus_instability (`PRIMARY`)
+- **DON'T:** DO NOT calibrate counter-deflationary fiscal stimulus of last resort above the sustainable threshold at a binding nominal interest rate lower bound.
+- **WHEN:** When deploying activist intertemporally balanced tax cuts or transfers to pull an economy out of a ZLB liquidity trap toward the inflation target.
+- **WHY:** Overly aggressive fiscal responses to disinflationary trajectories generate spiral dynamics around the liquidity-trap steady state rather than monotonic convergence, reintroducing global indeterminacy.
+- **PROOF:** "Fiscal Stimulus of Last Resort" (2021-04-06) demonstrates that overly aggressive fiscal stimulus of last resort triggers spiral dynamics around the liquidity-trap steady state and causes global indeterminacy. ([source](http://arxiv.org/abs/2104.02753v1))
+
+### `ECON-079` — debt_servicing_fiscal_multipliers (`PRIMARY`)
+- **DON'T:** DO NOT rely on government spending shocks to stimulate output when debt-servicing costs already impose a binding fiscal burden.
+- **WHEN:** When evaluating expansionary government spending shocks in a high-debt-service regime where sovereign debt sustainability constrains borrowing.
+- **WHY:** To preserve debt sustainability under heavy debt-service burdens, the fiscal authority curtails new debt issuance—muting the short-run spending expansion, inducing long-run spending reversals, and nullifying fiscal stimulus.
+- **PROOF:** "The Fiscal Cost of Public Debt and Government Spending Shocks" (2023-09-14) uses U.S. historical data to show heavy debt-service burdens cause restricted debt issuance, muted short-run spending, and long-run spending reversals. ([source](http://arxiv.org/abs/2309.07371v1))
+
+### `ECON-080` — fiscal_expenditure_reform (`PRIMARY`)
+- **DON'T:** NEVER evaluate structural public expenditure reallocation using static budget comparisons that omit nonlinear transition dynamics and adjustment costs.
+- **WHEN:** When assessing short-, medium-, and long-run fiscal feasibility of multi-year public spending reforms across transfers, wages, operating costs, and investment.
+- **WHY:** Static budget comparisons ignore convex adjustment costs and heterogeneous institutional rigidity across spending categories, causing planners to overlook front-loaded transitional expenditure spikes and misjudge reform timing and fiscal feasibility.
+- **PROOF:** "Nonlinear Fiscal Transitions and the Dynamics of Public Expenditure Reform" (arXiv:2603.05563v1) contrasts static descriptive expenditure reviews against simulations calibrated to Uruguay's 2026-2030 national budget and shows static views miss significant transitional fiscal costs. ([source](http://arxiv.org/abs/2603.05563v1))
+
+### `ECON-081` — fiscal_transition_dynamics (`PRIMARY`)
+- **DON'T:** NEVER schedule or anchor a structural public expenditure reform on immediate net reductions in total government spending during the early transition.
+- **WHEN:** When launching administrative restructuring, pension reform, and gradual reallocation toward human capital and productivity-enhancing investment.
+- **WHY:** Overlapping institutional systems, labor adjustment frictions, and pension transition liabilities create front-loaded transitional costs that generate a J-shaped expenditure trajectory in which total spending initially rises before converging to a more efficient long-run allocation.
+- **PROOF:** Simulations in "Nonlinear Fiscal Transitions and the Dynamics of Public Expenditure Reform" (arXiv:2603.05563v1) for Uruguay's 2026-2030 fiscal period produce a J-shaped expenditure trajectory in which total spending initially increases prior to long-run convergence. ([source](http://arxiv.org/abs/2603.05563v1))
+
+### `ECON-082` — pension_and_administrative_reform (`PRIMARY`)
+- **DON'T:** DO NOT book fiscal savings from pension reform or administrative restructuring without explicitly provisioning transitional outlays for overlapping systems and legacy liabilities.
+- **WHEN:** When phasing out legacy pension or administrative structures while standing up replacement public expenditure programs over a multi-year budget cycle.
+- **WHY:** Running overlapping old and new institutional systems alongside labor adjustment frictions and legacy pension transition liabilities creates concurrent mandatory outlays, driving acute short-to-medium-run fiscal costs before long-run efficiency gains materialize.
+- **PROOF:** "Nonlinear Fiscal Transitions and the Dynamics of Public Expenditure Reform" (arXiv:2603.05563v1) identifies overlapping institutional systems, labor adjustment frictions, and pension transition liabilities as the concrete drivers of front-loaded transitional fiscal costs. ([source](http://arxiv.org/abs/2603.05563v1))
+
+### `ECON-083` — public_budget_reallocation (`PRIMARY`)
+- **DON'T:** NEVER model or mandate uniform adjustment speeds and linear reallocation costs across transfers, the public wage bill, operating expenditures, and public investment.
+- **WHEN:** When reallocating public expenditure away from entrenched current spending toward human capital and productivity-enhancing public investment.
+- **WHY:** Public spending categories exhibit heterogeneous institutional rigidity and convex adjustment costs, so rapid or uniform cuts to rigid lines like wages and transfers generate disproportionate friction costs rather than one-for-one fiscal space.
+- **PROOF:** "Nonlinear Fiscal Transitions and the Dynamics of Public Expenditure Reform" (arXiv:2603.05563v1) explicitly models heterogeneous institutional rigidity and convex adjustment costs across Uruguay's transfers, wage bill, operating outlays, and public investment. ([source](http://arxiv.org/abs/2603.05563v1))
 
 ### `ECON-029` — fiscal_policy (`ENCYC`)
 - **DON'T:** DO NOT assume tax cuts will increase government tax revenue without establishing that current tax rates lie above the economy's revenue-maximizing peak.

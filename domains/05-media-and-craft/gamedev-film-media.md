@@ -1,9 +1,9 @@
-# Game Dev, Film & Virtual Economies (`66` constraints)
+# Game Dev, Film & Virtual Economies (`98` constraints)
 
 > Netcode cheats, virtual hyperinflation, development hell & box-office flops  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
 
 ### `MEDIA-001` — anti_cheat_architecture (`PRIMARY`)
 - **DON'T:** NEVER trust the client as authoritative on player movement or pathing outcomes to mask network latency.
@@ -83,6 +83,96 @@
 - **WHY:** Positive feedback between realized and expected growth rates converts generalized Cagan dynamics into a nonlinear ODE exhibiting a power-law finite-time singularity at critical time t_c, terminating in an abrupt unsustainable crash rather than smooth exponential growth.
 - **PROOF:** Finite-Time Singularity Signature of Hyperinflation (Germany 1920-1923, Hungary 1945-1946, Peru, Bolivia) ([source](http://arxiv.org/abs/physics/0301007v1))
 
+### `MEDIA-067` — right_of_publicity_avatars (`PRIMARY`)
+- **DON'T:** NEVER assume video game gameplay mechanics or creative framing immunize literal, fungible CGI avatars of real performers from right-of-publicity claims.
+- **WHEN:** When a game studio licenses real-person likenesses (such as musicians or celebrities) and deploys them in modes outside the license agreement.
+- **WHY:** Under California's transformative use test (Comedy III), surrounding creative video game elements do not transform literal, fungible digital reproductions of performers' likenesses; First Amendment immunity fails, exposing the studio to Civil Code § 3344 and common-law publicity liability.
+- **PROOF:** No Doubt v. Activision Publishing, Inc. (Cal. Ct. App. Feb. 15, 2011) — denial of anti-SLAPP motion affirmed over Band Hero avatars ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-068` — unfair_competition_likeness (`PRIMARY`)
+- **DON'T:** DO NOT assume a plaintiff must prove "explicitly misleading" use of a likeness to prevail on a California Unfair Competition Law (§ 17200) claim.
+- **WHEN:** When defending unauthorized or out-of-scope uses of licensed celebrity or musician avatars in commercial video games sold in California.
+- **WHY:** The California Court of Appeal rejected Activision's contention that right-of-publicity plaintiffs must show an "explicitly misleading" use of likenesses under Business & Professions Code § 17200, allowing the unfair competition claim to proceed.
+- **PROOF:** No Doubt v. Activision Publishing, Inc. (Cal. Ct. App. Feb. 15, 2011) — Bus. & Prof. Code § 17200 claim upheld against First Amendment challenge ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-069` — eula_arbitration_notice (`PRIMARY`)
+- **DON'T:** NEVER roll out an online game EULA arbitration policy via inconspicuous links without presenting the full operative agreement in an online pop-up window.
+- **WHEN:** When presenting or updating an online game license agreement containing a dispute-resolution or arbitration clause at sign-up or launch.
+- **WHY:** Courts deny motions to compel arbitration whenever a reasonably prudent user lacks inquiry notice of the arbitration term; Blizzard only reversed its trial-court loss because its 2018 operative agreement appeared in an online pop-up window containing the entire agreement.
+- **PROOF:** B.D. v. Blizzard Entertainment, Inc., No. D078506 (Cal. Ct. App. Mar. 29, 2022) — Overwatch EULA arbitration denial reversed on appeal ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-070` — loot_box_gambling_exposure (`PRIMARY`)
+- **DON'T:** DO NOT sell randomized real-money "Loot Boxes" in online games without enforceable arbitration notice covering minors and statutory UCL challenges.
+- **WHEN:** When monetizing online games accessible to minor players with real-money purchases offering randomized item chances.
+- **WHY:** Selling real-money loot boxes with randomized values triggers California Unfair Competition Law (§ 17200) unlawful-gambling suits—even by minor players seeking prospective injunctive relief and attorney fees—forcing court litigation unless valid EULA arbitration applies.
+- **PROOF:** B.D. v. Blizzard Entertainment, Inc., No. D078506 (Cal. Ct. App. Mar. 29, 2022) — minor's Overwatch Loot Box UCL § 17200 suit ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-071` — live_event_data_exclusivity (`PRIMARY`)
+- **DON'T:** NEVER build a live broadcast or esports media business model assuming copyright or "hot-news" misappropriation bars third parties from transmitting live scores.
+- **WHEN:** When broadcasting live games or matches and attempting to block external services from relaying scores tabulated from those broadcasts.
+- **WHY:** Although a narrow INS "hot-news" exception survives federal Copyright Act preemption, independently tabulating real-time scores and game-state facts from TV and radio broadcasts of games in progress does not misappropriate the organizer's property, defeating permanent injunctions.
+- **PROOF:** National Basketball Ass'n v. Motorola, Inc. (2d Cir. Jan. 30, 1997) — permanent injunction against SportsTrax pagers and AOL data feed reversed ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-072` — companion_app_ad_claims (`PRIMARY`)
+- **DON'T:** DO NOT pursue Lanham Act false-advertising claims against a real-time companion scoreboard or data product over non-material marketing misstatements.
+- **WHEN:** When challenging a third-party live-data device or online companion service under federal false-advertising law.
+- **WHY:** Under Second Circuit precedent, promotional misstatements that are not material to consumer behavior fail to establish a Lanham Act violation, resulting in affirmance of claim dismissal.
+- **PROOF:** National Basketball Ass'n v. Motorola, Inc. (2d Cir. Jan. 30, 1997) — NBA's Lanham Act cross-appeal dismissal affirmed ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-073` — eula_forum_selection (`PRIMARY`)
+- **DON'T:** NEVER rely on an unvetted EULA forum-selection clause alone to establish personal jurisdiction over a foreign corporate licensee in U.S. court.
+- **WHEN:** When suing an out-of-country enterprise licensee for copyright infringement in the software licensor's home U.S. federal district.
+- **WHY:** If the court finds the license agreement's forum-selection clause unenforceable against the foreign defendant and no independent constitutional basis for personal jurisdiction exists, the entire copyright action is dismissed at the pleading stage for lack of personal jurisdiction.
+- **PROOF:** Micro Focus (US), Inc. v. Bell Canada, 686 F. Supp. 2d 564 (D. Md. 2010) — dismissed for lack of personal jurisdiction ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-074` — asset_scraping_client_auth (`PRIMARY`)
+- **DON'T:** NEVER run automated retrieval programs against a competing vendor's servers to copy linked databases and images merely because the mutual client asserts data ownership.
+- **WHEN:** When migrating a client's catalogs, images, or structured media off a prior vendor's hosted database during a contract dispute.
+- **WHY:** Where a vendor transforms raw client files into a searchable database with linked data and images and ownership is contested, client authorization to extract the data does not automatically defeat computer-trespass and copyright-infringement claims on summary judgment.
+- **PROOF:** Snap-On Business Solutions Inc. v. O'Neil & Associates, Inc., 708 F. Supp. 2d 669 (N.D. Ohio 2010) — summary judgment denied in part ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-075` — cross_studio_code_licensing (`PRIMARY`)
+- **DON'T:** NEVER build and publish a commercial mobile game from legacy studio code across separate corporate and publishing entities without unified, clean IP chain of title.
+- **WHEN:** When adapting code, art, and game mechanics from earlier studio projects across co-owned domestic/foreign entities and external distributors.
+- **WHY:** Blurring code derivation (e.g., adapting Fairy Farm code into Pussy-Ville/Cat Story across Russian and U.S. entities) while a third party licenses distribution rights leads to fragmented ownership disputes and dismissal of plaintiffs' claims in federal court.
+- **PROOF:** Epikhin v. Game Insight North America (N.D. Cal. Nov. 11, 2015) — Cat Story / Pussy-Ville ownership claims dismissed ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-076` — archival_documentary_publicity (`PRIMARY`)
+- **DON'T:** NEVER bring right-of-publicity, consumer-confusion, or unjust-enrichment claims expecting to block theme-based archival films shot with dedicated storytelling cameras.
+- **WHEN:** When event participants challenge historical highlight or documentary compilations built from dedicated production camera footage.
+- **WHY:** Theme-based compilations using dedicated camera operators who choose what and whom to feature to tell the story of the game—distinct from broadcast feeds—defeated former players' publicity, confusion, and unjust-enrichment claims completely on summary judgment.
+- **PROOF:** Dryer v. National Football League (D. Minn. Oct. 10, 2014) — summary judgment granted to NFL on all claims across 47–91 NFL Films productions ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-077` — virtual_economy_securities (`PRIMARY`)
+- **DON'T:** NEVER issue or sell purchasable "virtual shares" in a cyberspace-only enterprise assuming a "fantasy investment game" entertainment label exempts the system from federal securities laws.
+- **WHEN:** When operating an online game or web platform that sells virtual shares or investment-like digital assets in a cyberspace-only enterprise to Internet users for entertainment.
+- **WHY:** Courts apply a substance-over-form test rather than accepting the operator's game framing; merely labeling a website as a "fantasy investment game" does not negate federal securities law applicability, allowing the SEC's allegations to state a triable securities claim and survive dismissal.
+- **PROOF:** Securities and Exchange Commission v. SG Ltd., 265 F.3d 42 (1st Cir. 2001) (reversing 142 F. Supp. 2d 126 dismissal of SEC complaint against Dominican corporation SG Ltd. and SG Trading Ltd.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-078` — copyright_bankruptcy_liability (`PRIMARY`)
+- **DON'T:** NEVER assume personal bankruptcy will discharge a monetary judgment entered against you for copyright infringement.
+- **WHEN:** When an individual creator or developer incurs a civil judgment for copyright infringement and subsequently seeks debt discharge in bankruptcy proceedings.
+- **WHY:** Under 11 U.S.C. § 523(a)(6), the Bankruptcy Code bars discharge of debts resulting from "willful and malicious" injury by the debtor; courts can affirm summary judgment holding a copyright infringement judgment nondischargeable even when the debtor contends the infringing conduct was not willful and malicious.
+- **PROOF:** In re John William Hibbs (Demetrios James Sophos v. John William Hibbs), 122 F.3d 1071 (9th Cir. 1997) (affirming BAP and Bankruptcy Court summary judgment of nondischargeability under 11 U.S.C. § 523(a)(6)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-079` — copyright_preemption (`PRIMARY`)
+- **DON'T:** NEVER rely on state common-law tort theories as parallel claims to recover for alleged copying of creative works in films, books, or adaptations.
+- **WHEN:** When asserting or defending creative-work infringement claims alleging unauthorized reproduction or adaptation across media such as books, films, and novelizations.
+- **WHY:** The federal Copyright Act (17 U.S.C. § 101 et seq.) preempts overlapping common-law tort theories, causing those tort claims to be dismissed either as statutorily preempted or for failure to state a claim.
+- **PROOF:** Whitehead v. Paramount Pictures Corp., 53 F. Supp. 2d 38 (D.D.C. 1999) (granting summary judgment to Paramount Pictures, Disney, Time Warner, and co-defendants on Copyright Act and common-law claims) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-080` — copyright_litigation_risk (`PRIMARY`)
+- **DON'T:** NEVER file a creative-work copyright infringement suit expecting a Fed. R. Civ. P. 56(f) discovery motion to block early summary judgment when works lack substantial similarity.
+- **WHEN:** When suing media studios, publishers, or distributors for copyright infringement over derivative films or novelizations without clear substantial similarity between the works.
+- **WHY:** A court can evaluate the works directly and grant summary judgment to defendants for lack of substantial similarity notwithstanding a pending Rule 56(f) discovery motion, exposing the losing plaintiff to prevailing-party attorneys' fees and costs motions under 17 U.S.C. § 505.
+- **PROOF:** Whitehead v. Paramount Pictures Corp., 53 F. Supp. 2d 38 (D.D.C. 1999) (granting summary judgment for lack of substantial similarity over BAD COMPANY and MISSION: IMPOSSIBLE; Time Warner, Warner Bros., and HBO moved for fees and costs under 17 U.S.C. § 505) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MEDIA-081` — gaming_hardware_forfeiture (`PRIMARY`)
+- **DON'T:** NEVER treat a trial-court dismissal returning seized video gaming machines as final if the court bypassed the statutory rule-to-show-cause and responsive-pleading sequence.
+- **WHEN:** When contesting civil forfeiture of video draw poker machines, coin-operated gaming cabinets, or co-located currency on leased premises under the Florida Contraband Forfeiture Act (Fla. Stat. §§ 932.701-.704).
+- **WHY:** Departures from the mandatory statutory forfeiture sequence—verified petition for rule to show cause, ex parte issuance, service on all ownership and security-interest claimants, responsive pleading with affirmative defenses, and a forfeiture hearing—render a dismissal premature and require appellate reversal of the order returning the confiscated property.
+- **PROOF:** In re Forfeiture of the Following Described Property Six Video Draw Poker Machines (Fla. 1st DCA June 9, 1989) (reversing dismissal returning six video draw poker machines, twelve slot machines, five coin-operated slot machines, jewelry, and $602.11) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
 ### `MEDIA-003` — entertainment_finance (`ENCYC`)
 - **DON'T:** NEVER sign film, television, music, or video profit-sharing or royalty agreements defined against "net profit" rather than gross revenue.
 - **WHEN:** Profit-participation, royalty, or co-financing contracts between entertainment studios/distributors and talent, producers, or external investors.
@@ -143,7 +233,7 @@
 - **WHY:** External cash-out markets convert randomized paid drops into de facto wagering instruments, crossing statutory definitions of gambling and triggering national gambling-law regulation and legal liability.
 - **PROOF:** Global regulatory crackdowns classifying loot boxes linked to youth exposure and gray-market skin gambling under national gambling laws. ([source](https://en.wikipedia.org/wiki/Loot_box))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (49)
 
 ### `MEDIA-021` — anti_cheat_architecture (`PRIMARY`)
 - **DON'T:** DO NOT expose an atomic REST API backend for a browser strategy/simulation game and expect client-side anti-bot defenses to stop automation.
@@ -271,6 +361,96 @@
 - **WHY:** Unlike pure singularity episodes in Germany, Hungary, Peru, and Bolivia, data from Brazil, Israel, and Nicaragua show that crossovers toward a stationary regime significantly contaminate super-exponential growth and break pure power-law singularity fits.
 - **PROOF:** Finite-Time Singularity Signature of Hyperinflation (Brazil, Israel, and Nicaragua crossover contamination) ([source](http://arxiv.org/abs/physics/0301007v1))
 
+### `MEDIA-082` — transport_protocol_selection (`PRIMARY`)
+- **DON'T:** DO NOT use TCP for real-time multiplayer state updates where newer packets supersede older ones.
+- **WHEN:** Sending high-frequency game updates (e.g., player aim or position) over WiFi or congested links with packet loss.
+- **WHY:** TCP guarantees strict reliable in-order delivery; if packet 1 drops, TCP blocks delivery of packet 2 until loss detection, retransmission request, and retransmission arrival complete, whereas UDP discards the stale update and processes packet 2 immediately.
+- **PROOF:** TCP head-of-line retransmission stall breakdown vs UDP superseding state updates under WiFi/concurrent-transfer packet loss (0.01%+ one-way loss) ([source](https://gamedev.stackexchange.com/questions/120054/is-udp-still-better-than-tcp-for-data-heavy-realtime-games))
+
+### `MEDIA-083` — custom_udp_reliability (`PRIMARY`)
+- **DON'T:** NEVER reimplement strict reliable, strictly ordered delivery for all packets on top of UDP.
+- **WHEN:** Designing network messaging where every single packet must arrive and be processed in exact send order.
+- **WHY:** Reconstructing TCP's full acknowledgment, timeout, and strict ordering guarantees in application-level UDP code incurs identical retransmission stalls without kernel TCP optimizations, making the custom layer slower than native TCP.
+- **PROOF:** Transport protocol analysis showing user-space reliable-ordered UDP reconstructing TCP timeouts/retransmissions performs slower than native TCP ([source](https://gamedev.stackexchange.com/questions/120054/is-udp-still-better-than-tcp-for-data-heavy-realtime-games))
+
+### `MEDIA-084` — server_authority_validation (`PRIMARY`)
+- **DON'T:** NEVER trust client-reported movement or route state as authoritative to minimize perceived network lag.
+- **WHEN:** Implementing client-side movement prediction and collision checks in competitive multiplayer or MMO arenas.
+- **WHY:** When the server defers to client state to mask latency, modified clients can spoof illegal positions or pathing shortcuts that bypass map geometry constraints; the server must remain authoritative and override conflicting client predictions.
+- **PROOF:** World of Warcraft Warsong Gulch flag-carrier route exploit & Arianne/Marauroa 'the server is always right' architecture ([source](https://gamedev.stackexchange.com/questions/249/how-to-write-a-network-game))
+
+### `MEDIA-085` — p2p_session_architecture (`PRIMARY`)
+- **DON'T:** DO NOT ship a peer-to-peer multiplayer engine for drop-in/drop-out sessions or MMO/FPS worlds without host-migration and full-state peer sync.
+- **WHEN:** Building serverless or host-mediated P2P multiplayer where players join/leave mid-match or worlds exceed small lobby bounds.
+- **WHY:** Unlike client-server where only one server holds world state and clients act as predicting renderers, P2P requires every peer to hold and synchronize the full world state continuously, and host departure kills the match unless full host-migration is implemented.
+- **PROOF:** Architectural constraint of P2P lobby vs drop-in/drop-out host-migration and full-world peer synchronization across console/strategy engines ([source](https://gamedev.stackexchange.com/questions/3887/how-can-i-make-a-peer-to-peer-multiplayer-game))
+
+### `MEDIA-086` — multiplayer_physics_latency (`PRIMARY`)
+- **DON'T:** DO NOT design core real-time multiplayer gameplay around exact, discrepancy-free coupled physics across networked clients.
+- **WHEN:** Synchronizing fast physics-driven sandboxes or shooters where server updates arrive at ~100ms intervals over non-zero latency.
+- **WHY:** Accurate physics depends instantaneously on the combined actions of all players, yet 100ms+ client-to-server-to-client transit lets players change direction twice before other clients receive their state, making discrepancy-free real-time multiplayer physics impossible.
+- **PROOF:** 100ms server-broadcast physics divergence analysis for 2D physics-driven multiplayer sandboxes and shooters ([source](https://gamedev.stackexchange.com/questions/6645/lag-compensation-with-networked-2d-games))
+
+### `MEDIA-087` — delta_compression_quantization (`PRIMARY`)
+- **DON'T:** DO NOT serialize position deltas as 32-bit floats, broadcast stationary entities, or truncate kilometer-scale absolute coordinates directly to 8-bit bytes.
+- **WHEN:** Compressing entity transforms across multi-kilometer multiplayer worlds where per-tick movement is bounded to a few meters.
+- **WHY:** Sending a Vector3 delta as three 32-bit floats consumes the same 96 bits as full state, while quantizing kilometer-wide absolute floats to 8 bits creates visible precision jitter; savings require omitting stationary entities and packing bounded per-tick deltas (e.g., <=200cm/tick) into 8-bit fixed-point.
+- **PROOF:** 96-bit float Vector3 delta non-compression trap vs 8-bit fixed-point per-tick velocity-bounded delta encoding (2^8=256 for 200cm max) ([source](https://gamedev.stackexchange.com/questions/141099/how-does-delta-compression-reduce-the-amount-of-data-sent-over-the-network))
+
+### `MEDIA-088` — mmo_spatial_partitioning (`PRIMARY`)
+- **DON'T:** DO NOT keep distant world pickups resident in active memory, tick their animations, or run linear per-frame distance checks across all world drops.
+- **WHEN:** Running persistent open-world or voxel MMOs where terrain digging or combat continuously spawns thousands of small pickup entities across kilometers.
+- **WHY:** Ticking rotations, GPU submissions, and O(N) proximity checks for objects kilometers outside player interaction range wastes massive CPU/GPU frame budget; distant chunks and entities must be suspended to disk and queried via spatial hashing or multi-dimensional trees.
+- **PROOF:** Minecraft-style terrain-digging pickup explosion analysis requiring disk suspension and spatial hash or multi-dimensional tree lookups ([source](https://gamedev.stackexchange.com/questions/150463/how-to-handle-a-large-number-of-pickups-in-a-mmo-game))
+
+### `MEDIA-089` — input_packet_cadence (`PRIMARY`)
+- **DON'T:** NEVER transmit continuous "key is still pressed" packets on every rendered client frame while a player holds a movement key.
+- **WHEN:** Streaming player locomotion input from client to authoritative server in a real-time FPS.
+- **WHY:** Sending redundant held-state packets every frame needlessly saturates bandwidth; transmitting discrete press and release transition events—or fixed-interval velocity/position deltas verified by the server—maintains responsiveness without per-frame packet flooding.
+- **PROOF:** Real-time FPS input protocol breakdown comparing per-frame held-key flooding against press/release edge events and velocity deltas ([source](https://gamedev.stackexchange.com/questions/74655/what-to-send-to-server-in-real-time-fps-game))
+
+### `MEDIA-090` — mmo_state_persistence (`PRIMARY`)
+- **DON'T:** NEVER rely solely on saving MMO character state on player disconnection instead of executing periodic world-saves.
+- **WHEN:** Operating persistent multi-hour MMO sessions with player-to-player item trading and inventory mutations.
+- **WHY:** If the server crashes, save-on-disconnect wipes entire multi-hour play sessions and enables item duplication/deletion: if two players trade and only one logs out before a crash, the un-saved player rolls back to login state while the other keeps the post-trade state.
+- **PROOF:** MMO trade-before-crash item duplication/deletion rollback bug when character persistence occurs only on disconnect ([source](https://gamedev.stackexchange.com/questions/147003/whats-the-performance-benefit-of-saving-all-logged-in-characters-in-mmos-in-reg))
+
+### `MEDIA-091` — client_side_save_security (`PRIMARY`)
+- **DON'T:** NEVER store authoritative MMO character or inventory data on client machines to reduce server persistence overhead.
+- **WHEN:** Designing character save architectures for online multiplayer RPGs or persistent progression games.
+- **WHY:** Client-resident character state is trivially exposed to local memory and file tampering; once a single user discovers how to forge stats or items and shares the exploit publicly, cheating proliferates across the entire player population.
+- **PROOF:** MMO client-side character persistence exploit vector leading to universal shared save-hacking ([source](https://gamedev.stackexchange.com/questions/147003/whats-the-performance-benefit-of-saving-all-logged-in-characters-in-mmos-in-reg))
+
+### `MEDIA-092` — clock_synchronization (`PRIMARY`)
+- **DON'T:** DO NOT depend on UDP-only NTP over WebSockets or interpolate server entity snapshots against uncalibrated local client clocks.
+- **WHEN:** Implementing Quake 3-style past-snapshot entity interpolation in TCP/WebSocket browser games.
+- **WHY:** NTP uses UDP which WebSockets do not support, and even zero-latency clock skew (e.g., server clock 60s ahead) puts snapshot timestamps 60,000ms in the client's future, breaking interpolation until an initial SNTP-style (server_time - client_time) + RTT/2 offset is applied.
+- **PROOF:** 60,000ms snapshot-timestamp skew failure in WebSocket top-down shooter entity interpolation without SNTP half-RTT calibration ([source](https://gamedev.stackexchange.com/questions/93477/how-to-keep-server-client-clocks-in-sync-for-precision-networked-games-like-quak))
+
+### `MEDIA-093` — anti_cheat_client_attestation (`PRIMARY`)
+- **DON'T:** NEVER rely on hardcoded message encryption, client certificates, self-computed client CRCs, or hardware dongles to guarantee untampered gameplay.
+- **WHEN:** Hardening client-server or web-based multiplayer games against hacked clients and automated bots.
+- **WHY:** Anything executed on user hardware—including CRC-checking dongles—can be decompiled and cracked over time, and bots can still drive an official unmodified client via synthetic mouse/click inputs; servers must instead run behavioral pattern recognition (click timing, exact coordinate repeatability, depleted-resource idling).
+- **PROOF:** Reverse-engineering failure of CRC-verifying hardware dongles and official-client input-simulation bots in networked games ([source](https://gamedev.stackexchange.com/questions/43430/techniques-to-prevent-non-official-clients-in-network-gaming))
+
+### `MEDIA-094` — state_interpolation_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT apply continuous interpolation to discrete critical state events such as player death, chat messages, or turn-based board moves.
+- **WHEN:** Synchronizing heterogeneous game state across networked clients over variable-latency links.
+- **WHY:** Discrete critical events have no valid intermediate blended values; interpolating them corrupts gameplay semantics or delays fatal state transitions, so they must be dispatched as immediate 'very hard' discrete updates.
+- **PROOF:** AAA smartphone/handheld console netcode spectrum separating immediate 'very hard' discrete events from continuous interpolated streams ([source](https://gamedev.stackexchange.com/questions/98025/why-do-some-networked-games-use-interpolation-and-some-use-pathfinding-for-remot))
+
+### `MEDIA-095` — dead_reckoning_reconciliation (`PRIMARY`)
+- **DON'T:** NEVER extrapolate remote entity movement from position and velocity vectors without an explicit mismatch contingency handler.
+- **WHEN:** Projecting remote player positions ahead of the latest received snapshot over unreliable or sparse links.
+- **WHY:** Entities frequently accelerate or change direction between network updates, causing dead-reckoning predictions to diverge from authoritative state; without a defined reconciliation plan when incoming packets contradict extrapolation, remote entities desync or snap erratically.
+- **PROOF:** AAA networking production rule for hard-with-inter/extrapolation updates requiring explicit divergence contingency ([source](https://gamedev.stackexchange.com/questions/98025/why-do-some-networked-games-use-interpolation-and-some-use-pathfinding-for-remot))
+
+### `MEDIA-096` — pvp_network_isolation (`PRIMARY`)
+- **DON'T:** NEVER connect PvP opponents directly peer-to-peer or include an opponent's IP address in any server stream sent to clients.
+- **WHEN:** Operating competitive 1v1 or MMO PvP matches where disconnection determines match victory.
+- **WHY:** Exposing an opponent's IP address allows malicious players to launch direct denial-of-service (DoS) attacks against their opponent's connection, knocking them offline to force a disconnect forfeit.
+- **PROOF:** Online CCG PvP production postmortem where leaked peer IP addresses enabled targeted DoS disconnect wins ([source](https://gamedev.stackexchange.com/questions/809/how-do-should-mmos-handle-disconnection-during-pvp))
+
 ### `MEDIA-025` — console_release_qa (`ENCYC`)
 - **DON'T:** DO NOT launch a multi-platform AAA game with severe bugs and glitches on baseline legacy consoles expecting post-launch patches to contain the fallout.
 - **WHEN:** Simultaneous cross-generation console launches where last-gen hardware builds (e.g., PS4, Xbox One) ship in an unverified, defect-heavy state.
@@ -349,7 +529,7 @@
 - **WHY:** Twisting progression loops to pressure box purchases creates pay-to-win competitive imbalances and degrades core game design, provoking intense backlash from players who already paid full retail price.
 - **PROOF:** Star Wars Battlefront II and mid-to-late-2010s full-priced titles whose pay-to-win loot box systems drew severe anti-consumer backlash. ([source](https://en.wikipedia.org/wiki/Loot_box))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (9)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
 
 ### `MEDIA-047` — economy_item_design (`PRIMARY`)
 - **DON'T:** NEVER include rare, irreplaceable one-shot powerups in an RPG or action game expecting players to save them for and use them at a satisfying climax.
@@ -398,6 +578,18 @@
 - **WHEN:** Designing mandatory progression UI (e.g., skill-point level-up menus), progression triggers, powerups, or pushable world objects.
 - **WHY:** Players act on perceived affordances rather than hidden technical capability; omitting visual contrast, cursor/hover cues, physical handles, or auto-opening prompts when skill points accrue (analogous to CSS-styling a link identical to body text without pointer feedback) causes players to overlook and never trigger the mechanic.
 - **PROOF:** StackExchange GameDev affordance analysis (citing Indie Game: Life After, CSS hyperlink color/cursor suppression, desk drawer handles, and mandatory level-up UI cues). ([source](https://gamedev.stackexchange.com/a/128484))
+
+### `MEDIA-097` — pvp_disconnect_policy (`PRIMARY`)
+- **DON'T:** NEVER pardon PvP disconnects as penalty-free draws, and DO NOT forfeit them at zero seconds without a 45–60s reconnect window and player reporting.
+- **WHEN:** Adjudicating mid-match player disconnections in competitive online PvP or CCG matches.
+- **WHY:** Penalty-free disconnects let losing players pull their cable to avoid defeat, zero-second forfeits punish transient hiccups, and lacking an in-game reporting loop leaves opponents defenseless against verbal abuse aimed at forcing quits or repeated disconnect-reconnect stalling.
+- **PROOF:** Online CCG PvP production policy establishing 45-60s reconnect timeout plus CS reporting to curb plug-pulling, stalling, and abuse quits ([source](https://gamedev.stackexchange.com/questions/809/how-do-should-mmos-handle-disconnection-during-pvp))
+
+### `MEDIA-098` — lag_masking_mechanics (`PRIMARY`)
+- **DON'T:** DO NOT rely on immediate client-side sound or animation cues alone to skip lag compensation in continuous steering or twitch aiming games.
+- **WHEN:** Trying to avoid implementing lag compensation in real-time multiplayer via local acknowledgment feedback.
+- **WHY:** Playing an immediate click, voice line, or windup animation only hides server round-trip latency when player inputs are infrequent relative to wait time; in high-frequency continuous steering or aiming, server confirmation delay remains acutely perceptible unless mechanics are abstracted to pathing, target selection, or discrete turns.
+- **PROOF:** Perceptual latency-masking failure boundary between low-frequency command abstraction (pathing/target selection) and continuous steering/aiming ([source](https://gamedev.stackexchange.com/questions/48881/tricks-in-game-mechanics-to-avoid-dealing-with-network-lag-compensation))
 
 ### `MEDIA-052` — launch_communications (`ENCYC`)
 - **DON'T:** DO NOT go radio silent on public player communication in the months immediately following a feature-deficient or controversial launch.

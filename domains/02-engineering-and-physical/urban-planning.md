@@ -1,4 +1,4 @@
-# Urban Planning & Civic Transit (`57` constraints)
+# Urban Planning & Civic Transit (`81` constraints)
 
 > Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -215,7 +215,7 @@
 - **WHY:** Sensible heat retained in modified urban pavements and roofs transfers directly into stormwater flowing into adjacent streams, raising receiving water temperatures, degrading water quality, and thermally stressing stream ecosystems.
 - **PROOF:** Urban heat island watershed impact documentation linking heated urban runoff to degraded stream water quality and aquatic ecosystem stress. ([source](https://en.wikipedia.org/wiki/Urban_heat_island))
 
-## Tier A — Empirical Failure Modes & Postmortems (20)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `URBAN-033` — untolled_highway_lane_expansion (`PRIMARY`)
 - **DON'T:** NEVER expect untolled highway widening—even tripling or quadrupling capacity from 8 to 25 lanes—to eliminate chronic congestion without demand pricing.
@@ -228,6 +228,150 @@
 - **WHEN:** When constructing or widening outer-ring feeder highways that merge 2-3 lanes of additional traffic into legacy downtown arterials left unexpanded for decades.
 - **WHY:** Increasing upstream road bandwidth without expanding downstream urban capacity shifts the bottleneck inward rather than resolving it; commuters travel rapidly on the first half of their trip only to converge simultaneously into an oversubscribed inner corridor, collapsing speeds to 5 mph or worse for the final 5-10 miles.
 - **PROOF:** Metropolitan road builds connecting newly constructed outer commuter roads into downtown arterials unupgraded for 40 years produce high-speed outer travel followed by 5 mph crawls over the last 5-10 miles (HN #7965077, StillBored). ([source](https://news.ycombinator.com/item?id=7965077))
+
+### `URBAN-058` — traffic_information_routing (`PRIMARY`)
+- **DON'T:** DO NOT assume real-time navigation apps or driver historical learning will eliminate Braess' paradox after adding road capacity.
+- **WHEN:** When evaluating new road links in congested networks where drivers route via past experience or navigation-app traffic feeds.
+- **WHY:** Intelligent route-choice decisions informed by either personal past experience or navigation-app-style traffic information still converge to user optima exhibiting Braess' paradox in microscopic traffic models, raising travel times for all network users.
+- **PROOF:** "Braess' paradox in the age of traffic information" (2020) — phase diagrams and microscopic transport simulations confirm Braess' paradox user optima persist under both experience-based and navigation-app-based route choice. ([source](http://arxiv.org/abs/2009.02158v1))
+
+### `URBAN-059` — dynamic_traffic_assignment (`PRIMARY`)
+- **DON'T:** NEVER rely solely on static traffic assignment models to certify that adding a road link to an urban grid will improve network flow.
+- **WHEN:** When planning new paths in grid road networks subject to vehicle-to-vehicle and vehicle-to-infrastructure interactions.
+- **WHY:** Static traffic assignment distributes all vehicles instantaneously under flow conservation and ignores dynamic vehicle-to-vehicle and infrastructure interactions, masking regimes where dynamic Braess' paradox still degrades network capacity, flow, and travel times.
+- **PROOF:** "The Braess Paradox in Dynamic Traffic" (2022) — microsimulation validation of a dynamic traffic network model on a grid network demonstrates that adding a path triggers Braess' paradox under realistic vehicle-infrastructure dynamics. ([source](http://arxiv.org/abs/2203.03726v2))
+
+### `URBAN-060` — pedestrian_evacuation_design (`PRIMARY`)
+- **DON'T:** DO NOT add shortcut corridors to large public venues under the assumption that high-demand pedestrian evacuations are inherently immune to Braess' paradox.
+- **WHEN:** During hazardous high-demand pedestrian evacuations in large public venues where occupants have limited rather than complete network knowledge.
+- **WHY:** While autonomous high-demand pedestrian evacuations with complete network knowledge avoided Braess' paradox in studied cases, realistic incomplete network knowledge causes pedestrians to misallocate across added links and lengthens evacuation times.
+- **PROOF:** "Exploring Braess' paradox in pedestrian evacuation traffic: experiment and modeling" (2025) — supervised evacuation experiments and traffic assignment models show Braess' paradox emerges under limited network knowledge despite disappearing under complete knowledge. ([source](http://arxiv.org/abs/2509.11736v1))
+
+### `URBAN-061` — congestion_game_topology (`PRIMARY`)
+- **DON'T:** NEVER expect resource upgrades or added links in general nonatomic congestion networks to guarantee non-increasing equilibrium costs unless strategy spaces are matroid bases.
+- **WHEN:** When modifying or expanding congested network topologies governed by nonatomic equilibrium routing (congestion games).
+- **WHY:** Sensitivity analysis of convex separable optimization over polymatroid base polyhedra proves that bases of matroids form the exact maximal combinatorial strategy-space structure immune to Braess' paradox; any non-matroidal network topology remains structurally susceptible to higher equilibrium costs.
+- **PROOF:** "Matroids are Immune to Braess Paradox" (2015) — proves bases of matroids are the maximal combinatorial structure of strategy spaces immune to Braess' paradox in general nonatomic congestion games via convex separable optimization sensitivity over polymatroid base polyhedra. ([source](http://arxiv.org/abs/1504.07545v2))
+
+### `URBAN-062` — macroscopic_traffic_control (`PRIMARY`)
+- **DON'T:** DO NOT assume nonlinear Lighthill-Whitham-Richards macroscopic traffic flow prevents Braess' paradox even on uncongested, time-independent road networks.
+- **WHEN:** When modeling or expanding road networks governed by nonlinear Lighthill-Whitham-Richards (LWR) flow dynamics without active control-theoretic regulation.
+- **WHY:** Nonlinear LWR traffic flow equations still admit Braess' paradox in time-independent, uncongested network regimes; avoiding the paradox requires explicitly applying control theory to regulate network flows rather than relying on nonlinear flow physics alone.
+- **PROOF:** "On the Braess Paradox with Nonlinear Dynamics and Control Theory" (2017) — proves Braess' paradox exists under nonlinear Lighthill-Whitham-Richards traffic flow and demonstrates control-theoretic intervention is required to avoid it in time-independent uncongested networks. ([source](http://arxiv.org/abs/1703.09803v1))
+
+### `URBAN-063` — olympic_megaproject_budgeting (`PRIMARY`)
+- **DON'T:** NEVER rely on Olympic bid-stage budgets or the IOC Knowledge Management Program to bound urban host-city megaproject financial risk.
+- **WHEN:** When a city or nation evaluates hosting the Olympic Games and forecasts capital outlays using bid-stage budgets and IOC governance programs.
+- **WHY:** Consistent cross-Games outturn accounting shows Olympic Games averaged USD 8.9 billion over the studied decade with systematic cost overruns above bid-stage projections, and the IOC Olympic Games Knowledge Management Program has failed to eliminate this extreme financial risk.
+- **PROOF:** "The Oxford Olympics Study 2016: Cost and Cost Overrun at the Games" (2016) — establishes consistent outturn vs. bid-stage cost overruns averaging USD 8.9 billion per Games over the prior decade and finds IOC knowledge management did not eliminate cost risk. ([source](http://arxiv.org/abs/1607.04484v1))
+
+### `URBAN-064` — olympic_megaproject_budgeting (`PRIMARY`)
+- **DON'T:** NEVER budget Olympic host-city infrastructure on the assumption that modern cost reforms have stabilized or eliminated cost overruns.
+- **WHEN:** When underwriting or approving municipal and national capital budgets for upcoming Olympic Games such as Los Angeles 2028 or Brisbane 2032.
+- **WHY:** Empirical longitudinal tracking shows Olympic costs are statistically significantly rising, real cost overruns have climbed again since 2008 (reaching 115% real overrun at USD 8.7 billion in 2022 dollars for Paris 2024), and the Olympics remain the only megaproject class never delivered on budget.
+- **PROOF:** "The Oxford Olympics Study 2024: Are Cost and Cost Overrun at the Games Coming Down?" (2024) — documents Paris 2024 at USD 8.7B (2022 level) with 115% real cost overrun, post-2008 overrun resurgence, and zero on-budget Games historically. ([source](http://arxiv.org/abs/2406.01714v2))
+
+### `URBAN-065` — venue_reuse_megaprojects (`PRIMARY`)
+- **DON'T:** DO NOT rely on an existing-venue-reuse mandate alone to prevent cost escalations and budget overruns in Olympic urban planning.
+- **WHEN:** When host cities adopt IOC existing-venue-reuse policies instead of new construction to promise affordable Olympic Games.
+- **WHY:** Empirical evaluation of the IOC reuse reform demonstrates that prioritizing existing venues failed to achieve the intended cost containment in Tokyo 2020 and proved ineffective for Paris 2024, leaving overall megaproject costs and overruns elevated without better forecasting data and cross-sector learning curves.
+- **PROOF:** "The Oxford Olympics Study 2024: Are Cost and Cost Overrun at the Games Coming Down?" (2024) — finds IOC existing-venue-reuse policy failed to reduce costs for Tokyo 2020 and proved ineffective for Paris 2024. ([source](http://arxiv.org/abs/2406.01714v2))
+
+### `URBAN-066` — dynamic_network_vulnerability (`PRIMARY`)
+- **DON'T:** DO NOT recompute full-graph Roughgarden Braess-vulnerability checks from scratch after every edge removal in a dynamically evolving network.
+- **WHEN:** When screening dynamic directed or undirected road networks for Wardrop-equilibrium Braess vulnerability across sequential link removals.
+- **WHY:** Running static vulnerability detection on the entire graph per edge removal incurs O(m^2) to O(n m^2) cost per update; achieving linear amortized cost per removal requires an initial static pass that marks edges irrelevant to graph vulnerability and skips them across subsequent decremental runs.
+- **PROOF:** "A Decremental Algorithm for Checking the Possibility of Braess Paradox in Dynamic Nets" (2026) — improves static vulnerability checking from O(n m^2) to O(m^2) and uses irrelevant-edge marking to achieve linear amortized cost per edge removal. ([source](http://arxiv.org/abs/2610.06373v1))
+
+### `URBAN-067` — dynamic_network_vulnerability (`PRIMARY`)
+- **DON'T:** DO NOT evaluate the whole traffic graph when incrementally screening sequential edge additions for Roughgarden Braess-paradox vulnerability.
+- **WHEN:** When dynamically adding candidate links to an existing Wardrop-equilibrium network and testing each addition for Braess vulnerability.
+- **WHY:** Running the O(m^2) static vulnerability check over the full graph on each of m edge additions escalates total runtime unnecessarily; isolating the check to the well-identified subgraph determined by each newly added edge preserves O(m^2) total cost across m additions (linear amortized cost per addition).
+- **PROOF:** "An Incremental Algorithm for Checking the Possibility of Braess Paradox in Dynamic Nets" (2026) — proves whole-graph re-evaluation is unnecessary and restricts checks to an edge-determined subgraph to keep m additions at O(m^2) total cost. ([source](http://arxiv.org/abs/2609.24719v1))
+
+### `URBAN-068` — exclusion_traffic_modeling (`PRIMARY`)
+- **DON'T:** NEVER extrapolate travel-time improvements observed at low or high global densities across the full demand curve when adding a link to exclusion-limited networks.
+- **WHEN:** When modeling Braess networks with nonlinear density-dependent travel times and microscopic jamming (TASEP edge dynamics) across varying global densities.
+- **WHY:** While an added edge lowers travel times at both low and high global densities, at slightly higher-than-low densities microscopic exclusion triggers jammed states that produce classical Braess' paradox, making link performance non-monotonic across density and path-length ratios.
+- **PROOF:** "The Braess Paradox in a network of totally asymmetric exclusion processes" (2016) — phase diagram across global density and path-length ratios shows link addition lowers travel times at low and high densities but causes classical Braess' paradox at slightly elevated densities. ([source](http://arxiv.org/abs/1608.03753v2))
+
+### `URBAN-069` — exclusion_traffic_modeling (`PRIMARY`)
+- **DON'T:** DO NOT evaluate added-link reliability in stochastic exclusion-limited traffic networks solely by mean travel time at intermediate global densities.
+- **WHEN:** When operating or simulating TASEP-like congested transport networks in the intermediate global density regime.
+- **WHY:** At intermediate densities, network links enter a domain-wall state under stochastic microscopic exclusion dynamics, causing strong travel-time fluctuations to dominate overall system performance and invalidating deterministic linear-macroscopic predictions.
+- **PROOF:** "The Braess Paradox in a network of totally asymmetric exclusion processes" (2016) — demonstrates that at intermediate densities links enter domain-wall states where strong travel-time fluctuations dominate network behavior. ([source](http://arxiv.org/abs/1608.03753v2))
+
+### `URBAN-070` — transit_bus_bunching (`PRIMARY`)
+- **DON'T:** DO NOT rely on conventional stop-skipping to cure bus bunching on busy transit lines when en-route modular vehicle splitting is available.
+- **WHEN:** When managing headway variability and bus bunching on high-demand bus corridors capable of deploying autonomous modular vehicles (AMVs).
+- **WHY:** Traditional stop-skipping imposes passenger walking-time penalties alongside worse waiting and in-vehicle times, whereas proactive en-route decoupling of modular bus units eliminates walking time entirely and cuts bus-bunching travel-cost overhead by more than twice as much.
+- **PROOF:** "Application of Modular Vehicle Technology to Mitigate Bus Bunching" (2022) — macroscopic simulation on busy bus lines shows modular splitting eliminates walking time and reduces bunching travel cost by more than twice as much as benchmark stop-skipping. ([source](http://arxiv.org/abs/2202.06039v1))
+
+### `URBAN-071` — transit_bus_bunching (`PRIMARY`)
+- **DON'T:** DO NOT wait for large headway deviations before triggering en-route autonomous modular bus decoupling.
+- **WHEN:** When tuning headway-threshold control policies for autonomous modular vehicle (AMV) bus-splitting anti-bunching operations.
+- **WHY:** Threshold sensitivity analysis demonstrates that modular bus-splitting achieves maximum reduction in waiting, in-vehicle, and headway-variability costs only when triggered proactively on small headway deviations rather than reactively after severe bunching forms.
+- **PROOF:** "Application of Modular Vehicle Technology to Mitigate Bus Bunching" (2022) — threshold analysis establishes that modular decoupling is most effective when triggered proactively by small headway deviations. ([source](http://arxiv.org/abs/2202.06039v1))
+
+### `URBAN-072` — traffic_equilibrium_network_design (`PRIMARY`)
+- **DON'T:** NEVER assume asymmetric road link delay functions eliminate Braess' paradox during capacity expansion
+- **WHEN:** When evaluating road additions or capacity upgrades on real-world traffic networks with heterogeneous link lengths and physical characteristics
+- **WHY:** Classical Pas and Principio (1997) paradox conditions assumed two pairs of links share identical volume-delay functions, whereas real links differ physically and functionally; generalizing to arbitrary asymmetric volume-delay functions shows Braess' paradox still occurs under user equilibrium.
+- **PROOF:** Braess' Paradox in a Generalised Traffic Network (arXiv:1207.3251v1), extending Pas and Principio (1997) to arbitrary asymmetric volume-delay functions. ([source](http://arxiv.org/abs/1207.3251v1))
+
+### `URBAN-073` — large_scale_network_equilibrium (`PRIMARY`)
+- **DON'T:** DO NOT dismiss Braess' paradox as an isolated four-node toy anomaly when modeling large urban road networks
+- **WHEN:** When predicting equilibrium travel times after adding links to large, complex, or randomly structured transportation graphs
+- **WHY:** Valiant and Roughgarden (2006) proved that the global behavior of an equilibrium flow in a large random network is similar to Braess' original four-node example, meaning selfish-routing capacity degradation scales into large networks rather than averaging out.
+- **PROOF:** Braess' Paradox in a Generalised Traffic Network (arXiv:1207.3251v1), citing Valiant and Roughgarden (2006) on global equilibrium flow behavior in large random networks. ([source](http://arxiv.org/abs/1207.3251v1))
+
+### `URBAN-074` — volume_delay_calibration (`PRIMARY`)
+- **DON'T:** NEVER apply symmetric-link Pas-Principio paradox criteria directly to real corridors with unequal link lengths
+- **WHEN:** When screening candidate network links for Braess' paradox risk using textbook symmetric volume-delay assumptions
+- **WHY:** Volume-delay function parameters are tied to each road's physical and functional characteristics such as length, which differ from link to link; two-pair symmetry criteria mischaracterize paradox occurrence in generalized asymmetric configurations.
+- **PROOF:** Braess' Paradox in a Generalised Traffic Network (arXiv:1207.3251v1), contrasting Pas and Principio (1997) two-pair link symmetry with generalized arbitrary volume-delay functions. ([source](http://arxiv.org/abs/1207.3251v1))
+
+### `URBAN-075` — infrastructure_preconstruction_schedule (`PRIMARY`)
+- **DON'T:** DO NOT allow the pre-construction phase of transport infrastructure projects to slip unpenalized in budget forecasts
+- **WHEN:** When planning and budgeting road, rail, or fixed-link transportation projects through extended pre-construction stages in Dutch-style delivery regimes
+- **WHY:** Empirical analysis of Dutch transportation infrastructure shows each additional year in the pre-construction phase increases percentage cost overrun by five percentage points, making pre-construction duration a direct driver of budget escalation before physical construction begins.
+- **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): +5 percentage points cost overrun per additional pre-construction year. ([source](http://arxiv.org/abs/1307.2179v2))
+
+### `URBAN-076` — construction_phase_cost_control (`PRIMARY`)
+- **DON'T:** NEVER treat construction-phase duration as the primary predictor or root cause of transport infrastructure cost overruns
+- **WHEN:** When diagnosing schedule-driven budget escalation or targeting overrun mitigation across the implementation lifecycle of transport projects
+- **WHY:** In Dutch transportation infrastructure projects, the length of the construction phase has hardly any influence on cost overruns, whereas pre-construction length drives +5 percentage points per year; focusing cost-control interventions solely on construction duration misses the primary overrun window.
+- **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): construction-phase length has hardly any influence on cost overruns. ([source](http://arxiv.org/abs/1307.2179v2))
+
+### `URBAN-077` — modal_cost_contingency_allocation (`PRIMARY`)
+- **DON'T:** NEVER allocate uniform cost-overrun contingencies across rail, road, and fixed-link projects or assume rail always carries the highest percentage overrun
+- **WHEN:** When setting modal contingency reserves for national or regional transportation infrastructure portfolios calibrated to Dutch project performance
+- **WHY:** Dutch projects show average cost overruns of 10.6% for rail, 18.6% for roads, and 21.7% for fixed links—more than double rail's overrun rate—so uniform or rail-weighted contingencies systematically underfund fixed-link and road budgets.
+- **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): average cost overruns are 10.6% for rail, 18.6% for roads, and 21.7% for fixed links. ([source](http://arxiv.org/abs/1307.2179v2))
+
+### `URBAN-078` — project_size_portfolio_risk (`PRIMARY`)
+- **DON'T:** DO NOT rank portfolio financial exposure solely by average percentage cost overrun or assume small projects overrun less proportionally
+- **WHEN:** When prioritizing cost-governance audits across mixed portfolios of small and large transportation infrastructure investments
+- **WHY:** Small Dutch projects exhibit the largest average percentage cost overruns, whereas large projects account for the larger share of total overrun amount; percentage-only ranking underprotects total capital exposure while total-amount-only screening misses severe proportional blowouts on small works.
+- **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): small projects have the largest average percentage cost overruns while large projects hold the larger share of total overrun. ([source](http://arxiv.org/abs/1307.2179v2))
+
+### `URBAN-079` — cross_jurisdiction_cost_benchmarking (`PRIMARY`)
+- **DON'T:** NEVER transfer worldwide cost-overrun determinant rankings directly into national transport appraisals without local empirical calibration
+- **WHEN:** When modeling reference-class contingencies for rail, road, or fixed-link infrastructure in a specific national institutional setting like the Netherlands
+- **WHY:** Dutch infrastructure cost-overrun behavior diverges from worldwide findings across project type, project size, and implementation-phase sensitivity, so importing global determinant weights misprices modal risk and misidentifies when overruns accrue.
+- **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): Dutch cost overrun performance and determinants differ from worldwide findings across type, size, and phase duration. ([source](http://arxiv.org/abs/1307.2179v2))
+
+### `URBAN-080` — preconstruction_overrun_auditing (`PRIMARY`)
+- **DON'T:** DO NOT aggregate pre-construction and construction durations into a single implementation-length variable when auditing cost overrun causes
+- **WHEN:** When performing statistical postmortems or designing stage-gate interventions to curb transportation infrastructure cost escalation
+- **WHY:** Combining pre-construction and construction into one implementation-phase duration obscures the sharp split between pre-construction (+5 percentage points overrun per year) and construction (negligible influence), preventing analysts from isolating the true causes and cures of overruns.
+- **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): isolating pre-construction (+5 percentage points/year) from construction (hardly any influence) narrows down the overrun-prone period. ([source](http://arxiv.org/abs/1307.2179v2))
+
+### `URBAN-081` — small_project_contingency_modeling (`PRIMARY`)
+- **DON'T:** NEVER apply large-project average percentage overrun rates downward onto small transportation infrastructure projects
+- **WHEN:** When estimating percentage contingency allowances for smaller-capex road, rail, or fixed-link projects using megaproject-dominated benchmarks
+- **WHY:** Because small Dutch projects experience the largest average percentage cost overruns in the portfolio, extrapolating lower average percentage overrun rates from large projects systematically under-provisions contingency reserves on smaller works.
+- **PROOF:** Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): small Dutch projects experience the largest average percentage cost overruns in the dataset. ([source](http://arxiv.org/abs/1307.2179v2))
 
 ### `URBAN-014` — airport_siting (`ENCYC`)
 - **DON'T:** NEVER build a remote greenfield replacement airport while keeping the closer incumbent airport open and splitting international from domestic traffic.

@@ -1,9 +1,9 @@
-# DeFi, Smart Contracts & MEV (`218` constraints)
+# DeFi, Smart Contracts & MEV (`317` constraints)
 
 > Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (190)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (238)
 
 ### `DEFI-001` — abi_and_interfaces (`PRIMARY`)
 - **DON'T:** NEVER define a Solidity interface whose function parameter types differ from the target contract's implementation (such as `uint` vs `int` instead of matching canonical `uint256`/`int256` types).
@@ -1061,6 +1061,294 @@
 - **WHY:** The private keyword only prevents other Solidity contracts from reading the getter directly; all EVM storage slots and historical transaction payloads remain publicly readable to any node or observer on the blockchain, even if contract source code is unverified.
 - **PROOF:** SWC-136; CWE-767: Access to Critical Private Variable via Public Method; Atzei & Bartoletti 'A Survey of Attacks on Ethereum Smart Contracts (SoK)' ([source](https://github.com/SmartContractSecurity/SWC-registry/blob/master/entries/docs/SWC-136.md))
 
+### `DEFI-229` — evm_opcode_deprecation (`PRIMARY`)
+- **DON'T:** NEVER rely on selfdestruct() for contract termination or forced ETH sweeps
+- **WHEN:** Deploying or maintaining Solidity contracts targeting EVM chains adopting EIP-4758
+- **WHY:** EIP-4758 renames and replaces SELFDESTRUCT opcode behavior, breaking contracts that depend on selfdestruct() for teardown or state removal.
+- **PROOF:** Solodit SOL-Basics-VI-EAI-1 (EIP-4758 SELFDESTRUCT deprecation) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-230` — erc777_burn_reentrancy (`PRIMARY`)
+- **DON'T:** NEVER override _beforeTokenTransfer for custom state on OpenZeppelin ERC777 <3.4.0-rc.0
+- **WHEN:** Using OpenZeppelin ERC777 (<3.4.0-rc.0) with custom _beforeTokenTransfer hooks during burns
+- **WHY:** During token burns, _beforeTokenTransfer runs before the external send hook on the sender, while actual balances and totalSupply update afterwards, letting reentrancy observe stale state.
+- **PROOF:** Solodit SOL-Basics-VI-OVI-4 (OpenZeppelin ERC777 <3.4.0-rc.0 _beforeTokenTransfer reentrancy) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-231` — erc721_consecutive_accounting (`PRIMARY`)
+- **DON'T:** NEVER mint size-1 batches using OpenZeppelin ERC721Consecutive >=4.8.0 and <4.8.2
+- **WHEN:** Minting single-token batches (batch size 1) with OpenZeppelin ERC721Consecutive >=4.8.0 <4.8.2
+- **WHY:** Single-token batches skip updating receiver balances in ERC721Consecutive, causing subsequent transfers from that receiver to overflow the balance reported by balanceOf.
+- **PROOF:** Solodit SOL-Basics-VI-OVI-8 (OpenZeppelin ERC721Consecutive >=4.8.0 <4.8.2 batch size 1 balance bug) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-232` — eip1271_signature_verification (`PRIMARY`)
+- **DON'T:** DO NOT assume SignatureChecker.isValidSignatureNow never reverts on OpenZeppelin >=4.1.0 <4.7.1
+- **WHEN:** Verifying smart contract signatures via SignatureChecker in OpenZeppelin >=4.1.0 <4.7.1 on Solidity >=0.8.0
+- **WHY:** Solidity 0.8 abi.decode reverts when raw return data overflows the target type, causing non-standard EIP-1271 contracts to revert inside isValidSignatureNow instead of returning false.
+- **PROOF:** Solodit SOL-Basics-VI-OVI-12 (OpenZeppelin SignatureChecker >=4.1.0 <4.7.1 abi.decode revert) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-233` — erc1155_mint_supply_consistency (`PRIMARY`)
+- **DON'T:** NEVER read totalSupply as synchronized inside onERC1155Received on OpenZeppelin >=4.2.0 <4.3.3
+- **WHEN:** Minting ERC1155 tokens to a contract implementing onERC1155Received in OpenZeppelin >=4.2.0 <4.3.3
+- **WHY:** The mint flow updates the receiver's balance and invokes the external onERC1155Received hook before updating totalSupply, exposing inconsistent supply state during the callback.
+- **PROOF:** Solodit SOL-Basics-VI-OVI-16 (OpenZeppelin ERC1155 >=4.2.0 <4.3.3 mint totalSupply ordering) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-234` — solidity_abi_calldata_encoding (`PRIMARY`)
+- **DON'T:** NEVER pass empty string literals directly as arguments in Solidity ~0.4.11 function calls
+- **WHEN:** Compiling function calls with inline empty string arguments under Solidity ~0.4.11
+- **WHY:** Passing an empty string literal directly to a function call misaligns argument encoding, causing all subsequent parameters to be passed incorrectly to the callee.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-2 (Solidity ~0.4.11 empty string argument encoding bug) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-235` — solidity_inline_assembly_optimizer (`PRIMARY`)
+- **DON'T:** NEVER conditionally exit via assembly return() or stop() in Solidity 0.8.13~0.8.16
+- **WHEN:** Compiling functions with conditional inline assembly return(...) or stop() under Solidity 0.8.13~0.8.16
+- **WHY:** Conditional early EVM call termination via assembly return(...) or stop() misleads the Solidity optimizer into erroneously removing prior storage write operations.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-6 (Solidity 0.8.13~0.8.16 assembly return/stop storage write removal) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-236` — solidity_calldata_reencoding (`PRIMARY`)
+- **DON'T:** NEVER ABI-encode or forward nested dynamic calldata arrays in Solidity 0.5.8~0.8.13
+- **WHEN:** Passing or ABI-reencoding nested dynamic calldata arrays in external calls under Solidity 0.5.8~0.8.13
+- **WHY:** ABI-reencoding of nested dynamic calldata arrays omits proper bounds checks against calldatasize(), allowing reads past the end of calldata.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-10 (Solidity 0.5.8~0.8.13 nested calldata array out-of-bounds read) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-237` — solidity_memory_abi_encoding (`PRIMARY`)
+- **DON'T:** NEVER abi.encode memory structs or multi-dimensional arrays in Solidity 0.4.16~0.8.3
+- **WHEN:** Using abi.encode on memory multi-dimensional arrays, structs, or byte arrays in Solidity 0.4.16~0.8.3
+- **WHY:** When applied to memory byte arrays and nested structures, abi.decode results can depend on dirty memory contents outside the actual byte array bounds.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-14 (Solidity 0.4.16~0.8.3 memory abi.encode/abi.decode out-of-bounds memory read) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-238` — solidity_library_event_abi (`PRIMARY`)
+- **DON'T:** NEVER declare contract types inside library event parameters in Solidity 0.5.0~0.5.7
+- **WHEN:** Defining events with contract-typed parameters inside Solidity libraries on versions 0.5.0~0.5.7
+- **WHY:** Using contract types in library events causes the compiler to generate an incorrect event signature topic hash, breaking off-chain event indexing and log parsing.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-18 (Solidity 0.5.0~0.5.7 library event contract-type signature hash bug) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-239` — solidity_payable_constructor_inheritance (`PRIMARY`)
+- **DON'T:** NEVER omit an explicit constructor when inheriting a non-payable constructor in Solidity 0.4.5~0.6.7
+- **WHEN:** Deploying a derived contract without its own constructor that inherits a base constructor under Solidity 0.4.5~0.6.7
+- **WHY:** Generated creation code for derived contracts lacking an explicit constructor fails to revert on non-zero msg.value transfers during deployment.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-22 (Solidity 0.4.5~0.6.7 creation code non-zero value bypass) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-240` — yul_optimizer_loop_control_flow (`PRIMARY`)
+- **DON'T:** NEVER use continue or break inside inline assembly for loops in Solidity 0.5.8~0.5.15
+- **WHEN:** Writing Yul for loops with continue or break statements and loop-local variables in Solidity 0.5.8~0.5.15
+- **WHY:** The Yul optimizer erroneously strips essential assignments to variables declared inside for loops whenever continue or break alters loop control flow.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-26 (Solidity 0.5.8~0.5.15 Yul optimizer loop assignment removal) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-241` — solidity_storage_array_encoding (`PRIMARY`)
+- **DON'T:** NEVER directly ABI-encode storage arrays of structs or static arrays in Solidity 0.4.16~0.5.9
+- **WHEN:** Passing storage arrays of structs or static arrays directly to external calls or abi.encode* in Solidity 0.4.16~0.5.9
+- **WHY:** The compiler reads storage slots incorrectly when directly encoding storage arrays containing structs or fixed-size arrays, producing corrupted calldata or ABI payloads.
+- **PROOF:** Solodit SOL-Basics-VI-SVI-30 (Solidity 0.4.16~0.5.9 storage struct/static-array encoding bug) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-267` — evm_precompiles (`PRIMARY`)
+- **DON'T:** NEVER treat a true boolean return from a low-level call to an EVM precompile as proof that the precompile execution succeeded.
+- **WHEN:** Invoking EVM precompiled contracts via low-level call or staticcall in Solidity or inline assembly
+- **WHY:** EVM precompiled contracts still return success == true even when they encounter an error or fail; a failed precompile call signals failure by returning empty data (return data size of 0), so ignoring return data size treats silent precompile failures as valid execution.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-LL-4: low-level precompile calls return success with returndatasize == 0 on failure ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-268` — erc20_safe_transfer (`PRIMARY`)
+- **DON'T:** DO NOT use Solmate ERC20.safeTransferLib for arbitrary or user-supplied token addresses without verifying contract code existence.
+- **WHEN:** Integrating arbitrary ERC20 tokens in DeFi vaults, routers, or pools using Solmate transfer wrappers
+- **WHY:** Unlike OpenZeppelin SafeERC20, Solmate ERC20.safeTransferLib omits contract existence checks on the target token address, allowing calls to EOAs or undeployed addresses to succeed silently without moving any tokens and opening a honeypot attack vector.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Token-FE-8: Solmate ERC20.safeTransferLib missing contract existence check enables honeypot attacks ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-269` — signature_verification (`PRIMARY`)
+- **DON'T:** NEVER verify ECDSA signatures using raw ecrecover() or outdated signature libraries without malleability protection.
+- **WHEN:** Authenticating off-chain permits, meta-transactions, or signed orders on-chain in Solidity
+- **WHY:** Raw ecrecover() and outdated signature verification libraries are vulnerable to signature malleability, allowing an attacker to transform an existing signature into a second distinct valid signature without possessing the signer's private key, bypassing signature-hash replay checks; OpenZeppelin's latest ECDSA library prevents this.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Signature-2: raw ecrecover() signature malleability vs OpenZeppelin latest ECDSA ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-270` — layerzero_onft (`PRIMARY`)
+- **DON'T:** NEVER omit both token ownership and sender transfer-permission checks inside a LayerZero ONFT _debitFrom implementation.
+- **WHEN:** Implementing or overriding _debitFrom in a LayerZero ONFT cross-chain NFT bridge contract
+- **WHY:** If _debitFrom fails to verify both that the specified owner actually owns the tokenId and that the caller/sender holds transfer approval or ownership permissions, an unauthorized caller can bridge or debit another user's NFT.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Integrations-LayerZero-1: ONFT _debitFrom missing tokenId owner and transfer permission validation ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-271` — layerzero_messaging (`PRIMARY`)
+- **DON'T:** DO NOT deploy a LayerZero User Application without implementing ILayerZeroUserApplicationConfig and a functional forceResumeReceive.
+- **WHEN:** Building cross-chain messaging contracts on LayerZero that receive sequential messages into a User Application
+- **WHY:** Without implementing ILayerZeroUserApplicationConfig and exposing forceResumeReceive, an unexpected or reverting cross-chain payload cannot be cleared or bypassed, leaving the LayerZero message queue permanently blocked for subsequent messages.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Integrations-LayerZero-5: missing ILayerZeroUserApplicationConfig.forceResumeReceive blocks message queue ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-282` — erc20_token_integration (`PRIMARY`)
+- **DON'T:** NEVER ignore the boolean return value of ERC20 transfer or transferFrom calls.
+- **WHEN:** Integrating arbitrary or legacy ERC20 tokens such as BAT, HT, cUSDC, or ZRX.
+- **WHY:** These tokens return false instead of reverting on insufficient funds, causing unchecked callers to treat failed transfers as completed.
+- **PROOF:** Trail of Bits non-standard-tokens.md Missing Revert table listing BAT, HT, cUSDC, and ZRX. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/non-standard-tokens.md))
+
+### `DEFI-283` — reentrancy_and_hooks (`PRIMARY`)
+- **DON'T:** DO NOT skip reentrancy protection on state-mutating or view functions handling token transfers.
+- **WHEN:** Protocols accept tokens with ERC777-like transfer hooks such as AMP or imBTC.
+- **WHY:** Transfer hooks hand execution control back to the caller during transfer, enabling state reentrancy and cross-protocol reentrant calls to view functions.
+- **PROOF:** Trail of Bits non-standard-tokens.md Transfer Hooks table citing AMP and imBTC. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/non-standard-tokens.md))
+
+### `DEFI-284` — erc20_abi_decoding (`PRIMARY`)
+- **DON'T:** NEVER call transfer using a strict bool-returning ERC20 interface without return-data checks.
+- **WHEN:** Interacting with non-standard ERC20 tokens that return no data from transfer calls.
+- **WHY:** Solidity enforces automatic return data size checks when ABI-decoding an expected bool, causing every transfer call to revert on empty return data.
+- **PROOF:** Trail of Bits non-standard-tokens.md Missing Return Data / Transfer Success Status section. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/non-standard-tokens.md))
+
+### `DEFI-290` — algorand_access_control (`PRIMARY`)
+- **DON'T:** NEVER approve Algorand application calls without checking OnComplete for UpdateApplication or DeleteApplication.
+- **WHEN:** Building stateful Algorand smart contracts such as token liquidity pools or escrows.
+- **WHY:** Unchecked UpdateApplication calls let an attacker replace approval and clear programs with malicious code to drain pool assets; DeleteApplication deletes parameters.
+- **PROOF:** Trail of Bits Not So Smart Contracts Algorand Access Controls liquidity pool exploit scenario and Tealer check. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/access_controls/README.md))
+
+### `DEFI-291` — algorand_transaction_validation (`PRIMARY`)
+- **DON'T:** DO NOT omit account rekeying validation in Algorand smart signatures or smart contracts.
+- **WHEN:** Validating transactions authorized by an Algorand smart signature or stateful application.
+- **WHY:** Failing to block unauthorized rekeying allows an attacker to rekey the contract or smart signature account and seize full control over its assets.
+- **PROOF:** Trail of Bits Not So Smart Contracts Algorand vulnerability table: Rekeying. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/README.md))
+
+### `DEFI-292` — algorand_smart_signatures (`PRIMARY`)
+- **DON'T:** NEVER leave transaction fees unconstrained in Algorand smart signature validation logic.
+- **WHEN:** Authoring stateless Algorand smart signatures that approve outgoing transactions.
+- **WHY:** Without explicit fee bounds, an attacker can set excessive transaction fees on approved smart signature transactions and drain the account balance.
+- **PROOF:** Trail of Bits Not So Smart Contracts Algorand vulnerability table: Unchecked Transaction Fees. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/README.md))
+
+### `DEFI-293` — algorand_smart_signatures (`PRIMARY`)
+- **DON'T:** DO NOT allow unconstrained account-closing or asset-closing fields in Algorand smart signatures.
+- **WHEN:** Signing payment or asset transfers from a stateless Algorand smart signature account.
+- **WHY:** Unchecked close instructions permit an attacker to close the smart signature account or transfer its entire asset balance out in a single transaction.
+- **PROOF:** Trail of Bits Not So Smart Contracts Algorand vulnerability table: Closing Account and Closing Asset. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/README.md))
+
+### `DEFI-294` — algorand_atomic_groups (`PRIMARY`)
+- **DON'T:** NEVER validate Algorand grouped transactions without verifying the exact transaction group size.
+- **WHEN:** Writing Algorand smart signatures or smart contracts that enforce multi-transaction atomic logic.
+- **WHY:** Omitting a transaction group size check lets an attacker append extra transactions into the group while still passing individual transaction checks.
+- **PROOF:** Trail of Bits Not So Smart Contracts Algorand vulnerability table: Group Size Check. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/README.md))
+
+### `DEFI-295` — algorand_smart_signatures (`PRIMARY`)
+- **DON'T:** DO NOT implement periodic Algorand smart signature payments without enforcing a transaction lease.
+- **WHEN:** Allowing recurring time-based payouts from stateless Algorand smart signatures.
+- **WHY:** Because smart signatures are stateless, omitting a transaction lease lets an attacker replay the same periodic payment transaction multiple times.
+- **PROOF:** Trail of Bits Not So Smart Contracts Algorand vulnerability table: Time-based Replay Attack. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/README.md))
+
+### `DEFI-296` — algorand_asa_id_verification (`PRIMARY`)
+- **DON'T:** NEVER accept or credit an Algorand Standard Asset transfer without asserting Txn.xfer_asset() equals the exact expected asset ID.
+- **WHEN:** Algorand smart contracts or smart signatures authorizing or accounting for ASA deposits and swaps.
+- **WHY:** Unchecked AssetTransfer transactions let an attacker supply a worthless ASA instead of the expected pool asset, minting LP shares or draining real value.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/asset_id_check: unchecked ASA ID lets attackers deposit a low-value asset twice into an LP pool and drain both reserves. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/asset_id_check/README.md))
+
+### `DEFI-297` — algorand_oncomplete_clearstate_bypass (`PRIMARY`)
+- **DON'T:** NEVER validate a paired Algorand ApplicationCall in an atomic group without asserting its OnComplete field equals the expected action (e.g., NoOp).
+- **WHEN:** Algorand stateful applications verifying companion calls in an atomic transaction group (such as flash loan borrow/repay pairs).
+- **WHY:** Setting OnComplete to ClearState routes execution to the clear-state program instead of the approval program, bypassing method-level validation checks.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/clear_state_transaction_check: flash-loan take_flash_loan checks app ID and selector on pay_flash_loan without checking OnComplete. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/clear_state_transaction_check/README.md))
+
+### `DEFI-298` — algorand_close_remainder_to_guard (`PRIMARY`)
+- **DON'T:** NEVER approve an Algorand Payment transaction in a smart signature without asserting CloseRemainderTo equals ZeroAddress or a designated target.
+- **WHEN:** Algorand TEAL smart signatures or delegate signatures controlling recurring payments or contract account ALGO balances.
+- **WHY:** Anyone can construct and submit transactions for a smart signature; an unconstrained CloseRemainderTo sweeps the entire remaining ALGO balance upon execution.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/closing_account: delegate withdrawal signature omits CloseRemainderTo check, letting any submitter drain the account. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/closing_account/README.md))
+
+### `DEFI-299` — algorand_asset_close_to_guard (`PRIMARY`)
+- **DON'T:** NEVER approve an Algorand AssetTransfer in a smart signature without asserting AssetCloseTo equals ZeroAddress or a designated recipient.
+- **WHEN:** Algorand TEAL smart signatures or delegate signatures governing Algorand Standard Asset (ASA) transfers.
+- **WHY:** Because any party can populate unverified fields of a smart-signature transaction, leaving AssetCloseTo unchecked lets an attacker drain the full ASA balance.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/closing_asset: recurring ASA withdrawal smart signature omits AssetCloseTo == ZeroAddress, enabling full token sweep. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/closing_asset/README.md))
+
+### `DEFI-300` — algorand_asa_opt_in_dos (`PRIMARY`)
+- **DON'T:** DO NOT push Algorand Standard Assets to multiple recipients in a single contract operation without a pull-based fallback.
+- **WHEN:** Algorand contracts distributing ASAs across multiple user addresses in one atomic transaction or group.
+- **WHY:** Algorand requires accounts to opt in to an ASA before receiving it; one opted-out recipient causes the entire multi-recipient transfer to revert and DoS others.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/denial_of_service: ASA opt-in requirement lets one un-opted recipient block group payouts for all other users. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/denial_of_service/README.md))
+
+### `DEFI-301` — algorand_atomic_group_size_check (`PRIMARY`)
+- **DON'T:** NEVER inspect fixed Gtxn indices in an Algorand contract without asserting Global.group_size() matches the exact expected transaction count.
+- **WHEN:** Algorand applications or smart signatures enforcing logic across multi-transaction atomic groups (up to 16 transactions).
+- **WHY:** Without a group_size check, attackers append duplicate ApplicationCall transactions after the validated indices, re-triggering payouts against the same checked slots.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/group_size_check: omitting Global.group_size() lets attackers pack extra app calls into a 16-txn group. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/group_size_check/README.md))
+
+### `DEFI-302` — algorand_inner_txn_fee_drain (`PRIMARY`)
+- **DON'T:** NEVER submit Algorand inner transactions without explicitly setting TxnField.fee to zero and relying on outer-transaction fee pooling.
+- **WHEN:** Algorand smart contracts executing inner transactions whose application account acts as Sender and tracks internal collateral balances.
+- **WHY:** Default inner transaction fees are deducted from the application's ALGO balance, creating unbooked fee losses that under-collateralize wrapped-asset reserves.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/inner_transaction_fee: wrapped-ALGO minting inner AssetTransfer omits zero-fee setting, draining ALGO backing. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/inner_transaction_fee/README.md))
+
+### `DEFI-303` — algorand_rekey_to_guard (`PRIMARY`)
+- **DON'T:** NEVER approve a transaction in an Algorand smart signature or TEAL v6+ inner transaction without asserting RekeyTo equals ZeroAddress.
+- **WHEN:** Algorand TEAL smart signatures, contract accounts, delegate signatures, and TEAL v6+ applications executing inner transactions.
+- **WHY:** Submitting an otherwise valid transaction with RekeyTo set transfers the account's signing authority to the attacker's key, bypassing all future TEAL checks.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/rekeying: unchecked RekeyTo in smart signatures or TEAL v6 inner txns permanently hands account control to an attacker. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/rekeying/README.md))
+
+### `DEFI-304` — algorand_smart_sig_lease_replay (`PRIMARY`)
+- **DON'T:** NEVER rely solely on FirstValid and LastValid bounds to enforce once-per-period execution in an Algorand smart signature without a fixed Lease check.
+- **WHEN:** Algorand smart signatures or delegate signatures meant to permit only one execution per validity window (up to 1000 blocks).
+- **WHY:** Because anyone can tweak unvalidated transaction fields to alter the transaction hash within the same validity window, identical-logic transactions replay repeatedly.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/time_based_replay_attack: FirstValid/LastValid checks without a non-zero Lease allow multiple withdrawals per period. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/time_based_replay_attack/README.md))
+
+### `DEFI-305` — algorand_smart_sig_fee_cap (`PRIMARY`)
+- **DON'T:** NEVER authorize an Algorand smart signature transaction without bounding Fee to zero (via fee pooling) or Global.min_txn_fee().
+- **WHEN:** Algorand TEAL smart signatures or delegate signatures where third parties construct and submit transactions on the signer's behalf.
+- **WHY:** Algorand only enforces a minimum fee floor; any submitter can set an arbitrarily large Fee field to burn and drain the contract or delegator's ALGO balance.
+- **PROOF:** Trail of Bits not-so-smart-contracts/algorand/unchecked_transaction_fee: unbounded Fee in a recurring-payment smart signature lets attackers drain funds via fees. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/unchecked_transaction_fee/README.md))
+
+### `DEFI-306` — starknet_l1_l2_felt_address_bounds (`PRIMARY`)
+- **DON'T:** NEVER pass an unchecked uint256 L2 recipient address from Ethereum L1 to a Starknet bridge without asserting 0 < to < STARKNET_FIELD_PRIME.
+- **WHEN:** Ethereum L1 Solidity contracts encoding Starknet L2 recipient addresses as uint256 for L1-to-L2 cross-chain deposits.
+- **WHY:** Cairo addresses are felt values bounded by P = 2^251 + 17 * 2^192 + 1; uint256 values >= P map to unexpected or zero addresses on L2, stranding bridged funds.
+- **PROOF:** Trail of Bits not-so-smart-contracts/cairo/L1_to_L2_address_conversion: uint256 exceeds Cairo felt prime P = 2^251 + 17 * 2^192 + 1, causing L2 address mismatch. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/L1_to_L2_address_conversion/README.md))
+
+### `DEFI-307` — cairo_field_arithmetic (`PRIMARY`)
+- **DON'T:** NEVER use Cairo felt252 for balance subtraction or >= 0 threshold checks.
+- **WHEN:** Writing balance validation or arithmetic in Starknet Cairo smart contracts.
+- **WHY:** felt252 operates modulo a 252-bit prime P without overflow or underflow reverts, so subtracting amt > balance wraps into a huge non-negative field element that passes >= 0 assertions.
+- **PROOF:** Trail of Bits not-so-smart-contracts Cairo check_balance felt252 underflow vulnerability ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/arithmetic_overflow/README.md))
+
+### `DEFI-308` — starknet_l1_l2_bridging (`PRIMARY`)
+- **DON'T:** NEVER escrow L1 tokens in a Starknet bridge without L1-to-L2 message cancellation.
+- **WHEN:** Depositing L1 ERC20 assets into an L1-to-L2 bridge via sendMessageToL2.
+- **WHY:** Starknet sequencers do not guarantee L1-to-L2 message execution during gas spikes; without startL1ToL2MessageCancellation and cancelL1ToL2Message, failed messages permanently lock escrowed L1 funds.
+- **PROOF:** AAVE Starknet L1-to-L2 bridge audit finding on unprocessable sequencer messages ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/l1_to_l2_message_failure/README.md))
+
+### `DEFI-309` — starknet_l1_l2_bridging (`PRIMARY`)
+- **DON'T:** NEVER enforce stricter recipient or payload checks on L1 than on the L2 bridge burn.
+- **WHEN:** Designing two-way Starknet L2-to-L1 token withdrawal bridges using send_message_to_l1_syscall.
+- **WHY:** Asymmetrical validation lets L2 burn tokens and emit an L1 message that L1 depositFromL2 subsequently rejects, permanently destroying user funds without L1 release.
+- **PROOF:** Trail of Bits Cairo deposit_to_l1 and Solidity depositFromL2 BAD_ADDRESS asymmetric bridge burn ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/overconstrained_l1_l2_interaction/README.md))
+
+### `DEFI-310` — starknet_account_abstraction (`PRIMARY`)
+- **DON'T:** NEVER validate Starknet signatures without a per-account nonce and chain domain separator.
+- **WHEN:** Implementing custom EIP-712 style permit or ECDSA verification in Cairo account contracts.
+- **WHY:** Omitting nonces lets attackers replay an authorized signature indefinitely on the same chain, while omitting chain and contract binding enables cross-chain replay from testnets to mainnet.
+- **PROOF:** Trail of Bits Cairo bad_is_valid_signature Poseidon/ECDSA replay vulnerability ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/replay_protection/README.md))
+
+### `DEFI-311` — starknet_l1_l2_bridging (`PRIMARY`)
+- **DON'T:** NEVER omit explicit from_address validation inside a Cairo #[l1_handler] entrypoint.
+- **WHEN:** Exposing privileged L2 state transitions intended only for a specific L1 bridge or owner contract.
+- **WHY:** Starknet delivers the L1 caller as from_address to #[l1_handler]; even if the legitimate L1 sender checks msg.sender, any untrusted L1 contract can invoke the L2 handler directly and seize ownership.
+- **PROOF:** Trail of Bits Cairo set_owner_from_l1 unchecked from_address privilege escalation ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/unchecked_from_address_in_l1_handler/README.md))
+
+### `DEFI-312` — cosmos_abci_execution (`PRIMARY`)
+- **DON'T:** NEVER iterate over unbounded user or loan arrays inside Cosmos BeginBlocker or EndBlocker.
+- **WHEN:** Running automatic state updates, interest accrual, or slashing in Tendermint ABCI block hooks.
+- **WHY:** ABCI BeginBlocker and EndBlocker execute without gas metering, so nested loops over unbounded positions let attackers spam tiny loans until block processing stalls and halts the chain.
+- **PROOF:** althea-net/cosmos-gravity-bridge GitHub Issue #347 (expensive nested loop in EndBlocker slashing) ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/abci_fast/README.md))
+
+### `DEFI-313` — cosmos_abci_execution (`PRIMARY`)
+- **DON'T:** NEVER invoke panicking sdk.Coins.Add or unchecked sdk.Int.Mul inside Cosmos ABCI hooks.
+- **WHEN:** Aggregating borrowed Coins or multiplying asset prices inside BeginBlocker or EndBlocker.
+- **WHY:** Any panic inside an ABCI block hook halts the entire chain; unsorted coin denominations panic in Coins.Add and large oracle prices overflow sdk.Int.Mul or sdk.Dec operations.
+- **PROOF:** althea-net/cosmos-gravity-bridge GitHub Issue #348 and Cosmos SDK x/distribution BeginBlocker panic ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/abci_panic/README.md))
+
+### `DEFI-314` — cosmos_bank_accounting (`PRIMARY`)
+- **DON'T:** NEVER assert strict equality between x/bank SpendableCoins and custom module deposit totals.
+- **WHEN:** Implementing Cosmos SDK module invariants that verify module token custody.
+- **WHY:** Any user can send dust directly to a module account via x/bank, bypassing custom deposit hooks so SpendableCoins exceeds internal accounting and triggers a chain-halting invariant failure.
+- **PROOF:** Trail of Bits Cosmos x/hodl BalanceInvariant direct x/bank dust transfer DoS ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/broken_bookkeeping/README.md))
+
+### `DEFI-315` — cosmos_bank_accounting (`PRIMARY`)
+- **DON'T:** NEVER compute Cosmos lending token exchange rates from raw x/bank SpendableCoins balances.
+- **WHEN:** Deriving cToken-style share prices using live module account balances in Cosmos SDK keepers.
+- **WHY:** Because x/bank allows unsolicited transfers directly into module accounts, raw SpendableCoins includes unrecorded donations that arbitrarily skew the calculated exchange rate.
+- **PROOF:** Trail of Bits Cosmos lending GetExchangeRate SpendableCoins inflation vector ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/broken_bookkeeping/README.md))
+
+### `DEFI-316` — cosmos_tx_authentication (`PRIMARY`)
+- **DON'T:** NEVER persist or authorize against a Cosmos message identity field different from GetSigners().
+- **WHEN:** Handling multi-actor or delegated Cosmos SDK messages containing separate signer and target fields.
+- **WHY:** Tendermint only verifies signatures against addresses returned by GetSigners(); reading an unchecked msg.Author field in the msgServer handler lets any valid signer impersonate arbitrary users.
+- **PROOF:** Trail of Bits Cosmos MsgCreatePost GetSigners(Signer) vs CreatePost(Author) spoofing flaw ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/incorrect_getsigners/README.md))
+
 ### `DEFI-005` — arbitrage_and_execution (`ENCYC`)
 - **DON'T:** NEVER size or lever statistical arbitrage or convergence trades (such as merger arbitrage between similar assets) as risk-free academic arbitrage.
 - **WHEN:** When trading spreads between similar rather than identical cash-flow assets, across non-simultaneous legs, or where transaction costs and currency/derivative exposures exist.
@@ -1145,7 +1433,7 @@
 - **WHY:** Coupling an algorithmic supply-demand peg to an endogenous protocol reserve token means the reserve asset's solvency depends on confidence in the stablecoin itself; when confidence fails, both tokens collapse simultaneously, forcing chain halts and evaporating billions in market capitalization within days.
 - **PROOF:** May 2022 collapse of Terra's algorithmic stablecoin TerraUSD (UST) and associated reserve asset LUNA, forcing a temporary halt of the Terra blockchain, wiping out nearly $45 billion in market capitalization within a week, and leading to Terraform Labs' January 21, 2024 bankruptcy. ([source](https://en.wikipedia.org/wiki/Terra_%28blockchain%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (27)
+## Tier A — Empirical Failure Modes & Postmortems (78)
 
 ### `DEFI-089` — exploit_validation (`PRIMARY`)
 - **DON'T:** NEVER treat a static vulnerability pattern match as a confirmed exploit without verifying execution triggerability and net financial loss.
@@ -1272,6 +1560,312 @@
 - **WHEN:** When integrating Rocket Pool rETH redemptions in withdrawal queues, vaults, or liquidation flows on Ethereum.
 - **WHY:** When RocketDepositPool holds insufficient ETH for the redemption, rETH burn() reverts unconditionally, causing denial-of-service or stuck user funds in protocols that lack liquidity pre-checks or graceful revert handling.
 - **PROOF:** Cyfrin Solodit Audit Checklist SOL-Integrations-LSD-rETH-3 (RocketDepositPool insufficient ether burn() revert) ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-219` — zero_dust_tx_dos (`PRIMARY`)
+- **DON'T:** DO NOT accept zero-amount or sub-minimum dust transactions in state-mutating protocol entrypoints
+- **WHEN:** When a contract stores per-transaction entries, queues, or iterates over user-initiated operations
+- **WHY:** Without a minimum transaction amount threshold, attackers can submit zero-value or dust transactions at minimal capital cost to clog processing queues or exhaust protocol resources via dust spamming.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-AM-DOSA-2 ("Is there a minimum transaction amount enforced?"): zero-amount and dust transactions enable resource-clogging DoS spamming when no minimum threshold is enforced. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-220` — dust_frontrunning_revert (`PRIMARY`)
+- **DON'T:** NEVER allow negligible dust-amount calls from an arbitrary caller to mutate shared preconditions checked by subsequent user transactions
+- **WHEN:** When user transactions depend on shared protocol state, balances, or thresholds observable in the public mempool
+- **WHY:** An attacker observing a pending legitimate transaction can front-run it with a negligible dust amount that alters the checked state or execution flow, causing the victim's transaction to revert.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-AM-FrA-3 ("Can users maliciously cause others' transactions to revert by preempting with dust?"): preempting legitimate calls with non-material dust amounts breaks state assumptions and triggers reverts. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-221` — block_timestamp_manipulation (`PRIMARY`)
+- **DON'T:** DO NOT rely on block.timestamp for tight sub-minute time-sensitive deadlines, randomness, or state transitions
+- **WHEN:** When contract execution gates, auctions, or time-sensitive logic depend on small timestamp windows
+- **WHY:** Block producers can manipulate block.timestamp by several seconds within protocol consensus bounds, shifting time-dependent branch evaluations or expiration checks in their favor.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-AM-MA-1 ("Is block.timestamp used for time-sensitive operations?"): block producers can skew block.timestamp by several seconds to game time-dependent contract logic. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-222` — dex_spot_price_flashloan (`PRIMARY`)
+- **DON'T:** NEVER compute asset valuations or collateral prices directly from instantaneous DEX liquidity pool spot reserves
+- **WHEN:** When a DeFi protocol prices collateral, liquidations, swaps, or shares on-chain using AMM pool data
+- **WHY:** Spot prices read directly from DEX liquidity pool reserves can be distorted within a single transaction using flash loans that temporarily drain or skew one side of the pool, enabling undercollateralized borrows or favorable swaps.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-AM-PMA-2 ("Is the price calculated from DEX liquidity pool spot prices?"): flash loans temporarily drain or skew DEX liquidity pools, corrupting instantaneous spot price readings. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-223` — cross_chain_signature_replay (`PRIMARY`)
+- **DON'T:** NEVER verify off-chain user signatures without binding them to a chain-specific domain separator or chain ID
+- **WHEN:** When a protocol deploys identical signature-verifying contracts across multiple EVM chains or forks
+- **WHY:** A valid ECDSA/EIP-712 signature generated for execution on one chain remains cryptographically valid if replayed on another chain with the same contract address and state, enabling unauthorized execution.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-AM-ReplayAttack-2 ("Is there protection against replaying signatures on different chains?"): signatures lacking chain-specific parameters or domain separators can be replayed across chains. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-224` — storage_array_delete_gaps (`PRIMARY`)
+- **DON'T:** DO NOT use Solidity's delete keyword alone to remove an element from a dynamic storage array
+- **WHEN:** When removing active entries from an indexed storage array that subsequent logic iterates over or counts by length
+- **WHY:** Calling delete arr[i] only resets the slot at index i to its default zero value without shrinking array.length or shifting elements, leaving zeroed gaps that corrupt length-based accounting and iteration.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Basics-AL-4 ("How does the protocol remove an item from an array?"): Solidity delete resets the element without rearranging or shrinking the array, requiring swap-and-pop instead. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-225` — batch_transfer_dust_residual (`PRIMARY`)
+- **DON'T:** DO NOT distribute pooled funds across shareholders in a loop using proportional division without assigning residual dust to the final transfer
+- **WHEN:** When a contract iterates over a list of recipients to pay out funds proportionally to their shares
+- **WHY:** Integer truncation in per-recipient share calculations causes the sum of loop payouts to fall slightly below the total pool balance, leaving unallocated dust funds trapped or breaking exact-balance invariants.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Basics-AL-12 ("Is there a loop to handle batch fund transfer?"): share-based batch payouts accumulate unallocated dust unless the last iteration transfers the remaining residual. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-226` — solidity_inheritance_order (`PRIMARY`)
+- **DON'T:** DO NOT declare multiple-inheritance contracts in arbitrary order instead of most-base-like to most-derived
+- **WHEN:** When a Solidity contract inherits from multiple base contracts that share state variables, constructors, or overridden functions
+- **WHY:** Solidity C3 linearization resolves storage layout, variable initialization, and super dispatch based on the declared inheritance list; ordering derived contracts before base-like ones breaks expected initialization and override resolution.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Basics-Inheritance-4 ("Does the inheritance order matter?"): misordered inheritance chains distort C3 linearization, storage allocation, and base contract initialization. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-227` — nested_struct_mapping_delete (`PRIMARY`)
+- **DON'T:** NEVER rely on delete on a mapping value or struct containing nested mappings or dynamic inner structures to clear inner state
+- **WHEN:** When deleting entries from a mapping whose value is a struct containing nested mappings or inner fields
+- **WHY:** In Solidity, deleting an outer struct or mapping entry only zeroes its top-level primitive storage slots; nested mappings inside the struct retain their hashed storage keys and old values, causing stale data resurrection if the key is reused.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Basics-Map-1 ("Is there need to delete the existing item from a map?"): deleting a nested structure only resets top-level fields to zero while leaving inner fields intact. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-228` — division_before_multiplication (`PRIMARY`)
+- **DON'T:** DO NOT perform integer division before multiplication in Solidity fixed-point or proportional math
+- **WHEN:** When computing pro-rata shares, fees, exchange rates, or rewards using integer arithmetic
+- **WHY:** Solidity integer division truncates remainders toward zero immediately; dividing before multiplying discards fractional bits early and scales up the truncation error when multiplied afterward.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Basics-Math-4 ("Is there any case where dividing is done before multiplication?"): integer division prior to multiplication permanently truncates precision that subsequent multiplication amplifies. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-242` — solidity_library_abi_events (`PRIMARY`)
+- **DON'T:** NEVER use contract types as parameters in events declared inside Solidity libraries on compiler versions 0.3.0 through 0.4.25.
+- **WHEN:** When compiling Solidity libraries targeting compiler versions between 0.3.0 and 0.4.25 inclusive that emit events.
+- **WHY:** Compiler versions 0.3.0 through 0.4.25 compute an incorrect event signature hash when a library event uses a contract type, corrupting off-chain event topic filtering and indexer decoding.
+- **PROOF:** Cyfrin Solodit checklist SOL-Basics-VI-SVI-34: library events taking contract types in Solidity 0.3.0~0.4.25 produce an incorrect event signature hash. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-243` — solidity_exponentiation_arithmetic (`PRIMARY`)
+- **DON'T:** NEVER pass an exponent type narrower than 256 bits to the Solidity ** exponentiation operator on compiler versions ~0.4.24 or earlier.
+- **WHEN:** When writing exponentiation expressions with ** in legacy Solidity codebases compiled with ~0.4.24 or older.
+- **WHY:** In Solidity ~0.4.24 and earlier, using the ** operator with an exponent type shorter than 256 bits produces unexpected arithmetic values, silently corrupting fixed-point scaling, interest rates, or token math.
+- **PROOF:** Cyfrin Solodit checklist SOL-Basics-VI-SVI-38: exponentiation (**) with an exponent type shorter than 256 bits in Solidity ~0.4.24 yields unexpected values. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-244` — solidity_inheritance_data_location (`PRIMARY`)
+- **DON'T:** DO NOT change parameter or return data locations between calldata and memory when overriding internal or public functions in Solidity 0.6.9 through 0.8.13.
+- **WHEN:** When overriding internal or public virtual functions across inheritance hierarchies under Solidity compiler versions 0.6.9 through 0.8.13.
+- **WHY:** Solidity 0.6.9 through 0.8.13 permits calldata/memory mismatches in overridden internal and public signatures, causing the compiler to emit invalid bytecode when those functions are invoked internally via virtual dispatch.
+- **PROOF:** Cyfrin Solodit checklist SOL-Basics-VI-SVI-46: overriding internal or public functions with memory/calldata data-location mismatches in Solidity 0.6.9~0.8.13 generates invalid code on internal virtual calls. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-245` — emergency_pause_griefing (`PRIMARY`)
+- **DON'T:** NEVER gate user withdraw or debt-repayment entrypoints behind a global protocol pause modifier.
+- **WHEN:** When implementing an emergency pause mechanism across a DeFi lending, vault, or staking protocol.
+- **WHY:** Blocking withdrawals or loan repayments during a global pause traps user collateral and prevents borrowers from deleveraging, enabling a malicious or compromised operator to force liquidations or permanently freeze exits.
+- **PROOF:** Cyfrin Solodit checklist SOL-CR-2: global pause mechanisms that block withdraw or repay functions prevent users from exiting or servicing debt while paused. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-246` — amm_swap_slippage_oracle (`PRIMARY`)
+- **DON'T:** DO NOT execute a protocol-initiated AMM token swap without first computing minAmountOut from a validated, manipulation-resistant rate source.
+- **WHEN:** When a smart contract routes funds through an AMM swap on behalf of the protocol or pooled users.
+- **WHY:** Executing a swap without a pre-calculated minAmountOut (or deriving it from an unvalidated or manipulable price source) lets MEV searchers sandwich the transaction, extracting value through unfavorable swap execution rates.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-AS-11: protocols integrating AMMs without pre-determining minAmountOut from trustworthy rates suffer unfavorable rates and sandwich attacks. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-247` — same_block_flashloan_defense (`PRIMARY`)
+- **DON'T:** NEVER allow users to withdraw funds in the same block as a deposit, loan, or state-changing protocol interaction when flashloan vectors apply.
+- **WHEN:** When designing DeFi pools, staking vaults, or reward distributors exposed to flash-borrowed capital within a single transaction or block.
+- **WHY:** Permitting deposit and withdrawal within the same block lets an attacker deploy zero-capital flashloan liquidity to distort share prices, voting weights, or reward snapshots and exit with profit before the block closes.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-FlashLoan-1: allowing withdrawals in the same block as deposits or loan actions enables flashloan attacks. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-248` — balance_accounting_desync (`PRIMARY`)
+- **DON'T:** DO NOT rely on token.balanceOf(address(this)) or address(this).balance as the source of truth for protocol internal accounting.
+- **WHEN:** When tracking user deposits, pool reserves, or share exchange rates in contracts that hold ERC20 tokens or native ETH.
+- **WHY:** Anyone can send ERC20 tokens via direct transfer (or force-send ETH via selfdestruct or coinbase) bypassing protocol deposit hooks, inflating raw balances and breaking share-price, reserve, or solvency accounting.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-General-3: direct asset transfers outside protocol logic break accounting whenever contracts rely on balanceOf or address.balance. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-249` — pool_dust_boundary_edge_case (`PRIMARY`)
+- **DON'T:** DO NOT assume a pool or vault drains cleanly to zero without explicitly handling a 1-wei residual balance state.
+- **WHEN:** When pool withdrawals, fee rounding, or share burns can leave a minimal 1-wei residual amount in the contract.
+- **WHY:** Leaving 1 wei in a pool without explicit dust-handling logic causes rounding discrepancies, division-by-zero or underflow edge cases on subsequent interactions, or permanently locked residual funds.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-General-7: leaving a 1 wei residual amount in a pool creates accounting discrepancies or locked funds. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-250` — liquidation_frontrun_griefing (`PRIMARY`)
+- **DON'T:** NEVER allow borrowers to block or invalidate pending liquidations by front-running with a tiny collateral top-up.
+- **WHEN:** When a lending protocol permits permissionless collateral additions on underwater or near-threshold positions in the public mempool.
+- **WHY:** A borrower monitoring the mempool can front-run a liquidator's transaction by adding a minimal amount of collateral to push health just above the threshold, causing liquidator transactions to revert and griefing protocol solvency.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-Lending-6: users can grief liquidators and prevent liquidation by front-running and slightly increasing collateral. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-251` — same_tx_self_collateral_manipulation (`PRIMARY`)
+- **DON'T:** DO NOT allow the same token to be both lent (deposited as collateral) and borrowed within a single transaction.
+- **WHEN:** When building lending markets that permit atomic multi-action execution or flash-assisted position management.
+- **WHY:** Lending and borrowing the identical asset within one transaction lets an attacker combine flash loans or rapid price inflation to artificially loop leverage, manipulate utilization or accounting, and drain protocol liquidity atomically.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-Lending-10: permitting the same token to be lent and borrowed in a single transaction exposes lending protocols to rapid price inflation and flash-loan exploits. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-252` — lsd_repricing_sandwich_attack (`PRIMARY`)
+- **DON'T:** NEVER pair public-mempool staking exchange-rate repricing updates with instant ETH withdrawals in a Liquid Staking protocol.
+- **WHEN:** When a liquid staking ERC20 token accrues rewards via periodic on-chain exchange-rate updates and supports immediate redemption.
+- **WHY:** Because staking rewards monotonically raise the ERC20-to-ETH exchange rate, an attacker can front-run the repricing transaction with a large ETH deposit and immediately back-run it with an instant withdrawal at the higher rate, draining ETH risk-free; repricing must go through private mempools alongside withdrawal queues.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-LSD-2: instant withdrawals allow a risk-free sandwich attack around exchange-rate repricing updates (front-run deposit, back-run withdraw) to drain ETH. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-253` — indexed_storage_pointer_corruption (`PRIMARY`)
+- **DON'T:** NEVER update gas-optimized parallel or indexed storage structures for operators and validators without enforcing cross-structure index invariants.
+- **WHEN:** When storing operator, validator, or delegation state across multiple inter-related mappings or arrays that reference each other by index to save gas.
+- **WHY:** Update functions that overwrite records containing indexes into another storage location without updating or validating the reciprocal reference silently desynchronize the linked structures, corrupting validator and operator accounting.
+- **PROOF:** Cyfrin Solodit checklist SOL-Defi-LSD-6: functions updating gas-optimized inter-related operator/validator storage structures can corrupt state by overwriting records that hold indexes into another storage location. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-254` — oracle_configuration (`PRIMARY`)
+- **DON'T:** NEVER hardcode immutable price feed addresses without an upgrade or fallback mechanism.
+- **WHEN:** Integrating external oracle price feeds into immutable smart contracts.
+- **WHY:** Deprecated or inaccurate hardcoded feeds cannot be swapped, leaving pricing logic permanently broken.
+- **PROOF:** Cyfrin audit-checklist SOL-Defi-Oracle-9 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-255` — amm_spot_price_oracles (`PRIMARY`)
+- **DON'T:** DO NOT rely directly on AMM spot prices as an oracle without tamper-resistance checks.
+- **WHEN:** Valuing collateral, minting, or liquidating positions using on-chain AMM pool ratios.
+- **WHY:** Spot reserves on an AMM can be skewed within a single transaction via flashloans to misprice assets.
+- **PROOF:** Cyfrin audit-checklist SOL-Defi-Oracle-13 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-256` — staking_reward_accounting (`PRIMARY`)
+- **DON'T:** NEVER mutate staking balances or trigger claims without calling updateRewards first.
+- **WHEN:** Executing deposits, withdrawals, transfers, or reward claims in staking contracts.
+- **WHY:** Omitting the reward update checkpoint computes payouts against stale global or per-user reward indices.
+- **PROOF:** Cyfrin audit-checklist SOL-Defi-Staking-3 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-257` — external_call_gas_griefing (`PRIMARY`)
+- **DON'T:** DO NOT forward unbounded or large data payloads to untrusted external addresses.
+- **WHEN:** Making external calls where callers or untrusted contracts control payload or return handling.
+- **WHY:** Large calldata or return data processing enables gas-exhaustion griefing that stalls execution.
+- **PROOF:** Cyfrin audit-checklist SOL-EC-8 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-258` — low_level_call_existence (`PRIMARY`)
+- **DON'T:** NEVER perform low-level call, delegatecall, or staticcall without verifying target code exists.
+- **WHEN:** Invoking dynamic or user-supplied target addresses using Solidity low-level calls.
+- **WHY:** EVM low-level calls return success=true when targeting undeployed or self-destructed addresses.
+- **PROOF:** Cyfrin audit-checklist SOL-EC-12 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-259` — merkle_claim_authorization (`PRIMARY`)
+- **DON'T:** DO NOT process a Merkle tree claim without verifying msg.sender matches the leaf address.
+- **WHEN:** Distributing tokens or permissions via user-submitted Merkle proof claims.
+- **WHY:** Leaving msg.sender unbound to the verified leaf lets arbitrary callers hijack or replay valid proofs.
+- **PROOF:** Cyfrin audit-checklist SOL-HMT-2 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-260` — try_catch_gas_forwarding (`PRIMARY`)
+- **DON'T:** NEVER assume a try/catch block catches failures safely without reserving adequate gas.
+- **WHEN:** Wrapping external contract calls in try/catch blocks inside state-transition paths.
+- **WHY:** Insufficient forwarded gas triggers unexpected subcall failure and misrouted catch execution.
+- **PROOF:** Cyfrin audit-checklist SOL-Heuristics-5 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-261` — protocol_self_actor_aliasing (`PRIMARY`)
+- **DON'T:** DO NOT accept protocol-owned contract addresses as normal user or receiver inputs.
+- **WHEN:** Validating caller-supplied recipient, spender, or actor addresses in protocol methods.
+- **WHY:** Treating internal protocol contracts as external actors corrupts internal balances and invariants.
+- **PROOF:** Cyfrin audit-checklist SOL-Heuristics-9 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-262` — memory_to_storage_sync (`PRIMARY`)
+- **DON'T:** NEVER mutate a memory copy of state variables without explicitly writing changes back to storage.
+- **WHEN:** Caching storage structs or arrays in memory for gas optimization during updates.
+- **WHY:** Modifications made to memory variables stay local to execution and leave persistent global state stale.
+- **PROOF:** Cyfrin audit-checklist SOL-Heuristics-13 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-263` — operation_associativity_rounding (`PRIMARY`)
+- **DON'T:** DO NOT allow split smaller calls to yield a different state than one aggregate call.
+- **WHEN:** Implementing deposits, withdrawals, fees, or swaps that accept arbitrary user-chosen amounts.
+- **WHY:** Non-associative rounding or fee truncation lets callers split transactions to extract value or evade fees.
+- **PROOF:** Cyfrin audit-checklist SOL-Heuristics-17 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-264` — aave_isolated_debt_ceiling (`PRIMARY`)
+- **DON'T:** NEVER assume Aave isolated-asset borrows will succeed without handling debt-ceiling saturation.
+- **WHEN:** Integrating Aave borrowing flows backed by assets configured in isolation mode.
+- **WHY:** Hitting an isolated asset's maximum debt ceiling reverts subsequent borrows and locks dependent flows.
+- **PROOF:** Cyfrin audit-checklist SOL-Integrations-AC-8 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-265` — balancer_boosted_pool_supply (`PRIMARY`)
+- **DON'T:** DO NOT read totalSupply to measure circulating BPT on a Balancer Boosted Pool.
+- **WHEN:** Computing share prices, collateral values, or pool weights for Balancer Boosted Pools.
+- **WHY:** Boosted Pools pre-mint Phantom BPT held by the pool itself, so only virtualSupply reflects circulation.
+- **PROOF:** Cyfrin audit-checklist SOL-Integrations-Balancer-3 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-266` — chainlink_ccip_extra_args (`PRIMARY`)
+- **DON'T:** NEVER hardcode Chainlink CCIP extraArgs parameters directly inside immutable contract logic.
+- **WHEN:** Sending cross-chain messages through Chainlink CCIP routers with gas or version configs.
+- **WHY:** CCIP protocol upgrades or destination gas changes render rigid hardcoded extraArgs incompatible.
+- **PROOF:** Cyfrin audit-checklist SOL-Integrations-Chainlink-CCIP-7 ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-272` — rebasing_lst_integration (`PRIMARY`)
+- **DON'T:** DO NOT integrate raw rebasing stETH into DeFi accounting logic expecting static balances when wstETH is available.
+- **WHEN:** Accepting Lido staked ETH as collateral, vault deposits, or pool reserves in DeFi protocols
+- **WHY:** Because stETH is a rebasing token whose token balances mutate externally over time, protocols that cache raw balances or assume non-rebasing ERC20 semantics suffer accounting drift and integration failures that wrapping via non-rebasing wstETH avoids.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Integrations-LSD-stETH-1: rebasing stETH accounting complexities vs non-rebasing wstETH ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-273` — uniswap_swap_execution (`PRIMARY`)
+- **DON'T:** NEVER bypass the Uniswap Router contract by calling pool.swap() directly in standard protocol swap integrations.
+- **WHEN:** Executing token swaps against Uniswap liquidity pools from smart contracts
+- **WHY:** Calling pool.swap() directly bypasses the security checks and standardization provided by the Uniswap Router contract, exposing the integration to missing swap safety validations that the Router enforces.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Integrations-Uniswap-6: direct pool.swap() bypasses Router security mechanisms ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-274` — uniswap_v3_fee_tier (`PRIMARY`)
+- **DON'T:** DO NOT hard-code a single Uniswap V3 pool fee tier parameter inside protocol swap functions.
+- **WHEN:** Routing or executing Uniswap V3 swaps on-chain across arbitrary token pairs
+- **WHY:** Uniswap V3 liquidity for a token pair is fragmented across multiple fee tiers; hard-coding a single fee tier forces swaps through potentially illiquid or wrong pools instead of letting callers supply the active fee tier.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Integrations-Uniswap-10: hard-coded Uniswap V3 fee tier ignores cross-tier liquidity spread ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-275` — chainlink_vrf_confirmations (`PRIMARY`)
+- **DON'T:** DO NOT configure a low Chainlink VRF request confirmation count without evaluating the target chain's re-org depth.
+- **WHEN:** Requesting verifiable randomness via Chainlink VRF on blockchains susceptible to chain reorganizations
+- **WHY:** Choosing a request confirmation number smaller than the chain's realistic re-org depth exposes VRF randomness requests and fulfillments to chain reorganization risks, undermining randomness finality.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Integrations-Chainlink-VRF-3: insufficient requestConfirmations under chain re-orgs ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-276` — multichain_token_upgradability (`PRIMARY`)
+- **DON'T:** NEVER assume a canonical token or dependency shares identical upgradability properties across different EVM chains.
+- **WHEN:** Deploying or integrating multi-chain protocols that rely on bridged or canonical tokens like USDT across networks
+- **WHY:** The same asset can be immutable on one chain and upgradable on another—for example, USDT is non-upgradable on Ethereum but upgradable on Polygon—meaning an integration's immutability assumptions on L1 fail silently on other chains.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-McCc-7: USDT is upgradable on Polygon but not on Ethereum ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-277` — multichain_opcode_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT deploy contracts to L2s like Arbitrum or Optimism without verifying every EVM opcode and operation is supported.
+- **WHEN:** Compiling and deploying Solidity or inline-assembly contracts across heterogeneous EVM chains and L2 rollups
+- **WHY:** Target chains such as Arbitrum and Optimism do not uniformly support every EVM opcode or low-level operation available on Ethereum mainnet, causing deployment failures or broken runtime behavior on incompatible chains.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-McCc-3: EVM opcode incompatibilities on chains like Arbitrum and Optimism ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-278` — erc20_receiver_restrictions (`PRIMARY`)
+- **DON'T:** NEVER assume an ERC20 token can be transferred to any arbitrary address without receiver-side restrictions.
+- **WHEN:** Designing push-based payouts, sweeps, or protocol-controlled transfers for arbitrary ERC20 tokens
+- **WHY:** Tokens such as LUSD block or restrict transfers to certain receiver addresses; if protocol flows push tokens directly to restricted recipients or fail to accommodate receiver blacklisting, core transfers and settlements revert.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Token-FE-12: LUSD and restricted-receiver tokens block transfers to certain addresses ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-279` — erc20_transferfrom_allowance (`PRIMARY`)
+- **DON'T:** DO NOT decrement token allowance inside ERC20 transferFrom() when the sender address equals msg.sender.
+- **WHEN:** Implementing or auditing ERC20 token contracts where the token owner invokes transferFrom(sender, recipient, amount) with sender == msg.sender.
+- **WHY:** Decreasing allowance when the sender is already the caller corrupts allowance and balance accounting during self-initiated transferFrom() calls, causing unexpected failures or desynchronized approval tracking.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Token-FE-16 (Category: Token > Fungible : ERC20): allowance must not be decreased in transferFrom() when sender equals caller to avoid incorrect balance and allowance tracking. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-280` — erc721_approval_hijack (`PRIMARY`)
+- **DON'T:** NEVER pass a caller-supplied from address into NFT transferFrom() without verifying msg.sender owns or is authorized for from.
+- **WHEN:** Integrating ERC721 or ERC1155 transferFrom() in a protocol contract to which multiple users have granted token approvals.
+- **WHY:** Because the contract holds approval over other users' NFTs, omitting a check that msg.sender is the owner or equals from lets an attacker supply a victim's address as from and steal that victim's approved NFT.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Token-NfE1-4 (Category: Token > Non-fungible : ERC721/1155): failing to enforce that from equals msg.sender (or that msg.sender is the owner) lets attackers exploit other users' approvals to steal NFTs. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-281` — cryptopunks_nonstandard_transfer (`PRIMARY`)
+- **DON'T:** NEVER assume CryptoPunks supports ERC721 transferFrom() or call offerPunkForSaleToAddress() without front-running protection.
+- **WHEN:** Integrating legacy CryptoPunks collections into escrow, marketplace, or vault contracts alongside standard ERC721 transfer and approval flows.
+- **WHY:** CryptoPunks predates ERC721 and lacks transferFrom(); relying on offerPunkForSaleToAddress() without strict ownership and execution validation exposes a front-running vector where malicious actors can claim punk ownership.
+- **PROOF:** Cyfrin Solodit Audit Checklist SOL-Token-NfE1-8 (Category: Token > Non-fungible : ERC721/1155): CryptoPunks collections do not support transferFrom(), and offerPunkForSaleToAddress() is susceptible to front-running attacks that compromise token ownership. ([source](https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json))
+
+### `DEFI-285` — token_accounting (`PRIMARY`)
+- **DON'T:** DO NOT integrate tokens that expose multiple contract addresses for balance updates.
+- **WHEN:** Onboarding third-party ERC20 tokens into protocol vaults, pools, or accounting ledgers.
+- **WHY:** Tokens with multiple entry points for balance updates violate single-address balance assumptions and allow state tracking across addresses to diverge.
+- **PROOF:** Trail of Bits token_integration.md checklist item requiring a single token address. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md))
+
+### `DEFI-286` — erc20_token_integration (`PRIMARY`)
+- **DON'T:** NEVER integrate complex tokens containing non-token-related functions without deep manual audit.
+- **WHEN:** Evaluating third-party ERC20 contracts for protocol integration using Slither summaries.
+- **WHY:** Unnecessary complexity and non-token functions increase the likelihood of hidden vulnerabilities, unexpected side effects, and non-standard behavior.
+- **PROOF:** Trail of Bits token_integration.md Contract Composition checks using Slither human-summary and contract-summary. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md))
+
+### `DEFI-287` — solidity_inheritance (`PRIMARY`)
+- **DON'T:** DO NOT deploy multi-inheritance Solidity contracts without inspecting the inheritance graph.
+- **WHEN:** Composing Solidity contracts across multiple inherited base contracts or mixins.
+- **WHY:** Complex inheritance hierarchies trigger C3 linearization surprises and inadvertent shadowing, silently routing calls or state writes to unintended parents.
+- **PROOF:** Trail of Bits workflow.md mandating Slither inheritance-graph inspection for C3 linearization and shadowing. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/workflow.md))
+
+### `DEFI-288` — upgradeability_architecture (`PRIMARY`)
+- **DON'T:** DO NOT choose delegatecall proxy upgradeability when contract migration meets system requirements.
+- **WHEN:** Architecting smart contract upgrade paths before writing implementation or storage code.
+- **WHY:** Delegatecall proxy patterns introduce persistent upgradeability attack surface and storage risks that clean contract migration architectures avoid.
+- **PROOF:** Trail of Bits guidelines.md Upgradeability section favoring contract migration over delegatecall proxies. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/guidelines.md))
+
+### `DEFI-289` — access_control_and_governance (`PRIMARY`)
+- **DON'T:** NEVER assign all access controls to an EOA or combine fee and upgrade roles on one address.
+- **WHEN:** Configuring privileged administrative permissions and operational keys for deployed contracts.
+- **WHY:** Consolidating roles onto one address or single EOA lets compromise of a routine operational key escalate directly to malicious contract upgrades.
+- **PROOF:** Trail of Bits incident_response.md Application Design fine-grained access control guidance. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/incident_response.md))
+
+### `DEFI-317` — cosmos_mempool_ordering (`PRIMARY`)
+- **DON'T:** NEVER route emergency Pause or oracle price-update messages through Tendermint's default FIFO mempool.
+- **WHEN:** Operating Cosmos DeFi protocols with on-chain price voting or emergency circuit breakers.
+- **WHY:** Tendermint's default FIFO mempool lacks fee-based ordering, letting attackers stuff blocks with cheap spam to freeze stale oracle prices or front-run emergency Pause transactions during exploits.
+- **PROOF:** Tendermint ADR-067 FIFO mempool behavior on Cosmos oracle and Pause message prioritization ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/messages_priority/README.md))
 
 ### `DEFI-087` — consensus_and_cryptoeconomics (`ENCYC`)
 - **DON'T:** DO NOT assume "code is law" on-chain immutability guarantees settlement finality against social-layer intervention when a catastrophic exploit threatens ecosystem legitimacy.

@@ -1,4 +1,4 @@
-# Business & Chapter 11 Bankruptcies (`88` constraints)
+# Business & Chapter 11 Bankruptcies (`98` constraints)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -347,7 +347,7 @@
 - **WHY:** Because each ticket is funded at full retail cost on a prepaid debit card against a fixed $9.95/month fee, aggressive growth among heavy users scales negative gross margins linearly with utilization until cash reserves collapse into insolvency.
 - **PROOF:** After Helios and Matheson Analytics acquired MoviePass in 2017 and cut pricing to $9.95/month for up to a ticket a day loaded onto a prepaid debit card, membership ballooned past 3 million by June 2018, causing financial distress, shutdown in September 2019, and Chapter 7 bankruptcy on January 28, 2020. ([source](https://en.wikipedia.org/wiki/MoviePass))
 
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (36)
 
 ### `BIZ-051` — asset_liquidation (`PRIMARY`)
 - **DON'T:** DO NOT assume standalone source code is your highest-value liquidation asset in a shutdown or expect a high sale price without bundling integration labor.
@@ -457,6 +457,36 @@
 - **WHY:** Customers paying premium delivered prices immediately punish visible drops to institutional food quality and narrow menus; word-of-mouth reputational damage persists and cannot be reversed fast enough even after restoring high-end culinary partners.
 - **PROOF:** During financial desperation at meal-delivery startup Sprig, hiring airline mass-food and cafeteria executives reduced offerings to "$13+ airplane food (pre fees, tax, tip)", provoking fierce customer backlash that caused irreparable brand damage even after later partnering with Dosa and Blue Bottle before shutting down. ([source](https://news.ycombinator.com/item?id=14425837))
 
+### `BIZ-089` — pre_launch_validation (`PRIMARY`)
+- **DON'T:** DO NOT commit multi-month engineering cycles to building an infrastructure product before defining numeric kill/continue validation metrics.
+- **WHEN:** Early-stage seed or accelerator startups (e.g., pre-PMF data infrastructure teams) entering full product development.
+- **WHY:** Spending 7-8 months building before validating demand locks founders into sunk-cost bias, incentivizing them to rationalize a broken product rather than pivot objectively, burning 13-14 months of seed runway.
+- **PROOF:** Alan Wang and Albert raised $500,000 from Y Combinator for a data infrastructure idea and spent 7-8 months building before realizing nobody wanted it, failing over 13-14 months. ([source](https://www.youtube.com/watch?v=M7CsbprY4JQ))
+
+### `BIZ-092` — pricing_and_moat_illusions (`PRIMARY`)
+- **DON'T:** NEVER treat early customer retention as product-market fit validation without verifying the buyer's switching rationale against alternatives.
+- **WHEN:** First-customer retention periods (e.g., 3-6 months of usage) in markets with existing substitute tools.
+- **WHY:** Price-only selection masquerades as product demand; if a customer uses you strictly because you are cheaper, you lack defensible differentiation and waste months building features for a non-repeatable wedge.
+- **PROOF:** Alan Wang described working 6 months with a customer as a "6-month death cycle" after discovering at the end that being cheaper—not any differentiated value proposition—was the sole reason the customer used them. ([source](https://www.youtube.com/watch?v=M7CsbprY4JQ))
+
+### `BIZ-095` — user_segment_alignment (`PRIMARY`)
+- **DON'T:** NEVER build a horizontal consumer or creator platform for a user base you do not genuinely understand or enjoy serving.
+- **WHEN:** Early product-market discovery when general-purpose platforms attract early adopters outside the founders' own affinities.
+- **WHY:** Abstract technical excitement cannot sustain relentless product iteration if founders lack affinity for their actual users, stalling growth until the product narrows to a community a founder authentically loves serving.
+- **PROOF:** At Justin.tv, founders were excited by democratizing live video broadly but did not love their early users; the company only broke out as Twitch when gamer Emmett Shear refocused it on video game streaming for gamers. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `BIZ-096` — cofounder_vetting (`PRIMARY`)
+- **DON'T:** DO NOT form a founding team with a co-founder with whom you have zero pre-existing personal, academic, or workplace stress-tested history.
+- **WHEN:** Co-founder pairing prior to incorporation or raising institutional seed capital.
+- **WHY:** Startup adversity places extreme strain on working dynamics; without prior context from shared projects, jobs, or friendships, founders cannot predict conflict resilience under crisis, leading to team fracture.
+- **PROOF:** Michael Seibel (Y Combinator, Twitch co-founder) flagged choosing unfamiliar co-founders as a leading first-year startup mistake, stressing prior shared context from friendships, co-working, or school projects. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `BIZ-097` — unit_economics_and_burn (`PRIMARY`)
+- **DON'T:** NEVER equate $1M to $10M in ARR bought with $25M-$50M of venture funding with a viable, profitable, or $100M+ scalable business.
+- **WHEN:** Post-seed and growth phases where large venture capital pools are available to subsidize acquisition or delivery.
+- **WHY:** Smart founders can brute-force top-line ARR by spending $1 to extract $0.20 in revenue, creating an illusion of product-market fit that collapses once funding tightens because unit economics cannot scale to profitability or $100M-$1B revenue.
+- **PROOF:** Michael Seibel (Y Combinator Managing Director) warned on Summation that given $25M-$50M, smart founders can push a weak business to $10M ARR simply by spending a dollar to extract 20 cents, without ever reaching profitability or $100M+ revenue. ([source](https://www.youtube.com/watch?v=ZLLPW2Z2cCg))
+
 ### `BIZ-052` — banking_liquidity (`ENCYC`)
 - **DON'T:** NEVER allow an investment bank and brokerage reliant on customer funding to accumulate concentrated subprime mortgage exposure.
 - **WHEN:** Operating a large investment bank and brokerage firm exposed to systemic housing-credit deterioration (e.g., Bear Stearns in 2007–2008).
@@ -534,3 +564,35 @@
 - **WHEN:** An ultra-low-cost carrier dependent on price-conscious leisure travelers faces legacy airlines launching basic-economy fares alongside rising labor, aircraft, and oil prices.
 - **WHY:** Legacy basic-economy products erode the ULCC's price advantage while thin base-fare margins cannot absorb simultaneous spikes in labor, fleet, and fuel costs, exhausting cash and forcing shutdown when financing dries up.
 - **PROOF:** Spirit Airlines' ultra-low-cost unbundled model left it sensitive to cost and demand shifts; as legacy carriers expanded basic economy offerings and labor, aircraft, operating, and oil costs rose, Spirit filed Chapter 11 twice (Nov 2024, Aug 2025) and ceased all flights on May 2, 2026. ([source](https://en.wikipedia.org/wiki/Spirit_Airlines))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+
+### `BIZ-090` — sunk_cost_governance (`PRIMARY`)
+- **DON'T:** NEVER wait until after a product is built and launched to decide what success metrics justify continuing the company.
+- **WHEN:** Pre-build ideation and scoping phases when founders still have low emotional and time investment in a specific architecture.
+- **WHY:** Once significant engineering hours are sunk into a codebase, founder psychology shifts from objective testing to defending prior effort, distorting interpretation of weak adoption signals and delaying necessary pivots.
+- **PROOF:** In their postmortem of a 13-14 month Y Combinator failure, Alan Wang and Albert emphasized that once heavy engineering time is poured into a product, founders feel pressured to make it work unless kill criteria were set beforehand. ([source](https://www.youtube.com/watch?v=M7CsbprY4JQ))
+
+### `BIZ-091` — customer_discovery (`PRIMARY`)
+- **DON'T:** DO NOT withhold direct competitive-comparison questions from an active customer out of fear they will discover a rival and churn.
+- **WHEN:** Early post-launch B2B engagements where the startup has an active customer alongside established competitors.
+- **WHY:** Avoiding uncomfortable differentiation questions hides whether the customer sees any unique value beyond price, trapping the team in a 6-month false-positive feedback loop instead of exposing a missing moat on day one.
+- **PROOF:** Alan Wang's startup worked with one customer for 6 months while avoiding asking why they were chosen over a competitor out of churn paranoia, only to learn at month 6 that price alone drove the choice. ([source](https://www.youtube.com/watch?v=M7CsbprY4JQ))
+
+### `BIZ-093` — cofounder_decision_velocity (`PRIMARY`)
+- **DON'T:** NEVER stall co-founder group decisions chasing a perfectly optimal choice on low-leverage disagreements.
+- **WHEN:** Co-founder debates over operational or product choices where execution speed matters more than marginal decision accuracy.
+- **WHY:** Drawing out contested decisions breeds lingering interpersonal emotional friction between co-founders; the unresolved emotional toll and lost execution velocity kill the startup faster than a suboptimal choice would.
+- **PROOF:** Alan Wang and Albert cited failing to "pick your battles" in their 14-month YC failure, noting that what kills a team is not whether a minor decision was right or wrong, but failing to move past the emotional fallout of disagreement. ([source](https://www.youtube.com/watch?v=M7CsbprY4JQ))
+
+### `BIZ-094` — founder_problem_fit (`PRIMARY`)
+- **DON'T:** DO NOT choose a startup problem solely for perceived market hype, speed of growth, or cool factor if you lack genuine commitment to it.
+- **WHEN:** Company formation and initial problem-selection stage for first-time founders committing to a multi-year startup.
+- **WHY:** Startups require 5+ years of sustained grinding through setbacks; without intrinsic care for the problem, founders suffer motivation collapse mid-journey and abandon the company before compounding traction takes hold.
+- **PROOF:** Michael Seibel (Y Combinator) identified picking a problem founders do not deeply care about—expecting it to grow fast or seem cool—as a primary first-year mistake causing founders to lose motivation and fail. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `BIZ-098` — solo_founder_resilience (`PRIMARY`)
+- **DON'T:** DO NOT run a first-time venture-backed startup as a solo founder without a peer co-founder to absorb operational and emotional load.
+- **WHEN:** First-time founders entering high-intensity accelerators or early company building without a co-founder.
+- **WHY:** Underestimating extreme startup emotional stress leaves solo founders isolated, driving them to lean on investors or accelerator partners as pseudo-cofounders—degrading advisory boundaries while failing to share real execution load.
+- **PROOF:** Michael Seibel (Y Combinator) cited lack of a co-founder as a major driver of YC startup failure, noting that solo first-time founders routinely try to adopt their YC group partner as a surrogate co-founder. ([source](https://www.youtube.com/watch?v=ZLLPW2Z2cCg))

@@ -1,4 +1,4 @@
-# Naval Architecture & Shipping (`57` constraints)
+# Naval Architecture & Shipping (`69` constraints)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -281,7 +281,67 @@
 - **WHY:** Dual-use war cargo strips practical immunity in submarine warfare zones; an unarmored passenger liner struck by a single torpedo suffers catastrophic rapid flooding, massive civilian death tolls, and geopolitical escalation.
 - **PROOF:** RMS Lusitania continued transatlantic passenger service while sometimes carrying war materials in cargo and was torpedoed by German submarine U-20 on 7 May 1915 off Kinsale, Ireland, killing 1,197 of 1,960 aboard (including 128 US citizens). ([source](https://en.wikipedia.org/wiki/RMS_Lusitania))
 
-## Tier A — Empirical Failure Modes & Postmortems (8)
+## Tier A — Empirical Failure Modes & Postmortems (18)
+
+### `SHIP-058` — stochastic_capsize_modeling (`PRIMARY`)
+- **DON'T:** DO NOT use classical autonomous deterministic transition state theory unmodified to estimate ship capsize rates in stochastic sea states.
+- **WHEN:** When predicting ship capsize rates or transition paths in stochastic sea states modeled as dissipative non-autonomous Markovian systems.
+- **WHY:** Realistic sea-state capsize is a dissipative non-autonomous process driven by a probability distribution over forcing functions; omitting non-autonomous transition state extensions, stochastic reachability, and large-deviation transition path theory mispredicts Markovian capsize rates.
+- **PROOF:** A new stochastic framework for ship capsizing (arXiv:2105.05965v1) ([source](http://arxiv.org/abs/2105.05965v1))
+
+### `SHIP-059` — nonlinear_capsize_phase_space (`PRIMARY`)
+- **DON'T:** DO NOT classify initial ship states as safe or unsafe from static potential-well equilibria alone under damped aperiodic forcing.
+- **WHEN:** When assessing capsize boundaries in a two-degree-of-freedom ship motion model subject to damping and aperiodic wave forcing.
+- **WHY:** Potential-well escape during ship capsize occurs via passage over a normally hyperbolic submanifold (NHS), so under damping and aperiodic forcing the true separation between safe and unsafe initial states is governed by the stable manifolds of that NHS.
+- **PROOF:** Escape from a potential well under forcing and damping with application to ship capsize (arXiv:2311.00065v2) ([source](http://arxiv.org/abs/2311.00065v2))
+
+### `SHIP-060` — vessel_stability_icing (`PRIMARY`)
+- **DON'T:** NEVER rely on a pot-fishing vessel's multi-decade clean safety record or "battleship" reputation to justify pushing bridge-height deck pot loads through freezing seas without ice-accretion stability limits.
+- **WHEN:** Operating crab pot-fishing vessels (such as 130 ft, 195 GT boats with expansive open working decks) loaded with pots stacked as high as the bridge during freezing weather and high seas.
+- **WHY:** Bridge-height pot stacks place substantial cargo mass high above the deck and leave narrow stability margins; in freezing temperatures and heavy spray, unmonitored ice buildup silently adds topside weight and degrades righting stability until even an unmodified, historically reliable hull capsizes.
+- **PROOF:** Loss of FV Scandies Rose (built 1978, 130 ft x 34.6 ft, 195 GT, nicknamed "The Battleship" / "The Tank" with no prior major incidents before its December 2019 Alaskan crab-season loss). ([source](https://www.youtube.com/watch?v=KFevuP5ua_8))
+
+### `SHIP-061` — naval_architecture_conversions (`PRIMARY`)
+- **DON'T:** NEVER assume stripping internal mezzanine platforms and vehicle ramps offsets the topside weight added by main-deck container reinforcement and LO-LO deck cargo.
+- **WHEN:** Converting a Roll-on/Roll-off trailership into a Ro-Con / Con-Ro hybrid configured for Lift-on/Lift-off stacked general-purpose and electric-refrigerated containers on the main deck.
+- **WHY:** Supporting stacked containers on an existing Ro-Ro weather deck requires heavy structural reinforcement and support foundations that add net weight above the removed internal ramps; combined with elevated main-deck container stacks, this raises the center of gravity and forces massive compensatory bottom ballast.
+- **PROOF:** SS El Faro 2006 Ro-Con conversion at Atlantic Marine Shipyard (removing mezzanine platform and ramps still resulted in net main-deck weight gain requiring 4,875 tons of added bottom iron-ore ballast). ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-062` — freeboard_and_ballast_management (`PRIMARY`)
+- **DON'T:** NEVER compensate for topside conversion weight solely by dumping thousands of tons of fixed ballast into bottom tanks when the combined weight increases maximum allowable draft and erodes freeboard.
+- **WHEN:** Re-ballasting an existing cargo vessel with fixed heavy bottom ballast (such as iron ore) alongside upper-deck structural reinforcement and increased cargo capacity.
+- **WHY:** Adding thousands of tons of fixed bottom ballast to pull down a raised center of gravity drives lightship displacement up and pushes maximum allowable draft deeper (over 2 ft on SS El Faro); the resulting freeboard reduction lowers hull openings closer to the waterline and shrinks downflooding margin in heavy seas.
+- **PROOF:** SS El Faro 2006 modifications: adding another 4,875 tons of fixed iron-ore ballast and increasing cargo capacity raised maximum allowable draft by over 2 ft and reduced freeboard, lowering hull openings closer to the waterline. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-064` — naval_architecture_conversions (`PRIMARY`)
+- **DON'T:** NEVER stack a main-deck container conversion onto a legacy hull that previously underwent a major mid-body lengthening without correcting the cumulative shift from stiff to tender stability.
+- **WHEN:** Evaluating or executing secondary structural cargo conversions on a multi-decade-old vessel (such as a 1975-built Ponce de Leon class trailership) after an earlier major hull-lengthening conversion.
+- **WHY:** Successive structural alterations—first inserting a mid-body section, then adding main-deck LO-LO foundations, stacked topside containers, and heavy fixed ballast—compound lightship and vertical center-of-gravity growth across decades, progressively turning a stiff hull into a tender vessel with sluggish righting behavior.
+- **PROOF:** SS El Faro (Hull No. 670, 1975): 1992 major mid-body insert conversion followed by 2006 Ro-Con deck conversion (documented under "MULTIPLE CONVERSIONS and CHANGE FROM STIFFER TO TENDER"). ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-065` — vessel_stability_engineering (`PRIMARY`)
+- **DON'T:** NEVER treat a post-conversion shift from stiff to tender roll behavior as acceptable operating trim when stability deficits require physically lowering the vessel's center of gravity.
+- **WHEN:** Post-modification naval architecture review or sea-service evaluation of a converted Ro-Con/container vessel showing diminished righting stiffness.
+- **WHY:** A tender vessel whose center of gravity sits too high lacks adequate righting energy per degree of heel; operational workarounds cannot substitute for physically lowering the vessel's center of gravity, leaving the hull vulnerable to non-recovery when dynamic wave or wind loads exceed its compressed margin.
+- **PROOF:** SS El Faro investigation record and Master testimony noting the ship shifted from stiff to tender and required stability to be "corrected by lowering the vessel's centre of gravity." ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-066` — vessel_stability_operations (`PRIMARY`)
+- **DON'T:** NEVER keep a cargo vessel on unrestricted open-ocean liner service once bridge officers observe noticeable listing from rudder commands alone and sluggish roll return in swells.
+- **WHEN:** Underway navigation and maneuvering of a converted or heavily loaded ship in open water, even before encountering extreme storm seas.
+- **WHY:** Noticeable heel from a rudder turn alone coupled with a slow righting return demonstrates severely weakened metacentric stiffness; as SS El Faro's master warned, a vessel struggling to right itself under mild helm or swell forces risks failing to recover altogether under heavier sea conditions.
+- **PROOF:** SS El Faro Master testimony: "What I observed with the ship was a very slow return. You could feel the ship list... even as she rolled from a rudder command alone... there's always a concern that she's not going to right herself adequately for other conditions." ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-067` — fleet_maintenance_and_layup (`PRIMARY`)
+- **DON'T:** NEVER manage multi-year lay-ups and brief intermittent reactivations of large ocean-going steamships as passive storage using inconsistent, operator-improvised preservation practices.
+- **WHEN:** Placing a large commercial vessel (e.g., 790 ft steam-turbine trailership) into multi-year mothball status, pulling it out briefly for a short-lived route, and returning it to full weekly ocean service.
+- **WHY:** Properly laying up and reactivating vessels of this size is technically complex; casual or uneven owner-operator lay-up procedures fail to preserve critical hull, machinery, and auxiliary systems during years of dormancy, seeding latent failures that surface once the ship resumes regular scheduled voyages.
+- **PROOF:** SS El Faro lay-up history: largely dormant from 2008 through May 2014 (except a brief 2010 Philadelphia route before returning to mothball status) prior to resuming weekly Jacksonville–San Juan runs. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-069` — collision_damage_control (`PRIMARY`)
+- **DON'T:** NEVER assume a minor post-collision list (e.g., 5 degrees) and dry interior compartments guarantee stable equilibrium or ample time for routine damage assessment after colliding with a much larger ship.
+- **WHEN:** Immediately after a violent collision between a smaller vessel/cutter and a vastly larger commercial ship (such as a tankship), while crew conduct initial compartment checks and radio shore authorities.
+- **WHY:** Even when both ships initially stay afloat with little or no compartment flooding and the struck vessel holds an apparently benign 5-degree list, unresolved external collision forces or mechanical entanglement can suddenly pull the hull over and capsize it faster than onboard personnel believe possible.
+- **PROOF:** Loss of USCGC Blackthorn (WAGL-391) after colliding with Tankship Capricorn on January 28, 1980 in Tampa Bay: held only a 5-degree port list with minimal initial flooding before instantaneously rolling over and sinking. ([source](https://www.youtube.com/watch?v=II7jld-SS84))
 
 ### `SHIP-030` — evacuation_and_lifesaving (`ENCYC`)
 - **DON'T:** NEVER size ocean-liner lifeboat capacity to outdated statutory minimums instead of total souls aboard, even if slightly exceeding regulatory counts.
@@ -331,7 +391,19 @@
 - **WHY:** Sending an unseaworthy tanker to sea without a licensed watch, qualified master, or dedicated lookout strips collision-avoidance vigilance and command competence, causing direct high-energy impact with passenger traffic.
 - **PROOF:** Official investigation of the 20 December 1987 Doña Paz collision placed blame on the oil tanker MT Vector, which was found to be unseaworthy and operating without a license, a lookout, or a qualified master, causing 4,363 fatalities. ([source](https://en.wikipedia.org/wiki/Do%C3%B1a_Paz))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+
+### `SHIP-063` — maritime_regulatory_compliance (`PRIMARY`)
+- **DON'T:** NEVER lobby maritime safety regulators to rescind or withhold a "Major Conversion" determination to exempt a capacity-expanded legacy hull from current-date safety standards.
+- **WHEN:** Planning structural cargo-system conversions on an aging commercial vessel (e.g., 30+ years old) that alter lightship displacement, deadweight capacity, draft, and freeboard.
+- **WHY:** A "Major Conversion" ruling legally treats the ship as a new vessel bound by all safety standards in force on the conversion contract date; pressuring the Marine Safety Center to waive that ruling saves short-term cost and schedule, but leaves a heavier, lower-freeboard vessel operating under obsolete original-build rules.
+- **PROOF:** SS El Faro 2006 conversion: TOTE Maritime's VP of Marine Operations sent multiple requests urging the USCG Marine Safety Center (MSC) to reconsider its initial intent to classify the project as a Major Conversion. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
+
+### `SHIP-068` — maritime_safety_management (`PRIMARY`)
+- **DON'T:** NEVER reassign experienced office and engineering personnel away from aging legacy ships to prioritize corporate mergers or first-of-class flagship newbuilds.
+- **WHEN:** Running a multi-year subsidiary absorption alongside the rollout of high-profile newbuilds (such as world-first LNG-powered container ships) while an aging 40-year-old fleet remains in active weekly service.
+- **WHY:** Redirecting executive focus and technical staff to new flagships leaves aging, heavily modified, post-lay-up vessels in an operational backseat; reduced engineering oversight allows compounding maintenance, stability, and operational hazards on the older fleet to go unchallenged.
+- **PROOF:** TOTE Maritime / Sea Star Line 2015 corporate reorganization: leadership and reassigned office/engineering staff focused on new LNG Marlin-class ships Isla Bella and Perla Del Caribe while the 1975-era Ponce-class fleet took a backseat. ([source](https://www.youtube.com/watch?v=-BNDub3h2_I))
 
 ### `SHIP-038` — damage_stability_complacency (`ENCYC`)
 - **DON'T:** NEVER treat watertight compartments and remotely activated watertight doors as grounds to deem a passenger ship "unsinkable".

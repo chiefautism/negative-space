@@ -1,4 +1,4 @@
-# Philanthropy, NGOs & Foreign Aid (`49` constraints)
+# Philanthropy, NGOs & Foreign Aid (`60` constraints)
 
 > PlayPump, Scared Straight backfire, free-goods market crush & overhead myths  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -203,7 +203,73 @@
 - **WHY:** Random allocation only achieves sufficient statistical control over selection bias and confounding variables if the trial is well designed, properly conducted, and enrolls enough participants; otherwise it can fail to reduce bias.
 - **PROOF:** Methodological standards and bias critiques of randomized controlled trials in clinical and social intervention research. ([source](https://en.wikipedia.org/wiki/Randomized_controlled_trial))
 
-## Tier A — Empirical Failure Modes & Postmortems (11)
+## Tier A — Empirical Failure Modes & Postmortems (22)
+
+### `AID-050` — post_disaster_aid_governance (`PRIMARY`)
+- **DON'T:** NEVER assume post-disaster foreign aid stimulates local entrepreneurship in countries with low government quality.
+- **WHEN:** When allocating humanitarian or reconstruction foreign aid after natural disasters to stimulate private-sector entrepreneurship.
+- **WHY:** In a 2006-2016 panel of 85 countries, foreign aid is positively associated with post-disaster entrepreneurship only where government quality is high; weak state institutions block capital transmission into productive business formation.
+- **PROOF:** Paper "Weathering the Storm: How Foreign Aid and Institutions Affect Entrepreneurship Following Natural Disasters" (panel of 85 countries, 2006-2016). ([source](http://arxiv.org/abs/2104.12008v1))
+
+### `AID-051` — post_disaster_economic_freedom (`PRIMARY`)
+- **DON'T:** DO NOT rely on foreign aid inflows alone to restore post-disaster entrepreneurship where regulatory and economic freedom are suppressed.
+- **WHEN:** When designing post-disaster economic recovery grants and aid packages for disaster-prone developing economies.
+- **WHY:** Natural disasters depress entrepreneurial activity, and empirical evidence across 85 countries shows both foreign aid and economic freedom independently attenuate that drop; restrictive markets stifle new firm entry regardless of aid volume.
+- **PROOF:** Paper "Weathering the Storm: How Foreign Aid and Institutions Affect Entrepreneurship Following Natural Disasters" (panel of 85 countries, 2006-2016). ([source](http://arxiv.org/abs/2104.12008v1))
+
+### `AID-052` — aid_cut_debt_relief_exclusion (`PRIMARY`)
+- **DON'T:** NEVER treat external debt service relief as a universal offset for bilateral foreign aid cuts in diaspora-dependent recipient countries.
+- **WHEN:** When designing macro-financial compensation packages after sharp bilateral donor cuts across diverse low- and middle-income recipients.
+- **WHY:** Countries with established international diaspora remittance channels often face structural exclusion from traditional external debt markets, rendering debt service cancellation mechanically incapable of offsetting lost bilateral aid flows.
+- **PROOF:** Paper "Debt relief and remittances can offset foreign aid cuts for most countries, but some remain locked out" (network-shock model of 2025 23% bilateral aid cuts / USD 26B loss across >130 countries). ([source](http://arxiv.org/abs/2608.21843v1))
+
+### `AID-053` — aid_cut_remittance_headroom_lockout (`PRIMARY`)
+- **DON'T:** DO NOT assume diaspora remittance mobilization can replace lost bilateral aid in countries eligible for external debt service relief.
+- **WHEN:** When attempting to close bilateral aid shortfalls via remittance mobilization or blended debt-plus-remittance compensation targets.
+- **WHY:** A global financial-architecture trade-off leaves debt-relief-positioned aid losers without large international diaspora networks, capping remittance headroom; even 18% debt service relief plus 10% remittance mobilization compensates only half of affected countries.
+- **PROOF:** Paper "Debt relief and remittances can offset foreign aid cuts for most countries, but some remain locked out" (18% debt service relief + 10% remittance mobilization offsets only half of affected countries). ([source](http://arxiv.org/abs/2608.21843v1))
+
+### `AID-054` — crypto_philanthropy_resale_penalty (`PRIMARY`)
+- **DON'T:** NEVER market or structure charity-fundraiser NFTs for short-term profitable secondary re-listing without expecting reputational backlash against donors.
+- **WHEN:** When launching blockchain-traceable NFT charity fundraisers where donors can hold or re-list purchased items on public marketplaces.
+- **WHY:** Public on-chain traceability exposes donors who re-list charity NFTs for profit rather than holding them, leading marketplace buyers to infer strategic generosity and depress willingness to pay and prices for the donor's other NFTs.
+- **PROOF:** Paper "The Market Consequences of Perceived Strategic Generosity: An Empirical Examination of NFT Charity Fundraisers" (quasi-experimental blockchain processing-time variation and scenario experiment). ([source](http://arxiv.org/abs/2401.12064v3))
+
+### `AID-055` — social_exposure_donor_backlash (`PRIMARY`)
+- **DON'T:** DO NOT ignore donor social visibility when assessing secondary-market reputational risk in traceable online or crypto charity campaigns.
+- **WHEN:** When prominent or socially connected marketplace participants purchase and subsequently re-list charitable NFTs.
+- **WHY:** Market penalties from perceived strategic generosity are sharply heterogeneous by social exposure: high-visibility re-listers suffer significantly steeper price drops on their broader NFT portfolios because digital traceability amplifies scrutiny.
+- **PROOF:** Paper "The Market Consequences of Perceived Strategic Generosity: An Empirical Examination of NFT Charity Fundraisers" (heterogeneity by marketplace social exposure). ([source](http://arxiv.org/abs/2401.12064v3))
+
+### `AID-056` — uncoordinated_donor_aid_allocation (`PRIMARY`)
+- **DON'T:** NEVER assess or allocate multi-sector foreign aid without unified location-specific tracking and cross-donor goal coordination.
+- **WHEN:** When multiple bilateral or multilateral donors disburse sector-specific aid across sub-national regions of a recipient country.
+- **WHY:** Divergent individual donor goals combined with fragmented, untracked geographic disbursements make it impossible to verify allocative efficiency against local economic indicators and cause realized aid distributions to diverge from efficient allocations.
+- **PROOF:** Paper "Modeling Efficiency of Foreign Aid Allocation in Malawi" (Open Aid Malawi database of >2,500 location-specific donations across 7 sectors since 2003). ([source](http://arxiv.org/abs/1608.03024v2))
+
+### `AID-057` — advocacy_arguing_with_contact_backfire (`PRIMARY`)
+- **DON'T:** NEVER pair strictly opposing advocacy messaging with social endorsement gestures like liking posts when engaging entrenched opposition online.
+- **WHEN:** When running longitudinal social-media persuasion or nonprofit advocacy campaigns targeting users with entrenched opposing views.
+- **WHY:** In a longitudinal Twitter field experiment, bots applying arguing (exclusively opposing content) alongside contact (liking subjects' posts) consistently produced a backfire effect—raising extreme opposing language above untreated controls—whereas pacing and leading with contact was most effective.
+- **PROOF:** Paper "Mitigating the Backfire Effect Using Pacing and Leading" (longitudinal Twitter field experiment on anti-immigration users comparing arguing+contact vs. pacing-and-leading+contact). ([source](http://arxiv.org/abs/2008.00049v1))
+
+### `AID-058` — charity_crowdfunding_narrative_omission (`PRIMARY`)
+- **DON'T:** DO NOT design or forecast charity crowdfunding campaigns using only numerical targets while omitting intangible donor-incentive and cause-type framing.
+- **WHEN:** When structuring or predicting fundraising success for social-web charity crowdfunding campaigns lacking tangible financial returns.
+- **WHY:** Because charity crowdfunding offers no concrete economic reciprocation, fundraising outcomes depend jointly on numerical parameters and latent narrative themes—specifically intangible rewards (tax benefits, certificates, appreciation posts, advisory roles) and specific need framing such as terminal medical cases.
+- **PROOF:** Paper "A Latent Dirichlet Allocation (LDA) Semantic Text Analytics Approach to Explore Topical Features in Charity Crowdfunding Campaigns" (LDA topic modeling + Random Forest success prediction). ([source](http://arxiv.org/abs/2401.02988v1))
+
+### `AID-059` — rct_usage_log_causal_inversion (`PRIMARY`)
+- **DON'T:** NEVER treat within-treatment observational regressions or naive mediation on post-assignment usage logs as causal proof of intervention harm in an RCT.
+- **WHEN:** When analyzing granular implementation or engagement logs (such as tool or hint usage) generated as a by-product of a randomized controlled evaluation.
+- **WHY:** Post-assignment usage is not randomized and is undefined for the control group, creating confounding by need or latent potential usage; in an Algebra I RCT, observational and mediation analyses falsely suggested hints lowered scores while principal stratification showed positive correlation with treatment effects.
+- **PROOF:** Paper "Student Log-Data from a Randomized Evaluation of Educational Technology: A Causal Case Study" (Cognitive Tutor Algebra I hint-usage RCT analysis). ([source](http://arxiv.org/abs/1808.02528v3))
+
+### `AID-060` — climate_policy_regional_ban_leakage (`PRIMARY`)
+- **DON'T:** NEVER advocate or fund unilateral cryptocurrency-mining bans in low-emission electricity jurisdictions as a global decarbonization policy.
+- **WHEN:** When designing climate-philanthropy policy advocacy or environmental regulations targeting energy-intensive, geographically mobile compute loads.
+- **WHY:** Geographic mobility lets banned mining operations relocate directly to regions with dirtier, higher-carbon-intensity power grids, triggering aggravated carbon leakage that produces a net increase in global carbon emissions rather than a reduction.
+- **PROOF:** Paper "The Unintended Carbon Consequences of Bitcoin Mining Bans: A Paradox in Environmental Policy" (empirical displacement emissions analysis). ([source](http://arxiv.org/abs/2411.07254v1))
 
 ### `AID-013` — aid_incentive_design (`ENCYC`)
 - **DON'T:** NEVER distribute ongoing, unconditional subsistence charity without designing against recipient moral hazard and long-term dependency incentives.

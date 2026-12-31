@@ -1,4 +1,4 @@
-# Building Physics, Acoustics & HVAC (`51` constraints)
+# Building Physics, Acoustics & HVAC (`74` constraints)
 
 > Thermal bridging, dew-point condensation, Legionella, room modes & fire codes  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -179,7 +179,7 @@
 - **WHY:** These materials exceed 10 US perms (>570 SI perm) and offer virtually no vapor-diffusion resistance, allowing indoor or outdoor water vapor to pass freely to cold planes and condense interstitially.
 - **PROOF:** ASTM E96 Method A / 2007 IRC permeable material classification (>10 US perm / >570 SI perm) ([source](https://en.wikipedia.org/wiki/Vapor_barrier))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `ARCH-038` — hvac_acoustic_zone_coupling (`PRIMARY`)
 - **DON'T:** DO NOT mount a prebuilt through-the-wall AC or heat pump in an interior partition to simultaneously heat a hot room and cool an adjacent workspace.
@@ -258,6 +258,144 @@
 - **WHEN:** When designing or configuring automatic Heat/Cool changeover logic in residential or commercial HVAC thermostats.
 - **WHY:** Without verifying that average ambient temperature stays beyond a deadband threshold for a sustained duration and that the opposing heating/cooling unit has remained off for a lockout period, cooling slightly below setpoint immediately triggers the furnace, whose heat overshoot triggers the AC, locking the plant into an infinite Heat/Cool oscillation cycle.
 - **PROOF:** Thermostat Heat/Cool mode-switching control logic analysis demonstrating immediate furnace-vs-AC overshoot fighting loop without sustained average-temperature threshold and off-time delay. ([source](https://diy.stackexchange.com/questions/9282/why-dont-programmable-thermostats-automatically-switch-between-cool-and-heat))
+
+### `ARCH-052` — hvac_drl_benchmarking (`PRIMARY`)
+- **DON'T:** NEVER claim deep reinforcement learning superiority for HVAC supervisory control against an untuned rule baseline without bounding the gap to a near-optimal reference.
+- **WHEN:** When evaluating Soft Actor-Critic or other DRL supervisory controllers on Modelica/FMU HVAC plant models without thermal storage or with building pre-cooling.
+- **WHY:** Weak rule-based baselines exaggerate DRL performance while concealing tiny headroom: in non-storage chiller/coil loops, well-tuned heuristic rules already sit within 0.18%–1.3% of the dynamic-programming/exhaustive-search optimum, so DRL gains vanish or turn negative against tuned rules.
+- **PROOF:** Paper 'When does deep reinforcement learning pay off in HVAC supervisory control? Four small Modelica case studies trained directly on FMUs' (Brisbane office study: SAC beat tuned rules by only 1.3% on condenser water reset and 0.18% on chilled water reset, and lost to a hand-tuned pre-cooling rule -5.6% vs -12.0%). ([source](http://arxiv.org/abs/2611.22144v1))
+
+### `ARCH-053` — hvac_chilled_water_reset (`PRIMARY`)
+- **DON'T:** DO NOT deploy heuristic chilled-water supply temperature reset rules on plants serving wet cooling coils without verifying energy use against a fixed setpoint.
+- **WHEN:** When automating chilled-water supply temperature reset schedules for HVAC plants connected to wet cooling coils under varying cooling loads.
+- **WHY:** Resetting chilled-water supply temperature upward alters wet cooling coil operating points and downstream plant heat-transfer balances such that common rule-based reset schedules consume strictly more energy than maintaining a simple fixed supply temperature setpoint.
+- **PROOF:** Paper 'When does deep reinforcement learning pay off in HVAC supervisory control? Four small Modelica case studies trained directly on FMUs' (found that two common chilled-water supply temperature reset rules consumed more energy than a fixed setpoint on a wet cooling coil plant). ([source](http://arxiv.org/abs/2611.22144v1))
+
+### `ARCH-054` — hvac_thermal_storage_control (`PRIMARY`)
+- **DON'T:** NEVER rely on standard model-free Soft Actor-Critic DRL trained directly on co-simulation FMUs alone to capture demand-charge peaks in chilled-water storage control.
+- **WHEN:** When operating chilled-water thermal storage tanks under combined time-of-use energy tariffs and peak-demand charges using model-free DRL on co-simulation FMUs.
+- **WHY:** Even when SAC learns midday solar off-peak charging and outperforms static rules (-7.8% vs -3.9% and -6.3%), model-free RL without foresight or explicit peak-shaving structure leaves over half (~55%) of achievable savings untapped and fails to suppress demand-charge peaks.
+- **PROOF:** Paper 'When does deep reinforcement learning pay off in HVAC supervisory control? Four small Modelica case studies trained directly on FMUs' (with chilled-water storage under TOU + demand charge, SAC achieved -7.8% cost savings—only ~45% of perfect-foresight savings—and did little to limit the demand peak). ([source](http://arxiv.org/abs/2611.22144v1))
+
+### `ARCH-055` — multizone_hvac_iaq_control (`PRIMARY`)
+- **DON'T:** DO NOT use single-level distributed comfort controllers or standalone demand-controlled ventilation (DCV) across coupled multi-zone HVAC systems when co-optimizing CO2 and energy.
+- **WHEN:** When coordinating zone mass flow rates and shared outdoor ventilation rates across multiple spatially and temporally coupled building zones under CO2 and thermal comfort targets.
+- **WHY:** Strong spatial and temporal couplings between zone thermal loads and shared ventilation airflows cause existing single-level distributed thermal optimizers to violate CO2 IAQ limits, whereas conventional DCV strategies waste 8–10% extra energy cost compared to decoupled two-level distributed control.
+- **PROOF:** Paper 'Distributed Control of Multi-zone HVAC Systems Considering Indoor Air Quality' (existing single-level distributed methods failed to satisfy IAQ constraints, and DCV strategies incurred 8–10% higher energy cost than the two-level distributed method). ([source](http://arxiv.org/abs/2003.08208v2))
+
+### `ARCH-056` — iaq_sensor_calibration (`PRIMARY`)
+- **DON'T:** NEVER assume a strict pairwise calibration model trained with a co-located reference sensor transfers unchanged to unmonitored indoor deployment rooms.
+- **WHEN:** When deploying low-cost multivariate indoor air quality sensor networks across multiple rooms or buildings where only a subset of locations have co-located reference analyzers.
+- **WHY:** Low-cost IAQ transducers exhibit nonlinear distortions and noise that interact with room-specific pollutant mixtures and environmental heterogeneity, breaking static pairwise calibration mappings as soon as a sensor is transferred to a new location without a co-located reference.
+- **PROOF:** Paper 'Low-Cost Sensor Calibration for Indoor Air Quality Monitoring: A Dataset, Evaluation Scenarios, and a Lightweight Model' (6-month multivariate dataset across 5 locations demonstrating failure of conventional strict pairwise calibration under location-transfer and reference-efficient evaluation scenarios). ([source](http://arxiv.org/abs/2610.11236v1))
+
+### `ARCH-057` — iaq_sensor_drift_modeling (`PRIMARY`)
+- **DON'T:** DO NOT validate low-cost IAQ sensor calibration pipelines solely on short stationary train/test splits without testing against multi-month drift and abrupt event shifts.
+- **WHEN:** When calibrating low-cost indoor air quality sensors intended for continuous multi-month building operation subject to episodic occupant events.
+- **WHY:** Low-cost electrochemical and particulate sensors suffer gradual baseline temporal drift alongside abrupt event-conditioned distribution shifts from sudden indoor emission episodes, causing snapshot-trained calibrators without temporal window fusion to lose accuracy over time.
+- **PROOF:** Paper 'Low-Cost Sensor Calibration for Indoor Air Quality Monitoring: A Dataset, Evaluation Scenarios, and a Lightweight Model' (explicitly defines long-term drift and event-conditioned distribution-shift scenarios across 6 months of multi-location measurements where static calibration degrades). ([source](http://arxiv.org/abs/2610.11236v1))
+
+### `ARCH-058` — indoor_air_quality_indexing (`PRIMARY`)
+- **DON'T:** NEVER evaluate occupant pollutant exposure in enclosed buildings solely with conventional outdoor-derived Indoor Air Quality Index (IAQI) scores.
+- **WHEN:** When auditing indoor environmental health across residential or commercial rooms with heterogeneous floor plans, ventilation configurations, and occupant activities.
+- **WHY:** Unlike unconstrained outdoor air, indoor room geometry, floor plans, mechanical/natural ventilation paths, and localized household activities govern pollutant accumulation and spread, causing generic IAQI indices to misrepresent real occupant exposure dynamics.
+- **PROOF:** Paper 'Exploring Indoor Health: An In-depth Field Study on the Indoor Air Quality Dynamics' (three-month field study across over 28 indoor spaces using DALTON sensors showed conventional IAQI fails to capture complex indoor air quality dynamics, requiring the context-aware Healthy Home Index). ([source](http://arxiv.org/abs/2310.12241v1))
+
+### `ARCH-059` — iaq_time_series_forecasting (`PRIMARY`)
+- **DON'T:** DO NOT default to heavy purely data-driven Transformer architectures for short-horizon indoor pollutant forecasting on noisy commercial building sensor streams.
+- **WHEN:** When building ahead-of-time indoor air pollutant predictors from multivariate temperature, humidity, and pollutant streams captured by cost-effective office sensors.
+- **WHY:** Low-cost sensor time series are contaminated with measurement noise and governed by underlying physical state-space dynamics; heavy generic Transformers incur high compute overhead and underperform lighter state-space/GRU/decomposition hybrids that encode domain physics.
+- **PROOF:** Paper 'Novel Physics-Based Machine-Learning Models for Indoor Air Quality Approximations' (evaluated on 5 offices in a California commercial building: lightweight physics-based state-space + GRU + decomposition models outperformed SOTA transformer-based models in both accuracy and computational efficiency). ([source](http://arxiv.org/abs/2308.01438v1))
+
+### `ARCH-060` — voc_biosensing_hvac (`PRIMARY`)
+- **DON'T:** NEVER rely on analytical physics-based sensor response models alone to map commercial VOC sensor readings to specific biogenic terpene traces in occupied rooms.
+- **WHEN:** When using readily available commercial VOC sensors rather than laboratory analytical instruments to detect plant-emitted terpenes or biotic/abiotic indoor stressors.
+- **WHY:** Real-world indoor environments introduce coupled variations in temperature, light, pathogens, and background VOCs that overwhelm simplified physics-based sensor response equations on commercial non-selective transducers, breaking concentration/species attribution without ML classification and careful placement.
+- **PROOF:** Paper 'Detecting Plant VOC Traces Using Indoor Air Quality Sensors' (controlled experiments across 16 terpenes and validation on a living basil plant found physics-based VOC response models lacking for real-world indoor complexity, requiring ML classification and optimal sensor placement). ([source](http://arxiv.org/abs/2504.03785v1))
+
+### `ARCH-061` — hvac_predictive_maintenance (`PRIMARY`)
+- **DON'T:** DO NOT perform predictive maintenance on a fleet of homogeneous HVAC units by analyzing each unit's telemetry in isolation without cross-cohort dissimilarity features.
+- **WHEN:** When forecasting upcoming mechanical or operational faults across a cohort of multiple identical HVAC appliances operating in the same facility or climate regime.
+- **WHY:** Common-mode external disturbances such as outdoor weather swings and hospital/building occupancy cycles dominate individual unit sensor baselines, obscuring incipient faults unless concurrent mutual dissimilarities across peer units in the cohort are compared to cancel shared load effects.
+- **PROOF:** Paper 'A dissimilarity-based approach to predictive maintenance with application to HVAC systems' (one year of historical data from 17 homogeneous HVAC systems in an Italian hospital achieved ROC AUC up to 0.96 by exploiting concurrent mutual dissimilarities across the cohort). ([source](http://arxiv.org/abs/1701.03633v1))
+
+### `ARCH-062` — room_acoustics_deep_learning (`PRIMARY`)
+- **DON'T:** NEVER port speech- or image-processing deep learning architectures directly to room sound-field reconstruction without embedding geometric or wave-propagation structure.
+- **WHEN:** When training deep neural networks for spatial sound-field reconstruction, acoustic wave propagation modeling, or RIR interpolation inside enclosed rooms.
+- **WHY:** Generic vision and speech architectures treat acoustic fields as unconstrained pixel or spectrogram arrays and omit the coupled space-time boundary physics of wave propagation, causing poor generalization until geometric or wave-equation priors are incorporated.
+- **PROOF:** Paper 'Deep, data-driven modeling of room acoustics: literature review and research perspectives' (literature review establishing that image/speech-inspired DL room-acoustics models lack the intrinsic space-time structure of acoustic wave propagation unless geometric or wave-based information is integrated). ([source](http://arxiv.org/abs/2504.16289v1))
+
+### `ARCH-063` — psychoacoustics_room_evaluation (`PRIMARY`)
+- **DON'T:** NEVER reduce subjective room-acoustics assessment to expert long-term memory recall or a single objective reverberation parameter.
+- **WHEN:** When linking objective room impulse response measurements to human perceptual impressions for concert halls, performance venues, or binaural auralizations.
+- **WHY:** Memory-based expert ratings conflate rooms across long-term recall, and single acoustic metrics collapse orthogonal auditory sensations; human room perception spans five distinct dimensions requiring echo density, fractal correlation dimension, roughness, loudness, and early decay time together.
+- **PROOF:** Paper 'Non-verbal Perception of Room Acoustics using Multi Dimensional Scaling Metho' (MDS analysis on music convolved with binaural RIRs showed human perception has 5 distinct dimensions explained by echo density, fractal correlation dimension, roughness, loudness, and early decay time). ([source](http://arxiv.org/abs/2511.09029v1))
+
+### `ARCH-064` — speech_quality_room_acoustics (`PRIMARY`)
+- **DON'T:** DO NOT train a non-intrusive Mean Opinion Score (MOS) speech quality predictor on scarce labeled room-audio data without joint room-acoustics auxiliary targets.
+- **WHEN:** When building blind, non-intrusive speech quality estimators for video calls, remote presentations, or in-room voice recordings where RIRs are unavailable and MOS labels are limited.
+- **WHY:** Because perceptual speech quality depends on multi-dimensional acoustic degradations and labeled MOS datasets are small, regressing MOS alone overfits and lacks explainability; explicitly co-predicting SNR, STI, T60, DRR, and C50 regularizes features and improves generalization.
+- **PROOF:** Paper 'MOSRA: Joint Mean Opinion Score and Room Acoustics Speech Quality Assessment' (jointly optimizing MOS alongside SNR, STI, T60, DRR, and C50 extracted more informative features, improved MOS generalization under limited training data, and boosted blind room-acoustics estimation). ([source](http://arxiv.org/abs/2204.01345v2))
+
+### `ARCH-065` — exterior_water_heater_freeze_protection (`PRIMARY`)
+- **DON'T:** NEVER mount tankless water heaters on the exterior building envelope without grid-independent freeze protection in regions exposed to multi-day power outages.
+- **WHEN:** Residential construction in mild or warm climates (such as central Texas) where exterior-mounted tankless units rely on utility electricity for active freeze protection.
+- **WHY:** Exterior tankless units sit outside the conditioned thermal envelope; during simultaneous grid failure and prolonged sub-freezing weather (e.g., 7 days without power and 85 hours below freezing), electric freeze-protection heaters lose power, standing water inside the heat exchanger freezes and expands, and the unit ruptures upon thawing.
+- **PROOF:** Matt Risinger reported in Home Diagnosis Season 3 that during the 2021 Austin, Texas freeze (7 days without power and 85 hours below freezing), his homes suffered zero frozen interior pipes yet experienced multiple blown exterior-mounted tankless water heaters upon thawing. ([source](https://www.youtube.com/watch?v=adUuZ7py6cQ))
+
+### `ARCH-066` — post_freeze_thaw_plumbing_isolation (`PRIMARY`)
+- **DON'T:** DO NOT assume plumbing survived a prolonged freeze-and-blackout event or leave damaged zones pressurized once ambient temperatures rise above freezing.
+- **WHEN:** Post-freeze recovery after multi-day sub-freezing temperatures and utility outages in buildings with exposed or marginally insulated piping.
+- **WHY:** Frozen water forms solid ice plugs that temporarily seal split pipes and ruptured heat exchangers during the freeze; as ambient air warms above freezing during the thaw cycle, ice plugs melt while supply pressure remains live, causing sudden blowouts and catastrophic water damage.
+- **PROOF:** During the 2021 Texas freeze aftermath described by Matt Risinger and Home Performance, ruptured exterior tankless units and pipes held until the thaw cycle began, triggering sudden pipe blowouts and widespread municipal water shutoffs across Texas. ([source](https://www.youtube.com/watch?v=adUuZ7py6cQ))
+
+### `ARCH-067` — plumbing_thermal_envelope_routing (`PRIMARY`)
+- **DON'T:** NEVER omit freeze-resilient plumbing placement inside the conditioned thermal envelope in warm-climate builds on the assumption that hard freezes are too brief to matter.
+- **WHEN:** Residential framing and plumbing layout in warm or temperate US regions (e.g., Texas) where code minimums historically ignore multi-day sub-freezing blackouts.
+- **WHY:** Unprotected piping routed outside the conditioned thermal boundary rapidly drops below 32°F when building heat or power fails for days; by contrast, keeping water lines inside a well-insulated, airtight thermal envelope preserves residual interior heat long enough to prevent interior pipe bursts across 85-hour freezes.
+- **PROOF:** Matt Risinger contrasted standard Texas builds—where builders neglected pipe freeze protection and suffered widespread failures in 2021—with his high-performance Austin homes that experienced zero frozen interior pipes across 7 days without power and 85 hours below freezing. ([source](https://www.youtube.com/watch?v=adUuZ7py6cQ))
+
+### `ARCH-068` — interior_polyethylene_vapor_barrier (`PRIMARY`)
+- **DON'T:** NEVER staple 6-mil polyethylene sheeting over unfaced mineral wool (Rockwool) batts on interior above-grade walls using legacy 1990s cold-climate rules of thumb.
+- **WHEN:** Insulating above-grade framed walls in mixed or cooling-dominated US climates where builders or inspectors still apply "warm side in winter" polyethylene rules.
+- **WHY:** Polyethylene forms a nearly zero-perm vapor barrier that prevents wall cavities from drying inward during warm, air-conditioned months; any exterior moisture entering via bulk leaks or humid air infiltration condenses against the cold inner surface and remains trapped behind the plastic.
+- **PROOF:** Matt Risinger documented builders and inspectors mistakenly covering unfaced Rockwool wall batts with 6-mil polyethylene based on 1990s "warm side in winter" training, creating moisture-trapping assemblies in modern US homes. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
+
+### `ARCH-069` — air_leakage_vs_vapor_diffusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on interior vapor-diffusion retarders to keep wall cavities dry while leaving penetrations, electrical boxes, or drywall joints unsealed against air movement.
+- **WHEN:** Wall assemblies separating conditioned ~68°F indoor air (at ~40% RH from cooking, showering, and breathing) from cold winter exterior air.
+- **WHY:** Moisture transport via vapor diffusion through intact gypsum drywall is negligible—moving at most ~1/3 quart per 4x8 sheet over an entire heating season—whereas air leakage through a single small hole in that same 4x8 sheet at 40% RH carries up to 30 quarts of water into the cavity (~90x more), overwhelming drying capacity.
+- **PROOF:** Matt Risinger cited Allison Bailes's building-science comparison showing a 4x8 drywall sheet diffuses at most ~1/3 quart of water per heating season, while a small air-leakage hole in the same sheet deposits up to 30 quarts at 40% indoor relative humidity. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
+
+### `ARCH-070` — hot_humid_inward_condensation (`PRIMARY`)
+- **DON'T:** NEVER omit continuous exterior air sealing in hot-humid cooling climates on the false assumption that interstitial wall condensation only occurs in cold winter regions.
+- **WHEN:** Air-conditioned buildings in hot-humid climates (such as Texas or the US South) where exterior dew points exceed interior cooled wall temperatures.
+- **WHY:** Air conditioning cools the interior gypsum drywall below the outdoor dew point; when warm, humid exterior air leaks inward through unsealed wall cavities, water vapor condenses directly on the cold back side of the sheetrock, wetting framing and paper facings.
+- **PROOF:** Matt Risinger (Austin, Texas) and Allison Bailes highlighted inward air-leakage condensation in the hot-humid South, where humid outside air penetrating wall cavities deposits liquid water on the back of cooled interior sheetrock. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
+
+### `ARCH-071` — polyethylene_slab_crawlspace_only (`PRIMARY`)
+- **DON'T:** NEVER install polyethylene plastic sheeting in above-grade wall or ceiling assemblies anywhere in the US outside of under-slab or crawlspace-floor ground barriers.
+- **WHEN:** Specifying moisture-control layers for standard US residential buildings across all foundation and above-grade envelope assemblies.
+- **WHY:** Below concrete slabs and across crawlspace floors, polyethylene blocks continuous upward soil-moisture vapor drive; in above-grade walls, however, plastic sheeting creates a drying-lockout trap whenever moisture enters from exterior air leakage or rain intrusion.
+- **PROOF:** Martin Holladay ("Do I Need a Vapor Retarder?", Green Building Advisor, quoted by Matt Risinger) concluded that most US buildings do not need polyethylene anywhere except underneath a concrete slab or on a crawlspace floor. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
+
+### `ARCH-072` — vapor_retarder_code_compliance_substitution (`PRIMARY`)
+- **DON'T:** DO NOT satisfy a building inspector's interior vapor-retarder requirement with sheet polyethylene when vapor-retarding paint or a smart vapor retarder is permitted.
+- **WHEN:** Residential projects where local code enforcement or a building inspector insists on an interior vapor retarder on framed walls.
+- **WHY:** Sheet polyethylene permanently blocks bi-directional drying even when cavity moisture spikes, whereas vapor-retarding paint on gypsum drywall slows winter diffusion without creating a plastic film trap, and smart vapor retarders increase permeance when cavity humidity rises so trapped moisture can dry inward.
+- **PROOF:** Martin Holladay (Green Building Advisor, cited by Matt Risinger) advised builders facing inspector vapor-retarder mandates to use vapor-retarding paint on the room side of gypsum sheetrock or a smart vapor retarder rather than polyethylene sheeting. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
+
+### `ARCH-073` — climate_zone_assembly_portability (`PRIMARY`)
+- **DON'T:** NEVER copy a wall assembly specification from a cold northern climate directly into a hot-humid southern climate without climate-zone-specific hygrothermal design.
+- **WHEN:** Selecting exterior insulation ratios, vapor-control layers, and drying profiles across distinct US climate zones (e.g., IECC cold zones vs. hot-humid zones).
+- **WHY:** Vapor pressure gradients and drying directions reverse across climate regimes: an assembly engineered for outward-drying winter performance in Minnesota relies on interior vapor control and exterior permeability that trap inward-driven summer humidity when built identically in Florida.
+- **PROOF:** Matt Risinger cited Building Science Corporation's climate-zone guides, explicitly warning that the exact same house wall assembly built for Minnesota will not work if built down in Florida. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
+
+### `ARCH-074` — moisture_failure_root_cause_triage (`PRIMARY`)
+- **DON'T:** NEVER treat wall moisture accumulation as a vapor-diffusion permeability failure before ruling out cavity air leakage and exterior bulk water intrusion.
+- **WHEN:** Investigating wet wall cavities, mold behind drywall, or designing moisture-safe wall retrofits in US residential construction.
+- **WHY:** Diffusion failure through standard drywall and permeable sheathing is rare and slow; nearly all real-world wall wetting stems from air leakage carrying indoor or outdoor humidity into cold cavities or from bulk liquid water bypassing exterior flashing and drainage planes—and adding an interior plastic sheet only traps that invading water inside.
+- **PROOF:** Matt Risinger's synthesis of Building Science Corp and Green Building Advisor guidance noted that the odds of a pure vapor-diffusion ("perm") failure in US walls are very low, with actual failures caused by cavity air leakage or exterior bulk water intrusion. ([source](https://www.youtube.com/watch?v=q8fOMBlfh3A))
 
 ### `ARCH-030` — architectural_acoustics (`ENCYC`)
 - **DON'T:** DO NOT leave hard sound-reflective surfaces untreated in speech-critical rooms or automatic-speech-recognition spaces when background noise is present.

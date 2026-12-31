@@ -1,9 +1,9 @@
-# Automotive Mechanics & NHTSA Recalls (`78` constraints)
+# Automotive Mechanics & NHTSA Recalls (`98` constraints)
 
 > Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (86)
 
 ### `AUTO-001` — accelerator_pedal_retention (`PRIMARY`)
 - **DON'T:** Do not attach an accelerator pedal pad in a manner that allows the pad to dislodge from the pedal under driver actuation forces.
@@ -292,6 +292,126 @@
 - **WHEN:** Servicing 2022-2023 Lucid Air vehicles after wiper arm nuts have loosened in operation.
 - **WHY:** Relative motion after nut loosening can damage mating wiper arm/drive parts; re-tightening a nut over damaged interfaces fails to restore reliable clamp load and allows repeat wiper failure.
 - **PROOF:** NHTSA Recall 23V521000 (Lucid recall SR-23-02-0): Remedy explicitly instructs Lucid Service Centers to inspect, tighten the wiper arm nuts, and replace damaged parts as necessary. ([source](https://www.nhtsa.gov/recalls?nhtsaId=23V521000))
+
+### `AUTO-079` — ignition_switch_detent_torque (`PRIMARY`)
+- **DON'T:** NEVER release or leave in service a steering-column ignition switch whose rotational torque performance falls below OEM detent specifications, nor assume a predecessor OEM bankruptcy shields post-bankruptcy conduct from punitive damages.
+- **WHEN:** When specifying, validating, or managing recall risk for mechanical ignition switches (e.g., 2003 Saturn Ion) across a corporate OEM bankruptcy restructuring.
+- **WHY:** Below-spec ignition switch torque allows the switch to unintentionally move out of position during operation, creating a potentially deadly crashworthiness defect, while claims grounded solely in the post-bankruptcy entity's own conduct expose the successor OEM to punitive damages and survive Rule 56 summary judgment.
+- **PROOF:** Fleck v. General Motors LLC (S.D.N.Y. Dec. 30, 2015), involving a May 28, 2014 crash in a 2003 Saturn Ion, New GM's Feb. 25, 2014 NHTSA safety recall notice on out-of-spec ignition switch torque performance, and Judge Furman almost entirely denying New GM's Rule 56 summary judgment motion. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-080` — srs_airbag_remarketing_inspection (`PRIMARY`)
+- **DON'T:** NEVER clear, auction, or resell a repossessed or previously wrecked vehicle based on intact exterior dash/wheel covers while an airbag warning light is illuminated without physically verifying active, connected airbag modules.
+- **WHEN:** When finance companies, OEMs, or auction channels intake and remarket repossessed or used passenger vehicles (such as a 1996 Ford Taurus) with prior collision history.
+- **WHY:** Prior owners can conceal prior deployments by stuffing a deployed driver airbag back into the steering wheel with duct tape and clamping the passenger cover onto the dash—leaving the driver airbag missing and passenger airbag electronically detached—so the airbags fail to deploy in a subsequent fatal tree impact despite years of an illuminated warning light.
+- **PROOF:** Russell v. Ford Motor Co., 960 So. 2d 495 (Miss. Ct. App. 2006), where a 1996 Ford Taurus deployed both airbags in a 1997 rear-end crash, had its airbags stuffed/taped and clamped by the prior owner who drove 4 years with the warning light on before FMCC repossessed and turned it over to Ford for auction, and then failed to deploy in a fatal Feb. 24, 2002 tree crash. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-081` — seatbelt_nonuse_evidentiary_bar (`PRIMARY`)
+- **DON'T:** DO NOT rely on a state mandatory seatbelt-use gag statute to exclude evidence of occupant seatbelt use or nonuse in a crashworthiness products liability suit alleging a defective restraint system.
+- **WHEN:** When litigating rollover and occupant-ejection crashworthiness claims over an allegedly defective seatbelt restraint system under state mandatory seatbelt laws such as Oklahoma 47 O.S. 1991 § 12-420.
+- **WHY:** Although 47 O.S. 1991 § 12-420 bars penalizing a person in a civil suit for choosing not to wear a seatbelt, the Oklahoma Supreme Court held it does not prohibit admitting seatbelt use or nonuse evidence in a manufacturer's products liability action centered on whether the seatbelt restraint itself was defective.
+- **PROOF:** Bishop v. Takata Corp., 12 P.3d 459, 2000 OK 71 (Okla. Sept. 26, 2000), arising from a fatal March 4, 1997 rollover and driver ejection in a 1991 Geo Metro, holding 47 O.S. 1991 § 12-420 does not bar seatbelt use/nonuse evidence in defective-seatbelt products liability claims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-082` — crashworthiness_expert_voir_dire (`PRIMARY`)
+- **DON'T:** DO NOT enter a vehicle crashworthiness trial with a sole structural-defect expert whose qualifications cannot withstand rigorous opposing voir dire on a motion in limine.
+- **WHEN:** When proving vehicle structural collapse or rollover injury causation (such as front-end collapse and rollover leg fractures in a forward-control 1961 Volkswagen Type II van) at jury trial.
+- **WHY:** If opposing counsel conducts voir dire and persuades the trial court to grant a motion in limine barring the plaintiff's designated expert from testifying, lay testimony alone cannot establish a manufacturing or design crashworthiness defect, causing the claim to collapse immediately on a defense motion for a directed verdict.
+- **PROOF:** Kitchens v. McKay (Ohio Ct. App. Dec. 31, 1987), arising from a June 26, 1981 collision and rollover of a 1961 Volkswagen Type II Transporter van causing broken left tibia and femur, where barring expert witness Nicholas Miller after voir dire left plaintiff unable to survive Volkswagen's directed verdict motion. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-083` — seatbelt_buckle_testing_disclosure (`PRIMARY`)
+- **DON'T:** NEVER attempt to salvage a challenged seatbelt-buckle unlatching opinion by running new physical tests or disclosing a new defect theory during or after the Daubert exclusion hearing.
+- **WHEN:** When litigating alleged design or manufacturing defects in pickup truck seatbelt buckles (e.g., inertial or crash-sequence unlatching during icy embankment, ditch, and turnover impacts) in federal court.
+- **WHY:** Courts will grant a motion to strike the belatedly disclosed opinion and supporting physical testing, exclude the original unsupported expert opinions under Rule 702, and enter summary judgment for the automaker due to lack of admissible defect causation evidence.
+- **PROOF:** Easterling v. Ford Motor Co. (N.D. Ala. Mar. 29, 2018), involving a Dec. 30, 2012 rollover of a 2003 Ford F-250 pickup, where the court granted Ford's motions to exclude expert Donald R. Phillips, P.E., strike his newly disclosed opinion and testing after the Jan. 30, 2018 hearing, and enter summary judgment for Ford. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-084` — uncommanded_airbag_spoliation (`PRIMARY`)
+- **DON'T:** NEVER lose, alter, or fail to preserve the vehicle and SRS hardware after an uncommanded, non-collision dual-airbag deployment during normal driving.
+- **WHEN:** When defending or investigating spontaneous front driver and passenger airbag deployments occurring without impact or prior visible damage (such as a 2000 Ford Ranger on public roads).
+- **WHY:** Failing to preserve the physical vehicle or restraint components after an unprovoked airbag deployment triggers a judicial grant of an adverse inference of spoliation in favor of the injured occupants and results in denial of the manufacturer's and dealer's motion for summary judgment.
+- **PROOF:** Tutein v. Ford Motor Co. (V.I. Super. Ct. Mar. 18, 2016), involving an unprovoked Nov. 2, 2008 dual-airbag deployment in a 2000 Ford Ranger on Highway 62, where the court denied Ford and Metro Motors' summary judgment motion and granted plaintiff's motion for an adverse inference of spoliation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-085` — rollover_glazing_retention_design (`PRIMARY`)
+- **DON'T:** NEVER design passenger-van window glazing retention systems that allow windows to pop out under single-vehicle rollover chassis torsion and lateral impact loads.
+- **WHEN:** When engineering perimeter window frames, seals, and glass retention systems for vans or minibuses susceptible to rollover during highway shoulder-recovery maneuvers.
+- **WHY:** Pop-out windows create catastrophic occupant ejection portals during a rollover: occupants who remain inside the cabin sustain only slight injuries, whereas occupants ejected through popped-out windows suffer fatal or severe trauma, establishing negligent-design crashworthiness liability for enhanced injuries.
+- **PROOF:** Seese v. Volkswagenwerk A.G. (3d Cir. Apr. 27, 1981), involving a July 18, 1975 rollover of a 1974 Volkswagen Type II Micro-bus in North Carolina where windows popped out, killing one ejected occupant and severely injuring three while the sole non-ejected occupant had slight injuries, affirming the negligent-design crashworthiness verdict. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-086` — crashworthiness_negligent_design_pleading (`PRIMARY`)
+- **DON'T:** DO NOT plead or rely solely on strict products liability when prosecuting an enhanced-injury automotive crashworthiness claim in a jurisdiction that does not recognize strict liability in tort.
+- **WHEN:** When litigating secondary-impact crashworthiness claims (e.g., defective component manufacture paired with negligent occupant-retention design) governed by North Carolina substantive law.
+- **WHY:** Because North Carolina law does not recognize a strict-liability cause of action, a jury finding of non-negligent manufacturing defect cannot sustain the judgment on appeal; the verdict survives only if negligent design causing significantly enhanced injury is independently proved.
+- **PROOF:** Seese v. Volkswagenwerk A.G. (3d Cir. Apr. 27, 1981), where the Third Circuit rejected strict liability under North Carolina law (despite a jury finding of a defectively, non-negligently manufactured ball cage) and affirmed the verdict solely on the negligent-design crashworthiness theory. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-087` — brake_failure_salvage_spoliation (`PRIMARY`)
+- **DON'T:** NEVER allow an insurer to sell a crash-involved vehicle for salvage before opposing inspection when alleging hydraulic brake master-cylinder failure, relying only on prior mechanic inspections and pedal photos.
+- **WHEN:** When prosecuting an automotive brake-failure defect claim (e.g., under AEMLD) against manufacturers, dealers, or oil-change/service providers after post-crash mechanic examination.
+- **WHY:** Even when two mechanics inspect the car eight days post-accident and counsel photographs the brake pedal depressed to the floorboard, allowing the insurer to salvage the vehicle destroys the master cylinder and car before defense inspection, leading the trial court to enter summary judgment for all defendants.
+- **PROOF:** Verchot v. General Motors Corp., 812 So. 2d 296 (Ala. 2001), involving a Feb. 22, 1997 crash of a 1991 Buick Park Avenue where two mechanics inspected the car 8 days later and counsel photographed the floor-depressed brake pedal, yet the trial court entered summary judgment for GM, dealers, and Quick Oil Change after plaintiff's insurer sold the car for salvage. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-088` — motorcycle_crashworthiness_duty (`PRIMARY`)
+- **DON'T:** DO NOT exempt motorcycles from crashworthiness design and secondary-impact passenger leg-protection duties on the premise that two-wheeled open vehicles lie outside automotive crashworthiness law.
+- **WHEN:** When designing motorcycle passenger ergonomics and impact-protection hardware, or seeking dismissal of crashworthiness claims in negligence, implied warranty, or strict liability.
+- **WHY:** Appellate precedent holds that the Larsen/Evancho crashworthiness doctrine applies equally to motorcycles and permits recovery under strict liability and breach of implied warranty as well as negligence when a lack of safety devices enhances collision injuries such as passenger leg loss.
+- **PROOF:** Nicolodi v. Harley-Davidson Motor Co., 370 So. 2d 68 (Fla. Dist. Ct. App. 1979), reversing dismissal of negligence, implied warranty, and strict liability counts where a motorcycle passenger lost a leg in a truck collision and alleged failure to provide passenger leg-protection safety devices. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-089` — manual_transmission_ignition_interlock (`PRIMARY`)
+- **DON'T:** NEVER rely on an engaged parking brake alone to hold a manual-transmission vehicle stationary while cranking the engine in first gear without a clutch starter interlock.
+- **WHEN:** When starting a manual-transmission automobile (such as a 1987 Volvo station wagon) not equipped with a clutch-depress starter interlock while the gearbox remains in first gear.
+- **WHY:** Without a starter interlock blocking ignition unless the clutch pedal is depressed, turning the key transmits cranking and engine torque through first gear with enough force to overcome the engaged parking brake, causing the vehicle to lurch forward unexpectedly.
+- **PROOF:** Reis v. Volvo Cars of North America, Inc. (N.Y. App. Div. 2010-05-04): Americo Silva turned the ignition key of a 1987 Volvo station wagon left in first gear with the parking brake 'on' and no clutch pedal depressed; the car lurched forward and crushed Manuel Reis's left leg. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-090` — outside_cabin_ignition_cranking (`PRIMARY`)
+- **DON'T:** NEVER crank a manual-transmission vehicle by reaching through an open side window from outside the cabin without depressing the clutch pedal or verifying neutral.
+- **WHEN:** When demonstrating or checking a running engine on an older manual-transmission vehicle that lacks a clutch-pedal starter interlock.
+- **WHY:** Actuating the ignition from beside the vehicle bypasses the seated driver posture that naturally enforces clutch depression and gear verification; if left in first gear, cranking immediately drives the vehicle forward before anyone outside can disengage the key or apply the brake.
+- **PROOF:** Reis v. Volvo Cars of North America, Inc. (N.Y. App. Div. 2010-05-04): Standing beside a 1987 Volvo station wagon, Silva reached through the open driver's window to turn the ignition key without applying the clutch while the car was in first gear, causing it to lurch forward. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-091` — open_hood_bystander_positioning (`PRIMARY`)
+- **DON'T:** NEVER stand directly in front of a vehicle's front bumper with the hood open while another person turns the ignition key to start the engine.
+- **WHEN:** When inspecting or observing an engine startup on a manual-transmission automobile without a verified neutral state or clutch starter interlock.
+- **WHY:** If the transmission is inadvertently in first gear and no starter interlock prevents cranking with the clutch released, engine startup lurches the car straight forward into the open-hood zone, pinning or crushing the observer's lower extremities before any evasive reaction is possible.
+- **PROOF:** Reis v. Volvo Cars of North America, Inc. (N.Y. App. Div. 2010-05-04): Manuel Reis stood in front of a 1987 Volvo station wagon with the hood open to watch the engine run; when Silva cranked the ignition in first gear without a starter interlock, the car lurched forward and crushed Reis's left leg. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-092` — oem_regulatory_compliance_ceiling (`PRIMARY`)
+- **DON'T:** NEVER omit a known manual-transmission safety interlock solely because no statute or regulation mandates it at manufacture or no prior injury complaints exist.
+- **WHEN:** When engineering or selling manual-transmission passenger vehicles exposed to strict-liability and negligence design-defect claims over unintended forward lurch.
+- **WHY:** Absence of statutory or regulatory mandates for starter interlocks and absence of prior complaint logs do not establish non-defectiveness as a matter of law; once a plaintiff's expert raises a triable defect issue, the manufacturer remains exposed to design-defect liability.
+- **PROOF:** Reis v. Volvo Cars of North America, Inc. (N.Y. App. Div. 2010-05-04): Despite no statutes or regulations requiring starter interlocks from manufacture through the 2002 accident and no prior complaints, Volvo and Ford failed to obtain dismissal of design-defect claims on the 1987 Volvo. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-093` — crashworthiness_summary_judgment_proof (`PRIMARY`)
+- **DON'T:** NEVER move for summary judgment dismissing an automotive design-defect claim without submitting an engineer or automotive expert affidavit attesting to the vehicle's safety.
+- **WHEN:** When an automaker or distributor seeks pretrial summary judgment on strict-liability or negligence design-defect counts contested by a plaintiff's technical expert.
+- **WHY:** Relying solely on an absence of prior incident complaints and an absence of statutory safety mandates constitutes sparse evidentiary support that cannot overcome a plaintiff expert's opposing affidavit, leaving a triable issue of fact that defeats summary judgment.
+- **PROOF:** Reis v. Volvo Cars of North America, Inc. (N.Y. App. Div. 2010-05-04): Appellate Division affirmed denial of summary judgment on design-defect claims because Volvo and Ford failed to submit an affidavit from an engineer or automotive expert attesting to the 1987 Volvo's safety. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-094` — heavy_vehicle_rear_underride_spacing (`PRIMARY`)
+- **DON'T:** NEVER follow closely behind a school bus in a low-slung passenger car without leaving stopping distance for abrupt cross-traffic collision deceleration.
+- **WHEN:** When driving a compact passenger vehicle (such as a 2009 Kia Rio) directly behind a school bus in an outer traffic lane adjacent to unsignalized driveways.
+- **WHY:** When the lead school bus strikes a crossing vehicle, it decelerates violently while its elevated rear chassis allows a closely trailing passenger car to run into and partially underneath the bus, causing airbag and seatbelt burns plus shoulder, neck, and back injuries.
+- **PROOF:** Harbin v. Ward (La. Ct. App. 2014-05-29): After a Livingston Parish school bus collided with a crossing vehicle on South Range Avenue, Leah Harbin's trailing 2009 Kia Rio ran into and partially underneath the school bus, causing airbag/seatbelt burns and shoulder, back, and neck trauma. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-095` — unsignalized_multilane_left_turn (`PRIMARY`)
+- **DON'T:** NEVER enter the third lane of an unsignalized three-lane oncoming roadway during a driveway left turn without confirming the far lane is clear of heavy transit vehicles.
+- **WHEN:** When exiting a roadside commercial driveway (such as a gas station) across three lanes of opposing traffic with no traffic control lights or signs.
+- **WHY:** Clearing the first two oncoming lanes creates false progression confidence while masking or delaying observation of the third lane; entering the third lane without seeing an oncoming school bus triggers a broadside collision and secondary rear-end underride pileup.
+- **PROOF:** Harbin v. Ward (La. Ct. App. 2014-05-29): Gertrude Ward exited a gas station to turn left across three southbound lanes without lights or signs, traversed two lanes, entered the third lane without seeing a school bus, was struck on the side, and was assessed 75% fault. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-096` — sudden_emergency_comparative_fault (`PRIMARY`)
+- **DON'T:** NEVER assume the Sudden Emergency Doctrine shields a trailing motorist from comparative fault after rear-ending a lead vehicle involved in a cross-traffic collision.
+- **WHEN:** When a following vehicle collides with the rear of a lead vehicle (such as a school bus) immediately after the lead vehicle strikes an unexpected crossing car.
+- **WHY:** Even where an unsignalized crossing driver creates a sudden roadway hazard with little or no reaction time, appellate review can reject 100% Sudden Emergency exoneration and assign substantial comparative fault (25%) to the trailing driver who failed to avoid rear-ending the bus.
+- **PROOF:** Harbin v. Ward (La. Ct. App. 2014-05-29): Although the trial court applied the Sudden Emergency Doctrine to assign 100% fault to the crossing driver, the Louisiana Court of Appeal amended the judgment to allocate 25% fault to trailing driver Leah Harbin. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-097` — cab_forward_frontal_crush_zone (`PRIMARY`)
+- **DON'T:** NEVER mount elevated foot controls directly behind the front bumper on a cab-forward truck chassis where the operator's feet sit roughly 11 inches from the leading edge.
+- **WHEN:** When designing or manufacturing a low-entry cab-and-chassis vocational truck (such as a garbage truck) with the occupant cab positioned forward of the front wheels.
+- **WHY:** Locating elevated brake and accelerator pedals on the cab floor directly behind the front bumper leaves only ~11 inches between the driver's feet and the front exterior of the truck, leaving virtually no structural crush distance to protect lower extremities in frontal impacts.
+- **PROOF:** Jackson v. Warrum, 535 N.E.2d 1207 (Ind. Ct. App. 1989): Crane Carrier Co.'s low-entry garbage truck cab sat forward of the front wheels with elevated foot controls directly behind the front bumper, placing the driver's feet approximately 11 inches from the front of the truck. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `AUTO-098` — vocational_chassis_ergonomic_tradeoff (`PRIMARY`)
+- **DON'T:** NEVER drop a cab-forward truck floor to 16 inches for step-free entry ahead of the front axle while mid-mounting the engine if it pushes foot controls into the bumper plane.
+- **WHEN:** When packaging a low-entry refuse truck cab-and-chassis with a rear garbage packer box behind a mid-cab engine placed between and behind the driver and passenger seats.
+- **WHY:** Removing the outside entry step via a 16-inch cab floor forward of the front wheels and placing the engine behind/between the seats compresses operator legroom toward the nose, forcing elevated foot pedals directly behind the front bumper and exposing the feet at 11 inches from impact.
+- **PROOF:** Jackson v. Warrum, 535 N.E.2d 1207 (Ind. Ct. App. 1989): Crane Carrier Co.'s 1978/1981 low-entry refuse chassis achieved step-free 16-inch entry ahead of the front wheels with the engine between/behind seats, resulting in elevated pedals 11 inches behind the truck's front face. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `AUTO-005` — automotive_recall_governance (`ENCYC`)
 - **DON'T:** NEVER withhold or delay a safety recall once engineering or internal records reveal a motion-critical defect such as inadvertent engine shutoff and airbag disablement.

@@ -1,9 +1,87 @@
-# Writing, Storytelling & Craft (`58` constraints)
+# Writing, Storytelling & Craft (`102` constraints)
 
 > Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (2)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (15)
+
+### `CRAFT-072` — comic_character_rights (`PRIMARY`)
+- **DON'T:** NEVER pitch self-developed comic characters and accept flat per-page fees or narrow print royalties without a written contract defining derivative and film rights.
+- **WHEN:** When a freelance artist creates or pitches original comic-strip characters to a publisher that initially pays per-page rates or limited issue royalties.
+- **WHY:** Flat page-rate compensation ($23/page) and temporary comic-book royalties (5% for 1966-1969) leave character ownership and lucrative non-print commercialization (such as motion pictures) contested, triggering federal litigation, remand disputes, and summary judgment motions decades later when the publisher expands into film.
+- **PROOF:** DeCarlo v. Archie Comic Publications, Inc., 127 F. Supp. 2d 497 (S.D.N.Y. 2001) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-073` — copyright_first_sale_bundling (`PRIMARY`)
+- **DON'T:** DO NOT rely on copyright infringement claims or a "premium-only" license restriction to stop third-party retailers from unbundling and reselling authorized physical copies.
+- **WHEN:** When a copyright proprietor licenses a company to press physical copies (such as LP records) solely for bundled promotional sale with another product and those copies reach downstream retailers.
+- **WHY:** Under 17 U.S.C. § 1, once the copyright proprietor has sold or disposed of authorized individual copies, copyright law grants no further control over their use or disposition; a downstream buyer who unbundles and resells those copies without making new copies is not liable for copyright infringement, leaving an unpleaded contract claim against the licensee as the only avenue.
+- **PROOF:** Burke & Van Heusen, Inc. v. Arrow Drug, Inc., 233 F. Supp. 881 (E.D. Pa. 1964) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-074` — publishing_advances_and_royalties (`PRIMARY`)
+- **DON'T:** DO NOT assume a book publisher can recover an unearned cash advance in court if a contracted manuscript is never published, nor that an author can win extra backlist royalties without strict contractual proof.
+- **WHEN:** When a publisher pays a large advance ($50,000) against future sales of a book that goes unpublished, or an author counterclaims for additional royalties on a prior published title.
+- **WHY:** Litigation over creative responsibility and advance recovery on an unpublished manuscript fails to guarantee clawback, and backlist royalty counterclaims fail equally without supporting contractual entitlement—both Doubleday's $50,000 advance-recovery suit and Tony Curtis's royalty counterclaims were dismissed after a six-day bench trial.
+- **PROOF:** Doubleday & Co., Inc. v. Curtis, 599 F. Supp. 779 (S.D.N.Y. 1984) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-075` — manuscript_submission_control (`PRIMARY`)
+- **DON'T:** NEVER submit a multi-story manuscript batch to a book publisher without forbidding duplicate retention of unselected stories upon physical return.
+- **WHEN:** When an author sends multiple short-story manuscripts (e.g., 28 stories) to a publisher that publishes only a subset and the author later switches to a competing house.
+- **WHY:** A publisher that typewrites copies of all 28 submitted manuscripts before publishing only 12 can retain the internal typewritten duplicates after returning the physical originals, and later attempt to publish the remaining stories—especially when they feature a popular recurring character like Anne Shirley—forcing the author into equity court for an injunction and accounting of profits.
+- **PROOF:** MacDonald v. Page Co., Massachusetts Supreme Judicial Court (1925) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-076` — screenwriting_credit_protection (`PRIMARY`)
+- **DON'T:** NEVER grant a film studio a story option or enter a studio adaptation contract without an explicit contractual guarantee preserving your screen credit if collaborators are hired.
+- **WHEN:** When a writer submits an original story synopsis, grants a purchase option ($1,000), and works as a hired writer before the studio hires an outside novelist to collaborate on the adaptation.
+- **WHY:** Once the studio exercises its option to purchase the underlying story rights and hires a collaborator to co-adapt the screenplay, the absence of an explicit credit-protection clause allows the studio to release the film nationwide with exclusive screen credit given solely to the collaborator, forcing the original writer to oppose a Rule 56 summary judgment dismissal.
+- **PROOF:** Harris v. Twentieth Century Fox Film Corp., 43 F. Supp. 119 (S.D.N.Y. 1942) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-077` — studio_script_submission_hygiene (`PRIMARY`)
+- **DON'T:** NEVER retain an unoptioned screenplay or circulate internal mimeographed synopsis reviews across a studio lot after declining to exercise a purchase option.
+- **WHEN:** When a studio contracts for a short purchase option on an original story (where non-exercise leaves the studio with no right, title, or interest) and lets the option expire.
+- **WHY:** Retaining both the untitled synopsis and the 20,000-word script in studio files while making an employee's mimeographed synopsis review available to all writers and producers on the lot creates lot-wide access evidence that exposes the studio to a jury plagiarism verdict and damages award for unauthorized use of literary property.
+- **PROOF:** Burtis v. Universal Pictures Co., Inc., 40 Cal. 2d 823 (Cal. 1953) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-078` — periodical_remainder_destruction (`PRIMARY`)
+- **DON'T:** DO NOT allow wholesalers to sell cover-removed returned comics or periodicals to waste-paper dealers intact if you intend to prevent secondhand reading-market resale.
+- **WHEN:** When a comic or periodical publisher grants wholesalers full credit for unsold dated issues on return and relies on printed magazine legends prohibiting non-authorized resale.
+- **WHY:** A secondhand dealer who purchases cover-removed comics from waste-paper dealers cannot be enjoined from reselling them as reading material: the Third Circuit affirmed denial of injunctive relief across all six pleaded theories—conversion of literary property, trademark infringement, copyright infringement, unfair competition, violation of the printed legend, and invasion of privacy.
+- **PROOF:** Independent News Co., Inc., National Comics Publications, Inc., Superman, Inc. v. Harry Williams, 293 F.2d 510 (3d Cir. 1961) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-079` — royalty_assignment_standing (`PRIMARY`)
+- **DON'T:** NEVER assign all copyright ownership in a creative work to a publisher in exchange for royalties while leaving copyright registration solely to the publisher if you expect to sue infringers yourself.
+- **WHEN:** When an author or composer assigns rights in a musical or literary work to a publisher in exchange for royalties and the publisher files the copyright registration.
+- **WHY:** Assigning underlying ownership rights in exchange for a royalty stream deprives the creator or their estate of clear legal title, creating a threshold Copyright Act standing barrier when the author or estate later attempts to sue third-party infringers by relying on the registration filed by the publisher.
+- **PROOF:** Ronald Louis Smith, Jr. v. Harry Wayne Casey, No. 13-12351 (11th Cir. 2014) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-080` — author_ip_tax_assignment (`PRIMARY`)
+- **DON'T:** NEVER assign a fractional ownership interest in a literary work to a spouse to split royalty income without an arm's-length contractual bargain.
+- **WHEN:** When an author executes a written assignment transferring a one-half ownership interest in a novel (e.g., Drums of Fu Manchu) to a spouse.
+- **WHY:** The transfer is treated as an anticipatory assignment of income—failing to shift income tax liability away from the author on the book's royalties—and simultaneously remains subject to federal gift tax on the transferred interest, producing both full income taxation and gift tax exposure.
+- **PROOF:** Rohmer v. Commissioner (U.S. Tax Court, 1954), citing Sax Rohmer, 14 T.C. 1467 (1950) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-081` — spousal_collaboration_tax_trap (`PRIMARY`)
+- **DON'T:** NEVER rely on a spouse's informal editorial, research, or secretarial help as retroactive consideration for an IP assignment unless a contemporaneous contract expressly requires those services.
+- **WHEN:** When an author assigns a literary property interest to a spouse who assisted with writing the book and later claims those services offset federal gift tax.
+- **WHY:** Nothing counts as legal consideration unless bargained for and intended as such by both parties; when the written IP assignment omits any contractual requirement that the spouse perform services, the Tax Court treats the spouse's help as gratuitous aid in a partner's profession and taxes the assignment as a gift.
+- **PROOF:** Rohmer v. Commissioner (U.S. Tax Court, 1954) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-082` — international_film_copyright_exhaustion (`PRIMARY`)
+- **DON'T:** NEVER sell physical film prints openly in foreign markets with only an invoice export restriction while leaving the work uncopyrighted in both the sale and target countries.
+- **WHEN:** When a producer creates positive film prints from an uncopyrighted scenario and sells them openly across foreign dealers with only a bill-rendered stipulation banning export or foreign resale.
+- **WHY:** Third-party purchasers who buy a print from a foreign dealer without notice of the invoice restriction—after verifying no copyright exists in the importing country—import and exhibit the print, precipitating federal copyright litigation even after the producer later registers the photoplay in the US as a work "not reproduced in copies for sale."
+- **PROOF:** Universal Film Mfg. Co. v. Copperman, Second Circuit (1914) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-083` — editorial_commissioning_authority (`PRIMARY`)
+- **DON'T:** NEVER boast in a public promotional prospectus that an editor-in-chief has "untrammeled choice" in selecting authors while privately denying the editor authority to bind the publisher to pay them.
+- **WHEN:** When a publishing house hires a series editor-in-chief under a written contract and issues marketing copy advertising the editor's complete autonomy over author selection.
+- **WHY:** Publicly announcing that the editor-in-chief has untrammeled authority to select authors backs up the editor's oral engagements of writers on the publisher's behalf; once manuscripts are delivered and partially typeset or plated, the publisher faces direct assumpsit lawsuits for author fees despite asserting no contractual privity.
+- **PROOF:** Buchholtz v. Barrie, Superior Court of Pennsylvania (1908) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-084` — author_commissioning_contracts (`PRIMARY`)
+- **DON'T:** NEVER research, write, and deliver completed book manuscripts under an oral agreement with an editor-in-chief without a direct written payment contract from the publishing house.
+- **WHEN:** When an external series editor orally commissions an author to write full-length volumes and promises that the publishing house will pay for the work.
+- **WHY:** Even after the author delivers two completed book manuscripts and the publisher sets type and plates part of the first volume, the publisher can deny any contractual relationship with the author, forcing the author to litigate through appellate court just to recover a $600 writing fee.
+- **PROOF:** Buchholtz v. Barrie, Superior Court of Pennsylvania (1908) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `CRAFT-001` — audio_mastering_analog (`ENCYC`)
 - **DON'T:** NEVER master analog physical releases with peak audio levels exceeding the electronic and mechanical limits of consumer playback chains.
@@ -17,7 +95,7 @@
 - **WHY:** Because digital formats enforce a hard peak ceiling, driving perceived loudness higher with high-ratio DSP compression crushes dynamic range and causes waveform clipping and audible distortion, sacrificing sound quality and listener enjoyment.
 - **PROOF:** 1990s+ digital Compact Disc releases dubbed "victims of the loudness war" by fans and music press due to brickwalling, clipping, and audible distortion. ([source](https://en.wikipedia.org/wiki/Loudness_war))
 
-## Tier A — Empirical Failure Modes & Postmortems (12)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `CRAFT-004` — editorial_feedback_and_voice (`PRIMARY`)
 - **DON'T:** DO NOT rewrite a cross-gender character's voice solely on unblinded "sounds written by a man/woman" critiques without running an anonymous or pen-name blind test.
@@ -85,13 +163,187 @@
 - **WHY:** Any author can manufacture surprise by killing the hero with a random heart attack, but an ending without seeded tragic flaws or an established capricious universe violates thematic coherence and feels like unearned nihilism rather than an earned tragedy.
 - **PROOF:** Writing.SE thread 'Plot twist where the antagonist wins' contrasting arbitrary shock defeats against tragedies (Oedipus Rex, Hamlet, Watchmen) and capricious-world satires (Catch-22) that seed inevitability from chapter one. ([source](https://writing.stackexchange.com/questions/45368/plot-twist-where-the-antagonist-wins))
 
+### `CRAFT-059` — neural_plot_planning (`PRIMARY`)
+- **DON'T:** NEVER train or run a neural story generator as a direct input-to-prose mapping without an explicit natural-language outline latent variable.
+- **WHEN:** When building automated narrative generation pipelines that must turn short prompts or inputs into coherent multi-sentence stories.
+- **WHY:** Without a high-level natural-language outline bridging input and surface text, the generator entangles local phrasing with global plot progression, causing narrative drift and poor explainability.
+- **PROOF:** Paper "Learning to Predict Explainable Plots for Neural Story Generation" demonstrates that modeling a human-explainable natural-language outline as a latent variable yields significant improvements over direct baselines in both automatic and human evaluations. ([source](http://arxiv.org/abs/1912.02395v2))
+
+### `CRAFT-060` — latent_outline_supervision (`PRIMARY`)
+- **DON'T:** DO NOT leave latent plot variables unsupervised during neural story model training without an external summarization signal guiding outline extraction.
+- **WHEN:** When training latent-variable story generation models from raw story datasets that lack explicit human-authored plot annotations.
+- **WHY:** Unconstrained latent variables fail to align with interpretable human-readable story arcs, whereas an external summarization model anchors the latent variable to genuine high-level plot summaries extracted from training stories.
+- **PROOF:** Paper "Learning to Predict Explainable Plots for Neural Story Generation" uses an external summarization model to guide the latent variable model in learning explainable outlines from training data, outperforming state-of-the-art methods. ([source](http://arxiv.org/abs/1912.02395v2))
+
+### `CRAFT-061` — dynamic_storyline_state (`PRIMARY`)
+- **DON'T:** NEVER decouple plot planning into a static pre-generation step instead of continuously interacting with a dynamic storyline and narrative entity knowledge graph during drafting.
+- **WHEN:** When generating multi-event stories where characters, relationships, and world states must remain logically consistent across the narrative.
+- **WHY:** Static one-shot plans cannot reconcile new entities or state changes introduced during prose realization, creating logical contradictions and broken narrative cohesion unless storyline tracking and entity knowledge graphs co-evolve with generation.
+- **PROOF:** Paper "STORYTELLER: An Enhanced Plot-Planning Framework for Coherent and Cohesive Story Generation" integrates dynamic STORYLINE and narrative entity knowledge graph (NEKG) modules during generation, achieving an 84.33% average human preference win rate. ([source](http://arxiv.org/abs/2506.02347v1))
+
+### `CRAFT-062` — plot_event_representation (`PRIMARY`)
+- **DON'T:** DO NOT encode plot-planning nodes as ungrounded free-form fragments instead of linguistically grounded Subject-Verb-Object (SVO) triplets.
+- **WHEN:** When structuring intermediate plot graphs or event nodes for automated narrative planning and scene-to-scene sequencing.
+- **WHY:** Free-form plot snippets blur who acts on whom and weaken causal chaining between scenes, whereas linguistically grounded SVO triplets explicitly capture core story events and enforce consistent logical flow.
+- **PROOF:** Paper "STORYTELLER: An Enhanced Plot-Planning Framework for Coherent and Cohesive Story Generation" grounds plot nodes in Subject-Verb-Object (SVO) triplets to maintain event structure, substantially outperforming prior methods in coherence, engagement, and relevance. ([source](http://arxiv.org/abs/2506.02347v1))
+
+### `CRAFT-063` — long_form_story_critique (`PRIMARY`)
+- **DON'T:** NEVER optimize long-form LLM story planning and drafting pipelines exclusively for narrative coherence while neglecting creativity and prose expressiveness.
+- **WHEN:** When generating multi-thousand-word creative fiction with Large Language Models using plan-then-write architectures.
+- **WHY:** Coherence-only planning produces predictable, formulaic plots and dry surface realization that fail to captivate readers, sacrificing the creative novelty and expressive style required for engaging long-form fiction.
+- **PROOF:** Paper "Collective Critics for Creative Story Generation" shows existing coherence-focused frameworks overlook creativity and expressiveness, whereas CritiCS significantly raises both creativity and reader engagement without losing coherence. ([source](http://arxiv.org/abs/2410.02428v1))
+
+### `CRAFT-064` — multi_stage_story_revision (`PRIMARY`)
+- **DON'T:** DO NOT apply multi-round LLM editorial critique solely to the final prose draft while skipping collective iterative revision of the story plan itself.
+- **WHEN:** When orchestrating collaborative or multi-agent revision loops for multi-thousand-word story generation.
+- **WHY:** Prose-level polishing cannot rescue an uninspired or structurally flat outline; separating collective multi-critic and leader refinement into both a plan-refining stage (CrPlan) and a story-generation stage (CrText) is necessary to elevate both plot creativity and prose expressiveness.
+- **PROOF:** Paper "Collective Critics for Creative Story Generation" splits collective multi-critic revision into CrPlan and CrText stages over multiple rounds, yielding significant human-evaluated gains in story creativity, engagement, and coherence. ([source](http://arxiv.org/abs/2410.02428v1))
+
+### `CRAFT-065` — story_evaluation_benchmarks (`PRIMARY`)
+- **DON'T:** NEVER synthesize negative training examples for learned story evaluators by applying heuristic text-level perturbations (repetition, contradiction, or irrelevance) directly to plausible stories.
+- **WHEN:** When building training datasets for learnable automatic evaluation metrics that must score open-domain story plausibility.
+- **WHY:** Heuristic surface edits produce unnatural phrasing and oversimplified failure artifacts, teaching classifiers to detect crude synthetic text corruption rather than genuine narrative implausibility in grammatical machine-generated stories.
+- **PROOF:** Paper "Plot-guided Adversarial Example Construction for Evaluating Open-domain Story Generation" shows heuristic text-level manipulations are unnatural and oversimplified, whereas manipulating structured plots preserves sentence grammaticality and naturalness. ([source](http://arxiv.org/abs/2104.05801v2))
+
+### `CRAFT-066` — adversarial_narrative_filtering (`PRIMARY`)
+- **DON'T:** DO NOT train story quality classifiers on raw plot-perturbed implausible stories without running adversarial filtering to remove easily spotted artifacts.
+- **WHEN:** When generating synthetic implausible stories from structured plot manipulations to train or benchmark narrative evaluation metrics.
+- **WHY:** Unfiltered plot-generated negatives still contain giveaway distributional shortcuts that let evaluators cheat; applying adversarial filtering selects nuanced, hard-to-distinguish implausible stories that yield stronger correlation with human judgments.
+- **PROOF:** Paper "Plot-guided Adversarial Example Construction for Evaluating Open-domain Story Generation" applies SWAG-style adversarial filtering on top of plot-guided generation, achieving remarkably higher correlation with human judgments than baselines. ([source](http://arxiv.org/abs/2104.05801v2))
+
+### `CRAFT-067` — visual_chart_interpretability (`PRIMARY`)
+- **DON'T:** NEVER publish explanatory shape plots with excessive local maxima and minima (kinks) when the visual goal is human interpretability and low cognitive effort.
+- **WHEN:** When designing or rendering Generalized Additive Model (GAM) shape plots or functional curve visualizations for human readers.
+- **WHY:** Each additional local extremum forces visual tracking and mental integration across direction reversals, with the number of kinks alone explaining 86.4% of the variance in users' perceived cognitive load ratings and directly degrading interpretability.
+- **PROOF:** Paper "Quantifying Visual Properties of GAM Shape Plots: Impact on Perceived Cognitive Load and Interpretability" tested 144 plots across 57 participants and found the number-of-kinks metric explains 86.4% of cognitive load rating variance. ([source](http://arxiv.org/abs/2409.16870v1))
+
+### `CRAFT-068` — headline_framing_cognition (`PRIMARY`)
+- **DON'T:** DO NOT assume that presenting true claims or belief-consistent framing uniformly lowers reader cognitive load across editorial and fact-checking headlines.
+- **WHEN:** When writing or presenting news headlines and fact-checking evidence that interact with readers' prior beliefs.
+- **WHY:** Reader mental effort flips asymmetrically with claim veracity and belief alignment: true claims impose higher cognitive load when paired with incorrect evidence contradicting prior beliefs, while false claims impose higher cognitive load when paired with correct evidence aligning with prior beliefs.
+- **PROOF:** Paper "True or false? Cognitive load when reading COVID-19 news headlines: an eye-tracking study" (N=40 within-subject eye-tracking experiment) established this asymmetric cognitive load interaction between claim truth, evidence accuracy, and prior beliefs. ([source](http://arxiv.org/abs/2302.08597v1))
+
+### `CRAFT-069` — persuasion_load_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER treat cognitive load measured during headline reading as a proxy for whether a reader will update their beliefs after reading the claim.
+- **WHEN:** When evaluating persuasive headlines, misinformation interventions, or fact-checking copy using reader effort or fluency metrics.
+- **WHY:** Mental effort expended while processing a headline reflects immediate evidence-belief friction rather than downstream belief revision; empirical eye-tracking showed no significant relationship between headline cognitive load and subsequent belief change.
+- **PROOF:** Paper "True or false? Cognitive load when reading COVID-19 news headlines: an eye-tracking study" (N=40) found changing beliefs after examining a claim had no significant relationship with cognitive load during headline reading. ([source](http://arxiv.org/abs/2302.08597v1))
+
+### `CRAFT-070` — document_layout_localization (`PRIMARY`)
+- **DON'T:** NEVER treat document readability or cognitive load as a fixed scalar property of prose wording or taxonomy alone without accounting for evidence localization and table reconstruction.
+- **WHEN:** When authoring, formatting, or benchmarking complex structured documents (such as HTML/XBRL disclosures) consumed by AI intermediaries or readers.
+- **WHY:** Processing load depends jointly on content, representation interface, reader, and task stage; failing to preserve clean table structure and localizable evidence causes grounded numerical accuracy to collapse from 99.5% under localized text (99.6% oracle XBRL) down to 47.2% under BM25 HTML.
+- **PROOF:** Paper "Cognitive Load and Information Processing in Financial Markets: Theory and Evidence from Disclosure Complexity" (432 questions x 12 interfaces x 6 models = 31,104 responses) showed the XBRL-HTML gap stems primarily from evidence localization and table reconstruction. ([source](http://arxiv.org/abs/2507.07037v2))
+
+### `CRAFT-071` — human_vs_machine_readability (`PRIMARY`)
+- **DON'T:** DO NOT equate low human-facing reading burden (brevity) with high machine accessibility or assume longer documents are less structured.
+- **WHEN:** When designing dual-audience documents or evaluating complexity in large technical and regulatory corpora.
+- **WHY:** Human reading load and machine-readable coverage diverge systematically in real corpora: large issuers produce significantly longer reports that increase human reading volume while simultaneously supplying richer structured machine-accessible coverage.
+- **PROOF:** Paper "Cognitive Load and Information Processing in Financial Markets: Theory and Evidence from Disclosure Complexity" analyzed a census of 207,684 SEC filings and proved human-facing burden and machine accessibility are distinct dimensions. ([source](http://arxiv.org/abs/2507.07037v2))
+
+### `CRAFT-085` — dialogue_exposition (`PRIMARY`)
+- **DON'T:** DO NOT pair exposition-seeking questions in dialogue with direct, literal, on-the-nose answers ("Why are you wearing that?" -> "Because I want to.").
+- **WHEN:** When revealing backstory, stakes, or setting rules (such as an informal dress code) through short-story or novel dialogue.
+- **WHY:** Direct question-and-answer matching collapses conversation into a mechanical interrogation, inflates word count with redundant filler, and strips subtext by depriving readers of inferential gaps to fill via leapfrogging or internal thought.
+- **PROOF:** writing.SE question #40775 ("How to avoid turning dialogue into Q&A session?") contrasts literal "Why are you wearing that?" / "I'm wearing it because I want to" exchanges against leapfrogged replies and internal funeral context. ([source](https://writing.stackexchange.com/questions/40775/how-to-avoid-turning-dialogue-into-qa-session))
+
+### `CRAFT-086` — translation_convention (`PRIMARY`)
+- **DON'T:** DO NOT write full dialogue scenes in a non-English local language (with or without inline English translations) in an English-language manuscript.
+- **WHEN:** When writing an English-language story set in a non-English-speaking country whose characters speak their native language in-universe.
+- **WHY:** Monolingual English readers perceive extended foreign text as incomprehensible noise—and non-Latin scripts as silent visual clutter—severing comprehension and failing to reproduce the characters' lived experience of understanding one another.
+- **PROOF:** writing.SE question #43367 cites Ernest Hemingway's "For Whom the Bell Tolls" (Spanish setting written in English) and Shakespeare's "Romeo and Juliet" (Italian setting written in English), noting Tolstoy's "War and Peace" as a rare exception. ([source](https://writing.stackexchange.com/questions/43367/my-story-is-written-in-english-but-is-set-in-my-home-country-what-language-sho))
+
+### `CRAFT-087` — character_intelligence_portrayal (`PRIMARY`)
+- **DON'T:** DO NOT signal intelligence primarily through complex vocabulary, nor portray a smart second-language novice solely through broken grammar and generic gestures.
+- **WHEN:** When writing an intelligent character who lacks fluency in the POV character's language and cannot rely on articulate speech.
+- **WHY:** Real experts adapt vocabulary downward for comprehension rather than lecturing with thesaurus words, while confining a non-fluent speaker to disconnected fragments and gestures makes the reader perceive them as unintelligent unless shown solving concrete problems.
+- **PROOF:** writing.SE question #37263 ("How to write dialogue for someone who is intelligent but barely speaks the language?") contrasts broken-grammar pitfalls against a university professor's observation and a whiteboard Stokes-integral transformation scene. ([source](https://writing.stackexchange.com/questions/37263/how-to-write-dialogue-for-someone-who-is-intelligent-but-barely-speaks-the-langu))
+
+### `CRAFT-088` — dialogue_action_beats (`PRIMARY`)
+- **DON'T:** NEVER open or punctuate every dialogue paragraph with mechanical physical stage directions ("Character smiled", "Character nodded").
+- **WHEN:** When drafting multi-turn prose dialogue scenes while picturing the interaction like a film or stage play.
+- **WHY:** Unlike film, which displays background and foreground simultaneously in a single shot, prose has only a sequential foreground; constant micro-gestures exhaust the reader and override the scene-setting held in reader memory.
+- **PROOF:** writing.SE question #31137 diagnoses the repetitive "Colin smiled. ... Colin nodded." tick as treating a novel like a movie script rather than letting prose rely on suggestion and reader memory. ([source](https://writing.stackexchange.com/questions/31137/how-to-avoid-constantly-starting-paragraphs-with-the-character-did-this-the-c))
+
+### `CRAFT-089` — dialect_and_colloquialisms (`PRIMARY`)
+- **DON'T:** DO NOT embed dense, non-standard grammatical colloquialisms in the narrator's voice or uncontextualized dialogue without out-group beta testing.
+- **WHEN:** When writing regional dialects featuring unfamiliar grammatical forms (such as "amn't", "yous", or "usen't to") for an international readership.
+- **WHY:** Unfamiliar grammatical alterations register to out-group readers as distracting authorial errors or hostility rather than flavor, pulling attention away from the story's core message and making readers uncomfortable.
+- **PROOF:** writing.SE question #33837 documents a reviewer reacting to "yous" with "yous is not a word you absolute nutcase" and contrasts Zora Neale Hurston's "Their Eyes Were Watching God" narrator dialect with "Schindler's List" using standard English. ([source](https://writing.stackexchange.com/questions/33837/using-colloquialisms-the-reader-may-not-be-familiar-with))
+
+### `CRAFT-090` — dialogue_pause_formatting (`PRIMARY`)
+- **DON'T:** NEVER place two unattributed quoted paragraphs back-to-back to indicate a pause between utterances by the same speaker.
+- **WHEN:** When a single character speaks, pauses for silence or room reaction, and then resumes speaking in the next line.
+- **WHY:** Paragraph breaks between standalone quotation blocks universally signal a speaker change to the reader; omitting an intervening action beat, silence cue, or thought causes the reader to misattribute the resumed line to another character.
+- **PROOF:** writing.SE question #46492 ("How do we handle pauses in a dialogue?") shows how back-to-back quotes from Bryce confuse attribution unless broken up by action/silence beats ("Bryce waited for somebody to answer..."). ([source](https://writing.stackexchange.com/questions/46492/how-do-we-handle-pauses-in-a-dialogue))
+
+### `CRAFT-091` — foreign_language_insertion (`PRIMARY`)
+- **DON'T:** DO NOT sustain more than one or two consecutive exchanges in a foreign language inside an otherwise English-language scene.
+- **WHEN:** When characters converse in a foreign language in a manuscript whose primary narrative language is English.
+- **WHY:** Beyond one or two brief contextual or translated phrases, foreign-language turns stall reading flow and lock out readers who do not speak the language; a simple speech tag or narrative summary conveys the linguistic barrier without dead text.
+- **PROOF:** writing.SE question #1742 ("What's the best way to show a foreign language in a manuscript?") limits foreign quotes to 1-2 brief italicized lines (with context or translation) before switching to tags like "she said in French" or summary. ([source](https://writing.stackexchange.com/questions/1742/whats-the-best-way-to-show-a-foreign-language-in-a-manuscript))
+
+### `CRAFT-092` — emotional_subtext (`PRIMARY`)
+- **DON'T:** DO NOT let emotionally distressed characters state their exact feelings, motives, and grievances with articulate clarity in high-conflict dialogue.
+- **WHEN:** When writing tense, emotionally charged confrontations where characters face trauma, betrayal, or sudden crisis.
+- **WHY:** Ordinary humans under acute stress do not speak like prepared orators; on-the-nose clarity erases subtext and reads as artificial melodrama instead of realistic hesitation, self-interruption, deflection, and talking around the wound.
+- **PROOF:** writing.SE question #43101 flags "You turned me into a monster, how could you do that to me?" / "It was the only choice!" as cringy on-the-nose dialogue that lacks deflection (e.g., complaining about not being able to go out in public). ([source](https://writing.stackexchange.com/questions/43101/how-do-we-objectively-assess-if-a-dialogue-sounds-unnatural-or-cringy))
+
+### `CRAFT-093` — dialogue_typography (`PRIMARY`)
+- **DON'T:** NEVER format extended inhuman or disembodied dialogue in raw ALL CAPS or rely on explicit font-size changes in web and e-reader manuscripts.
+- **WHEN:** When typographically distinguishing a god's or non-human entity's voice from mortal dialogue in online or e-book prose.
+- **WHY:** Long blocks of raw ALL CAPS severely degrade reading legibility compared to small caps, while explicit font-size shifts and custom fonts break or clash unpredictably across e-readers and browsers that allow user text-scaling.
+- **PROOF:** writing.SE question #47729 cites Terry Pratchett's use of small caps (not raw all caps) for Death and bold/custom fonts in "Feet of Clay" and "The Amazing Maurice", while warning against font-size hacks on e-readers. ([source](https://writing.stackexchange.com/questions/47729/using-font-to-highlight-a-gods-speech-in-dialogue))
+
+### `CRAFT-094` — said_bookisms (`PRIMARY`)
+- **DON'T:** DO NOT replace "said" with ornate synonym verbs ("he retorted", "she inquired", "he ejaculated") solely because you feel bored repeating "said".
+- **WHEN:** When attributing dialogue turns across long conversations where standard attribution starts to look repetitive to the author during drafting.
+- **WHY:** Readers process "said" as an invisible grammatical marker that vanishes on the page, whereas purple-prose "said-bookisms" draw jarring attention to the attribution mechanics and distract from what the characters are saying.
+- **PROOF:** writing.SE question #3161 invokes the Turkey City Lexicon's entry on '"Said" Bookism', noting pre-WWII synonym pamphlets and warning that "he retorted" / "he ejaculated" distract far more than repeating "said". ([source](https://writing.stackexchange.com/questions/3161/im-getting-tired-of-he-said-she-said-in-dialogue-how-do-i-get-around-it))
+
+### `CRAFT-095` — virtual_reality_dialogue_scenes (`PRIMARY`)
+- **DON'T:** DO NOT stage a VR dialogue scene in an explicitly weightless, thought-malleable void used merely to deliver a philosophical infodump.
+- **WHEN:** When two characters meet inside a virtual reality or mind-link space to resolve plot stakes or evaluate a character's agency.
+- **WHY:** Highlighting artificiality (glitching screens or wish-fulfilling scenery) removes physical sensory stakes and drains dramatic tension, turning the encounter into a static sci-fi cliche that stalls narrative momentum.
+- **PROOF:** writing.SE question #33409 critiques VR tropes in "Contact" (touching the screen) and "Dark Matter" (emotion-reactive space), advising an inviolate neural VR where stubbing a toe still hurts. ([source](https://writing.stackexchange.com/questions/33409/how-can-i-make-a-meeting-in-vr-less-dumb))
+
+### `CRAFT-096` — simultaneous_action_and_speech (`PRIMARY`)
+- **DON'T:** NEVER interleave fragmented mid-sentence speech with inline physical action beats ("I-"-she hit the bag-"-really"-hit-"-don't") to mimic simultaneous action.
+- **WHEN:** When depicting a character speaking while performing repeated physical actions such as punching a bag.
+- **WHY:** Written prose is strictly sequential one word at a time; rapid back-and-forth splicing forces the reader to parse clunky punctuation as alternating stops and starts rather than simultaneous motion, pulling them out of the scene.
+- **PROOF:** writing.SE question #33202 rejects '"I-"-she hit the bag-"-really"-hit-"-don\'t"' in favor of stating simultaneity cleanly afterward: '"I. Really. Don\'t Care." she said, punctuating each word with a blow.' ([source](https://writing.stackexchange.com/questions/33202/how-do-you-mix-dialogue-with-actions-of-a-character))
+
+### `CRAFT-097` — character_voice_gimmicks (`PRIMARY`)
+- **DON'T:** DO NOT repeatedly stage mid-dialogue vocabulary explanations for an uneducated character as a recurring running gag or word-count padding.
+- **WHEN:** When reinforcing a protagonist's limited formal education across multiple chapters of a novel.
+- **WHY:** Repeating the same misunderstanding beat has a short comedic half-life and reads as transparent filler; once established, relying on one verbal gimmick crowds out richer behavioral markers like illiteracy, etiquette gaps, or practical street skills.
+- **PROOF:** writing.SE question #42470 warns that repeatedly explaining words like "clandestine" to pad a NaNoWriMo draft becomes gimmicky and tedious, advising varied practical markers or brief narrative summary instead. ([source](https://writing.stackexchange.com/questions/42470/protagonist-constantly-has-to-have-long-words-explained-to-her-will-this-get-te))
+
+### `CRAFT-098` — literary_criticism_framing (`PRIMARY`)
+- **DON'T:** DO NOT title or frame a genre-critique essay as an attack on a foundational master (such as claiming "Tolkien ruined fantasy") when your actual thesis is about successor over-imitation.
+- **WHEN:** When publishing public craft commentary or genre criticism about an iconic author whose work shaped an entire market.
+- **WHY:** Readers anchor on the inflammatory clickbait framing rather than the nuanced argument inside—interpreting it as disparaging the master instead of critiquing derivative copying—which triggers avoidable community backlash early in an author's career.
+- **PROOF:** Brandon Sanderson's early website essay claiming "Tolkien ruined fantasy" got him "in a lot of trouble early on" because the clickbaity headline overshadowed his actual point that Tolkien was so good everyone copied him. ([source](https://www.youtube.com/watch?v=PfzTRMFTX-s))
+
+### `CRAFT-099` — fantasy_species_worldbuilding (`PRIMARY`)
+- **DON'T:** NEVER attempt to create original epic-fantasy races by merely reskinning classical archetypes as "elves with another name or dwarves with another name."
+- **WHEN:** When developing non-human sapient species for an epic fantasy setting intended to break out of Tolkien-esque worldbuilding.
+- **WHY:** Superficial renaming preserves the familiar template underneath, causing readers to immediately recognize the species as derivative while failing to achieve either genuine alienness or distinct worldbuilding hallmarks.
+- **PROOF:** Brandon Sanderson avoided renamed elves and dwarves in Elantris and the Cosmere in favor of Shard-derived Seons and Spren inspired more by classical Fae to avoid feeling like rebranded Tolkien races. ([source](https://www.youtube.com/watch?v=PfzTRMFTX-s))
+
+### `CRAFT-100` — mythic_creature_design (`PRIMARY`)
+- **DON'T:** DO NOT force an invented creature substitute to carry the mythic "weight and awesomeness of a dragon" when a bespoke replacement cannot match that resonance.
+- **WHEN:** When designing a non-traditional fantasy ecology under a self-imposed rule to exclude classical Tolkien-era creatures.
+- **WHY:** Achieving the same immediate narrative weight and awe as an iconic dragon with an unfamiliar original creature is disproportionately hard, causing the substitute to feel underpowered or contrived unless you either match that resonance or simply use dragons.
+- **PROOF:** Brandon Sanderson tried to avoid all classical fantasy creatures in early Cosmere planning, found inventing something with the weight and awesomeness of a dragon that wasn't a dragon too difficult, and bent his rule to include dragons. ([source](https://www.youtube.com/watch?v=PfzTRMFTX-s))
+
 ### `CRAFT-003` — creative_psychology_and_habits (`ENCYC`)
 - **DON'T:** NEVER bind creative or academic output to unattainable ideals of flawlessness enforced by harsh critical self-evaluation and fear of others' judgment.
 - **WHEN:** Sustained creative, academic, or high-achievement work where conscientious striving crosses into maladaptive perfectionism (clinical anankastia).
 - **WHY:** Chasing unrealistic ideals under relentless self-criticism induces depression, anxiety, OCD/OCPD, low self-esteem, and suicidal ideation, triggering cascading physical, social, and achievement impairments rather than excellence.
 - **PROOF:** Hewitt & Flett Multidimensional Perfectionism Scale data across 41,641 American, Canadian, and British college students (1989–2016) and clinical anankastia pathology. ([source](https://en.wikipedia.org/wiki/Perfectionism_%28psychology%29))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (44)
+## Tier B — Behavioral, Cognitive & Social Mechanics (46)
 
 ### `CRAFT-005` — character_agency_and_tropes (`PRIMARY`)
 - **DON'T:** DO NOT stack passive helplessness and romantic or sexual-reward framing onto a female captive in a rescue plot.
@@ -272,6 +524,18 @@
 - **WHEN:** Sustaining daily or alternate-night improvised oral stories for young children over months without a writing team or prep time
 - **WHY:** Professional daily strip cartoonists and late-night writers spend full days or team sessions generating single ideas; forcing research-backed novelty in a one-minute bedtime window turns play into dread and burnout instead of remixing the day's mundane events or reading existing books.
 - **PROOF:** Writing.SE Q&A 'Where can I find resources for bedtime story plots?' on parents experiencing dread after 10 months of inventing nightly stories for a 4-year-old. ([source](https://writing.stackexchange.com/questions/34497/where-can-i-find-resources-for-bedtime-story-plots))
+
+### `CRAFT-101` — nonhuman_character_empathy (`PRIMARY`)
+- **DON'T:** DO NOT make alien or non-human sapient beings (such as floating-light entities) devoid of relatable personal passions when readers are expected to empathize with them.
+- **WHEN:** When writing unconventional non-human fantasy species (such as Seons or Spren) that must read as sympathetic characters rather than inscrutable phenomena.
+- **WHY:** Reader empathy hinges on recognizing personhood through shared emotional drive—even when an alien's object of passion differs from human desires, the existence of passion itself is what bridges the gap so readers accept an odd entity as a person.
+- **PROOF:** Brandon Sanderson designed Seons in Elantris and Spren across the Cosmere to feel alien yet sympathetic by giving even a "floating ball of light" understandable passions so readers recognize it as a person. ([source](https://www.youtube.com/watch?v=PfzTRMFTX-s))
+
+### `CRAFT-102` — speed_drafting_psychology (`PRIMARY`)
+- **DON'T:** DO NOT force yourself to complete a 50,000-word-per-month sprint (such as NaNoWriMo) once you see that suppressing your internal editor produces worse writing for your psychology.
+- **WHEN:** When trying a one-month, 50,000-word novel challenge meant to silence the internal editor and break a writing rut.
+- **WHY:** Time-boxed volume sprints rely on turning off self-editing to force forward momentum, which breaks down when a writer's personal psychology requires deliberate pacing or ongoing revision—yielding lower-quality prose than drafting without the constraint.
+- **PROOF:** Brandon Sanderson (who drafted The Way of Kings during NaNoWriMo) explicitly advises writers to abandon the challenge if their personal writing psychology clashes with it and makes their writing worse. ([source](https://www.youtube.com/watch?v=mMeNnX1FGgg))
 
 ### `CRAFT-008` — character_design (`ENCYC`)
 - **DON'T:** DO NOT construct protagonists as idealized author self-insertions free of meaningful character flaws, weaknesses, or realistic capability limits.

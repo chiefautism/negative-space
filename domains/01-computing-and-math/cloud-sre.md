@@ -1,9 +1,9 @@
-# Cloud Infrastructure & SRE Outages (`42` constraints)
+# Cloud Infrastructure & SRE Outages (`84` constraints)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
 
 ### `SRE-004` — container_cluster_networking (`PRIMARY`)
 - **DON'T:** Do NOT deploy Redis Cluster across multiple hosts inside Docker containers using default node self-advertisement without `announce-ip` and `announce-port` (or externally routable address overrides).
@@ -107,6 +107,174 @@
 - **WHY:** An unpatched Linux kernel bug in CFS quotas causes unnecessary CPU throttling even under low CPU utilization, triggering CPUThrottlingHigh until you upgrade to a kernel with torvalds/linux 512ac99, remove container CPU limits, or set kubelet --cpu-cfs-quota=false.
 - **PROOF:** Kubernetes issues #67577 and #70585 and Linux kernel fix torvalds/linux 512ac99 cited in DevOps.SE #6494. ([source](https://devops.stackexchange.com/questions/6494/prometheus-alert-cputhrottlinghigh-raised-but-monitoring-does-not-show-it))
 
+### `SRE-043` — outbound_http_timeouts (`PRIMARY`)
+- **DON'T:** NEVER issue synchronous outbound HTTP or remote API calls without an explicit finite timeout.
+- **WHEN:** When a backend handler or worker thread executes blocking network I/O to external endpoints.
+- **WHY:** Unresponsive or slow upstream endpoints pin the caller thread indefinitely, starving worker pools and causing total service denial of service.
+- **PROOF:** CWE-1088; CVE-2024-8062 (unbounded HEAD request hangs server) and CVE-2024-8061 (blocking external AI server requests freeze all request handling). ([source](https://cwe.mitre.org/data/definitions/1088.html))
+
+### `SRE-044` — log_pipeline_sanitization (`PRIMARY`)
+- **DON'T:** NEVER write unneutralized external request strings or CRLF sequences directly into text logs.
+- **WHEN:** When HTTP frameworks or services log user-controlled headers, query parameters, or paths.
+- **WHY:** Encoded line breaks (%0a or CRLF) split single log records into forged entries with fabricated timestamps, corrupting audit trails and SIEM alerts.
+- **PROOF:** CWE-117; CVE-2020-36567 (Go HTTP framework log injection via %0a) and CVE-2006-4624 (forged log entries and timestamps via CRLF injection). ([source](https://cwe.mitre.org/data/definitions/117.html))
+
+### `SRE-045` — constant_time_auth_checks (`PRIMARY`)
+- **DON'T:** NEVER validate HMAC signatures or secrets with early-exit string equality like String.equals().
+- **WHEN:** When verifying API signatures, tokens, or passwords across network-accessible endpoints.
+- **WHY:** Byte-by-byte comparison aborts on the first mismatch, leaking matching prefix length via response-time variance and enabling iterative brute-force recovery.
+- **PROOF:** CWE-1254; CVE-2019-10071 (Java framework HMAC check using String.equals()) and CVE-2014-0984 (router password check timing side-channel). ([source](https://cwe.mitre.org/data/definitions/1254.html))
+
+### `SRE-046` — speculative_isolation_boundaries (`PRIMARY`)
+- **DON'T:** DO NOT co-locate untrusted multi-tenant workloads on processors lacking control-data speculative barriers.
+- **WHEN:** When running shared compute nodes where local unprivileged tenants share CPU hardware with privileged contexts.
+- **WHY:** Speculative execution forwards restricted data into the data cache before security checks resolve, leaking privileged memory across address spaces.
+- **PROOF:** CWE-1264; CVE-2017-5754 (speculative execution and indirect branch prediction leak unauthorized data via data-cache side channels). ([source](https://cwe.mitre.org/data/definitions/1264.html))
+
+### `SRE-047` — shared_cpu_cache_isolation (`PRIMARY`)
+- **DON'T:** NEVER rely solely on architectural privilege rings or enclaves without L1D and transient-execution mitigations.
+- **WHEN:** When hosting untrusted code alongside sensitive kernel memory or SGX enclaves on shared CPU cores.
+- **WHY:** CPU faults and TSX aborts allow transient instructions to read restricted lines in shared L1D caches and exfiltrate them over covert timing channels.
+- **PROOF:** CWE-1421; CVE-2017-5715, CVE-2018-3615 (L1D enclave data exposure), and CVE-2019-1135 (TSX Asynchronous Abort transient data leakage). ([source](https://cwe.mitre.org/data/definitions/1421.html))
+
+### `SRE-048` — token_and_session_expiration (`PRIMARY`)
+- **DON'T:** NEVER issue session tokens, JWTs, or JWEs without enforcing a bounded server-validated expiration claim.
+- **WHEN:** When minting authentication sessions or SDK bearer tokens for web interfaces and control planes.
+- **WHY:** Tokens without an expiration or with excessively long lifetimes remain permanently valid after credential compromise, eliminating automatic exposure windows.
+- **PROOF:** CWE-1463; CVE-2026-107275 (improper JWT expiration), CVE-2025-46344 (JS SDK omits JWE expiration), and CVE-2024-8888 (non-expiring interface tokens). ([source](https://cwe.mitre.org/data/definitions/1463.html))
+
+### `SRE-049` — server_side_logout_revocation (`PRIMARY`)
+- **DON'T:** DO NOT treat client-side cookie or browser token deletion as sufficient to terminate an authenticated session.
+- **WHEN:** When implementing logout or session-termination endpoints for stateless or stateful web applications.
+- **WHY:** Clearing tokens only in the browser leaves the underlying server session or bearer token active, allowing any copied token to retain full access.
+- **PROOF:** CWE-1465; CVE-2026-105690 and CVE-2019-12421 (logout cleared browser client-side state while failing to revoke the session on the server). ([source](https://cwe.mitre.org/data/definitions/1465.html))
+
+### `SRE-050` — dns_resolution_cache_ttl (`PRIMARY`)
+- **DON'T:** NEVER cache DNS hostname-to-IP lookups indefinitely without honoring TTL expiration or refresh intervals.
+- **WHEN:** When long-lived services or search engines resolve upstream dependencies, webhooks, or cloud endpoints.
+- **WHY:** Pinning DNS results forever prevents the client from tracking backend IP failovers or load-balancer rotations, causing persistent traffic blackholing.
+- **PROOF:** CWE-1473; [REF-1581] (RESTful search engine caches DNS hostname lookups forever, failing to detect when hostnames resolve to new IP addresses). ([source](https://cwe.mitre.org/data/definitions/1473.html))
+
+### `SRE-051` — integer_bounds_and_epoch_rollover (`PRIMARY`)
+- **DON'T:** NEVER use unchecked arithmetic for buffer sizes or 32-bit signed timestamps that can wrap around on overflow.
+- **WHEN:** When computing memory allocation lengths from external sizes or validating Unix epochs past 2038.
+- **WHY:** Integer wraparound turns large positive counts or future timestamps into tiny or negative values, causing undersized heap allocations or auth protection failures.
+- **PROOF:** CWE-190; CVE-2025-46687 (missing length check causes heap overflow), CVE-2025-55067 (2038 epoch rollover breaks auth), and CVE-2025-27363. ([source](https://cwe.mitre.org/data/definitions/190.html))
+
+### `SRE-052` — asymmetric_amplification_controls (`PRIMARY`)
+- **DON'T:** NEVER allow unauthenticated requests to trigger disproportionate broadcast traffic or recursive expansion work.
+- **WHEN:** When handling spoofable network protocols, unauthenticated requests, or recursive input formats.
+- **WHY:** A minimal input forces the system to generate orders of magnitude more packets, disk writes, or CPU work, exhausting service capacity with minimal client cost.
+- **PROOF:** CWE-405; CVE-1999-0513 (spoofed ICMP broadcast amplification), CVE-2003-1564 (XML entity expansion bomb), and CVE-2004-2458. ([source](https://cwe.mitre.org/data/definitions/405.html))
+
+### `SRE-053` — pre_auth_resource_allocation (`PRIMARY`)
+- **DON'T:** DO NOT allocate disk directories, heavy state, or expensive I/O before completing caller authentication.
+- **WHEN:** When designing request handlers or network tools that provision filesystem or compute resources.
+- **WHY:** Executing costly operations prior to auth lets unauthenticated callers exhaust storage, inodes, or IOPS before access control rejects them.
+- **PROOF:** CWE-408; CVE-2004-2458 (tool creates filesystem directories for callers prior to authenticating the user). ([source](https://cwe.mitre.org/data/definitions/408.html))
+
+### `SRE-054` — compressed_payload_expansion_limits (`PRIMARY`)
+- **DON'T:** NEVER decompress archive streams or parse nested XML entities without strict decompressed-size and depth caps.
+- **WHEN:** When web servers, ingress gateways, or parsers accept compressed HTTP bodies or XML documents.
+- **WHY:** High compression ratios or nested entity definitions expand tiny payloads into gigabytes of memory allocation, triggering immediate OOM crashes.
+- **PROOF:** CWE-409; CVE-2009-1955 (XML bomb in web server module) and CVE-2003-1564 (XML bomb in parsing library). ([source](https://cwe.mitre.org/data/definitions/409.html))
+
+### `SRE-055` — unauthenticated_connection_pool_caps (`PRIMARY`)
+- **DON'T:** NEVER hold fixed connection slots or file-lock pools open indefinitely for unauthenticated idle clients.
+- **WHEN:** When managing bounded connection pools, socket listeners, or lock tables exposed to clients.
+- **WHY:** Opening connections without supplying credentials consumes every slot in a finite pool, blocking legitimate traffic or crashing the service.
+- **PROOF:** CWE-410; CVE-2002-0406 (unauthenticated connection exhaustion), CVE-2001-1340 (single slot held without credentials), and CVE-1999-1363. ([source](https://cwe.mitre.org/data/definitions/410.html))
+
+### `SRE-056` — strict_operators_in_auth_logic (`PRIMARY`)
+- **DON'T:** DO NOT use loose equality operators or inverted boolean combinators in hash and authentication checks.
+- **WHEN:** When evaluating credential hashes in dynamically typed languages or combining multiple auth conditions.
+- **WHY:** Type-juggling operators (!=) coerce hashes unexpectedly, while wrong boolean combinators require all failure flags simultaneously, allowing auth bypass.
+- **PROOF:** CWE-480; CVE-2022-3979 (PHP != instead of !== on hash validation) and CVE-2021-3116 (Python HTTP proxy boolean operator auth bypass). ([source](https://cwe.mitre.org/data/definitions/480.html))
+
+### `SRE-057` — sensitive_response_cache_headers (`PRIMARY`)
+- **DON'T:** NEVER serve authenticated or sensitive HTTP payloads without explicit Cache-Control no-cache/no-store directives.
+- **WHEN:** When returning user data, tokens, or auth responses through CDNs, reverse proxies, or shared caches.
+- **WHY:** Omitting restrictive Cache-Control headers allows intermediate caches outside the user's trust boundary to store and serve private data to others.
+- **PROOF:** CWE-524; CVE-2024-30127 (product omits no-cache in HTTP Cache-Control header, exposing sensitive cached responses). ([source](https://cwe.mitre.org/data/definitions/524.html))
+
+### `SRE-058` — credential_logging_hygiene (`PRIMARY`)
+- **DON'T:** NEVER enable verbose or debug logging in production when log files have world-readable filesystem permissions.
+- **WHEN:** Running production services or admin daemons with debug logging enabled on shared hosts.
+- **WHY:** Verbose logging serializes plaintext administrative credentials into log files readable by unprivileged local users, exposing privileged access.
+- **PROOF:** CWE-532; CVE-2017-9615 (verbose logging writes admin credentials to a world-readable log file). ([source](https://cwe.mitre.org/data/definitions/532.html))
+
+### `SRE-059` — cicd_secret_exposure (`PRIMARY`)
+- **DON'T:** DO NOT pass SSH private key passphrases or secrets through unmasked CI/CD runner commands captured by build logs.
+- **WHEN:** Automated build and deployment pipelines executing SSH key decryption or remote transfers.
+- **WHY:** Build runners persist stdout and command telemetry to shared pipeline logs, allowing anyone with build-read access to recover SSH key passwords.
+- **PROOF:** CWE-532; CVE-2018-1999036 (SSH password for private key stored in build log). ([source](https://cwe.mitre.org/data/definitions/532.html))
+
+### `SRE-060` — rpc_loop_bound_validation (`PRIMARY`)
+- **DON'T:** NEVER use unvalidated fields from incoming RPC or network packets as termination bounds for service loops.
+- **WHEN:** Networked daemons and protocol libraries parsing untrusted RPC packets into iterative handlers.
+- **WHY:** A crafted packet specifying an invalid or non-advancing loop count traps the worker thread in an infinite loop, exhausting CPU and denying service.
+- **PROOF:** CWE-606; CVE-2025-32399 (Profinet RPC library lacks loop condition validation, causing an infinite loop). ([source](https://cwe.mitre.org/data/definitions/606.html))
+
+### `SRE-061` — windows_device_name_dos (`PRIMARY`)
+- **DON'T:** DO NOT route HTTP or JSP path parameters to Windows file APIs without rejecting reserved MS-DOS device names.
+- **WHEN:** Web or application servers running on Windows hosts that map URL segments to filesystem paths.
+- **WHY:** Passing reserved device names such as AUX or CON to file handlers blocks worker I/O on character devices, hanging requests and causing denial of service.
+- **PROOF:** CWE-67; CVE-2002-0106 and CVE-2002-0200 (HTTP/JSP requests with MS-DOS device names trigger DoS). ([source](https://cwe.mitre.org/data/definitions/67.html))
+
+### `SRE-062` — windows_device_path_disclosure (`PRIMARY`)
+- **DON'T:** NEVER return raw filesystem error messages or resolved paths when Windows HTTP handlers fail on reserved device names.
+- **WHEN:** Windows web services handling user-controlled request paths before canonicalization or sanitization.
+- **WHY:** Failed resolution against MS-DOS device names leaks the server's underlying physical directory path in error responses alongside availability degradation.
+- **PROOF:** CWE-67; CVE-2002-1052 (MS-DOS device names in HTTP requests cause DoS or physical server path exposure). ([source](https://cwe.mitre.org/data/definitions/67.html))
+
+### `SRE-063` — auth_failure_audit_logging (`PRIMARY`)
+- **DON'T:** DO NOT ship server or administrative authentication endpoints that suppress logging on failed login attempts.
+- **WHEN:** Exposed control-plane admin portals and authentication services reachable over untrusted networks.
+- **WHY:** Omitting failed authentication events blinds intrusion detection and rate-limiting telemetry, enabling undetected brute-force password guessing.
+- **PROOF:** CWE-778; CVE-2008-4315 and CVE-2008-1203 (server and admin interfaces omit failed auth logs). ([source](https://cwe.mitre.org/data/definitions/778.html))
+
+### `SRE-064` — default_log_attribution_fields (`PRIMARY`)
+- **DON'T:** NEVER deploy default server logging configurations that omit source IP addresses and usernames from authentication logs.
+- **WHEN:** Default production deployments of mail, proxy, or edge authentication services.
+- **WHY:** Without source IP and target account fields, SREs cannot correlate credential-stuffing sources, block offending hosts, or scope post-incident impact.
+- **PROOF:** CWE-778; CVE-2007-3730 (default POP server configuration omits source IP and username in login logs). ([source](https://cwe.mitre.org/data/definitions/778.html))
+
+### `SRE-065` — malformed_header_log_amplification (`PRIMARY`)
+- **DON'T:** DO NOT log unbounded raw header payloads synchronously when HTTP parsers reject malformed incoming requests.
+- **WHEN:** Edge proxies and web servers processing untrusted HTTP traffic with verbose parser error logging.
+- **WHY:** Repeated malformed requests trigger high-volume log writes that fill disk partitions, stall log rotation, and bury genuine incident signals.
+- **PROOF:** CWE-779; CVE-2007-0421 (server writes excessive data to logs upon receiving malformed headers). ([source](https://cwe.mitre.org/data/definitions/779.html))
+
+### `SRE-066` — unauthenticated_error_log_flood (`PRIMARY`)
+- **DON'T:** NEVER expose unauthenticated update or management front-end endpoints that write directly to persistent error logs.
+- **WHEN:** Internet-facing administrative or update interfaces lacking pre-auth access controls and log rate limits.
+- **WHY:** Unauthenticated callers can repeatedly invoke failing update paths to saturate log storage, causing cascading disk-full outages and hindering forensics.
+- **PROOF:** CWE-779; CVE-2002-1154 (unrestricted front-end update access allows filling the error log). ([source](https://cwe.mitre.org/data/definitions/779.html))
+
+### `SRE-067` — auth_assignment_precedence (`PRIMARY`)
+- **DON'T:** DO NOT combine assignment and equality comparison in authentication status checks without explicit parentheses.
+- **WHEN:** C-family authentication modules evaluating function return codes inline within conditional expressions.
+- **WHY:** Higher equality precedence assigns the boolean comparison result rather than the status code, evaluating non-zero outcomes as true and bypassing auth.
+- **PROOF:** CWE-783; CVE-2008-2516 (auth bypass due to '(x = call(args) == SUCCESS)' precedence error). ([source](https://cwe.mitre.org/data/definitions/783.html))
+
+### `SRE-068` — memory_sizing_operator_precedence (`PRIMARY`)
+- **DON'T:** NEVER write unparenthesized ternary or mixed-precedence expressions inside buffer size and bounds calculations.
+- **WHEN:** Systems services, runtimes, or native agents computing allocation sizes in C-like expressions.
+- **WHY:** Unexpected operator precedence miscomputes required buffer lengths, producing undersized allocations that trigger memory corruption and service crashes.
+- **PROOF:** CWE-783; CVE-2026-7270 and CVE-2008-0599 (unparenthesized precedence errors miscalculate buffer sizes). ([source](https://cwe.mitre.org/data/definitions/783.html))
+
+### `SRE-069` — nosql_auth_reset_injection (`PRIMARY`)
+- **DON'T:** DO NOT pass unvalidated user request objects directly into Mongoose find queries on password-reset or auth paths.
+- **WHEN:** Node.js services using Mongoose/MongoDB to look up user accounts during authentication or recovery.
+- **WHY:** Unfiltered query objects allow injected query operators to alter filter logic, matching unintended accounts and permitting unauthorized password resets.
+- **PROOF:** CWE-943; CVE-2024-50672 (NoSQL injection via Mongoose find function enables unauthorized password resets). ([source](https://cwe.mitre.org/data/definitions/943.html))
+
+### `SRE-070` — paas_mongodb_operator_filtering (`PRIMARY`)
+- **DON'T:** NEVER forward raw client JSON containing MongoDB query operators into PaaS control-plane database lookups.
+- **WHEN:** Multi-tenant PaaS APIs accepting structured JSON filters backed by MongoDB data stores.
+- **WHY:** Unneutralized operator keys rewrite query predicates at execution time, bypassing tenant isolation or altering control-plane state.
+- **PROOF:** CWE-943; CVE-2020-35666 (NoSQL injection in a PaaS platform using a MongoDB operator). ([source](https://cwe.mitre.org/data/definitions/943.html))
+
 ### `SRE-001` — blast_radius_and_rollouts (`ENCYC`)
 - **DON'T:** DO NOT distribute an unvalidated update across an entire fleet of hosts running endpoint security software simultaneously.
 - **WHEN:** Deploying security software updates (such as Falcon Sensor) to Microsoft Windows endpoints across enterprise and critical-infrastructure fleets.
@@ -173,7 +341,7 @@
 - **WHY:** Empirical network research shows single zombie machines flood in excess of 20 HTTP GET requests per second while legitimate user rates are much lower, so permissive limits fail to separate floods from normal traffic; moreover, omitting a complementary throttling pattern increases throttling errors.
 - **PROOF:** Network interface controller HTTP GET rate-limiting research (>20 req/s zombie machine flood rate) ([source](https://en.wikipedia.org/wiki/Rate_limiting))
 
-## Tier A — Empirical Failure Modes & Postmortems (14)
+## Tier A — Empirical Failure Modes & Postmortems (28)
 
 ### `SRE-021` — cloud_api_control_plane (`PRIMARY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.
@@ -246,6 +414,90 @@
 - **WHEN:** Kubernetes pods run spiky workloads with small fractional CPU limits such as 100m monitored by CFS throttling alerts.
 - **WHY:** Spiky workloads can exhaust a low CPU limit inside individual Linux CFS quota periods and push container_cpu_cfs_throttled_periods_total above 25% over 15m (CPUThrottlingHigh), while coarse average CPU usage in kubectl top pod still reads 0m.
 - **PROOF:** DevOps.SE #6494 (kubernetes-mixin #108): pod with limits.cpu 100m and requests.cpu 25m reported 0m CPU in kubectl top pod while tripping CPUThrottlingHigh. ([source](https://devops.stackexchange.com/questions/6494/prometheus-alert-cputhrottlinghigh-raised-but-monitoring-does-not-show-it))
+
+### `SRE-071` — service_mesh_sidecar_traffic (`PRIMARY`)
+- **DON'T:** NEVER allow an application container behind an iptables-redirected sidecar proxy (like Istio istio-proxy/Envoy) to accept traffic before the proxy finishes fetching its initial Pilot configuration.
+- **WHEN:** Running Kubernetes Pods in an Istio-style service mesh where iptables redirects all inbound and outbound pod traffic through a concurrently started Envoy sidecar.
+- **WHY:** Kubernetes starts the application and istio-proxy containers simultaneously and routes traffic as soon as the app passes health checks; if Envoy has not yet received its initial configuration from Pilot, all redirected pod traffic is dropped until configuration converges.
+- **PROOF:** kubernetes/kubernetes#65502: Istio pods using istio-proxy experience temporary traffic loss on startup when the app container becomes healthy before Envoy receives its initial config from Pilot. ([source](https://github.com/kubernetes/kubernetes/issues/65502))
+
+### `SRE-072` — pod_container_startup_ordering (`PRIMARY`)
+- **DON'T:** DO NOT rely on Kubernetes Pod scheduling or container ordering to delay an application container until a sibling sidecar container reports healthy.
+- **WHEN:** Deploying multi-container Kubernetes Pods in which an application container requires an auxiliary sidecar container to be initialized before the app begins executing.
+- **WHY:** Kubernetes launches all regular containers in a Pod in parallel without native inter-container startup dependencies, so an unguarded application starts and serves before its sidecar dependency is ready unless explicitly delayed via a startup script.
+- **PROOF:** kubernetes/kubernetes#65502: Istio had to instruct developers to embed custom startup-delay scripts in every application container because Kubernetes starts all Pod containers concurrently. ([source](https://github.com/kubernetes/kubernetes/issues/65502))
+
+### `SRE-073` — kubelet_swap_memory_eviction (`PRIMARY`)
+- **DON'T:** NEVER run kubelet on Linux nodes with swap enabled in Kubernetes 1.8+ expecting kubelet to tolerate or manage swapped application memory.
+- **WHEN:** Configuring Linux worker nodes running Kubernetes 1.8+ (following commit 71e8c8eba43a0fade6e4edfc739b331ba3cc658a and PR #31996) for JVM, Node.js, or cache-heavy workloads.
+- **WHY:** Kubernetes memory eviction accounting does not know how to evaluate memory pressure or select pods to evict when Linux swaps out pages, so kubelet defaults to failing when swap is enabled on the host.
+- **PROOF:** kubernetes/kubernetes#53533 (citing #31676, PR #31996, and commit 71e8c8eba43a0fade6e4edfc739b331ba3cc658a): Kubelet 1.8 fails by default when Linux swap is enabled. ([source](https://github.com/kubernetes/kubernetes/issues/53533))
+
+### `SRE-074` — pod_node_metadata_rbac (`PRIMARY`)
+- **DON'T:** DO NOT design workloads to query Kubernetes Node API objects from inside Pods or read node labels via the Downward API to detect availability zones, instance types, or local SSDs.
+- **WHEN:** Building topology-aware or hardware-tuning cloud-native applications deployed across hardened or multi-tenant clusters (such as OpenShift default configurations).
+- **WHY:** The Downward API does not expose arbitrary node labels, and querying the Node API object directly breaks on clusters like OpenShift where default RBAC blocks Pod access to Node objects because Node specs expose excessive cluster metadata.
+- **PROOF:** kubernetes/kubernetes#40610: Downward API lacks node-label exposure (failure-zones, instance-types, local SSD) and OpenShift default configuration blocks pod access to Node objects. ([source](https://github.com/kubernetes/kubernetes/issues/40610))
+
+### `SRE-075` — kubelet_http_probe_churn (`PRIMARY`)
+- **DON'T:** NEVER treat intermittent HTTP readiness or liveness probe Client.Timeout failures as proof that the target container process is unresponsive in high-churn clusters.
+- **WHEN:** Operating clusters with a high volume of short-lived Pods alongside DaemonSets or services checked via kubelet httpGet probes.
+- **WHY:** Under heavy short-lived pod churn, kubelet prober.go HTTP requests intermittently stall with "net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)" on ~50% of DaemonSet pods on affected nodes even while the underlying nginx container serves traffic normally.
+- **PROOF:** kubernetes/kubernetes#89898: Readiness probes on a default-nginx-daemonset failed with Client.Timeout exceeded while awaiting headers on ~50% of pods only on nodes in a cluster with many short-lived pods, despite nginx working fine. ([source](https://github.com/kubernetes/kubernetes/issues/89898))
+
+### `SRE-076` — probe_load_test_fidelity (`PRIMARY`)
+- **DON'T:** DO NOT sign off on kubelet httpGet probe timeouts and thresholds using staging clusters that have identical Kubernetes configurations but steady, long-lived workloads.
+- **WHEN:** Validating DaemonSet or Pod readiness/liveness probe configurations prior to deploying into production clusters that churn large numbers of short-lived Pods.
+- **WHY:** Connection and header-await latency in kubelet's prober.go depends on node-level pod lifecycle churn rather than just static cluster config, so identical configurations on low-churn clusters fail to reproduce the intermittent Client.Timeout probe failures seen in high-churn production clusters.
+- **PROOF:** kubernetes/kubernetes#89898: Operators could not reproduce the Client.Timeout readiness probe failures on other clusters with the exact same configuration because only the cluster with a large number of short-lived pods triggered it. ([source](https://github.com/kubernetes/kubernetes/issues/89898))
+
+### `SRE-077` — kubectl_cp_large_transfers (`PRIMARY`)
+- **DON'T:** NEVER use kubectl cp to extract large files or directories (>= 1.7 GB, such as database tarballs) from a running container in Kubernetes.
+- **WHEN:** Pulling backups, dumps, or multi-gigabyte artifacts from a Pod's PersistentVolume or container filesystem via kubectl cp (observed on Kubernetes v1.8.6 server / v1.8.5 client).
+- **WHY:** The kubectl cp stream aborts mid-transfer after 10 to 14 seconds with "error: unexpected EOF" and writes no output file regardless of whether the source file resides on a PersistentVolume or the container's local image filesystem.
+- **PROOF:** kubernetes/kubernetes#60140: Running "kubectl cp infra-cassandra-global-0:cassandra.tar.gz ..." on a 1.7 GB archive failed reproducibly after 10-14s with "error: unexpected EOF" on both PVs and image filesystems. ([source](https://github.com/kubernetes/kubernetes/issues/60140))
+
+### `SRE-078` — nonroot_volume_permissions (`PRIMARY`)
+- **DON'T:** DO NOT mount default emptyDir or hostDir volumes into containers running as a non-root USER without explicitly handling root ownership and restrictive directory modes.
+- **WHEN:** Running containers with a non-root USER directive in the image while mounting Kubernetes emptyDir or hostDir volumes.
+- **WHY:** Kubernetes/Docker creates emptyDir mount points owned by root:root with mode 750 (blocking all non-root read/write/traverse access) and hostDir mount points owned by root:root with mode 755 (blocking non-root writes), causing immediate permission failures inside the container.
+- **PROOF:** kubernetes/kubernetes#2630: emptyDir volumeMounts are created as root:root with 750 permissions and hostDir with 755 permissions, preventing non-root USER containers from accessing them. ([source](https://github.com/kubernetes/kubernetes/issues/2630))
+
+### `SRE-079` — kubelet_pleg_node_flapping (`PRIMARY`)
+- **DON'T:** NEVER ignore recurring KubeletNotReady events citing PLEG inactivity as transient network noise when worker nodes flap between Ready and NotReady.
+- **WHEN:** Observing worker nodes (such as CoreOS 1353.7.0 / kernel 4.9.24 running Kubernetes 1.6.2) repeatedly dropping from Ready to NotReady in kubelet logs.
+- **WHY:** Kubelet's Pod Lifecycle Event Generator (PLEG) enforces a hard 3m0s health threshold; once PLEG goes unseen for longer than 3m0s (e.g., 3m7.6s), kubelet transitions the node status to Ready=False (Reason: KubeletNotReady), causing multi-node Ready/NotReady flapping.
+- **PROOF:** kubernetes/kubernetes#45419: 2-3 worker nodes in a 3-worker cluster repeatedly flapped to NotReady with "PLEG is not healthy: pleg was last seen active 3m7.629592089s ago; threshold is 3m0s". ([source](https://github.com/kubernetes/kubernetes/issues/45419))
+
+### `SRE-080` — pod_disruption_budget_immutability (`PRIMARY`)
+- **DON'T:** NEVER attempt to update spec.minAvailable in-place via kubectl apply on an existing policy/v1beta1 PodDisruptionBudget when scaling a StatefulSet.
+- **WHEN:** Growing StatefulSet replica counts (e.g., elasticsearch-master on Kubernetes 1.5/1.6) and mutating the matching PodDisruptionBudget manifest in-place.
+- **WHY:** The policy/v1beta1 PodDisruptionBudget spec field is immutable in the Kubernetes API server, so re-applying a changed minAvailable (e.g., from 2 to 3) is rejected with "spec: Forbidden: updates to poddisruptionbudget spec are forbidden", halting declarative rollout pipelines.
+- **PROOF:** kubernetes/kubernetes#45398: Running "kubectl apply" to change spec.minAvailable from 2 to 3 on PodDisruptionBudget "elasticsearch-master" failed with "Forbidden: updates to poddisruptionbudget spec are forbidden". ([source](https://github.com/kubernetes/kubernetes/issues/45398))
+
+### `SRE-081` — apiserver_tls_handshake_outage (`PRIMARY`)
+- **DON'T:** DO NOT dismiss intermittent kubectl "TLS handshake timeout" errors that succeed on retry as benign client flakiness without checking apiserver TLS EOF and loopback reflector logs.
+- **WHEN:** Debugging clusters where kubectl sporadically fails with "net/http: TLS handshake timeout" while occasional retries still succeed.
+- **WHY:** Occasional retry success can mask severe control-plane distress where thousands of minion requests fail with "http: TLS handshake error ... EOF" in kube-apiserver.log and internal reflector.go watches fail with "dial tcp 127.0.0.1:8080: connection refused" on ResourceQuota, Secret (service-account-token), ServiceAccount, LimitRange, and Namespace.
+- **PROOF:** kubernetes/kubernetes#13382: Over 4,000 TLS handshake errors/EOF from minions and reflector.go "dial tcp 127.0.0.1:8080: connection refused" failures occurred simultaneously with intermittent kubectl TLS handshake timeouts. ([source](https://github.com/kubernetes/kubernetes/issues/13382))
+
+### `SRE-082` — cgroup_kernel_memory_leak (`PRIMARY`)
+- **DON'T:** NEVER run Kubernetes 1.9.x or enable container kernel memory accounting on Linux kernels older than 4.0 (such as RHEL/CentOS 3.10.0-514.16.1.el7.x86_64)
+- **WHEN:** Upgrading or running Kubernetes 1.9.x (runc/libcontainer) or specifying --kernel-memory limits on Linux < 4.0 nodes experiencing pod create/delete churn
+- **WHY:** Kubernetes 1.9.0 removed the 'if d.config.KernelMemory != 0' guard in runc/libcontainer/cgroups/fs/memory.go, unconditionally calling EnableKernelMemoryAccounting(path). On unstable < 4.0 kernels like 3.10.0-514.16.1.el7.x86_64, kernel memory accounting leaks cgroup css_ids on container teardown; after > 65535/3 pod create/delete cycles, css_id exceeds 65535, kubelet reports 'cgroup no space left on device', containers/JVMs crash randomly, and the node hangs until restarted.
+- **PROOF:** kubernetes/kubernetes#61937: upgrading from k8s 1.6.4 to 1.9.0 on kernel 3.10.0-514.16.1.el7.x86_64 leaked cgroup css_ids past 65535 after >65535/3 pod cycles, triggering 'cgroup no space left on device', random JVM crashes, and node hangs requiring reboot. ([source](https://github.com/kubernetes/kubernetes/issues/61937))
+
+### `SRE-083` — pvc_node_affinity_autoscaler_deadlock (`PRIMARY`)
+- **DON'T:** DO NOT leave stale volume.kubernetes.io/selected-node annotations on unbound Pending WaitForFirstConsumer PVCs after Cluster Autoscaler deletes the target node
+- **WHEN:** Using a WaitForFirstConsumer StorageClass (e.g., ebs.csi.aws.com) with Cluster Autoscaler (v1.20 on k8s v1.19 EKS) when a node is scaled down before PV provisioning and attachment finish
+- **WHY:** persistent-volume-binder annotates the unbound Pending PVC with volume.kubernetes.io/selected-node pointing to the scheduled node, and that annotation is never cleared if Cluster Autoscaler deletes the node before the PV is provisioned and attached. Cluster Autoscaler then treats the Pod/PVC as bound to a non-existent node, refuses to scale up a replacement node, and leaves the Pod permanently Pending until the annotation is manually deleted.
+- **PROOF:** kubernetes/kubernetes#100485: on AWS EKS v1.19.6 with ebs.csi.aws.com and cluster-autoscaler v1.20, deleting node ip-10-0-92-212.ec2.internal before PV provisioning completed left volume.kubernetes.io/selected-node intact on the Pending PVC, deadlocking scale-up until manual annotation removal. ([source](https://github.com/kubernetes/kubernetes/issues/100485))
+
+### `SRE-084` — deployment_revision_history_unbounded (`PRIMARY`)
+- **DON'T:** DO NOT omit spec.revisionHistoryLimit in Kubernetes Deployment manifests when cluster defaults retain all historical ReplicaSets
+- **WHEN:** Creating or managing Kubernetes Deployments with recurring rollouts in clusters where an unset spec.revisionHistoryLimit keeps unlimited revisions
+- **WHY:** When spec.revisionHistoryLimit is left unspecified and defaults to keeping all revisions, every Deployment rollout leaves behind its prior ReplicaSet with no automatic garbage-collection mechanism, resulting in unbounded creation and accumulation of dozens of stale ReplicaSets.
+- **PROOF:** kubernetes/kubernetes#23597: omitting deployment.spec.revisionHistoryLimit defaulted to keeping all ReplicaSets across normal rollouts, accumulating dozens of uncleaned ReplicaSets. ([source](https://github.com/kubernetes/kubernetes/issues/23597))
 
 ### `SRE-027` — sla_and_maintenance_contracts (`ENCYC`)
 - **DON'T:** DO NOT treat a contractual Mean Time to Recovery (MTTR) target (such as 24 hours or 7 days) as a guaranteed worst-case recovery deadline for individual outages

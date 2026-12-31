@@ -1,4 +1,4 @@
-# Supply Chain & Logistics Operations (`67` constraints)
+# Supply Chain & Logistics Operations (`85` constraints)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -311,7 +311,7 @@
 - **WHY:** When one component fails, its workload automatically redistributes onto adjacent nodes; without spare capacity margin, those neighbors exceed their failure thresholds and trip in turn, driving a positive-feedback cascade across the entire interconnected system.
 - **PROOF:** 'When this happens, other parts must then compensate for the failed component. This in turn overloads these nodes, causing them to fail as well, prompting additional nodes to fail one after another... a single point of failure (SPF) on a fully loaded or slightly overloaded [system].' ([source](https://en.wikipedia.org/wiki/Cascading_failure))
 
-## Tier A — Empirical Failure Modes & Postmortems (12)
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `OPS-033` — aviation_accident_reconstruction (`PRIMARY`)
 - **DON'T:** DO NOT treat news-media flight-path graphics or raw single-arc satellite ping sketches as valid crash trajectory solutions.
@@ -330,6 +330,114 @@
 - **WHEN:** When a consignee holds discharged metal bundles on a port pier past free time awaiting resale and releases them to truckers in split lots over months.
 - **WHY:** Even after an independent post-free-time weigher certifies 100% of the bill-of-lading tonnage present, prolonged uncollected pier storage across staggered withdrawals enables thieves to extract whole bundles and rebundle the remaining stock so the weight shortage is hidden until the final pickup.
 - **PROOF:** Philipp Bros. Metal Corp. v. SS "Rio Iguazu", 498 F. Supp. 645 (S.D.N.Y. 1980): 118 tin bar bundles certified intact on Nov 17 suffered rebundling and a 5-bundle (2,326-lb) shortage discovered only at the third pickup on Jan 19, 1977. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OPS-068` — multi_tier_material_consolidation (`PRIMARY`)
+- **DON'T:** NEVER optimize material consolidation within a single supply tier in isolation when managing multi-to-multi tier relationships.
+- **WHEN:** Made-to-order complex manufacturing (e.g., aerospace) with multi-to-multi tier material dependencies, quantity discounts, and multiple machining options.
+- **WHY:** Single-tier optimization blocks cross-tier trade-offs where accepting higher costs in one tier unlocks larger procurement and inventory holding cost reductions in the paired tier, especially as second-tier fixed ordering costs and machining options grow.
+- **PROOF:** Paper "Exploitation of material consolidation trade-offs in multi-tier complex supply networks" (MILP tests on aerospace manufacturing networks). ([source](http://arxiv.org/abs/2210.11479v3))
+
+### `OPS-069` — supply_network_topology_resilience (`PRIMARY`)
+- **DON'T:** NEVER build a "top hat" sourcing topology where upstream raw materials retain extensive downstream reach across finished goods.
+- **WHEN:** Multi-echelon production networks with dense multi-tier sourcing dependencies subject to localized upstream supplier failures.
+- **WHY:** Percolation and branching-process analysis shows extensive downstream reach turns a single localized raw-material failure into a cascade affecting a large fraction of finished products, unlike bounded-length, limited-connectivity "rolling pin" architectures.
+- **PROOF:** Paper "Structural Measures of Resilience for Supply Chains" (node percolation and branching-process analysis validated on multi-echelon data). ([source](http://arxiv.org/abs/2303.12660v5))
+
+### `OPS-070` — supplier_diversification_risk (`PRIMARY`)
+- **DON'T:** DO NOT rely on independent-failure supplier or input diversification metrics when suppliers share geographic or geopolitical exposure.
+- **WHEN:** Multi-tier supply network design and buffer planning across regions vulnerable to correlated geographic or geopolitical shocks.
+- **WHY:** Traditional diversification strategies assume independent failure probabilities; correlated regional or geopolitical disruptions disable multiple nominally distinct suppliers simultaneously, bypassing naive redundancy and collapsing aggregate output.
+- **PROOF:** Paper "Structural Measures of Resilience for Supply Chains" (correlated-failure extension of percolation-based LP resilience metric). ([source](http://arxiv.org/abs/2303.12660v5))
+
+### `OPS-071` — supply_chain_nl2sql_validation (`PRIMARY`)
+- **DON'T:** NEVER trust self-reported LLM confidence scores to gate or validate LLM-generated SQL queries against supply chain databases.
+- **WHEN:** Natural-language-to-SQL interfaces used by non-technical stakeholders to extract structured supply chain operational data.
+- **WHY:** LLMs lack native uncertainty calibration and systematically emit overconfident self-reported scores even on wrong SQL, whereas embedding-based semantic similarity between the user question and generated SQL discriminates inaccurate queries.
+- **PROOF:** Paper "Confidence Scoring for LLM-Generated SQL in Supply Chain Data Extraction" (comparative case study of self-reported confidence vs. embedding similarity and translation consistency). ([source](http://arxiv.org/abs/2506.17203v1))
+
+### `OPS-072` — bullwhip_network_topology (`PRIMARY`)
+- **DON'T:** NEVER widen a supply network hoping to dampen the layer-wise bullwhip effect when market demand comes from the same stationary process.
+- **WHEN:** Multi-tier supply networks facing market demand generated by a single homogeneous stationary process across downstream demand streams.
+- **WHY:** Control-theoretic and Markov-chain analysis proves supply network structure has zero effect on the layer-wise bullwhip effect under identical stationary demand; widening only lowers layer-wise bullwhip under different stationary or non-stationary processes.
+- **PROOF:** Paper "Bullwhip Effect of Supply Networks: Joint Impact of Network Structure and Market Demand" (analytical propositions validated via numerical simulations). ([source](http://arxiv.org/abs/2208.04459v1))
+
+### `OPS-073` — bullwhip_analytical_modeling (`PRIMARY`)
+- **DON'T:** DO NOT apply pure consecutive-layer control-theoretic bullwhip models to supply networks containing intra-layer or skip-layer links.
+- **WHEN:** General supply networks where suppliers transact horizontally within a tier or across non-consecutive upstream/downstream tiers.
+- **WHY:** Intra-layer and non-consecutive inter-layer links prevent suppliers from having a unique layer position, invalidating pure layered transfer-function assumptions unless coupled with an absorbing Markov chain formulation.
+- **PROOF:** Paper "Bullwhip Effect of Supply Networks: Joint Impact of Network Structure and Market Demand" (Case (ii) absorbing Markov chain + control-theoretic model). ([source](http://arxiv.org/abs/2208.04459v1))
+
+### `OPS-074` — llm_inventory_ordering_agents (`PRIMARY`)
+- **DON'T:** NEVER let autonomous LLM ordering agents react unconstrained to probabilistic disruption warnings such as approaching typhoon forecasts.
+- **WHEN:** Multi-echelon supply chains with import-port exposure receiving revised probabilistic storm warnings before potential port suspension.
+- **WHY:** LLM agents order up to roughly four times more extra units than an expected-shortage benchmark, raising average chain cost across every tested model and failing to lower cost even when the storm hits and the port suspends.
+- **PROOF:** Paper "How LLM Ordering Agents Respond to Imperfect Typhoon Warnings in a Multi-Echelon Supply Chain" (four-echelon beer-game simulation across four LLM models). ([source](http://arxiv.org/abs/2611.39259v1))
+
+### `OPS-075` — multi_echelon_panic_hoarding (`PRIMARY`)
+- **DON'T:** DO NOT expose downstream echelons not directly supplied by an import port to raw port-disruption warnings when controlled by LLM agents.
+- **WHEN:** Multi-echelon distribution chains (retailer, wholesaler, importer) where only upstream nodes depend directly on port arrivals.
+- **WHY:** Most LLM agents panic-stock-up even at the retailer and wholesaler tiers that the port does not supply directly, compounding chain-wide holding and imbalance penalties across every demand path compared to order-up-to benchmarks.
+- **PROOF:** Paper "How LLM Ordering Agents Respond to Imperfect Typhoon Warnings in a Multi-Echelon Supply Chain" (echelon-level ordering comparison in four-echelon beer game). ([source](http://arxiv.org/abs/2611.39259v1))
+
+### `OPS-076` — multi_retailer_information_sharing (`PRIMARY`)
+- **DON'T:** NEVER lock multi-retailer networks into static "always share" full-state or "never share" communication protocols when sharing incurs cost.
+- **WHEN:** Multi-retailer inventory systems balancing stockout/holding costs against explicit per-event communication costs or frequency limits.
+- **WHY:** Static always-share policies overpay communication overhead for marginal inventory gains while never-share starves coordination; state-dependent POMDP scheduling with limited private-data summaries preserves optimal control at lower cost.
+- **PROOF:** Paper "Coordinated Communication and Inventory Optimization in Multi-Retailer Supply Chains" (centralized POMDP / PBVI-SARSOP vs. static sharing policies). ([source](http://arxiv.org/abs/2507.09223v1))
+
+### `OPS-077` — order_batching_bullwhip_modeling (`PRIMARY`)
+- **DON'T:** NEVER model batched orders Z_t in bullwhip analysis as a moving summation of previous demands that includes overlapping demands.
+- **WHEN:** Analytical variance-ratio modeling of periodic order batching in multi-period inventory review cycles.
+- **WHY:** Overlapping moving summation double-counts prior demand realizations across periods, creating artificial variance distortion; true batched orders must be modeled as a periodic summation of non-overlapping demands.
+- **PROOF:** Paper "A Critical Note on Information Distortion in a Supply Chain The Bullwhip Effect" (critique of Lee, Padmanabhan, and Whang 1997 LPW formulation). ([source](http://arxiv.org/abs/2507.00556v1))
+
+### `OPS-078` — order_batching_bullwhip_modeling (`PRIMARY`)
+- **DON'T:** DO NOT assume order batching guarantees a bullwhip effect by modeling random-period ordering retailer counts n as i.i.d. binomial.
+- **WHEN:** Random-ordering or positively correlated order-batching models evaluating upstream order variance across a review cycle.
+- **WHY:** The number of ordering retailers n in a randomly chosen period follows a sequential hypergeometric distribution, not an identically distributed binomial; correcting this and applying total-variance decomposition shows batching need not cause bullwhip even under i.i.d. demand.
+- **PROOF:** Paper "A Critical Note on Information Distortion in a Supply Chain The Bullwhip Effect" (law-of-total-variance refutation of LPW 1997 order-batching theorem). ([source](http://arxiv.org/abs/2507.00556v1))
+
+### `OPS-079` — supply_network_dynamics (`PRIMARY`)
+- **DON'T:** NEVER assume a supply network is oscillation-free simply because every individual production node and linear chain is non-oscillatory.
+- **WHEN:** Production and supply networks with non-sequential topologies such as supply circles, supply ladders, and supply hierarchies.
+- **WHY:** Material-flow coupling across network topologies introduces structural feedback that generates damped oscillations across the network even when every constituent unit and linear sub-chain responds monotonically without oscillating.
+- **PROOF:** Paper "Supply and Production Networks: From the Bullwhip Effect to Business Cycles" (balance-equation and production-speed adaptation analysis across topologies). ([source](http://arxiv.org/abs/cond-mat/0411486v1))
+
+### `OPS-080` — supply_network_instability (`PRIMARY`)
+- **DON'T:** NEVER interconnect individually damped-oscillator supply units expecting node-level damping to stabilize the coupled production network.
+- **WHEN:** Decentralized multi-unit supply and production networks where nodes adjust production speeds locally in response to material imbalances.
+- **WHY:** Coupling networks of damped oscillators causes resonance and phase interactions across material-flow links that invert local damping into growing oscillations, driving self-amplifying business cycles and pulsating output.
+- **PROOF:** Paper "Supply and Production Networks: From the Bullwhip Effect to Business Cycles" (analytical stability conditions for networks of damped oscillators). ([source](http://arxiv.org/abs/cond-mat/0411486v1))
+
+### `OPS-081` — bullwhip_resonance_physics (`PRIMARY`)
+- **DON'T:** DO NOT treat the bullwhip effect purely as a localized demand-forecasting error while ignoring convective instability from network resonance.
+- **WHEN:** Multi-stage production and transport networks governed by decentralized inventory balance and production-speed adaptation rules.
+- **WHY:** Decentralized speed adjustments propagate upstream as a convective instability amplified by topological resonance; forecasting tweaks alone fail to eliminate cyclical amplification unless topological absolute and convective stability thresholds are stabilized.
+- **PROOF:** Paper "Supply and Production Networks: From the Bullwhip Effect to Business Cycles" (analytical derivation of absolute vs. convective instabilities in supply topologies). ([source](http://arxiv.org/abs/cond-mat/0411486v1))
+
+### `OPS-082` — firmware_vulnerability_auditing (`PRIMARY`)
+- **DON'T:** DO NOT audit SOHO device firmware for kernel vulnerabilities solely by extracting the Linux version string and mapping CVEs by version number.
+- **WHEN:** Auditing heavily customized vendor Linux kernels shipped inside SOHO router or IP-camera firmware images.
+- **WHY:** SOHO firmware kernels are heavily customized, so simple version-number extraction cannot distinguish which anticipated CVEs actually exist in the shipped kernel; verifying real exposure requires code-level template-based CVE detection against GPL source releases.
+- **PROOF:** Anchors that Don't Lift: Understanding Supply Chain Driven Kernel Lock-In and Governance-Mediated Mitigation Strategies in SOHO Devices (arXiv:2606.11175v1) — audited >900 firmwares across 306 SOHO devices via template-based CVE detection on GPL source releases. ([source](http://arxiv.org/abs/2606.11175v1))
+
+### `OPS-083` — soc_sdk_kernel_lockin (`PRIMARY`)
+- **DON'T:** NEVER treat kernel selection in ODM/OEM or branded SOHO device firmware as an independently upgradeable software layer when building atop vendor SoC SDKs.
+- **WHEN:** Developing or sourcing router and IP-camera firmware across a multi-tier hardware supply chain (SoC vendor to ODM/OEM to device brand).
+- **WHY:** System-on-chip (SoC) SDKs create structural kernel lock-in that pins downstream ODM/OEM firmware creators and device vendors to older kernel versions, forcing unpatched vulnerability debt to propagate down the supply chain until it is borne by end users.
+- **PROOF:** Anchors that Don't Lift: Understanding Supply Chain Driven Kernel Lock-In and Governance-Mediated Mitigation Strategies in SOHO Devices (arXiv:2606.11175v1) — supply-chain trace of 306 SOHO devices showing SoC -> ODM/OEM -> device vendor -> end-user vulnerability debt inheritance. ([source](http://arxiv.org/abs/2606.11175v1))
+
+### `OPS-084` — upstream_sdk_eol_debt (`PRIMARY`)
+- **DON'T:** DO NOT assume an upstream SoC vendor SDK ships a currently supported Linux kernel when qualifying a new SOHO hardware platform.
+- **WHEN:** Integrating third-party SoC vendor SDKs into new SOHO routers, IP cameras, or embedded consumer hardware designs.
+- **WHY:** Upstream SoC vendors ship SDKs built on stale kernels long past upstream maintenance—all five SoC vendors in the 306-device empirical trace used Linux kernels that had already reached End-of-Life (EoL) over a year before device integration, embedding pre-existing EoL debt at launch.
+- **PROOF:** Anchors that Don't Lift: Understanding Supply Chain Driven Kernel Lock-In and Governance-Mediated Mitigation Strategies in SOHO Devices (arXiv:2606.11175v1) — 5 of 5 SoC vendors in the dataset used SDKs with Linux kernels >1 year past EoL prior to SOHO device usage. ([source](http://arxiv.org/abs/2606.11175v1))
+
+### `OPS-085` — supply_chain_patch_governance (`PRIMARY`)
+- **DON'T:** DO NOT rely on regulatory compliance mandates or isolated downstream vendor patching to remediate SoC-induced kernel lock-in across SOHO supply chains.
+- **WHEN:** Designing governance, procurement, or security-remediation policies for multi-tier IoT/SOHO hardware ecosystems.
+- **WHY:** Because kernel lock-in originates in upstream SoC SDKs rather than downstream brand packaging, regulatory compliance alone fails to lift the anchor; empirical analysis of regulations, social media, and community efforts showed viable mitigation only when SoC vendors engaged with communities on kernel upgradation.
+- **PROOF:** Anchors that Don't Lift: Understanding Supply Chain Driven Kernel Lock-In and Governance-Mediated Mitigation Strategies in SOHO Devices (arXiv:2606.11175v1) — governance analysis of regulations, social media, and community efforts across 306 SOHO devices. ([source](http://arxiv.org/abs/2606.11175v1))
 
 ### `OPS-035` — aviation_operations (`ENCYC`)
 - **DON'T:** DO NOT restrict crew resource management training and safety communication solely to pilots and flight engineers while excluding cabin crew.

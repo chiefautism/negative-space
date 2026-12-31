@@ -1,9 +1,9 @@
-# Mathematics, Statistics & Optimization (`172` constraints)
+# Mathematics, Statistics & Optimization (`184` constraints)
 
 > Counterexamples, paradoxes, false-proof obstructions & numerical traps  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (172)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (179)
 
 ### `MATH-001` — algebra_exponents (`PRIMARY`)
 - **DON'T:** NEVER apply the exponent law a^(bc) = (a^b)^c to negative bases using fractional factors with even denominators (e.g., rewriting (-1)^(2 * 1/2) as ((-1)^2)^(1/2)).
@@ -779,6 +779,48 @@
 - **WHY:** When the defining determinantal equations of W_n depend strictly on even powers alpha_i^2 and alpha_i^4, opposite pairs alpha_i = -alpha_j satisfy alpha_i != alpha_j yet collapse to identical columns (alpha_i^2 = alpha_j^2), introducing extra genus-0 curves on W_n and invalidating boundedness arguments that omit the stronger hypothesis alpha_i^2 != alpha_j^2.
 - **PROOF:** Counterexample to Theorem 4.2 and Theorem 1.3 on y^2 = ax^4 + bx^2 + c via alpha_i^2 = alpha_j^2 degeneracy (MathOverflow: Possible counterexample to a theorem assuming Lang's conjecture) ([source](https://mathoverflow.net/questions/164495/possible-counterexample-to-a-theorem-assuming-langs-conjecture))
 
+### `MATH-173` — nonlinear_causality (`PRIMARY`)
+- **DON'T:** NEVER conclude absence of causality from zero Pearson correlation when the underlying mechanism can be nonlinear or symmetric.
+- **WHEN:** Screening pairwise causal relationships between continuous variables X and Y using Pearson correlation.
+- **WHY:** Pearson correlation only detects linear co-variation; when Y is a symmetric nonlinear function of X (such as a parabola with or without noise), positive and negative slopes cancel so Cov(X, Y) = 0 despite X fully causing Y and sharing high mutual information.
+- **PROOF:** Parabolic Y = f(X) counterexample demonstrating zero linear correlation alongside high mutual information under full causation ([source](https://stats.stackexchange.com/questions/26300/does-causation-imply-correlation))
+
+### `MATH-174` — structural_causal_models (`PRIMARY`)
+- **DON'T:** NEVER treat an observational regression expectation E[Y | X] as equivalent to an interventional causal effect E[Y | do(X)].
+- **WHEN:** Fitting linear regressions on observational multivariate normal data (Y, X, Z) to predict the effect of an intervention on X.
+- **WHY:** A joint probability distribution uniquely defines every symmetric conditional expectation—E[Y | X], E[X | Y], E[Y | X, Z], and E[Z | Y, X]—without encoding causal direction; regression captures statistical constraints on observed densities, whereas interventional effects require asymmetric structural equations.
+- **PROOF:** Multivariate normal (Y, X, Z) conditional expectation symmetry versus linear structural equation model (SEM) asymmetry ([source](https://stats.stackexchange.com/questions/376920/the-book-of-why-by-judea-pearl-why-is-he-bashing-statistics))
+
+### `MATH-175` — control_systems_causality (`PRIMARY`)
+- **DON'T:** NEVER infer the absence of causal influence from zero correlation when observing an actively controlled or regulated system.
+- **WHEN:** Evaluating observational correlations involving a state variable maintained near a target setpoint by a controller.
+- **WHY:** Successful regulation requires strong causal actuation to cancel external disturbances and hold the target variable constant; because a constant quantity has zero variance, its correlation with both the disturbances and the control inputs driving it vanishes precisely because causality is active.
+- **PROOF:** Feedback-controlled system counterexample where active regulation holds the output constant and drives correlation with its causal drivers to zero ([source](https://stats.stackexchange.com/questions/221936/does-no-correlation-imply-no-causality))
+
+### `MATH-176` — graphical_models (`PRIMARY`)
+- **DON'T:** NEVER claim a unique causal DAG direction purely from observational conditional independencies within a Markov equivalence class.
+- **WHEN:** Inferring causal edge orientations over variables A, B, and C from passive observational data via d-separation.
+- **WHY:** The three distinct DAGs A -> B -> C, A <- B -> C, and A <- B <- C entail the exact same d-separation statement (A independent of C given B) and induce identical observational probability distributions, leaving causal interpretations indistinguishable without interventional experiments or prior structural knowledge.
+- **PROOF:** Markov equivalence of A -> B -> C, A <- B -> C, and A <- B <- C sharing d-separation (A indep C | B) and Dawid's "Beware of the DAG" ([source](https://stats.stackexchange.com/questions/26437/criticism-of-pearls-theory-of-causality))
+
+### `MATH-182` — model_selection_cv (`PRIMARY`)
+- **DON'T:** NEVER use leave-one-out cross-validation (LOO-CV) for consistent true-model selection or causal mechanism discovery.
+- **WHEN:** Using cross-validation to select variables for recovering the true linear data-generating model rather than minimizing prediction error.
+- **WHY:** LOO-CV is asymptotically equivalent to AIC (Stone 1977) and optimizes predictive efficiency rather than model-selection consistency, whereas consistent linear model selection requires leave-k-out CV with k/n -> 1 as n -> infinity (Shao 1993); furthermore, even consistent CV only identifies predictive correlation, not causal direction.
+- **PROOF:** Stone (1977) LOO-CV/AIC asymptotic equivalence vs. Shao (1993) "Linear Model Selection by Cross-Validation" requiring k/n -> 1 ([source](https://stats.stackexchange.com/questions/3893/can-cross-validation-be-used-for-causal-inference))
+
+### `MATH-183` — causal_faithfulness (`PRIMARY`)
+- **DON'T:** NEVER deduce zero interventional effect P(Y | do(X)) = P(Y) from exact marginal statistical independence P(Y | X) = P(Y).
+- **WHEN:** Testing whether X causes Y by checking marginal statistical independence in a multivariate normal structural system with confounders.
+- **WHY:** A direct causal effect X -> Y of strength b and a backdoor path X <- Z -> Y of product ac can cancel exactly so Cov(X, Y) = b - ac = 0; under joint normality this yields exact independence P(Y | X) = P(Y) even though intervening on X shifts the mean via E[Y | do(X=x)] = bx.
+- **PROOF:** Multivariate normal unfaithfulness counterexample (a=0.2, b=0.1, c=0.5 yielding Cov(x,y) = b - ac = 0 while E[Y|do(x)] = 0.1x) ([source](https://stats.stackexchange.com/questions/357255/does-statistical-independence-mean-lack-of-causation))
+
+### `MATH-184` — counterfactual_causality (`PRIMARY`)
+- **DON'T:** NEVER conclude absence of individual counterfactual causation from a null population-level interventional effect P(Y | do(x)) = P(Y).
+- **WHEN:** Inferring individual-level causal irrelevance after observing that intervening on X leaves the marginal population distribution of Y unchanged.
+- **WHY:** Associations, interventions, and counterfactuals form a strict causal hierarchy where invariance at the interventional rung does not imply counterfactual invariance; opposing individual responses to X can cancel in aggregate so P(Y | do(x)) = P(Y) holds while every unit's outcome Y would differ under counterfactual X.
+- **PROOF:** Pearl's three-level causal hierarchy separation between interventional invariance P(Y | do(x)) = P(Y) and individual counterfactual dependence ([source](https://stats.stackexchange.com/questions/357255/does-statistical-independence-mean-lack-of-causation))
+
 ### `MATH-005` — causal-inference-and-statistics (`ENCYC`)
 - **DON'T:** NEVER pool subgroup frequency data into a combined aggregate and interpret the resulting trend as causal without modeling confounding variables.
 - **WHEN:** Analyzing multi-group observational or frequency data in social or medical statistics where unmodeled confounders vary across groups.
@@ -1036,3 +1078,35 @@
 - **WHEN:** Comparing or substituting frequentist p-value hypothesis tests and Bayesian posterior hypothesis probabilities on the same dataset.
 - **WHY:** Frequentist tests condition solely on the null hypothesis (asking the probability of data as extreme or more if the null is true), whereas Bayesian tests compare how well the alternative versus the null fits the data to compute hypothesis probability given the data; answering different questions yields opposite decisions.
 - **PROOF:** As documented by Harold Jeffreys (1939) and Dennis Lindley (1957), under the right circumstances a frequentist test rejects the null in a binary sense while a Bayesian test decides the null is still more likely than the alternative. ([source](https://en.wikipedia.org/wiki/Lindley%27s_paradox))
+
+## Tier A — Empirical Failure Modes & Postmortems (5)
+
+### `MATH-177` — econometrics_endogeneity (`PRIMARY`)
+- **DON'T:** NEVER interpret an OLS slope beta_1 causally unless reverse causality, error-to-X feedback, and common causes of X and epsilon are ruled out.
+- **WHEN:** Using OLS on Y_i = beta_0 + beta_1 X_i + epsilon_i with observational data to estimate the counterfactual impact of increasing X by 1.
+- **WHY:** Causal validity of beta_1 requires that epsilon does not cause X, Y does not cause X, and nothing causing epsilon also causes X; violating any of these induces E[epsilon | X] != 0 (distinct from, though closely linked to, Cov(X, epsilon) != 0) and biases beta_1, whereas pure E[Y | X] prediction has no endogeneity problem.
+- **PROOF:** Causal exogeneity decomposition of OLS Y_i = beta_0 + beta_1 X_i + epsilon_i applied to wage returns to education ([source](https://stats.stackexchange.com/questions/59588/what-do-endogeneity-and-exogeneity-mean-substantively))
+
+### `MATH-178` — propensity_matching (`PRIMARY`)
+- **DON'T:** NEVER use linear regression covariate adjustment to estimate counterfactual treatment effects for strata absent from the treated group.
+- **WHEN:** Estimating treatment effects when positivity fails for a subpopulation, such as male-only enrollees compared against male and female controls.
+- **WHY:** Whereas matching refuses to pair untreated women with nonexistent treated women and excludes them from the estimand, OLS with treatment and sex indicators uses all observations and silently fabricates counterfactual treated outcomes for women by linearly extrapolating across empty support.
+- **PROOF:** Worker training program counterexample with all-male enrollees and mixed-sex controls under OLS versus propensity score matching ([source](https://stats.stackexchange.com/questions/8604/how-are-propensity-scores-different-from-adding-covariates-in-a-regression-and))
+
+### `MATH-179` — covariate_adjustment (`PRIMARY`)
+- **DON'T:** NEVER throw all measured covariates into a multivariable regression without separating confounders from mediators and colliders.
+- **WHEN:** Selecting adjustment variables for a multivariable regression estimating the total causal effect of an exposure on an outcome.
+- **WHY:** Statistical software treats every predictor symmetrically in a regression formula; conditioning on a mediator blocks part of the causal pathway from exposure to outcome while conditioning on a collider opens a spurious backdoor path, biasing the estimate unless restricted to a minimal sufficient adjustment set.
+- **PROOF:** DAG backdoor-path analysis demonstrating that regression software treats exposure, confounders, mediators, and colliders identically ([source](https://stats.stackexchange.com/questions/445578/how-do-dags-help-to-reduce-bias-in-causal-inference))
+
+### `MATH-180` — treatment_effect_estimation (`PRIMARY`)
+- **DON'T:** NEVER assume additive OLS adjustment yields an unbiased marginal ATE solely because backdoor sufficiency, positivity, and SUTVA hold.
+- **WHEN:** Regressing a continuous outcome Y on treatment A and a fully measured sufficient adjustment set X without measurement error.
+- **WHY:** Even when ignorability, positivity, and SUTVA are satisfied, an additive linear regression still returns a biased marginal ATE unless the treatment effect is constant across all levels of confounders X and the linear specification matches the true conditional expectation of Y given X.
+- **PROOF:** Backdoor-sufficient linear regression ATE bias under heterogeneous treatment effects or nonlinear outcome-confounder surfaces ([source](https://stats.stackexchange.com/questions/544926/why-do-we-do-matching-for-causal-inference-vs-regressing-on-confounders))
+
+### `MATH-181` — collider_bias (`PRIMARY`)
+- **DON'T:** NEVER interpret a predictor with zero marginal correlation becoming significant in multiple regression as proof of a direct causal effect.
+- **WHEN:** Observing an unconditionally uncorrelated predictor X (r approx 0 with Y) become a significant partial predictor alongside correlated covariates A, B, C.
+- **WHY:** Under collider (Berkson's) bias, two unconditionally independent causes X and Y both influence a common descendant Z; conditioning on Z or a related covariate inside multiple regression opens the collider path and induces spurious conditional dependence between X and Y.
+- **PROOF:** Zero bivariate correlation (r = -0.01) becoming statistically significant in multiple regression via Berkson's collider bias ([source](https://stats.stackexchange.com/questions/33888/x-and-y-are-not-correlated-but-x-is-significant-predictor-of-y-in-multiple-regr))

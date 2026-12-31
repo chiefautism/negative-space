@@ -1,4 +1,4 @@
-# Hiring, Management & Org Design (`82` constraints)
+# Hiring, Management & Org Design (`103` constraints)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -83,7 +83,7 @@
 - **WHY:** Uniform contractor classification coupled with standardized portal-login call routing renders workers similarly situated under the FLSA, enabling a single plaintiff with evidence that others wish to opt in to secure conditional collective-action certification and court-facilitated notice across tens of thousands of workers.
 - **PROOF:** Kerce v. West Telemarketing Corp., No. CV207-081 (S.D. Ga. May 21, 2008) (granting FLSA conditional collective-action certification and court-facilitated notice across a putative class of 30,000 home telemarketing agents classified as independent contractors who logged into West's website for call routing). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (61)
+## Tier A — Empirical Failure Modes & Postmortems (76)
 
 ### `ORG-002` — co-founder conflict & governance (`PRIMARY`)
 - **DON'T:** Do NOT treat co-founder harmony as surface concordance—never suppress product disagreements or capitulate on core pivots simply because you hold the CTO title or a minority equity split (e.g., 40/60).
@@ -409,6 +409,96 @@
 - **WHY:** Structural equation modeling at Globant (n = 3281) shows reduced burnout operates via work satisfaction driven by inclusiveness, belonging, learning climate, and a generative culture where bad news can be shared without fear; suppressing bad news erodes satisfaction and sustains burnout.
 - **PROOF:** A Model for Understanding and Reducing Developer Burnout (Globant n = 3281 SEM study) ([source](http://arxiv.org/abs/2301.09103v2))
 
+### `ORG-083` — unfamiliar_task_recalibration (`PRIMARY`)
+- **DON'T:** DO NOT anchor project schedules on a first-pass formulaic estimate for unfamiliar work or let excess slack linger when early trials disprove it
+- **WHEN:** Scheduling tasks where neither the manager nor assigned staff have prior execution experience
+- **WHY:** Time-estimation errors follow a lognormal distribution with a heavy right tail, so initial formulaic point guesses are systematically wrong until 3–4 empirical revisions; unadjusted conservative slack also corrupts downstream task completion while delayed adjustments hide overruns from stakeholders
+- **PROOF:** Practitioner analysis on unfamiliar-task estimation noting lognormal time-error distributions and that estimates only stabilize by the 3rd or 4th revision after trial data ([source](https://pm.stackexchange.com/questions/25/how-to-estimate-amount-of-work-man-hours-for-an-unfamiliar-task))
+
+### `ORG-086` — fixed_date_release_forecasting (`PRIMARY`)
+- **DON'T:** NEVER lock both fixed delivery date and fixed feature scope simultaneously in Scrum release planning, nor omit a cone-of-uncertainty fudge factor on initial velocity
+- **WHEN:** Forecasting client go-live dates from an epic-level Product Backlog for a newly formed team or uncertain domain
+- **WHY:** Iterative fixed-length cycles have variable capacity under high initial uncertainty, so fixing both date and scope violates basic capacity math; omitting a ~0.6 uncertainty multiplier or changing the 2–4 week sprint cadence mid-flight without recalculating capacity invalidates all release dates
+- **PROOF:** Scrum release-planning formula `i = e / (velocity * fudge_factor)` requiring ~0.6 fudge factor for new teams and dynamic scope control to hit fixed dates ([source](https://pm.stackexchange.com/questions/16372/how-do-you-schedule-delivery-dates-in-scrum))
+
+### `ORG-088` — team_vs_individual_metrics (`PRIMARY`)
+- **DON'T:** DO NOT use Story Points to schedule or track individual developer task assignments, nor use raw hours for multi-sprint Product Backlog forecasting
+- **WHEN:** Operating two-level planning across Product Backlog Refinement and Sprint task decomposition with engineers of differing speeds
+- **WHY:** Story Points measure relative team-level output and break down at the individual level where 1 SP can take 1 hour for one engineer and 2 hours for another; conversely, absolute-hour backlogs force constant manual re-estimation whenever team-wide tooling like CI changes throughput
+- **PROOF:** Practitioner breakdown showing one developer implements 1 SP in 1 hour while another takes 2 hours, whereas CI productivity gains shift total SP velocity without re-estimating backlog hours ([source](https://pm.stackexchange.com/questions/15516/why-use-both-story-points-and-hours))
+
+### `ORG-089` — hidden_capacity_drag (`PRIMARY`)
+- **DON'T:** NEVER rely on feature-only velocity tracking to forecast milestone dates when bugs or technical chores block prerequisite feature work
+- **WHEN:** Predicting milestone delivery dates on projects with unpointed prerequisite chores, infrastructure work, or ongoing bug triage
+- **WHY:** Assuming non-feature work is an evenly amortized constant drag hides actual capacity consumed by blocking chores and bugs, causing milestone projections on management dashboards to systematically miss when prerequisite chores must finish before features start
+- **PROOF:** Critique of Pivotal Tracker's default feature-only velocity model hiding the capacity drag of blocking chores and emergent bug fixes ([source](https://pm.stackexchange.com/questions/8809/why-does-pivotal-tracker-discourage-estimating-points-for-bugs-and-chores))
+
+### `ORG-090` — underresourced_project_turnaround (`PRIMARY`)
+- **DON'T:** DO NOT assign an inexperienced part-time lead capped at 1–2 hours per week to rescue an already failing, cross-boundary project
+- **WHEN:** Staffing leadership for an out-of-tolerance project bridging domain-siloed internal staff and external contractors
+- **WHY:** An already-ailing project cannot be brought back within tolerance via minimal weekly status emails; without dedicated PM bandwidth, process fluency, and formal senior management backing, communication gaps between internal staff and contractors widen into guaranteed project failure
+- **PROOF:** Case of a beginning scientist with zero PM training given 1–2 hours/week max to manage 5 internal scientists and 1–2 external software contractors on an off-track project ([source](https://pm.stackexchange.com/questions/6549/how-can-a-new-pm-manage-a-failing-project-in-a-few-hours-per-week))
+
+### `ORG-092` — cross_functional_sprint_gating (`PRIMARY`)
+- **DON'T:** DO NOT track UX design work as separate point-estimated user stories inside the same sprint backlog as their dependent engineering stories
+- **WHEN:** Running short Scrum sprints with external stakeholder design approvals where development depends on completed UI/UX specs
+- **WHY:** Design yields zero standalone shippable value while development cannot start without signed-off designs, so splitting them into concurrent sprint stories creates blocking intra-sprint dependencies and distorts velocity; design sign-off must be enforced upstream as a Definition of Ready gate
+- **PROOF:** Team retrospective after shortening sprints from 4 weeks: separate design stories created cross-story dependencies, skewed velocity, and stalled dev stories awaiting stakeholder sign-off ([source](https://pm.stackexchange.com/questions/3017/where-should-design-be-incorporated-in-an-agile-process))
+
+### `ORG-093` — uncertainty_timeboxing (`PRIMARY`)
+- **DON'T:** NEVER assign Story Points to exploratory research Spikes instead of strict hour-based time-boxes with explicit acceptance outputs
+- **WHEN:** Scheduling technical investigations or architecture spikes to resolve implementation unknowns before committing to feature delivery
+- **WHY:** Story points measure relative business-value throughput for known implementation classes, whereas Spikes have unknown effort and ship zero working software; pointing Spikes corrupts velocity calibration instead of capping exploration risk via a fixed time-box
+- **PROOF:** Agile Spike sizing rule contrasting unestimable research work (zero shippable software) against relative business-value Story Points ([source](https://pm.stackexchange.com/questions/8611/in-scrum-how-to-estimate-research-stories))
+
+### `ORG-095` — fixed_price_scoping_risk (`PRIMARY`)
+- **DON'T:** NEVER commit to a single-point fixed-price bid on vague feature requests without BDD done criteria, probability ranges, and historical calibration
+- **WHEN:** Negotiating fixed-cost software contracts at project inception before detailed specifications exist
+- **WHY:** Project knowledge is at its absolute minimum at contract signing, so pricing vague requests with single-point guesses exposes the vendor to catastrophic unpriced scope variance unless anchored in explicit BDD done conditions, probability-weighted ranges, and past actuals
+- **PROOF:** Fixed-cost proposal risk analysis noting the point of lowest project knowledge occurs at inception and requires PERT/Monte Carlo probability ranges plus historical actuals ([source](https://pm.stackexchange.com/questions/5376/is-estimating-a-project-without-basic-requirements-or-user-stories-a-good-idea-f))
+
+### `ORG-096` — historical_forecasting_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT run Evidence-Based Scheduling or Monte Carlo forecasting across mismatched task granularities or dump unplanned bug-fixing into zero-estimate catch-all tasks
+- **WHEN:** Using historical actual-vs-estimate ratios and Monte Carlo simulation to project multi-month, multi-developer schedules
+- **WHY:** Monte Carlo calibration breaks unless historical records and future estimates share uniform ~8-hour task granularity, and dumping production bug-fixing into zero-estimate catch-all tasks corrupts individual estimator distributions while forcing heavy upfront WBS design that breaks under shifting agile priorities
+- **PROOF:** Real-world FogBugz EBS adoption report showing ~8-hour WBS uniformity is required for Monte Carlo validity and 0-estimate testing tasks mask estimator accuracy ([source](https://pm.stackexchange.com/questions/4058/fogbugz-evidence-based-scheduling))
+
+### `ORG-097` — carryover_velocity_distortion (`PRIMARY`)
+- **DON'T:** NEVER burn down the full original Story Point estimate in a later sprint or carry historical progress balances on rolled-over incomplete stories
+- **WHEN:** Planning a new Sprint containing partially completed user stories rolled over from an expired iteration
+- **WHY:** Velocity is a forward-looking capacity proxy rather than historical time accounting; burning down full original points or preserving prior estimates distorts current sprint capacity, hides mid-sprint scope shifts, and misstates how much new effort the team can actually absorb today
+- **PROOF:** Scrum carryover accounting analysis showing a 10-point story 80% done must not carry historical time-accounting into next-sprint velocity ([source](https://pm.stackexchange.com/questions/15707/in-scrum-should-incomplete-stories-be-re-estimated-or-does-the-original-estimate))
+
+### `ORG-099` — estimation_deadlock_triage (`PRIMARY`)
+- **DON'T:** NEVER force a story-point consensus vote or pick a compromise number when team estimates diverge by an order of magnitude (e.g., 2 vs 20 points).
+- **WHEN:** During Scrum backlog estimation or planning poker when developers deadlock with wide spread over whether historical technical complications apply, unless the work is critical and must start immediately.
+- **WHY:** An order-of-magnitude spread proves the story is not ready for estimation because the team lacks a shared definition of required tasks and unquantified risks such as technical debt; forcing a point number masks hidden work until mid-sprint. Pausing for backlog refinement or a timeboxed Spike forces a concrete task list and risk quantification before re-estimating.
+- **PROOF:** Project Management StackExchange Q28228 (+33 answer): team deadlocked between 2-point and 20-point estimates over disputed technical complications resolved only by stopping estimation for backlog refinement or a timeboxed Spike to enumerate steps to done and quantify technical debt. ([source](https://pm.stackexchange.com/questions/28228/how-should-a-scrum-master-handle-disagreements-about-story-point-estimates-in-sc))
+
+### `ORG-100` — cross_functional_story_points (`PRIMARY`)
+- **DON'T:** NEVER track development and QA/testing story-point estimates separately or allow programmer implementation effort alone to anchor a story's size.
+- **WHEN:** When transitioning from separate discipline duration tracking to Scrum story-point estimation across programmers, manual testers, and test automation engineers.
+- **WHY:** Complexity, effort, and doubt diverge sharply between writing code and building test fixtures or automated checks (e.g., adding a database column is 2 dev points while gathering dangerous fixture data is 13 QA points). Separate tallies violate Scrum's single Definition of Done and conceal total cross-functional delivery risk.
+- **PROOF:** Project Management StackExchange Q8664 (+23 answer): separating dev and test effort hides cases where a 2-point database column change for programmers requires 13 points of fixture gathering for testers to meet the Definition of Done. ([source](https://pm.stackexchange.com/questions/8664/how-can-developers-and-testers-agree-on-story-point-estimates))
+
+### `ORG-101` — composite_effort_synthesis (`PRIMARY`)
+- **DON'T:** DO NOT resolve divergent developer and tester estimates by mechanically taking the largest, smallest, or additive sum of siloed discipline guesses.
+- **WHEN:** During joint cross-functional story estimation when one role estimates low implementation effort and another estimates high verification effort.
+- **WHY:** Mechanical min/max/sum rules skip the cross-team discussion that exposes compound operational prerequisites needed to reach the Definition of Done—such as discovering that a 2-point code change plus 13-point testing actually becomes 21 points once an emergency standby team is factored in.
+- **PROOF:** Project Management StackExchange Q8664 (+23 answer): joint discussion of a 2-point dev vs 13-point QA Jabberwock tooth-count story reveals true whole-team effort is 21 points once emergency standby support is included. ([source](https://pm.stackexchange.com/questions/8664/how-can-developers-and-testers-agree-on-story-point-estimates))
+
+### `ORG-102` — prerequisite_uncertainty_splitting (`PRIMARY`)
+- **DON'T:** NEVER commit a bloated, high-doubt story into the current sprint as-is when a smaller prerequisite enabler can remove the underlying operational risk.
+- **WHEN:** When joint estimation reveals a large story-point spike (e.g., 13 to 21 points) driven by high testing or environmental uncertainty.
+- **WHY:** Pulling an unmitigated high-doubt story into a sprint forces the team to absorb maximum complexity and contingency overhead all at once, whereas swapping in a smaller prerequisite story first (e.g., a 5-point enabler) collapses uncertainty and reduces the follow-on story (e.g., from 13 down to 8 points) in the next sprint.
+- **PROOF:** Project Management StackExchange Q8664 (+23 answer): swapping in a 5-point prerequisite story ("Vorpal Sword") reduces uncertainty and lowers the main story estimate from 13 points to 8 points in the following sprint. ([source](https://pm.stackexchange.com/questions/8664/how-can-developers-and-testers-agree-on-story-point-estimates))
+
+### `ORG-103` — planning_poker_timeboxing (`PRIMARY`)
+- **DON'T:** DO NOT let Planning Poker consensus-building run unbounded when developers and testers fail to converge on complexity, effort, and doubt.
+- **WHEN:** During sprint planning or estimation sessions where cross-functional team members remain deadlocked after initial rounds of Planning Poker.
+- **WHY:** Unbounded consensus debates consume sprint capacity without resolving ambiguity in the underlying requirement; Planning Poker relies on strict time-boxing and escalation to the Product Owner to clarify scope, decompose the story, or swap it out before estimation resumes.
+- **PROOF:** Project Management StackExchange Q8664 (+23 answer): Planning Poker requires strict time-boxing so consensus-building does not take infinite time, escalating stalled stories to the Product Owner to clarify, decompose, or swap out. ([source](https://pm.stackexchange.com/questions/8664/how-can-developers-and-testers-agree-on-story-point-estimates))
+
 ### `ORG-020` — headcount_and_bureaucracy (`ENCYC`)
 - **DON'T:** DO NOT allow administrative departments to grow headcount without tying staffing strictly to external workload.
 - **WHEN:** Public administration and hierarchical bureaucracies where managers add subordinates and internal administrative processes.
@@ -451,7 +541,7 @@
 - **WHY:** Work expands so as to fill the time available for its completion, causing the task to consume the entire time budget without increasing output.
 - **PROOF:** C. Northcote Parkinson's 1955 The Economist essay 'Parkinson's Law' and 1957 book Parkinson's Law or The Pursuit of Progress. ([source](https://en.wikipedia.org/wiki/Parkinson%27s_Law))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (8)
+## Tier B — Behavioral, Cognitive & Social Mechanics (14)
 
 ### `ORG-048` — firing (`PRIMARY`)
 - **DON'T:** DO NOT rely on "good company culture" to sustain your job performance when you lack interest in both the business domain and the technology stack.
@@ -488,6 +578,42 @@
 - **WHEN:** Engineering or product organizations suffering recurring complaints and repeat design mistakes despite maintaining documentation and design reviews.
 - **WHY:** Passive lessons float unread without altering daily execution; unless translated into explicit behavioral governance ('when this happens, our team acts this way') or baked directly into team mechanisms, teams repeatedly complain about and re-commit the same errors.
 - **PROOF:** Comments by [jrhusney] and [jkingsbery] in HN thread 'Ask HN: How does your company keep track of lessons learned?'. ([source](https://news.ycombinator.com/item?id=22297780))
+
+### `ORG-084` — estimate_compression_coercion (`PRIMARY`)
+- **DON'T:** NEVER pressure engineers to shave down padded estimates into tight hour targets and then enforce unpaid overtime to hit those compressed dates
+- **WHEN:** Managing engineering teams building unique, non-repetitive software under external customer deadlines and budgets
+- **WHY:** Coercing uncertainty padding out of estimates turns risk buffers into unpaid overtime, producing fake delivery optics for upper management while driving developer disengagement and estimation sandbagging; the proper fix is decomposing work into small, sustainable batches with predictable cadence
+- **PROOF:** Developer report of management squeezing wide padded estimates down, enforcing unpaid overtime, and getting praised by upper management for running a tight ship ([source](https://pm.stackexchange.com/questions/34768/why-are-developers-expected-to-estimate-tasks-at-all))
+
+### `ORG-085` — skill_heterogeneity_commitments (`PRIMARY`)
+- **DON'T:** DO NOT average Planning Poker estimates across mixed-seniority teams in fractional hours and enforce the mean as a uniform individual commitment
+- **WHEN:** Running Agile estimation sessions with teams containing both junior and senior engineers and 3-week sprint boundaries
+- **WHY:** Using spurious hour precision (e.g., 3.75 hours) and averaging across unequal skill levels makes managers treat approximations as hard deadlines, forcing juniors to match senior pace and converting sprint boundaries into high-stress morale-destroying mandates
+- **PROOF:** Team postmortem where 3.75-hour task estimates and averaged Planning Poker hours were enforced as 1-day sprint deadlines across varying skill levels ([source](https://pm.stackexchange.com/questions/28192/is-planning-poker-bad-for-software-development-teams))
+
+### `ORG-087` — utilization_burnout_attrition (`PRIMARY`)
+- **DON'T:** NEVER staff engineers or QA at 100% continuous utilization by stripping their contingency buffers across back-to-back releases
+- **WHEN:** Assigning sprint and release workloads to technical staff when managers strip contingency from task estimates
+- **WHY:** While staff can temporarily sustain >100% output, permanent 100% loading eliminates skill sharpening and recovery, causing degrading performance, burnout, and attrition that forces experienced staff to be replaced by inexperienced freshmen, permanently eroding team competence
+- **PROOF:** QA engineer case where 3-day estimates were repeatedly cut to the 2-day continuous-work maximum with zero post-release recovery windows ([source](https://pm.stackexchange.com/questions/566/how-do-you-deal-with-continuous-work-pressure))
+
+### `ORG-091` — dissent_and_risk_surfacing (`PRIMARY`)
+- **DON'T:** NEVER force premature consensus or silently average massive estimation splits in Planning Poker without structured outlier-defense rounds
+- **WHEN:** Running backlog estimation where experienced dissenters flag major technical risk (e.g., 20 points) against optimistic peers (e.g., 2 points)
+- **WHY:** Averaging or overriding outliers buries critical technical risk signals that the Product Owner needs to see, inflating the cone of uncertainty; teams must time-box outlier explanations and re-vote until convergence or explicitly trim outliers per pre-agreed rules
+- **PROOF:** Scrum estimation scenario with an unresolved 2-point vs 20-point split caused by senior/dissenting members foreseeing hidden technical complications ([source](https://pm.stackexchange.com/questions/8410/how-should-a-team-handle-disagreements-about-story-point-estimates-in-scrum))
+
+### `ORG-094` — estimation_ownership_delegation (`PRIMARY`)
+- **DON'T:** DO NOT allow non-technical project managers to estimate engineering tasks on behalf of the developers who will execute them
+- **WHEN:** Managing software teams led by non-developer PMs or managers under Agile delivery schedules
+- **WHY:** Non-practitioners lack the implementation knowledge required to foresee technical work, guaranteeing inaccurate numbers, while engineers excluded from estimation feel zero psychological ownership or commitment toward the resulting targets and deadlines
+- **PROOF:** Agile task-ownership rule showing non-developer PM estimates suffer dual failure: technical inaccuracy and zero developer deadline buy-in ([source](https://pm.stackexchange.com/questions/25756/task-estimation-for-pms-who-are-not-developers))
+
+### `ORG-098` — stakeholder_date_anchoring (`PRIMARY`)
+- **DON'T:** DO NOT communicate uncertain project estimates to clients or stakeholders as exact single-day calendar dates without probability-weighted ranges
+- **WHEN:** Presenting initial effort or delivery timelines to clients and executives for novel, incompletely specified software work
+- **WHY:** Spurious precision anchors non-technical stakeholders to treat an expert's approximation as a hard contractual deadline, converting a normal two-week variance into a perceived breach of trust, whereas explicit likelihood windows keep slips inside pre-agreed bounds
+- **PROOF:** Client-anchoring case contrasting exact date 'November 6th' (triggering outrage on slip to Nov 20) vs 'Oct–Nov, 75% first week of Nov' range framing ([source](https://pm.stackexchange.com/questions/12403/why-are-estimates-treated-like-deadlines))
 
 ### `ORG-050` — group_decision_making (`ENCYC`)
 - **DON'T:** NEVER suppress objections or express false agreement in a group decision merely to avoid 'rocking the boat' when assuming others want the proposal.

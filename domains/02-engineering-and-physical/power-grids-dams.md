@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`74` constraints)
+# Power Grids, Blackouts & Dams (`86` constraints)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `GRID-001` — backup_power_flood_resilience (`PRIMARY`)
 - **DON'T:** Do NOT mount emergency backup power generators on low concrete foundations (such as 2 feet above grade) at sites with a history of repeated flooding.
@@ -124,6 +124,78 @@
 - **WHEN:** When predicting post-contingency line flow increases, failure propagation paths, or minimum-yield critical line sets in transmission grids.
 - **WHY:** Unlike epidemics that spread strictly to adjacent neighbors, linearized power flow redistribution after a single line failure is governed globally by resistance distance and the Moore-Penrose pseudo-inverse of the admittance matrix, causing flow surges and subsequent trips far from the initial fault.
 - **PROOF:** 'Cascading Failures in Power Grids - Analysis and Algorithms' derivation using the Moore-Penrose pseudo-inverse of the admittance matrix and resistance distance, plus NP-hardness of minimum-yield line removal. ([source](http://arxiv.org/abs/1402.1780v1))
+
+### `GRID-075` — grid_blackout_litigation (`PRIMARY`)
+- **DON'T:** NEVER withhold internal utility engineering experts at trial hoping a tariff ordinary-negligence shield and bare proof of blackout occurrence will secure dismissal for lack of a prima facie case.
+- **WHEN:** Defending a regulated electric utility in consolidated customer damages suits over a systemic grid blackout where the plaintiff concedes only the occurrence and damages while invoking a PSC-approved ordinary-negligence tariff defense.
+- **WHY:** Because continuous electrical service means a grid failure signals an internal defect known exclusively to the utility's own specialists, withholding defendant-controlled experts forces the court to draw adverse inferences from the occurrence itself rather than dismissing for failure to prove a prima facie case.
+- **PROOF:** Shankman v. Consolidated Edison Co. (Civ. Ct. City of N.Y., 1978-04-07), concerning the July 13-14, 1977 New York City power blackout, citing Texas Power & Light Co. v. Bristow, 213 S.W. 702, 705. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-076` — gas_electric_interdependence (`PRIMARY`)
+- **DON'T:** NEVER rely on a merchant cogeneration plant's flowing pipeline gas as the peak winter diversion backstop for non-interruptible firm gas customers without supply obligations independent of power plant dispatch.
+- **WHEN:** A local distribution company prohibited by PSC order from interrupting ~14,000 firm residential and small-business gas customers contracts for December-March gas diversion credits with an industrial cogeneration facility.
+- **WHY:** If the cogeneration plant's electricity offtake agreement terminates during the off-peak summer months, the plant halts generation and sharply reduces gas flowing through the utility's pipeline, stranding the utility's winter curtailment reserve months before December peak demand hits.
+- **PROOF:** St. Lawrence Gas Co. v. Power City Partners, L.P. (N.Y. App. Div., 2000-04-06), where the Massena cogeneration facility stopped generating after its Niagara Mohawk power sale ended in June 1998, cutting pipeline gas flow ahead of December 1998 winter diversion demand despite a $375,000/yr reservation credit. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-077` — ancillary_services_ratemaking (`PRIMARY`)
+- **DON'T:** NEVER assume building a dedicated generating station to self-supply FERC-mandated regulation service guarantees full recovery of the plant's proposed tariff rate under 16 U.S.C. § 824d(a).
+- **WHEN:** A transmitting electric utility replaces expensive FERC-approved third-party regulation-service purchases by constructing its own dedicated regulating power plant and filing a revised cost-recovery rate.
+- **WHY:** FERC retains statutory authority under 16 U.S.C. § 824d(a) to find the utility's proposed self-supply regulation rate unjust and unreasonable, unilaterally substitute a lower modified rate, and order retroactive customer refunds for the overcollected rate differential.
+- **PROOF:** Nw. Corp. v. Fed. Energy Regulatory Comm'n (D.C. Cir., 2018-03-16), denying APA review after FERC rejected NorthWestern's revised self-supply regulation-service rate, imposed a lower modified rate, and ordered customer refunds. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-078` — gas_supply_contracting (`PRIMARY`)
+- **DON'T:** NEVER rely on a contractual consequential or lost-profits damages disclaimer to block market-spread recovery when shorting a take-or-pay gas buyer that holds contractual resale rights.
+- **WHEN:** A take-or-pay Gas Purchase Agreement at a fixed Commodity Charge grants the buyer discretion either to burn gas in its cogeneration plant or to resell the gas to third parties, and spot gas spikes 5x-10x during supplier curtailment.
+- **WHY:** Because the buyer holds an express contractual right to resell the contracted commodity, the lost market value of undelivered gas during a 5x-10x price spike constitutes compensable direct benefit-of-the-bargain damages rather than barred consequential lost profits.
+- **PROOF:** Cherokee County Cogeneration Partners, L.P. v. Dynegy Marketing & Trade, 305 S.W.3d 309 (Tex. App.—Houston [14th Dist.] 2009-12-22), reversing summary judgment for Dynegy after gas prices rose 5x-10x above the Commodity Charge during Aug 29-Oct 3, 2005 hurricane curtailments. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-079` — force_majeure_governance (`PRIMARY`)
+- **DON'T:** DO NOT draft a natural gas force majeure 'full particulars' clause without an explicit, enforceable right to audit the supplier's financial and supply records during market spikes.
+- **WHEN:** Sourcing physical fuel for a cogeneration plant under a take-or-pay gas contract exposed to correlated Gulf Coast hurricane force majeure declarations and 5x-10x spot price spikes.
+- **WHY:** Without an enforceable audit mechanism over supplier records, a supplier declaring force majeure can short full contract volumes and refuse financial-record verification, forcing the buyer into prolonged diminished-capacity operation and multi-year litigation to challenge the excuse.
+- **PROOF:** Cherokee County Cogeneration Partners, L.P. v. Dynegy Marketing & Trade, 305 S.W.3d 309 (Tex. App.—Houston [14th Dist.] 2009-12-22), where Dynegy declared force majeure after Hurricanes Katrina and Rita, refused Cherokee's financial-record audit demand, and forced diminished-capacity cogen operation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-080` — retail_gas_prudence_preemption (`PRIMARY`)
+- **DON'T:** NEVER assume FERC approval of a wholesale natural gas supplier's tariff rate federally preempts a state PUC from disallowing retail pass-through based on imprudent supplier selection.
+- **WHEN:** A regulated gas distribution utility purchases wholesale gas at FERC-approved interstate rates instead of cheaper available alternative sources and seeks automatic retail cost pass-through from a state commission.
+- **WHY:** While FERC sets wholesale rates, evaluating the prudence of a utility's purchasing choice between competing gas sources is exclusively reserved to state regulation, so state disallowance of imprudent pass-throughs survives federal preemption, Commerce Clause, and takings challenges.
+- **PROOF:** Kentucky West Virginia Gas Co. v. Pennsylvania Public Utility Commission (3d Cir., 1988-01-19), upholding Pa. Act 74 (66 Pa.C.S.A. §§ 1307(f), 1317-18) against Supremacy Clause, Commerce Clause, and Due Process taking challenges by Equitable Gas. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-081` — gas_transportation_tariffs (`PRIMARY`)
+- **DON'T:** NEVER price a special industrial gas transportation discount below the regulator-approved tariff floor while assuming any resulting revenue shortfall can be recovered from captive customers.
+- **WHEN:** A gas utility negotiates a special below-floor transportation discount contract (below the T-2 minimum floor of $0.2367/Mcf) to retain major industrial plants.
+- **WHY:** State utility commissions can condition approval of below-floor special discount contracts on an explicit prohibition against socializing the revenue shortfall onto other ratepayers, forcing utility shareholders to absorb 100% of the discount gap.
+- **PROOF:** Consumers Power Co. v. Public Service Commission, 226 Mich. App. 12, 572 N.W.2d 222 (1997-10-17), affirming the Michigan PSC proviso prohibiting recovery of revenue shortfalls below the $0.2367/Mcf T-2 tariff floor on James River Corp. discount contracts. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-082` — oil_pipeline_tariffs (`PRIMARY`)
+- **DON'T:** DO NOT treat a regulator-imposed interim crude oil pipeline tariff during a 7-month statutory suspension as genuinely voluntary or commercially avoidable by sitting out the suspension period.
+- **WHEN:** An interstate common-carrier oil pipeline files an initial tariff and faces a seven-month statutory rate suspension paired with an agency-fixed interim rate.
+- **WHY:** Because zero crude oil can legally flow through a common-carrier pipeline without a filed tariff, suspending operations for seven months is commercially impossible, leaving carriers economically compelled to accept unreviewable interim tariffs to commence throughput.
+- **PROOF:** Mobil Alaska Pipeline Co. v. United States (5th Cir., 1977-07-29) (Roney, J., dissenting), analyzing ICC suspension of initial Trans-Alaska Pipeline rates under the Interstate Commerce Act and 43 U.S.C.A. § 1651. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-083` — upstream_netback_economics (`PRIMARY`)
+- **DON'T:** NEVER evaluate an affiliate-owned crude oil pipeline tariff reduction solely by downstream delivered or retail fuel prices while ignoring wellhead netback and royalty incidence.
+- **WHEN:** Regulating or modeling transportation tariff adjustments on an affiliate-owned crude trunkline where downstream delivery prices are unaffected by transport charges.
+- **WHY:** Transportation tariff adjustments pass directly backward into the wellhead price of crude rather than consumer prices, distorting netbacks for non-affiliated shippers and directly reducing ad valorem royalty revenues owed to states and mineral owners.
+- **PROOF:** Mobil Alaska Pipeline Co. v. United States (5th Cir., 1977-07-29) (Roney, J., dissenting), noting that TAPS interim transportation rate adjustments left delivery and consumer prices unchanged while directly altering wellhead oil prices and royalties to the State of Alaska and property owners. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-084` — pipeline_right_of_way (`PRIMARY`)
+- **DON'T:** NEVER rely on existing revocable railroad crossing licenses for a first pipeline as legal authorization to lay a parallel second pipeline across railroad rights-of-way.
+- **WHEN:** Constructing a second parallel hydrocarbon or anhydrous ammonia pipeline along a corridor that intersects railroad easements originally crossed under revocable license agreements.
+- **WHY:** Revocable crossing licenses are site- and facility-specific and convey no permanent easement for additional parallel lines, exposing multi-million-dollar interstate pipeline buildouts to injunctions and statutory eminent-domain delays at every intersecting track crossing.
+- **PROOF:** Mid-America Pipe Line Co. v. Missouri Pacific Railroad (D. Kan., 1969-02-08), where Mid-America's 1960 petroleum line crossed under revocable licenses, leaving its parallel $13,300,000 anhydrous ammonia pipeline blocked at 7 Kansas crossings pending K.S.A. 17-618 eminent-domain litigation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-085` — fuel_adjustment_reconciliation (`PRIMARY`)
+- **DON'T:** NEVER treat an automatic purchased-gas adjustment tariff that passes fuel costs through without prior commission approval as immune from retroactive prudence disallowance.
+- **WHEN:** A gas utility recovers fuel or pipeline transportation capacity costs through an automatic purchased-gas adjustment clause while retiring legacy peaking assets such as a propane plant.
+- **WHY:** Automatic rate adjustments remain subject to mandatory annual reconciliation hearings in which the utility bears the statutory burden of proof, allowing regulators to attack prior asset-retirement decisions and disallow replacement pipeline capacity costs long after rates took effect.
+- **PROOF:** Illinois Power Co. v. Illinois Commerce Commission, 339 Ill. App. 3d 425, 790 N.E.2d 377 (2003-05-09), detailing mandatory annual 220 ILCS 5/9-220(a) prudence reconciliations where the ICC found Freeburg propane plant retirement imprudent and disallowed pipeline capacity costs (reversed on appeal). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GRID-086` — natural_gas_pipeline_ratemaking (`PRIMARY`)
+- **DON'T:** NEVER issue an NGA Section 5 order condemning a pipeline's selective discounting and imposing another pipeline's policy without an adequate individualized explanation.
+- **WHEN:** When FERC acts under Section 5 of the Natural Gas Act to invalidate a natural gas pipeline's selective discounting practice and compel adoption of discounting policies from prior orders issued to other pipelines.
+- **WHY:** Under Natural Gas Act Section 5 review in the D.C. Circuit, wholesale importation of discounting rules from other pipelines' orders without an adequate explanation for why the target pipeline's selective discounting is discriminatory, unjust, and unreasonable fails judicial review and results in vacatur of the orders.
+- **PROOF:** Williston Basin Interstate Pipeline Co. v. FERC, 358 F.3d 45 (D.C. Cir. 2004-02-20): D.C. Circuit granted Williston's petition and vacated two FERC NGA § 5 orders for failing to provide an adequate explanation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `GRID-007` — grid_communications_resilience (`ENCYC`)
 - **DON'T:** DO NOT depend on short-wave (HF) radio as an unbacked emergency communication link for daylight-side grid or remote energy operations during active solar cycles.

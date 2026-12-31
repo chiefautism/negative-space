@@ -1,4 +1,4 @@
-# E-Commerce & Marketplaces (`74` constraints)
+# E-Commerce & Marketplaces (`91` constraints)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -167,7 +167,7 @@
 - **WHY:** An automated data-modeling engine cannot logically or statistically draw any valid inferences about entities for which it has not yet gathered sufficient historical information.
 - **PROOF:** Cold start failure in automated data-modeling and recommender systems lacking prior user or item interaction records. ([source](https://en.wikipedia.org/wiki/Cold_start_%28recommender_systems%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (40)
+## Tier A — Empirical Failure Modes & Postmortems (57)
 
 ### `MKTPL-012` — checkout_fulfillment_attribution (`PRIMARY`)
 - **DON'T:** In e-commerce fulfillment, do not force every order through a single delivery courier just to maximize carrier volume rebates instead of offering customers a courier choice.
@@ -246,6 +246,108 @@
 - **WHEN:** Growing transaction volume past early stage while relying on hardcoded rules such as flagging more than 5 credit cards per destination.
 - **WHY:** Simple codebase rules like `num_credit_cards_per_destination > 5` suffer low accuracy that insults and blocks legitimate customers if enforced automatically, while routing flagged activity to manual review creates human review bottlenecks that break down operationally as order volume grows.
 - **PROOF:** Ask HN practitioner breakdown by Sift Science CEO jasontan citing the `num_credit_cards_per_destination > 5` rule accuracy trap and the breakdown of manual review operations at scale. ([source](https://news.ycombinator.com/item?id=7501821))
+
+### `MKTPL-075` — two_sided_marketplace_promotions (`PRIMARY`)
+- **DON'T:** DO NOT optimize personalized coupon allocation in two-sided marketplaces purely for aggregate conversion without constraining provider-level sales-experience distribution.
+- **WHEN:** When designing promotional coupon or subsidy allocation policies for a two-sided marketplace with heterogeneous providers.
+- **WHY:** Unconstrained promotion optimization lets a small set of dominant providers monopolize subsidized orders, starving remaining providers of the actual profit and sales experiences that drive platform retention, thereby shrinking catalog diversity and long-term network scale.
+- **PROOF:** Strategic Coupon Allocation for Increasing Providers' Sales Experiences in Two-sided Marketplaces (empirical coupon-distribution experiments showing unconstrained allocation concentrates sales in a few providers). ([source](http://arxiv.org/abs/2407.14895v1))
+
+### `MKTPL-076` — ecommerce_query_equivalence (`PRIMARY`)
+- **DON'T:** NEVER rely solely on generic off-the-shelf sentence transformers or surface-string matching to detect equivalent e-commerce search queries.
+- **WHEN:** When resolving query variations with differing word order, inflections, compounding, or noise words in e-commerce search, including unseen queries.
+- **WHY:** Generic sentence-transformer embeddings miss domain-specific shopping intent and surface canonicalization cues, whereas combining surface canonicalization with behavioral search-log intent vectors (trained offline and queried via online nearest-neighbor search) outperforms popular sentence transformers and reaches 0.85 Pearson correlation.
+- **PROOF:** Semantic Equivalence of e-Commerce Queries (achieves 0.85 Pearson correlation and outperforms popular sentence transformer baselines). ([source](http://arxiv.org/abs/2308.03869v1))
+
+### `MKTPL-077` — multi_agent_search_relevance (`PRIMARY`)
+- **DON'T:** DO NOT deploy autonomous multi-agent e-commerce relevance pipelines with isolated per-agent state or without a dedicated search component for underestimation failures.
+- **WHEN:** When automating bad-case identification, annotation, and relevance optimization across user, annotator, and optimizer agents in production e-commerce search.
+- **WHY:** Without a shared Global Memory layer, agents suffer from cross-role information asymmetry that degrades bad-case diagnosis, and standard relevance optimization misses underestimation failures where relevant items are suppressed unless explicitly targeted by a Deep Search Agent.
+- **PROOF:** A Case-Driven Multi-Agent Framework for E-Commerce Search Relevance (production harness requiring Global Memory and a Deep Search Agent alongside unified retrieval-and-ranking and instruction-following models). ([source](http://arxiv.org/abs/2605.05991v1))
+
+### `MKTPL-078` — cold_start_item_recommendation (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on structured catalog metadata for cold-start item similarity in high-churn e-commerce or streaming recommender systems.
+- **WHEN:** When onboarding rapidly changing new items that lack historical interaction logs and have incomplete, noisy, or unstructured catalog metadata.
+- **WHY:** Traditional content-based and hybrid recommenders require clean, structured metadata to compute item-to-item similarity and stall when those attributes are missing, whereas integrating language-model similarity estimates as a Bayesian prior over sequential and collaborative-filtering recommenders recovers cold-start ranking quality.
+- **PROOF:** Language-Model Prior Overcomes Cold-Start Items (validated across sequential and collaborative-filtering recommenders on two real-world datasets). ([source](http://arxiv.org/abs/2411.09065v1))
+
+### `MKTPL-079` — cold_start_ad_simulation (`PRIMARY`)
+- **DON'T:** DO NOT stuff rich, high-dimensional persona attributes into LLM user simulations when forecasting cold-start e-commerce ad performance.
+- **WHEN:** When simulating persona-conditioned responses across demographic segments for pre-launch e-commerce advertising campaigns lacking historical click logs.
+- **WHY:** Extra persona details act as confounding noise that steers LLM generations away from baseline segment behavior; systematic ablations on real Google Ads campaigns show minimal demographic anchors consistently yield lower mean forecasting error than richer persona configurations.
+- **PROOF:** What Matters for LLM Persona Simulation: Signal Form in Cold-Start E-Commerce Advertising (systematic ablations across five Google Ads demographic segments achieving MAE 24.9 and MAPE 26.1%). ([source](http://arxiv.org/abs/2611.08840v1))
+
+### `MKTPL-080` — cold_start_ad_simulation (`PRIMARY`)
+- **DON'T:** NEVER calibrate LLM cold-start ad simulations with explicit quantitative CTR anchors instead of relative qualitative banner-blindness signals.
+- **WHEN:** When prompting LLMs to estimate click/response metrics for cold-start e-commerce ad campaigns without pre-existing campaign performance logs.
+- **WHY:** Numerical CTR anchors distort the LLM's internal calibration and induce severe prediction bias; on real Google Ads e-commerce campaign data, replacing explicit CTR anchors with a relative qualitative banner-blindness signal reduces MAE by 77.3%.
+- **PROOF:** What Matters for LLM Persona Simulation: Signal Form in Cold-Start E-Commerce Advertising (77.3% lower MAE than LLM configurations using explicit CTR anchors, and 51.3% lower MAE than best non-LLM baseline). ([source](http://arxiv.org/abs/2611.08840v1))
+
+### `MKTPL-081` — continuous_cold_start (`PRIMARY`)
+- **DON'T:** NEVER treat cold-start mitigation as a one-time onboarding state restricted solely to newly registered users or newly listed items.
+- **WHEN:** When operating content- or context-based recommenders in low-frequency e-commerce verticals (such as travel) where returning users switch personas or visit rarely.
+- **WHY:** Even historically known users and items repeatedly re-enter a Continuous Cold Start (CoCoS) regime because sparse visit cadences, shifting preferences over time, and multi-persona sessions (such as distinct travel intents) invalidate stale historical interaction profiles.
+- **PROOF:** The Continuous Cold Start Problem in e-Commerce Recommender Systems (CoCoS phenomenon documented with examples from Booking.com). ([source](http://arxiv.org/abs/1508.01177v1))
+
+### `MKTPL-082` — query_intent_term_weighting (`PRIMARY`)
+- **DON'T:** DO NOT assign static, context-independent term weights to words in multi-term e-commerce search queries without conditioning on neighboring terms.
+- **WHEN:** When parsing multi-word product queries that mix core product-intent tokens with modifiers or suffer from vocabulary mismatch against catalog descriptions.
+- **WHY:** A token's importance to product intent depends on the surrounding terms in the query, and non-contextual baselines fail both to isolate core intent terms and to bridge vocabulary gaps with product descriptions, whereas contextual intent term selection and refinement learned from reformulation logs improves ranking by 3%.
+- **PROOF:** Intent term selection and refinement in e-commerce queries (3% ranking improvement over non-contextual baselines using major e-commerce retailer reformulation logs). ([source](http://arxiv.org/abs/1908.08564v1))
+
+### `MKTPL-083` — voice_commerce_asr_rescoring (`PRIMARY`)
+- **DON'T:** DO NOT rescore N-best ASR hypotheses in transactional e-commerce voice assistants using isolated single-utterance, domain-general language models.
+- **WHEN:** When transcribing spoken slot entities and domain-specific content words across multi-turn e-commerce chatbot dialogues involving purchases.
+- **WHY:** Without cross-utterance context carry-over, turn-level dialogue acts, in-domain masked-LM embeddings, and joint content-word detection, domain-general rescorers misrecognize critical transaction slots; adding these signals cuts content WER by 19.2% and lifts slot-labeling F1 by 6.4% over a non-contextual LSTM LM.
+- **PROOF:** ASR Adaptation for E-commerce Chatbots using Cross-Utterance Context and Multi-Task Language Modeling (19.2% content WER reduction and 6.4% slot F1 gain vs non-contextual LSTM LM). ([source](http://arxiv.org/abs/2106.09532v1))
+
+### `MKTPL-084` — multi_intent_search_presentation (`PRIMARY`)
+- **DON'T:** DO NOT flatten broad, multi-intent e-commerce search queries into a single interleaved ranked list when distinct product sub-intents exist in the catalog.
+- **WHEN:** When serving short or ambiguous textual queries (such as "milk") over a large omnichannel catalog spanning multiple distinct product subtypes.
+- **WHY:** A single ranked list conflates mutually distinct intents (e.g., white milk, low-fat milk, almond milk, flavored milk) and buries secondary sub-intents, degrading search relevance and Add-To-Cart behavior compared to grouping results into intent-specific stacks via a product entity graph.
+- **PROOF:** Grouping Search Results with Product Graphs in E-commerce Platforms (evaluated on Walmart e-commerce search for relevance and Add-To-Cart impact). ([source](http://arxiv.org/abs/2109.09349v1))
+
+### `MKTPL-085` — multimodal_catalog_matching (`PRIMARY`)
+- **DON'T:** DO NOT rely on global whole-image embeddings (like ResNet50) or standalone logo detectors alone for e-commerce product-brand matching.
+- **WHEN:** When aligning catalog textual attributes (titles, brand names) to product images in production catalog classification or brand-matching pipelines.
+- **WHY:** Unlocalized global visual encoders miss fine-grained region correspondence between brand/title phrases and isolated product or logo regions; fusing general phrase-grounding (MDETR) and logo-detection teachers via Catalog Phrase Grounding adds +5% global recall (up to +11% in a single country) at 95% precision over teacher-only and ResNet50 baselines.
+- **PROOF:** Catalog Phrase Grounding (CPG): Grounding of Product Textual Attributes in Product Images for e-commerce Vision-Language Applications (2.3M self-supervised pairs; +5% avg recall, +11% max country lift at 95% precision). ([source](http://arxiv.org/abs/2308.16354v1))
+
+### `MKTPL-086` — emerging_market_cold_start_llm (`PRIMARY`)
+- **DON'T:** NEVER fine-tune cold-start multilingual LLM relevance matchers directly on raw emerging-market labels in a single pass without self-distillation filtering.
+- **WHEN:** When deploying relevance matching into a new emerging e-commerce market where labeled training data is scarce and contains annotation errors.
+- **WHY:** Single-pass fine-tuning memorizes and amplifies label noise into live search defects; CSRM-LLM mitigates training label errors via multi-round self-distillation, contributing to a 45.8% reduction in defect ratio and +0.866% session purchase rate in Coupang production deployment.
+- **PROOF:** CSRM-LLM: Embracing Multilingual LLMs for Cold-Start Relevance Matching in Emerging E-commerce Markets (Coupang deployment achieving 45.8% defect-ratio reduction and 0.866% session purchase rate uplift). ([source](http://arxiv.org/abs/2509.01566v2))
+
+### `MKTPL-087` — emerging_market_cold_start_llm (`PRIMARY`)
+- **DON'T:** DO NOT deploy multilingual LLMs zero-shot for emerging-market e-commerce search relevance without machine-translation activation and retrieval-based query augmentation.
+- **WHEN:** When expanding e-commerce relevance models into new linguistic markets that lack sufficient local user-behavior logs and domain annotations.
+- **WHY:** Without explicit machine-translation tasks to unlock cross-lingual transfer and retrieval-based augmentation to supply local e-commerce domain knowledge, multilingual LLMs underperform on query-item relevance understanding in cold-start emerging markets.
+- **PROOF:** CSRM-LLM: Embracing Multilingual LLMs for Cold-Start Relevance Matching in Emerging E-commerce Markets (Coupang emerging-market production deployment). ([source](http://arxiv.org/abs/2509.01566v2))
+
+### `MKTPL-088` — sequence_compression (`PRIMARY`)
+- **DON'T:** NEVER rely on search-based or cluster-based compression as the primary reduction method for ultra-long e-commerce user behavior sequences.
+- **WHEN:** When scaling ad recommendation models to ultra-long behavior histories (up to 20K tokens) that must capture both long-term and short-term user interests.
+- **WHY:** Search-based and cluster-based compression discards fine-grained interaction information from raw behavior histories, degrading ad recommendation quality relative to full-token modeling paired with token merging and distillation.
+- **PROOF:** Teacher Retains Full Tokens, Student Merges Efficiently: TM20K for E-Commerce Sequence Modeling in Ad Recommendation (ByteDance e-commerce ad recommender, 20K sequence length, ADSS +1.036%) ([source](http://arxiv.org/abs/2608.07055v2))
+
+### `MKTPL-089` — attention_architecture (`PRIMARY`)
+- **DON'T:** DO NOT substitute pure target-sequence attention or lightweight target attention structures for full self-attention when scaling e-commerce behavior sequences.
+- **WHEN:** When designing teacher or student sequence encoders for ultra-long user behavior histories in e-commerce ad recommendation.
+- **WHY:** Lightweight target-attention structures are incapable of sufficient sequential feature extraction across long-term and short-term behaviors, preventing effective sequence-length scaling.
+- **PROOF:** Teacher Retains Full Tokens, Student Merges Efficiently: TM20K for E-Commerce Sequence Modeling in Ad Recommendation (TM20K retains full attention in both teacher and student for effective scaling) ([source](http://arxiv.org/abs/2608.07055v2))
+
+### `MKTPL-090` — serving_latency_throughput (`PRIMARY`)
+- **DON'T:** NEVER deploy an uncompressed full-token ultra-long sequence transformer directly to online serving without student-side token merging.
+- **WHEN:** When operating production e-commerce ad recommendation at 20K-token behavior sequence lengths under online latency and training-throughput constraints.
+- **WHY:** Running full attention over extended 20K behavior sequences imposes substantial burdens on training efficiency and serving throughput; compressing student sequences via token merging keeps serving latency overhead to +5.6% while preserving near-SOTA cost.
+- **PROOF:** Teacher Retains Full Tokens, Student Merges Efficiently: TM20K for E-Commerce Sequence Modeling in Ad Recommendation (ByteDance deployment: 20K sequence, serving latency +5.6%, ADSS +1.036%) ([source](http://arxiv.org/abs/2608.07055v2))
+
+### `MKTPL-091` — knowledge_distillation (`PRIMARY`)
+- **DON'T:** DO NOT deploy a token-merged compressed student sequence model without first distilling knowledge from a heavily trained full-token teacher model.
+- **WHEN:** When compressing ultra-long e-commerce behavior sequences in a full-attention student transformer for production ad recommendation.
+- **WHY:** Student-side token merging compresses sequence length to maintain acceptable baseline performance and serving efficiency, but leaves an accuracy gap that requires a two-stage knowledge distillation pass from a one-time full-token teacher to recover and boost business metrics.
+- **PROOF:** Teacher Retains Full Tokens, Student Merges Efficiently: TM20K for E-Commerce Sequence Modeling in Ad Recommendation (two-stage distillation from a one-time full-token teacher boosts student performance to ADSS +1.036%) ([source](http://arxiv.org/abs/2608.07055v2))
 
 ### `MKTPL-007` — b2b_distribution_pricing (`ENCYC`)
 - **DON'T:** NEVER invoice a wholesale distributor above the supplier-set end-user price without an automated price-protection credit or rebate mechanism.

@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`73` constraints)
+# Manufacturing & Medical Devices (`131` constraints)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (109)
 
 ### `MFG-001` — aseptic_vial_fill_finish_inspection (`PRIMARY`)
 - **DON'T:** Do not release single-dose sterile injectable vials (Vancomycin HCl 1.25 g in 30 mL vials) without 100% particulate inspection and strict glass-breakage line-clearance protocols around vial washing, filling, and crimping zones.
@@ -401,6 +401,246 @@
 - **WHY:** Mechanical scraping against hot, rough grill grates detaches small wire bristles from the brush head; loose bristles cling to the grate or transfer onto cooked food, creating an ingestion hazard that can cause serious internal injuries requiring surgery.
 - **PROOF:** CPSC Recall #27010 (2026-10-01): Walmart recalled over 4.4 million Expert Grill metal wire bristle brushes (models EX5607031616002, EX5607031616003, XG1310700206, XG1136178597003, and XG1410700124) due to bristle detachment and ingestion risk. ([source](https://www.cpsc.gov/Recalls/2027/Walmart-Recalls-Over-4-4-Million-Expert-Grill-Brushes-Due-to-Ingestion-Hazard))
 
+### `MFG-074` — returned_device_failure_analysis (`PRIMARY`)
+- **DON'T:** NEVER conclude an infusion pump system did not over-deliver solely because an isolated bench leak test on a returned reservoir passes.
+- **WHEN:** During post-market failure analysis of closed-loop insulin infusion complaints where the pump unit and original infusion set were not returned.
+- **WHY:** Testing an open/used reservoir's O-rings, stopper groove, and transfer guard with a fresh infusion set and reference test pump only isolates passive reservoir leaks and leaves active Auto Mode delivery commands, motor drive faults, and original set-interface failures completely unverified.
+- **PROOF:** FDA MAUDE MDR 2032227-2020-110177: patient experienced 40 mg/dL and 56 mg/dL blood glucose with insulin squirting from the set in Auto Mode; lab passed DOP114-811 basal/bolus and pre-fill leak tests on the returned reservoir using a new infusion set and reference Paradigm pump, while the incident pump had not been returned. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000010))
+
+### `MFG-075` — implantable_lead_mechanical_fixation (`PRIMARY`)
+- **DON'T:** DO NOT ship or certify pacemaker lead anchoring sleeves whose suture-retention interface permits axial slip under venous traction.
+- **WHEN:** In permanent transvenous RV or RA pacing leads secured at the venous entry site during the first 5 weeks post-implant before tissue ingrowth stabilizes the lead.
+- **WHY:** A loose anchoring sleeve fails to lock the lead body axially against repetitive cardiac and upper-extremity motion, allowing the distal electrode to migrate backward out of the right ventricle into the superior vena cava and causing simultaneous pacing and sensing failure.
+- **PROOF:** FDA MAUDE MDR 2649622-2020-08298: five weeks post-implant, a drug-eluting RV pacemaker lead exhibited pacing failure, sensing failure, and dislodgement; X-ray confirmed the lead had pulled up into the superior vena cava (SVC) due to a loose anchoring sleeve. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000036))
+
+### `MFG-076` — explant_damage_triage (`PRIMARY`)
+- **DON'T:** NEVER attribute post-explant mechanical deformities on returned pacing leads to manufacturing or pre-explant failure without ruling out extraction trauma.
+- **WHEN:** During returned-goods laboratory inspection of permanent pacemaker leads explanted for acute (day-1) dislodgement, high thresholds, and loss of capture.
+- **WHY:** Surgical traction and tools used during lead explantation introduce visible mechanical damage onto otherwise defect-free leads; conflating explant trauma with manufacturing defects corrupts root-cause CAPA while acute dislodgement alone explains high impedance and loss of capture.
+- **PROOF:** FDA MAUDE MDR 2649622-2020-08301: an RV lead dislodged 1 day post-implant with high thresholds, loss of capture, and high impedance; returned-lead analysis found no manufacturing anomalies and attributed visible defects to apparent explant damage. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000055))
+
+### `MFG-077` — biofouling_artifact_screening (`PRIMARY`)
+- **DON'T:** DO NOT evaluate electrical continuity or surface anomalies on explanted low-voltage pacing electrodes before accounting for biological encapsulation.
+- **WHEN:** When performing returned-product failure analysis on permanent pacemaker leads explanted weeks after implantation for loss of capture.
+- **WHY:** Explanted distal low-voltage electrodes arrive coated in blood and adherent body tissue; uncleaned biological deposits alter surface inspection and contact resistance measurements, masking whether loss of capture stemmed from chamber pull-out or an intrinsic electrode defect.
+- **PROOF:** FDA MAUDE MDR 2649622-2020-08302: an RV lead pulled out of the RV chamber approximately 6 weeks post-implant causing complete loss of capture; returned analysis found no device anomalies, with the distal low-voltage electrode covered in blood and body tissue. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000068))
+
+### `MFG-078` — active_fixation_helix_protection (`PRIMARY`)
+- **DON'T:** NEVER omit protective distal tip shrouding or torque-limiting insertion controls on active-fixation pacemaker leads with exposed helices.
+- **WHEN:** During manufacturing packaging, introducer passage, and surgical implantation of permanent right atrial active-fixation pacing electrodes.
+- **WHY:** An unprotected distal helix is susceptible to extrinsic bending forces during implant handling; once deformed at implant, the helix fails to maintain stable myocardial contact and electrical coupling, producing immediate post-operative variable sensing and undersensing.
+- **PROOF:** FDA MAUDE MDR 2649622-2020-08307: post-operatively an RA lead exhibited variable and undersensing; returned full-lead analysis confirmed the helix was extrinsically bent with visual evidence of damage at implant. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000109))
+
+### `MFG-079` — generator_changeout_lead_verification (`PRIMARY`)
+- **DON'T:** NEVER clear an indwelling pacemaker lead for reuse during a low-battery generator replacement based solely on gross visual inspection in the pocket.
+- **WHEN:** During pulse generator end-of-life replacement procedures when the patient has a history of unexplained irregular heart rhythms or suspected lead degradation.
+- **WHY:** Micro-fractures in internal conductors or hairline insulation cracks inside the lead body are visually indistinguishable at the pocket exposure site; connecting a new generator to a compromised lead perpetuates intermittent pacing and sensing arrhythmias despite an apparently intact exterior.
+- **PROOF:** FDA MAUDE MW5005538: after a Sensia S.R. pacemaker replacement for low battery, the patient continued experiencing irregular heart rhythms dating back to 2000-2001; the physician suspected a fractured or cracked lead even though it looked in OK condition during the procedure. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1000014))
+
+### `MFG-080` — implantable_pump_geartrain_contamination (`PRIMARY`)
+- **DON'T:** DO NOT close an implantable infusion pump motor-stall investigation as no-fault-found based solely on telemetry logs and absence of EMI exposure.
+- **WHEN:** When a programmable implantable drug pump logs unprovoked motor stalls in the absence of electromagnetic interference (EMI) or external magnetic fields.
+- **WHY:** Microscopic manufacturing or drug-pathway residue inside the sealed motor gear train creates intermittent mechanical binding that leaves no external fault trace in pump logs; only destructive teardown of the gear train exposes the physical contaminant.
+- **PROOF:** FDA MAUDE MDR 3004209178-2020-07710: an implantable baclofen pump (2000 mcg/mL at 1008.2 mcg/day) logged repeated motor stalls with no EMI exposure and no initial cause determined until destructive analysis identified residue in the motor gear train. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000153))
+
+### `MFG-081` — transient_motor_stall_escalation (`PRIMARY`)
+- **DON'T:** NEVER defer explant or classify a logged implantable drug-pump motor stall as resolved simply because the motor self-recovers before surgery.
+- **WHEN:** In programmable implantable infusion pumps delivering critical continuous therapy such as intrathecal baclofen when logs show a prior motor stall followed by spontaneous resumption.
+- **WHY:** Mechanical gear-train binding from internal residue can transiently free up and resume pumping hours later, creating a false recovery; because the physical obstruction remains inside the sealed pump, a second stall will recur and precipitate life-threatening drug withdrawal.
+- **PROOF:** FDA MAUDE MDR 3004209178-2020-07710: pump logs showed a motor stall at 10:30 AM and spontaneous recovery at 3:00 AM the next day, prompting consideration to hold off replacement; the patient subsequently developed baclofen withdrawal requiring oral hospital management and the pump alarmed and stalled again before replacement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000153))
+
+### `MFG-082` — lead_insulation_cut_sensitivity (`PRIMARY`)
+- **DON'T:** DO NOT ship permanent pacing leads with outer insulation formulations or thickness profiles that lack nick-resistance against surgical handling tools.
+- **WHEN:** During surgical pocket closure, anchoring, or tunneling of permanent transvenous RV pacemaker leads exposed to sharp instruments or tight ligatures.
+- **WHY:** Even a localized extrinsic cut through the outer polymer jacket allows conductive blood ingression into the inner lead structure, creating shunt paths and intermittent conductor noise that manifest electrically as short sensing intervals and elevated impedance.
+- **PROOF:** FDA MAUDE MDR 3008973940-2020-00981: an RV lead exhibited noise with short intervals and increased impedance requiring explant; returned-lead analysis revealed an extrinsic cut breaching the outer insulation with blood ingression and visual evidence of damage at implant. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000155))
+
+### `MFG-083` — pediatric_lead_axial_strain_relief (`PRIMARY`)
+- **DON'T:** NEVER design or implant multi-decade permanent pacing leads without sufficient axial slack and tensile strain relief to accommodate somatic patient growth.
+- **WHEN:** In permanent cardiac leads implanted in pediatric or growing patients expected to remain indwelling over multi-year or multi-decade lifespans.
+- **WHY:** As skeletal and thoracic dimensions expand over years, a lead anchored at both the venous pocket and cardiac chamber undergoes continuous axial tension until conductor fatigue or tensile overload fractures the wire, yielding high and undefined impedance readings.
+- **PROOF:** FDA MAUDE MDR 2649622-2020-08309: an 0157 RA lead implanted in 2002 exhibited high and undefined impedance readings approximately 18 years later; X-ray confirmed that as the patient grew, the lead stretched to the point of fracture, requiring capping and replacement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000159))
+
+### `MFG-084` — perforation_low_impedance_signature (`PRIMARY`)
+- **DON'T:** NEVER assume cardiac lead dislodgement or perforation always presents with high impedance or limit diagnostic fault-trees to open-circuit alarms.
+- **WHEN:** During post-market telemetry monitoring and diagnostic algorithm design for active-fixation atrial leads (such as 5076-58) beyond the acute implant window.
+- **WHY:** When a lead tip perforates thin atrial wall tissue and dislodges, the electrode exits the higher-resistivity myocardial interface into lower-resistivity blood or pericardial fluid, producing an unexpected drop to low impedance alongside mechanical dislodgement.
+- **PROOF:** FDA MAUDE MDR 3008973940-2020-00983: approximately 2 years after implant of a W2DR01 IPG and 5076-58 RA lead, the patient experienced cardiac perforation while the RA lead exhibited low impedance and dislodgement, necessitating explant and replacement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000183))
+
+### `MFG-085` — coupled_hardware_fault_silent_alarm (`PRIMARY`)
+- **DON'T:** NEVER couple an infusion pump's audible alarm driver to the same hardware power or logic rail that fails during a hardware low-level fault.
+- **WHEN:** In closed-loop or continuous insulin infusion pumps when an unrecoverable hardware low-level fault occurs during active basal or bolus insulin therapy.
+- **WHY:** If a hardware low-level fault silences the audible buzzer simultaneously, the patient receives no acoustic warning of pump malfunction or misdelivery, delaying intervention until severe hypoglycemia (such as 30 mg/dL) causes hospitalization.
+- **PROOF:** FDA MAUDE MDR 2032227-2020-110287: a patient using a 640G insulin infusion pump was hospitalized with 30 mg/dL blood glucose after the device alarmed a hardware low-level fault while making no audible sound. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000366))
+
+### `MFG-086` — cross_market_platform_mdr_surveillance (`PRIMARY`)
+- **DON'T:** NEVER exclude non-US marketed medical device SKUs from US 21 CFR Part 803 MDR evaluation and CAPA when they share core platform architecture with US-cleared models.
+- **WHEN:** In global medical device quality systems where an OUS-only model (such as 640G) shares hardware or software lineage with a US-marketed sibling (such as Paradigm Real-Time).
+- **WHY:** FDA Medical Device Reporting rules treat serious injuries on architecturally similar foreign devices as reportable events; omitting OUS field failures triggers FDA Warning Letters, mandatory retrospective MDR reviews, and cross-platform recall actions.
+- **PROOF:** FDA MAUDE MDR 2032227-2020-110287: filed under retrospective review and remediation for an FDA Warning Letter (updated H9: Z-0958-2020) on a non-US 640G insulin pump because the device is similar to the US-marketed Paradigm Real-Time pump. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000366))
+
+### `MFG-087` — cardiac_lead_sensing_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER leave an implanted RV pacing lead unmitigated in service after intermittent short V-V intervals and chest pain are logged without ruling out impending sensing failure.
+- **WHEN:** Post-implant follow-up or remote telemetry review of an RV/RA pacemaker electrode when non-physiological short V-V intervals appear alongside patient chest pain.
+- **WHY:** Early sensing chatter or intermittent conductor/insulation micro-disruptions manifesting as short V-V intervals can progress to complete ventricular under-sensing, failing to detect lethal arrhythmias and precipitating unmitigated ventricular fibrillation and cardiac arrest.
+- **PROOF:** FDA MAUDE 2649622-2020-08317 (MPRI RV/RA pacemaker electrode): patient experienced chest pain and short ventricular-to-ventricular intervals while the lead remained in use, later suffering ventricular fibrillation, cardiac arrest, and RV under-sensing. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000367))
+
+### `MFG-088` — pacing_lead_polarity_fallback (`PRIMARY`)
+- **DON'T:** NEVER treat an automatic pacing polarity switch triggered by high impedance as a durable long-term hardware remediation when capture thresholds are simultaneously rising.
+- **WHEN:** Field telemetry or clinical interrogation of a permanent pacemaker electrode showing rising impedance, out-of-range high impedance, an automated polarity switch, and elevated capture thresholds.
+- **WHY:** Automatic polarity switching only bypasses a compromised ring or outer conductor path temporarily; concurrent threshold elevation and impedance spikes indicate progressive structural or electrode-interface failure that forces eventual surgical capping and replacement.
+- **PROOF:** FDA MAUDE 2649622-2020-08318 (MPRI permanent pacemaker electrode): RV lead exhibited rising impedance, high impedance, polarity switch, and threshold increase before ultimately requiring surgical capping and replacement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000368))
+
+### `MFG-089` — infusion_pump_telemetry_persistence (`PRIMARY`)
+- **DON'T:** NEVER store infusion pump event timestamps and fault logs in memory structures that corrupt upon extended power loss without battery-backed integrity protection.
+- **WHEN:** Designing non-volatile diagnostic history and event-timestamp logging (e.g., THDS-readable logs) for wearable insulin infusion pumps subject to prolonged customer storage without power.
+- **WHY:** Extended unpowered periods trigger power-loss alarms (such as A47) that corrupt stored history files, rendering post-market quality engineers unable to verify reported event dates or reconstruct motor error sequences during RMA root-cause investigation.
+- **PROOF:** FDA MAUDE 2032227-2020-110293 (Medtronic Puerto Rico Operations insulin infusion pump): device returned for a motor error alarm logged A47 power-loss alarms in its THDS history download, which corrupted the file and prevented confirming the reported event date. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000394))
+
+### `MFG-090` — medical_device_rma_inspection (`PRIMARY`)
+- **DON'T:** NEVER clear a returned infusion pump as defect-free solely because automated fluidic bench tests pass without performing structural visual inspection of load-bearing polymer housings.
+- **WHEN:** Post-market failure analysis of returned insulin infusion pumps flagged for motor error alarms that pass displacement, rewind, occlusion, prime, and excessive no-delivery bench tests.
+- **WHY:** Automated fluidic bench tests verify drivetrain delivery under controlled fixtures while missing external mechanical fractures (such as cracked belt clip slots and cracked reservoir compartments) that compromise mechanical alignment or housing integrity during field use.
+- **PROOF:** FDA MAUDE 2032227-2020-110293 (Medtronic insulin infusion pump): returned pump passed displacement, rewind, basic/standard occlusion, prime/A33, and excessive no-delivery tests, yet visual inspection revealed a cracked belt clip slot and cracked reservoir housing. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000394))
+
+### `MFG-091` — implantable_pump_dose_commissioning (`PRIMARY`)
+- **DON'T:** NEVER initialize a newly implanted replacement infusion pump and catheter at the escalated drug rate programmed prior to explanting an occluded catheter.
+- **WHEN:** Surgical replacement of an implantable programmable infusion pump (delivering morphine/baclofen) and catheter following poor pain control, spasticity, and an occluded catheter confirmed by dye study.
+- **WHY:** Clinicians frequently escalate programmed flow rates to compensate for worsening symptoms caused by progressive catheter occlusion; transferring that elevated rate directly to a patent replacement catheter delivers a sudden toxic bolus, precipitating acute overdose, stroke, and vision loss.
+- **PROOF:** FDA MAUDE 6000030-2008-00715 (Rice Creek Mfg programmable implanted pump): after a dye study confirmed catheter occlusion (unable to aspirate), a replacement pump and catheter were implanted and turned on at the prior high dose, causing patient stroke and vision loss. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1000040))
+
+### `MFG-092` — catheter_failure_analysis_sampling (`PRIMARY`)
+- **DON'T:** NEVER extrapolate a passing bench test on a short proximal catheter stub to exonerate the full implanted catheter system when in-vivo aspiration failed prior to explant.
+- **WHEN:** Post-market laboratory investigation of an implantable infusion system where only a proximal connector segment is returned after an in-vivo catheter dye study failed aspiration.
+- **WHY:** Occlusions, kinks, or positional obstructions frequently occur distal to the proximal connector or depend on in-situ reclining/anatomical geometry; testing only a 3.2 cm proximal stub yields false-negative acceptable results that mask actual delivery failure.
+- **PROOF:** FDA MAUDE 6000030-2008-00715 (Rice Creek Mfg implanted pump): in-vivo catheter dye study confirmed occlusion with inability to aspirate, yet final device analysis tested only 3.2 cm of proximal catheter with pump connector and reported acceptable testing. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1000040))
+
+### `MFG-093` — hemodynamic_lead_failure_triage (`PRIMARY`)
+- **DON'T:** NEVER rely on lead reprogramming alone to restore pacing in a hemodynamically unstable patient when loss of capture coincides with a sudden impedance spike.
+- **WHEN:** Acute clinical presentation of bradycardia, nausea, and hemodynamic instability with pacemaker interrogation showing high thresholds, loss of capture, and an impedance spike on the RV lead.
+- **WHY:** A simultaneous impedance spike and total loss of capture indicates an open circuit, conductor fracture, or severe interface separation rather than physiological threshold drift; pulse-width or voltage reprogramming cannot bridge a broken circuit and delays mandatory explant.
+- **PROOF:** FDA MAUDE 2649622-2020-08319 (MPRI RV/RA pacemaker electrode): patient presented unstable with bradycardia and nausea alongside high thresholds, no capture, and a spike in impedance; initial reprogramming failed and the lead was explanted and replaced. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000429))
+
+### `MFG-094` — pacemaker_noise_oversensing_inhibition (`PRIMARY`)
+- **DON'T:** NEVER permit unattenuated high-frequency lead noise on an atrial sensing channel to continuously inhibit scheduled pacing without noise-reversion safety fallback.
+- **WHEN:** Sensing front-end and firmware algorithm design for permanent pacemaker atrial leads exposed to intermittent mechanical or electrical noise artifacts.
+- **WHY:** When analog/digital sensing filters misclassify non-physiological lead noise as intrinsic P-waves, demand-mode pacing logic inhibits therapy delivery, inducing prolonged pacing inhibition until the defective lead is surgically abandoned and replaced.
+- **PROOF:** FDA MAUDE 2124215-2020-09301 (Boston Scientific permanent pacemaker electrode): right atrial lead exhibited oversensed noise that directly caused pacing inhibition, requiring surgical abandonment and replacement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000631))
+
+### `MFG-095` — myocardial_perforation_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER assume high pacing thresholds and loss of capture paired with abdominal discomfort reflect benign exit block without imaging for myocardial lead perforation.
+- **WHEN:** Post-implant follow-up of a right ventricular pacemaker electrode exhibiting elevated pacing thresholds, loss of capture, and new abdominal discomfort.
+- **WHY:** Dislodged lead tips can mechanically perforate the right ventricular wall and migrate toward the diaphragm, producing extracardiac abdominal symptoms while losing myocardial capture; failing to image delays perforation intervention.
+- **PROOF:** FDA MAUDE 2124215-2020-09305 (Boston Scientific RV pacemaker electrode): lead showed high thresholds and loss of capture after hospital admission for abdominal discomfort; X-ray confirmed the RV lead dislodged, perforated the heart, and sat near the diaphragm. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000632))
+
+### `MFG-096` — lead_dislodgement_impedance_masking (`PRIMARY`)
+- **DON'T:** NEVER use stable pacing impedance as proof that a newly implanted lead has maintained myocardial wall contact when intrinsic signal amplitude drops and capture fails.
+- **WHEN:** Post-implant electrical assessment of a recently placed RV lead showing loss of capture and decreased intrinsic R-wave amplitude alongside normal, stable pacing impedance.
+- **WHY:** Lead micro-dislodgement or local myocardial tissue changes preserve a conductive blood-pool/tissue path (keeping impedance stable) while decoupling the electrode tip from excitable myocardium, causing persistent capture failure even after attempted repositioning.
+- **PROOF:** FDA MAUDE 2124215-2020-09215 (Boston Scientific RV lead): newer implanted RV lead exhibited loss of capture and decreased intrinsic amplitude while pace impedance remained stable; repositioning failed to resolve threshold loss and the lead required removal and replacement. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000636))
+
+### `MFG-097` — implantable_ipg_capacitor_leakage (`PRIMARY`)
+- **DON'T:** NEVER omit leakage-current screening and long-term dielectric stability qualification on low-voltage capacitors even in low-power, non-CRT bradycardia pacemakers.
+- **WHEN:** Component selection, incoming QA, and power-budget validation for implantable non-CRT pulse generators using low-voltage capacitors on battery-coupled rails.
+- **WHY:** Compromised low-voltage capacitors develop a persistent high-current leakage path that drains primary lithium batteries far above quiescent design budgets, causing premature battery depletion and early surgical explant despite normal pacing load.
+- **PROOF:** FDA MAUDE 2124215-2020-09189 (Boston Scientific non-CRT pacemaker): QA lab analysis of returned device confirmed a high-current condition associated with low-voltage capacitors that caused increased power consumption and premature battery depletion requiring explant. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000652))
+
+### `MFG-098` — icd_capacitor_power_architecture (`PRIMARY`)
+- **DON'T:** NEVER tie low-voltage fast-charge capacitors directly to an implantable defibrillator battery rail without leakage isolation or early-drift fault detection.
+- **WHEN:** Power electronics design for ICD high-voltage charging stages that rely on low-voltage capacitors connected to the primary battery to facilitate fast charge times.
+- **WHY:** Time-dependent dielectric degradation in a battery-connected low-voltage capacitor creates continuous parasitic current drain that exhausts battery capacity faster than projected, triggering low-voltage alerts (Code 1003) and forcing premature device explant.
+- **PROOF:** FDA MAUDE 2124215-2020-09176 (Boston Scientific ICD): QA analysis confirmed Code 1003 low-voltage alert caused by a compromised low-voltage capacitor connected to the battery for HV fast-charging, creating high current drain and premature depletion. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000653))
+
+### `MFG-099` — postmarket_advisory_lot_scoping (`PRIMARY`)
+- **DON'T:** NEVER restrict field safety advisories or Code 1003 battery-drain screening strictly to older legacy product subsets when newer builds retain the susceptible capacitor topology.
+- **WHEN:** Post-market quality engineering and field corrective action scoping after identifying time-dependent low-voltage capacitor leakage in legacy implantable device families (e.g., Cognis/Teligen).
+- **WHY:** Excluding non-advisory serial ranges from monitoring creates blind spots where unflagged devices experience identical capacitor high-current drain and Code 1003 premature battery depletion, necessitating unplanned explants.
+- **PROOF:** FDA MAUDE 2124215-2020-09176 (Boston Scientific ICD): unit suffered the exact Cognis/Teligen compromised low-voltage capacitor Code 1003 premature battery depletion despite explicitly not being included in the advisory population. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000653))
+
+### `MFG-100` — arrhythmia_detection_impedance_gating (`PRIMARY`)
+- **DON'T:** NEVER allow ICD atrial tachyarrhythmia counters (ATR) to store or act on rapid sensed events without cross-checking for out-of-range lead impedance (> 3000 ohms).
+- **WHEN:** Firmware arrhythmia discrimination and diagnostic episode storage on ICDs paired with bipolar or unipolar right atrial pacing leads.
+- **WHY:** A fractured or poorly seated lead with impedance exceeding 3000 ohms generates high-frequency make-break electrical noise that the sensing amplifier misreads as rapid atrial depolarization, polluting device diagnostics with false Atrial Tachy Response (ATR) episodes.
+- **PROOF:** FDA MAUDE 2124215-2020-09216 (Boston Scientific RA lead with ICD): lead exhibited high out-of-range impedance > 3000 ohms, oversensing, and noise, causing the ICD to store false Atrial Tachy Response (ATR) episodes until surgical explant. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000655))
+
+### `MFG-101` — implantable_battery_longevity_estimation (`PRIMARY`)
+- **DON'T:** NEVER surface uncalibrated battery longevity projections to clinicians without flagging multi-month estimate divergence against real-time loaded voltage vs. remaining capacity checks.
+- **WHEN:** Firmware fuel-gauge telemetry and programmer longevity display for implantable pulse generators and ICDs experiencing parasitic capacitor leakage.
+- **WHY:** Compromised low-voltage capacitors draw elevated parasitic current that invalidates nominal discharge models, producing erratic differing longevity estimates over consecutive months before Code 1003 triggers when battery voltage drops below projected capacity.
+- **PROOF:** FDA MAUDE 2124215-2020-07679 (Boston Scientific ICD): device produced differing longevity estimates over three consecutive months and logged Code 1003 (voltage too low for projected capacity) due to a compromised low-voltage capacitor draining the battery. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000666))
+
+### `MFG-102` — hermetic_enclosure_hydrogen_control (`PRIMARY`)
+- **DON'T:** NEVER seal an implantable pulse generator case without controlling excess internal hydrogen accumulation near internal capacitors.
+- **WHEN:** When manufacturing hermetically sealed active implantable pulse generators expected to sustain multi-year battery longevity.
+- **WHY:** Excess hydrogen trapped inside the sealed device case compromises internal capacitors, creating a high current drain that causes premature battery depletion and forces early surgical explant (~3.5 years post-implant).
+- **PROOF:** FDA MAUDE 2124215-2020-09218 (Boston Scientific Accolade pacemaker declared explant ~3.5 years post-implant after excess hydrogen in the device case compromised capacitors and caused high current drain). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000700))
+
+### `MFG-103` — advisory_lot_scoping (`PRIMARY`)
+- **DON'T:** NEVER exclude manufacturing lots outside a field advisory boundary from root-cause screening for hydrogen-induced capacitor depletion.
+- **WHEN:** When scoping post-market surveillance, CAPA investigations, or field safety advisories to a specific product sub-population or serial range.
+- **WHY:** Devices excluded from the formal advisory population can still harbor the identical excess-hydrogen capacitor compromise, causing high current drain and premature battery depletion between routine follow-ups.
+- **PROOF:** FDA MAUDE 2124215-2020-09320 (Boston Scientific Accolade pacemaker explicitly outside the hydrogen-induced premature depletion advisory population still failed from excess hydrogen compromising its capacitors). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000670))
+
+### `MFG-104` — dhr_release_validation (`PRIMARY`)
+- **DON'T:** NEVER treat a clean Device History Record and passing end-of-line specs as proof against latent component defects in field failures.
+- **WHEN:** When conducting post-market quality assurance investigations on returned implants that met all release specifications at manufacture.
+- **WHY:** Factory release tests only verify initial specification compliance and cannot detect time-dependent capacitor degradation in vivo; relying on zero DHR non-conformances or rework falsely absolves component-level failures.
+- **PROOF:** FDA MAUDE 2124215-2020-09163 (Boston Scientific ICD DHR showed zero process non-conformances, scrap, or rework, yet returned-device analysis proved a compromised low-voltage capacitor caused high current drain and Code 1003). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000676))
+
+### `MFG-105` — power_rail_capacitor_isolation (`PRIMARY`)
+- **DON'T:** NEVER connect low-voltage fast-charge capacitors directly to an implantable battery bus without isolating parasitic leakage faults.
+- **WHEN:** When designing implantable cardioverter defibrillator (ICD) high-voltage charging circuits that buffer battery energy with low-voltage capacitors.
+- **WHY:** A compromised low-voltage capacitor wired to the battery sustains a continuous high-current drain while battery voltage initially still supports full device function, masking degradation until a Code 1003 alert forces surgical replacement.
+- **PROOF:** FDA MAUDE 2124215-2020-09163 (compromised low-voltage capacitor used for fast high-voltage charging and connected to the ICD battery caused high current drain, triggering Code 1003 and surgical explant under Patient Code 3191). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000676))
+
+### `MFG-106` — battery_telemetry_diagnostics (`PRIMARY`)
+- **DON'T:** NEVER rely solely on terminal battery voltage thresholds while ignoring year-long upward trends in device power consumption telemetry.
+- **WHEN:** When defining premature-depletion detection criteria and remote telemetry monitoring thresholds for active implantable devices.
+- **WHY:** Hydrogen-induced capacitor compromise manifests as an accelerating multi-month rise in standby power consumption before sudden functional loss; monitoring only terminal low-voltage trips misses the early monotonic drain signature.
+- **PROOF:** FDA MAUDE 2124215-2020-09306 (downloaded Boston Scientific pacemaker telemetry confirmed power consumption had been increasing over the past year and was projected to keep rising, prompting explant before adverse patient effects). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000683))
+
+### `MFG-107` — wearable_pcb_corrosion_sealing (`PRIMARY`)
+- **DON'T:** NEVER manufacture wearable infusion pump keypads with unsealed traces vulnerable to corrosion on critical therapy-control buttons.
+- **WHEN:** When designing and sealing membrane or PCB keypad traces on body-worn insulin infusion pumps exposed to daily environmental handling.
+- **WHY:** Trace corrosion simultaneously disables essential navigation and confirmation keys (ACT, UP, ESCAPE), stripping the user of manual dosing control and precipitating severe hyperglycemia (400 mg/dL) when automated delivery modes are off.
+- **PROOF:** FDA MAUDE 2032227-2020-110321 (Medtronic insulin pump returned with unresponsive ACT, UP, and ESCAPE buttons caused by corroded keypad traces after patient experienced 400 mg/dL blood glucose while not using AutoMode). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000777))
+
+### `MFG-108` — hardware_input_fault_detection (`PRIMARY`)
+- **DON'T:** NEVER ship a drug-delivery pump whose keypad traces can corrode into total non-responsiveness without raising a button-error alarm.
+- **WHEN:** When implementing hardware self-diagnostics and firmware alarm states for safety-critical wearable medical pump interfaces.
+- **WHY:** Without electrical trace-integrity or input-fault detection, corroded traces fail silently with no button-error alarm, leaving both the patient and bench diagnostics unalerted until manual control loss causes metabolic crisis.
+- **PROOF:** FDA MAUDE 2032227-2020-110321 (Medtronic insulin pump exhibited zero response on ACT, UP, and ESCAPE keys due to corroded traces, yet logged no button error alarm during testing). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000777))
+
+### `MFG-109` — automated_bench_test_decoupling (`PRIMARY`)
+- **DON'T:** NEVER gate core post-market functional tests behind physical front-panel keypad actuation without an independent diagnostic test interface.
+- **WHEN:** When architecting manufacturing QA and post-market failure-analysis test protocols for electromechanical infusion pumps.
+- **WHY:** Any field keypad failure locks out the entire mechanical and fluidic verification suite—blocking occlusion, displacement, current, and rewind tests—making it impossible to verify whether pump delivery hardware also malfunctioned.
+- **PROOF:** FDA MAUDE 2032227-2020-110321 (corroded non-responsive keypad buttons prevented the QA lab from running displacement, operating currents, A21 error, rewind, basic occlusion, occlusion, prime A33, and excessive no-delivery tests). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000777))
+
+### `MFG-110` — cable_lead_structural_inspection (`PRIMARY`)
+- **DON'T:** NEVER rely on DC resistance continuity testing alone to rule out structural severance in multi-layer coil pacemaker leads.
+- **WHEN:** When qualifying or performing failure analysis on implantable coaxial/coil electrode leads constructed with ductile inner conductor coils.
+- **WHY:** The outer lead body can be completely severed into two segments while a stretched inner cathode coil bridges the break and passes DC continuity resistance checks, masking catastrophic mechanical separation without visual and X-ray inspection.
+- **PROOF:** FDA MAUDE 2124215-2020-09202 (Boston Scientific RA lead returned severed into two segments still tested electrically continuous on resistance testing, while X-ray showed a stretched cathode inner coil near the tip). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000682))
+
+### `MFG-111` — implantable_actuator_sealing (`PRIMARY`)
+- **DON'T:** NEVER leave active-fixation pacemaker helix housings susceptible to blood ingress that dries inside the retraction mechanism.
+- **WHEN:** When designing and assembling retractable active-fixation helix tip mechanisms for cardiac pacing electrodes.
+- **WHY:** Blood entering the helix housing dries and fouls the helical deployment assembly, preventing reliable fixation or repositioning after wound closure and producing oversensing and high pacing thresholds that necessitate lead replacement.
+- **PROOF:** FDA MAUDE 2124215-2020-09202 (returned Boston Scientific RA lead with post-closure oversensing, high thresholds, and unsuccessful repositioning had a retracted helix with dried blood inside the helix housing). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000682))
+
+### `MFG-112` — bench_test_boundary_conditions (`PRIMARY`)
+- **DON'T:** NEVER treat passing static bench electrical and microscopic tests as proof that an explanted lead did not fail during connection.
+- **WHEN:** When designing post-market return test protocols for pacing leads that exhibited out-of-range high impedance during generator upgrades.
+- **WHY:** Dry static bench measurements of lead resistance, insulation integrity, and pin microscopy fail to reproduce transient intraoperative connection or header-interface high-impedance conditions that force surgical lead explant.
+- **PROOF:** FDA MAUDE 2124215-2020-09319 (Boston Scientific RA lead showed out-of-range high pacing impedance when connected during upgrade requiring temporary pacing and replacement, yet passed all lab electrical, insulation, and microscopic tests). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000680))
+
+### `MFG-113` — leadless_implant_threshold_margin (`PRIMARY`)
+- **DON'T:** NEVER deploy single-use leadless pacemaker fixation systems that require repeated multi-site repositioning attempts without mitigating wall-perforation risk.
+- **WHEN:** When engineering catheter delivery stiffness, fixation tines, and electrode contact reliability for single-use transcatheter leadless IPGs.
+- **WHY:** High capture thresholds across multiple attempted cardiac locations force repeated deployment and repositioning cycles, escalating mechanical wall trauma into myocardial perforation, pericardial effusion, and cardiac tamponade requiring pericardiocentesis.
+- **PROOF:** FDA MAUDE 9612164-2020-01687 (Medtronic Micra MC1AVR1-DELSYS exhibited high thresholds in multiple locations during implant while the patient suffered cardiac perforation, pericardial effusion, and cardiac tamponade requiring drainage and device replacement). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000754))
+
 ### `MFG-007` — electronic-components (`ENCYC`)
 - **DON'T:** DO NOT use non-solid aluminum electrolytic capacitors whose liquid electrolyte composition has not been chemically validated against internal corrosion and gas evolution under load.
 - **WHEN:** High-volume PC and power electronics (motherboards, video cards, power supplies) incorporating sealed, non-solid aluminum electrolytic capacitors.
@@ -419,7 +659,115 @@
 - **WHY:** Lead traditionally acts as a metallurgical inhibitor that slows whisker growth in tin-based solders; stripping lead out without compensatory mitigation restores rapid whisker growth under compressive stress, reintroducing short-circuit failures across solder pads.
 - **PROOF:** Post-2006 EU RoHS lead ban in consumer electronics forced an industry-wide re-focus on whisker formation and mitigation in lead-free solders. ([source](https://en.wikipedia.org/wiki/Whisker_%28metallurgy%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (4)
+## Tier A — Empirical Failure Modes & Postmortems (22)
+
+### `MFG-114` — cross_grain_fastening (`PRIMARY`)
+- **DON'T:** NEVER substitute solid lumber for plywood in a plan and screw it straight through circular pre-drilled holes into perpendicular cross rails without slotting the rail holes.
+- **WHEN:** Attaching a solid wood tabletop to perpendicular wooden cross rails or stretchers designed originally for dimensionally stable sheet goods.
+- **WHY:** Solid lumber expands and contracts across the grain with seasonal humidity shifts while perpendicular cross rails remain fixed in longitudinal length; round screw holes lock the two axes together, forcing the top to split or warp unless routed slots let screws slide laterally.
+- **PROOF:** Fine Woodworking #242 coffee table plan adaptation requiring routed countersunk/counterbored slots (LeeValley method) when replacing plywood top with solid lumber. ([source](https://woodworking.stackexchange.com/questions/843/how-can-i-attach-a-solid-table-top-to-perpendicular-cross-rails))
+
+### `MFG-115` — anisotropic_grain_joinery (`PRIMARY`)
+- **DON'T:** DO NOT rigidly fasten or glue cross-grain assemblies across boards containing crotch or burl figure without floating grooves, one-end anchoring, or sliding buttons.
+- **WHEN:** Joining boards with radial or tangential grain against longitudinal grain, or machining crotch and burl stock where grain direction shifts up to 90 degrees within one board.
+- **WHY:** Longitudinal wood movement is negligible while radial and tangential movement is substantial, and wildly shifting grain in crotches or burls creates unpredictable multi-axis expansion vectors; rigid fixing guarantees internal stress buildup that will inevitably crack or distort the joint.
+- **PROOF:** Woodworking.SE #908 practitioner analysis of radial-to-tangential cross-grain joins and up-to-90-degree localized grain reversals in crotch and burl lumber. ([source](https://woodworking.stackexchange.com/questions/908/what-general-considerations-do-i-need-to-take-into-account-for-wood-movement))
+
+### `MFG-116` — lumber_acclimation (`PRIMARY`)
+- **DON'T:** NEVER machine and glue up lumber conditioned only in an unheated garage for indoor furniture, nor rely on surface finishes to halt post-glue moisture equilibration.
+- **WHEN:** Building indoor furniture panels in a garage or workshop whose ambient relative humidity differs from the heated/conditioned destination room.
+- **WHY:** Wood exchanges moisture through even finished surfaces until it reaches Equilibrium Moisture Content with its final room; lumber milled flat at garage humidity (e.g., 12% MC) rapidly desorbs or absorbs moisture once brought indoors, driving uneven shrinkage and severe panel buckling within weeks.
+- **PROOF:** Failure case of a 2'x3' 6/4 pine dresser top planed from 2x4s at 12% MC in a garage that warped and buckled within weeks of moving indoors. ([source](https://woodworking.stackexchange.com/questions/25/how-can-i-minimize-warp-due-to-wood-movement-when-gluing-up-a-panel))
+
+### `MFG-117` — raw_material_qualification (`PRIMARY`)
+- **DON'T:** DO NOT buy "regularized" or S4S dimensional store lumber for millimeter-accuracy assemblies without verifying its moisture content with a moisture meter against target EMC.
+- **WHEN:** Sourcing construction-grade or home-center surfaced lumber for tight-tolerance furniture or precision joinery.
+- **WHY:** Dimensional lumber is surfaced straight before full drying; if the stock is still green or above Equilibrium Moisture Content—especially plainsawn cuts from fast-grown small trees—subsequent drying induces differential tangential/radial shrinkage that twists and bows previously straight beams.
+- **PROOF:** Woodworking.SE #1582 diagnostic showing commercial dimensional lumber is milled straight while green/wet and warps downstream during natural drying. ([source](https://woodworking.stackexchange.com/questions/1582/how-can-i-deal-with-wood-from-diy-stores-that-is-crooked-and-may-or-may-not-be-d))
+
+### `MFG-118` — breadboard_joinery (`PRIMARY`)
+- **DON'T:** NEVER attach a breadboard end with a continuous cross-width glue line, glued biscuits across the full span, or tightly fitted pegs and screws at the outer ends.
+- **WHEN:** Mounting a perpendicular breadboard end across the end grain of a wide solid-wood tabletop using mortise-and-tenon, biscuit, dowel, or tongue-and-groove joints.
+- **WHY:** The main tabletop expands and contracts substantially across its width while the perpendicular breadboard remains fixed along its grain length; a continuous glue line or un-slotted outer pins restrain that cross-grain movement and concentrate tensile stress until the tabletop cracks along the grain.
+- **PROOF:** Popular Woodworking and AlLadd.com breadboard joint rules mandating center-only positive attachment with elongated outer peg mortises or sliding dovetails. ([source](https://woodworking.stackexchange.com/questions/2054/how-does-one-properly-mount-a-breadboard-end))
+
+### `MFG-119` — monolithic_slab_drying (`PRIMARY`)
+- **DON'T:** NEVER leave the center pith intact or wedge another rigid piece of wood inside a hollowed green tree round while drying thick monolithic cross-sections.
+- **WHEN:** Seasoning full-cross-section tree rounds or thick green slabs (around 12 inches thick) destined for tabletops or workbenches.
+- **WHY:** The outer circumference dries and shrinks radially and tangentially far faster than the moist interior (which dries at roughly 1 year per inch of thickness); retaining the center pith or plugging a cored center blocks inward contraction, guaranteeing deep radial splitting and checking.
+- **PROOF:** Case of a 4-foot diameter, 1-foot thick green western cedar round where exterior-first drying (~1 year/inch) and locked center pith induce firewood-like radial checking. ([source](https://woodworking.stackexchange.com/questions/2112/how-can-i-keep-a-cedar-tree-round-from-checking))
+
+### `MFG-120` — clearance_tolerancing (`PRIMARY`)
+- **DON'T:** NEVER hand-plane solid-wood drawer sides to a zero-clearance tight fit in their case openings when building during dry winter months.
+- **WHEN:** Fitting solid-wood drawers onto wooden runners during low-humidity winter conditions without using dimensionally stable MDF or plywood sides.
+- **WHY:** Solid drawer sides fitted tightly at winter moisture content absorb ambient moisture during humid summer months and expand vertically across the grain; without roughly 1/8" of vertical movement allowance, the swollen drawer height exceeds the runner-to-runner opening and binds the drawer shut.
+- **PROOF:** Woodworking.SE #349 drawer-fitting analysis establishing ~1/8" clearance requirements between top and bottom wooden runners to absorb summer humidity swelling. ([source](https://woodworking.stackexchange.com/questions/349/planning-for-wood-movement-in-drawers))
+
+### `MFG-121` — pocket_screw_constraints (`PRIMARY`)
+- **DON'T:** NEVER drive rigid pocket-hole screws through both opposing long aprons into a solid planked tabletop to secure the base.
+- **WHEN:** Fastening a solid-wood planked tabletop to long aprons that run perpendicular to the expansion axis of the top planks.
+- **WHY:** Unlike mild-steel nails that can yield slightly in shear, rigid pocket-hole screws placed along both opposing long aprons lock the tabletop's cross-grain width at two boundaries; seasonal expansion or contraction then forces either the screws to bend/snap or the tabletop planks to bow, pull free, and split.
+- **PROOF:** Woodworking.SE #3685 structural breakdown contrasting rigid dual-apron pocket-hole screw trios against compliant table buttons, Z-clips, or bendable mild-steel nails. ([source](https://woodworking.stackexchange.com/questions/3685/do-pocket-hole-screws-allow-for-proper-expansion-and-contraction-in-planked-tabl))
+
+### `MFG-122` — outdoor_panel_assembly (`PRIMARY`)
+- **DON'T:** NEVER glue vertical solid-wood side planks into a continuous wide panel and rigidly screw them across the grain to top and bottom horizontal frames in an outdoor planter.
+- **WHEN:** Building exterior boxes or planters with vertical solid boards screwed across the grain into horizontal top and bottom 2x4 frames.
+- **WHY:** When vertical boards are edge-glued into a single wide panel and screwed rigidly to horizontal rails, cumulative cross-grain expansion from outdoor moisture cycles acts perpendicular to the fixed longitudinal frame and literally tears the planter joinery apart, whereas unglued gapped slats absorb movement individually.
+- **PROOF:** Woodworking.SE #4029 cedar planter box review showing vertical slats only survive when spaced apart rather than glued into a monolithic cross-grain panel. ([source](https://woodworking.stackexchange.com/questions/4029/is-this-cedar-planter-box-design-asking-for-problems-w-wood-movement))
+
+### `MFG-123` — asymmetric_surface_sealing (`PRIMARY`)
+- **DON'T:** NEVER pour a thick epoxy resin flood coat over only the top and edges of a wide solid-wood slab while leaving the underside raw and unsealed.
+- **WHEN:** Applying a rigid, thick cured epoxy coating over large solid-wood slabs (e.g., 42" x 84" x 1.25" red cedar) exposed to ambient humidity fluctuations.
+- **WHY:** An unsealed underside admits and releases atmospheric moisture much faster than the epoxy-encapsulated top face, creating a sharp moisture gradient across the slab thickness that cups/bows the panel and builds interfacial stress sufficient to split or delaminate the rigid cured epoxy layer.
+- **PROOF:** 42" x 84" x 1.25" red cedar tabletop epoxy-finishing analysis requiring multiple underside sealing coats (e.g., lacquer) to prevent unilateral moisture warp and epoxy cracking. ([source](https://woodworking.stackexchange.com/questions/2808/epoxy-resin-and-wood-movement))
+
+### `MFG-124` — edge_lamination_process (`PRIMARY`)
+- **DON'T:** NEVER laminate construction-grade softwood 2x4s with knots, center pith, non-parallel mating edges, or un-alternated growth-ring orientations into a wide panel.
+- **WHEN:** Edge-gluing cheap framing softwoods (pine, spruce, fir) into wide tabletops or structural slabs.
+- **WHY:** Knots and pith cause erratic local shrinkage, imperfectly parallel mating joints leave internal compliance for boards to shift, and aligning growth rings in the same direction sums individual cupping forces across all strips, twisting opposing corners of the laminated panel out of plane.
+- **PROOF:** Severe wind/opposing-corner warp failure of a tabletop glued from seven construction 2x4s lacking pith exclusion, perfectly parallel glue edges, and alternating end-grain orientation. ([source](https://woodworking.stackexchange.com/questions/3222/how-can-i-fix-warping-on-board-made-of-glued-2x4s))
+
+### `MFG-125` — wet_contact_joinery (`PRIMARY`)
+- **DON'T:** NEVER repair moisture-failed planter corner joints by simply re-gluing them without adding an internal plastic soil barrier or switching to compliant nail fasteners.
+- **WHEN:** Constructing or repairing wooden planters or containers holding damp soil subjected to repeated watering cycles.
+- **WHY:** Direct contact between wet soil and interior wood surfaces drives extreme, localized moisture swelling at the corner joints; rigid wood glue cannot accommodate the cyclic cross-grain dimensional swing and pops open repeatedly unless soil moisture is isolated by a drained plastic liner or resisted by ductile nails.
+- **PROOF:** Woodworking.SE #1048 failure diagnosis of a warped $5 yard-sale planter box whose glued corners failed from direct wet-dirt contact rather than ambient weather. ([source](https://woodworking.stackexchange.com/questions/1048/can-corner-joints-on-a-planter-box-that-are-warped-and-coming-apart-be-fixed))
+
+### `MFG-126` — hybrid_core_cladding (`PRIMARY`)
+- **DON'T:** NEVER butt and glue solid-wood planks edge-to-edge on top of a plywood core without leaving inter-plank expansion slop or omitting plank-to-plank glue.
+- **WHEN:** Cladding a dimensionally stable plywood substrate with solid-wood planks (e.g., 5" wide yellow pine boards) for indoor or outdoor tabletops.
+- **WHY:** Plywood exhibits negligible expansion in both axes while solid pine expands across its width (~1/16" per 5" plank over a 5% moisture swing using a 0.0029 factor); gluing planks to each other over an immobile substrate accumulates movement across the full panel and shears the bond or buckles the surface, whereas unglued shiplap with ~1/16" gap absorbs movement per board.
+- **PROOF:** Melissa Table construction analysis (5/8" reclaimed pine shiplap over 3/4" plywood core) calculating 5" x 5% MC x 0.0029 = 0.0725" (~1/16") required shiplap gap per plank. ([source](https://woodworking.stackexchange.com/questions/3703/how-can-i-create-a-planked-wood-table-top-with-a-plywood-core))
+
+### `MFG-127` — regional_emc_calibration (`PRIMARY`)
+- **DON'T:** NEVER enforce North American workshop relative-humidity or wood moisture-content targets (e.g., 40% RH) blindly when fabricating domestic furniture in damper regional climates.
+- **WHEN:** Setting workshop dehumidification or drying targets for furniture destined for homes in humid regions such as the British Isles or damp European interiors.
+- **WHY:** Published North American MC/RH figures reflect drier domestic climates and can be less than half the equilibrium moisture content of naturally damper British or Irish homes; artificially drying shop stock to US benchmarks guarantees the finished furniture will rapidly absorb moisture and swell or warp after delivery.
+- **PROOF:** Woodworking.SE #4096 Central European / British Isles workshop calibration finding that matching US MC benchmarks instead of local domestic humidity can leave wood at half its equilibrium MC. ([source](https://woodworking.stackexchange.com/questions/4096/what-is-the-proper-humidity-for-a-shop-and-how-should-i-achieve-it))
+
+### `MFG-128` — pressure_treated_drying (`PRIMARY`)
+- **DON'T:** DO NOT dry chemical-wet pressure-treated lumber stacked flat without stickers or assume it requires a year-long green-wood drying schedule.
+- **WHEN:** Staging freshly purchased, chemical-saturated pressure-treated pine outdoors before joinery or finishing.
+- **WHY:** Treatment moisture is induced free water rather than bound intracellular moisture; without stickered outdoor airflow it remains trapped in the stack, whereas with airflow it dissipates in roughly two weeks rather than requiring a year-long seasoning cycle.
+- **PROOF:** Woodworking StackExchange ("Does pressure treated lumber need to reach a proper moisture content before use?", 4-vote answer): distinguishes bound cellular moisture from induced chemical moisture and specifies outdoor stickering with airflow clears induced moisture in a couple of weeks. ([source](https://woodworking.stackexchange.com/questions/631/does-pressure-treated-lumber-need-to-reach-a-proper-moisture-content-before-use))
+
+### `MFG-129` — wet_lumber_fastening (`PRIMARY`)
+- **DON'T:** DO NOT leave bolted or nailed assemblies built from wet pressure-treated lumber uninspected without post-drying fastener re-tightening.
+- **WHEN:** Assembling outdoor structures such as benches by nailing or bolting freshly delivered, chemical-wet pressure-treated lumber directly.
+- **WHY:** Although induced treatment moisture does not block immediate nailed or bolted framing, the wet boards are heavier during assembly and contract as excess moisture evaporates, loosening mechanical joints unless fasteners are re-tightened after drying.
+- **PROOF:** Woodworking StackExchange ("Does pressure treated lumber need to reach a proper moisture content before use?", 4-vote answer): notes nailed or bolted builds can proceed without waiting only if the builder accounts for heavier stock and tightens fasteners once the lumber dries further. ([source](https://woodworking.stackexchange.com/questions/631/does-pressure-treated-lumber-need-to-reach-a-proper-moisture-content-before-use))
+
+### `MFG-130` — rough_cut_stress_relief (`PRIMARY`)
+- **DON'T:** DO NOT perform final precision milling immediately after rough-cutting dried lumber without waiting up to one day for tension release.
+- **WHEN:** Machining dried, shop-acclimated lumber from rough cuts down to final project dimensions where assembly tolerances cannot absorb warp.
+- **WHY:** Rough-cutting and initial milling relieve internal stresses inside the board, causing latent tension to deform the workpiece almost immediately or within about 24 hours and ruining final dimensional accuracy if finish cuts are executed right away.
+- **PROOF:** Woodworking StackExchange ("Proper sequence of acclimating wood for building", 4-vote answer): states that internal tensions released by rough cutting manifest from almost immediately up to a day or so. ([source](https://woodworking.stackexchange.com/questions/629/proper-sequence-of-acclimating-wood-for-building))
+
+### `MFG-131` — shop_acclimation_window (`PRIMARY`)
+- **DON'T:** DO NOT hold rough-cut or acclimated boards for weeks beyond ~7 days pre-mill and ~1 day post-rough-cut expecting additional stability.
+- **WHEN:** Scheduling shop acclimation and post-rough-cut rest intervals for already-dried lumber prior to final dimensioning and joinery.
+- **WHY:** Initial shop humidity equilibration completes within roughly a week (modulated by species, cut, and assembly tolerance) and internal cutting stresses surface within a day; waiting much longer adds no stabilization and only exposes milled stock to ongoing weather-driven wood movement.
+- **PROOF:** Woodworking StackExchange ("Proper sequence of acclimating wood for building", 4-vote answer): caps pre-mill acclimation at up to ~1 week and post-rough-cut tension expression at ~1 day, noting longer waits only encounter normal weather-driven wood movement. ([source](https://woodworking.stackexchange.com/questions/629/proper-sequence-of-acclimating-wood-for-building))
 
 ### `MFG-037` — component-manufacturing (`ENCYC`)
 - **DON'T:** NEVER manufacture or source specialty chemical components (such as electrolytic capacitor formulations) from an informally copied competitor trade-secret recipe acquired via employee defection without full analytical chemistry verification.

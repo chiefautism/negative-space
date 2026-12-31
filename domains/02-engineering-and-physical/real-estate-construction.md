@@ -1,9 +1,9 @@
-# Real Estate & Construction (`128` constraints)
+# Real Estate & Construction (`229` constraints)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (119)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (217)
 
 ### `REAL-007` — electrical_code (`PRIMARY`)
 - **DON'T:** DO NOT run exposed Romex (NM/NMC/NMS) cable through floors or locations subject to physical damage without enclosing it in approved conduit or raceway.
@@ -623,6 +623,594 @@
 - **WHY:** Partial mechanical brake engagement (e.g., 7 of 10 clicks) cannot overcome downslope gravitational shear on a 5% grade once the machine is turned off, allowing silent unpowered rollback that crushes bystanders and crosses live highway lanes.
 - **PROOF:** OSHA Construction Causal Investigation #169 (ID 129008.015): 2009 Superior Broom DT80CT road sweeper parked backward on a 5% grade at 7/10 brake clicks without chocks rolled backward, killing the operator, bending four steel delineator posts, and crossing the highway. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
 
+### `REAL-129` — crane_panel_rigging (`PRIMARY`)
+- **DON'T:** NEVER lift long-span insulated wall panels by threaded bail inserts without verifying full thread engagement on every panel and clearing personnel from the fall zone.
+- **WHEN:** When hoisting heavy insulated cold-storage panels (e.g., 490 lb, 49 ft long) 16 ft or higher with a mobile crane using screw-in lifting bails.
+- **WHY:** An incompletely threaded lifting bail strips or backs out as soon as crane tension transfers the 490-lb panel weight onto the partial threads, releasing a 49-ft rigid panel vertically onto riggers below.
+- **PROOF:** OSHA ConstructCIE Case #118857.015: 490-lb, 49-ft cold-storage panel detached mid-lift at 16 ft from a 55-ton Terex crane because the bail was improperly screwed in, fatally striking an unhelmeted director. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-130` — elevated_panel_staging (`PRIMARY`)
+- **DON'T:** NEVER unstrap stacked exterior wall panels on an elevated deck in gusty wind without independent lateral bracing or immediate panel-by-panel tie-off.
+- **WHEN:** When staging or unbundling multi-hundred-pound flat exterior wall panels (approx. 250 lb each) on an open second-floor framing deck.
+- **WHY:** Cutting the shipping straps converts high-surface-area flat panels into unconstrained sails; a sudden wind gust generates rapid aerodynamic uplift that launches multiple 250-lb panels horizontally, pinning workers or sweeping them off the open deck edge.
+- **PROOF:** OSHA ConstructCIE Case #118894.015: Two framing workers unstrapping 250-lb exterior wall panels on a second-floor deck were struck when a wind gust lifted two panels, pinning one and knocking the other to ground level (fractured collarbone and ribs). ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-131` — medium_voltage_vault_work (`PRIMARY`)
+- **DON'T:** NEVER manipulate loose, unterminated transformer cables inside a 7.6 kV electrical vault while the adjacent main cabinet switch remains energized, even in 17 kV Class 2 gloves.
+- **WHEN:** When pulling or positioning new high-voltage cables from transformers toward a main switchgear cabinet energized at ~7.6 kV inside a confined residential electrical vault.
+- **WHY:** Heavy cable stiffness and recoil cause handlers to lose grip; if the free end contacts an energized 7.6 kV cabinet top or RA switch, it initiates a high-energy arc flash and delivers direct shock current that defeats glove-only hand protection.
+- **PROOF:** OSHA ConstructCIE Case #118873.015: Electrician in a condo vault wearing 17,000V Class 2 Salisbury gloves, FR shirt, and hard hat lost control of a transformer cable, which touched an energized 7.6 kV cabinet top, causing arc-flash burns and hospitalization. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-132` — residential_appliance_grounding (`PRIMARY`)
+- **DON'T:** NEVER contact ungrounded sheet-metal appliance exhaust ductwork in a damp crawlspace while troubleshooting a live electric stove without first testing the metal duct for stray voltage.
+- **WHEN:** When repairing an electric stove or tracing its metal exhaust vent/duct inside a residential under-floor crawlspace where equipment grounding integrity is unverified.
+- **WHY:** A missing equipment ground wire allows an internal stove electrical fault to energize the entire conductive metal exhaust duct casing; touching the energized duct while lying on conductive crawlspace earth completes a low-impedance path to ground.
+- **PROOF:** OSHA ConstructCIE Case #118623.015: Electrical services worker repairing a residential electric stove crawled under the house and was fatally electrocuted upon touching the metal exhaust duct whose casing lacked a ground wire and was energized. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-133` — wood_frame_gable_bracing (`PRIMARY`)
+- **DON'T:** NEVER hoist and fit an intermediate gable wall between tall, temporarily braced flanking gables during high winds without independent wind-rated lateral stabilization.
+- **WHEN:** When erecting multi-gable wood-frame roofs (e.g., positioning a 10x16 ft 2x4 wall between previously erected 30x22 ft gables) under strong wind exposure.
+- **WHY:** Tall 30x22 ft framed gables act as massive wind sails; if lateral wind topples one outer gable into the temporary braces of the center gable, it triggers a progressive domino collapse that crushes the framing crew positioned in the middle.
+- **PROOF:** OSHA ConstructCIE Case #118869.015: Strong wind blew a 30x22 ft right gable into center gable braces while six framers positioned a 10x16 ft center gable wall, killing two workers and crushing two others. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-134` — site_clearing_utv_operation (`PRIMARY`)
+- **DON'T:** NEVER drive an off-road utility vehicle (UTV) without a reinforced steel firewall up inclined trails containing uncleared protruding tree limbs.
+- **WHEN:** When operating light off-road UTVs (e.g., Yamaha Rhino 660) uphill on wooded construction or land-clearing trails littered with fallen trees.
+- **WHY:** Climbing an incline tilts the front fascia directly into horizontal protruding limbs, and stock UTV plastic/lightweight firewalls lack puncture resistance—allowing rigid branches to spear straight through the firewall into the operator's abdomen.
+- **PROOF:** OSHA ConstructCIE Case #118621.015: Worker driving a Yamaha Rhino 660 uphill while clearing fallen trees on a wooded park trail was fatally impaled in the stomach when a protruding tree limb pierced the front firewall. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-135` — tank_floating_roof_jacking (`PRIMARY`)
+- **DON'T:** NEVER support or lift an industrial tank's interior floating roof using shop-fabricated or employee-designed jack stands lacking engineered load ratings.
+- **WHEN:** When performing structural or bottom maintenance beneath a refinery storage tank's floating roof inside a permit-required confined space.
+- **WHY:** Unengineered field-fabricated jack stands fail unpredictably under concentrated floating-roof dead loads and eccentric shear; when a stand buckles, heavy steel load-bearing plates (e.g., 24x24 in, 50 lb) violently eject inside the confined tank.
+- **PROOF:** OSHA ConstructCIE Case #117915.015: Boilermaker in a refinery tank farm was killed when an employee-designed/fabricated jack stand lifting a tank floating roof broke, launching its 24x24-inch, 50-lb steel top plate into his face. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-136` — trench_hydraulic_shoring (`PRIMARY`)
+- **DON'T:** NEVER enter a deep excavation shored by a hydraulic brace system if any manufacturer-specified restraining chains are omitted or disconnected.
+- **WHEN:** When working inside deep utility excavations (e.g., 16-ft trench with a 20x20-ft trench box) supported by hydraulic Megabrace shoring systems.
+- **WHY:** Hydraulic braces rely on positive mechanical restraining chains as fail-safe arrestors; without all required chains (e.g., 12 chains on a 3M Megabrace), any hydraulic pressure loss or mechanical slip drops multi-ton steel support beams straight onto workers.
+- **PROOF:** OSHA ConstructCIE Case #117799.015: Groundforce Shorco 3M Megabrace system in a 16-ft steam manhole excavation collapsed because 12 manufacturer-required restraining chains were not installed, striking one worker and pinning another under a support beam. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-137` — commercial_wire_pulling (`PRIMARY`)
+- **DON'T:** NEVER feed or pull wire with a fish tape near unenclosed 480V electrical cabinets without first deenergizing and locking out the power source.
+- **WHEN:** When pulling conductors with fish tape during commercial building rehabilitation in the immediate vicinity of open or unenclosed 480V distribution cabinets.
+- **WHY:** Spring-coil fish tape naturally whips, curls, and retains kinetic memory as it exits conduit; near unenclosed 480V live busbars, even momentary contact bridges 480V to ground or between phases, igniting a severe arc flash.
+- **PROOF:** OSHA ConstructCIE Case #117789.015: Electrician pulling wire with fish tape near unenclosed, energized 480V commercial cabinets triggered an arc flash upon 480V contact, resulting in hospitalized third-degree arm burns. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-138` — overhead_utility_pole_replacement (`PRIMARY`)
+- **DON'T:** NEVER cut or strip hardware from a utility pole solely because secondary lines are de-energized while overhead primary conductors remain live at 21 kV.
+- **WHEN:** When removing wires and equipment from a deteriorating utility pole during pole-replacement work in a residential distribution corridor.
+- **WHY:** Distribution poles carry distinct circuits on shared structures; de-energizing the low-voltage secondary service creates a false sense of safety while adjacent 21 kV primary lines remain lethal to direct cutting or contact.
+- **PROOF:** OSHA ConstructCIE Case #117429.015: Electrical worker stripping a deteriorating pole after secondary lines were de-energized cut into a still-energized 21 kV primary line, suffering severe shock and hand burns requiring aerial rescue. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-139` — commercial_lighting_retrofit (`PRIMARY`)
+- **DON'T:** NEVER strip live 227V/277V lighting conductors with non-insulated wire strippers during fixture retrofits on multiemployer job sites.
+- **WHEN:** When replacing commercial fluorescent troffers (e.g., 2x4 fixtures) with LED assemblies on 227V/277V commercial lighting branch circuits.
+- **WHY:** Commercial lighting circuits operate well above 120V phase-to-ground and are often kept live across multiemployer floors; biting through insulation with bare metal wire strippers creates direct skin-to-conductor contact across 227V.
+- **PROOF:** OSHA ConstructCIE Case #117191.015: Electrician swapping a 2x4 fluorescent assembly for a 2x2 LED fixture at a multiemployer site was fatally electrocuted while holding non-insulated wire strippers to strip a live 227V wire. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-140` — site_trailer_towing_safety (`PRIMARY`)
+- **DON'T:** NEVER drive a work truck away with an attached equipment trailer without visually clearing the trailer bed of personnel and pinning the loading ramps.
+- **WHEN:** When wrapping up end-of-day tool loading onto flatbed or utility trailers (e.g., Marksman trailers) hitched to site trucks at residential jobsites.
+- **WHY:** Unchecked departure while a crew member stands on the deck and unpinned ramps swing loose causes the cornering force to eject the worker off the elevated bed onto pavement while the unlatched trailer structure strikes their head.
+- **PROOF:** OSHA ConstructCIE Case #117574.015: Foreman drove a work truck around a corner without checking a Marksman trailer or pinning its ramps, ejecting a loading laborer 13 ft to blacktop where the trailer struck his head (skull fracture, brain swelling). ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-141` — rooftop_weatherhead_clearance (`PRIMARY`)
+- **DON'T:** NEVER inspect, measure, or traverse a residential roof perimeter near the electrical weatherhead without maintaining clearance from uninsulated service-drop lines.
+- **WHEN:** When accessing a residential rooftop—even solely for pre-bid scope inspection or measurement—near overhead electric service drops.
+- **WHY:** Overhead service conductors terminating at residential weatherheads are frequently uninsulated or weather-degraded and remain continuously energized by the utility, turning routine tape-measure or visual roof surveys into shock events.
+- **PROOF:** OSHA ConstructCIE Case #120362.015: Roofing estimator inspecting a residential rooftop to scope work contacted energized, uninsulated electric power lines at the weatherhead and was hospitalized for electric shock. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-142` — transmission_line_grounding (`PRIMARY`)
+- **DON'T:** NEVER remove a protective grounding lead from an electrical transmission line using gloved hands instead of the required live-line hot stick.
+- **WHEN:** When working from an elevated aerial lift to detach grounding leads from high-voltage transmission conductors.
+- **WHY:** Removing a grounding jumper exposes the worker to induced voltage, step/touch potentials, or line re-energization transients that exceed rubber glove ratings or bridge cuffs, bypassing the air-gap isolation a hot stick provides.
+- **PROOF:** OSHA ConstructCIE Case #116744.015: Electrical worker in an aerial lift attempting to remove a grounding lead from a transmission line with gloved hands rather than the provided hot stick suffered a fatal electrical shock through his gloves. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-143` — industrial_electrical_demolition (`PRIMARY`)
+- **DON'T:** NEVER cut large-gauge copper feeders inside an uncovered electrical panel with a rotary grinder/cutting wheel unless all upstream power is disconnected and locked out.
+- **WHEN:** When dismantling or salvaging heavy industrial equipment wiring from open electrical panels in closing or decommissioned facilities.
+- **WHY:** A spinning metallic cutting wheel or severed heavy-gauge copper strands simultaneously bridge energized conductors across different phases inside an open panel, triggering an explosive phase-to-phase arc flash and thermal blast.
+- **PROOF:** OSHA ConstructCIE Case #121644.015: Supervisor used a battery-powered grinder with a cutting wheel on large-gauge copper wiring in an uncovered, energized factory panel, shorting live phases and causing a phase arc-flash explosion that severely burned three workers. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-144` — plumbing_pressurized_piping (`PRIMARY`)
+- **DON'T:** NEVER install push-to-connect couplings onto a corroded boiler relief valve while the tank remains hot and pressurized, even in full FR PPE.
+- **WHEN:** When modifying or redirecting discharge piping on an existing, corroded hot-water boiler tank that has not been cooled and depressurized.
+- **WHY:** Insertion force or lateral torque on the coupling fractures the corroded boiler top or valve neck, releasing scalding pressurized water that penetrates beneath protective gloves, shoes, and FR pants across the torso and limbs.
+- **PROOF:** OSHA ConstructCIE Accident ID 117029.015: plumber wearing safety glasses, protective gloves, protective shoes, and fire-resistant pants installed a SharkBite coupling onto a boiler release valve; the corroded top of the boiler unit and pipe came off, causing 2nd-degree burns across 20% of his body. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-145` — plumbing_demolition_sawing (`PRIMARY`)
+- **DON'T:** DO NOT cut mechanically stressed or unsupported copper piping in place with a cordless reciprocating saw without relieving pipe tension first.
+- **WHEN:** During residential or commercial plumbing rehabilitation when cutting out existing gate valves or tied-in copper supply lines under residual stress.
+- **WHY:** As the kerf deepens, stored bending or axial stress pinches the reciprocating blade or snaps the pipe against the stroke, converting stored pipe tension into violent sawblade kickback toward the operator's leading wrist.
+- **PROOF:** OSHA ConstructCIE Accident ID 120287.015: plumber cutting copper pipes with a Ridgid R8642 Gen5X cordless reciprocating saw to swap gate valves for ball valves suffered violent blade kickback from a stressed copper pipe, causing a hospitalized deep left wrist laceration. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-146` — concrete_pump_stabilization (`PRIMARY`)
+- **DON'T:** NEVER deploy concrete pump truck outriggers onto unverified subgrade or undersized cribbing before extending the boom for a pour.
+- **WHEN:** When setting up a boom-mounted concrete pump truck on unpaved, backfilled, or unassessed parking-lot subgrades to pour slab or pavement.
+- **WHY:** Boom extension and slurry pumping concentrate peak dynamic bearing loads onto the pouring-side outriggers; inadequate soil bearing capacity or cribbing causes sudden outrigger punch-through, overturning the truck and swinging the steel boom onto the hose crew.
+- **PROOF:** OSHA ConstructCIE Accident ID 116346.015: during a multiemployer parking lot pour, pouring-side outriggers sank into inadequate ground and cribbing, tipping the concrete pump truck and fatally striking the end-hose operator in the head and shoulder with the steel boom. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-147` — structural_steel_staging (`PRIMARY`)
+- **DON'T:** DO NOT land or stage bundled steel materials on upper-floor metal decking that has not been permanently fastened and engineered for the point load.
+- **WHEN:** On multi-story steel erection sites where crews are working at grade below elevated floor bays with newly laid or temporary decking.
+- **WHY:** Unsecured decking sheets lack shear attachment to the structural framing and slide or buckle under concentrated pallet loads, collapsing straight through the bay and dropping tons of steel onto workers staging materials below.
+- **PROOF:** OSHA ConstructCIE Accident ID 117233.015: a 2,340-lb pallet of 144 vertical 2-inch angle iron posts placed on unsecured second-floor decking fell through onto two steel erectors working at grade, killing one and injuring the other. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-148` — electrical_diagnostics_arc_flash (`PRIMARY`)
+- **DON'T:** NEVER probe the energized power-supply side of a malfunctioning 480V circuit breaker with standard multimeter leads without full arc-flash PPE and voltage-rated procedures.
+- **WHEN:** When troubleshooting a tripped or non-functioning high-voltage industrial panel circuit breaker (such as a 480V 50A feeder) while energized.
+- **WHY:** The supply-side terminals sit upstream of the breaker's overcurrent trip element and carry full available fault current; any probe contact or lead fault initiates an unmitigated arc flash that vaporizes the test leads and burns exposed hands.
+- **PROOF:** OSHA ConstructCIE Accident ID 115739.015: highway worker probing the power-supply side of a malfunctioning 480V 50A ITE breaker in an emulsion tank panel with an Extech 430 multimeter without PPE triggered an arc flash that burned the test leads and hospitalized him with finger burns. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-149` — abrasive_wheel_grinding_ppe (`PRIMARY`)
+- **DON'T:** DO NOT power on a stone-wheel tile grinder without wearing a full face shield in addition to eye protection, even before contacting the workpiece.
+- **WHEN:** During interior tile finishing or masonry grinding whenever starting up a handheld grinder fitted with a stone abrasive wheel.
+- **WHY:** Hidden micro-fractures or centrifugal flaws in a stone grinding wheel cause catastrophic disintegration immediately at no-load spin-up before cutting begins, launching high-velocity shrapnel straight into the operator's unprotected face.
+- **PROOF:** OSHA ConstructCIE Accident ID 114588.015: an interior tile worker turned on a tile grinder and the stone wheel exploded before any work began; lacking a face shield, he suffered a severe facial laceration requiring hospital admission and stitches. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-150` — aerial_lift_high_voltage (`PRIMARY`)
+- **DON'T:** NEVER pull aerial cable strand from a non-insulating bucket truck in proximity to overhead high-voltage electrical transmission lines.
+- **WHEN:** When installing aerial telecom or cable strand near energized overhead transmission corridors where foliage or obstructions can snag the line.
+- **WHY:** A non-insulating boom removes dielectric isolation to ground; any sudden upward arm movement—including an involuntary reflex when snagged strand hangs in trees—bridges the clearance to transmission voltage and causes fatal electrocution and ignition.
+- **PROOF:** OSHA ConstructCIE Accident ID 114328.015: a cable TV installer pulling strand from a non-insulating bucket truck threw up his hands in frustration when strand snagged in trees, contacting high-voltage transmission lines and catching fire in a fatal electric shock. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-151` — crane_rigging_powerline_clearance (`PRIMARY`)
+- **DON'T:** NEVER use bare or gloved hands instead of non-conductive tag lines to stabilize a crane-suspended metal pole near energized distribution lines.
+- **WHEN:** During crane removal or setting of conductive streetlight poles, columns, or long steel members within swinging radius of overhead medium-voltage lines.
+- **WHY:** Once unbolted from its foundation plate, a suspended metal pole rotates unpredictably and can breach air-gap clearance (triggering arc-over at ~6 ft on 12.5 kV), energizing the pole and routing fault current directly through the guiding worker to ground.
+- **PROOF:** OSHA ConstructCIE Accident ID 114557.015: an electrical worker hand-stabilizing a crane-lifted metal streetlight pole was hospitalized for shock and burns when the pole rotated to within ~6 feet of a 12.5 kV distribution line, triggering an arc flash through his body to ground. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-152` — electrical_panel_enclosure_safety (`PRIMARY`)
+- **DON'T:** DO NOT remove or reinstall conductive panel covers over live busbars in an energized electrical panel.
+- **WHEN:** During commercial renovation or electrical estimating when opening panel sections to measure wire lengths or closing them back up without de-energizing upstream power.
+- **WHY:** If a metal dead-front or upper panel cover fails to seat cleanly on its lip or tabs, gravity drops the conductive sheet directly onto exposed energized busbars inside the enclosure, creating a dead short and violent arc flash directly in front of the worker's face.
+- **PROOF:** OSHA ConstructCIE Accident ID 114510.015: an electrician measuring wire at an office renovation tried to replace an energized panel's upper cover; it failed to seat, fell into energized equipment, and caused an arc flash resulting in hospitalized 1st and 2nd degree facial burns. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-153` — sheet_metal_wind_powerlines (`PRIMARY`)
+- **DON'T:** NEVER pass or receive long conductive sheet-metal flashing outdoors near energized overhead power lines under gusty or unmonitored wind conditions.
+- **WHEN:** When handing up roof flashing, trim, or sheet metal from ground to elevated work zones adjacent to overhead utility lines (such as 19 kV feeders).
+- **WHY:** Flat sheet-metal flashing acts as an aerodynamic sail with high surface-area-to-weight ratio; a sudden wind gust overpowers manual grip and whips the conductive edge directly into the overhead phase conductor.
+- **PROOF:** OSHA ConstructCIE Accident ID 111441.015: a sheet metal worker receiving metal flashing from a coworker on the ground was shocked and hospitalized for two or more days when a gust of wind blew the flashing into an energized 19 kV overhead power line. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-154` — electrical_confined_crawlspace (`PRIMARY`)
+- **DON'T:** NEVER trace or handle known energized 277/480V conductors inside an above-ceiling crawlspace accessible only through a restricted hatch.
+- **WHEN:** During commercial or hospital ceiling rough-in and diagnostics when conductors have already tested live inside cramped overhead chases with small access hatches.
+- **WHY:** Contacting 277/480V inside a tight crawlspace causes immediate loss of consciousness, while live power blocks firefighters and EMTs from entering for rescue (~10-minute shutdown delay) and an 18-inch hatch severely delays medical extraction.
+- **PROOF:** OSHA ConstructCIE Accident ID 115601.015: a superintendent tracing known-live 277/480V lighting lines in a hospital above-ceiling crawlspace was shocked unconscious; firefighters and EMTs were delayed ~10 minutes waiting for power shutdown before extracting him through an 18-inch hatch, resulting in ~1 month hospitalization. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-155` — ladder_access_geometry (`PRIMARY`)
+- **DON'T:** NEVER use an A-frame ladder shorter than the ceiling height or jump off a ladder's top cap to enter an overhead attic hatch.
+- **WHEN:** When accessing residential or commercial attic equipment (such as HVAC units) where the floor-to-hatch height exceeds the safe standing height of the available stepladder.
+- **WHY:** Launching upward from the top cap eliminates three-point contact and destabilizes the A-frame; if the climber wedges in the tight attic opening without footing beneath them, slipping free causes an unarrested full-height fall to the floor.
+- **PROOF:** OSHA ConstructCIE Accident ID 108989.015: an HVAC tech used a 10-ft Type IA A-frame ladder for a 12-ft residential attic entry, jumped from the top cap into the opening, became wedged, slipped out, and fell 12 feet to the floor, suffering a hospitalized head laceration. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-156` — telehandler_improvised_scaffolding (`PRIMARY`)
+- **DON'T:** NEVER ride telehandler forks or stand on loose planks laid across fork blades as an improvised elevated work platform.
+- **WHEN:** During residential framing or exterior trim tasks (such as removing roof outriggers) when elevated ~15 feet without an engineered, fork-pinned personnel basket.
+- **WHY:** Unsecured planks resting on smooth steel forks offer zero guardrail restraint and zero anti-tip anchoring; any machine jerk or backward creep shifts the worker's foot past the fork blade onto the cantilevered plank tip, flipping the plank immediately.
+- **PROOF:** OSHA ConstructCIE Accident ID 113362.015: a framing worker riding a JLG G10-55A telescopic forklift stood on two loose roof planks laid across the fork blades; when the forklift backed up and jerked, he stepped past the blade, tipping the plank 15 feet and fracturing his left femur, both arms/wrists, and back. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-157` — concrete_pump_hose_whip (`PRIMARY`)
+- **DON'T:** NEVER stand inside the whip radius or hold an unrestrained concrete pump end-hose when resuming pumping after downtime or a suspected line blockage.
+- **WHEN:** During concrete boom-truck placement when restarting slurry flow through a 4-to-5-inch rubber delivery hose after a pump pause or line clog.
+- **WHY:** Trapped compressed air and hydraulic pump pressure build upstream of a concrete plug; the instant the blockage clears, stored energy vents into the flexible rubber end-hose, causing violent multi-directional whip strikes capable of severe head and clavicle trauma.
+- **PROOF:** OSHA ConstructCIE Accident ID 115727.015: while pouring a concrete parking structure, resuming pumping after downtime cleared a clog in a 4–5 inch rubber boom hose, which whipped violently into the hoseman's head and whipped back to fracture his right clavicle/shoulder. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-158` — trench_pipe_rigging (`PRIMARY`)
+- **DON'T:** NEVER release track-hoe chain tension on a heavy suspended or guided pipe while a worker is in the trench aligning it.
+- **WHEN:** During utility trench installation when fitting heavy drain pipes (e.g., 2,000 lb) into manholes using excavator chains.
+- **WHY:** Releasing chain tension transfers the unseated pipe's 2,000-lb weight and eccentric moment directly into an uncontrolled lateral swing inside a confined trench, crushing workers against the trench wall or manhole.
+- **PROOF:** OSHA ConstructCIE #108784.015: track hoe operator released chain tension guiding a 2,000-lb drain pipe into a manhole, swinging the pipe into the trench worker and causing a pelvis fracture and bladder rupture. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-159` — roof_anchor_installation (`PRIMARY`)
+- **DON'T:** NEVER step onto an unprotected residential roof to install the primary fall-protection anchor plate without interim tie-off or access protection.
+- **WHEN:** During the initial setup phase of residential roof installation before permanent roof anchors are fastened.
+- **WHY:** Installing the anchor plate requires bending, driving fasteners, and shifting weight on an unguarded pitched deck with zero arrest system connected, turning the setup step itself into an unmitigated fatal fall.
+- **PROOF:** OSHA ConstructCIE #108517.015: residential roofing worker fell to his death while installing the roof anchor plate before connecting his fall protection system. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-160` — harness_tieoff_continuity (`PRIMARY`)
+- **DON'T:** NEVER unclip a harness O-ring from its lifeline or anchor—even briefly—to extend reach for tools or sheathing on an elevated roof.
+- **WHEN:** During residential roof sheathing, framing, or repair work at height (e.g., second-story 19-ft eave height) while wearing a personal fall arrest system.
+- **WHY:** Detaching the O-ring clip eliminates 100% of fall-arrest continuity at the exact instant the worker shifts center of gravity outward to reach an item, converting a minor slip into an unarrested drop onto concrete.
+- **PROOF:** OSHA ConstructCIE #108668.015: worker adding roof sheath removed his harness O-ring clip to reach an item, falling 19 feet from a second-story roof onto concrete and fracturing his elbow and ankle. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-161` — scaffold_overturning_moment (`PRIMARY`)
+- **DON'T:** NEVER lean over the guardrail of a narrow or freestanding 6-foot scaffold to extend lateral reach during exterior finishing.
+- **WHEN:** While working on freestanding or low-height scaffolds (e.g., 6-foot exterior plastering scaffolds) adjacent to building facades.
+- **WHY:** A scaffold guardrail resists light contact, not cantilevered body weight; leaning past the rail shifts the combined worker-and-scaffold center of mass outside the base footprint, tipping the entire scaffold over.
+- **PROOF:** OSHA ConstructCIE #108384.015: exterior plasterer leaned over a 6-foot scaffold guardrail on a nine-story renovation, tipping the scaffold over and falling 5.8 feet onto concrete with two left ankle fractures. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-162` — multiemployer_floor_openings (`PRIMARY`)
+- **DON'T:** NEVER leave interior stairway openings unguarded during end-of-day cleanup or trade handoffs on multiemployer construction sites.
+- **WHEN:** During multiemployer residential or commercial framing and rough-in phases, especially during end-of-shift cleanup.
+- **WHY:** Multiemployer sites diffuse ownership of temporary guardrails while end-of-shift cleanup pulls worker attention downward and backward toward debris, turning unguarded stairwell cutouts into hidden 14-ft drops onto concrete slabs.
+- **PROOF:** OSHA ConstructCIE #109638.015: carpenter cleaning up at workday end on a multiemployer two-story residential build fell 14 feet through an unguarded stairway opening onto a concrete floor, suffering serious head injuries. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-163` — unfinished_stairway_material_handling (`PRIMARY`)
+- **DON'T:** NEVER carry trays, drywall tools, or bulky materials up or down unfinished stairways lacking completed treads or handrails.
+- **WHEN:** During interior finish trades (drywall, painting) moving between floors before permanent stair treads and railings are installed.
+- **WHY:** Carrying materials occupies both hands (preventing self-arrest) and occludes downward sightlines over irregular, unfinished stringers or temporary steps, amplifying any misstep into a multi-step tumble.
+- **PROOF:** OSHA ConstructCIE #113325.015: drywall and painting worker carrying a tray and materials down an unfinished residential stairway slipped and fell 10 feet, sustaining a fractured clavicle and multiple rib fractures requiring surgery. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-164` — roof_ladder_dismount_skylights (`PRIMARY`)
+- **DON'T:** NEVER leave unguarded skylights unprotected near roof fixed-ladder landings or material-transfer routes.
+- **WHEN:** During commercial roof renovations involving fixed roof-level ladders and debris or window-material movement across roof tiers.
+- **WHY:** A stumble while stepping off a fixed ladder forces immediate reflexive foot placement into the landing zone; an unguarded skylight glazing panel cannot carry dynamic foot impact and shatters into a full-height interior drop.
+- **PROOF:** OSHA ConstructCIE #109418.015: window installer moving roof debris stumbled while stepping off a 3-foot fixed ladder and stepped onto an unguarded skylight, which gave way and caused a 23.7-foot fall onto concrete. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-165` — overhead_line_arc_clearance (`PRIMARY`)
+- **DON'T:** NEVER maneuver long conductive metal sheets (such as aluminum canopy panels) inside the arc-flash clearance envelope of overhead high-voltage lines.
+- **WHEN:** When installing metal roofing, coping, or aluminum canopy cladding near energized overhead distribution or transmission lines.
+- **WHY:** Long conductive panels extend the worker's electrical reach and distort local electric fields; even without physical wire contact, bringing the sheet too close ionizes the air gap and triggers a high-energy electric arc through the body to ground.
+- **PROOF:** OSHA ConstructCIE #106888.015: worker installing an aluminum sheet on a gas station canopy brought it too close to a high-voltage line, initiating an electric arc causing hand burns and a foot exit wound. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-166` — roof_edge_trim_painting (`PRIMARY`)
+- **DON'T:** NEVER lie prone on a roof surface and lean over the eaves edge to paint exterior trim instead of using proper access or fall arrest.
+- **WHEN:** When painting exterior fascia, trim, or upper-story eaves on existing multi-story residential buildings.
+- **WHY:** Lying flat on a roof creates a false sense of stability while sliding the torso and painting arm past the roof edge shifts center of gravity beyond friction limits, causing an unarrested head-first slide off the eave.
+- **PROOF:** OSHA ConstructCIE #107590.015: painter lying down on the roof of a two-story multifamily building and leaning over the edge to paint trim lost balance and fell, sustaining face and arm contusions. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-167` — multiemployer_circuit_verification (`PRIMARY`)
+- **DON'T:** NEVER rely on circuit breaker panel labels alone to assume a lighting or branch circuit is de-energized on a multiemployer renovation.
+- **WHEN:** During electrical installation or ballast replacement on commercial renovations where multiple trades share panel access.
+- **WHY:** Commercial renovations frequently have mislabeled, crossed, or undocumented breaker schedules; trusting panel text without zero-energy testing and lockout leaves the conductor energized and turns ballast wiring into a shock and burn path.
+- **PROOF:** OSHA ConstructCIE #106785.015: electrical worker installing a light ballast on a multiemployer commercial renovation assumed the circuit was de-energized based on mislabeled breakers and suffered electric shock and burns. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-168` — low_slope_roof_debris_disposal (`PRIMARY`)
+- **DON'T:** NEVER toss tear-off debris directly over an unguarded low-sloped roof perimeter without fall arrest, guardrails, or a debris chute.
+- **WHEN:** During commercial reroofing tear-off operations on low-sloped multi-story roofs lacking perimeter guardrails.
+- **WHY:** Low-slope roofs lull workers into bypassing fall protection, while throwing heavy trash generates forward torso momentum right at an unguarded edge, turning a misstep or snagged load into a multi-story free fall.
+- **PROOF:** OSHA ConstructCIE #106691.015: reroofing worker without fall protection threw trash off an unguarded three-story low-sloped commercial roof and fell 31 feet, suffering brain swelling, a fractured skull, a ruptured left eye, and memory loss. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-169` — vertical_lifeline_fall_clearance (`PRIMARY`)
+- **DON'T:** NEVER rely on a vertical lifeline arrest system on low-elevation roofs without verifying total deployment, slack, and elongation distance is less than eave height.
+- **WHEN:** When moving lumber or heavy materials near the peak or eaves of low-height commercial roofs (e.g., 14-ft eave height) using vertical lifelines.
+- **WHY:** On a 14-ft roof, excess lifeline slack, rope stretch, deceleration-pack deployment, and harness D-ring shift can exceed the total vertical drop distance, causing the worker to hit the ground before the lifeline locks and arrests the fall.
+- **PROOF:** OSHA ConstructCIE #106532.015: reroofing worker moving forklift-delivered lumber lost grip, slipped down a one-story commercial roof, and fell 14 feet to the ground despite wearing a harness connected to a vertical lifeline that failed to arrest the fall. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-170` — heavy_truck_haul_path_debris (`PRIMARY`)
+- **DON'T:** NEVER drive loaded concrete mixer trucks over un-cleared road or jobsite debris while pour crews are stationed adjacent to the wheel path.
+- **WHEN:** During road paving and concrete pour operations where heavy concrete trucks maneuver near ground crews.
+- **WHY:** Loaded mixer trucks impose extreme tire casing pressure; striking sharp jobsite debris triggers explosive high-pressure tire blowout that launches rubber and debris shrapnel horizontally into nearby crew chests.
+- **PROOF:** OSHA ConstructCIE #106852.015: concrete truck pouring for a road paving project struck road debris, exploding a tire whose debris struck a nearby worker's chest and caused musculoskeletal chest pain and an atrial septal defect (ASD). ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-171` — low_tier_scaffold_planking (`PRIMARY`)
+- **DON'T:** NEVER stand or work on overlapping, unsecured metal scaffold planks—even on the first tier under 6 feet—during active masking or plastering.
+- **WHEN:** During plastering, lathing, or masking work performed from first-tier metal scaffolds (e.g., ~55 inches above concrete).
+- **WHY:** Unsecured overlapping planks creep and separate under lateral foot shear as workers move laterally to mask or lath, opening a sudden gap between planks that drops the worker onto concrete from an elevation often dismissed as safe.
+- **PROOF:** OSHA ConstructCIE #106828.015: journeyman plasterer working on the first tier of a metal scaffold with overlapping unsecured planks fell 55 inches when the planks shifted, sustaining multiple rib fractures that proved fatal in the hospital. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-172` — commercial_roofing_perimeter_work (`PRIMARY`)
+- **DON'T:** NEVER step outside roof warning lines to secure wet TPO membrane strips over a deck edge without personal fall arrest.
+- **WHEN:** During low-slope commercial roofing when fastening or welding wet 6-inch TPO membrane along an unguarded roof deck perimeter.
+- **WHY:** Wet TPO membrane has near-zero surface friction, and leaning or reaching over the roof edge places the worker's center of gravity beyond the warning-line buffer so any slip immediately converts into an unobstructed fall off the deck.
+- **PROOF:** OSHA Investigation #106542.015: roofer securing a wet, slippery 6-inch TPO membrane over a two-story commercial roof edge outside warning lines without fall protection fell 21 feet, fracturing six ribs, pelvis, and wrist. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-173` — wood_truss_temporary_bracing (`PRIMARY`)
+- **DON'T:** DO NOT set consecutive 40-foot roof trusses or straddle installed trusses while relying on single-nail 2x4 top-chord lateral braces and partial-bay web bracing.
+- **WHEN:** During crane-assisted wood roof truss erection (4 ft o.c.) before full BCSI-specified diagonal, top-chord, and web bracing is installed across all bays.
+- **WHY:** A single 16d nail per end in a lateral 2x4 acts as a hinge rather than a rigid diaphragm, and web bracing limited to the first two end trusses cannot resist lateral wind loads across trusses 3 through 12, causing a progressive domino tip-over when wind strikes.
+- **PROOF:** OSHA Investigation #106395.015: setting the 13th 40-foot truss at 4 ft o.c. with only one 16d-nailed 2x4 south top-chord brace and web bracing on only the first two east trusses caused a wind gust to tip trusses 3-12 westward, fatally dropping a straddling worker 14 feet onto concrete. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-174` — mezzanine_metal_decking_leading_edge (`PRIMARY`)
+- **DON'T:** NEVER walk or step backward while laying mezzanine metal decking near an undecked bay without clipping your lanyard into a horizontal lifeline.
+- **WHEN:** During commercial structural steel and metal decking installation adjacent to open, undecked mezzanine floor bays.
+- **WHY:** Positioning and aligning metal deck sheets naturally induces backward footwork away from the sheet edge, eliminating visual awareness of the open structural bay behind the worker so a single backward step drops straight through to the slab below.
+- **PROOF:** OSHA Investigation #106625.015: metal decking installer on a commercial mezzanine stepped backward without attaching his lanyard to the horizontal lifeline and fell 18 feet through an undecked portion to the concrete floor, suffering a concussion. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-175` — balcony_guardrail_removal_finishing (`PRIMARY`)
+- **DON'T:** DO NOT remove permanent balcony railings to perform trim, labeling, or finish work without first installing temporary edge protection or tying off.
+- **WHEN:** During residential remodel or exterior finish work on elevated balconies or decks where existing guardrails obstruct access to columns or trim.
+- **WHY:** Workers habituated to the balcony's prior guardrail boundary continue moving near the slab edge under the false spatial expectation of a physical barrier, turning a routine finish task into an unarrested drop onto hardscape below.
+- **PROOF:** OSHA Investigation #107374.015: residential builder employee removed balcony railings on a two-story house to label column trim without fall protection and fell 13.75 feet onto stone pavers, fracturing skull, ribs, vertebrae, and collarbone. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-176` — utility_power_line_deenergization (`PRIMARY`)
+- **DON'T:** NEVER assume overhead or distribution power lines are de-energized after a grid outage without independent utility switching confirmation and point-of-work verification.
+- **WHEN:** During electrical restoration or line repair immediately following a power outage where utility isolation has not been positively verified at the exact work zone.
+- **WHY:** Outage conditions frequently leave back-fed circuits, unisolated feeder segments, or automatically or manually reclosed lines energized, so touching conductors without verified isolation and grounding creates an immediate high-voltage fault path through the worker.
+- **PROOF:** OSHA Investigation #106457.015: electrical services worker repairing power lines following an outage sustained hospitalized electric shock and electrical burns because the utility company failed to ensure power was switched off at the work location. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-177` — window_installation_exterior_access (`PRIMARY`)
+- **DON'T:** NEVER step through an interior wall or window opening onto an unguarded exterior balcony or ledge while carrying tools, nor rely on a window frame for support.
+- **WHEN:** During multi-story residential window and millwork installation when accessing the exterior face of a 5-by-7-foot window opening from inside.
+- **WHY:** Carrying a loaded tool utility bag shifts the center of mass while stepping over a sill onto an unguarded narrow ledge, and unanchored or freshly set window frames cannot resist dynamic pull loads when balance fails, resulting in an immediate fall.
+- **PROOF:** OSHA Investigation #106791.015 (T8CCR 1670(a) serious violation): millwork installer carrying a tool bag stepped from a second-floor condo through a window opening onto an unprotected balcony without fall protection, failed to hold the window frame, and fell 13 feet, fracturing a rib and clavicle. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-178` — mobile_crane_outrigger_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT hoist HVAC equipment with a crane whose stabilizers are partially retracted, and NEVER allow ground crew to wait within the boom's tip-over radius.
+- **WHEN:** During residential or commercial crane picks (such as setting roof or pad-mounted AC condensers) on site approaches with constrained setup footprints.
+- **WHY:** Incomplete stabilizer extension sharply reduces the crane's tipping moment capacity; when the boom and load torque exceed the narrowed outrigger fulcrum, the crane overturns violently onto any personnel waiting near the set zone.
+- **PROOF:** OSHA Investigation #109472.015: crane setting an AC condenser at a new residential build tipped over because its stabilizers were not fully extended, dropping the boom onto a waiting worker and fracturing his wrist, shoulder, and multiple ribs. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-179` — high_voltage_bucket_truck_contact (`PRIMARY`)
+- **DON'T:** NEVER make simultaneous hand contact with an energized phase conductor and a neutral or grounded line, even when working from an insulated bucket truck.
+- **WHEN:** During energized overhead distribution line work (e.g., 7,620V phase conductors) from an aerial bucket lift near neutral conductors.
+- **WHY:** An insulated boom only isolates the worker from ground potential; bridging a live phase line with one hand and a neutral line with the other establishes a full phase-to-neutral circuit directly across both arms and the chest, driving amputating current through the torso.
+- **PROOF:** OSHA Investigation #106290.015: power-line worker elevated in a bucket truck grabbed a 7,620-volt road phase line with his right hand while his left hand contacted a neutral line, suffering severe burns to hands, arms, and chest and mid-forearm amputation of the left arm. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-180` — steep_slope_post_rain_roofing (`PRIMARY`)
+- **DON'T:** NEVER resume work on a steep-pitch roof (such as 10:12) or walk its peak immediately after a rain shower without first tying off to a fall-arrest anchor.
+- **WHEN:** During residential re-roofing on steep slopes (10 in 12 pitch) when crews return to the roof immediately after rain passes.
+- **WHY:** Residual water film on steep roofing surfaces lowers boot-to-deck static friction below the tangential gravity component on a 10:12 slope, and walking the untied ridge peak leaves zero arrest margin before sliding off the eave onto hardscape.
+- **PROOF:** OSHA Investigation #106174.015: roofer returned after rain to a 10-in-12 pitched house roof untied, slipped while walking the peak, and fell 11 feet 9.5 inches onto a concrete patio, sustaining a fatal brain hemorrhage. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-181` — roof_lanyard_snag_management (`PRIMARY`)
+- **DON'T:** NEVER unhook your fall-protection lanyard at height to free a lifeline snagged on a roof jack or roof hardware, especially while working over sheet-metal valley tin.
+- **WHEN:** During residential roof valley flashing or shingle installation when roof jacks are mounted along the fall-arrest rope's sweep path.
+- **WHY:** Disconnecting the lanyard to clear a snag creates a 100% unarrested exposure window at the exact moment the worker leans or pulls to free the taut rope; losing balance drops the worker onto sharp-edged valley tin before sliding off the eave.
+- **PROOF:** OSHA Investigation #106097.015: exterior home-improvement worker installing valley tin on a two-story roof unhooked his lanyard because the rope caught on a roof jack, then fell onto the valley tin and 20 feet to the ground, suffering facial and arm lacerations. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-182` — scaffold_ladder_three_point_contact (`PRIMARY`)
+- **DON'T:** DO NOT climb a fixed scaffold ladder while carrying a hand tool in one hand or attempt to switch a tool between hands mid-climb.
+- **WHEN:** During multi-level masonry, lath, or plaster scaffold access (20+ ft elevations) using fixed vertical scaffold ladders.
+- **WHY:** Carrying a trowel reduces climbing contact to three points at best, and transferring the tool from one hand to the other mid-climb forces a momentary two-point or one-foot balance state; any slight weight shift peels the climber backward off the rungs.
+- **PROOF:** OSHA Investigation #105536.015: plastering foreman climbing a fixed scaffold ladder to a 20-22 ft third-tier deck while holding a trowel lost his balance while switching the trowel between hands and fell over 20 feet, fracturing his right ankle and left leg. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-183` — powered_gate_control_lockout (`PRIMARY`)
+- **DON'T:** NEVER replace control circuit boards or install surge suppressors inside a powered gate operator housing without first isolating and verifying zero voltage on all incoming conductors.
+- **WHEN:** During automated gate controller servicing, board swaps (e.g., Q019 to Q400), or surge suppressor retrofits inside metal operator enclosures.
+- **WHY:** Gate operator cabinets pack exposed line-voltage supply terminals adjacent to low-voltage control boards within tight grounded metal housings, so live board replacement exposes the technician's hands and tools to lethal line-to-ground contact.
+- **PROOF:** OSHA Investigation #106093.015: architectural metalwork employee replacing a Q019 circuit board with a Q400 board and installing an Omni Control surge suppressor inside a powered gate opener contacted exposed energized wires and was electrocuted. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-184` — manual_duct_lift_and_tool_carry (`PRIMARY`)
+- **DON'T:** DO NOT hoist heavy HVAC ductwork on dual manual lifts without positively strapping the load to the forks, and NEVER carry rigid hand tools in coverall pockets while rigging overhead loads.
+- **WHEN:** During multi-person commercial ductwork hoisting (e.g., 350-lb sections raised with paired manual material lifts) from grade.
+- **WHY:** Unstrapped duct sections easily shift off synchronized manual forks if the two lifts rise unevenly, forcing ground workers to dive away; rigid tools stowed in coverall pockets concentrate the impact of a hard fall directly into the hip joint and femur.
+- **PROOF:** OSHA Investigation #106558.015: crew raising a 350-lb HVAC duct on two manual lifting devices failed to secure it to the forks; as the duct fell, a worker dodging it landed on a tool inside his coveralls and fractured his femur at the hip joint. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-185` — energized_panel_metal_fish_tape (`PRIMARY`)
+- **DON'T:** NEVER feed or pull a conductive metal fish tape through conduit terminating near an energized 480V busbar, and NEVER remove an insulated or work glove to reach into the conduit mouth.
+- **WHEN:** During electrical wire-pulling prep inside metal conduit runs entering energized 480V switchgear or busbar enclosures.
+- **WHY:** Rigid spring-steel fish tape emerging from a conduit can curl or spring directly onto an exposed 480V busbar, instantly triggering a high-energy arc flash and energizing the tape; removing a glove to bare-hand the tape eliminates barrier protection against thermal and shock injury.
+- **PROOF:** OSHA Investigation #105917.015: electrician removed his left glove to reach into a 3.5-ft metal conduit and grab a metal fish line being fed by a coworker; the emerging fish line hit an energized 480-volt busbar, causing an arc flash and second-degree burns to his hand. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-186` — rolling_scaffold_roof_travel (`PRIMARY`)
+- **DON'T:** NEVER roll or reposition a mobile scaffold across an existing roof deck without continuous personal fall arrest tie-off.
+- **WHEN:** When relocating a rolling scaffold on a commercial roof deck that contains skylights, hatches, or unfinished roof openings.
+- **WHY:** Pushing a rolling scaffold diverts visual attention to wheel alignment and overhead clearance while adding horizontal momentum, causing the worker to step backward or sideways into a roof opening and fall onto the interior concrete slab.
+- **PROOF:** OSHA Accident Report 106430.015: a construction worker moving a rolling scaffold untied on a one-story commercial roof fell 9 feet through a roof opening onto a cement floor, fracturing his hip and leg. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-187` — demolition_fall_arrest_transition (`PRIMARY`)
+- **DON'T:** NEVER unclip or detach a personal fall arrest harness inside a demolition zone before physically reaching a protected safe landing.
+- **WHEN:** During elevated interior or exterior structural demolition (such as breaking second-floor concrete with a rivet buster) prior to egress.
+- **WHY:** Detaching tie-off while still standing on compromised or debris-strewn demolition decking leaves zero arrest margin during the transition step across unguarded edges or weakened slabs, turning any slip into a free fall.
+- **PROOF:** OSHA Accident Report 105800.015: a demolition worker using a rivet buster on a two-story commercial building detached his safety harness before moving to a safe location and fell 16 feet, sustaining a hospitalized concussion. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-188` — manual_wall_panel_rigging (`PRIMARY`)
+- **DON'T:** DO NOT walk backward while two-person carrying a prefabricated wood-framed wall panel across ungraded or uneven jobsite terrain.
+- **WHEN:** When manually transporting erected or assembled wood frame walls (e.g., 12 ft by 9 ft, ~200 lb panels) across rough residential building pads.
+- **WHY:** Walking backward removes visual feedback for ruts, debris, and grade breaks; once the trailing carrier's heel catches, the panel's rotational inertia and 200-pound dead weight pin the fallen worker directly beneath the frame.
+- **PROOF:** OSHA Accident Report 108066.015: a residential framer walking backward while carrying a 200-pound, 12-by-9-foot wood frame wall over uneven ground tripped and was pinned under the falling wall, sustaining a back strain. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-189` — scissor_lift_guardrail_bracing (`PRIMARY`)
+- **DON'T:** NEVER lean body weight or brace fastening tools against a scissor lift's top guardrail to generate upward or lateral driving force.
+- **WHEN:** When installing overhead finishes such as ceiling drywall from an elevated scissor lift at full extension.
+- **WHY:** Top guardrails are rated only as passive fall barriers, not structural reaction points for screw-gun pressure plus leaning body mass; concentrated lateral or outward loading snaps or unlatches the rail, ejecting the worker from height.
+- **PROOF:** OSHA Accident Report 105879.015: a drywall installer leaning against a scissor lift's top guardrail while screwing ceiling drywall caused the guardrail to break and collapse, resulting in a 34-foot fall onto concrete with head and shoulder fractures. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-190` — interior_material_cart_housekeeping (`PRIMARY`)
+- **DON'T:** DO NOT push loaded drywall or material carts along corridors containing trailing floor cords near unguarded slab or wall openings.
+- **WHEN:** During interior partition installation on multi-story residential floors where temporary electrical cords cross travel paths near unguarded openings.
+- **WHY:** A stacked drywall cart blocks downward sightlines to floor-level wires while adding forward kinetic momentum; snagging a foot on a cord projects the operator forward past the cart directly through the unguarded opening.
+- **PROOF:** OSHA Accident Report 106017.015: a drywall worker pushing a loaded cart on a two-story multifamily project tripped over a wire and fell through an unguarded opening, fracturing his spine and scapula. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-191` — sheetrock_cart_securement (`PRIMARY`)
+- **DON'T:** NEVER transport 12-foot sheetrock sheets unsecured on a rolling A-frame or flatbed cart over uneven or unfinished floor slabs.
+- **WHEN:** When wheeling stacked full-length gypsum boards through multi-story hallways with slab joints, debris, or elevation variations.
+- **WHY:** Uneven floor transitions jar the cart casters and tilt the high center of gravity of 12-foot boards past the base footprint; without straps or positive retention, the sheets peel sideways off the cart onto the pusher's lower legs.
+- **PROOF:** OSHA Accident Report 106211.015: a worker pushing unsecured 12-foot sheetrock on a cart down an uneven five-story multifamily hallway was struck in the shoulder and leg by falling sheets, fracturing his tibia. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-192` — pitched_roof_debris_staging (`PRIMARY`)
+- **DON'T:** NEVER stage loose roofing materials or cutoffs underfoot in active walking lanes on a pitched residential roof.
+- **WHEN:** When carrying and placing roofing materials on sloped roofs (such as a 22-degree pitch) without positive perimeter fall protection.
+- **WHY:** On a 22-degree slope, loose shingles, underlayment scraps, or fasteners act as low-friction rollers or trip snags directly under shifted load weight, initiating an immediate down-slope slide off the eave.
+- **PROOF:** OSHA Accident Report 106626.015: a worker placing material on a 22-degree pitched residential roof tripped on loose roofing material and fell 10 to 12 feet, suffering a compound ankle/leg fracture and fractured hand requiring 2.5 weeks hospitalization. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-193` — handheld_concrete_mixer_lockout (`PRIMARY`)
+- **DON'T:** NEVER reach a gloved hand onto a concrete-mixing drill paddle to tighten or adjust it while the drill remains powered or connected.
+- **WHEN:** When using a handheld power drill with an attached mixing paddle to batch concrete or mortar and the chuck or paddle loosens mid-mix.
+- **WHY:** Work gloves easily snag on paddle flutes or set screws; any accidental trigger bump or residual drive torque winds the glove fabric tightly around the spinning shaft before the operator can pull clear, crushing or amputating fingers.
+- **PROOF:** OSHA Accident Report 105691.015: a worker mixing concrete with a handheld Milwaukee power drill reached in to tighten a loose mixing paddle without turning off the tool; his left glove caught in the mixer and amputated his left pinky finger. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-194` — formwork_attached_pour_platform (`PRIMARY`)
+- **DON'T:** NEVER stand on an unguarded narrow plank platform hung directly from vertical concrete formwork while holding a live pump-truck hose.
+- **WHEN:** During active pumped concrete pours into tall aluminum wall forms (e.g., 12-foot forms) with workers perched on form-mounted 2x8 brackets.
+- **WHY:** Fluid concrete hydrostatic pressure and pump-hose surge loads can blow out the bottom form tie or panel; when the form blows out, the shock wave violently shakes any platform cantilevered from the form, throwing the unguarded hose operator off.
+- **PROOF:** OSHA Accident Report 107348.015: a worker holding a concrete pump hose on an unguarded 2x8x16-foot platform attached to a 12-foot aluminum form was thrown 11.75 feet onto compacted soil when the bottom of the form blew out. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-195` — elevated_wall_wind_bracing (`PRIMARY`)
+- **DON'T:** NEVER stand or leave a tall exterior wood-framed wall unbraced on an elevated deck when wind gusts can load its sheathing or framing plane.
+- **WHEN:** When erecting multi-story exterior wood-framed walls (e.g., 10 ft by 20 ft assemblies) on exposed second-floor residential decks.
+- **WHY:** A 10-by-20-foot wall presents a 200-square-foot sail area at second-story exposure; even moderate wind gusts generate overturning moment exceeding manual holding capacity, slamming the entire framed assembly backward onto the crew.
+- **PROOF:** OSHA Accident Report 105784.015: a worker erecting a 10-by-20-foot second-floor exterior wood-framed wall was struck when a gust of wind blew the wall over, causing multiple fractured spinal vertebrae. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-196` — hvac_furnace_breaker_isolation (`PRIMARY`)
+- **DON'T:** NEVER disconnect, pull, or handle metal-clad wiring around a residential furnace cabinet before turning off and verifying the supply breaker.
+- **WHEN:** When replacing or servicing HVAC furnace equipment connected to branch circuits routed via metal-clad (MC) cable.
+- **WHY:** Metal-clad armor can become energized via damaged internal insulation or miswired bonding, or conceal live conductors exposed during cabinet removal; working hot turns routine mechanical contact into a direct arm-to-ground shock path.
+- **PROOF:** OSHA Accident Report 105640.015: an HVAC technician replacing a residential furnace without shutting off the breaker contacted an energized metal-clad cable and was hospitalized with an electric shock to his left arm. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-197` — solar_conduit_roof_recon (`PRIMARY`)
+- **DON'T:** NEVER perform pre-installation roof scouting, measurement, or solar conduit layout walkdowns on an unprotected eave without fall protection.
+- **WHEN:** During initial rooftop site surveys by electrical or solar crews prior to mounting racking, anchors, or staging installation gear.
+- **WHY:** Crews routinely treat quick visual layout walks as exempt from tie-off; looking upward or at roof penetrations while tracing conduit routes removes edge awareness, causing unarrested 15+ foot falls onto hardscape below.
+- **PROOF:** OSHA Accident Report 105632.015: an electrical worker scouting a one-story residential roof for solar panel conduit locations without fall protection fell approximately 16.7 feet, sustaining a fractured finger and head lacerations. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-198` — multiemployer_guardrail_removal (`PRIMARY`)
+- **DON'T:** NEVER traverse or carry long materials across an upper-story landing whose temporary perimeter guardrail has been removed by another trade.
+- **WHEN:** On multiemployer multi-story residential builds where trades temporarily strip stair/landing guardrails for material loading.
+- **WHY:** On multiemployer sites, trades assume perimeter protection remains intact; carrying a plank occupies both hands and narrows peripheral vision, leaving zero physical barrier or recovery grip if a foot slips near the stripped landing edge.
+- **PROOF:** OSHA Accident Report 105665.015: a worker carrying a plank on a second-story multifamily landing from which a guardrail had been removed fell 15 feet and was hospitalized with a dislocated shoulder. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-199` — ladder_impact_over_uncapped_rebar (`PRIMARY`)
+- **DON'T:** NEVER work with hammering or prying tools from an unsecured extension ladder positioned above uncapped vertical concrete rebar.
+- **WHEN:** During concrete formwork erection where workers climb portable extension ladders to nail 2x4 panels above exposed foundation or column dowels.
+- **WHY:** Hammering imposes lateral reaction forces that kick an untied ladder's base rails out from under the climber; even a modest 13-foot fall directly over uncapped vertical rebar concentrates body weight onto a narrow steel tip, causing impalement.
+- **PROOF:** OSHA Accident Report 107073.015: a concrete framer hammering a 2x4 panel from an unsecured extension ladder fell 13 feet when the ladder slid out and was impaled on uncapped rebar below. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-200` — roof_toolbelt_snag_hazard (`PRIMARY`)
+- **DON'T:** NEVER reposition or step past stacked roofing material bundles on an unguarded pitched roof while wearing an untethered protruding tool belt.
+- **WHEN:** During multi-person reroofing on a two-story structure while turning or stepping around staged shingle/covering stacks, even under direct supervision.
+- **WHY:** Loose pouches and hammer loops extend beyond the hip silhouette and catch on shingle bundle corners or strapping during routine turns; the sudden snag arrests stride momentum mid-step and pitches the untied worker headlong off the eave.
+- **PROOF:** OSHA Accident Report 109437.015: an untied roofer receiving supervisor instructions on a two-story roof snagged his tool belt on a stack of roofing coverings while repositioning and fell 13.5 feet, fracturing his heel and two lumbar vertebrae. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-201` — roofing_wind_material_handling (`PRIMARY`)
+- **DON'T:** NEVER stage, carry, or install unsecured oriented strand board (OSB) sheets on an elevated roof deck during high-wind conditions.
+- **WHEN:** When performing residential or commercial roof carpentry and sheathing at elevation (e.g., 18 ft two-story eave heights) in high winds.
+- **WHY:** Large flat sheet goods act as aerodynamic sails in wind gusts, turning panels into high-impulse projectiles that can strike workers in the head, induce immediate unconsciousness, and trigger an unarrested secondary fall from the roof.
+- **PROOF:** OSHA ConstructCIE #105587.015: High winds blew an OSB panel into a roof carpenter's head, knocking him unconscious and causing an 18-foot fall resulting in orbital and rib fractures and a major liver laceration. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-202` — trench_shoring_shield_clearance (`PRIMARY`)
+- **DON'T:** NEVER position a trench shield or box more than 2 feet above the trench floor, especially in rain-saturated or wet soil.
+- **WHEN:** When connecting utility pipes or working inside an excavated trench where rainwater has saturated the surrounding soil walls.
+- **WHY:** Exceeding the 2-foot maximum bottom clearance leaves the lower toe of the trench wall unsupported; water saturation reduces soil cohesion and increases hydrostatic lateral pressure, causing the lower unshored wall to shear inward beneath the shield and crush workers' lower extremities.
+- **PROOF:** OSHA ConstructCIE #103240.015: A trench box set 4.83 feet above the trench bottom in rain-saturated soil failed to contain a lower-wall cave-in, burying a pipefitter's foot and fracturing his ankle. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-203` — high_voltage_ppe_inspection (`PRIMARY`)
+- **DON'T:** NEVER perform maintenance on energized high-voltage lines without air-testing and inspecting insulating rubber and leather gloves for pinholes immediately prior to use.
+- **WHEN:** When working from an aerial lift on or near energized high-voltage electrical distribution lines.
+- **WHY:** Even a microscopic puncture or hole in the thumb of an insulating rubber glove breaks the dielectric barrier at the primary contact point, allowing high-voltage current to arc into the hand and exit through the lower extremities via capacitive or conductive paths to the lift.
+- **PROOF:** OSHA ConstructCIE #103140.015: An electrical technician wearing rubber and leather gloves with an undetected hole in the left thumb suffered second-degree electric burns to his left thumb, left thigh, and left lower leg while working from an aerial lift on an energized high-voltage line. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-204` — excavator_suspended_load_hydraulics (`PRIMARY`)
+- **DON'T:** NEVER shut off an excavator or leave personnel beneath a raised bucket filled with material, even momentarily when distracted.
+- **WHEN:** When operating hydraulic earthmoving equipment over or adjacent to ground crew members near an open trench.
+- **WHY:** Hydraulic system valves can fail, leak, or release pressure spontaneously after engine shutdown, causing the suspended bucket and its entire gravel payload to drop abruptly without warning and strike or knock ground workers into the excavation.
+- **PROOF:** OSHA ConstructCIE #103300.015: An excavator operator shut off the machine with a gravel-loaded bucket suspended above a worker holding plastic sheeting near a trench; a hydraulic valve failed, dropping the gravel and rear of the bucket onto the worker's back and knocking him into the trench. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-205` — steel_decking_surface_traction (`PRIMARY`)
+- **DON'T:** NEVER walk or stand on newly hoisted metal roof decking to tack it in place while residual mill oil or surface ice remains on the panels.
+- **WHEN:** When installing crane-hoisted metal decking over open roof joists during cold or wet weather conditions.
+- **WHY:** Factory protective oil combined with surface ice creates a near-zero-friction film on smooth steel decking, guaranteeing loss of footing during welding or tacking maneuvers and dropping the worker directly between unbridged joists to the slab below.
+- **PROOF:** OSHA ConstructCIE #103279.015: A steel worker tacking metal roof decking coated with both oil and weather-induced surface ice slipped and fell 16 feet between joists onto concrete, suffering wrist and elbow fractures and a head laceration. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-206` — temporary_power_gfci_grounding (`PRIMARY`)
+- **DON'T:** NEVER power handheld grinders or rotating tools through an ungrounded extension cord routed across a wet surface without GFCI protection.
+- **WHEN:** When operating corded power tools during building renovations on damp or wet concrete or subfloor surfaces.
+- **WHY:** Without a ground-fault circuit interrupter to trip on milliamp-level leakage or an intact equipment grounding conductor, surface moisture bridges the ungrounded cord insulation to the wet floor and conductive tool housing, routing incapacitating shock current through the operator.
+- **PROOF:** OSHA ConstructCIE #104503.015: A renovation worker operating a grinder on a wet floor via an ungrounded extension cord plugged into a non-GFCI source received a severe electric shock, lost consciousness, and required hospitalization. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-207` — machine_guarding_live_setup (`PRIMARY`)
+- **DON'T:** NEVER wear loose clothing such as sweatshirts or allow protruding shaft bolts to remain exposed while setting up or jogging unguarded rotating machinery.
+- **WHEN:** When adjusting, threading, or setting up fabrication machinery whose process requires rotating shafts or components to move with guards removed.
+- **WHY:** Protruding bolts or set-screws on an exposed rotating shaft act as high-torque snag hooks that catch loose fabric instantaneously, wrapping the garment and pulling the operator's limb into the nip point faster than human reaction time until an overload fuse blows.
+- **PROOF:** OSHA ConstructCIE #105012.015: While setting up a chain-link fence fabrication machine with moving unguarded parts, a worker's sweatshirt snagged on a bolt protruding from a rotating shaft, pulling his arm in and fracturing his forearm twice before a blown fuse stopped the machine. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-208` — forklift_attachment_retention_rigging (`PRIMARY`)
+- **DON'T:** NEVER use a forklift with a missing fork retention pin, and DO NOT use forks to push posts into the ground while a coworker holds the post.
+- **WHEN:** When installing sign posts or performing ground-penetration tasks using mobile rough-terrain or industrial forklifts.
+- **WHY:** Without the locking pin seated on the carriage bar, upward or off-axis reaction forces from pushing a post unhook the fork from the mast carriage, causing the heavy steel fork assembly to detach and fall directly onto the ground worker stabilizing the post.
+- **PROOF:** OSHA ConstructCIE #103106.015: While a coworker held a sign post and an operator used a forklift to drive it into the ground, a missing fork locking pin allowed the forks to fall off the forklift onto the ground worker, causing hospitalized lip and back injuries. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-209` — wall_opening_housewrap_concealment (`PRIMARY`)
+- **DON'T:** NEVER cover unguarded window or wall openings with Tyvek or housewrap without installing rigid guardrails or solid coverings before adjacent roof or scaffold work begins.
+- **WHEN:** When working on lower roofs (even low-slope 1:12 pitches while tied off) or platforms adjacent to framed upper-story walls wrapped in weather-resistive barriers.
+- **WHY:** Opaque or translucent housewrap stretched taut across framed window openings creates the visual illusion of a solid sheathed wall while providing zero structural resistance, so a worker leaning against the wall falls straight through the concealed void before lanyard slack arrests the drop.
+- **PROOF:** OSHA ConstructCIE #103055.015: A tied-off worker on a 1:12 pitch first-story roof leaned against a Tyvek-wrapped second-story wall, did not see an unguarded open window concealed behind the Tyvek, and fell through, fracturing two neck vertebrae and an eye socket. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-210` — fall_protection_lifeline_transition (`PRIMARY`)
+- **DON'T:** NEVER use a single-lanyard fall arrest setup that requires unhooking from one lifeline before connecting to the next on icy or slick roof surfaces.
+- **WHEN:** When traversing a sloped or elevated commercial roof where black ice is present and workers must transfer between independent lifelines.
+- **WHY:** Single-leg tie-off forces 100% disconnection during the exact moment a worker shifts stance and reaches to swap snap hooks, leaving zero fall arrest during a transition where black ice makes sudden foot slip highly probable.
+- **PROOF:** OSHA ConstructCIE #102914.015: A roofer on a two-story commercial building slipped on black ice at the exact moment he was attempting to transfer his harness connection from one lifeline to another, falling and sustaining multiple rib fractures and a punctured lung. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-211` — heavy_equipment_loto_hydraulics (`PRIMARY`)
+- **DON'T:** NEVER replace linkage pins or service hydraulic plungers on heavy mobile equipment without full lockout/tagout (LOTO) and zero-energy hydraulic isolation.
+- **WHEN:** When performing two-person mechanical repairs on front-end loaders or hydraulic actuators inside a maintenance yard or jobsite.
+- **WHY:** Without positive LOTO disabling controls and relieving stored hydraulic energy, accidental actuation or pressure cycling drives the plunger instantaneously across the pin bore, shearing or crushing fingers positioned inside the mechanical pinch point.
+- **PROOF:** OSHA ConstructCIE #105580.015: While replacing a roll pin on the right plunger of a John Deere 544G front-end loader without LOTO, the hydraulics cycled and caught a worker's left middle finger, causing two fractures. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-212` — extension_ladder_material_carrying (`PRIMARY`)
+- **DON'T:** NEVER climb an unsecured extension ladder while carrying roofing materials onto a roof, even at low eave or platform heights over concrete.
+- **WHEN:** When accessing a roof deck or elevated work area with an extension ladder footed on a concrete slab or smooth hard floor.
+- **WHY:** Carrying materials compromises three-point contact and shifts the climber's center of gravity away from the rails, imparting horizontal kick-out force to an untied ladder base on low-friction concrete; even a 5.5-to-6-foot head-first impact onto concrete causes catastrophic traumatic brain injury.
+- **PROOF:** OSHA ConstructCIE #107105.015: A roofer carrying materials up an unsecured extension ladder fell 5.5 to 6 feet onto concrete when the ladder slipped, suffering a skull fracture, subdural hematoma, subarachnoid hemorrhage, and acute blood loss anemia. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-213` — scaffold_platform_load_capacity (`PRIMARY`)
+- **DON'T:** NEVER stack full lifts of drywall sheets (e.g., 30 sheets totaling ~2,550 lb) onto a scaffold platform alongside multiple installation and supervisory personnel.
+- **WHEN:** When staging heavy finish materials such as 4x8 drywall sheets on multi-worker elevated scaffold platforms.
+- **WHY:** Concentrating ~2,550 lb of dead material load plus seven workers' live weight at mid-span exceeds the bending capacity of scaffold planks and center trusses, causing sudden mid-platform structural collapse and simultaneous multi-worker falls.
+- **PROOF:** OSHA ConstructCIE #105499.015: A scaffold loaded with approximately 30 sheets of 4x8 drywall (~85 lb each) and seven personnel collapsed at its center over the center truss, dropping three workers 13 feet and hospitalizing two with fractured ankles. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-214` — paving_equipment_live_clearing (`PRIMARY`)
+- **DON'T:** NEVER send a worker underneath a running asphalt paver to clear material, and DO NOT actuate paver hopper or gate controls on an assumption of clearance without positive visual and verbal lock-off.
+- **WHEN:** When clearing jammed or residual asphalt from beneath a Leeboy Conveyor Paver or similar paving machine during active roadway or field leveling.
+- **WHY:** While the paver remains powered in operation mode, the operator's station lacks line-of-sight underneath the chassis; assuming a worker has finished clearing and opening the hydraulic gate crushes limbs trapped between the descending gate edge and the ground.
+- **PROOF:** OSHA ConstructCIE #104281.015: A worker clearing old asphalt from beneath a running Leeboy Conveyor Paver had his arm crushed and fractured between the paver's gate and the ground when the coworker returned to the controls and opened the gate assuming he was clear. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-215` — ladder_footing_human_spotter (`PRIMARY`)
+- **DON'T:** NEVER rely solely on a coworker holding the base of an unsecured extension ladder set on loose gravel instead of mechanically tying off or staking the ladder.
+- **WHEN:** When ascending or descending an extension ladder footed on loose, uncompacted aggregate or gravel surfaces at multi-story sites.
+- **WHY:** Loose gravel stones roll like ball bearings under angled ladder feet when descending weight transfers outward; if the human spotter gets distracted or releases grip for even a second, the ladder base shoots backward and drops the climber onto hard ground.
+- **PROOF:** OSHA ConstructCIE #102855.015: A roofer climbing down an unsecured extension ladder set on gravel fell and fractured his spine when the coworker holding the ladder failed to maintain his hold and the ladder slipped. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-216` — forklift_aerial_lift_transport (`PRIMARY`)
+- **DON'T:** NEVER transport a scissor lift on forklift tines unsecured or attempt to hand-stabilize the load from the ground while it is being moved.
+- **WHEN:** When relocating a wheeled scissor lift across a multi-story building site using a forklift instead of driving the lift under its own power or securing it to a rated trailer.
+- **WHY:** A scissor lift has a narrow footprint, high center of gravity, and rigid metal base that lacks positive mechanical engagement with bare forklift tines; lateral acceleration or ground unevenness causes it to slip off the forks, and manual stabilization puts workers directly inside its crush and tip-over envelope.
+- **PROOF:** OSHA ConstructCIE ID 102560.015 (OSHA Construction Causal #428): an employee attempting to stabilize an unsecured scissor lift being moved by a forklift was struck when the lift slipped off and fell onto him, causing multiple leg, ankle, and upper arm fractures requiring surgical repair. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-217` — excavation_spoil_pile_setback (`PRIMARY`)
+- **DON'T:** DO NOT stack excavated spoil piles directly along the rim of an active concrete-forming excavation, even when the cut itself is under 5 feet deep.
+- **WHEN:** When carpenters or concrete crews work inside shallow excavations (e.g., 4 feet deep) installing concrete forms near unretained excavated soil along the perimeter.
+- **WHY:** Unstabilized spoil placed at the excavation edge adds vertical surcharge weight to the upper wall face and increases the effective collapse height beyond the cut depth; a sudden slump sends loose soil directly onto workers kneeling or bending to set forms, pinning them from waist to head.
+- **PROOF:** OSHA ConstructCIE ID 102501.015 (OSHA Construction Causal #429): a carpenter installing Simon concrete forms inside an 11 ft by 22 ft by 4 ft deep excavation was pinned from waist to head and suffered a fractured left hand when an unstable spoil pile along the west edge collapsed into the cut. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-218` — aerial_lift_power_line_clearance (`PRIMARY`)
+- **DON'T:** NEVER position or maneuver an aerial lift boom near light pole fixtures without first verifying power line de-energization or enforcing minimum approach clearance.
+- **WHEN:** When electrical service workers operate elevated aerial lifts to replace or service outdoor light pole fixtures adjacent to live overhead distribution lines.
+- **WHY:** Light poles frequently share right-of-way corridors with energized overhead conductors; while focusing upward or laterally on fixture hardware, small boom or bucket movements breach the air-gap breakdown or contact threshold, creating a lethal current path through the worker and aerial platform.
+- **PROOF:** OSHA ConstructCIE ID 102434.015 (OSHA Construction Causal #430): an electrical services worker changing light pole fixtures from an aerial lift moved too close to a live power line, sustaining an electrical shock and third-degree electrical burns requiring hospitalization. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-219` — post_rain_trench_toe_excavation (`PRIMARY`)
+- **DON'T:** NEVER send a worker into an unshored trench over 5 feet deep after rainfall to hand-shovel sloughed dirt and sand from the trench floor.
+- **WHEN:** When earthwork or residential utility crews clear accumulated mud, dirt, and sand from the bottom of a 7-to-9-foot-deep trench following rain beneath steep or piled overburden.
+- **WHY:** Rainwater infiltration saturates soil pores, increases unit weight, and destroys apparent cohesion along the trench wall and overlying spoil bank; excavating sloughed material at the bottom removes passive toe resistance supporting the upper mass, triggering rapid rotational cave-ins that bury workers.
+- **PROOF:** OSHA ConstructCIE ID 103598.015 (OSHA Construction Causal #432): a worker using a shovel to clear post-rain dirt and sand in a 5 ft wide, 7.25-to-9 ft deep residential trench was buried up to his hair with both legs fractured when a 14 ft high by 8 ft wide dirt pile above him caved in. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-220` — skid_steer_cab_gear_snag (`PRIMARY`)
+- **DON'T:** DO NOT store backpacks or strapped personal gear inside a skid steer cab or retrieve loose bags while the machine is live during an operator handoff.
+- **WHEN:** When exiting or entering a skid steer loader during shift or operator handoffs on active multiemployer road or earthwork sites.
+- **WHY:** Skid steer travel and lift joysticks sit close to the operator ingress path with minimal physical guarding; loose straps or bags dragged across the cab snag drive levers, imparting immediate hydraulic travel command that lurches the machine forward over the exiting worker's lower extremities.
+- **PROOF:** OSHA ConstructCIE ID 102113.015 (OSHA Construction Causal #433): while turning skid steer operation over to a coworker on a road project, a worker retrieved a backpack whose straps caught the controls, causing the loader to lurch forward and run over his foot and leg, fracturing his leg. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-221` — breaker_injection_testing_loto (`PRIMARY`)
+- **DON'T:** DO NOT reach inside a breaker panel during injection testing without verifying zero-energy isolation across every bus and compartment you can touch.
+- **WHEN:** When electrical technicians perform primary or secondary injection testing on circuit breakers inside multiemployer commercial or industrial electrical panels.
+- **WHY:** Testing an isolated breaker module creates a false mental model that the surrounding enclosure is dead; reaching into an unverified or adjacent energized bus section initiates a low-impedance fault across tools, hands, or ionized air, producing an explosive arc flash and severe thermal burns.
+- **PROOF:** OSHA ConstructCIE ID 104811.015 (OSHA Construction Causal #434): a worker conducting injection testing of breakers on a multiemployer project reached into a breaker panel that had not been de-energized, triggering an electric arc flash and hospitalized upper-body burns. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-222` — cement_mixer_discharge_guarding (`PRIMARY`)
+- **DON'T:** NEVER operate a powered cement mixer with an unguarded bottom discharge or cleanout opening, or place hands near the lower housing while blades rotate.
+- **WHEN:** When concrete workers operate portable or stationary cement mixers on commercial construction sites during mixing, discharge, or clearing operations.
+- **WHY:** Missing bottom guards expose the high-torque rotating mixing paddles directly at hand height beneath the drum or hopper; gravity-fed mortar and visual occlusion mask the blade sweep radius, pulling fingers into a rigid shear pinch point with the housing rim.
+- **PROOF:** OSHA ConstructCIE ID 102015.015 (OSHA Construction Causal #435): a worker operating a cement mixer at a commercial building site caught his hand in an unguarded bottom opening, where the rotating blade lacerated his left index finger and forced amputation at the knuckle. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-223` — temporary_site_fence_bracing (`PRIMARY`)
+- **DON'T:** DO NOT leave temporary 8-foot chain-link perimeter fence panels unbraced or unballasted adjacent to active concrete pours or high-traffic work zones.
+- **WHEN:** When concrete crews pour slabs, footings, or walls beside tall temporary site fencing on multiemployer construction projects.
+- **WHY:** An 8-foot chain-link panel acts as a high-aspect-ratio sail and rigid lever arm with almost no base moment resistance if unbraced; minor wind gusts, concrete hose contact, or ground vibration overturn the full panel without warning onto workers whose attention is locked on the pour.
+- **PROOF:** OSHA ConstructCIE ID 101609.015 (OSHA Construction Causal #437): while pouring concrete on a multiemployer project, a concrete worker was struck by an unbraced 8-foot-high chain-link fence that toppled onto him, resulting in a hospitalized fractured left ankle. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-224` — structural_steel_uneven_staging (`PRIMARY`)
+- **DON'T:** NEVER land or stage long, narrow structural I-beams on uneven ground without engineered cribbing, dunnage, and lateral tip-over restraint.
+- **WHEN:** When steel erection crews set down hoisted wide-flange or I-beams (e.g., 32 ft long, 1,500 lb) onto ungraded or sloped construction surfaces.
+- **WHY:** Long I-beams have a high height-to-flange-width aspect ratio and high rotational inertia; resting them on uneven soil concentrates contact at two unstable points, inducing eccentric torque that causes the beam to topple onto its web edge and roll rapidly across the grade.
+- **PROOF:** OSHA ConstructCIE ID 105633.015 (OSHA Construction Causal #438): a 1,500-pound, 32-foot-long I-beam that had been set upon uneven ground during five-story commercial steel erection fell and rolled onto a worker's left leg, causing a hospitalized fracture. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-225` — steel_erection_tagline_standoff (`PRIMARY`)
+- **DON'T:** DO NOT walk up to a hoisted or newly landed structural steel beam while functioning as a tag liner before rigging tension is released and the beam is stabilized.
+- **WHEN:** When tag-line operators guide or approach long structural steel members during crane hoisting and landing operations on multi-story commercial builds.
+- **WHY:** Walking inside the beam's length eliminates tag-line angular leverage and places the worker inside the immediate roll and swing envelope; any shift in crane load line tension or ground contact releases stored gravitational potential directly onto the worker's lower legs.
+- **PROOF:** OSHA ConstructCIE ID 105633.015 (OSHA Construction Causal #438): a steel-erection tag liner on a five-story commercial project walked directly up to a 1,500-lb, 32-ft I-beam being hoisted and set on uneven ground, and the beam fell and rolled onto his left leg, fracturing it. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
+### `REAL-226` — energized_busbar_installation (`PRIMARY`)
+- **DON'T:** NEVER install, align, or fasten electrical busbars inside distribution gear while upstream power remains energized.
+- **WHEN:** When electrical contractors assemble or modify busbar connections on multifamily residential or commercial construction projects.
+- **WHY:** Mechanically maneuvering a rigid, uninsulated metallic busbar near live terminals leaves zero clearance margin; incidental contact creates a direct low-resistance phase-to-phase or phase-to-ground fault, vaporizing metal into an expanding plasma arc flash that burns every worker within the panel blast radius.
+- **PROOF:** OSHA ConstructCIE ID 101452.015 (OSHA Construction Causal #439): two electrical workers installing a busbar at a multifamily residential site with power turned on triggered an arc flash when one touched the busbar, injuring both and hospitalizing one for electrical burns. ([source](https://huggingface.co/datasets/lab-flair/constructcie))
+
 ### `REAL-001` — building_diagnostics (`ENCYC`)
 - **DON'T:** DO NOT dismiss a sulfuric ("rotten egg") odor or blackened, powdery copper on AC coils, plumbing pipes, or electrical wiring as harmless tarnish or routine component wear.
 - **WHEN:** Inspecting or servicing HVAC, electrical, or plumbing failures in homes built or renovated with suspect drywall.
@@ -719,7 +1307,7 @@
 - **WHY:** Persistent water infiltration through concrete slabs penetrates to the internal reinforcing steel, corroding the rebar and causing progressive long-term structural degradation of primary basement supports until sudden collapse occurs.
 - **PROOF:** Investigation of the June 24, 2021 partial collapse of Champlain Towers South (12-story Surfside beachfront condo, 98 deaths) identified long-term degradation of reinforced concrete structural support in the basement parking garage under the pool deck from water penetration and reinforcing steel corrosion. ([source](https://en.wikipedia.org/wiki/Surfside_condominium_collapse))
 
-## Tier A — Empirical Failure Modes & Postmortems (9)
+## Tier A — Empirical Failure Modes & Postmortems (12)
 
 ### `REAL-038` — capital_allocation_hold_vs_sell (`PRIMARY`)
 - **DON'T:** Do not sell a modestly negative-cash-flow property in an appreciating market solely to fund a business or alternative deal unless that venture can out-earn both the monthly cash deficit and the property's combined equity appreciation, principal paydown, and rent growth.
@@ -750,6 +1338,24 @@
 - **WHEN:** Evaluating whether to rent out or sell a former primary residence (e.g., in South Carolina) after moving out.
 - **WHY:** Removing primary-residence status triggers a sharp property tax hike upon conversion to rental classification, which can wipe out thin projected margins and push an otherwise healthy property into negative monthly cash flow.
 - **PROOF:** David Greene, "How to Handle Negative Cash Flow in Real Estate (Part 1)" South Carolina 2017 townhouse primary-to-rental tax jump analysis. ([source](https://www.youtube.com/watch?v=yrX4HlM470s))
+
+### `REAL-227` — dam_cascade_hydrology (`PRIMARY`)
+- **DON'T:** DO NOT size or operate a downstream earthen dam's spillways assuming only natural watershed inflows when an upstream dam impounds a larger reservoir on the same river.
+- **WHEN:** When managing cascading earthfill embankment dams with gated and emergency spillways along the same river (such as Edenville and Sanford Dams on the Tittabawassee River).
+- **WHY:** Record rainfall pushing the upstream reservoir to unprecedented levels can trigger a sudden upstream embankment breach, sending a concentrated flood wave downstream that rapidly overpowers the downstream dam's spillways and embankment, impacting thousands of structures.
+- **PROOF:** May 18-19, 2020 Edenville and Sanford Dam failures (Tittabawassee River, Michigan): record Wixom Lake level preceded sudden Edenville breach, whose flood wave overpowered Sanford Dam downstream, impacting >2,500 structures and causing >$200M in damage. ([source](https://www.youtube.com/watch?v=sKeQe7oc2gk))
+
+### `REAL-228` — bridge_inspection_governance (`PRIMARY`)
+- **DON'T:** NEVER keep a K-frame continuous steel girder bridge open to transit traffic for over a decade while rated in 'poor condition' with visible support deterioration.
+- **WHEN:** When multi-jurisdictional bridges under strained budgets and rigid federal, state, and city oversight accumulate prolonged 'poor condition' ratings and visible support distress.
+- **WHY:** Fragmented oversight and budget constraints allow numerous small individual mistakes in inspecting, analyzing, and prioritizing repairs to compound over years until the deteriorated supports fail suddenly without warning during active vehicle and bus traffic.
+- **PROOF:** January 28, 2022 Fern Hollow Bridge collapse (Pittsburgh, PA): 1973 K-Frame bridge rated 'poor condition' >10 years with visible support issues photographed in 2018 collapsed before dawn, dropping 5 vehicles including an articulated bus (NTSB report). ([source](https://www.youtube.com/watch?v=4mn0mC0cbi8))
+
+### `REAL-229` — bridge_emergency_closure (`PRIMARY`)
+- **DON'T:** NEVER delay closing both overhead highway lanes and underlying navigable waterways for administrative sign-off once hands-on inspection finds a full-depth offset crack in a steel box beam.
+- **WHEN:** When a detailed climbing inspection of a high-volume river-crossing steel arch bridge (e.g., 50,000 vehicles/day over an active barge corridor) uncovers a fracture across nearly an entire primary box beam with visible offset.
+- **WHY:** A crack penetrating nearly the full box-beam section with measurable offset between sides signals imminent structural failure of a primary load-bearing member, risking sudden collapse onto highway freight above and commercial vessels below.
+- **PROOF:** May 11, 2021 Hernando de Soto Bridge (I-40, Memphis, TN / West Memphis, AR) emergency shutdown: outside climbing inspectors found a crack through nearly an entire below-deck steel box beam with significant offset and called 911 to halt I-40 and Mississippi River barge traffic. ([source](https://www.youtube.com/watch?v=e8PodEM4Y8g))
 
 ### `REAL-037` — building_operations_and_safety (`ENCYC`)
 - **DON'T:** DO NOT continue occupying or operating upper floors of a building once large structural cracks appear.

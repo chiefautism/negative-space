@@ -1,4 +1,4 @@
-# Mining, Tailings Dams & Geotech (`60` constraints)
+# Mining, Tailings Dams & Geotech (`81` constraints)
 
 > Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -317,7 +317,133 @@
 - **WHY:** Penetrating an unvented, pressurized pocket rapidly discharges flammable coalbed methane into active workings, creating an explosive atmosphere upon contact with an ignition source.
 - **PROOF:** Coal-mine explosions caused by breaching trapped coalbed methane ("firedamp") pockets—historically termed "bags of foulness" when highly pressurized—in bituminous coal seams and adjacent strata. ([source](https://en.wikipedia.org/wiki/Firedamp))
 
-## Tier A — Empirical Failure Modes & Postmortems (6)
+## Tier A — Empirical Failure Modes & Postmortems (27)
+
+### `GEO-061` — hybrid_fem_mpm_tailings_runout (`PRIMARY`)
+- **DON'T:** NEVER trigger the FEM-to-MPM handoff outside the narrow window between critical liquefaction depth and excessive mesh distortion.
+- **WHEN:** Sequential hybrid Finite Element Method (FEM) to Material Point Method (MPM) modeling of seismic tailings dam liquefaction and runout.
+- **WHY:** Transferring before liquefaction reaches a critical depth fails to fully trigger the failure mechanism in FEM, whereas transferring too late allows severe Lagrangian mesh distortion to corrupt stresses and kinematic fields before particle mapping.
+- **PROOF:** Simulation of the 1978 Mochikoshi tailings dam failure in 'A hybrid Finite Element and Material Point Method for modeling liquefaction-induced tailings dam failures' demonstrated runout accuracy depends on hitting this optimal transfer window. ([source](http://arxiv.org/abs/2412.08040v1))
+
+### `GEO-062` — post_liquefaction_residual_strength (`PRIMARY`)
+- **DON'T:** NEVER model tailings dam flow-slide runout using only the initial liquefaction-induced strength reduction without subsequent strain-softening.
+- **WHEN:** Predicting runout distance of liquefied tailings dams subjected to seismic flow failures in continuum/MPM simulations.
+- **WHY:** Stopping strength degradation at the initial liquefaction threshold leaves excessive shear resistance in the mobilized tailings mass, systematically underpredicting runout distance compared to actual flow-slide behavior.
+- **PROOF:** Back-analysis of the 1978 Mochikoshi tailings dam failure in 'A hybrid Finite Element and Material Point Method for modeling liquefaction-induced tailings dam failures' matched historical runout distances only when additional post-liquefaction strain-softening was included. ([source](http://arxiv.org/abs/2412.08040v1))
+
+### `GEO-063` — seismic_ground_motion_selection (`PRIMARY`)
+- **DON'T:** NEVER use Peak Ground Acceleration (PGA) alone to screen or select earthquake motions for tailings dam liquefaction runout assessments.
+- **WHEN:** Selecting seismic input records to evaluate liquefaction depth and flow-slide runout distance in tailings dams.
+- **WHY:** Ground motions with identical PGA produce widely varying liquefaction depths because frequency content governs triggering; since runout scales directly with mobilized depth (e.g., 10 m onset to ~18 m peak in the analyzed dam), PGA-only screening misses severe frequency-driven runouts captured by PGV and MASI.
+- **PROOF:** A 30-motion hybrid FEM-MPM parametric study in 'Runout of liquefaction-induced tailings dam failure: Influence of earthquake motions and residual strength' showed large runout variance at equal PGA while PGV and Modified Acceleration Spectrum Intensity (MASI) strongly correlated with liquefaction depth. ([source](http://arxiv.org/abs/2503.12727v1))
+
+### `GEO-064` — tailings_dam_numerical_modeling (`PRIMARY`)
+- **DON'T:** NEVER rely on standalone FEM for post-breach runout or standalone MPM for liquefaction initiation in tailings dam failure simulations.
+- **WHEN:** Simulating the full lifecycle of a saturated tailings dam failure from seismic liquefaction triggering through large-deformation debris flow runout.
+- **WHY:** Pure Lagrangian FEM suffers severe mesh distortion once large deformations begin, destroying numerical accuracy, whereas standalone MPM suffers from inaccurate stress distributions and boundary condition limitations that impair prediction of initial liquefaction triggering.
+- **PROOF:** Comparative modeling of the 1978 Mochikoshi Tailings Dam failure in 'Modeling liquefaction-induced runout of a tailings dam using a hybrid finite element and material point method approach' established that sequential FEM-to-MPM hybridization is required to avoid each method's phase-specific breakdown. ([source](http://arxiv.org/abs/2404.15860v1))
+
+### `GEO-065` — post_failure_remote_sensing (`PRIMARY`)
+- **DON'T:** NEVER deploy a satellite land-cover ML classifier trained exclusively on pre-collapse imagery to map post-failure tailings inundation without post-event adaptation.
+- **WHEN:** Delineating impacted land-cover classes and inundation footprints from multispectral Sentinel-2 imagery immediately after a catastrophic tailings dam breach.
+- **WHY:** Tailings mudflow alters spectral signatures across flooded forests, rivers, agricultural land, and built-up zones, causing domain shift that drops classification accuracy compared to models trained or adapted on post-collapse ground-truth samples.
+- **PROOF:** In 'Monitoring the Impacts of a Tailings Dam Failure Using Satellite Images' on the 2019 Brumadinho Córrego do Feijão collapse (Sentinel-2 Jan 22 vs. Feb 02), a pre-collapse model (99% accuracy) dropped to 86% on post-collapse imagery vs. 98% for a network trained on a post-collapse point subset. ([source](http://arxiv.org/abs/2102.00212v1))
+
+### `GEO-066` — tailings_dam_inventory_auditing (`PRIMARY`)
+- **DON'T:** NEVER treat official government mining concession registries as a complete inventory of active surface mines and tailings dams for regional hazard mapping.
+- **WHEN:** Conducting country-wide or regional environmental and tailings-dam risk assessments, especially in jurisdictions with illegal or informal mining.
+- **WHY:** Unlicensed and illegal operations construct unengineered surface mines and tailings impoundments outside regulatory oversight, leaving substantial high-risk hazard sources absent from official concession databases unless detected independently via remote sensing.
+- **PROOF:** In 'Mining and Tailings Dam Detection In Satellite Imagery Using Deep Learning', Fully Convolutional Networks applied to Sentinel-2 imagery over Brazil identified 263 surface mines lacking an official government mining concession. ([source](http://arxiv.org/abs/2007.01076v1))
+
+### `GEO-067` — dam_breach_flood_uncertainty (`PRIMARY`)
+- **DON'T:** NEVER assume near-dam breach parameters govern downstream inundation uncertainty or omit tailings yield-stress rheology variation in far-field breach modeling.
+- **WHEN:** Running tailings dam-breach flood-hazard, maximum flow depth, and arrival-time uncertainty analyses across complex downstream terrain (e.g., HEC-RAS).
+- **WHY:** Global sensitivity shifts spatially along the flow path: breach development parameters dominate near the dam, whereas non-Newtonian tailings yield stress governs flow depth and arrival time farther downstream, causing miscalibrated evacuation zones if rheology is fixed.
+- **PROOF:** Global sensitivity maps in 'Metamodel-based methodology for uncertainty propagation and global sensitivity analysis of tailings dam-breach flows' (HEC-RAS v6.6 benchmark) revealed breach-parameter dominance near the dam shifting to yield-stress dominance farther downstream. ([source](http://arxiv.org/abs/2607.19296v1))
+
+### `GEO-068` — seismic_soil_liquefaction_mechanisms (`PRIMARY`)
+- **DON'T:** NEVER assume well-compacted or drained saturated granular soils are immune to seismic liquefaction solely because high excess pore fluid pressure cannot develop.
+- **WHEN:** Evaluating liquefaction susceptibility of saturated soils, foundations, or earth structures under seismic shaking in drained or dense states.
+- **WHY:** Conventional shear-compaction pore-pressure criteria miss a second buoyancy-controlled liquefaction mechanism ('shake and sink') that operates without elevated pore fluid pressure, enabling liquefaction and sinking in well-compacted soils, under drained conditions, and in repeated events.
+- **PROOF:** Theory, simulations, and experiments in 'Shake and sink: liquefaction without pressurization' demonstrated seismically triggered buoyancy-driven liquefaction without high pore fluid pressure in well-compacted and drained saturated soils. ([source](http://arxiv.org/abs/1802.04391v1))
+
+### `GEO-069` — heterogeneous_pore_pressure_liquefaction (`PRIMARY`)
+- **DON'T:** NEVER evaluate Terzaghi's effective stress liquefaction criterion using single-point pore pressure measurements in low-permeability granular layers under dynamic loading.
+- **WHEN:** Assessing shear-forced liquefaction onset in fluid-saturated granular or porous layers with relatively low internal permeability under dynamic loading.
+- **WHY:** Low internal permeability causes spatially heterogeneous pore pressure fields during dynamic shearing, making point values unrepresentative of layer-scale failure; global loss of shear resistance instead occurs when the average pore pressure along a continuous internal surface equals applied normal stress.
+- **PROOF:** Theoretical derivation and numerical simulations in 'A General Criterion for Liquefaction in Granular Layers with Heterogeneous Pore Pressure' proved failure requires average pore pressure along a continuous surface—not local point values—to match applied normal stress. ([source](http://arxiv.org/abs/1312.6422v1))
+
+### `GEO-070` — probabilistic_liquefaction_hazard_mapping (`PRIMARY`)
+- **DON'T:** NEVER rely solely on single-scenario conditional liquefaction maps or swap modal and mean magnitudes without checking unconditional ground-failure return-period maps.
+- **WHEN:** Using regional or national liquefaction hazard maps for building-code screening, preliminary site assessment, or land-use risk policy.
+- **WHY:** Single-scenario conditional maps (e.g., 2,475-year design event) suppress spatial hazard deviations that emerge under full unconditional return-period formulations, while substituting modal for mean earthquake magnitude systematically shifts computed liquefaction hazard across space.
+- **PROOF:** Nationwide ~90 m U.S. National Liquefaction Hazard Maps (convolved with the 2023 NSHM) in 'U.S. National Liquefaction Hazard Maps and their Implications for Engineering Practice and Policy' demonstrated significant spatial deviations suppressed by conditional maps and sensitivity to modal vs. mean magnitude. ([source](http://arxiv.org/abs/2608.19137v1))
+
+### `GEO-071` — upstream_tailings_dam_seismic_im (`PRIMARY`)
+- **DON'T:** NEVER select earthquake records for dynamic upstream tailings dam deformation analysis using classical intensity measures that ignore structural frequency filtering.
+- **WHEN:** Performing ground-motion selection for finite-element dynamic liquefaction and residual displacement analyses of upstream tailings dam cross-sections.
+- **WHY:** Classical intensity measures fail to capture the spectral energy in the frequency band that the tailings dam embankment does not filter out, causing records with similar classical IM values to span outcomes from negligible deformation to global liquefaction failure.
+- **PROOF:** Dynamic FEM analyses of an upstream tailings dam in 'A high-fidelity seismic intensity measure to assess dynamic liquefaction in tailings' showed classical IMs poorly predict residual displacements compared to an IM targeting unfiltered embankment frequency content. ([source](http://arxiv.org/abs/2204.11393v2))
+
+### `GEO-072` — single_im_record_selection (`PRIMARY`)
+- **DON'T:** NEVER select seismic records for upstream-raised tailings dam deformation analyses using only a single intensity measure such as PGA.
+- **WHEN:** When choosing input ground-motion time histories to evaluate seismic demand such as crest settlement in upstream-raised tailings dams.
+- **WHY:** No single intensity measure sufficiently describes seismic demand; different records all compliant with a given IM still produce extreme demand dispersion ranging from insignificant damage to global failure.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) demonstrates that records compliant with any single IM can yield outcomes ranging from insignificant damage to global failure. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-073` — small_sample_im_compliant_suite (`PRIMARY`)
+- **DON'T:** DO NOT run only a small unscreened subset of IM-compliant seismic records to assess global failure risk of a tailings dam.
+- **WHEN:** When performing time-history deformation analyses with records matched to in-situ PGA, AI, CAV, distance, and duration without spectral screening.
+- **WHY:** Even across records compliant with multiple IMs, demand spans from negligible damage to global failure; without either hundreds of runs to build a demand PDF or a priori screening, a small sample misrepresents tail failure risk.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) notes that brute-force workarounds require hundreds of IM-compliant records to characterize demand unless a priori screening is applied. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-074` — unfiltered_spectral_intensity_estimation (`PRIMARY`)
+- **DON'T:** NEVER estimate seismic displacement demand of a tailings dam from the full unfiltered power spectrum of an input seismic record.
+- **WHEN:** When using power-spectral properties of ground-motion records for a priori screening prior to time-history deformation runs.
+- **WHY:** The dam structure filters out portions of the seismic frequency content; displacement demand depends specifically on the intensity of frequency content not filtered by the dam, so unfiltered spectral metrics mispredict which records drive settlement.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) isolates only the intensity of frequency content not filtered by the dam to predict displacement demand. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-075` — unscreened_brute_force_dynamic_runs (`PRIMARY`)
+- **DON'T:** DO NOT default to brute-force suites of hundreds of full dynamic time-history runs before running a priori spectral record screening.
+- **WHEN:** When evaluating seismic demand distributions for large upstream-raised tailings dams under compute and schedule constraints.
+- **WHY:** Running hundreds of IM-compliant nonlinear time-history analyses is computationally expensive and time-consuming, whereas semi-analytical power-spectral screening predicts which records yield target displacement demand with far fewer runs.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) shows brute-force suites require large run counts that are expensive and time-consuming compared to semi-analytical spectral screening. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-076` — constitutive_model_misattribution (`PRIMARY`)
+- **DON'T:** NEVER assume that changing the tailings constitutive model eliminates the validity of power-spectral displacement screening or fixes poor record selection.
+- **WHEN:** When calibrating analytical or numerical dynamic deformation models of large tailings dams subjected to strong earthquakes.
+- **WHY:** Validation across analytical and numerical models demonstrates that the semi-analytical spectral demand screening relationship is insensitive to the constitutive model used, meaning input spectral content rather than constitutive complexity governs screening.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) validates with analytical and numerical models that the spectral screening tool is insensitive to the constitutive model used. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-077` — scalar_im_proxy_for_crest_settlement (`PRIMARY`)
+- **DON'T:** DO NOT treat compliance with Arias intensity, CAV, source-to-site distance, and duration alone as a guarantee of bounded crest settlement.
+- **WHEN:** When specifying ground-motion selection criteria to represent in-situ seismicity for large tailings dams under strong earthquakes.
+- **WHY:** Scalar time-domain and source IMs omit how the dam's dynamic filtering interacts with record frequency content, allowing compliant records to cause drastically different crest settlements up to global failure.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) reports that records compliant with IMs including PGA, AI, CAV, distance, and duration still produce insignificant damage up to global failure. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-078` — deterministic_single_record_signoff (`PRIMARY`)
+- **DON'T:** NEVER use a single IM-matched time-history deformation run as a deterministic sign-off indicator for upstream-raised tailings dam safety.
+- **WHEN:** When assessing seismic stability and deformation indicators of an upstream-raised tailings dam under strong earthquake loading.
+- **WHY:** Because records matching identical IM constraints span from insignificant damage to global failure, a single deterministic run only samples one point of an uncharacterized demand distribution rather than a demand PDF or screened worst-case.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) highlights that individual IM-compliant records yield wide demand variation from negligible damage to global failure. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-079` — omitting_demand_pdf_in_brute_force (`PRIMARY`)
+- **DON'T:** DO NOT run large IM-compliant brute-force dynamic suites without aggregating demand indicators into a probabilistic density function.
+- **WHEN:** When hundreds of IM-compliant seismic records are executed in time-history analyses to work around single-IM insufficiency.
+- **WHY:** The sole rationale for executing hundreds of expensive IM-compliant runs is to construct a probabilistic density function of demand indicators; without PDF aggregation, the workaround fails to resolve record-to-record demand scatter.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) specifies that employing hundreds of IM-compliant records works by producing a probabilistic density function of demand indicators. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-080` — mismatching_screening_metric_and_demand_indicator (`PRIMARY`)
+- **DON'T:** NEVER screen seismic records using generic ground-motion metrics unrelated to displacement when the target demand indicator is dam displacement.
+- **WHEN:** When optimizing record selection to reduce the number of full time-history deformation runs on a large tailings dam.
+- **WHY:** Semi-analytical screening achieves accurate run reduction specifically by mapping unfiltered record spectral intensity to an a priori estimate of displacement demand; generic non-displacement proxies fail to isolate high-demand records.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) formulates its semi-analytical screening directly in terms of an a priori displacement demand estimate. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-081` — ignoring_dam_filtering_in_strong_earthquakes (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate ground-motion energy across all frequencies to predict large tailings dam damage during strong earthquakes.
+- **WHEN:** When screening strong-motion records for large tailings dams where structural dynamic filtering shapes displacement response.
+- **WHY:** The dam acts as a frequency filter on incoming seismic waves, so only the intensity of the unfiltered frequency band drives displacement demand; ignoring this filtering overweights energy the dam attenuates.
+- **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) validates on a large tailings dam under strong earthquakes that demand depends only on frequency content not filtered by the dam. ([source](http://arxiv.org/abs/2009.06426v2))
 
 ### `GEO-033` — mine_safety_governance (`ENCYC`)
 - **DON'T:** NEVER conspire to impede Mine Safety and Health Administration (MSHA) inspections or willfully violate statutory safety standards to preserve coal output.

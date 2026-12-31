@@ -1,9 +1,107 @@
-# Social Dynamics, Dating & Relations (`112` constraints)
+# Social Dynamics, Dating & Relations (`161` constraints)
 
 > Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier A — Empirical Failure Modes & Postmortems (6)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (16)
+
+### `SOCIAL-113` — prenup_execution_timing (`PRIMARY`)
+- **DON'T:** DO NOT assume executing a prenuptial agreement 10 days before a wedding invalidates the contract or guarantees an evidentiary hearing on duress.
+- **WHEN:** When a spouse challenges a facially fair prenuptial agreement based on late pre-wedding timing without concrete evidence of fraud or coercion.
+- **WHY:** Under New York matrimonial law, a prenuptial agreement that is fair on its face is enforced according to its terms unless the challenger proves fraud, duress, overreaching, or unconscionability, so courts can deny an invalidation motion summarily without a hearing.
+- **PROOF:** Ku v. Huey Min Lee, 2017 NY Slip Op 05210 (N.Y. App. Div. 2d Dep't June 28, 2017) (affirming denial without a hearing of motion to invalidate prenup signed 10 days before wedding). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-114` — palimony_statute_of_frauds (`PRIMARY`)
+- **DON'T:** NEVER rely on oral promises of lifetime support or years of cohabiting financial dependency as an enforceable palimony contract.
+- **WHEN:** When unmarried partners cohabit long-term in a jurisdiction that amends its Statute of Frauds to require written palimony agreements.
+- **WHY:** Courts treat statutory palimony amendments such as N.J.S.A. 25:1-5(h) as enforcement legislation governing when a breach claim may be enforced irrespective of when the oral agreement was entered, retroactively barring pre-amendment oral lifetime-support suits.
+- **PROOF:** Maeker v. Ross, 430 N.J. Super. 79 (App. Div. Feb. 4, 2013) (reversing denial of dismissal and vacating $6,000/month pendente lite palimony order for 1998-2011 cohabitation under N.J.S.A. 25:1-5(h)). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-115` — palimony_counsel_requirement (`PRIMARY`)
+- **DON'T:** DO NOT substitute a power of attorney, will, or uncounselled writing for a formal palimony agreement vetted by independent attorneys for both partners.
+- **WHEN:** When an unmarried supporter executes estate or agency documents for a dependent partner under a Statute of Frauds requiring independent counsel.
+- **WHY:** Statutes like N.J.S.A. 25:1-5(h) require both a signed writing memorializing the palimony agreement and independent advice of counsel for each party in advance of execution, so collateral powers of attorney or wills fail to preserve enforceable support claims.
+- **PROOF:** Maeker v. Ross, 430 N.J. Super. 79 (App. Div. Feb. 4, 2013) (reversing palimony relief despite December 2010 power of attorney and will naming the cohabiting partner). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-116` — prenup_counsel_modification (`PRIMARY`)
+- **DON'T:** DO NOT rely on pre-wedding timing or pregnancy at execution to overturn a prenuptial agreement for involuntariness after counsel negotiated edits.
+- **WHEN:** When both fiancés are represented by separate counsel before marriage and the challenging spouse's attorney proposes an accepted modification.
+- **WHY:** Active review by independent counsel who secures a substantive modification to the draft demonstrates knowing, voluntary assent and negates unconscionability, leading courts to uphold the agreement despite pregnancy or execution shortly before the wedding.
+- **PROOF:** B.J.D. v. L.A.D., 23 S.W.3d 793 (Mo. Ct. App. June 13, 2000) (sustaining finding that prenup signed shortly before marriage while wife was pregnant was voluntary and not unconscionable after her attorney's modification was adopted). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-117` — prenup_separation_triggers (`PRIMARY`)
+- **DON'T:** NEVER draft a prenuptial forced-sale clause triggered by the parties becoming "legally separated pursuant to judicial proceedings" without defining it.
+- **WHEN:** When a prenuptial agreement mandates liquidating and splitting jointly held real or personal property upon divorce or "legal separation."
+- **WHY:** If one spouse files a dissolution petition and moves to treat that filing date as a "legal separation" to compel asset liquidation, appellate courts can hold the undefined phrase ambiguous on threshold review and reverse both the separation-date and forced-sale orders.
+- **PROOF:** Elias v. Elias, No. 4D14-1068 (Fla. 4th DCA Dec. 3, 2014) (reversing trial court order setting legal-separation date and ordering sale of joint assets because Paragraph 4 was not unambiguous). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-118` — prenup_res_judicata (`PRIMARY`)
+- **DON'T:** DO NOT wait until after a final divorce decree enters to file a separate lawsuit against a spouse for breaching a prenuptial agreement's waivers.
+- **WHEN:** When a spouse files prohibited alimony, asset-restraint, or equitable-distribution claims in a divorce action despite an existing prenuptial waiver.
+- **WHY:** Once the Family Court enters a final judgment of divorce, the doctrine of res judicata bars a subsequent civil action for breach of contract, abuse of process, or emotional distress premised on prenuptial violations that could have been raised in the divorce.
+- **PROOF:** Wright v. Zielinski, 824 A.2d 494 (R.I. June 11, 2003) (affirming summary judgment dismissing husband's post-divorce breach-of-prenup and tort suit under res judicata after wife dropped her Family Court claims). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-119` — prenup_life_estate_costs (`PRIMARY`)
+- **DON'T:** NEVER create or accept a prenuptial "life estate" in a home without explicitly assigning storm repairs, insurance, taxes, and upkeep expenses.
+- **WHEN:** When a prenuptial agreement and amended trust grant a surviving spouse occupancy until death or remarriage while barring rental to third parties.
+- **WHY:** Even when occupancy is non-rentable and terminable upon remarriage, classifying the interest as a life estate leaves the surviving spouse legally responsible for upkeep, property taxes, insurance, and hurricane repairs in disputes with stepchildren remaindermen/trustees.
+- **PROOF:** Schneberger v. Schneberger, 979 So. 2d 981 (Fla. 4th DCA Feb. 13, 2008) (affirming declaratory judgment holding widow holding restricted prenuptial life estate liable for hurricane repairs, insurance, taxes, and upkeep). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-120` — fiancee_visa_antenuptial_risk (`PRIMARY`)
+- **DON'T:** NEVER assume an antenuptial agreement signed under an expiring fiancée-visa deadline or a months-long marriage blocks maintenance and legal-fee awards.
+- **WHEN:** When a U.S. citizen sponsor marries a foreign partner on a nearly expired fiancée visa after signing an antenuptial agreement and separates within months.
+- **WHY:** If the trial court invalidates the antenuptial agreement at dissolution, the sponsor spouse remains exposed to substantial rehabilitative maintenance (20 months), vehicle awards, and immigration attorney's fees even after a five-month marriage.
+- **PROOF:** In re Marriage of Shirilla, 2004 MT 28 (Mont. Feb. 10, 2004) (affirming award of car, 20 months of maintenance, and immigration attorney fees after Sept 2000-Feb 2001 marriage following expiring fiancée visa). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-121` — prenup_declaratory_discovery (`PRIMARY`)
+- **DON'T:** DO NOT defer discovery on premarital-agreement defenses and expect a mandatory postponement once a spouse seeks declaratory enforcement.
+- **WHEN:** When a petitioner in a divorce proceeding files a petition for declaratory judgment to establish that a premarital agreement is enforceable.
+- **WHY:** A trial court has discretion to deny a motion to postpone the declaratory-judgment hearing for additional discovery and rule the premarital agreement enforceable on the existing hearing record, which appellate courts can affirm.
+- **PROOF:** In re Marriage of Solano, 2019 IL App (2d) 180011 (Ill. App. Ct. Mar. 8, 2019) (affirming denial of discovery postponement and declaratory judgment enforcing premarital agreement). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-122` — unmarried_cohabitation_real_estate (`PRIMARY`)
+- **DON'T:** NEVER purchase a shared home solely in one unmarried partner's name under an oral understanding to divide household expenses and split sale profits.
+- **WHEN:** When unmarried romantic partners select a residence together, title it solely in one partner's name, and informally share expenses or loan money.
+- **WHY:** Because unmarried cohabitants lack statutory marital-property protections, a sole-titled owner who sells the home and withholds sale profits or expense reimbursements forces the non-titled partner into prolonged litigation through summary judgment and appeal.
+- **PROOF:** Maddali v. Haverkamp, 2019-Ohio-1518 (Ohio Ct. App. Apr. 24, 2019) (reversing summary judgment for sole-titled ex-boyfriend who refused to split home-sale profits or repay loaned household expenses). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-123` — prenup_probate_claims (`PRIMARY`)
+- **DON'T:** NEVER omit filing a timely probate exception to a surviving spouse's claim in reliance on a prenuptial waiver.
+- **WHEN:** When defending a decedent's estate in Tennessee probate court against a surviving spouse's claim allegedly barred by a prenuptial agreement.
+- **WHY:** Even when an executed prenuptial agreement bars all claims to non-joint property at death and makes written-modification rules unwaivable, the estate's failure to file a timely procedural exception prevents dismissal as void, resulting in appellate reversal.
+- **PROOF:** Dorothy J. Ethridge v. The Estate of Bobby Ray Ethridge, No. M2012-01449-COA-R3-CV (Tenn. Ct. App. Aug. 6, 2013) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-124` — prenup_appellate_procedure (`PRIMARY`)
+- **DON'T:** DO NOT appeal a divorce property ruling over prenuptial terms without placing the executed agreement and trial transcript in the appellate record.
+- **WHEN:** When appealing a Wyoming district court's divorce decree distributing assets governed by an antenuptial agreement.
+- **WHY:** Omitting the prenuptial agreement and trial transcript from the record confines the appellate court to undisputed portions of the trial court's clause recitation and leaves the appellant unable to show an abuse of discretion.
+- **PROOF:** Kruse v. Kruse, 242 P.3d 1011, 2010 WY 144 (Wyo. Nov. 9, 2010) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-125` — prenup_asset_classification (`PRIMARY`)
+- **DON'T:** NEVER assume a 'joint regardless of contribution' marital-property clause bars a court from carving out pre-marriage value as separate property.
+- **WHEN:** When drafting or litigating a prenuptial agreement that pairs a separate pre-marriage property clause with a jointly held marital-property definition.
+- **WHY:** Although the agreement defined marital property as assets intended to be held jointly regardless of contribution, the district court treated the pre-marriage portion of marital property as separate property and the Wyoming Supreme Court affirmed no abuse of discretion.
+- **PROOF:** Kruse v. Kruse, 242 P.3d 1011, 2010 WY 144 (Wyo. Nov. 9, 2010) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-126` — marital_settlement_pleading (`PRIMARY`)
+- **DON'T:** NEVER expect attaching a Separate Property Agreement to a motion to strike to block temporary attorney's fees or trial on divorce property claims.
+- **WHEN:** When a spouse files a Florida divorce complaint omitting a prior postnuptial property, alimony, and attorney's-fee waiver agreement.
+- **WHY:** Even after partial compliance by the paying spouse, the trial court denied the motion to strike property matters, awarded temporary attorney's fees despite the contractual fee waiver, and proceeded to trial testimony under Fla. R. Civ. P. 1.15(b) / 1.190(b).
+- **PROOF:** Gelfo v. Gelfo, Fla. Dist. Ct. App. (May 2, 1967) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-127` — marital_agreement_execution (`PRIMARY`)
+- **DON'T:** DO NOT have one spouse's attorney draft a marital agreement waiving alimony, dower, and fees while the other spouse signs without counsel.
+- **WHEN:** When executing a postnuptial Separate Property Agreement intended to settle all support, alimony, attorney's-fee, and dower claims.
+- **WHY:** Even without testimony of fraudulent procurement, one-sided drafting for an unrepresented spouse triggers trial testimony into the agreement's purpose and execution circumstances and fails to prevent temporary fee awards or post-trial alimony litigation.
+- **PROOF:** Gelfo v. Gelfo, Fla. Dist. Ct. App. (May 2, 1967) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-128` — prenup_enforceability_texas (`PRIMARY`)
+- **DON'T:** DO NOT rely on a declaratory judgment invalidating a Texas prenuptial agreement on the ground that it omitted an exchange of community interests.
+- **WHEN:** When challenging or defending a Texas prenuptial agreement executed prior to marriage in a declaratory-judgment action.
+- **WHY:** In White v. White, the Tenth Court of Appeals of Texas reversed the 255th District Court's declaratory judgment holding a pre-marriage agreement unenforceable for lacking an exchange of community interests and rendered judgment for the enforcing spouse.
+- **PROOF:** Charles Clinton White v. Lynda White, No. 10-94-094-CV (Tex. App.—Waco Mar. 8, 1995) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+## Tier A — Empirical Failure Modes & Postmortems (11)
 
 ### `SOCIAL-110` — conversational_reactance (`PRIMARY`)
 - **DON'T:** NEVER deliver directive behavior-change feedback in a blunt 'Direct' conversational style when user autonomy is salient.
@@ -23,6 +121,36 @@
 - **WHY:** Verbal leakage elicits higher surprise, engagement, and humor from listeners, but still triggers psychological reactance because the underlying attempt to steer behavior remains detectable as a pressure on user autonomy.
 - **PROOF:** Polite But Boring? Trade-offs Between Engagement and Psychological Reactance to Chatbot Feedback Styles (2026) demonstrated that 'Verbal Leakage' simultaneously increased surprise, engagement, and humor while still evoking psychological reactance. ([source](http://arxiv.org/abs/2601.20683v1))
 
+### `SOCIAL-152` — dual_career_co_presence (`PRIMARY`)
+- **DON'T:** DO NOT let dual-career evening schedules drop same-room co-presence below 10% where partners run on parallel tracks.
+- **WHEN:** In dual-career couples whose default weekday evenings are split across separate tasks, rooms, and solo routines.
+- **WHY:** Relationships end with a whimper rather than a bang; spending less than 10% of a typical evening in the same room turns partners into two parallel railroad tracks that never cross, silently eroding connection until they feel they lost something without knowing what.
+- **PROOF:** Sloan study of dual-career couples (<10% of typical evening spent in the same room) and Gottman Institute parallel-lives research cited by John & Julie Gottman (Big Think Clips). ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-154` — conflict_escalation_markers (`PRIMARY`)
+- **DON'T:** DO NOT dismiss a shift from calm, gentle compromise to criticism, contempt, and defensiveness as harmless friction.
+- **WHEN:** When a couple's recurring problem discussions stop yielding calm compromises and become chronically tense.
+- **WHY:** Replacing calm, gentle compromise with criticism, expressions of contempt, and defensiveness corrupts the couple's problem-solving loop and drives partners toward fight-or-flight flooding, leaving the relationship feeling hollowed out.
+- **PROOF:** John & Julie Gottman clinical analysis of why relationships fall apart (Big Think Clips: shift from calm compromise to criticism, contempt, defensiveness, and flooding). ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-155` — conflict_physiological_flooding (`PRIMARY`)
+- **DON'T:** NEVER force a partner conflict conversation to continue once either person enters fight-or-flight flooding.
+- **WHEN:** During emotionally charged problem discussions when a partner's stress response triggers physiological fight-or-flight.
+- **WHY:** Getting flooded pushes partners into a fight-or-flight state while addressing or listening to each other, which physiologically prevents them from hearing what their partner is actually saying and guarantees unproductive escalation.
+- **PROOF:** John & Julie Gottman research on "getting flooded" (fight-or-flight state blocking partner comprehension during conflict, Big Think Clips). ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-157` — emotional_bid_responsiveness (`PRIMARY`)
+- **DON'T:** NEVER brush off or ignore a partner's micro-bids for emotional attention, even when they merely call your name.
+- **WHEN:** During ordinary daily interactions when a partner initiates a low-key bid for emotional connection or acknowledgment.
+- **WHY:** Lasting relationships depend on consistently turning toward emotional—not merely physical—bids for attention; ignoring small bids like a simple name-call erodes daily attunement whereas even a minimal "yes" reinforces connection.
+- **PROOF:** John & Julie Gottman top-three relationship recipe on mbg Podcast (turning toward emotional bids for attention, e.g., responding "yes" when a partner calls your name). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
+
+### `SOCIAL-160` — conflict_persuasion_trap (`PRIMARY`)
+- **DON'T:** NEVER enter a relationship disagreement trying to persuade your partner that you are right and win the argument.
+- **WHEN:** During active relationship disagreements where both partners hold competing interpretations or positions.
+- **WHY:** Fighting to persuade a partner and win the argument is a broken conflict system that prevents mutual understanding and turns conflict into alienation rather than a source of closeness and intimacy.
+- **PROOF:** John & Julie Gottman conflict research cited on mbg Podcast (critiquing the broken fighting system where people fight to persuade their partner they're right and win the argument). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
+
 ### `SOCIAL-001` — group_collaboration (`ENCYC`)
 - **DON'T:** NEVER assign a new or complex task to a group—especially online or distributed teams—without visible individual accountability.
 - **WHEN:** Structuring new, complex, or distributed/online group work where individual outputs are merged without personal visibility.
@@ -41,7 +169,7 @@
 - **WHY:** Indirect non-active resistance degrades execution and breeds chronic worker frustration, destroys team unity and productivity, and—when practiced by managers—actively stifles team creativity.
 - **PROOF:** "passive measures, such as pouting, stubbornness, procrastination, inefficiency, and passive obstructionism... resistance is exhibited by indirect behaviors such as procrastination, forgetfulness, and purposeful inefficiency, especially in reaction to demands by authority figures... Passive-aggressive behavior in the workplace can lead to conflict and damage team unity and productivity. If ignored, it could result in decreased efficiency and frustration among workers. If managers are passive-aggressive, it can end up stifling team creativity." ([source](https://en.wikipedia.org/wiki/Passive-aggressive_behavior))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (106)
+## Tier B — Behavioral, Cognitive & Social Mechanics (134)
 
 ### `SOCIAL-006` — apologies (`PRIMARY`)
 - **DON'T:** DO NOT reply "It's OK" when accepting an apology for an avoidable minor offense that you do not actually consider acceptable.
@@ -402,6 +530,174 @@
 - **WHEN:** Trying to enforce response etiquette on casual or business contacts over inherently asynchronous mediums like instant messaging or email.
 - **WHY:** Contacts already understand that messages invite replies, so pre-stating an obligation adds zero information while signaling confrontational rigidity and low social calibration; when timeliness truly matters, switching to a synchronous phone call or sending a neutral low-friction nudge avoids alienating the recipient.
 - **PROOF:** Interpersonal Stack Exchange answer (161↑) explicitly rejecting upfront response mandates ("Letting them know you expect a reply in advance does not really help your case either, they are already aware of this") and advising a polite nudge or a phone call if an immediate answer is required. ([source](https://interpersonal.stackexchange.com/a/18205))
+
+### `SOCIAL-129` — relationship_recharge_dynamics (`PRIMARY`)
+- **DON'T:** NEVER accept an implicit duty to entertain your partner during all shared time while suppressing solo hobbies until you have to reject bonus meetups.
+- **WHEN:** When dating someone on fixed days plus spontaneous free evenings after multi-day stays (e.g., 4+ days or full 48h weekends).
+- **WHY:** Treating partner presence as nonstop emotional labor drains introverted battery, turning cancelled-training evenings into hurtful rejections and guaranteeing burnout once cohabitation removes solo days at home.
+- **PROOF:** Interpersonal.SE #4275 ("How to tell girlfriend I don't want to meet without hurting her feelings?"): declining bonus evenings to play PC games after 48-hour weekends repeatedly hurt the partner because solo hobbies were excluded from shared space. ([source](https://interpersonal.stackexchange.com/questions/4275/how-to-tell-girlfriend-i-dont-want-to-meet-without-hurting-her-feelings))
+
+### `SOCIAL-130` — inlaw_drop_in_boundaries (`PRIMARY`)
+- **DON'T:** NEVER answer the door to a boundary-testing parent who arrives unannounced after you and your partner explicitly set a call-first rule.
+- **WHEN:** When moving in together for the first time with a partner whose helicopter parent claims no boundaries exist between parent and adult child.
+- **WHY:** Debating their motives or granting "just this once" entry rewards boundary-crossing during the turbulent adjustment period and signals that pushing past stated limits overrides household autonomy.
+- **PROOF:** Interpersonal.SE #7512 ("Girlfriend's nosy mother keeps expressing that she'll show up unannounced"): helicopter parents push through newly independent adults' space unless both partners agree in advance and refuse door access to unannounced visits. ([source](https://interpersonal.stackexchange.com/questions/7512/girlfriends-nosy-mother-keeps-expressing-that-shell-show-up-unannounced))
+
+### `SOCIAL-131` — destination_host_expectations (`PRIMARY`)
+- **DON'T:** NEVER agree to host or meet friends visiting your desirable home city without upfront written terms separating your workweek from their vacation.
+- **WHEN:** When living in a popular vacation destination and acquaintances or friends announce plans to visit and expect local guidance or dining together.
+- **WHY:** Visitors project their holiday mindset and spending pace onto local residents, assuming all your non-work hours, restaurant budgets, and tour-guide energy are freely available unless explicitly capped beforehand.
+- **PROOF:** Interpersonal.SE #7315 ("I live in a desirable, world-famous vacation spot. How do I handle visiting friends and set healthy boundaries?"): sudden influx of visiting friends created stressful expectations for nightly dining out and repeated sightseeing. ([source](https://interpersonal.stackexchange.com/questions/7315/i-live-in-a-desirable-world-famous-vacation-spot-how-do-i-handle-visiting-frie))
+
+### `SOCIAL-132` — partner_device_privacy (`PRIMARY`)
+- **DON'T:** NEVER debate the "why does it bother you if you have nothing to hide?" deflection when confronting a partner who repeatedly snoops on your unlocked phone.
+- **WHEN:** When a romantic partner shoulder-surfs your PIN and reads your texts, emails, or social messages after you already stated a privacy boundary.
+- **WHY:** Arguing about whether you have secrets concedes that suspicion justifies surveillance and obscures the actual relationship breach: violating an explicit "no" and eroding mutual trust.
+- **PROOF:** Interpersonal.SE #2033 ("Partner reading my phone messages"): partner caught snooping twice after an explicit boundary deflected with "nothing to hide," shifting the dispute away from broken trust. ([source](https://interpersonal.stackexchange.com/questions/2033/partner-reading-my-phone-messages))
+
+### `SOCIAL-133` — intimate_health_disclosure (`PRIMARY`)
+- **DON'T:** NEVER withhold or downplay urgent physical anomalies discovered during intimacy out of early-dating awkwardness or fear of sounding alarming.
+- **WHEN:** When physical intimacy on an early date reveals potentially serious medical signs (such as palpable breast lumps) the partner may not have noticed.
+- **WHY:** Prioritizing conversational comfort over unambiguous medical urgency can delay a quick, harmless diagnostic screening (such as an ultrasound) and leave a potentially life-threatening condition unchecked.
+- **PROOF:** Interpersonal.SE #16334 ("How to talk to a one night stand about her potential breast lumps issues?"): tactile familiarity meant the date felt two lumps on an 18-year-old partner's breast that required unambiguous urging for prompt medical screening. ([source](https://interpersonal.stackexchange.com/questions/16334/how-to-talk-to-a-one-night-stand-about-her-potential-breast-lumps-issues))
+
+### `SOCIAL-134` — house_rule_enforcement (`PRIMARY`)
+- **DON'T:** NEVER rely solely on passive entryway cues like a shoe rack or earlier verbal reminders to keep guests from walking inside with dirty shoes.
+- **WHEN:** When hosting friends in a shoe-free apartment where guests routinely forget the rule or feel self-conscious about bare feet or socks.
+- **WHY:** Social arrival momentum overrides passive visual signs, and guests resist removing shoes due to embarrassment over smelly feet, long toenails, or holey socks unless you hold the doorway threshold and offer enclosed slippers.
+- **PROOF:** Interpersonal.SE #14196 ("How to enforce a 'No Shoes' policy in my apartment?"): shoe racks and pre-visit reminders repeatedly failed until pairing doorway threshold pauses with a basket of closed-toe non-slip slippers and a clear bench. ([source](https://interpersonal.stackexchange.com/questions/14196/how-to-enforce-a-no-shoes-policy-in-my-apartment))
+
+### `SOCIAL-135` — overnight_guest_ambiguity (`PRIMARY`)
+- **DON'T:** NEVER host an out-of-town acquaintance for a multi-day overnight stay expecting to passively read their romantic or sexual intentions without direct communication.
+- **WHEN:** When a single acquaintance of the opposite sex stays at your home for 2-3 days and you want intimacy without making the visit uncomfortable.
+- **WHY:** Courtship norms create a double-bind where direct intimacy proposals feel premature before closeness, leaving both parties silently guessing and risking conflict if you have not even clarified your own goal (friend, sex partner, or relationship).
+- **PROOF:** Interpersonal.SE #12491 ("How can I know whether a female house guest is interested in more than a friendly visit?"): hosting a friend from 400 km away for a 2-3 day stay fails without incremental uncertainty reduction and honest self-clarification. ([source](https://interpersonal.stackexchange.com/questions/12491/how-can-i-know-whether-a-female-house-guest-is-interested-in-more-than-a-friendl))
+
+### `SOCIAL-136` — secret_escape_deception (`PRIMARY`)
+- **DON'T:** NEVER secretly lease a second apartment or conceal where you spend a third of your life to escape a partner who pressures you out of solo hobbies.
+- **WHEN:** When cohabiting with a partner who works from home, lacks local friends, and scolds you for wanting solitary time for personal interests.
+- **WHY:** Even when the partner's 24/7 togetherness expectation is unreasonable, hiding a major parallel residence shatters foundational relationship trust—and defending it with blaming "you" phrasing guarantees you appear dishonest and unfeeling.
+- **PROOF:** Interpersonal.SE #8711 ("How to handle my girlfriend finding out about my second apartment?"): coping with a suffocating live-in arrangement by maintaining a secret apartment created a massive trust breach over a third of the poster's daily life. ([source](https://interpersonal.stackexchange.com/questions/8711/how-to-handle-my-girlfriend-finding-out-about-my-second-apartment))
+
+### `SOCIAL-137` — messaging_read_receipt_etiquette (`PRIMARY`)
+- **DON'T:** NEVER treat instant-messaging read receipts as a mandate for immediate replies or send confrontational nudges like "aren't you going to reply?".
+- **WHEN:** When texting an acquaintance about a non-trivial topic (like a business proposal) and seeing a read receipt go unanswered for a day.
+- **WHY:** Recipients often glance at messages when they lack bandwidth to write a thoughtful reply; hostile follow-ups put them on the defensive and provoke curt, dismissive blow-offs instead of substantive engagement.
+- **PROOF:** Interpersonal.SE #18203 ("How to let people know I don't appreciate being ignored in instant messaging?"): confronting a school acquaintance with "aren't you going to reply?" one day after a read receipt yielded a short, dismissive response. ([source](https://interpersonal.stackexchange.com/questions/18203/how-to-let-people-know-i-dont-appreciate-being-ignored-in-instant-messaging))
+
+### `SOCIAL-138` — joking_physical_boundary_violation (`PRIMARY`)
+- **DON'T:** NEVER dismiss daily unwanted physical contact from friends as harmless joking—or confront them using accusatory "you" attacks—just to avoid conflict.
+- **WHEN:** When peers repeatedly touch you without consent (e.g., braiding your hair at your locker) despite knowing you hate it and forcing you to dodge them.
+- **WHY:** Repeating non-consensual contact while laughing off objections constitutes bullying rather than friendship, while starting confrontations with "you" blame triggers defensive denial instead of forcing them to face the impact via "I feel" statements.
+- **PROOF:** Interpersonal.SE #24065 ("Dealing with unwanted 'Joking' physical contact"): two friends daily forced unwanted hair touching despite visible distress, leaving avoidance ineffective until addressed privately with non-defensive "I"-messages. ([source](https://interpersonal.stackexchange.com/questions/24065/dealing-with-unwanted-joking-physical-contact))
+
+### `SOCIAL-139` — relationship_autonomy_defense (`PRIMARY`)
+- **DON'T:** NEVER supply serious scheduling excuses when family or friends repeatedly interrogate why you are not currently with your partner.
+- **WHEN:** When living with relatives or interacting with peers who treat every spare moment apart from your partner as requiring justification or signaling a fight.
+- **WHY:** Offering concrete reasons validates their premise that you owe 24/7 accounting of your time and invites them to argue with your excuse, whereas a brief humorous deflection shuts down the line of questioning without fueling drama.
+- **PROOF:** Interpersonal.SE #7509 ("Answer to: 'Why aren't you with your boyfriend right now?'"): giving earnest reasons to parents and siblings consistently sparked arguments over the validity of independent plans. ([source](https://interpersonal.stackexchange.com/questions/7509/answer-to-why-arent-you-with-your-boyfriend-right-now))
+
+### `SOCIAL-140` — touch_aversion_enforcement (`PRIMARY`)
+- **DON'T:** NEVER stop at repeated verbal explanations when acquaintances mock your touch aversion with group hugs or teasing physical encroachment.
+- **WHEN:** When colleagues or acquaintances ignore prior explanations of intense touch discomfort and turn boxing you in or hugging into a running joke.
+- **WHY:** Because they find your flustered reaction entertaining, unbacked verbal protests carry zero social cost and invite escalation until you physically exit the contact, place physical barriers, and withdraw your company.
+- **PROOF:** Interpersonal.SE #9016 ("How to stop people from touching me without having to freak out at them"): friends boxing a touch-averse peer in at lunch only stopped and apologized when the victim physically escaped under the table and enforced space. ([source](https://interpersonal.stackexchange.com/questions/9016/how-to-stop-people-from-touching-me-without-having-to-freak-out-at-them))
+
+### `SOCIAL-141` — engaged_harasser_disclosure (`PRIMARY`)
+- **DON'T:** NEVER stay silent to protect a friendship with a harasser's fiancée—or confront her with bare accusations instead of evidence-backed concern—after repeated unwanted advances.
+- **WHEN:** When an engaged peer escalates from drunken kissing to scenic detours and physical advances toward a committed partner while his fiancée remains unaware.
+- **WHY:** Withholding the pattern makes you a covert accomplice while leaving the fiancée blind before marriage, yet delivering it as an attack rather than compassionate, evidence-based concern triggers denial, embarrassment, and misplaced anger at the messenger.
+- **PROOF:** Interpersonal.SE #5203 ("How should my wife handle an engaged admirer and his fiancee?"): escalating peer harassment (drunk kiss, detour, doorstep advance) requires evidence-backed disclosure framed as concern per marriage-therapist guidance cited in the thread. ([source](https://interpersonal.stackexchange.com/questions/5203/how-should-my-wife-handle-an-engaged-admirer-and-his-fiancee))
+
+### `SOCIAL-142` — bodily_autonomy_greeting_compliance (`PRIMARY`)
+- **DON'T:** DO NOT instruct a parent-pressured child to skip saying hello or goodbye altogether when declining coerced hugs or kisses.
+- **WHEN:** Visiting extended family infrequently when parents encourage children to distribute goodbye hugs and kisses.
+- **WHY:** Excusing the child from greeting entirely reads to the parents as directly undermining their authority and encouraging disobedience, provoking family friction instead of modeling bodily autonomy within the greeting.
+- **PROOF:** Interpersonal.SE #21914 ("How to decline physical affection from a child whose parents are pressuring them?", +104 answer): expecting the child to obey the spirit of the parents' greeting request via "Hugs, bye-byes or high fives?" avoids offending parents. ([source](https://interpersonal.stackexchange.com/questions/21914/how-to-decline-physical-affection-from-a-child-whose-parents-are-pressuring-them))
+
+### `SOCIAL-143` — contact_only_choice_illusion (`PRIMARY`)
+- **DON'T:** DO NOT offer a reluctant child a greeting menu composed exclusively of physical-contact options like hugs or high fives.
+- **WHEN:** Giving a young child an explicit greeting choice during family arrivals or goodbyes to respect bodily autonomy.
+- **WHY:** Without an explicit zero-touch option such as waving hello or goodbye, the apparent choice still coerces unwanted bodily contact onto touch-averse children and fails to teach that non-physical boundaries are valid.
+- **PROOF:** Interpersonal.SE #21914 (+104 answer): explicitly mandates always including a no-physical-touch option ("bye-byes" / wave hello or goodbye) alongside contact choices so reluctant children are never forced into touch. ([source](https://interpersonal.stackexchange.com/questions/21914/how-to-decline-physical-affection-from-a-child-whose-parents-are-pressuring-them))
+
+### `SOCIAL-144` — unfiltered_affection_options (`PRIMARY`)
+- **DON'T:** NEVER leave unwanted intimacy formats such as kisses on the table or use open-ended affection prompts with pressured children.
+- **WHEN:** Declining unwanted physical affection from nieces, nephews, or friends' children while their parents prompt them for hugs and kisses.
+- **WHY:** Leaving the prompt open-ended lets parental habit or the child's compliance reflex default back to kisses or full hugs outside your comfort zone, forcing an awkward mid-act rejection instead of pre-bounding acceptable choices.
+- **PROOF:** Interpersonal.SE #21914 (+104 answer): controlling the menu upfront keeps out-of-bounds contact like kisses completely off the table while letting the child choose among comfortable options. ([source](https://interpersonal.stackexchange.com/questions/21914/how-to-decline-physical-affection-from-a-child-whose-parents-are-pressuring-them))
+
+### `SOCIAL-145` — parenting_critique_defensiveness (`PRIMARY`)
+- **DON'T:** DO NOT criticize the parents' forced-affection norms or frame your boundary script as correcting their parenting in front of the family.
+- **WHEN:** Setting physical boundaries with children of siblings or friends who habitually require hugs and kisses from relatives.
+- **WHY:** Framing the intervention as a critique of their parenting triggers parental defensiveness and resentment, whereas presenting the choice menu as your own personal greeting preference lets parents save face and cooperate.
+- **PROOF:** Interpersonal.SE #21914 (+104 answer): framing the choice script as personal preference rather than an attack on parenting resulted in zero offended parents across repeated family visits. ([source](https://interpersonal.stackexchange.com/questions/21914/how-to-decline-physical-affection-from-a-child-whose-parents-are-pressuring-them))
+
+### `SOCIAL-146` — binary_intimacy_greeting_menu (`PRIMARY`)
+- **DON'T:** DO NOT restrict touch-hesitant young children to an all-or-nothing choice between full hugs and no interaction at all.
+- **WHEN:** Greeting toddlers or young relatives who feel uncomfortable hugging infrequent visitors from extended family.
+- **WHY:** Forcing a stark binary between high-intimacy hugs and pure distance deprives shy children of playful, low-contact rituals like fist bumps or handshakes that let them connect enthusiastically on their own terms.
+- **PROOF:** Interpersonal.SE #21914 (+104 answer): a three-year-old nephew uncomfortable hugging extended family eagerly engages via a fist bump with explosion sounds when offered graded contact levels. ([source](https://interpersonal.stackexchange.com/questions/21914/how-to-decline-physical-affection-from-a-child-whose-parents-are-pressuring-them))
+
+### `SOCIAL-147` — silent_exit_norm_endorsement (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on silently walking away when an informal group leader escalates into degrading sexual remarks about women.
+- **WHEN:** Witnessing a high-status peer in a social or conference group objectifying a woman and others piling on with graphic comments or rape "jokes".
+- **WHY:** Leaving without registering a brief disapproval leaves the group's social reward loop unchallenged, allowing the instigator to keep using shock talk to look cool and establish dominance with zero social cost.
+- **PROOF:** Interpersonal.SE #12264 ("How can I address a man talking inappropriately about women?", +44 question / +68 answer): silently leaving fails to signal that the behavior is unacceptable because speakers only drop it once it stops feeling fun or cool. ([source](https://interpersonal.stackexchange.com/questions/12264/how-can-i-address-a-man-talking-inappropriately-about-women))
+
+### `SOCIAL-148` — personal_attack_backfire (`PRIMARY`)
+- **DON'T:** NEVER attack the speaker's character or dating life (e.g., "Now I see how you are still single") when calling out sexist remarks.
+- **WHEN:** Confronting a man in a peer group who is making graphic sexual comments or rape "jokes" about a female colleague or speaker.
+- **WHY:** People instinctively mobilize to defend themselves whenever personally attacked regardless of how objectively wrong their remarks are, turning an easy social shutdown into an adversarial ego battle.
+- **PROOF:** Interpersonal.SE #12264 (+68 answer): explicitly warns against "Now I see how you are still single" because attacked targets defend themselves no matter how wrong they are. ([source](https://interpersonal.stackexchange.com/questions/12264/how-can-i-address-a-man-talking-inappropriately-about-women))
+
+### `SOCIAL-149` — debate_escalation_trap (`PRIMARY`)
+- **DON'T:** DO NOT initiate a debate, lecture, or extended discussion when interrupting inappropriate sexual talk in a group setting.
+- **WHEN:** Intervening after an unofficial group leader and peers start describing sexual acts or making rape "jokes" about a woman.
+- **WHY:** Opening a discussion invites counterarguments, rationalization, and prolonged attention on the taboo topic instead of delivering the flat social friction ("Not cool, man") that immediately kills the fun.
+- **PROOF:** Interpersonal.SE #12264 (+68 answer): advises against starting a discussion and instead using a terse displeasure marker like "Not cool, man" to strip the conversation of coolness. ([source](https://interpersonal.stackexchange.com/questions/12264/how-can-i-address-a-man-talking-inappropriately-about-women))
+
+### `SOCIAL-150` — deflection_blocking_trap (`PRIMARY`)
+- **DON'T:** DO NOT block the offender from deflecting or force them to linger on the subject after you express disapproval of their remarks.
+- **WHEN:** Immediately after delivering a brief boundary marker ("Not cool, man" or "Too far") to a peer group making degrading remarks.
+- **WHY:** Because the behavior is sustained by looking cool and having fun, puncturing the vibe achieves your goal; blocking their face-saving pivot to a neutral topic forces defensive pushback instead of letting the behavior drop.
+- **PROOF:** Interpersonal.SE #12264 (+68 answer): notes offenders typically try to deflect to a more agreeable topic after pushback and instructs "Let them do so" because they drop the talk once it stops being fun. ([source](https://interpersonal.stackexchange.com/questions/12264/how-can-i-address-a-man-talking-inappropriately-about-women))
+
+### `SOCIAL-151` — under_calibrating_severity (`PRIMARY`)
+- **DON'T:** NEVER under-calibrate your disapproval phrase when group talk has already escalated in severity or duration into graphic threats or rape "jokes".
+- **WHEN:** Addressing a prolonged or severely escalated group conversation where participants move beyond mild objectification into rape "jokes".
+- **WHY:** Soft or ambiguous pushback fails to puncture the group's momentum once escalation is deep, whereas escalating the crisp boundary phrase to "Too far" or "Just no" removes ambiguity without opening a fight.
+- **PROOF:** Interpersonal.SE #12264 (+68 answer): explicitly differentiates boundary phrasing by severity and duration, escalating from "Not cool, man" to "Too far" or "Just no" depending on how bad and long the chat has gone on. ([source](https://interpersonal.stackexchange.com/questions/12264/how-can-i-address-a-man-talking-inappropriately-about-women))
+
+### `SOCIAL-153` — silent_drift_blindness (`PRIMARY`)
+- **DON'T:** NEVER assume a relationship is healthy merely because there are no explosive fights or dramatic confrontations.
+- **WHEN:** In long-term partnerships operating in busy day-to-day coexistence without obvious acute conflict.
+- **WHY:** Relationships typically end with a whimper rather than a bang; monitoring only for loud blowups blinds couples to gradual parallel-track divergence until partners wake up feeling they have lost something vital without knowing why or when.
+- **PROOF:** John & Julie Gottman clinical intake pattern on Big Think Clips ("Relationships end with a whimper, not a bang"; couples reporting "we've lost something, but we don't know what"). ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
+
+### `SOCIAL-156` — self_focused_communication (`PRIMARY`)
+- **DON'T:** DO NOT describe your partner or characterize their behavior when raising an issue instead of describing yourself.
+- **WHEN:** When opening your mouth to speak up about friction, dissatisfaction, or unmet expectations in a relationship.
+- **WHY:** Describing your partner instead of describing yourself, your own feelings, and your own needs automatically turns a valid complaint into partner-directed criticism, triggering defensive pushback instead of collaborative understanding.
+- **PROOF:** John & Julie Gottman communication rule on mbg Podcast ("when you do describe yourself, don't describe your partner, which ends up being critical; describe yourself, your feelings, and your needs"). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
+
+### `SOCIAL-158` — distress_attunement_stop (`PRIMARY`)
+- **DON'T:** DO NOT keep background tasks running or listen with any agenda other than empathy when your partner is upset.
+- **WHEN:** At the moment your partner is visibly upset and trying to express distress or emotional pain.
+- **WHY:** Failing to make the world stop when a partner is upset—and failing to listen with empathy and understanding as the sole goal—leaves the distressed partner feeling abandoned and undermines one of the core pillars of lasting, happy couples.
+- **PROOF:** John & Julie Gottman principle #2 for lasting happy relationships on mbg Podcast ("when their partner is upset the world stops and they listen... with empathy and understanding being the goal"). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
+
+### `SOCIAL-159` — partner_life_dreams (`PRIMARY`)
+- **DON'T:** NEVER treat a partnership as purely daily logistics while ignoring or sidelining your partner's forward-looking life dreams.
+- **WHEN:** Across ongoing long-term relationship life when partners hold aspirations for their future direction beyond daily chores.
+- **WHY:** Failing to know, support, and honor your partner's dreams about their life moving forward starves a foundational ingredient of lasting, happy relationships and reduces the bond to mere co-management.
+- **PROOF:** John & Julie Gottman principle #3 on mbg Podcast ("know your partner's dreams—not night dreams, but dreams about their life moving forward—and try to support those dreams... really honor your partner's dreams"). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
+
+### `SOCIAL-161` — conflict_estrangement_trap (`PRIMARY`)
+- **DON'T:** DO NOT let recurring arguments cast your partner as a stranger instead of using conflict to build mutual understanding.
+- **WHEN:** When unresolved disagreements recur and create emotional distance or mutual incomprehension between partners.
+- **WHY:** Casting a partner as a stranger during conflict entrenches estrangement and forfeits conflict's primary function in stable, happy couples: generating mutual understanding, closeness, and intimacy.
+- **PROOF:** John & Julie Gottman book thesis discussed on mbg Podcast (moving couples away from fighting that casts the partner as a stranger and toward mutual understanding for closeness and intimacy). ([source](https://www.youtube.com/watch?v=bkDQnslKzrE))
 
 ### `SOCIAL-004` — abuse_and_agency (`ENCYC`)
 - **DON'T:** DO NOT treat an abuse victim's emotional attachment to or return to a perpetrator as evidence of consent or lack of severe harm.

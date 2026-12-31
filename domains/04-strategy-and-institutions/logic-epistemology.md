@@ -1,4 +1,4 @@
-# Logic, Epistemology & Reasoning (`82` constraints)
+# Logic, Epistemology & Reasoning (`96` constraints)
 
 > Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -239,7 +239,7 @@
 - **WHY:** Mistaking an abstraction or reaction for the thing itself hides model-to-reality discrepancies, causing decisions tuned to model artifacts to fail against physical reality.
 - **PROOF:** Alfred Korzybski's map–territory relation ("the map is not the territory"; "the word is not the thing"; Alan Watts's "The menu is not the meal") ([source](https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (35)
 
 ### `LOGIC-028` — epistemic_tinkering_and_optionality (`PRIMARY`)
 - **DON'T:** Do NOT suppress or heavily penalize small, bounded-cost mistakes in experimentation or tinkering.
@@ -349,6 +349,84 @@
 - **WHY:** Relying on classical orbital theory to describe common non-metal chemical bonds while knowing it is strictly false is rational instrumental approximation (Case #3), distinct from believing A and not-A simultaneously.
 - **PROOF:** Philosophy.SE #14323 (Case #3 classical orbital theory approximation for non-metal chemical bonds) ([source](https://philosophy.stackexchange.com/questions/14323/why-cant-humans-believe-contradictions))
 
+### `LOGIC-083` — skepticism_semantic_externalism (`PRIMARY`)
+- **DON'T:** NEVER invoke Wittgenstein's Private Language Argument or Semantic Externalism to prove you are not currently dreaming or hallucinating.
+- **WHEN:** When countering radical Cartesian dreaming, demon, or brain-in-a-vat skepticism about present-moment sensory experience.
+- **WHY:** Both arguments prove only that a language user cannot have always been deceived—because word correctness and shared reference require a common external world during language acquisition—leaving present-tense localized dreaming or hallucination completely unrefuted.
+- **PROOF:** Wittgenstein's Private Language Argument (Philosophical Investigations) and Semantic Externalism (Davidson, Putnam, Burge, Kripke) scope limit on Philosophy SE #24 ([source](https://philosophy.stackexchange.com/questions/24/how-does-one-know-one-is-not-dreaming))
+
+### `LOGIC-084` — foundationalism_cartesian_cogito (`PRIMARY`)
+- **DON'T:** DO NOT treat "I think, therefore I am" as a presuppositionless axiom proving a unified subject or persistent "I".
+- **WHEN:** When applying Descartes' method of radical doubt to isolate the minimum indubitable epistemic premise.
+- **WHY:** The premise "I think" smuggles the existence of a unified thinker ("I") into the antecedent before deducing it in the conclusion; under radical doubt, the true minimum non-circular observation is merely "there are thoughts," without presupposing a unified consciousness.
+- **PROOF:** Bernard Williams and Søren Kierkegaard's circularity objection to Descartes' cogito ergo sum on Philosophy SE #70 ([source](https://philosophy.stackexchange.com/questions/70/is-cogito-ergo-sum-false))
+
+### `LOGIC-085` — epistemic_indistinguishability_revelation (`PRIMARY`)
+- **DON'T:** NEVER claim that verifiable future predictions or private personal facts in a text logically guarantee divine authorship.
+- **WHEN:** When attempting to specify an epistemic criterion in a human-verifiable text that distinguishes divine omniscience from all non-divine sources.
+- **WHY:** Any fact verifiable by a reader—whether global earthquakes, local weather, or private thoughts—could equally be gathered by future surveillance technology combined with a future self's cooperation and sent backward via time travel, creating an unbreakable indistinguishability barrier.
+- **PROOF:** Time-travel, future-self collaboration, and monitoring micro-insect counterexample to divine-text preconditions on Philosophy SE #596 ([source](https://philosophy.stackexchange.com/questions/596/what-logical-preconditions-would-guarantee-that-a-book-is-of-divine-origin))
+
+### `LOGIC-086` — explanatory_demarcation_falsifiability (`PRIMARY`)
+- **DON'T:** DO NOT grant equal epistemic standing to unfalsifiable "starting assumptions" that exclude no conceivable observable state of affairs.
+- **WHEN:** When comparing scientific theories against non-scientific explanations (such as creationism) under the slogan "different starting assumptions yield different conclusions."
+- **WHY:** An assumption like "God made the world 6,000 years or 5 seconds ago to look billions of years old" is compatible with every possible observation, so it solves no problems, resists criticism, and explains nothing; scientific hypotheses must exclude conceivable states of affairs.
+- **PROOF:** Creation Museum "different starting assumptions" exhibit and Stephen Law's "going nuclear" critique (6000-year/5-second-old universe & 96% human-chimp DNA) on Philosophy SE #21569 ([source](https://philosophy.stackexchange.com/questions/21569/why-arent-creationism-and-natural-science-on-the-same-intellectual-level))
+
+### `LOGIC-087` — common_sense_inductive_inference (`PRIMARY`)
+- **DON'T:** NEVER classify everyday "common sense" beliefs or foundational introspective claims as evidence-free or indubitable axioms.
+- **WHEN:** When justifying trivial low-stakes claims or purportedly self-evident foundations like Descartes' cogito as if they lacked empirical support.
+- **WHY:** Such acceptances are subconscious inductive surmises (Peirce's logica utens) compressed from long ordinary experience, empathy, and linguistic familiarity—not evidence-free decrees or self-supporting axioms—so treating them as indubitable obscures their fallible empirical grounding.
+- **PROOF:** Charles Sanders Peirce's logica utens critique of Descartes' cogito as an instinctive surmise intertwined with ordinary acceptances on Philosophy SE #70304 ([source](https://philosophy.stackexchange.com/questions/70304/why-should-one-accept-trivial-claims-without-evidence))
+
+### `LOGIC-088` — abductive_elimination_fallacy (`PRIMARY`)
+- **DON'T:** NEVER conclude that a remaining hypothesis is true solely by eliminating all known impossible alternatives without proving exhaustiveness.
+- **WHEN:** When explaining or diagnosing an event via process-of-elimination where the surviving candidate explanation remains highly improbable.
+- **WHY:** Unless the initial candidate set strictly partitions every logically and physically possible explanation, ruling out impossible options merely leaves the least-unlikely member of an incomplete list; settling on an improbable survivor instead of expanding the search commits the Holmesian fallacy.
+- **PROOF:** Holmesian fallacy (process-of-elimination fallacy) in Arthur Conan Doyle's The Sign of Four on Philosophy SE #81505 ([source](https://philosophy.stackexchange.com/questions/81505/fallacy-by-sherlock-holmes-eliminate-the-impossible-and-what-remains-must-be-t))
+
+### `LOGIC-089` — scientific_realism_approximation (`PRIMARY`)
+- **DON'T:** DO NOT equate all superseded scientific models as equally wrong or interpret predictive empirical accuracy as ontological finality.
+- **WHEN:** When evaluating historical scientific theory turnover (e.g., flat Earth, spherical Earth, Newtonian mechanics, Relativity) against epistemic certainty.
+- **WHY:** Treating spherical-Earth or Newtonian models as "just as wrong" as flat-Earth or phlogiston models collapses quantitative degrees of predictive approximation; conversely, science builds domain-bounded predictive models from data rather than proving how reality "actually is" in absolute terms.
+- **PROOF:** Isaac Asimov's "The Relativity of Wrong" (flat-Earth vs. spherical-Earth error comparison; Newtonian mechanics vs. Relativity) on Philosophy SE #427 ([source](https://philosophy.stackexchange.com/questions/427/what-basis-do-we-have-for-certainty-in-current-scientific-theories))
+
+### `LOGIC-090` — scientific_proof_limits (`PRIMARY`)
+- **DON'T:** NEVER claim that scientific observation or even repeated physical manifestations can deliver 100% deductive proof of a deity or physical law.
+- **WHEN:** When using empirical science, cosmology, or repeatable physical events to "prove" God's existence or 100% theoretical certainty.
+- **WHY:** Science only ranks testable hypotheses by predictive fit and stays permanently vulnerable to unseen edge-case anomalies (like Mercury's orbital perturbations); moreover, even proving a "creator of the universe" leaves an unbridged gap to any specific deity's claimed attributes.
+- **PROOF:** Mercury orbital perturbation anomaly refuting prior orbital laws and NIST Saturday-manifestation thought experiment on Philosophy SE #51173 ([source](https://philosophy.stackexchange.com/questions/51173/fundamental-idea-on-proving-gods-existence-with-science))
+
+### `LOGIC-092` — doxastic_voluntarism_belief_formation (`PRIMARY`)
+- **DON'T:** NEVER assume an agent can directly choose to believe a proposition via willpower or pragmatic payoffs against their rational assessment.
+- **WHEN:** When modeling belief formation or evaluating decision-theoretic wagers (such as Pascal's Wager) that incentivize adopting a belief.
+- **WHY:** Under doxastic involuntarism, beliefs are compelled by perceived evidence rather than subject to the will; attempting to choose to believe an absurd or rationally rejected claim purely for utility yields behavioral pretense rather than genuine belief.
+- **PROOF:** Doxastic involuntarism vs. Pascal's Wager pragmatic-payoff objection on Philosophy SE #849 ([source](https://philosophy.stackexchange.com/questions/849/to-what-extent-do-we-choose-our-beliefs))
+
+### `LOGIC-093` — formal_systems_incompleteness (`PRIMARY`)
+- **DON'T:** NEVER conflate Gödel's syntactic unprovability with semantic "unprovable truth" without separately specifying an intended interpretation and omega-consistency.
+- **WHEN:** When invoking Gödel's First Incompleteness Theorem for any effectively axiomatized formal theory T extending Robinson Arithmetic Q.
+- **WHY:** Gödel's original syntactic theorem establishes only symbol-manipulation limits—consistency blocks proving G, and omega-consistency blocks proving ¬G—containing zero semantic notion of "truth"; calling G an "unprovable truth" requires an external semantic commitment to an intended model of T.
+- **PROOF:** Syntactic Gödel First Incompleteness Theorem over Robinson Arithmetic Q (consistency vs. omega-consistency) vs. Kleene (1967) semantic formulation on Philosophy SE #305 ([source](https://philosophy.stackexchange.com/questions/305/what-are-the-philosophical-implications-of-g%c3%b6dels-first-incompleteness-theorem))
+
+### `LOGIC-094` — evidential_reasoning_negative_observations (`PRIMARY`)
+- **DON'T:** DO NOT dismiss failed empirical detections of predicted phenomena as mere "absence of evidence" rather than disconfirming negative observations.
+- **WHEN:** When evaluating an existential claim that predicts concrete observable consequences (e.g., detectable signatures) that fail to appear under measurement.
+- **WHY:** When a hypothesis entails specific physical observables (such as radar returns from a flying sleigh) and targeted observation detects nothing, that is an informative negative observation against the hypothesis; rescuing it with ad-hoc invisibility claims violates Occam's Razor.
+- **PROOF:** Flying-sleigh radar-return negative observation vs. pixie-dust stealth ad-hoc rescue on Philosophy SE #60072 ([source](https://philosophy.stackexchange.com/questions/60072/when-is-absence-of-evidence-not-evidence-of-absence))
+
+### `LOGIC-095` — formal_vs_empirical_epistemology (`PRIMARY`)
+- **DON'T:** NEVER treat empirical repetition as mathematical proof or attempt to deduce properties of the physical world solely from pure mathematical axioms.
+- **WHEN:** When crossing boundaries between formal deductive mathematics and sensory-dependent empirical natural sciences.
+- **WHY:** Mathematics is sense-agnostic and proves theorems strictly from chosen axioms—so a million consistent experiments cannot prove a mathematical claim—while science depends on sensory observation and experimentation, meaning pure axioms inside a sensory-isolated box cannot establish external physical truths.
+- **PROOF:** Sense-agnostic box thought experiment and million-experiment vs. deductive-axiom demarcation on Philosophy SE #14818 ([source](https://philosophy.stackexchange.com/questions/14818/is-mathematics-considered-a-science))
+
+### `LOGIC-096` — radical_skepticism_self_refutation (`PRIMARY`)
+- **DON'T:** NEVER adopt radical philosophical skepticism as the supreme rational standpoint or treat universal doubt as immune to self-refutation.
+- **WHEN:** When defending global philosophical skepticism ("true knowledge is impossible") as a rational baseline against axiom-based reasoning.
+- **WHY:** Denying the possibility of knowledge destroys the skeptic's own standing to claim that philosophical skepticism itself is correct, leaving critics under zero rational compulsion to accept its claims; rational inquiry requires agreed-upon unprovable axioms rather than universal rejection.
+- **PROOF:** Self-defeating paradox of global philosophical skepticism on Philosophy SE #206 ([source](https://philosophy.stackexchange.com/questions/206/is-skepticism-the-most-rational-standpoint))
+
 ### `LOGIC-027` — decision_theory (`ENCYC`)
 - **DON'T:** NEVER base strategic decisions solely on easily measured quantitative metrics while disregarding, arbitrarily scoring, or treating unmeasurable variables as nonexistent.
 - **WHEN:** High-stakes strategic, military, or organizational decision-making where decisive qualitative factors cannot be cleanly quantified.
@@ -373,7 +451,7 @@
 - **WHY:** Omitting failed or defunct entities produces incomplete data that inflates performance estimates toward false optimism and mistakes coincidental survivor traits for causal success properties.
 - **PROOF:** Survivorship bias (excluding defunct companies from financial performance analyses) ([source](https://en.wikipedia.org/wiki/Survivorship_bias))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (21)
+## Tier B — Behavioral, Cognitive & Social Mechanics (22)
 
 ### `LOGIC-032` — debiasing_and_peer_accountability (`PRIMARY`)
 - **DON'T:** Do NOT rely solely on solitary self-reflection to audit your own decisions for bias.
@@ -434,6 +512,12 @@
 - **WHEN:** When an agent learns that two differently valued roles or bodies of work belong to the same person.
 - **WHY:** In the Sartre novelist-versus-philosopher puzzle, loving the novelist and hating the philosopher remains coherent once the attitude is qualified by the differing content of the novels and philosophical works.
 - **PROOF:** Philosophy.SE #14323 (Sartre author of novels vs. author of philosophical works) ([source](https://philosophy.stackexchange.com/questions/14323/why-cant-humans-believe-contradictions))
+
+### `LOGIC-091` — collective_epistemology_voting (`PRIMARY`)
+- **DON'T:** DO NOT rely on crowd upvoting as a truth filter in subjective or non-empirical domains lacking an execution verification loop.
+- **WHEN:** When transplanting Q&A crowd-voting mechanics (like Stack Overflow) to humanities, philosophy, or normatively contested question spaces.
+- **WHY:** Programming Q&A succeeds because askers empirically execute candidate answers to verify which solves the problem; in subjective domains lacking empirical verification feedback, upvotes amplify consensus and opinion bias unless askers restrict prompts to objectively verifiable facts.
+- **PROOF:** Stack Overflow empirical code-execution verification loop vs. Philosophy Stack Exchange consensus/opinion bias on Philosophy SE #30217 ([source](https://philosophy.stackexchange.com/questions/30217/are-methodological-assumptions-of-stackexchange-fundamentally-flawed))
 
 ### `LOGIC-033` — decision_theory (`ENCYC`)
 - **DON'T:** NEVER allow irrecoverable past expenditures (sunk costs) to dictate forward-looking decisions about future actions or continued investment.

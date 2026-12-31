@@ -1,4 +1,4 @@
-# Wildfire, Forestry & Hydrology (`56` constraints)
+# Wildfire, Forestry & Hydrology (`67` constraints)
 
 > Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -233,7 +233,73 @@
 - **WHY:** Remaining in continuous unburned grass feeds the oncoming flame front directly over the crew, whereas burning out a fuel-depleted pocket and lying face down in the black removes local combustion fuel so the main flame front divides around the pocket.
 - **PROOF:** 1949 Mann Gulch fire: Foreman Wagner Dodge survived unharmed by lighting an emergency escape fire and lying face down in the black while the main fire split and passed around him, whereas crews fleeing uphill in unburned fuel were fatally burned (save two who reached a rock-ridge crack). ([source](https://en.wikipedia.org/wiki/Mann_Gulch_fire))
 
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (28)
+
+### `HYDRO-057` — urban_flood_bgi_optimization (`PRIMARY`)
+- **DON'T:** NEVER optimize urban Blue-Green Infrastructure placement and sizing against a single extreme rainstorm return period such as T=100 years.
+- **WHEN:** When sizing and spatially allocating urban Blue-Green Infrastructure (BGI) using distributed hydrodynamic models and genetic algorithms (NSGA-II) under damage-cost or benefit-cost objectives.
+- **WHY:** Spatial layouts and combined capacities tuned solely to a 100-year storm overfit one extreme runoff regime and perform poorly across shorter, more frequent return periods (10- to 50-year storms), severely degrading Median Risk Difference, Maximum Risk Difference, and Area Under Pareto Front compared to multi-return-period composite optimization.
+- **PROOF:** "Robust blue-green urban flood risk management optimised with a genetic algorithm for multiple rainstorm return periods" (arXiv:2502.12174v2) showed that 100-year-optimized BGI designs perform poorly at shorter return periods, whereas composite optimization across T={10, 20, 30, 50, 100} years using DDC and EAD improved MedRD by 22% and AUPF by 73% at T=20 and MaxRD by 23% at T=50. ([source](http://arxiv.org/abs/2502.12174v2))
+
+### `HYDRO-058` — ahp_flood_risk_mapping (`PRIMARY`)
+- **DON'T:** DO NOT evaluate Analytic Hierarchy Process (AHP) flood risk judgment matrices directly at the individual pixel level.
+- **WHEN:** When constructing multi-criteria AHP flood risk estimation models where expert judgment matrices assign relative weights across basin risk indicators.
+- **WHY:** Pixel-based AHP models fluctuate intensively when judgment matrix definitions change, making flood risk maps fragile to subjective weight perturbations; aggregating indicators within sub-watersheds delimited via multiple flow direction (MFD) stabilizes model sensitivity and raises both correct ratio and fit ratio.
+- **PROOF:** "Evaluating the weight sensitivity in AHP-based flood risk estimation models" (arXiv:2107.13368v1), validated against July 2020 remote-sensing flood areas in the Chaohu basin, Anhui province, China, found intensive sensitivity in pixel-based AHP while MFD sub-watershed AHP increased correct ratio by >35% and fit ratio by >5%. ([source](http://arxiv.org/abs/2107.13368v1))
+
+### `HYDRO-059` — watershed_zonal_flood_modeling (`PRIMARY`)
+- **DON'T:** DO NOT aggregate runoff-converging terrain indicators (slope and distance from stream) using pixel-local values instead of sub-watershed maximum zonal statistics.
+- **WHEN:** When estimating flood disaster risk across basins where upland surface runoff converges downslope toward stream networks.
+- **WHY:** Pixel-level indicators evaluate each cell independently and fail to capture the physical threat propagated by neighboring runoff-contributing source cells within the same drainage unit; constraining stream-distance and slope via Multiple Flow Direction (MFD) sub-watershed maximum zonal statistics captures upstream convergence and sharply increases flood-extent accuracy.
+- **PROOF:** "An extended watershed-based zonal statistical AHP model for flood risk estimation: Constraining runoff converging related indicators by sub-watersheds" (arXiv:2107.02043v1) showed MFD sub-watershed maximum zonal statistics improved correct ratio from 67% to 83% (validation 1) and 23% to 60% (validation 2) over pixel-based AHP in the Chaohu basin. ([source](http://arxiv.org/abs/2107.02043v1))
+
+### `HYDRO-060` — flash_flood_ml_susceptibility (`PRIMARY`)
+- **DON'T:** NEVER model flash flood susceptibility using pixel-independent tabular ML classifiers (RF, XGBoost, LightGBM) in topographically connected river basins.
+- **WHEN:** When mapping flash flood susceptibility at fine resolution (e.g., 30 m environmental layers) across mountainous or valley-routed drainage networks.
+- **WHY:** Tabular pixel-based classifiers treat every grid cell independently and discard the hydrological routing fact that upstream flooding propagates hazard downstream along valley networks; encoding directed watershed connectivity in a Graph Neural Network yields a +0.097 AUC gain over pixel-based ensembles.
+- **PROOF:** "Flood Risk Follows Valleys, Not Grids: Graph Neural Networks for Flash Flood Susceptibility Mapping in Himachal Pradesh with Conformal Uncertainty Quantification" (arXiv:2603.15681v1), evaluated over 460 sub-watersheds, 1,700 directed edges, and 3,000 Sentinel-1 SAR events (2018-2023), showed GraphSAGE achieved AUC = 0.978 +/- 0.017 vs. 0.881 for the best pixel-based baseline. ([source](http://arxiv.org/abs/2603.15681v1))
+
+### `HYDRO-061` — hydrological_model_validation (`PRIMARY`)
+- **DON'T:** NEVER use random train-test splits to benchmark spatial flash flood susceptibility models across connected watersheds.
+- **WHEN:** When cross-validating ML or GNN flood susceptibility models built from multi-basin remote-sensing flood inventories and spatial environmental covariates.
+- **WHY:** Spatial autocorrelation and shared basin hydrology between neighboring training and test samples leak target signal across random splits, inflating reported AUC by 5 to 15 percentage points and masking generalization failures on unseen basins that leave-one-basin-out spatial cross-validation exposes.
+- **PROOF:** "Flood Risk Follows Valleys, Not Grids: Graph Neural Networks for Flash Flood Susceptibility Mapping in Himachal Pradesh with Conformal Uncertainty Quantification" (arXiv:2603.15681v1) reports that random splits inflate AUC by 5-15% relative to leave-one-basin-out spatial cross-validation. ([source](http://arxiv.org/abs/2603.15681v1))
+
+### `HYDRO-062` — flood_uncertainty_quantification (`PRIMARY`)
+- **DON'T:** DO NOT assume nominal 90% conformal prediction coverage holds uniformly inside high-risk flood zones when ground-truth labels come from Sentinel-1 SAR inventories.
+- **WHEN:** When using conformal prediction intervals from SAR-trained flood susceptibility models to quantify risk for critical infrastructure such as highways, bridges, and hydro installations.
+- **WHY:** Marginal conformal guarantees do not prevent conditional under-coverage when Sentinel-1 SAR flood detection errors concentrate in complex terrain or high-hazard corridors; SAR label noise degrades empirical coverage in high-risk zones to 45-59% despite an 82.9% overall test-set coverage.
+- **PROOF:** "Flood Risk Follows Valleys, Not Grids: Graph Neural Networks for Flash Flood Susceptibility Mapping in Himachal Pradesh with Conformal Uncertainty Quantification" (arXiv:2603.15681v1) found that a 90% conformal predictor achieved 82.9% empirical coverage on the held-out 2023 test set but dropped to 45-59% coverage in high-risk zones due to SAR label noise. ([source](http://arxiv.org/abs/2603.15681v1))
+
+### `HYDRO-063` — streamflow_forecasting_transfer (`PRIMARY`)
+- **DON'T:** NEVER deploy a data-driven streamflow forecasting model trained solely on historical reanalysis inputs directly onto operational NWP weather forecasts without forecast-domain fine-tuning.
+- **WHEN:** When running recurrent global streamflow models (e.g., LSTMs) in operational flood-preparedness pipelines across 1- to 10-day forecast lead times.
+- **WHY:** Operational weather forecasts (e.g., ECMWF HRES, GraphCast) exhibit growing bias, dispersion, and error structure across lead times that are absent from historical reanalysis data; without two-stage transfer learning and mixed fine-tuning, this covariate shift causes forecast skill to decay rapidly with lead time.
+- **PROOF:** "KNOU-Flood: Advancing global streamflow forecasting with lead-aware probabilistic machine learning" (arXiv:2610.20640v1), benchmarked across 2,099 test basins (2021-2023), documents progressive lead-time skill degradation when reanalysis-trained models are driven by operational forecasts, mitigated by two-stage transfer learning and mixed fine-tuning. ([source](http://arxiv.org/abs/2610.20640v1))
+
+### `HYDRO-064` — streamflow_forecast_window_encoding (`PRIMARY`)
+- **DON'T:** DO NOT feed a single scalar forecast lead time uniformly across the entire temporal input window of a recurrent streamflow model.
+- **WHEN:** When conditioning sequence models (e.g., LSTMs with long historical lookback windows such as 424 days) on multi-day operational meteorological forecasts.
+- **WHY:** Replicating a single forecast lead time across the full input sequence destroys lead-aware temporal alignment and severely degrades long-horizon skill; even with identical trained weights, this input-protocol flaw cuts LT10 median KGE' nearly in half (from 0.34 to 0.18).
+- **PROOF:** "KNOU-Flood: Advancing global streamflow forecasting with lead-aware probabilistic machine learning" (arXiv:2610.20640v1) proved that identical model weights yield LT10 median KGE' of 0.18 vs. 0.34 solely depending on how forecasts are fed into the input window, revealing that much of AIFL's reported lead-time decay was an input-protocol artifact. ([source](http://arxiv.org/abs/2610.20640v1))
+
+### `HYDRO-065` — extreme_flood_probabilistic_forecasting (`PRIMARY`)
+- **DON'T:** DO NOT rely on deterministic LSTM streamflow baselines or single-seed unweighted ensemble runs to issue warnings for rare (>=10-year return period) floods.
+- **WHEN:** When forecasting extreme flood return periods (10-year and larger events) using neural hydrological models trained across large multi-basin datasets.
+- **WHY:** Deterministic point forecasts provide no predictive uncertainty and underperform fair-CRPS latent-noise ensembles across all lead times; meanwhile, unweighted probabilistic training leaves rare-flood detection sensitive to initialization seed, requiring explicit tail-weighted objectives to improve >=10-year flood skill.
+- **PROOF:** "KNOU-Flood: Advancing global streamflow forecasting with lead-aware probabilistic machine learning" (arXiv:2610.20640v1) across 2,099 test basins and three seeds showed probabilistic KNOU-Flood outperformed deterministic baselines across LT1-LT10 (median KGE' 0.48 vs. 0.34 at LT10), while rare-flood skill depended on random seed unless a tail-weighted variant was applied for >=10-year events. ([source](http://arxiv.org/abs/2610.20640v1))
+
+### `HYDRO-066` — flood_insurance_climate_horizons (`PRIMARY`)
+- **DON'T:** NEVER price or stress-test 1-to-5-year flood insurance contracts using only sub-annual seasonal forecasts or multidecadal climate projections.
+- **WHEN:** When structuring, pricing, or stress-testing financial instruments and flood insurance portfolios with 1-to-5-year fiscal horizons.
+- **WHY:** Seasonal forecasts cover only months and cannot represent multi-year clustering, while multidecadal projections smooth out or misalign with interannual-to-decadal climate variability, leaving 1-to-5-year portfolios blind to nonstationary regime-driven flood risk.
+- **PROOF:** "An Attention-Based Stochastic Simulator for Multisite Extremes to Evaluate Nonstationary, Cascading Flood Risk" (arXiv:2509.14162v3) highlights the critical modeling gap between months-long seasonal forecasts and multidecadal projections for 1-to-5-year flood coverage contracts across >100 Mississippi River Basin sites. ([source](http://arxiv.org/abs/2509.14162v3))
+
+### `HYDRO-067` — multisite_cascading_flood_risk (`PRIMARY`)
+- **DON'T:** DO NOT model site-level flood frequency, intensity, and duration independently when assessing geographic diversification in multi-asset flood portfolios.
+- **WHEN:** When simulating portfolio-scale flood losses across multiple gauges, assets, or regions within an interconnected river basin.
+- **WHY:** Interannual climate variability drives synchronous spatiotemporal flood clustering across sites; simulating multivariate flood frequency, intensity, and duration independently per site erases cascading cross-site correlations, overstates diversification benefits, and underestimates correlated portfolio tail losses.
+- **PROOF:** "An Attention-Based Stochastic Simulator for Multisite Extremes to Evaluate Nonstationary, Cascading Flood Risk" (arXiv:2509.14162v3) demonstrated across >100 Mississippi River Basin sites that large-scale climate drivers produce spatiotemporally coherent, cascading flood clusters that challenge asset diversification. ([source](http://arxiv.org/abs/2509.14162v3))
 
 ### `HYDRO-028` — coastal_hypoxia_hydrology (`ENCYC`)
 - **DON'T:** DO NOT clear watershed forests upstream of nutrient-loaded rivers draining into enclosed lakes or coastal estuaries.

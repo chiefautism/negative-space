@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`73` constraints)
+# Game Theory & Mechanism Design (`102` constraints)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
 
 ### `GAME-002` — algorithmic_game_theory (`PRIMARY`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -185,6 +185,108 @@
 - **WHY:** Selecting the empirical winner (or top-k candidates) conditions on the maximum of noisy estimators across competing alternatives with potentially arbitrary dependencies, biasing the observed winner's performance upward via selection bias and rendering standard uncertainty measures invalid without a selection-adaptive method such as the zoom correction.
 - **PROOF:** A Flexible Defense Against the Winner's Curse — establishes that cherry-picking the empirical winner biases observed performance upward and invalidates standard uncertainty measures across parametric/nonparametric settings and arbitrarily dependent candidates ([source](http://arxiv.org/abs/2411.18569v1))
 
+### `GAME-074` — bankruptcy_sale_appeal (`PRIMARY`)
+- **DON'T:** NEVER appeal a Chapter 11 bankruptcy court asset sale order without first obtaining a stay pending appeal.
+- **WHEN:** When contesting a bankruptcy court-approved sale of estate property under 11 U.S.C. § 363 to a good-faith purchaser.
+- **WHY:** Under 11 U.S.C. § 363(m), appellate review of a court-approved estate sale is statutorily barred whenever the purchaser acted in good faith and no party obtained a stay pending appeal, causing the appeal to be dismissed as statutorily moot regardless of underlying merits.
+- **PROOF:** Pradeep Rai v. Derek Henderson (In re VCR I, L.L.C.), No. 19-60163 (5th Cir. Dec. 19, 2019), citing In re Sneed Shipbuilding, Inc., 916 F.3d 405, 409-10 (5th Cir. 2019). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-075` — antitrust_pleading_restraint (`PRIMARY`)
+- **DON'T:** DO NOT plead a municipal or subcontractor exclusivity contract as sufficient Sherman Act § 1 proof without alleging an unreasonable restraint on trade.
+- **WHEN:** When challenging a municipal-subcontractor self-allocation agreement under 15 U.S.C. § 1 in federal civil litigation.
+- **WHY:** Merely asserting that an allocation contract provides direct evidence of an agreement to restrain trade fails to state a claim upon which relief can be granted if the complaint fails to plead facts establishing that the restraint on trade is unreasonable.
+- **PROOF:** Always Towing & Recovery, Inc. v. City of Milwaukee, No. 20-3261 (7th Cir. June 24, 2021) (affirming dismissal of Sherman Act § 1 claims over towing and abandoned-vehicle scrap metal allocation with Miller Compressing Co.). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-076` — double_jeopardy_bid_rigging (`PRIMARY`)
+- **DON'T:** NEVER assume a prior trial for bid-rigging shields conspirators from subsequent Sherman Act § 1 indictments on different projects.
+- **WHEN:** When contractors face sequential federal antitrust prosecutions for rigging bids across distinct construction projects or facilities.
+- **WHY:** Double jeopardy does not bar a subsequent 15 U.S.C. § 1 prosecution when the government establishes that the later-charged project bid-rigging constitutes a separate conspiracy rather than part of the previously tried conspiracy.
+- **PROOF:** In re Grand Jury Proceedings, 797 F.2d 1377 (6th Cir. July 31, 1986) (affirming denial of double jeopardy dismissal for Lord Electric Co. on Spurlock Generating Station Unit II); United States v. Sargent Electric Co., 785 F.2d 1123 (3d Cir. Apr. 18, 1986) (reversing double jeopardy dismissal). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-077` — bid_rigging_mail_fraud_stacking (`PRIMARY`)
+- **DON'T:** DO NOT treat federal bid-rigging exposure as limited to Sherman Act § 1 counts when rigged bids or communications use the mail.
+- **WHEN:** When competitors coordinate pre-bid pricing or allocation agreements on commercial or utility construction solicitations.
+- **WHY:** Bid-rigging schemes routinely trigger stacked felony indictments for federal mail fraud under 18 U.S.C. § 1341 alongside Sherman Act § 1 counts, multiplying criminal exposure beyond antitrust-only defenses.
+- **PROOF:** In re Grand Jury Proceedings, 797 F.2d 1377 (6th Cir. July 31, 1986) (indicting Lord Electric Co., Wente Construction Co., and executives under both 15 U.S.C. § 1 and two counts of 18 U.S.C. § 1341 for rigging bids on Spurlock Generating Station Unit II). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-078` — cartel_dissolution_mootness (`PRIMARY`)
+- **DON'T:** NEVER assume dissolving a trade or export association after an antitrust suit is filed will moot civil Sherman Act § 1 enforcement.
+- **WHEN:** When an export association and its producer members are co-defendants in an ongoing civil antitrust suit and a regulatory shift blocks future association bidding.
+- **WHY:** Neither an agency procurement rule barring the association from bidding nor the association's subsequent self-dissolution moots the litigation when the dissolved association is not the sole defendant and individual member firms remain subject to liability.
+- **PROOF:** United States v. Concentrated Phosphate Export Assn., Inc. (U.S. Nov. 25, 1968) (rejecting mootness defense despite Jan. 1, 1967 AID procurement ban and Dec. 28, 1967 association dissolution because member fertilizer producers remained co-defendants). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-079` — price_benchmark_antitrust_proof (`PRIMARY`)
+- **DON'T:** DO NOT rely on parallel market dependence on a daily price-reporting publication alone to survive summary judgment on price-fixing claims.
+- **WHEN:** When commodity sellers bring Sherman Act §§ 1 and 2 claims alleging downstream buyers and a price publisher depressed input prices.
+- **WHY:** Absent unresolved material questions of fact proving an unlawful vertical or horizontal conspiracy to fix or depress prices, claims centered on a published daily benchmark index (such as the Yellow Sheet) fail at summary judgment.
+- **PROOF:** Meat Price Investigators Ass'n v. Iowa Beef Processors, Inc. (5th Cir. Aug. 1, 1990) (affirming summary judgment for IBP, Excel Corp., and National Provisioner's "Yellow Sheet" on fed-cattle sellers' Sherman Act §§ 1 and 2 claims). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-080` — bid_rigging_damages_proof (`PRIMARY`)
+- **DON'T:** DO NOT bring civil bid-rigging, RICO, or fraud claims against bidding contractors unless you can prove actual economic damage from the contract.
+- **WHEN:** When a project owner awards a solicited contract and sues competing bidders under Sherman Act § 1, state antitrust law, RICO (18 U.S.C. § 1961), and fraud.
+- **WHY:** Even when price-fixing among bidders is alleged, inability to establish concrete economic damage arising from the awarded contract entitles the defendant contractors to summary judgment across federal antitrust, state antitrust, RICO, and fraud claims.
+- **PROOF:** Kaiser Cement Corp. v. Fischbach and Moore, Inc., 793 F.2d 1100 (9th Cir. July 8, 1986) (affirming summary judgment for Fischbach and Howard P. Foley Co. because Kaiser could not establish any damage on its Permanente cement plant electrical contract). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-081` — bankruptcy_stay_jurisdiction (`PRIMARY`)
+- **DON'T:** NEVER assume a pending appeal of an earlier bankruptcy court ruling strips the bankruptcy court of jurisdiction to lift the automatic stay.
+- **WHEN:** When one creditor opposes another creditor's motion for relief from the 11 U.S.C. § 362(a) automatic stay while a prior bankruptcy appeal is pending.
+- **WHY:** Appellate courts reject the theory that a pending prior appeal divests the bankruptcy court of jurisdiction to adjudicate and grant a subsequent stay-relief order under 11 U.S.C. § 362(a), leaving the opposing creditor exposed to stay termination.
+- **PROOF:** Mission Product Holdings, Inc. v. Schleicher & Stebbins Hotels, L.L.C. (In re Old Cold, LLC), No. 19-9004 (1st Cir. Oct. 1, 2020) (rejecting Mission's argument that its pending prior appeal deprived the bankruptcy court of jurisdiction to grant § 362(a) stay relief). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-082` — bankruptcy_stay_appeal_mootness (`PRIMARY`)
+- **DON'T:** NEVER assume disbursing all remaining bankruptcy estate assets to a creditor automatically moots an opponent's appeal of a stay-relief order.
+- **WHEN:** When a creditor obtains relief from the 11 U.S.C. § 362(a) automatic stay and receives disbursement of all remaining estate assets before an appeal is resolved.
+- **WHY:** Full disbursement of remaining estate assets to the prevailing creditor does not automatically render an opponent's appeal of the underlying § 362(a) stay-relief order moot, leaving the disbursement recipient exposed to ongoing appellate review.
+- **PROOF:** Mission Product Holdings, Inc. v. Schleicher & Stebbins Hotels, L.L.C. (In re Old Cold, LLC), No. 19-9004 (1st Cir. Oct. 1, 2020) (rejecting S & S's argument that debtor's disbursement of all remaining estate assets mooted Mission's challenge to the stay-relief order). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-083` — collateral_possession_debt_satisfaction (`PRIMARY`)
+- **DON'T:** DO NOT assume a mortgagee's entry into possession of mortgaged collateral without foreclosure satisfies the debt or forces a value credit.
+- **WHEN:** When a debtor argues that a creditor's pre-foreclosure possession of mortgaged real estate satisfies the underlying bond.
+- **WHY:** A mortgagee may enter and continue in possession of mortgaged premises until the debt is satisfied; mere entry into possession without foreclosure does not extinguish the bond or subject the mortgagee to account for the property's full value.
+- **PROOF:** Sabin v. Stickney (Vt. Jan. 15, 1837) (rejecting defendant's contention that plaintiff's entry into possession of New York mortgaged premises without foreclosure paid the bond or required accounting for its value). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-084` — power_of_sale_credit_bid (`PRIMARY`)
+- **DON'T:** DO NOT treat a creditor's purchase of collateral at a statutory power-of-sale auction as a strict foreclosure capping recovery at property value.
+- **WHEN:** When a creditor exercises a statutory power of sale on mortgaged collateral and purchases the property itself.
+- **WHY:** A statutory power-of-sale purchase by the mortgagee passes title freed from the equity of redemption without functioning as a strict foreclosure, so the creditor cannot be held accountable for more than the sale price unless treated as a trustee.
+- **PROOF:** Sabin v. Stickney (Vt. Jan. 15, 1837) (holding that under New York statutory power-of-sale proceedings, a mortgagee-purchaser is not accountable beyond the sale price unless treated as a trustee). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-085` — oligopoly_collusion_inference (`PRIMARY`)
+- **DON'T:** DO NOT infer a cartel agreement in an oligopoly solely from competitors reacting unilaterally to each other's price moves.
+- **WHEN:** When evaluating parallel or reactive pricing behavior among oligopolistic sellers (e.g., urethane chemical suppliers) under Sherman Act collusion claims.
+- **WHY:** In oligopoly competition, sellers responding unilaterally to actual or anticipated competitor actions constitute non-cooperative interdependent behavior rather than an explicit cartel; courts admit economic expert testimony rejecting a cartel inference unless conduct cannot be explained without agreement.
+- **PROOF:** In re Urethane Antitrust Litigation (D.N.J. Jan. 14, 2016), denying plaintiffs' motion in limine to exclude Dr. Kenneth G. Elzinga's non-cooperative interdependence framework. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-086` — auction_credit_settlement (`PRIMARY`)
+- **DON'T:** NEVER structure multi-license auction credit settlements using promissory notes signed solely by bidding subsidiaries without constructive-fraudulent-transfer safeguards.
+- **WHEN:** When an auctioneer awards high-value spectrum or regulatory licenses on deferred credit terms to special-purpose subsidiary bidders.
+- **WHY:** In Chapter 11 reorganization, the subsidiary debtors can challenge the subsidiary-signed promissory notes as constructive fraudulent transfers under 11 U.S.C. § 548, avoiding nearly the entire auction debt ($894 million of a $954 million obligation) while retaining the auctioned licenses.
+- **PROOF:** In re GWI PCS 1 Inc., 230 F.3d 788 (5th Cir. 2000), affirming a reorganization plan that avoided ~$894M of GWI PCS subsidiaries' $954M FCC spectrum-auction notes under 11 U.S.C. § 548 while debtors retained the 14 licenses. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-087` — customer_allocation_proof (`PRIMARY`)
+- **DON'T:** DO NOT rely on market-wide allocation allegations or evidence against rival defendants to survive summary judgment against a specific alleged co-conspirator.
+- **WHEN:** When prosecuting a multi-defendant Sherman Act § 1 customer-allocation conspiracy claim against competing buyers or suppliers (e.g., fat and bone rendering firms).
+- **WHY:** Under Monsanto Co. v. Spray-Rite Serv. Corp., 465 U.S. 752, 764 (1984), a defendant wins summary judgment even while co-defendants proceed to trial unless the plaintiff's evidence specifically tends to exclude the possibility that that individual defendant acted independently.
+- **PROOF:** Petruzzi's IGA Supermarkets, Inc. v. Darling-Delaware Co. (3d Cir. July 13, 1993), affirming summary judgment for The Standard Tallow Corp. under Monsanto even while reversing summary judgment for Darling-Delaware and Moyer Packing. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-095` — signaling_refinement_existence (`PRIMARY`)
+- **DON'T:** NEVER require Perfect Sequential Equilibrium existence as a universal selection rule across general signaling games.
+- **WHEN:** Selecting equilibrium refinements in finite or asymmetric-information signaling games such as patent licensing negotiations.
+- **WHY:** Although Perfect Sequential Equilibrium ("never a weak best response") filters more aggressively than Divine Equilibrium, Grossman & Perry (1986) and Beggs (1992) prove by counterexample that PSE can fail to exist entirely, whereas Divine Equilibrium is guaranteed to exist in every signaling game (Banks & Sobel 1987, Theorem 2).
+- **PROOF:** Grossman and Perry (1986, J. Economic Theory 39(1):97-119, Section 4 non-existence counterexample) and Beggs (1992, Int. J. Industrial Organization 10(2):171-191, patent licensing under asymmetric information) vs. Banks and Sobel (1987, Econometrica, Theorem 2). ([source](https://economics.stackexchange.com/questions/145/when-does-the-divine-equilibrium-refinement-coincide-with-that-of-perfect-sequen))
+
+### `GAME-099` — equilibrium_perturbation_proofs (`PRIMARY`)
+- **DON'T:** NEVER construct a profitable consumer-attracting deviation at the exact tangent slope h = f'(n*theta_hat) when utility f is strictly concave.
+- **WHEN:** Proving Nash equilibrium characterization f'(n*theta*) = alpha via marginal price-attribute package deviations (p + h*Delta_theta, theta_hat + Delta_theta) under increasing strictly concave f.
+- **WHY:** By strict concavity of f, f(theta_hat' + (n-1)*theta_hat) - f(n*theta_hat) < f'(n*theta_hat)*Delta_theta for any nonzero Delta_theta, so pricing at the boundary slope f'(n*theta_hat) strictly lowers consumer utility regardless of deviation sign; h must lie strictly inside the open interval between alpha and f'(n*theta_hat) with small matching-sign Delta_theta.
+- **PROOF:** Proof error in Appendix A, Proposition 1 of Besley and Ghatak (2007), where (p + f'(n*theta_hat)*Delta_theta, theta_hat + Delta_theta) fails consumer strict preference for strictly concave f. ([source](https://economics.stackexchange.com/questions/27695/nash-equilibrium-mistake-in-proof-of-paper))
+
+### `GAME-102` — receiver_randomization_dominance (`PRIMARY`)
+- **DON'T:** NEVER prescribe mixed-strategy randomization for a risk-neutral receiver in a continuous-action signaling game against strictly risk-averse senders expecting higher payoff.
+- **WHEN:** Solving for receiver-optimal sequential equilibria when senders have strictly concave increasing utility u(a), the receiver has linearly decreasing utility in a, and action space A on the positive real line is continuous.
+- **WHY:** By sender risk aversion (Jensen's inequality), the certainty-equivalent action a'''' yielding the same expected sender utility as randomizing over a' and a'' lies strictly below the expected action a'''; shifting all probability mass onto deterministic a'''' preserves sender incentives while strictly increasing the risk-neutral receiver's payoff.
+- **PROOF:** Sequential-equilibrium contradiction showing any mixed response (sigma_R^m(a') > 0, sigma_R^m(a'') > 0) is strictly dominated for a risk-neutral receiver by pure action a'''' < a''' preserving sender expected utility u(a''''). ([source](https://economics.stackexchange.com/questions/326/when-should-a-receiver-randomize-across-actions-in-a-signaling-game))
+
 ### `GAME-001` — agency_theory (`ENCYC`)
 - **DON'T:** DO NOT grant unchecked operational discretion to an agent whose interests conflict with the principal's when the agent holds private information about its actions and intentions.
 - **WHEN:** Principal-agent delegations where goals diverge and the principal cannot monitor the agent's true effort, actions, or risk intentions.
@@ -317,7 +419,67 @@
 - **WHY:** Hunting the high-value target alone fails completely while the solo fallback yields guaranteed value with less effort and time; uncertainty about the partner's cooperation pits safety against social cooperation and induces retreat to the inferior solo option.
 - **PROOF:** In the Stag Hunt (assurance game), two hunters decide independently without communication; because one hunter cannot catch a stag alone, rational players retreat to hunting a hare solo despite its far lower payoff. ([source](https://en.wikipedia.org/wiki/Stag_hunt))
 
-## Tier A — Empirical Failure Modes & Postmortems (6)
+## Tier A — Empirical Failure Modes & Postmortems (16)
+
+### `GAME-088` — signaling_equilibrium_refinement (`PRIMARY`)
+- **DON'T:** NEVER treat an arbitrary Perfect Bayesian Equilibrium in a signaling game as credible without filtering off-path beliefs via the Intuitive Criterion.
+- **WHEN:** Analyzing or designing asymmetric-information signaling games where pooling equilibria exist in which no sender invests in the signal.
+- **WHY:** Perfect Bayesian Equilibrium leaves out-of-equilibrium beliefs unconstrained, letting a zero-signal pooling equilibrium survive via an implausible threat that any costly deviation signals a low-ability type—even when the signal is strictly cheaper for high-ability types and strictly suboptimal for low-ability types to send.
+- **PROOF:** Cho and Kreps Intuitive Criterion applied to Spence job-market signaling, which eliminates the zero-education pooling equilibrium sustained by punitive low-ability off-path beliefs. ([source](https://economics.stackexchange.com/questions/225/how-to-intuitively-understand-the-intuitive-criterion))
+
+### `GAME-089` — disclosure_cream_skimming (`PRIMARY`)
+- **DON'T:** DO NOT mandate public provider performance report cards in heterogeneous-risk services without shielding high-severity cases from selection.
+- **WHEN:** Introducing public quality scorecards or outcome disclosures in healthcare or advisory markets where providers can select which clients to treat.
+- **WHY:** Providers maximize visible scorecard metrics by refusing very old or severely ill patients whose baseline mortality risk drags down scores, causing aggregate welfare to fall and severely harming vulnerable patients despite universal information availability.
+- **PROOF:** Danove et al. (2003) study of 1990s mandatory bypass-surgery report cards in New York and Pennsylvania reducing welfare by pushing doctors to avoid very old or sick patients. ([source](https://economics.stackexchange.com/questions/34141/what-are-examples-for-the-phenomenon-that-more-or-better-information-makes-eve))
+
+### `GAME-090` — public_information_congestion (`PRIMARY`)
+- **DON'T:** NEVER assume broadcasting public real-time road or congestion reports reduces expected travel time in large networks with excess capacity.
+- **WHEN:** Deploying public congestion advisories or shared state broadcasts across large-scale routing networks that retain excess capacity.
+- **WHY:** Public state signals correlate decentralized agents' routing decisions and drive excessive crowding onto reported uncongested links; as proven in Wiseman and Wiseman (2019) Theorem 3, scaling up any excess-capacity network makes public traffic reports strictly increase average expected travel time.
+- **PROOF:** Wiseman and Wiseman (2019), Theorem 3: in a scaled-up version of any traffic environment with excess capacity, public traffic reports increase expected travel time. ([source](https://economics.stackexchange.com/questions/34141/what-are-examples-for-the-phenomenon-that-more-or-better-information-makes-eve))
+
+### `GAME-091` — monitoring_transparency_collusion (`PRIMARY`)
+- **DON'T:** DO NOT assume increasing monitoring transparency weakens or harms cartel participants in repeated-game settings.
+- **WHEN:** Evaluating monitoring architectures in repeated oligopoly competition, procurement rings, or multi-party coordination mechanisms.
+- **WHY:** Under imperfect monitoring, reduced transparency obscures individual deviation signals and dampens private incentives to undercut, allowing cartel participants to sustain collusion more easily and achieve higher payoffs than under sharper monitoring.
+- **PROOF:** Sugaya and Wolitzky (2018), Journal of Political Economy analysis of imperfect monitoring in cartels showing less transparency facilitates collusion and raises participant payoffs. ([source](https://economics.stackexchange.com/questions/34141/what-are-examples-for-the-phenomenon-that-more-or-better-information-makes-eve))
+
+### `GAME-092` — common_pool_governance (`PRIMARY`)
+- **DON'T:** DO NOT prescribe privatization or top-down regulation solely from a one-shot tragedy-of-the-commons model without auditing user self-governance.
+- **WHEN:** Designing governance or property-rights interventions for shared natural or common-pool resources used repeatedly by the same community.
+- **WHY:** Garrett Hardin's one-shot depletion model ignores that repeated-game users endogenously create and enforce local rules mitigating overexploitation, while one-size-fits-all privatization and government regulation introduce severe practical governance difficulties.
+- **PROOF:** Elinor Ostrom Nobel-winning empirical studies of natural-resource management demonstrating surprisingly well-managed common property reconciled via repeated non-cooperative game theory. ([source](https://economics.stackexchange.com/questions/65/are-there-theories-that-invalidate-the-tragedy-of-the-commons))
+
+### `GAME-093` — mixed_strategy_interpretation (`PRIMARY`)
+- **DON'T:** NEVER treat a mixed-strategy Nash equilibrium in a one-shot game as a statistical prediction of play or a valid basis for comparative statics.
+- **WHEN:** Interpreting mixed-strategy Nash equilibria in one-shot interactions where agents do not physically deploy randomizing devices.
+- **WHY:** When interpreted as opponents' common-knowledge beliefs about player i rather than deliberate randomization, any pure action that best-responds to those beliefs—including actions outside the mixed strategy's support—is equilibrium-consistent, invalidating behavioral predictions, comparative statics, and welfare analysis.
+- **PROOF:** Ariel Rubinstein (Section 3 critique of mixed strategies in one-shot games): viewing mixed strategies as opponents' beliefs renders statistical predictions, comparative statics, and welfare analysis meaningless. ([source](https://economics.stackexchange.com/questions/232/explaining-mixed-strategies-for-one-shot-games))
+
+### `GAME-094` — continuous_game_uniqueness (`PRIMARY`)
+- **DON'T:** NEVER infer Nash equilibrium uniqueness in an n-player continuous game solely from each player's payoff being concave in their own strategy.
+- **WHEN:** Verifying equilibrium uniqueness or single-point convergence in n-player continuous games with bounded strategy sets and own-strategy concave payoffs.
+- **WHY:** Own-strategy concavity ensures existence, not uniqueness; uniqueness requires Rosen's Diagonal Strict Concavity—non-negative weights z (not all zero) making the weighted pseudo-gradient strictly monotone across distinct strategy profiles—otherwise multiple Nash equilibria persist.
+- **PROOF:** J. B. Rosen (1965), Econometrica 33(3):520-534, establishing Diagonal Strict Concavity (strict monotonicity of weighted pseudo-gradient) as required for n-player concave game uniqueness. ([source](https://economics.stackexchange.com/questions/11217/rosens-diagonal-strict-concavity-condition))
+
+### `GAME-096` — stackelberg_leader_warfare (`PRIMARY`)
+- **DON'T:** NEVER commit to an aggressive Stackelberg leader output or capacity strategy without verifying the rival accepts the follower role.
+- **WHEN:** Competing in bilateral quantity, capacity, or product-line rivalry where each firm anticipates the rival's contemporaneous reaction when choosing its own strategy.
+- **WHY:** When both firms simultaneously believe they are Stackelberg leaders expecting the rival to accommodate high output with small output, both expand aggressively in parallel, driving total industry output far above what either firm projected and ruining expected payoffs.
+- **PROOF:** Brander and Eaton (1984), "Product Line Rivalry" (AER), defining the Stackelberg leader-leader equilibrium where global production far exceeds both firms' expectations. ([source](https://economics.stackexchange.com/questions/3340/what-is-the-definition-of-a-stackelberg-leader-leader-equilibrium))
+
+### `GAME-097` — repeated_game_forgetting (`PRIMARY`)
+- **DON'T:** DO NOT enforce permanent grim-trigger memory of ancient deviations when attempting to sustain cooperation under noisy monitoring.
+- **WHEN:** Structuring long-horizon cartel agreements or repeated cooperation mechanisms with imperfect observability of partner actions.
+- **WHY:** Holding indefinite memory of distant-past deviations locks participants into fragile or permanent punishment regimes under noisy observations; Green and Porter (1984) show cartel stability requires forgetting deviations once they fall sufficiently far in the past.
+- **PROOF:** Green and Porter (1984) showing cartel members must forget deviations in a sufficiently distant past to sustain cartel cooperation. ([source](https://economics.stackexchange.com/questions/5284/economics-of-forgetting))
+
+### `GAME-098` — reputation_history_expiration (`PRIMARY`)
+- **DON'T:** DO NOT publicize an agent's misconduct indefinitely in a reputation or rating system that must incentivize ongoing good behavior.
+- **WHEN:** Designing marketplace reputation, credit, or peer-rating mechanisms intended to sustain high-effort compliance over time.
+- **WHY:** Indefinite publication of old misconduct permanently degrades tarnished agents' future returns from effort, destroying forward-looking incentives; stopping disclosure of sufficiently old misconduct restores recovery incentives and improves overall rating-system performance.
+- **PROOF:** Ekmekciy (2011) demonstrating that a rating system works better when it stops publicizing misconducts once they are old enough. ([source](https://economics.stackexchange.com/questions/5284/economics-of-forgetting))
 
 ### `GAME-040` — asymmetric_signaling (`ENCYC`)
 - **DON'T:** DO NOT deploy targeted signals or unguarded observable actions in open channels without accounting for unintended signals and third-party reaction costs.
@@ -355,7 +517,7 @@
 - **WHY:** At the market-clearing equilibrium wage, losing a job carries minimal financial penalty, stripping the threat of firing of its sting and giving workers a rational incentive to shirk rather than deliver full effort.
 - **PROOF:** Efficiency wage theory establishes that when effort quantity or quality is unobservable and piece rates or commissions are impossible, managers must pay above-market wages to create a sufficient cost of job loss. ([source](https://en.wikipedia.org/wiki/Efficiency_wage))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (15)
+## Tier B — Behavioral, Cognitive & Social Mechanics (17)
 
 ### `GAME-046` — alignment_signals (`PRIMARY`)
 - **DON'T:** Do not treat "You're right" from a counterparty, executive, or partner as agreement and walk away satisfied instead of stopping to find where you are off track.
@@ -398,6 +560,18 @@
 - **WHEN:** Seeking commitment or trying to advance dialogue in high-stakes business or sales negotiations.
 - **WHY:** Pushing for "yes" triggers defensive anxiety and produces unreliable "false yes" compliance or stalling "maybes" that leave you with zero leverage, whereas being afraid of "no" blocks the clearest signal of the counterparty's real boundaries.
 - **PROOF:** Chris Voss in "The 6 Deadly Negotiation Mistakes You’re Probably Making (Former FBI Expert Explains) Ft. Chris Voss (Part 1 & 2)": states "yes is a useless word... in any important negotiation, I don't bother with yes at all" and "yes is commitment. Yes is hesitation. Yes is concern. That's why people are really good at the false yes," while noting "maybe's are what kill you" and "no" establishes where someone actually stands as a starting point. ([source](https://www.youtube.com/watch?v=zDyTHye3Y0c))
+
+### `GAME-100` — coercive_punishment_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT rely on randomized or undisclosed single-target punishment to coerce universal compliance across a group of N agents.
+- **WHEN:** Using a single-punishment threat with penalty p exceeding compliance cost r (p > r) to compel N agents to comply simultaneously, especially when common knowledge of rationality is fragile.
+- **WHY:** When target selection is random or unannounced, every agent perceives only a 1/N chance of being punished; if p/N < r, expected punishment falls below compliance cost and everyone defects, whereas a pre-announced deterministic ranking (e.g., alphabetical or birthdate) plus common knowledge of rationality concentrates probability 1 onto each sequential holdout.
+- **PROOF:** Dixit and Nalebuff (Thinking Strategically) military-registration coercion mechanism and Gotham/Batman crime deterrence breakdown when punishment order is unknown. ([source](https://economics.stackexchange.com/questions/52424/why-is-pre-specification-of-punishment-order-necessary-to-manipulate-compliance))
+
+### `GAME-101` — matching_market_signaling (`PRIMARY`)
+- **DON'T:** DO NOT use valuable, recipient-desirable gifts as costly signals when trying to screen out opportunistic counterparties in matching negotiations.
+- **WHEN:** Signaling commitment or valuation in bilateral matching markets where counterparties can exploit unconditional availability or extract transfers without genuine match intent.
+- **WHY:** Valuable gifts attract opportunistic types ("gold-diggers") who feign interest solely for the transfer, while conveying unconditional availability lets the counterparty bank you as a guaranteed fallback and safely search for higher-value matches; screening opportunists requires signals that are costly to the sender yet worthless to the recipient.
+- **PROOF:** Paul Oyer (Everything I Ever Needed to Know About Economics I Learned from Online Dating) and costly-signaling theory on worthless costly signals screening out gold-diggers vs. unconditional availability enabling upward search. ([source](https://economics.stackexchange.com/questions/6176/game-theory-for-showing-interest-and-availability-when-dating))
 
 ### `GAME-048` — collective_action (`ENCYC`)
 - **DON'T:** DO NOT leave free-riders unaddressed in a group of naturally cooperative contributors assuming prosocial norms alone will sustain contribution.

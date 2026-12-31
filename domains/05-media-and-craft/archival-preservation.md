@@ -1,9 +1,141 @@
-# Archival Decay & Conservation (`56` constraints)
+# Archival Decay & Conservation (`78` constraints)
 
 > Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+
+### `ARCHIVE-057` — provenance_nazi_era_screening (`PRIMARY`)
+- **DON'T:** NEVER restrict Nazi-era museum provenance screening to Jewish-owned collections or post-1938 direct state confiscations.
+- **WHEN:** When acquiring or auditing European artworks tied to artists or owners who fled Germany between 1933 and 1938.
+- **WHY:** Non-Jewish artists branded "degenerate" or enemies of the state who emigrated in 1933 before formal 1938 denaturalization and asset confiscation still trigger federal restitution lawsuits alleging indirect looting against holding museums.
+- **PROOF:** Grosz v. Museum of Modern Art, 772 F. Supp. 2d 473 (S.D.N.Y. 2010) (No. 09 Civ. 3706(CM)(THK); heirs sued MoMA over three George Grosz paintings allegedly indirectly looted between his 1933 emigration and 1938 German asset confiscation). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-058` — provenance_forced_sale_chain (`PRIMARY`)
+- **DON'T:** NEVER treat a 1938-1939 European dealer chain of title and decades of continuous museum possession as immune from forced-sale title challenges.
+- **WHEN:** When holding or acquiring artworks sold by German Jewish owners in 1938 through European dealers before transfer to a museum.
+- **WHY:** Decades of continuous institutional ownership (such as since 1939) do not prevent original owners' heirs from asserting competing ownership claims over 1938 distress sales, forcing the museum into federal litigation to establish title.
+- **PROOF:** Toledo Museum of Art v. Ullin, 477 F. Supp. 2d 802 (N.D. Ohio 2006) (museum holding Gauguin's "Street Scene in Tahiti" since 1939 faced ownership claims by heirs of Martha Nathan, who sold it in 1938 to European dealers). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-059` — restitution_limitations_pleading (`PRIMARY`)
+- **DON'T:** DO NOT delay filing personal-property title claims past the state conversion statute of limitations or expect declaratory-judgment framing to bypass it.
+- **WHEN:** When heirs or claimants challenge a museum's longstanding possession of disputed artwork in federal diversity or state-law actions.
+- **WHY:** Holding institutions preemptively sue under 28 U.S.C. §§ 2201(a) and 2202 and move to dismiss claimant title assertions as time-barred under state conversion statutes (e.g., Ohio's four-year limit) and laches, regardless of declaratory-judgment relabeling.
+- **PROOF:** Toledo Museum of Art v. Ullin, 477 F. Supp. 2d 802 (N.D. Ohio 2006) (museum sought declaratory judgment under 28 U.S.C. §§ 2201-2202 and moved to dismiss heirs' ownership claim under Ohio's four-year personal-property conversion statute of limitations). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-060` — archival_inventory_tax_substantiation (`PRIMARY`)
+- **DON'T:** NEVER rely on loose purchase receipts without a contemporaneous comprehensive inventory and separate insurance when treating a private collection as an income-producing enterprise.
+- **WHEN:** When private collectors store boxed art and antiques at home while deducting museum travel or research journal expenses under I.R.C. § 212.
+- **WHY:** Waiting until trial preparation to compile a comprehensive inventory, omitting separate item insurance, and mixing personal residential display with boxed storage undermines proof of profit-motivated stewardship and exposes deductions to IRS deficiency disallowance.
+- **PROOF:** Dailey v. Commissioner, T.C. Memo. 1982-591 (collectors kept receipts for nearly 30 years of art and antiques stored in boxes without separate insurance or a comprehensive pre-trial inventory, facing I.R.C. § 212 disallowance of museum-travel and journal deductions). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-061` — ecclesiastical_architectural_fragments (`PRIMARY`)
+- **DON'T:** NEVER purchase or trade detached architectural antiquities or religious monument fragments (such as excised church mosaics) linked to war-torn or occupied regions.
+- **WHEN:** When dealers or museums evaluate excavated or detached immovable cultural property originating from conflict zones like Cyprus.
+- **WHY:** US federal courts recognize the original religious institution's continuing ownership of affixed sacred architectural elements, voiding downstream dealer title and awarding physical possession back to the source church and republic.
+- **PROOF:** Autocephalous Greek-Orthodox Church of Cyprus v. Goldberg & Feldman Fine Arts, Inc., (7th Cir. Nov. 21, 1990), aff'g 717 F. Supp. 1374 (S.D. Ind. 1989) (possession of four 6th-century Kanakaria Church mosaics awarded to Church of Cyprus). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-062` — auction_sovereign_claim_escrow (`PRIMARY`)
+- **DON'T:** NEVER settle auction proceeds or release possession of an antiquity on normal timelines after a foreign sovereign asserts a pre-sale replevin claim.
+- **WHEN:** When an auction house receives a sovereign ownership demand or TRO motion immediately prior to a scheduled antiquities sale.
+- **WHY:** Even if a TRO to halt the sale is denied, the auction house and consignor face 60-day bidder-fund and possession freezes, mandatory pre-sale oral disclosure of the ownership claim, in rem attachment of the artifact, and stipulated preservation orders barring alienation.
+- **PROOF:** Republic of Turkey v. Christie's, Inc. (S.D.N.Y. May 14, 2018) (concerning Anatolian Kiliya-Type Idol: despite TRO denial, Christie's agreed to 60-day fund/possession hold and oral auction disclosure, followed by in rem addition and stipulated injunction). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-063` — collector_provenance_discovery_exposure (`PRIMARY`)
+- **DON'T:** DO NOT assume a protective order will shield a collector's, spouse's, or staff's broader antiquities acquisition practices once an individual object's provenance is sued.
+- **WHEN:** When a sovereign plaintiff brings replevin or conversion litigation targeting a consigned antiquity from a private collection.
+- **WHY:** Courts reject blanket protective orders and expose the collector's wider antiquities-buying experience, documentation, and family or employee involvement to deposition testimony and written discovery by the claimant state.
+- **PROOF:** Republic of Turkey v. Christie's, Inc. (S.D.N.Y. May 14, 2018) (Magistrate Judge Aaron granted in part and denied in part Christie's and Michael Steinhardt's protective-order motion regarding discovery into Steinhardt's, his wife's, and his employee's antiquities acquisition practices). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-064` — antiquities_act_specimen_seizure (`PRIMARY`)
+- **DON'T:** NEVER excavate or retain multi-ton paleontological or archaeological specimens without ironclad land-title and Antiquities Act (16 U.S.C. § 433) compliance.
+- **WHEN:** When museums or geological institutes recover high-value fossil remains on disputed or federally regulated lands in the United States.
+- **WHY:** Federal prosecutors can order immediate physical seizure of the entire excavated assemblage by law-enforcement agents under 16 U.S.C. § 433, stripping custodial control from the excavating institution during protracted ownership disputes.
+- **PROOF:** Black Hills Institute of Geological Research v. U.S. Department of Justice, 967 F.2d 1237 (8th Cir. 1992) (federal agents seized ten-ton 65-million-year-old Tyrannosaurus rex skeleton "Sue" on May 14, 1992 in an Antiquities Act investigation). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-065` — seized_specimen_conservation_risk (`PRIMARY`)
+- **DON'T:** DO NOT rely on law-enforcement seizure custody to preserve fragile archaeological or paleontological specimens against mechanical handling damage.
+- **WHEN:** When disputed multi-ton fossils or archaeological exhibits are physically impounded by government agents lacking specialized conservation training.
+- **WHY:** Non-specialist handling, transport, and storage of unstabilized fossilized bone or archaeological material during federal impoundment creates acute risk of irreparable physical deterioration while preliminary-injunction litigation unfolds.
+- **PROOF:** Black Hills Institute of Geological Research v. U.S. Department of Justice, 967 F.2d 1237 (8th Cir. 1992) (excavators sought preliminary injunction for return of "Sue", claiming irreparable damage in government hands due to lack of handling expertise). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-066` — collection_trust_governance_deadlock (`PRIMARY`)
+- **DON'T:** NEVER place museum-destined art and antiquities into a trust requiring a two-thirds supermajority vote among adverse family co-trustees.
+- **WHEN:** When structuring estate plans that divide life-estate possession of art collections from remainder transfers to charitable museums or foundations.
+- **WHY:** Granting veto-capable supermajority control (e.g., two-thirds of five trustees) to aligned prior-marriage children and a former spouse against a surviving spouse paralyzes collection possession and triggers costly Surrogate's Court construction litigation.
+- **PROOF:** In re Estate of Sackler (N.Y. Sur. Ct. Dec. 26, 1990) (Article VII two-thirds trustee approval rule enabled first wife and prior-marriage children to oppose surviving spouse Gillian Sackler's possession of trust artworks destined for the Arthur Sackler and AMS Foundations). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-067` — museum_repeat_heist_security (`PRIMARY`)
+- **DON'T:** NEVER leave previously stolen high-value paintings on daytime gallery walls without hardened anti-removal mounts and delayed-egress security, especially after a prior insider theft.
+- **WHEN:** When exhibiting targeted Old Masters in public museums that have already experienced internal curatorial theft or high-value recovery incidents.
+- **WHY:** Armed robbers execute "to order" daytime wall-removal heists in as little as five minutes by subduing unarmed staff and lifting unanchored frames—even targeting the exact Monet and Sisley paintings previously stolen by the museum's own curator.
+- **PROOF:** United States v. Ternus, 598 F.3d 1251 (11th Cir. 2010) (Monet's "Cliffs Near Dieppe" and Sisley's "Lane of Poplars at Moret", stolen in 1998 by Musée des Beaux-Arts's own curator, were stolen again with two Brueghels in a five-minute armed Sunday heist in August 2007). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-068` — cross_border_stolen_art_brokering (`PRIMARY`)
+- **DON'T:** NEVER broker or negotiate the U.S. sale of foreign museum paintings lacking verified provenance under the belief that an overseas theft escapes U.S. federal prosecution.
+- **WHEN:** When intermediaries arrange cross-border transport or sale into the United States of artworks valued at $5,000 or more that were stolen from foreign institutions.
+- **WHY:** Conspiring to transport stolen foreign cultural property valued at $5,000 or more into U.S. commerce—even via a deal brokered with a purported or undercover U.S. art dealer—establishes federal felony liability under 18 U.S.C. §§ 371 and 2314.
+- **PROOF:** United States v. Ternus, 598 F.3d 1251 (11th Cir. 2010) (conviction affirmed under 18 U.S.C. §§ 371 and 2314 for brokering sale of four paintings stolen from Musée des Beaux-Arts in Nice, France to a purported U.S. art dealer). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-069` — art_donation_valuation_audit (`PRIMARY`)
+- **DON'T:** DO NOT accept or claim Old Master appraisal valuations on museum-bound paintings described only as "attributed to" famous artists without independent authentication.
+- **WHEN:** When a donor acquires and gifts works attributed to Old Masters (e.g., David, Murillo, Crespi, Zurbaran) to a university collection and claims charitable tax deductions.
+- **WHY:** "Attributed to" qualifiers on a bill of sale signify unverified authorship rather than autograph status, exposing a $250,000 aggregate valuation to IRS deficiency challenges when paired with low acquisition prices.
+- **PROOF:** Vander Hook v. Commissioner, T.C. Memo 1977-347 (Docket No. 5179-76): five of six paintings donated to Pepperdine University were listed only as "attributed to" masters, leading to $1,061 (1972) and $1,574 (1973) IRS tax deficiencies. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-070` — fractional_art_gift_pricing (`PRIMARY`)
+- **DON'T:** NEVER base a donated fractional art interest's fair market value on an appraised face amount that exceeds the donor's cash acquisition cost by an order of magnitude.
+- **WHEN:** When a collector buys a fractional share in an art collection from a corporate entity and claims charitable deductions on near-term tax returns.
+- **WHY:** A 10x gap between actual arm's-length consideration ($1,200 paid) and purported bill-of-sale value ($12,000 slice of a $250,000 appraisal) provides direct market evidence contradicting the higher deduction and triggers IRS deficiency litigation.
+- **PROOF:** Vander Hook v. Commissioner, T.C. Memo 1977-347: Dennis M. Vander Hook paid Legal Dynamics, Inc. $1,200 on Feb. 17, 1972 for "$12,000 worth" of a $250,000 art collection and donated it to Pepperdine University, triggering 1972-1973 IRS deficiencies. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-071` — fractional_title_conveyancing (`PRIMARY`)
+- **DON'T:** DO NOT convey or accept fractional collection gifts phrased as a dollar-denominated slice of an appraised total instead of an explicit undivided percentage share.
+- **WHEN:** When drafting a bill of sale or deed of gift transferring partial ownership of multi-work paintings to a donor or university archive.
+- **WHY:** Defining ownership as "$12,000 worth" of an unverified "$250,000" collection ties the transferee's legal share to a disputed appraisal number, making the actual fractional ownership interest indeterminate once the underlying valuation is contested.
+- **PROOF:** Vander Hook v. Commissioner, 36 T.C.M. 1394 (1977): the February 17, 1972 Legal Dynamics, Inc. bill of sale conveyed "Twelve thousand dollars worth of that below-described art collection currently appraised at $250,000," precipitating Tax Court valuation litigation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-072` — collection_acquisition_cataloguing (`PRIMARY`)
+- **DON'T:** NEVER execute a museum or university art gift transfer whose bill of sale omits dimensions, dates, or titles and misspells attributed artists' names.
+- **WHEN:** When accessioning multi-painting collections or fractional interests from corporate intermediaries into university or museum holdings.
+- **WHY:** Missing physical identifiers (such as absent dimensions on Murillo, Brown, and Crespi works and no dates or title on Brown) plus misspelled names ("Francisko Zurbaran", "Guiseppi-Maria Crespi") prevent reliable object matching and undermine provenance and appraisal defense.
+- **PROOF:** Vander Hook v. Commissioner, T.C. Memo 1977-347: the 1972 bill of sale for paintings donated to Pepperdine University omitted dimensions for three works, omitted dates and title for H. Harris Brown, and misspelled Crespi and Zurbaran. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-073` — corporate_art_tax_shelter_intake (`PRIMARY`)
+- **DON'T:** DO NOT treat rapid corporate-to-donor-to-university fractional art pass-throughs occurring within the same tax year as routine charitable gift valuations.
+- **WHEN:** When a private corporation sells a fractional art interest to an individual who immediately donates that interest to a university in the same taxable year.
+- **WHY:** Same-year acquisition from a corporate seller followed by immediate charitable deduction claims on 1972-1973 returns concentrates IRS audit scrutiny on whether the intermediary sale and $250,000 appraisal were engineered to manufacture tax deductions.
+- **PROOF:** Vander Hook v. Commissioner, T.C. Memo 1977-347: petitioners acquired a fractional interest from Legal Dynamics, Inc. on February 17, 1972 and claimed deductions on their 1972 and 1973 returns for donating it to Pepperdine University, resulting in IRS deficiencies. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-074` — museum_demolition_loan_return (`PRIMARY`)
+- **DON'T:** NEVER retain third-party loaned artifacts in institutional custody when the contracted exhibition museum is razed or permanently closed.
+- **WHEN:** When a museum facility housing privately owned loans under an exhibition contract is scheduled for demolition or decommissioning.
+- **WHY:** Keeping loaned objects after razing the display venue extends strict bailee custody beyond the operational security of an active museum; without an active gallery, stored artifacts suffer unaccounted loss while the institution remains liable for full value.
+- **PROOF:** Mills v. State, Court of Claims of Illinois (Jan. 17, 1983, Opinion ID 8619365): after razing the State Fair Farm Museum in 1970, Illinois kept Marian Mills' 1966-loaned antique storm buggy in custody until it vanished in 1972, forcing the State to concede liability. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-075` — offsite_artifact_storage_security (`PRIMARY`)
+- **DON'T:** DO NOT relocate loaned museum artifacts into unspecialized agricultural, fairgrounds, or general utility outbuildings during facility transitions.
+- **WHEN:** When temporarily moving accessioned or loaned historical objects out of a decommissioned museum into secondary agency storage.
+- **WHY:** General-purpose outbuildings (such as fairgrounds barns) lack museum-grade access control, environmental monitoring, and dedicated custodial logs, allowing bulky historical artifacts to disappear undetected while leaving the agency legally liable.
+- **PROOF:** Mills v. State, Court of Claims of Illinois (Jan. 17, 1983, Opinion ID 8619365): Mrs. Mills' antique storm buggy was moved from the razed State Fair Farm Museum in 1970 to the Buffalo Barn on State Fair property, where it disappeared by 1972. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-076` — indefinite_bailment_loan_terms (`PRIMARY`)
+- **DON'T:** NEVER seek or grant open-ended lender permission to store a loaned exhibit "until the museum is rebuilt" without a fixed return deadline.
+- **WHEN:** When requesting a lender's consent to move a contracted display artifact into temporary storage pending uncertain capital reconstruction.
+- **WHY:** Tying bailment termination to an unscheduled rebuild creates an indefinite custodial obligation; if reconstruction stalls for years, institutional memory erodes, custody oversight decays, and the bailee bears full liability upon loss.
+- **PROOF:** Mills v. State, Court of Claims of Illinois (Jan. 17, 1983, Opinion ID 8619365): Illinois obtained permission in 1970 to store Marian Mills' buggy "until the museum was rebuilt," failed to rebuild or return it, lost it by 1972, and paid a $2,000 stipulated judgment in 1983. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-077` — offsite_collection_inventory_cadence (`PRIMARY`)
+- **DON'T:** NEVER allow off-site stored museum loans to go unverified across multi-year gaps without documented physical property inventories.
+- **WHEN:** When museum or agency-held artifacts are placed in auxiliary storage facilities outside daily curatorial visibility.
+- **WHY:** A seven-year gap between disappearance (1972) and inventory discovery (1979) eliminates any realistic chain-of-custody investigation or physical recovery, leaving the custodian unable to contest loss and forced to stipulate liability.
+- **PROOF:** Mills v. State, Court of Claims of Illinois (Jan. 17, 1983, Opinion ID 8619365): the loaned antique storm buggy disappeared from the Buffalo Barn in 1972, was only confirmed missing in a 1979 State Fair property inventory, and resulted in conceded State liability in 1983. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-078` — loan_agreement_preloss_valuation (`PRIMARY`)
+- **DON'T:** DO NOT execute incoming museum exhibition contracts or off-site storage extensions without a signed, contemporaneous pre-loss appraisal schedule.
+- **WHEN:** When contracting to display privately owned historical artifacts or extending custody during facility storage transitions.
+- **WHY:** Without a pre-agreed contract valuation established while the artifact is intact, a disappearance over a decade later forces the custodian and claimant to rely on retrospective post-loss estimates and negotiated Court of Claims stipulations.
+- **PROOF:** Mills v. State, Court of Claims of Illinois (Jan. 17, 1983, Opinion ID 8619365): under the 1966 State Fair Farm Museum display contract, after the buggy vanished in 1972, the State and Marian Mills had to reconstruct its $2,000.00 value in 1983 using two post-loss estimates attached to a joint stipulation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `ARCHIVE-001` — archaeological_documentation (`ENCYC`)
 - **DON'T:** DO NOT conflate archaeological provenience with provenance or omit three-dimensional findspot coordinates during excavation

@@ -1,15 +1,93 @@
-# Learning, Academia & Cognition (`62` constraints)
+# Learning, Academia & Cognition (`75` constraints)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (1)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (14)
 
 ### `PERF-001` — biomechanics_training (`PRIMARY`)
 - **DON'T:** DO NOT regress to knee push-ups when your knees collapse near the bottom of a full push-up.
 - **WHEN:** When knees buckle as the body approaches 0° (parallel to the floor) during standard floor push-ups.
 - **WHY:** At 0° horizontal alignment, upper and lower extremity weights act perpendicular to alignment, maximizing the gravitational moment at the knee and placing peak demand on the single-joint quadriceps (vastus lateralis, vastus medialis, vastus intermedius). Dropping to the knees removes this lever arm and bypasses knee-extensor recruitment entirely, whereas adjustable incline push-ups preserve posture and recruitment while scaling load.
 - **PROOF:** Biomechanical torque analysis showing peak knee moment occurs at 0° parallel alignment and explaining why knee push-ups circumnavigate vasti weakness instead of progressively loading it. ([source](https://fitness.stackexchange.com/a/42518))
+
+### `PERF-063` — title_iv_fund_misapplication (`PRIMARY`)
+- **DON'T:** NEVER assume that lacking specific intent to injure or defraud shields officers or managers from felony liability for misapplying Title IV student loan funds.
+- **WHEN:** When serving as an officer or management-firm executive overseeing Title IV-insured student loan disbursements under the Higher Education Act (20 U.S.C. § 1097(a)).
+- **WHY:** Under 20 U.S.C. § 1097(a), felony 'knowing and willfully' misapplication requires only proof of intentional conversion of loan funds to one's own use or a third party's use; specific intent to injure or defraud the United States or any other party is not an element of the offense.
+- **PROOF:** Bates v. United States, 522 U.S. 23 (1997) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-064` — accreditation_dispute_jurisdiction (`PRIMARY`)
+- **DON'T:** DO NOT file third-party claims or challenges against a programmatic accrediting body over loss of accreditation in state or District of Columbia local courts.
+- **WHEN:** When a higher-education institution loses programmatic accreditation (e.g., radiologic technology accreditation revoked by JRCERT) and seeks judicial relief against the accreditor.
+- **WHY:** Exclusive subject-matter jurisdiction over disputes between an educational institution and its accrediting agency regarding accreditation revocation is vested in the federal courts, forcing state or local trial courts to dismiss third-party complaints against the accreditor for lack of jurisdiction.
+- **PROOF:** Board of Trustees of the University of the District of Columbia v. The Joint Review Committee on Education in Radiologic Technology, No. 14-CV-752 (D.C. 2015) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-065` — nonprofit_conversion_tax_exemption (`PRIMARY`)
+- **DON'T:** DO NOT treat prior proprietary status or a lease with a founder-owned land company as automatically disqualifying a reorganized college from purely public charity property-tax exemption.
+- **WHEN:** When a private proprietary business or technical school reorganizes into a nonprofit college while leasing and renovating campus real estate owned by a company formed by its founders.
+- **WHY:** Even where a college evolved from a proprietary school with non-transferable credits and leased a heavily renovated building from its founders' land company (with third-party tenant renovations credited against rent), the reorganized institution can still legally qualify for realty tax-exempt status as a purely public charity.
+- **PROOF:** Point Park Junior College v. Board of Property Assessment (Pa. Commw. Ct. 1976) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-066` — title_iv_eligibility_rico_liability (`PRIMARY`)
+- **DON'T:** NEVER enroll students without a high school diploma or GED using Guaranteed Student Loans while misrepresenting eligibility compliance to the Department of Education.
+- **WHEN:** When operating trade schools whose students finance tuition through federal Guaranteed Student Loans (20 U.S.C. § 1077) without possessing a high school diploma or GED.
+- **WHY:** Because 20 U.S.C. § 1077 requires both school and student to satisfy eligibility rules, defrauding the DOE to obtain GSL funding is not too remote as a matter of law to satisfy RICO's 'by reason of' proximate cause requirement (18 U.S.C. § 1964(c)) for students saddled with tuition debt without promised training or placement, sending the class action past summary judgment to a jury.
+- **PROOF:** Rodriguez v. McKinney, 878 F. Supp. 744 (E.D. Pa. 1995) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-067` — academic_dismissal_litigation (`PRIMARY`)
+- **DON'T:** DO NOT expect a student's fraud or breach-of-contract jury award over an academic GPA dismissal and denied readmission to survive without legally sufficient evidentiary proof.
+- **WHEN:** When a student dismissed for failing to maintain a minimum GPA is denied readmission and obtains a jury verdict for fraud or breach of contract against a professional school.
+- **WHY:** Even where a jury awards money damages ($12,000) on fraud and breach-of-contract counts following academic dismissal, the trial court will set aside the verdict as against the weight of the evidence—and appellate review will affirm—when established facts and reasonable inferences fail to sustain the plaintiff's burden of proof.
+- **PROOF:** Gold v. University of Bridgeport School of Law (Conn. App. Ct. 1989) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-068` — student_loan_citizenship_fraud (`PRIMARY`)
+- **DON'T:** NEVER misstate U.S. citizenship on government-guaranteed student loan applications under the assumption that avoiding false-citizenship prosecution prevents felony conviction.
+- **WHEN:** When an applicant who is not a U.S. citizen, national, or qualifying resident alien completes federal guaranteed student loan applications restricted to those statuses.
+- **WHY:** Even if a trial court grants acquittal on 18 U.S.C. § 911 charges for falsely representing U.S. citizenship, incorrectly identifying as a U.S. citizen on guaranteed student loan applications independently supports a felony jury conviction under 18 U.S.C. § 1001 for knowingly and willfully falsifying a material fact within federal agency jurisdiction.
+- **PROOF:** United States v. Atiyeh A. Salem, 762 F.2d 1013 (6th Cir. 1985) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-069` — title_iv_rulemaking_evidence (`PRIMARY`)
+- **DON'T:** NEVER rely on unsubstantiated assertions in a supplemented regulatory preamble to defend Department of Education Title IV rules following a judicial remand.
+- **WHEN:** When the D.C. Circuit remands Department of Education Title IV regulations (such as compensation rules governing for-profit colleges) for a reasoned explanation.
+- **WHY:** Supplementing a regulatory preamble on remand without supporting the Title IV restrictions with actual record evidence and substantiated assertions fails judicial review under the reasoned-explanation mandate, resulting in summary judgment against the Department of Education.
+- **PROOF:** Association of Private Sector Colleges and Universities v. Duncan, No. 14-277 (D.D.C. 2014) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-070` — higher_ed_tax_exemption (`PRIMARY`)
+- **DON'T:** DO NOT challenge a higher education facility authority's statutory property-tax exemption on the ground that housing summer camp youths breaches an implied exclusive-use condition.
+- **WHEN:** When a dormitory-like facility owned by a Texas higher education facility authority houses non-college kids and teens attending university-sponsored summer instructional camps under a categorically worded exemption statute.
+- **WHY:** Where the property-tax exemption statute is drafted categorically without conditional use restrictions, allowing summer campers in otherwise vacant rooms violates no statutory condition, so an appraisal district's implied exclusive-use forfeiture argument fails as a matter of law.
+- **PROOF:** Texas Student Housing Authority v. Brazos County Appraisal District and Appraisal Review Board for Brazos County Appraisal District, No. 13-0593 (Tex. Apr. 24, 2015) (Willett, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-071` — degree_conferral_deception (`PRIMARY`)
+- **DON'T:** NEVER offer, advertise, or sell Ph.D. or honorary degrees to New York residents conditioned only on a monetary contribution without formal academic entrance requirements.
+- **WHEN:** When an unaccredited entity recruits recipients from biographical directories such as 'Who's Who of American Women' and solicits New York members of the public for degrees.
+- **WHY:** Selling or offering Ph.D. and honorary degrees without formal entrance requirements—requiring only a $100 or more contribution—constitutes deceptive acts and practices under New York General Business Law § 349, empowering the New York Attorney General to seek an injunction barring conferral, advertising, and sales.
+- **PROOF:** State v. Colorado State Christian College of the Church of the Inner Power, Inc. (N.Y. Sup. Ct. June 5, 1973) (Asch, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-072` — unaccredited_institution_branding (`PRIMARY`)
+- **DON'T:** DO NOT represent an organization as a 'college' in letters, brochures, advertisements, or degrees sent to New York residents without competent faculty, library facilities, resident students, or an accredited curriculum.
+- **WHEN:** When an organization lacking trained faculty, educational facilities, resident students, and official accreditation addresses promotional materials or degree certificates to members of the public in New York.
+- **WHY:** Operating without faculty trained to teach accredited courses, library or educational facilities, resident students, or an officially recognized accredited curriculum disqualifies the entity as a college or institution of higher learning and triggers NY General Business Law § 349 injunctive action to bar use of the 'college' designation.
+- **PROOF:** State v. Colorado State Christian College of the Church of the Inner Power, Inc. (N.Y. Sup. Ct. June 5, 1973) (Asch, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-073` — tax_deductible_degree_solicitation (`PRIMARY`)
+- **DON'T:** DO NOT frame a mandatory $100-or-more application payment for an unaccredited honorary or academic degree as a 'tax deductible' contribution to avoid state consumer-protection liability.
+- **WHEN:** When an unaccredited organization solicits New York residents for honorary or Ph.D. degree applications accompanied by a minimum monetary contribution claimed to be tax deductible.
+- **WHY:** Labeling the required $100+ application fee as a tax-deductible contribution does not insulate an unaccredited degree-selling operation from New York Attorney General enforcement under General Business Law § 349 for deceptive acts and practices.
+- **PROOF:** State v. Colorado State Christian College of the Church of the Inner Power, Inc. (N.Y. Sup. Ct. June 5, 1973) (Asch, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-074` — interstate_diploma_mill_jurisdiction (`PRIMARY`)
+- **DON'T:** NEVER assume out-of-state operation from a P.O. drawer or affiliation with a church insulates degree solicitations and 'college' brochures mailed into New York from NY Attorney General enforcement.
+- **WHEN:** When an out-of-state church-affiliated entity operating from a remote address (such as a Colorado log cabin P.O. drawer) mails degree offers or 'college' writings to New York residents.
+- **WHY:** Directing deceptive degree offers, sales, or 'college' representations to any member of the public in New York subjects the out-of-state religious entity to an injunction suit by the New York Attorney General in New York Supreme Court under General Business Law § 349.
+- **PROOF:** State v. Colorado State Christian College of the Church of the Inner Power, Inc. (N.Y. Sup. Ct. June 5, 1973) (Asch, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-075` — student_loan_bankruptcy_discharge (`PRIMARY`)
+- **DON'T:** DO NOT expect law school student loans to be discharged under the former seven-year version of 11 U.S.C. § 523(a)(8) unless the loans first became due more than seven years pre-petition or repayment imposes undue hardship.
+- **WHEN:** When a debtor seeks bankruptcy discharge of law school student loans in an adversary proceeding governed by the prior seven-year statutory lookback under 11 U.S.C. § 523(a)(8).
+- **WHY:** Failing to prove both or either statutory exception—that the loans first became due more than seven years before the bankruptcy petition date or that repayment imposes an undue hardship—results in final nondischargeability orders, which in Woodcock withstood three Tenth Circuit appeals and two U.S. Supreme Court certiorari petitions.
+- **PROOF:** Woodcock v. United States Ex Rel. Department of Education (In re Woodcock), 315 B.R. 487 (Bankr. W.D. Mo. 2004) (Dow, Bankr. J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ## Tier A — Empirical Failure Modes & Postmortems (17)
 

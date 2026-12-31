@@ -1,9 +1,9 @@
-# Networking, BGP, DNS, TCP & RF (`78` constraints)
+# Networking, BGP, DNS, TCP & RF (`112` constraints)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
 
 ### `NET-001` — 5g_fuzz_testing (`PRIMARY`)
 - **DON'T:** Do NOT apply the same identifier-mutation strategy to both integrity-vulnerable and confidentiality-vulnerable protocol identifiers during 5G RRC fuzzing.
@@ -130,6 +130,90 @@
 - **WHEN:** Modifying outbound or inbound BGP route-maps on Cisco IOS to tag prefixes that may already carry existing BGP communities.
 - **WHY:** Without the 'additive' keyword, Cisco's 'set community' action silently replaces and strips all pre-existing communities on the prefix instead of appending the new one, breaking downstream or upstream community-driven traffic engineering and policy signaling.
 - **PROOF:** Cisco IOS route-map 'set community' overwrite pitfall in NetworkEngineering.SE 'Cisco BGP - see communities on advertised-routes?' ([source](https://networkengineering.stackexchange.com/questions/5433/cisco-bgp-see-communities-on-advertised-routes))
+
+### `NET-079` — http_proxy_header_parsing (`PRIMARY`)
+- **DON'T:** DO NOT match HTTP framing headers via substring search or pass unneutralized CR/LF bytes into outgoing headers.
+- **WHEN:** In HTTP proxies, gateways, or servers forwarding agent-supplied header names, values, URIs, or status reasons.
+- **WHY:** Substring matching misparses framing headers and unescaped CRLF sequences terminate headers early, splitting requests/responses and poisoning downstream caches.
+- **PROOF:** CWE-113; CVE-2020-15811 (proxy Transfer-Encoding substring search causing request splitting), CVE-2021-41084, CVE-2018-12116. ([source](https://cwe.mitre.org/data/definitions/113.html))
+
+### `NET-080` — noc_fabric_isolation (`PRIMARY`)
+- **DON'T:** NEVER share unpartitioned Network-on-Chip fabric queues or internal bus resources across trusted and untrusted agents.
+- **WHEN:** When designing on-chip interconnect topologies serving mixed-trust hardware cores or tenants.
+- **WHY:** Contention on shared buffers and arbitration paths creates cross-domain timing side channels and allows untrusted traffic to starve trusted agents into denial of service.
+- **PROOF:** CWE-1331; CVE-2021-33096 (improper isolation of shared NoC resource leading to denial of service). ([source](https://cwe.mitre.org/data/definitions/1331.html))
+
+### `NET-081` — auth_replay_protection (`PRIMARY`)
+- **DON'T:** DO NOT authenticate network clients using static password digests or unsalted hashes transmitted without per-session freshness.
+- **WHEN:** When authenticating peers over sniffable network links or stateless request-response protocols.
+- **WHY:** Passive observers capturing valid credentials or MD5 digests can replay the exact token to gain unauthorized access without knowing the underlying secret.
+- **PROOF:** CWE-294; CVE-2005-3435 (MD5 hash match authentication vulnerable to replay), CVE-2007-4961. ([source](https://cwe.mitre.org/data/definitions/294.html))
+
+### `NET-082` — challenge_response_reflection (`PRIMARY`)
+- **DON'T:** NEVER accept challenge-response nonces in an authentication protocol without binding directionality and session identity.
+- **WHEN:** When implementing bidirectional or web challenge-response authentication over untrusted networks.
+- **WHY:** Echoing or reusing server-issued nonces allows an attacker to reflect challenges back to the target or replay responses to impersonate a trusted peer.
+- **PROOF:** CWE-301; CVE-2024-11022 (web server challenge/response nonce inclusion enabling replay), CVE-2005-3435. ([source](https://cwe.mitre.org/data/definitions/301.html))
+
+### `NET-083` — industrial_protocol_ecb_crypto (`PRIMARY`)
+- **DON'T:** DO NOT support legacy ECB-mode ciphers like TEA or weak password hashes in SCADA, PLC, or telemetry protocols.
+- **WHEN:** When maintaining backward compatibility or encryption modes in industrial control and telemetry links.
+- **WHY:** ECB mode leaks plaintext structural patterns across identical blocks and provides no integrity protection, while weak hashes allow offline credential recovery.
+- **PROOF:** CWE-327; CVE-2022-30273 (SCADA protocol legacy TEA-ECB mode leaking patterns without integrity), CVE-2022-30320. ([source](https://cwe.mitre.org/data/definitions/327.html))
+
+### `NET-084` — protocol_prng_predictability (`PRIMARY`)
+- **DON'T:** DO NOT derive protocol secrets, nonces, or auth tokens from observable timestamps or non-cryptographic PRNGs.
+- **WHEN:** When generating session identifiers, cryptographic challenges, or network tokens exposed to external callers.
+- **WHY:** Attackers observing system clocks or sampling small PRNG outputs can reconstruct internal generator state and predict future protocol tokens.
+- **PROOF:** CWE-341; CVE-2024-48445 (predictable timestamp in auth), CVE-2001-1141 (PRNG state recovery from small outputs). ([source](https://cwe.mitre.org/data/definitions/341.html))
+
+### `NET-085` — reverse_dns_trust_boundary (`PRIMARY`)
+- **DON'T:** NEVER make access-control or authentication decisions from a single reverse DNS PTR lookup without forward verification.
+- **WHEN:** When authorizing incoming network connections by resolved hostname instead of cryptographic identity.
+- **WHY:** An attacker controlling their IP block's reverse DNS zone can return an arbitrary trusted PTR hostname unless a forward A/AAAA lookup confirms the IP matches.
+- **PROOF:** CWE-350; CVE-2001-1488 (missing double-reverse lookup), CVE-2001-1500, CVE-2000-1221 (authentication bypass via spoofed reverse DNS). ([source](https://cwe.mitre.org/data/definitions/350.html))
+
+### `NET-086` — mesh_protocol_integrity (`PRIMARY`)
+- **DON'T:** DO NOT deploy encryption or packet framing in mesh or wireless protocols without end-to-end cryptographic integrity verification.
+- **WHEN:** When transmitting control or payload messages across multi-hop mesh networks or untrusted links.
+- **WHY:** Confidentiality primitives without message authentication codes or checksums let intermediate nodes or RF attackers silently alter ciphertext and corrupt delivered messages.
+- **PROOF:** CWE-353; CVE-2025-32890 (mesh device using cryptography without integrity checking, enabling message modification). ([source](https://cwe.mitre.org/data/definitions/353.html))
+
+### `NET-087` — x509_basic_constraints_check (`PRIMARY`)
+- **DON'T:** NEVER omit X.509 Basic Constraints validation when verifying intermediate or leaf certificates in a TLS trust chain.
+- **WHEN:** When implementing or customizing X.509 certificate chain verification for TLS or PKI clients.
+- **WHY:** Skipping the CA flag check allows an end-entity leaf certificate signed by a trusted CA to sign arbitrary forged leaf certificates and impersonate any host.
+- **PROOF:** CWE-358; CVE-2002-0862, CVE-2002-0970, CVE-2002-1407 (browsers omitting Basic Constraints check, enabling certificate spoofing). ([source](https://cwe.mitre.org/data/definitions/358.html))
+
+### `NET-088` — stateless_network_amplification (`PRIMARY`)
+- **DON'T:** DO NOT emit unthrottled or oversized responses to unauthenticated stateless datagrams or broadcast requests.
+- **WHEN:** When handling connectionless UDP/ICMP protocols, DNS queries, or malformed datagram error replies.
+- **WHY:** Because source IPs in connectionless packets are easily spoofed, asymmetric response-to-request byte ratios turn the node into a traffic amplifier against victims.
+- **PROOF:** CWE-406; CVE-1999-0513 (Smurf ICMP broadcast), CVE-1999-1379 (spoofed DNS amplification), CVE-2000-0041. ([source](https://cwe.mitre.org/data/definitions/406.html))
+
+### `NET-089` — unvalidated_proxy_forwarding (`PRIMARY`)
+- **DON'T:** NEVER forward client-supplied destination IP addresses or ports without binding them to the authenticated session origin.
+- **WHEN:** When a protocol server or mapper opens outbound connections or relays requests on a peer's behalf.
+- **WHY:** Unvalidated third-party targets let attackers bounce traffic or port-scan internal networks while masking the true origin behind the server's trusted IP.
+- **PROOF:** CWE-441; CVE-1999-0017 (FTP bounce via PORT), CVE-1999-0168 (RPC portmapper), CVE-2005-0315 (FTP PORT IP mismatch). ([source](https://cwe.mitre.org/data/definitions/441.html))
+
+### `NET-090` — http_proxy_desync_smuggling (`PRIMARY`)
+- **DON'T:** DO NOT forward ambiguous HTTP messages containing duplicate framing headers, bare LF endings, or version mismatches.
+- **WHEN:** When an HTTP proxy, WAF, or TLS terminator sits in front of downstream HTTP/1.0 or HTTP/1.1 servers.
+- **WHY:** Parser discrepancies on duplicate Transfer-Encoding headers or non-standard line endings cause front-end and back-end boundaries to desynchronize, enabling request/response smuggling.
+- **PROOF:** CWE-444; CVE-2022-24766 (TLS proxy with HTTP/1.0 smuggling), CVE-2021-37147 (bare LF smuggling), CVE-2020-8287. ([source](https://cwe.mitre.org/data/definitions/444.html))
+
+### `NET-091` — crypto_padding_validation (`PRIMARY`)
+- **DON'T:** DO NOT strip or ignore malformed cryptographic padding when verifying signatures under standardized PKCS specifications.
+- **WHEN:** When implementing or invoking asymmetric signature verification routines in protocol stacks.
+- **WHY:** Improperly removing padding bytes outside strict specification bounds weakens structural validation and allows attackers to craft forged signatures that still verify.
+- **PROOF:** CWE-573; CVE-2006-7140 and CVE-2006-4339 (cryptographic signature verification improperly removing padding, allowing forged signatures). ([source](https://cwe.mitre.org/data/definitions/573.html))
+
+### `NET-092` — protocol_downgrade_negotiation (`PRIMARY`)
+- **DON'T:** DO NOT allow peer-controlled protocol negotiation to select weak ciphers or legacy versions below policy minimum.
+- **WHEN:** When performing TLS/cryptographic cipher-suite negotiation or protocol version handshakes.
+- **WHY:** Misprioritized cipher lists, missing downgrade checks, or optional verification steps allow active MitM attackers to force peers onto broken primitives.
+- **PROOF:** CWE-757; CVE-2006-4302 (older version selection), CVE-2006-4407 (weak cipher prioritization), CVE-2005-2969 (SSL/TLS downgrade). ([source](https://cwe.mitre.org/data/definitions/757.html))
 
 ### `NET-004` — bgp_dns_routing (`ENCYC`)
 - **DON'T:** NEVER self-host all authoritative DNS nameservers exclusively behind your own BGP-announced IP prefixes without independent out-of-band reachability.
@@ -281,7 +365,7 @@
 - **WHY:** Mismatched packet sizes, data rates, or unsynchronized timing cause the second sender's data transmission to overlap with the returning CTS or ACK window, preventing the first sender from hearing its CTS or link-layer ACK.
 - **PROOF:** IEEE 802.11 RTS/CTS exposed-node synchronization, packet-size, and data-rate equality boundary. ([source](https://en.wikipedia.org/wiki/Exposed_node_problem))
 
-## Tier A — Empirical Failure Modes & Postmortems (32)
+## Tier A — Empirical Failure Modes & Postmortems (52)
 
 ### `NET-048` — ca_issuance_bgp_hijack_lockdown (`PRIMARY`)
 - **DON'T:** DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking.
@@ -426,6 +510,126 @@
 - **WHEN:** When originating IPv4 prefixes into eBGP sessions destined for the global Internet full-view routing table.
 - **WHY:** Most transit operators filter IPv4 BGP updates more specific than /24 to preserve the size of the full DFZ routing view, resulting in silent drops and loss of global reachability for /25 through /32 announcements.
 - **PROOF:** StackExchange Network Engineering topic 'What is the maximum prefix size routed in the IPv6 Internet?' contrasting IPv4 operator practice of filtering BGP updates longer than /24. ([source](https://networkengineering.stackexchange.com/questions/571/what-is-the-maximum-prefix-size-routed-in-the-ipv6-internet))
+
+### `NET-093` — edge_error_response_formatting (`PRIMARY`)
+- **DON'T:** DO NOT expose Envoy directly as a public-facing JSON API edge proxy without configuring custom HTTP error-response generation
+- **WHEN:** When deploying Envoy as an external edge proxy in front of public-facing JSON or structured-schema APIs that generate 503s
+- **WHY:** Envoy emits plain-text generic bodies such as 'Service Unavailable' on proxy-generated 503 responses instead of structured JSON error payloads, breaking downstream API client parsers unless custom error-response handling is added or another proxy like HAProxy is placed in front.
+- **PROOF:** envoyproxy/envoy#1178: Operator had to front Envoy with HAProxy (errorfile 503 /etc/haproxy/503.json) because Envoy returned generic 'Service Unavailable' bodies instead of API-formatted JSON errors. ([source](https://github.com/envoyproxy/envoy/issues/1178))
+
+### `NET-094` — proxy_extension_runtimes (`PRIMARY`)
+- **DON'T:** DO NOT choose Envoy WASM L7 filters when you need low-overhead request-path throughput or direct reuse of existing GoLang SDKs
+- **WHEN:** When extending Envoy HTTP/2 or gRPC L7 filters in a service mesh while integrating Go-based components such as Dapr SDKs
+- **WHY:** Envoy's WASM extension runtime incurs large performance loss due to experimental-stage execution and memory-copy overhead, cannot directly reuse existing GoLang SDKs, and forces developers to rewrite and transform network I/O against the WASM ABI.
+- **PROOF:** envoyproxy/envoy#15152: L7 extension benchmark comparison notes WASM suffers large performance loss, cannot reuse existing GoLang SDKs, and requires transforming network I/O. ([source](https://github.com/envoyproxy/envoy/issues/15152))
+
+### `NET-095` — proxy_extension_runtimes (`PRIMARY`)
+- **DON'T:** DO NOT deploy CGO-bridged GoLang L7 extensions inside Envoy when strict sandbox isolation or predictable C++-level tail latency is mandatory
+- **WHEN:** When running untrusted third-party filter logic or latency-sensitive C++ Envoy data-plane workers with embedded GoLang HTTP filters
+- **WHY:** Unlike WASM sandboxes, an embedded CGO GoLang filter shares process isolation boundaries less strictly with the Envoy C++ host and embeds the Go runtime inside the worker path, introducing Go runtime overhead and memory/execution coupling.
+- **PROOF:** envoyproxy/envoy#15152: Architecture trade-off table documents that GoLang CGO extensions have weaker isolation than WASM and introduce Go runtime performance overhead. ([source](https://github.com/envoyproxy/envoy/issues/15152))
+
+### `NET-096` — proxy_cross_compilation (`PRIMARY`)
+- **DON'T:** DO NOT rely on Envoy's default Bazel build pipeline out-of-the-box to compile Envoy binaries on ARM edge or embedded targets
+- **WHEN:** When building Envoy binaries or container images for ARM architectures (such as Raspberry Pi) where official ARM images are absent
+- **WHY:** Repeated attempts to build Envoy on ARM using the standard Bazel workflow fail without architecture-specific build fixes, requiring a custom CMake build configuration paired with an ARM cross-compiler toolchain instead.
+- **PROOF:** envoyproxy/envoy#1861 (referencing #1781 and PR #1795): Team failed repeatedly with Bazel on ARM; working ARM build required custom CMake and a Pi cross-compiler. ([source](https://github.com/envoyproxy/envoy/issues/1861))
+
+### `NET-097` — udp_proxy_session_lifecycle (`PRIMARY`)
+- **DON'T:** DO NOT allocate and destroy a UDP proxy connection state object on every individual incoming datagram
+- **WHEN:** When implementing or configuring an L4 UDP proxy listener and session manager handling multi-datagram flows
+- **WHY:** Creating and tearing down connection state objects per datagram wastes CPU and allocator overhead on stateless packets; instead, UDP sessions must be retained across packets and reaped via a keepalive-style inactivity expiry timer.
+- **PROOF:** envoyproxy/envoy#492: UDP proxying design explicitly rejects per-packet connection object creation/destruction in favor of keepalive-style inactivity timer expiry. ([source](https://github.com/envoyproxy/envoy/issues/492))
+
+### `NET-098` — udp_datagram_forwarding (`PRIMARY`)
+- **DON'T:** DO NOT reuse stream-hardcoded TCP connection classes or accumulate stream buffers when proxying UDP datagrams
+- **WHEN:** When adapting a TCP-oriented proxy connection layer (such as Envoy's ClientConnectionImpl) to forward UDP traffic
+- **WHY:** Hardcoding socket types to Stream (as in ClientConnectionImpl) breaks connectionless datagram framing; UDP payloads should be bounded to at most one MTU (per RFC 791 and RFC 2460) and forwarded immediately without stream buffering.
+- **PROOF:** envoyproxy/envoy#492: ClientConnectionImpl hardcoded Stream sockets; UDP design fixes datagram size to <= 1 MTU (RFC 791, RFC 2460) without buffering data. ([source](https://github.com/envoyproxy/envoy/issues/492))
+
+### `NET-099` — udp_session_affinity (`PRIMARY`)
+- **DON'T:** DO NOT forward UDP datagrams with source port 0 or break symmetric 4-tuple mapping across upstream endpoints
+- **WHEN:** When routing UDP packets through a stateful proxy session manager serving bidirectional or flow-affine upstream hosts
+- **WHY:** Source port 0 is invalid for reply/session state and should be dropped, while failing to pin packets sharing the same (src_ip, src_port) to the same (dst_ip, dst_port) breaks UDP session affinity and corrupts multi-packet flows.
+- **PROOF:** envoyproxy/envoy#492: UDP proxy spec mandates dropping source port 0 packets and maintaining session affinity from same (src ip, src port) to same (dst ip, dst port). ([source](https://github.com/envoyproxy/envoy/issues/492))
+
+### `NET-100` — upstream_connection_termination (`PRIMARY`)
+- **DON'T:** DO NOT assume enabling TCP keep-alives or tuning/disabling Envoy idle timeouts will resolve intermittent 503 UC connection_termination errors
+- **WHEN:** When an xDS-configured Envoy edge proxy (v1.16/v1.17) emits sporadic 503 UC (upstream_reset_before_response_started{connection_termination}) under heavy continuous traffic
+- **WHY:** On busy clusters receiving constant request volume, upstream connections are not sitting idle; disabling idle timeouts or enabling TCP keep-alives has zero effect when upstream resets occur mid-request before response headers start (~1-2 per 100,000 requests).
+- **PROOF:** envoyproxy/envoy#14981: Production Envoy v1.16/v1.17 edge fleet hit 1-2 per 100,000 503 UC responses on high-traffic clusters despite TCP keep-alives and disabled idle timeouts. ([source](https://github.com/envoyproxy/envoy/issues/14981))
+
+### `NET-101` — database_connection_pooling (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on per-client-instance connection pooling directly against PostgreSQL without an intermediate L7 PostgreSQL-aware proxy/pooler
+- **WHEN:** When scaling distributed application clients that each maintain direct connection pools to a shared PostgreSQL primary
+- **WHY:** Independent client-side pools multiply open backend sessions across instances, exhausting PostgreSQL's connection slots and triggering 'FATAL: remaining connection slots are reserved for non-replication superuser connections' unless fronted by a pooler like PgBouncer or pgpool.
+- **PROOF:** envoyproxy/envoy#2861: Direct client-side pooling triggers PostgreSQL 'FATAL: remaining connection slots are reserved for non-replication superuser connections', motivating PgBouncer/pgpool-style proxy pooling. ([source](https://github.com/envoyproxy/envoy/issues/2861))
+
+### `NET-102` — consistent_hash_traffic_splitting (`PRIMARY`)
+- **DON'T:** DO NOT combine weighted cluster traffic splitting with endpoint-only HashPolicy if session affinity must hold across weighted splits
+- **WHEN:** When routing with route.RouteAction.HashPolicy across multiple weighted upstream clusters using Ring Hash or Maglev load balancing
+- **WHY:** Consistent hashing only at the endpoint tier cannot preserve affinity if cluster selection itself is non-deterministic; Ring Hash or Maglev must be applied twice—first to deterministically pick the weighted cluster by weight, then to pick the endpoint.
+- **PROOF:** envoyproxy/envoy#8167: Preserving session affinity during weighted traffic splitting with route.RouteAction.HashPolicy requires applying Ring Hash/Maglev twice (weighted cluster selection, then endpoint selection). ([source](https://github.com/envoyproxy/envoy/issues/8167))
+
+### `NET-103` — http_connect_tunneling (`PRIMARY`)
+- **DON'T:** DO NOT keep the HTTP/1.1 codec active or use origin-form URI parsing after accepting a downstream HTTP CONNECT request
+- **WHEN:** When an L7 HTTP proxy listener terminates a client CONNECT request to tunnel TCP/TLS traffic to an upstream host
+- **WHY:** HTTP CONNECT uses an authority-form request target rather than a standard path and becomes an opaque byte stream once established; the codec must parse the CONNECT authority and downgrade the connection to raw L4 passthrough immediately after sending 200.
+- **PROOF:** envoyproxy/envoy#1451: Downstream CONNECT requires updating the codec to parse CONNECT authority and downgrading to L4 after issuing 200 (analogous to WsHandlerImpl). ([source](https://github.com/envoyproxy/envoy/issues/1451))
+
+### `NET-104` — http_connect_tunneling (`PRIMARY`)
+- **DON'T:** DO NOT forward upstream application or TLS payload bytes before completing the HTTP CONNECT exchange on proxy-tunneled upstream connections
+- **WHEN:** When an L4/L7 proxy initiates an outbound upstream connection through an intermediate HTTP proxy (http_proxy) using CONNECT
+- **WHY:** Sending raw upstream protocol traffic before the intermediate proxy processes the CONNECT request and opens the tunnel corrupts the HTTP framing expected by the upstream proxy and fails connection establishment.
+- **PROOF:** envoyproxy/envoy#1451: Upstream 'use connect' design requires initiating every upstream connection with a CONNECT request exchange before forwarding any remaining traffic. ([source](https://github.com/envoyproxy/envoy/issues/1451))
+
+### `NET-105` — tls_sni_certificate_reload (`PRIMARY`)
+- **DON'T:** DO NOT configure server-side TLS contexts with only a single static certificate/key file pair in multi-domain or live-rotation environments
+- **WHEN:** When terminating TLS for multiple virtual hostnames (SNI) or rotating certificates without dropping connections via process restarts
+- **WHY:** A TLS context restricted to one cert/key pair cannot serve multiple SNI domains on a shared listener and forces full proxy process restarts whenever certificates are added or updated, causing unnecessary connection disruption.
+- **PROOF:** envoyproxy/envoy#95: Single certificate/key pair TLS context blocked multi-certificate SNI deployments and required restarts to add or update certificates. ([source](https://github.com/envoyproxy/envoy/issues/95))
+
+### `NET-106` — egress_proxy_routing (`PRIMARY`)
+- **DON'T:** NEVER configure an Envoy cluster with type ORIGINAL_DST and lb_policy ORIGINAL_DST_LB expecting http_connection_manager to route outbound HTTP traffic by the :authority header.
+- **WHEN:** When deploying Envoy as a generic outbound HTTP egress proxy where destination selection is expected from the request's :authority header.
+- **WHY:** ORIGINAL_DST operates at the IP/iptables level to forward to the original socket destination rather than reading HTTP :authority headers, so http_connection_manager routes cannot dynamically route arbitrary hostnames through ORIGINAL_DST_LB.
+- **PROOF:** GitHub issue envoyproxy/envoy#1606 ("Support generic outbound proxy") documenting that ORIGINAL_DST operates at the IP/iptables level and cannot select cluster destinations from :authority. ([source](https://github.com/envoyproxy/envoy/issues/1606))
+
+### `NET-107` — egress_dns_resolution (`PRIMARY`)
+- **DON'T:** NEVER design an Envoy egress proxy topology that depends on Envoy synchronously resolving DNS in the HTTP request forwarding path.
+- **WHEN:** When backend processes behind Envoy lack direct network/DNS access and rely on Envoy to resolve arbitrary outbound hostnames per request.
+- **WHY:** Envoy enforces the invariant that it never synchronously resolves DNS in the forwarding path, leaving un-resolved dynamic hostnames unroutable unless handled via IP-level ORIGINAL_DST forwarding or pre-configured clusters.
+- **PROOF:** GitHub issue envoyproxy/envoy#1606 citing Envoy's documented behavior: "Envoy never synchronously resolves DNS in the forwarding path". ([source](https://github.com/envoyproxy/envoy/issues/1606))
+
+### `NET-108` — dynamic_cluster_routing (`PRIMARY`)
+- **DON'T:** DO NOT rely on RouteAction::cluster_header to route generic outbound proxy traffic to arbitrary hostnames without dynamically provisioning a cluster per host.
+- **WHEN:** When configuring http_connection_manager to route egress requests based on a request header across arbitrary external destinations.
+- **WHY:** RouteAction::cluster_header only selects among existing named Envoy clusters and cannot plumb an arbitrary hostname down to cluster endpoint selection unless each hostname dynamically generates its own Envoy cluster.
+- **PROOF:** GitHub issue envoyproxy/envoy#1606 analyzing RouteAction::cluster_header limitations for generic outbound proxying. ([source](https://github.com/envoyproxy/envoy/issues/1606))
+
+### `NET-109` — latency_aware_load_balancing (`PRIMARY`)
+- **DON'T:** DO NOT assume Envoy's least-request or least-loaded load balancing accounts for upstream response latency or cross-zone round-trip time differences.
+- **WHEN:** When routing across distributed multi-zone upstreams where some paths traverse intermediate load balancers and endpoint latencies vary significantly.
+- **WHY:** Envoy lacks Peak EWMA latency-aware load balancing, so least-request selection ignores heterogeneous network RTT and target processing latencies, failing to automatically prefer closer targets and degrading p99 latency.
+- **PROOF:** GitHub issue envoyproxy/envoy#20907 ("Peak EWMA load balancing") documenting that Envoy's least-request LB ignores target latency across multi-zone topologies. ([source](https://github.com/envoyproxy/envoy/issues/20907))
+
+### `NET-110` — http_protocol_versioning (`PRIMARY`)
+- **DON'T:** NEVER place Envoy directly in front of legacy HTTP/1.0-only clients expecting default HTTP/1.0 request acceptance without protocol upgrade handling.
+- **WHEN:** When ancient or non-upgradable HTTP clients send raw HTTP/1.0 requests (such as GET / HTTP/1.0) to an Envoy HTTP listener.
+- **WHY:** Envoy rejects the HTTP/1.0 request by responding with HTTP/1.1 426 Upgrade Required (x-envoy-protocol-version: HTTP/1.1, content-length: 0), causing legacy clients that cannot upgrade to HTTP/1.1 to fail.
+- **PROOF:** GitHub issue envoyproxy/envoy#170 ("Support for HTTP/1.0") showing Envoy returning HTTP/1.1 426 Upgrade Required with x-envoy-protocol-version: HTTP/1.1 and content-length: 0 to GET / HTTP/1.0. ([source](https://github.com/envoyproxy/envoy/issues/170))
+
+### `NET-111` — upstream_error_serialization (`PRIMARY`)
+- **DON'T:** DO NOT expose raw Envoy upstream connection-failure or circuit-breaker error responses directly to API clients that strictly parse JSON payloads.
+- **WHEN:** When an upstream service trips a circuit breaker or suffers a connection failure or reset before response headers arrive.
+- **WHY:** Envoy emits a plain-text error string ("upstream connect error or disconnect/reset before headers. reset reason: connection failure") instead of valid JSON (such as []), causing strict client JSON parsers to fail.
+- **PROOF:** GitHub issue envoyproxy/envoy#5998 documenting JSON client breakage from Envoy's plain-text body "upstream connect error or disconnect/reset before headers. reset reason: connection failure". ([source](https://github.com/envoyproxy/envoy/issues/5998))
+
+### `NET-112` — lua_http_filter_body_mutation (`PRIMARY`)
+- **DON'T:** DO NOT configure an envoy.lua HTTP response filter expecting response_handle:body():set(...) to rewrite non-200 or upstream-failure response bodies.
+- **WHEN:** When attempting to use inline Lua scripts inside envoy.http_connection_manager to substitute fallback JSON bodies on non-200 responses.
+- **WHY:** Envoy's Lua HTTP filter lacks support for setting or overwriting response body contents via response_handle:body():set(...), leaving fallback error-body rewriting unimplemented in Lua and letting raw upstream error text pass through.
+- **PROOF:** GitHub issue envoyproxy/envoy#5998 requesting response_handle:body():set('[]') capability in envoy.lua because setting response body contents in Lua was unsupported. ([source](https://github.com/envoyproxy/envoy/issues/5998))
 
 ### `NET-040` — audio_signal_processing (`ENCYC`)
 - **DON'T:** DO NOT apply equal percentage distortion limits to Intermodulation Distortion (IMD) and Total Harmonic Distortion (THD) in human-facing audio paths.
