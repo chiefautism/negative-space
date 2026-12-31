@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`202` distilled walls · `20` Diamond S3)
+# AI, Machine Learning & Data Science (`211` distilled walls · `24` Diamond S3)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (108)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (112)
 
 ### `AIML-001` — agent_cot_monitoring (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -88,6 +88,18 @@
 - **WHEN:** Running supervised fine-tuning on an aligned LLM (including through managed endpoints like OpenAI's fine-tuning API) with custom or benign datasets.
 - **WHY:** Safety alignment is fragile to gradient updates: even innocent training examples measurably degrade refusal behavior, and adversarial fine-tuning with as few as 10 examples for under $0.20 can strip GPT-3.5 guardrails.
 - **PROOF:** Devsplainers ("LLM Fine-Tuning vs RAG vs Prompt Engineering, Explained"), citing a 2023 Princeton paper that jailbroke GPT-3.5 via OpenAI's fine-tuning API with 10 adversarial examples under 20 cents and showed innocent-data alignment degradation. ([source](https://www.youtube.com/watch?v=7dwI62BlIw4))
+
+### `AIML-315` — outcome_pricing_failure_asymmetry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy pure outcome-based AI pricing ("pay only per accepted result") without a base platform fee and failed-attempt inference caps.
+- **WHEN:** Monetizing B2B AI agents (support resolution, document review, coding) exclusively per successful deliverable with zero charge on escalations or failures.
+- **WHY:** You absorb 100% of token and GPU COGS on failed or human-escalated attempts while collecting zero revenue, so minor model drift or harder customer inputs simultaneously spike compute spend and slash top-line revenue.
+- **PROOF:** 1752vc models a contract-review agent charging $1.50 per accepted review (paying $0 on rejects) where an acceptance-rate drop from 60% to 40% cuts revenue on 300 tasks from $270 to $180 while inference COGS remains unpaid on all 180 rejected runs. ([source](https://www.1752.vc/learn/ai-gross-margins-and-inference-costs))
+
+### `AIML-318` — non_english_tokenization_cogs_tax (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT roll out uniform flat global pricing across non-English enterprise markets without adjusting quotas for language tokenization overhead.
+- **WHEN:** Expanding token-intensive LLM SaaS or agent products into non-English languages under USD-calibrated flat seat tiers or usage caps.
+- **WHY:** BPE tokenizers split non-English morphology into significantly more subword tokens per sentence—silently inflating both input/output COGS and response latency by ~40%+ on non-English cohorts while customers perceive identical utility and pay the same fee.
+- **PROOF:** Software Mansion's Tiktokenizer benchmark shows equivalent Polish text requires 38 tokens versus 27 tokens in English (~40% higher token count) for the exact same semantic message, inflating both per-request LLM API spend and generation latency proportionally. ([source](https://agentic-engineering.swmansion.com/expanding-horizons/model-pricing/))
 
 ### `AIML-039` — gpu_kernel_compilation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely on Triton to emit `fp8e4nv` in `_fused_inv_rope_fp8_quant_per_head` (`o_proj` path) or FP8 KV-cache write kernels on SM8x (Ampere) GPUs; implement manual `e4m3` bit manipulation instead.
@@ -587,6 +599,12 @@
 - **WHY:** A ~9% per-document false-positive rate compounds geometrically over repeated evaluations across a term, converting occasional statistical noise into near-certain false accusations against innocent human writers.
 - **PROOF:** HN practitioner George83728 in '33-46% of workers on MTurk used LLMs in a text production task' highlighted that a 9% false-positive rate falsely flags ~1 in 11 human texts, guaranteeing virtually every innocent student gets falsely accused at least once over a semester. ([source](https://news.ycombinator.com/item?id=36326956))
 
+### `AIML-310` — token_cost_pass_through_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT price AI SaaS via 1:1 token cost pass-through markups such as "model cost plus 20%" in customer contracts.
+- **WHEN:** Packaging upstream LLM APIs for B2B buyers in a market where per-token rates fall rapidly while newer flagship models launch at higher price tiers.
+- **WHY:** Pass-through pricing destroys margin leverage in both directions: upstream API price cuts automatically shrink your ARPU so you capture zero margin expansion, while stepping up to a 3x-costlier frontier model triggers margin compression because contracts lock the markup formula.
+- **PROOF:** Causo documents that when OpenAI cut GPT-4o realtime audio token prices by 60% and cached audio input by 87.5% in December 2024, 1:1 pass-through contracts dropped vendor revenue per user in lockstep while leaving vendors unable to raise prices for costlier next-gen models without renegotiation. ([source](https://hub.causo.ai/guides/how-to-price-ai-product-token-costs-margins-2026))
+
 ### `AIML-006` — attention_kernels (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not dispatch sparse MLA attention to `flash_mla_sparse_fwd` or omit dual-cache (`extra_k_cache`), `attn_sink`, and per-token-topk handling on SM8x GPUs; use a portable Triton `bf16` sparse-MLA fallback instead.
 - **WHEN:** Serving `DeepseekV4ForCausalLM` decode on SM8x (Ampere) GPUs in vLLM.
@@ -623,6 +641,12 @@
 - **WHY:** Automation bias leads practitioners to treat confident LLM confirmation as independent verification, when the model simply confabulates consistency around its own non-existent cases, resulting in court sanctions.
 - **PROOF:** Mata v. Avianca (HD-INC-002, 2023, US): lawyer cited six non-existent cases and asked ChatGPT to confirm them. ([source](https://huggingface.co/datasets/saffronandindia/ai-incident-library))
 
+### `AIML-313` — prompt_cache_invalidation_break_even (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER place dynamic timestamps, request IDs, or reordered tool lists ahead of static prompt prefixes when relying on prompt caching.
+- **WHEN:** Relying on provider prefix caching to keep high-context RAG or multi-turn agent unit economics profitable under tight price caps.
+- **WHY:** Any volatile token prepended to the prefix forces full uncached re-ingestion across tens of thousands of tokens on every turn, while low reuse before TTL expiration fails to amortize cache-write premiums, producing sudden 2x-10x COGS spikes.
+- **PROOF:** AI Engineering Insider documents that provider prompt caches discount cached prefixes to 10%-50% of input rates, but expire within minutes and can charge a cache-write premium—meaning a single byte change in the prefix invalidates caching and triggers full-rate input billing across the entire context. ([source](https://www.aiengineeringinsider.com/learn/llm-cost-caching-and-rate-limits))
+
 ### `AIML-109` — statistical_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER deduce individual-level probabilities, correlations, or likelihoods directly from group-level aggregate statistics such as group means or ecological correlations.
 - **WHEN:** Inferring individual behavior or micro-level associations solely from aggregated population or group-level summary data.
@@ -653,7 +677,7 @@
 - **WHY:** Shared non-stationarity (unit roots) or multiplication by a common lurking factor (such as price level) forces both series to co-move over time, producing statistically significant linear regression evidence between causally unrelated variables.
 - **PROOF:** Time-series econometrics establishes that any two nominal economic variables exhibit spurious regression because each equals a real variable multiplied by the common price level, creating linear correlation with zero causal link. ([source](https://en.wikipedia.org/wiki/Spurious_relationship))
 
-## Tier A — Empirical Failure Modes & Postmortems (86)
+## Tier A — Empirical Failure Modes & Postmortems (91)
 
 ### `AIML-219` — excel_65536_row_truncation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT accept or analyze any spreadsheet-sourced dataset with exactly `65,536` rows as a complete universe without verifying upstream export truncation.
@@ -678,6 +702,18 @@
 - **WHEN:** Auditing full documents against each other, such as finding which security requirements in a spec were omitted from release notes.
 - **WHY:** Vector similarity search only retrieves chunks that positively match query terms ("security", "requirements") and cannot retrieve the absence or gap between documents, forcing the LLM to judge from isolated snapshots instead of both complete texts.
 - **PROOF:** IBM Technology ("Is RAG Still Needed? Choosing the Best Approach for LLMs"), "the whole book problem" example comparing product security requirements against release notes. ([source](https://www.youtube.com/watch?v=UabBYexBD4k))
+
+### `AIML-311` — jevons_paradox_token_cost_illusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER forecast AI SaaS gross margin expansion solely from falling per-token API list prices without modeling prompt-length and step-volume inflation.
+- **WHEN:** Evolving AI SaaS products from single-turn completions to RAG, multi-step agents, or reasoning models under fixed seat or capped pricing.
+- **WHY:** Lower per-token rates induce heavier context stuffing, multi-call agent loops, and hidden reasoning-token generation that expand tokens per task faster than unit prices decline, causing total AI COGS to climb even as provider rate cards shrink.
+- **PROOF:** Artefact (April 2026) found per-token prices fell 75% YoY while total organizational AI spend rose; OpenRouter and a16z's 100-trillion-token study measured average prompt tokens quadrupling from ~1,500 to 6,000+ and completions nearly tripling (~150 to 400) via reasoning tokens. ([source](https://www.ertas.ai/blog/ai-startup-gross-margins-inference))
+
+### `AIML-316` — gpu_value_cascade_erosion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite multi-year GPU fleet payback on a "value cascade" thesis assuming older training chips will hold high inference utilization.
+- **WHEN:** Modeling multi-year residual cash flows on owned Hopper/Blackwell GPU fleets by assuming second-life inference demand replaces training revenue.
+- **WHY:** Next-generation silicon slashes cost-per-token by an order of magnitude, undercutting the inference rate ceiling on older GPUs and letting customers fulfill dollar take-or-pay commitments with far fewer GPU-hours, stranding legacy hardware even as AI adoption grows.
+- **PROOF:** Luminix notes NVIDIA claims Vera Rubin cuts cost-per-token up to 10x with 5x inference performance vs Blackwell, while H100 spot rates fell ~64% from peaks and multiyear Blackwell leases dropped 30-40% in weeks; 10% annual price declines drive illustrative 5-year H100 IRRs from ~12.4% down toward zero. ([source](https://www.useluminix.com/reports/industry-analysis/deep-dive-on-the-neocloud-gpu-rental-industry-coreweave-lambda-crusoe))
 
 ### `AIML-123` — bi_dashboard_adoption (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not build permanent, ongoing user-facing analytics dashboards before validating recurring analytical demand via one-off analyses or raw data exports.
@@ -1128,6 +1164,24 @@
 - **WHEN:** Configuring LLM decoding objectives (beam search vs. sampling or RL) for tasks that depend on precise, uncommon, or specialized terms.
 - **WHY:** Beam search systematically favors high-probability generic words over low-probability specific words, trading away accuracy and specificity for surface fluency and causing subtle factual or lexical drift.
 - **PROOF:** IBM Technology ("Why Large Language Models Hallucinate") breakdown of generation method tradeoffs showing beam search favoring high-probability generic words over specific ones. ([source](https://www.youtube.com/watch?v=cfqtFvWOfg0))
+
+### `AIML-312` — reasoning_token_harness_bloat (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT estimate per-task inference COGS from visible user prompts and answers when using reasoning models or default agent harnesses.
+- **WHEN:** Integrating chain-of-thought reasoning models or full agent harnesses with extensive tool definitions, system instructions, and guardrails.
+- **WHY:** Providers bill invisible internal reasoning tokens at high output rates while default harness preambles and persona briefs inflate every single API turn by tens of thousands of tokens, crushing unit margins on short or frequent user tasks.
+- **PROOF:** Ertas AI measured Claude Code transmitting 36,055 tokens in its default setup inside an empty folder before any task began (Oct 2026), and recorded a consumer chat design partner sending 37,000 repeated guardrail/persona input tokens per message until model training cut prompts 37x to ~1,000 tokens. ([source](https://www.ertas.ai/blog/ai-startup-gross-margins-inference))
+
+### `AIML-314` — credit_pool_evangelist_churn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT convert flat-request subscriptions into opaque variable credit pools or abrupt weekly throttles without granular pre-cutoff telemetry.
+- **WHEN:** Transitioning a prosumer or developer AI subscription away from flat-rate access to contain power-user inference losses.
+- **WHY:** Variable credit pools let a single multi-file agent prompt wipe out a monthly allowance unexpectedly, while emergency throttles hit your top 5% most vocal community evangelists—turning silent compute savings into public outrage, refund demands, and viral competitor migration.
+- **PROOF:** Cursor's June 2025 switch from 500 flat requests/mo to a $20 credit pool triggered a developer revolt over a viral $7,225 invoice and one developer burning 500 requests in a day, forcing CEO Michael Truell's July 4, 2025 public apology and refunds; Anthropic similarly lost tens of thousands/mo on heavy $200-plan Claude Code users before imposing weekly limits on <5% of subscribers. ([source](https://www.news.aakashg.com/p/how-to-price-ai-products))
+
+### `AIML-317` — open_weight_host_margin_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat cloud-credit-subsidized startup gross margins as unit economics or assume self-hosted open-weight models yield SaaS-level margins.
+- **WHEN:** Escaping closed frontier LLM API bills by standing up dedicated open-weight inference stacks before hitting massive steady-state scale.
+- **WHY:** Open-weight inference hosting still suffers low ~30% hardware margins, MLOps engineering drag, and quality deficits on complex reasoning/coding tasks, diverting scarce R&D away from product differentiation while failing to create a durable cost moat.
+- **PROOF:** 1752vc cites investor estimates that open-weight model hosts operate at roughly 30% gross margins against ~70% for closed labs, while USV estimates coding workloads still require frontier models—meaning premature migration to self-hosted open-weight inference trades product quality and engineering velocity for thin host margins. ([source](https://www.1752.vc/learn/ai-gross-margins-and-inference-costs))
 
 ### `AIML-128` — deep_learning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use Python set() conversions or bitwise & intersections inside a custom Keras metric passed to model.compile.

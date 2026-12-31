@@ -1,9 +1,9 @@
-# Open Source & Platform Governance (`56` distilled walls · `6` Diamond S3)
+# Open Source & Platform Governance (`68` distilled walls · `9` Diamond S3)
 
 > Maintainer burnout, XZ-style social engineering, license wars & bus factor  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (17)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
 
 ### `OSS-004` — specification_governance_bus_factor (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely on the `proxy-wasm` GitHub organization (`proxy-wasm/spec`) as an actively maintained upstream specification for cross-proxy Wasm ABI compatibility.
@@ -28,6 +28,24 @@
 - **WHEN:** When vetting third-party libraries released under Creative Commons CC0 for production integration in OSS or proprietary products.
 - **WHY:** CC0 Clause 4(a) explicitly states that no patent or trademark rights held by the Affirmer are waived, abandoned, surrendered, or licensed—creating a submarine-patent trap where the original author can demand royalties or sue once the library is deeply integrated into a profitable project.
 - **PROOF:** opensource.SE: "How could using code released under CC0 infringe on the author's patents?" (+26 votes), citing CC0 Clause 4(a) and OSI's refusal to approve CC0 as an OSS license ([source](https://opensource.stackexchange.com/questions/133/how-could-using-code-released-under-cc0-infringe-on-the-authors-patents))
+
+### `OSS-079` — commons_clause_dmca_1202_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER append a proprietary Commons Clause to AGPLv3 text and assume either enforceable hybrid protection or safe downstream Section 7 stripping
+- **WHEN:** An open-core vendor grafts commercial non-compete add-ons onto a standard GNU copyleft license text or a competitor forks it relying on Section 7 removal rights
+- **WHY:** Hybridizing copyleft text with proprietary restrictions creates severe legal ambiguity: forkers who strip the restriction and advertise the output as clean FOSS incur federal DMCA Section 1202 and false-advertising liability, while the upstream vendor faces coordinated FOSS advocacy backlash and litigation drag.
+- **PROOF:** In Neo4j, Inc. v. PureThink, LLC (N.D. Cal. Case No. 5:18-cv-07182), PureThink forked Neo4j's Commons-Clause-modified AGPLv3 ("Neo4j Sweden Software License") into ONgDB and stripped the Commons Clause under AGPLv3 Section 7; the court granted summary judgment to Neo4j for DMCA Section 1202 (altering Copyright Management Information) and false advertising with $597,000 in actual damages, while provoking FSF and SFC amicus interventions condemning the hybrid mash-up. ([source](https://www.casemine.com/judgement/us/66a08394dbcfce5a03285f56))
+
+### `OSS-081` — source_available_procurement_freeze (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume BSL or SSPL "competing managed service" exclusions leave non-competing enterprise buyers unaffected at legal procurement gates
+- **WHEN:** An infrastructure vendor adopts BSL or SSPL to block cloud hyperscalers while expecting ordinary enterprise engineering teams to keep using the free tier
+- **WHY:** Risk-averse enterprise legal and OSPO teams cannot cleanly bound vague commercial-hosting clauses against internal developer platforms or customer-facing SaaS embeddings, so procurement blacklists the source-available version outright and triggers multi-year migrations to foundation forks.
+- **PROOF:** Enterprise compliance analyses of HashiCorp's BSL 1.1 and MongoDB/Elastic's SSPL transitions document legal teams halting CI/CD pipelines, auditing supply chains, and rewriting security policies to block or freeze BSL/SSPL dependencies due to ambiguity over what constitutes a "competing" or internal multi-tenant hosted service, accelerating enterprise migration toward OpenTofu and Valkey. ([source](https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis))
+
+### `OSS-088` — gplv2_tivoization_enforcement_gap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on GPLv2 copyleft compliance to compel OEM hardware vendors into shipping open, user-modifiable commercial firmware ecosystems
+- **WHEN:** An embedded or infrastructure software vendor ships under GPLv2 expecting copyleft reciprocity to prevent OEMs from locking down commercial hardware appliances
+- **WHY:** Without GPLv3's explicit "Installation Information" mandate, OEMs can legally satisfy GPLv2 by dumping raw source code while using cryptographic signing or locked bootloaders to block modified binaries—neutralizing community leverage and commercial dual-license pressure.
+- **PROOF:** In Software Freedom Conservancy v. Vizio, a California state court ruled that GPLv2 requires providing complete corresponding source code but does not obligate hardware manufacturers to supply installation tools or allow users to reinstall modified firmware onto devices (unlike GPLv3's Installation Information requirement). ([source](https://todaysgeneralcounsel.com/what-the-vizio-ruling-means-for-open-source-and-general-public-license-compliance/))
 
 ### `OSS-001` — build_systems_and_bootstrapping (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER introduce circular build-time dependencies between fundamental bootstrap/configuration tools and the low-level utilities they configure.
@@ -95,6 +113,24 @@
 - **WHY:** URLs break or change over a 5–20 year horizon and bare license names create ambiguity; GPLv3 Sections 4–5 and MIT/BSD explicitly require reproducing the full license text with every distributed copy, so URL-only attribution leaves you non-compliant and causes risk-averse adopters to reject the package.
 - **PROOF:** opensource.SE: "Do I really need to include a licence file for common licences like GPL or MIT?" (+32 votes), citing GPLv3 Sections 4-5 and GNU FAQ #WhyMustIInclude ([source](https://opensource.stackexchange.com/questions/176/do-i-really-need-to-include-a-licence-file-for-common-licences-like-gpl-or-mit))
 
+### `OSS-077` — managed_cloud_cogs_compression (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER project SaaS-like 80%+ gross margins when pivoting from self-hosted open core to a hyperscaler-hosted managed cloud service
+- **WHEN:** An open-core infrastructure vendor launches a fully managed Cloud/DBaaS product running on AWS, GCP, or Azure to defend against hyperscaler forks
+- **WHY:** Your managed cloud service sits directly atop your primary competitor's IaaS stack, forcing you to pay compute, storage, and egress COGS on every unit of customer usage while competing against hyperscaler native services that enjoy zero-markup underlying infrastructure.
+- **PROOF:** Confluent FY2023 Form 10-K reported $776.9M total revenue and $349M Confluent Cloud revenue (~65% YoY growth), with total gross margin compressed to ~70.4% ($547.3M gross profit) vs. ~76% subscription gross margin due to third-party cloud compute, storage, and networking COGS; MongoDB 10-K similarly shows 71%-74% total gross margins as Atlas surpassed 70% of revenue. ([source](https://umbrex.com/resources/company-profiles/confluent/))
+
+### `OSS-078` — marketplace_edp_double_tax (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on hyperscaler marketplace cloud-commit drawdowns as frictionless enterprise distribution without modeling double margin erosion
+- **WHEN:** An open-core cloud vendor closes large enterprise contracts through AWS Marketplace private offers to capture buyers' committed cloud spend
+- **WHY:** Marketplace transacting stacks a 3%-20% channel take rate and buyer-demanded EDP discount matching directly onto underlying cloud hosting COGS, while creating channel concentration and volatile consumption recognition when enterprises buy multi-year blocks solely to burn expiring hyperscaler commits.
+- **PROOF:** 10-K disclosures for Confluent, MongoDB, and Elastic document that routing deals through AWS Marketplace Enterprise Discount Program (EDP) drawdowns triggers hyperscaler revenue-share take rates (often 3%-20% depending on listing/channel mechanics), EDP discount matching that compresses ASPs, and artificial RPO spikes timed to expiring cloud commits rather than organic consumption. ([source](https://vendorbenchmark.com/glossary/aws-edp-enterprise-discount-program))
+
+### `OSS-080` — cla_relicensing_fork_retaliation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT exercise corporate Contributor License Agreement (CLA) relicensing rights to pivot permissive OSS to BSL or SSPL without pricing in a foundation-backed drop-in fork
+- **WHEN:** An open-source vendor relies on perpetual, irrevocable contributor CLAs as an embedded real option to lock down licensing once hyperscalers monetize the project
+- **WHY:** Springing the CLA trap alienates external contributors and proves to hyperscalers and enterprise OSPOs that upstream code is hostage to unilateral commercial pivots, instantly uniting rivals around API-compatible foundation forks governed by DCOs that cap the vendor's future TAM.
+- **PROOF:** After HashiCorp used its CLA-backed control to move Terraform from MPL 2.0 to BSL 1.1 (Aug 2023), Elastic moved Elasticsearch from Apache 2.0 to SSPL/Elastic License (Jan 2021), and Redis moved from BSD to RSALv2/SSPLv1 (Mar 2024), the ecosystem launched Linux Foundation drop-in forks—OpenTofu, OpenSearch, and Valkey—using Developer Certificates of Origin (DCOs) instead of CLAs, while enterprise OSPOs began restricting engineers from signing corporate CLAs. ([source](https://safeguard.sh/resources/blog/oss-contributor-license-agreements-review))
+
 ### `OSS-003` — licensing_and_legal (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT adopt source-available software under a noncompete license assuming source-code visibility grants open-source freedom.
 - **WHEN:** When evaluating software whose license permits viewing or modifying source code but modifies an open-source template to prohibit competing with the developer.
@@ -107,7 +143,7 @@
 - **WHY:** A patient adversary running a multi-year campaign ('Jia Tan') can embed a highly obfuscated exploit into routine releases, giving anyone holding a specific private key remote code execution through OpenSSH (CVSS 10.0).
 - **PROOF:** CVE-2024-3094 XZ Utils backdoor in versions 5.6.0 and 5.6.1 introduced in February 2024 by 'Jia Tan' and discovered on 29 March 2024 by Andres Freund. ([source](https://en.wikipedia.org/wiki/XZ_Utils_backdoor))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (40)
 
 ### `OSS-052` — relicensing_contributor_rights (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume you can relicense a copyleft codebase to a permissive license by simply deleting or rewriting contributions from non-consenting developers.
@@ -270,6 +306,42 @@
 - **WHEN:** When maintaining open-source libraries published through Linux distributions or public package registries like Maven Central and npm.
 - **WHY:** Because maintainers do not control downstream distribution channels, their code gets repurposed into safety-critical or embedded hardware (e.g., medical devices and appliances), exposing the library to attack surfaces the authors never modeled.
 - **PROOF:** David Nalley on ProdSec Decoded recounting how Log4Shell revealed Log4j running inside phlebotomy machines and refrigerators—hardware contexts the authors never anticipated because distribution occurred through external package ecosystems. ([source](https://www.youtube.com/watch?v=3HeYgrpKoX8))
+
+### `OSS-082` — sso_tax_security_gating_backlash (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER gate baseline identity security (SAML/OIDC/SCIM/RBAC) behind 5x-1,000x Enterprise tier jumps as your primary open-core monetization lever
+- **WHEN:** An open-core or PLG dev-tool vendor locks SSO/SAML and basic RBAC exclusively inside custom-priced enterprise tiers with steep seat minimums
+- **WHY:** Buyers treat centralized auth as baseline safety hygiene rather than luxury value-add, so punitive "SSO tax" multipliers incentivize password sharing in mid-market teams, poison developer goodwill, and motivate engineers to wrap or fork the core behind open-source auth proxies.
+- **PROOF:** Industry tracking on SSO.tax and SSO Wall of Shame documents 5x-1,000x price multipliers to unlock SAML/SSO from $10-$15/user/mo base tiers, driving mid-market password sharing/shadow IT, intense developer backlash, and open-source auth-proxy workarounds designed to bypass the paywall. ([source](https://sso.tax/))
+
+### `OSS-083` — per_core_autoscaling_cost_explosion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT monetize horizontally auto-scaling open-core runtime frameworks via strict per-core/vCPU production licensing after a BSL pivot
+- **WHEN:** An open-core middleware or concurrency runtime transitions from permissive licensing to per-core/vCPU annual commercial pricing
+- **WHY:** Cloud-native services auto-scale across ephemeral containers and multi-core instances on traffic spikes, turning per-core licensing into an uncapped, unpredictable financial liability that forces enterprise CTOs to re-architect away from the dependency entirely.
+- **PROOF:** Lightbend relicensed Akka under BSL 1.1 with commercial production restrictions and annual per-core pricing (~$2,000 per core/vCPU above revenue thresholds), triggering severe developer alienation and enterprise migrations off Akka to avoid uncapped core-count bills during cluster scaling. ([source](https://news.ycombinator.com/item?id=32823056))
+
+### `OSS-084` — unmetered_registry_bandwidth_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT subsidize unlimited anonymous artifact/container bandwidth as a free developer acquisition wedge without metering CI/CD abuse from day one
+- **WHEN:** A developer-tool vendor operates a central public package or container registry free of charge to drive bottom-up ecosystem lock-in
+- **WHY:** Automated CI runners scale anonymous pulls exponentially, creating an unfunded egress and storage COGS bomb; retroactively enforcing rate limits breaks production builds and pushes locked-in teams toward local caching proxies and hyperscaler registries.
+- **PROOF:** When Docker Hub abruptly imposed strict pull rate limits and HTTP 429 throttling on anonymous pulls to curb unsustainable hosting costs, automated CI/CD pipelines and Kubernetes clusters broke globally, driving engineering teams to deploy Harbor pull-through caches and migrate registries to AWS ECR and Google Artifact Registry. ([source](https://www.blacksmith.sh/blog/you-have-5-days-before-the-new-dockerhub-limits-f-ck-you-over))
+
+### `OSS-085` — middle_market_plg_procurement_chasm (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price or position an open-core dev tool in the "Middle Market Dead Zone" where compliance blocks PLG while ASPs cannot fund enterprise field sales
+- **WHEN:** A developer tool requires corporate InfoSec/VPC approval to deploy in production but originates as a low-ticket bottom-up utility
+- **WHY:** InfoSec gates kill frictionless PLG conversion, forcing an enterprise sales motion whose 9-12 month procurement cycle and solutions-engineering overhead yield negative CAC payback against developer-anchored ASPs.
+- **PROOF:** Industry unit-economics postmortems on commercial open-source dev tools document startups stalling when VPC/on-prem security reviews block self-serve credit-card expansion, yet bottom-up developer-utility ASPs are too small to support 9-12 month enterprise procurement cycles and high field-sales CAC. ([source](https://softwaregrowth.io/definitions/open-core))
+
+### `OSS-086` — self_hosted_sla_engineering_tax (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sell binding enterprise SLAs on self-hosted open-core deployments without isolating bespoke infrastructure troubleshooting from core product engineering
+- **WHEN:** An open-core company monetizes self-hosted/on-prem enterprise deployments via annual support and SLA contracts
+- **WHY:** Because customers control the source code and run it across heterogeneous private environments, SLA incidents bypass frontline support and pull core R&D engineers into bespoke environment debugging, destroying both R&D velocity and support gross margins.
+- **PROOF:** Open-core commercialization analyses show vendors selling self-hosted deployments earn $0 cloud infrastructure margin on free/private-VPC cores while diverting core engineering talent to debug bespoke customer network policies, legacy databases, and source-level misconfigurations under binding SLAs. ([source](https://softwaregrowth.io/definitions/open-core))
+
+### `OSS-087` — buyer_based_feature_gating (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT gate open-core paid tiers by technical complexity instead of organizational buyer persona (IC vs. Manager vs. Executive)
+- **WHEN:** An open-core vendor designs the boundary between its free community edition and paid commercial tiers
+- **WHY:** Paywalling technical primitives that individual developers care about cripples community adoption and invites forks, whereas keeping IC workflows free and gating governance, portfolio reporting, and compliance features owned by directors/executives preserves both adoption and high-ACV expansion.
+- **PROOF:** GitLab's "buyer-based open core" framework explicitly tiers features based on who values and holds budget for them inside an organization (individual contributors in free tiers; managers, directors, and executives in paid tiers) rather than locking away core engineering utility. ([source](https://about.gitlab.com/blog/new-features-to-core/))
 
 ### `OSS-035` — platform_governance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT cross-post media carrying visible watermarks, templates, or creation-tool signatures from a competing social platform.

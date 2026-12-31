@@ -1,9 +1,9 @@
-# Business & Chapter 11 Bankruptcies (`118` distilled walls · `15` Diamond S3)
+# Business & Chapter 11 Bankruptcies (`176` distilled walls · `32` Diamond S3)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (116)
 
 ### `BIZ-004` — bank_holding_company_ring_fencing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a parent bank holding company's Chapter 11 bankruptcy filing forces the closure or operational freeze of its subsidiary bank branches.
@@ -76,6 +76,96 @@
 - **WHEN:** When a secured lender seeks to defend a vehicle security interest perfected after the debtor took possession on closing day against a 11 U.S.C. § 547 preference counterclaim.
 - **WHY:** Even if lower courts treat a loan closing and subsequent title-service perfection as a contemporaneous exchange under § 547(c)(1), appellate precedent reverses that application as a matter of law and exposes the lien to preference avoidance.
 - **PROOF:** Union Bank & Trust Co., Erie v. Baker (In re Tressler), 771 F.2d 791 (3d Cir. Sept. 4, 1985): Third Circuit reversed both the bankruptcy court and district court, which had applied § 547(c)(1) to grant § 362 stay relief and dismiss the Chapter 13 trustee's § 547 preference counterclaim. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-183` — gpu_depreciation_debt_mismatch (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT finance owned GPU clusters with high-yield debt amortized over 5-6 year accounting lives while silicon obsoletes every 18-24 months.
+- **WHEN:** Operating leveraged neocloud or self-hosted GPU data centers funded by debt facilities backed by depreciating NVIDIA hardware.
+- **WHY:** Long 6-year depreciation artificially inflates EBITDA while 18-24 month chip cycles crush year-3-to-6 rental pricing and collateral value, leaving interest expense larger than operating income and forcing continuous credit-market access to avoid maturity default.
+- **PROOF:** CoreWeave depreciates GPUs over 6 years (up from 5 pre-2023) to post a 62% Q3 2026 Adjusted EBITDA margin, yet logged a $709M GAAP net loss ($846M net interest on ~$46.9B debt, $10.974B due 2027) and 5-yr CDS near 1,208 bps (61-68% implied default odds); Kerrisdale's GB200 model drops from ~20.5% EBIT at 6-yr life to <=0% at 4-5 yr lives, while H100s fell from $40k-$50k to $18k-$22k. ([source](https://www.useluminix.com/reports/industry-analysis/deep-dive-on-the-neocloud-gpu-rental-industry-coreweave-lambda-crusoe))
+
+### `BIZ-185` — baas_fbo_ledger_shortfall (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT hold end-user deposits in pooled For-Benefit-Of (FBO) accounts where individual beneficial-owner balances exist solely on unchartered middleware sub-ledgers.
+- **WHEN:** When an embedded-finance platform manages multi-customer wallets, escrow, or sub-merchant funds through BaaS middleware across partner banks.
+- **WHY:** If the middleware collapses or disconnects its ledger, partner banks can only disburse funds verified against their own records; un-reconciled FBO gaps freeze customer cash without FDIC pass-through protection (which requires bank failure, not middleware failure) and spark protracted insolvency contests.
+- **PROOF:** Synapse Financial Technologies' April 2024 Chapter 11 bankruptcy left a $60M-$90M FBO shortfall ($265M owed vs. $180M held), locked 100,000+ users out of funds outside FDIC coverage, triggered an Evolve Fed cease-and-desist (June 2024), and required $55,214,058 from the CFPB Civil Penalty Fund. ([source](https://fintechly.com/infrastructure/what-synapses-collapse-taught-us-banks-about-baas-risk/))
+
+### `BIZ-193` — haas_borrowing_base_lockbox (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER finance deployed HaaS fleets with asset-backed credit facilities whose borrowing base marks down idle, churned, or impaired collateral without an unencumbered liquidity buffer.
+- **WHEN:** When a HaaS operator uses asset-backed debt or warehouse lines with 60-80% advance rates, minimum DSCR or Asset Coverage Ratios, and mandatory borrowing-base compliance certificates.
+- **WHY:** Customer churn, contract defaults, or hardware idling immediately removes units from eligible collateral, shrinking the borrowing base and triggering mandatory prepayments or a senior-lender lockbox cash sweep precisely when cash is needed to refurbish and redeploy hardware.
+- **PROOF:** Stifel HaaS debt-structuring guidance highlights 60-80% advance-rate facilities with DSCR/ACR covenants and lockbox cash sweeps, while VanMoof's July 2023 bankruptcy trustee report listed EUR 77.9M owed to secured VC lenders led by TriplePoint out of EUR 143.8M total liabilities. ([source](https://bankwithstifel.com/insights/deep-tech-debt-hardware-as-a-service/))
+
+### `BIZ-196` — baas_fbo_ledger_commingling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT delegate beneficial-owner sub-ledgering exclusively to a BaaS middleware layer above a pooled FBO omnibus account without daily bank-side core tie-outs.
+- **WHEN:** Operating a three-party BaaS deposit program where fintech end-user balances are commingled inside omnibus "For Benefit Of" accounts at sponsor banks.
+- **WHY:** When the middleware collapses and its proprietary ledger goes dark, the sponsor bank holds cash in aggregate without knowing which end-user owns which dollar, while years of unreconciled transfers create an unattributable shortfall that freezes all withdrawals indefinitely.
+- **PROOF:** In Synapse Financial Technologies' April 2024 Chapter 11 bankruptcy, trustee Jelena McWilliams reported fintech end-users were owed ~$265M while partner banks (Evolve, Lineage, AMG, American Bank) held ~$180M—a $65M–$96M shortfall freezing 100,000+ users. ([source](https://instnt.ai/resources/blog/after-synapse-who-owns-the-loss/))
+
+### `BIZ-200` — aca_risk_adjustment_transfer_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT price ACA exchange or risk-pooled health plans aggressively to win healthy digital-first enrollees without reserving full actuarial liabilities for retroactive federal risk-adjustment transfer payables.
+- **WHEN:** Scaling a digital health carrier on state or federal ACA exchanges where enrollment skews younger or healthier than the statewide risk pool.
+- **WHY:** Under the HHS-operated ACA risk-adjustment program, plans enrolling healthier-than-average members must pay massive retroactive wealth-transfer balances to competing insurers covering sicker cohorts. Rapidly scaling plans that underprice premiums and burn cash on growth get hit the next year with lump-sum risk-adjustment bills exceeding liquid statutory surplus, triggering immediate state DOI receivership and liquidation.
+- **PROOF:** Friday Health Plans collapsed into state receivership and liquidation across operating states in mid-2023 owing nearly $780M in 2022 benefit-year ACA risk-adjustment payments (having paid ~5%), while Bright Health Group exited the 2022 ACA market facing a ~$380M remaining risk-adjustment deficit (after paying ~$1.5B) and saw its Texas subsidiary placed into receivership by the Texas DOI. ([source](https://www.beckerspayer.com/payer/insurers-to-lose-1-1b-in-risk-adjustment-payments-from-bright-health-friday-health-plan-exits/))
+
+### `BIZ-202` — cat_retention_escalation_insolvency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model catastrophe reinsurance renewal risk solely as a premium rate-on-line increase without stress-testing statutory surplus against forced multi-fold retention attachment hikes.
+- **WHEN:** Operating a thin-surplus regional or single-state catastrophe property insurer reliant on annual excess-of-loss (XoL) cat towers.
+- **WHY:** When global reinsurers pull back from catastrophe-exposed states, they simultaneously raise pricing and push attachment retentions sharply upward. Regional carriers must then absorb far larger first-dollar catastrophe losses from both major hurricanes and regional convective storms out of thin statutory surplus, rapidly triggering insolvency and court-ordered liquidation.
+- **PROOF:** Florida property insurers including FedNat Insurance Company and United Property & Casualty (UPC) saw hardening reinsurance markets force sharply higher catastrophe retentions alongside unaffordable tower costs; gross storm losses exhausted surplus and led to court-ordered liquidation of FedNat in September 2022. ([source](https://www.artemis.bm/news/fednat-says-q2-catastrophe-losses-wont-trigger-reinsurance/))
+
+### `BIZ-205` — whole_business_securitization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a restaurant Whole Business Securitization as covenant-free cheap debt without modeling DSCR rapid amortization and backup-manager takeover triggers.
+- **WHEN:** A franchisor securitizes brand IP, franchise agreements, and royalty streams into Whole Business Securitization notes while operating thin corporate cash reserves.
+- **WHY:** When system-wide sales drop below Debt Service Coverage Ratio thresholds, WBS indentures trigger rapid amortization that sweeps residual cash to bondholders; missed auditor or backup-manager reporting deadlines empower the trustee to oust the corporate parent as manager, stripping operational control over brand IP.
+- **PROOF:** TGI Fridays Inc. (TGIF Funding LLC Series 2017-1, $375M Class B notes) entered rapid amortization in Q2 2020 on SWS/DSCR breaches; trustee Citibank declared a Manager Termination Event on Sept 3, 2024 installing FTI Consulting before Case No. 24-80069 (Bankr. N.D. Tex.). ([source](https://www.kbra.com/publications/fvhsJDwV))
+
+### `BIZ-208` — franchise_capex_mandates (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT run a leveraged multi-unit franchise portfolio without stress-testing variable-rate debt service against mandatory franchisor remodel capex cycles.
+- **WHEN:** A multi-unit QSR franchisee finances acquisitions with floating-rate debt while the franchisor requires $500k-$1.8M per-store remodels alongside prime-cost inflation.
+- **WHY:** Doubling interest expense and food/labor inflation crush store EBITDA just as franchisor co-investment favors high-volume sites, leaving over-leveraged operators unable to fund mandatory remodels or pay royalties and forcing court-supervised unit auctions.
+- **PROOF:** 90-unit Burger King franchisee Toms King Holdings filed Chapter 11 in Jan 2023 with $35.5M secured debt and $14M unsecured debt including unpaid royalties; 1,200-Pizza Hut / 400-Wendy's operator NPC International filed Chapter 11 with ~$903M-$950M debt and closed ~300 Pizza Huts. ([source](https://www.qsrmagazine.com/uncategorized/90-unit-burger-king-operator-declares-bankruptcy/))
+
+### `BIZ-210` — gift_card_bankruptcy_claims (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat unredeemed non-expiring gift card cash as free working capital or rely on breakage revenue without modeling state escheatment and M&A buyer haircuts.
+- **WHEN:** A hospitality or restaurant chain sells decades of non-expiring gift cards and spends breakage float while delaying or avoiding state escheatment compliance.
+- **WHY:** Although bankruptcy courts classify gift cards as general unsecured claims rather than § 507(a)(7) priority deposits, state unclaimed-property authorities pursue unremitted escheatment claims and stalking-horse asset buyers discount valuations heavily or refuse to assume tens of millions in overhanging dining obligations.
+- **PROOF:** TGI Fridays entered Nov 2024 Chapter 11 carrying ~$49.7M in non-expiring gift card liabilities dating back to 2003, drawing Texas bankruptcy judge scrutiny over restructuring viability, while Buca di Beppo carried >$1.3M in unredeemed gift cards into its Aug 2024 filing. ([source](https://fortune.com/2024/11/05/tgi-fridays-50-million-gift-cards-chapter-11-bankruptcy/))
+
+### `BIZ-211` — sequential_liability_ad_spend (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT link an agency credit line or billing profile to Meta or Google ad accounts without upfront client pre-funding of media spend.
+- **WHEN:** When a media or performance agency buys digital ad inventory for clients while relying on a sequential-liability clause in its client MSA.
+- **WHY:** Platform Terms of Service override agency-client sequential liability by binding whoever owns the billing profile as jointly and severally liable; on a 15% fee, a single client bankruptcy forces the agency to pay 100% of gross ad spend while recovering pennies in bankruptcy court.
+- **PROOF:** Under standard Google and Meta platform terms analyzed in agency insolvency reviews, platforms reject sequential-liability clauses and hold the billing-profile agency jointly and severally liable as principal when a client goes bankrupt. ([source](https://quority.com/agency-client-bad-debt-ad-spend/))
+
+### `BIZ-212` — bankruptcy_preference_clawback (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat catch-up payments collected from a distressed client within 90 days of its bankruptcy filing as unrestricted operating cash.
+- **WHEN:** When an agency collects overdue receivables from a financially distressed client shortly before that client enters Chapter 7 or Chapter 11.
+- **WHY:** Payments on antecedent invoices inside the 90-day pre-petition preference window can be clawed back by the bankruptcy trustee, forcing the agency to refund cash already spent on delivery payroll and become an unsecured creditor.
+- **PROOF:** Agency-client insolvency guidance documents that bankruptcy trustees pursue preference-clawback claims under U.S. bankruptcy law for payments made within the 90-day pre-petition window, forcing vendors to return collected fees. ([source](https://quority.com/agency-client-bad-debt-ad-spend/))
+
+### `BIZ-215` — scf_reverse_factoring_illusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat reverse-factoring supply chain finance or off-balance-sheet inventory SPVs as non-debt trade working capital without strict collateral segregation
+- **WHEN:** When a wholesale distributor or manufacturer stretches supplier payables via third-party reverse factoring or inventory SPVs
+- **WHY:** Classifying financial obligations as trade payables inflates operating cash flow and hides true leverage until credit insurers pull coverage or lenders uncover double-pledged collateral, causing instantaneous refinancing failure.
+- **PROOF:** First Brands Group's 2025 Chapter 11 exposed >$11B liabilities including ~$3B in unsecured SCF/factoring and billions in off-balance-sheet inventory SPVs with double-pledged collateral; Carillion (2018, ~£7B liabilities) disguised ~£500M of debt via early-payment facilities; Abengoa stretched >$2B in reverse factoring (>200 payable days). ([source](https://www.abfjournal.com/after-first-brands-what-a-verified-fraud-record-means-for-middle-market-underwriting/))
+
+### `BIZ-220` — itc_section_50_recapture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume IRA tax-credit transferability or asset-level SPV transfers eliminate 5-year tax-credit recapture liability during corporate workouts or foreclosures.
+- **WHEN:** Restructuring, selling, or foreclosing on solar or storage assets within five years of their Placed-in-Service date under IRC Section 48/48E.
+- **WHY:** Under IRC Section 50(a), ITCs vest ratably at 20% per year over five years; any foreclosure, unauthorized ownership transfer, or cessation of qualifying use triggers 20%-100% IRS recapture directly against the tax equity partner or credit buyer, activating seller indemnity claims.
+- **PROOF:** IRC Section 50(a) imposes 100%/80%/60%/40%/20% recapture across Years 1-5; Sunrun 10-K disclosures note waiting out the 5-year recapture window before repurchasing tax-equity fund interests, and IRA transferability deals require seller indemnities and recapture insurance. ([source](https://www.reunioninfra.com/insights/a-real-world-case-of-investment-tax-credit-recapture))
+
+### `BIZ-238` — ip_license_bankruptcy_assumption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a non-exclusive inbound patent or copyright license survives Chapter 11 reorganization or a reverse triangular merger without explicit licensor consent
+- **WHEN:** Operating or acquiring an IP-dependent licensee under Chapter 11 in 'hypothetical test' jurisdictions (3rd, 4th, 9th, and 11th Circuits)
+- **WHY:** Because federal law bars non-consensual assignment of non-exclusive patent/copyright licenses, courts applying the hypothetical test forbid a debtor-in-possession from even assuming the license for itself—handing the licensor holdout veto power to block reorganization or extract ransom fees.
+- **PROOF:** In In re Catapult Entertainment, Inc. (9th Cir. 1999), the Ninth Circuit applied 11 U.S.C. § 365(c)(1)'s 'hypothetical test' to bar Catapult from assuming Stephen Perlman's non-exclusive patent licenses during a reverse triangular merger into Mpath Interactive, derailing the restructuring despite no third-party asset transfer. ([source](https://www.stblaw.com/wp-content/uploads/2026/05/pub399.pdf))
+
+### `BIZ-239` — trademark_license_rejection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER buy distressed brand IP out of bankruptcy assuming the debtor's Section 365 contract rejection extinguishes existing trademark licensees' usage rights
+- **WHEN:** Acquiring trademark portfolios in Section 363 bankruptcy sales or restructuring encumbered brand-licensing estates
+- **WHY:** Acquirers often underwrite clean, unencumbered mark ownership based on Section 365(n)'s omission of trademarks, only to discover that rejected pre-petition licensees retain full operational rights to sell under the brand for years, destroying exclusive territory resale value.
+- **PROOF:** In Mission Product Holdings, Inc. v. Tempnology, LLC, 139 S. Ct. 1652 (2019), the Supreme Court held 8–1 that despite 11 U.S.C. § 365(n) omitting trademarks, a bankrupt licensor's rejection of a trademark license acts only as a breach—not rescission—allowing the licensee to keep using the marks through the contract term. ([source](https://www.millercanfield.com/resources-Trademark-Bankruptcy-Mission-Product-Holdings-Tempnology.html))
 
 ### `BIZ-002` — ar_hardware_unit_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT ship optical see-through AR headsets for production use before solving real/virtual lightfield blending, framerate lock, thermal dissipation, and dark-on-light occlusion.
@@ -359,6 +449,240 @@
 - **WHY:** Section 362(h) [now § 362(k)] limits recovery of damages, attorney's fees, and costs to an injured "individual"; non-individual institutional entities lack statutory eligibility for monetary relief even when they succeed in voiding the offending lien.
 - **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): U.S. Bank National Association, as Trustee, prevailed in voiding LDS's judgment lien under § 362(a)(4), but the court denied § 362(h) damages, fees, and costs in part because "U.S. Bank is not an individual." ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `BIZ-182` — future_token_curve_underpricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underprice launch tiers for a projected 18-month future gross margin assuming frontier token costs halve every 9-12 months.
+- **WHEN:** Subsidizing growth-first AI applications that rely on flagship frontier models whose next-generation releases re-anchor top-tier pricing.
+- **WHY:** Pricing for tomorrow's assumed cost curve turns product-market fit into an accelerating cash burn at launch, and because buyers demand the latest frontier tier rather than older cheaper checkpoints, negative -110% to -200% unit margins can exhaust runway before price cuts arrive.
+- **PROOF:** 1752vc calculates that a product priced for 25% gross margin 18 months out (assuming 9-12 month capability-cost halving) starts at roughly -110% to -200% gross margin today; Anthropic's flagship list rate fell 3.75x from Opus 4/4.1 ($15/$75) to Opus 5.5 ($4/$20), yet newer top-tier models still launched at $10/$50. ([source](https://www.1752.vc/learn/ai-gross-margins-and-inference-costs))
+
+### `BIZ-184` — take_or_pay_counterparty_power_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat take-or-pay GPU backlog as risk-free contracted cash flow when concentrated in few counterparties or unenergized power capacity.
+- **WHEN:** Capitalizing owned GPU data centers via customer prepayments and take-or-pay leases ahead of facility power interconnection and hardware delivery.
+- **WHY:** Take-or-pay revenue remains legally contingent on SLA delivery timelines—exposing operators to penalties and credits if utilities or NVIDIA slip—while deposits do not prevent customer insolvency or non-performance when cash-burning AI buyers stall.
+- **PROOF:** Axe Compute Inc.'s SEC Exhibit 99.1 (2025 Form 10-K) warns that take-or-pay deposits and monthly advance payments cannot guarantee customer solvency or contract enforceability across its concentrated client base, and that grid curtailment or NVIDIA delivery delays on its targeted Q3 2026 dedicated cluster risk SLA penalties and lost revenue. ([source](https://www.sec.gov/Archives/edgar/data/1446159/000117184326004008/exh_991.htm))
+
+### `BIZ-186` — hardware_subsidy_mortality_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT subsidize POS hardware and installation below cost assuming multi-year SaaS and payment payback without adjusting for Year 1-3 SMB business mortality.
+- **WHEN:** When a vertical POS/SaaS vendor sells terminals at negative gross margin or via daily card-split leases recovered over 14-22 months.
+- **WHY:** Front-loading >2x hardware/onboarding losses creates a structural race against SMB failure clocks: when 17%-26% of venues close or turn over in Year 1 and 60% within three years, early churn leaves hardware CAC unrecovered while Easy Pay leases and MCA loans cannibalize the same dwindling card stream.
+- **PROOF:** Toast's 2025 10-K recorded a $220M gross loss on hardware/installation ($400M cost vs. $180M revenue, $2.22 spent per $1 billed) with mid-teens-month payback (22 months in 2019), while Lightspeed lost $26M ($1.62 per $1) and Square lost ~$142M against empirical 26% Y1 / 60% 3-year restaurant mortality (Parsa et al.). ([source](https://elriztechnology.com/blog/how-pos-companies-make-money/))
+
+### `BIZ-189` — foundation_standard_commoditization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT raise late-stage mega-rounds to commercialize a proprietary/open-core orchestration layer once a hyperscaler donates a competing standard to a neutral foundation
+- **WHEN:** A venture-backed infrastructure vendor sells a commercial platform wrapper around an orchestration layer facing a foundation-governed open standard backed by a cloud giant
+- **WHY:** Foundation neutrality neutralizes multi-vendor lock-in fears while hyperscalers subsidize the competing standard to commoditize the orchestration layer and sell compute underneath, stranding the standalone vendor's R&D and enterprise pipeline until insolvency or ABC asset liquidation.
+- **PROOF:** Mesosphere/D2iQ raised ~$245M-$250M in VC around Apache Mesos and DC/OS, saw a ~$250M Google acquisition fall through around 2020 as Google/CNCF-backed Kubernetes won container orchestration, and wound down operations via an Assignment for the Benefit of Creditors (ABC) before Nutanix acquired its assets in 2023-2024. ([source](https://7wdata.be/company/d2iq/))
+
+### `BIZ-190` — brokerage_working_capital_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund a B2B marketplace's supplier quick-pay (1-to-30 day) vs. buyer Net-30/60 receivables gap out of operating cash without dedicated credit underwriting.
+- **WHEN:** Asset-light B2B freight or wholesale marketplaces paying fragmented suppliers rapidly while extending Net-30/60 credit terms to enterprise buyers.
+- **WHY:** Acting as an unhedged balance-sheet lender across thousands of loads ties up cash in multi-week receivables; when credit tightens or gross margin per load drops below overhead plus financing interest, scaling volume accelerates insolvency.
+- **PROOF:** FreightWaves' working-capital analysis of Convoy's collapse details how brokers act as short-term banks financing multi-day carrier-to-shipper cash gaps; when margins fell and funding dried up in 2023, the resulting negative operating leverage and working-capital crunch forced Convoy's sudden shutdown. ([source](https://www.freightwaves.com/news/how-are-freight-brokers-staying-afloat))
+
+### `BIZ-191` — percentage_spread_compression (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a SaaS-sized fixed software and corporate burn rate atop a percentage spread in a cyclical commodity brokerage.
+- **WHEN:** Digital freight or commodity brokerages valued on SaaS multiples whose net revenue is a percentage take rate on volatile spot market prices.
+- **WHY:** A cyclical downturn in underlying spot prices slashes gross margin dollars per transaction even if percentage take rate stays constant, leaving fixed engineering and corporate overhead structurally uncovered.
+- **PROOF:** Peaking at a $3.8B valuation in early 2022, digital freight broker Convoy saw post-COVID spot rates drop roughly 30%, collapsing its absolute dollar spread per load below its heavy software overhead before shutting down in October 2023. ([source](https://ideaproof.io/failure/convoy))
+
+### `BIZ-192` — haas_working_capital_chasm (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund multi-year deployed hardware CapEx out of equity or cancelable monthly SaaS inflows without dedicated non-recourse equipment financing matched to asset payback.
+- **WHEN:** When a Hardware-as-a-Service or RaaS vendor scales unit deployments faster than cumulative net monthly inflows recover upfront BOM, shipping, and installation outlays.
+- **WHY:** Accelerating bookings deepens negative operating and investing cash flows because 100% of BOM, assembly, and deployment cash exits on day zero while fees trickle back over 18-36 months, multiplying the cash trough with unit volume.
+- **PROOF:** Stifel and S2G Investments HaaS/RaaS unit-economics analyses document 18-36 month cash payback lags where rapid unit scaling starves liquidity before payback, contributing to capital-intensive operators like Zume shutting down and liquidating in 2023. ([source](https://www.s2ginvestments.com/insights/report-hardware-as-a-service))
+
+### `BIZ-194` — raas_depreciation_cogs_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite connected-fleet unit economics on contribution margin before hardware depreciation when street or field conditions shorten physical asset life below accounting schedules.
+- **WHEN:** When an asset-heavy operator deploys $500+ physical units in public or harsh field environments and evaluates per-use profit excluding depreciation.
+- **WHY:** Real-world vandalism, wear, and component failure slash physical lifespan far below accounting schedules, forcing accelerated asset depreciation directly into Cost of Revenue so deployed hardware dies before recovering manufacturing cost.
+- **PROOF:** Bird Global's SEC filings defined Sharing gross margin net of sharing-vehicle depreciation (later adjusting useful-life benchmarks to 18 months) while <2 daily rides and harsh early lifespans under 30 days failed to pay back $500+ scooters prior to its December 2023 Chapter 11 filing. ([source](https://www.sec.gov/Archives/edgar/data/1861449/000186144923000054/brds-20221231.htm))
+
+### `BIZ-195` — safety_recall_covenant_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run lean minimum-liquidity debt covenants on a connected-hardware balance sheet without sizing cash buffers for full installed-base product recalls and supplier cancellation settlements.
+- **WHEN:** When a connected-hardware company carries senior secured debt with minimum-liquidity covenants alongside a large installed base of consumer equipment.
+- **WHY:** A mechanical safety defect triggers CPSC stop-sales, refunds, and multi-million-unit reverse-logistics repairs booked into hardware Cost of Revenue, colliding simultaneously with supplier-commitment cancellation settlements and minimum-cash debt default floors.
+- **PROOF:** Peloton's SEC Form 10-Ks and CPSC disclosures recorded a $165M hit from the 125,000-unit Tread+ recall, a ~$19M CPSC civil penalty, a May 2023 recall of ~2.2M Bike seat posts, ~$22.0M in FY2023 supplier settlements, a scrapped $400M Ohio factory, and $700M Senior Secured Notes refinancing with minimum-liquidity covenants. ([source](https://www.sec.gov/Archives/edgar/data/1639825/000163982524000045/filename1.htm))
+
+### `BIZ-197` — fdic_pass_through_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER market or underwrite BaaS fintech deposits as "FDIC-insured liquidity" without bank-held beneficial-owner records capable of surviving intermediary insolvency.
+- **WHEN:** Structuring consumer checking or savings accounts via non-bank fintechs routing funds into custodial FBO accounts at insured sponsor banks.
+- **WHY:** FDIC pass-through insurance up to $250,000 per user is triggered only if the insured bank itself fails AND individual ownership is provable from bank or good-faith intermediary records; if the non-bank middleware fails while the bank stays solvent, FDIC insurance pays nothing and frozen funds trap depositors in bankruptcy limbo.
+- **PROOF:** Following Synapse's 2024 bankruptcy (where sponsor banks did not fail), locked-out depositors received zero FDIC payout, prompting the FDIC's late-2024 Custodial Deposit Accounts proposed rule mandating direct bank-side beneficial-owner recordkeeping. ([source](https://www.dwt.com/blogs/financial-services-law-advisor/2024/10/fdic-proposes-bank-fintech-rules-after-synapse))
+
+### `BIZ-199` — reinsurance_loc_verification_failure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept standby Letters of Credit (LOCs) backing collateralized reinsurance or fronted MGA programs solely through an ILS marketplace or broker without direct issuing-bank head-office SWIFT authentication and NAIC SVO qualification verification.
+- **WHEN:** Ceding risk to collateralized reinsurance vehicles, segregated account cells (SACs), or unrated ILS platforms backed by third-party bank LOCs.
+- **WHY:** Fronting carriers and cedents remain 100% legally liable to policyholders and state regulators even if collateralized reinsurance defaults. When standby LOCs are forged or unauthenticated at the issuing bank's head office, the purported collateral vanishes instantly, causing immediate impairment write-downs, Schedule F surplus erosion, AM Best rating reviews, and emergency replacement of capacity against an insolvent counterparty estate.
+- **PROOF:** In re: Vesttoo Ltd., et al. (D. Del. Case No. 23-11160-MFW), over $2B–$3B in purported China Construction Bank standby LOCs were exposed as forged against an estate holding ~$25M in direct assets; Porch Group's Homeowners of America booked a $48.2M impairment charge on a $175M cat contract (seizing $47.6M in trust funds and settling constructive trust claims for $7.1M), while Clear Blue's AM Best A- rating went under negative review until injecting $25M and replacing programs. ([source](https://www.brownejacobson.com/insights/london-market-quarterly-spring-2024/vesttoo))
+
+### `BIZ-201` — demotech_rating_cliff_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT operate a residential homeowners carrier near minimum Demotech "A" Financial Stability Rating surplus thresholds without pre-arranged contingent capital before catastrophe treaty renewals.
+- **WHEN:** Underwriting residential property policies for mortgaged homes subject to Fannie Mae and Freddie Mac servicing requirements.
+- **WHY:** Secondary mortgage market covenants require borrowers to hold policies from carriers rated at least "A" by Demotech (or equivalent). Dropping below "A" or having a rating withdrawn immediately disqualifies the carrier's book for mortgage compliance, triggering mass policy cancellations, lender force-placed replacements, sudden unearned-premium refund runs, and court-ordered state DOI liquidation.
+- **PROOF:** In 2022, Demotech downgraded United Property & Casualty (UPC) to "M" (Moderate) and withdrew FedNat Insurance Company's rating after surplus erosion and reinsurance pressures; mortgage-lender rejections accelerated runoff, and a Florida court placed FedNat into liquidation in September 2022. ([source](https://www.insurancebusinessmag.com/us/news/breaking-news/three-property-insurers-see-their-ratings-downgraded-withdrawn-415442.aspx))
+
+### `BIZ-203` — opm_tuition_share_leverage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER finance Online Program Management (OPM) tuition-share contracts or M&A roll-ups with heavy acquisition debt while fronting 100% of student marketing CAC.
+- **WHEN:** Operating a university OPM taking 40%-70% of gross tuition while funding 100% of upfront program build and paid recruitment.
+- **WHY:** As disclosed in 2U's 10-K filings, heavy marketing outlays occur quarters before students enroll and generate tuition, creating a structural working-capital lag. When digital ad CAC inflates or marquee university partners unwind programs, top-line revenue drops immediately while fixed debt service and amortization remain, forcing goodwill impairments and insolvency.
+- **PROOF:** 2U paid $750M for Trilogy (2019) and $800M for edX (2021), accumulated >$900M in debt, saw marquee partner USC wind down three online schools in late 2023, slashed S&M 44% ($254M to $143M in 2023), and filed prepackaged Chapter 11 in July 2024 wiping ~$527M of debt. ([source](https://www.highereddive.com/news/judge-signs-off-on-2u-bankruptcy-plan/726776/))
+
+### `BIZ-204` — vet_tec_milestone_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale cohort capacity or raise sticker tuition to public-voucher caps when half of tuition is contingent on 180-day post-graduation employment.
+- **WHEN:** Operating vocational programs heavily dependent on milestone-contingent government funding such as VA VET TEC.
+- **WHY:** Schools spend upfront tuition tranches on instructors, rent, and acquisition while assuming full back-end collection. When macro hiring freezes prevent graduates from clearing the 180-day in-field employment threshold, the agency withholds the remaining 50% payout and claws back overpayments—triggering immediate payroll failure.
+- **PROOF:** San Antonio coding bootcamp Codeup scaled tuition and enrollment around VA VET TEC caps where 50% tuition depended on 180-day relevant tech employment, failed placement thresholds during the hiring freeze, owed over $760,000 back to the VA, and abruptly shut down mid-program in December 2023. ([source](https://sanantonioreport.org/codeup-va-graduates-coding-veterans-affairs-tuition-inside/))
+
+### `BIZ-206` — sale_leaseback_leverage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT finance a restaurant buyout or dividend recapitalization via master sale-leasebacks on owned real estate when store traffic and prime costs are cyclical.
+- **WHEN:** A mature restaurant chain monetizes owned land and buildings through long-term triple-net master leases to REITs or institutional landlords.
+- **WHY:** Selling owned real estate replaces a zero-rent equity buffer with rigid, escalating fixed occupancy charges; when food or labor costs spike or guest counts dip, management cannot flex rent downward without court-supervised lease rejection, turning modest traffic declines into insolvency.
+- **PROOF:** Golden Gate Capital sold over 500 Red Lobster properties in a $1.5B sale-leaseback during its $2.1B 2014 buyout, saddling the chain with ~$190.5M in annual rent obligations ahead of its May 2024 Chapter 11 bankruptcy filing in M.D. Florida. ([source](https://gfmag.com/capital-raising-corporate-finance/red-lobster-shrimp-thai-union-bankruptcy/))
+
+### `BIZ-207` — mca_daily_holdback_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund restaurant working capital with a Merchant Cash Advance or daily gross-receipt holdback exceeding the unit's realistic net operating margin.
+- **WHEN:** A thin-margin restaurant covers payroll or vendor shortfalls using daily ACH or card-split receivables advances outside conventional term loans.
+- **WHY:** Drafted as receivables purchases to bypass state usury caps, 10-20% gross daily holdbacks siphon more cash than the restaurant earns in net profit, starving bi-weekly payroll and forcing desperate MCA stacking until 30-40% daily sweeps and COJ freezes trigger insolvency.
+- **PROOF:** Restaurant restructuring analyses document operators on 3-10% net margins taking 10-20% gross daily holdbacks, stacking multiple MCAs to 30-40% of daily card sales, and filing Subchapter V Chapter 11 to stay Confessions of Judgment and recharacterize receivables sales. ([source](https://www.qsrmagazine.com/story/how-merchant-cash-advances-can-strain-restaurant-cash-flow-and-how-to-recover/))
+
+### `BIZ-209` — franchise_cross_default (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign multi-unit franchise and affiliate lease agreements containing blanket cross-default clauses across every operating location in your portfolio.
+- **WHEN:** A multi-unit operator expands under master development agreements or paired franchise-and-lease contracts that cross-default across units.
+- **WHY:** A rent or royalty default at one failing legacy store legally triggers defaults across healthy, profitable sister stores and blocks selective contract assumption under Bankruptcy Code § 365, turning isolated unit distress into whole-portfolio insolvency.
+- **PROOF:** Franchise bankruptcy rulings under 11 U.S.C. § 365 show cross-defaulted franchise and lease agreements legally prevent debtors from assuming profitable units independently if a single tied agreement or store lease is rejected or uncured. ([source](https://foxrothschild.gjassets.com/content/uploads/2023/11/EB_BankruptcyIssuesInFranchising_-AnOverview.pdf))
+
+### `BIZ-213` — vms_timecard_lag_and_pay_when_paid (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price enterprise VMS/MSP staffing contracts off nominal Net-90 terms or sign pay-when-paid clauses without a dedicated 120-day funding buffer.
+- **WHEN:** Supplying contract labor through enterprise Vendor Management Systems (VMS) and Managed Service Providers (MSP) on low-margin volume accounts.
+- **WHY:** VMS timecard approval bottlenecks, invoice ingestion cycles, and corporate accounting cutoffs routinely stretch nominal Net-90 into 120-day cash conversion; layered MSP/VMS percentage fees compress gross margins while pay-when-paid clauses shift 100% of end-client stall or insolvency risk onto the staffing agency after weekly payroll has already been paid.
+- **PROOF:** Industry VMS/MSP cash-flow analyses document nominal Net-90 terms stretching to ~120 days due to VMS timecard approval bottlenecks, alongside layered MSP/VMS fees and pay-when-paid pass-through contingencies. ([source](https://vetodraft.com/resources/negotiate-net-90))
+
+### `BIZ-216` — master_lease_lc_collateral_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on bank Letters of Credit (LCs) in place of cash deposits to scale master leases without modeling collateralization spirals
+- **WHEN:** Securing a large master-lease footprint using bank-issued landlord Letters of Credit backed by corporate credit facilities
+- **WHY:** As operator credit deteriorates, issuing banks demand full cash collateralization or refuse LC renewals while defaulting landlords draw LCs immediately—siphoning huge restricted cash reserves right when operating liquidity is collapsing.
+- **PROOF:** Ahead of WeWork's November 2023 Chapter 11 filing, SoftBank affiliates (SVF II) had to deposit roughly $1.5B in cash collateral to satisfy obligations under WeWork's pre-petition LC credit agreements. ([source](https://www.sec.gov/Archives/edgar/data/1813756/000181375623000067/wework2023q310q.htm))
+
+### `BIZ-217` — bankruptcy_502b6_lease_cap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite a master-leased building to a flex-space or co-living operator assuming a 10-to-15-year lease guarantees full future rent in distress
+- **WHEN:** Evaluating landlord credit risk on long-term master leases with a single-purpose or venture-backed tenant subject to U.S. Chapter 11
+- **WHY:** Bankruptcy Section 365 lets the tenant cherry-pick and reject underwater leases while Section 502(b)(6) slashes landlord rejection damages to a statutory fraction paid in unsecured cents on the dollar, forcing landlords into steep rent concessions.
+- **PROOF:** In WeWork's 2023 Chapter 11 restructuring, 11 U.S.C. § 502(b)(6) capped landlords' lease-rejection damages at the greater of 1 year or 15% of the remaining term (max 3 years), converting billions in future rent into restricted unsecured claims. ([source](https://www.legal500.com/intelligence/united-states/insolvency-bankruptcy-re-structuring/does-wework's-going-concern-warning-signal-a-potential-bankruptcy-filing))
+
+### `BIZ-218` — licensing_deal_termination_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bet a distressed master-lease operator's survival on a legacy hotelier licensing deal without modeling PMS integration drag and unilateral default termination
+- **WHEN:** Attempting to rescue a cash-burning hospitality master-lease operator by migrating distribution onto a major brand's loyalty stack
+- **WHY:** Conflicting PMS and pricing tech delays revenue ramp while debt and lease obligations keep ticking; once solvency or payment defaults hit, the licensor terminates the brand pipe overnight to protect guest safety, forcing an abrupt Chapter 7 shutdown.
+- **PROOF:** Despite a 20-year Marriott licensing deal ($146M financing) signed in August 2024, integration friction and plunging revenues pushed Sonder into default; Marriott terminated the deal on Nov 9, 2025, triggering Chapter 7 liquidation on Nov 14, 2025. ([source](https://en.10minhotel.com/2025/11/10/what-happened-with-the-marriott-sonder-partnership/))
+
+### `BIZ-219` — lump_sum_ma_backlog_inheritance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER acquire an EPC competitor carrying legacy fixed-price megaproject backlog without ring-fencing those contracts from the parent balance sheet and credit facilities
+- **WHEN:** Executing M&A in heavy engineering and construction where the target holds uncompleted lump-sum turnkey backlog
+- **WHY:** Undervalued cost-to-complete assumptions on inherited fixed-price jobs convert acquired goodwill into sudden multi-billion-dollar GAAP write-downs, breaching leverage covenants and freezing letter-of-credit facilities across the combined enterprise.
+- **PROOF:** McDermott International merged with CB&I in 2018, inherited legacy fixed-price Cameron LNG and Freeport LNG cost overruns, posted a $1.9B quarterly loss in late 2019, and filed Chapter 11 on Jan 21, 2020 to equitize ~$4B of debt and sell Lummus Technology for $2.725B. ([source](https://www.davispolk.com/experience/mcdermott-international-emerges-chapter-11-bankruptcy))
+
+### `BIZ-221` — solar_milestone_funding_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT disburse substantial-completion (M1) solar loan or TPO payouts solely on roof-install photos without holdbacks, completion bonds, or utility interconnection verification.
+- **WHEN:** Funding third-party solar dealers through staged milestone draws (M1 at physical installation, M2 at utility Permission to Operate) during margin compression.
+- **WHY:** Insolvent dealers collect large upfront M1 cash draws upon panel mounting and collapse before completing electrical tie-in, inspection, and PTO—leaving lenders/TPO sponsors holding unenergized systems, FTC Holder Rule rescission claims, and unrecoverable Chapter 7 clawbacks.
+- **PROOF:** Following Titan Solar Power's June 2024 Chapter 7 liquidation (which left tens of thousands of incomplete/orphaned systems and triggered FTC Holder Rule claims), lenders like Sunlight Financial tightened M1/M2 verification and enforced dealer holdbacks/offsets. ([source](https://solarlawfirm.us/2025/07/12/titan-solar-power-bankruptcy-what-it-means-for-homeowners-and-how-you-can-protect-yourself/))
+
+### `BIZ-222` — solar_abs_discount_rate_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER value 20-25 year residential solar lease portfolios using a static 6% unlevered discount rate when ABS securitization yields and corporate debt costs exceed that threshold.
+- **WHEN:** Reporting "Gross/Net Earning Assets" on long-dated solar lease/PPA portfolios during tightening credit spreads and rising Treasury/ABS yields.
+- **WHY:** Static 6% WACC assumptions inherited from low-rate securitizations mask negative unit spread once corporate/ABS funding costs climb above 6%, overstating equity value while debt service consumes unencumbered cash flows—leading to liquidity crunches and Chapter 11.
+- **PROOF:** Sunrun and Sunnova 10-K filings anchored Net Earning Assets on a 6% unlevered discount rate tied to historical securitizations; Sunnova subsequently issued going-concern warnings and filed Chapter 11 in mid-2025 with ~$8.5B-$8.9B in funded debt and ~$10B total liabilities. ([source](https://octus.com/resources/articles/case-summary-sunnova-energy-enters-chapter-11/))
+
+### `BIZ-223` — solar_bankruptcy_orphan_servicing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a bankrupt solar originator's operational wind-down cancels customer lease/PPA obligations or preserves roof/workmanship warranty funding inside the operating entity.
+- **WHEN:** Structuring or investing in residential solar TPO platforms where physical assets and long-term customer contracts are isolated in bankruptcy-remote ABS Special Purpose Vehicles (SPVs).
+- **WHY:** In Chapter 11/7 insolvencies, securitized lease/PPA receivables are transferred to third-party servicers who enforce uninterrupted monthly customer billing, while parent-level workmanship warranties and O&M budgets vanish in liquidation—driving customer disputes, defaults, and servicing cost spikes.
+- **PROOF:** In SunPower's 2024 Chapter 11 and Sunnova's 2025 Chapter 11, securitized lease/PPA portfolios shifted to third-party servicer SunStrong Management for continued billing while operations wound down; Titan Solar's Chapter 7 liquidation erased workmanship warranties overnight. ([source](https://www.sunnova.com/))
+
+### `BIZ-224` — out_of_network_idr_arbitrage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite hospital-based physician staffing leverage on out-of-network emergency or ancillary balance-billing spreads.
+- **WHEN:** Operating or acquiring emergency, anesthesiology, or radiology staffing groups in the U.S. commercial payer market.
+- **WHY:** Federal No Surprises Act protections shift out-of-network payment disputes into Independent Dispute Resolution (IDR) while banning patient balance billing, allowing commercial insurers to slash out-of-network arbitrage rates simultaneously as debt service and clinician labor costs stay fixed.
+- **PROOF:** KKR-backed Envision Healthcare (~$10B 2018 buyout) buckled under ~$7.7B in debt and filed Chapter 11 in May 2023 after No Surprises Act implementation, UnitedHealthcare payer disputes, and staffing inflation wiped out KKR's multi-billion-dollar equity. ([source](https://www.healthcaredive.com/news/envision-chapter-11-bankruptcy/650277/))
+
+### `BIZ-225` — sale_leaseback_dividend_stripping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extract cash from an LBO operating company via a real-estate sale-leaseback to fund sponsor dividends while converting owned hard assets into long-term non-cancelable lease liabilities.
+- **WHEN:** When a private equity sponsor owns asset-heavy operators (hospitals or retail chains) and monetizes owned real estate through a REIT sale-leaseback to accelerate fund distributions.
+- **WHY:** Selling owned real estate replaces flexible asset ownership with rigid, senior master-lease rent obligations that cannot be deferred in a downturn; stripping sale proceeds as sponsor dividends drains liquidity buffers, starves vendors and operations, and traps the estate in un-reorganizable lease debt.
+- **PROOF:** Private Equity Stakeholder Project (July 2024): after Cerberus's 5-year Massachusetts monitoring period expired in 2016, Steward Health Care sold hospital real estate to Medical Properties Trust for $1.2B to fund a $484M Cerberus dividend; Steward filed Chapter 11 on May 6, 2024 with >$9B in liabilities ($6.6B long-term MPT lease liabilities), $144.8M deferred rent, and $12.5M unpaid rent. ([source](https://pestakeholder.org/wp-content/uploads/2024/07/PESP_report_Steward-Bankruptcy_2024.pdf))
+
+### `BIZ-226` — regulatory_pricing_lbo_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite a 7x+ EBITDA leveraged buyout on a business model whose pricing power depends on statutory billing loopholes or unilateral out-of-network reimbursement threats.
+- **WHEN:** When acquiring regulated healthcare or specialty service providers with high floating-rate LBO debt justified by 'light maintenance CapEx' and high free cash flow conversion.
+- **WHY:** Statutory bans on aggressive billing mechanisms (like balance billing) instantly eliminate pricing leverage and embolden payors to escalate claim denials; because the operator has minimal discretionary CapEx to cut and rigid/rising physician labor costs, EBITDA drops straight into a debt-service wall.
+- **PROOF:** KKR's 2018 $10B LBO of Envision Healthcare ($6.5B debt, $3.5B equity, 7.5x EBITDA) ended in May 2023 Chapter 11 wiping out KKR's equity after COVID erased $415M EBITDA, doctor compensation rose ~$330M/yr, the No Surprises Act banned balance billing in Jan 2022, and UnitedHealthcare claim denials jumped from 18% to 48% (~$250M/yr hit). ([source](https://restructuringnewsletter.com/p/envision-disaster-deep-dive))
+
+### `BIZ-227` — warehouse_borrowing_base_haircut (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund illiquid SMB loans via revolving SPV warehouse lines without equity liquidity buffers sized for simultaneous ineligibility stripping and advance-rate haircuts
+- **WHEN:** Financing SMB term loans or MCAs through institutional SPV warehouse facilities with 70%–85% advance rates and 30/60-day delinquency eligibility triggers
+- **WHY:** When portfolio delinquencies cross 30-to-60-day triggers, affected loans become instantly ineligible and are stripped from the borrowing base at zero collateral credit while warehouse lenders simultaneously slash advance rates (e.g., 80% down to 60%). The resulting borrowing-base deficiency forces an immediate cash margin call on the originator right when borrower collections fall, triggering insolvency or fire-sale M&A.
+- **PROOF:** OnDeck Capital—valued near $1.5B at its 2014 IPO—suffered severe 2020 pandemic delinquencies threatening warehouse eligibility and amortization covenants, forcing a distressed acquisition by Enova International initially valued at ~$90M (closing at ~$122M). ([source](https://www.fintechfutures.com/m-a/enova-international-acquires-struggling-lender-ondeck-in-90m-deal))
+
+### `BIZ-228` — microfinance_jlg_overindebtedness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale uncollateralized Joint Liability Group (JLG) microfinance without centralized real-time credit bureaus tracking cross-lender household debt
+- **WHEN:** Expanding commercial for-profit microfinance portfolios with volume-incentivized field officers in competitive, overlapping lending territories
+- **WHY:** Without cross-lender credit visibility, borrowers take new JLG loans from rival MFIs to pay prior installments and smooth household consumption. Once debt service outstrips cash flow, social joint liability collapses from peer support into synchronized group insolvency, provoking coercive officer collections, political intervention, and statutory collection bans that destroy portfolio recoverability overnight.
+- **PROOF:** Following SKS Microfinance's July 2010 IPO, overlapping JLG lending without shared credit bureaus triggered mass over-indebtedness and the Oct 2010 Andhra Pradesh Ordinance restricting weekly collections, crashing MFI recovery rates from ~99% to near zero. ([source](https://www.cgdev.org/blog/backgrounder-indias-microfinance-crisis))
+
+### `BIZ-229` — mcn_commingled_creator_payouts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a Multi-Channel Network or media intermediary to collect platform AdSense payouts into commingled corporate operating accounts instead of segregated trust accounts.
+- **WHEN:** Contracting with an MCN, talent network, or ad-sales intermediary that receives AdSense or programmatic revenue prior to paying creators.
+- **WHY:** Under secured-lending law, revenue collected into a borrower's commingled operating account becomes corporate property subject to senior lender liens; upon default or insolvency, banks sweep creator earnings to satisfy corporate debt, leaving talent as unsecured creditors.
+- **PROOF:** When MCN Defy Media abruptly collapsed in November 2018, its senior lender Ally Bank froze and seized company accounts containing ~$1.7 million in unpaid YouTube AdSense earnings belonging to roughly 50 independent creators (Tubefilter). ([source](https://www.tubefilter.com/2019/02/15/matthew-patrick-defy-media-creators-adsense-ally-bank/))
+
+### `BIZ-230` — niche_crate_sku_working_capital_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fragment a themed subscription-box catalog into dozens of small-batch niche crate lines with separate licensed inventory commitments
+- **WHEN:** Scaling mystery or licensed curated boxes across fragmented sub-segments with upfront minimum order quantities
+- **WHY:** Each niche crate requires distinct minimum-order custom manufacturing and kitting runs; when any sub-line misses subscriber forecasts, illiquid dead stock traps working capital and triggers supplier credit freezes across the entire company.
+- **PROOF:** After topping the 2016 Inc. 5000, Loot Crate launched excessive specialized niche crate lines, inflating custom-licensed SKU commitments and warehouse overhead; slowing growth left unsold stock and >$30M in trade debt, triggering loan defaults, layoffs, and its Aug 2019 Chapter 11 filing. ([source](https://www.gamesindustry.biz/loot-crate-files-for-bankruptcy-lays-off-over-50))
+
+### `BIZ-231` — gym_bankruptcy_lease_deferred_revenue (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat upfront annual gym dues or deferred membership fees as unrestricted growth capital when carrying 10-to-15-year fixed commercial leases.
+- **WHEN:** Operating corporate-owned multi-location fitness chains financed with leveraged-buyout debt and long-term fixed real estate leases.
+- **WHY:** When doors close or cash stalls, upfront cash booked as deferred revenue is already spent, leaving the balance sheet unable to absorb member freeze/refund demands while rigid multi-year leases keep accruing rent—forcing Section 365 lease rejections and lender takeovers.
+- **PROOF:** In its 2020 Chapter 11 restructuring, 24 Hour Fitness permanently closed over 100 clubs, rejected leases with capped landlord damages, and eliminated ~$1.2B of funded debt after lockdowns halted cash inflows against LBO debt and rigid leases. ([source](https://www.healthclubmanagement.co.uk/health-club-management-news/24-Hour-Fitness-to-exit-bankruptcy-after-confirming-reorganisation-plan-dumps-1.2bn-dollar-debt/346884))
+
+### `BIZ-232` — corporate_vs_franchise_lease_exposure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT hold primary long-term urban gym leases on the parent corporate balance sheet once unit economics are proven enough to franchise.
+- **WHEN:** Scaling multi-unit gym brands across high-rent metropolitan markets exposed to local membership density drops or mandated closures.
+- **WHY:** Corporate-owned gym operators absorb 100% of fixed urban rent and deferred rent accrual during revenue shocks, whereas pure-play franchisors isolate store-level lease liabilities inside individual franchisee entities, insulating the parent from chain-wide insolvency.
+- **PROOF:** Gold's Gym's 2020 Chapter 11 bankruptcy permanently closed ~30 corporate-owned gyms to shed lease burdens while independently owned franchisee locations operated outside the corporate bankruptcy estate. ([source](https://www.financierworldwide.com/fw-news/2020/5/7/golds-gym-files-for-chapter-11-bankruptcy))
+
+### `BIZ-233` — mvno_take_or_pay_commitments (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign multi-year MNO wholesale agreements with fixed take-or-pay minimum purchase commitments without pro-rata step-downs upon subscriber divestiture or migration.
+- **WHEN:** Negotiating host-network wholesale contracts for an MVNO anticipating M&A carve-outs, multi-carrier migration, or subscriber churn.
+- **WHY:** Take-or-pay commitments decouple wholesale COGS from active subscriber volume; after divesting or migrating a core cohort, the stranded residual tail cannot generate enough traffic to meet the floor, forcing cash shortfall penalties until contract expiration with zero pricing leverage.
+- **PROOF:** Tucows Inc. disclosed in its SEC Form 10-K that after selling most of its Ting Mobile subscriber base to DISH in August 2020, its retained subscriber subset on a legacy third-party MNO contract failed to clear take-or-pay minimums, accruing recurring underutilization penalties. ([source](https://www.sec.gov/Archives/edgar/data/909494/000143774924010358/tcx20231231_10k.htm))
+
+### `BIZ-234` — ftth_take_rate_irr_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite debt-financed FTTH overbuilds on raw "homes passed" targets requiring >35% mature penetration in competitive multi-operator footprints.
+- **WHEN:** Financing last-mile fiber-to-the-home (FTTH) networks with commercial debt priced around 30-40%+ mature take-rate assumptions.
+- **WHY:** Upfront build CapEx stays fixed per home passed regardless of adoption; when take-up stalls at 13-18% instead of 35-40%, fixed interest and amortization per active subscriber roughly double, breaching debt covenants and forcing lender takeovers or haircuts.
+- **PROOF:** KPMG and UK fiber market analyses show debt-fueled UK altnets averaged 13-18% take-up versus 35-40% for incumbent Openreach, pushing G.Network (>£300M debt) into distressed restructuring and triggering lender takeovers at Gigaclear and Toob. ([source](https://assets.kpmg.com/content/dam/kpmgsites/uk/pdf/2025/06/home-stretch-for-uk-fibre.pdf.coredownload.inline.pdf))
+
+### `BIZ-235` — spectrum_debt_fcc_buildout_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pledge wireless spectrum licenses as secured debt collateral without multi-year liquidity buffers sized to satisfy mandatory FCC buildout deadlines.
+- **WHEN:** Financing spectrum auction acquisitions and greenfield 5G or direct-to-device wireless buildouts via leveraged debt facilities.
+- **WHY:** FCC spectrum licenses carry enforceable population-coverage milestones; if liquidity runs short or extension waivers are challenged, license revocation risk evaporates bondholder collateral, forcing distressed debt exchanges, Chapter 11 filings, and fire-sale spectrum divestitures.
+- **PROOF:** EchoStar (DISH) faced suffocating spectrum debt maturities alongside FCC scrutiny over AWS-4 and 2 GHz buildout extensions, pushing DISH entities toward Chapter 11 restructuring paths and forced multi-billion-dollar 3.45 GHz and 600 MHz spectrum sales to AT&T and SpaceX. ([source](https://www.fierce-network.com/wireless/fcc-ends-investigation-echostars-5g-build-spectrum-use))
+
+### `BIZ-236` — brokerage_gross_revenue_leverage_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size venture debt, fixed opex, or credit-line covenants against gross freight billings rather than 13%–15% net revenue contribution dollars.
+- **WHEN:** Financing a freight brokerage with fixed-interest venture debt or gross-revenue-scaled software/ops overhead during a rate boom.
+- **WHY:** Roughly 85%–87% of a broker's top-line billing is pure carrier pass-through, leaving only ~13%–15% net revenue margin; when freight rates fall 30%+ and margins compress simultaneously, net contribution dollars collapse nonlinearly while fixed debt service and tech payroll remain rigid.
+- **PROOF:** Convoy raised $100M in Hercules Capital venture debt and a $150M J.P. Morgan credit line in April 2022 at a $3.8B valuation before collapsing in October 2023; Surge Transportation hit ~$200M in 2022 gross revenue yet filed Chapter 11 (Case No. 3:23-bk-01712) in July 2023. ([source](https://www.forbes.com/sites/alanohnsman/2022/04/21/digital-freight-service-convoy-hauls-in-260-million-to-build-out-trucking-platform/))
+
+### `BIZ-237` — factoring_ineligibility_freeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a single dominant carrier factoring network without pre-negotiated credit-risk triggers and diversified quick-pay liquidity.
+- **WHEN:** Brokering freight with small-to-midsize motor carriers who depend on third-party factoring companies for working capital.
+- **WHY:** Factoring firms act as real-time credit gatekeepers; the moment one major factor designates a broker's invoices ineligible due to rising DSO or financial distress, owner-operators immediately refuse tenders unless paid upfront, triggering an overnight capacity freeze and insolvency spiral.
+- **PROOF:** In Surge Transportation's July 2023 Chapter 11 (Case No. 3:23-bk-01712, ~$12M owed to ~5,000 carriers), RTS Financial marked Surge receivables ineligible for factoring, immediately crippling load fulfillment until Triumph funded a court-approved segregated 3-day Quick Pay facility. ([source](https://www.americanlegal.com/request-document/ce724bfe02da8e2de4bf146edcfa7d8f))
+
 ### `BIZ-121` — adversary_proceeding_waiver (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pursue a declaratory judgment or lien-validity ruling over an automatic-stay violation via a Rule 9014 contested-matter motion without an explicit Rule 7001(2), (7), and (9) waiver stipulation.
 - **WHEN:** When a party seeks declaratory relief and lien invalidation arising from a § 362(a)(4) stay violation by contested-matter motion rather than an adversary complaint.
@@ -377,13 +701,25 @@
 - **WHY:** Antitrust litigation delays closure for years and ends in a court injunction terminating the deal, stranding the standalone target without its original merger partner and pushing it into bankruptcy months later.
 - **PROOF:** After agreeing to merge with Frontier Airlines in 2022, Spirit accepted a competing JetBlue proposal; a federal judge blocked the JetBlue deal in January 2024 following a DOJ and state attorneys general antitrust suit, the airlines terminated the deal in March 2024, and Spirit filed Chapter 11 in November 2024. ([source](https://en.wikipedia.org/wiki/Spirit_Airlines))
 
-## Tier A — Empirical Failure Modes & Postmortems (39)
+## Tier A — Empirical Failure Modes & Postmortems (43)
 
 ### `BIZ-140` — startup_cash_flow_contingency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
 - **WHEN:** When a default-dead startup counts on external capital to survive, even when revenue or usage growth looks steep.
 - **WHY:** The more you depend on raising money, the harder raising becomes; investors are fickle and can still be spooked by specific flaws in your business despite 5x growth, leaving you insolvent without a written survival Plan B.
 - **PROOF:** Paul Graham in 'Default Alive or Default Dead?', urging founders to separate facts from hopes ('We're default dead, but we're counting on investors to save us') and always write down a concrete Plan B. ([source](https://paulgraham.com/aord.html))
+
+### `BIZ-187` — correlated_vertical_lending_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume real-time platform transaction visibility reduces portfolio credit risk when underwriting embedded loans concentrated in a single industry vertical.
+- **WHEN:** When a vertical SaaS platform expands from payments into embedded merchant cash advances or working-capital lending repaid from daily GPV.
+- **WHY:** Unlike diversified commercial banks, a single-vertical SaaS lender holds 100% correlated exposure: a macro or sector shock simultaneously elevates borrower default rates while shrinking the daily card volume from which both loan repayments and payment fees are deducted.
+- **PROOF:** Baringa's Sept 2026 embedded-finance analysis warns that even with live POS transaction data across 164,000 Toast locations or Shopify Capital's $4.2B in 2025 originations, vertical SaaS lending books remain structurally exposed to single-sector concentration and correlation risk. ([source](https://www.baringa.com/en/insights/balancing-human-tech-ai/beyond-the-subscription/))
+
+### `BIZ-214` — recourse_factoring_reserve_chargeback (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on recourse invoice factoring to finance 90-to-120-day VMS staffing receivables when MSPs retain retroactive timecard-dispute rights.
+- **WHEN:** Using payroll factoring (80%–90% advance, 10%–20% reserve) at 1%–4% per 30 days to fund temporary staffing payroll.
+- **WHY:** Under recourse factoring, if an end-client stalls or an MSP issues a retroactive timecard chargeback or fee adjustment months later, the factor drains the 10%–20% reserve and demands an immediate cash chargeback from the agency—while cumulative 1%–4% per-30-day discount fees across a 90–120-day cycle erase thin light-industrial spreads.
+- **PROOF:** Staffing factoring breakdowns show 80%–90% advances with 10%–20% reserves and 1%–4% per-30-day fees, where recourse chargebacks on disputed or past-due VMS/MSP invoices trigger immediate cash clawbacks and acute liquidity crises. ([source](https://flexent.com/invoice-factoring-staffing/))
 
 ### `BIZ-051` — asset_liquidation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume standalone source code is your highest-value liquidation asset in a shutdown or expect a high sale price without bundling integration labor.
@@ -606,6 +942,18 @@
 - **WHEN:** Commercializing an open-source media or software stack onto dedicated consumer hardware with an OEM partner like D-Link.
 - **WHY:** Closing the source severs upstream community fixes and kills the addon ecosystem; when your company or OEM partner inevitably fails to keep up with updates, users abandon your hardware for cheap open boards like Raspberry Pi running upstream code.
 - **PROOF:** HN veteran buster in the Bye-bye Boxee postmortem thread, noting Boxee's management killed a strong product by forking XBMC, closing the source, shutting down addons, and failing to ship updates via D-Link. ([source](https://news.ycombinator.com/item?id=5990342))
+
+### `BIZ-188` — b2b_debtor_vs_supplier_underwriting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy supplier-credit factoring or marketplace checkout underwriting inside B2B vertical SaaS where thin-file subcontractors bill enterprise buyers on 30-90 day terms.
+- **WHEN:** When a construction, staffing, or logistics vertical SaaS platform embeds instant invoice payouts for subcontractors waiting on corporate debtors.
+- **WHY:** Underwriting the SMB supplier rejects creditworthy invoices owed by blue-chip buyers due to thin supplier credit files, while checkout-oriented marketplace engines lack dual-sided verification—causing either near-zero financing adoption or fake-invoice spoofing fraud losses.
+- **PROOF:** Aria's B2B vertical-SaaS financing analysis (citing staffing platform Job&Talent, 300,000 workers across 10 countries and EUR 1.8B 2024 revenue) shows shifting from supplier factoring to buyer-underwritten invoice advances with KYB liveness cut financing lead time from 14 days to 24 hours. ([source](https://www.helloaria.eu/resources/which-embedded-financing-providers-work-with-vertical-saas-platforms-not-just-marketplaces/))
+
+### `BIZ-198` — captive_bank_ma_shutdown (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER tether a consumer neobank's deposit base and brand survival to a single parent bank without portability covenants in the event of parent M&A.
+- **WHEN:** Operating a digital banking brand owned by or exclusively tethered to a traditional regional bank parent.
+- **WHY:** Traditional bank acquirers value low-cost core deposits rather than high-burn consumer fintech UX teams; when the parent bank is acquired or restructures, the new megabank parent sunsets the independent sub-brand to migrate depositors onto its legacy core and eliminate duplicate compliance overhead.
+- **PROOF:** Neobank pioneer Simple was acquired by BBVA for $117M in 2014, then permanently shut down in 2021 when BBVA sold its U.S. operations to PNC, stranding Simple's loyal user base. ([source](https://www.fintechfutures.com/paytech/bbva-shutters-simple-after-paying-117m-for-it-in-2014))
 
 ### `BIZ-080` — unit_economics_and_pricing_moats (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rely on an ultra-low-cost, unbundled base-fare airline model without a cost buffer against legacy 'basic economy' price matching and input-cost inflation.

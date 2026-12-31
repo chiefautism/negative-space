@@ -1,9 +1,9 @@
-# Corporate Accounting & Tax Audits (`83` distilled walls · `20` Diamond S3)
+# Corporate Accounting & Tax Audits (`116` distilled walls · `27` Diamond S3)
 
 > WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (87)
 
 ### `ACCT-043` — litigation_contingency_footnote_bankruptcy_lag (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat management and legal counsel's 'more likely than not' non-recovery footnote opinion and an unqualified audit report as sufficient protection against catastrophic loss from pending fraud or rescission suits.
@@ -100,6 +100,42 @@
 - **WHEN:** When holding cryptocurrency across a chain split or hard fork where you gain dominion and control over the forked asset at a non-zero fair market value.
 - **WHY:** Under IRS guidance, tax is triggered at receipt of the new asset rather than at sale, leaving holders owing ordinary income tax at their marginal rate in USD even if they still hold illiquid or crashing forked coins.
 - **PROOF:** HN veteran nothanks1 in "IRS issues additional guidance on tax treatment for cryptocurrency" (id=21206142), noting holders of unsold BTG and BSV bags owe marginal income tax in USD regardless of whether they unloaded the coins. ([source](https://news.ycombinator.com/item?id=21206142))
+
+### `ACCT-122` — rpo_rollover_consumption_timing_lag (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat Remaining Performance Obligations (RPO) in prepaid credit contracts as a deterministic 12-month revenue waterfall.
+- **WHEN:** Capacity-credit SaaS models recognizing revenue under ASC 606 upon consumption while granting unused-credit rollover rights at renewal.
+- **WHY:** Unlike ratable seat subscriptions, ASC 606 defers revenue until credits are actually burned; delayed customer deployment and renewal rollover clauses push recognized revenue out past the original contract period, breaking cRPO conversion models.
+- **PROOF:** Snowflake's Form 10-K explicitly warns investors that RPO is driven by customer consumption and not indicative of future product revenue growth, citing slower-than-expected drawdowns and credit rollover clauses upon renewal. ([source](https://investors.snowflake.com/financials/quarterly-results/default.aspx))
+
+### `ACCT-124` — interchange_mix_compression (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite embedded payment gross margins on a fixed flat card rate without stress-testing rewards-card mix shifts and debit interchange cap vacatur.
+- **WHEN:** When a vertical POS or SaaS PayFac charges merchants a uniform blended flat fee while absorbing underlying Visa/Mastercard interchange schedules.
+- **WHY:** Interchange varies steeply by card tier while flat merchant pricing stays fixed: consumer shifts toward premium rewards cards destroy two-thirds of residual spread on identical tickets, and judicial vacatur of Regulation II debit caps threatens the entire debit cross-subsidy.
+- **PROOF:** Elriz Technology's Oct 2026 Visa USA interchange audit on a $20 lunch at Square Free's 2.6%+$0.15 ($0.67 fee) shows capped big-bank debit ($0.23 Reg II interchange) leaves $0.44 residual, whereas Visa Signature (2.6% = $0.52) leaves just $0.15 (-66%); the Eighth Circuit vacated Reg II's cap in late 2026. ([source](https://elriztechnology.com/blog/how-pos-companies-make-money/))
+
+### `ACCT-128` — haas_asc842_embedded_lease (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER report bundled HaaS or RaaS subscription fees as pure SaaS ARR or assume straight-line service accounting without auditing contracts for ASC 842 embedded leases.
+- **WHEN:** When a HaaS or RaaS contract dedicates identifiable physical hardware at a customer site in exchange for multi-year periodic payments.
+- **WHY:** Dedicated hardware triggers ASC 842 lessor accounting: Sales-Type classification recognizes hardware revenue and COGS upfront (turning ARR into a financing receivable), while Operating Lease classification keeps hardware depreciating inside COGS, compressing margins below SaaS 70-80% benchmarks and prompting debt-like EV adjustments.
+- **PROOF:** Hardfin, PwC, and Aventis Advisors ASC 842 analyses show lessor classification splits HaaS deals between upfront Sales-Type COGS/revenue and balance-sheet Operating Lease depreciation, while public RaaS 10-K filings embed hardware depreciation in Cost of Revenues. ([source](https://blog.hardfin.com/hardware-as-a-service-haas-accounting-the-3-standards-your-finance-team-needs-to-know))
+
+### `ACCT-132` — bnpl_cecl_provisioning_lag (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale held-for-investment multi-month BNPL installment loans off short-duration Pay-in-4 working-capital assumptions without reserving equity for upfront CECL provisioning lag.
+- **WHEN:** Transitioning a BNPL portfolio from ~39-day Pay-in-4 receivables to 6–24 month interest-bearing loans retained on balance sheet.
+- **WHY:** Under CECL accounting, 100% of lifetime expected credit losses must be expensed at origination on day one while interest income accrues linearly over 6–24 months; accelerating loan originations mechanically widens GAAP losses and consumes regulatory/equity capital before yield arrives.
+- **PROOF:** Klarna swung to ~$1.65B in operating losses in 2022 with credit provisions peaking near ~0.96% of GMV during rapid expansion before tight underwriting resets compressed provisions to 0.45%–0.72% of GMV, yet still posted a $273M net loss in FY2025. ([source](https://sacra.com/c/klarna/))
+
+### `ACCT-136` — non_cpeo_double_fica_reset (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT migrate client employees onto a non-certified PEO or staffing W-2 mid-calendar-year without pricing or preventing statutory FICA/FUTA wage-base resets.
+- **WHEN:** Transitioning active mid-year W-2 employees from a client entity into a traditional (non-CPEO) PEO or staffing co-employment arrangement.
+- **WHY:** Because a traditional uncertified PEO is treated as a separate legal employer lacking IRC § 3515 Certified PEO continuity rules, mid-year onboarding resets the annual Social Security (FICA) and FUTA taxable wage-base caps—causing duplicate employer payroll tax charges on high earners and employee over-withholding disputes that wreck client economics.
+- **PROOF:** IRS CPEO rules (IRC § 3515) and PEO tax analyses document that without Certified PEO status or predecessor-successor continuity, mid-year transfers restart annual FICA and FUTA wage-base caps ('double FICA'). ([source](https://www.trinet.com/insights/aca-fact-sheet-full-time-variable-hour-and-seasonal-employees))
+
+### `ACCT-137` — ibuying_lcnrv_asymmetry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model iBuyer inventory on a portfolio-netted mark-to-market basis where winning properties offset underwater homes
+- **WHEN:** Carrying physical single-family homes as GAAP inventory on a corporate balance sheet across quarterly reporting cycles
+- **WHY:** Under GAAP lower-of-cost-or-net-realizable-value (LCNRV), write-downs are recorded property-by-property into Cost of Revenue, expected gains on appreciated homes cannot offset losers, and valuation adjustments cannot be reversed upward if prices rebound.
+- **PROOF:** Opendoor's Form 10-K disclosures reflect property-by-property LCNRV accounting that forced $737M in non-offsettable, non-reversible inventory valuation adjustments in FY 2022. ([source](https://www.sec.gov/Archives/edgar/data/1801169/000180116923000024/open-20221231.htm))
 
 ### `ACCT-006` — corporate_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume privately held companies are exempt from the Sarbanes–Oxley Act (SOX) when destroying records or impeding federal investigations.
@@ -305,6 +341,108 @@
 - **WHY:** Misclassifying an initial receipt of property as a capital transaction misstates tax rates and holding periods; receipt of $X worth of crypto with $0 paid is an ordinary income recognition event under IRS rules.
 - **PROOF:** HN veteran gamblor956 in "IRS issues additional guidance on tax treatment for cryptocurrency" (id=21206142), emphasizing that receiving $X of crypto paid $0 for is "not a capital gains transaction. It's a receipt of income transaction" incurring income tax on $X. ([source](https://news.ycombinator.com/item?id=21206142))
 
+### `ACCT-123` — rolling_reserve_setoff_traps (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat aged rolling-reserve cohorts or stated post-termination hold periods as committed operating cash until funds settle into your bank account.
+- **WHEN:** When a PayFac or vertical platform models cash runway across rolling-reserve cohorts, seasonal volume declines, or processor termination.
+- **WHY:** Sponsored-merchant agreements permit acquirers to hold aged cohorts via discretionary reviews, negative-balance clawbacks, and multi-month post-termination delivery/chargeback tails; counting restricted reserves as available working capital creates an acute liquidity gap when volume drops or processing stops.
+- **PROOF:** Tomberg & Partners' acquiring-terms review citing Mastercard Rules (Dec 2026 edition) and Visa's PayFac Risk Guide shows cohort release eligibility is decoupled from actual payout due to broad set-off rights, minimum balances, replenishment clauses, and surviving post-termination dispute tails. ([source](https://tombergpartners.com/card-acquiring/rolling-reserves-settlement/))
+
+### `ACCT-127` — vertical_data_royalty_cogs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model vertical SaaS steady-state gross margins at 80% when core quoting, parts, or underwriting workflows require volume-linked third-party data royalties.
+- **WHEN:** When a vertical SaaS platform depends on licensed OEM part catalogs, manufacturer pricing, or supplier inventory feeds embedded in daily user workflows.
+- **WHY:** Per-transaction or revenue-indexed data royalties sit directly inside COGS and scale linearly with GPV/ARR, preventing software gross-margin operating leverage while handing pricing-power holdout leverage to upstream data owners.
+- **PROOF:** CJ Gustafson's Vertical SaaS CFO framework (Mostly Metrics) isolates 'Royalty COGS as a % of Revenue' (supplier inventory and OEM part-measurement feeds) as a distinct margin bucket alongside Cloud and Support that scales linearly and creates third-party platform risk. ([source](https://www.mostlymetrics.com/p/the-top-metrics-for-vertical-saas-76a))
+
+### `ACCT-129` — prepaid_card_trial_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model free-trial-to-paid conversion or standard dunning recovery uniformly across prepaid, debit, and credit cards without screening prepaid BINs at signup
+- **WHEN:** Consumer subscriptions offering free trials or low-friction initial signups where users can enroll with prepaid or gift cards
+- **WHY:** Unlike credit or bank-linked debit accounts, a prepaid card has no replenishing balance and no replacement card issued upon expiry or depletion, so retry schedules and dunning emails cannot rehabilitate an empty credential and the customer drops out on the first real charge after full acquisition cost is sunk.
+- **PROOF:** Redux Payments audit of 22,988 post-trial prepaid subscriptions (within $500M+ failed-payment dataset): prepaid cards were 6.8% of subscriptions yet 10.5% of first-payment failures and 10.9% of 90-day churn; 90.4% failed their first post-trial charge (92% typical in 2027 study vs. 42% debit and 20% credit), only 6.4% recovered, and 90-day survival was 10.6%–24.9% vs. 77.9% for credit. ([source](https://www.reduxpayments.com/blog/involuntary-churn-guide))
+
+### `ACCT-131` — multi_bank_ledger_drift (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route customer deposits across multiple sponsor banks and sweep networks from a single un-audited middleware ledger without automated daily zero-variance tie-outs.
+- **WHEN:** Scaling a BaaS deposit program across two or more partner banks and sweep programs from a unified fintech ledger.
+- **WHY:** Asymmetric settlement windows, misdirected fund sweeps, and unposted fees across disparate bank cores accumulate silent ledger drift over years; once a partner dispute or termination triggers a freeze, no single bank holds complete transaction provenance to reconcile user balances.
+- **PROOF:** Synapse's Chapter 11 trustee reports established that the multi-million-dollar cash deficit across partner banks was not a single-day theft, but years of accumulated unresolved ledger drift and misdirected multi-bank transfers requiring forensic reconstruction. ([source](https://safeheld.com/resources/synapse-collapse-reconciliation-lessons))
+
+### `ACCT-133` — edtech_emi_revrec_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER recognize multi-year EdTech course revenue upfront at third-party EMI loan origination or pay immediate sales commissions on recourse-backed financed bookings.
+- **WHEN:** Selling expensive multi-year consumer learning packages financed through NBFC/EMI installment loans with vendor guarantees or cancellation exposure.
+- **WHY:** Accounting standards (Ind AS 115 / ASC 606) require recognizing revenue over the multi-year service delivery period, not upon loan signing. Paying cash sales commissions upfront on financed contracts while absorbing cancellations and loan-default recourse creates phantom paper revenue, auditor resignations, and cash insolvency.
+- **PROOF:** Think & Learn (Byju's) booked multi-year EMI-financed sales upfront while delaying FY21/FY22 financials 17-22 months; statutory auditor Deloitte Haskins & Sells resigned in June 2023 over delayed accounts and unverified records, preceding BCCI insolvency and $1.2B Term Loan B default litigation. ([source](https://timesofindia.indiatimes.com/business/india-business/byjus-rise-and-fall-one-edtech-giants-unravelling-a-lesson-for-many/articleshow/125592526.cms))
+
+### `ACCT-134` — asc606_onerous_contract_loss (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow fixed-price scope creep to push estimated cost-at-completion above contract price under ASC 606 without immediate change-order repricing.
+- **WHEN:** When a consulting or dev firm recognizes fixed-bid revenue over time via cost-to-cost progress under US GAAP ASC 606.
+- **WHY:** Once total estimated cost exceeds the fixed fee, GAAP mandates immediate recognition of the entire projected future loss plus reversal of over-recognized unbilled WIP assets, causing sudden quarterly earnings shocks and debt covenant defaults.
+- **PROOF:** Under US GAAP ASC 606 onerous-contract accounting rules, once estimated cost-to-complete exceeds fixed transaction price, 100% of the projected loss must be expensed immediately rather than amortized over remaining delivery. ([source](https://www.revenuehub.org/article/loss-contracts))
+
+### `ACCT-135` — gross_billing_payroll_tax_commingling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT commingle client-collected payroll tax withholdings with operating working capital during cash crunches, because IRC § 6672 pierces corporate shields.
+- **WHEN:** Operating a staffing agency, PEO, or employment administrative services platform collecting gross billings inclusive of W-2 wages and withholdings.
+- **WHY:** Under IRC § 6672, withheld employee income taxes and FICA are statutory trust fund taxes carrying a 100% personal Trust Fund Recovery Penalty (TFRP) against third-party payers and responsible officers; diverting collected tax funds to plug weekly operating deficits triggers compounding IRS liens, tax-court disputes, and auditor going-concern qualifications.
+- **PROOF:** ShiftPixy, Inc. SEC Form 10-K/10-Q filings disclose multi-million-dollar delinquent payroll tax liabilities, IRS enforcement notices/tax liens, and auditor going-concern warnings; IRS third-party payer guidance explicitly extends IRC § 6672 TFRP enforcement to PEO/staffing firms. ([source](https://reportify-1252068037.cos.ap-beijing.myqcloud.com/media/production/PIXY932b9b841a6c8edbc23daeea425583d9_20240703044509.pdf))
+
+### `ACCT-138` — reverse_factoring_debt_disguise (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use supply-chain reverse factoring to stretch vendor payables while classifying the bank obligation as ordinary trade payables instead of financial debt
+- **WHEN:** Operating a low-margin contracting business (1%-3% net margin) reliant on bank-intermediated early-payment facilities to fund working capital
+- **WHY:** Reverse factoring masks short-term bank debt inside accounts payable; the moment a single project write-down impairs reported solvency, banks pull the uncommitted credit line, forcing the contractor to fund 120 days of payables in cash simultaneously and triggering immediate liquidation.
+- **PROOF:** Carillion pushed suppliers to 120-day terms via its bank Early Payment Facility classified as trade payables while running 1%-3% margins; a July 2017 £845M contract write-down shattered lender confidence and left £7B in liabilities against £29M in cash at its Jan 2018 collapse. ([source](https://committees.parliament.uk/work/3897/collapse-of-carillion-inquiry/))
+
+### `ACCT-139` — job_borrow_overbilling_illusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER spend overbilled Schedule-of-Values cash on corporate overhead or other jobs without verifying remaining contract billings exceed remaining cost to complete
+- **WHEN:** Managing multiple active fixed-price construction jobs using front-loaded progress billing schedules under ASC 606
+- **WHY:** Overbilling creates positive bank cash that is actually an unearned contract liability; unlike profits earned over time, ASC 606 forces 100% of an expected job loss to be booked immediately, exposing negative unbilled cash flow and forcing the contractor to pay out-of-pocket just to finish work already billed.
+- **PROOF:** Construction CPA WIP audits warn that when 'job borrow' (Billings in Excess of Costs spent elsewhere) collides with ASC 606 immediate 100% recognition of projected loss contracts, remaining billable cash falls below remaining costs to complete and triggers surety bond freezes. ([source](https://wm-cpa.com/accounting-insight/job-borrow-how-to-identify-and-avoid-a-serious-cash-flow-issue/))
+
+### `ACCT-140` — cro_passthrough_margin_illusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate a CRO's revenue growth or operating leverage using GAAP total revenue without stripping out zero-margin pass-through investigator and site costs.
+- **WHEN:** When underwriting, pricing, or benchmarking Contract Research Organizations under ASC 606 gross revenue reporting.
+- **WHY:** Because site grants, lab fees, and patient travel reimbursements flow through GAAP top-line revenue and operating expense dollar-for-dollar at 0% margin, rising trial inflation inflates headline revenue while masking stagnant billable service revenue and compressing consolidated margin percentages, hiding unabsorbed CRA bench overhead.
+- **PROOF:** CRO 10-K peer analyses (IQVIA, ICON, Syneos Health, Charles River) require isolating Net Service Revenue from Total Revenue because zero-margin pass-through mix shifts distort consolidated operating margins and obscure core labor-utilization deterioration. ([source](https://ibinterviewquestions.com/guides/healthcare-investment-banking/cro-business-model))
+
+### `ACCT-142` — double_pledged_collateral_silos (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on originator-submitted loan tapes or UCC-1 filings without cross-lender asset-ID deduplication and independent underlying-collateral verification
+- **WHEN:** Extending warehouse credit lines or asset-backed facilities to non-bank lenders in fragmented private-credit markets lacking a centralized asset registry
+- **WHY:** Because competing warehouse banks and ABS trustees cannot see each other's pledged loan schedules, a distressed originator can double- or triple-pledge identical asset IDs (such as VINs or invoice numbers) across multiple facilities to manufacture liquidity. Once a single lender audits or halts advances, the originator cannot roll funds to mask the gap and all overlapping lenders face massive unrecoverable principal shortfalls.
+- **PROOF:** Tricolor Holdings collapsed after pledging ~$2.2B in subprime auto loan collateral across warehouse and ABS lenders when only ~$1.4B existed—leaving an ~$800M shortfall by duplicating identical Vehicle Identification Numbers (VINs) across siloed facilities. ([source](https://www.justice.gov/usao-sdny/pr/ceo-cfo-coo-charged-connection-billion-dollar-collapse-tricolor-auto))
+
+### `ACCT-145` — dcaa_incurred_cost_backlog_penalties (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bill commercial-style indirect pools, incentive compensation, or unscreened legal/lobbying G&A under provisional billing rates on cost-reimbursable contracts assuming silent acceptance during DCAA audit delays.
+- **WHEN:** When a contractor operates under cost-reimbursement or T&M government contracts submitting annual Incurred Cost Proposals (ICPs) while DCAA audits lag multiple fiscal years behind.
+- **WHY:** Because DCAA Incurred Cost Audits often occur years after provisional billing, a classification error in Year 1 repeats across every subsequent open fiscal year; once deemed "expressly unallowable" under FAR 31.205, FAR 42.709 imposes statutory double penalties (2x) plus interest compounded across all backlog years alongside true-up clawbacks.
+- **PROOF:** In Raytheon Co. v. Secretary of Defense, the Federal Circuit upheld ASBCA rulings enforcing FAR 42.709 statutory penalties on lobbying employee salaries as "expressly unallowable"; Hill ASC Inc. paid $14.75 million in July 2025 partly over unallowable incentive compensation costs. ([source](https://governmentcontractsnavigator.com/2019/11/11/federal-circuit-maintains-that-contractors-must-read-between-the-lines-to-determine-expressly-unallowable-costs/))
+
+### `ACCT-146` — fixed_price_development_reach_forward (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a firm-fixed-price (FFP) contract with embedded unpriced or capped LRIP production options for immature hardware or NRE development.
+- **WHEN:** When bidding on "must-win" military hardware, satellite, or aerospace programs requiring first-of-a-kind engineering development alongside fixed-price low-rate initial production (LRIP) lots.
+- **WHY:** Under GAAP/ASC 606, inflation, supply-chain disruption, or engineering rework on a fixed-price development program forces immediate current-quarter recognition of 100% of projected lifetime "reach-forward losses," crushing operating margins and balance sheets years before units ship.
+- **PROOF:** Boeing accumulated >$5 billion in 2024 fixed-price development reach-forward losses across KC-46A, T-7A, MQ-25, and VC-25B; Lockheed Martin took $950M-$1.3B single-quarter charges on a classified FPD aero program; Northrop Grumman took multi-billion B-21 Raider and NASA HALO FPD charges. ([source](https://envantermedya.com/en/cost-plus-vs-fixed-price-defense-contracts-investors/))
+
+### `ACCT-147` — tina_defective_pricing_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER close a sole-source federal contract or modification above TINA thresholds using stale vendor quotes or omitted cost-reduction data prior to price agreement.
+- **WHEN:** When negotiating non-competitive or sole-source DoD/federal contracts and modifications requiring a Certificate of Current Cost or Pricing Data.
+- **WHY:** Under the Truthful Cost or Pricing Data Act (TINA), failing to disclose complete, accurate, and current vendor quotes or internal cost data up to price agreement triggers mandatory downward price adjustments plus interest—and escalates into DOJ False Claims Act treble-damage settlements.
+- **PROOF:** In Oct 2024, Raytheon agreed to >$950M in total penalties including a $428M False Claims Act settlement—the second-largest procurement fraud FCA recovery—for failing to disclose truthful current cost/pricing data on sole-source Patriot and radar contracts (2009-2020); Teledyne paid $27.5M. ([source](https://www.justice.gov/archives/opa/pr/raytheon-company-pay-over-950m-connection-defective-pricing-foreign-bribery-and-export))
+
+### `ACCT-148` — active_subscriber_accounting_mirage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT define active subscribers using trailing 52-week order windows or allow unpenalized week-skipping without tracking order-cadence decay
+- **WHEN:** Reporting KPIs or forecasting inventory for skippable or flexible-cadence physical subscription models
+- **WHY:** A trailing 12-month active-user definition and frictionless skip buttons keep dormant or effectively churned customers counted as retained on paper for up to a year, delaying CAC cuts and causing systematic inventory over-ordering against phantom recurring demand.
+- **PROOF:** Stitch Fix Form 10-K defined an 'active client' as anyone checking out a Fix or shipping a Freestyle item in the preceding 52 weeks, masking recurring engagement erosion as active clients later compressed from >3.8-4.0M peak to ~2.27M; Blue Apron's S-1 similarly allowed easy week-skipping while implied monthly active-order churn ran 10%-15%. ([source](https://investors.stitchfix.com/financials/quarterly-results/default.aspx))
+
+### `ACCT-152` — ticketing_advance_payout_credit_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT advance ticket face-value proceeds to event organizers before event completion without full collateralization or issuer credit underwriting
+- **WHEN:** Operating a low-take-rate primary ticketing marketplace acting as merchant of record for third-party event creators
+- **WHY:** Advancing 100% of gross ticket proceeds to earn a small platform fee converts a SaaS-like marketplace into an unsecured lender to cash-poor promoters; if the promoter spends the cash on production and cancels or goes insolvent, cardholders charge back the entire ticket face value, forcing the platform to absorb 10-20x its fee revenue as an operating loss.
+- **PROOF:** Eventbrite's Form 10-K reported $101.2M-$126.6M in outstanding advance payouts and a $10.3M chargeback/refund reserve as of Dec 31, 2024 ($5.2M specifically for advance payout losses, spiking above $33M-$89M in 2020), noting fee losses hit contra-revenue while unrecoverable ticket face-value losses hit operating expense. ([source](https://www.sec.gov/Archives/edgar/data/1475115/000147511525000026/eb-20241231.htm))
+
+### `ACCT-153` — trade_show_insurance_renewal_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT value trade-show operators off pandemic-era margins or legacy insurance limits once post-2022 renewals strip communicable disease cover
+- **WHEN:** Underwriting or modeling B2B trade-show organizers with large upfront exhibitor deposit balances
+- **WHY:** Legacy pandemic payouts flowed through Other Income to absorb massive exhibitor refund liabilities, masking structural fragility; after 2022 renewals removed communicable disease coverage, any future health-driven show cancellation leaves deferred exhibitor revenues unbacked by insurance.
+- **PROOF:** Emerald Holding's Form 10-K disclosed collecting >$370M in cumulative 2020-2021 cancellation insurance proceeds (recorded as Other Income, net) under legacy $100M-$190M limits, while explicitly warning that post-2022 policy renewals exclude communicable disease coverage. ([source](https://www.sec.gov/Archives/edgar/data/1579214/000156459020023198/eex-10q_20200331.htm))
+
 ### `ACCT-001` — audit_cutoff_forensics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT rely on point-in-time published balance-sheet snapshots to verify deleveraging without auditing post-publication cash borrowings and repurchases of recently "sold" assets.
 - **WHEN:** External audits or forensic leverage reviews of financial institutions reporting asset sales and debt reductions right before financial-statement cutoff dates.
@@ -389,7 +527,13 @@
 - **WHY:** Because the SEC does not recognize EBITDA as part of Generally Accepted Accounting Principles (GAAP), presenting un-reconciled EBITDA omits borrowing costs, taxes, and asset-depreciation charges and violates SEC periodic-reporting rules.
 - **PROOF:** U.S. SEC requirement that companies registering securities with it and filing periodic reports reconcile non-GAAP EBITDA to GAAP net income. ([source](https://en.wikipedia.org/wiki/Earnings_before_interest%2C_taxes%2C_depreciation_and_amortization))
 
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (27)
+
+### `ACCT-144` — factoring_concentration_cap_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model working-capital availability as proportional to gross accounts receivable growth when single-customer sales exceed the factor's concentration cap
+- **WHEN:** Financing fast-growing B2B suppliers through factoring or ABL facilities with 20%–30% single-debtor concentration limits
+- **WHY:** Landing an anchor enterprise customer often pushes that single buyer above the 30% concentration ceiling, causing every dollar above the cap to be excluded from the eligible borrowing base. The supplier must fund raw materials and fulfillment costs for the large order upfront while receiving zero incremental factoring liquidity, inducing a cash crunch during rapid top-line expansion.
+- **PROOF:** Standard commercial factoring agreements enforce single-debtor concentration caps (e.g., 30% of ledger), automatically stripping excess exposure (such as 20% of total AR when one customer reaches 50% of sales) as ineligible for cash advances. ([source](https://fundingsolutions.co.uk/finance-guides/guides/invoice-finance-concentration-limit/))
 
 ### `ACCT-108` — irs_transcript_reconciliation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on IRS Get Transcript records pulled on or before April 15 as a complete inventory of your third-party tax filings.
@@ -451,6 +595,42 @@
 - **WHY:** Allowlisting a shared CDN's entire IP space punches a blanket hole for every unrelated tenant sharing those edge nodes, nullifying IP-based network access controls across your security platform.
 - **PROOF:** HN veteran ocdtrekkie in "Our security auditor is an idiot (2011)" (id=36382456), noting a vendor moving to Cloudflare asked to whitelist Cloudflare's entire IP set on their security platform and had to be refused. ([source](https://news.ycombinator.com/item?id=36382456))
 
+### `ACCT-125` — payfac_graduation_volume_threshold (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT build full in-house PayFac compliance infrastructure below $50M annual payment volume, nor remain on ~3% managed aggregators past $100M GPV.
+- **WHEN:** When a vertical SaaS platform chooses between managed payment facilitation (e.g., Stripe Connect), white-label PayFacs, and full in-house PayFac licensing.
+- **WHY:** Below $50M GPV, fixed sponsor-bank underwriting, risk staff, and PCI/AML compliance expenses exceed incremental basis-point spreads; conversely, delaying PayFac graduation past $100M GPV surrenders ~50 bps of pure-profit payment spread to the upstream aggregator.
+- **PROOF:** Apideck and Fractal Software's embedded-payments unit-economics analysis establishes that in-house PayFac registration (50-100 bps net) requires >=$50M annual GPV to justify compliance overhead, while routing $100M/year through managed PayFac rails forfeits ~$500,000/year in gross margin. ([source](https://www.apideck.com/blog/embedded-finance-vertical-saas))
+
+### `ACCT-126` — embedded_accounting_reconciliation_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT layer embedded payments, MCA loan deductions, tips, and payroll onto a vertical SaaS product without automated line-item general-ledger (GL) reconciliation.
+- **WHEN:** When a vertical SaaS platform bundles multiple embedded financial flows (card settlements, tips, tax withholdings, daily loan sweeps) for SMB operators.
+- **WHY:** Netted multi-rail payouts break merchant bookkeeping when disconnected from QuickBooks/Xero ledgers, forcing operators back to manual three-system CSV exports—turning intended financial lock-in into higher support overhead and bookkeeping-driven churn.
+- **PROOF:** Apideck's analysis (citing Open Ledger and Toast's xtraCHEF/Restaurant365 stack) reports platforms closing the embedded accounting loop earn 38% higher ARPU and 20% higher LTV, while Roofstock's Stessa Cash Management saw 3.5x higher retention once bookkeeping was integrated. ([source](https://www.apideck.com/blog/embedded-finance-vertical-saas))
+
+### `ACCT-141` — wip_percent_complete_ebitda_distortion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER close an acquisition of a project-based contractor or AEC firm on trailing-12-month EBITDA without auditing Work-in-Progress (WIP) schedules, unapproved change orders, and retainage conversion.
+- **WHEN:** When acquiring or rolling up architecture, engineering, construction (AEC), or specialty trades businesses using percentage-of-completion accounting.
+- **WHY:** Aggressive cost-to-complete assumptions and unapproved change orders pull forward paper EBITDA into the trailing period while trapping cash in underbillings and retainage; post-close project margin fade triggers immediate earnings write-downs and cash shortfalls.
+- **PROOF:** Auxo Capital Advisors AEC QoE diligence analysis documents how premature percentage-of-completion revenue recognition, speculative change orders, and slow retainage collection inflate trailing EBITDA and force post-LOI price re-trades, margin write-downs, or working capital peg adjustments. ([source](https://auxocapitaladvisors.com/aec-quality-of-earnings-qoe/))
+
+### `ACCT-143` — factoring_dilution_contra_setoff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER advance standard 80%–90% factoring rates on gross invoice face value without subtracting contra-account payables and stressing historical non-cash dilution rates
+- **WHEN:** Underwriting B2B invoice factoring in industries with reciprocal buyer-supplier relationships, rebates, freight claims, or high return rates
+- **WHY:** When an account debtor is also a vendor to the factoring client (a contra-account), the debtor can legally offset what it owes against unpaid payables during distress. Combined with non-cash dilution from returns and chargebacks, net collected cash drops below the advanced principal, wiping out the 10%–20% reserve and leaving the factor with worthless recourse claims against a cash-starved client.
+- **PROOF:** Commercial factoring risk benchmarks demonstrate that standard 20% reserve buffers (80% advance rates) are exhausted when reciprocal contra-account setoffs and non-cash dilution (returns, allowances, disputes) reduce realized collections below advanced cash plus fees. ([source](https://gatewaycfs.com/legal-risk/))
+
+### `ACCT-149` — clawback_working_capital_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pay sub-affiliates or paid-media invoices faster than your downstream advertiser locking window closes without holding rolling clawback reserves
+- **WHEN:** When running a lead-gen network or performance aggregator that arbitrages traffic from sub-publishers or ad networks into enterprise advertisers
+- **WHY:** Advertiser locking/audit windows run 30-90 days with explicit post-lock offset and refund clawback clauses; paying publishers or Google Ads upfront creates an asymmetric cash-flow trap where a single traffic-quality clawback wave wipes out liquidity and breaches credit covenants
+- **PROOF:** Affiliate locking windows span 30-90 days with explicit clawback/offset deductions against future payouts, while regulatory fines and chargeback spikes force networks to impose rolling reserves and tighten downstream publisher terms to avoid liquidity crises ([source](https://adcrime.com/playbook))
+
+### `ACCT-150` — royalty_net_sales_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use an open-ended 'Net Sales' royalty base without an exhaustive deduction cap, zero-discount bundling rules, and arm's-length affiliate pricing
+- **WHEN:** Structuring percentage-of-revenue royalties across wholesale, SaaS/hardware bundles, or multi-entity corporate distribution networks
+- **WHY:** Self-reporting licensees systematically classify promotional discounts, co-op advertising, internal handling, and anticipated return reserves as 'Net Sales' deductions—or allocate zero value to licensed IP inside product bundles—silently shrinking the royalty base by double-digit percentages.
+- **PROOF:** Empirical royalty-audit data compiled by Stout and Modus Alliance shows 85% to 90% of audited licensees underreport royalties, with formal audits recovering an average of 10% to 25% (up to 30%) of previously reported royalties—frequently caused by unauthorized promotional allowances, bundled free-goods allocation, and below-market affiliate transfers. ([source](https://www.stout.com/en/insights/article/auditing-self-reporting-agreements))
+
 ### `ACCT-102` — tax_software_upsell_avoidance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pay an online tax software W-2 import convenience upsell without first choosing manual entry to check if registered-employer auto-fetch triggers anyway.
 - **WHEN:** Filing taxes on a web-based consumer tax platform that displays popups charging an extra convenience fee to import W-2 forms.
@@ -462,6 +642,24 @@
 - **WHEN:** When cabling or maintaining multi-tenant or air-gapped datacenter racks governed by strict network-isolation compliance controls.
 - **WHY:** Even if both ends of the cable terminate inside the same isolated network 1U apart, any visual inspection or audit spotting a mismatched cable color immediately triggers a formal security incident.
 - **PROOF:** HN veteran gizmo686 in "Our security auditor is an idiot (2011)" (id=36382456), describing a datacenter with non-touching networks where plugging a blue cable into a red server causes an incident even when the other end connects to another red server 1U down. ([source](https://news.ycombinator.com/item?id=36382456))
+
+### `ACCT-130` — decline_code_routing_mismatch (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT apply a single retry cadence across all bank decline codes—never keep retrying "payment method revoked" or "stop retrying" hard declines, and never abandon "do not honor" after one failure
+- **WHEN:** Subscription billing systems handling high recurring card-not-present volume across multiple issuer decline reasons
+- **WHY:** About a quarter of failed renewals are permanently revoked/stop-retry cards where repeated retries yield near-zero recovery and incur card-network penalty fees, while treating soft declines like "do not honor" as permanent discards roughly half of recoverable revenue.
+- **PROOF:** YOCTO 2026 benchmark: "Payment method revoked" (13% of failures) and "Card retry declined / stop retrying" (12% of failures) recover 0% and 1% on plain retries (9%–10% only with a new card), whereas "Do not honor" (5% of failures) recovers 46% (31% on plain retry). ([source](https://yocto.agency/involuntary-churn-benchmarks/))
+
+### `ACCT-151` — royalty_general_ledger_reconciliation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER conduct a royalty audit solely against licensee-prepared summary schedules instead of reconciling down to the general ledger, invoices, and shipping logs
+- **WHEN:** Auditing self-reporting IP licensees across multi-SKU product catalogs or multi-tier distribution channels
+- **WHY:** Summary statements only show SKUs and channels the licensee's billing/spreadsheet logic tagged as royalty-bearing; without full general-ledger and shipment-log reconciliation, uncoded product variants, sublicenses, and resold returns stay completely invisible.
+- **PROOF:** Forensic royalty auditors (Modus Alliance, ThinkAstute, AuditPeak) report that 85%–90% of audited licensees underpay—often through uncoded new SKU extensions, unreported third-party sublicenses, and deducting reserves for returned goods later refurbished and resold—which never appear on summary royalty statements. ([source](https://modusalliance.com/insights/royalty-audits/))
+
+### `ACCT-154` — deduction_dispute_window_expiry (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER defer reconciling UNFI or KeHE shortage, overage, and compliance chargebacks beyond monthly close cycles.
+- **WHEN:** Operating a lean CPG finance team selling through UNFI or KeHE without automated deduction portals and EDI root-cause remediation.
+- **WHY:** Strict contractual dispute clocks permanently forfeit invalid deductions once expired, while unaddressed root causes—like wrong Price Spec dimensions or SPS Commerce EDI mismatches—automatically regenerate identical fines on every subsequent PO.
+- **PROOF:** Distributor portal rules enforce a strict ~6-month (180-day) dispute expiration at KeHE and 12 months at UNFI, permanently writing off unchallenged shortages and repeating EDI/case-spec fines. ([source](https://www.confidotech.com/resources/launching-into-kehe-deductions-and-cash-application))
 
 ### `ACCT-028` — cross_border_insolvency_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume foreign headquarters or local-market operations insulate a U.S.-listed company from U.S. bankruptcy oversight, class-action liability, or forced management replacement after financial fraud.

@@ -1,9 +1,9 @@
-# Governance, Diplomacy & Institutions (`77` distilled walls · `22` Diamond S3)
+# Governance, Diplomacy & Institutions (`79` distilled walls · `22` Diamond S3)
 
 > Emergency-power capture, kleptocracy, sovereign defaults & voting traps  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
 
 ### `GOV-042` — arrow_intransitive_all_cycle (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume that dropping transitivity while preserving Arrow's remaining fairness axioms—even with voter indifference allowed—leaves partial global ranking structure intact
@@ -238,6 +238,18 @@
 - **WHEN:** Presidential or national runoff elections governed by constitutional turnout-validity mandates in polities with voter fatigue or boycott incentives.
 - **WHY:** If second-round participation falls below the statutory quorum of registered voters, the entire electoral procedure is legally invalidated and must be repeated from scratch, creating constitutional deadlock until the threshold is lowered.
 - **PROOF:** Article 81 of the Constitution of North Macedonia and its 31st Amendment (2009), which had to lower the second-round presidential turnout quorum from 50% to 40% of registered voters. ([source](https://politics.stackexchange.com/questions/60313/is-there-an-operating-political-system-in-which-an-election-can-be-invalidated-b))
+
+### `GOV-114` — continuing_resolution_new_starts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER budget startup revenue ramp or factory capex on Q1-Q2 federal program transitions or production rate increases assuming prior-year DoD authorization guarantees execution.
+- **WHEN:** When a defense or GovTech vendor depends on transitioning from R&D/prototyping into a new federal contract vehicle or scaling unit production rates across the October 1 fiscal year boundary.
+- **WHY:** Under a statutory Continuing Resolution (CR), federal agencies are legally barred from initiating "new starts," entering multiyear contracts, or expanding production quantities above prior-year funding levels, freezing contract awards and milestone cash inflows indefinitely until full appropriations pass.
+- **PROOF:** GAO-26-107065 documents severe administrative delays and stalled modernization/new-start awards under Continuing Resolutions; Kratos Defense & Security Solutions' Form 10-K warns CRs bar new program starts and production rate increases while products stall in development ("Valley of Death"). ([source](https://www.gao.gov/assets/gao-26-107065.pdf))
+
+### `GOV-115` — cica_automatic_stay_revenue_freeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER staff up full delivery headcount or recognize Q1-Q2 revenue immediately upon winning a competitive federal award before the GAO post-award bid protest window closes.
+- **WHEN:** When a GovTech or defense vendor wins a competitive federal contract award or recompete subject to GAO bid-protest jurisdiction under CICA.
+- **WHY:** A losing incumbent filing a timely GAO protest triggers an automatic CICA stay (31 U.S.C. § 3553) that legally halts contract performance and billing for up to 100 days while the incumbent retains bridge work—or an agency override lets a rival perform through the protest, leaving challengers with pyrrhic wins.
+- **PROOF:** Under 31 U.S.C. § 3553, GAO protests freeze contract award or performance across the 100-day statutory decision window; in Life Science Logistics, LLC v. United States, the Federal Circuit set the arbitrary-and-capricious standard for COFC challenges to agency CICA stay overrides. ([source](https://www.legal500.com/intelligence/united-states/government-public-sector/clarified-standard-for-challenging-cica-stay-overrides))
 
 ### `GOV-005` — currency_union_macroeconomics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT run persistent structural deficits inside a currency union without independent monetary policy, nor rely on procyclical austerity and nominal creditor haircuts without funding bank recapitalization.

@@ -1,9 +1,9 @@
-# Immigration, Visas & Global Taxes (`87` distilled walls · `23` Diamond S3)
+# Immigration, Visas & Global Taxes (`90` distilled walls · `26` Diamond S3)
 
 > Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (81)
 
 ### `TAX-003` — citizenship_and_expatriation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that accepting a policy-level position in a foreign government is shielded by the State Department's automatic presumption of intent to retain US citizenship.
@@ -94,6 +94,24 @@
 - **WHEN:** When a US citizen emigrates permanently abroad and attempts to end all ongoing US federal income, estate, and gift tax obligations.
 - **WHY:** No form allows a US citizen to opt out of worldwide taxation; fully exiting US income and estate/gift taxes requires obtaining alternative citizenship and a foreign home, formally renouncing US citizenship, changing legal "domicile" (not just residence), shifting income to non-US sources, and retitling remaining US assets to be exempt from US estate and gift taxes.
 - **PROOF:** Expatriates.SE Q&A "American citizens living abroad still have to pay tax to US - legal ways to avoid?" ([source](https://expatriates.stackexchange.com/questions/129/american-citizens-living-abroad-still-have-to-pay-tax-to-us-legal-ways-to-avoi))
+
+### `TAX-101` — germany_aug_18_month_eor_fiction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT operate an Employer of Record (EOR) in Germany without an official AÜG license or beyond 18 continuous months for the same worker.
+- **WHEN:** Employing German-based workers through a global EOR entity where the foreign client directs day-to-day tasks and work output.
+- **WHY:** German law classifies third-party EOR arrangements as temporary employee leasing (Arbeitnehmerüberlassung) under the AÜG; operating without an AÜG license from Day 1 or exceeding Section 1(1b)'s 18-month cap voids the EOR agreement and creates a fictitious statutory employment relationship directly between the worker and the client, alongside fines and license revocation.
+- **PROOF:** German Arbeitnehmerüberlassungsgesetz (AÜG) Section 1(1b) mandates an AÜG employee-leasing license and a strict 18-month maximum continuous deployment limit, triggering a fictitious statutory employment contract directly with the end-client upon violation. ([source](https://topsourceworldwide.com/insights/the-18-month-rule-and-aug-compliance-how-long-can-you-use-an-eor-in-germany/))
+
+### `TAX-102` — spain_article_43_cesion_ilegal_eor (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy standard EOR contracts in Spain for permanent client-directed roles outside licensed Temporary Employment Agency (ETT) boundaries.
+- **WHEN:** Using an Employer of Record entity in Spain to hire workers whose schedules, tools, and daily work are directed by a foreign client.
+- **WHY:** Spain has no statutory EOR designation and restricts labor supply under Article 43 of the Estatuto de los Trabajadores to licensed ETTs; non-ETT EOR employment constitutes illegal labor transfer (cesión ilegal), letting workers elect permanent employment with the client at full seniority while imposing joint and several wage/tax liability, €7,501–€225,018 LISOS fines, and Criminal Code Art. 312 director liability.
+- **PROOF:** Spanish Workers' Statute Article 43, LISOS administrative sanctions (€7,501 to €225,018 for very serious infringements), and Spanish Criminal Code Article 312 penalize unauthorized EOR-style labor transfer with joint/several liability and potential director criminal prosecution. ([source](https://www.bakertilly.es/en/insights/challenges-of-using-employer-of-record-in-global-employee-mobility))
+
+### `TAX-103` — eor_permanent_establishment_asc740 (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT market an EOR as a corporate-tax shield against foreign Permanent Establishment (PE) when EOR hires negotiate or conclude revenue contracts.
+- **WHEN:** Using an EOR to employ foreign sales executives, country managers, or contract-concluding personnel in OECD-aligned jurisdictions.
+- **WHY:** Tax authorities ignore which entity runs payroll and evaluate functional substance; if an EOR worker habitually negotiates or concludes contracts or acts as a dependent agent for the client, local tax authorities assess retroactive Permanent Establishment corporate taxes on attributable profits plus penalties, forcing ASC 740 UTB reserves in public filings.
+- **PROOF:** OECD PE analyses and SEC ASC 740 accounting guidance confirm that EOR-employed personnel who habitually negotiate/conclude contracts or act as dependent agents trigger retroactive PE corporate income tax on attributable profits and mandatory Unrecognized Tax Benefit (UTB) financial reserves. ([source](https://alcor.com/employer-of-record-permanent-establishment-risk-mitigation/))
 
 ### `TAX-016` — evisa_overstay_enforcement (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT appear at Russian migration offices or court for an e-visa overstay without a paid official translator, DO NOT contest the charge at the initial hearing, and DO NOT pay the fine without obtaining all three Sberbank receipts.

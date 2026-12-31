@@ -1,9 +1,9 @@
-# Real Estate & Construction (`172` distilled walls · `17` Diamond S3)
+# Real Estate & Construction (`182` distilled walls · `20` Diamond S3)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (112)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (121)
 
 ### `REAL-028` — structural_framing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT substitute standard screws for nails when attaching structural joists or other shear-loaded framing connections, even if the screws are at least as thick and long as the specified nails.
@@ -58,6 +58,18 @@
 - **WHEN:** When investing in non-bank mortgage REITs or debt funds that retain the subordinate 15%–20% first-loss tranche in their own CLO securitization trusts.
 - **WHY:** The issuer absorbs initial credit shocks before senior bondholders, and rising defaults trigger internal overcollateralization tests inside the CLO trust that mechanically redirect interest cash flows away from the issuer, starving the parent lender's cash earnings.
 - **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') explanation of CLO trust mechanics showing issuers holding the 15%–20% first-loss slice lose interest cash flow when overcollateralization tests trip. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-365` — ibuying_adverse_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume symmetric Automated Valuation Model (AVM) pricing errors average to zero across an iBuyer purchase portfolio
+- **WHEN:** Operating an algorithmic instant-cash-offer residential purchasing platform (iBuyer) competing against open-market MLS listings
+- **WHY:** Homeowners hold an asymmetric free option plus private defect knowledge: they reject undervalued AVM bids to list on the MLS, while disproportionately accepting overvalued bids and offloading homes with uncaptured flaws, skewing acquired inventory toward overpriced lemons.
+- **PROOF:** Zillow Offers suffered systematic AVM over-acquisition and adverse selection before absorbing $1B+ in cumulative losses and shutting down in late 2021. ([source](https://www.mikedp.com/articles/2021/11/3/zillow-exits-ibuying-five-key-takeaways))
+
+### `REAL-372` — trust_fund_commingling_felony (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commingle progress-payment draws from one construction project to fund payroll or vendor payables on another project in trust-fund statute states
+- **WHEN:** Managing multi-project construction cash flow through a centralized treasury account in statutory trust-fund jurisdictions
+- **WHY:** Routine corporate cash-pooling ('robbing Peter to pay Paul' across jobs) violates statutory fiduciary trusts attached to each project's draw, piercing the corporate veil to impose personal, bankruptcy-non-dischargeable liability and felony charges on officers who signed the checks.
+- **PROOF:** Under Texas Property Code Chapter 162, misapplying $500+ of project trust funds with intent to defraud is a third-degree felony with personal officer liability; under NY Lien Law Article 3-A, diverting project draws is prosecutable as larceny with civil liability requiring zero fraudulent intent. ([source](https://www.redlineconstructionsolutions.com/insights/construction-trust-fund-statutes-personal-liability))
 
 ### `REAL-009` — electrical_diagnostics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT declare a residential 120/240V split-phase electrical service healthy based on near-120V leg-to-neutral readings without first switching off all 240V and multi-wire branch circuit (MWBC) breakers and measuring leg-to-leg voltage.
@@ -346,6 +358,48 @@
 - **WHEN:** When a commercial mortgage enters special servicing and the borrower is negotiating extensions, paydowns, or handbacks.
 - **WHY:** Every month in special servicing stacks workout fees, legal bills, and default interest directly onto the loan payoff while trustees sweep property rents straight into lockboxes and order updated market appraisals—so by the time passive LPs receive an email halting quarterly distributions, equity is already severely eroded.
 - **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') analysis of special servicing (at 11.49% and Trepp apartment index at 8.04%), lockbox rent sweeps, stacked workout/legal/default-interest charges, and halted LP distribution emails. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-366` — ibuying_borrowing_base_haircut (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat non-recourse asset-backed warehouse credit lines as passive hold-to-recovery financing during a housing slowdown
+- **WHEN:** Financing residential flip inventory via non-recourse senior revolving facilities with dynamic borrowing bases
+- **WHY:** Facility advance rates step down automatically as unsold homes cross aging cutoffs or suffer NRV write-downs, triggering mandatory corporate cash paydowns precisely when resale cash inflows stall.
+- **PROOF:** Opendoor's Form 10-K credit-facility disclosures show aggregated borrowing bases automatically contract when homes exceed aging thresholds or receive NRV write-downs ($65M in FY 2023), forcing debt paydowns or cash injections. ([source](https://investor.opendoor.com/static-files/8795db91-07b3-4e65-929b-e9c241c2c4a0))
+
+### `REAL-368` — str_platform_api_enforcement (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale urban whole-apartment STR arbitrage on the assumption that cities lack enforcement headcount to police illegal units
+- **WHEN:** Operating sub-30-day unhosted apartment rentals in major municipalities introducing host-registry ordinances
+- **WHY:** Modern STR laws shift enforcement upstream to booking platforms via mandatory API verification against city registries, instantly blocking payment processing for every non-resident or unpermitted arbitrage listing without needing door-to-door inspectors.
+- **PROOF:** NYC Local Law 18 (enforced Sept 2023) required OSE host residency/presence registration and forced Airbnb, Vrbo, and Booking.com to validate registration IDs via city API before processing bookings, collapsing active NYC listings from 20,000+ and outlawing unhosted arbitrage. ([source](https://www.legal500.com/intelligence/united-states/real-estate-and-construction/goodbye-to-airbnb-in-nyc))
+
+### `REAL-369` — bridge_debt_rate_cap_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite 2-to-3-year floating-rate CRE bridge debt assuming initial SOFR interest rate caps will remain cheap to renew
+- **WHEN:** Acquiring value-add multifamily properties using short-term floating-rate CRE CLO bridge loans during zero-rate periods
+- **WHY:** Mandatory rate caps expire in 1–3 years; when benchmark rates surge, replacement cap premiums explode into multi-million-dollar upfront cash calls just as debt service doubles and DSCR drops below 1.0x, draining reserves before refinancing is viable.
+- **PROOF:** Trepp CRE CLO distress analyses show Sun Belt multifamily syndicators saw DSCR breach below 1.0x when initial 1–3 year interest rate caps expired and replacement caps cost millions of dollars out of pocket. ([source](https://www.trepp.com/trepptalk/multifamily-syndicators-come-under-scrutiny-cre-clo-floating-rate))
+
+### `REAL-370` — jv_joint_several_insolvency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enter an unincorporated EPC joint venture with joint-and-several owner liability unless partner default step-in rights and ring-fenced credit backstops are contractually locked
+- **WHEN:** Forming a multi-contractor consortium or unincorporated joint venture to deliver a full-wrap fixed-price megaproject
+- **WHY:** Joint-and-several liability allows the owner to compel any single solvent partner to perform 100% of an insolvent partner's unfinished scope and absorb its liquidated damages, while the bankruptcy automatic stay blocks termination and reduces the solvent partner's indemnity claims against the debtor to cents-on-the-dollar unsecured claims.
+- **PROOF:** In the CCZJV consortium for Golden Pass LNG, Zachry Industrial's May 2024 Chapter 11 automatic stay halted payments and left solvent partners Chiyoda and CB&I exposed to 100% completion obligations until a July 2024 court-approved settlement restructured scope. ([source](https://www.bankruptcydata.com/feeds/blog/zachry-bankruptcy))
+
+### `REAL-371` — retainage_margin_inversion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bid fixed-price contracts with 10% retainage on 2%-5% net margins without pricing the working-capital cost of carrying 100% of profit until closeout
+- **WHEN:** Contracting under standard commercial or public progress-payment terms that withhold 5%-10% retention until substantial or final completion
+- **WHY:** When retainage percentage exceeds net profit margin, every progress draw operates cash-flow negative relative to total job cost plus overhead, forcing contractors onto high-interest credit lines and turning rapid top-line growth into a working-capital liquidity crunch.
+- **PROOF:** Industry financial analyses show contractor net margins average 2%-5% while 5%-10% retainage locks up all job profit until final completion, creating $300K-$500K cash deficits on $5M annual revenue firms. ([source](https://cmicglobal.com/resources/article/How-Retainage-Affects-Cash-Flow-in-Construction-Projects))
+
+### `REAL-373` — mechanics_lien_double_payment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER disburse progress payments to a general contractor without obtaining statutory unconditional lien waivers from lower-tier subcontractors and material suppliers or issuing joint checks
+- **WHEN:** Funding private construction draws where a prime contractor subcontracts labor and material procurement down multiple tiers
+- **WHY:** If an upstream GC diverts a paid draw or files bankruptcy before paying lower-tier trades, the statutory lien attaches to the owner's land rather than the GC's estate, leaving the owner paying a second time to clear title and satisfy construction lenders.
+- **PROOF:** U.S. mechanic's lien statutes allow unpaid subcontractors and suppliers to foreclose directly on the improved real property even after the owner has paid the general contractor in full, legally forcing the owner to pay twice for the same work. ([source](https://stimmel-law.com/articles/mechanics-liens-and-danger-paying-same-thing-twice/))
+
+### `REAL-374` — franchise_footprint_inflation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow multi-unit fitness franchisees to sign commercial leases 20%-30% larger than the franchisor's standardized prototype square footage.
+- **WHEN:** Expanding boutique group-training franchises whose unit-level EBITDA model assumes standardized build-out CapEx and capped occupancy rent.
+- **WHY:** Boutique class throughput is capped by daily schedule slots and coach bandwidth rather than extra floor area; expanding box size by 20%-30% inflates permanent rent and build-out debt without increasing per-class AUV, destroying debt-service coverage.
+- **PROOF:** Chapter 11 court filings for 30+ unit F45 franchisee Mad Fitness Group revealed that building studios 20%-30% larger than standard F45 formats inflated build-out and rent costs until units could not service leases, triggering mass closures. ([source](https://athletechnews.com/f45-franchisee-mad-fitness-group-files-for-chapter-11-bankruptcy/))
 
 ### `REAL-008` — electrical_code (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT calculate conduit fill for multiconductor NM cable using standard NEC Chapter 9 single-conductor wire tables.
@@ -677,7 +731,7 @@
 - **WHY:** Black, powdery corrosion on copper is caused by active hydrogen sulfide off-gassing rather than normal aging; misdiagnosing it as isolated equipment wear leaves the toxic drywall in place to corrode replacement components and harm occupant respiratory health.
 - **PROOF:** Laboratory and field findings in the Chinese drywall scandal establish that blackened, powdery copper surfaces (affecting pipes, electrical wiring, AC coils, and silver) alongside a rotten-egg odor are a specific chemical reaction with hydrogen sulfide and an early diagnostic indicator of contaminated drywall. ([source](https://en.wikipedia.org/wiki/Chinese_drywall_scandal))
 
-## Tier A — Empirical Failure Modes & Postmortems (54)
+## Tier A — Empirical Failure Modes & Postmortems (55)
 
 ### `REAL-261` — value_add_revenue_vs_capex_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat a projected monthly rent shortfall as equivalent in risk to a one-time renovation cost overrun in value-add sensitivity underwriting.
@@ -708,6 +762,12 @@
 - **WHEN:** When analyzing non-bank bridge loan securitization (CRE CLO) pools for signs of deteriorating multifamily credit quality.
 - **WHY:** Once the 2-year reinvestment window closes, healthy loans pay off and leave troubled mortgages concentrated inside the pool, and the moment issuers prioritize conserving liquidity over buying stalled loans out of the trust, headline distress spikes sharply (jumping from 19% to 28%).
 - **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') breakdown of non-bank CRE CLO pool dynamics showing distress jumping from 19% to 28% once reinvestment closes and issuer buyouts stop. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-367` — ibuying_service_fee_ceiling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER attempt to cure iBuyer adverse selection solely by raising seller service fees well above traditional brokerage commissions
+- **WHEN:** Pricing instant-offer convenience spreads to cover inventory carry risk and AVM variance against MLS alternatives
+- **WHY:** Higher service fees drive sellers with clean, fairly priced homes back to traditional agents, intensifying adverse selection among remaining sellers who accept only when the AVM overbids or hidden defects justify the fee.
+- **PROOF:** Mike DelPrete's empirical iBuyer tracking shows service fees hitting 6%–12% (averaging ~8%–9%) failed to prevent losses and forced survivors toward asset-light marketplace pivots after RedfinNow exited. ([source](https://www.mikedp.com/opendoor-ibuyer-business-model-old))
 
 ### `REAL-038` — capital_allocation_hold_vs_sell (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not sell a modestly negative-cash-flow property in an appreciating market solely to fund a business or alternative deal unless that venture can out-earn both the monthly cash deficit and the property's combined equity appreciation, principal paydown, and rent growth.

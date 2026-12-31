@@ -1,9 +1,9 @@
-# Food Safety, Agriculture & Ecology (`136` distilled walls · `10` Diamond S3)
+# Food Safety, Agriculture & Ecology (`143` distilled walls · `10` Diamond S3)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
 
 ### `AGRI-021` — raw_dairy_pathogen_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat a 60-day or 3+ month aging period for raw-milk cheddar as a pathogen kill step capable of eliminating Listeria monocytogenes.
@@ -136,6 +136,18 @@
 - **WHEN:** Training teenage apprentices (ages 15–17) in routine farm maintenance, fencing, or shelter construction.
 - **WHY:** Labor regulations strictly prohibit minors under 18 from running powered tools regardless of how low-power or routine the tool (such as a cordless drill) is, creating immediate regulatory infractions and liability exposure for the farm.
 - **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) reporting that labor regulations barred 15- and 16-year-old apprentices from using even a cordless drill. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-225` — exclusive_produce_offtake_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant a single produce marketer exclusive national offtake rights paired with open-ended marketing, freight, and commission deductions off gross sales.
+- **WHEN:** Signing an exclusive marketing and distribution agreement as a capital-intensive CEA grower selling fresh produce through an established packer.
+- **WHY:** The exclusive distributor sets market pricing and nets marketing fees and freight off top-line proceeds before remitting cash, insulating itself from farm COGS. Cross-default and insolvency termination clauses also give the sole buyer leverage to walk or buy distressed farms at bankruptcy discounts.
+- **PROOF:** AppHarvest's 2022 10-K shows substantially all $14.592M net sales flowed through exclusive marketer Mastronardi Produce, which deducted commissions and logistics before payout and later acquired assets in Chapter 11. ([source](https://www.sec.gov/Archives/edgar/data/1807707/000180770723000030/apph-20221231.htm))
+
+### `AGRI-230` — novel_ingredient_recall_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commercialize novel plant-protein or botanical food ingredients on vendor certificates alone without independent toxicological vetting and full-lot recall coverage.
+- **WHEN:** Formulating retail or D2C packaged foods with novel proteins or unestablished agricultural ingredients distributed at national scale.
+- **WHY:** Adverse-event clusters trigger mandatory/voluntary recalls, distributor recall handling fees ($3,000+ base plus disposal), and class-action product liability claims that wipe out brand equity far faster than supplier indemnification can be recovered.
+- **PROOF:** Daily Harvest recalled French Lentil + Leek Crumbles in June 2022 over tara flour linked to hundreds of liver/gallbladder illnesses, reaching a tentative $23M class-action settlement in May 2024; distributors add $3,000+ recall admin fees. ([source](https://www.aboutlawsuits.com/daily-harvest-settlement-23-million/))
 
 ### `AGRI-003` — baking-chemistry (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat applesauce (pectin) as a mechanism-equivalent drop-in substitute for oil in cakes or pie crusts expecting identical crumb and tenderness.
@@ -311,7 +323,7 @@
 - **WHY:** Because C. botulinum spores are ubiquitous in soil and water and survive normal cooking, sealing them into an anaerobic microenvironment at permissive temperatures triggers germination and synthesis of lethal botulinum neurotoxin.
 - **PROOF:** Wikipedia (Botulism): "The bacterial spores that cause it are common in both soil and water and are very resistant. They produce the botulinum toxin when exposed to low oxygen levels and certain temperatures." ([source](https://en.wikipedia.org/wiki/Botulism))
 
-## Tier A — Empirical Failure Modes & Postmortems (81)
+## Tier A — Empirical Failure Modes & Postmortems (86)
 
 ### `AGRI-097` — detritivore_bed_management (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT spare dense millipede populations in greenhouse or emergent seedling beds on the assumption that detritivores only eat dead matter.
@@ -420,6 +432,36 @@
 - **WHEN:** When mature or rapidly transpiring hydroponic crops draw down the nutrient reservoir daily.
 - **WHY:** Losing over 20% of reservoir water in a single day rapidly concentrates leftover salts around the roots, causing EC spikes, burnt leaf tips, and pH instability between top-offs.
 - **PROOF:** Everything Hydroponics ("Hydroponic Troubleshooting") setting the >20% daily reservoir level drop threshold for upsizing the tank or thinning plants to prevent salt buildup and tip burn. ([source](https://www.youtube.com/watch?v=H0KBoAK4Fdo))
+
+### `AGRI-226` — cea_hybrid_labor_paradox (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model indoor farm labor as an automated lights-out factory cost curve without budgeting for dual-tier agricultural and engineering payrolls.
+- **WHEN:** Underwriting vertical farm unit economics on the thesis that robotics and light recipes eliminate traditional agricultural labor.
+- **WHY:** Biological facilities require both manual seeding/harvest/pack labor and expensive automation engineers, plant pathologists, and food-safety staff. Any pathogen outbreak or automated transplanter glitch wipes out full crop batches and destroys labor-to-yield economics.
+- **PROOF:** AeroFarms ($300M+ raised) and Bowery Farming (~$700M raised, Chapter 7 Nov 2024) suffered persistent hybrid labor overhead and biological contamination events (mildew, Phytophthora) that crushed labor-to-yield ratios. ([source](https://foodlore.blog/why-vertical-farms-go-bankrupt/))
+
+### `AGRI-227` — cpg_distributor_net_deductions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat UNFI or KeHE gross purchase orders as cash-collectible revenue without reserving 25% to 45% for off-invoice distributor deductions.
+- **WHEN:** Scaling an emerging food or beverage CPG brand through national natural/specialty distributors operating on net-of-deduction remittance terms.
+- **WHY:** Distributors unilaterally deduct cash discounts, portal BI fees, spoilage allowances, slotting, free fills, and operational chargebacks before wiring payment. Booking cash receipts as revenue hides structural margin bleed until liquidity collapses.
+- **PROOF:** CPG postmortems document UNFI/KeHE deductions averaging 25%-35% of gross sales and spiking to 40%-45% during launches, alongside UNFI's 2% cash discount, 1%-3% spoilage allowances, and 60-day initial launch PO payment holds. ([source](https://www.confidotech.com/blogs/manage-deductions-and-disputes-for-unfi))
+
+### `AGRI-228` — mcb_bridge_buying_drain (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run open-ended distributor promotions or Manufacturer Chargebacks without capping promo windows and auditing MCBs against retail POS scan data.
+- **WHEN:** Executing temporary price reductions (TPRs) or distributor off-invoice promos through UNFI or KeHE billed back as Manufacturer Chargebacks.
+- **WHY:** Distributors forward-buy ("bridge-buy") heavy stock right before promo end dates and charge back the full warehouse volume even after retail prices reset, while KeHE adds an 8% processing fee on top of total MCB dollars.
+- **PROOF:** KeHE bills MCBs bi-weekly with an 8% administrative processing fee ($65 minimum per DC) and ~2% Connect BI fee, while UNFI/KeHE bridge-buying inflates MCB claims beyond actual retail scan-through. ([source](https://www.confidotech.com/resources/launching-into-kehe-deductions-and-cash-application))
+
+### `AGRI-229` — free_fill_chargeback_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT budget retail free-fill authorizations at raw manufacturing COGS when launching new SKUs across UNFI or KeHE distribution centers.
+- **WHEN:** Authorizing free-fill cases (typically one free case per SKU per DC) to secure new retail or warehouse authorizations during chain rollouts.
+- **WHY:** Distributors often process free-fill cases through standard inventory systems and convert them into MCB chargebacks at wholesale list value rather than zero-dollar samples, starving cash flow right when initial PO payments are held.
+- **PROOF:** CPG launch breakdowns report UNFI per-SKU per-DC setup fees of $500-$1,000+ paired with 60-day launch PO holds and free fills billed back downstream as MCB deductions against early invoices. ([source](https://grocerynerd.substack.com/p/grocery-update20-retailer-and-wholesaler))
+
+### `AGRI-231` — cpg_promo_stacking_margin_floor (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commit to overlapping retailer ads, distributor MCBs, and cash discounts without modeling net unit contribution at worst-case promo depth.
+- **WHEN:** Negotiating annual promotional calendars with grocery category managers and UNFI/KeHE teams to defend retail velocity thresholds.
+- **WHY:** Stacking 15%-25% temporary price reductions atop 20%-25% distributor margins, cash discounts, spoilage allowances, and 8% MCB admin fees turns incremental "high-velocity" promotional units cash-negative while distorting P&L visibility.
+- **PROOF:** CPG gross-to-net audits show baseline deductions (2% cash discount, 2% BI fee, 1%-3% spoilage) plus stacked promos and KeHE's 8% MCB fee consume 25%-45% of gross revenue, distorting reported P&L margins. ([source](https://stellifyaccountingservices.com/blog/retailer-deductions-chargebacks/))
 
 ### `AGRI-029` — cookware-maintenance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT dry-heat a non-stick pan without adding a small amount of oil first.

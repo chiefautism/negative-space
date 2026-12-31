@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`101` distilled walls · `20` Diamond S3)
+# Power Grids, Blackouts & Dams (`113` distilled walls · `24` Diamond S3)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (82)
 
 ### `GRID-013` — grid_topology_robustness (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not evaluate or optimize electric power grid topology robustness against cascading failures using purely topological graph metrics that ignore power flow physics.
@@ -88,6 +88,30 @@
 - **WHEN:** After a continental or regional grid hits 0 Hz and dispatchers begin restoring power from a dead interconnection.
 - **WHY:** Steam plants suffer the black start paradox—requiring hundreds of MW of external AC for boiler feedwater pumps, ID fans, circulators, and exciters—so hydro or battery-cranked aero-derivative gas turbines must energize one unloaded HV line at a time in strict sequence to prevent transformer magnetizing inrush currents and voltage spikes.
 - **PROOF:** Scale & What If explaining the black start paradox, hydro/aero-derivative cranking, and sequential single-line energization, reinforced by Practical Engineering on black start unisolation order. ([source](https://www.youtube.com/watch?v=YxJkhaVNFYE))
+
+### `GRID-139` — securitized_lease_servicing_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume off-balance-sheet securitizations and tax-equity partnerships insulate a HaaS sponsor from O&M truck-roll costs or cash-trap waterfalls.
+- **WHEN:** When a long-lived hardware-lease operator finances deployments via bankruptcy-remote Special Purpose Entities, tax equity partnerships, and asset-backed securitizations.
+- **WHY:** Securitized debt waterfalls trap residual tail cash flows for senior noteholders while the parent sponsor remains on the hook for 20-25 year O&M truck rolls and component replacements to meet availability guarantees, driving the sponsor into Chapter 11.
+- **PROOF:** SunPower filed Chapter 11 in August 2024 (transitioning lease servicing to SunStrong) and Sunnova filed Chapter 11 in June 2025 listing ~$10.67B in total debt after tax-equity/ABS debt waterfalls and ongoing O&M servicing obligations strained sponsor liquidity. ([source](https://bondoro.com/sunnova/))
+
+### `GRID-141` — solar_loan_dealer_fees (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bury interest-rate buydown dealer fees inside inflated solar loan principal balances while marketing sub-3% nominal APRs and claiming the 30% ITC on the grossed-up balance.
+- **WHEN:** Originating long-term (20-25 year) residential solar loans through point-of-sale contractor networks during elevated benchmark interest-rate regimes.
+- **WHY:** Rolling 15%-30%+ upfront lender dealer fees into loan principal inflates homeowner debt above cash price, triggers state AG usury and deceptive-practice lawsuits plus federal TILA MDL claims, wipes out promised customer savings, and exposes lenders to restitution orders.
+- **PROOF:** In March 2024, Minnesota AG Keith Ellison sued GoodLeap, Sunlight Financial, Solar Mosaic, and Dividend Solar Finance alleging hidden 15%-30%+ dealer fees added ~$35M across 5,000+ loans; federal MDL No. 3128 also challenges these fees as undisclosed finance charges under TILA. ([source](https://www.ag.state.mn.us/Office/Communications/2024/03/08_SolarLending.asp))
+
+### `GRID-142` — dcfc_demand_charges (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy unbuffered 150kW-350kW+ DC fast chargers under commercial peak-kW demand tariffs without either guaranteed >10%-15% utilization or behind-the-meter battery peak shaving.
+- **WHEN:** Operating public DC fast-charging (DCFC) stations on standard commercial/industrial utility tariffs with monthly peak-demand charges ($20-$30/kW+) during early-stage or spiky EV adoption.
+- **WHY:** A single high-power charging session during a billing window sets the entire month's peak kW watermark; at 5%-8% utilization, fixed $/kW demand charges are amortized over too few kWh sold—consuming up to 90% of the utility bill and making every kWh dispensed loss-making.
+- **PROOF:** RMI and EVgo tariff analyses show $20-$30/kW monthly demand charges at low utilization comprise up to 90% of electricity bills (~$2/kWh effective cost), whereas standalone DCFC breakeven requires 10%-15% utilization versus 5%-8% typical portfolio averages. ([source](https://rmi.org/app/uploads/2017/04/eLab_EVgo_Fleet_and_Tariff_Analysis_2017.pdf))
+
+### `GRID-144` — ercot_bess_ancillary_saturation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite multi-year merchant battery storage debt or VPP cash flows on peak launch-year ancillary service (AS) clearing prices in finite-procurement grid markets.
+- **WHEN:** Developing or financing merchant Battery Energy Storage Systems (BESS) or residential VPP aggregations in deregulated ISO markets like ERCOT where ancillary procurement caps are fixed.
+- **WHY:** Grid ancillary services (ECRS, RRS, Regulation) have rigid, finite MW procurement ceilings; rapid fleet doubling saturates the order book within 12-18 months, collapsing clearing prices >70% and pushing assets into lower-margin energy arbitrage where midday solar also compresses spreads.
+- **PROOF:** Modo Energy benchmarks show ERCOT fleet-average BESS revenues collapsed >71% YoY from ~$192/kW-year ($16/kW-month) in 2023—shortly after June 2023 ECRS launch—to ~$55/kW-year ($4.63/kW-month) in 2024 as AS (~70-80%+ of prior income) saturated. ([source](https://modoenergy.com/research/en/ercot-battery-energy-storage-revenues-energy-markets-ancillary-services-capacity-location-owners-operators-annual-report-2024))
 
 ### `GRID-020` — hydro_dam_engineering (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume soils emerging from multi-year drought can absorb extreme storm runoff at baseline rates when managing reservoir inflows and damaged spillways.
@@ -353,6 +377,36 @@
 - **WHY:** Loss of appliance duty-cycle diversity causes every air conditioner, furnace, fridge, freezer, and water heater to start simultaneously, compounded by inductive motor inrush currents (e.g., 28 A startup vs 4 A no-load) that spike demand.
 - **PROOF:** Practical Engineering (Grady) restoration load analysis: demonstrates a table saw inductive motor drawing 28 amps at startup before settling to 4 amps, explaining why simultaneous post-outage startup of air conditioners, fridges, furnaces, and water heaters creates enormous initial demand. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
 
+### `GRID-140` — nem_export_tariff_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite rooftop solar-only unit economics on retail net-metering export assumptions in markets subject to avoided-cost net billing tariffs.
+- **WHEN:** Operating a residential solar origination or TPO leasing/PPA business in a high-penetration grid market transitioning from retail net metering (NEM 2.0) to avoided-cost net billing (NEM 3.0).
+- **WHY:** Slashing grid export credits by ~75% to wholesale avoided-cost rates destroys standalone solar payback unless paired with costly battery storage, triggering an immediate 66%-83% demand cliff that collapses fixed-overhead installation volumes and bankrupts dealer-reliant EPCs.
+- **PROOF:** California CPUC NEM 3.0 (April 2023) cut export rates ~75% from ~$0.25-$0.30/kWh to ~$0.05-$0.08/kWh; CALSSA tracked a 66%-83% sales drop and ~70% of contractors in financial distress, preceding Titan Solar's June 2024 Chapter 7 liquidation and SunPower's August 2024 Chapter 11 ($1B-$10B liabilities). ([source](https://www.utilitydive.com/news/california-rooftop-solar-nem-30-outlook/702498/))
+
+### `GRID-145` — grid_interconnection_queue (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite utility-scale solar or standalone BESS development timelines on sub-2-year interconnection assumptions or refund-free serial queue positions.
+- **WHEN:** Developing grid-connected solar or energy storage projects in congested U.S. RTO/ISO interconnection queues subject to FERC Order No. 2023 cluster reforms.
+- **WHY:** Queue congestion totaling ~2,600 GW—over twice the entire U.S. installed generation fleet—stretches median request-to-COD timelines past 5 years (8+ years in PJM), while FERC Order 2023 imposes non-refundable study fees, strict site control, and withdrawal penalties that strand development capital.
+- **PROOF:** LBNL's "Queued Up" report shows ~2,600 GW in U.S. queues at year-end 2023, median wait times exceeding 5 years (8+ years in PJM), ~75%-80% historical capacity withdrawal rates, and only ~13%-14% historical solar completion. ([source](https://emp.lbl.gov/queues))
+
+### `GRID-146` — dcfc_pre_operational_lease_drag (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute fixed site-host ground leases that commence rent obligations at lease signing or physical stall completion rather than utility energization (PTO).
+- **WHEN:** Scaling DC fast-charging networks dependent on local utility grid upgrades, switchgear, and long-lead power transformers.
+- **WHY:** Physical charger installation finishes months or years before utilities deliver transformers and energize sites; lease rent on unenergized stalls cannot sit in Cost of Sales under GAAP and hits G&A overhead directly, burning unmonetized cash before a single kWh is sold.
+- **PROOF:** EVgo Form 10-K filings disclose that utility interconnection and power transformer delays stall completed chargers before energization, forcing site-host lease rent for non-operational sites to be expensed into G&A overhead rather than matched against charging revenues. ([source](https://content.edgar-online.com/ExternalLink/EDGAR/0001558370-22-004199.html?hash=9d4359789f43b2d38b470e37a0c1a5af93e18a5514ec289a9756229040ada8ed&dest=evgo-20211231x10k_htm))
+
+### `GRID-147` — tax_equity_fmv_step_up (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lever a residential solar TPO business on aggressive appraisal-based Fair Market Value (FMV) step-ups above construction cost without funded tax-indemnity reserves or ITC insurance.
+- **WHEN:** Monetizing Section 48/48E Investment Tax Credits by contributing or selling installed residential solar/storage systems into tax equity partnership flips or inverted leases.
+- **WHY:** Tax equity investors size upfront capital on appraised FMV rather than wholesale cost-plus; if the IRS challenges the step-up valuation on audit, the investor faces credit disallowance plus interest/penalties and enforces corporate tax-indemnity cash calls against the sponsor.
+- **PROOF:** Sunrun and Sunnova Form 10-K Risk Factors explicitly warn that IRS challenges to system FMV valuations can trigger material indemnification payouts to tax equity partners and restrict financing, requiring specialized ITC insurance policies. ([source](https://www.sec.gov/Archives/edgar/data/1772695/000177269525000020/nova-20241231.htm))
+
+### `GRID-148` — bess_lease_residual_value_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER book sales-type lease or ABS collateral value on aggressive unguaranteed residual values for lithium-ion battery storage at 10-20 year lease expiration.
+- **WHEN:** Securitizing or accounting for residential and C&I solar-plus-storage leases where battery hardware forms a material share of capitalized system value.
+- **WHY:** Unlike 25-year silicon PV panels, lithium-ion batteries suffer calendar/cycle capacity fade and sharp capex price deflation; faster-than-modeled degradation or hardware obsolescence forces downward residual-value write-downs that erode SPE collateral coverage.
+- **PROOF:** SEC 10-K filings for residential solar-plus-storage operators disclose that sales-type lease net investments rely on estimated unguaranteed residual values of hardware, creating collateral and impairment risk if battery values decline or degrade. ([source](https://www.sec.gov/Archives/edgar/data/1375877/000110465926041976/R10.htm))
+
 ### `GRID-137` — synchroscope_breaker_closing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT close a synchronization breaker merely because the synchroscope needle passes straight up while still rotating.
 - **WHEN:** Manually synchronizing a power plant or island grid to the main grid using a synchroscope or phase-difference lamp.
@@ -443,7 +497,7 @@
 - **WHY:** Geomagnetically induced currents energize long metallic conductors directly to hazardous potentials and currents, igniting facility fires and electrocuting operators at terminals.
 - **PROOF:** Carrington Event (September 1859), which disabled parts of the US telegraph network, started fires, and electrically shocked telegraph operators. ([source](https://en.wikipedia.org/wiki/Geomagnetic_storm))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `GRID-061` — n_minus_1_load_monotonicity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume large-blackout cascading failure risk increases monotonically with system load level, even in N-1 secure grids.
@@ -570,6 +624,24 @@
 - **WHEN:** Experiencing EMS/SCADA display freezes, infinite loops, or unacknowledged alarm queue stalls during active grid operations.
 - **WHY:** Control room operators rely on event-driven alarms rather than continuously watching every voltage and current trace; if IT investigates a silent alarm freeze without telling operators, operators drive blind—like watching a fuel gauge stuck on 'full'—missing consecutive line trips until cascade.
 - **PROOF:** Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') reporting that FirstEnergy's alarm system stalled in an infinite loop at ~2:15 PM and IT staff knew and troubleshot it without notifying operators, leaving them blind during three line trips. ([source](https://www.youtube.com/watch?v=KciAzYfXNwU))
+
+### `GRID-150` — bess_thermal_runaway_insurance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER budget multi-decade utility-scale BESS opex on static property insurance rates or assume single-rack thermal events are cleanly isolated without prolonged stranded-energy demolition.
+- **WHEN:** Developing, insuring, and operating large-scale lithium-ion Battery Energy Storage Systems (100+ MW / MWh) in dense indoor or multi-building enclosures.
+- **WHY:** Thermal runaway fires damage adjacent modules while leaving stranded residual electrical energy that can re-ignite during remediation over a year later—causing underwriters to hike premiums, pull capacity, and mandate costly NFPA 855 separation and off-gas detection retrofits.
+- **PROOF:** Vistra's 300 MW / 1,200 MWh Moss Landing BESS suffered a January 2025 fire damaging ~55% of modules and a September 2026 flare-up during demolition/remediation, tightening BESS property insurance markets around NFPA 855 compliance and stranded-energy risks. ([source](https://fireprotectionunlocked.com/article-moss-landing-again.html))
+
+### `GRID-143` — dcfc_copper_vandalism (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT budget EV fast-charging maintenance solely around normal wear-and-tear while deploying exposed, unmonitored heavy-gauge or liquid-cooled copper cables in open 24/7 parking lots.
+- **WHEN:** Operating unstaffed public DC fast-charging stations with 150kW-350kW+ copper charging cables during periods of elevated scrap copper prices.
+- **WHY:** Extreme value asymmetry destroys site economics: a thief earns $25-$150 in scrap metal, but each severed cable forces an immediate stall outage, damages internal pins or liquid-cooling lines, triggers $2,500-$5,700+ in truck-roll replacement costs, and craters mandatory uptime metrics.
+- **PROOF:** Industry security analyses and CISA alerts document that thieves net ~$25-$150 in scrap per cut DCFC cable while CPOs incur $2,500 to $5,700+ per incident in replacement parts, dispatch labor, and lost revenue across EVgo, ChargePoint, and Electrify America sites. ([source](https://www.3sisecurity.com/ev-charging-cable-theft-risks-costs-prevention-strategies/))
+
+### `GRID-149` — dcfc_uptime_verification_gap (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT measure EV charger uptime solely via backend OCPP heartbeat pings when government subsidies (NEVI 97%) and driver throughput depend on end-to-end physical session completion.
+- **WHEN:** Operating public DC fast-charging fleets funded by federal/state grants with strict uptime SLAs (such as NEVI's 97% mandate) and complex payment/cellular stacks.
+- **WHY:** A charger reporting "online" via backend telemetry still fails drivers at the stall due to payment terminal freezes, blank screens, broken connector latches, or OCPP handshake drops—creating a ~25-point gap between claimed uptime and actual functionality.
+- **PROOF:** A UC Berkeley field study of Bay Area public DC fast chargers found only 72.5%-73.3% of EVSEs were fully functional (citing screen, connector, and payment errors), versus 95%-98% network-reported uptime and NEVI's mandatory 97% uptime threshold. ([source](https://ww2.arb.ca.gov/sites/default/files/BARCU/barcu-attach/20-electifyamericacycl4-AncCZ1QKVWQCYQBy.pdf))
 
 ### `GRID-045` — grid_market_regulation (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT rely on deregulated wholesale price competition alone to fund grid winterization, or leave federal cold-weather failure warnings unmandated.

@@ -2,23 +2,23 @@
 
 > SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes
 
-**1,718 distilled non-formal walls** (`234` Diamond S3) across **16 domains** · [← Back to Root](../../README.md)
+**2,004 distilled non-formal walls** (`337` Diamond S3) across **16 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | --- |
-| **Business & Chapter 11 Bankruptcies** | [`bankruptcy-unit-econ.md`](bankruptcy-unit-econ.md) | **118** | 15 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
-| **Corporate Accounting & Tax Audits** | [`accounting-forensics.md`](accounting-forensics.md) | **83** | 20 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
-| **Venture Capital, Boards & M&A** | [`vc-fundraising-ma.md`](vc-fundraising-ma.md) | **114** | 16 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
-| **E-Commerce & Marketplaces** | [`marketplaces-ecommerce.md`](marketplaces-ecommerce.md) | **73** | 9 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
-| **Sales, Pricing & Negotiations** | [`sales-pricing.md`](sales-pricing.md) | **194** | 21 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
-| **Marketing, Branding & Growth** | [`marketing-growth.md`](marketing-growth.md) | **111** | 10 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
-| **Product Design, UX & Human Factors** | [`product-ux.md`](product-ux.md) | **67** | 5 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
-| **Restaurants, Retail & Franchising** | [`retail-hospitality.md`](retail-hospitality.md) | **106** | 8 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
-| **Apparel, Textiles & Consumer Goods** | [`apparel-cpg.md`](apparel-cpg.md) | **130** | 17 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
-| **Hiring, Management & Org Design** | [`hiring-management.md`](hiring-management.md) | **111** | 9 | Broken incentives, interview traps, retention killers & org pathologies |
-| **Law, Contracts & Corporate Governance** | [`law-contracts.md`](law-contracts.md) | **105** | 11 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
-| **Antitrust, Patents & Trademarks** | [`antitrust-ip-patents.md`](antitrust-ip-patents.md) | **102** | 17 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
-| **Investing, Trading & Financial Risk** | [`investing-trading.md`](investing-trading.md) | **111** | 21 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
-| **Insurance & Actuarial Risk** | [`insurance-actuarial.md`](insurance-actuarial.md) | **111** | 27 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
+| **Business & Chapter 11 Bankruptcies** | [`bankruptcy-unit-econ.md`](bankruptcy-unit-econ.md) | **176** | 32 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
+| **Corporate Accounting & Tax Audits** | [`accounting-forensics.md`](accounting-forensics.md) | **116** | 27 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
+| **Venture Capital, Boards & M&A** | [`vc-fundraising-ma.md`](vc-fundraising-ma.md) | **123** | 21 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
+| **E-Commerce & Marketplaces** | [`marketplaces-ecommerce.md`](marketplaces-ecommerce.md) | **100** | 16 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
+| **Sales, Pricing & Negotiations** | [`sales-pricing.md`](sales-pricing.md) | **208** | 24 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
+| **Marketing, Branding & Growth** | [`marketing-growth.md`](marketing-growth.md) | **124** | 11 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
+| **Product Design, UX & Human Factors** | [`product-ux.md`](product-ux.md) | **72** | 6 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
+| **Restaurants, Retail & Franchising** | [`retail-hospitality.md`](retail-hospitality.md) | **122** | 11 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
+| **Apparel, Textiles & Consumer Goods** | [`apparel-cpg.md`](apparel-cpg.md) | **133** | 18 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
+| **Hiring, Management & Org Design** | [`hiring-management.md`](hiring-management.md) | **115** | 10 | Broken incentives, interview traps, retention killers & org pathologies |
+| **Law, Contracts & Corporate Governance** | [`law-contracts.md`](law-contracts.md) | **164** | 40 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
+| **Antitrust, Patents & Trademarks** | [`antitrust-ip-patents.md`](antitrust-ip-patents.md) | **116** | 29 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
+| **Investing, Trading & Financial Risk** | [`investing-trading.md`](investing-trading.md) | **119** | 24 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
+| **Insurance & Actuarial Risk** | [`insurance-actuarial.md`](insurance-actuarial.md) | **131** | 37 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
 | **Personal Finance, Scams & Freelancing** | [`personal-finance-freelance.md`](personal-finance-freelance.md) | **95** | 5 | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
-| **Immigration, Visas & Global Taxes** | [`immigration-global-tax.md`](immigration-global-tax.md) | **87** | 23 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |
+| **Immigration, Visas & Global Taxes** | [`immigration-global-tax.md`](immigration-global-tax.md) | **90** | 26 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |

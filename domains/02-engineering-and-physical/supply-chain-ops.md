@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`116` distilled walls · `26` Diamond S3)
+# Supply Chain & Logistics Operations (`139` distilled walls · `29` Diamond S3)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `OPS-005` — aviation_accidents (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume standard sequenced canopy-then-seat ejection timing remains collision-free during an aerodynamic flat spin.
@@ -52,6 +52,24 @@
 - **WHEN:** When rail shipments are tendered in transit shortly before an Interstate Commerce Commission demurrage rate increase takes effect prior to arrival and unloading.
 - **WHY:** Demurrage liability attaches upon detention after arrival at destination rather than at origin dispatch, so a higher ICC tariff taking effect mid-transit applies to all post-effective-date detention days and can nearly double accrued charges.
 - **PROOF:** Illinois Central Railroad Co. v. Texas Eastern Transmission Corp., 533 F.2d 272 (5th Cir. 1976): 264 pipe carloads shipped April 21–28 were assessed the higher May 1 ICC rate upon May 5–20 unloading ($14,485 vs. $8,030 under the shipment-date rate). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OPS-155` — dark_store_zoning_reclassification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign urban street-level retail leases for dark stores without binding zoning clearance confirming warehouse and fulfillment use.
+- **WHEN:** When leasing dense residential or mixed-use storefronts (<400m²) to sustain 10-to-15-minute delivery radii.
+- **WHY:** Dark stores black out storefront windows and replace retail foot traffic with constant courier staging, sidewalk congestion, and late-night restocking noise. City councils reclassify these sites from retail shops into banned warehouses or wholesale storage, issuing freeze orders and daily fines that strand multi-year lease liabilities and break delivery-radius coverage.
+- **PROOF:** Paris reclassified dark stores (<400m²) as prohibited urban warehouses in central residential zones with mass closure notices and daily fines against Getir, Gorillas, Flink, and Cajoo; Amsterdam froze new dark stores in 2022; NYC DOB cited Gopuff, Gorillas, and Jokr sites for illegal storage use. ([source](https://reflexscience.univ-gustave-eiffel.fr/en/read/articles/flink-getir-cajoo-dark-stores-and-quick-commerce-are-reshaping-big-cities))
+
+### `OPS-162` — digital_broker_winners_curse (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy unguarded algorithmic instant-bid pricing on spot or mini-bid truckload lanes without adverse-selection filters and hard margin floors.
+- **WHEN:** Operating a digital freight brokerage where shippers query instant-quote APIs alongside incumbent brokers on mixed-difficulty lanes.
+- **WHY:** Automated pricing suffers a two-sided winner's curse: shippers disproportionately route difficult, underpriced, or undesirable lanes to instant-quote APIs, and the algorithm wins tenders specifically when its rate error underestimates true carrier procurement cost—scaling negative gross-margin loads proportionally with volume.
+- **PROOF:** Convoy reached 100% automated brokering in Atlanta, Dallas, and Los Angeles by December 2019, yet systematic underpricing in automated auctions compounded per-load losses into roughly $10M/month cash burn prior to its October 2023 shutdown. ([source](https://ideaproof.io/failure/convoy))
+
+### `OPS-168` — cold_storage_occupancy_divergence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on high economic occupancy metrics alone to assume cold-storage warehouse net operating margins are insulated from inventory slowdowns.
+- **WHEN:** Underwriting or managing temperature-controlled 3PL warehouses backed by minimum space or fixed-commitment customer contracts.
+- **WHY:** Fixed space guarantees protect Rent/Storage revenue (economic occupancy) but not variable Warehouse Services revenue (handling, blast-freezing, case-picking); when physical occupancy and inventory turns fall, high-margin handling fees evaporate while fixed sub-zero refrigeration power bills keep running across empty cubic feet.
+- **PROOF:** Americold Realty Trust's Form 10-K filings show economic occupancy exceeding physical occupancy by ~10.5–11 percentage points—77.4% vs. 66.9% in FY2024 and 74.6% vs. 63.6% in FY2025—while annual power cost stayed rigid at $147.45M (FY2024) and $144.35M (FY2025). ([source](https://ir.americold.com/press-releases/news-details/2026/Americold-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx))
 
 ### `OPS-007` — aviation_aerodynamics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT attempt a 180-degree engine-out turnback to the runway without sufficient altitude and climb-to-sink performance margin, especially at high true airspeeds.
@@ -197,6 +215,72 @@
 - **WHY:** A USDOT number only tracks safety while an MC operating authority is required for interstate for-hire hauling, and 37 states enforce separate intrastate USDOT rules; missing registration or lacking 50-ft readable contrasting side markings causes immediate out-of-service orders and safety-record hits that spike insurance to $20,000–$30,000/year.
 - **PROOF:** Logrock ('Starting Your Dump Truck business NOW', Step 3) details FMCSA USDOT vs. MC authority traps, 37-state intrastate rules, and 50-ft cab marking enforcement. ([source](https://www.youtube.com/watch?v=1apCrtd-bmQ))
 
+### `OPS-151` — instant_sla_batching_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER promise sub-20-minute delivery SLAs without order-holding windows that permit multi-order route batching.
+- **WHEN:** When operating urban last-mile grocery or convenience delivery under a strict 10-to-15-minute fulfillment SLA.
+- **WHY:** Traditional delivery economics achieve profitability by pooling multiple neighborhood orders onto one courier route, amortizing drop costs across baskets. A 15-minute SLA forces single-order dispatch the instant picking finishes, destroying route density and pinning one full courier trip against one thin basket so marginal orders scale losses linearly.
+- **PROOF:** Quick-commerce postmortems (veloq.com, ibericmalls.com) show 15-minute SLAs forced single-order fulfillment on $25–$35 AOV baskets, causing operators like Gorillas to lose €5–€8 per order at peak scale before retreating or pivoting to 1-hour scheduled windows. ([source](https://veloq.com/resources/articles/delivery-windows-15-minute-slots))
+
+### `OPS-152` — courier_modal_aov_ceiling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model weekly supermarket basket AOVs (€70–€100+) on a two-wheel e-bike or scooter backpack fleet.
+- **WHEN:** When projecting unit economics for micro-fulfillment grocery using urban e-bike or scooter backpack couriers.
+- **WHY:** Backpack weight and cubic-volume limits physically prevent shoppers from ordering heavy bulk staples (water cases, paper goods, large pet food), skewing baskets toward small top-up impulse items (€25–€30 AOV). Because picking and courier travel times remain largely fixed per trip, €5–€6 of gross profit cannot cover €10–€13 in fulfillment labor.
+- **PROOF:** Gorillas and Getir unit-economic autopsies documented e-bike backpack volume/weight caps limiting AOV to ~€25–€30 (vs. €70–€100+ for Ocado or Instacart), yielding €5–€6 gross profit against -€4 to -€5 picker labor and -€6 to -€8 courier labor per order. ([source](https://ideaproof.io/failure/gorillas))
+
+### `OPS-153` — w2_courier_utilization_variance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER staff an on-demand dark store with fixed-shift W-2 couriers sized to protect peak-hour delivery SLAs.
+- **WHEN:** When operating direct-employed courier fleets in hyper-local delivery zones with sharp evening and weekend demand spikes.
+- **WHY:** Grocery demand concentrates fiercely in narrow evening windows (5–8 PM) and rainy/weekend peaks while collapsing mid-day. Staffing hourly W-2 couriers and pickers to protect peak SLAs forces operators to pay full fixed payroll, social security, and benefits during 10–20% off-peak utilization troughs without multi-vertical demand smoothing.
+- **PROOF:** Postmortems of W-2 quick-commerce fleets (Gorillas, Getir, veloq.com) show off-peak utilization dropping to 10–20% during mid-day windows (10 AM–2 PM) while Friday/Saturday evening surges still caused SLA breaches, driving -€6 to -€8 delivery cost per order. ([source](https://medium.com/@kjlabuz/misery-loves-company-getir-acquires-gorillas-8f99371feebb))
+
+### `OPS-154` — retail_media_margin_masking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite standalone grocery delivery unit economics using consolidated GAAP gross margins inflated by CPG ad revenue.
+- **WHEN:** When benchmarking an online grocery delivery business before achieving the traffic scale required for high-margin retail media monetization.
+- **WHY:** Consolidated 72–76% gross margins on mature grocery platforms do not come from picking and delivering groceries; they depend on high-margin CPG sponsored-listing and enterprise SaaS revenue accounting for ~28–30% of total revenue. Emerging operators without brand-ad scale are exposed to raw logistics margins where fulfillment consumes transaction fees.
+- **PROOF:** Maplebear (Instacart) SEC filings and financial analyses show GAAP gross margins of 72–76% are structurally supported by Advertising & Other Revenue (~28–30% of total revenue, exceeding $1B annually), whereas pure-play fulfillment models lacking ad scale collapsed. ([source](https://bullfincher.io/companies/instacart-maplebear/revenue-by-segment))
+
+### `OPS-156` — municipal_courier_wage_floor (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume independent-contractor courier status permanently shields unit economics from municipal hourly wage floors or checkout UI bans.
+- **WHEN:** When operating third-party restaurant or grocery delivery networks in dense urban jurisdictions with active labor regulators.
+- **WHY:** Municipalities can impose statutory active-time wage floors that legally exclude tips from counting toward the minimum, extend mandates from restaurant apps to grocery platforms, and ban checkout UI shifts that suppress tipping. Audits of canceled-trip pay and automated deactivations trigger massive back-pay penalties while pass-through surcharges erode consumer order volume.
+- **PROOF:** NYC DCWP enforced a $22.13/hr (before tips) minimum pay standard expanded to grocery delivery platforms like Instacart, outlawed UI tip-diversion designs, and levied a $131.5M compliance settlement on DoorDash alongside penalties on Uber Eats, HungryPanda, and Fantuan. ([source](https://www.nyc.gov/site/dca/news/009-26/major-victory-nyc-delivery-workers-landmark-protections-take-effect-today))
+
+### `OPS-158` — cold_chain_dim_un1845_surcharge (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price cold-chain parcel shipping using scale weight or omit Class 9 UN1845 dry-ice venting and per-box surcharges from unit margin models
+- **WHEN:** Shipping perishable meal kits or frozen prepared meals via residential UPS or FedEx parcel networks
+- **WHY:** Insulated liners and refrigerants inflate box dimensions so the 139 DIM divisor bills trapped air rather than food weight, while flat per-box dry-ice hazmat fees, residential surcharges, and fuel add-ons compound to devour gross margin on $50-$80 boxes, and airtight dry-ice sealing causes container rupture or hazmat rejection.
+- **PROOF:** UPS and FedEx bill max(actual weight, L*W*H / 139), impose UN1845 Class 9 dry-ice net-kg marking and non-airtight venting rules, and FedEx increased its U.S. Package Dry Ice surcharge from $7.05 to $7.50 (2024) and $8.00 per package (2025) on top of Residential and Delivery Area Surcharges. ([source](https://www.fedex.com/content/dam/fedex/us-united-states/services/surcharge_and_fee_changes_2025.pdf))
+
+### `OPS-161` — heavy_consumable_parcel_freight_drag (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT build a pure-play DTC subscription model around heavy liquids or low-margin household consumables without a wholesale pallet channel
+- **WHEN:** Fulfilling dense, low-AOV liquid or bulky consumable replenishment orders via single-box residential parcel shipping
+- **WHY:** Shipping water-heavy liquids or bulky goods in individual residential cartons incurs steep weight and residential surcharges relative to AOV, making standalone DTC contribution margins unsustainable once digital acquisition ads slow and forcing a lower-gross-margin shift to wholesale retail pallets.
+- **PROOF:** Form 10-K filings for Grove Collaborative (household liquids) and BARK (BarkBox pet goods) highlight individual-parcel fulfillment/freight as a major margin drag; Grove cut ad spend (contracting TTM DTC active customers to ~0.6-1.0M) and both pivoted into Target/Walmart wholesale retail to amortize freight via bulk pallets. ([source](https://www.sec.gov/Archives/edgar/data/1819574/000181957423000009/bark-20230331.htm))
+
+### `OPS-163` — contract_spot_rate_inversion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat multi-month enterprise shipper freight contracts as symmetric recurring revenue when procuring carrier capacity on the spot market.
+- **WHEN:** Locking in fixed-rate 6-to-12-month enterprise shipper RFPs without locked back-to-back dedicated carrier capacity.
+- **WHY:** Shipper freight contracts function as one-way options: when spot falls below contract, shippers divert volume to cheaper spot brokers; when spot spikes or tender rejections rise, shippers enforce the depressed contract rate, forcing the broker to buy spot trucks above collected revenue for a negative gross margin.
+- **PROOF:** Convoy shifted from spot matching to enterprise contract freight and was crushed between rigid shipper commitments and spot carrier execution during the freight recession; C.H. Robinson's NAST adjusted gross margins compressed to ~14%–15% and RXO faced thin/negative EBITDA pressure at cycle turns. ([source](https://www.freightwaves.com/news/convoys-collapse-legacy-tied-to-ushering-tech-into-volatile-freight-markets))
+
+### `OPS-165` — bmc84_bond_exhaustion_suspension (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat the statutory $75,000 BMC-84 bond as adequate counterparty credit protection or delay replenishing contested bond drawdowns past 7 days.
+- **WHEN:** Operating or extending credit to an FMCSA-licensed property broker exposed to carrier non-payment claims or cargo-theft disputes.
+- **WHY:** A $75,000 bond covers less than half of a single average stolen truckload and depletes on a first-come/pro-rata basis; once any claim drops available security below $75,000, FMCSA's 7-day replenishment guillotine immediately suspends the broker's legal authority to operate.
+- **PROOF:** Under FMCSA's 49 U.S.C. § 13906 rulemaking, any BMC-84/BMC-85 drawdown below $75,000 not replenished within 7 calendar days triggers mandatory immediate suspension of broker operating authority (and restricts BMC-85 trusts to cash, FDIC irrevocable LOCs, or U.S. Treasuries), while average 2024 cargo thefts hit $202,364. ([source](https://www.fmcsa.dot.gov/registration/broker-and-freight-forwarder-financial-responsibility-rule-overview-and-compliance))
+
+### `OPS-169` — cold_storage_power_seasonality (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT price cold-storage energy surcharges on flat annual averages without real-time peak-demand and seasonal ambient temperature pass-throughs.
+- **WHEN:** Contracting multi-year temperature-controlled storage rates in regions with volatile grid tariffs and seasonal agricultural cycles.
+- **WHY:** Physical pallet occupancy bottoms in late spring right as rising summer ambient temperatures drive peak compressor electricity draw and utility peak-demand charges, creating an inverse cost-to-utilization spike that lagged annual escalators fail to recover.
+- **PROOF:** SEC filings for Americold and Lineage disclose that physical occupancy hits seasonal lows in May–June while power ($144.35M in FY2025 for Americold) spikes in summer and late fall, compressing warehouse NOI margins whenever competitive pressure or contract lag blocks full pass-through. ([source](https://content.edgar-online.com/ExternalLink/EDGAR/0001628280-24-008042.html?hash=2001824f1b22601e0ec6318b927037e37efa68252a67c23ab2a454489cffbb33&dest=firstamendmenttodec42018ar_htm))
+
+### `OPS-170` — cold_storage_spoilage_refrigerant_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite older low-clear-height cold-storage warehouses on dry-industrial maintenance capex or standard general-liability spoilage limits.
+- **WHEN:** Acquiring, leasing, or operating legacy temperature-controlled warehouses using regulated ammonia or HFC refrigeration systems.
+- **WHY:** A single mechanical or grid outage can spoil entire sub-zero inventories far beyond insurance caps, while tightening EPA/OSHA refrigerant phase-outs and automated high-bay competition force punitive retrofit capex on buildings too shallow to modernize profitably.
+- **PROOF:** Americold and Lineage SEC risk disclosures highlight that refrigeration breakdowns or power outages trigger massive product spoilage liabilities not fully covered by insurance, while legacy low-clear-height buildings face technical obsolescence and EPA/OSHA ammonia and HFC phase-out upgrade mandates. ([source](https://content.edgar-online.com/ExternalLink/EDGAR/0001628280-23-005236.html?hash=54dce989ce05850d64ffea79f60802386e126cb152bfb7ca8ba4b311720b033e&dest=exhibit41-descriptionofcap_htm))
+
 ### `OPS-004` — aviation_accidents (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT allow repetitive ATC radio inquiries to pull crew attention away from flying and diagnosing an aircraft-control or fire emergency.
 - **WHEN:** In-flight loss-of-control or cockpit-fire emergencies while ATC repeatedly requests status updates over the radio.
@@ -287,7 +371,7 @@
 - **WHY:** Sustained back-stick inputs drive pitch and angle of attack past the critical stall threshold; when crew miscommunication hides conflicting or sustained nose-up inputs, the aircraft remains stalled until ocean impact, resulting in total loss of life and corporate criminal liability.
 - **PROOF:** BEA findings on Air France Flight 447: 'inconsistent airspeed indications and resulting miscommunication between the pilots led to an unrecoverable stall... First Officer Pierre Bonin reacted incorrectly to this and repeatedly pulled back on the control stick, causing the aircraft to enter an aerodynamic stall which the pilots failed to correct... killing all 228 passengers and crew.' Both Airbus and Air France were later convicted of corporate manslaughter. ([source](https://en.wikipedia.org/wiki/Air_France_Flight_447))
 
-## Tier A — Empirical Failure Modes & Postmortems (65)
+## Tier A — Empirical Failure Modes & Postmortems (74)
 
 ### `OPS-072` — bullwhip_network_topology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER widen a supply network hoping to dampen the layer-wise bullwhip effect when market demand comes from the same stationary process.
@@ -625,6 +709,42 @@
 - **WHY:** Asset-light carriers avoid employee benefits, commercial insurance, maintenance, and fuel expenses while retaining authority to cut contractor fleets with minimal red tape, leaving 1099 leased drivers absorbing variable operating costs out of flat per-mile or hourly fees.
 - **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible"): reports 45% of 1.7M owner-operators (765,000 drivers, over 20% of the 3.5M US workforce) lease to motor carriers, detailing XPO Logistics' asset-light 1099 model shifting insurance, maintenance, gas, and benefit costs onto drivers. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
 
+### `OPS-150` — haas_refurbishment_reverse_logistics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite multi-cycle HaaS hardware residual value without reserving dedicated maintenance CapEx for physical recovery, data wiping, recertification, and proprietary part swaps.
+- **WHEN:** When HaaS or RaaS unit economics assume returned or repossessed customer hardware will be redeployed across a second or third lease cycle.
+- **WHY:** Customers return equipment in degraded condition needing costly de-installation, reverse freight, testing, and repairs; if incoming subscription cash funds operating burn instead of maintenance CapEx, returned hardware accumulates as un-deployable depreciating stock.
+- **PROOF:** Stifel and Michel Johannsen HaaS postmortem analyses show that unbudgeted de-installation, reverse-shipping friction, recertification labor, and maintenance CapEx shortfalls strand returned fleets as impaired warehouse inventory and force steep residual-value write-downs. ([source](https://www.micheljohannsen.com/blog/stranded-gpus-and-the-spv-problem))
+
+### `OPS-157` — dark_store_shrink_spoilage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply traditional supermarket shrink rates to high-velocity dark stores stocking fresh perishables under rapid pick SLAs.
+- **WHEN:** When stocking fresh produce, dairy, and ready-to-eat SKUs inside cramped urban micro-fulfillment centers.
+- **WHY:** Dark stores pack thousands of SKUs into tight urban footprints lacking traditional loss-prevention controls while pushing pickers for maximum speed over count accuracy. Erratic hyper-local demand swings cause perishable buffer stock to expire before picking, while rapid-pack damage, miscounts, and internal theft accelerate localized inventory write-offs.
+- **PROOF:** Postmortems of Fridge No More, Buyk, Gorillas, and Missfresh show dark-store shrink and fresh-produce/dairy spoilage systematically outpaced traditional grocery rates, wiping out thin 15–25% grocery gross margins alongside steep urban rent and labor. ([source](https://startups.rip/company/racer))
+
+### `OPS-160` — hyper_perishable_last_mile_waste (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER operate vertically integrated local kitchens with hyper-perishable prepared-meal inventory before achieving dense neighborhood route drop density
+- **WHEN:** Running vertically integrated fresh prepared-meal delivery with multi-day shelf-life limits and dedicated local kitchens
+- **WHY:** Fresh cooked dishes spoil within days if demand forecasts miss, turning unsold prep into 100% COGS write-offs, while low stops-per-driver-hour prevent last-mile delivery fees from covering local kitchen rent and chef labor.
+- **PROOF:** Munchery raised >$120M in VC funding (Menlo Ventures, Greycroft) before abruptly shutting down in January 2019 with <24 hours' notice, owing millions to suppliers and stranding prepaid subscription holders due to severe daily food waste, kitchen labor overhead, and sparse last-mile routing. ([source](https://www.library.hbs.edu/working-knowledge/how-to-recover-gracefully-after-shutting-down-your-startup))
+
+### `OPS-164` — drop_and_hook_trailer_overhang (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale leased drop-and-hook trailer pools inside a venture-backed digital brokerage without take-or-pay shipper asset commitments.
+- **WHEN:** Adding leased physical trailers and drop-and-hook pools to win enterprise shipper tiers and differentiate from pure spot brokers.
+- **WHY:** Pure brokerage carries zero idle-asset cost when volume drops, whereas leased trailer pools convert variable-cost intermediation into rigid daily lease, yard storage, insurance, and empty repositioning expenses that accelerate cash burn precisely when utilization falls.
+- **PROOF:** Although Convoy Go and Automated Reloads reduced empty miles for participating users to ~19% (vs. ~35% industry average), daily trailer lease, yard, insurance, and maintenance costs became a massive liquidity anchor during the 2022–2023 downturn per FreightWaves' postmortem. ([source](https://www.freightwaves.com/news/death-from-overfunding-an-obituary-for-convoy))
+
+### `OPS-167` — 3pl_merchant_minimum_erosion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT onboard long-tail DTC fulfillment merchants on pure pay-as-you-go storage and pick-pack pricing without enforceable monthly billing minimums.
+- **WHEN:** Operating multi-client e-commerce 3PL warehouses targeting fast logo acquisition among emerging direct-to-consumer brands.
+- **WHY:** Low-velocity SKUs consume fixed warehouse slotting, WMS integration labor, and account support regardless of order volume; without monthly minimums, merchant slowdowns convert profitable bays into fixed-overhead deadweight that cannot cover lease and labor floors.
+- **PROOF:** Following post-pandemic destocking and cash-burn pressure (including mid-2022 layoffs of ~8% at Stord), cloud 3PLs restructured contracts to sharply raise monthly minimum volume commitments, storage minimums, and implementation fees to purge unprofitable small DTC accounts. ([source](https://www.supplychaindive.com/news/flexport-fulfillment-minimum-fee-2026-increase/757128/))
+
+### `OPS-172` — retail_code_life_dock_rejection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept co-packer MOQs exceeding 25%-33% of guaranteed quarterly sell-through when shipping into grocery DCs or club stores.
+- **WHEN:** Producing shelf-stable or perishable CPG food/beverage lots for big-box clubs, national supermarkets, or export channels with automated receiving gates.
+- **WHY:** Manufacturer warehousing, primary freight, and DC queue dwell routinely burn 40%-60% of a product's code life before delivery; falling even days short of 66.7%-75% remaining life triggers instant dock rejection and 40%-60% closeout liquidation losses.
+- **PROOF:** Club stores (e.g., Costco) enforce 2/3 (66.7%) remaining shelf-life rules and strict grocers/exporters enforce 75%-80% gates at dock; rejected or aged loads liquidate at 40%-60% losses. ([source](https://www.mulgogitrade.com/shelf-life-management-75-percent-rule-food-import/))
+
 ### `OPS-034` — aviation_accidents (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT withhold a 'minimum fuel' or abnormal-system advisory from ATC when weather, icing, or vector delays threaten fuel reserves.
 - **WHEN:** IFR operations in icing, heavy traffic, or prolonged vectoring when fuel margins approach legal reserves or abnormal gear/system issues arise.
@@ -642,6 +762,24 @@
 - **WHEN:** When navigating a full-length tractor-trailer through unfamiliar streets, intersections, or tight customer approaches.
 - **WHY:** Phone car-routing apps direct 18-wheelers down restricted turns and tight corners with no room to maneuver, forcing drivers into impossible backing situations where trailers run over stop signs and street infrastructure.
 - **PROOF:** Bonehead Truckers (Vol. 11) shows a Swift driver wedged at an intersection knocking over a stop sign after following phone GPS without trip planning or a trucker GPS. ([source](https://www.youtube.com/watch?v=LhjO6oHyZmU))
+
+### `OPS-159` — combinatorial_kitting_error_multiplier (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT expand weekly meal-kit recipe counts without gating ingredient-SKU proliferation and inline weight-check validation on manual kitting lines
+- **WHEN:** Expanding weekly recipe/SKU options on manual pick-and-pass cold-chain assembly lines
+- **WHY:** Every added recipe multiplies discrete perishable components on the packing line, driving down worker pick throughput and spiking human mis-picks; unlike single-item e-commerce, one missing sauce or protein ruins an entire dinner and forces full-box credits plus perishable waste.
+- **PROOF:** Manual person-to-goods meal-kit lines max out at ~80-100 units/hour across rotating perishable SKUs; omitting a single spice packet or protein triggers full-meal/box customer refunds and destroys projected LTV on cohorts already underwater in Month 1. ([source](https://www.nanofulfillment.com/how-to-efficiently-automate-your-meal-kitting-operations))
+
+### `OPS-166` — strategic_theft_carrier_vetting (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on automated FMCSA active-authority and insurance-certificate database checks to clear carriers for high-value freight.
+- **WHEN:** Onboarding carriers and dispatching pickup release numbers on open freight marketplaces or high-value lanes.
+- **WHY:** Organized strategic theft rings hijack legitimate carriers' active USDOT/MC numbers via spoofed domains and VOIP phones or spin up chameleon authorities, passing every static FMCSA/COI check to legally obtain pickup codes and vanish with the cargo.
+- **PROOF:** CargoNet recorded 3,625 cargo theft incidents in 2024 (+27% YoY) with ~$455M in estimated losses (and $202,364 average theft value, rising toward ~$725M in 2025), driven by strategic theft—identity spoofing, fictitious pickups, and double-brokering—representing roughly one-third of all cargo crime. ([source](https://www.travelers.com/resources/business-topics/supply-chain-management/strategic-cargo-theft))
+
+### `OPS-171` — detention_lumper_accessorial_leakage (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER approve or disburse carrier detention or lumper payouts without simultaneously capturing shipper-mandated timestamp, geofence, and receipt proof.
+- **WHEN:** Paying immediate driver detention, layover, or warehouse lumper fees to release freight on behalf of enterprise shippers.
+- **WHY:** Brokers pay carriers immediately under operational pressure to keep freight moving, yet shippers strictly enforce 24-hour pre-notification, signed BOL in/out timestamps, and receipt rules; any missing proof converts a pass-through fee into a 100% net-margin write-off weeks later.
+- **PROOF:** Brokerage working-capital analyses (Navix, FreightWaves) document that unverified or late-submitted detention and lumper charges fail shipper audit windows, forcing brokers to absorb carrier-paid accessorials directly out of thin net margins while inflating DSO. ([source](https://www.navix.io/the-importance-of-dso-for-3pls-and-freight-brokers/))
 
 ### `OPS-035` — aviation_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT restrict crew resource management training and safety communication solely to pilots and flight engineers while excluding cabin crew.

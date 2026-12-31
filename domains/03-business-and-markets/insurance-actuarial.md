@@ -1,9 +1,9 @@
-# Insurance & Actuarial Risk (`111` distilled walls · `27` Diamond S3)
+# Insurance & Actuarial Risk (`131` distilled walls · `37` Diamond S3)
 
 > Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
 
 ### `INS-070` — reinsurance_late_notice_prejudice (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume a cedent's late loss notice or omitted notice of an industry settlement agreement automatically forfeits facultative reinsurance coverage under New York law.
@@ -52,6 +52,66 @@
 - **WHEN:** When structuring insurer financial incentives, pricing plans, or projecting underwriting margins under ACA Medical Loss Ratio (MLR) regulations.
 - **WHY:** Pre-ACA carriers could deny claims aggressively and convert the retained premium spread directly into executive bonuses, whereas ACA MLR rules mandate that a minimum percentage of collected premiums be spent on actual healthcare claims, capping pure denial-driven margin expansion.
 - **PROOF:** HN practitioner fencepost on ACA underwriting rules (HN item 20601011): explains that requiring insurers to pay a minimum percentage of premiums toward healthcare ended the pre-ACA model of denying claims to fund executive performance bonuses. ([source](https://news.ycombinator.com/item?id=20601011))
+
+### `INS-142` — statutory_surplus_growth_strain (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale Gross Written Premium (GWP) above a 3:1 Net Written Premium-to-surplus ratio without proportional quota-share reinsurance cessions or pre-funded statutory surplus injections.
+- **WHEN:** Operating a full-stack balance-sheet insurer or captive scaling rapidly via high-CAC digital acquisition under U.S. Statutory Accounting Principles (SAP).
+- **WHY:** Under SAP, customer acquisition costs and commissions must be expensed immediately when a policy is bound, while collected premiums are locked into the Unearned Premium Reserve (UPR) liability and recognized as revenue only proportionally over the policy term. Faster growth widens this upfront expense-to-earned-revenue gap, directly eroding statutory surplus until NWP-to-surplus breaches 3:1 regulatory ceilings.
+- **PROOF:** SEC S-1 and 10-K filings for Root, Inc. and Lemonade detail how statutory accounting surplus strain from upfront expense recognition vs. deferred UPR forced heavy reliance on quota-share reinsurance cessions (e.g., Lemonade ceding ~55% of written premiums) to relieve surplus strain while scaling. ([source](https://www.sec.gov/Archives/edgar/data/1691421/000104746920003416/a2241721zs-1.htm))
+
+### `INS-143` — schedule_f_reinsurance_penalty (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT take statutory balance-sheet credit for reinsurance ceded to unauthorized or unrated collateralized vehicles without NAIC SVO-qualified evergreen LOCs or compliant trusts, or let authorized reinsurer recoverables age past 90 days.
+- **WHEN:** Structuring fronting carrier, captive, or full-stack insurer balance sheets relying on unauthorized, certified, or collateralized ILS reinsurers to reduce net liabilities.
+- **WHY:** Under NAIC Schedule F, any uncollateralized recoverable from an unauthorized reinsurer triggers a 100% dollar-for-dollar liability provision directly reducing statutory surplus. Furthermore, under the Schedule F slow-payer rule, if more than 20% of an authorized reinsurer's paid-loss recoverables exceed 90 days past due, the penalty cascades across all recoverables from that reinsurer, vaporizing statutory surplus overnight.
+- **PROOF:** NAIC Schedule F (Provision for Reinsurance) mandates a 100% dollar-for-dollar statutory surplus charge for unsecured recoverables from unauthorized reinsurers, sliding-scale collateral penalties for Secure-1 through Secure-6 certified reinsurers, and sweeping penalties across all recoverables from an authorized reinsurer if >20% of its paid-loss recoverables are >90 days overdue. ([source](https://www.botminds.ai/solutions/reinsurance-recoverables-management/schedule-f-penalty-reinsurance))
+
+### `INS-144` — holding_company_capital_firewall (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume cash or surplus inside a regulated insurance subsidiary is fungible with the parent holding company, or rely on intercompany distributions without accounting for NAIC Holding Company Act extraordinary dividend caps.
+- **WHEN:** Operating a holding-company structure with licensed U.S. insurance subsidiaries funded by venture equity or parent-level debt.
+- **WHY:** State Insurance Holding Company Acts legally firewall regulated carriers from parent holding companies, classifying any 12-month distribution above 10% of prior-year policyholders' surplus or statutory net gain as an extraordinary dividend requiring prior DOI approval. When underwriting losses erode RBC ratios, regulators freeze outbound dividends and block parent-subsidiary cash sweeps, forcing subsidiary receivership even while parent structures remain separate.
+- **PROOF:** Under the NAIC Model Holding Company Act adopted across U.S. states, distributions exceeding 10% of Dec 31 policyholders' surplus or statutory net gain from operations require prior regulatory approval; when Bright Health Group and Friday Health Plans breached statutory RBC thresholds, state DOIs firewalled and placed state subsidiaries into receivership and liquidation. ([source](https://www.rgare.com/docs/default-source/investor-relations/10-k-annual-report-2025.pdf?sfvrsn=dab96995_4))
+
+### `INS-145` — mga_reinsurance_loss_corridor (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign fronting or quota-share reinsurance treaties containing an unhedged loss corridor band without stress-testing operating cash reserves to fund 100% of claims inside that loss-ratio bracket.
+- **WHEN:** Launching a venture-backed MGA or captive-backed digital program using quota-share reinsurance to transfer underwriting risk while holding thin cash reserves.
+- **WHY:** A loss corridor contractually terminates reinsurer indemnification once the book's loss ratio enters a middle band (e.g., 60%–75% or 70%–80%), throwing 100% of losses in that bracket back onto the MGA's captive or fronting carrier. Because social inflation or severe convective storms push immature digital books straight into the corridor, the MGA faces sudden, unbudgeted cash calls that wipe out working capital.
+- **PROOF:** Insurtech MGA postmortems and Milliman treaty analyses document that loss corridors (commonly structured in 60%–75% or 70%–80% loss-ratio bands) suspend reinsurer payouts and force the MGA or fronting carrier to fund 100% of corridor-band claims out-of-pocket, rapidly exhausting venture reserves when secondary perils or adverse development strike. ([source](https://insurnest.com/agent-details/insurance/reinsurance/loss-corridor-detection-ai-agent-in-reinsurance-of-insurance/))
+
+### `INS-147` — prop_103_prior_approval_lag (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale personal auto or homeowners GWP aggressively in strict prior-approval jurisdictions like California on the assumption that claims inflation or telematics learnings can be rapidly repriced.
+- **WHEN:** Writing personal auto or homeowners lines in California under Proposition 103 prior-approval rate regulation.
+- **WHY:** Prop 103 mandates explicit California DOI approval before any rate hike takes effect, restricts core telematics rating factors, and exposes rate requests crossing ~6.9%–7% to public intervenor challenges—with insurers legally forced to reimburse intervenor legal fees upon substantial contribution. Multi-month to multi-year approval backlogs lock carriers into underpriced policies while repair inflation and wildfire reinsurance costs surge.
+- **PROOF:** Root's SEC Form 10-K explicitly flags California Proposition 103 prior-approval delays, telematics rating-factor restrictions, and public intervenor processes as material barriers to rate adequacy; California rate increases crossing the ~6.9%–7% threshold trigger public notice and intervenor hearings that delay filings for months or years. ([source](https://ir.joinroot.com/static-files/9a44f4f3-7642-4b0e-b39e-b06acd5503e0))
+
+### `INS-153` — uncapped_indemnity_eo_exclusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign an enterprise MSA carving out IP indemnification from your liability cap on the assumption that E&O insurance will absorb it.
+- **WHEN:** When an agency or dev shop accepts an enterprise MSA excluding IP indemnity or consequential damages from its Limitation of Liability cap.
+- **WHY:** E&O policies insure professional negligence up to $1M-$5M sublimits and routinely exclude liabilities assumed strictly via contractual indemnity or MSA clauses that strip the insurer's defense control, leaving the agency's balance sheet uninsured.
+- **PROOF:** Agency MSA and E&O coverage analyses document that standard $1M-$5M E&O policies carry contractual-liability exclusions denying coverage for uncapped IP indemnities assumed solely by contract above common-law negligence. ([source](https://www.caunsel.com/guides/how-to-draft-customer-master-services-agreement-limitation-of-liability-clause-n))
+
+### `INS-154` — workers_comp_collateral_lockup (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model self-insured or high-deductible workers' compensation purely as income-statement expense without reserving for carrier collateral calls.
+- **WHEN:** Operating a blue-collar, light-industrial, or PEO staffing business under high-deductible or self-insured workers' compensation programs.
+- **WHY:** Insurance carriers and state regulators require restricted cash trusts, surety bonds, or revolving-credit letters of credit to collateralize long-tail claim liabilities against insolvency; adverse loss development on open and Incurred But Not Reported (IBNR) claims triggers simultaneous earnings charges and tens of millions in sudden collateral calls that consume revolver capacity.
+- **PROOF:** TrueBlue, Inc. Form 10-K (FY2024) discloses restricted cash/investments in special-purpose trusts (Bank of New York Mellon) and credit-facility letters of credit, with total collateral commitments shifting by $24.5 million in FY2024 and $25.2 million the prior year; Barrett Business Services (BBSI) 10-K similarly flags adverse loss development on captive IBNR reserves. ([source](https://investor.trueblue.com/sec-filings/annual-reports/content/0000768899-24-000043/0000768899-24-000043.pdf))
+
+### `INS-157` — gai_preloss_collateral_call (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute a surety General Agreement of Indemnity with a collateral security clause without understanding that the surety can demand upfront cash before any loss is paid
+- **WHEN:** Obtaining payment and performance bonds for commercial or public construction projects under standard surety indemnity agreements
+- **WHY:** Unlike insurance, suretyship grants absolute recourse; an unresolved subcontractor dispute or owner threat triggers a unilateral collateral demand that freezes corporate working capital and attaches personal homes and bank accounts via joint-and-several personal indemnity.
+- **PROOF:** U.S. courts routinely grant specific performance of GAI collateral security provisions, compelling corporate and personal indemnitors (including spouses) to deposit liquid cash immediately upon a bond claim or surety insecurity—before the surety pays a single dollar. ([source](https://www.sauerconstructionlaw.com/construction-law-articles/understanding-the-general-indemnity-agreement-an/))
+
+### `INS-160` — eci_disinclination_voluntary_exclusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT cancel an event preemptively based on weather forecasts, government advisories, or weak sales expecting event cancellation insurance payout
+- **WHEN:** Holding standard "all-risk" event cancellation insurance for an outdoor festival, sports match, or ticketed gathering
+- **WHY:** Event cancellation policies require an objective physical impossibility or mandatory civil-authority order beyond the insured's control; pulling the plug early out of caution, fear of sparse crowds, or unfulfilled storm forecasts converts an insurable peril into an excluded voluntary cancellation, leaving 100% of sunk costs uninsured.
+- **PROOF:** Event cancellation policy analyses (AJG, Roamly, Hunton) show insurers invoke "disinclination" and voluntary-cancellation exclusions to deny claims whenever cancellation follows a forecast that misses the venue, rain/wind below strict policy thresholds, or non-mandatory government advisories. ([source](https://www.roamlytravel.com/guides/event-cancellation-insurance))
+
+### `INS-161` — force_majeure_root_cause_exclusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a government shutdown order triggers event cancellation insurance if the underlying cause of the mandate is an excluded peril
+- **WHEN:** Relying on "civil authority" or "denial of access" clauses in event cancellation policies to cover municipal shutdowns
+- **WHY:** Insurers evaluate the proximate root cause behind a government closure order rather than the order itself; if the municipal mandate stems from an excluded peril such as communicable disease, civil authority coverage is barred while force majeure still leaves the promoter exposed to refund litigation.
+- **PROOF:** When the City of Austin mandated SXSW 2020's cancellation, SXSW received zero payout under its cancellation policy due to the communicable disease exclusion and later settled the Bromley ticketholder class action for >$1M while litigating against Chubb in the 5th Circuit. ([source](https://www.musicbusinessworldwide.com/sxsw-disaster-event-admits-it-has-no-insurance-for-coronavirus-cancellation/))
 
 ### `INS-021` — subrogation_recovery (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume an indemnity payout or debt satisfaction extinguishes legal recovery rights against a third party, nor assume subrogation requires an express contractual clause.
@@ -209,6 +269,42 @@
 - **WHY:** Because Sections 4 and 14 void the policy at inception when the original insured fails to disclose partial ownership (owning only 1/8 while a minor child owns 7/8), a subsequent transferee suing after a fire loss faces an adverse defense judgment on the void contract.
 - **PROOF:** Adema v. Lafayette Fire Insurance (Supreme Court of Louisiana, May 15, 1884) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `INS-148` — telematics_adverse_selection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on smartphone telematics "test drives" alone to underprice traditional actuarial variables or assume early favorable loss ratios in self-selected opt-in cohorts will hold at scale.
+- **WHEN:** Scaling a direct-to-consumer digital auto carrier using app-based telematics (UBI) and frictionless digital quoting.
+- **WHY:** Pre-bind telematics test drives suffer asymmetric opt-out and gaming: erratic drivers abandon or game the 2–4 week tracking window or bind only when underpriced, while price-sensitive digital shoppers churn at renewal whenever maturing models raise rates. Combined with repair inflation, immature telematics algorithms produce >100% gross loss ratios.
+- **PROOF:** Root, Inc. recorded a 122.8% gross loss ratio in 2022 before sharp marketing cuts, rate-adequacy filings, and headcount reductions compressed it to 82.8% in 2023 and 70.3% in 2024; Metromile similarly posted >100% early loss ratios before being acquired by Lemonade. ([source](https://marketchameleon.com/Overview/ROOT/Insurance-Metrics/))
+
+### `INS-151` — catastrophe_retention_accumulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expand property or renters underwriting rapidly in severe-weather corridors without aggregate excess-of-loss protection covering frequency-driven secondary perils and multi-event retentions.
+- **WHEN:** Scaling a digital property or renters book across geographically clustered catastrophe states with per-occurrence cat towers.
+- **WHY:** Per-occurrence catastrophe treaties leave insurers absorbing the full retention on each distinct storm, while winter freezes and severe convective storms repeat across or sit inside per-event attachments. Rapid geographic clustering before aggregate treaties or deductibles adjust turns a single regional weather event into >100% gross loss ratios.
+- **PROOF:** During the Q1 2021 Texas winter freeze, catastrophic claims spikes pushed Lemonade's gross loss ratio past 121%, forcing tighter risk selection, rate-adequacy filings, and portfolio diversification. ([source](https://www.voltequity.com/post/lemonade-q1-2021-earnings-first-major-stress-test-entry-into-car-insurnace))
+
+### `INS-152` — quota_share_ceding_dependency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT subsidize an unsustainable structural expense ratio using temporary whole-account quota-share ceding commissions without building a sub-100% standalone net combined-ratio path before treaty renewal.
+- **WHEN:** Using 50%+ whole-account quota-share treaties to offset digital customer acquisition and operating expenses in a soft reinsurance cycle.
+- **WHY:** Ceding commissions paid by quota-share reinsurers artificially suppress reported net expense ratios during early scaling. When reinsurance capacity hardens or gross loss ratios stay elevated (85%–94%), reinsurers cut ceding commissions or tighten terms, forcing the primary carrier either to absorb surging net expense loads or step down cessions and tie up scarce statutory surplus.
+- **PROOF:** Lemonade's SEC 10-K/10-Q filings detail how its whole-account quota-share treaties (historically ceding ~55% of written premiums) generated ceding commissions recorded as offsets to acquisition/insurance expenses while gross loss ratios ran ~94% in 2022 and 85% in 2023 before improving to 73% in 2024 as it stepped down cessions. ([source](https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm))
+
+### `INS-155` — emr_debit_mod_bid_disqualification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place temp labor into hazardous client sites without pre-screening injury severity, because an EMR spike above 1.0–1.2 triggers total RFP disqualification.
+- **WHEN:** Bidding on enterprise industrial, construction, or government staffing contracts under NCCI Experience Modification Rate (EMR) procurement gates.
+- **WHY:** Workplace injury frequency and severity among temporary workers push the agency's EMR into a multi-year debit mod (>1.0); beyond inflating insurance premiums and compressing gross margin, corporate risk managers and public procurement teams enforce hard EMR ceilings (<=1.0 or <=1.2) that automatically disqualify the agency from bidding regardless of bill rate.
+- **PROOF:** Workers' compensation underwriting and compliance analyses confirm enterprise and government project owners enforce hard maximum Experience Modification Rate (EMR) thresholds (commonly <= 1.0 or <= 1.2), causing automatic bid disqualification for high-claim staffing vendors. ([source](https://mycomply.net/info/blog/experience-modification-rating-emr-explained/))
+
+### `INS-156` — str_residential_insurance_voiding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on standard landlord, homeowners, or renter insurance policies to cover casualty or guest liability in an STR arbitrage unit
+- **WHEN:** Operating paid transient stays inside leased residential units without specialized commercial STR and CGL endorsements
+- **WHY:** Standard residential policies explicitly exclude commercial business and transient occupancy; following a fire or severe guest injury, insurers investigate listing history and void the policy for misrepresentation, leaving operators personally exposed to catastrophic tort claims.
+- **PROOF:** STR underwriting analyses show standard residential and landlord policies void coverage upon claim investigation for commercial transient-use misrepresentation, requiring dedicated CGL and commercial STR policies. ([source](https://cashflowdiary.com/blog/rental-arbitrage-insurance/))
+
+### `INS-159` — prospective_receivables_insurance_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER advance supply-chain finance capital against "prospective" uninvoiced future receivables while relying on annual trade-credit insurance renewals for solvency
+- **WHEN:** Operating reverse-factoring or supply-chain finance programs funded by short-term institutional notes with concentrated single-group buyer exposure
+- **WHY:** Advancing against projected future sales rather than legally perfected, goods-delivered invoices converts low-risk working-capital factoring into unsecured corporate credit. Because trade-credit insurers write annual policies and can decline renewal upon detecting buyer concentration or distress, a single policy lapse strips credit enhancement overnight, freezes fund liquidity, and triggers immediate insolvency.
+- **PROOF:** Greensill Capital collapsed into insolvency in 2021 after advancing billions against prospective future receivables concentrated in GFG Alliance and losing its credit-insurance renewals, exposing Credit Suisse supply-chain finance funds to ~$10B in losses/impairments. ([source](https://riskhub.org/blogs/the-collapse-of-greensill-capital))
+
 ### `INS-001` — adverse_selection_and_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER offer a single pooled price for heterogeneous-quality risks or goods when only the counterparty observes true quality.
 - **WHEN:** Markets or insurance pools operating under one-sided asymmetric information where quality or risk level is private to the seller or applicant and unobservable to the buyer or underwriter.
@@ -287,7 +383,7 @@
 - **WHY:** A loan policy protects solely the lender's collateral interest in the mortgage loan and provides zero coverage for the buyer/owner; without purchasing a separate owner policy, the buyer bears full monetary loss and legal defense costs from title defects.
 - **PROOF:** US/Canada title insurance dual-policy structure separating lender loan policies from independent buyer owner policies (often issued together at a simultaneous-issue discount). ([source](https://en.wikipedia.org/wiki/Title_insurance))
 
-## Tier A — Empirical Failure Modes & Postmortems (63)
+## Tier A — Empirical Failure Modes & Postmortems (67)
 
 ### `INS-047` — parisian_ruin_hjb_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
@@ -642,6 +738,30 @@
 - **WHEN:** Binding or renewing D&O coverage for a company with concentrated equity stakes, anchor VC funds, or large minority shareholders.
 - **WHY:** A major shareholder exclusion bars claims from any investor owning above a fixed equity percentage; if your largest investors sit above that line, the shareholders most likely to sue leadership for mismanagement are completely excluded unless the threshold is raised or removed.
 - **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) identifies the major shareholder exclusion as a key investor-suit trap: if major investors exceed the set ownership percentage, the people most likely to sue aren't covered unless someone asks to remove or raise the threshold. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-146` — mga_sliding_scale_commission_scissor (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT budget fixed digital CAC and engineering burn against upfront MGA ceding commissions (30%–40%+) when the program agreement uses a loss-ratio-linked sliding-scale commission or clawback.
+- **WHEN:** Scaling an MGA whose operating revenue relies on overriding or ceding commissions from fronting carriers and treaty reinsurers.
+- **WHY:** High upfront ceding commissions decouple MGA cash inflow from delayed loss emergence on immature books. When adverse loss development emerges, sliding-scale clauses cut the commission rate sharply to its contractual floor and trigger clawbacks, while forced rate hikes and underwriting tightening simultaneously choke off GWP growth—starving fixed tech and marketing overhead from both rate and volume at once.
+- **PROOF:** Insurtech MGA postmortems show programs that initially negotiated 30%–40%+ ceding commissions suffered abrupt revenue collapse when rising loss ratios triggered sliding-scale commission reductions down to minimum floors alongside mandatory rate hikes that stalled top-line GWP volume. ([source](https://www.botminds.ai/solutions/binding-authority-compliance/fronting-carrier-vs-mga))
+
+### `INS-149` — fronting_collateral_escalation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underestimate escalating collateral calls from fronting carriers on maturing accident years when funding an MGA or captive-reinsured insurtech with venture equity.
+- **WHEN:** Backing a fronted MGA program via an unrated captive, segregated cell, or collateralized reinsurer as prior accident years develop adversely.
+- **WHY:** Fronting carriers require letters of credit or trust funds sized to projected ultimate losses to protect their own ratings and avoid Schedule F penalties. When claims severity or IBNR reserves deteriorate, fronting carriers demand steep collateral increases across open accident years, trapping millions of dollars of operating cash in restricted trusts and asphyxiating working capital.
+- **PROOF:** Conning and Milliman fronting-market analyses document that adverse loss development forces fronting carriers to demand substantially higher LOC and trust collateral on open accident years, trapping insurtech venture capital in restricted accounts and triggering wind-downs or fire sales. ([source](https://www.conning.com/about-us/news/ir-pr---fronting-market-2025))
+
+### `INS-150` — stp_claims_leakage_lae_bloat (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy automated straight-through claims processing (STP) or outsource claims to Third-Party Administrators (TPAs) without strict subrogation workflows, desk-level indemnity audits, and LAE caps.
+- **WHEN:** Operating a high-volume digital P&C insurer or MGA marketing instant app-based claims payouts as a customer acquisition differentiator.
+- **WHY:** Speed-optimized STP settles borderline or inflated claims without deep fraud triage, vendor-rate negotiation, or subrogation pursuit—creating silent indemnity leakage. Simultaneously, poorly supervised TPAs drive up Loss Adjustment Expenses (DCC and AO) far above actuarial loads, pushing combined loss-and-LAE ratios through treaty loss corridors.
+- **PROOF:** Insurtech claims postmortems document that instant STP workflows and unmonitored TPA outsourcing caused severe claims leakage (missed subrogation, weak desk negotiation, overpayments) and runaway LAE ratios that breached actuarial pricing loads and triggered fronting-carrier intervention. ([source](https://vcasoftware.com/claims-leakage/))
+
+### `INS-158` — sdi_stacked_retention_bleed (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER replace subcontractor surety bonds with Subcontractor Default Insurance without reserving liquid capital for stacked per-claim self-insured retentions and co-pays
+- **WHEN:** Enrolling multiple trade subcontractors into an SDI program on a tight-margin or distressed fixed-price project
+- **WHY:** When systemic cash stress or owner payment delays cause multiple trades to fail simultaneously, each default hits a separate $350K-$1M+ retention out of the GC's pocket before insurance responds, while unpaid lower-tier subs bypass the non-existent payment bond to lien the property and sue the GC directly.
+- **PROOF:** SDI (Subguard) policies impose per-loss Self-Insured Retentions of $350K to $1M+ plus a 10%-20% co-pay layer on the next $1M-$5M of loss, while giving unpaid lower-tier subcontractors zero direct claim rights against the policy. ([source](https://contractorspftn.com/blog/subcontractor-default-insurance-surety-2026))
 
 ### `INS-025` — bond_financial_guaranty (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT underwrite bond insurance ("wraps") on sub-investment-grade securities whose underlying ("shadow") rating falls below triple-B.

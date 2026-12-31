@@ -1,9 +1,9 @@
-# Pharma Manufacturing & Wet-Lab (`84` distilled walls · `11` Diamond S3)
+# Pharma Manufacturing & Wet-Lab (`86` distilled walls · `11` Diamond S3)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `LAB-069` — bankruptcy_mdl_jurisdiction_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on local state-court venue protections to isolate downstream clinics once a bankrupt compounder's trustee invokes federal MDL transfer.
@@ -268,6 +268,18 @@
 - **WHEN:** After adding chromogenic substrate to the washed streptavidin-HRP plate for enzymatic color development.
 - **WHY:** Ambient light drives non-enzymatic photo-oxidation of the chromogenic substrate over the 30-minute development window, elevating background absorbance in blanks and low standards and distorting protein-proportional quantification.
 - **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) instructs incubating the plate with chromogenic substrate "at room temperature in the dark for 30 minutes." ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-139` — cmc_cdmo_crl_runway (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT submit a BLA/NDA or project commercial launch cash flows without an independent pre-approval inspection (PAI) readiness audit of every third-party CDMO.
+- **WHEN:** When a cell/gene therapy or specialty biotech relies on an outsourced CDMO for commercial batch manufacturing under compressed timelines.
+- **WHY:** Even when clinical efficacy and safety data are clean, unresolved FDA inspection observations at a third-party CDMO or incomplete CMC modules trigger a Refuse-to-File or Complete Response Letter, freezing approval for 6–12+ months, crashing the stock 30%–70%, and burning remaining runway on batch remediation.
+- **PROOF:** Atara Biotherapeutics' Ebvallo received FDA Complete Response Letters due solely to third-party manufacturing facility inspection findings rather than clinical data, triggering 40%–50%+ single-day stock drops and ~50% workforce layoffs; bluebird bio and BMS received a May 2020 ide-cel BLA Refuse-to-File letter over CMC module gaps. ([source](https://investors.atarabio.com/news-events/press-releases/detail/367/atara-biotherapeutics-provides-regulatory-and-business))
+
+### `LAB-140` — cgt_potency_assay_cmc (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT defer validated potency assays and analytical comparability bridging to post-Phase 2 while scaling allogeneic or viral-vector manufacturing processes.
+- **WHEN:** When advancing CAR-T, AAV, or allogeneic cell therapies through CBER accelerated regulatory pathways.
+- **WHY:** CBER treats product-process identity as inseparable: shifting manufacturing scale or lacking a quantitative lot-release potency assay invalidates clinical comparability, resulting in multi-cycle CRLs or clinical holds that force repeated 66%–75% equity drawdowns while re-running comparability bridging.
+- **PROOF:** Mesoblast received multiple FDA Complete Response Letters on remestemcel-L intersecting with potency/CMC assay controls and pre-license plant checks, triggering 66%–75% single-day stock crashes and payroll/executive pay cuts; Ultragenyx's UX111 gene therapy also stalled on a manufacturing CRL. ([source](https://www.biospace.com/fda-blocks-mesoblast-cell-therapy-again-asks-for-more-data))
 
 ### `LAB-004` — bioprocessing_bioreactors (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT run un-immobilized suspension cultures in a continuously operated bioreactor when biomass retention is required.

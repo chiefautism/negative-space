@@ -1,9 +1,15 @@
-# Marketing, Branding & Growth (`111` distilled walls · `10` Diamond S3)
+# Marketing, Branding & Growth (`124` distilled walls · `11` Diamond S3)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+
+### `MKT-176` — medspa_glp1_compounding_chargebacks (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER market compounded semaglutide/GLP-1 peptides as "generic," "identical," or "FDA-approved" equivalents to Ozempic/Wegovy, or add B12 to dodge compounding bans.
+- **WHEN:** Selling cash-pay GLP-1 weight-loss memberships at MedSpas using compounded semaglutide billed via standard credit-card merchant processors.
+- **WHY:** FDA warning letters and state AG deceptive-trade suits over false equivalence claims trigger waves of patient "goods not as described / unapproved drug" credit card chargebacks, pushing chargeback ratios past processor thresholds and freezing or terminating merchant payouts.
+- **PROOF:** The FDA issued sweeps of warning letters penalizing MedSpas and telehealth clinics marketing compounded GLP-1 drugs as "generic," "identical," or "FDA-approved" equivalents to brand-name Ozempic or Wegovy. ([source](https://www.fda.gov/news-events/press-announcements/fda-warns-30-telehealth-companies-against-illegal-marketing-compounded-glp-1s))
 
 ### `MKT-002` — pricing_demand_elasticity (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER assume raising prices reduces unit demand or cutting prices raises demand when pricing deeply inferior staples for low-income markets (Giffen goods).
@@ -107,6 +113,30 @@
 - **WHY:** Automated bots and low-intent display placements generate billable clicks and page hits without executing normal browser asset fetches or user signups, silently burning budget while Search ads deliver real converting visitors.
 - **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran z3t4), documenting a 1,000-visitor AdWords Content Campaign test where 0/1,000 visitors loaded favicon.ico and 0/1,000 signed up, whereas Search ads worked. ([source](https://news.ycombinator.com/item?id=9628967))
 
+### `MKT-169` — podcast_minimum_guarantee_shortfall (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign podcast ad contracts with fixed-impression Minimum Guarantees priced off raw auto-download counts without an OS-client pruning adjustment clause.
+- **WHEN:** Operating a podcast network or show selling multi-month or annual upfront sponsorships with contractual impression Minimum Guarantees.
+- **WHY:** Mobile podcast clients control background download behavior unilaterally; when an OS update halts unplayed auto-downloads, phantom impressions vanish overnight while contractual impression delivery obligations remain legally binding, locking ad inventory into unpaid make-goods.
+- **PROOF:** Apple's iOS 17 Podcasts update stopped automatically downloading back-catalog episodes for inactive listeners, causing immediate 10%-30%+ download drops across shows and forcing networks with pre-iOS 17 Minimum Guarantee contracts into extended runouts, make-goods, or agency renegotiations (Podscribe). ([source](https://podscribe.com/blog/ios17-improvements))
+
+### `MKT-171` — newsletter_mpp_open_distortion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sell newsletter sponsorships on raw Open-CPM or run open-rate-based list suppression after Apple Mail Privacy Protection (MPP) proxy prefetching.
+- **WHEN:** Monetizing an email newsletter via impression-based sponsorships or automating subscriber pruning for deliverability hygiene.
+- **WHY:** MPP turns Apple Mail into a 100%-open false positive: charging Open-CPM bills sponsors for unread prefetches while masking silent Gmail/Yahoo spam-folder collapses, and open-based list pruning mistakenly deletes active non-Apple readers while retaining dead Apple addresses that decay into spam traps.
+- **PROOF:** Apple MPP proxy-prefetches tracking pixels, inflating reported newsletter open rates by 40%-50%+ with machine opens, forcing publishers off Open-CPM pricing toward flat-rate, CPC, or estimated-human-open billing and click/reply-based list hygiene (Pinpointe; Revenews). ([source](https://revenews.org/guides/newsletter-sponsorship-cpm-and-cpc-pricing-guide))
+
+### `MKT-177` — site_reputation_abuse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lease subdomains or subfolders to third-party affiliate operators—even with in-house editorial oversight—to arbitrage your domain authority on commercial reviews
+- **WHEN:** When a high-authority media publisher or affiliate network monetizes commercial comparison verticals via white-label or partnered directories
+- **WHY:** Google's November 2024 Site Reputation Abuse policy update explicitly eliminates first-party involvement or editorial oversight as a safe harbor; manual actions strip entire subdirectories of commercial search visibility overnight right before peak retail quarters
+- **PROOF:** In November 2024 Google updated its Site Reputation Abuse policy and hit Forbes Advisor (43% visibility drop per Sistrix), CNN Underscored, WSJ Buyside, and Fortune Recommends with manual actions ([source](https://www.websitebuilderexpert.com/news/google-site-reputation-abuse-policy-update/))
+
+### `MKT-178` — itp_client_cookie_truncation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT advertise 30-to-90-day B2B SaaS affiliate cookie windows using client-side JavaScript tracking scripts or third-party tracking subdomains
+- **WHEN:** When running a B2B affiliate or comparison program where buyer evaluation cycles exceed 7 days and 20-40% of traffic uses Safari or ad blockers
+- **WHY:** Safari ITP caps all document.cookie JavaScript storage at 7 days—and 24 hours if click-ID query parameters trigger tracker classification—wiping out affiliate attribution before enterprise buyers convert and silently turning paid partner referrals into Direct traffic
+- **PROOF:** Safari ITP forcibly deletes client-side JS affiliate cookies after 7 days (or 24 hours on tracked query params) across 20-40%+ browser share, requiring same-origin reverse-proxy HttpOnly Set-Cookie headers or S2S email-bound postbacks ([source](https://www.dataflysignal.com/blog/itp-7-day-cookies-and-how-to-fix-them))
+
 ### `MKT-001` — growth-metrics-optimization (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT elevate an observational correlational marketing or growth KPI into a rigid control target or incentive benchmark.
 - **WHEN:** When evaluating complex, subtle, or multi-step acquisition and retention outcomes where teams or optimization loops are pressured or rewarded to maximize the metric directly.
@@ -119,7 +149,7 @@
 - **WHY:** Disproportionate spend on green marketing over real environmental action triggers regulatory fines and criminal liability in stricter jurisdictions and destroys consumer trust in environmental claims market-wide, even deterring legitimate firms from publishing true sustainability efforts ("greenhushing").
 - **PROOF:** A standard rule of thumb identifies greenwashing when an organization spends significantly more on advertising a green image than on environmentally sound practices; rules on misleading environmental claims vary by country from voluntary FTC Green Guides up to fines and criminal liability, while greenwashing erodes overall consumer confidence and pushes companies into "greenhushing." ([source](https://en.wikipedia.org/wiki/Greenwashing))
 
-## Tier A — Empirical Failure Modes & Postmortems (71)
+## Tier A — Empirical Failure Modes & Postmortems (79)
 
 ### `MKT-016` — early-stage positioning & segmentation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT try to win early market share for an innovative startup by building a better product and charging half the incumbent competitor's price.
@@ -451,6 +481,36 @@
 - **WHY:** When the destination page fails to mirror the exact offer, benefit framing, tone, and visual look of the clicked ad—or speaks to a 55-year-old buyer the same way as a 25-year-old—prospects experience cognitive friction and bounce instead of converting.
 - **PROOF:** Alex Hormozi on post-click funnel congruence: stressing that good marketers beat mediocre ones by building separate congruent funnels (e.g., men vs. women, older women vs. younger women) matching the ad's exact offer and benefits. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
 
+### `MKT-170` — podcast_dai_attribution_repricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price baked-in host-read podcast sponsorships off historical download averages without separating unplayed auto-downloads from verified DAI human impressions.
+- **WHEN:** Selling direct-response or performance-tracked podcast sponsorships across baked-in host-read episodes versus dynamic ad insertion (DAI).
+- **WHY:** Unplayed background downloads simultaneously inflate the denominator of conversion tracking (depressing apparent ROAS and causing direct-response sponsors to churn) and expose baked-in inventory to overnight rate-card baseline collapses when client apps purge ghost downloads.
+- **PROOF:** Post-iOS 17 pruning eliminated unplayed phantom impressions, cutting baked-in rate-card download baselines by 10%-30%+ while raising verified DAI attribution conversion rates because direct-response clicks and purchases were no longer divided by ghost downloads (Podscribe; Pristine Podcasts). ([source](https://pristinepodcasts.com/blog/dynamic-ad-insertion-explained))
+
+### `MKT-172` — newsletter_recommendation_list_bloat (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER import unpruned cross-recommendation newsletter subscribers onto a per-subscriber SaaS ESP or rely on passive auto-opt-ins for list scale.
+- **WHEN:** Scaling a free newsletter through one-click cross-publication recommendations or migrating subscriber lists between revenue-share and seat-tiered ESPs.
+- **WHY:** Mailbox providers score domain reputation by active open/click ratios rather than raw list size, so passive ghost subscribers poison primary-inbox placement while simultaneously inflating per-subscriber ESP SaaS bills once you leave a free-list host.
+- **PROOF:** Passive cross-recommendation sign-ups create "ghost" subscribers that depress engagement and push mail into Gmail Promotions/Spam; migrating an unpruned list off Substack's 0%-free-tier model onto per-subscriber ESPs like Ghost Pro triggers punitive monthly SaaS tier jumps for non-converting readers (Focaly; WriteStack). ([source](https://focaly.agency/guides/substack-vs-beehiiv-vs-ghost/))
+
+### `MKT-173` — podcast_exclusivity_funnel_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT lock acquired or high-guarantee podcasts behind walled-garden platform exclusivity or subscription paywalls when growth depends on open-RSS discovery.
+- **WHEN:** Deploying platform-exclusive distribution or paywalls across narrative audio networks carrying heavy M&A overhead or minimum talent guarantees.
+- **WHY:** Removing shows from open RSS severs cross-app sharing, third-party player discovery, and programmatic ad scale simultaneously, compressing ad-supported reach far below the fixed production costs and multi-million-dollar talent guarantees locked into acquisition models.
+- **PROOF:** After paying ~€300M/$343M for Gimlet and buying Parcast, Spotify saw exclusivity shrink listener funnels and ad ROI, dissolving both studios in mid-2023 alongside ~€74M in 2023 lease impairments (Form 20-F) and terminating Archewell Audio's ~$20M deal (Defector; Forbes; Spotify Form 20-F). ([source](https://defector.com/gimlet-medias-story-was-always-going-to-end-like-this))
+
+### `MKT-174` — newsletter_conversion_rate_overestimation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite paid newsletter subscriber acquisition assuming the 5%-10% free-to-paid conversion benchmarks touted by creator platforms.
+- **WHEN:** Budgeting paid ads, sponsorships, or cross-promotions to grow a free newsletter list intended to monetize via paid tiers.
+- **WHY:** Assuming 5%-10% conversion when empirical medians sit at 0.8%-3% overstates expected LTV per free lead by 3x-5x, driving real CAC payback beyond subscriber retention half-life and burning cash on unmonetizable free-list growth.
+- **PROOF:** Independent analyses of Substack publications show median free-to-paid conversion rates sit at 0.8%-3%, well below the platform's promoted 5%-10% rule of thumb that even major writers like Casey Newton (~5%) struggled to sustain (NarraReach; Substack). ([source](https://www.narrareach.com/blog/substack-paid-conversion-rate))
+
+### `MKT-175` — replenishment_stockpile_guilt_churn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER default physical consumable replenishment subscriptions to a rigid 30-day shipping cadence that outpaces real-world usage rates
+- **WHEN:** Selling recurring razor, supplement, coffee, or household consumable auto-replenishment subscriptions
+- **WHY:** Unlike SaaS licenses that remain invisible when unused, excess physical boxes accumulate visibly in drawers and pantries, turning every new shipment into a tangible guilt trigger that prompts hard subscription cancellation rather than cadence adjustment.
+- **PROOF:** Replenishment data across Dollar Shave Club (razors), coffee (~20% cycle churn), and supplements (45-60 day real consumption vs 30-day ship cycles) shows 'too much product / piling up' ranks ahead of price as the top cancellation driver, forcing Dollar Shave Club into Target/Walmart retail. ([source](https://newsletter.retentionx.com/p/your-subscription-is-too-fast))
+
 ### `MKT-145` — hook_research_and_modeling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT brainstorm ad headlines in a vacuum or copy only direct niche competitors instead of mining proven first-3-second hooks from organic feeds and unrelated industries.
 - **WHEN:** Developing new ad hooks or creative angles for paid campaigns in a competitive or saturated vertical.
@@ -492,6 +552,24 @@
 - **WHEN:** Structuring Facebook ad primary copy underneath a short 3-part banner headline (duration + benefit + power word).
 - **WHY:** Readers who stop for the banner headline (e.g., "28-Day Skinny Friend" or "Lose Two Notches") immediately wonder how it applies to them; without a body-copy lead-in tying directly back to that benefit ("wouldn't it be nice to be the skinny friend for once?"), curiosity drops before the offer pitch lands.
 - **PROOF:** Alex Hormozi walking through Facebook ad copy flow: showing how the subhead lead-in in the primary text must tie back to the middle benefit term of the banner headline before transitioning into normal copy. ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-167` — dunning_first_notice_backfire (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT fire an immediate "payment failed" email on the first soft-decline attempt before silent card retries run their course
+- **WHEN:** Low-to-mid-ticket consumer subscriptions experiencing temporary soft declines (insufficient funds, do-not-honor) where silent processor retries are active
+- **WHY:** Alerting a passive subscriber on attempt one wakes them up to a billing friction point and converts an unconscious automatic renewal into a deliberate cancel-or-pause decision before payday-aligned silent retries can collect the balance.
+- **PROOF:** YOCTO 2026 benchmark: 14% (1 in 7) of failed renewals end with the subscriber actively pausing or cancelling before retries finish—half of them immediately at the first notice—even though 57% of recovered payments succeed by retry 3, 82% by retry 6, and 68% of insufficient-funds failures pay via plain retry. ([source](https://yocto.agency/involuntary-churn-benchmarks/))
+
+### `MKT-168` — b2b_trained_retry_mismatch (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on Stripe Billing's out-of-the-box Smart Retries and default settings without verifying Card Account Updater, network tokenization, and consumer payday timing
+- **WHEN:** B2C consumer subscriptions running on default payment-processor retry models trained predominantly on B2B/enterprise card datasets
+- **WHY:** Consumer debit and low-limit cards fail around mid-week cash-flow troughs and card expirations (~33% of cards replaced annually), so B2B-averaged retry caps and unlinked email triggers exhaust attempts before payday and spam users into cancelling.
+- **PROOF:** Redux Payments audited 200+ Stripe Billing accounts and found 91% leaking post-Stripe revenue: Stripe caps retries at 8 over 7–14 days (vs. 15+ over 30 days allowed by networks) and leaves B2C recovery at 25%–35% vs. 42% B2B; enabling Card Account Updater alone recovered $10K/month at a $1M MRR SaaS, Knowt (7.5M+ students) recovered +31% more via student cash-flow timing, and a $16M ARR iOS fitness app recovered +27% ($393K). ([source](https://www.reduxpayments.com/blog/involuntary-churn-guide))
+
+### `MKT-179` — brand_bidding_forfeiture (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT run paid search arbitrage on advertiser trademarks or "Brand + coupon/review" (TM+) terms without explicit written whitelist and negative-match proof
+- **WHEN:** When operating coupon, deal, or comparison landing pages using Google/Bing Ads arbitrage inside affiliate networks (Awin, Impact, CJ, Rakuten)
+- **WHY:** Bidding on brand or TM+ terms drives up the merchant's own brand CPC and double-charges them for existing organic intent; modern affiliate TOS enforce zero-tolerance termination plus retroactive 30-90 day commission forfeiture and balance clawbacks
+- **PROOF:** Modern merchant Affiliate TOS enforce immediate termination and forfeiture of all accrued commissions from the preceding 30-90 days—plus post-lock offset/refund clawbacks—upon detected brand or TM+ bidding violations ([source](https://lawyerd.net/blog/affiliate-program-brand-bidding-policies/))
 
 ### `MKT-004` — ad_fraud_attribution (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER treat raw impression, click, conversion, cookie, or brand-named publisher signals as proof of genuine user engagement in digital ad attribution.

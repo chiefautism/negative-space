@@ -1,9 +1,9 @@
-# Live Events, Festivals & Venues (`83` distilled walls · `10` Diamond S3)
+# Live Events, Festivals & Venues (`87` distilled walls · `10` Diamond S3)
 
 > Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
 
 ### `EVENT-050` — cgl_custody_exclusion_deferred_delivery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume commercial liability insurance covers sold third-party property or livestock held on-site for deferred delivery simply because title passed or a stampede broke physical control
@@ -323,6 +323,12 @@
 - **WHY:** Sustained external pressure on the chest and abdomen while standing upright—or wedged against a barrier—prevents the lungs from expanding to breathe, causing fatal compressive asphyxiation without any fall or trampling occurring.
 - **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by Kaylee Hoot detailing standing crowd crush and compressive asphyxiation. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
 
+### `EVENT-140` — payment_processor_future_delivery_hold (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER budget upfront festival or conference cash flows assuming immediate payment-processor settlement without modeling 120-day future-delivery holds
+- **WHEN:** Launching or rapidly scaling ticket sales for events scheduled months in the future through merchant acquirers or Stripe
+- **WHY:** Under card-network future-delivery rules, acquirers bear secondary refund liability for up to 120 days after the event occurs; when ticket volume surges for a distant date, automated risk engines freeze payouts or impose 10-30% rolling reserves, starving the promoter of working capital right when venue and vendor deposits come due.
+- **PROOF:** Stripe and card-network future-delivery guidance confirm Visa/Mastercard grant cardholders up to 120 days from the event date (not purchase date) to dispute non-delivery, triggering 10%-30% rolling reserves for 90-180 days or full 120-day payout freezes on event-volume spikes. ([source](https://docs.stripe.com/disputes/how-disputes-work))
+
 ### `EVENT-119` — vendor_vehicle_securing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER rely on locking a single wagon wheel as a substitute for physical hitching or tethering when parking animal-drawn rigs near loud street events.
 - **WHEN:** When delivery personnel leave an animal-drawn wagon facing or adjacent to a noisy street procession and depend solely on a wheel lock.
@@ -371,7 +377,7 @@
 - **WHY:** Personally triggering pyrotechnics that ignite a fatal venue fire establishes direct criminal causation, resulting in felony involuntary manslaughter prosecution against the individual operator
 - **PROOF:** Criminal prosecution following The Station nightclub fire (2003): Great White tour manager Daniel Biechele pleaded guilty to 100 counts of involuntary manslaughter and was sentenced to 15 years in prison (4 years to serve) ([source](https://en.wikipedia.org/wiki/The_Station_nightclub_fire))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (24)
 
 ### `EVENT-037` — crowd_density_agency_loss (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on attendee self-restraint, verbal warnings, or anti-pushing etiquette to prevent crowd crushes in packed corridors or gathering spaces.
@@ -456,6 +462,24 @@
 - **WHEN:** Monitoring active crowds inside large venues, festivals, or concourses where open perimeter space remains available.
 - **WHY:** Even inside a large area, patrons packed tightly enough to lose personal space, visibility, and independent direction changes transition into interdependent movement where one person's shift directly forces neighbors to move.
 - **PROOF:** Actsafe Safety Association webinar "The Science of Crowd Management" by Kaylee Hoot distinguishing localized spatial restriction and interdependent movement from venue-wide size. ([source](https://www.youtube.com/watch?v=slgqhzDglbc))
+
+### `EVENT-138` — hotel_block_cutoff_attrition (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a 30-day hotel room-block cutoff with 70-90% attrition penalties without out-of-block attendee audit and resale-credit clauses
+- **WHEN:** Running a multi-day conference or trade show with a contracted host-hotel room block and a late-skewed attendee ticket-buying curve
+- **WHY:** When 30-40% of attendees buy tickets inside the final three weeks after the 30-day hotel cutoff date, unreserved rooms revert to hotel transient inventory while late registrants book via OTAs or standard rates; without an out-of-block credit and last-room-sold resale clause, the organizer owes full-rate attrition penalties even if the hotel sells out and conference attendance hits target.
+- **PROOF:** Standard conference hotel contracts lock attrition exposure at a 30-day cutoff with 70-90% pickup minimums; Converve and ITILite postmortems document organizers paying full group-rate penalties when last-3-week ticket buyers book outside the block or via OTAs. ([source](https://www.converve.com/event-networking-blog/hotel-attrition-room-blocks-conferences))
+
+### `EVENT-139` — fb_minimum_liquidated_damages (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commit to fixed hotel Food & Beverage minimums measured at 100% of gross revenue shortfall rather than lost profit scaled to room pickup
+- **WHEN:** Contracting hotel or convention catering commitments alongside an uncertain conference or gala headcount
+- **WHY:** Catering carries high variable food and prep-labor costs that the hotel avoids whenever attendance drops; paying 100% of a gross F&B shortfall forces the organizer to pay 100 cents on the dollar for unmade ghost meals, converting a small attendance miss into a >100% profit windfall for the venue that wipes out ticket margin.
+- **PROOF:** EventStaffing and AMH Solutions hotel-contract analyses document venues collecting 100% of unspent F&B minimums as liquidated damages unless organizers tie F&B thresholds to room pickup scaling and cap damages at lost profit. ([source](https://eventstaffing.com/learn/glossary/event-contract-attrition))
+
+### `EVENT-141` — convention_center_drayage_union_markup (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price B2B trade-show booths or project exhibitor retention without factoring in mandatory convention-center union labor and drayage monopolies
+- **WHEN:** Launching or scaling a physical B2B trade show inside tier-one unionized North American convention centers
+- **WHY:** Show organizers only collect booth-rental revenue, yet exhibitors evaluate ROI against all-in participation cost including mandatory union setup and monopolistic dock-to-booth drayage; hidden drayage/labor shocks drive mid-tier exhibitor non-renewal even when booth pricing is flat.
+- **PROOF:** Trade-show operational analyses (MAPD Events) document that major unionized convention centers in Las Vegas, Chicago, and Orlando bar exhibitors from self-assembling booths or plugging in electronics and levy dock-to-booth drayage fees that sharply inflate total exhibitor budgets beyond booth rental. ([source](https://mapdevents.com/event-force-majeure-clause/))
 
 ### `EVENT-130` — concession_beverage_dispensing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT tie concession servers to manual drink pours that block parallel tasks when bottoms-up taps can shave 5 to 15 seconds per transaction.

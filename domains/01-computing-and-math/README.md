@@ -2,7 +2,7 @@
 
 > Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks
 
-**2,090 distilled non-formal walls** (`465` Diamond S3) across **15 domains** · [← Back to Root](../../README.md)
+**2,124 distilled non-formal walls** (`479` Diamond S3) across **15 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | --- |
@@ -15,9 +15,9 @@
 | **Cybersecurity, AppSec & OpSec** | [`security-opsec.md`](security-opsec.md) | **268** | 55 | OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain |
 | **Cryptographic Protocols, ZK & MPC** | [`crypto-protocols.md`](crypto-protocols.md) | **89** | 23 | Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs |
 | **Social Engineering & Corporate Fraud** | [`fraud-social-eng.md`](fraud-social-eng.md) | **87** | 20 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
-| **DeFi, Smart Contracts & MEV** | [`defi-smart-contracts.md`](defi-smart-contracts.md) | **190** | 57 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
-| **AI, Machine Learning & Data Science** | [`ai-ml-data.md`](ai-ml-data.md) | **202** | 20 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
-| **Networking, BGP, DNS, TCP & RF** | [`networking-bgp-rf.md`](networking-bgp-rf.md) | **89** | 23 | BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading |
+| **DeFi, Smart Contracts & MEV** | [`defi-smart-contracts.md`](defi-smart-contracts.md) | **194** | 60 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
+| **AI, Machine Learning & Data Science** | [`ai-ml-data.md`](ai-ml-data.md) | **211** | 24 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
+| **Networking, BGP, DNS, TCP & RF** | [`networking-bgp-rf.md`](networking-bgp-rf.md) | **98** | 27 | BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading |
 | **Semiconductors, VLSI & ASIC Tape-Out** | [`semiconductors-vlsi.md`](semiconductors-vlsi.md) | **99** | 18 | CDC metastability, hold-time violations, antenna effect, electromigration & yield |
 | **Embedded Systems, RTOS & IoT** | [`embedded-firmware.md`](embedded-firmware.md) | **54** | 7 | Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking |
-| **Open Source & Platform Governance** | [`open-source-governance.md`](open-source-governance.md) | **56** | 6 | Maintainer burnout, XZ-style social engineering, license wars & bus factor |
+| **Open Source & Platform Governance** | [`open-source-governance.md`](open-source-governance.md) | **68** | 9 | Maintainer burnout, XZ-style social engineering, license wars & bus factor |

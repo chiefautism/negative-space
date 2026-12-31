@@ -1,9 +1,9 @@
-# Procurement & Vendor Management (`59` distilled walls · `10` Diamond S3)
+# Procurement & Vendor Management (`75` distilled walls · `14` Diamond S3)
 
 > Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
 
 ### `PROC-005` — procurement_auction_design (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use a minimum bid-count cancellation requirement (canceling unless two or more bids are received) instead of a reserve price in procurement auctions when supplier entry costs are high or signals are informative.
@@ -40,6 +40,30 @@
 - **WHEN:** When litigating or allocating vendor liability under Texas UCC Article 2 breach of implied warranty for death or personal injury (Tex. Civ. Prac. & Rem. Code § 33.002(a)(1)).
 - **WHY:** The Texas Supreme Court rejected the view that UCC Article 2 creates a self-contained remedial framework for transacting parties and held that seeking death or personal injury damages on an implied warranty claim is a tort action subject to Chapter 33 proportionate responsibility apportionment.
 - **PROOF:** JCW Electronics, Inc. v. Garza, No. 05-1042 (Tex. Sup. Ct., argued Oct. 18, 2007), reversing 176 S.W.3d 618, 633 and distinguishing Garcia v. Tex. Instruments, Inc., 610 S.W.2d 456, 461 (Tex. 1980). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-094` — consignment_ucc_perfection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship inventory on consignment to a B2B retailer without filing UCC-1 financing statements and notifying the buyer's senior secured lenders pre-delivery
+- **WHEN:** When supplying physical goods on consignment to a leveraged retail or wholesale buyer with an existing asset-based credit facility
+- **WHY:** Under UCC Article 9, unperfected consignment inventory is legally subordinated to the buyer's existing secured lenders' floating inventory liens unless consigned goods exceed roughly 20% of the merchant's total stock, allowing banks in Chapter 11 to seize your unsold inventory and force disgorgement of post-petition sales proceeds.
+- **PROOF:** In TSA Stores, Inc. v. Sport Dimension Inc. (Sports Authority 2016 Chapter 11), ~160 consignment vendors had ~$85M in consigned inventory; because consigned goods were only ~14% of total inventory (below the ~20% UCC exception), Judge Mary F. Walrath ruled Bank of America's floating inventory liens took priority and ordered vendors to disgorge post-petition sales proceeds. ([source](https://www.rimonlaw.com/sports-authority-and-consignments-lessons-for-lenders-and-vendors/))
+
+### `PROC-097` — reclamation_lien_subordination (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on UCC reclamation rights as downside credit protection when shipping peak-season inventory to a distressed retail chain
+- **WHEN:** When extending trade credit on physical goods shipped within 45 days of a leveraged buyer's potential insolvency
+- **WHY:** UCC § 546(c) reclamation is legally subordinate to the buyer's pre-existing bank floating liens on inventory, yielding zero recovery unless goods strictly qualify as physical goods received inside the narrow 20-day Bankruptcy Code § 503(b)(9) administrative priority window.
+- **PROOF:** In the 2017–2018 Toys "R" Us Chapter 11 liquidation, major suppliers (Mattel, Hasbro, Lego, Jakks Pacific) lost hundreds of millions on pre-petition deliveries as secured/DIP floating inventory liens wiped out UCC reclamation, forcing a $200M court-approved pool solely for 20-day § 503(b)(9) administrative claims. ([source](https://www.kirkland.com/news/in-the-news/2018/07/toys-r-us-inks-200m-creditor-deal-to-ease-winddown))
+
+### `PROC-105` — gsa_price_reductions_clause (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant an ad-hoc discount, promotional concession, or lower pricing tier to a commercial "Basis of Award" customer while holding an active GSA Multiple Award Schedule (MAS) contract without triggering matching federal price cuts.
+- **WHEN:** When a dual-use SaaS or hardware vendor sells on both a GSA Schedule and commercial enterprise channels where sales reps discount commercial deals to close quarters.
+- **WHY:** The GSA Price Reductions Clause ties federal pricing to a commercial "Basis of Award" ratio; any unapproved commercial price drop automatically obligates retroactive discounts across federal sales, turning unadjusted government invoices into False Claims Act violations with treble damages.
+- **PROOF:** CA, Inc. paid $45 million and Corning Incorporated paid $5.65 million in DOJ False Claims Act settlements resolving allegations that they failed to disclose commercial discounts and pass mandatory Price Reductions Clause cuts to GSA buyers. ([source](https://whistleblowerjustice.net/ca-inc/))
+
+### `PROC-107` — far_9_5_oci_production_ban (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a government systems-engineering (SETA), requirements-drafting, or architecture-specification advisory contract if your business model requires bidding on the downstream production Program of Record.
+- **WHEN:** When a defense tech vendor takes early-stage engineering or technical-direction consulting work to build relationships with a Program Executive Office before the production RFP drops.
+- **WHY:** Under FAR 9.505-2 ("biased ground rules") and 9.505-3/4, shaping specifications, statements of work, or evaluation criteria creates an unmitigable Organizational Conflict of Interest that legally disqualifies the firm from bidding on the follow-on production contract.
+- **PROOF:** Under FAR Subpart 9.505-2, GAO bid-protest and agency OCI rulings routinely disqualify development or SETA contractors that helped write SOWs or design criteria from supplying the resulting production system unless narrow government-control exceptions apply. ([source](https://www.governmentcontractslaw.com/2021/09/the-gao-sustains-protest-based-on-awardees-organizational-conflicts-of-interest-an-important-lesson-for-all-contractors/))
 
 ### `PROC-001` — contract_supplement_qa (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not accept or distribute contract-manufactured "extreme" pre-workout blends without independent finished-lot chromatographic screening (LC-MS/GC-MS) for undeclared synthetic amines like DMAA.
@@ -161,7 +185,55 @@
 - **WHY:** Under UCC Article 9 (D.C. Code § 28:9-105(1)(d)), a guarantor who holds no ownership interest in the collateral is still legally a 'debtor' entitled to prior notice of a foreclosure sale under § 28:9-504(3); failing to notify the guarantor defeats enforcement of the guaranty for the deficiency balance.
 - **PROOF:** HEW Federal Credit Union v. Battle (D.C. Ct. App.): HEW sold a repossessed 1988 Porsche for $12,000 without prior notice to guarantor Sharon Battle and lost its $23,683.34 deficiency claim on summary judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+### `PROC-096` — abl_chargeback_borrowing_base (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pledge unreconciled manufacturer EDI chargeback receivables into an Asset-Based Lending borrowing base without aging out disputed claims
+- **WHEN:** When a B2B distributor sells below invoice cost under manufacturer contract pricing and relies on chargeback recoveries for working capital
+- **WHY:** Booking disputed EDI 844/849 claims as eligible collateral masks margin erosion until a lender field audit strips the stale "ghost receivables" and invokes cross-aging rules, triggering an instantaneous over-advance default and revolver freeze.
+- **PROOF:** Wholesale distribution ABL postmortems show 30%–50% of stale EDI 844/849 chargeback receivables fail field-exam collectibility audits, while standard ABL cross-aging clauses disqualify 100% of a counterparty's invoices once 25%–50% of its balance exceeds 60–90 day thresholds. ([source](https://www.business-software.com/blog/distributor-chargebacks/))
+
+### `PROC-099` — deflation_price_protection_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT value slow-moving distributor inventory at purchase cost without deducting vendor price-protection caps and stock-rotation percentage limits
+- **WHEN:** When an industrial or electronics wholesale distributor holds multi-month stock during rapid price deflation or product lifecycle transitions
+- **WHY:** Vendor stock-rotation rights are strictly capped as a percentage of prior purchases; once deflation or obsolescence exceeds those caps, ASC 330 Lower-of-Cost-or-NRV forces immediate non-cash write-downs directly through single-digit gross margins.
+- **PROOF:** Form 10-K filings for Arrow Electronics, Avnet, and Ingram Micro flag inventory E&O valuation and reliance on capped supplier price-protection and stock-rotation rights as Critical Audit Matters across billions in purchase obligations and stock. ([source](https://www.sec.gov/Archives/edgar/data/7536/000110465926012765/arw-20251231x10k.htm))
+
+### `PROC-101` — cro_nhp_supply_chain_freeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT run a preclinical toxicology CRO or biologic IND-enabling pipeline dependent on single-country non-human primate (NHP) imports without dual-geography breeding contingencies.
+- **WHEN:** When scheduling IND-enabling GLP toxicology studies for biologics, gene therapies, or monoclonal antibodies requiring cynomolgus macaques.
+- **WHY:** Single-corridor NHP imports face sudden DOJ/wildlife-trafficking enforcement and shipment halts; an import freeze immediately bottlenecks GLP toxicology slots across the entire industry, forcing preclinical CROs to suspend shipments, delay IND timelines, and absorb rapid equity and margin shocks.
+- **PROOF:** In Feb 2023, Charles River Laboratories received a DOJ subpoena over Cambodian long-tailed macaque imports tied to an alleged wild-caught laundering investigation, prompting suspension of Cambodian NHP shipments, industry-wide supply constraints, and an 8%–14% stock drop. ([source](https://endpoints.news/charles-river-handed-subpoena-by-doj-over-non-human-primate-supply/))
+
+### `PROC-102` — sbir_ota_valley_of_death (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a DoD SBIR Phase II, STRATFI pilot, or DIU prototype OTA award as repeatable commercial traction or a guaranteed bridge to production revenue.
+- **WHEN:** When scaling a dual-use or defense startup out of non-dilutive R&D grants ($500k-$1.5M+ SBIR Phase II) or prototype OTAs without an operational Program Executive Office (PEO) holding mapped procurement/O&M funds.
+- **WHY:** Federal "colors of money" legally segregate R&D funds from procurement and O&M budgets mapped years ahead in the Program Objective Memorandum (POM) cycle; Phase III has no dedicated SBIR funding pool, and DoD innovation units lack systematic transition pipelines into Programs of Record, dropping revenue to zero when pilots expire.
+- **PROOF:** GAO-25-107546 found the DoD obligated over $16 billion via prototype OTAs without systematic tracking data to evaluate transition into production contracts; DoD spends roughly $1.7 billion annually on SBIR/STTR yet faces systemic post-Phase II transition failure. ([source](https://www.gao.gov/products/gao-25-107546))
+
+### `PROC-106` — taa_country_of_origin_fca (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER list hardware, electronics, or bundled commercial SKUs on a GSA Schedule or federal procurement catalog without component-level "substantial transformation" verification against non-TAA countries.
+- **WHEN:** When a defense or GovTech hardware/IT vendor or reseller sources subassemblies or commodity peripherals from non-designated countries such as China while certifying GSA Schedule compliance.
+- **WHY:** Under the Trade Agreements Act (19 U.S.C. § 2501), selling even routine SKUs not manufactured or substantially transformed in the U.S. or eligible countries under a TAA certification exposes the entire historical federal sales volume to qui tam False Claims Act treble-damage clawbacks.
+- **PROOF:** OMNI Business Systems paid $80,944 (EDVA) and OCE North America paid $1.2 million in DOJ False Claims Act settlements over selling non-TAA-compliant hardware/toner products via GSA Advantage. ([source](https://www.justice.gov/usao-edva/pr/government-contractor-settles-false-claims-act-allegations-based-violations-trade))
+
+### `PROC-108` — cui_nist_800_171_fca_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store Controlled Unclassified Information (CUI) in non-FedRAMP-Moderate-equivalent commercial SaaS tools or self-attest NIST SP 800-171 compliance with unresolved System Security Plan gaps.
+- **WHEN:** When a defense contractor or subcontractor stores technical drawings, contract data, or telemetry in commercial cloud apps while bidding on or executing DoD/NASA contracts.
+- **WHY:** Under DOJ False Claims Act enforcement, cybersecurity controls are a material condition of payment; storing CUI on non-FedRAMP-equivalent clouds or misrepresenting NIST SP 800-171 / SSP readiness turns every submitted invoice into a False Claim carrying treble damages even without a breach.
+- **PROOF:** In Nov 2026, ILC Dover LP & ILC Astrospace LLC paid $13 million to settle DOJ FCA claims over storing CUI with a third-party cloud provider lacking FedRAMP Moderate-equivalent security; Johnson Controls paid $5M, Aero Turbine & Gallant Capital paid $1.75M, and LOGZONE paid $507,144. ([source](https://www.justice.gov/opa/pr/defense-and-aerospace-contractors-ilc-dover-and-ilc-astrospace-agree-pay-13m-resolve))
+
+### `PROC-109` — termination_for_convenience_backlog (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite debt, valuation multiples, or fixed facility commitments against multi-year government contract ceilings or unexercised option years as guaranteed ARR.
+- **WHEN:** When a defense or GovTech vendor signs multi-year federal IDIQs, option-year contracts, or program awards reported as backlog.
+- **WHY:** Every federal contract embeds unilateral Termination for Convenience (FAR Part 49) and non-appropriation rights, allowing cancellation at will without breach damages—capping settlement at allowable incurred costs plus modest profit on completed work, subject to a DCAA termination audit.
+- **PROOF:** Palantir's SEC Form S-1/10-K filings explicitly disclose that government contracts contain unilateral termination-for-convenience clauses and option exercise restrictions, meaning stated contract values and ceilings may never convert to realized revenue. ([source](https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm))
+
+### `PROC-100` — unbalanced_penny_bid_rejection (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER submit front-end loaded or nominal 'penny' unit prices in public unit-price construction tenders to accelerate early cash flow or game quantity overruns
+- **WHEN:** Preparing unit-price schedules for municipal, utility, or public infrastructure competitive sealed tenders
+- **WHY:** Public procurement rules treat nominal or artificially skewed unit pricing as a non-waivable material defect designed to extract unauthorized advance payments or windfalls on overestimated quantities, resulting in automatic bid rejection and bid-bond forfeiture risk.
+- **PROOF:** In Montana Construction Corp. v. J. Fletcher Creamer & Son (N.J. App. Div. 2015), a bidder's inclusion of 14 nominal unit-price items rendered its bid materially unbalanced and non-responsive, upholding disqualification despite its competitive total price. ([source](https://procurementoffice.com/court-upholds-rejection-of-unbalanced-bid/))
+
+## Tier A — Empirical Failure Modes & Postmortems (34)
 
 ### `PROC-020` — trade_finance_lc (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rely on a documentary Letter of Credit (LC) to verify or guarantee the physical quality or completeness of delivered goods.
@@ -270,6 +342,30 @@
 - **WHEN:** When building a Total Cost of Ownership (TCO) comparison across bids from software vendors, third-party resellers, and system integrators.
 - **WHY:** SI bids assume best-case timelines and silently shift heavy workstreams like data cleansing, migration, organizational change management, and process improvement onto the buyer, causing unnormalized TCO models to grossly understate real project spend.
 - **PROOF:** Eric Kimberling (Third Stage Consulting, "How to Manage a Software Vendor RFP Process") warning that SI proposals use rose-colored assumptions and routinely exclude data migration, data cleansing, organizational change management, and business process improvement from TCO. ([source](https://www.youtube.com/watch?v=0aLhz2snrSQ))
+
+### `PROC-095` — retail_otif_chargeback_math (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price big-box wholesale accounts on thin 3%–5% net margins without modeling early-delivery and COGS-based OTIF deductions into gross-to-net revenue
+- **WHEN:** When shipping into big-box retail distribution centers operating strict Must-Arrive-By-Date (MABD) windows
+- **WHY:** OTIF fines penalize early trucks just as severely as late ones and compute the 3% penalty on total COGS rather than vendor net profit, deducting lump sums directly from accounts receivable remittances and forcing dispute proof onto understaffed supplier back offices.
+- **PROOF:** Walmart's OTIF (~98% delivery target) and SQEP programs assess an automatic 3% chargeback on Cost of Goods Sold per non-compliant case (historically bundled into quarterly HighRadius/APDP deductions), contributing to average retail vendor compliance losses of 1%–5% (up to ~6%) of gross invoice value. ([source](https://www.daserv.com/top-5-walmart-retail-chargebacks/))
+
+### `PROC-098` — distributor_deduction_asymmetry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign broadline wholesale distribution agreements lacking explicit audit rights, late-payment invalidation of prompt-pay discounts, and strict chargeback dispute deadlines
+- **WHEN:** When an emerging CPG brand scales through consolidated national wholesale distributors
+- **WHY:** Distributors offset thin distribution spreads by automatically deducting unilateral shortage/spoilage claims and unearned early-pay discounts from remittances, turning nominal top-line growth into negative net cash contribution for smaller vendors.
+- **PROOF:** A class-action lawsuit by NYSM Organics and individual litigation by Omaha Industries against United Natural Foods, Inc. (UNFI) allege systematic deduction of hundreds of thousands of dollars in disputed chargebacks and taking prompt-pay discounts even on late remittances. ([source](https://www.newhope.com/industry-news/massachusetts-organic-food-supplier-accuses-unfi-deceptive-practices-breach-of-contract))
+
+### `PROC-103` — fedramp_ato_cash_burn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT commit venture runway to a standalone FedRAMP Moderate authorization or hire a federal GTM sales team before locking in an agency sponsor or inheriting a pre-certified GovCloud PaaS boundary.
+- **WHEN:** When an early-stage B2B SaaS vendor targets federal civilian or DoD cloud deployments requiring a FedRAMP Moderate Authority to Operate (ATO) and 3PAO audit.
+- **WHY:** Federal buyers rarely sign contracts until an ATO is secured, yet finding a sponsor takes 3-12+ months and the full authorization runs 18-24 months while pulling 2-4 senior engineers off product for GovCloud re-architecture, exhausting Seed/Series A runway before the first federal dollar arrives.
+- **PROOF:** GAO data and industry postmortems show first-time FedRAMP Moderate authorization costs $800,000 to $3.7 million all-in (including $150k-$400k+ 3PAO audits and $200k-$500k advisory) across 18 to 24 months. ([source](https://medium.com/@gutweinr/the-real-cost-of-fedramp-what-vendors-wont-tell-you-f15aaa111ac4))
+
+### `PROC-104` — fedramp_scr_velocity_freeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy commercial multi-tenant SaaS architectures or rapid CI/CD dependency changes inside a FedRAMP-authorized boundary without isolating a separate commercial release track.
+- **WHEN:** When a SaaS startup achieves a FedRAMP ATO and attempts to keep shipping daily product updates, infrastructure refactors, or third-party cloud dependencies across a unified codebase.
+- **WHY:** Post-ATO Continuous Monitoring mandates monthly vulnerability scans, strict POA&M remediation, and formal Significant Change Requests (SCRs) for major architectural or dependency updates—freezing production releases for months pending PMO/agency review and killing commercial product-market velocity.
+- **PROOF:** FedRAMP Continuous Monitoring imposes $100,000-$500,000+ per year in ongoing scans, annual 3PAO assessments, and Significant Change Request (SCR) reviews that stall architectural or dependency updates for months post-ATO. ([source](https://38northsecurity.com/article/understanding-fedramp-certification-cost-a-breakdown-of-expenses-and-tips-to-reduce-expenses/))
 
 ### `PROC-007` — aerospace_subcontracting (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT roll out a prototype airframe lacking major operating systems while simultaneously relying on unprecedented global subcontractor dispersion and novel composite/electrical integration.

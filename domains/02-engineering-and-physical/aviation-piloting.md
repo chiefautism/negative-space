@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`212` distilled walls · `27` Diamond S3)
+# Piloting, IFR/IMC & ATC (`223` distilled walls · `31` Diamond S3)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (188)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (196)
 
 ### `AVIA-070` — asrs_part107_part61_currency_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT continue exercising Part 107 remote pilot privileges using a Part 61 recurrent certificate after your manned-aircraft flight review expires.
@@ -64,6 +64,30 @@
 - **WHEN:** During takeoff rotation at V2 speed if an engine or pylon separation severs wing hydraulic lines and bleeds pressure out.
 - **WHY:** Uncommanded retraction of one wing's slats spikes its stall speed above V2 (from 124 kt to 159 kt versus a 153 kt V2 on the DC-10), stalling that wing while the opposite slatted wing keeps lifting and rolls the aircraft.
 - **PROOF:** Pilot Debrief analysis of American Airlines Flight 191 (DC-10): pylon separation severed wing hydraulic lines, bleeding pressure so left slats retracted and raised left-wing stall speed from 124 kt to 159 kt—6 kt above the 153 kt V2. ([source](https://www.youtube.com/watch?v=vKY4bPcIMko))
+
+### `AVIA-316` — processor_debt_maturity_cross_trigger (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow credit-card processing agreements to embed springing early-maturity dates tied to bond or note refinancing deadlines
+- **WHEN:** Leveraged carrier extending merchant-acquiring contracts ahead of near-term senior secured note maturities
+- **WHY:** Processors insert springing maturity clauses that snap a multi-year acquiring contract back to immediate expiration if secured notes miss a refinancing deadline; this creates an unbridgeable synchronization deadlock where bondholders refuse to refinance without intact card processing and the processor refuses to extend without refinanced debt.
+- **PROOF:** Spirit Airlines 2024 Form 10-K (R17.htm): a July 2, 2024 processing amendment extended the term to Dec 31, 2025 but reverted to an Early Maturity Date of Dec 31, 2024 if senior secured notes due 2025 were not extended/refinanced by Sept 20, 2024 (extended twice to Oct 21 and Dec 23, 2024 before the Nov 18, 2024 bankruptcy). ([source](https://www.sec.gov/Archives/edgar/data/1498710/000149871025000008/R17.htm))
+
+### `AVIA-320` — fleet_detention_cross_aircraft_liens (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite aircraft lease recovery assuming each repossessed airframe is encumbered only by its own airport or maintenance debts
+- **WHEN:** Operating lessor leasing commercial jets to foreign carriers operating through jurisdictions with statutory fleet-wide detention liens
+- **WHY:** Multiple foreign airport authorities, air-navigation agencies, and MROs hold statutory detention or fleet-lien rights allowing them to seize a lessor's specific jet until the defaulting airline's unpaid charges across its entire fleet—including aircraft owned by unrelated third parties—are paid in full.
+- **PROOF:** Air Lease Corporation 2024 Form 10-K (p. 8): discloses that upon aircraft repossession, "we may be required to pay outstanding mechanics' liens, airport charges, navigation fees and other amounts secured by liens on the repossessed aircraft. These charges could relate to other aircraft that we do not own but were operated by the lessee." ([source](https://www.airleasecorp.com/storage/annual_reports/46f604e4-2540-4230-b246-b84049e42a1f.pdf))
+
+### `AVIA-324` — slv_unenforceable_penalty_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on ROI-targeted Stipulated Loss Value (SLV) schedules as default liquidated damages in New York-governed aircraft leases
+- **WHEN:** Aircraft lessor asserting lease-rejection default damages based on fixed SLV schedules in U.S. Chapter 11 proceedings
+- **WHY:** Standard SLV tables are calibrated to preserve lessor target equity IRR and tax-depreciation benefits rather than market residual loss; bankruptcy courts strike down SLV-based default claims as unenforceable penalties under UCC Article 2A and New York law, wiping out both the inflated claim and any parent guarantee tied to it.
+- **PROOF:** In re Republic Airways Holdings Inc., 598 B.R. 118 (Bankr. S.D.N.Y. 2019), cited in Chapman & Cutler (p. 29): court held SLV liquidated-damages provisions engineered to guarantee a 4% lessor ROI (rather than approximate actual damages) violated NY public policy as unenforceable penalties, also voiding related guarantees. ([source](https://www.chapman.com/media/publication/1011_Chapman_Bankruptcy_and_Aircraft_Finance_0420.pdf))
+
+### `AVIA-325` — section_1110_rejection_headfake (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat a debtor airline's Bankruptcy Code § 1110(a) election to cure and perform as a permanent § 365 lease assumption
+- **WHEN:** Aircraft lessor or EETC creditor navigating the 60-day automatic-stay window in a U.S. carrier's Chapter 11 reorganization
+- **WHY:** A § 1110(a) election only temporarily lifts repossession risk while requiring current performance; the debtor can still reject the aircraft months later under § 365 after flying off engine green-time, forcing the lessor to litigate whether redelivery shortfalls are priority administrative claims or unsecured rejection damages.
+- **PROOF:** Chapman & Cutler (Apr 2020, pp. 4, 12): stresses that § 1110(a) elections "do not qualify as an assumption of the lease under § 365," leaving the airline free to reject later; only post-petition breach of the § 1110(a) maintenance covenant (as in In re TWA) elevated return-condition damages to administrative-expense priority. ([source](https://www.chapman.com/media/publication/1011_Chapman_Bankruptcy_and_Aircraft_Finance_0420.pdf))
 
 ### `AVIA-163` — autothrottle_lvl_chg_alt_hold_trap (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER manually retard autothrottles to idle in LVL CHG and then snap into ALT HOLD without immediately verifying thrust recovery and airspeed trend.
@@ -520,6 +544,24 @@
 - **WHEN:** During a takeoff or slope/snag liftoff where one skid is caught on the ground and roll angle progresses past the critical balance point into static rollover.
 - **WHY:** While counter-cyclic and lowering collective arrest dynamic rollover before the center of mass crosses the fulcrum, once the center of gravity passes over the pivot point gravity itself pulls the airframe over so neither dropping collective nor full opposite cyclic can flatten the helicopter back onto its skids.
 - **PROOF:** Pilot Yellow explaining the boundary between dynamic rollover (recoverable with counter-cyclic and lower collective) and static rollover (CG past pivot point). ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
+### `AVIA-315` — credit_card_holdback_liquidity_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat advance ticket sales processed via merchant acquirers as unencumbered operating liquidity without capped reserve limits
+- **WHEN:** Scheduled airline selling future travel via credit cards while approaching minimum liquidity or debt-refinancing covenants
+- **WHY:** Under the Fair Credit Billing Act and card-network rules, merchant acquirers bear refund liability if a carrier ceases flying before departure; processing contracts let acquirers unilaterally ratchet cash holdbacks up to 100% of advance ticket sales upon covenant breaches or adverse financial changes, choking daily cash inflows overnight and forcing Chapter 11 to invoke the automatic stay.
+- **PROOF:** Spirit Airlines 2024 Form 10-K (Note: Credit Card Processing Arrangements, R17.htm) disclosed $469.2M max holdback exposure as of Dec 31, 2024 and $250M cash lockups ($200M compensating balance + $50M restricted) before its Nov 18, 2024 Chapter 11; Frontier Airlines 8-K Ex. 99.2 (Apr 10, 2008) filed Chapter 11 after First Data moved to raise collateral and withhold ticket receipts. ([source](https://www.sec.gov/Archives/edgar/data/1498710/000149871025000008/R17.htm))
+
+### `AVIA-321` — hell_or_high_water_grounding_burn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign triple-net "hell-or-high-water" operating leases without OEM grounding-compensation backstops or fleet-type diversification
+- **WHEN:** Airline operating a single-type or single-engine-family fleet leased under standard USD triple-net operating leases
+- **WHY:** Standard aircraft leases obligate the lessee to pay full monthly USD rent unconditionally regardless of airworthiness directives, OEM engine recalls, or regulatory groundings; when a fleet type is grounded, flight revenue drops to zero while fixed lease rent, hull insurance, and maintenance accruals continue unabated.
+- **PROOF:** Air Lease Corporation 2024 Form 10-K (p. 8): states that all leases are "triple net leases" containing clauses that "require payment whether or not the aircraft is operated, irrespective of the circumstances... including periods during which the aircraft is not in operation due to maintenance or grounding." ([source](https://www.airleasecorp.com/storage/annual_reports/46f604e4-2540-4230-b246-b84049e42a1f.pdf))
+
+### `AVIA-322` — hull_war_seven_day_cancellation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat 30-day all-risk hull insurance notice covenants as protection against geopolitical seizure or sanctions-driven fleet expropriation
+- **WHEN:** Aircraft lessor or financier placing mobile transport assets into jurisdictions exposed to sanctions, conflict, or sovereign export bans
+- **WHY:** While standard all-risk hull policies require 30 days' cancellation notice, hull-war and confiscation endorsements carry customary 7-day (or shorter) unilateral cancellation notices; insurers cancel war-risk coverage immediately as sanctions escalate, leaving lessors with uninsurable, un-repatriable assets before aircraft can be exported.
+- **PROOF:** Air Lease Corporation 2024 Form 10-K (pp. 4, 9): warns hull-war and liability-war policies "customarily only provide seven days' advance written notice for cancellation and may be subject to shorter notice," and discloses a $771.5M net asset write-off in 2022 for owned and managed aircraft detained in Russia. ([source](https://www.airleasecorp.com/storage/annual_reports/46f604e4-2540-4230-b246-b84049e42a1f.pdf))
 
 ### `AVIA-006` — aircraft_turnaround_maintenance_isolation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT re-engage a tagged-out circuit breaker on a faulted dual-channel FQIS processor during an aircraft turnaround to verify an earlier diagnosis without restoring single-channel isolation (or grounding the aircraft if gauges remain blank).
@@ -1037,6 +1079,12 @@
 - **WHY:** A flexible branch, log snag, mud suction, or frozen surface can hook over or hold one skid and flex upward invisibly during a low hover; applying max power and forward cyclic while tethered pivots the helicopter violently around the hooked skid toward the ground.
 - **PROOF:** Pilot Yellow lakeside log-landing story at 150-200 flight hours where a long flexible branch hooked over his skid flexed into the hover and pitched him nose-down/left on max-power takeoff until the branch broke. ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
 
+### `AVIA-323` — engine_pooling_records_orphaning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT finance or lease an aircraft without real-time serial-number tracking of pooled engines and custody of birth-to-death maintenance records
+- **WHEN:** Lessor or secured lender recovering an aircraft from an airline running fleet-wide engine pooling or entering financial distress
+- **WHY:** Distressed carriers swap high-time-remaining engines onto other airframes and leave depleted green-time engines on leased hulls, or withhold original signed maintenance work cards; without complete birth-to-death traceability, aviation authorities refuse airworthiness clearance and remarketing value collapses.
+- **PROOF:** Chapman & Cutler Aircraft Finance & Bankruptcy Guide (Apr 2020, pp. 12, 31): warns creditors to "determine the location of the collateral engines, as they are often affixed to other aircraft" and notes failure to recover inspection reports and maintenance records under § 1110 impairs re-leasing or resale. ([source](https://www.chapman.com/media/publication/1011_Chapman_Bankruptcy_and_Aircraft_Finance_0420.pdf))
+
 ### `AVIA-005` — aircraft_structures_tailstrike (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER return an aircraft to service after an apparently minor tailstrike without thorough structural inspection and repair.
 - **WHEN:** Post-incident inspection and dispatch following any takeoff, landing, or ground-proximity tailstrike, regardless of superficial appearance.
@@ -1133,7 +1181,7 @@
 - **WHY:** Abrupt pitch-up close to the surface lowers the empennage below safe clearance while sink rate persists, striking the tail against the runway before or during main-gear touchdown.
 - **PROOF:** Landing excessive-flare threshold tailstrike ([source](https://en.wikipedia.org/wiki/Tailstrike))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+## Tier A — Empirical Failure Modes & Postmortems (21)
 
 ### `AVIA-280` — state_mismatch_sanity_check (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rationalize away an unexpected aircraft condition—like doors you left open now appearing fastened—before checking the tail registration.
@@ -1206,6 +1254,24 @@
 - **WHEN:** Approaching confined landing areas surrounded by obstacles or hovering out of ground effect without confirmed upwind alignment and power reserve.
 - **WHY:** A tailwind erodes translational airspeed relative to the airmass while steep or vertical descents under high power push the rotor into its own recirculating downwash, and limited power reserves eliminate the margin needed to escape an incipient Vortex Ring State.
 - **PROOF:** Fly High with Caro The Pilot on Vortex Ring State risk factors (tailwind approaches, high-angled approaches, OGE vertical descents, and hot/high/heavy low power margin). ([source](https://www.youtube.com/watch?v=LrNf2ZzjfHo))
+
+### `AVIA-317` — acquirer_reserve_formula_feedback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ignore discretionary Material Adverse Change or chargeback-ratio multipliers inside airline merchant-acquiring reserve formulas
+- **WHEN:** Low-margin passenger carrier reliant on forward ticket cash floats during credit tightening or rising fuel costs
+- **WHY:** Acquirer reserve formulas combine unearned-ticket duration with discretionary credit and chargeback triggers; when an airline posts quarterly losses or distress rumors trigger customer cancellations, rising chargebacks mechanically feed the reserve formula and demand tens of millions in cash collateral within days just as capital markets close.
+- **PROOF:** Green Sheet (Apr 15, 2008) quoting Frontier VP Finance Edward M. Christie III: on Apr 8, 2008, First Data gave 3 days' notice (effective Apr 11) to jump required collateral from $54.5M to $130.0M and retain 50% of bankcard proceeds (scaling to 100% in May 2008) on top of a prior 45% uncompleted-travel holdback after Frontier posted a Q4 2007 net loss of $32.51M. ([source](https://greensheet.com/breakingnews&article_id=95))
+
+### `AVIA-318` — fuel_hedge_margin_call_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT hedge forward jet-fuel exposure using linear swaps or zero-cost collars without credit lines sized for full mark-to-market collateral calls
+- **WHEN:** Airline locking in >12 months of fuel via fixed-price swaps or short-put collars prior to a sharp macro oil crash
+- **WHY:** When oil crashes—typically alongside a macro downturn that depresses passenger yields—fixed-price swaps and sold put floors swing deeply underwater; counterparty banks demand immediate cash variation margin on fuel not yet burned, draining unrestricted cash faster than cheaper spot fuel refills can offset.
+- **PROOF:** Cathay Pacific 2016 Annual Report (cited in MiGFlug): booked HK$8,456M in fuel hedging losses in 2016 on top of HK$8,474M in 2015 after oil collapsed; Southwest Airlines discontinued its multi-decade hedging program in Q2 2025 (2025 10-K quoted in MiGFlug), leaving zero derivatives outstanding as of June 30, 2025. ([source](https://migflug.com/afterburner/airline-fuel-hedging-explained-swaps-options-crack-spread-ryanair-southwest/))
+
+### `AVIA-319` — jet_fuel_crack_spread_basis_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat Brent or WTI crude derivatives as a complete hedge for physical kerosene jet-fuel price spikes
+- **WHEN:** Carrier hedging jet-fuel cost exposure in liquid crude futures rather than illiquid regional jet-fuel swaps
+- **WHY:** Refining capacity bottlenecks decouple the jet-fuel-to-crude refining margin (the crack spread) from underlying crude benchmarks; an airline hedged solely on Brent suffers surging kerosene pump prices while its crude hedge pays nothing—or loses money if crude stays flat while refining spreads spike.
+- **PROOF:** MiGFlug citing IATA Dec 2026 Fuel Fact Sheet: global conventional jet fuel rose 98% Jan–Nov 2026 (adding ~$120B to airline fuel bills) while the jet-fuel crack spread surged above $90/barrel due to refinery shortages, leaving crude-only hedgers exposed; Delta bought the Trainer refinery in 2012 specifically to hedge the physical crack spread. ([source](https://migflug.com/afterburner/airline-fuel-hedging-explained-swaps-options-crack-spread-ryanair-southwest/))
 
 ### `AVIA-281` — independent_verification_work_order_check (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT perform a mutual or second-person verification of another technician's latches without holding and checking the active work order yourself.

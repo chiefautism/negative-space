@@ -1,9 +1,9 @@
-# Apparel, Textiles & Consumer Goods (`130` distilled walls · `17` Diamond S3)
+# Apparel, Textiles & Consumer Goods (`133` distilled walls · `18` Diamond S3)
 
 > Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (75)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (77)
 
 ### `CPG-052` — fabric_dresser_tv_stand_sturdy_act_tip_over (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER classify lightweight (31.5 lb) metal-frame, fabric-drawer units marketed as TV stands as exempt from STURDY Act Clothing Storage Unit stability requirements.
@@ -82,6 +82,12 @@
 - **WHEN:** When curating limited-run seasonal subscription boxes branded with youth IP that pair a wearable metal character pin with interactive magnetic cutout clothes.
 - **WHY:** Combining youth-themed packaging with interactive dress-up play accessories pulls the bundled metal pin squarely into federal children's product lead-paint jurisdiction, defeating any assumption that subscription-box pins are exempt novelty collectibles.
 - **PROOF:** CPSC Recall #23752 (2023-05-04): CultureFly's L.O.L. Surprise! Trick or Treat boxes paired painted metal doll pins (in bra and underwear) with magnetic cutout dress-up clothes and were recalled for violating the federal lead paint ban. ([source](https://www.cpsc.gov/Recalls/2023/CultureFly-Recalls-LOL-Surprise-Trick-or-Treat-Subscription-Boxes-Sold-with-Metal-Doll-Pins-Due-to-the-Violation-of-the-Federal-Lead-Paint-Ban-Lead-Poisoning-Hazard-Recall-Alert))
+
+### `CPG-192` — ftc_mail_order_refund_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT issue store gift cards instead of cash refunds when DTC fulfillment misses promised or 30-day shipping windows
+- **WHEN:** When inventory stockouts, pre-orders, or fast-fashion supply-chain delays prevent shipping within advertised timeframes
+- **WHY:** When a DTC seller misses promised shipping windows (or 30 days if unstated), federal mail/internet order rules require notifying customers and offering cancellation for an original-payment refund; substituting store gift cards without affirmative customer consent triggers multi-million-dollar FTC penalties and redress.
+- **PROOF:** Fashion Nova paid a $9.3M FTC settlement in 2020 for failing to ship merchandise on time, failing to notify shoppers properly, and unlawfully issuing gift cards instead of cash/original-payment refunds. ([source](https://dot.la/fashion-nova-blocked-negative-reviews-2656476926.html))
 
 ### `CPG-032` — plush_accessory_phthalates (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT attach clear plastic suction cups to children's plush toys without verifying compliance with the federal phthalates ban.
@@ -383,6 +389,12 @@
 - **WHY:** Multi-hue decorative surface paints on metal pins can harbor lead-contaminated pigments in individual color layers even if the base metal passes; because children wear, handle, and mouth small pins, any violating coating creates a pediatric lead poisoning hazard.
 - **PROOF:** CPSC Recall #23752 (2023-05-04): CultureFly recalled L.O.L. Surprise! Trick or Treat subscription boxes sold with painted metal doll pins (blue, pink, and purple hair, blue eyes, and pink shoes) because the paint exceeded the federal lead paint ban. ([source](https://www.cpsc.gov/Recalls/2023/CultureFly-Recalls-LOL-Surprise-Trick-or-Treat-Subscription-Boxes-Sold-with-Metal-Doll-Pins-Due-to-the-Violation-of-the-Federal-Lead-Paint-Ban-Lead-Poisoning-Hazard-Recall-Alert))
 
+### `CPG-194` — licensing_mgr_concentration_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite brand-licensing debt or enterprise valuation on Minimum Guaranteed Royalties concentrated in a handful of single-retailer DTR contracts
+- **WHEN:** Acquiring or financing consumer brand portfolios reliant on direct-to-retail (DTR) or wholesale minimum royalty guarantees
+- **WHY:** Minimum guarantees behave like senior fixed income only while the retail partner stays committed; when a single anchor retailer shifts to private-label sourcing or a licensee enters distress, guaranteed minimums vanish at renewal and trigger cascading intangible impairments and debt defaults.
+- **PROOF:** SEC Form 10-K filings for Apex Global Brands (formerly Cherokee Inc.) documented severe revenue and impairment vulnerability when anchor DTR partners (e.g., Target, Kohl's) pivoted to in-house private labels or lower-guarantee wholesale models; similarly, Sequential Brands filed Chapter 11 in August 2021 with over $450M in debt after a belated $304M goodwill write-down. ([source](https://www.sec.gov/Archives/edgar/data/844161/000104746914003903/a2219673z10-k.htm))
+
 ### `CPG-132` — residential_gas_dryers (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT allow gas laundry center dryer drum felt seals to fold inward during assembly or final inspection.
 - **WHEN:** Assembling drum-to-housing seals in residential gas-fired laundry centers (stacked washer/dryer units).
@@ -455,7 +467,7 @@
 - **WHY:** Even high-affinity dye-fibre combinations suffer degraded fastness if downstream processing techniques or chemical auxiliaries weaken the dye-fibre binding force.
 - **PROOF:** Textile dyeing mechanics establishing that colour fastness depends jointly on dye-fibre binding force, processing techniques, and chemical/auxiliary selection. ([source](https://en.wikipedia.org/wiki/Colour_fastness))
 
-## Tier A — Empirical Failure Modes & Postmortems (52)
+## Tier A — Empirical Failure Modes & Postmortems (53)
 
 ### `CPG-078` — ecommerce_product_returns (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER model online fashion advertising solely as a demand stimulus without jointly modeling its causal increase in product returns.
@@ -750,6 +762,12 @@
 - **WHEN:** Sole-stitching custom shoes built with a cemented decorative welt around the outsole perimeter.
 - **WHY:** A faux welt provides zero structural load path by itself, so stitching only through the outsole and welt leaves the entire bottom bonded solely by glue, allowing the welt to tear out and the sole to delaminate in wear.
 - **PROOF:** Kpomo Bespoke ('Leather Shoe making Tutorial: 5 Useful Tips for Custom Sole Construction') stresses marking stitch holes to catch outsole, faux welt, insole, and upper together so the welt never pulls out and the sole never pulls off. ([source](https://www.youtube.com/watch?v=lia99592NHQ))
+
+### `CPG-193` — seasonal_return_restock_decay (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT let returned seasonal apparel sit ungraded in 3PL intake queues past 7-14 days during active selling windows
+- **WHEN:** When operating seasonal DTC apparel or footwear lines with multi-week 3PL reverse-logistics processing backlogs
+- **WHY:** Seasonal apparel loses full-price sellability exponentially each week. When returned items sit 3+ weeks in manual 3PL intake queues before grading and SKU-level restocking, they miss peak demand windows and must be cleared through outlet or liquidation channels at heavy discounts, compounding reverse freight with inventory write-offs.
+- **PROOF:** Reverse-logistics analyses and Allbirds/Stitch Fix 10-K gross-margin disclosures document that a 3-week 3PL return queue pushes seasonal apparel past peak selling windows into discounted secondary liquidation and inventory write-downs, compressing blended gross margin. ([source](https://owensonlineventures.com/blog/apparel-reverse-logistics-dtc))
 
 ### `CPG-020` — apparel_sizing_and_grading (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT use lower-priced brands' garment measurements to infer physical fit dimensions for higher-priced brands carrying the same nominal size tag.

@@ -1,9 +1,9 @@
-# Learning, Academia & Cognition (`58` distilled walls · `4` Diamond S3)
+# Learning, Academia & Cognition (`62` distilled walls · `6` Diamond S3)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (7)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (11)
 
 ### `PERF-063` — title_iv_fund_misapplication (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume that lacking specific intent to injure or defraud shields officers or managers from felony liability for misapplying Title IV student loan funds.
@@ -16,6 +16,18 @@
 - **WHEN:** When a higher-education institution loses programmatic accreditation (e.g., radiologic technology accreditation revoked by JRCERT) and seeks judicial relief against the accreditor.
 - **WHY:** Exclusive subject-matter jurisdiction over disputes between an educational institution and its accrediting agency regarding accreditation revocation is vested in the federal courts, forcing state or local trial courts to dismiss third-party complaints against the accreditor for lack of jurisdiction.
 - **PROOF:** Board of Trustees of the University of the District of Columbia v. The Joint Review Committee on Education in Radiologic Technology, No. 14-CV-752 (D.C. 2015) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-118` — hea_incentive_compensation_ban (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT predicate OPM revenue-share economics on percentage-of-tuition recruitment fees remaining exempt under the Higher Education Act's bundled-services guidance.
+- **WHEN:** Structuring university vendor contracts where student recruitment compensation scales directly as a percentage of Title IV tuition revenue.
+- **WHY:** The Higher Education Act bans incentive compensation for student recruitment; tuition-share OPMs rely entirely on a narrow sub-regulatory bundled-services exception requiring non-marketing services alongside recruitment. Any regulatory narrowing or Third-Party Servicer reclassification turns the core revenue model into a statutory violation overnight.
+- **PROOF:** U.S. Department of Education scrutiny of the bundled-services exception and Third-Party Servicer rules destabilized 40%-60%+ OPM tuition-share pipelines across higher education, compounding 2U's pre-bankruptcy contract contraction. ([source](https://static.politico.com/d2/fa/065cfc1d430c97a869e2724267c9/22-12-02-rcs-et-al-to-ed-re-opms.pdf))
+
+### `PERF-119` — isa_tila_credit_reclassification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER market or structure Income Share Agreements (ISAs) as non-loans or omit Truth in Lending Act (TILA) APR, finance-charge, and prepayment rules.
+- **WHEN:** Offering deferred tuition via income-contingent contracts where maximum repayment caps exceed upfront cash tuition.
+- **WHY:** Federal and state regulators classify ISAs as consumer credit and private education loans. The spread between the repayment cap and cash tuition constitutes a hidden finance charge requiring TILA/Regulation Z APR disclosures, and payment-cap structures that penalize early high-earning payoffs violate federal prepayment-penalty bans.
+- **PROOF:** On September 7, 2021, the CFPB issued a consent order against Better Future Forward ruling its ISAs were private education loans under TILA/Reg Z and that its payment-cap mechanism operated as an unlawful prepayment penalty; in April 2024, the CFPB banned BloomTech and barred CEO Austen Allred from student lending for 10 years. ([source](https://natlawreview.com/article/cfpb-action-against-student-loan-originator-sends-message-to-income-share-agreement))
 
 ### `PERF-065` — nonprofit_conversion_tax_exemption (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat prior proprietary status or a lease with a founder-owned land company as automatically disqualifying a reorganized college from purely public charity property-tax exemption.
@@ -40,6 +52,18 @@
 - **WHEN:** When a dormitory-like facility owned by a Texas higher education facility authority houses non-college kids and teens attending university-sponsored summer instructional camps under a categorically worded exemption statute.
 - **WHY:** Where the property-tax exemption statute is drafted categorically without conditional use restrictions, allowing summer campers in otherwise vacant rooms violates no statutory condition, so an appraisal district's implied exclusive-use forfeiture argument fails as a matter of law.
 - **PROOF:** Texas Student Housing Authority v. Brazos County Appraisal District and Appraisal Review Board for Brazos County Appraisal District, No. 13-0593 (Tex. Apr. 24, 2015) (Willett, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-120` — isa_servicing_counterparty_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT anchor institutional tuition-financing pipelines on specialized third-party ISA originators/servicers that operate outside state student-loan licensing.
+- **WHEN:** Running university or bootcamp ISA programs where origination, compliance, and servicing are outsourced to a specialty ISA intermediary.
+- **WHY:** Once state financial regulators like California's DFPI classify ISAs as private student loans, specialty ISA servicers face unlicensed-lending enforcement and exit the market. Traditional licensed student-loan servicers lack underwriting templates for income-share originations, freezing new student enrollment financing overnight.
+- **PROOF:** When regulatory pressure from the CFPB, FTC, and California DFPI forced premier ISA manager Vemo Education to disband operations, Purdue University had to pause new Back a Boiler ISA enrollments in June 2022 because replacement servicer Launch Servicing did not support new originations. ([source](https://www.edsurge.com/news/2022-06-24-purdue-university-suspends-income-share-agreements-its-loan-alternative))
+
+### `PERF-121` — state_postsecondary_licensure_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enroll tuition-paying vocational or online bootcamp cohorts in strict regulatory states before securing formal state postsecondary approval.
+- **WHEN:** Launching remote or hybrid coding bootcamps or career academies enrolling residents of states with active private postsecondary regulators.
+- **WHY:** State regulators assert jurisdiction over paid vocational training regardless of online delivery or deferred-tuition labels. Operating unapproved triggers cease-and-desist orders, administrative penalties, and unenforceable tuition contracts—halting enrollments or forcing state-by-state exclusions.
+- **PROOF:** California's Bureau for Private Postsecondary Education (BPPE) fined Lambda School (later BloomTech) $75,000 in 2019 with an order to cease operations until registered, forcing compliance delays and structural ISA modifications in California. ([source](https://www.highereddive.com/news/running-without-state-approval-lambda-school-shows-challenge-of-regulating/570906/))
 
 ### `PERF-001` — biomechanics_training (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT regress to knee push-ups when your knees collapse near the bottom of a full push-up.

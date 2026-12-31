@@ -1,9 +1,9 @@
-# PR Crises & Reputation Warfare (`77` distilled walls · `10` Diamond S3)
+# PR Crises & Reputation Warfare (`79` distilled walls · `10` Diamond S3)
 
 > Streisand traps, non-apologies, SLAPP backfires & fabrication scandals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
 
 ### `PR-041` — federal_antislapp_jurisdiction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on the District of Columbia anti-SLAPP statute to obtain dismissal or attorney's fees when defending a defamation suit in D.C. federal court.
@@ -244,6 +244,18 @@
 - **WHEN:** When an individual or entity publishes or procures the publication of a copy of a letter criticizing a person, corporation, or business occupation.
 - **WHY:** Unlike mere spoken remarks, any unprivileged writing, printing, or procured copy of a letter that tends to injure a living person or corporation in business or occupation—or expose them to hatred, contempt, or ridicule—constitutes actionable libel.
 - **PROOF:** Miller v. Donovan (N.Y. Sup. Ct. Mar. 15, 1896): suit targeted publishing and procuring publication of a letter copy; court defined libel to cover any unprivileged writing tending to injure a person, corporation, or association in business or occupation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PR-136` — platform_metric_inflation_pivot_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER dismantle profitable text/web editorial teams to fund capital-intensive native social video solely on unverified platform engagement metrics.
+- **WHEN:** Reallocating newsroom or studio fixed headcount toward a single walled-garden social platform's native content format.
+- **WHY:** Platform monopolies control both metric reporting and feed distribution without fiduciary duty to publishers; pivoting fixed costs into native video destroys direct website habits on illusory view metrics, leaving zero fallback when the platform re-weights its feed.
+- **PROOF:** A class-action lawsuit revealed Facebook knowingly inflated average video view-time metrics by 150%-900%+ for over a year; when Facebook changed its 2018 algorithm, LittleThings lost 75% of organic traffic and shut down while CollegeHumor and peers collapsed (Quartz; Business Insider). ([source](https://qz.com/1427406/advertisers-say-facebook-inflated-video-metrics-even-further))
+
+### `PR-137` — asymmetric_privacy_litigation_bankruptcy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT publish invasive third-party private media or rely on routine libel E&O coverage limits against asymmetrically funded privacy litigation.
+- **WHEN:** Operating an investigative, gossip, or commentary digital publication with thin balance-sheet liquidity and high-variance editorial risk.
+- **WHY:** Third-party litigation funding eliminates plaintiff cost sensitivity and can sustain multi-year state-court privacy trials whose punitive damages dwarf media E&O insurance caps, forcing immediate Chapter 11 liquidation regardless of editorial traffic.
+- **PROOF:** In 2016, Terry Bollea (Hulk Hogan) won a $140M Florida state-court invasion-of-privacy judgment against Gawker Media in litigation secretly financed by billionaire Peter Thiel, forcing Gawker into Chapter 11 bankruptcy and asset liquidation (First Amendment Watch). ([source](https://firstamendmentwatch.org/deep-dive/hulk-hogan-v-gawker-invasion-of-privacy-free-speech-in-a-digital-world/))
 
 ### `PR-002` — environmental_crisis_communications (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT treat an initial well-seal declaration or massive chemical dispersant deployment as completed remediation without multi-year benthic and shoreline surveillance.

@@ -2,14 +2,14 @@
 
 > Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid
 
-**911 distilled non-formal walls** (`118` Diamond S3) across **10 domains** · [← Back to Root](../../README.md)
+**924 distilled non-formal walls** (`122` Diamond S3) across **10 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | --- |
 | **Public Speaking & Rhetoric** | [`public-speaking-rhetoric.md`](public-speaking-rhetoric.md) | **66** | 11 | Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede |
-| **PR Crises & Reputation Warfare** | [`pr-crisis-reputation.md`](pr-crisis-reputation.md) | **77** | 10 | Streisand traps, non-apologies, SLAPP backfires & fabrication scandals |
+| **PR Crises & Reputation Warfare** | [`pr-crisis-reputation.md`](pr-crisis-reputation.md) | **79** | 10 | Streisand traps, non-apologies, SLAPP backfires & fabrication scandals |
 | **Academic Research & Peer Review** | [`academic-publishing.md`](academic-publishing.md) | **86** | 12 | HARKing, predatory journals, salami slicing, paper mills & replication crises |
-| **Game Dev, Film & Virtual Economies** | [`gamedev-film-media.md`](gamedev-film-media.md) | **96** | 13 | Netcode cheats, virtual hyperinflation, development hell & box-office flops |
+| **Game Dev, Film & Virtual Economies** | [`gamedev-film-media.md`](gamedev-film-media.md) | **107** | 17 | Netcode cheats, virtual hyperinflation, development hell & box-office flops |
 | **Music Production & Audio Mastering** | [`music-audio.md`](music-audio.md) | **101** | 17 | Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals |
 | **Film, Photography & Data Viz** | [`film-photography-viz.md`](film-photography-viz.md) | **176** | 17 | 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts |
 | **Writing, Storytelling & Craft** | [`writing-storytelling.md`](writing-storytelling.md) | **68** | 9 | Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees |

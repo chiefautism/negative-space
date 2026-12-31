@@ -2,20 +2,20 @@
 
 > Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social
 
-**1,377 distilled non-formal walls** (`130` Diamond S3) across **13 domains** · [← Back to Root](../../README.md)
+**1,407 distilled non-formal walls** (`135` Diamond S3) across **13 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | --- |
-| **Clinical Trials & Medicine** | [`clinical-trials-medicine.md`](clinical-trials-medicine.md) | **86** | 13 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
+| **Clinical Trials & Medicine** | [`clinical-trials-medicine.md`](clinical-trials-medicine.md) | **103** | 16 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
 | **Surgery, Anesthesia & Diagnostics** | [`surgery-diagnostics.md`](surgery-diagnostics.md) | **171** | 16 | Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis |
 | **Dentistry, Ophthalmology & Derm** | [`dental-ophth-derm.md`](dental-ophth-derm.md) | **112** | 9 | Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal |
-| **Pharma Manufacturing & Wet-Lab** | [`pharma-wetlab.md`](pharma-wetlab.md) | **84** | 11 | Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain |
+| **Pharma Manufacturing & Wet-Lab** | [`pharma-wetlab.md`](pharma-wetlab.md) | **86** | 11 | Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain |
 | **Veterinary, Pets & Livestock** | [`veterinary-livestock.md`](veterinary-livestock.md) | **118** | 7 | Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity |
 | **Nutrition & Drug Interactions** | [`nutrition-metabolism.md`](nutrition-metabolism.md) | **84** | 8 | Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals |
-| **Food Safety, Agriculture & Ecology** | [`food-agriculture-ecology.md`](food-agriculture-ecology.md) | **136** | 10 | Monoculture collapse, FDA food recalls, botulism & invasive species |
+| **Food Safety, Agriculture & Ecology** | [`food-agriculture-ecology.md`](food-agriculture-ecology.md) | **143** | 10 | Monoculture collapse, FDA food recalls, botulism & invasive species |
 | **Survival & Extreme Environments** | [`survival-expeditions.md`](survival-expeditions.md) | **120** | 20 | Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents |
 | **Sports Science & Biomechanics** | [`sports-biomechanics.md`](sports-biomechanics.md) | **96** | 11 | ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting |
 | **Burnout, Addiction & Habits** | [`burnout-habits.md`](burnout-habits.md) | **120** | 12 | Allostatic load, variable-ratio loops, hyperbolic discounting & rumination |
-| **Learning, Academia & Cognition** | [`learning-cognition.md`](learning-cognition.md) | **58** | 4 | Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy |
+| **Learning, Academia & Cognition** | [`learning-cognition.md`](learning-cognition.md) | **62** | 6 | Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy |
 | **Parenting & Child Development** | [`parenting-pedagogy.md`](parenting-pedagogy.md) | **92** | 4 | Whole-language failures, learned helplessness, fixed-mindset praise & SIDS |
 | **Social Dynamics, Dating & Relations** | [`dating-social.md`](dating-social.md) | **100** | 5 | Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration |

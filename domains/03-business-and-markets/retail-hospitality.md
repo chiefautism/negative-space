@@ -1,9 +1,9 @@
-# Restaurants, Retail & Franchising (`106` distilled walls · `8` Diamond S3)
+# Restaurants, Retail & Franchising (`122` distilled walls · `11` Diamond S3)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
 
 ### `RETAIL-030` — bankruptcy_executory_noncompete_rejection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT move under 11 U.S.C. § 365(d) to force a Chapter 11 debtor-franchisee to assume or reject a franchise agreement while assuming its post-termination non-compete will remain enforceable.
@@ -28,6 +28,18 @@
 - **WHEN:** When a terminated fast-food restaurant manager sues a franchisor and franchisee over a franchise-agreement clause barring other system locations from hiring the manager for six months.
 - **WHY:** In federal district precedent addressing intra-brand franchise restrictions, Sherman Act §§ 1–2, statutory blacklisting (NRS § 613.210), and tortious-interference claims failed against both franchisor and franchisee on summary judgment.
 - **PROOF:** Williams v. I.B. Fischer Nevada, 794 F.Supp. 1026 (D. Nev. Feb. 14, 1992), denying a Jack-in-the-Box manager's partial summary judgment motion and granting summary judgment to franchisor Foodmaker, Inc. and franchisee Fischer on Sherman Act §§ 1–2, NRS § 613.210 blacklisting, and tortious-interference claims challenging a 6-month manager no-switching clause. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-155` — related_party_loss_leaders (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a vertically integrated commodity supplier with controlling equity governance to mandate below-cost all-you-can-eat promotions across restaurant units.
+- **WHEN:** A restaurant chain is controlled by a major food supplier that sells core menu commodities wholesale to the chain's restaurants.
+- **WHY:** The supplier-owner captures wholesale volume spread regardless of unit-level profitability, creating a structural agency conflict where high-volume loss-leader promos boost upstream supplier shipments while generating food-cost overruns and table-camping bottlenecks that bleed restaurant cash.
+- **PROOF:** Under controlling owner and seafood supplier Thai Union, Red Lobster made its $20 Ultimate Endless Shrimp promotion permanent in mid-2023, driving >$11M in single-quarter operating losses (scaling past $23M) and a creditor-trust lawsuit alleging inventory offloading. ([source](https://www.insurancebusinessmag.com/us/news/breaking-news/the-295-million-shrimp-lawsuit-580478.aspx))
+
+### `RETAIL-161` — percentage_rent_breakpoints (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a percentage-rent retail lease with an artificial sales breakpoint or a gross-sales definition that fails to exclude delivery commissions and comps.
+- **WHEN:** A restaurant enters a NNN lease coupling base rent with 6-10% percentage rent above a negotiated gross-sales breakpoint.
+- **WHY:** Landlords set artificial breakpoints below the natural base-rent/rate threshold to claw back low base rent prematurely, while broad gross-sales clauses charge 6-10% rent on the 30% DoorDash/Uber Eats commission and employee comps the restaurant never pocketed, blowing past a 10% occupancy cap.
+- **PROOF:** Commercial restaurant lease audits show NNN escalations plus 6-10% percentage rent over artificial breakpoints push occupancy past the 8-10% safety ceiling and tax uncollected delivery-app commissions when prime costs sit at 65%. ([source](https://www.useforcs.com/blog/restaurant-percentage-rent-explained/))
 
 ### `RETAIL-004` — multi_entity_insolvency_contagion (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume filing a single distressed subsidiary into Chapter 11 permanently quarantines the parent company and sister subsidiaries from bankruptcy.
@@ -161,6 +173,48 @@
 - **WHY:** Very finely ground espresso powder resists clean mechanical transfer, clogging or fouling the repeated cycle of moving grounds to the brew chamber, knocking out the puck, and cleaning, which forces manufacturers to restrict grind fineness.
 - **PROOF:** James Hoffmann ("The Philips Baristina - I'm Not Angry, Just Disappointed") explained from prior super-automatic testing that almost all bean-to-cup machines cap grind fineness because internal movement of very fine coffee fails. ([source](https://www.youtube.com/watch?v=XcoDb_4s4y8))
 
+### `RETAIL-160` — ghost_kitchen_permitting_auv (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lock multi-hundred-unit franchise development commitments into parking-lot delivery trailers without validating municipal zoning, utility hookups, and unit AUV.
+- **WHEN:** A QSR franchisor contracts with a mobile micro-kitchen operator to deploy delivery-only vessels across urban parking lots at scale.
+- **WHY:** Local health, zoning, power, and plumbing approvals stall site launches while shared multi-brand trailer disputes and delivery-only volume caps keep AUVs at less than a third of brick-and-mortar drive-thrus, destroying franchisee payback and forcing full rollout cancellation.
+- **PROOF:** Wendy's 2021 SEC 10-K commitment with REEF Technology for 700 delivery kitchens was slashed to 100-150 sites in Aug 2022 as U.S. AUVs stayed under $500k (vs. $1.7M+ traditional stores) amid permitting hurdles before Wendy's shut down U.S. REEF units in early 2023. ([source](https://www.restaurantbusinessonline.com/financing/wendys-pares-back-its-giant-ghost-kitchen-deal))
+
+### `RETAIL-162` — vendor_rebate_extraction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT build franchisor corporate revenue on undisclosed exclusive-supplier rebates and marked-up proprietary inputs that squeeze franchisee COGS.
+- **WHEN:** A franchisor mandates purchasing proprietary food and packaging solely from designated vendors while retaining supplier rebates at headquarters.
+- **WHY:** Supplier markups embed an invisible tax inside store-level COGS, pushing franchisee prime cost above 65% and triggering royalty defaults while exposing the franchisor to Item 8 disclosure lawsuits, fraud claims, and state unfair-trade liability.
+- **PROOF:** In Bonanno v. The Quizno's Franchise Co., franchisees litigated mandatory exclusive supplier markups and corporate-retained rebates tied to widespread store failures before Quiznos' 2014 Chapter 11; FTC Rule Item 8 strictly mandates disclosing vendor kickbacks and officer supplier equity. ([source](https://www.franchise.org/wp-content/uploads/2026/03/Supply-Arrangements-and-Rebates_Franchisors-Rights-v-Franchisee-Revolts.pdf))
+
+### `RETAIL-165` — hvlp_utilization_paradox (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model a High-Value, Low-Price (HVLP) gym's capacity for active member attendance above 10%-15% concurrent utilization without pricing in crowding churn.
+- **WHEN:** Operating a $10-$25/month high-volume gym whose unit economics depend on thousands of enrolled members sharing a single physical box.
+- **WHY:** HVLP gym unit economics rely on monetized non-attendance ("breakage") to subsidize low dues; if resolution surges push concurrent attendance past the 10%-15% physical facility ceiling, equipment bottlenecks degrade UX and trigger immediate cancellation waves.
+- **PROOF:** HVLP subscription economics analyses (such as Planet Fitness at $10-$15 Classic / ~$25 Black Card) show clubs enroll thousands of dues-paying members while physical floor space and equipment only support ~10%-15% concurrent utilization. ([source](https://www.subscriptionplaybook.com/industries/gyms/))
+
+### `RETAIL-166` — membership_club_capex_debt_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER equate a massive membership waitlist and positive Adjusted EBITDA with unit self-funding in debt-financed physical social clubs.
+- **WHEN:** Scaling a capital-intensive, design-heavy private membership club (dues plus in-house F&B/lodging) via debt-financed property commitments.
+- **WHY:** Heavy upfront property build-out CapEx, periodic amenity refreshes, and rising interest service on multi-billion-dollar debt loads consume operating cash flows faster than mature club dues grow, producing persistent net losses and near-zero free cash flow despite waitlist demand.
+- **PROOF:** Soho House & Co (SHCO) 10-K disclosures showed ~$2.5B in long-term debt (under $150M cash) and $80M+ annual interest expense alongside heavy new-House and refresh CapEx, keeping free cash flow constrained and net losses persistent despite strong Adjusted EBITDA. ([source](https://koalagains.com/stocks/NYSE/SHCO))
+
+### `RETAIL-167` — medspa_equipment_lease_obsolescence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER finance $100,000-$300,000 aesthetic laser or body-contouring devices on "hell or high water" leases without upgrade clauses and locked consumable caps.
+- **WHEN:** Equipping a MedSpa with brand-name energy or body-contouring platforms (e.g., CoolSculpting, RF microneedling, picosecond lasers) using vendor-locked single-use tips.
+- **WHY:** "Hell or high water" finance leases legally enforce 3-5 years of full monthly debt payments even if next-gen competitors render the hardware obsolete by year three or a unit breaks down, while vendor tip price hikes and minimum monthly quotas erode per-treatment gross margin.
+- **PROOF:** Healthcare equipment-leasing legal analyses document that standard $100K-$300K MedSpa laser and contouring finance leases contain "hell or high water" clauses legally mandating full 3-to-5-year payments even if devices break, sit unused, or become obsolete. ([source](https://www.mbhealthlaw.com/watch-out-for-equipment-leases-your-risk-is-in-the-fine-print/))
+
+### `RETAIL-168` — state_arl_breakage_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite gym LTV or debt service on historical "silent breakage" retention rates in states enforcing online Auto-Renewal Laws (ARLs).
+- **WHEN:** Operating recurring-dues gyms or fitness clubs in strict ARL jurisdictions (California, New York, NYC) using online member acquisition.
+- **WHY:** State ARLs and city ordinances eliminate the phone, in-person, or certified-mail friction that previously kept non-attending members paying out of inertia; forcing one-click digital cancellation parity collapses silent breakage retention curves.
+- **PROOF:** Compliance analyses confirm that even after federal rulemaking setbacks, strict state ARLs (such as California and New York) and local ordinances (such as NYC) mandate seamless online cancellation parity for digitally acquired gym memberships. ([source](https://gymdesk.com/blog/click-to-cancel-gym-compliance))
+
+### `RETAIL-169` — franchise_territorial_encroachment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume the implied covenant of good faith and fair dealing protects a franchised location from nearby territorial cannibalization if exclusivity is absent from the contract
+- **WHEN:** Buying or operating a franchised mark whose unit economics depend on local store catchment areas without explicit radius protections
+- **WHY:** Because franchisors earn top-line royalties on gross system sales rather than individual store profit, corporate incentives favor dense store saturation (including non-traditional venues like military bases), leaving unprotected franchisees unable to block cannibalization in court.
+- **PROOF:** In Burger King Corp. v. Weaver (11th Cir. 1999), the Eleventh Circuit rejected a Montana franchisee's encroachment defense after Burger King licensed a competing store on a nearby military base, narrowing Scheck and holding that implied good faith cannot create territorial exclusivity omitted from the franchise agreement. ([source](https://www.casemine.com/commentary/us/implied-covenant-requires-breach-of-express-terms%3A-burger-king-corp.-v.-weaver/view))
+
 ### `RETAIL-098` — manual_lever_espresso_thermals (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER mistake the Flair 58 preheat controller setting (Low ~85°C, Medium ~90°C, High ~95°C) for the actual brew water temperature inside the puck.
 - **WHEN:** When dialing in light-roast or temperature-sensitive espresso recipes on an electrically preheated manual lever brew chamber.
@@ -233,7 +287,7 @@
 - **WHY:** Raw stock counts and top-line sales conceal over-ordering relative to actual sell-through; only dividing cost of goods sold by average inventory exposes excessive inventory buildup relative to sales velocity.
 - **PROOF:** Standard inventory turnover accounting identity (COGS / average inventory). ([source](https://en.wikipedia.org/wiki/Inventory_turnover))
 
-## Tier A — Empirical Failure Modes & Postmortems (63)
+## Tier A — Empirical Failure Modes & Postmortems (70)
 
 ### `RETAIL-050` — perishable_markdown_cadence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
@@ -246,6 +300,12 @@
 - **WHEN:** Determining company-owned versus franchised outlet mix in a growing franchise network as brand equity strengthens
 - **WHY:** Contrary to transaction cost theory, the resource-based view, and the ownership redirection hypothesis, Bayesian Panel VAR estimates show higher brand equity exerts a powerful lagging inverse effect that reduces downstream vertical integration by mitigating channel governance problems.
 - **PROOF:** The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR analysis challenging ownership redirection and transaction cost predictions) ([source](http://arxiv.org/abs/2508.06824v1))
+
+### `RETAIL-164` — aggregator_margin_erosion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate aggregator class-fill programs using gross seat occupancy without deducting incremental per-head instructor pay and equipment wear.
+- **WHEN:** Selling unfilled reformer, cycling, or boutique studio seats at wholesale aggregator rate floors below variable marginal servicing cost.
+- **WHY:** Studios treat empty spots as zero-marginal-cost perishable inventory, but high-frequency wholesale bookings trigger tiered instructor payroll bonuses and accelerate hardware wear-and-tear while compressing RPV by 50%-70%, pushing studio margins negative.
+- **PROOF:** Public studio postmortems from The Pad (San Francisco) and Yoga Vida (New York) documented 50%-70% lower revenue per visit on ClassPass and failing net margins as doubled attendance accelerated wear-and-tear and payroll. ([source](https://www.vice.com/en/article/classpass-is-squeezing-studios-to-the-point-of-death/))
 
 ### `RETAIL-011` — international_licensing (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER operate regional retail stores solely under an intermediate franchisor's brand license without direct trademark rights or insulation from the franchisor's insolvency.
@@ -402,6 +462,42 @@
 - **WHEN:** When designing or selecting espresso portafilters meant to endure repeated daily brewing, water exposure, and puck knock-outs.
 - **WHY:** Moving ejector buttons fail to meaningfully ease puck disposal in practice while introducing an unnecessary mechanical point of failure inside a hot, wet, high-impact component.
 - **PROOF:** James Hoffmann's inspection of the Philips Baristina portafilter ejection button, showing it does nothing to help knock out the puck and merely adds a point of failure. ([source](https://www.youtube.com/watch?v=XcoDb_4s4y8))
+
+### `RETAIL-156` — marketplace_channel_cannibalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER count third-party delivery gross sales as accretive volume without measuring repeat-customer migration out of zero-commission direct channels.
+- **WHEN:** An established restaurant with an existing neighborhood customer base joins aggregator marketplaces without first-party loyalty incentives or price differentiation.
+- **WHY:** Habitual guests migrate from phone, walk-in, or first-party web channels (~3% card cost) to delivery apps for bundled loyalty perks, forcing the restaurant to pay a perpetual 30% acquisition toll on revenue it already owned and collapsing blended EBITDA.
+- **PROOF:** Economic modeling of marketplace delivery shows shifting a $30 repeat order from direct web/dine-in ordering to a 30% commission app strips $9.00 of margin immediately, degrading blended net profit unless orders are strictly incremental. ([source](https://www.tse-fr.eu/sites/default/files/TSE/documents/sem2025/eco_platforms/sullivan.pdf))
+
+### `RETAIL-157` — delivery_chargeback_shrinkage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model third-party delivery payouts at 100% of gross ticket receipts without reserving for automated customer refund clawbacks on courier-caused errors.
+- **WHEN:** A restaurant fulfills significant delivery volume via third-party courier apps whose dispute workflows automatically favor consumers to protect platform LTV.
+- **WHY:** When couriers arrive late, drop bags, or steal items, automated refund systems claw back the full order value from the restaurant's settlement payout, leaving the operator bearing unrecovered food and labor costs that wipe out razor-thin net margins.
+- **PROOF:** Restaurant delivery financial breakdowns document merchant-absorbed chargebacks and unrecovered ticket voids adding a 1% to 3% hidden shrinkage tax alongside 2.9% + $0.30 processing overhead against thin 1-5% delivery margins. ([source](https://calisto.ai/en/blog/the-hidden-truth-about-delivery-app-commissions-what-they-really-cost))
+
+### `RETAIL-158` — ghost_kitchen_cac_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite a delivery-only ghost kitchen on dining-room rent savings alone without pricing mandatory marketplace ad CAC and facility vacancy risk.
+- **WHEN:** An operator launches virtual brands inside windowless commissary hubs or dark kitchens lacking street-front foot traffic and organic signage.
+- **WHY:** Removing street-level storefronts eliminates zero-CAC walk-by discovery, forcing brands to buy every order through 30% marketplace commissions plus sponsored listings while commissary operators suffer heavy commercial buildout capex and rapid tenant churn.
+- **PROOF:** After raising ~$175M (including a $100M Series C in mid-2022), Kitchen United shut down its Kroger in-store and MIX physical ghost-kitchen spaces in late 2023 to pivot entirely to SaaS amid high buildout costs, vacancy, and thin delivery margins. ([source](https://www.modernretail.co/operations/ghost-kitchens-are-making-a-post-pandemic-pivot-to-survive/))
+
+### `RETAIL-159` — virtual_brand_deplatforming (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT build a multi-brand ghost kitchen portfolio by listing near-identical core menus under separate virtual storefronts at the same kitchen address.
+- **WHEN:** A restaurant or ghost kitchen operator runs multiple virtual delivery concepts sharing overlapping SKUs and a single physical fulfillment address.
+- **WHY:** Duplicate storefronts degrade marketplace conversion and trigger consumer backlash, prompting delivery platforms to unilaterally enforce strict 50-60% menu-uniqueness rules and rating cutoffs that instantaneously delist non-compliant virtual brands and zero out sunk marketing spend.
+- **PROOF:** In 2023 Uber Eats purged over 8,000 of ~40,000 virtual restaurants and instituted rules requiring 60% menu differentiation from host kitchens (50% on DoorDash) plus a minimum 4.3-star rating to remain listed. ([source](https://www.businessinsider.com/uber-eats-cuts-8000-virtual-restaurant-brands-2023-7))
+
+### `RETAIL-163` — aggregator_discount_cannibalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER list repeatable studio class inventory on credit aggregators like ClassPass without strict monthly per-user visit caps and direct-price parity.
+- **WHEN:** Operating a high-fixed-cost boutique fitness studio ($150-$250/month direct memberships) using third-party credit marketplaces to fill empty spots.
+- **WHY:** When aggregators shift from capped trial models to flexible credit tiers with relaxed repeat-visit limits, full-price local members downgrade into the aggregator to book the same classes at wholesale discounts, turning CAC into direct-retention cannibalization.
+- **PROOF:** ClassPass analyses documented organic aggregator-to-direct conversion rates lingering below 15% while loyal direct members paying $150-$250/mo churned out to re-book identical studios via discounted aggregator tiers. ([source](https://www.telomereconsulting.com/fitness-studio-marketing-blog/why-boutique-fitness-studios-are-ditching-classpass-for-better-marketing))
+
+### `RETAIL-170` — retail_upspw_delisting_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expand door count into national conventional grocers before sustaining category-minimum Units Per Store Per Week (UPSPW) in regional test doors.
+- **WHEN:** Rolling out a packaged food or beverage SKU into major grocery chains (Whole Foods, Sprouts, Kroger) governed by periodic planogram resets.
+- **WHY:** Retail shelf space is zero-sum: once the 6-12 month new-item grace period closes, buyers discontinue SKUs trailing velocity floors, stranding pre-built co-packer MOQ inventory and unamortized slotting fees.
+- **PROOF:** Retail category benchmarks indicate Whole Foods flags <2-3 UPSPW regionally (5-10+ nationally), Sprouts cuts under ~3-5 UPSPW, and Kroger expects 4-6+ UPSPW baselines at line reviews. ([source](https://www.grocerydive.com/news/grocery--will-a-new-buying-strategy-at-whole-foods-limit-the-number-of-products-it-s/535578/))
 
 ### `RETAIL-071` — kitchen_portion_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER allow kitchen staff to eyeball portions or use mismatched scoops instead of calibrated portion tools (such as a standardized 4-ounce scoop).

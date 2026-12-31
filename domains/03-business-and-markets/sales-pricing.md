@@ -1,9 +1,9 @@
-# Sales, Pricing & Negotiations (`194` distilled walls · `21` Diamond S3)
+# Sales, Pricing & Negotiations (`208` distilled walls · `24` Diamond S3)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (37)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
 
 ### `SALES-094` — counterfactual_policy_evaluation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
@@ -197,6 +197,42 @@
 - **WHY:** Once the evidence authorizes a jury to treat the 'Equipment Lease' as a UCC contract of sale of hardware and custom-coordinated software, the seller's directed-verdict defense grounded in the lease's warranty disclaimer is rejected on appeal and the $5,752.44 revocation judgment stands.
 - **PROOF:** Advanced Computer Sales, Inc. v. Sizemore, 186 Ga. App. 10, 366 S.E.2d 303 (Ga. Ct. App. 1988) (affirming denial of directed verdict despite express disclaimer of all express and implied warranties in 'Equipment Lease'). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `SALES-269` — commit_shelfware_sales_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT pay uncapped upfront TCV sales commissions on annual consumption commits without drawdown milestones or clawback provisions.
+- **WHEN:** Enterprise consumption SaaS compensating quota-carrying sales reps on signed prepaid annual or multi-year capacity commitments.
+- **WHY:** Upfront TCV payouts incentivize reps to push oversized commits without driving actual onboarding; unused capacity becomes expired shelfware at renewal, forcing sharp customer downsells while the vendor already burned cash on upfront commissions.
+- **PROOF:** ScaleXP and RevOps breakdowns show a customer signing a $100,000 commit who only draws down $40,000 faces shelfware renewal shock—triggering downsell/churn, commission clawbacks, and ASC 340-40 capitalized-commission impairment reviews. ([source](https://www.scalexp.com/blog/revenue-recognition-usage-based-billing/))
+
+### `SALES-270` — onprem_to_cloud_acv_cannibalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expect cloud consumption migrations of existing on-premise accounts to preserve near-term ACV, cRPO, and NRR growth rates.
+- **WHEN:** Hybrid infrastructure vendors migrating legacy upfront-licensed enterprise customers onto pay-as-you-go cloud consumption tiers.
+- **WHY:** On-premise term licenses capture large multi-year upfront bookings and immediate license revenue, whereas cloud tiers start with small pay-as-you-go pilots; migrating existing accounts creates an immediate headline ACV and cRPO contraction air pocket.
+- **PROOF:** Confluent's 2023–2024 SEC filings disclosed that shifting customers from upfront Confluent Platform licenses to consumption-based Confluent Cloud lowered initial contract sizes, pressured cRPO growth, tempered NRR, and required sales comp redesigns. ([source](https://www.sec.gov/Archives/edgar/data/1699838/000095017025022369/cflt-20241231.htm))
+
+### `SALES-272` — small_ticket_interchange_drag (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT apply uniform fixed cents-per-transaction card pricing across both micro-ticket counter verticals and full-service merchants without modeling effective percentage take rates.
+- **WHEN:** When a vertical SaaS vendor sells embedded payments to high-frequency, low-AOV businesses such as cafes, bakeries, or quick-service counters.
+- **WHY:** Fixed per-authorization network and Regulation II fees ($0.21 + $0.01 fraud + 0.05%) represent an outsized floor on sub-$10 tickets, inflating merchant effective rates past 5% or compressing platform net spread near zero unless ticket minimums or tiered pricing apply.
+- **PROOF:** Square Free's 2.6% + $0.15 pricing takes $0.28 (5.6% effective rate) on a $5 coffee—where capped big-bank Reg II debit interchange alone consumes $0.22 (79% of the fee)—compared to 2.75% effective cost on a $100 dinner. ([source](https://elriztechnology.com/blog/how-pos-companies-make-money/))
+
+### `SALES-273` — payment_subsidized_software_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT monetize paid software tiers solely by discounting flat card-processing basis points without enforcing minimum monthly payment volume commitments.
+- **WHEN:** When a vertical SaaS platform bundles a zero-subscription entry tier alongside paid software tiers whose main financial offset is a lower card rate.
+- **WHY:** Trading 10-20 bps of payment spread for fixed monthly SaaS fees creates severe adverse self-selection: low-GPV merchants stay indefinitely on the free plan (paying zero SaaS and tiny card profit), while high-GPV merchants hit break-even and either arbitrage the discount or demand custom interchange-plus pricing.
+- **PROOF:** Elriz Technology's audit of Square's Oct 2025 pricing shows Square Plus ($49/mo at 2.5%+$0.15 vs. Free 2.6%+$0.15) only breaks even on card fees above $49,000/month GPV, while Square Premium ($149/mo at 2.4%+$0.15) requires $74,500/month GPV. ([source](https://elriztechnology.com/blog/how-pos-companies-make-money/))
+
+### `SALES-274` — enterprise_byop_take_rate_erosion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT extrapolate SMB bundled payment take rates onto enterprise multi-location chains without contractual payment exclusivity or unbundled-gateway surcharges.
+- **WHEN:** When a vertical SaaS + PayFac platform moves upmarket from independent SMBs to regional or national multi-unit enterprise accounts.
+- **WHY:** Large multi-location operators negotiate direct bank acquiring rates and refuse bundled PayFac markups, forcing the SaaS vendor to grant bring-your-own-processor (BYOP) exemptions that slash per-location monetization down to software-only fees while enterprise support costs rise.
+- **PROOF:** Toast's 2025 10-K carves out third-party payment processing exclusively for 'select enterprise customers' (whereas SMBs pay $5.38 in financial services per $1 of software), and Shopify's external-gateway surcharge drops 10x from 2.0% on entry plans to 0.2% on enterprise tiers. ([source](https://elriztechnology.com/blog/how-pos-companies-make-money/))
+
+### `SALES-277` — ach_membership_billing_rails (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT default low-ticket ($10-$30/month) recurring gym or club memberships onto credit/debit card rails instead of direct ACH bank drafts.
+- **WHEN:** Collecting high-volume, low-ARPU recurring monthly fitness dues where card-expiration churn and 2%-3.2% interchange erode contribution margin.
+- **WHY:** Credit cards expire every 3-5 years or get reissued for fraud, triggering involuntary churn on passive non-attending members, whereas checking routing/account numbers rarely change—making ACH direct debit essential to preserve passive retention and margin.
+- **PROOF:** Planet Fitness's Form 10-K SEC filing discloses that ~87% of membership fee payments across corporate and franchise locations are collected via ACH direct debit to reduce expiration churn, chargebacks, and processing fees. ([source](https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm))
+
 ### `SALES-002` — bargaining-range-zopa (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT keep negotiating terms or conceding margin when reservation bounds do not overlap (NOPA), or before discovering interests early to verify a ZOPA.
 - **WHEN:** Sales negotiations where the buyer's maximum willingness to pay is below the seller's BATNA walk-away minimum, or before mutual interests are surfaced.
@@ -227,7 +263,7 @@
 - **WHY:** Extreme quota pressure decouples rep incentives from genuine customer demand, driving frontline staff to fabricate unauthorized accounts or add-ons; clients discover unexpected fees, cards, or credit lines, triggering regulatory enforcement, massive civil/criminal liability, and decade-long reputational collapse.
 - **PROOF:** Wells Fargo cross-selling scandal (2016–2018): millions of unauthorized checking/savings accounts and credit lines created under aggressive internal cross-sell goals resulted in US$185M in CFPB/regulatory fines in 2016 and an estimated $2.7B in civil and criminal suits by late 2018. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
 
-## Tier A — Empirical Failure Modes & Postmortems (108)
+## Tier A — Empirical Failure Modes & Postmortems (116)
 
 ### `SALES-015` — b2b_agency_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not keep SMB-tier agency retainer pricing when your customer base has moved up-market to mid-size companies, and do not assume raising prices will hurt conversion.
@@ -294,6 +330,24 @@
 - **WHEN:** When launching or pricing an early-stage SaaS product against established, higher-priced competitors to win initial customers.
 - **WHY:** Struggling buyers equate low price with low value and ignore steeply discounted products as budget toys, while depressed MRR/ARR starves sales-funded growth and forces outside investor dependency.
 - **PROOF:** Matt Wolach citing Patrick Campbell (ProfitWell) in "SaaS Pricing Mistakes", explaining startups must price at 70-80% of competitor cost to avoid budget-tier perception and ARR cash starvation. ([source](https://www.youtube.com/watch?v=NR0A2Fg9S9Y))
+
+### `SALES-267` — zero_ingest_scan_amplification_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER market '$0 ingest' while metering on data scanned per query when customer monitoring dashboards auto-refresh continuously.
+- **WHEN:** Observability and analytics platforms pivoting from storage/ingest metering to compute or data-scanned credit models.
+- **WHY:** Users ingest verbose logs assuming collection is free, only for scheduled dashboard refreshes and ad-hoc queries to re-scan raw datasets continuously—multiplying credit burn exponentially and forcing customers onto fixed-cost open-source alternatives.
+- **PROOF:** Sumo Logic's 'Flex Pricing' ($0 ingest, charging on data scanned by queries and dashboards) produced widespread bill shock when auto-refreshing dashboards multiplied scan credit burn, driving migrations to OpenSearch and Grafana Loki. ([source](https://betterstack.com/community/comparisons/new-relic-vs-sumo-logic/))
+
+### `SALES-268` — hybrid_ai_seat_cannibalization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT keep per-seat licensing as the sole primary revenue meter when shipping AI agents that automate away customer headcount.
+- **WHEN:** Workflow B2B SaaS (helpdesk, CRM, back-office) embedding autonomous AI agents that perform tasks previously done by licensed human employees.
+- **WHY:** Pure per-seat pricing creates direct negative alignment: the better the AI performs, the fewer human seats the customer needs at renewal, shrinking vendor ARR even as the software handles vastly higher operational volume.
+- **PROOF:** Enterprise case studies cited by The SaaS CFO show buyers cutting human seats by 70%–80% post-AI adoption, leading Intercom to price Fin at $0.99/resolution and Salesforce to roll out $2/conversation and Flex Credits for Agentforce. ([source](https://www.thesaascfo.com/saas-per-seat-pricing/))
+
+### `SALES-276` — ai_tm_hourly_cannibalization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy AI coding or creative acceleration tools while retaining pure Time-and-Materials hourly billing as your primary pricing model.
+- **WHEN:** When a dev shop or agency integrates AI coding or asset-generation workflows into engagements billed strictly per labor hour.
+- **WHY:** Hourly T&M contracts monetize vendor time inputs rather than business outcomes; compressing delivery time with AI directly cannibalizes billable hours and top-line revenue while fixed engineer salaries and tool costs stay flat or rise.
+- **PROOF:** Dev shop postmortems document 30% AI velocity gains directly cutting T&M invoice volume by 30% under fixed payroll; S4 Capital simultaneously cut headcount from ~7,000 to ~6,200 as clients shifted tech budgets and AI compressed staffing demand. ([source](https://runwaybench.com/briefs/dev-shop-utilization-margin-2026))
 
 ### `SALES-010` — agency_unit_economics_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not accept performance-marketing clients on percentage-of-ad-spend pricing without a hard "greater-of" minimum retainer floor and a minimum monthly ad-spend threshold.
@@ -751,6 +805,24 @@
 - **WHY:** Beginners lack the vocal calibration to improvise effectively ('not good enough to be yourself'), so altering proven wording early corrupts the call structure and prevents diagnosing whether failures stem from script or delivery.
 - **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: Hormozi warns new reps 'you're not good enough to be yourself' and advises copying the top rep exactly until beating their numbers or hitting 10,000 reps before changing anything. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
 
+### `SALES-271` — dual_axis_scaling_penalty_churn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT compound usage meters on both stored data volume (records) and traffic throughput (queries) past low starter tiers.
+- **WHEN:** API and search SaaS platforms onboarding startups via free/Build tiers into dual-metric enterprise consumption pricing.
+- **WHY:** As catalogs and traffic grow together, dual meters compound geometrically rather than linearly; once vendor spend rises faster than the customer's gross margin per transaction, buyers aggressively rip and replace with open-source alternatives.
+- **PROOF:** Algolia's dual-metric pricing (billing on both search requests and record counts plus gated tiers) generates forecasting friction and compounding scaling penalties, driving mid-market e-commerce teams to self-hosted Meilisearch when search costs outpace revenue. ([source](https://www.meilisearch.com/blog/algolia-pricing))
+
+### `SALES-275` — low_frequency_workflow_fintech_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT bolt embedded payments or credit onto low-frequency, pure-workflow vertical SaaS expecting Toast- or Shopify-level 70-80% fintech revenue share.
+- **WHEN:** When a vertical SaaS vendor whose software sits upstream or downstream of actual checkout/invoicing tries to escape seat-growth saturation via embedded finance.
+- **WHY:** When transactions do not naturally originate inside the software's core daily loop, customers leave payments on incumbent ERPs or bank portals while the SaaS vendor bears compliance, credit, and reconciliation overhead—diluting pure-software margins without capturing captive GPV.
+- **PROOF:** Baringa's Sept 2026 SMB SaaS analysis contrasts payments-native Toast (~80-82% fintech revenue) and Shopify (73%+ merchant solutions) against low-transaction pure-workflow SaaS, noting credit, balance-sheet, and regulatory overhead erodes margin resilience without natural payment flows. ([source](https://www.baringa.com/en/insights/balancing-human-tech-ai/beyond-the-subscription/))
+
+### `SALES-279` — pay_per_sql_dispute_loop (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price or contract B2B outbound lead-gen on pure Pay-Per-SQL or Pay-Per-Appointment without a hard recorded-discovery BANT/MEDDPICC acceptance gate
+- **WHEN:** When B2B lead-gen agencies or outbound vendors sell booked calendar meetings ($300-$600/SQL) with post-booking clawback clauses
+- **WHY:** Uncompensated for pipeline quality, the agency optimizes for frictionless calendar compliance ("warm body" or trick bookings); the client rejects ~50% as unqualified and triggers clawbacks, starving agency cash flow and forcing even lower-quality volume spam until contract collapse
+- **PROOF:** Empirical B2B outbound agency postmortems show $300-$600 pay-per-SQL contracts trigger 50% meeting rejection disputes, negative agency cash flow under 14-day clawbacks, and deceptive survey/networking calendar lures ([source](https://leadhaste.com/blog/pay-per-meeting))
+
 ### `SALES-013` — B2B Positioning & Top-of-Funnel Messaging (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT lead B2B outbound posts or landing-page headlines with ambiguous industry jargon (e.g., "Robotic Process Automation") without immediately disambiguating software from physical hardware above the fold.
 - **WHEN:** Launching or marketing B2B automation tools to broad prospect audiences alongside long-form copy that time-poor readers skim.
@@ -828,6 +900,18 @@
 - **WHEN:** Experiencing a multi-day or multi-week sales slump on an outbound dialing platform with call recording.
 - **WHY:** During hot streaks reps unconsciously execute micro-pauses, pacing, and vocal conviction that vanish under slump stress; without 'game tape' of peak calls to mirror, reps cannot diagnose or replicate the delivery nuances that closed deals.
 - **PROOF:** Glencoco breakdown of Alex Hormozi's cold calling advice: the practitioner favorites hot-streak calls in their dialer platform and replays that 'game tape' during slow weeks or months to recover the subtle pauses and tonality changes that drove closes. ([source](https://www.youtube.com/watch?v=jvFLW5EClgk))
+
+### `SALES-278` — eft_dunning_retry_logic (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER auto-cancel or immediately lock out gym members on a first ACH insufficient-funds (NSF) bounce without payday-aligned dunning retries.
+- **WHEN:** Managing recurring EFT/ACH gym billing where 7%-15% of monthly subscription drafts experience initial friction or temporary NSF declines.
+- **WHY:** ACH NSF failures cluster around pre-payday liquidity troughs at the start of the month; treating an initial NSF bounce as permanent termination forfeits high-LTV recurring dues that clear automatically on payday-timed retries.
+- **PROOF:** Fitness payment-processing benchmarks report 7%-15% initial recurring billing friction across monthly drafts, requiring strategic post-payday dunning retries rather than immediate cancellation to retain recurring revenue. ([source](https://www.unisonpayment.com/blog/gym-recurring-membership-payments))
+
+### `SALES-280` — b2b_outbound_domain_burn (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT scale high-volume B2B cold-email lead generation above strict per-mailbox daily caps or allow vendors to spin up unaligned brand-lookalike domains
+- **WHEN:** When outsourcing outbound B2B lead generation on performance-based retainers where vendors scale daily send volume to hit meeting quotas
+- **WHY:** Low-personalization volume blasts trigger spam-trap hits and recipient complaints within 3-6 weeks, blacklisting adjacent sending domains across Google/Microsoft postmaster filters and permanently poisoning the buyer's core brand reputation across its Tier-1 TAM
+- **PROOF:** B2B outbound postmortems document secondary lookalike domains hitting ISP blacklists within 3-6 weeks when exceeding safe caps (~30 emails/day/mailbox) or lacking aligned SPF/DKIM/DMARC records ([source](https://smirnovartem.com/blog/pay-per-lead))
 
 ### `SALES-022` — channel-discounting (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT use steep trade-loading discounts to force quota volume into distributors at the expense of prospect qualification.

@@ -1,4 +1,4 @@
-# Naval Architecture & Shipping (`89` distilled walls · `15` Diamond S3)
+# Naval Architecture & Shipping (`90` distilled walls · `15` Diamond S3)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -383,7 +383,7 @@
 - **WHY:** Squat effect scales approximately with the square of ship speed (halving speed cuts squat by a factor of four), so excess speed sharply erodes under-keel clearance while directional control degrades into sheering and grounding.
 - **PROOF:** Quadratic speed scaling (squat proportional to speed²) and shallow-water grounding indicators of the squat effect. ([source](https://en.wikipedia.org/wiki/Squat_effect))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+## Tier A — Empirical Failure Modes & Postmortems (24)
 
 ### `SHIP-122` — offshore_flotation_and_safety_assumptions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume boats longer than 20 feet have full below-deck closed-cell flotation foam, because USCG flotation regulations do not require it above 20 feet and most builders omit it.
@@ -510,6 +510,12 @@
 - **WHEN:** When assessing long-term structural durability across different ownership eras of a boat manufacturer.
 - **WHY:** Corporate buyouts and debt service pressures frequently push builders to outsource fabrication, downgrade materials, or cut labor-intensive encapsulation steps, eroding the structural quality that defined earlier hulls under the same nameplate.
 - **PROOF:** Open Tides emphasizes that Viking Yachts' family-owned, debt-free status and >90% in-house component manufacturing prevented its construction standards from being compromised by an acquisition, noting buyers underestimate this risk. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-138` — maritime_scrapping_supply_ratchet (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume historical vessel-scrapping rates will absorb incoming newbuild deliveries during a freight market transition
+- **WHEN:** Post-boom container shipping transition where residual charter tightness keeps secondhand values above scrap steel prices
+- **WHY:** Resilient charter earnings drive demolition near zero, preserving fleets of 20+ year old vessels alongside incoming newbuildings; supply exits only after freight rates have already crashed hard enough to push aging vessels below cash operating breakeven, amplifying the depth and duration of the trough.
+- **PROOF:** The Loadstar (Dec 17, 2025) citing Braemar: only 11 container ships were recycled in 2025 (slowest non-2022 pace since 2005, vs 660,000 TEU scrapped in 2016 and 3,000 TEU in 2022), leaving ~1,200 ships <4,000 TEU and >400 panamax/post-panamax ships aged 20+ years entering a projected 10.8% net fleet growth peak in 2028. ([source](https://theloadstar.com/record-newbuild-orderbook-sets-the-stage-for-box-shipping-correction/))
 
 ### `SHIP-112` — bilge_debris_and_pump_reliability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT accept or rig a production fiberglass boat without removing bilge panels to inspect for and clear factory construction debris such as loose zip ties, stray hardware, and cut wiring offcuts.

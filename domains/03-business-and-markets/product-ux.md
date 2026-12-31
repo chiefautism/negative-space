@@ -1,4 +1,4 @@
-# Product Design, UX & Human Factors (`67` distilled walls · `5` Diamond S3)
+# Product Design, UX & Human Factors (`72` distilled walls · `6` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -17,7 +17,7 @@
 - **WHY:** Allergic shoppers rely on standardized ingredient and "Contains" panels to verify safety—especially given widespread gluten-free and alternative-flour tortillas—so omitting "wheat" from the ingredient block breaks the consumer safety lookup path regardless of the front title.
 - **PROOF:** FDA Food Recall H-0231-2027 (Class II): Even though the retail package was named "Tortilleria Salazar Flour Tortillas" (24 oz flexible plastic bag, UPC 7 503007 867025), Salazar Tortilleria, LLC had to recall it because the ingredient statement omitted "wheat." ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0231-2027))
 
-## Tier A — Empirical Failure Modes & Postmortems (43)
+## Tier A — Empirical Failure Modes & Postmortems (48)
 
 ### `UX-070` — disabled_submit_button_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types.
@@ -30,6 +30,12 @@
 - **WHEN:** Hover-activated top-bar navigation menus and cascading mega-menus where submenu links extend diagonally or laterally from the parent trigger.
 - **WHY:** A straight-line cursor path from the parent trigger button toward deeper submenu links crosses outside the trigger box or over adjacent regions, instantaneously hiding the open submenu before the pointer reaches the target item.
 - **PROOF:** 298-upvoted UX StackExchange analysis documenting Bloomberg's collapsing 'Opinion' hover menu versus Amazon's triangular directional menu aiming geometry. ([source](https://ux.stackexchange.com/a/110935))
+
+### `UX-102` — renewal_receipt_churn_trigger (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT send automated "payment successful" receipts on every low-ticket consumer subscription renewal cycle unless legally mandated
+- **WHEN:** Auto-renewing B2C media, utility, or app subscriptions operating on habitual passive retention rather than high-touch B2B invoicing
+- **WHY:** Every monthly renewal receipt acts as an unprompted price-salience nudge that forces subscribers to re-evaluate usage against recurring cost, converting passive continuation into active voluntary churn.
+- **PROOF:** Redux Payments audit notes that Netflix, Amazon Prime, and Disney+ disabled per-renewal "payment successful" emails after observing they spiked voluntary cancellations (e.g., turning off Stripe's "Successful payments" customer email setting). ([source](https://www.reduxpayments.com/blog/involuntary-churn-guide))
 
 ### `UX-010` — exploratory_reporting_design (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not hardcode single-metric time-series charts (such as fixed Conversion Rate over time) when designing reports intended for knowledge discovery.
@@ -157,6 +163,24 @@
 - **WHY:** Horizontal carousels create a horizontal false floor and systematically suffer low engagement past the first slide, burying critical content where most visitors never click or swipe to discover it.
 - **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") warning that carousels inherently undermine content discoverability and struggle to engage users beyond the initial screen. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
 
+### `UX-098` — uncapped_free_tier_ddos_bill_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave bandwidth or compute overage billing uncapped by default on self-serve or free-tier accounts to preserve uptime.
+- **WHEN:** Usage-based hosting, edge, and API SaaS platforms exposing public customer endpoints without mandatory hard spend caps or traffic throttling.
+- **WHY:** Uncapped high-availability billing turns unauthenticated third-party attacks (DDoS, scraping bots, or viral spikes) into unbounded financial liability for unsuspecting users; even when forgiven as PR triage, viral backlash destroys developer trust and triggers migrations.
+- **PROOF:** In February 2024, a Netlify Starter-tier static site averaging ~200 daily visitors racked up 60.7 TB over four days and received a $104,500 bandwidth bill (initially reduced 95% to ~$5,225 before CEO Matt Biilmann waived 100% after Reddit and Hacker News backlash). ([source](https://cybernews.com/news/ddos-attack-104k-bill-from-hosting-provider/))
+
+### `UX-099` — multi_axis_execution_multiplier_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bill simultaneously across coupled execution primitives (builds, ISR, edge fan-out, image transforms) without composite spend caps.
+- **WHEN:** Serverless and frontend cloud platforms pairing a low $20/month entry tier with multi-axis micro-metered execution billing.
+- **WHY:** Buyers anchor budgets on the flat $20 tier while routine engineering choices—such as monorepo commits triggering concurrent builds or cascading ISR revalidations—silently multiply hidden billing axes by 100x, triggering bill-shock churn and cloud exit.
+- **PROOF:** Public Vercel postmortems document monorepo commit build storms and 50,000-page cascading ISR/edge fan-out patterns generating unexpected $5,000 to $46,000+ invoices on standard apps, prompting developer migrations to Cloudflare and self-hosted VPS stacks. ([source](https://adioof.medium.com/the-vercel-bill-conversation-every-startup-avoids-until-its-too-late-1c223085f0d4))
+
+### `UX-101` — wallet_reauth_dunning_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume failed digital-wallet renewals (Apple Pay, Shop Pay, PayPal) recover at the same rate as stored cards or survive subscription-app migrations intact
+- **WHEN:** Recurring B2C subscriptions where a material share of subscribers enroll via one-tap digital wallets rather than direct card-on-file credentials
+- **WHY:** Raw cards can be silently retried and refreshed via Card Account Updater or network tokens without user involvement, whereas failed wallet renewals typically require active subscriber re-authentication and one-tap re-payment links—and platform migrations can silently invalidate stored PayPal billing agreements.
+- **PROOF:** YOCTO 2026 benchmark (Nov 2025–Sep 2026 across Loop, Recharge, Skio): typical stores recover 62% of failed raw card renewals vs. 37% for Shop Pay, 32% for PayPal, and 31% for Apple Pay (~2x worse), and migrating subscription apps severed PayPal billing permissions so most PayPal renewals failed. ([source](https://yocto.agency/involuntary-churn-benchmarks/))
+
 ### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.
 - **WHEN:** When implementing live client-side form validation on web interfaces used by screen-reader users.
@@ -246,6 +270,12 @@
 - **WHEN:** When implementing a horizontal carousel on a homepage or landing view where additional slides must be discovered.
 - **WHY:** Small, low-contrast dots lack visual salience against the background and fail as scroll signifiers, leaving users unaware more slides exist unless adjacent content bleeds off-screen or salient controls are present.
 - **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") demonstrating a homepage carousel whose small low-contrast bottom dots caused users to miss additional slides. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
+
+### `UX-100` — reverse_proxy_waf_metering_blindspot (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on host-native WAF and DDoS protections to prevent overage bill shock when users front endpoints with external CDNs.
+- **WHEN:** Usage-based cloud hosts whose price-sensitive users insert third-party reverse proxies in front of metered origin endpoints.
+- **WHY:** External proxies mask origin request signals or bypass the host's native DDoS challenge layers, allowing automated bot loops to strike metered serverless functions and origin egress unchecked until massive overage invoices accrue.
+- **PROOF:** Postmortems of Vercel and Netlify bill-shock incidents revealed developers placing Cloudflare proxies in front of hosted apps to save bandwidth inadvertently broke native WAF/DDoS protection layers, leaving origin meters exposed to bot traffic. ([source](https://www.reddit.com/r/nextjs/comments/1knfwt5/vercels_pricing_makes_no_sense_if_you_get_hit_by/))
 
 ### `UX-008` — error_proofing_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT rely on operator memory or vigilance to prevent hazardous action sequences when a forcing function (poka-yoke) can interlock the step.

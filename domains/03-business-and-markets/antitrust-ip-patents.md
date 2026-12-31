@@ -1,9 +1,9 @@
-# Antitrust, Patents & Trademarks (`102` distilled walls · `17` Diamond S3)
+# Antitrust, Patents & Trademarks (`116` distilled walls · `29` Diamond S3)
 
 > Pre-filing disclosure destroying patents, genericide, naked licensing & GPL  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (86)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (99)
 
 ### `IP-054` — anda_filing_willful_infringement (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER predicate a claim or finding of willful patent infringement under 35 U.S.C. § 271(e)(2) solely on a generic drugmaker's filing of an Abbreviated New Drug Application (ANDA).
@@ -76,6 +76,78 @@
 - **WHEN:** Selecting between exclusive, sole, and non-exclusive license structures while monetizing a patented invention.
 - **WHY:** An exclusive license grants the licensee the only right to practice the patent and legally excludes everyone else—including the patent holder; retaining your own right to practice alongside one partner requires a sole license instead.
 - **PROOF:** Jeff Schell (Schell IP, 'Patent Licensing 101'): distinguishes exclusive licenses (excluding everyone including the patent holder) from sole licenses (allowing both the patent holder and one licensee to use the invention). ([source](https://www.youtube.com/watch?v=cfPpWt8cw64))
+
+### `IP-138` — work_for_hire_software_ip_gap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on a "Work Made for Hire" clause when hiring 1099 contractors or subcontractors to write client software.
+- **WHEN:** When a dev shop uses independent 1099 contractors or external freelancers to build code conveyed under client IP-transfer warranties.
+- **WHY:** Custom software is excluded from the nine statutory WFH categories for non-employees; without a signed written present-tense assignment ("hereby assigns"), the freelancer retains copyright ownership and the agency breaches its client MSA IP warranty.
+- **PROOF:** Under 17 U.S.C. Sections 101 and 204(a) and Supreme Court ruling CCNV v. Reid (490 U.S. 730), custom software by non-employees falls outside the nine WFH categories, leaving hiring firms without copyright ownership absent a signed written assignment. ([source](https://www.kolmogorovlaw.com/copyright-ownership-contractor-work-made-for-hire-california))
+
+### `IP-139` — royalty_stacking_combination_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow a licensee to stack Combination-Product Net Sales adjustments sequentially with third-party Anti-Stacking royalty deductions without a hard floor.
+- **WHEN:** When licensing a therapeutic asset likely to be co-formulated or bundled with standard-of-care agents in oncology or immunology.
+- **WHY:** First, the Combination Product divisor cuts the Net Sales royalty base (often by 50% or via standalone price ratios); second, the Anti-Stacking clause deducts third-party FTO royalties—potentially triggered by IP covering the second active ingredient or delivery wrapper—effectively compounding discounts and collapsing the licensor's net royalty toward zero unless sequential double-dipping is barred.
+- **PROOF:** SEC Form 10-K and 8-K Exhibit 10 license agreements regularly enforce anti-stacking caps (typically 50% maximum reduction) and absolute royalty floors (e.g., 2%–4% of Net Sales) plus explicit exclusions blocking anti-stacking offsets for non-licensed combination components. ([source](https://www.sec.gov/Archives/edgar/data/1787297/000114036126037256/ny20077915x5_ex10-36.htm))
+
+### `IP-140` — method_of_use_skinny_label (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite late-stage product NPV on post-composition method-of-use patents assuming generic AB-rated substitution will be blocked by Section viii carve-outs.
+- **WHEN:** When a brand drug's composition-of-matter patent expires while secondary indication patents remain listed in the FDA Orange Book.
+- **WHY:** Under 21 U.S.C. § 355(j)(2)(A)(viii), generics launch with a skinny label omitting the patented use, and state pharmacy substitution laws plus PBM formularies automatically substitute the AB-rated generic across all prescriptions—including the patented indication—while routine FDA-compliant generic equivalence statements do not trigger induced infringement liability.
+- **PROOF:** In Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc., the U.S. Supreme Court unanimously (9-0) shielded Hikma's skinny-label generic of Vascepa (carving out the patented cardiovascular risk reduction indication) from induced infringement claims absent affirmative active encouragement. ([source](https://patentcourt.org/cases/hikma-v-amarin/))
+
+### `IP-141` — antibody_genus_enablement (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on functional antibody or biologic genus claims without structurally enabling the full claimed scope in the patent specification.
+- **WHEN:** When patenting monoclonal antibodies or biologics defined by binding target or biological function rather than narrow CDR sequences.
+- **WHY:** If a patent claims an entire functional genus covering millions of candidate molecules while disclosing only a few dozen working examples, courts invalidate the entire genus under 35 U.S.C. § 112(a) for lack of enablement, stripping exclusivity against fast-follower biologics targeting the exact same epitope.
+- **PROOF:** In Amgen Inc. v. Sanofi (U.S. Supreme Court, 2023), the Court unanimously invalidated Amgen's PCSK9 antibody genus patents under 35 U.S.C. § 112(a) because disclosing 26 example antibodies did not enable a skilled artisan to make and use the entire claimed functional class without undue experimentation. ([source](https://www.scotusblog.com/2023/05/supreme-court-rules-invalid-amgens-patent-on-cholesterol-lowering-drug/))
+
+### `IP-142` — orange_book_device_patents (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model a guaranteed 30-month Hatch-Waxman automatic litigation stay based on device-only patents listed in the FDA Orange Book.
+- **WHEN:** When defending inhalers, auto-injectors, or GLP-1 delivery pens after primary active-ingredient patents expire.
+- **WHY:** Both the FTC and federal courts reject Orange Book listings that claim only mechanical device components without reciting the active pharmaceutical ingredient; forced or voluntary delisting eliminates the statutory 30-month stay mechanism and accelerates generic and 505(b)(2) entry.
+- **PROOF:** Following FTC warning letters targeting inhaler and GLP-1 pen device listings (including GSK, Teva, Boehringer Ingelheim, and Novo Nordisk's Ozempic, Saxenda, and Victoza), manufacturers delisted dozens of Orange Book device patents and federal courts affirmed device-only patents fail statutory listing criteria. ([source](https://www.drugpatentwatch.com/blog/how-to-bypass-the-glp-1-patent-lock/))
+
+### `IP-143` — dfars_data_rights_prime_squeeze (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deliver SBIR-funded or privately developed technical data and software through a prime contractor without asserting DFARS 252.227-7018/7013/7014 restrictive legends at delivery or verifying commercial-item vs. noncommercial rights.
+- **WHEN:** When a defense tech vendor delivers software or technical data as a prime or subcontractor under DoD contracts governed by DFARS Part 227.
+- **WHY:** Primes routinely pressure startups into accepting "Unlimited Rights" or commercial-item clauses that strip 20-year SBIR Data Rights protections; unmarked or non-conforming legends forfeit proprietary IP to the government and competitors, while disputed markings trigger costly ASBCA/Federal Circuit litigation.
+- **PROOF:** DFARS 252.227-7018 protects SBIR data/software for 20 years and bars primes from using contract leverage to extract IP; The Boeing Co. v. Secretary of the Air Force litigated whether protective/copyright legends can remain on data delivered with Unlimited Rights under DFARS 252.227-7013. ([source](https://www.insidegovernmentcontracts.com/2020/12/technically-still-yours-court-holds-that-contractors-may-mark-unlimited-rights-data-with-a-proprietary-legend/))
+
+### `IP-145` — naked_trademark_licensing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a boilerplate quality-control clause in a trademark license without actively exercising real operational inspection and enforcement
+- **WHEN:** Licensing a registered trademark to any third-party manufacturer, distributor, or affiliate under U.S. Lanham Act Section 45
+- **WHY:** Courts treat paper-only quality-control language as legally void if the licensor never actually monitors or enforces product standards; once deemed a 'naked license,' the mark loses its source-identifying function and is permanently abandoned, stripping the owner of all exclusive rights against both the licensee and unrelated infringers.
+- **PROOF:** In Barcamerica International USA Trust v. Tyfield Importers, Inc. (9th Cir. 2002), Barcamerica included a nominal quality-control clause in its wine trademark license to Renaissance Vineyards but never inspected the winery or enforced production standards beyond informal tastings, causing the Ninth Circuit to rule the 'Leonardo Da Vinci' mark abandoned via naked licensing and cancel its federal registration. ([source](https://www.finnegan.com/en/insights/articles/teaching-foreign-companies-the-language-of-u-s-trademark.html))
+
+### `IP-147` — post_expiration_patent_royalties (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extend pure patent-royalty payments beyond the patent's expiration date even to smooth licensee cash flows or at the licensee's request
+- **WHEN:** Structuring patent or mixed-IP royalty terms that amortize upfront value across periods extending past the last-to-expire licensed patent
+- **WHY:** Under the per se Brulotte rule, charging a running patent royalty past expiration constitutes patent misuse and renders the post-expiration royalty obligation legally uncollectible unless payments are explicitly amortized solely from pre-expiration sales or separately allocated to non-expired trade secrets/know-how with a clear step-down.
+- **PROOF:** In Kimble v. Marvel Entertainment, LLC (2015), reaffirming Brulotte v. Thys Co. (1964), Marvel agreed to pay 3% net-sales royalties on Spider-Man Web Blaster patent rights with no expiration step-down, and the Supreme Court held all post-expiration patent royalties per se unenforceable as patent misuse. ([source](https://www.freshfields.com/en/our-thinking/blogs/a-fresh-take/post-patent-expiry-royalties-for-research-collaborations-and-licenses-the-third-102jjec))
+
+### `IP-148` — ip_assignment_vesting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on 'agrees to assign' phrasing in inventor, employee, or contractor IP agreements instead of a present assignment ('does hereby assign')
+- **WHEN:** Acquiring, funding, or licensing patents originated by university researchers, employees, or contractors who later collaborate with outside entities
+- **WHY:** U.S. patent title vests initially in the human inventor; a mere contractual promise ('agrees to assign') transfers no legal title when an invention is created, so a subsequent third-party contract using present-tense 'hereby assigns' language automatically captures title and defeats the original employer's exclusive ownership and standing.
+- **PROOF:** In Stanford v. Roche Molecular Systems, Inc. (2011), a Stanford researcher signed an 'agrees to assign' promise with Stanford before signing a 'does hereby assign' visitor agreement with Cetus (later Roche), vesting actual patent co-ownership in Roche and stripping Stanford of standing to sue even under the Bayh-Dole Act. ([source](https://www.arnoldporter.com/en/perspectives/publications/2011/06/inside-stanford-v-roche))
+
+### `IP-149` — gray_market_material_difference (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER import or resell genuine foreign-affiliate-manufactured branded goods into a licensed territory without auditing for material physical, warranty, or packaging differences
+- **WHEN:** Operating parallel-import arbitrage or cross-border brand licensing across regions with distinct formulations, warranties, or labeling regulations
+- **WHY:** Trademark exhaustion fails whenever imported goods exhibit any 'material difference' likely to affect a consumer's purchase decision—even non-physical differences like warranty coverage or foreign-language packaging—allowing the domestic mark owner to block genuine affiliate goods under Lanham Act § 42 and Tariff Act § 526.
+- **PROOF:** In Lever Brothers Co. v. United States (D.C. Cir. 1993), the court invalidated the Customs 'affiliate exception' for genuine UK-made 'Shield' soap and 'Sunlight' detergent differing in scent and FDA colorants from U.S. versions; in Casa Helvetia (1st Cir. 1992), authentic Venezuelan Perugina chocolates were blocked over ingredient and packaging differences. ([source](https://www.mayerbrown.com/en/insights/publications/2025/10/navigating-the-gray-market-landscape))
+
+### `IP-150` — licensee_validity_challenge (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a paying patent licensee is barred from suing to invalidate your patent unless they first breach or terminate the agreement
+- **WHEN:** Executing patent licenses where royalty cash flows depend on avoiding validity challenges through the deterrent of infringement treble damages
+- **WHY:** Under MedImmune, a licensee can eliminate existential infringement downside by paying royalties 'under protest' while simultaneously attacking the patent in court, converting a supposedly settled royalty stream into an asymmetric free option to void future payments.
+- **PROOF:** In MedImmune, Inc. v. Genentech, Inc., 549 U.S. 118 (2007), MedImmune continued paying royalties under protest on Genentech's Cabilly II patent (used for Synagis) to avoid treble damages and an injunction while filing a declaratory judgment action; the Supreme Court held 8–1 that non-breaching licensees retain Article III standing to challenge validity. ([source](https://www.law.uh.edu/faculty/gvetter3/fcplc/CaseSummaries/2005/Medimmune,%20Inc.%20v.%20Genentech,%20Inc.,%2004-1300%20(Fed.%20Cir.%20Oct.%2018,%202005)%20%5BSUMMARY%5D.pdf))
+
+### `IP-151` — exclusive_licensee_standing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER acquire an exclusive patent license for enforcement if the licensor retains veto rights over litigation, sublicensing, or settlement without a mandatory joinder covenant
+- **WHEN:** Monetizing or enforcing exclusively licensed patents against third-party infringers without holding outright legal assignment
+- **WHY:** Courts ignore 'magic words' like 'all right, title and interest' and look at the retained bundle of rights; if the licensor retains enforcement vetoes or reversion controls, the exclusive licensee lacks statutory standing under 35 U.S.C. § 281 and cannot litigate unless the licensor joins as co-plaintiff.
+- **PROOF:** In Lone Star Silicon Innovations LLC v. Nanya Technology Corp. (Fed. Cir. 2019), despite contract terms purporting to transfer 'all right, title and interest' to AMD patents, AMD's retained veto rights over litigation and sublicensing meant Lone Star lacked 'all substantial rights' under Waterman v. Mackenzie and could not sue infringers in its own name. ([source](https://www.quinnemanuel.com/the-firm/publications/using-special-purpose-vehicles-to-monetize-patents/))
 
 ### `IP-011` — ip_clean_room_design (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rely on clean-room design ('Chinese wall' reimplementation) as a defense against patent infringement claims.
@@ -383,6 +455,12 @@
 - **WHY:** Unlike copyrights and trademarks, patents have zero common-law existence; exclusive rights to make, manufacture, use, or sell an invention exist only when explicitly granted by the USPTO.
 - **PROOF:** Attorney Aiden Durham (All Up In Yo' Business, 'Intellectual Property Law Explained'): emphasizes that 'there are no common law patent rights like there are with copyrights or trademarks'—only the USPTO grants them. ([source](https://www.youtube.com/watch?v=EUo4G1lw-w8))
 
+### `IP-146` — trademark_quality_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT omit formal supervisory controls when licensing trademarks to trusted family members, founders, or decentralized community chapters
+- **WHEN:** Granting trademark usage rights to relatives, friendly licensees, or grassroots affiliate chapters without written and enforced operational standards
+- **WHY:** Subjective confidence in a licensee's competence or shared mission is legally no substitute for retained and exercised control; if the licensee later stops paying royalties and you sue for infringement, the defendant can prove naked licensing and permanently destroy your trademark rights.
+- **PROOF:** In Eva's Bridal Ltd. v. Halanick Enterprises, Inc. (7th Cir. 2011), Judge Posner affirmed abandonment of the 'Eva's Bridal' mark because the family licensors relied on subjective trust and omitted quality-control authority; similarly, in FreecycleSunnyvale v. The Freecycle Network (9th Cir. 2010), failing to police local chapter standards voided the 'FREECYCLE' marks. ([source](https://natlawreview.com/article/bridal-shop-loses-trademark-rights-naked-licensing-eva-s-bridal-ltd))
+
 ### `IP-001` — antitrust_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER treat simultaneous, nearly identical price increases across undifferentiated commodities following a natural disaster or demand surge as automatic proof of price fixing.
 - **WHEN:** Analyzing parallel price movements in homogeneous, undifferentiated goods (e.g., wheat) during market-wide supply disruptions or consumer demand surges.
@@ -521,7 +599,7 @@
 - **WHY:** Refusing to deal with discounting resellers is an enforcement mechanism for illegal resale price maintenance, exposing the manufacturer to vertical price-restraint liability.
 - **PROOF:** Anti-RPM enforcement against manufacturers cutting off openly or covertly (grey-market) discounting resellers. ([source](https://en.wikipedia.org/wiki/Resale_price_maintenance))
 
-## Tier A — Empirical Failure Modes & Postmortems (15)
+## Tier A — Empirical Failure Modes & Postmortems (16)
 
 ### `IP-118` — frand_cross_licensing_comparison (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT allege a FRAND non-discrimination violation solely because your quoted cash royalty rate exceeds what other licensees pay net after cross-licensing.
@@ -606,6 +684,12 @@
 - **WHEN:** Negotiating commercial patent licenses where the licensee will innovate or build follow-on improvements atop the licensed patent.
 - **WHY:** When a licensee innovates on top of your patented invention without clear contractual terms governing ownership and duration of improvements, disputes arise over control of derivative enhancements and post-term rights.
 - **PROOF:** Jeff Schell (Schell IP, 'Patent Licensing 101'): specifies that license agreements must define who owns improvements to the patented invention and for how long. ([source](https://www.youtube.com/watch?v=cfPpWt8cw64))
+
+### `IP-144` — creator_ip_vs_audience_portability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite multi-million-dollar media acquisitions solely on corporate ownership of show trademarks when audience loyalty attaches to portable talent voices.
+- **WHEN:** Acquiring or scaling personality-driven podcasts, newsletters, or editorial collectives under traditional work-for-hire IP contracts.
+- **WHY:** Trademarks and back-catalog RSS feeds do not compel parasocial audience retention; when star hosts feel undercompensated or restricted, they walk out and reconstitute 80%-90% of listeners on a fresh feed or newsletter, leaving the acquirer with an empty brand shell.
+- **PROOF:** Barstool Sports' corporate ownership of the Call Her Daddy IP triggered an existential host split between Alex Cooper and Sofia Franklyn; similarly, Deadspin's unionized writers walked out en masse to launch worker-owned Defector Media, capturing ~$5M in annual revenue (For Founders Law; Defector). ([source](https://www.forfounderslaw.com/insights/call-her-daddy-cofounder-split/))
 
 ### `IP-045` — pharma_patent_evergreening (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume a pharmaceutical product is clear for unrestricted generic entry solely because its primary patent is about to expire.

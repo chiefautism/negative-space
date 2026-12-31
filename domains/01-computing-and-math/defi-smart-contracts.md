@@ -1,4 +1,4 @@
-# DeFi, Smart Contracts & MEV (`190` distilled walls · `57` Diamond S3)
+# DeFi, Smart Contracts & MEV (`194` distilled walls · `60` Diamond S3)
 
 > Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -821,7 +821,7 @@
 - **WHY:** Coupling an algorithmic supply-demand peg to an endogenous protocol reserve token means the reserve asset's solvency depends on confidence in the stablecoin itself; when confidence fails, both tokens collapse simultaneously, forcing chain halts and evaporating billions in market capitalization within days.
 - **PROOF:** May 2022 collapse of Terra's algorithmic stablecoin TerraUSD (UST) and associated reserve asset LUNA, forcing a temporary halt of the Terra blockchain, wiping out nearly $45 billion in market capitalization within a week, and leading to Terraform Labs' January 21, 2024 bankruptcy. ([source](https://en.wikipedia.org/wiki/Terra_%28blockchain%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (54)
+## Tier A — Empirical Failure Modes & Postmortems (58)
 
 ### `DEFI-094` — security_benchmarking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT benchmark Ethereum smart-contract analysis tools on mainnet contract datasets without accounting for zero-interaction 'failed honeypots'.
@@ -858,6 +858,24 @@
 - **WHEN:** Onboarding third-party ERC20 tokens into protocol vaults, pools, or accounting ledgers.
 - **WHY:** Tokens with multiple entry points for balance updates violate single-address balance assumptions and allow state tracking across addresses to diverge.
 - **PROOF:** Trail of Bits token_integration.md checklist item requiring a single token address. ([source](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md))
+
+### `DEFI-331` — twap_oracle_redemption_arbitrage (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price volatile redemption collateral using a lagging TWAP oracle in an open mint-redeem stablecoin contract
+- **WHEN:** When a fractional-algorithmic stablecoin relies on a multi-minute Time-Weighted Average Price to resist flash loans while allowing instant redemptions
+- **WHY:** During a rapid market drop, the TWAP reports a historical average price well above the falling real-time spot price. Arbitrageurs buy discounted stablecoins, redeem them at the inflated TWAP rate for hard collateral plus excess newly minted tokens, and dump those tokens into spot—converting a market dip into a risk-free extraction loop.
+- **PROOF:** On June 16, 2021, Iron Finance's 10-minute TWAP oracle lagged TITAN's vertical spot crash from over $60 toward $0, enabling risk-free IRON redemption arbitrage that flooded TITAN supply and pushed IRON well below $0.70. ([source](https://thedefiant.io/news/defi/iron-finance-implodes-after-bank-run))
+
+### `DEFI-332` — peg_stability_module_bank_contagion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER give a decentralized stablecoin uncapped 1:1 Peg Stability Module exposure to a single fiat-backed stablecoin
+- **WHEN:** When a decentralized CDP stablecoin accepts a centralized fiat-backed stablecoin at a fixed 1:1 swap ratio to tighten its peg
+- **WHY:** Arbitrageurs flood the module with whichever centralized stablecoin carries the highest risk or lowest yield, turning the decentralized stablecoin into a wrapped proxy for commercial bank deposits. When a partner bank fails and halts weekend redemptions, the centralized token depegs and transmits TradFi banking contagion directly into DeFi.
+- **PROOF:** During the March 2023 Silicon Valley Bank collapse, $3.3B (~8%) of Circle's USDC reserves were trapped at SVB, driving USDC to ~$0.87 and pulling MakerDAO's DAI below $0.90 due to heavy USDC backing inside Maker's Peg Stability Module. ([source](https://www.binance.com/en/square/post/22382541651570))
+
+### `DEFI-333` — congestion_zero_bid_collateral_auctions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy on-chain English collateral liquidation auctions without minimum price floors and congestion-resilient keeper windows
+- **WHEN:** When a DeFi lending protocol liquidates underwater vaults via short-duration English auctions on a gas-constrained blockchain
+- **WHY:** Severe market crashes trigger simultaneous L1 gas spikes that block oracle updates and price out competing liquidator bots. Without reserve floors, uncontested auctions clear at zero bids, converting temporary price volatility into permanent protocol bad debt that forces emergency governance-token dilution.
+- **PROOF:** During MakerDAO's March 12–13, 2020 "Black Thursday" >35% ETH crash, Ethereum gas spikes delayed oracles and crowded out competing keeper bids, letting bots win ~$8.32M in ETH for 0-DAI bids and leaving ~5.67M DAI in bad debt covered by dilutive MKR auctions. ([source](https://medium.com/@whiterabbit_hq/black-thursday-for-makerdao-8-32-million-was-liquidated-for-0-dai-36b83cac56b6))
 
 ### `DEFI-091` — llm_vulnerability_detection (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT train or deploy end-to-end LLMs directly on raw smart contract text without CFG/DFG-grounded atomic task decomposition.
@@ -1134,6 +1152,12 @@
 - **WHEN:** Operating Cosmos DeFi protocols with on-chain price voting or emergency circuit breakers.
 - **WHY:** Tendermint's default FIFO mempool lacks fee-based ordering, letting attackers stuff blocks with cheap spam to freeze stale oracle prices or front-run emergency Pause transactions during exploits.
 - **PROOF:** Tendermint ADR-067 FIFO mempool behavior on Cosmos oracle and Pause message prioritization ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/messages_priority/README.md))
+
+### `DEFI-334` — concentrated_insider_collateral_illiquidity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow single-insider native token collateral positions to exceed available on-chain liquidation depth
+- **WHEN:** When a lending market permits a founder or large insider to borrow stablecoins against concentrated holdings of the protocol's own volatile token
+- **WHY:** Standard loan-to-value limits assume orderly marginal liquidation; when a single borrower's collateral exceeds spot market depth, forced liquidation drives execution price below debt value before bots can unwind. The lending protocol absorbs bad debt at the exact moment its native token collapses.
+- **PROOF:** In June 2024, Curve Finance founder Michael Egorov had $140M of leveraged CRV collateral liquidated across five DeFi protocols during a sharp price drop, overwhelming market liquidity and leaving ~$10M in bad debt concentrated in Curve's Llamalend markets. ([source](https://www.binance.com/en/square/post/9420381378458))
 
 ### `DEFI-087` — consensus_and_cryptoeconomics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume "code is law" on-chain immutability guarantees settlement finality against social-layer intervention when a catastrophic exploit threatens ecosystem legitimacy.

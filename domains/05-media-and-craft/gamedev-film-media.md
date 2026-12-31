@@ -1,9 +1,9 @@
-# Game Dev, Film & Virtual Economies (`96` distilled walls · `13` Diamond S3)
+# Game Dev, Film & Virtual Economies (`107` distilled walls · `17` Diamond S3)
 
 > Netcode cheats, virtual hyperinflation, development hell & box-office flops  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `MEDIA-002` — deterministic_lockstep (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume IEEE-754 compliance alone enables cross-platform deterministic lockstep networking or input-only replay sharing across differing CPUs, compilers, or optimization flags.
@@ -28,6 +28,24 @@
 - **WHEN:** Building and commercially manufacturing physical homebrew cartridges intended to boot on unmodified original Game Boy consoles.
 - **WHY:** The Game Boy's internal boot ROM reads the cartridge header's Nintendo logo and compares it byte-for-byte against its stored logo, halting execution completely on mismatch—forcing physical releases to embed and distribute Nintendo's trademarked logo.
 - **PROOF:** HN veteran Lyrkan in "Making a Game Boy Game in 2017" thread details how real Game Boy hardware halts boot unless the cartridge provides an exact matching Nintendo logo, creating trademark/legal risk for commercial cart sales. ([source](https://news.ycombinator.com/item?id=20001151))
+
+### `MEDIA-138` — platform_indemnity_gambling_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat Apple App Store or Google Play distribution approval as legal clearance shielding chance-based virtual-currency games from gambling liability.
+- **WHEN:** When monetizing social casino, sweepstakes, or chance-based virtual currency loops distributed through Apple, Google, or Meta storefronts.
+- **WHY:** Platform terms include broad developer indemnity clauses; when plaintiffs sue app stores under state illegal-gambling statutes, gatekeepers can both geoblock titles overnight and seek to pass litigation defense costs and damages back onto the game studio.
+- **PROOF:** Playtika's FY2024 Form 10-K cites ongoing state gambling suits against Apple, Google, and Meta with platform indemnity pass-through risk, a $24.9M Sept 2024 Washington judgment against High Five Games, and Google blocking Slotomania in 13 countries in Dec 2023. ([source](https://www.sec.gov/Archives/edgar/data/1828016/000182801625000011/playtika-20241231.htm))
+
+### `MEDIA-139` — d2c_webstore_genre_margin_compression (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER project social-casino Direct-to-Consumer webstore margin uplift onto casual F2P acquisitions without proving casual payer web-checkout migration.
+- **WHEN:** When acquiring growth-stage casual F2P studios to offset declining high-ARPU legacy titles while underwriting 3-4% D2C payment fees.
+- **WHY:** While D2C webstores slash payment fees from 30% to 3-4%, casual players rarely adopt off-app web checkout at the same rate as habitual social-casino VIPs; shifting revenue mix toward casual titles structurally degrades consolidated EBITDA and net margins.
+- **PROOF:** Playtika's FY2024 Form 10-K reports 3-4% D2C payment fees vs. 30% third-party store fees ($694.2M D2C of $2,549.3M revenue), yet casual mix shift and SuperPlay Ltd. compressed Credit Adjusted EBITDA margin from 32.4% (2023) to 29.7% (2024) and net margin from 9.2% to 6.4%. ([source](https://www.sec.gov/Archives/edgar/data/1828016/000182801625000011/playtika-20241231.htm))
+
+### `MEDIA-145` — creator_fund_fixed_pool_dilution (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite creator studio overhead or content production budgets on platform Creator Funds that distribute a fixed monetary pool across all views.
+- **WHEN:** Monetizing short-form video or creator content through a platform revenue program capped by a static dollar pool rather than ad-auction share.
+- **WHY:** Fixed-pool payouts create negative economies of scale: because the dollar numerator is capped while total creator supply and views compound, aggregate platform growth mathematically dilutes every individual creator's RPM regardless of viewership gains.
+- **PROOF:** TikTok's original fixed-pool Creator Fund suffered plunging per-1,000-view RPMs down to pennies as total platform views scaled exponentially against a static payout pot, forcing TikTok to phase out the fund for the dynamic Creator Rewards Program (Brandeal). ([source](https://brandeal.ai/en/blog/tiktok-creator-rewards-program-explained))
 
 ### `MEDIA-003` — entertainment_finance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER sign film, television, music, or video profit-sharing or royalty agreements defined against "net profit" rather than gross revenue.
@@ -167,6 +185,24 @@
 - **WHY:** Departures from the mandatory statutory forfeiture sequence—verified petition for rule to show cause, ex parte issuance, service on all ownership and security-interest claimants, responsive pleading with affirmative defenses, and a forfeiture hearing—render a dismissal premature and require appellate reversal of the order returning the confiscated property.
 - **PROOF:** In re Forfeiture of the Following Described Property Six Video Draw Poker Machines (Fla. 1st DCA June 9, 1989) (reversing dismissal returning six video draw poker machines, twelve slot machines, five coin-operated slot machines, jewelry, and $602.11) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `MEDIA-136` — circular_incentive_ltv_illusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER exclude non-withdrawable end-user bonus incentives or recycled player winnings when calculating UA payback or LTV-to-CAC multiples.
+- **WHEN:** When operating a real-money or prize-entry F2P gaming platform that uses non-withdrawable promotional credits to subsidize tournament entry fees.
+- **WHY:** Counting gross entry fees funded by S&M-expensed Bonus Cash and recycled player balances inflates reported LTV-to-UA ratios; if players withdraw prior winnings instead of re-entering contests, revenue drops immediately while acquisition burn stays above 100% of revenue.
+- **PROOF:** Skillz's FY2020 Form 10-K discloses headline 3.8x Three-Year LTV/UA drops to 2.5x after end-user incentives, >80% of paid entry fees came from unwithdrawn prior cash winnings, and Sales & Marketing hit $251.9M (109.5% of $230.1M revenue) with a $122.5M net loss. ([source](https://www.sec.gov/Archives/edgar/data/1801661/000162828021004659/sklz-20201231.htm))
+
+### `MEDIA-137` — incentivized_ua_regulatory_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on third-party incentivized offerwall marketing for over half of user acquisition in a F2P mobile game portfolio.
+- **WHEN:** When shifting post-ATT UA budgets into reward-app networks that pay players gift cards or real money to install and hit in-game milestones.
+- **WHY:** Cash-for-milestone installs manufacture artificial early-funnel retention without organic product-market fit and create an existential regulatory cliff if federal/state authorities or app stores deem cash-incentivized installs illegal gambling inducement.
+- **PROOF:** Playtika's FY2024 Form 10-K discloses that incentivized marketing accounted for over 50% of UA activity in certain games (and heavily at SuperPlay Ltd., which incurred a $114M net loss in 2024), exposing revenues to regulatory and platform crackdowns. ([source](https://www.sec.gov/Archives/edgar/data/1828016/000182801625000011/playtika-20241231.htm))
+
+### `MEDIA-140` — multi_currency_obfuscation_ftc (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER layer opaque multi-tier virtual currencies over randomized gacha pulls or market anime-styled loot boxes without verifiable under-16 parental gates.
+- **WHEN:** When operating gacha monetization using multi-step fiat-to-currency conversions and bright anime aesthetics that attract underage players.
+- **WHY:** Multi-layered virtual currencies that obscure real-dollar pull costs plus misrepresented five-star drop framing violate FTC Act Section 5, while youth-appealing art and influencer marketing trigger COPPA child-directed liability and age-gated purchase bans.
+- **PROOF:** In January 2025, Cognosphere (HoYoverse / Genshin Impact) agreed to a $20 million FTC/DOJ settlement and was barred from selling loot boxes to users under age 16 without explicit parental consent over deceptive odds and obfuscated currency layers. ([source](https://fkks.com/passle-post/the-cost-of-non-compliance-federal-trade-commission-fines-hoyoverse-20-million-over-genshin-impact-loot-boxes/))
+
 ### `MEDIA-005` — live_service_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER ship a game whose core playability depends exclusively on publisher-hosted remote servers without an offline mode or self-hosted server path.
 - **WHEN:** Online-only multiplayer or live-service titles requiring continuous remote server connectivity to launch or play.
@@ -209,7 +245,7 @@
 - **WHY:** External cash-out markets convert randomized paid drops into de facto wagering instruments, crossing statutory definitions of gambling and triggering national gambling-law regulation and legal liability.
 - **PROOF:** Global regulatory crackdowns classifying loot boxes linked to youth exposure and gray-market skin gambling under national gambling laws. ([source](https://en.wikipedia.org/wiki/Loot_box))
 
-## Tier A — Empirical Failure Modes & Postmortems (47)
+## Tier A — Empirical Failure Modes & Postmortems (52)
 
 ### `MEDIA-022` — anti_cheat_architecture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT escalate technical anti-bot obfuscation and challenge difficulty when a commercial black market exists for bots.
@@ -246,6 +282,12 @@
 - **WHEN:** When adapting a chaotic multiplayer brawler (like 4-player Super Smash Bros. party mode rather than 1v1 no-items Final Destination) to keep play fun.
 - **WHY:** Guaranteeing that pure combat skill decides a 4-player brawl invites anti-leader ganging up and unfulfillable promises; weakening both combat-control and win-guarantee promises by injecting random items, stage hazards, and Smash Balls creates a fulfillable box of constraints.
 - **PROOF:** Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design', contrasting 4-player Super Smash Bros. party mode with random items, stage hazards, and Smash Balls against 1v1 no-items Final Destination. ([source](https://www.youtube.com/watch?v=8uE6-vIi1rQ))
+
+### `MEDIA-135` — post_att_ua_cross_platform_contamination (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Apple ATT and IDFA deprecation only breaks iOS user acquisition while leaving Android ROAS models intact.
+- **WHEN:** When scaling a whale-monetized mobile F2P game using lookalike and ROAS optimization on shared ad networks such as Meta.
+- **WHY:** Ad networks train bidder models across pooled cross-platform conversion signals; stripping iOS IDFA telemetry degrades predictive targeting accuracy on Android too, lowering revenue efficiency per acquired user across both OS ecosystems.
+- **PROOF:** Naavik's 2023 Strategy & Card F2P report shows mobile F2P IAP revenue declining across both iOS and Android immediately after April 2021 IDFA deprecation even as downloads stayed flat or rose. ([source](https://naavik.co/deep-dives/mobile-f2p-strategy-card-genre-report-2023/))
 
 ### `MEDIA-021` — anti_cheat_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT expose an atomic REST API backend for a browser strategy/simulation game and expect client-side anti-bot defenses to stop automation.
@@ -457,6 +499,24 @@
 - **WHY:** Even when supplied with deep, accurate Stockfish evaluations, general-purpose LLMs fail to accurately articulate subtle strategic trade-offs in quiet positions, and solving it likely requires $100k to millions in custom post-training.
 - **PROOF:** HN veteran jeremyjh in "Show HN: A Claude Code skill to analyze your chess games" thread recounts trying to build a product around this idea and failing on quiet positions despite deep engine analysis, estimating $100k-$1M+ in post-training to even test viability. ([source](https://news.ycombinator.com/item?id=49857528))
 
+### `MEDIA-141` — gacha_arpg_creative_burnout_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite a combat gacha ARPG business plan on launch-level update revenue peaks repeating against relentless power creep.
+- **WHEN:** When operating high-burn combat gacha live services dependent on vertical stat checks, daily grind loops, and continuous paid UA.
+- **WHY:** High-pressure stat checks and power creep exhaust core cohorts so successive major patches peak far below launch, while severe ad creative fatigue forces studios into tens of thousands of ad permutations that wipe out operating margins.
+- **PROOF:** Naavik's May 2026 analysis reports Zenless Zone Zero's China iOS revenue plummeted ~88% from its July 2024 peak and Kuro Games' Wuthering Waves ran >4,000 active ads regularly while adding 14,237 new UA creative permutations in Dec 2025 alone. ([source](https://naavik.co/digest/beyond-gacha-why-chinas-gaming-giants-are-pivoting-to-lifestyle-sims/))
+
+### `MEDIA-142` — virtual_land_speculation_lockout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy scarce, untaxed digital land-like assets that gate core gameplay or user-generated content in a persistent virtual economy.
+- **WHEN:** When designing multiplayer or UGC virtual worlds where finite plots, spatial hubs, or resource chokepoints appreciate as DAU grows.
+- **WHY:** Without a carrying cost such as a Land Value Tax, buying becomes prohibitively expensive while squatting is free; early movers corner supply, extract rent, and push second-mover newcomers out of core features, collapsing UGC and organic growth.
+- **PROOF:** Naavik's virtual-world economy study documents multi-decade housing lockouts in Ultima Online, Star Wars Galaxies players building cities atop dungeon entrances to extract tolls, and Final Fantasy XIV players using bots to camp 24-hour plot timers. ([source](https://naavik.co/deep-dives/digital-land-tax/))
+
+### `MEDIA-144` — edutainment_upfront_capex_churn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund $100k+ upfront celebrity production advances for asynchronous edutainment courses against an annual consumer subscription lacking ongoing habit loops.
+- **WHEN:** Operating a high-production D2C asynchronous video library where subscribers join for a single marquee instructor.
+- **WHY:** Learners binge the specific celebrity class they bought for and churn before year-two renewal. Heavy upfront talent guarantees and studio CapEx require multi-year subscriber retention to amortize, forcing continuous high-CAC replacement spending until cash burn forces layoffs and an enterprise pivot.
+- **PROOF:** MasterClass paid instructors $100,000+ upfront plus revenue share against ~$180 annual subscriptions, suffered single-class binge-and-churn alongside rising CAC, cut ~20% of staff in mid-2022 with further cuts in 2023, and pivoted toward MasterClass at Work. ([source](https://techcrunch.com/2022/06/22/masterclass-cuts-20-of-600-person-staff-to-get-to-self-sustainability-faster/))
+
 ### `MEDIA-087` — delta_compression_quantization (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT serialize position deltas as 32-bit floats, broadcast stationary entities, or truncate kilometer-scale absolute coordinates directly to 8-bit bytes.
 - **WHEN:** Compressing entity transforms across multi-kilometer multiplayer worlds where per-tick movement is bounded to a few meters.
@@ -474,6 +534,12 @@
 - **WHEN:** Designing tiny retro sprites, tilemaps, or icon assets for constrained displays like Game Boy or low-resolution pixel games.
 - **WHY:** Freehand sketching hides exact pixel quantization boundaries, leading you to invent curves and silhouettes that collapse into illegible blobs when constrained down to an 8x8 or 16x16 grid.
 - **PROOF:** HN veteran derefr in "Making a Game Boy Game in 2017" thread advises against freehand-sketching 8x8 or 16x16 sprites and recommends using graph paper sketchbooks to enforce grid constraints during ideation. ([source](https://news.ycombinator.com/item?id=20001151))
+
+### `MEDIA-143` — hypercasual_ua_minigame_mismatch (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run hypercasual-style UA creatives for a midcore or 4X F2P game unless that exact minigame opens the first-time user experience.
+- **WHEN:** When fighting high post-ATT midcore CPIs by advertising simplified puzzle, shooting, or runner hooks to broaden top-of-funnel installs.
+- **WHY:** Disconnected bait-and-switch ads buy cheap installs that immediately churn on mismatch, tanking D1 retention and ROAS; sustainable genre-mashing requires putting the advertised loop at minute zero and piping its rewards into the core meta.
+- **PROOF:** Naavik's Strategy & Card report contrasts unsustainable fake ads with FunPlus's Stormshot placing its advertised shooting minigame at session start (feeding 4X resources) and Tap4Fun's Age of Apes pivoting three minigame designs before scaling. ([source](https://naavik.co/deep-dives/mobile-f2p-strategy-card-genre-report-2023/))
 
 ### `MEDIA-027` — film_distribution_editing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT pull a theatrical feature immediately after opening backlash and rush a truncated re-cut back into cinemas expecting to rescue box-office performance.

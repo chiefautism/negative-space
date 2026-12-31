@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`86` distilled walls · `13` Diamond S3)
+# Clinical Trials & Medicine (`103` distilled walls · `16` Diamond S3)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (74)
 
 ### `BIO-005` — clinical_trial_covariate_adjustment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
@@ -64,6 +64,24 @@
 - **WHEN:** When evaluating unexplained 15-lb weight loss, GI discomfort, walking into walls, near-miss driving errors, slurred speech, finger paresthesias, visual flashes, and background-noise hearing loss.
 - **WHY:** Organic mercury has a deceptive multi-month silent latency (~5 months) before overt cerebellar and sensory neurodegeneration appears; patients look externally healthy early on and attributing initial balance slips to fatigue misses the critical link to remote laboratory exposures.
 - **PROOF:** Chubbyemu / NEJM 1998 ('A Scientist Spilled 2 Drops Organic Mercury On Her Hand'): Dr. Karen Wetterhahn had to actively recall a 5-month-old 2-drop dimethylmercury spill after presenting looking "skin-deep healthy" with 15-lb weight loss, upper-extremity dysmetria, ataxic gait, slurred speech, visual tunneling, and >4,000 mcg/L blood mercury. ([source](https://www.youtube.com/watch?v=NJ7M01jV058))
+
+### `BIO-156` — mso_percentage_fee_splitting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price MSO or DSO management fees as a percentage of a professional clinic's gross clinical collections or patient volume.
+- **WHEN:** Non-clinician management entities contracting with physician or dental PCs in fee-splitting states or serving federal healthcare program beneficiaries.
+- **WHY:** Revenue-percentage take rates tie non-licensed investors directly to clinical billing volume, violating state fee-splitting bans (voiding the management contract) and triggering federal Anti-Kickback Statute exposure that turns Medicare or Medicaid claims into qui tam False Claims Act liabilities.
+- **PROOF:** Healthcare compliance enforcement across NY OMIG and state medical and dental boards invalidates percentage-of-revenue MSAs as illegal fee-splitting or volume-based kickbacks unless fees are structured as flat Fair Market Value or fixed cost-plus models. ([source](https://www.scoperesearch.co/insights/corporate-practice-of-medicine-mso))
+
+### `BIO-161` — dpc_hsa_irs_disqualification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a Direct Primary Care clinic's B2B employer growth plan around HSA-enrolled workforces without solving IRS health-plan disqualification.
+- **WHEN:** Cash-pay Direct Primary Care practices selling flat monthly membership subscriptions to employers or individuals paired with High-Deductible Health Plans (HDHPs).
+- **WHY:** Under IRS classifications, flat-fee DPC memberships are frequently treated as disqualifying health plan coverage rather than qualified medical expenses, legally barring members from contributing pre-tax dollars to HSAs and locking DPC out of mainstream corporate benefits.
+- **PROOF:** Society of Actuaries analyses document that IRS classification of DPC memberships as health plans legally prohibits HDHP-enrolled individuals from making pre-tax Health Savings Account contributions, imposing a structural tax penalty that stalls mainstream employer adoption. ([source](https://www.soa.org/globalassets/assets/files/resources/research-report/2020/direct-primary-care-eval-model.pdf))
+
+### `BIO-166` — ira_small_molecule_pill_penalty (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite a small-molecule oral drug targeting Medicare-heavy aging indications using a traditional 12-to-14-year peak-revenue lifecycle curve.
+- **WHEN:** When allocating discovery R&D or pricing licensing deals for small-molecule drugs in oncology, cardiovascular, or neurodegenerative diseases.
+- **WHY:** Under the Inflation Reduction Act, small molecules become eligible for Medicare price selection at year 7 with Maximum Fair Price taking effect at year 9—4 years earlier than biologics' 13-year window—truncating peak commercial years and destroying post-approval indication expansion NPV.
+- **PROOF:** Industry tracking post-IRA shows early-stage VC funding for small molecules fell up to 70% (with biologics outpacing small molecules 10x in tracked cohorts), years 10–13 account for roughly one-third of lifetime small-molecule revenue, and ~78% of surveyed biotech executives/VCs reported delaying or canceling early small-molecule projects. ([source](https://cahc.net/wp-content/uploads/2025/04/CAHC-Understanding-the-Inflation-Reduction-Acts-Pill-Penalty.pdf))
 
 ### `BIO-004` — clinical_pharmacology_drug_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not conduct or continue multiple-dose pharmacokinetic drug-drug interaction (DDI) regimens pairing sitaxsentan with sildenafil or tadalafil for Pulmonary Arterial Hypertension without accounting for sitaxsentan-associated hepatic injury risk.
@@ -311,6 +329,66 @@
 - **WHY:** Toxic heavy-metal neuropathies such as mercury poisoning produce whole-body motor and sensory failure spanning peripheral nerves and central pathways without necessarily generating acute structural lesions visible on standard brain MRI, falsely reassuring clinicians if used to exclude CNS toxicity.
 - **PROOF:** Chubbyemu ('A Woman Put Mercury Skin Cream On Her Face'): when B.D. returned to the ER with slurred speech, blurred vision, unsteady gait, and limb numbness indicating brain involvement, a brain MRI revealed nothing wrong despite severe ongoing mercury neurotoxicity. ([source](https://www.youtube.com/watch?v=E680urg4EiY))
 
+### `BIO-151` — ma_capitation_v28_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale a debt-financed primary care roll-up on full-risk Medicare Advantage capitation assuming historical diagnosis-coding risk scores persist.
+- **WHEN:** Value-based primary care groups accepting full-risk capitated PMPM contracts for Medicare Advantage senior populations.
+- **WHY:** CMS risk-adjustment model transitions such as V28 overhaul diagnosis-code weights and tighten coding intensity, cutting baseline capitated revenue per patient while senior medical utilization spikes and uncapped downstream claims consume operating liquidity.
+- **PROOF:** SPAC-backed Medicare Advantage primary care roll-up Cano Health suffered surging senior utilization under full-risk capitation alongside CMS V28 headwinds, filing pre-arranged Chapter 11 in February 2024 to wipe out legacy equity and convert over $1B of funded debt. ([source](https://www.bankruptcydata.com/feeds/blog/cano-health-bankruptcy))
+
+### `BIO-152` — virtual_capitation_adverse_selection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER acquire flat-fee or capitated patient panels for a virtual-first clinic without hard actuarial controls over downstream specialty and acute utilization.
+- **WHEN:** Digital-first primary care platforms contracting on fixed-fee public or capitated value-based arrangements.
+- **WHY:** Virtual-first convenience attracts high-utilization cohorts while rule-based triage trees fail to contain real medical loss ratios; because capitation caps revenue per life, every newly acquired patient with mispriced utilization accelerates net cash burn rather than scaling margin.
+- **PROOF:** Babylon Health merged via a 2021 SPAC at a $4.2B valuation touting AI triage (found to rely heavily on basic decision trees), burned through hundreds of millions under flat-fee and capitated contracts, and filed Chapter 7 bankruptcy in August 2023, selling core assets for a fraction of a million dollars. ([source](https://www.whyaifails.com/case-studies/babylon-health-ai-collapse))
+
+### `BIO-153` — telehealth_ryan_haight_waiver_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a telehealth subscription growth engine on temporary Ryan Haight Act waivers or recurring-revenue incentives tied to Schedule II prescribing.
+- **WHEN:** Direct-to-consumer digital health platforms prescribing DEA-scheduled stimulants or controlled substances remotely via subscription models.
+- **WHY:** The Ryan Haight Act normally mandates a prior in-person medical evaluation before internet controlled-substance prescribing; building paid acquisition and subscription retention around frictionless stimulant refills exposes executives and the corporate entity to federal Controlled Substances Act and fraud prosecutions.
+- **PROOF:** DOJ indicted Done Global over a $100M scheme distributing over 40 million Adderall pills using social media targeting and subscription retention mechanics; Founder/CEO Ruthia He and Clinical President David Brody were convicted by a federal jury and sentenced to federal prison. ([source](https://www.justice.gov/opa/pr/digital-health-company-and-medical-practice-indicted-100m-adderall-distribution-scheme))
+
+### `BIO-154` — telehealth_rosca_ad_pixel_phi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy third-party advertising pixels or high-friction subscription cancellation flows inside a telehealth intake and billing funnel.
+- **WHEN:** DTC telehealth startups running paid social retargeting and recurring monthly membership billing on patient intake web apps.
+- **WHY:** Standard consumer SaaS growth tracking leaks sensitive patient health conditions to ad networks without authorization, while multi-step cancellation friction violates the Restore Online Shoppers' Confidence Act (ROSCA), triggering multi-million-dollar FTC enforcement.
+- **PROOF:** Alongside its DOJ settlement, Cerebral and former leadership settled with the FTC for millions of dollars over deceptive ROSCA subscription-cancellation practices and unauthorized sharing of patients' sensitive health data with third-party advertisers. ([source](https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data))
+
+### `BIO-155` — cpom_friendly_pc_captive_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce de facto lay control over a friendly PC via unilateral equity-transfer options, clinician replacement rights, or MSO scheduling mandates.
+- **WHEN:** Non-physician MSOs or PE-backed DSOs operating in strict CPOM/CPOD states such as California and New York.
+- **WHY:** Regulators and courts look past paper separation to evaluate de facto dominion; restrictive continuity covenants strip nominal physician autonomy, rendering Management Services Agreements void ab initio (forfeiting management fees and risking disgorgement) and inviting private Unfair Competition Law suits.
+- **PROOF:** California AG intervention in Art Center Holdings targeted friendly-PC replacement rights and equity-transfer options, following enforcement settlements against Aspen Dental Management and Carbon Health plus private UCL litigation exposure established in Envision Healthcare and Discovery Radiology. ([source](https://www.dorseyhealthlaw.com/california-attorney-general-escalates-corporate-practice-enforcement-in-medical-and-dental-care))
+
+### `BIO-157` — stark_law_dhs_ancillary (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER add in-house imaging, clinical lab, or physical therapy revenue streams to an MSO-backed clinic without strict Stark Law exception structuring.
+- **WHEN:** Multi-specialty outpatient clinics or roll-ups expanding ancillary service lines to boost per-visit unit economics for Medicare patients.
+- **WHY:** Imaging, labs, and physical therapy are Designated Health Services (DHS) under the federal Stark Law; any indirect financial link between referring physicians and DHS entity profits outside a narrow statutory safe harbor or exception triggers strict-liability False Claims Act clawbacks regardless of intent.
+- **PROOF:** Federal Stark enforcement treats non-compliant indirect compensation structures between physician-owned PCs and MSO ancillary entities as prohibited Designated Health Services referrals, exposing associated Medicare claims to False Claims Act liability. ([source](https://www.permithealth.com/post/does-stark-or-the-anti-kickback-statute-apply-to-your-pc-mso))
+
+### `BIO-160` — fixed_fee_schedule_labor_inflation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER project multi-year clinic EBITDA expansion from visit volume when clinician labor floats on agency rates against fixed statutory fee schedules.
+- **WHEN:** Cognitive specialty and primary care clinics heavily exposed to Medicare Physician Fee Schedule reimbursement and post-pandemic labor shortages.
+- **WHY:** Locum tenens and clinical staffing shortages ratchet baseline clinician wages upward permanently, whereas statutory Medicare conversion factors face recurring flatlining or downward cuts—eliminating price pass-through and compressing unit margin on every incremental visit.
+- **PROOF:** Across distressed providers such as Envision Healthcare and Steward Health Care, persistent post-pandemic locum and nursing wage inflation collided with recurring downward Medicare Physician Fee Schedule conversion-factor adjustments, eroding operating margins below debt-service thresholds. ([source](https://www.medcentral.com/biz-policy/three-physician-pay-challenges-loom-in-2025-how-to-combat-them))
+
+### `BIO-163` — venture_debt_binary_covenants (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT layer amortizing venture debt with broad Material Adverse Change (MAC), minimum-cash, or springing-maturity covenants onto a single-asset clinical-stage biotech.
+- **WHEN:** When a pre-revenue biotech takes senior secured venture debt ahead of a binary Phase 2/3 clinical readout or FDA decision.
+- **WHY:** A missed endpoint crashes the equity 70% to 90% and closes ATM or follow-on equity markets, while the lender simultaneously declares the clinical failure a MAC Event of Default, freezes undrawn tranches, triggers springing maturity or minimum-cash breaches under account control agreements, and accelerates the senior blanket lien over all IP—forcing immediate Chapter 11 or Article 9 foreclosure before the company can pivot.
+- **PROOF:** Covington & Burling venture-debt restructuring analyses and Chapter 11 dockets (such as Clovis Oncology's Dec 2022 Delaware Chapter 11 and Athersys' Jan 2024 Chapter 11) document how clinical/commercial shocks paired with rigid liquidity and debt triggers shut off equity access and force asset sales or bankruptcy. ([source](https://www.cov.com/-/media/files/corporate/publications/2025/05/an-overview-of-debt-and-royalty-financing-structures-for-life-sciences-businesses.pdf))
+
+### `BIO-164` — accelerated_approval_confirmatory_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale full commercial sales infrastructure on a surrogate-endpoint Accelerated Approval before the post-approval Phase 3 confirmatory trial reads out.
+- **WHEN:** When an oncology or rare-disease biotech receives FDA Accelerated Approval based on Phase 2 response rates while a Phase 3 confirmatory trial is ongoing under FDORA.
+- **WHY:** Commercial launch SG&A multiplies fixed cash burn just ahead of a binary confirmatory trial; if the Phase 3 trial fails to verify survival or clinical benefit, FDORA empowers the FDA to execute expedited approval withdrawal, wiping out 100% of product revenue overnight while leaving unabsorbed commercial headcount and wind-down liabilities.
+- **PROOF:** Oncopeptides' Pepaxto became the first oncology drug whose Accelerated Approval was upheld for expedited withdrawal by FDA CBER in Feb 2024 under FDORA after the Phase 3 OCEAN trial showed inferior overall survival; similarly, Amylyx's Relyvrio failed its Phase 3 PHOENIX trial in March 2024, triggering an 82%–85% stock drop, market pull, and 70% layoffs. ([source](https://endpoints.news/fda-formally-pulls-oncopeptides-cancer-drug-after-prolonged-back-and-forth/))
+
+### `BIO-167` — cro_backlog_cancellation_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT staff full-time Clinical Research Associates (CRAs) or model multi-year revenue certainty against gross CRO backlog dominated by Phase 1/2 VC-backed biotechs.
+- **WHEN:** When a CRO's book-to-bill relies on tentative letters of intent or pre-Phase 3 trials funded by venture-backed or micro-cap biotechs.
+- **WHY:** Unlike Big Pharma Phase 3 trials, early-stage biotech trials cancel or throttle enrollment immediately when capital markets tighten; cancellation spikes north of 6%–7% of beginning backlog leave pre-hired CRA headcount unabsorbed on the bench while ASC 606 unbilled receivables and DSO climb due to sponsor milestone disputes.
+- **PROOF:** Syneos Health's clinical backlog shrank from $7.5B (end of 2021) to $6.8B (end of 2022) amid biotech funding cancellations, contributing to a ~52% 12-month share drop and 2023 private-equity buyout; separately, ICON plc dropped 37%–40% in Feb 2026 during an internal investigation into 2023–2024 revenue overstatements. ([source](https://firstwordpharma.com/story/5710033))
+
 ### `BIO-016` — interventional_endoscopy_oncology (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not administer Mitomycin C via endoscopic injection into pharyngoesophageal stenosis tissue.
 - **WHEN:** Patients with Esophageal Stenosis, Deglutition Disorders, Head and Neck Neoplasms, or Esophageal Neoplasms receiving endoscopic injection of Mitomycin C for pharyngoesophageal stenosis (NCT03540953).
@@ -371,7 +449,7 @@
 - **WHY:** Base rate neglect (extension neglect) breaks Bayes' theorem by conflating P(evidence | innocent) with P(innocent | evidence), ignoring general prevalence in favor of case-specific match statistics and producing invalid imputations of guilt or liability.
 - **PROOF:** William C. Thompson and Edward Schumann (1987) analysis of the prosecutor's fallacy and defense attorney's fallacy in DNA statistical evidence in court proceedings. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `BIO-048` — erratum_to_retraction_escalation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat an initial publisher correction or erratum on an image-error paper as a permanent integrity clearance when an author is tied to a federal research misconduct finding.
@@ -486,6 +564,30 @@
 - **WHEN:** When managing an adolescent or patient whose diet consists exclusively of B12-devoid processed carbohydrates (fries, chips, white bread) due to sensory texture preference.
 - **WHY:** Deeply ingrained texture aversions prevent patients from adopting B12-containing foods (eggs, beef, yogurt, fortified cereals) on verbal advice alone; once initial injection stores deplete, unmonitored deficiency progresses to irreversible optic nerve fiber loss and bilateral hearing loss.
 - **PROOF:** Chubbyemu ('A Boy Ate Only Chips And French Fries For 10 Years'): 14-year-old DA received B12 injections and advice to diversify his diet after macrocytic anemia diagnosis, continued eating only french fries, potato chips, and white bread, and returned at age 17 legally blind (20/200) with severe hearing loss. ([source](https://www.youtube.com/watch?v=VINtwoyaF_8))
+
+### `BIO-158` — prior_auth_rework_working_capital (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model outpatient clinic working capital on billed-to-collected timing without pricing multi-cycle automated denial rework and A/R stretch.
+- **WHEN:** Insurance-accepting medical clinics billing commercial and Medicare Advantage payers that deploy algorithmic utilization management.
+- **WHY:** Algorithmic payer flags drive high initial claim denials and heavy weekly prior-authorization labor; even when most denied claims are eventually paid, delayed adjudication balloons Days in A/R and forces expensive administrative rework just to recover care already delivered.
+- **PROOF:** AHA and AMA analyses show hospital initial claim denial rates sit around 11% to 12%, physicians and staff lose 13 to 14 hours weekly to prior authorizations, and health systems suffer drops in expected revenue collected within 6 months while incurring dozens of billions annually in leakage and rework. ([source](https://bilnow.com/medical-billing-statistics/))
+
+### `BIO-159` — single_clearinghouse_concentration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route 100% of clinic claims, eligibility checks, and prior authorizations through a single clearinghouse without pre-staged failover and credit lines.
+- **WHEN:** Insurance-reimbursed clinics and health systems operating on tight cash reserves with electronic EDI claim workflows.
+- **WHY:** A ransomware or infrastructure outage at a centralized clearinghouse halts electronic claims, eligibility verification, and remittance simultaneously across payers, freezing incoming cash flow while biweekly clinician payroll continues unabated.
+- **PROOF:** In an AHA survey of nearly 1,000 hospitals following the Change Healthcare cyberattack, 94% suffered financial impacts and over 80% reported immediate cash-flow disruptions—with affected revenue often totaling upwards of $1M per day—pushing smaller independent clinics toward insolvency. ([source](https://www.fiercehealthcare.com/providers/aha-94-hospitals-financially-impacted-change-healthcares-cyberattack))
+
+### `BIO-162` — dso_leveraged_dentist_churn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite leveraged DSO acquisitions assuming newly graduated dentists on guaranteed base salaries will stay once production quotas kick in.
+- **WHEN:** PE-backed Dental Support Organizations servicing high acquisition and de-novo debt loads via associate dentist staffing.
+- **WHY:** Debt-burdened dental graduates join DSOs for initial salary guarantees, then exit rapidly for private practices when corporate production quotas and administrative friction trigger burnout—creating chronic recruiting drag, lost chair utilization, and EBITDA erosion just as higher interest rates squeeze debt maturities.
+- **PROOF:** Industry analyses of PE-backed DSOs (such as Aspen Dental/TAG and KKR-backed Heartland Dental) document chronic associate dentist and hygienist turnover driven by production-quota burnout, directly eroding practice-level EBITDA against rising refinancing costs. ([source](https://www.beckersdental.com/featured-perspectives/where-dsos-dental-offices-are-seeing-the-biggest-financial-strain/))
+
+### `BIO-165` — option_to_license_burn_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT grant a Big Pharma partner a multi-year exclusive option-to-license without binding opt-in deadlines, protocol-freeze protections, and funded study overruns.
+- **WHEN:** When a biotech enters an option-based collaboration where Big Pharma pays a modest upfront fee for the right to opt in after Phase 1 or Phase 2a data.
+- **WHY:** Big Pharma preserves capital flexibility while requesting protocol amendments, extra safety cohorts, or expanded preclinical packages that stretch timelines; meanwhile the biotech funds trial operations, CMC scale-up, and headcount out of its own treasury, burning down its cash runway until it either faces a liquidity cliff or must accept distressed renegotiation terms.
+- **PROOF:** SEC Form 10-K collaboration footnotes show option fees are deferred ratably while partner delays, additional cohort requests, and ROFR/consent restrictions block third-party sublicensing and accelerate the biotech's standalone cash burn ahead of option expiry. ([source](https://liberigroup.com/licensing-deal-terms/))
 
 ### `BIO-137` — heavy_metal_prodromal_symptom_recognition (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT continue twice-daily application of a topical skin cream after experiencing unexplained vomiting and diarrhea accompanied by a piercing metallic taste and tongue burning.

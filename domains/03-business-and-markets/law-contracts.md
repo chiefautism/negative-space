@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`105` distilled walls · `11` Diamond S3)
+# Law, Contracts & Corporate Governance (`164` distilled walls · `40` Diamond S3)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (123)
 
 ### `LAW-019` — debt_covenants_balance_sheet_classification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT classify borrowings under a revolving credit facility as long-term debt—even if the facility has a multi-year maturity date or an automatic annual renewal feature—when the loan agreement contains both a subjective acceleration clause and a traditional lock-box arrangement.
@@ -46,6 +46,174 @@
 - **WHEN:** Charging, defending, or conceding statutory element coverage involving everyday objects under specialized criminal or regulatory statutes.
 - **WHY:** Judicial precedent draws technical statutory boundaries that diverge from everyday intuition; proceeding under the wrong statutory classification (e.g., pointed article vs. offensive weapon for self-defense) results in failure to prove the charged offense.
 - **PROOF:** BlackBeltBarrister cites precedent under Section 139 of the Criminal Justice Act 1988 holding that a butter knife is a bladed article whereas a screwdriver is not a pointed article, making the specific charged offense dependent on that precedent. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
+
+### `LAW-138` — payfac_reserve_contract_math (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign an ISO or PayFac sponsor agreement allowing the acquirer to withhold a flat percentage of all settlements rather than capping the reserve at a percentage of trailing monthly volume.
+- **WHEN:** When a vertical SaaS platform registers as a Payment Facilitator (PayFac) or with-liability ISO and negotiates reserve mechanics with its acquiring bank.
+- **WHY:** Withholding a fixed slice of every settlement without a rolling balance cap causes the non-interest-bearing reserve to grow monotonically as GPV compounds, silently draining working capital and leaving funds exposed to seizure or misappropriation if the acquirer/processor becomes distressed.
+- **PROOF:** Legal practitioner Adam Atlas (The Green Sheet) documents acquirer contracts withholding 3% of all settlements rather than maintaining 3% of monthly settlements, causing non-interest-bearing reserves to grow indefinitely and exposing withheld cash to loss if distressed processors misappropriate reserve balances. ([source](https://greensheet.com/emagazine.php?article_id=4465))
+
+### `LAW-144` — noncancellable_equipment_lease_fraud (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite HaaS unit economics on "non-cancellable" hell-or-high-water SMB equipment leases originated by third-party dealers without price-to-value caps and transparent cancellation terms.
+- **WHEN:** When small-business hardware (such as payment terminals) is financed via multi-year non-cancellable leases priced far above standalone hardware cost through independent sales agents.
+- **WHY:** Dealer misrepresentation and unconscionable multi-year payment totals for cheap terminals invite state Attorney General parens patriae suits that void contracts, vacate tens of thousands of collection judgments, and impose catastrophic restitution.
+- **PROOF:** Under New York Executive Law § 63(12), NY AG enforcement against Northern Leasing Systems and affiliates led courts to vacate tens of thousands of default judgments and order over $680M in monetary relief over deceptive "non-cancellable" payment-terminal leases. ([source](https://ag.ny.gov/resources/individuals/consumer-issues/northern-leasing-systems-lawsuit))
+
+### `LAW-146` — rosca_state_arl_enforcement_continuity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat the Eighth Circuit's July 2025 vacatur of the FTC Click-to-Cancel Rule as safe harbor for complex cancellation savers or weak renewal disclosures
+- **WHEN:** Nationally marketed U.S. consumer subscriptions relying on friction-laden save flows, bundled memberships, or silent auto-renewals
+- **WHY:** Statutory liability under federal ROSCA and stricter state automatic-renewal laws (CA, CO, MN, NY) remained fully enforceable throughout the rulemaking challenge, exposing operators to multi-state AG and DA task-force civil penalties regardless of federal rule vacatur.
+- **PROOF:** Gibson Dunn alert (Feb/Mar 2026): despite the Eighth Circuit vacating the Click-to-Cancel Rule on Magnuson-Moss procedural grounds, the FTC opened new negative-option ANPRM rulemaking (Jan–Mar 2026) and continued ROSCA/state ARL enforcement, yielding $60M and $7.5M federal settlements, a $7.5M California Automatic Renewal Task Force meal-delivery settlement, and a Nov 2025 34-state $4.8M clothing-membership settlement. ([source](https://www.gibsondunn.com/ftc-restarts-negative-option-rulemaking-after-eighth-circuit-vacatur-enforcement-under-rosca-continues/))
+
+### `LAW-155` — isa_ftc_holder_rule (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sell, assign, or securitize student Income Share Agreements to outside investors without embedding the mandatory FTC Holder Rule notice.
+- **WHEN:** Monetizing deferred-tuition ISA receivables upfront by factoring or selling contracts to third-party capital pools to fund operations.
+- **WHY:** Selling ISAs upfront breaks the advertised incentive alignment and subjects every assigned credit contract to the FTC Holder Rule, which preserves consumer defenses against downstream debt buyers. Omitting the notice is a federal violation that exposes both originators and debt buyers to portfolio-wide rescission.
+- **PROOF:** BloomTech pitched ISAs as aligned incentives ("we don't get paid until you get a job") while selling ISAs to third-party buyers for upfront cash without the FTC Holder Rule clause; the April 2024 CFPB consent order mandated cancellation or restructuring of thousands of student ISAs. ([source](https://www.mcguirewoods.com/client-resources/alerts/2024/4/cfpb-for-profit-school-misrepresented-isas-made-false-claims-about-grads-employment-rates/))
+
+### `LAW-156` — isa_ecoa_fair_lending (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER differentiate Income Share Agreement (ISA) repayment percentages or caps by academic major, institution, or earnings cohort without ECOA disparate-impact testing.
+- **WHEN:** Underwriting outcome-contingent student credit that prices terms based on predicted graduate salary, major, or school tier.
+- **WHY:** Because ISAs are legally consumer credit, they are governed by the Equal Credit Opportunity Act (ECOA). Pricing terms using projected earnings, majors, or institutional cohorts correlates closely with protected demographic classes, creating unlawful disparate-impact exposure for both the platform and partner schools.
+- **PROOF:** Student Borrower Protection Center legal reviews documented how school- and major-differentiated ISA pricing models deployed by third-party ISA intermediaries expose lenders and partner colleges to Equal Credit Opportunity Act (ECOA) fair-lending liability. ([source](https://protectborrowers.org/wp-content/uploads/2020/07/Pearl.Shearer_Credit-By-Any-Other-Name.pdf))
+
+### `LAW-162` — on_demand_bond_call_injunction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER issue an unconditional on-demand EPC performance bond or bank guarantee without an express negative covenant barring calls absent an adjudicated default
+- **WHEN:** Posting 5%-10% contract-value standby letters of credit or on-demand bank guarantees under English-law or international EPC contracts
+- **WHY:** Banks treat on-demand bonds as autonomous cash instruments payable within 24-48 hours upon compliant demand regardless of underlying breach merits; courts will not enjoin a call merely because the contractor has a strong delay or Extension of Time defense, draining 10% of contract cash instantly.
+- **PROOF:** In TTSJV v BapCo Refining (2026), BapCo demanded payment on an HSBC on-demand performance bond citing milestones tied to a ~$484.4M (10% price) LD cap; the English court refused an injunction despite TTSJV's arguable Extension of Time claim following a refinery explosion. ([source](https://www.charlesrussellspeechlys.com/en/insights/expert-insights/construction-engineering-and-projects/2026/no-easy-escape-the-court-confirms-test-to-restrain-a-call-on-an-on-demand-performance-bond/))
+
+### `LAW-163` — cumulative_impact_co_waiver (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign bilateral change-order forms containing 'full and final adjustment' boilerplate without inserting an express reservation of rights for cumulative impact and disruption
+- **WHEN:** Executing dozens or hundreds of piecemeal change orders on complex projects experiencing trade stacking and out-of-sequence work
+- **WHY:** Signing standard CO text to keep immediate cash flowing legally settles all indirect, ripple, and productivity-loss damages attributable to the change—even before stacked-trade fatigue and schedule fragmentation materialize—making subsequent disruption recovery unenforceable.
+- **PROOF:** In Bell BCI Co. v. United States (Fed. Cir. 2009) and Jackson Construction Co. (barred after >$600K in bilateral modifications from claiming 120-day delay/Eichleay overhead), boilerplate release clauses operated as accord and satisfaction extinguishing multi-million-dollar cumulative impact claims. ([source](https://www.constructionrisk.com/2011/02/accord-and-satisfaction-barred-contractor-claim-for-additional-compensation/))
+
+### `LAW-164` — cap_carveout_negligence_swallow (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a carve-out for ordinary 'negligence' inside an EPC aggregate limitation-of-liability clause alongside fraud and willful misconduct
+- **WHEN:** Negotiating aggregate liability caps (e.g., 25%-100% of contract price) and indemnity carve-outs in design-build or EPC agreements
+- **WHY:** If ordinary negligence is excluded from the cap, the owner pleads defective performance as negligent design or supervision to bypass both the aggregate cap and consequential-damages waiver completely, rendering the negotiated risk limit illusory.
+- **PROOF:** Construction risk analyses (Clifford Chance) warn that carving out 'negligence' from an EPC liability cap destroys the negotiated ceiling because virtually any design or workmanship defect entails alleged negligence, restoring uncapped exposure. ([source](https://www.cliffordchance.com/insights/resources/blogs/construction-insights/2019/09/caps-and-carve-outs.html))
+
+### `LAW-167` — cre_licensing_shelving (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT accept an inward-facing Commercially Reasonable Efforts (CRE) definition or unpenalized termination-for-convenience clause in a milestone-heavy out-license or earnout.
+- **WHEN:** When a biotech licenses or sells a clinical asset to a Big Pharma partner with most economics backloaded into development and commercial milestones.
+- **WHY:** An inward-facing CRE benchmark lets the pharma partner compare the licensed asset against its own internal portfolio priorities and budgets—legally permitting it to shelve or deprioritize the asset after an internal M&A integration or strategy shift without paying milestones, while vague reversion rights trap the IP during years of wind-down.
+- **PROOF:** In Shareholder Representative Services LLC v. Alexion Pharmaceuticals (Del. Ch. 2024), Alexion scrapped Syntimmune's ALXN1830 ($800M milestone deal) after an internal portfolio review; because the contract used an objective outward-facing CRE benchmark, the court awarded $130M for Milestone 1 plus over $180M in probability-adjusted expectation damages. ([source](https://www.quinnemanuel.com/the-firm/publications/life-sciences-update-january-2026/))
+
+### `LAW-169` — lme_uptier_open_market_breach (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute a non-pro-rata debt-for-debt uptier priming minority lenders by relying on a syndicated credit agreement's 'open market purchase' exception to pro-rata sharing.
+- **WHEN:** When a distressed LBO borrower and a 50%+1 majority lender coalition attempt an out-of-court super-priority uptier exchange without unanimous lender consent.
+- **WHY:** Appellate precedent holds that an 'open market purchase' must occur competitively in the secondary syndicated loan market rather than via a privately negotiated selective swap; exploiting the clause triggers breach-of-contract liability, voids plan indemnities, and exposes exchanging lenders to damages.
+- **PROOF:** On Dec 31, 2024, the U.S. Court of Appeals for the Fifth Circuit reversed the bankruptcy court in In re Serta Simmons Bedding, LLC, ruling Serta's 2020 uptier breached pro-rata sharing covenants; Bates White and Dechert note participating lenders faced >$261M in remand breach-of-contract damages plus prejudgment interest and lost plan indemnities. ([source](https://www.bateswhite.com/engagements/Court-decision-aligns-with-Bates-White-expert-opinions-Serta-uptiering-case))
+
+### `LAW-171` — mca_usury_recharacterization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER make MCA payment reconciliation discretionary or treat merchant bankruptcy as an automatic event of default triggering personal-guaranty acceleration
+- **WHEN:** Structuring Merchant Cash Advance (MCA) purchase agreements with fixed daily or weekly ACH debits governed by New York commercial law
+- **WHY:** Under the three-factor LG Funding test affirmed by the Second Circuit in Fleetwood Services, a valid receivables purchase must shift the risk of business failure onto the funder. Conditioning reconciliation on funder sole discretion or making bankruptcy a default that accelerates personal guaranties proves fixed repayment obligation, causing courts to recharacterize the MCA as a criminally usurious loan—voiding principal and interest and exposing funders to RICO and state AG judgments.
+- **PROOF:** In Fleetwood Services v. Ram Capital Funding (S.D.N.Y. & 2d Cir.), the court recharacterized the MCA as a criminally usurious loan under RICO; in Jan 2025, the NYAG won a $1.065B consent judgment against Yellowstone Capital canceling $534M in merchant debt with APRs up to 820%. ([source](https://www.clm.com/second-circuit-brings-federal-rico-caselaw-in-line-with-new-york-state-merchant-cash-advance-decisions/))
+
+### `LAW-172` — ucc_9_406_notice_of_assignment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fail to furnish prompt authenticated proof of assignment when an account debtor invokes UCC § 9-406(c) after receiving a factoring notice
+- **WHEN:** Operating notification invoice factoring or enforcing Article 9 receivables security interests directly against third-party corporate buyers
+- **WHY:** Under UCC § 9-406(a), an account debtor who pays the vendor after valid notice faces strict double liability to pay the factor again. However, under § 9-406(c), if the debtor requests reasonable proof of assignment and the factor delays or fails to supply authenticated proof, the notice is suspended—allowing the debtor's payment to an insolvent vendor to legally discharge the invoice and wipe out the factor's collateral.
+- **PROOF:** In Worthy Lending LLC v. New Style Contractors, Inc. (NY), the court affirmed that UCC § 9-406 grants commercial lenders/factors an independent right to recover misdirected payments from account debtors, subject to § 9-406(b)-(c) notice identification and reasonable-proof rules. ([source](https://www.hodgsonruss.com/newsroom/alerts/Warning-Dont-Ignore-Your-Customers-Secured-Lenders-You-Could-be-Required-to-Pay-Twice))
+
+### `LAW-173` — fintech_automated_fraud_thresholds (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER relax automated KYC or fraud-check thresholds during volume surges on the assumption that government or partner-bank guarantees absorb credit losses
+- **WHEN:** Operating high-velocity digital SMB origination pipelines under government-guaranteed programs (such as SBA PPP) or bank-partner origination agreements
+- **WHY:** Relying on external guarantees as a reason to soften fraud filters converts ordinary credit risk into statutory False Claims Act and bank indemnification liability. Fraud rings systematically probe weakened automated rules at scale, leaving the originator exposed to DOJ clawbacks, frozen partner servicing fees, and Chapter 11 liquidation even after selling core assets.
+- **PROOF:** Kabbage's wind-down entity KServicing filed for Chapter 11 in Oct 2022 amid partner-bank fee disputes (Customers Bank) and reached a May 2024 DOJ False Claims Act settlement of up to $120M over lowered automated PPP fraud-detection thresholds. ([source](https://www.justice.gov/usao-ma/pr/kabbage-agrees-pay-120-million-resolve-allegations-it-defrauded-paycheck-protection))
+
+### `LAW-174` — mca_coj_enforcement_collapse (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite MCA loss-given-default models assuming rapid pre-trial bank-account freezes via out-of-state Confessions of Judgment (COJs)
+- **WHEN:** Pricing default recoveries and collection timelines on national Merchant Cash Advance portfolios outside New York State
+- **WHY:** New York's 2019 amendment to CPLR § 3218 barred creditors from filing Confessions of Judgment against non-New York debtors, eliminating instant notice-free asset freezes. Recovery models calibrated on pre-2019 COJ speed drastically understate litigation timelines, legal costs, and debtor asset flight when forced to domesticate and litigate defaults across local state courts.
+- **PROOF:** New York amended CPLR § 3218 effective Aug 30, 2019 to ban out-of-state COJ filings; FTC and NYAG enforcement against Richmond Capital / Jonathan Braun later imposed a lifetime ban, a $20.3M federal judgment, and $77M+ in NYAG judgments. ([source](https://nikhmanlaw.com/blog/confession-of-judgment-merchant-cash-advance/))
+
+### `LAW-176` — bank_partner_true_lender_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER operate a bank-partnership lending model where the chartered bank acts as a bare pass-through conduit lacking independent underwriting and inception funding capital
+- **WHEN:** Originating high-APR consumer or SMB loans across state usury borders through chartered bank-fintech partnerships
+- **WHY:** State regulators apply "predominant economic interest" tests to attack rent-a-bank structures, while Madden v. Midland stripped federal preemption from non-bank buyers in the Second Circuit. If the partner bank does not genuinely underwrite, approve, and fund loans with its own capital at inception, courts recharacterize the fintech as the "true lender," triggering state usury caps and massive penalty exposure.
+- **PROOF:** In Madden v. Midland Funding (2d Cir. 2015), non-bank assignees lost NBA preemption; in OppFi v. Hewlett (Cal. Super. Ct., May 2026), OppFi defeated a $100M+ DFPI usury suit only because FinWise Bank independently underwrote and funded loans with its own capital at inception. ([source](https://www.consumerfinancemonitor.com/2026/05/29/california-court-issues-final-statement-of-decision-rejecting-dfpi-true-lender-theory-against-oppfi/))
+
+### `LAW-177` — unauthorized_commitment_free_pilot (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy software, cloud services, or hardware for a federal end-user on a "free pilot," verbal promise, or click-wrap EULA signed by a program manager without a warranted Contracting Officer's written contract.
+- **WHEN:** When a GovTech vendor offers a no-cost proof-of-concept or trial to an agency IT director or military unit to accelerate adoption before formal procurement.
+- **WHY:** Under FAR 1.602-1 and the Anti-Deficiency Act (31 U.S.C. § 1341), federal agencies cannot accept voluntary services or click-wrap terms creating contingent liabilities; the deployment becomes an illegal unauthorized commitment that bars invoicing and leaves the vendor permanently unpaid if FAR 1.602-3 ratification fails.
+- **PROOF:** Under FAR 1.602-3(c), uncontracted "free pilot" deployments become unauthorized commitments that cannot be ratified or paid unless appropriated funds were available both at the time of commitment and ratification and competition rules would have been satisfied. ([source](https://2001-2009.state.gov/m/a/sdbu/11753.htm))
+
+### `LAW-178` — teaming_agreement_bait_and_switch (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER contribute proprietary technical sections, key personnel resumes, or pricing into a defense prime's bid under a standard teaming agreement that defers subcontract terms to future good-faith negotiation.
+- **WHEN:** When a startup or specialized subcontractor partners with a large prime contractor on a federal RFP using a generic pre-award Teaming Agreement specifying "anticipated" workshare.
+- **WHY:** Courts treat teaming agreements containing "anticipated" workshare or promises to "negotiate a subcontract" post-award as void "agreements to agree," enabling primes to win using the subcontractor's credentials and then perform the work in-house with zero breach-of-contract liability.
+- **PROOF:** In Cyberlock Consulting, Inc. v. Information Experts, Inc., 939 F. Supp. 2d 572 (E.D. Va. 2013), the prime won an OPM contract under a 51%/49% teaming split and froze out Cyberlock; the court held the teaming agreement was an unenforceable "agreement to agree." ([source](https://govk.law/teaming-agreement))
+
+### `LAW-179` — prompt_payment_act_subcontractor_gap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on the federal Prompt Payment Act's 7-day prime-to-sub payout rule as an enforceable cash-flow backstop without securing direct Miller Act bond eligibility or explicit net-days subcontract payment triggers.
+- **WHEN:** When a small subcontractor performs under a defense or civilian prime contractor who stalls disbursement after receiving federal progress payments.
+- **WHY:** Although FAR 52.232-27 requires primes to pay subs within 7 days of government payment, courts hold the Prompt Payment Act grants subcontractors zero private right of action to sue the prime, and sovereign immunity bars mechanic's liens—stranding software/R&D subs outside Miller Act construction bonds.
+- **PROOF:** Federal court precedents compiled by NASBP consistently dismiss subcontractor suits under the Prompt Payment Act (31 U.S.C. § 3901 et seq.) for lack of an explicit or implied private right of action, leaving breach of contract or construction-only Miller Act bond claims (> $100k) as the sole remedies. ([source](https://www.nasbp.org/post/does-the-federal-prompt-pay-act-confer-a-private-right-of-action/))
+
+### `LAW-181` — rosca_asymmetric_cancellation_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on the Eighth Circuit vacatur of the FTC Click-to-Cancel Rule to keep asymmetric online-signup / in-person-or-certified-mail gym cancellation hurdles.
+- **WHEN:** Enrolling gym or club members digitally online while requiring certified mail, printed forms, or narrow weekday manager windows to cancel.
+- **WHY:** The FTC treats friction-heavy cancellation hurdles on online-acquired negative-option subscriptions as already illegal under ROSCA Section 4 and FTC Act Section 5, exposing operators to federal restitution and civil penalties regardless of Click-to-Cancel rulemaking status.
+- **PROOF:** Even after the FTC's Click-to-Cancel rule was vacated in 2025, the FTC sued LA Fitness operators (Fitness International LLC) under ROSCA and FTC Act Section 5 over printed forms, limited weekday manager hours, and certified mail hurdles. ([source](https://www.alston.com/en/insights/publications/2025/08/ftc-enforcement-cancellation-practices))
+
+### `LAW-182` — medspa_cpom_mso_voidability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure a non-physician MedSpa MSO management fee as a percentage of Botox, filler, or clinical revenue instead of a Fair Market Value flat fee.
+- **WHEN:** Operating a lay-investor-backed MedSpa via an MSO-PC split in strict Corporate Practice of Medicine (CPOM) and fee-splitting states (e.g., CA, TX).
+- **WHY:** Courts and state medical boards treat revenue-percentage MSO fees as unlawful fee-splitting and disguised lay ownership of medicine; when a physician partner defects, courts void the Management Services Agreement ab initio, stripping the MSO of any right to recover unpaid fees or capital.
+- **PROOF:** Under California Bus. & Prof. Code §§ 2400 and 650 and Texas Occupations Code § 165.156 (including disputes like Epic Medical Management, LLC v. Paquette), percentage-based MSO management contracts risk being declared illegal and void as a matter of public policy. ([source](https://www.leechtishman.com/insights/blog/illegal-fee-splitting-or-acceptable-business-practice-court-of-appeals-notes-flexibility-in-section-650-of-california-bp-code/))
+
+### `LAW-184` — shipper_double_payment_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume shipper payment to a primary freight broker legally extinguishes the shipper's liability to pay the actual hauling motor carrier.
+- **WHEN:** Intermediating shipments where a broker becomes insolvent or illicitly double-brokers a load and fails to remit funds to the physical carrier.
+- **WHY:** Under legacy common-law bill-of-lading obligations, a shipper remains presumptively liable for freight charges to the carrier that physically transported the goods unless validly waived or estopped, exposing shippers to double payment and triggering massive clawback litigation against brokers.
+- **PROOF:** Federal court precedents including Oak Harbor Freight Lines, Inc. v. Sears Roebuck & Co. and Ranger Transportation v. Wal-Mart Stores establish that shippers can still be held liable to pay unpaid delivering carriers under bills of lading despite already paying a primary broker. ([source](https://davisonlawfirm.net/blog/double-payment-holdings-in-freight-charges-litigation))
+
+### `LAW-185` — faaaa_negligent_selection_split (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite national brokerage legal risk on the assumption that federal FAAAA preemption bars state-law negligent carrier selection lawsuits.
+- **WHEN:** Operating an interstate freight brokerage vetting and tendering loads to third-party motor carriers across multiple U.S. federal circuits.
+- **WHY:** An unresolved federal circuit split means identical carrier-vetting workflows receive FAAAA immunity in the 7th Circuit but face uncapped state-law negligent-selection tort liability in the 9th Circuit, invalidating uniform national liability pricing.
+- **PROOF:** In Miller v. C.H. Robinson Worldwide, Inc. (9th Cir. 2020), the Ninth Circuit held FAAAA does not preempt state negligent-selection claims under the safety exception, directly splitting with Ye v. GlobalTranz Enterprises, Inc. (7th Cir. 2023), which held FAAAA does preempt them. ([source](https://www.childresslawpllc.com/post/broker-liability-recent-developments-current-legal-landscape))
+
+### `LAW-186` — carmack_broker_recharacterization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT list a freight brokerage's name in the carrier field of a Bill of Lading or contractually undertake physical transport responsibility.
+- **WHEN:** Auto-generating shipping documentation, rate confirmations, and shipper-broker master service agreements in a brokerage TMS.
+- **WHY:** Statutory broker exemption from strict Carmack Amendment cargo liability (49 U.S.C. § 14706) depends strictly on acting as an arranger; holding out as a carrier in contracts or BOLs reclassifies the broker as a carrier with near-absolute liability for full cargo value.
+- **PROOF:** Under the Carmack Amendment (49 U.S.C. § 14706), brokers lose intermediary immunity and face strict carrier-level cargo-loss liability if they contract or hold themselves out as a carrier on a bill of lading, with stolen load values averaging $202,364 in 2024 per CargoNet. ([source](https://www.childresslawpllc.com/post/broker-liability-recent-developments-current-legal-landscape))
+
+### `LAW-187` — fmc_demurrage_detention_timebar (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER delay ocean demurrage or detention pass-through invoicing beyond 30 calendar days or emit bills missing any mandatory 46 CFR § 541.5 field.
+- **WHEN:** Operating as an NVOCC, ocean carrier, MTO, or intermodal drayage intermediary billing or passing through port/container demurrage and detention.
+- **WHY:** Unlike ordinary commercial invoices enforceable for years, 46 CFR §§ 541.5 and 541.7 impose an unforgiving statutory time-bar and strict-compliance trap: missing the 30-day billing deadline or a single required data element legally extinguishes the debt with zero recovery recourse.
+- **PROOF:** Under the FMC's 46 CFR Part 541 rule governing the $7B–$9B D&D market, billing parties missing the 30-calendar-day issuance window (§ 541.7) or omitting any required invoice data element (§ 541.5) legally forfeit all right to collect ("eliminates any obligation to pay"). ([source](https://www.law.cornell.edu/cfr/text/46/541.7))
+
+### `LAW-188` — cms_tpmo_one_to_one_consent (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume the Eleventh Circuit vacatur of the FCC TCPA one-to-one consent rule legalizes multi-buyer bundled consent across regulated lead verticals
+- **WHEN:** When operating consumer comparison portals, ping trees, or lead aggregators in healthcare, Medicare, or state-regulated telemarketing verticals
+- **WHY:** Vertical regulators enforce independent statutory data-sharing bans outside the TCPA; CMS-4205-F (42 CFR) strictly prohibits Third-Party Marketing Organizations from sharing beneficiary data without itemized, entity-specific written consent and 10-year call recording retention, completely unaffected by the FCC ruling
+- **PROOF:** Although the Eleventh Circuit vacated the FCC TCPA rule on Jan 24, 2025 (Insurance Marketing Coalition v. FCC), CMS's Contract Year 2025 Final Rule (CMS-4205-F, effective Oct 1, 2024) remained fully enforceable against GoHealth, SelectQuote, and eHealth ([source](https://claimflow.health/resources/one-to-one-consent-rule-vacated-what-medicare-agencies-should-do))
+
+### `LAW-190` — accidental_franchise_conversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER combine a trademark license with an operating/marketing playbook and $500+ in initial fees or wholesale markups without Franchise Disclosure Document compliance
+- **WHEN:** Structuring brand licensing, dealership, or distribution agreements that bundle operational guidance or marketing systems with upfront fees or mandatory purchases
+- **WHY:** Statutory franchise definitions override explicit 'this is not a franchise' disclaimers; an unregistered 'accidental franchise' gives disgruntled licensees a statutory rescission weapon to unwind the contract and force full restitution of initial fees, royalties, and capital outlays.
+- **PROOF:** Under the FTC Franchise Rule (16 CFR Part 436) and state franchise laws, pairing a trademark grant with 'significant control or assistance' (or a state 'marketing plan') and a required payment >= $500 within the first 6 months (including above-bona-fide wholesale markups) triggers franchise status regardless of contract disclaimers, exposing licensors to FTC civil penalties and state-law rescission refunding all fees and investments. ([source](https://www.legal500.com/intelligence/united-states/intellectual-property/is-your-trademark-license-an-unintended-franchise-agreement))
+
+### `LAW-195` — paca_trust_credit_and_lender_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extend produce credit terms beyond 30 days or underwrite a produce buyer's A/R and inventory without subtracting statutory PACA trust claims.
+- **WHEN:** Selling perishable agricultural commodities on credit, or extending asset-based loans secured by a produce dealer's inventory and receivables.
+- **WHY:** Under PACA, unpaid produce and proceeds form a floating federal trust excluded from the bankruptcy estate, priming perfected bank liens. Conversely, suppliers granting >30-day terms or omitting mandatory invoice language forfeit their trust shield entirely.
+- **PROOF:** In Loeb Term Solutions LLC v. Peterson Farms, Inc. (D. Del.), federal courts reaffirmed PACA (7 U.S.C. § 499e(c)) trust super-priority over blanket-lien commercial lenders; terms over 30 days forfeit trust protection. ([source](https://www.wga.com/news/federal-court-rejects-constitutional-challenge-to-paca-trust-affirms-priority-for-unpaid-produce-sellers/))
+
+### `LAW-196` — paca_preference_and_discharge_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume pre-bankruptcy produce collections or corporate officer fiduciary status immunize suppliers against clawbacks or personal debt discharge.
+- **WHEN:** Collecting payments from a distressed produce buyer within 90 days of bankruptcy or relying on personal officer liability for unpaid PACA claims.
+- **WHY:** Bankruptcy trustees file 90-day preference actions forcing paid suppliers to litigate fund tracing from commingled accounts, while the 11th Circuit ruling allows distressed corporate owners to discharge personal PACA fiduciary liability in Chapter 7.
+- **PROOF:** In Spring Valley Produce, Inc. v. Forrest, the 11th Circuit held Chapter 7 bankruptcy discharge trumps PACA fiduciary non-dischargeability under 11 U.S.C. § 523(a)(4); trustees also bring 90-day preference suits against paid suppliers. ([source](https://www.legal500.com/intelligence/united-states/insolvency-bankruptcy-re-structuring/bankruptcy-discharge-trumps-paca-but-does-it-really))
 
 ### `LAW-089` — ny_appellate_procedure (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER assume a New York trial court's sua sponte dismissal of a contract complaint is appealable as of right without seeking leave to appeal.
@@ -341,6 +509,144 @@
 - **WHY:** Substituting counsel's personal belief for objective precedent, studies, or properly qualified expert testimony fails to advance the legal argument and gets dismissed as unsupported opinion by the tribunal.
 - **PROOF:** BlackBeltBarrister states that personal opinions carry zero advocacy weight in court except for a victim's subjective fear where relevant to the offense, qualified expert opinion (such as a 30-year 6th-degree black belt on martial-arts self-defense force), or counsel's required opinion for court approval of an infant settlement. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
 
+### `LAW-139` — baas_nondelegable_compliance_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on BaaS contracts delegating BSA/AML compliance to fintech middleware or flat liability caps without independent bank-audit rights and regulatory exit triggers.
+- **WHEN:** When a vertical SaaS platform embeds bank accounts, lending, or cards via BaaS middleware and a chartered sponsor bank.
+- **WHY:** Under 31 U.S.C. 5311 and agency rules (12 CFR 21.21, 208.63, 326.8), statutory BSA/AML and fair-lending duties stay nondelegably with the chartered bank; when examiners find middleware gaps, regulators freeze the bank's fintech onboarding or force BaaS exits, abruptly severing the SaaS platform's financial rails.
+- **PROOF:** Between 2022 and 2025, FDIC, OCC, and Federal Reserve issued consent orders against 7 BaaS sponsor banks—including Discover Bank (FDIC order freezing new fintech onboarding without prior approval) and Blue Ridge Bank (OCC Docket AA-ENF-2023-68 'troubled condition' forcing BaaS exit). ([source](https://natlawreview.com/article/who-owns-compliance-failure-bank-fintech-liability-allocation-banking-service-baas))
+
+### `LAW-140` — baas_wind_down_stranding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT launch embedded accounts or lending on a sponsor-bank rail without contractual wind-down protocols, data-migration SLAs, and multi-tier subcontractor flow-downs.
+- **WHEN:** When a vertical SaaS platform relies on third- or fourth-party BaaS middleware to hold customer funds or originate receivables at a partner bank.
+- **WHY:** Banking regulators now treat the absence of an orderly wind-down plan as an independent violation; abrupt terminations without pre-agreed data formats and servicing continuity strand loan receivables in true-lender ownership limbo and freeze payouts during bankruptcy.
+- **PROOF:** FDIC consent orders against Lineage Bank and Thread Bank (Jan/May 2024, scaling across ~35 Unit fintech programs) mandated formal termination contingency plans down to fifth-party providers, while Synapse's collapse (Case No. 1:24-bk-10646) saw Evolve retain ~$8M in contested self-help setoff. ([source](https://natlawreview.com/article/who-owns-compliance-failure-bank-fintech-liability-allocation-banking-service-baas))
+
+### `LAW-141` — cloud_tethering_bricking_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER design connected hardware so that discontinuing cloud servers permanently disables core local functionality without an offline fallback or full upfront lifecycle disclosure.
+- **WHEN:** When a vendor sells physical devices upfront whose core utility depends on proprietary cloud servers and subsequently sunsets the product line or backend.
+- **WHY:** Remotely bricking customer-paid hardware—especially units sold with lifetime promises or discontinued shortly after purchase—provokes FTC unfair-and-deceptive-practice inquiries and class actions whose forced refunds erase server-shutdown OpEx savings.
+- **PROOF:** Google/Nest's 2016 shutdown of Revolv ($300 hubs sold with a "lifetime subscription") prompted an FTC investigation closed only after full refunds, while Spotify's May 2024 plan to brick the $90 Car Thing by December 2024 triggered a NY class action forcing full proof-of-purchase refunds. ([source](https://www.fulu.org/hall-of-shame/spotify-car-thing))
+
+### `LAW-142` — firmware_consumable_lockout_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER push post-purchase firmware updates that disable third-party consumables or lock previously unrestricted hardware functions behind active subscriptions.
+- **WHEN:** When a razor-and-blades hardware manufacturer uses OTA firmware updates to block aftermarket consumables or enforce subscription check-ins on already-sold units.
+- **WHY:** Retroactively disabling third-party consumables on customer-owned hardware triggers deceptive-trade class-action payouts and consumer-protection enforcement while permanently impairing subscription adoption.
+- **PROOF:** HP's "Dynamic Security" firmware updates blocking third-party ink cartridges resulted in a $1.5M U.S. class-action settlement and a ~$1.35M settlement with European consumer groups under Euroconsumers. ([source](https://www.saverilawfirm.com/our-cases/hp/))
+
+### `LAW-143` — hardware_financing_fcra_fraud (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER decouple hardware into unsecured customer installment loans sold by commission-only field reps without hard identity controls blocking credit-check workarounds.
+- **WHEN:** When a connected-hardware subscription business shifts upfront device CapEx into unsecured installment loans sold by commission-only field reps measured on closed installs and net SAC.
+- **WHY:** Quota pressure pushes reps to bypass declined credit checks via "white paging" (using an unrelated same-name consumer's credit) or unauthorized co-signers; defaults trigger debt-collection harm against innocent third parties and eight-figure FCRA/Red Flags Rule penalties.
+- **PROOF:** In April 2021, the FTC and DOJ fined Vivint Smart Home $20M ($15M civil penalty plus $5M consumer compensation) after door-to-door reps used "white paging" and unauthorized co-signers to qualify buyers for smart-home equipment financing. ([source](https://www.ftc.gov/news-events/news/press-releases/2021/04/smart-home-monitoring-company-vivint-will-pay-20-million-settle-ftc-charges-it-misused-consumer))
+
+### `LAW-145` — rosca_executive_personal_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy nominal-trial auto-ship or friction-heavy cancellation dark patterns under the assumption that corporate entity structure shields founders from FTC ROSCA liability
+- **WHEN:** Online consumer subscriptions using free-to-pay/fee-to-pay trials, auto-renewals, or multi-step retention walls in U.S. commerce
+- **WHY:** Because AMG Capital restricted FTC monetary relief under Section 13(b), the FTC relies on ROSCA Section 4 paired with Section 19 to pursue full revenue disgorgement and hold individual founders and executives jointly and severally liable whenever they knew of and controlled non-compliant flows.
+- **PROOF:** Cooley legal analysis of FTC ROSCA § 4 + FTC Act § 19 enforcement post-AMG Capital (2021): FTC v. FloatMe (Jan 2024) imposed $3M consumer redress with both co-founders jointly and severally liable; FTC v. F9 Advertising (Oct 2023) sought a $34M penalty and permanent negative-option ban for nominal-trial skincare auto-ship; FTC v. Amazon (Sept 2023 amended complaint) named three senior executives personally over Prime enrollment/cancellation dark patterns. ([source](https://www.cooley.com/news/insight/2024/2024-04-11-ftc-enhances-scrutiny-of-subscriptions-and-negative-option-features-under-rosca))
+
+### `LAW-151` — cash_advance_tip_fee_udap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT monetize "free" cash-advance neobank accounts using default-selected "tips" and sticky membership fees that function as disguised finance charges.
+- **WHEN:** Adding small-dollar cash advances or earned-wage access to subsidize unprofitable debit-checking accounts.
+- **WHY:** Federal regulators classify dark-pattern tips, express-delivery surcharges, and frictional membership cancellations as deceptive UDAP/FTC Act violations and undisclosed credit costs, exposing both the company and executives to civil penalties and forced fee restitution.
+- **PROOF:** The FTC and DOJ filed enforcement actions against cash-advance app Dave and its CEO over deceptive marketing of advances, hidden/mandatory-feeling "tips" amounting to steep effective fees, and difficult-to-cancel subscription charges. ([source](https://www.ftc.gov/legal-library/browse/cases-proceedings/232-3014-dave-inc-ftc-v))
+
+### `LAW-152` — baas_fair_lending_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a sponsor bank's "rent-a-charter" lending partnership as insulated from algorithmic fair-lending audits when delegating underwriting and pricing to fintechs.
+- **WHEN:** Originating consumer or SMB loans through a bank-fintech marketplace partnership using automated partner credit models.
+- **WHY:** Under ECOA and TILA, the originating sponsor bank retains direct statutory responsibility for disparate impact and disclosure accuracy inside partner algorithms; failing to independently validate fintech credit boxes triggers FDIC consent orders freezing new credit programs.
+- **PROOF:** Following a 2021 examination, the FDIC issued a March 2023 Consent Order against Cross River Bank specifically citing unsafe or unsound practices under fair lending laws (ECOA/TILA) and inadequate oversight of fintech lending partners. ([source](https://orders.fdic.gov/sfc/servlet.shepherd/document/download/0693d000007xEStAAM?operationContext=S1))
+
+### `LAW-153` — false_positive_freeze_refunds (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy blunt-force ML account-closure sweeps that freeze customer balances past statutory refund timelines without manual adjudication capacity.
+- **WHEN:** Tightening automated fraud/AML classifiers after an acute synthetic-identity or stimulus deposit attack at a digital bank.
+- **WHY:** Over-calibrated fraud models freeze thousands of legitimate low-income accounts alongside bad actors; lacking human review bandwidth leaves users locked out of rent/grocery funds for 90+ days, converting an AML cleanup into a direct CFPB/state UDAAP enforcement penalty.
+- **PROOF:** Following a surge in fraudulent deposits, Chime abruptly closed thousands of accounts and delayed returning legitimate user funds for over 90 days, triggering a $3.25M CFPB penalty (plus redress) and a $2.5M California DFPI penalty. ([source](https://www.consumerfinance.gov/archive/newsroom/cfpb-takes-action-against-chime-financial-for-illegally-delaying-consumer-refunds/))
+
+### `LAW-154` — opm_consumer_fraud_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT market online university degree tracks using parent-campus rankings or selectivity metrics that omit online cohort data.
+- **WHEN:** Running paid digital acquisition and enrollment funnels on behalf of a university partner where online programs differ from on-campus cohorts.
+- **WHY:** OPM growth teams optimize conversion by leaning on the partner university's flagship prestige and rankings. When online cohorts are excluded from the ranking inputs, enrolled students sue both the school and the OPM under state consumer-protection statutes, triggering class-action liability and forced program terminations.
+- **PROOF:** Favell, et al. v. University of Southern California and 2U, Inc. (disclosed in Note 7 of 2U's 2023 Form 10-K) alleged False Advertising and Unfair Competition violations over omitted online data in U.S. News rankings, preceding USC and 2U winding down online programs across three schools in late 2023. ([source](https://www.sec.gov/Archives/edgar/data/1459417/000145941723000042/twou-20230930.htm))
+
+### `LAW-157` — client_nonsolicit_statutory_voiding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on post-employment client non-solicitation covenants to block departing consultants from servicing agency clients in California or similar jurisdictions.
+- **WHEN:** When a consulting or agency firm relies on employment non-solicits governed by California Bus. & Prof. Code Section 16600.
+- **WHY:** Courts void non-competes and client non-solicitation clauses alike as unlawful restraints on trade unless tied to a statutory sale-of-goodwill exception or trade-secret misappropriation, allowing departing leads to immediately service former clients.
+- **PROOF:** In Edwards v. Arthur Andersen LLP (2008) 44 Cal.4th 937, the California Supreme Court rejected the "narrow restraint" exception and held post-employment client non-solicitation covenants void under Bus. & Prof. Code Section 16600. ([source](https://law.justia.com/cases/california/supreme-court/2008/s147190/))
+
+### `LAW-158` — backdoor_hire_incorporation_effective_cause (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT dispatch candidates or start temp assignments before an executed MSA, nor rely on timesheet fine print or punitive conversion fees.
+- **WHEN:** Enforcing temp-to-perm conversion or direct-hire introduction fees against a client executing a backdoor hire.
+- **WHY:** Courts routinely void backdoor-hire fee claims on three structural defects: terms printed on the back of timesheets or sent post-start fail contract incorporation; absent express effective-cause overrides, a client re-sourcing the candidate later via a job board or second agency owes nothing; and disproportionate flat fees or multi-year lockouts are struck down as unenforceable penalties.
+- **PROOF:** Recruitment fee-circumvention litigation analyses (Bevan Brittan, Gatehouse Law, Sherrards) document courts dismissing agency conversion-fee claims where terms followed start dates, failed to override common-law 'effective cause,' or imposed punitive lockout fees. ([source](https://www.bevanbrittan.com/insights/articles/2014/recruitmentagencyfeedisputes/))
+
+### `LAW-161` — bridge_debt_recourse_carveouts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat non-recourse commercial bridge loans as unconditional personal liability shields during interest-rate shocks
+- **WHEN:** Signing non-recourse commercial real estate loans containing standard bad-boy carve-out guarantees and rate-cap covenants
+- **WHY:** Missing an expensive mandatory rate-cap renewal, incurring subordinate liens, or misapplying cash during distress trips bad-boy recourse carve-outs, converting ostensibly non-recourse property debt into personal sponsor liability.
+- **PROOF:** Amid Sun Belt multifamily defaults, lenders pursued Tides Equities' founders personally over breached recourse guarantees and expired interest rate caps alongside non-judicial foreclosures and credit bids. ([source](https://www.wallstreetoasis.com/forum/real-estate/the-day-of-reckoning-is-here-for-tides-equities))
+
+### `LAW-165` — concurrent_delay_notice_forfeiture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on owner-caused concurrent delay as an automatic shield against liquidated damages without strictly satisfying contractual notice deadlines and carving out No-Damage-for-Delay traps
+- **WHEN:** Executing milestone-driven EPC contracts governed by strict 48-hour to 7-day delay notice conditions precedent and CPM schedule analysis
+- **WHY:** Missing a short formal notice window forfeits the legal right to introduce owner-caused delay as an offset, leaving the contractor bearing 100% of daily liquidated damages even when the owner's own changes concurrently sat on the critical path.
+- **PROOF:** Recent construction rulings analyzed by TSIB enforce strict procedural notice bars and No-Damage-for-Delay clauses to preclude contractors from raising owner-caused concurrent delay defenses, permitting owners to assess full liquidated damages using CPM schedule apportionment. ([source](https://blog.tsibinc.com/concurrent-delay-vs.-assessment-of-liquidated-damages))
+
+### `LAW-168` — licensing_reversion_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign a pharmaceutical license containing a 60-to-90-day termination-for-convenience clause without automatic reversion of regulatory filings, clinical data, and manufacturing know-how.
+- **WHEN:** When out-licensing a clinical candidate to a larger partner that retains unilateral termination-for-convenience rights.
+- **WHY:** A partner can terminate without cause after years of development, extinguishing all future milestone obligations; without explicit, self-executing reversion and IND/BLA transfer covenants, the licensor regains bare patent rights but cannot legally reference the partner's Phase 1/2 safety database or CMC dossier, rendering the returned asset unfinanceable and stalled for years.
+- **PROOF:** SEC 8-K/10-K pipeline rationalization filings document routine without-cause terminations extinguishing downstream milestones, while Delaware Chancery disputes (such as Fortis Advisors LLC v. Johnson & Johnson, resulting in ~$811M–$960M in damages over Auris Health milestones) highlight the massive value gap when shelved assets lack enforceable reversion or objective progress remedies. ([source](https://inquisitiveminds.bristows.com/post/102ocwv/pharma-and-biotech-licensing-drafting-to-avoid-dispute))
+
+### `LAW-170` — private_credit_ip_dropdown_lme (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume private credit direct lenders will remain passive if a sponsor uses an IP dropdown to fund near-term interest payments on a recurring-revenue LBO.
+- **WHEN:** When a sponsor-backed SaaS or tech LBO financed by concentrated private credit clubs transfers core intellectual property to a subsidiary to inject rescue liquidity.
+- **WHY:** Unlike fragmented syndicated CLO lenders, concentrated private credit direct lenders hold blocking stakes and rapidly coordinate coercive debt-for-equity takeovers, wiping out sponsor equity and seizing 100% ownership rather than enduring prolonged LME priming battles.
+- **PROOF:** Vista Equity Partners acquired Pluralsight for ~$3.5B in April 2021 with a $1.175B recurring-revenue loan and $100M revolver; after Vista dropped IP into a subsidiary for a $50M interest-payment loan in 2024, private credit lenders (Blue Owl, Ares, Golub, Oaktree, etc.) took 100% equity ownership, cutting $1.3B of debt and injecting $250M. ([source](https://www.goodwinlaw.com/en/insights/publications/2024/08/alerts-privateequity-ma-pluralsight-change-of-control-transaction))
+
+### `LAW-175` — commercial_financing_apr_disclosure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure short-term SMB financing offers in California or New York around factor rates without testing conversion and compliance under mandatory Reg-Z APR disclosure boxes
+- **WHEN:** Extending commercial financing or MCA offers under $500K in California or $2.5M in New York subject to DFPI and NYDFS disclosure statutes
+- **WHY:** Short 4-to-6-month repayment schedules paired with seemingly modest 1.25–1.35 factor multipliers convert into triple-digit (300%+) annualized APRs under mandatory TILA/Reg-Z formulas. State statutes forbid misleading "rate" or "interest" terminology and require prominent upfront APR boxes, causing sticker-shock drop-offs among higher-quality merchants and regulatory penalties for non-compliant disclosures.
+- **PROOF:** Under California DFPI Commercial Financing Disclosure Law and New York NYDFS CFDL rules, a $100,000 advance at a 1.35 factor rate ($35,000 finance charge) repaid over ~6 months must be disclosed with an effective Reg-Z APR exceeding 300%. ([source](https://www.venable.com/insights/publications/2022/06/california-finalizes-commercial-financing-disc))
+
+### `LAW-180` — negative_option_skip_window_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER charge a recurring monthly VIP membership fee gated by a narrow skip-a-month window that converts unspent fees into restricted store credit
+- **WHEN:** Monetizing recurring apparel, beauty, or lifestyle boxes through credit-based VIP membership tiers in the United States
+- **WHY:** Even with the FTC's 2024 Click-to-Cancel rule vacated procedurally, ROSCA (15 U.S.C. § 8403) and state Automatic Renewal Laws (like California CART) treat narrow skip windows and expiring/restricted store credits as deceptive negative-option traps, triggering civil penalties, forced checkout redesigns, and multi-year restitution.
+- **PROOF:** Adore Me settled with the FTC for $1.38M over VIP monthly fees requiring consumers to skip within a strict 5-day window and deceptive store-credit claims; Savage X Fenty paid $1.2M ($1M civil penalties, $150k restitution, $50k costs) to California CART for obscuring VIP membership and store-credit terms. ([source](https://www.santamonica.gov/press/2022/11/30/consumer-protection-lawsuit-against-savage-x-fenty-resolved-with-1-2-million-stipulated-judgment))
+
+### `LAW-183` — medspa_absentee_medical_director (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT retain a nominal "absentee" Medical Director on a monthly stipend without active chart review, standing orders, and clinical oversight authority.
+- **WHEN:** Staffing a MedSpa primarily with nurse practitioners, physician assistants, or estheticians performing injectables and laser procedures under delegated medical authority.
+- **WHY:** When non-physician managers dictate clinical staffing or quotas while a figurehead Medical Director stays unreachable and fails to review charts, medical boards prosecute the physician for aiding unlicensed practice and shut down clinic operations.
+- **PROOF:** Medical Board of California oversight guidance explicitly flags absentee medical director arrangements where a physician collects a stipend without supervising mid-level practitioners or reviewing charts as aiding unlicensed practice and grounds for license discipline. ([source](https://www.mbc.ca.gov/About/Meetings/Material/30017/adv-AgendaItem6-20110505.pdf))
+
+### `LAW-189` — consent_farm_tsr_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER source telemarketing or email leads from sweepstakes, gift-card, or job-board "consent farms" relying on fine-print blanket opt-in checkboxes
+- **WHEN:** When buying or brokering high-volume consumer leads across third-party publisher networks for outbound calling, SMS, or email monetization
+- **WHY:** Bundling broad telemarketing consent behind unrelated reward promises violates the Telemarketing Sales Rule (TSR), FTC Act, and CAN-SPAM Act; enforcement imposes multi-million-dollar civil penalties, mandatory publisher audits, and merchant-reserve working-capital freezes
+- **PROOF:** In 2023, the FTC, DOJ, and Pennsylvania penalized Fluent, LLC $2.5M in civil penalties and imposed strict consent/transfer overhauls for running gift-card/job "consent farms" generating illegal robocalls and spam ([source](https://www.ftc.gov/news-events/news/press-releases/2023/07/ftc-law-enforcers-nationwide-announce-enforcement-sweep-stem-tide-illegal-telemarketing-calls-us))
+
+### `LAW-191` — ip_shelving_minimum_royalties (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER replace objective minimum annual royalty guarantees and milestone termination triggers with subjective 'best efforts' clauses when licensing IP for earned royalties
+- **WHEN:** Licensing or selling a brand or patent in exchange for contingent sales-based royalties rather than a full upfront buyout
+- **WHY:** When a licensee owns competing lines or faces margin pressure, rational profit maximization incentivizes shelving the licensed IP; without self-executing minimum royalties or non-use reversion triggers, the licensor receives zero cash flow and must finance expensive litigation to prove inadequate effort.
+- **PROOF:** In Bloor v. Falstaff Brewing Corp., 601 F.2d 609 (2d Cir. 1979), Falstaff acquired Ballantine beer marks for an upfront fee plus a 6-year per-barrel royalty and a 'best efforts' covenant, then slashed Ballantine marketing to favor its own brands; proving breach required years of federal litigation over subjective commercial effort. ([source](https://www.studicata.com/case-briefs/case/bloor-v-falstaff-brewing-corp))
+
+### `LAW-193` — ticketing_drip_pricing_enforcement (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER obscure mandatory ticketing service or delivery fees behind checkout drip pricing even for brief promotional or A/B test windows
+- **WHEN:** Displaying live-event ticket prices on U.S. primary or secondary ticketing storefronts subject to the FTC Unfair or Deceptive Fees Rule
+- **WHY:** Every transaction has an exact digital audit trail linking checkout timestamp and displayed price; even a 72-hour regression or UI experiment omitting upfront mandatory fees creates deterministic, zero-friction class restitution liability enforced without claim forms.
+- **PROOF:** In April 2026, StubHub agreed to a $10M FTC settlement providing automatic consumer refunds (no claim form required) specifically for hiding mandatory fees on U.S. live-event listings during a three-day window from May 12 to May 14, 2025. ([source](https://www.ftc.gov/news-events/news/press-releases/2026/04/stubhub-refunding-10-million-fees-consumers-after-deceptive-ticket-pricing))
+
+### `LAW-194` — event_deferral_conversion_class_action (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT withhold cash refunds after a forced event cancellation by unilaterally issuing deferred passes under force majeure boilerplate
+- **WHEN:** Attempting to conserve cash after cancelling a ticketed festival or conference by forcing attendees into future-year credits
+- **WHY:** Even when ticket terms attempt to limit remedies during force majeure, courts permit plaintiffs to plead equitable unjust-enrichment and conversion claims for retained cash—exposing the organizer to class-action settlements and multi-year coverage litigation with insurers.
+- **PROOF:** When SXSW refused cash refunds after its 2020 cancellation and offered deferred credentials instead, attendees brought the Bromley class action pleading breach of contract, unjust enrichment, and conversion—resulting in a >$1M settlement ($30 cash per class member on top of deferral benefits). ([source](https://www.claimsjournal.com/news/national/2024/03/26/322683.htm))
+
 ### `LAW-034` — liability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a bare "I am not a lawyer" disclaimer alone without directing the recipient to seek qualified professional advice when offering specific guidance.
 - **WHEN:** Giving informal or online legal, medical, or engineering advice in US or Australian common-law contexts where a special relationship of reliance could arise.
@@ -437,7 +743,7 @@
 - **WHY:** Although a corporation is ordinarily a separate legal person, courts pierce the corporate veil when a single-owner entity acts as a "sham" or "cover," attributing the corporation's competitive acts directly to the controlling individual as a personal breach.
 - **PROOF:** Common-law veil-piercing precedent cited in corporate personhood doctrine, treating one-person competitive entities formed by departing bound directors as shams. ([source](https://en.wikipedia.org/wiki/Piercing_the_corporate_veil))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (38)
 
 ### `LAW-059` — non-compete (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER reply to an ex-employer's speculative trade-secret accusation to "prove your innocence," explain your clean-room build, or argue that overlapping features are public domain.
@@ -450,6 +756,12 @@
 - **WHEN:** Signing a non-compete on the assumption that its narrow scope or questionable enforceability means it cannot block future job offers.
 - **WHY:** New employers do not wait for a court verdict to test validity; because any third party can be named in a suit and forced to pay defense fees to prove innocence, hiring managers reject non-compete-encumbered candidates on sight.
 - **PROOF:** HN Veterans johnward and ghaff in 'Ask HN: Company got acquired, new contract seems oppressive' (id=9729916) describe how prospective employers ask about prior non-competes during hiring and refuse to hire candidates to avoid paying legal fees just to prove non-involvement in a lawsuit. ([source](https://news.ycombinator.com/item?id=9729916))
+
+### `LAW-147` — developer_share_only_recoupment_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a game publishing agreement that recoups advances solely from the developer's post-split royalty share rather than off the top.
+- **WHEN:** When negotiating an advance-backed publishing contract with a headline 50/50 net revenue split and full-stop recoupment.
+- **WHY:** With a $500K advance at a 50/50 split, recouping from the developer's 50% share only requires $1M in net revenue (~$1.43M gross after Steam's 30% cut) before the studio sees $1, while the publisher collects $500K on its untouched half throughout recoupment.
+- **PROOF:** Legal Moves Law Firm's review of Voyer Law's 2026 dataset (130+ deals) reports 94.7% of advances recoup, 37% are full-stop ($0 to dev until recouped), and developer-share-only recoupment doubles a $500K advance's net hurdle to $1M. ([source](https://legalmoveslawfirm.com/video-game-royalties/))
 
 ### `LAW-047` — contract_formation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT attempt to bind retail buyers to arbitration or litigation waivers via post-purchase text messages or unilateral after-the-fact notices.
@@ -552,6 +864,48 @@
 - **WHEN:** Litigating a breach-of-contract case after pre-trial mediation has failed and trial proceedings are underway or concluded.
 - **WHY:** Trial is a live event where surprise witness admissions or weak testimony rapidly shift leverage; treating trial as an all-or-nothing point of no return causes parties to miss favorable mid-trial or post-verdict off-ramps.
 - **PROOF:** Florida Business Lawyer Rich Sierra (Ep. 95) notes that even after mediation fails and trial begins, parties can still settle at any moment before verdict and can even negotiate modified settlement terms after a verdict is rendered. ([source](https://www.youtube.com/watch?v=wTWD-k8XFSM))
+
+### `LAW-148` — uncapped_net_revenue_deductions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept an uncapped "Net Revenue" definition allowing open-ended marketing, porting, or management markups in the recoupment pool.
+- **WHEN:** When executing a publisher-funded game deal where UA spend, localization, QA, and porting fees are deducted prior to royalty splits.
+- **WHY:** Vague deduction language lets publishers charge unapproved UA experiments, porting overruns, and percentage markups ahead of the developer split, cutting net receipts below half of gross sales and starving post-launch live-ops cash flow.
+- **PROOF:** Trapster cites Voyer Law's 100+ deal dataset (48.4% full recoup before payout; Raw Fury charging 100% recoup of funding plus a 15% markup), while Legal Moves documents broad deductions cutting net revenue under 50% of gross sales. ([source](https://www.trapster.gg/blog/publisher-vs-self-publishing))
+
+### `LAW-149` — cross_collateralization_port_drain (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit cross-collateralization across separate games, platform ports, or sequel agreements in a publishing contract.
+- **WHEN:** When signing multi-platform launches, console port addenda, or multi-title deals with a single game publisher.
+- **WHY:** Cross-collateralization pools recoupment debt across SKUs and titles so an unprofitable port or flopped first release automatically siphons 100% of royalties from your breakout platform or sequel, trapping studio reinvestment capital.
+- **PROOF:** Promise Legal and Legal Moves Law Firm's 2026 publishing contract analyses document cross-collateralization clauses using winning PlayStation or sequel revenues to cover losses on underperforming Switch ports or prior titles. ([source](https://blog.promise.legal/game-publisher-agreements-indie-studios/))
+
+### `LAW-150` — publisher_insolvency_reversion_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a milestone-funded publishing contract with transfer-on-breach IP clauses or without publisher-insolvency reversion triggers.
+- **WHEN:** When relying on milestone-tranched publisher advances (roughly four in five advance deals) for development runway and launch operations.
+- **WHY:** Vague breach or subjective milestone rejection can trigger IP seizure or takeover rights, while missing reversion triggers for publisher insolvency, delisting, or missed marketing spend leaves the studio locked out of its own IP if the publisher collapses.
+- **PROOF:** Voyer Law's 2026 report (130+ deals) found IP transfer-on-breach in 7% of deals (79.7% milestone-tranched in Voyer's 100+ sample; 15% with no end date), while Promise Legal cites the Sept 2024 resignation of all 25 Annapurna Interactive staff exposing studios without reversion triggers. ([source](https://legalmoveslawfirm.com/video-game-royalties/))
+
+### `LAW-159` — split_fee_asymmetric_clawback_exposure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT enter 50/50 split-fee recruiting partnerships where the client-facing agency owes a 100% refund guarantee without escrow from the sourcing partner.
+- **WHEN:** Executing split-fee contingency placements where Agency A holds the client MSA and Agency B supplies the candidate for a 50/50 fee split.
+- **WHY:** If the candidate departs on day 40 inside a 90-day guarantee window, the client enforces the full refund solely against Agency A; if Agency B has already disbursed its 50% split into commissions or overhead, Agency A must fund 100% of the client cash clawback out of pocket while chasing Agency B as an unsecured counterparty.
+- **PROOF:** Direct-hire split-fee contract analyses document that when a split-placed candidate exits within the guarantee window, the client-facing vendor owes a 100% or prorated refund while facing severe recovery friction or legal disputes against a partner that already spent its 50% share. ([source](https://www.collectedhq.com/blogs/contingency-recruiting-back-office))
+
+### `LAW-160` — hoa_ccr_str_supersession (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute STR arbitrage leases in condominiums or HOA communities solely because municipal zoning permits short-term rentals
+- **WHEN:** Leasing or acquiring units governed by private HOA CC&Rs or condominium bylaws in STR-friendly cities
+- **WHY:** Private deed restrictions and HOA minimum-stay rules legally override municipal STR allowances; boards levy escalating fines directly onto the unit owner, compelling immediate lease cancellation or shutdown regardless of city permits.
+- **PROOF:** Legal compliance analyses confirm private HOA and condo minimum-lease covenants (30, 90, or 185 days) legally supersede city STR permissibility, resulting in owner fines and immediate forced termination of arbitrage operations. ([source](https://strlawmap.com/is-airbnb-arbitrage-legal/))
+
+### `LAW-166` — solar_ucc1_title_cloud (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT originate residential solar leases or loans with UCC-1 fixture filings without automated, SLA-bound title-subordination and lease-transfer desks.
+- **WHEN:** Scaling a multi-thousand-home residential solar portfolio where homeowners regularly refinance mortgages or sell homes before the 20-25 year contract expires.
+- **WHY:** Mortgage underwriters flag UCC-1 fixture filings on title reports as competing liens threatening first-lien LTV priority; slow subordination processing or rigid buyer credit-check lease assumptions stall real estate escrows for weeks and trigger customer churn.
+- **PROOF:** Sunrun, Sunnova, and Vivint portfolios rely on UCC-1 fixture filings requiring formal UCC Subordination Agreements for refinances and buyer credit-checked lease assumptions (or payoff + UCC-3 terminations for loans) before mortgage title companies clear escrow. ([source](https://www.pendercoward.com/resources/blog-opinions-and-observations/what-to-know-about-ucc-liens-before-going-solar/))
+
+### `LAW-192` — royalty_audit_lookback_bar (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a 24-to-36-month contractual audit finality bar without a percentage-threshold fee-shifting clause that bills the licensee for audit costs
+- **WHEN:** Enforcing multi-year IP licensing agreements where quarterly underreporting compounds unnoticed across product cycles
+- **WHY:** Short contractual lookback limits extinguish claims for early-year formula drift, uncoded SKU launches, and unreported sublicenses before an audit even appears cost-effective, while paying audit fees out-of-pocket deters licensors from policing moderate shortfalls.
+- **PROOF:** Royalty audit legal and accounting analyses (Kolmogorov Law, Armanino) show multi-year compounding shortfalls typically yield 5x to 20x audit-cost ROI when uncovered, whereas contracts lacking fee-shifting (e.g., triggered at a 3%–5% underpayment) and imposing 24–36 month finality windows permanently forfeit older uncollected royalties. ([source](https://www.kolmogorovlaw.com/royalty-audit-underpayment-dispute))
 
 ### `LAW-045` — contract_drafting (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT draft commercial contracts with center-embedded clauses and archaic boilerplate ("Party of the first part") solely because judges and opposing lawyers can parse them.

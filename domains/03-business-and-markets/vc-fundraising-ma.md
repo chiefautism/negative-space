@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`114` distilled walls · `16` Diamond S3)
+# Venture Capital, Boards & M&A (`123` distilled walls · `21` Diamond S3)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
 
 ### `VC-017` — divestiture_foreign_currency_translation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT leave accumulated foreign currency translation adjustment (CTA) balances on the balance sheet after a foreign business or investment is sold or abandoned.
@@ -40,6 +40,36 @@
 - **WHEN:** When a minority shareholder cashed out in a two-step tender-offer freeze-out merger brings federal § 14(e) claims following an adverse state regulatory fairness decision.
 - **WHY:** Collateral estoppel binds the plaintiff in federal court on the fairness finding itself, so direct attacks on merger-price fairness fail as precluded; viable recovery under § 14(e) must instead establish actual damages exceeding a fair merger price.
 - **PROOF:** Plaine v. McCabe (9th Cir.) (affirming collateral estoppel as to the California Corporations Commissioner's fairness finding while remanding on § 14(e) damages beyond fair price) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-167` — gross_revenue_multiple_compression (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT project vertical SaaS exit valuations using pure-software EV/Revenue multiples once embedded payments are booked gross and exceed half of GAAP revenue.
+- **WHEN:** When a vertical SaaS company scales gross-recognized payment processing past 50% of GAAP revenue ahead of late-stage fundraising, IPO, or M&A.
+- **WHY:** Booking total merchant discount fees as revenue with interchange pass-throughs in COGS inflates top-line revenue severalfold over actual net take rate, diluting blended GAAP gross margin from ~80% down to ~40-60% and triggering a public-market de-rating to EV/Gross-Profit or 2x-3x EV/Revenue multiples.
+- **PROOF:** Windsor Drake's Aug 2026 cohort shows payments-weighted BILL (2.4x EV/revenue), Toast (2.6x, excluded from Q3 cohort for gross payments reporting), and Blackbaud (2.9x) trade far below systems of record Samsara (12.8x), Guidewire (10.9x), and Veeva (10.1x), as payments yield 40-60% gross margin vs. 75-85% for SaaS. ([source](https://windsordrake.com/vertical-saas-valuation-report/))
+
+### `VC-168` — ratchet_warrant_death_spiral (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT issue reset/full-ratchet warrants or variable-rate convertibles paired with S-1 resale registrations and 4.99%/9.99% ownership blockers to bridge a clinical cash gap.
+- **WHEN:** When a sub-$100M market-cap biotech raises emergency PIPE or Registered Direct capital after traditional institutional syndicates walk away.
+- **WHY:** The 4.99%/9.99% blocker only caps point-in-time ownership, allowing toxic funds to continuously exercise, short/dump registered shares on the open market, and re-exercise; each price drop triggers downward price resets that exponentially multiply issuable shares, book volatile Level 3 derivative liabilities, and deplete authorized share counts.
+- **PROOF:** In June 2023, the SEC charged Sabby Management LLC and Hal Mintz with securities fraud for illegal naked short selling and order mismarking (> $2M profits) to depress share prices ahead of PIPE/warrant resets, following Sabby's 2015 Rule 105 PIPE short-selling settlement. ([source](https://www.sec.gov/newsroom/press-releases/2023-107))
+
+### `VC-169` — reverse_split_dilution_loop (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat a Nasdaq minimum-bid reverse stock split as a reset of legacy warrant dilution overhangs without retiring or capping anti-dilution reset clauses.
+- **WHEN:** When a micro-cap biotech executes a 1-for-10 to 1-for-50 reverse stock split to cure a sub-$1.00 Nasdaq listing deficiency while warrant inducement deals remain outstanding.
+- **WHY:** While the nominal share price jumps above $1.00, proportional adjustment and warrant-inducement clauses preserve or re-lower effective exercise prices relative to post-split shares, creating fresh headroom under $1.00 for funds to resume exercising and dumping shares until authorized shares are exhausted and Chapter 11 wipes out common equity.
+- **PROOF:** SEC Form S-1/424B resale prospectuses and 10-K Level 3 warrant liability footnotes across distressed biotechs (such as Athersys' repeated warrant inducement offers prior to its Jan 2024 Chapter 11 filing and Sorrento Therapeutics' Feb 2023 Chapter 11) document how reverse splits and warrant inducements precede equity wipeouts. ([source](https://www.sec.gov/Archives/edgar/data/894158/000110465925118116/tm2532622-1_424b5.htm))
+
+### `VC-171` — sba_7a_personal_guarantee_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure a self-funded search acquisition with SBA 7(a) debt while modeling equity-like downside protection, or allow passive outside investors to cross the 20% ownership threshold unaware.
+- **WHEN:** When financing a small-business search acquisition ($5M debt cap per 3-digit NAICS code family) using an SBA 7(a) loan.
+- **WHY:** Unlike non-recourse PE buyouts where equity acts as a call option floored at zero, SBA 7(a) rules impose an unlimited personal guarantee on every >=20% equity owner; a debt default pierces the corporate veil and exposes the searcher's and major investors' personal net worth to recovery.
+- **PROOF:** Yale School of Management case note (Feb 2025): SBA 7(a) loans cap at $5M per 3-digit NAICS family, allow 10% equity injection, and mandate unlimited joint-and-several personal guarantees from all >=20% equity holders—eliminating the option-like limited-liability payoff of conventional ETA debt. ([source](https://som.yale.edu/sites/default/files/2025-04/Exploring%20and%20Understanding%20the%20U.S.%20Small%20Business%20Administration%207%28a%29%20Loan%20Program.pdf))
+
+### `VC-172` — sba_earnout_prohibition_valuation_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT commit to an SBA 7(a) acquisition letter of intent expecting to bridge seller valuation gaps or customer-transition risk with a performance-contingent earn-out.
+- **WHEN:** When acquiring a founder-dependent SMB with SBA 7(a) financing where post-close customer retention is uncertain and seller price expectations exceed bank debt limits.
+- **WHY:** SBA 7(a) program rules ban earn-outs and most mezzanine layers, forcing buyers to bridge valuation gaps upfront via fixed bank debt, non-contingent seller notes, or over-equitized cap tables—locking in full purchase price liability even if seller-tied revenue churns post-close.
+- **PROOF:** Yale School of Management SBA 7(a) Case (Feb 2025): documents that SBA 7(a) prohibits earn-outs and most supplemental mezzanine debt while capping loans at $5M, forcing a $2M EBITDA deal (6x-7x, $12M-$14M EV) to rely on $7M-$9M of equity or rigid fixed seller notes. ([source](https://som.yale.edu/sites/default/files/2025-04/Exploring%20and%20Understanding%20the%20U.S.%20Small%20Business%20Administration%207%28a%29%20Loan%20Program.pdf))
 
 ### `VC-003` — board_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume fiduciary compliance across common-law jurisdictions is satisfied solely by refraining from prohibited self-dealing.
@@ -293,6 +323,24 @@
 - **WHY:** Ambiguous earn-out metrics (such as undefined EBITDA or discretionary adjustments) and missing default/shortfall clauses invite post-closing manipulation allegations and expensive litigation between buyer and seller.
 - **PROOF:** Quiet Acquirer ('How to Buy a Business Without Paying for It All Upfront'): emphasizes that deferred consideration contracts must specify exact due dates and failure consequences, and earn-outs require auditable metrics to avoid post-closing disputes. ([source](https://www.youtube.com/watch?v=crwuCkSpL-I))
 
+### `VC-166` — consumption_transition_pe_takeout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT execute a full upfront-license-to-consumption pricing transition under public quarterly guidance without planning for multi-year multiple compression.
+- **WHEN:** Mature public enterprise subscription vendors pivoting their installed base from upfront host or capacity contracts to consumption metering.
+- **WHY:** During migration, buyers curb data volume out of fear of overages while revenue recognition shifts from upfront/ratable bookings to delayed real-time usage; public markets punish the resulting choppy growth and NRR compression, inviting private-equity buyouts.
+- **PROOF:** After consumption-pricing transitions disrupted revenue predictability and public valuations, Sumo Logic was taken private by Francisco Partners for ~$1.7B ($12.05/share) in May 2023 and New Relic was acquired by Francisco Partners and TPG for $6.5B in mid-2023. ([source](https://siliconangle.com/2023/05/28/no-deal-new-relic-ends-talks-private-equity-firms-leveraged-buyout/))
+
+### `VC-170` — search_fund_outcome_skewness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat search fund aggregate asset-class IRRs (~35%) as representative of median deal risk when underwriting search-phase capital or personal career opportunity cost.
+- **WHEN:** When raising or investing in a traditional Entrepreneurship Through Acquisition (ETA) search fund targeting a single lower-middle-market acquisition.
+- **WHY:** Aggregate asset-class returns are heavily skewed by an 11% right-tail cohort generating >10x MOIC; at the individual fund level, over one-third fail to buy anything (losing 100% of search capital) and nearly one-third of closed acquisitions lose money.
+- **PROOF:** 2024 Stanford Search Fund Study (US/Canada search funds since 1984 through Dec 2023): despite 35.1% aggregate pre-tax IRR and 4.5x MOIC, 37% of concluded search funds never acquire a company, 31% of acquisitions result in a loss (~66% partial loss, ~34% total 0x wipeout), and 27% of positive exits return only 1x-2x. ([source](https://www.gsb.stanford.edu/faculty-research/case-studies/2024-search-fund-study))
+
+### `VC-174` — digital_media_spac_redemption_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER finance binding cash-and-stock media M&A commitments with unhedged SPAC trust proceeds exposed to pre-close public shareholder redemptions.
+- **WHEN:** Using a SPAC merger without minimum-cash closing conditions or backstop equity to fund digital media rollups and debt service.
+- **WHY:** Public SPAC holders retain a risk-free pre-close cash redemption put; when sentiment turns, 90%+ redemptions drain acquisition cash while leaving the merged publisher saddled with fixed M&A consideration, convertible debt, and goodwill impairments.
+- **PROOF:** In December 2021, 94% of BuzzFeed's SPAC investors redeemed their shares, delivering only $16M of an expected $287.5M trust while closing the ~$300M Complex Networks acquisition—which BuzzFeed later divested in 2024 for $108.6M cash to retire debt and cut 16% of staff (Morning Brew; Investing.com). ([source](https://www.morningbrew.com/stories/2021/12/05/buzzfeed-goes-public-via-spac-after-heavy-investor-withdrawals))
+
 ### `VC-004` — Bridge Financing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT evaluate a bridge loan on its headline interest rate alone while ignoring upfront points, short-window cost amortization, fees, and lender equity sweeteners.
 - **WHEN:** Short-term interim debt spanning 2 weeks to 3 years pending larger permanent or next-stage financing.
@@ -359,7 +407,7 @@
 - **WHY:** Because specialized lenders offset elevated default risk from cash-negative, collateral-light borrowers by attaching equity purchase warrants to the debt, exercising those warrants dilutes existing founders and equity investors.
 - **PROOF:** Specialized banks and non-bank venture debt lenders frequently pair loans to cash-negative, low-collateral startups with warrants (rights to purchase equity) to compensate for higher default risk. ([source](https://en.wikipedia.org/wiki/Venture_debt))
 
-## Tier A — Empirical Failure Modes & Postmortems (45)
+## Tier A — Empirical Failure Modes & Postmortems (46)
 
 ### `VC-089` — ma_acquisition_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume M&A creates net market value just because target shareholders earn a ~20% announcement-day windfall.
@@ -600,6 +648,12 @@
 - **WHEN:** During commercial and operational due diligence on a founder-operated business before committing to final purchase terms.
 - **WHY:** Undocumented tribal knowledge, undocumented processes, subcontractor bottlenecks, and hidden capacity ceilings cause operations to stall immediately when the owner steps back or fail catastrophically when post-acquisition growth initiatives increase volume.
 - **PROOF:** Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): states his operational DD bar is testing key-person risk, procedures, subcontractors, and capacity constraints against 'if I remove the owner tomorrow, what actually happens?' and 'what breaks if volume doubles?'. ([source](https://www.youtube.com/watch?v=zuR5e4oE1I4))
+
+### `VC-173` — rbf_duration_extension_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mismatch open-ended e-commerce revenue-share advances against rigid fixed-maturity institutional warehouse debt covenants assuming stable seasonal GMV
+- **WHEN:** Operating Revenue-Based Financing (RBF) platforms advancing capital to D2C e-commerce merchants during ad-ROAS or GMV contractions
+- **WHY:** Because true revenue-share repayments scale down with merchant sales, a macro or ad-efficiency drop in merchant GMV automatically extends asset duration and slows cash collections back to the fintech. When financed via rigid institutional debt facilities expecting predictable amortization, duration extension creates a severe asset-liability squeeze that forces geographic wind-downs and distressed recapitalization.
+- **PROOF:** E-commerce RBF unicorn Clearco was forced to wind down international markets, restructure leadership, and execute a Series D recapitalization alongside asset-backed facilities (Pollen Street Capital and Macquarie) after e-commerce revenue volatility strained its funding stack. ([source](https://thelogic.co/news/clearco-raises-us60m-and-secures-new-financing-in-bid-to-recover-from-tumult/))
 
 ### `VC-112` — founder_office_hours_scheduling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT scatter office hours or external appointments across the workday instead of clustering them strictly at the end of the day.

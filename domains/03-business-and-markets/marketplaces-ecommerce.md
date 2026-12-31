@@ -1,9 +1,9 @@
-# E-Commerce & Marketplaces (`73` distilled walls · `9` Diamond S3)
+# E-Commerce & Marketplaces (`100` distilled walls · `16` Diamond S3)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (20)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
 
 ### `MKTPL-001` — ad_tech_auctions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use a standard VCG auction when selling complementary goods or hybrid ad slots if competitive revenue is required.
@@ -46,6 +46,42 @@
 - **WHEN:** A partnership hires an external or separate individual (even a partner's relative) to maintain partnership accounting records and that bookkeeper commits deceptive accounting acts.
 - **WHY:** Unlike a co-partner's internal diversion of jobs, deceptive record-keeping by a hired accountant providing accounting services to the partnership occurs 'in or affecting commerce,' sustaining UDTPA treble damages against the accountant even when trebling against the co-partner is reversed.
 - **PROOF:** White v. Thompson, 676 S.E.2d 104 (N.C. Ct. App. May 5, 2009) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKTPL-102` — contractor_control_paradox (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER impose standardized uniforms, mandatory scripts, fixed schedules, or rate controls on 1099 marketplace supply to fix quality or curb leakage.
+- **WHEN:** On-demand labor marketplaces structured around independent-contractor (1099) unit economics in jurisdictions enforcing control or ABC tests.
+- **WHY:** Operational standardization meant to protect brand quality legally constitutes employer control, triggering W-2 reclassification lawsuits that retroactively impose minimum wage, overtime, payroll taxes, and workers' compensation onto thin commission spreads.
+- **PROOF:** In May 2023, Handy Technologies agreed to a $6M settlement with the San Francisco and Los Angeles District Attorneys—including $4.8M in restitution for roughly 25,000 workers—over California AB 5 misclassification allegations, forcing operational changes to grant workers control over rates and terms. ([source](https://www.staffingindustry.com/news/global-daily-news/handy-pay-6-million-settle-ic-misclassification-case-brought-san-francisco))
+
+### `MKTPL-107` — prepaid_voucher_expiration_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on aggressive expiration "breakage" in prepaid marketplace vouchers or credit bundles without auditing federal EFTA gift-card and state escheatment laws.
+- **WHEN:** Daily-deal, subscription-credit, or prepaid service marketplaces modeling unredeemed customer balances as high-margin breakage revenue.
+- **WHY:** Short expiration clocks and fine-print redemption traps violate EFTA gift-card protections and state consumer statutes, converting anticipated breakage profits into class-action settlement liabilities.
+- **PROOF:** Groupon faced major class-action litigation and state-level settlements over rigid voucher expiration windows, restrictive fine print, and federal Electronic Fund Transfer Act (EFTA) / gift-card compliance. ([source](https://www.hinchnewman.com/internet-law-blog/2012/04/groupon-reaches-preliminary-settlement-of-consumer-protection-law-allegations/))
+
+### `MKTPL-117` — amazon_bsa_section3_freeze (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER source Amazon FBA inventory via retail arbitrage or unverified liquidators expecting 90-day fund release after suspension
+- **WHEN:** When operating an Amazon third-party seller account under the Business Solutions Agreement (BSA)
+- **WHY:** Under BSA Section 3, Amazon can unilaterally suspend an account, strip the Buy Box, freeze payouts, and threaten FBA inventory disposal upon an authenticity or IP complaint. Seller Performance rejects retail receipts or liquidator invoices lacking traceable B2B chain of custody to the brand owner, and waiting 90 days does not auto-release funds—Amazon issues final denials keeping balances indefinitely unless challenged via Section 20 AAA binding arbitration.
+- **PROOF:** Amazon BSA Section 3 and Section 20 legal postmortems document indefinite payout freezes, FBA inventory disposal deadlines, and automated Seller Central POA rejections when invoices lack direct brand-owner chain of custody, requiring pre-arbitration demand letters or AAA arbitration to recover withheld proceeds. ([source](https://ecom.law/amazon-section-3-deactivation/))
+
+### `MKTPL-120` — vamp_dispute_ratio_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on winning chargeback representment to keep your subscription merchant account safe from card-network monitoring termination
+- **WHEN:** Operating card-not-present recurring physical subscriptions or free-to-paid trial conversions above 1,500 monthly transactions
+- **WHY:** Cardholders who forget trial conversions or face friction canceling trigger TC40 fraud reports and TC15 disputes; because both stay permanently in the VAMP numerator even when representment succeeds, breaching 1.5% incurs acquirer fines and processing termination unless deflected pre-dispute.
+- **PROOF:** Under the Visa Acquirer Monitoring Program (VAMP), the dispute ratio is (TC40 fraud reports + TC15 disputes) / TC05 settled CNP transactions with an excessive threshold lowered from 2.2% to 1.5% (1,500+ monthly cases); winning a representment recovers funds but does NOT remove the dispute from the VAMP ratio. ([source](https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf))
+
+### `MKTPL-124` — ping_tree_adverse_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER cascade rejected Tier-1 cherry-picked leads down a blind ping-tree waterfall to lower-tier or shared-lead buyers without dynamic bid-floor repricing
+- **WHEN:** When operating a real-time ping/post lead marketplace where top buyers filter on high-intent credit, geo, or underwriting attributes
+- **WHY:** Tier-1 buyers extract all high-intent prospects during the ping phase, leaving downstream waterfall buyers with adversely selected low-credit or unresponsive remnants; lower-tier conversion rates collapse toward zero, triggering aggressive buyer cap cuts and elevated refund/return claims
+- **PROOF:** In shared-lead ping trees distributed to 3-4 buyers, buyers #2-#4 face near-zero conversion rates unless buyer #1 fails to connect within 5 minutes, causing lower tiers to inflate return/dispute rates and cut price floors ([source](https://data-pix.com/how-ping-tree-systems-maximize-lead-revenue/))
+
+### `MKTPL-125` — checkout_extension_attribution_hijack (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on unmodified last-click affiliate network attribution in high-coupon consumer or SaaS verticals where browser extensions intercept the checkout funnel
+- **WHEN:** When content creators, SEO review publishers, or advertisers pay commissions via last-click affiliate networks (Impact, CJ, Awin, Rakuten)
+- **WHY:** Coupon browser extensions trigger at the payment gateway and overwrite existing affiliate tracking cookies milliseconds before purchase completion, siphoning 100% of upper-funnel publisher commissions for zero incremental demand while inflating merchant CAC
+- **PROOF:** In re PayPal Honey Browser Extension Litigation alleges PayPal Honey operated as a "Trojan horse" at checkout, swapping creator affiliate links with its own partner ID to capture last-click commissions ([source](https://www.courthousenews.com/paypal-unlikely-to-dodge-class-action-from-influencers-over-lost-commissions/))
 
 ### `MKTPL-054` — ipo_regulatory_disclosure (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT bring a Section 10(b) or Rule 10b-5 IPO omission claim solely over an undisclosed foreign agency meeting when substantive risks are disclosed.
@@ -119,13 +155,67 @@
 - **WHY:** Because the honored letter of credit leaves the buyer-trader no commercially reasonable alternative other than retaining and reselling the late shipment to mitigate loss, New York's highest court holds that such forced retention does not negate the buyer's prior valid exercise of UCC 2-712 cover.
 - **PROOF:** Fertico Belgium S. A. v. Phosphate Chemicals Export Ass'n (N.Y. Ct. App. June 9, 1987) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `MKTPL-103` — supply_side_multihoming (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite winner-take-all marketplace moats or unilateral fee increases when supply can run competing apps simultaneously at near-zero switching cost.
+- **WHEN:** Two-sided mobility, food-delivery, or gig marketplaces where drivers, couriers, and merchants hold non-exclusive capacity across competing apps.
+- **WHY:** Multi-homing lets supply route each marginal hour or order to whichever platform offers the best incentive or lowest commission that week, breaking network lock-in and converting expected monopoly pricing power into ongoing fee competition.
+- **PROOF:** SEC Form 10-K/20-F risk disclosures for Uber, Grab, and DoorDash explicitly warn that low switching costs and multi-homing drivers or merchants compress supply counts, degrade localized network density, and prevent unilateral pricing power. ([source](https://resources.rework.com/libraries/marketplace-growth/marketplace-multi-tenanting))
+
+### `MKTPL-104` — p2p_insurance_claims_volatility (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model P2P rental marketplace insurance and trip-support expenses as predictable SaaS percentages without budgeting for loss severity and reinsurance spikes.
+- **WHEN:** Peer-to-peer vehicle or equipment rental marketplaces assuming third-party liability, physical damage protection, and roadside claims handling.
+- **WHY:** Adverse loss trends, catastrophic accidents, and fraudulent claims scale faster than fee revenue and trigger higher carrier deductibles or reinsurance premiums, eroding contribution margin even as gross bookings grow.
+- **PROOF:** SEC 10-K/S-1 risk disclosures for peer-to-peer car-sharing marketplaces disclose that auto liability, physical damage, and trip-support claims constitute one of the largest variable cost centers, where unexpected claims severity, fraud, or inadequate reserves directly compress operating margins. ([source](https://www.sec.gov/Archives/edgar/data/1839608/000095017024057835/getr-20240331.htm))
+
+### `MKTPL-111` — marketplace_concentration_dis_synergy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model Amazon FBA roll-up corporate shared services as a positive synergy over 85%-90% single-marketplace revenue
+- **WHEN:** When rolling up niche third-party Amazon brands into a centrally staffed corporate holding company
+- **WHY:** Owner-operators run lean FBA brands with minimal executive salary and tight SKU attention. Replacing them with centralized corporate SG&A, M&A/professional fees, and multi-brand supply-chain layers raises fixed overhead just as Amazon doubles CPC ad prices and hikes FBA fees, turning solo-profitable brands cash-negative inside an 85%-92% Amazon-concentrated portfolio.
+- **PROOF:** Thrasio derived 85%-90% of revenue from Amazon across 200+ brands before its Feb 2024 Chapter 11 filing; publicly traded Aterian's SEC Form 10-K reports ~88%-92% of net revenue concentrated on Amazon, while Perch (sold to Razor Group in Mar 2024) and Berlin Brands Group (taken over by lender HPS in 2024) underwent distressed restructurings. ([source](https://www.sec.gov/Archives/edgar/data/1757715/000143774924008398/ater20231231_10k.htm))
+
+### `MKTPL-113` — payment_processor_rolling_reserve (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale paid ad volume 4x+ on a single aggregated gateway like Shopify Payments or Stripe without a 10%-30% cash buffer
+- **WHEN:** When a DTC store experiences a sudden 60-day order surge (e.g., viral TikTok/Meta scale) on a single payment aggregator
+- **WHY:** Aggregators underwrite fulfillment/chargeback liability rather than growth and face Visa VAMP portfolio caps (50-70 bps across their merchant pool; 1.5% merchant excessive threshold counting both TC40 fraud warnings and TC15 disputes). A sudden 4x-5x order spike triggers automated 10%-30% 90-180 day rolling reserves or payout pauses, starving inventory and ad cash while profitable on paper.
+- **PROOF:** Visa tightened VAMP's excessive merchant threshold from 2.2% to 1.5% (aggregating TC40 fraud warnings and TC15 disputes at 1,500+ monthly items) and monitors acquirer portfolios at 50-70 bps; DTC postmortems document Shopify Payments/Stripe imposing unannounced 10%-30% 90-180 day rolling reserves or payout freezes after 4x order surges. ([source](https://www.shadea.io/blog/best-high-risk-payment-processors-ecommerce))
+
+### `MKTPL-121` — hybrid_box_ecommerce_cannibalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER launch an uncurated direct-buy e-commerce storefront inside a curated subscription box business to chase incremental TAM
+- **WHEN:** Operating a scheduled, inventory-aggregated curated box model with multi-size SKU assortments
+- **WHY:** Scheduled boxes succeed because demand is pre-batched and stylists substitute across available inventory; an open direct-buy storefront exposes raw SKU-size stockouts, recruits volatile single-item shoppers with lower LTV, and creates inventory mismatches that force gross-margin-destroying clearance markdowns.
+- **PROOF:** Stitch Fix's 2021 Freestyle direct-buy rollout blurred its curated styling positioning, disrupted scheduled fulfillment-center inventory forecasting, skewed acquisition toward higher-churn non-Fix shoppers, and preceded an active-client decline from >3.8-4.0M peak to ~2.27M. ([source](https://s21.q4cdn.com/158972969/files/doc_financials/2023/q4/0001576942-23-000114.pdf))
+
+### `MKTPL-122` — card_network_trial_notice_compliance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER convert a trial subscription without sending a pre-billing reminder 3 to 7 days prior and passing automated MCC 5968 web checks
+- **WHEN:** Operating trial-to-paid subscription boxes or continuity billing classified under Merchant Category Code 5968
+- **WHY:** Card schemes actively crawl merchant checkout and cancellation pages and audit pre-conversion notifications; missing the 7-day reminder or hiding online cancellation triggers direct scheme fines per infraction lifecycle and dispute reason-code losses.
+- **PROOF:** Visa mandates a reminder email/SMS >=7 days before a free trial ends (Mastercard requires 3-7 days on >=7-day trials), online click-to-cancel parity, and runs automated web-crawling audits on MCC 5968 continuity merchants with scheme fines up to $50,000 (Visa) and $20,000+ (Mastercard). ([source](https://baremetrics.com/blog/card-network-rules-subscriptions))
+
+### `MKTPL-127` — speculative_ticketing_fulfillment_default (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit unverified brokers to list unowned speculative tickets on a secondary exchange without full replacement-cost collateralization
+- **WHEN:** Operating a secondary ticket marketplace with buyer-guarantee policies and high-volume professional broker supply
+- **WHY:** Speculative listings act as uncollateralized short positions on scarce live inventory; when primary allocations tighten or prices surge before the event, brokers fail to deliver, transferring the entire spot replacement premium or chargeback cost onto the marketplace's balance sheet.
+- **PROOF:** CBC and SEC S-1/10-K analyses of StubHub and Vivid Seats document that speculative brokers list tickets they do not yet own and default when high-demand event supply tightens, forcing marketplaces to buy inflated replacement tickets or absorb refunds and chargebacks netted against revenue. ([source](https://www.cbc.ca/news/investigates/stubhub-marketplace-mass-scalper-sec-filings-9.7265230))
+
+### `MKTPL-128` — secondary_ticketing_broker_concentration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite a secondary ticketing marketplace's unit economics as fragmented peer-to-peer retail when professional brokers control inventory liquidity
+- **WHEN:** Forecasting take-rate durability and acquisition costs on a live-event resale exchange
+- **WHY:** Unlike casual fan sellers, industrial brokers multi-home across exchanges, demand fee rebates, and instantly pull supply if primary box offices restrict ticket transfers or if a rival cuts seller commissions—compressing take rates and breaking P2P network-effect assumptions.
+- **PROOF:** Vivid Seats' Form 10-K ($2.7B-$3.9B GOV) and StubHub's S-1 ($8.7B GMS, ~20.4% blended take rate) explicitly warn that a concentrated cohort of professional brokers drives substantial inventory volume, creating acute supplier-concentration risk. ([source](https://www.sec.gov/Archives/edgar/data/1856031/000119312526103023/seat-20251231.htm))
+
 ### `MKTPL-005` — platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER conflate demand-side network effects with supply-side economies of scale when modeling platform unit economics or competitive moats.
 - **WHEN:** Strategic modeling and pricing analysis of information and communication technology platforms versus traditional manufacturing businesses.
 - **WHY:** Economies of scale cut the supplier's average production cost with volume, whereas network effects raise customer utility and willingness to pay as compatible user count grows; confusing the two misallocates capital between cost reduction and user-network expansion.
 - **PROOF:** Economic distinction between network externalities (demand-side willingness-to-pay growth) and economies of scale (supply-side average production cost decline in manufacturing). ([source](https://en.wikipedia.org/wiki/Network_effect))
 
-## Tier A — Empirical Failure Modes & Postmortems (48)
+## Tier A — Empirical Failure Modes & Postmortems (61)
+
+### `MKTPL-115` — fba_aged_fifo_surcharge_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume replenishing fresh FBA stock resets inventory aging or ignore the 271-day FIFO surcharge cliff
+- **WHEN:** When carrying slow-moving or seasonal SKUs in Amazon FBA warehouses past 181 days of supply
+- **WHY:** Amazon calculates inventory age via network-wide First-In, First-Out (FIFO) rather than batch tracking and snapshots balances on the 15th. Aged Inventory Surcharges escalate from $0.50-$1.50/cu ft (181-270 days) to a cliff of $5.45+/cu ft at 271 days and $7.00-$7.90+/cu ft at 366+ days, stacking simultaneously atop monthly storage and >22-week Storage Utilization Surcharges.
+- **PROOF:** Amazon FBA aged inventory schedules assess monthly FIFO-based surcharges on the 15th climbing from $0.50-$1.50/cu ft (181-270 days) to $5.45+/cu ft (271+ days) and $7.00-$7.90+/cu ft (366+ days), stacking with Storage Utilization Surcharges triggered above 22 weeks of inventory. ([source](https://sellercentral.amazon.com/help/hub/reference/external/GJQNPA23YWVA4SBD))
 
 ### `MKTPL-079` — cold_start_ad_simulation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT stuff rich, high-dimensional persona attributes into LLM user simulations when forecasting cold-start e-commerce ad performance.
@@ -283,6 +373,54 @@
 - **WHY:** Forcing yourself to become a full-time video ad creator burns massive time while producing weaker scroll-stoppers and lower watch time than creators who already rose to the top of their niche by mastering short-form attention.
 - **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') warns advertisers not to re-engineer their lives into becoming video ad creators and notes he has seen identical offers jump from 2x ROAS to 6x ROAS simply by switching to an influencer-created ad. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
 
+### `MKTPL-105` — rental_supply_utilization_floor (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expand rental supply inventory in a local market faster than booking demand can sustain asset owners' break-even utilization floor.
+- **WHEN:** Peer-to-peer rental marketplaces (cars, equipment, spaces) where supply-side hosts carry fixed monthly loan, insurance, and depreciation payments.
+- **WHY:** Oversupplying hosts dilutes bookings per vehicle below the monthly utilization threshold needed to cover fixed ownership costs, prompting mass host departures that collapse local selection.
+- **PROOF:** Car-sharing unit-economics benchmarks show P2P vehicle hosts typically need a 15%-20% minimum monthly utilization rate to cover depreciation, financing, and platform fees before churning off the network. ([source](https://ideacrystal.com/en/is-it-profitable/turo-still))
+
+### `MKTPL-106` — negative_network_effects_congestion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale marketplace supply count or lower listing vetting once initial liquidity is reached without throttling spatial congestion and low-signal catalog pollution.
+- **WHEN:** Dense two-sided marketplaces transitioning from cold-start scarcity into mature urban congestion or high-volume catalog saturation.
+- **WHY:** Beyond optimal density, additional supply creates negative same-side competition and cross-side search pollution—cutting supplier utilization, crowding out authentic quality, and increasing buyer filtering friction.
+- **PROOF:** NFX's marketplace network-effects analysis documents how Uber's spatial driver oversupply lowers per-driver earnings and worsens urban congestion while Etsy's lowered seller barriers flooded search with mass-produced dropshipped noise that degraded buyer discovery. ([source](https://www.nfx.com/post/network-effects-bible))
+
+### `MKTPL-109` — psp_token_lock_in_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT lock recurring subscriber payment tokens inside a single payment processor or acquirer vault without multi-acquirer token portability
+- **WHEN:** Scaling subscription businesses processing cross-border or high-volume recurring charges through a single PSP or tier-2 acquiring bank
+- **WHY:** If an acquiring bank fails, freezes reserves, or spikes false declines on cross-border renewals, non-portable PSP tokens force a full re-collection of card credentials from passive subscribers—triggering mass involuntary churn overnight.
+- **PROOF:** Solidgate involuntary churn & payments analysis: single-provider tokens cannot be migrated without forcing subscribers to re-enter card data; when one of Zeely's tier-2 banks closed, holding provider-agnostic network tokens enabled transferring recurring billing to new acquirers with near-zero subscriber loss. ([source](https://solidgate.com/blog/involuntary-churn/))
+
+### `MKTPL-110` — marketplace_instructor_revshare_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT cut creator revenue-share pools repeatedly in a consumption-minute subscription marketplace without triggering content bloat and top-instructor defection.
+- **WHEN:** Transitioning a two-sided course marketplace from direct per-course splits toward B2B/B2C flat-rate subscription bundles.
+- **WHY:** Paying creators pro-rata by watch minutes out of a shrinking pool (down to 15%) reduces effective hourly earnings for concise expert courses, incentivizing padded runtime and driving elite practitioners onto independent high-ticket cohort platforms—degrading the catalog driving enterprise renewals.
+- **PROOF:** Udemy stepped down its Udemy Business and Personal Plan instructor revenue pool from 20% (Jan 2024) to 17.5% (Jan 2025) to 15% (Jan 2026) while executing ~10% layoffs in 2023 and a ~20% restructuring cut in late 2024. ([source](https://teach.udemy.com/enabling-investment-subscription-terms-update/))
+
+### `MKTPL-112` — rbf_mca_stacking_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT fund ongoing operating burn or long-payback ad spend with daily-sweep Revenue-Based Financing or Shopify Capital
+- **WHEN:** When a DTC brand uses factor-rate merchant cash advances (e.g., 10% daily/weekly GMV sweeps) outside short seasonal inventory peaks
+- **WHY:** RBF carries fixed factor fees (e.g., $115k repaid on $100k) yielding 30%-60%+ effective APRs via top-line GMV sweeps. When CAC rises or growth stalls, trailing-revenue underwriting cuts new advance limits right when cash is tight, while the fixed gross-revenue sweep drains cash ahead of fixed payroll and overhead—forcing brands to stack multiple RBF lines in a liquidity pyramid until default.
+- **PROOF:** DTC credit-crunch postmortems show Wayflyer and Clearco cohort-based RBF models suffered portfolio defaults when payback periods blew out from 60-90 days to 12+ months post-iOS 14.5, and brands stacking 10% daily/weekly GMV sweep advances at 30%-60% effective APRs starved fixed payroll and overhead. ([source](https://www.letstalkshop.com/blog/dtc-customer-acquisition-cost-benchmarks))
+
+### `MKTPL-119` — brand_registry_buybox_warfare (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT list genuine branded SKUs on Amazon without direct brand-owner authorization letters or Brand Registry gating
+- **WHEN:** When selling third-party branded goods on shared Amazon ASINs or launching a private-label brand without Brand Registry
+- **WHY:** Rights holders weaponize Amazon Brand Registry to file counterfeit or IP takedowns against unauthorized resellers even when inventory is 100% authentic, instantly suppressing the Buy Box and freezing funds. Conversely, unprotected private-label brands lose Buy Box share to unauthorized resellers and liquidators undercutting price.
+- **PROOF:** Amazon Seller Central enforcement analyses show genuine wholesale/retail-sourced goods are routinely deactivated via Brand Registry counterfeit complaints when sellers lack direct brand-owner chain-of-custody letters, instantly stripping the Buy Box to competitors. ([source](https://www.blfmiami.com/ecommerce-amazon-ebay-litigation/))
+
+### `MKTPL-123` — low_aov_parcel_floor_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lock a physical subscription box into a sub-$15 fixed price point with heavy liquids or brand-donated samples
+- **WHEN:** Pricing curated discovery boxes under $15/month with fixed residential parcel delivery and third-party supplier samples
+- **WHY:** Residential parcel postage and pick-pack labor carry hard dollar floors regardless of low basket value, so carrier rate hikes erase contribution margin while brand suppliers disintermediate the box once DTC ad channels mature.
+- **PROOF:** Birchbox peaked near a $485M valuation on a $10/month sample box before parcel/fulfillment inflation on heavy liquids and brands going DTC crushed contribution margins; it sold to FemTec for $45M (2021), halted shipments owing ~$2M to ex-CEO Katia Beauchamp, and was sold via creditors to Retention Brands in 2023. ([source](https://beautymatter.com/articles/birchbox-acquired-by-femtec-health-in-45-million-deal))
+
+### `MKTPL-126` — merchant_unilateral_rate_cuts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite multi-year SEO content capex against an affiliate program whose TOS allows unilateral, immediate commission-rate slashes without notice
+- **WHEN:** When investing upfront capital in product testing and long-form SEO content tied to a dominant marketplace's affiliate program
+- **WHY:** Once organic buyer intent routes through the aggregator, the monopoly merchant captures the demand surplus during demand surges or margin squeezes by cutting payout tiers 50-65% overnight, destroying content ROI retroactively
+- **PROOF:** In April 2020 during surging pandemic e-commerce demand, Amazon Associates unilaterally slashed affiliate commissions from 8% down to 3% on furniture/home improvement/pets, 6% to 3% on beauty/industrial, and down to 1% on grocery ([source](https://martech.org/big-amazon-affiliate-commission-rate-cuts-among-latest-program-changes/))
+
 ### `MKTPL-086` — emerging_market_cold_start_llm (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER fine-tune cold-start multilingual LLM relevance matchers directly on raw emerging-market labels in a single pass without self-distillation filtering.
 - **WHEN:** When deploying relevance matching into a new emerging e-commerce market where labeled training data is scarce and contains annotation errors.
@@ -312,6 +450,30 @@
 - **WHEN:** Specifying deliverables for an influencer or creator producing video ad assets for your Meta creative testing campaign.
 - **WHY:** Ordering only one hook ties your entire creator budget to a single first-three-seconds bet; requiring 10 hooks lets you remix and test multiple scroll-stoppers against the same body video, stretching your budget and dramatically raising hit rate.
 - **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business') calls asking creators to hooks the highest-leverage tactic almost nobody uses to stretch creator budgets and multiply winning ad odds. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
+
+### `MKTPL-108` — skip_cycle_recovery_collapse (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT skip a failed recurring order and defer collection until the next scheduled billing cycle instead of running in-cycle retries
+- **WHEN:** Consumable or physical-goods D2C subscriptions where operators skip a failed shipment and wait for the following billing date
+- **WHY:** Deferring collection to the next cycle breaks habit continuity and lets temporary insufficient-funds or card-reissue windows expire uncollected, cutting recovery rates by two-thirds compared with persistent in-cycle retry schedules.
+- **PROOF:** YOCTO 2026 benchmark: typical recurring stores recover 42% of failed payments (55%–73% at top stores) via in-cycle retries, but skipping the failed order and retrying at the next renewal drops recovery to 14% (24%–61% at top stores), while retries after attempt 8 still win back 4%–8%. ([source](https://yocto.agency/involuntary-churn-benchmarks/))
+
+### `MKTPL-114` — fba_28day_inventory_corridor (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT run just-in-time Amazon FBA replenishment below 28 days of available supply or ignore check-in lag in reorder points
+- **WHEN:** When fulfilling standard-size or bulky SKUs via Amazon FBA subject to Inbound Placement and Low-Inventory-Level fees
+- **WHY:** Amazon penalizes both ends of fulfillment: shipping to a single hub incurs per-unit Inbound Placement Fees, while dropping below 28 days of historical supply triggers a standalone $0.32-$1.11+/unit Low-Inventory-Level Fee on every shipped unit. Because ocean transit and fulfillment-center dock queues do not count as available stock, lean JIT replenishment bleeds per-unit penalties on every sale during dock delays.
+- **PROOF:** Amazon FBA fee rules enforce a 28-day historical days-of-supply threshold triggering ~$0.32 to $1.11+ per-unit Low-Inventory-Level penalties alongside Inbound Placement Service Fees on minimal shipment splits, while excluding in-transit and dock-queued units from available inventory. ([source](https://www.prepvia.com/blogs/amazon-low-inventory-level-fee-explained))
+
+### `MKTPL-116` — fba_commingled_counterfeit_trap (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT ship manufacturer-barcode (commingled) FBA inventory or skip monthly FBA Inventory Ledger audits
+- **WHEN:** When selling multi-reseller UPCs on Amazon FBA or reconciling inbound FBA shipments
+- **WHY:** Commingling pools identical UPC units across unrelated sellers in shared warehouse bins; if a bad actor injects counterfeit or expired units, Amazon ships their unit to your buyer and hits your account with Authenticity Complaints and suspension. Separately, inbound receiving glitches can inject invisible phantom units onto your ledger that stay hidden from normal dashboards while quietly accruing monthly and aged storage fees.
+- **PROOF:** Amazon terminated its commingled stickerless inventory program in favor of FNSKU tracking after authentic sellers suffered Authenticity suspensions from pooled counterfeits, and Seller Forums document receiving glitches creating invisible phantom units that accrued ongoing monthly and aged storage fees. ([source](https://sellercentral.amazon.com/seller-forums/discussions/t/841fb404-3018-4e0f-a009-6b32ec5a67c3))
+
+### `MKTPL-118` — amazon_related_account_blacklist (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER open a second or replacement Amazon seller account while an existing account is under Section 3 suspension or review
+- **WHEN:** When an Amazon seller account faces a Section 3 deactivation, IP hold, or verification lock
+- **WHY:** Amazon's automated entity-graph links banking, tax IDs, addresses, and device/IP fingerprints across storefronts. Creating a replacement account to bypass a frozen Buy Box or withheld balance triggers immediate related-account enforcement, turning a recoverable supply-chain dispute into permanent platform blacklisting.
+- **PROOF:** Amazon BSA compliance postmortems and e-commerce counsel playbooks confirm opening a related account during an active Section 3 dispute violates multiple-accounts policy and triggers permanent blacklisting across both entities. ([source](https://stockmanporopat.com/amazon-seller-attorney/funds))
 
 ### `MKTPL-007` — b2b_distribution_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER invoice a wholesale distributor above the supplier-set end-user price without an automated price-protection credit or rebate mechanism.

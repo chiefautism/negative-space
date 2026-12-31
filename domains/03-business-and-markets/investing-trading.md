@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`111` distilled walls · `21` Diamond S3)
+# Investing, Trading & Financial Risk (`119` distilled walls · `24` Diamond S3)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `FIN-002` — backtest_overfitting_mean_reversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
@@ -88,6 +88,24 @@
 - **WHEN:** Structuring or pricing a multi-day energy option when an aggregate total volume limit is added alongside a daily maximum volume cap
 - **WHY:** Without an aggregate cap each gas day is a standalone independent option, whereas adding an overall total volume limit couples exercise decisions across days and fundamentally alters the contract's payoff structure and valuation.
 - **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") warns on Northstar Energy's 500 MWh/day NBP contract that having no total volume limits yields an independent daily-choice base case, whereas adding an overall cap changes the contract completely. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-159` — durbin_interchange_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT build a free-checking neobank whose contribution margin depends on exempt debit interchange without contractual balance-sheet caps keeping the issuer under $10B in assets.
+- **WHEN:** Operating a debit-interchange-driven neobank via a small sponsor bank or acquiring a charter as total deposits approach $10 billion.
+- **WHY:** Under Dodd-Frank's Durbin Amendment (Reg II), crossing $10B in consolidated bank assets abruptly cuts debit swipe fees from uncapped ~1%–2% market rates to a statutory cap of $0.21 + 5 bps (+ $0.01 fraud), destroying most gross payment yield overnight while fixed compliance and servicing costs remain.
+- **PROOF:** In September 2026, Chime announced a $590M cash acquisition of sponsor Stride Bank while explicitly stating it will manage combined assets below the $10B Durbin threshold to protect its debit interchange revenue engine. ([source](https://fintechmagazine.com/news/chime-acquires-stride-bank-to-scale-ai-native-banking))
+
+### `FIN-163` — custody_rehypothecation_unsecured_creditors (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER include title-transfer or rehypothecation clauses in Terms of Use if depositors expect bankruptcy-remote custody
+- **WHEN:** When a centralized crypto custodian's user agreement grants the platform legal title or broad rights to lend, pledge, or commingle assets
+- **WHY:** In U.S. bankruptcy proceedings, contractual title transfer pulls deposited coins into the corporate bankruptcy estate rather than preserving bailed customer ownership. Depositors lose in-kind asset claims and fall behind secured creditors and administrative fees into the general unsecured creditor pool.
+- **PROOF:** Coinbase's SEC Form 10-K explicitly warns that custodially held crypto assets may be considered property of a bankruptcy estate, which could leave customers treated as general unsecured creditors—mirroring Judge Martin Glenn's Celsius Earn ruling. ([source](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001679788/823624fc-6ca2-437f-bc35-1f30db3e727d.pdf))
+
+### `FIN-166` — smb_bank_graduation_adverse_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER project long-term SMB lender unit economics from static early-vintage loss curves without modeling prime-borrower graduation to deposit-funded banks and SBA lenders
+- **WHEN:** Scaling high-cost non-bank digital SMB lending in markets where deposit-funded commercial banks and subsidized SBA programs serve prime borrowers
+- **WHY:** Creditworthy SMBs use expensive fintech credit only briefly until establishing bankable operating history, then refinance ("graduate") into low-cost bank or SBA loans. Repeat borrowers disproportionately skew toward deteriorating credits rejected by banks, while raising interest rates to offset rising losses accelerates prime-borrower exit (Stiglitz-Weiss adverse selection), collapsing LTV-to-CAC ratios.
+- **PROOF:** Funding Circle exited the US market in June 2024—selling its US unit to iBusiness Funding for ~£33M and surrendering its SBA SBLC license—after group pre-tax losses widened to £33.2M in 2023 amid heavy US cash burn against incumbent bank and SBA competition. ([source](https://businesscloud.co.uk/news/funding-circle-disposes-of-loss-making-us-business/))
 
 ### `FIN-051` — trading_desk_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER promote or move a middle-office compliance employee onto an active front-office derivatives trading desk without independent, tamper-proof oversight and strict control separation.
@@ -299,6 +317,30 @@
 - **WHY:** Excluding delisted, bankrupt, or acquired companies removes the worst left-tail losers from the historical sample, artificially inflating returns and win rates compared to trading the actual point-in-time universe.
 - **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') highlighting survivorship bias—stock lists containing only surviving companies—as one of the three classic backtest killers. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
 
+### `FIN-160` — bnpl_phantom_debt_stacking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on traditional credit-bureau DTI and delinquency scores to price BNPL underwriting when borrowers stack unreported installment loans across rival apps.
+- **WHEN:** Underwriting point-of-sale BNPL or subprime unsecured loans while Pay-in-4 obligations remain absent from major credit bureau files.
+- **WHY:** Each lender is blind to concurrent off-bureau "phantom debt" owed to competitors; cash-constrained borrowers stack multiple apps for essentials, and when macro rates or living costs rise, simultaneous auto-debits fail in a nonlinear default cascade uncaptured by single-lender scorecards.
+- **PROOF:** A CFPB study across Affirm, Klarna, Afterpay, Sezzle, Zip, and PayPal found ~63% of BNPL borrowers held multiple simultaneous loans during the year and one-third stacked across multiple providers concurrently while carrying higher credit-card debt. ([source](https://files.consumerfinance.gov/f/documents/cfpb_BNPL_Report_2025_01.pdf))
+
+### `FIN-162` — exchange_proof_of_reserves_omissions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on or market a point-in-time Merkle-tree Proof of Reserves snapshot as proof of exchange solvency
+- **WHEN:** When a centralized exchange publishes on-chain wallet balances and user Merkle inclusions without an independent audit of total liabilities
+- **WHY:** Asset-only snapshots prove wallet control at a single second but ignore off-chain corporate debt, undisclosed loans, and borrowed "window-dressing" balances returned right after the snapshot. An exchange can show >100% on-chain reserves on snapshot day while remaining deeply insolvent on a net-equity basis.
+- **PROOF:** After Mazars reviewed Binance's December 2022 BTC Proof of Reserves snapshot, the PCAOB warned investors that PoR reports are not financial audits and omit liabilities, and Mazars abruptly halted all crypto attestation work and removed its reports. ([source](https://banxa.com/learn/security-and-self-custody/what-is-proof-of-reserves))
+
+### `FIN-164` — unregistered_retail_crypto_yield (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER launch retail crypto interest accounts without Securities Act and Investment Company Act registration or exemption
+- **WHEN:** When a centralized crypto platform pools retail deposits to lend institutionally and pays depositors promised interest yields
+- **WHY:** Pooling customer assets to fund yield-bearing loans triggers securities-offering registration duties and Investment Company Act restrictions. Enforcement orders impose massive civil penalties and force immediate freezes on new deposit inflows, cutting off the liquidity needed to service short-term liabilities.
+- **PROOF:** In February 2022, BlockFi settled SEC and 32-state charges for $100M for failing to register its BlockFi Interest Accounts (BIAs) and violating Investment Company Act provisions, halting U.S. retail interest account growth prior to its 2022 bankruptcy. ([source](https://www.sec.gov/newsroom/press-releases/2022-26))
+
+### `FIN-165` — iso_commission_stacking_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pay Independent Sales Organizations (ISOs) uncapped 5%–15% upfront cash commissions on gross MCA funded volume without strict early-stacking clawbacks
+- **WHEN:** Distributing high-factor-rate Merchant Cash Advances through third-party ISO brokers to cash-constrained small businesses
+- **WHY:** Uncapped upfront commissions on gross funded volume without clawbacks reward brokers for churning existing borrowers into second, third, and fourth simultaneous daily-ACH MCAs ("stacking") or fee-heavy "reverse consolidations." Combined daily debits rapidly exceed the merchant's operating cash margin, guaranteeing strategic default or bankruptcy and destroying net recovery across all stacked positions.
+- **PROOF:** Industry ISO channel structures documented in Troutman litigation analyses and OnDeck 10-K/regulatory records pay 5%–15%+ commissions on funded volume; NYAG's Yellowstone Capital case detailed 18,000+ merchants trapped in stacked daily-ACH advances up to 820% APR. ([source](https://www.troutman.com/insights/in-re-kossoff-pllc-takeaways-for-smb-lenders-and-funders/))
+
 ### `FIN-132` — market_data_quality_assurance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER run backtest signals on free historical data sources like yfinance before plotting prices for gaps or absurd jumps and counting trading days per year.
 - **WHEN:** Ingesting free daily OHLCV price feeds for systematic strategy simulation before computing indicators.
@@ -311,7 +353,7 @@
 - **WHY:** Bet sizes ratchet upward during winning streaks while remaining elevated during drawdowns; given an unbounded sequence of trials, an inevitable losing streak strikes at an inflated stake size and exhausts the entire finite bankroll.
 - **PROOF:** Gambler's ruin formulation (Wikipedia): a persistent bettor who raises stakes to a fixed fraction after a win but fails to reduce them after a loss goes broke with certainty, even on positive-EV bets. ([source](https://en.wikipedia.org/wiki/Gambler%27s_ruin))
 
-## Tier A — Empirical Failure Modes & Postmortems (56)
+## Tier A — Empirical Failure Modes & Postmortems (57)
 
 ### `FIN-065` — manager_selection_and_asymmetry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate an investment manager by headline returns alone or pay active fees for symmetric up/down market capture (e.g., +20%/-20% or +5%/-5% against a +10%/-10% market).
@@ -612,6 +654,12 @@
 - **WHEN:** Building or adapting quantitative option pricing models for physical natural gas (e.g., NBP, TTF) and traded power desks
 - **WHY:** Classic 1970s Black-Scholes-Merton models were engineered for financial shares, bonds, and currencies, whereas physical gas and power exhibit daily delivery windows, physical scheduling quirks, and contract structures that break unmodified financial-asset formulas.
 - **PROOF:** Durga Analytics ("What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1") explains that energy borrowed finance's core pricing seed after European gas and power markets opened in the 1990s–2000s, then had to rebuild much of the toolkit because physical energy breaks textbook finance. ([source](https://www.youtube.com/watch?v=ZZotfE6ap38))
+
+### `FIN-161` — baas_middleware_disintermediation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite a BaaS middleware business on fintech-acquisition take-rates when sponsor banks bear statutory liability for fourth-party BSA/AML and TPRM compliance.
+- **WHEN:** Operating an API middleware layer monetizing transaction volume by onboarding startups onto sponsor banks.
+- **WHY:** Regulators hold the chartered bank—not the middleware—liable for AML look-backs, CIP gaps, and partner exit plans; once consent orders hit, banks ban unvetted startup onboarding and internalize compliance, eliminating the middleware's high-volume startup pipeline.
+- **PROOF:** Amid 2024 sponsor-bank enforcement orders, BaaS middleware Solid abruptly wound down while Treasury Prime executed sweeping layoffs and abandoned fintech acquisition to pivot into selling software directly to banks. ([source](https://www.bankingdive.com/news/treasury-prime-lay-off-40-50-employees-marketing-liaison-direct-fintech-partner-chris-dean/708770/))
 
 ### `FIN-066` — margin_debt (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT leave even a tiny brokerage margin debit unpaid or assume a small dollar amount shields your credit score.

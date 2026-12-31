@@ -1,9 +1,9 @@
-# Networking, BGP, DNS, TCP & RF (`89` distilled walls · `23` Diamond S3)
+# Networking, BGP, DNS, TCP & RF (`98` distilled walls · `27` Diamond S3)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `NET-006` — bgp_hijack_bounty_verification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not let the victim prefix owner adjudicate BGP-filtering bounty payouts or omit commit-before-reveal between filterers and route monitors.
@@ -58,6 +58,30 @@
 - **WHEN:** Operating a modern transceiver into a low-loss coaxial feedline with a moderate mismatch up to 2:1 SWR.
 - **WHY:** Power reflected from the antenna travels back to the source and is re-reflected toward the antenna again until it is radiated (minus feedline attenuation)—at 2:1 SWR only 11% reflects per pass (4% at 1.5:1), and the transmitter does not absorb that reflected energy.
 - **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') tracing a 100 W forward wave over 3 dB coax into a 2:1 load (50 W reaches load, 5.5 W reflects back, 2.75 W reaches source and re-reflects) to debunk the myth that reflected power is lost or absorbed by the rig. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
+
+### `NET-125` — cellular_sunset_truck_roll (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship cellular-tethered subscription hardware with soldered, non-field-swappable modems on multi-year deployments without pricing in carrier network sunset replacement liability.
+- **WHEN:** When deployed connected hardware relies on legacy cellular radios (such as 3G or CDMA) across multi-year monitoring or fleet telematics contracts.
+- **WHY:** When carriers retire legacy spectrum, un-upgraded devices lose connectivity simultaneously, forcing millions of physical truck rolls that consume years of subscription gross profit or trigger mass customer attrition if upgrade fees are passed on.
+- **PROOF:** ADT's SEC Form 10-K and company disclosures showed 3.1M to 3.6M customer sites relied on 3G/CDMA networks ahead of the 2022 sunset, incurring $276M-$288M in net radio conversion costs ($211M in 2021) and requiring CellBounce plug-and-play bridges to curb full truck rolls. ([source](https://newsroom.adt.com/safe-stories/why-a-non-event-for-adt-customers-was-one-of-the-biggest-wins-in-our-150-year-history))
+
+### `NET-126` — usf_bundled_revenue_allocation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bundle exempt broadband data with interconnected voice at a single flat price without documented traffic studies or compliant safe-harbor revenue unbundling.
+- **WHEN:** Selling flat-rate MVNO mobile bundles or interconnected VoIP packages in the U.S. subject to Federal Universal Service Fund (USF) assessments.
+- **WHY:** Because the shrinking interstate voice base pushed the quarterly USF contribution factor past 38% toward 50%, USAC auditors who reject undocumented data-versus-voice allocations can reclassify the entire flat bundle as taxable telecom revenue, creating retroactive liabilities that erase net margins.
+- **PROOF:** FCC and USAC compliance disclosures document the quarterly USF contribution factor climbing past 38% and approaching nearly 50%, exposing MVNOs and VoIP providers lacking proper Call Detail Record traffic studies or contract itemization to retroactive assessment on the entire bundle. ([source](https://www.8x8.com/blog/usf-contribution-factor-nearly-50-percent))
+
+### `NET-131` — coop_pole_attachment_exemption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume FCC One-Touch Make-Ready (OTMR) timelines or Section 224 rate caps protect aerial fiber builds across rural utility corridors.
+- **WHEN:** Routing aerial FTTH deployments (including federally funded BEAD builds) across rural territories owned by electric cooperatives or municipal utilities.
+- **WHY:** Federal statute exempts electric cooperatives and municipal utilities from FCC pole-attachment oversight and 23 states plus D.C. reverse-preempt FCC rules; ISPs lose federal shot-clock and OTMR self-help rights, exposing schedules to unappealable local pricing and delays.
+- **PROOF:** BroadbandExpanded and NRECA analyses document that ~40% of BEAD aerial fiber runs across electric cooperative territories exempt from FCC Section 224 rules, while 23 states plus D.C. operate under state reverse preemption. ([source](https://broadbandexpanded.com/posts/beadpoles))
+
+### `NET-132` — bead_rdof_letter_of_credit_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bid in federal broadband reverse auctions or grant programs (RDOF/BEAD) without pre-committed accredited-bank Letter of Credit capacity sized for the full award.
+- **WHEN:** Applying as a small or mid-sized regional ISP for multi-year federal broadband subsidies requiring bank-backed buildout guarantees.
+- **WHY:** Auction awards disburse zero cash until long-form approval, which demands an irrevocable bank Letter of Credit tying up credit lines or cash collateral; when interest rates spike or lenders pull back, winners fail qualification and forfeit awards with default penalties.
+- **PROOF:** FCC RDOF Auction 904 and BEAD financing reviews show stringent accredited-bank Letter of Credit mandates locked out small undercapitalized ISPs as credit tightened, contributing to major award denials led by LTD Broadband's rejected $1.3B RDOF bid. ([source](https://savelocalbroadband.com/deck-docs.php))
 
 ### `NET-073` — cisco_ios_outbound_community_verification (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER treat 'show ip bgp neighbor ... advertised-routes' or 'debug ip bgp update out' on classic Cisco IOS as evidence of outbound community tagging.
@@ -221,6 +245,18 @@
 - **WHY:** A shack tuner only fools the transmitter into seeing a 50-ohm load so the finals do not fold back; it cannot change the antenna's physical length or remove coax and SWR losses, leaving only a fraction of the power radiated (e.g., 33.4 W out of 100 W on 15m at 2.57:1 SWR).
 - **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' demonstrating on his 50 ft Bury-FLEX feedline spreadsheet that tuning a 100 W FlexRadio 6400 into 15m (2.57:1 SWR) still radiates only 33.4 W at the antenna. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
 
+### `NET-130` — pole_attachment_make_ready_costs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT budget aerial fiber builds assuming simple strand-lashing costs without capital reserves for full pole replacements and sequential make-ready delays.
+- **WHEN:** Stringing aerial FTTH cable on third-party utility poles in rural or aging corridors as a low-CapEx alternative to underground trenching.
+- **WHY:** Pole owners routinely charge the new attacher thousands of dollars per pole for full replacements of pre-existing NESC structural deficits while sequential relocations across power, phone, and cable attachers stall builds 6-18 months, blowing past grant milestones and budgets.
+- **PROOF:** FCC Section 224 records and Katapult Engineering audits show sequential multi-attacher delays stretching 6-18 months per application and pole owners issuing make-ready bills of thousands of dollars per pole to replace pre-existing deficient poles. ([source](https://www.katapultengineering.com/blog/three-reasons-why-make-ready-matters))
+
+### `NET-133` — ngso_milestone_spectrum_priority (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat FCC 50% NGSO satellite deployment milestones as soft scheduling targets whose launch slippage incurs only minor administrative delays.
+- **WHEN:** Deploying a Non-Geostationary Satellite Orbit (NGSO) broadband constellation under FCC spectrum-sharing and milestone regimes.
+- **WHY:** FCC anti-warehousing rules require 50% constellation deployment by a hard statutory date; factory or rocket launch bottlenecks force conditional waivers that strip spectrum priority rights on late satellites, subordinating the fleet to interference from rival constellations.
+- **PROOF:** On June 5, 2026, the FCC Space Bureau granted Amazon Project Kuiper a limited extension of its July 2026 50% milestone (~1,618 satellites) to July 30, 2027, under punitive conditions temporarily stripping spectrum priority rights for late-launched satellites. ([source](https://www.fcc.gov/document/sb-acts-kuipers-request-extend-or-waive-interim-milestone))
+
 ### `NET-001` — 5g_fuzz_testing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT apply the same identifier-mutation strategy to both integrity-vulnerable and confidentiality-vulnerable protocol identifiers during 5G RRC fuzzing.
 - **WHEN:** When fuzz-testing 5G NSA RRC connection implementations after identifying credential vulnerabilities in protocol models.
@@ -311,7 +347,7 @@
 - **WHY:** An SWR meter computes SWR from the reflection coefficient relative to its internal reference impedance; mismatching the meter's design impedance against the line's characteristic impedance invalidates the reflection calculation and yields erroneous SWR readings.
 - **PROOF:** Coaxial transmission-line SWR measurement mismatch between 50-ohm and 75-ohm SWR meters and cables. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
 
-## Tier A — Empirical Failure Modes & Postmortems (38)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `NET-048` — ca_issuance_bgp_hijack_lockdown (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking.
@@ -522,6 +558,24 @@
 - **WHEN:** Budgeting major station upgrades ($7,000+ amplifier range) to boost on-air signal strength.
 - **WHY:** Feedline loss scales sharply with frequency (e.g., 9% loss on 40m vs 18.33% on 6m in just 50 ft of coax before SWR loss), and combined with high SWR can eat two-thirds of your amplifier's output; investing first in low-loss coax (e.g., LMR-400) or a resonant/gain antenna yields far more ERP per dollar and avoids feeding high power into mismatched lines.
 - **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' calculating that feedline + SWR loss cuts 15m output to ~33% and explaining why investing in a motorized resonant/gain antenna (like a SteppIR) beats buying a $7,000 amplifier first. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
+
+### `NET-127` — mvno_qci_deprioritization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER market an MVNO plan as comparable to native postpaid service while buying only the host MNO's lowest wholesale QCI priority tier.
+- **WHEN:** Operating a consumer or enterprise wireless MVNO reliant on capacity-constrained urban or event-heavy Tier-1 MNO cell sites.
+- **WHY:** Host MNOs map standard wholesale MVNO traffic to lower QoS Class Identifier lanes (such as QCI 9) than native postpaid users; on congested towers, MVNO packets are pushed to the back of the queue, causing unusable stalls that spike subscriber churn before CAC is recovered.
+- **PROOF:** Carrier QCI tier benchmarks show Verizon base Visible and budget AT&T/Verizon MVNOs run permanently at QCI 9 (deprioritized behind QCI 8/7 postpaid), forcing brands like Visible+ and US Mobile to buy QCI 8 priority lanes to curb congestion-driven churn. ([source](https://coveragecritic.com/mobile-phone-service/verizons-data-prioritization-and-deprioritization/))
+
+### `NET-128` — ftth_trenching_drop_cost_overrun (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT budget underground FTTH builds on blended average cost-per-passing estimates without isolating asphalt restoration and final-drop activation CapEx.
+- **WHEN:** Deploying underground last-mile fiber across rocky soil, municipal asphalt cuts, or low-density suburban/rural street grids.
+- **WHY:** Excavation, conduit, and asphalt restoration costs scale steeply with ground hardness, while the final 10-20 meter premises drop adds $300-$500 per connected customer; combined overruns push payback past 8-12 years and destroy target 12-18% IRRs.
+- **PROOF:** FTTH unit-cost benchmarks place civil trenching and surface restoration at $20 to >$80 per linear meter plus $300-$500 per home for final 10-20 meter drops and ONT installation, driving gross construction above $800-$1,100 baseline CPP targets. ([source](https://fiber-products.com/fibre-civil-works-costs-per-metre-2026/))
+
+### `NET-129` — mdu_right_of_entry_stranding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER count Multi-Dwelling Unit (MDU) addresses in "homes passed" underwriting or CapEx release gates until executed Right-of-Entry (ROE) agreements are signed.
+- **WHEN:** Deploying urban or suburban fiber or fixed wireless footprints where apartment and condo complexes form a core share of projected passings.
+- **WHY:** Trenching fiber past an MDU counts as a home passed on investor decks but yields 0% serviceable households if landlords block interior access or enforce legacy exclusive-wiring deals, locking up street CapEx with zero revenue conversion.
+- **PROOF:** ISE Magazine and Adtran MDU deployment analyses document how unexecuted Right-of-Entry agreements and interior wiring hurdles strand street-passed MDU complexes in an unmonetizable availability gap, forcing staged common-pathway builds before drop CapEx. ([source](https://www.isemag.com/fttx-optical-networks/article/55408527/mdu-fiber-has-reached-its-later-moment))
 
 ### `NET-096` — proxy_cross_compilation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on Envoy's default Bazel build pipeline out-of-the-box to compile Envoy binaries on ARM edge or embedded targets

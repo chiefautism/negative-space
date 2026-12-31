@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`195` distilled walls · `28` Diamond S3)
+# Manufacturing & Medical Devices (`202` distilled walls · `28` Diamond S3)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (114)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (121)
 
 ### `MFG-020` — metal_detection_and_process_equipment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely solely on permanent magnetic traps or ferrous-only metal detectors to catch metallic wear debris when product-contacting equipment uses austenitic stainless steel.
@@ -533,6 +533,42 @@
 - **WHY:** While standalone diagnostic software (e.g., cancer diagnosis) is regulated as SaMD, Section 201(h)(1) excludes storage, administrative, and EHR functions; misclassifying excluded software triggers unnecessary FDA device filings.
 - **PROOF:** NextGenMedTech ('USFDA Medical Device Submission Explained | 510(k), De Novo & PMA | Complete Introduction', part 3) contrasts diagnostic SaMD (e.g., cancer diagnosis) against excluded software functions like data storage, administrative support, and electronic patient records. ([source](https://www.youtube.com/watch?v=sB46aiZG8lw))
 
+### `MFG-274` — exclusivity_prepayment_debt_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT accept customer-funded CapEx structured as a repayable prepayment or loan paired with exclusivity and zero minimum purchase volume commitments
+- **WHEN:** When a contract manufacturer scales dedicated custom equipment financed by an anchor OEM buyer
+- **WHY:** Structuring CapEx as a customer loan with one-way exclusivity shifts 100% of yield and demand risk onto the supplier while leaving the buyer free to withhold final tranches and reject output—trapping the supplier with stranded debt and legally barring it from selling capacity to competing buyers.
+- **PROOF:** GT Advanced Technologies (GTAT) accepted a $578M Apple prepayment loan for 2,036 sapphire furnaces in Mesa, AZ with strict exclusivity barring competitor sales and zero purchase commitment; when yields lagged and Apple withheld the final $139M tranche, GTAT filed Chapter 11 (Oct 2014) with $1.3B liabilities and $85M cash, wiping >$1B market cap. ([source](https://www.cfo.com/news/glass-supplier-accuses-apple-of-bait-and-switch/664792/))
+
+### `MFG-275` — tooling_automatic_stay_ransom (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER house proprietary customer-owned production tooling inside a sole-source Tier-1 supplier without a recorded bailment, UCC-1 filing, and access agreement
+- **WHEN:** When an OEM or brand places custom molds, dies, or fixtures on a contract manufacturer's shop floor
+- **WHY:** Upon supplier Chapter 11 filing, 11 U.S.C. § 362 Automatic Stay immediately forbids self-help repossession even of customer-owned tooling; secured lenders assert blanket liens while the debtor-in-possession leverages immediate assembly-line shutdown threats to extract emergency cash infusions or steep price concessions.
+- **PROOF:** In Chrysler, LLC v. Plastech Engineered Products, Inc. (2008 Chapter 11), Plastech blocked Chrysler from pulling thousands of interior trim molds under the bankruptcy Automatic Stay, forcing temporary assembly plant shutdowns after Chrysler had previously spent hundreds of millions bailing out Collins & Aikman to keep tooling running. ([source](https://law.justia.com/cases/federal/district-courts/michigan/miedce/382br90/4104281/233/382-br-90.html))
+
+### `MFG-277` — abl_wip_nolv_haircut (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume Work-in-Process or custom customer-specific raw materials carry borrowing capacity inside an Asset-Based Lending facility
+- **WHEN:** When a contract manufacturer finances custom production runs through an inventory-backed ABL revolving credit facility
+- **WHY:** When customer schedules slip, finished receivables convert back into ineligible WIP or custom stock with zero liquidation value, collapsing borrowing-base availability at the exact moment cash burn peaks.
+- **PROOF:** Middle-market ABL underwriting schedules advance 80%–85% against eligible A/R but treat WIP inventory as 100% ineligible, cap general inventory at 30%–50% Net Orderly Liquidation Value (NOLV), and strip proprietary raw materials and stock aged >180–365 days via Borrowing Base Certificates. ([source](https://dealchase.ai/insights/what-is-a-borrowing-base))
+
+### `MFG-278` — ncnr_purchase_commitment_hangover (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER issue rolling 12-month demand forecasts backed by non-cancelable purchase commitments at contract manufacturers during allocation bubbles
+- **WHEN:** When hardware OEMs or brands secure scarce component supply by signing non-cancelable, non-returnable (NCNR) agreements with contract manufacturers
+- **WHY:** Double-ordered shortage demand evaporates faster than multi-quarter component lead times, forcing the buyer to pay massive cash buyout settlements to terminate future orders alongside lower-of-cost-or-NRV write-downs on unsellable custom stock.
+- **PROOF:** Peloton FY2022–FY2023 10-K filings disclosed $337.6M (FY22) and $22.0M (FY23) in cash supplier settlements to exit CM purchase commitments; Cisco Q3 FY2001 recorded a $2.25B excess-inventory charge ($2.77B full year) and BlackBerry Q2 FY2014 took a $934M Z10 inventory and commitment charge. ([source](https://www.sec.gov/Archives/edgar/data/1639825/000163982522000117/pton-20220630.htm))
+
+### `MFG-279` — eco_slob_stranding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT calculate Excess and Obsolete (E&O) reserves strictly on historical 12-month usage when customer Engineering Change Orders (ECOs) or program cancellations occur
+- **WHEN:** When a contract manufacturer holds specialized raw materials and WIP for fast-iteration OEM hardware programs
+- **WHY:** Backward-looking aging formulas lag engineering reality—a single OEM Engineering Change Order or End-of-Life notice instantly converts "active" components into zero-scrap-value SLOB inventory unless backed by enforceable, collateralized customer E&O indemnity buyouts.
+- **PROOF:** Contract manufacturer and hardware 10-K filings (including Cisco's $2.25B Q3 FY01 write-down and Jabil/Flex/Sanmina risk disclosures) show that customer design changes, EOL notices, and order cancellations immediately strand custom WIP and raw components that cannot be returned or reallocated, requiring permanent NRV write-downs. ([source](https://d18rn0p25nwr6d.cloudfront.net/CIK-0000866374/7204e146-bae6-432b-8abf-57778c792ee3.pdf))
+
+### `MFG-280` — perishable_kitting_automation_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT build bespoke automated fulfillment plants around variable, irregularly shaped fresh produce and rotating weekly menus
+- **WHEN:** Scaling centralized meal-kit or fresh-food kitting facilities with high weekly ingredient variability
+- **WHY:** Unlike uniform ambient e-commerce SKUs, irregularly shaped perishables jam custom robotics while rotating weekly menus prevent line stabilization, locking in massive fixed depreciation and startup labor inefficiencies that collapse plant gross margins and force distressed asset-light divestitures.
+- **PROOF:** Blue Apron's 500,000 sq ft Linden, NJ automated facility (opened 2017) operated as its 'worst margin operating center' during ramp per SEC 10-K/executive disclosures; in June 2023 Blue Apron offloaded Linden and Richmond facilities to FreshRealm for up to $50M ($25M upfront) under a 10-year exclusive fulfillment deal. ([source](https://www.sec.gov/Archives/edgar/data/1701114/000155837022002191/aprn-20211231x10k.htm))
+
 ### `MFG-014` — ivd_liquid_handling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT run automated liquid-handler mixing and aspiration steps on PCR Master Mix without bubble/foam mitigation or foam-aware aspiration verification.
 - **WHEN:** During automated IVD enrichment processing on liquid handlers (e.g., Hamilton Microlab STAR) performing sequential mixing and small-volume aspiration of PCR Master Mix.
@@ -682,6 +718,12 @@
 - **WHEN:** Applying wet glaze onto bisqueware by dipping, pouring, or multi-coat layering.
 - **WHY:** Excessively thick glaze cannot be pulled cleanly downward by bisque suction alone, so evaporation drives sideways shrinkage and cracking that break the hidden glaze-clay bond and cause molten surface tension to retract the glaze into thick-rimmed bare spots.
 - **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", parts 3–4) links thick glaze application to sideways drying shrinkage, weakened subsurface bonding, and crawled patches with piled-up edges. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-276` — statutory_mold_lien_perfection (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT affix toolmaker identification tags only onto removable risers or separate plates when relying on statutory special-tools or molder liens
+- **WHEN:** When a tool and die builder ships custom molds or fixtures prior to receiving 100% final payment
+- **WHY:** A bankruptcy trustee uses strong-arm creditor powers to strip imperfectly marked statutory tool liens down to general unsecured claims paying pennies on the dollar, and downstream verified-statement payments can extinguish unperfected builder liens entirely.
+- **PROOF:** Under the Michigan Special Tools Lien Act (MCL 570.541 et seq.), the court in C.G. Automation v. Key Plastics held that placing identity tags on removable risers or separate plates fails the permanent-marking requirement, invalidating the toolmaker's statutory lien in bankruptcy. ([source](https://www.wnj.com/updates/moldbuilders-tool-builders-beware-permanent-means-permanent/))
 
 ### `MFG-007` — electronic-components (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT use non-solid aluminum electrolytic capacitors whose liquid electrolyte composition has not been chemically validated against internal corrosion and gas evolution under load.

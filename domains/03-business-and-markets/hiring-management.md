@@ -1,9 +1,15 @@
-# Hiring, Management & Org Design (`111` distilled walls · `9` Diamond S3)
+# Hiring, Management & Org Design (`115` distilled walls · `10` Diamond S3)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (13)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (15)
+
+### `ORG-185` — aca_variable_hour_aggregation_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat short-term temp assignments across separate client sites as independent part-time jobs under ACA measurement periods.
+- **WHEN:** Operating an Applicable Large Employer (50+ FTE) staffing agency placing variable-hour W-2 temps across rotating client assignments.
+- **WHY:** Under IRC § 4980H Look-Back Measurement rules (3-to-12-month measurement windows), hours worked by one W-2 worker across multiple unrelated client engagements must be aggregated under the agency's EIN; failing to aggregate hours or mishandling break-in-service rules drops coverage below the 95% MEC offer threshold and triggers retroactive IRS penalties across the workforce.
+- **PROOF:** ACA staffing compliance analyses under IRC § 4980H confirm Applicable Large Employer (ALE) staffing firms must aggregate the 30-hour/week (130-hour/month) variable-hour threshold across all separate client assignments for the same W-2 employee or face § 4980H(a)/(b) penalties. ([source](https://www.northgatebenefitgroup.com/aca-look-back-measurement-variable-hour.html))
 
 ### `ORG-056` — ma_franchise_ic_misclassification (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER classify service workers in Massachusetts as independent contractors under a franchise agreement when the company bills clients and remits net payouts.
@@ -83,7 +89,13 @@
 - **WHY:** To defend itself against a trade-secret misappropriation claim, a competing corporate defendant can obtain court-approved disclosure of the plaintiff's protected trade-secret information to its own high-level employees.
 - **PROOF:** In re Jon S. Wilson (Cook Group, Inc. v. C.R. Bard, Inc.), 149 F.3d 249 (4th Cir. June 26, 1998) (affirming Bankruptcy Court order allowing disclosure of protected trade-secret information to two high-level C.R. Bard employees so Bard could defend against Cook's misappropriation suit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (82)
+### `ORG-187` — instructor_employment_exclusivity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT staff marquee boutique fitness classes with uncontracted 1099 contractors free to teach identical local classes at rival studios.
+- **WHEN:** Operating a high-density boutique studio ($4M/studio scale) where client retention and 75%-85% peak utilization hinge on specific star instructors.
+- **WHY:** In boutique fitness, customers bond with individual instructors rather than the brand; 1099 contractors who simultaneously teach at competing local studios siphon high-LTV riders across street corners and collapse studio contribution margins.
+- **PROOF:** SoulCycle's 2015 Form S-1 disclosed that it diverged from standard gym contractor staffing by making instructors full-time employees with benefits barred from teaching cycling elsewhere, supporting ~$4M average studio revenue and 53% studio contribution margins. ([source](https://www.sec.gov/Archives/edgar/data/1644874/000119312515270469/d844646ds1.htm))
+
+## Tier A — Empirical Failure Modes & Postmortems (84)
 
 ### `ORG-065` — erisa_plan_request_penalty_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER ignore or refuse a written request for employee benefit plan documents solely because the requester was classified as an independent contractor.
@@ -510,6 +522,18 @@
 - **WHEN:** When submitting resumes through online job portals and waiting for recruiter outreach without direct referral or pipeline visibility.
 - **WHY:** Applicant tracking systems filter out resumes with low keyword/match scores before a human ever reads them, late applicants arrive after finalists are already chosen, and recruiters misassess transferable fit—producing silent rejections unrelated to actual capability.
 - **PROOF:** Ben (Ben Talks Talent) notes candidates routinely never hear back because they applied after pipelines already advanced, the ATS assigned a low match score before human review, or a recruiter misread their fit. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
+
+### `ORG-184` — bench_lag_and_overhead_bloat (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT judge firm health by active-project gross margins or lay off junior billable producers before non-billable management overhead during slowdowns.
+- **WHEN:** When a consultancy faces a sales pipeline slowdown while carrying layered account managers and technical leads above billable staff.
+- **WHY:** Utilization drops lag pipeline slowdowns by 60-90 days; strong project-level margins hide the bleeding bench, and cutting billable engineers while keeping sticky middle-management overhead shrinks revenue-per-employee and worsens net burn.
+- **PROOF:** Thoughtworks upsized restructuring plans to $185M-$210M in targeted savings (cutting ~6%-7% of global staff) before its $1.75B Apax take-private after weak utilization crushed EBITDA margins despite active-project delivery. ([source](https://www.financierworldwide.com/apax-to-take-consultancy-firm-thoughtworks-private-in-175-bln-deal))
+
+### `ORG-186` — direct_hire_commission_clawback_cascade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT disburse 100% of internal recruiter commissions or grant flat 100% cash-refund guarantees on direct-hire placements upon Day-1 invoicing.
+- **WHEN:** Running a contingency direct-hire desk (15%–25%+ first-year salary fees) with 30-to-180-day client replacement or refund guarantees.
+- **WHY:** Because recruiter commissions (20%–30% of fee) and fixed desk overhead are paid out immediately upon placement while the guarantee overhang remains open for 90–180 days, a cluster of early candidate departures triggers simultaneous lump-sum cash clawbacks or uncompensated replacement searches that wipe out the profit of dozens of successful placements.
+- **PROOF:** Contingency recruiting unit-economics breakdowns show 15%–25%+ placement fees paired with 20%–30% immediate commission payouts create severe cash crunches during clustered 30-to-90-day falloffs unless mitigated by replacement-first remedies, sliding-scale prorated refunds, and commission vesting holdbacks. ([source](https://www.candidately.com/glossary/clawback))
 
 ### `ORG-014` — firing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT sacrifice interview time or work crunch hours to finish a complex project after management gives you a fixed termination date prior to feasible completion.
