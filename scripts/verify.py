@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Strict CI integrity verifier for negative-space."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_JSONL = ROOT / "data" / "constraints.jsonl"
+MANIFEST = ROOT / "data" / "manifest.json"
+README = ROOT / "README.md"
+LLMS = ROOT / "llms.txt"
+
+REQUIRED = {"id", "pillar", "domain", "subdomain", "signal_tier", "dont", "when", "why_it_breaks", "proof", "source_url"}
+
+
+def main() -> None:
+    errors: list[str] = []
+    if not DATA_JSONL.exists() or not MANIFEST.exists():
+        sys.exit("Missing data/constraints.jsonl or data/manifest.json")
+
+    rows = [json.loads(line) for line in DATA_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+    if len(rows) != manifest.get("total_constraints"):
+        errors.append(f"JSONL rows ({len(rows)}) != manifest total_constraints ({manifest.get('total_constraints')})")
+
+    seen_ids: set[str] = set()
+    by_dom: Counter[str] = Counter()
+    for i, r in enumerate(rows, 1):
+        missing = REQUIRED - set(r.keys())
+        if missing:
+            errors.append(f"Row {i} missing keys: {missing}")
+            continue
+        cid = r["id"]
+        if cid in seen_ids:
+            errors.append(f"Duplicate ID: {cid}")
+        seen_ids.add(cid)
+        if r["signal_tier"] not in ("S", "A", "B"):
+            errors.append(f"{cid}: invalid tier {r['signal_tier']}")
+        if not str(r["source_url"]).startswith(("http://", "https://")):
+            errors.append(f"{cid}: invalid source_url {r['source_url']}")
+        if len(r["dont"]) < 20 or len(r["when"]) < 15 or len(r["why_it_breaks"]) < 30:
+            errors.append(f"{cid}: shallow text")
+        by_dom[r["domain"]] += 1
+
+    rtxt = README.read_text(encoding="utf-8")
+    ltxt = LLMS.read_text(encoding="utf-8")
+
+    # Verify every pillar README and every domain file in manifest
+    manifest_doms: set[str] = set()
+    for pm in manifest.get("pillars", []):
+        p_readme = ROOT / "domains" / pm["slug"] / "README.md"
+        if not p_readme.exists():
+            errors.append(f"Missing {p_readme}")
+        for de in pm.get("domains", []):
+            dom = de["domain"]
+            manifest_doms.add(dom)
+            dp = ROOT / de["path"]
+            if not dp.exists():
+                errors.append(f"Missing {de['path']}")
+                continue
+            found_ids = re.findall(r"^### `([A-Z]+-\d+)`", dp.read_text(encoding="utf-8"), re.M)
+            if len(found_ids) != by_dom[dom]:
+                errors.append(f"{de['path']} has {len(found_ids)} entries, expected {by_dom[dom]}")
+            if de["path"] not in rtxt:
+                errors.append(f"README.md missing link to {de['path']}")
+            if de["path"] not in ltxt:
+                errors.append(f"llms.txt missing link to {de['path']}")
+
+    if manifest_doms != set(by_dom.keys()):
+        errors.append(f"Domain set mismatch: manifest={len(manifest_doms)} vs jsonl={len(by_dom)}")
+
+    # Ensure root stays spotless (no stray harvest_*.py or swarm_*.py scripts)
+    stray = sorted(p.name for p in ROOT.glob("*.py"))
+    if stray:
+        errors.append(f"Stray root .py scripts detected (move to src/ or scripts/): {stray}")
+
+    if errors:
+        print(f"FAILED with {len(errors)} error(s):")
+        for e in errors[:30]:
+            print(" -", e)
+        sys.exit(1)
+
+    print(
+        f"ALL CHECKS PASSED: {len(rows):,} verified constraints across {len(by_dom)} domains "
+        f"in {len(manifest['pillars'])} pillars + manifest + README + llms.txt + clean root."
+    )
+
+
+if __name__ == "__main__":
+    main()

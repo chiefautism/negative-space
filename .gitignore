@@ -1,6 +1,9 @@
-# Bulky raw API cache & intermediate swarm batch files (keep compiled corpus & scripts clean)
+# Local raw harvest cache & scratch artifacts
 raw/
 data/raw_mined_*.json
+*.egg-info/
+build/
+dist/
 __pycache__/
 *.pyc
 .DS_Store

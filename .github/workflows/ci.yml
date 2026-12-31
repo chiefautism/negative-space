@@ -1,4 +1,4 @@
-name: Corpus Integrity Check
+name: Verify Corpus & CLI
 
 on:
   push:
@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 scripts/check_corpus.py
-      - run: python3 query.py --cage "B2B SaaS pricing and smart contract reentrancy" --top 5
-      - run: python3 cage_loop.py --goal "Test cage compilation" --top 5 --mode prompt > /dev/null
+      - run: python3 scripts/verify.py
+      - run: pip install -e .
+      - run: negspace stats
+      - run: negspace cage "B2B SaaS pricing and smart contract reentrancy" --top 5
+      - run: negspace loop "Test cage prompt generation" --top 5 --mode prompt > /dev/null

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "negative-space"
+version = "0.2.0"
+description = "4,364 verified, context-bound negative constraints across 85 domains + Constraint Cage & Adversarial Prosecutor CLI."
+readme = "README.md"
+license = {text = "CC0-1.0"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+negspace = "negspace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

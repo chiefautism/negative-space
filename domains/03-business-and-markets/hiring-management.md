@@ -1,0 +1,340 @@
+# Hiring, Management & Org Design (`55` constraints)
+
+> Broken incentives, interview traps, retention killers & org pathologies  
+> Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
+
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (1)
+
+### `ORG-001` — shift_staffing_and_supervisory_coverage
+- **DON'T:** Do NOT eliminate redundant control-board operator positions, schedule operators for 30 consecutive 12-hour shifts, allow early lead-operator departures with brief verbal handovers, or leave an active unit startup without replacing a departing supervisor.
+- **WHEN:** Staffing and supervising high-workload refinery unit startups across multiple concurrent process units.
+- **WHY:** Cumulative 30-day fatigue, abbreviated handoffs, removed peer board operators, and unreplaced supervisory absences strip away cross-checking and cognitive bandwidth precisely when abnormal process trends require diagnosis.
+- **PROOF:** US CSB BP Texas City (2005) investigation: after 1999 budget cuts eliminated a second board operator, on March 23, 2005 the lead operator briefly updated the night operator and left an hour early, an operator starting his 30th straight workday took the board at 6:00 a.m., and the day supervisor left at ~11:00 a.m. for a family medical emergency with no replacement assigned, leaving one operator overseeing three units including the ISOM startup. ([source](https://www.youtube.com/watch?v=goSEyGNfiPM))
+
+## Tier A — Empirical Failure Modes & Postmortems (46)
+
+### `ORG-002` — co-founder conflict & governance
+- **DON'T:** Do NOT treat co-founder harmony as surface concordance—never suppress product disagreements or capitulate on core pivots simply because you hold the CTO title or a minority equity split (e.g., 40/60).
+- **WHEN:** During deep strategic or product disagreements between co-founders, especially when user growth flatlines and one founder pushes a major pivot.
+- **WHY:** Substituting compliance for real alignment amounts to self-abandonment: strategic conflict goes unresolved while resentment and stress accumulate internally until the working relationship breaks down.
+- **PROOF:** Former Posterous CTO in YC 'How Top 1% Founders Navigate Co-founder Conflict (Part 3)'—capitulated to his co-founder's Google Groups pivot due to holding 40% equity, resulting in unresolved conflict and eventual departure despite a $20M Twitter acquisition. ([source](https://www.youtube.com/watch?v=bvjyaz4ZiVI))
+
+### `ORG-003` — cofounder_conflict_decision_making
+- **DON'T:** Do not dismiss co-founder interpersonal dynamics and conflict resolution as irrelevant "emotional" distractions in order to focus solely on writing code.
+- **WHEN:** Building an early-stage startup where co-founders must jointly make hundreds of high-stakes decisions per week (tens of thousands per year).
+- **WHY:** Startup trajectories are the compounded output of co-founder decisions in a room; unresolved people problems and fighting unfairly corrupt those decisions at the source, becoming the primary bottleneck holding the company back.
+- **PROOF:** Y Combinator Light Cone ("How Top 1% Founders Navigate Co-founder Conflict", Garry Tan, Jared Friedman, Harj Taggar, Diana Hu), reflecting on companies funded from a few people to hundreds of billions in value. ([source](https://www.youtube.com/watch?v=bvjyaz4ZiVI))
+
+### `ORG-004` — cofounder_governance
+- **DON'T:** Do not leave co-founder alignment on work effort, shared goals, and role ownership (engineering vs. product vs. customer contact) unspoken.
+- **WHEN:** Co-founding and scaling a startup team as effort levels, long-term ambitions, and functional duties evolve.
+- **WHY:** Avoiding blunt discussions over asymmetric effort, divergent end goals, or ambiguous division of engineering/product/sales ownership allows quiet resentment to compound until delayed confrontation fractures the founding team.
+- **PROOF:** Michael Seibel (YC) talk "The Biggest Mistakes First-Time Founders Make": Seibel identifies three recurring drama triggers—performance ("is my co-founder working as hard as I am"), goals, and roles—and warns that avoiding transparent conversations causes resentment to silently build until the relationship degrades. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `ORG-005` — cofounder_matching_vetting
+- **DON'T:** Do not enter a "shotgun marriage" co-founder merger after a single pleasant weekend just because you need another programmer and share a broad target market.
+- **WHEN:** A pivoted startup needing engineering capacity merges with a prospective founder working on a superficially adjacent idea (both targeting eBay) after brief social chemistry.
+- **WHY:** Getting along socially for a weekend masks shallow conviction in the combined product and mismatched role fit, causing morale to erode within a year when growth or fundraising stalls.
+- **PROOF:** Harj Taggar on Y Combinator Light Cone ("How Top 1% Founders Navigate Co-founder Conflict"), recounting his 2007 YC co-founder match with Patrick Collison after one weekend in London (acquihired within a year). ([source](https://www.youtube.com/watch?v=bvjyaz4ZiVI))
+
+### `ORG-006` — cofounder_selection
+- **DON'T:** Do not co-found or hire unemployed friends into an early venture funded by a small family seed round simply because everyone is out of work and covers business/software roles.
+- **WHEN:** Raising small personal/family seed capital (e.g., $25k) while unemployed and assembling a team from jobless friends for sales and software development.
+- **WHY:** Friends motivated primarily by temporary unemployment lose interest within months and quit the moment the $25k runway runs out, leaving the capital-accountable founder grinding alone for a year just to break even and repay family debt.
+- **PROOF:** Ask HN thread "Founders whose startups have failed, where did life take you afterwards?" (id=8578514), comment by [xinterp] (Variant 1) on a local real estate startup with $25k family seed money. ([source](https://news.ycombinator.com/item?id=8578514))
+
+### `ORG-007` — cofounder_selection
+- **DON'T:** Do not partner with a co-founder with whom you have no pre-existing relationship context (such as prior friendship, co-working, or a shared school project).
+- **WHEN:** Forming an initial startup founding team before encountering acute financial, product, or interpersonal stress.
+- **WHY:** Without prior shared history under real tasks or social friction, you lack empirical evidence on how a co-founder behaves under crisis, elevating the odds of a catastrophic team split when startup stress hits.
+- **PROOF:** Michael Seibel (YC) talk "The Biggest Mistakes First-Time Founders Make": Seibel warns against choosing co-founders "you didn't just find on the street yesterday," emphasizing that pre-existing context from friendship, work, or school projects reveals whether you can survive hard times together. ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
+
+### `ORG-008` — compensation_and_labor_law
+- **DON'T:** NEVER withhold or dock an employed worker's wages because a task took longer than its initial time estimate.
+- **WHEN:** For salaried or employed staff (e.g., in EU member states such as Slovakia) working against non-binding estimates while management stays updated daily and approves ongoing development and post-completion refactoring.
+- **WHY:** Employment contracts compensate time employed rather than guaranteed estimate accuracy. Under EU employment law, withholding pay for time actually worked is illegal regardless of schedule overruns, exposing the employer to small-claims recovery and making any subsequent retaliatory termination substantially costlier.
+- **PROOF:** Workplace StackExchange legal/compensation case (312 upvotes) of a junior programmer in Slovakia whose boss approved daily progress and ~1 week of refactoring over a 1-week estimate (3 weeks total) before attempting to withhold pay. ([source](https://workplace.stackexchange.com/a/91406))
+
+### `ORG-009` — compensation_negotiation
+- **DON'T:** DO NOT lobby a manager on an underpaid coworker's behalf instead of informing the coworker directly about market salary benchmarks.
+- **WHEN:** When you discover a competent or senior colleague is paid below competitor starting pay (e.g., posted junior ranges exceeding their salary) and they have not raised the discrepancy with management.
+- **WHY:** Compensation operates on supply-and-demand leverage: managers seek to pay as little as possible up to replacement cost. Unless the underpaid employee personally expresses dissatisfaction and signals credible external market alternatives, the employer has zero economic incentive to proactively grant a raise.
+- **PROOF:** Workplace StackExchange compensation thread (269 upvotes) analyzing a US senior coworker earning less than a competitor's advertised junior starting range. ([source](https://workplace.stackexchange.com/a/113392))
+
+### `ORG-010` — engineering_management
+- **DON'T:** NEVER assign a junior engineer a novel task that no senior engineer has attempted or can cover and assist on.
+- **WHEN:** When delegating implementation work to junior hires (<1 year experience) in software engineering teams.
+- **WHY:** Tasks with unknown technical paths require senior domain pattern-recognition and fallback assistance; assigning unmapped work to juniors removes senior safety nets, guaranteeing prolonged stalls and compounding implementation errors.
+- **PROOF:** Hacker News engineering-management analysis of a struggling junior developer assigned unprecedented tasks without senior coverage or onboarding docs. ([source](https://news.ycombinator.com/item?id=30974544))
+
+### `ORG-011` — engineering_management
+- **DON'T:** NEVER allow junior developer mistakes to delay production releases by shipping without strict senior code review, close monitoring, and QA testing gates.
+- **WHEN:** Whenever junior engineers push code toward production release pipelines.
+- **WHY:** All engineers—and especially juniors—inevitably make mistakes. When two consecutive junior errors push a production release back by a month, the failure is systemic: missing code review, absent QA verification, and uncontained blast radius turn routine learning mistakes into multi-week delivery failures.
+- **PROOF:** Hacker News thread detailing a junior engineer whose two back-to-back mistakes delayed a production feature release by a full month due to weak code review and QA gates. ([source](https://news.ycombinator.com/item?id=30974544))
+
+### `ORG-012` — executive_customer_exposure
+- **DON'T:** Do not isolate non-sales executives (such as the CFO) from customer sales calls, and do not place the entire executive team on the same call or allow observing execs to speak over it.
+- **WHEN:** Running an enterprise startup where functional executives (finance, ops, product) make quarterly strategic decisions without direct customer contact.
+- **WHY:** Keeping executives off sales calls creates severe blind spots in how leadership thinks customers perceive the product (as demonstrated by a CFO admitting he had no idea what customers thought of the company); conversely, crowding all execs onto one call or letting observers talk distorts the sales conversation.
+- **PROOF:** Comment by [gumby] in HN thread 'Ask HN: Important nonobvious startup/business lessons you've learned?' recounting a CFO attending a customer sales call for the first time in his career. ([source](https://news.ycombinator.com/item?id=31312820))
+
+### `ORG-013` — field_operations_management
+- **DON'T:** DO NOT run real-time operational algorithms on remote vessels or field crews without protocols for prolonged outages and stale-data reconciliation.
+- **WHEN:** Maritime or remote crew operations accessed onboard vessels in transit where inclement weather or network interference causes extended connectivity loss.
+- **WHY:** Without outage-handling protocols and stale-data reconciliation, prolonged connectivity dropouts leave real-time operational algorithms running on outdated state, compromising crew and vessel coordination.
+- **PROOF:** HN Launch critique of Greywing (YC W21) by smlss_sftwr flagging at-sea weather/network outages and stale-data algorithm risks. ([source](https://news.ycombinator.com/item?id=26621266))
+
+### `ORG-014` — firing
+- **DON'T:** DO NOT sacrifice interview time or work crunch hours to finish a complex project after management gives you a fixed termination date prior to feasible completion.
+- **WHEN:** Management eliminates your position and sets an end date earlier than the project's realistic completion window.
+- **WHY:** By cutting you off before completion, management has created the deadline shortfall and eliminated your future stake in the project; working unpaid or extra hours burns the finite time you need to interview elsewhere while yielding zero job security.
+- **PROOF:** Workplace StackExchange #128884 (347 upvotes): software contractor rolled off at end of March while management still demanded full completion, testing, and documentation of a complex project. ([source](https://workplace.stackexchange.com/a/128884))
+
+### `ORG-015` — firing
+- **DON'T:** DO NOT negotiate a temporary extension contingent on completing a project with an employer that has already broken prior commitments.
+- **WHEN:** An employer with a track record of unfulfilled promises (such as months of stalled full-time conversion) pressures you after issuing a termination date or offers to keep you until delivery.
+- **WHY:** An actor who has already demonstrated bad faith faces no penalty for accepting your crunch output and having security escort you out 30 seconds after verifying the deliverable is complete.
+- **PROOF:** Workplace StackExchange #128884 (347 upvotes): contractor promised full-time onboarding for 7 months before suddenly being rolled off ahead of project completion. ([source](https://workplace.stackexchange.com/a/128884))
+
+### `ORG-016` — firing
+- **DON'T:** DO NOT spend development time refactoring legacy code or removing technical debt without first pitching management and securing explicit approval.
+- **WHEN:** Employed on a commercial engineering team working with legacy code where management is pushing forward on feature delivery.
+- **WHY:** Because management evaluates progress against requested deliverables rather than unrequested code cleanliness, unauthorized refactoring registers externally as stalled output and triggers formal performance warnings and termination.
+- **PROOF:** Workplace StackExchange #120966 (267 upvotes): software developer who spent substantial time refactoring and cleaning technical debt and received a verbal warning for under-performing before termination. ([source](https://workplace.stackexchange.com/a/120966))
+
+### `ORG-017` — firing
+- **DON'T:** DO NOT conceal an erratic or invalid verbal firing by an intoxicated manager when that manager is placed on leave and a new manager takes over.
+- **WHEN:** An impaired superior verbally fires you without formal HR/access revocation and is immediately placed on medical leave under a replacement manager.
+- **WHY:** Hiding the episode creates an undisclosed vulnerability ("skeleton in the closet") that damages your trustworthiness if discovered later, whereas immediately disclosing it provides the new manager actionable evidence of the outgoing manager's misconduct while protecting your standing.
+- **PROOF:** Workplace StackExchange #83147 (264 upvotes): boss visibly intoxicated at work verbally fired an employee over eating KFC, left IT/badge access intact, and went on indefinite medical leave the next day. ([source](https://workplace.stackexchange.com/a/83147))
+
+### `ORG-018` — firing
+- **DON'T:** DO NOT arbitrarily terminate one partner of an engaged or married workplace couple expecting to retain the other partner.
+- **WHEN:** Two employees with no written anti-fraternization policy become engaged (especially in non-supervisory peer roles) and leadership wants to dismiss one to prevent perceived favoritism.
+- **WHY:** Arbitrarily firing one partner triggers retaliatory resignation by the remaining partner—costing the company both employees—destroys broader team morale, and creates illegal arbitrary-termination liability where transferring one partner to a separate reporting line preserves both.
+- **PROOF:** Workplace StackExchange #41792 (146 upvotes): CEO ordered a technical manager to illegally fire a QA employee upon her engagement to a high-performing male developer despite having no anti-relationship policy. ([source](https://workplace.stackexchange.com/a/41792))
+
+### `ORG-019` — founder_role_allocation
+- **DON'T:** Do not slot an outlier founder/CEO archetype into a subordinate CTO or "extra programmer" role simply to fill an immediate coding gap.
+- **WHEN:** Merging founders by assigning a prospective high-agency founder to act as technical second/CTO for an already-pivoted startup.
+- **WHY:** Forcing an extreme-outlier CEO-caliber founder into a narrow technical-execution seat on someone else's pivot misallocates leadership leverage and undermines shared ownership.
+- **PROOF:** Harj Taggar on Y Combinator Light Cone ("How Top 1% Founders Navigate Co-founder Conflict"), noting that Patrick Collison (later Stripe CEO) was not suited to a CTO role in their 2007 eBay-tools merger. ([source](https://www.youtube.com/watch?v=bvjyaz4ZiVI))
+
+### `ORG-020` — headcount_and_bureaucracy
+- **DON'T:** DO NOT allow administrative departments to grow headcount without tying staffing strictly to external workload.
+- **WHEN:** Public administration and hierarchical bureaucracies where managers add subordinates and internal administrative processes.
+- **WHY:** Through 'The Law of Multiplication of Subordinates' and 'The Law of Multiplication of Work,' managers generate subordinates and internal work for each other, causing staff count to expand regardless of the actual volume of underlying work to be done.
+- **PROOF:** C. Northcote Parkinson's 1955 The Economist analysis following the report of the Royal Commission on the Civil Service. ([source](https://en.wikipedia.org/wiki/Parkinson%27s_Law))
+
+### `ORG-021` — hiring
+- **DON'T:** DO NOT hire an overqualified applicant for an entry-level role solely on the assumption of getting "biggest bang for its buck" without probing their exact motive for applying.
+- **WHEN:** Hiring for an entry-level technical role when interviewing candidates who qualify for senior roles or previously earned substantially higher pay.
+- **WHY:** Overqualified applicants who apply out of short-term desperation or merely to get a "foot in the door" treat the junior role as a temporary bridge and quit as soon as an offer matching their market level arrives, destroying onboarding ROI; only candidates intentionally seeking reduced responsibility stay.
+- **PROOF:** Workplace StackExchange #95785 (280 upvotes): entry-level programming interview pool including senior-level applicants and a company founder previously earning far more. ([source](https://workplace.stackexchange.com/a/95785))
+
+### `ORG-022` — hiring
+- **DON'T:** DO NOT withhold objective track-record warnings when a toxic former manager from another company interviews to become your current team's leader.
+- **WHEN:** A former manager under whom your prior team suffered a mass exodus is being seriously considered by your current hiring director for a leadership vacancy on your team.
+- **WHY:** Staying silent lets an incompetent manager repeat the same stakeholder overpromising and team attrition at your current organization, and revealing "I knew this was coming" only after the team collapses triggers severe blame from leadership.
+- **PROOF:** Workplace StackExchange #103735 (254 upvotes): employee whose former manager "Mr Jones" failed to shield reports, broke promises, and caused an entire team to resign before interviewing to lead the employee's new team. ([source](https://workplace.stackexchange.com/a/103735))
+
+### `ORG-023` — hiring
+- **DON'T:** DO NOT conceal a communication-affecting disability such as profound deafness until a live phone screen or video interview begins.
+- **WHEN:** Applying to software or corporate roles where initial recruiter outreach happens via email and HR staff lack experience with deaf communication practices.
+- **WHY:** Springing VRS or captioning needs unannounced during a live call creates friction and acts as an unexpected "warning sign" for unprepared recruiters, blocks supportive firms from routing you to sign-language-capable recruiters or captioning tools, and delays filtering out illegally discriminatory employers.
+- **PROOF:** Workplace StackExchange #71225 (173 upvotes): legally deaf software engineer advising a profoundly deaf CS graduate struggling with HR Video Relay Service (VRS) phone screens. ([source](https://workplace.stackexchange.com/a/71225))
+
+### `ORG-024` — hiring_and_offers
+- **DON'T:** NEVER unilaterally reduce a candidate's job-offer salary after extension or acceptance without an immediate, transparent company-wide justification.
+- **WHEN:** Between offer acceptance and start date at a small or hiring company when no across-the-board pay cut or explicit financing shock is communicated as the reason.
+- **WHY:** An unexplained post-offer pay cut destroys pre-employment trust during peak goodwill and signals bad-faith opportunism ('just because we can get away with it'). Informed candidates who have not yet resigned their prior jobs walk away and warn friends and associates to avoid the company.
+- **PROOF:** Workplace StackExchange offer-cut report (113 upvotes) where a small company reduced an accepted offer by ~10% pre-start without explanation, causing the candidate to reject the offer and prompting advice to warn peers away. ([source](https://workplace.stackexchange.com/a/31328))
+
+### `ORG-025` — hiring_and_offers
+- **DON'T:** DO NOT resign from your current employer before final offer terms are settled, and DO NOT accept an offer after an unexplained post-offer salary reduction.
+- **WHEN:** When a prospective employer calls after initial offer acceptance to lower the agreed salary without citing an across-the-board company pay reduction.
+- **WHY:** An employer willing to extract unannounced compensation concessions before day one—while the candidate still retains maximum external leverage—demonstrates a willingness to breach agreements once the employee is locked in and dependent, creating high risk of steeper unilateral cuts (e.g., 50%) after resigning.
+- **PROOF:** Workplace StackExchange case (113 upvotes) where holding off on giving notice allowed the candidate to walk away from an unexplained 10% pre-start pay cut rather than risk a 50% cut after joining. ([source](https://workplace.stackexchange.com/a/31328))
+
+### `ORG-026` — ic_to_management_transition
+- **DON'T:** Do not accept an engineering management or director role for title prestige unless your core strength and willingness is absorbing organizational friction to unblock people who build or sell.
+- **WHEN:** An experienced individual contributor is offered or pursues a management, director, or leadership title in a technology organization.
+- **WHY:** Businesses separate essential value creation (building and selling) from expendable cost centers; managers driven by title vanity rather than removing bullshit from builders' paths end up shuffling JIRA tickets as replaceable overhead and regretting the lost technical leverage.
+- **PROOF:** Ask HN thread "Dealing with Career Mistakes" (id=31203186), comments by [blakewatters] and [NikolaNovak] on tech experts regretting management transitions. ([source](https://news.ycombinator.com/item?id=31203186))
+
+### `ORG-027` — incentives_and_metrics
+- **DON'T:** NEVER use a quantitative social or performance indicator directly for high-stakes rewards, penalties, or institutional decisions.
+- **WHEN:** Education, management, commerce, healthcare, or public policy regimes where a quantitative monitoring indicator becomes the basis for high-stakes decisions.
+- **WHY:** Concentrating decision-making pressure on a quantitative indicator subjects it to corruption pressures (related to the cobra effect), both destroying its validity as a measure of the underlying state and distorting the social process it monitors—such as teaching to test scores rather than general competence.
+- **PROOF:** Donald T. Campbell (1976), documenting metric distortion and loss of diagnostic validity under high-stakes achievement and objective testing in U.S. education. ([source](https://en.wikipedia.org/wiki/Campbell%27s_law))
+
+### `ORG-028` — job_search_and_hiring_channels
+- **DON'T:** DO NOT rely solely on submitting resumes to generic HR or office email inboxes during severe hiring downturns.
+- **WHEN:** During tight labor markets or economic crises (e.g., 2000s EU crisis) when even small firms receive hundreds of applications per opening.
+- **WHY:** High applicant volume turns generic HR resume queues into commodity filters where strong candidates disappear among hundreds of resumes. Bypassing HR to reach the hiring technical leader directly and offering solutions to real company problems shifts evaluation from paper screening to live problem-solving.
+- **PROOF:** Hacker News account contrasting a 50%-interview / 75%-offer rate in normal markets against needing direct outreach to technical leaders to get hired during the 2000s EU crisis. ([source](https://news.ycombinator.com/item?id=20708026))
+
+### `ORG-029` — management
+- **DON'T:** DO NOT directly ask a workplace couple whether they plan to have a baby or become a stay-at-home parent when negotiating an organizational workaround.
+- **WHEN:** Discussing role transfers or voluntary separation options with an engaged or married couple employed at the same firm.
+- **WHY:** Directly probing reproductive or parental intentions exposes the employer to severe discrimination and employment-law liability even when one partner might otherwise have volunteered to leave.
+- **PROOF:** Workplace StackExchange #41792 (146 upvotes): explicit warning against asking an engaged QA/developer couple about family or stay-at-home parenting plans while exploring internal transfers. ([source](https://workplace.stackexchange.com/a/41792))
+
+### `ORG-030` — marketplace-supply-acquisition
+- **DON'T:** DO NOT require multi-day unpaid take-home assignments—or conceal assessment structure, task ownership, and scoring rubrics on your site—when acquiring working career-switchers.
+- **WHEN:** When recruiting supply-side candidates on an "internships instead of interviews" marketplace aimed at non-traditional applicants who currently hold full-time bill-paying jobs.
+- **WHY:** Working career-switchers cannot sacrifice bill-paying hours for unbounded unpaid projects; combining multi-day unpaid homework with opaque assessment rules and unknown rubrics raises perceived waste risk, filtering out the exact underserved talent pool the positioning promises to reach.
+- **PROOF:** In Hatchways' Launch HN (#20578850), [d0paware] pointed out that the landing page omitted assessment details, employer-vs-platform ownership, and scoring rubrics, and warned that days of unpaid homework exclude working career-switchers who must pay bills via existing jobs. ([source](https://news.ycombinator.com/item?id=20578850))
+
+### `ORG-031` — offer-and-pricing-design
+- **DON'T:** DO NOT package career-transition recruiting offers as multi-year steep pay-cuts (e.g., 60% below market for 2 years) framed as "work/training."
+- **WHEN:** When pitching career-pivoting opportunities to employed quantitative or technical workers who already earn a living wage and have alternative internal mobility paths.
+- **WHY:** Employed candidates evaluate the pay cut against their current living expenses and opportunity cost, perceiving steep multi-year discounts as exploitative; rather than converting into captive trainees, they reject the offer or weaponize it as bargaining leverage with their current employer.
+- **PROOF:** In HN #20578850, [smoll] (a stats graduate working in IT helpdesk/sysadmin) rejected a 2-year, ~60%-pay-cut work/training gig as "totally exploitative" and instead used the offer as leverage to secure a lateral transfer into his existing employer's QA department. ([source](https://news.ycombinator.com/item?id=20578850))
+
+### `ORG-032` — onboarding_and_performance_management
+- **DON'T:** NEVER expect a junior engineer to reach autonomous productivity within their first 8 months or place them on a PIP for slow ramp-up when onboarding and documentation are missing.
+- **WHEN:** During the first ~12 months of a junior software engineer's tenure on teams lacking a formal onboarding process or project documentation.
+- **WHY:** Junior engineers typically require about one year to become independently productive. Without onboarding or documentation, juniors stall on basic task initiation and require constant senior input—turning normal organizational ramp-up costs into an artificial failure loop driven by management incompetence rather than hire quality.
+- **PROOF:** Hacker News engineering-management postmortem on an 8-month junior struggling without onboarding or documentation while facing potential PIP pressure. ([source](https://news.ycombinator.com/item?id=30974544))
+
+### `ORG-033` — organizational_architecture
+- **DON'T:** DO NOT design a technical system architecture whose component boundaries conflict with the communication structure of the organization building it.
+- **WHEN:** Multi-team or multi-department organizations building complex systems whose components must interoperate across social boundaries.
+- **WHY:** Authors of interdependent components must communicate to maintain compatibility; wherever communication is impeded across organizational boundaries, technical coordination degrades, constraining the final product architecture to mirror the organization's communication structure rather than the intended design.
+- **PROOF:** Melvin Conway (1967), formulating Conway's law across software architecture and complex technical organizations. ([source](https://en.wikipedia.org/wiki/Conway%27s_law))
+
+### `ORG-034` — organizational_design
+- **DON'T:** DO NOT rely on voluntary individual documentation or store docs separately from the codebase in a team lacking peer review and merge-gated documentation rules.
+- **WHEN:** Operating on small engineering teams with lax policy, no mandatory branch-merge documentation checks, and no peer review.
+- **WHY:** Without merge-gated enforcement and peer review, both junior and senior developers skip doc updates under delivery pressure and separate documentation drifts or gets lost, leaving single-point-of-failure knowledge unrecoverable if the lead is incapacitated.
+- **PROOF:** Workplace StackExchange #9133 (222 upvotes): analysis of sole technical leads ("bus factor of 1") preparing small teams for sudden incapacitation. ([source](https://workplace.stackexchange.com/a/9133))
+
+### `ORG-035` — project_staffing
+- **DON'T:** DO NOT add new engineers to an already late, complex software project to accelerate delivery.
+- **WHEN:** Late-stage complex software projects where new workers require codebase education and integration into an existing engineering team.
+- **WHY:** New hires need ramp-up time before contributing meaningfully, and experienced engineers already on the project must divert their own time day by day to educate and integrate each newcomer in their areas of the codebase—temporarily cutting total productive output and pushing completion even later.
+- **PROOF:** Fred Brooks, The Mythical Man-Month (1975), formulating Brooks's law on software ramp-up and coordination drag. ([source](https://en.wikipedia.org/wiki/Brooks%27s_law))
+
+### `ORG-036` — promotions_and_career_ladders
+- **DON'T:** NEVER promote employees solely based on performance in their current role when the next hierarchy level requires different skills.
+- **WHEN:** Hierarchical organizations using upward promotion as the standard reward for competence in an existing job.
+- **WHY:** Competence in one job does not translate to competence in a role requiring different skills; successful performers keep getting promoted until they land in a position whose required skills they lack, halting further promotion and leaving them permanently stuck at their level of incompetence.
+- **PROOF:** Laurence J. Peter and Raymond Hull, The Peter Principle (1969), based on Peter's research into hierarchical organizations. ([source](https://en.wikipedia.org/wiki/Peter_principle))
+
+### `ORG-037` — resignation
+- **DON'T:** DO NOT inform your current employer that you are interviewing elsewhere before you hold a signed, written job offer with confirmed start date and salary.
+- **WHEN:** Job hunting while employed at a consultancy or project-based firm assigning multi-month client engagements.
+- **WHY:** Disclosing interviews prior to a signed offer destroys your internal standing and invites sidelining or retaliation if the prospective offer falls through, with zero reciprocal obligation from the employer.
+- **PROOF:** Workplace StackExchange #79459 (784 upvotes): consultancy HR reprimanded a resigning consultant for not disclosing external interviews before being assigned to a new 3-4 month client engagement. ([source](https://workplace.stackexchange.com/a/79459))
+
+### `ORG-038` — resignation
+- **DON'T:** DO NOT extend your resignation notice period out of guilt to cover an employer's single-point-of-failure staffing gap at the risk of your new job.
+- **WHEN:** Resigning from a role where management has allowed a bus factor of 1 and guilt-trips you because no replacement is ready before your final date.
+- **WHY:** The coverage gap stems from management's failure to maintain redundancy; delaying your exit endangers your signed start date at the new employer while the current employer would never reciprocate with extra pay during a layoff.
+- **PROOF:** Workplace StackExchange #79459 (784 upvotes): consultant pressured to stay past notice period because no replacement existed on a client contract with a bus factor of 1. ([source](https://workplace.stackexchange.com/a/79459))
+
+### `ORG-039` — resignation
+- **DON'T:** DO NOT handle a forged resignation letter informally after returning from verbally approved emergency leave; retain an employment lawyer immediately.
+- **WHEN:** You return from open-ended, verbally approved family/medical leave and the employer refuses to investigate or reinstate you over a forged resignation letter.
+- **WHY:** Once an employer relies on a forged resignation, its default defense is accusing you of regretting your resignation and lying about it; without immediate legal intervention, proving non-resignation becomes the hardest hurdle and forfeits severance and wrongful-dismissal damages.
+- **PROOF:** Workplace StackExchange #91647 (300 upvotes): employee took verbally approved leave with CEO for a dying mother, returned after the funeral, and discovered someone forged a resignation letter. ([source](https://workplace.stackexchange.com/a/91647))
+
+### `ORG-040` — resignation
+- **DON'T:** DO NOT disclose your new employer's name (or even industry contrast), sign post-resignation paperwork, or update LinkedIn during probation when leaving a hostile employer.
+- **WHEN:** Departing a critical role where management turned hostile after you rejected counter-offers and tries to pressure you with noncompete threats.
+- **WHY:** Sharing any clue—even "not the same industry"—gives a hostile ex-employer leverage to harass you or pressure your next workplace before your probation clears; withholding all target details, signing nothing further, blocking ex-colleagues on social media, and delaying LinkedIn updates for 3 months or probation removes their pre-tenure leverage.
+- **PROOF:** Workplace StackExchange #174700 (201 upvotes): Canadian senior engineer harassed by hostile managers demanding the new employer's name and threatening unenforceable broad noncompetes after counter-offers were declined. ([source](https://workplace.stackexchange.com/a/174700))
+
+### `ORG-041` — retention_and_compensation
+- **DON'T:** NEVER deny a proactive raise or promotion request expecting the employee to stay simply because they accept the refusal quietly in the meeting.
+- **WHEN:** When an employee proactively initiates a raise or promotion request outside passive review cycles, driven by fast career ambition, new personal financial obligations (house payments, children), unrewarded extra effort, or accumulated burnout from perceived exploitation.
+- **WHY:** Content employees do not proactively ask for raises or promotions; an active request signals an unmet structural need or breaking point. Refusing tells growth seekers they are capped, financially pressured staff you cannot support them, high performers their extra effort is unappreciated (breeding animosity), and overworked staff that their exploitation is deliberate—triggering an immediate external job search where the ~2-month lag before quitting is merely hiring-cycle latency.
+- **PROOF:** Workplace StackExchange compensation postmortem (334 upvotes) documenting a recurring ~2-month post-denial exit pattern across four requester archetypes, corroborated by the top answerer's own departure. ([source](https://workplace.stackexchange.com/a/160066))
+
+### `ORG-042` — safety_culture_and_governance
+- **DON'T:** NEVER allow procedural or safety rule deviations to become accepted baseline practice merely because prior violations caused no immediate catastrophe.
+- **WHEN:** High-consequence engineering, aviation, clinical, or executive environments with long incubation periods and unspoken silence norms ('corporate omerta').
+- **WHY:** When clearly unsafe deviance does not immediately trigger failure, teams misinterpret, ignore, or miss early warning signs and culturally normalize the deviation; a code of silence or unspoken executive agreement locks in the degraded standard until accumulated risk causes a catastrophic failure.
+- **PROOF:** Diane Vaughan's analysis of the 1986 Space Shuttle Challenger disaster, alongside aviation safety, clinical medicine, and executive 'corporate omerta'. ([source](https://en.wikipedia.org/wiki/Normalization_of_deviance))
+
+### `ORG-043` — technical_hiring
+- **DON'T:** NEVER use low-effort, generic algorithmic puzzles to screen experienced engineers as interchangeable hires.
+- **WHEN:** When interviewing experienced software engineers who have production track records and alternative employment options.
+- **WHY:** Cheap puzzle screens signal that the organization treats engineers as interchangeable ('one person is as good as another') and refuses to invest effort in hiring. Seasoned candidates infer a toxic, politicized, poorly time-managed culture ('bro coders') from the first puzzle question and immediately self-select out.
+- **PROOF:** Hacker News developer hiring critique ('Hiring Is Broken') where senior engineers report immediately rejecting companies upon encountering low-effort puzzle screens. ([source](https://news.ycombinator.com/item?id=20708026))
+
+### `ORG-044` — technical_hiring
+- **DON'T:** NEVER evaluate candidates using solo whiteboard algorithm interviews when the actual job requires collaborative full-project development.
+- **WHEN:** When designing technical interview loops for engineering roles centered on multi-part project execution and interpersonal team interaction rather than isolated algorithm coding.
+- **WHY:** Interview predictive validity depends on fidelity to day-to-day work; testing candidates in an unrelated medium (whiteboard trivia) selects for isolated test-taking performance instead of full-project execution and team collaboration.
+- **PROOF:** Hacker News thread ('Hiring Is Broken') summarizing lessons from technical interviewing practice on aligning interview exercises with actual job duties. ([source](https://news.ycombinator.com/item?id=20708026))
+
+### `ORG-045` — technical_hiring_and_stack_choice
+- **DON'T:** DO NOT build core company CLI and backend infrastructure in niche languages like Clojure or ClojureScript if you expect broad developer hiring or external contributions.
+- **WHEN:** Early-stage infrastructure startups building developer or operations tools where recruiting engineers or enabling external contributors to modify the codebase matters.
+- **WHY:** The pool of available Lisp/Clojure/ClojureScript developers is narrow compared to mainstream stacks, limiting hiring velocity and preventing regular engineers from contributing to or modifying the tooling.
+- **PROOF:** HN Launch feedback on Runops (YC W21) by 0xbadcafebee questioning Lisp/Clojure developer supply and contribution viability. ([source](https://news.ycombinator.com/item?id=26385434))
+
+### `ORG-046` — time_and_capacity_management
+- **DON'T:** DO NOT grant open-ended or inflated time budgets for discrete tasks expecting proportional quality or early completion.
+- **WHEN:** Individual or organizational task scheduling where allocated time exceeds the minimum effort needed to complete the work.
+- **WHY:** Work expands so as to fill the time available for its completion, causing the task to consume the entire time budget without increasing output.
+- **PROOF:** C. Northcote Parkinson's 1955 The Economist essay 'Parkinson's Law' and 1957 book Parkinson's Law or The Pursuit of Progress. ([source](https://en.wikipedia.org/wiki/Parkinson%27s_Law))
+
+### `ORG-047` — two_sided_recruiting_morale_asymmetry
+- **DON'T:** Do not pair high-touch personal candidate relationship building with an impersonal, transactional enterprise contingency recruiting funnel.
+- **WHEN:** Running a curated recruiting business (Starfighter) where founders build close personal relationships with early candidates while submitting them into standard big-tech hiring pipelines.
+- **WHY:** Clients feel no personal connection to submitted candidates and reject them routinely, creating a severe emotional impedance mismatch in which founders experience every standard client rejection as a demoralizing personal failure.
+- **PROOF:** Postmortem by [tptacek] on Starfighter in HN thread 'Ask HN: Was any Starfighter postmortem ever published?'. ([source](https://news.ycombinator.com/item?id=37985450))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (8)
+
+### `ORG-048` — firing
+- **DON'T:** DO NOT rely on "good company culture" to sustain your job performance when you lack interest in both the business domain and the technology stack.
+- **WHEN:** Joining a company whose workplace culture is appealing while the core business domain and daily tech stack fail to motivate you.
+- **WHY:** Positive social culture cannot substitute for intrinsic engagement with daily engineering work; motivational collapse erodes execution speed fast enough to trigger performance-based firing within two months.
+- **PROOF:** Workplace StackExchange #120966 (267 upvotes): software developer fired in month 2 from a fintech company for non-performance after assuming good culture would offset domain and technology disinterest. ([source](https://workplace.stackexchange.com/a/120966))
+
+### `ORG-049` — founder_and_team_evaluation
+- **DON'T:** NEVER treat polished startup branding or UI themes as reliable proof of a founding team's commitment or execution skill.
+- **WHEN:** Evaluating or competing with early-stage startups in ecosystems with off-the-shelf UI themes and automated brand-generation tools.
+- **WHY:** Templated themes and automated branding decouple surface presentation from team skill or dedication, enabling low-commitment market-test smoke screens to mimic serious, committed startups and mislead observers.
+- **PROOF:** HN Launch discussion on Parade (YC S20) by mottosso warning that Bootstrap themes and automated branding create market-test smoke screens that fool evaluators. ([source](https://news.ycombinator.com/item?id=29382127))
+
+### `ORG-050` — group_decision_making
+- **DON'T:** NEVER suppress objections or express false agreement in a group decision merely to avoid 'rocking the boat' when assuming others want the proposal.
+- **WHEN:** Group or management decision-making where individuals cannot perceive others' private preferences and rely on surface consensus.
+- **WHY:** Each member mistakenly believes their own objection contradicts the group's preference, withholds dissent, and even voices support to avoid rocking the boat; the group then collectively commits to a course of action opposed by most or all of its individuals.
+- **PROOF:** Jerry B. Harvey (1974), 'The Abilene Paradox: The Management...' analyzing collective agreement breakdowns in groups. ([source](https://en.wikipedia.org/wiki/Abilene_paradox))
+
+### `ORG-051` — group_decision_making
+- **DON'T:** NEVER prioritize group cohesiveness and consensus harmony over critical evaluation during collective decisions.
+- **WHEN:** Cohesive teams or organizations where members value conformity and minimizing conflict above structured dissent.
+- **WHY:** The desire for cohesiveness pressures members to agree at all costs and engage in self-deception—distorting their own views to avoid conflict they sense they cannot escape by speaking out—producing irrational or dysfunctional decisions without critical evaluation.
+- **PROOF:** Irving Janis's groupthink research and William H. Whyte Jr. (1952) across management, organizational theory, and political decision-making. ([source](https://en.wikipedia.org/wiki/Groupthink))
+
+### `ORG-052` — hiring
+- **DON'T:** DO NOT attach personal ultimatums (such as "I'd quit if you hire him") or personal pay grievances when warning a hiring director against a managerial candidate.
+- **WHEN:** Providing adverse backchannel feedback to a hiring director about a former manager you personally disliked.
+- **WHY:** Personal grievances and ultimatums frame your warning as an interpersonal vendetta rather than organizational risk, causing decision-makers to discount even hard empirical evidence like an entire previous team resigning.
+- **PROOF:** Workplace StackExchange #103735 (254 upvotes): guidance to omit an 18-month personal salary dispute and quit-threats while reporting the objective mass exodus under the candidate. ([source](https://workplace.stackexchange.com/a/103735))
+
+### `ORG-053` — hiring
+- **DON'T:** DO NOT invite a junior employee of the opposite sex to a 1-on-1 off-site coffee meeting without explicitly stating it is a non-romantic career discussion.
+- **WHEN:** A male manager arranges an informal off-site 1-on-1 meeting with a female intern or junior subordinate to deliver sensitive career advice.
+- **WHY:** An unframed off-site coffee invitation across a power differential can be perceived as romantic interest, intimidating the junior employee and derailing candid career communication.
+- **PROOF:** Workplace StackExchange #122647 (228 upvotes): male manager at a 12-person tech firm meeting a rising-senior female intern off-site to discuss a full-time job offer. ([source](https://workplace.stackexchange.com/a/122647))
+
+### `ORG-054` — hiring
+- **DON'T:** DO NOT explicitly tell a candidate to reject an offer or disparage your employer on the record when tasked with extending an offer at a failing company.
+- **WHEN:** You are the sole manager handling a job offer at a small, HR-less, dysfunctional company on a trajectory toward failure.
+- **WHY:** Direct disparagement or explicit advice to decline creates firing-level liability for disloyalty, whereas hiding dysfunction completely causes high performers to quit soon after joining anyway; indirect 1-on-1 cues (noting impending changes, differing future management styles, and offering external references) let an astute candidate self-select out safely.
+- **PROOF:** Workplace StackExchange #122647 (228 upvotes): manager at a 12-person firm with no HR department tasked by the CEO to extend a full-time offer to a talented intern despite expecting the firm to fail. ([source](https://workplace.stackexchange.com/a/122647))
+
+### `ORG-055` — team_governance_and_mechanisms
+- **DON'T:** Do not capture organizational lessons as passive reference notes instead of binding 'when X happens, our team will act Y' working agreements and built-in structural mechanisms.
+- **WHEN:** Engineering or product organizations suffering recurring complaints and repeat design mistakes despite maintaining documentation and design reviews.
+- **WHY:** Passive lessons float unread without altering daily execution; unless translated into explicit behavioral governance ('when this happens, our team acts this way') or baked directly into team mechanisms, teams repeatedly complain about and re-commit the same errors.
+- **PROOF:** Comments by [jrhusney] and [jkingsbery] in HN thread 'Ask HN: How does your company keep track of lessons learned?'. ([source](https://news.ycombinator.com/item?id=22297780))
