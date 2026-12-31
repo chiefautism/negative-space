@@ -1,9 +1,9 @@
-# Emergency Response & Crowd Physics (`113` distilled walls · `26` Diamond S3)
+# Emergency Response & Crowd Physics (`86` distilled walls · `21` Diamond S3)
 
 > Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
 
 ### `CRISIS-086` — responder_injury_liability_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on third-party premises-liability tort recovery to compensate firefighters injured by property hazards encountered while fighting an active fire.
@@ -100,18 +100,6 @@
 - **WHEN:** Emergency responders or technicians approach an enclosed BESS container following smoke, thermal alarm, or clean-agent activation
 - **WHY:** Without visible external flame, an airtight sealed enclosure can hold a stagnant, fuel-rich cloud of pyrolysis gases (H2, CO, CH4); opening the door introduces ambient oxygen that sweeps the cloud through the flammable envelope and ignites immediately.
 - **PROOF:** NFPA and APS post-incident findings from the April 19, 2019 McMicken BESS disaster showed emergency responders opening the sealed container door hours after Novec 1230 discharge admitted fresh oxygen into accumulated flammable gases, causing an instantaneous deflagration injuring four firefighters (nfpa.org). ([source](https://www.nfpa.org/news-blogs-and-articles/nfpa-journal/2021/07/26/ess))
-
-### `CRISIS-018` — hurricane_evacuation_and_surge (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER downgrade storm-surge danger merely because a hurricane's Saffir-Simpson wind category drops before landfall
-- **WHEN:** Intense Category 4–5 offshore hurricane that weakens in peak wind category shortly before coastal landfall
-- **WHY:** Water momentum accumulated during the offshore Category 5 peak persists through landfall weakening, driving catastrophic storm surge far exceeding Category 3 wind expectations.
-- **PROOF:** Hurricane Katrina (2005): peaked at Cat 5 (175 mph) in the Gulf and weakened to Cat 3 at landfall, yet produced a "Hurricane Katrina".8-foot (8.5 m) storm surge and inland tornado outbreak. ([source](https://en.wikipedia.org/wiki/Hurricane_Katrina))
-
-### `CRISIS-003` — disaster_medicine (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT free or decompress a crush-trapped casualty from fallen masonry without mandatory on-site physiological preparation.
-- **WHEN:** Structural collapse or earthquake rescues where skeletal muscle has been trapped under fallen or moving masonry.
-- **WHY:** Releasing crushed skeletal muscle without prior physiological stabilization (and on-site physician attention, or field amputation in drastic cases) precipitates systemic traumatic rhabdomyolysis, major shock, and acute kidney failure.
-- **PROOF:** Crush syndrome / Bywaters' syndrome ("smiling death" — traumatic rhabdomyolysis causing major shock and kidney failure after skeletal muscle compression in earthquakes/fallen masonry). ([source](https://en.wikipedia.org/wiki/Crush_syndrome))
 
 ### `CRISIS-007` — extreme_weather_design_margins (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT cap critical facility flood design margins at the 500-year flood mark or estimate site inundation depth using simplified local rainfall-to-depth rules of thumb.
@@ -353,61 +341,7 @@
 - **WHY:** Hot unburned pyrolysis gases stack from the ceiling downward like an inverted bathtub, keeping lower air deceptively clear while concentrating the lethal fuel load overhead until downward thermal radiation ignites every surface in the room at once.
 - **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') demonstrates in 12x12x8 ft room burns that even when flames appear confined to one sofa cushion with clear air below, the overhead smoke layer holds the primary unburned fuel and radiant heat driving flashover. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
 
-### `CRISIS-001` — crowd_crush_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow crowd density to reach 8–10 people per square meter without immediate inflow stoppage and pressure relief
-- **WHEN:** High-density standing crowds (sporting, concert, religious, or festival spaces) transitioning past ~5 people/m² toward 8–10 people/m²
-- **WHY:** At 8–10 people/m², individuals lose voluntary control and are swept by crowd waves; progressive collapse drops victims underfoot to be crushed by fallen bodies, and higher pressure causes upright compressive asphyxiation.
-- **PROOF:** Crowd collapse and compressive asphyxiation mechanics (5 people/m² manageable threshold vs. 8–10 people/m² critical collapse regime). ([source](https://en.wikipedia.org/wiki/Crowd_collapses_and_crushes))
-
-### `CRISIS-002` — crowd_crush_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER evaluate crowd crush risk by total headcount (crowd size) instead of localized spatial density (people/m²)
-- **WHEN:** Planning or monitoring mass gatherings where bottlenecks, gates, or front-of-stage zones concentrate attendees
-- **WHY:** A safe aggregate headcount masks lethal local packing (>8 people/m²) inside pinch points, delaying intervention until progressive collapse begins.
-- **PROOF:** Crowd crush physics: local density, not aggregate event attendance, governs onset of involuntary motion and asphyxiation. ([source](https://en.wikipedia.org/wiki/Crowd_collapses_and_crushes))
-
-### `CRISIS-013` — fire_compartment_physics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat a small enclosed room fire as slow-spreading once a hot smoke layer collects along the ceiling
-- **WHEN:** Growth stage of a fire inside a wall-bounded room where buoyant hot smoke spreads across and deepens below the ceiling
-- **WHY:** The trapped ceiling smoke layer radiates intense heat downward onto all exposed room surfaces, rapidly driving simultaneous pyrolysis and sudden transition to a fully developed fire within 3–5 minutes.
-- **PROOF:** Compartment flashover dynamics: a small domestic furniture fire can reach full-room flashover in 3–5 minutes. ([source](https://en.wikipedia.org/wiki/Flashover))
-
-### `CRISIS-019` — nuclear_station_blackout (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on finite-fuel backup generators without sustained resupply or passive cooling and ventilation in reactor buildings during station blackout
-- **WHEN:** Extended grid loss following earthquake/tsunami flooding at a nuclear power plant
-- **WHY:** Fuel exhaustion stops active decay-heat removal, causing core meltdowns and hydrogen generation; without ventilation, hydrogen pools in upper halls and detonates structurally.
-- **PROOF:** 2011 Fukushima Daiichi nuclear disaster: backup generators ran out of fuel, halting cooling systems while unvented hydrogen gas accumulated in the upper refueling hall and exploded, blowing out blast panels. ([source](https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami))
-
-### `CRISIS-021` — triage_and_incident_command (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allocate scarce care-provider capacity or limited medical supplies first to the most terminally injured casualties in a standard mass-casualty incident.
-- **WHEN:** Mass-casualty incidents where injured individuals outnumber available care providers or medical supplies (outside specialized reverse-triage scenarios).
-- **WHY:** Consuming finite clinical personnel and rationed supplies on terminally injured casualties who cannot meaningfully benefit starves severely injured, salvageable patients of life-saving care.
-- **PROOF:** Mass-casualty medical triage prioritization rule (most injured and most able to be helped first; most terminally injured last, except reverse triage). ([source](https://en.wikipedia.org/wiki/Triage))
-
-### `CRISIS-004` — disaster_medicine (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT conflate localized crush injury with systemic crush syndrome during field assessment of trapped casualties.
-- **WHEN:** Pre-hospital triage and extrication of patients with compressed arms, legs, or other body parts under debris.
-- **WHY:** Treating the trauma as purely local limb swelling or neurological disturbance masks the life-threatening systemic shock and kidney failure of crush syndrome, causing teams to omit mandatory on-site physiological preparation before extrication.
-- **PROOF:** Clinical differentiation between localized crush injury (limb swelling and local neurological disturbance) and systemic crush syndrome (Bywaters' syndrome / traumatic rhabdomyolysis with shock and renal failure). ([source](https://en.wikipedia.org/wiki/Crush_syndrome))
-
-### `CRISIS-012` — fire_compartment_physics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER open or break a window or door into a hot, oxygen-depleted enclosed fire compartment without controlled ventilation
-- **WHEN:** Enclosed structure fire that has consumed available oxygen while retaining superheated unburned pyrolysis gases
-- **WHY:** Sudden oxygen ingress mixes with superheated fuel gases above ignition temperature, triggering an explosive blast of smoke and flame out of the breached opening.
-- **PROOF:** Backdraft (smoke explosion) phenomenon documented in structural firefighting. ([source](https://en.wikipedia.org/wiki/Backdraft))
-
-### `CRISIS-014` — fire_compartment_physics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER operate inside an enclosed fire compartment as ceiling gases reach 500–600 °C or floor heat flux nears 20 kW/m²
-- **WHEN:** Enclosed compartment with ordinary combustibles heated by radiation, convection, and conduction from a deepening smoke layer
-- **WHY:** At 500–600 °C and ~20 kW/m², exposed combustibles simultaneously hit autoignition/flash point and emit flammable gases that ignite across the entire room volume in one instant.
-- **PROOF:** Flashover critical thermal thresholds (500–600 °C gas layer, 20 kW/m² incident heat flux at floor level). ([source](https://en.wikipedia.org/wiki/Flashover))
-
-### `CRISIS-015` — fire_medicine (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT treat fire victims with cutaneous burns or facial soot as having purely external thermal injuries while overlooking lower-airway toxic fume injury and systemic toxicity.
-- **WHEN:** Residential, vehicle, or wildfire casualties presenting with burns, facial smoke debris, cough, breathing difficulty, or low oxygen saturation.
-- **WHY:** Combusting substances generate toxic fumes that injure the lower respiratory tract below the larynx and cause systemic toxicity even distinct from upper-airway heat exposure above the larynx, substantially increasing morbidity and mortality in burn victims.
-- **PROOF:** Smoke inhalation injury pathophysiology (upper respiratory heat damage above the larynx vs. lower respiratory toxic fume damage below the larynx and systemic toxicity elevating burn victim mortality). ([source](https://en.wikipedia.org/wiki/Smoke_inhalation))
-
-## Tier A — Empirical Failure Modes & Postmortems (38)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `CRISIS-045` — wildfire_satellite_data_assimilation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER ingest VIIRS or MODIS polar-orbiting active fire detection squares as direct deterministic fire-perimeter or binary fire/no-fire state inputs into coupled atmosphere-fire models like WRF-SFIRE.
@@ -438,24 +372,6 @@
 - **WHEN:** Recovering combustion source geometry and fire solver parameters from a single-view fire video for resimulation.
 - **WHY:** Buoyant and turbulent velocity advects flames away from their origin; estimating the source solely from instantaneous flame appearance misplaces the ignition zone unless an inverse simulation step drags the flame back along predicted velocity into the source region.
 - **PROOF:** Fire-Bust3r: Learning to Reconstruct and Resimulate Fire from a Single Video (arXiv:2612.01843v1): requires an inverse simulation step that drags the reconstructed flame back along predicted velocity into the source region before estimating solver parameters from motion and shape. ([source](http://arxiv.org/abs/2612.01843v1))
-
-### `CRISIS-026` — crowd_crush_dynamics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER misclassify or manage a high-density crowd crush as a "human stampede"
-- **WHEN:** Investigating or responding to a crowd disaster where density exceeded 8 people/m²
-- **WHY:** Stampedes involve voluntary flight from a perceived threat, whereas crushes immobilize people physically; mislabeling causes responders to blame panic instead of fixing inflow/bottleneck geometry.
-- **PROOF:** Crowd collapses and crushes vs. human stampedes distinction in crowd-safety science. ([source](https://en.wikipedia.org/wiki/Crowd_collapses_and_crushes))
-
-### `CRISIS-027` — crowd_crush_dynamics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER open an exterior stadium or venue gate to relieve outside crowding when it feeds directly into enclosed standing-only pens
-- **WHEN:** Pre-event entry surge outside a gated perimeter connected to unmonitored, fenced interior pens
-- **WHY:** Relieving upstream exterior pressure transfers an uncontrolled surge directly into downstream compartments with no lateral escape, producing fatal compressive asphyxiation.
-- **PROOF:** Hillsborough disaster (1989): match commander David Duckenfield ordered Exit Gate C opened, flooding central Leppings Lane standing pens and killing 97 people (766 injured). ([source](https://en.wikipedia.org/wiki/Hillsborough_disaster))
-
-### `CRISIS-034` — fire_physics_and_suppression (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume fire classification letter designations correspond to the same combustible fuels and extinguishing agents across different territories.
-- **WHEN:** Cross-border facility operations, imported fire extinguishers, or safety training spanning territories with different fire-code standards.
-- **WHY:** Because letter designations differ across national or territorial standards, matching an extinguisher to a fuel class by letter alone across jurisdictions risks deploying an unsuitable extinguishing agent.
-- **PROOF:** Cross-jurisdictional divergence in fire classification standards (letter designations vary between territories using different standards). ([source](https://en.wikipedia.org/wiki/Fire_classification))
 
 ### `CRISIS-046` — preschool_stair_evacuation_drills (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on annual-only fire drills or assume unassisted multi-story stair egress rates in preschool and nursery school evacuation plans.
@@ -589,55 +505,7 @@
 - **WHY:** Pushing-and-pulling smoke indicates an oxygen-starved fire with abundant trapped heat and fuel actively sucking air inward; abruptly opening a door or window without cooling supplies the missing oxygen and triggers a volatile backdraft explosion.
 - **PROOF:** Matt Hinkle (Ms firet, 'The Art of Reading Smoke') identifies dark yellowish-brown smoke pushing and pulling alongside smoke-stained, crackling, or popping windows as critical pre-backdraft signs of trapped heat and fuel fighting for oxygen. ([source](https://www.youtube.com/watch?v=cLBtRwJ93aQ))
 
-### `CRISIS-028` — crowd_crush_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER confine high-density standing spectator crowds inside fenced terraces without seating capacity controls or front escape relief
-- **WHEN:** Standing-only stadium pens bounded by perimeter fencing during high-attendance matches
-- **WHY:** Perimeter fences convert normal downward/forward crowd surge into immovable wall compression, crushing front-row spectators when inflow exceeds pen capacity.
-- **PROOF:** Hillsborough disaster (1989) and subsequent elimination of fenced standing terraces in favor of all-seater top-tier English stadiums. ([source](https://en.wikipedia.org/wiki/Hillsborough_disaster))
-
-### `CRISIS-029` — crowd_crush_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER relocate a historically open, free-access mass event into a closed-off venue accessed through a single bottleneck ramp
-- **WHEN:** Open-access street festival (200,000+ attendees) moved into a fenced site served by constrained ramp ingress/egress
-- **WHY:** Constraining mega-event flow through an enclosed ramp mixes opposing entry/exit streams under rising density, causing fatal suffocation inside the ramp chute.
-- **PROOF:** Love Parade disaster (Duisburg, 2010): first time held in a closed-off area with 200,000–1.4M attendees; 21 suffocated and 652 injured escaping an access ramp. ([source](https://en.wikipedia.org/wiki/Love_Parade_disaster))
-
-### `CRISIS-030` — crowd_crushes (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT withhold municipal policing, crowd-management planning, and pre-deployment for a high-density mass gathering solely because it lacks an official organizer.
-- **WHEN:** Unofficial street festivals or dense nightlife gatherings where multiple prior warnings indicate heavy crowd convergence without an official event organizer.
-- **WHY:** When authorities defer crowd-control preparation because no official festival exists, unmanaged crowd convergence produces catastrophic density without police intervention, escalating directly into mass-casualty crowd crush.
-- **PROOF:** 2022 Seoul Halloween crowd crush in Itaewon (158 immediate deaths, 196 injuries, and 4 post-event suicides totaling 162 deaths; special police task force concluded on 13 January 2023 that inadequate police and government preparation despite multiple prior warnings was the primary cause). ([source](https://en.wikipedia.org/wiki/Seoul_Halloween_crowd_crush))
-
-### `CRISIS-031` — disaster_rescue_logistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume post-tsunami search-and-rescue will operate in survivable ambient temperatures without cold-weather and snow logistics
-- **WHEN:** Winter coastal disasters where flooding coincides with snowfall and freezing temperatures (0 °C / 32 °F)
-- **WHY:** Freezing water and snowfall accelerate victim hypothermia and immobilize unequipped rescue teams during the critical survival window.
-- **PROOF:** 2011 Tōhoku earthquake and tsunami: snowfall and 0 °C (32 °F) temperatures in Ishinomaki (the city with the most deaths) severely hindered rescue operations. ([source](https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami))
-
-### `CRISIS-033` — fire_and_gas_detection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on a passive UL 2075 CO indicator or un-sounded system detector where an audible single-station UL 2034 CO alarm is required to alert occupants directly.
-- **WHEN:** Selecting CO detection hardware for occupied rooms versus central monitored building systems.
-- **WHY:** Passive indicators and system devices under UL 2075 lack the standalone audible alarm function defined by UL 2034, failing to sound a direct local warning for occupants to ventilate or evacuate unless tied to an external sounder or monitoring dispatch.
-- **PROOF:** UL 2034 (single-station CO alarm with sound device) vs. UL 2075 (passive indicators and system CO detectors) standard distinction. ([source](https://en.wikipedia.org/wiki/Carbon_monoxide_detector))
-
-### `CRISIS-036` — hurricane_evacuation_and_surge (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a mandatory citywide evacuation clears 100% of residents or that levees will only overtop rather than structurally breach
-- **WHEN:** Major coastal hurricane strike against engineered flood-protection systems and large urban populations
-- **WHY:** Flawed floodwall designs fail catastrophically via sudden breaches rather than gentle overtopping, trapping the ~20% non-evacuated population in deep floodwaters requiring mass rescue.
-- **PROOF:** Hurricane Katrina (2005): ~80% of New Orleans evacuated (~20% remained; ~60,000 Gulf Coast residents needed rescue) while >50 levee design-flaw breaches caused two-thirds of the city's 80% flooding. ([source](https://en.wikipedia.org/wiki/Hurricane_Katrina))
-
-### `CRISIS-032` — fire_and_gas_detection (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT leave a carbon monoxide detector in service indefinitely past its sensor's defined lifespan.
-- **WHEN:** Long-term residential or building life-safety maintenance of carbon monoxide detectors and alarms.
-- **WHY:** Sensor elements degrade past their defined operational lifespan, leaving occupants unprotected without alarm warning during an active CO buildup.
-- **PROOF:** Carbon monoxide detector finite sensor-lifespan failure mode (CO sensors have a defined, limited lifespan and do not work indefinitely). ([source](https://en.wikipedia.org/wiki/Carbon_monoxide_detector))
-
-### `CRISIS-038` — tsunami_evacuation (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER deploy firefighters to manually close shoreline preventative gates after a near-field tsunami warning has been issued
-- **WHEN:** 8–10 minute warning window between a major offshore earthquake and tsunami arrival
-- **WHY:** Manual gate operation traps responders at the lowest shoreline elevation during the final minutes before 700 km/h wave impact, leaving zero escape margin.
-- **PROOF:** 2011 Tōhoku earthquake and tsunami: 284 firefighters died while attempting to close preventative fire gates ahead of the incoming wave. ([source](https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (8)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `CRISIS-047` — abm_social_communication_omission (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER model pedestrian crowd evacuations using only physical collision-avoidance rules while omitting inter-agent communication channels and social-connection strength.
@@ -656,33 +524,3 @@
 - **WHEN:** When using Virtual Environments (VEs) to predict human pre-evacuation timelines, urgency perception, or safety-training compliance during building fires.
 - **WHY:** In a controlled N=43 office fire VE study, removing thermal and olfactory cues produced significant differences in perceived urgency relative to multisensory simulations, and even multisensory VE participants exhibited behavioral deviations from real-world expectations in pre-evacuation actions, risking misapplication if VE timings are taken at face value.
 - **PROOF:** The Heat is On: Exploring User Behaviour in a Multisensory Virtual Environment for Fire Evacuation (arXiv:1902.04573v1), a comparative N=43 office fire evacuation study across audiovisual-only and thermal/olfactory VE conditions. ([source](http://arxiv.org/abs/1902.04573v1))
-
-### `CRISIS-041` — crisis_psychology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on passive, group-wide upward reporting in hierarchical teams for safety concerns or anomaly warnings
-- **WHEN:** Hierarchical organizations or operations crews where multiple subordinates observe hazards simultaneously
-- **WHY:** Diffusion of responsibility suppresses individual escalation to leadership, leaving managers blind to mounting operational threats.
-- **PROOF:** Bystander effect in workplace settings: subordinates refrain from informing managers regarding concerns, ideas, and opinions when responsibility is diffused across a group. ([source](https://en.wikipedia.org/wiki/Bystander_effect))
-
-### `CRISIS-042` — crisis_psychology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER issue disaster threat warnings assuming the public will take immediate protective action on first notice
-- **WHEN:** Sudden-onset disasters, evacuation alerts, or escalating threat warnings affecting general populations
-- **WHY:** Roughly 80% of recipients minimize or disbelieve the warning and underestimate both timing and severity, delaying evacuation until escape routes fail.
-- **PROOF:** Normalcy bias ("negative panic" / ostrich effect / analysis paralysis): ~80% of people reportedly display normalcy bias during a disaster. ([source](https://en.wikipedia.org/wiki/Normalcy_bias))
-
-### `CRISIS-043` — incident_accountability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER blame crowd disaster casualties on spectator hooliganism or drunkenness before auditing organizer and police crowd-control decisions
-- **WHEN:** Post-disaster communications following a multi-fatality crowd crush involving police or event management
-- **WHY:** Blame-shifting narratives distort official inquiries, delay structural safety reforms (such as eliminating fenced pens), and shield negligent command decisions.
-- **PROOF:** Hillsborough disaster (1989) & Taylor Report (1990): South Yorkshire Police fed false hooliganism/drunkenness stories to press, obscuring SYP crowd-control failure as main cause. ([source](https://en.wikipedia.org/wiki/Hillsborough_disaster))
-
-### `CRISIS-044` — triage_and_incident_command (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on unstructured provider opinion instead of measurable trauma scoring systems when rationing care during mass-casualty triage.
-- **WHEN:** Mass-casualty rationing decisions where providers must weigh likelihood of death, treatment efficacy, remaining lifespan, ethics, and religion simultaneously.
-- **WHY:** General clinical opinion cannot consistently arbitrate those simultaneous, contradictory objectives, turning triage into a highly subjective process rather than reproducible, measurable prioritization.
-- **PROOF:** Subjective vs. metric-based triage divergence in mass-casualty medicine (contradictory balancing of death likelihood, treatment efficacy, remaining lifespan, ethics, and religion). ([source](https://en.wikipedia.org/wiki/Triage))
-
-### `CRISIS-040` — crisis_psychology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER broadcast an emergency request for help to an undifferentiated crowd without pointing to and assigning one named individual
-- **WHEN:** Ambiguous emergency or shared operational task in the presence of multiple bystanders or group members
-- **WHY:** Diffusion of responsibility and ambiguity reinforce mutual denial, causing each member of the group to shrink back and assume someone else will act.
-- **PROOF:** Bystander effect (Genovese effect): laboratory and field findings show single assigned individuals respond positively whereas groups exhibit weak responsibility. ([source](https://en.wikipedia.org/wiki/Bystander_effect))

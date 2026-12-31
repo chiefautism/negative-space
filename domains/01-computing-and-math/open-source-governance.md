@@ -1,9 +1,9 @@
-# Open Source & Platform Governance (`69` distilled walls · `9` Diamond S3)
+# Open Source & Platform Governance (`59` distilled walls · `8` Diamond S3)
 
 > Maintainer burnout, XZ-style social engineering, license wars & bus factor  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (22)
 
 ### `OSS-004` — specification_governance_bus_factor (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely on the `proxy-wasm` GitHub organization (`proxy-wasm/spec`) as an actively maintained upstream specification for cross-proxy Wasm ABI compatibility.
@@ -137,31 +137,13 @@
 - **WHY:** Any extension architecture that ships behavior changes via remote rule interpreters bypasses store review and triggers Blue Argon takedowns, breaking rapid-iteration SaaS workflows that rely on server-pushed logic.
 - **PROOF:** Chrome Web Store violation ID Blue Argon ("Additional requirements for Manifest V3") explicitly triggers rejection or removal not only for external <script> tags and eval(), but also for "building an interpreter to run complex commands fetched from a remote source, even if those commands are fetched as data." ([source](https://developer.chrome.com/docs/webstore/troubleshooting))
 
-### `OSS-003` — licensing_and_legal (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT adopt source-available software under a noncompete license assuming source-code visibility grants open-source freedom.
-- **WHEN:** When evaluating software whose license permits viewing or modifying source code but modifies an open-source template to prohibit competing with the developer.
-- **WHY:** Anti-competitive restrictions convert the license into closed-source software that blocks competitive deployment and creates vendor lock-in, steering commercial users into negotiating a separate proprietary agreement with the developer.
-- **PROOF:** Vendor lock-in mechanics of closed-source noncompete source-available licenses. ([source](https://en.wikipedia.org/wiki/Source-available_software))
-
-### `OSS-005` — supply_chain_security (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat multi-year contributor tenure in a foundational system utility as assurance against deliberate, obfuscated backdoor insertion.
-- **WHEN:** When integrating upstream releases of core compression or system libraries (such as XZ Utils) linked into network-facing utilities like OpenSSH.
-- **WHY:** A patient adversary running a multi-year campaign ('Jia Tan') can embed a highly obfuscated exploit into routine releases, giving anyone holding a specific private key remote code execution through OpenSSH (CVSS 10.0).
-- **PROOF:** CVE-2024-3094 XZ Utils backdoor in versions 5.6.0 and 5.6.1 introduced in February 2024 by 'Jia Tan' and discovered on 29 March 2024 by Andres Freund. ([source](https://en.wikipedia.org/wiki/XZ_Utils_backdoor))
-
-## Tier A — Empirical Failure Modes & Postmortems (40)
+## Tier A — Empirical Failure Modes & Postmortems (33)
 
 ### `OSS-052` — relicensing_contributor_rights (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume you can relicense a copyleft codebase to a permissive license by simply deleting or rewriting contributions from non-consenting developers.
 - **WHEN:** When attempting to relicense a multi-contributor repository where past contributors added code or even pure code deletions ("negative code").
 - **WHY:** Software copyright does not behave like independent "painted bricks" that can be plucked out; copyright operates like overlapping "tarpaulins" recording every contributor who modified the work, so even pure deletions shape the resulting work under the copyleft tarp and leave those contributors' consent required for relicensing.
 - **PROOF:** opensource.SE: "Can there be a copyright on negative code?" (+46 votes), citing a practising copyright barrister's bricks-vs-tarpaulins legal model ([source](https://opensource.stackexchange.com/questions/10141/can-there-be-a-copyright-on-negative-code))
-
-### `OSS-029` — package_registry_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT transfer a contested package name to a corporate claimant without mitigating the blast radius of retaliatory unpublishing across the original maintainer's other packages.
-- **WHEN:** When package registry operators arbitrate a naming or trademark dispute between an individual maintainer and a company over an existing package.
-- **WHY:** Stripping a maintainer's package namespace in favor of a corporation can provoke the author into deleting all unrelated packages they maintain in protest, cascading breakage into major frameworks and corporate builds.
-- **PROOF:** 2016 npm, Inc. grant of the 'kik' package name to Kik Messenger, triggering Azer Koçulu's deletion of all his packages including left-pad. ([source](https://en.wikipedia.org/wiki/Npm_left-pad_incident))
 
 ### `OSS-013` — adoption_vs_maintainer_friction (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT either dismiss workplace-blocking terminology changes solely on a maintainer's personal view or force non-functional breaking renames without accounting for veteran contributor friction.
@@ -355,43 +337,7 @@
 - **WHY:** Competing platforms programmatically detect rival creation-tool signatures on cross-posted uploads and algorithmically de-emphasize them in recommendation feeds, cutting off organic discovery.
 - **PROOF:** Creator report in 'The Enshittification of TikTok: Or how, platforms die' noting social networks suppress obviously cross-posted rival-platform media, prompting adoption of platform-neutral tools. ([source](https://news.ycombinator.com/item?id=35863876))
 
-### `OSS-014` — community_moderation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expose a norm-governed community to continuous, unthrottled mass onboarding via commercial gateways while relying solely on informal peer self-moderation.
-- **WHEN:** When transitioning a forum previously adapted to periodic, bounded cohorts (such as annual September university student intakes) to continuous mass-market access.
-- **WHY:** Periodic cohorts leave time to acculturate newcomers, whereas a constant flood of inexperienced users swamps existing forum culture and overwhelms the community's capacity to self-moderate and enforce norms.
-- **PROOF:** 1993–1994 Usenet 'Eternal September' triggered by commercial ISP access and AOL's March 1994 Usenet gateway. ([source](https://en.wikipedia.org/wiki/Eternal_September))
-
-### `OSS-027` — open_standards_and_platforms (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT depend on a dominant incumbent's proprietary extensions layered atop a widely used open standard.
-- **WHEN:** When a large commercial vendor enters an open-standard product category and ships implementations containing proprietary capabilities.
-- **WHY:** The vendor embraces the open standard for market entry, extends it with proprietary deviations, and exploits the resulting incompatibilities to strongly disadvantage and extinguish standard-compliant competitors.
-- **PROOF:** U.S. Department of Justice findings on Microsoft's internal 'Embrace, extend, and extinguish' (EEE) strategy. ([source](https://en.wikipedia.org/wiki/Embrace%2C_extend%2C_and_extinguish))
-
-### `OSS-028` — package_registry_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow package authors to unpublish public registry packages once 24 hours have elapsed after publication and at least one other project depends on them.
-- **WHEN:** When operating a shared modular package registry (such as npm) where downstream frameworks and production builds resolve transitive dependencies.
-- **WHY:** Unilateral removal of even a tiny upstream leaf package immediately breaks builds and installs across thousands of downstream projects, enabling protest self-sabotage and supply-chain disruption until operators manually intervene.
-- **PROOF:** March 22, 2016 npm left-pad incident (Azer Koçulu's deletion broke builds for Babel, React, Facebook, PayPal, Netflix, and Spotify, forcing manual restoration and npm's >24-hour / dependent-check unpublish lock). ([source](https://en.wikipedia.org/wiki/Npm_left-pad_incident))
-
-### `OSS-030` — platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate supply-side economies of scale with demand-side network effects when modeling platform competitiveness or pricing.
-- **WHEN:** In information, communication, and two-sided ecosystems where user utility depends on compatible users or interdependent groups (e.g., hardware and compatible software).
-- **WHY:** Economies of scale merely lower average unit production cost, whereas direct and cross-group network effects raise user utility and willingness to pay via total and marginal adoption—causing incompatible entrants to lose value even with lower production costs.
-- **PROOF:** Economic distinction between manufacturing economies of scale and direct/indirect network externalities (Twitter, Wikipedia, MSN/AIM/QQ, and hardware-software ecosystems). ([source](https://en.wikipedia.org/wiki/Network_effect))
-
-### `OSS-032` — platform_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT lock critical workflows or customer relationships into a two-sided online platform based on its launch-phase user quality.
-- **WHEN:** In two-sided online platforms operated for shareholder profit once both end-users and business customers are captured.
-- **WHY:** Platforms initially offer high quality to attract users, then degrade user offerings to favor business customers, and ultimately degrade service to both users and business customers to maximize short-term shareholder profits.
-- **PROOF:** Cory Doctorow's enshittification / platform decay progression (2022; American Dialect Society 2023 Word of the Year, Macquarie Dictionary 2024). ([source](https://en.wikipedia.org/wiki/Enshittification))
-
-### `OSS-033` — platform_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on uncurated algorithmic feed volume or automated web traffic as signals of genuine human community demand.
-- **WHEN:** In post-2020s online platforms exposed to public LLM chatbots, generative image tools, and automated personal AI agents.
-- **WHY:** Generative tools flood algorithmic feeds with low-quality AI slop while personal AI agents outsource human browsing, creating a 'zombie internet' loop where automated agents both produce and consume content, drowning out human-authored contributions.
-- **PROOF:** 2020s generative AI bot surge and 'zombie internet' automated-creation/consumption cycle documented under Dead Internet Theory. ([source](https://en.wikipedia.org/wiki/Dead_internet_theory))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 
 ### `OSS-042` — maintainer_sustainability (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT dismiss concrete institutional exploitation or abusive user conduct toward maintainers as generic 'FOSS burnout.'
@@ -416,9 +362,3 @@
 - **WHEN:** Managing a niche-leading platform after high-value low-hanging features are complete and the product has become the status quo.
 - **WHY:** Overcompensating against perceived stagnation pushes bloated or vision-breaking changes that alienate loyal users who valued stability, accelerating defection to simpler clones.
 - **PROOF:** Platform lifecycle model in 'The Enshittification of TikTok: Or how, platforms die', tracing user alienation to post-maturity feature overcompensation. ([source](https://news.ycombinator.com/item?id=35863876))
-
-### `OSS-039` — community_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow technical design reviews to allocate unbudgeted discussion time to low-complexity peripheral details alongside complex core architecture.
-- **WHEN:** In engineering committees, BSD/OSS mailing lists, or design reviews evaluating both complex high-stakes architecture and trivial, easy-to-grasp items.
-- **WHY:** Participants avoid difficult core designs they struggle to evaluate and spend disproportionate time debating trivial issues everyone understands (such as bicycle shed materials), leaving the far more important core design neglected.
-- **PROOF:** C. Northcote Parkinson's 1957 Law of Triviality (nuclear power plant vs. staff bicycle shed) and Poul-Henning Kamp's 1999 BSD 'bike-shedding' observation. ([source](https://en.wikipedia.org/wiki/Law_of_triviality))

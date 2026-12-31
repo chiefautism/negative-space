@@ -1,4 +1,4 @@
-# Learning, Academia & Cognition (`67` distilled walls · `7` Diamond S3)
+# Learning, Academia & Cognition (`64` distilled walls · `7` Diamond S3)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
@@ -247,7 +247,7 @@
 - **WHY:** Schooling biases learners toward reading/writing habits, forcing the brain through slow sequential text decoding instead of exploiting the orders-of-magnitude faster parallel bandwidth of visual processing.
 - **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): explains that barring significant medical abnormality, human visual processing handles information tens of thousands of times faster than written paragraphs. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (27)
+## Tier B — Behavioral, Cognitive & Social Mechanics (24)
 
 ### `PERF-016` — anti_doping_policy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT set short competitive exclusion periods after anabolic steroid doping on the assumption that subsequent inactivity and mass loss erase the unfair advantage.
@@ -392,21 +392,3 @@
 - **WHEN:** During active study sessions where cognitive processing happens invisibly inside your head.
 - **WHY:** Because mental processing has no visible external output, learners unconsciously flip back into isolated rote repetition without noticing until retention and synthesis fail on exams or projects.
 - **PROOF:** Justin Sung in 'Learn to Learn in 46 Minutes' (part 4), warning that processing is invisible inside the brain and learners flip back and forth unless they train a self-awareness radar. ([source](https://www.youtube.com/watch?v=dYRmZdwi9mo))
-
-### `PERF-035` — instructional-design:scaffolding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT continue heavy, novice-oriented instructional guidance once learners have acquired substantial prior domain knowledge.
-- **WHEN:** When teaching or training learners who have progressed from novice status to holding developed domain schemas and prior task knowledge.
-- **WHY:** Under the expertise reversal effect, detailed instructional scaffolding conflicts with or impedes the fluent schemas experts already possess, causing well-guided instruction to reduce performance below that of minimally guided practice.
-- **PROOF:** Slava Kalyuga's research on the expertise reversal effect (an aptitude-by-treatment interaction) demonstrates that instructional guidance essential for novices to form long-term memory schemas yields neutral or negative performance consequences compared to reduced guidance in experienced learners. ([source](https://en.wikipedia.org/wiki/Expertise_reversal_effect))
-
-### `PERF-040` — medicine:acute-treatment (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT administer sodium bicarbonate or mannitol early in rhabdomyolysis before urine output is established or in place of large-volume intravenous fluids.
-- **WHEN:** During initial emergency resuscitation of acute rhabdomyolysis prior to establishing urine output.
-- **WHY:** Early sodium bicarbonate and mannitol lack clinical evidence of benefit and are discouraged prior to restoring urine flow; delaying or substituting them for aggressive IV fluids worsens myoglobin-induced acute kidney injury.
-- **PROOF:** Large quantities of IV fluids (and dialysis/hemofiltration in severe cases) are the mainstay of rhabdomyolysis treatment, whereas sodium bicarbonate and mannitol are poorly supported by evidence and discouraged early by some guidelines before urine output is established. ([source](https://en.wikipedia.org/wiki/Rhabdomyolysis))
-
-### `PERF-041` — medicine:diagnostics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT dismiss a urine dipstick positive for 'blood' that shows zero red blood cells on microscopy without measuring serum creatine kinase (CK).
-- **WHEN:** When evaluating dark urine or suspected muscle injury after crush trauma, heat stroke, seizure, or prolonged exertion.
-- **WHY:** Free myoglobin from lysed skeletal muscle triggers the dipstick blood reaction without intact erythrocytes; misinterpreting the negative microscopy delays large-volume IV fluid resuscitation needed to prevent acute kidney injury and death.
-- **PROOF:** Rhabdomyolysis diagnosis is supported by a urine test strip positive for 'blood' despite zero red blood cells under microscopy, alongside blood CK > 1000 U/L (severe disease > 5000–15000 U/L). ([source](https://en.wikipedia.org/wiki/Rhabdomyolysis))

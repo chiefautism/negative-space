@@ -1,9 +1,9 @@
-# Music Production & Audio Mastering (`105` distilled walls · `19` Diamond S3)
+# Music Production & Audio Mastering (`88` distilled walls · `16` Diamond S3)
 
 > Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (31)
 
 ### `AUDIO-057` — compulsory_mechanical_licensing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT delay filing a Copyright Office 'notice of use' after granting an initial phonorecord license on a 1909-Act musical composition.
@@ -76,24 +76,6 @@
 - **WHEN:** Positioning floor monitor wedges on a live stage for singers or musicians who need to hear themselves next to open microphones.
 - **WHY:** Moving a monitor wedge away from the vocalist forces you to turn the speaker up much louder so the performer can hear it, which raises overall acoustic energy on stage and lowers maximum gain before feedback.
 - **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — calls moving stage monitors far from the microphone 'counterproductive' and recommends placing wedges as close and on-axis to the vocalist as possible (or using IEMs). ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
-
-### `AUDIO-004` — amplification_and_loudspeakers (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER overdrive a power amplifier into waveform clipping when driving loudspeaker systems with high-frequency tweeters.
-- **WHEN:** An amplifier is driven to attempt an output voltage or current beyond its maximum rail capability.
-- **WHY:** Clipping flattens waveform peaks toward a square wave—producing strong high-frequency harmonic weighting and potentially exceeding the amplifier's rated power output—which concentrates excess energy in the tweeter band and makes tweeter damage far more likely than with an unclipped signal.
-- **PROOF:** Square-wave high-frequency harmonic generation in overdriven amplifiers causing loudspeaker tweeter failure. ([source](https://en.wikipedia.org/wiki/Clipping_%28audio%29))
-
-### `AUDIO-017` — music_copyright_and_clearance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT include even a minimal, fractional unlicensed sample of another sound recording in a U.S. commercial release under a 'de minimis' copying assumption.
-- **WHEN:** Reusing any portion of an existing copyrighted sound recording (melody, drum break, speech, or sound effect) in a new U.S. release without clearance or an established defense such as fair use.
-- **WHY:** U.S. federal court rulings established that unlicensed sampling of a sound recording, however minimal, is not protected as de minimis copying and constitutes actionable copyright infringement.
-- **PROOF:** Grand Upright Music, Ltd. v. Warner Bros. Records Inc. (1991) and Bridgeport Music, Inc. v. Dimension Films (2005). ([source](https://en.wikipedia.org/wiki/Sampling_%28music%29))
-
-### `AUDIO-016` — microphone_acoustics (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume switching a multipattern condenser microphone to its 'omni' setting eliminates proximity-effect bass boost during close-miking.
-- **WHEN:** Close-miking a source using a multipattern condenser microphone switched to omnidirectional mode.
-- **WHY:** Multipattern condenser mics synthesize the 'omni' polar pattern by summing two back-to-back cardioid capsules (which may or may not share a common backplate) rather than using a true portless omni capsule, so proximity low-frequency boost can still occur.
-- **PROOF:** Dual-capsule back-to-back cardioid summation topology in multipattern condenser microphones. ([source](https://en.wikipedia.org/wiki/Proximity_effect_%28audio%29))
 
 ### `AUDIO-056` — closed_loop_neural_audio_dsp (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER deploy standard DNN downsampling/upsampling layers inside closed-loop real-time audio processing without preventing sampling aliasing.
@@ -209,61 +191,7 @@
 - **WHY:** Cardioid mics achieve maximum rejection from the rear; misaiming the rear or gripping the mic in a way that alters its polar pattern destroys off-axis speaker rejection and collapses maximum gain before feedback.
 - **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — emphasizes that cardioid mics reject sound best from the rear and warns that how a performer holds a microphone changes its polar pattern and makes feedback control much harder. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
 
-### `AUDIO-001` — acoustics_and_loudspeakers (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT combine coherent acoustic waves or loudspeaker electrical signals across shared frequency bands without controlling relative phase alignment.
-- **WHEN:** Summing two coherent acoustic waves in air or electrical signals feeding loudspeakers where a phase difference exists.
-- **WHY:** Coherent waves sum their displacements or intensities according to phase difference: out-of-phase arrival drives destructive interference and amplitude cancellation nulls, while in-phase arrival produces constructive amplitude spikes.
-- **PROOF:** Linear superposition of coherent acoustic and loudspeaker electrical waves under constructive and destructive wave interference. ([source](https://en.wikipedia.org/wiki/Wave_interference))
-
-### `AUDIO-002` — acoustics_and_resonance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER drive a rigid acoustic or mechanical structure with sustained sound waves tuned to its natural resonance frequency—even outside the human hearing range.
-- **WHEN:** Excitation frequency matches a natural vibrational mode of a resonant structure, including infrasonic or ultrasonic waves outside human auditory limits.
-- **WHY:** The resonant system absorbs energy selectively at its natural frequency, building vibrational amplitude until mechanical stress exceeds structural integrity and causes catastrophic failure of the vibrator.
-- **PROOF:** Catastrophic shattering of a wine glass excited by sound waves matched to its exact natural resonant frequency. ([source](https://en.wikipedia.org/wiki/Acoustic_resonance))
-
-### `AUDIO-003` — acoustics_and_resonance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT excite a multi-mode acoustic resonator with impulse transients or wideband noise expecting uniform, uncolored vibration across frequencies.
-- **WHEN:** Applying an impulse or broadband noise excitation to an acoustic object that possesses a primary resonance and harmonic resonance modes.
-- **WHY:** The object acts as a narrowband filter, picking out and vibrating strongly at its fundamental and harmonic resonance frequencies while vibrating weakly elsewhere, coloring or destabilizing the acoustic response.
-- **PROOF:** Acoustic resonator mode selection under impulse and wideband noise excitation across fundamental and harmonic resonant frequencies. ([source](https://en.wikipedia.org/wiki/Acoustic_resonance))
-
-### `AUDIO-011` — electrical_grounding_and_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT reference interconnected single-ended audio signal circuits to multiple separate ground points across an electrical installation.
-- **WHEN:** Two points in a circuit intended to share the same ground potential carry current (e.g., from electromagnetic induction) between separated ground connections.
-- **WHY:** Current flowing through the impedance between the two ground points generates a voltage drop, shifting their ground potentials apart and injecting persistent hum and interference into unbalanced signal circuits lacking differential rejection.
-- **PROOF:** Audio/video ground-loop hum caused by electromagnetically induced or stray currents flowing between separated ground nodes. ([source](https://en.wikipedia.org/wiki/Ground_loop_%28electricity%29))
-
-### `AUDIO-019` — room_acoustics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply isolated discrete-resonance modeling or single-frequency modal EQ to room acoustics above the Schroeder frequency.
-- **WHEN:** Acoustic frequencies above the room's Schroeder crossover frequency (typically in the low hundreds of hertz).
-- **WHY:** Above the Schroeder frequency, individual room modes overlap so densely that discrete standing-wave resonances cease to separate, causing discrete-mode correction models to fail where statistical acoustic treatment is required.
-- **PROOF:** Schroeder transition frequency regime (governed by reverberation time T and room volume V in cubic metres, falling in the low hundreds of hertz for typical rooms). ([source](https://en.wikipedia.org/wiki/Room_modes))
-
-### `AUDIO-020` — room_acoustics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on statistical diffuse-field assumptions when diagnosing or tuning loudspeaker bass response between 20 Hz and 200 Hz in an enclosed room.
-- **WHEN:** Loudspeaker reproduction in the 20 Hz to 200 Hz low- and low-mid-frequency region below the Schroeder frequency.
-- **WHY:** Discrete fundamental room modes tied to the room's physical dimensions and their divisors dominate below the Schroeder transition, producing severe localized frequency peaks and dips that distort bass reproduction.
-- **PROOF:** Fundamental room-dimension modal resonances in the 20 Hz to 200 Hz band. ([source](https://en.wikipedia.org/wiki/Room_modes))
-
-### `AUDIO-005` — auditory_health (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT treat tinnitus pulsing in rhythm with the heartbeat—or audible externally—as routine noise-induced ringing verified by an audiogram alone.
-- **WHEN:** Tinnitus symptoms synchronized with the patient's heartbeat or objective tinnitus detectable via stethoscope.
-- **WHY:** Heartbeat-synchronous or objective tinnitus can originate outside the cochlea from cardiovascular/blood-vessel disease, acoustic neuromas, brain tumors, or Ménière's disease; skipping otolaryngological, neurological, and MRI workup leaves life- or hearing-threatening pathology undiagnosed.
-- **PROOF:** Clinical diagnostic differentiation of pulsatile and objective tinnitus (heart/blood-vessel disease, acoustic neuroma, brain tumor, Ménière's disease) requiring MRI and stethoscope auscultation. ([source](https://en.wikipedia.org/wiki/Tinnitus))
-
-### `AUDIO-015` — microphone_acoustics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT close-mic a vocal or acoustic source with a cardioid or other directional microphone when neutral, uncolored low-frequency response is required.
-- **WHEN:** Close source-to-capsule placement using a cardioid or directional microphone built with acoustic ports.
-- **WHY:** Ports used to create directional polar patterns introduce a pressure-gradient response that boosts bass and low-frequency output as the sound source moves closer to the capsule, coloring the low end.
-- **PROOF:** Acoustic proximity effect in ported cardioid and directional-pattern microphones (contrasted with true omni-directional microphones). ([source](https://en.wikipedia.org/wiki/Proximity_effect_%28audio%29))
-
-### `AUDIO-021` — vinyl_playback_and_phono (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT ignore sub-audible turntable rumble or rely solely on frequency-weighted measurements when feeding vinyl playback into systems with extended bass response.
-- **WHEN:** Playing vinyl records on audio systems with strong low-frequency extension where turntable bearings, pulleys/belts, or disc irregularities emit very low-frequency noise.
-- **WHY:** Even when rumble lies below human hearing thresholds, the sub-bass mechanical energy causes intermodulation that modulates the amplitude of higher audible frequencies; weighted curves mask it, requiring unweighted measurement and a phono rumble filter.
-- **PROOF:** Unweighted rumble response curve measurement and phono pre-amplifier rumble filtering preventing infrasonic intermodulation. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
-
-## Tier A — Empirical Failure Modes & Postmortems (57)
+## Tier A — Empirical Failure Modes & Postmortems (52)
 
 ### `AUDIO-084` — subsonic_vinyl_and_headroom_limits (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER leave un-attenuated sub-30 Hz or uncentered/out-of-phase extreme bass energy in a final mix bound for vinyl lacquer cutting or tight digital peak ceilings.
@@ -576,36 +504,6 @@
 - **WHEN:** When operating an independent label, distributor, or catalog where tracks may be added to third-party or botted playlists
 - **WHY:** Even involuntary placement on a botted playlist triggers recurring €10/track/month fines deducted off-statement from net distributor balances, turning positive-margin catalog tracks into net cash drains if ops teams only check raw royalty reports.
 - **PROOF:** FUGA / Spotify Artificial Streaming Enforcement Policy (effective April 1, 2024): Spotify imposes a flat €10 per track per month penalty on flagged artificial streaming, which distributors deduct directly as a self-billing invoice mutation rather than a raw royalty line item until the track is removed. ([source](https://support.fuga.com/hc/en-us/articles/36690008503700-Understanding-Spotify-s-Artificial-Streaming-Penalty-and-FUGA-s-Enforcement-Policy))
-
-### `AUDIO-025` — audio_mastering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT master analog physical media—such as 7-inch singles, vinyl records, or cassettes—beyond the maximum peak-level specifications of consumer playback electronics.
-- **WHEN:** Cutting or duplicating analog formats (7-inch singles, vinyl, cassette) played back through heterogeneous consumer electronics chains.
-- **WHY:** Electronic equipment along the analog chain from source to listener imposes hard maximum peak-level limits; exceeding those limits causes overload and fidelity degradation on playback hardware.
-- **PROOF:** 1940s-era 7-inch single and subsequent vinyl/cassette loudness race bounded by physical playback equipment limits. ([source](https://en.wikipedia.org/wiki/Loudness_war))
-
-### `AUDIO-029` — music_copyright (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume owning, licensing, or transferring a master recording grants rights to the underlying musical composition.
-- **WHEN:** Acquiring, licensing, sampling, or distributing a recorded audio performance and its post-recording mixes or edits.
-- **WHY:** A master recording covers only the recorded performance (and derived analog/digital copies), whereas the underlying musical composition remains a separate copyright owned by the songwriter unless explicitly sold or transferred separately.
-- **PROOF:** Dual-copyright structure in recorded music separating the sound-recording master from the songwriter's composition copyright. ([source](https://en.wikipedia.org/wiki/Master_recording))
-
-### `AUDIO-022` — amplification_and_loudspeakers (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on listening by ear to verify that an amplifier is operating free of waveform clipping.
-- **WHEN:** Setting maximum output gain on an amplifier near its voltage or current limits where distortion has not yet become audibly obvious.
-- **WHY:** Waveform clipping and excess power delivery can already be occurring and visible on an oscilloscope while still inaudible, silently exposing downstream tweeters and amplifier stages to overload stress.
-- **PROOF:** Oscilloscope verification of overdriven audio amplifiers revealing waveform clipping before distortion becomes audible. ([source](https://en.wikipedia.org/wiki/Clipping_%28audio%29))
-
-### `AUDIO-023` — audio_mastering (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER quantize or master digital audio down to final CD bit depth without applying dither noise at the late quantization stage.
-- **WHEN:** Final bit-depth reduction and quantization of processed digital audio when mastering to a fixed-resolution format such as Compact Disc.
-- **WHY:** Without intentional low-level dither noise to randomize quantization error, truncation produces deterministic, signal-correlated large-scale error patterns instead of benign uncorrelated noise.
-- **PROOF:** Standard late-stage CD mastering practice of adding dither noise to eliminate correlated quantization artifacts. ([source](https://en.wikipedia.org/wiki/Dither))
-
-### `AUDIO-031` — vinyl_playback_and_phono (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT use a turntable built with low-quality ball bearings and a lightweight platter for wide-bandwidth phono reproduction.
-- **WHEN:** Mechanical vinyl playback on audio systems capable of reproducing deep low frequencies.
-- **WHY:** Low-quality ball bearings and light platters fail to suppress vibration from the centre bearing, drive pulleys/belts, and disc irregularities—unlike slide bearings and heavier platters—injecting continuous deep resonant rumble into the signal path.
-- **PROOF:** Turntable mechanical drive noise comparing ball-bearing rumble against slide bearings and heavy-platter damping. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 

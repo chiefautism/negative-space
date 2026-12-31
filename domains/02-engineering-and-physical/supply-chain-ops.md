@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`151` distilled walls · `34` Diamond S3)
+# Supply Chain & Logistics Operations (`137` distilled walls · `34` Diamond S3)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
 
 ### `OPS-005` — aviation_accidents (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume standard sequenced canopy-then-seat ejection timing remains collision-free during an aerodynamic flat spin.
@@ -383,55 +383,7 @@
 - **WHY:** A Prior Disclosure under 19 U.S.C. § 1592 caps civil penalties, but that protection vanishes irreversibly the instant CBP opens an investigation or receives an EAPA allegation—leaving the business exposed to full statutory penalty multiples.
 - **PROOF:** 19 U.S.C. § 1592 Prior Disclosure rule capping civil penalties only if filed prior to the commencement of a CBP or EAPA investigation. ([source](https://www.strtrade.com/trade-news-resources/str-trade-report/march/cbp-updates-regulations-on-investigating-ad-cv-duty-evasion-claims))
 
-### `OPS-002` — airport_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow diverted aircraft to park on and block an airfield's sole taxiway, forcing departing widebodies to taxi along the active runway in fog.
-- **WHEN:** Mass flight diversions overflowing onto a constrained secondary airfield experiencing intermittent dense fog.
-- **WHY:** Obstructing the only taxiway eliminates physical separation between taxiing and departing traffic; putting heavy jets on the active runway while drifting fog blinds both pilots and the control tower leaves zero visual buffer against a collision.
-- **PROOF:** In the March 27, 1977 Tenerife airport disaster, Gran Canaria bomb-threat diversions congested Los Rodeos with parked planes blocking the only taxiway, forcing KLM 4805 and Pan Am 1736 onto the runway in drifting thick fog and contributing to 583 deaths. ([source](https://en.wikipedia.org/wiki/Tenerife_airport_disaster))
-
-### `OPS-008` — aviation_avionics_and_icing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume autopilot engagement remains available when flying through high-altitude ice-crystal conditions with pitot-based airspeed sensing.
-- **WHEN:** Cruising at high altitude in transport-category aircraft (such as the Airbus A330) encountering ice crystals capable of obstructing pitot probes.
-- **WHY:** Ice-crystal obstruction corrupts pitot pressure readings and creates contradictory airspeed measurements across sensors, triggering automatic autopilot disconnection and forcing an abrupt manual handoff to the flight crew in degraded instrumentation conditions.
-- **PROOF:** BEA final report on Air France Flight 447: 'the aircraft suffered temporary inconsistencies between the airspeed measurements—likely resulting from ice crystals obstructing the aircraft's pitot tubes—which caused the autopilot to disconnect.' ([source](https://en.wikipedia.org/wiki/Air_France_Flight_447))
-
-### `OPS-015` — aviation_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate a mixed-unit aircraft fleet combining imperial (pounds) and SI (kilograms) fuel measurements, or dispatch flights on unverified manual volume-to-mass conversions.
-- **WHEN:** Manual refueling and flight-computer data entry on aircraft requiring kilogram fuel inputs while operating within a mixed imperial/SI fleet.
-- **WHY:** Mixed measurement conventions induce silent unit-mismatch errors during volume-to-mass conversion, causing both pilots and ground crew to agree on a grossly under-fueled load while entering the wrong figure into the navigational computer.
-- **PROOF:** Air Canada Flight 143 loaded only 45% of required fuel after a pounds-versus-kilograms conversion error entered into a kilogram-expecting flight computer, running out of fuel at 41,000 ft; the Board of Inquiry recommended converting the entire fleet to SI units because mixed units were dangerous. ([source](https://en.wikipedia.org/wiki/Gimli_Glider))
-
-### `OPS-029` — maritime_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT route an aging cargo vessel along a corridor intersecting an active tropical storm under the assumption that departure storm strength will persist across a multi-day transit.
-- **WHEN:** Multi-day ocean voyages (e.g., a 40-year-old Ro-Ro/Lo-Lo cargo vessel) departing near a tropical storm's projected path.
-- **WHY:** A tropical storm can intensify into a Category 4 hurricane during the voyage, subjecting the vessel near the eyewall to 20–40 ft swells and >80 kn winds that breach hull integrity, flood compartments, and capsize or sink the ship.
-- **PROOF:** SS El Faro departed Jacksonville on Sept 29, 2015 when Joaquin was a tropical storm several hundred miles east, encountered Category 4 eyewall swells of 20–40 ft and winds over 80 kn two days later, and sank on Oct 1 with all 33 crew. ([source](https://en.wikipedia.org/wiki/SS_El_Faro))
-
-### `OPS-032` — network_and_grid_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT run interconnected network nodes near or above full capacity when single points of failure shift load onto neighboring elements.
-- **WHEN:** In coupled power transmission, transportation, logistics, or computing networks operating near saturation without reserve capacity headroom.
-- **WHY:** When one component fails, its workload automatically redistributes onto adjacent nodes; without spare capacity margin, those neighbors exceed their failure thresholds and trip in turn, driving a positive-feedback cascade across the entire interconnected system.
-- **PROOF:** 'When this happens, other parts must then compensate for the failed component. This in turn overloads these nodes, causing them to fail as well, prompting additional nodes to fail one after another... a single point of failure (SPF) on a fully loaded or slightly overloaded [system].' ([source](https://en.wikipedia.org/wiki/Cascading_failure))
-
-### `OPS-009` — aviation_communications (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT initiate takeoff or assume runway clearance using non-standard radio phraseology when traffic has only stated it will "report when clear of the runway" in low visibility.
-- **WHEN:** Runway operations in dense fog where neither pilots nor the ATC tower can visually confirm that preceding aircraft have exited the active runway.
-- **WHY:** Non-standard radio phrasing creates mutual misunderstandings between flight crews and ATC; without visual verification, inferring takeoff clearance and runway vacation launches an accelerating jet directly into an occupied runway.
-- **PROOF:** At Tenerife in 1977, the KLM 4805 captain initiated takeoff believing ATC had issued clearance and Pan Am 1736 had cleared the runway despite Pan Am radioing it would "report when clear of the runway," killing 583 people and driving global standard radio phraseology rules. ([source](https://en.wikipedia.org/wiki/Tenerife_airport_disaster))
-
-### `OPS-012` — aviation_human_factors (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT trust inner-ear (vestibular), auditory, or proprioceptive sensations instead of the attitude indicator to judge aircraft orientation.
-- **WHEN:** Night flight, poor weather, or instrument conditions (as well as low-visibility diving) where no visible horizon or strong visual cues are present.
-- **WHY:** Vision is the dominant human orientation sense; absent a horizon, the vestibular, auditory, and proprioceptive systems generate illusory nonvisual sensations of balance and motion, inducing inadvertent turns, climbs, or descents.
-- **PROOF:** Aviation physiology and safety doctrine establish that relying on nonvisual sensory cues in no-horizon conditions produces false attitude perception and inadvertent maneuvers unless pilots reference an attitude indicator. ([source](https://en.wikipedia.org/wiki/Spatial_disorientation))
-
-### `OPS-013` — aviation_human_factors_and_flight_control (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT pull back repeatedly on the control stick after an unreliable-airspeed autopilot disconnect, and DO NOT allow cockpit miscommunication to leave nose-up inputs uncorrected.
-- **WHEN:** During manual recovery immediately following an autopilot disconnect triggered by transient airspeed sensor inconsistencies at cruise altitude.
-- **WHY:** Sustained back-stick inputs drive pitch and angle of attack past the critical stall threshold; when crew miscommunication hides conflicting or sustained nose-up inputs, the aircraft remains stalled until ocean impact, resulting in total loss of life and corporate criminal liability.
-- **PROOF:** BEA findings on Air France Flight 447: 'inconsistent airspeed indications and resulting miscommunication between the pilots led to an unrecoverable stall... First Officer Pierre Bonin reacted incorrectly to this and repeatedly pulled back on the control stick, causing the aircraft to enter an aerodynamic stall which the pilots failed to correct... killing all 228 passengers and crew.' Both Airbus and Air France were later convicted of corporate manslaughter. ([source](https://en.wikipedia.org/wiki/Air_France_Flight_447))
-
-## Tier A — Empirical Failure Modes & Postmortems (76)
+## Tier A — Empirical Failure Modes & Postmortems (70)
 
 ### `OPS-072` — bullwhip_network_topology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER widen a supply network hoping to dampen the layer-wise bullwhip effect when market demand comes from the same stationary process.
@@ -852,42 +804,6 @@
 - **WHEN:** Sourcing contracted pharmaceuticals through a wholesale distributor while dispensing controlled substances or high-volume specialty drugs.
 - **WHY:** Wholesalers buy at WAC and bill manufacturers via chargebacks to fund discounted customer pricing; if a buyer trips a suspicious-order threshold, manufacturers can refuse to honor chargebacks for that account—severing regular wholesale supply overnight.
 - **PROOF:** Post-settlement compliance regimes tie distributor chargeback validation to DEA Suspicious Order Monitoring (SOM) data; when a buyer triggers SOM thresholds, manufacturers can refuse chargebacks, abruptly cutting off wholesale purchases. ([source](https://www.frierlevitt.com/articles/pharmacy-alert-controlled-substance-chargeback-purchase-restrictions-by-wholesalers-manufacturers-and-other-trading-partners/))
-
-### `OPS-035` — aviation_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT restrict crew resource management training and safety communication solely to pilots and flight engineers while excluding cabin crew.
-- **WHEN:** Commercial multi-crew passenger operations coordinating abnormal or emergency situations across the flight deck and cabin.
-- **WHY:** Siloing safety communication inside the flight deck creates organizational barriers that cut off flight attendants as an additional layer of anomaly observation and collaborative problem solving.
-- **PROOF:** NASA expanded "cockpit resource management" to "crew resource management" in 1979 to cover all aircraft crew, and United Airlines trained flight attendants alongside pilots, with studies showing reduced communication barriers and more effective problem solving. ([source](https://en.wikipedia.org/wiki/Crew_resource_management))
-
-### `OPS-036` — global_supply_chain_logistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT build critical intercontinental freight schedules on single-channel maritime chokepoints without two-channel bypass redundancy or disruption buffers.
-- **WHEN:** Routing Europe–Asia–Middle East container traffic through canals containing single-lane segments with zero overtaking or bypass capability.
-- **WHY:** A single grounding outside a two-channel section physically seals 100% of directional throughput, generating exponential queue growth (369 queued vessels in five days) and multi-billion-dollar daily cargo freezes ($9.6B/day) while salvage proceeds.
-- **PROOF:** 2021 Suez Canal obstruction: 'The obstruction occurred south of the two-channel section of the canal, so other ships could not pass... tying up goods worth an estimated US$9.6 billion per day. By 28 March, at least 369 ships were queuing to pass through the canal.' ([source](https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction))
-
-### `OPS-037` — manufacturing_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT adopt Just-In-Time (JIT) minimal-inventory receiving without fast, high-quality production processes and immediate worker-level abnormality correction.
-- **WHEN:** Manufacturing facilities shifting from buffered inventory to on-demand Lean/JIT scheduling.
-- **WHY:** Receiving goods only when needed strips away stock buffers that absorb defects and delays; if line processes are slow, low-quality, or fail to correct abnormalities immediately at the operator level, on-demand fulfillment stalls.
-- **PROOF:** Lean manufacturing depends on pairing on-demand production ("produce only what is needed, when it is needed") with immediate abnormality correction, bottom-up worker process improvement, and fast, high-quality processes capable of generating on demand. ([source](https://en.wikipedia.org/wiki/Lean_manufacturing))
-
-### `OPS-040` — maritime_risk_and_salvage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT model maritime catastrophe exposure around hull construction cost or assume low capped per-passenger settlements will contain liability.
-- **WHEN:** Underwriting, reserving capital, or structuring post-grounding settlements and salvage operations for large passenger vessels.
-- **WHY:** Two-thirds of survivors reject capped low settlements (€11,000), while multi-year marine salvage (parbuckling, welding flotation sponsons, refloating, long-distance towing, and scrapping—plus salvage-crew fatalities) escalates total disaster cost past three times the original vessel construction price ($2B vs. $612M).
-- **PROOF:** 'total cost of the disaster, including victims' compensation, refloating, towing and scrapping costs, is estimated at $2 billion, more than three times the ship's $612 million construction cost. Costa Cruises offered compensation to passengers (to a limit of €11,000 per person)... however, only one third of the survivors took the offer.' Plus one salvage worker died during recovery. ([source](https://en.wikipedia.org/wiki/Costa_Concordia_disaster))
-
-### `OPS-041` — operations_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT confine Lean optimization solely to shop-floor inventory reduction (JIT) while leaving cycle, flow, and throughput delays untouched in marketing and customer service.
-- **WHEN:** Enterprise-wide Lean initiatives intended to optimize end-to-end customer value rather than isolated warehouse holding costs.
-- **WHY:** Cutting inventory alone removes holding waste only on the production floor, leaving downstream cycle, flow, and throughput bottlenecks intact in marketing and customer service and degrading overall customer delivery.
-- **PROOF:** Lean manufacturing research distinguishes JIT's narrow inventory-strategy focus from Lean's requirement to reduce cycle, flow, and throughput times across the entire system, including marketing and customer service. ([source](https://en.wikipedia.org/wiki/Lean_manufacturing))
-
-### `OPS-039` — maritime_navigation (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT transit narrow single-channel maritime waterways with ultra-large container ships in strong winds without accounting for crosswind drift and bank clearance.
-- **WHEN:** Piloting 400 m-class (200,000+ ton) container vessels through confined single-lane canal segments during high-wind events.
-- **WHY:** Strong crosswinds acting on massive hull/container sail area—compounded by technical or human errors—can push a 400 m vessel sideways across a narrow channel until both bow and stern ground firmly on opposite banks, locking the ship across the waterway until heavy multi-tug salvage (14 tugs over 6 days) frees it.
-- **PROOF:** 2021 Suez Canal obstruction: 'The 400-metre-long (1,300 ft), 224,000-ton, 20,000 TEU vessel was buffeted by strong winds... ended up wedged across the waterway with its bow and stern stuck on opposite canal banks.' ([source](https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 

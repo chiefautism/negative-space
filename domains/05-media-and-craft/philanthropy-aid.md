@@ -1,9 +1,9 @@
-# Philanthropy, NGOs & Foreign Aid (`61` distilled walls · `12` Diamond S3)
+# Philanthropy, NGOs & Foreign Aid (`56` distilled walls · `12` Diamond S3)
 
 > PlayPump, Scared Straight backfire, free-goods market crush & overhead myths  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (27)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
 
 ### `AID-029` — nonprofit_director_standing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on a post-filing board vote removing a dissenting director to defeat their standing in a pending fiduciary-duty lawsuit.
@@ -11,23 +11,35 @@
 - **WHY:** Under California appellate precedent, a director who held standing when filing suit does not lose standing merely because opposing directors orchestrate their subsequent removal from the board, so demurrers asserting post-filing loss of standing will be overruled.
 - **PROOF:** Summers v. Colette (Cal. Ct. App., 5th Dist., Apr. 15, 2019): Wildlife Waystation board's post-suit removal of director Margaret Summers did not strip her standing to pursue self-dealing claims against co-director Martine Colette. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `AID-003` — macroeconomic_aid (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER inject large foreign-currency inflows from foreign assistance into an economy without accounting for real exchange-rate appreciation against tradable sectors.
-- **WHEN:** When foreign aid, foreign direct investment, or a natural-resource windfall produces a sharp surge of foreign currency relative to a recipient economy.
-- **WHY:** Large foreign-currency inflows appreciate the domestic exchange rate, making imports cheaper and other domestic exports such as manufacturing and agriculture more expensive abroad, eroding their competitiveness and causing sector decline.
-- **PROOF:** The Economist's 1977 analysis of Dutch manufacturing decline following the 1959 Groningen gas field discovery, generalized to surges in foreign assistance and FDI. ([source](https://en.wikipedia.org/wiki/Dutch_disease))
+### `AID-086` — crime_prevention_rct (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund or deploy prison-tour shock-deterrence programs for at-risk youth based on intuitive fear appeal or participant testimonials.
+- **WHEN:** Evaluating or scaling juvenile delinquency prevention programs using prison visits or inmate confrontation.
+- **WHY:** Fear-based prison confrontations backfire psychologically by hardening delinquent identity, triggering defiance, or normalizing prison, producing higher reoffending rates than doing nothing.
+- **PROOF:** Petrosino et al. Cochrane/Campbell systematic review of randomized trials found Scared Straight participants had higher official reoffending odds than no-treatment controls (pooled odds ratios ~1.47 to 1.68-1.72, roughly 68% higher odds of reoffending). ([source](https://methods.cochrane.org/equity/scared-straight))
 
-### `AID-009` — research_method (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER tie high-stakes social or aid funding decisions directly to a quantitative social indicator used to monitor program performance.
-- **WHEN:** When a quantitative social indicator transitions from passive monitoring to being used for social decision-making or resource allocation.
-- **WHY:** Using the indicator for high-stakes decisions exposes it to corruption pressures and distorts and corrupts the underlying social processes it is intended to monitor.
-- **PROOF:** Donald T. Campbell's formulation of Campbell's law in social science research methodology. ([source](https://en.wikipedia.org/wiki/Campbell%27s_law))
+### `AID-092` — cash_transfer_spillovers (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy high-saturation targeted cash transfers in isolated markets with inelastic perishable food supply without supply-side or universal buffers.
+- **WHEN:** Scaling conditional or targeted cash transfer programs in remote villages where local protein and perishable markets face transport bottlenecks.
+- **WHY:** Concentrated beneficiary demand bids up local prices of nutrient-rich perishables, pricing out ineligible poor neighbors and severely worsening malnutrition among excluded children.
+- **PROOF:** Filmer, Friedman, Kandpal, and Onishi (World Bank Policy Research) evaluation of the Philippines 4Ps CCT found local perishable food price spikes caused a 34% increase (11 percentage points) in stunting among young non-beneficiary children in high-saturation remote villages. ([source](https://ideas.repec.org/a/tpr/restat/v105y2023i2p327-343.html))
 
-### `AID-010` — research_method (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER convert an observed statistical regularity or proxy metric into an operational target for policy or program control.
-- **WHEN:** When an empirical statistical relationship observed under unpressured conditions is repurposed as a binding target for regulatory, monetary, or institutional control.
-- **WHY:** Placing control pressure on the measure alters behavior around the metric itself, causing the observed statistical regularity to collapse so the measure ceases to be reliable.
-- **PROOF:** Economist Charles Goodhart's 1975 article on United Kingdom monetary policy formulating Goodhart's law. ([source](https://en.wikipedia.org/wiki/Goodhart%27s_law))
+### `AID-093` — cash_transfer_spillovers (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT withhold large-scale unconditional cash transfers in integrated rural economies out of unverified fears of runaway consumer price inflation.
+- **WHEN:** Modeling general-equilibrium price risks and local fiscal multipliers for GiveDirectly-style lump-sum cash transfers in connected markets.
+- **WHY:** When markets are integrated and slack capacity exists, large cash infusions expand local firm revenue and generate positive income multipliers for non-recipients rather than eroding purchasing power through inflation.
+- **PROOF:** Egger, Haushofer, Miguel, Niehaus, and Walker (Econometrica, 2022) studied ~$1,000 GiveDirectly transfers in Kenya (>15% local GDP shock) and found average price inflation was ~0.1% to <1%, alongside positive spillovers and a local transfer multiplier of 2.4 to 2.5. ([source](https://www.nber.org/system/files/working_papers/w26600/w26600.pdf))
+
+### `AID-094` — cash_transfer_design (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER tie adolescent girls' cash transfers strictly to school attendance when protecting high-risk dropouts from early marriage and pregnancy is a core goal.
+- **WHEN:** Choosing between conditional (CCT) and unconditional (UCT) cash transfers for adolescent girls in high-dropout settings.
+- **WHY:** Cutting off income support the moment a girl leaves school strips away her financial safety net precisely when she is most vulnerable to transactional marriage and early childbearing.
+- **PROOF:** Baird, McIntosh, and Özler (Quarterly Journal of Economics, 2011) Zomba, Malawi RCT found marriage and pregnancy rates fell 44% and 27% respectively in the UCT arm vs. control/CCT—driven almost entirely by school dropouts—even though UCT dropout reduction was 43% as large as CCT. ([source](https://academic.oup.com/qje/article-abstract/126/4/1709/1922509))
+
+### `AID-095` — global_health_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER impose nominal co-pays on high-externality preventative health goods under the assumption that user fees reduce waste or screen for the sickest.
+- **WHEN:** Pricing insecticide-treated bed nets or preventative health commodities distributed at prenatal clinics in low-income settings.
+- **WHY:** Even tiny positive user fees crush uptake among cash-constrained households without raising usage rates among buyers or selecting for higher disease risk, collapsing community-level transmission protection.
+- **PROOF:** Cohen and Dupas (Quarterly Journal of Economics, 2010) Kenya RCT showed raising bed-net prices from $0 to $0.75 slashed uptake by 75% (~60 percentage points), yielded zero difference in home-verified net usage or maternal anemia selection, and cut effective high-risk coverage by 60%. ([source](https://ccpr.ucla.edu/wp-content/uploads/2024/04/Free-Distribution-or-Cost-Sharing_-Evidence-from-a-Randomized-Malaria-Prevention-Experiment.pdf))
 
 ### `AID-030` — attorney_general_indispensable_party (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER litigate or seek final dismissal of a nonprofit director's charitable-trust or self-dealing action without joining the State Attorney General.
@@ -125,49 +137,43 @@
 - **WHY:** Where the applicant holds an unrestricted state license to practice medicine and surgery and is the only licensed physician in a local municipality, a court can void or invalidate the bylaw requirement as applied and compel review of the courtesy-staff application.
 - **PROOF:** Greisman v. Newcomb Hospital, 40 N.J. 389, 192 A.2d 817 (1963) (noting Law Division order, 76 N.J. Super. 149, voiding bylaw as to D.O. Paul A. Greisman, sole licensed physician in Newfield) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `AID-001` — agricultural_hydrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT evaluate or scale irrigation schemes solely on short-term crop-yield gains without modeling long-term soil salination and freshwater depletion.
-- **WHEN:** Planning or expanding yield-boosting agricultural irrigation systems over multi-season operating horizons.
-- **WHY:** Early water availability raises short-term yields, masking cumulative salt buildup in soil and freshwater drawdown that eventually trigger a perverse result of lower long-term agricultural yields.
-- **PROOF:** Robert K. Merton's perverse-result unintended-consequences framework citing irrigation schemes inducing soil salination and freshwater resource depletion. ([source](https://en.wikipedia.org/wiki/Unintended_consequences))
+### `AID-087` — wash_infrastructure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale proprietary dual-purpose novelty water hardware whose ongoing O&M relies on child play energy or billboard advertising revenue.
+- **WHEN:** Designing or funding rural community drinking-water borehole pumping infrastructure in low-income regions.
+- **WHY:** Children tire of spinning heavy mechanical pumps, shifting grueling manual labor onto women while proprietary components break down and promised ad revenues never materialize in remote villages.
+- **PROOF:** 2007 UNICEF field evaluation of PlayPump in South Africa and Mozambique documented unit costs escalating to ~$14,000 USD, slow pumping output forcing adult women to push heavy merry-go-rounds for hours, and broken proprietary parts outlasting unviable ad-funded maintenance. ([source](https://www.rural-water-supply.net/en/resources/967-))
 
-### `AID-002` — anti_dumping_treaty_exposure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT price cross-border commodity exports below normal value without clearing anti-dumping and countervailing-duty treaty thresholds.
-- **WHEN:** Shipping goods into jurisdictions governed by trade treaties containing anti-dumping statutes and countervailing-duty enforcement mechanisms.
-- **WHY:** Exporting below normal value with an injuring effect on domestic industry legally triggers countervailing duty penalties and anti-dumping sanctions under trade treaties.
-- **PROOF:** International trade treaties establishing countervailing duty penalties and anti-dumping statutes against injuring below-normal-price exports. ([source](https://en.wikipedia.org/wiki/Dumping_%28pricing_policy%29))
+### `AID-088` — microfinance_rct (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER project transformative household income or consumption gains from standard group-liability microcredit loans for average poor borrowers.
+- **WHEN:** Allocating philanthropic capital or designing poverty-alleviation programs around standardized microloan expansion.
+- **WHY:** While loans help smooth cash flow and grow businesses for a narrow slice of experienced entrepreneurs, rigid repayment schedules fail to raise average household income or escape poverty across general borrowers.
+- **PROOF:** Banerjee, Karlan, and Zinman (American Economic Journal: Applied Economics, 2015) synthesized 6 J-PAL RCTs across Bosnia, Ethiopia, India, Mexico, Mongolia, and Morocco, finding null or non-transformative average impacts on household income, consumption, and living standards. ([source](https://www.aeaweb.org/articles?id=10.1257/app.20140287))
 
-### `AID-004` — nonprofit_accounting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER starve or dismiss indirect administrative and operational overhead expenses as expendable waste solely because they cannot be traced to a single service or revenue unit.
-- **WHEN:** When budgeting or evaluating operations whose ongoing costs—such as rent, utilities, accounting, legal fees, insurance, and security staff—cannot be traced to an individual output unit.
-- **WHY:** Although overhead expenses cannot be directly tied to individual products or services, they provide the critical operational, legal, and physical support required for direct labor and materials to function.
-- **PROOF:** Standard managerial and financial accounting principles distinguishing direct labor/materials from vital administrative and operational overheads. ([source](https://en.wikipedia.org/wiki/Overhead_%28business%29))
+### `AID-089` — microfinance_regulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT subsidize or invest in rapid commercial MFI scaling without cross-lender credit registries to block multi-lender debt stacking.
+- **WHEN:** Expanding for-profit microfinance lending in saturated regions lacking borrower-level debt visibility and client-protection enforcement.
+- **WHY:** Aggressive growth targets drive multiple borrowing across competing MFIs and state SHGs, triggering household debt spirals, coercive collections, and sudden political ordinances that collapse the lending ecosystem.
+- **PROOF:** CGAP Focus Note 67 (Nov 2010) on the Andhra Pradesh microfinance crisis documented Rs. 165 billion in total state microfinance debt across 25.36 million clients and Rs. 65,000 average AP household debt vs. Rs. 7,700 national average, culminating in coercive collections, suicide allegations, and a paralyzing state ordinance. ([source](https://www.cgap.org/sites/default/files/CGAP-Focus-Note-Andhra-Pradesh-2010-Global-Implications-of-the-Crisis-in-Indian-Microfinance-Nov-2010.pdf))
 
-### `AID-006` — nonprofit_tax_exemption_distinction (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT equate nonprofit incorporation with automatic tax-exempt status or tax-deductible contribution eligibility.
-- **WHEN:** Forming a nonprofit entity or soliciting donations under local tax codes without verified statutory exemption.
-- **WHY:** An organization can legally qualify as a nonprofit without holding tax exemption or donor deductibility; assuming tax-exempt privileges or promising deductions without meeting local tax statutes creates direct tax liability.
-- **PROOF:** Jurisdictional nonprofit legal framework distinguishing nonprofit status from local statutory tax exemption and tax-deductible contribution qualification. ([source](https://en.wikipedia.org/wiki/Nonprofit_organization))
+### `AID-090` — environmental_health_rct (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT extrapolate long-term health or emissions reductions from laboratory stove efficiency ratings without multi-year field-usage and maintenance audits.
+- **WHEN:** Evaluating or financing clean-cooking hardware subsidies, carbon-credit cookstove deployments, or indoor air-pollution interventions.
+- **WHY:** Households stack traditional open fires alongside new stoves and neglect chimney or crack maintenance, causing real-world usage to decay rapidly and erasing initial smoke reductions within two years.
+- **PROOF:** Hanna, Duflo, and Greenstone (AEJ: Economic Policy, 2016) tracked 2,575 households across 44 Orissa villages over 4 years: primary-cook exhaled CO fell 7.5% in year 1 but vanished by year 2, year-3 differential use fell to 1.8 meals/week, and lung function, cough, blood pressure, and infant mortality showed zero improvement. ([source](https://dspace.mit.edu/entities/publication/f7543802-b87c-4a0f-bf1e-de56aa62474c))
 
-### `AID-008` — program_evaluation_methodology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT infer program effectiveness from raw participant non-recidivism rates without comparing outcomes against a control group.
-- **WHEN:** Evaluating correctional, youth, or social interventions via single-arm post-program follow-up counts without a controlled comparison group.
-- **WHY:** Observing that most participants did not reoffend masks baseline trajectories and selection effects, falsely certifying an intervention as successful even when controlled comparison proves it causes net harm.
-- **PROOF:** Scared Straight! (1978) reported most participants did not reoffend, whereas controlled studies against control groups concluded the programs increase later criminality. ([source](https://en.wikipedia.org/wiki/Scared_Straight%21))
+### `AID-091` — trade_and_in_kind_aid (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume charitable used-clothing inflows are market-neutral in low-income economies trying to build entry-level manufacturing.
+- **WHEN:** Evaluating garment-donation export pipelines or trade policies governing second-hand apparel imports in developing markets.
+- **WHY:** Ultra-cheap imported donated clothing undercuts domestic textile and apparel producers on price, destroying the labor-intensive bottom rung of industrial employment and manufacturing growth.
+- **PROOF:** Garth Frazer (The Economic Journal, 2008) estimated that second-hand clothing imports accounted for roughly 40% of the decline in domestic apparel production and 50% of the decline in apparel employment across Sub-Saharan Africa between 1981 and 2000. ([source](https://www.researchgate.net/publication/4810517_Used-Clothing_Donations_and_Apparel_Production_in_Africa))
 
-### `AID-011` — research_method (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT substitute outcome monitoring (checking whether program targets were achieved) for counterfactual impact evaluation when claiming a program caused observed outcomes.
-- **WHEN:** When evaluating whether an aid project, conditional cash transfer, or social policy is causally responsible for changes in participants' well-being.
-- **WHY:** Outcome monitoring only tracks target achievement and lacks a counterfactual comparison against what would have happened without the intervention, making it unable to isolate attributable causal effects or unintended outcomes.
-- **PROOF:** Counterfactual impact evaluation methodology established for assessing conditional cash transfers, agricultural, energy, and transport aid programs. ([source](https://en.wikipedia.org/wiki/Impact_evaluation))
+### `AID-096` — in_kind_aid_rct (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale corporate buy-one-give-one in-kind consumer drops without verifying baseline ownership scarcity and aid-dependency attitudes.
+- **WHEN:** Designing or partnering with social-enterprise in-kind distribution programs such as free shoes for school-aged children.
+- **WHY:** Most children already own basic footwear, so free mass drops produce zero measurable physical health or self-esteem gains while measurably shifting attitudes toward external aid dependency.
+- **PROOF:** Wydick, Katz, Calvo, Gutierrez, and Janet (World Bank Economic Review, 2018) RCT of TOMS shoes across 1,578 children (979 households, 18 Salvadoran communities) found >90% usage but null impacts on foot health or self-esteem, ~1-in-20 local shoe displacement, and outsider-dependency agreement rising from 66% (control) to 79% (treatment). ([source](https://openknowledge.worldbank.org/bitstreams/1a9a0d08-6f8e-5fd1-9c1e-a58fa1156e63/download))
 
-### `AID-012` — research_method (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat a randomized controlled trial with insufficient sample size or flawed execution as unbiased proof that confounding factors were controlled.
-- **WHEN:** When evaluating an intervention via an RCT where enrolled participants differ in known and unknown ways that influence study outcomes.
-- **WHY:** Random allocation only achieves sufficient statistical control over selection bias and confounding variables if the trial is well designed, properly conducted, and enrolls enough participants; otherwise it can fail to reduce bias.
-- **PROOF:** Methodological standards and bias critiques of randomized controlled trials in clinical and social intervention research. ([source](https://en.wikipedia.org/wiki/Randomized_controlled_trial))
-
-## Tier A — Empirical Failure Modes & Postmortems (29)
+## Tier A — Empirical Failure Modes & Postmortems (23)
 
 ### `AID-059` — rct_usage_log_causal_inversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat within-treatment observational regressions or naive mediation on post-assignment usage logs as causal proof of intervention harm in an RCT.
@@ -192,18 +198,6 @@
 - **WHEN:** When running longitudinal social-media persuasion or nonprofit advocacy campaigns targeting users with entrenched opposing views.
 - **WHY:** In a longitudinal Twitter field experiment, bots applying arguing (exclusively opposing content) alongside contact (liking subjects' posts) consistently produced a backfire effect—raising extreme opposing language above untreated controls—whereas pacing and leading with contact was most effective.
 - **PROOF:** Paper "Mitigating the Backfire Effect Using Pacing and Leading" (longitudinal Twitter field experiment on anti-immigration users comparing arguing+contact vs. pacing-and-leading+contact). ([source](http://arxiv.org/abs/2008.00049v1))
-
-### `AID-014` — bounty_program_termination (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT abruptly terminate a compromised per-unit bounty program without first confiscating, buying out, or neutralizing privately bred stock.
-- **WHEN:** Winding down a pest-bounty scheme after discovering that participants have been breeding the target organism for income.
-- **WHY:** Immediate cancellation converts captive breeding stock into worthless liabilities; breeders release accumulated live specimens into the wild, leaving the wild population larger than before the bounty began.
-- **PROOF:** British Raj Delhi cobra bounty termination (Horst Siebert, 2001), where scrapping payouts caused breeders to release snakes and expand the wild cobra population. ([source](https://en.wikipedia.org/wiki/Perverse_incentive))
-
-### `AID-017` — juvenile_delinquency_interventions (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER deploy confrontational prison-scare sessions where inmates scream at, berate, and terrify juvenile offenders to deter crime.
-- **WHEN:** Juvenile delinquency diversion or deterrence programs using multi-hour inmate confrontation sessions (e.g., 3-hour prison "lifer" sessions).
-- **WHY:** Acute fear-induction and verbal intimidation produce a perverse iatrogenic effect rather than deterrence, increasing the statistical likelihood that participating youths commit crimes later relative to control cohorts.
-- **PROOF:** 1978 Rahway State Prison documentary Scared Straight! and controlled evaluation studies comparing Scared Straight programs against untreated control groups. ([source](https://en.wikipedia.org/wiki/Scared_Straight%21))
 
 ### `AID-050` — post_disaster_aid_governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume post-disaster foreign aid stimulates local entrepreneurship in countries with low government quality.
@@ -307,41 +301,17 @@
 - **WHY:** If a charity is bottlenecked by a shortage of skilled employees rather than cash, already holds large recent grants relative to your gift, or faces diminishing returns near eradication, new donations fail to expand its top program and get diverted to weaker work or sit underutilized.
 - **PROOF:** Giving What We Can ("How to find the highest impact charities"), detailing GiveWell and Animal Charity Evaluators' "room for more funding" checks (recent large grants, skilled-staff limits, diminishing returns). ([source](https://www.youtube.com/watch?v=rgZssMf18eM))
 
-### `AID-013` — aid_incentive_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER distribute ongoing, unconditional subsistence charity without designing against recipient moral hazard and long-term dependency incentives.
-- **WHEN:** When operating recurring direct subsistence charity (such as a soup kitchen) where recipients choose between using aid to improve their situation or relying on it for survival.
-- **WHY:** Unconditional ongoing charity creates a moral hazard in which recipients may come to rely on charity as a permanent means of survival rather than using it to improve their underlying situation.
-- **PROOF:** Economist James M. Buchanan's formalization of the Samaritan's dilemma as a moral hazard in charity. ([source](https://en.wikipedia.org/wiki/Samaritan%27s_dilemma))
+### `AID-097` — aid_absorption_capacity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy large philanthropic grants into proven multilateral health programs without verifying capital rather than state logistics is the bottleneck.
+- **WHEN:** Evaluating room-for-more-funding gaps in large-scale public health or government-implemented delivery channels.
+- **WHY:** When cold-chain logistics, clinic staffing, or state bureaucracy are the true bottlenecks, extra philanthropic cash sits unspent or crowds out existing budgets without expanding real coverage.
+- **PROOF:** GiveWell's lookback postmortems documented repeated failures when attempting to fund proven multilateral interventions like broad immunizations and micronutrient delivery because logistics and state execution—not capital—were the primary bottlenecks. ([source](https://blog.givewell.org/2013/03/21/trying-and-failing-to-find-more-funding-gaps-for-delivering-proven-cost-effective-interventions/))
 
-### `AID-015` — development_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT prescribe capital investment, technology transfers, and deeper world-market integration on the assumption that underdeveloped states will follow the same development path as wealthy nations.
-- **WHEN:** When designing aid or economic development strategies for peripheral states occupying weaker positions in the global market system.
-- **WHY:** Underdeveloped states have distinct internal structures and weaker bargaining power in the world market, causing deeper integration to channel resources from poor periphery states to wealthy core states rather than replicating core growth stages.
-- **PROOF:** Late-1940s post-WWII analyses of Latin American underdevelopment establishing Dependency Theory in opposition to Modernization Theory. ([source](https://en.wikipedia.org/wiki/Dependency_theory))
-
-### `AID-016` — irrigation_public_health (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER construct or expand agricultural irrigation schemes without concurrent waterborne-disease vector control and drainage safeguards.
-- **WHEN:** Installing surface water irrigation infrastructure in agricultural regions susceptible to waterborne parasitic transmission (such as schistosomiasis).
-- **WHY:** Expanding irrigation channels creates standing and slow-moving aquatic vector habitats alongside crop watering, causing an unexpected public-health drawback of rising schistosomiasis infection rates.
-- **PROOF:** Robert K. Merton's unintended-consequences typology citing agricultural irrigation schemes driving a rise in schistosomiasis prevalence. ([source](https://en.wikipedia.org/wiki/Unintended_consequences))
-
-### `AID-018` — microfinance_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy microcredit lending as a standalone poverty-reduction tool without accompanying savings, payment, and microinsurance services.
-- **WHEN:** When delivering formal financial services to low-income individuals and small businesses excluded from conventional banking.
-- **WHY:** Low-income households rely on savings and microinsurance to manage financial risks and liquidity; offering credit alone fails to meet these broader risk-management needs and limits sustainable poverty reduction.
-- **PROOF:** Post-1970s evolution of Grameen Bank-era microcredit into diversified financial inclusion following empirical debates over social impact. ([source](https://en.wikipedia.org/wiki/Microfinance))
-
-### `AID-021` — perverse_incentive_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER offer an unverified per-unit cash bounty for dead pests or problem indicators without preventing captive breeding or supply manufacture.
-- **WHEN:** Launching per-unit eradication bounties for reproducible targets (such as venomous cobras) when breeding cost falls below the reward payout.
-- **WHY:** After initial wild kills, profit-seeking actors shift from hunting wild stock to breeding the target in captivity for continuous bounty income, turning the program into a subsidy for problem creation.
-- **PROOF:** British Raj Delhi venomous cobra bounty program, coined the "cobra effect" by economist Horst Siebert in 2001. ([source](https://en.wikipedia.org/wiki/Perverse_incentive))
-
-### `AID-022` — wash_child_labor_dependency (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT engineer essential community water-pumping systems whose water output depends on children's physical play labor.
-- **WHEN:** Deploying play-powered mechanical pumps (such as merry-go-round pumps) to meet daily village water demand.
-- **WHY:** Community water requirements outstrip spontaneous recreational play, converting playground equipment into mandatory physical extraction work and making essential water supply reliant on child labor.
-- **PROOF:** WaterAid opposition and humanitarian/engineering critiques of the Roundabout PlayPump for relying on child labor to pump community water. ([source](https://en.wikipedia.org/wiki/Roundabout_PlayPump))
+### `AID-098` — rct_replication_methodology (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT base universal program scaling on secondary health endpoints from a single cluster-RCT before independent re-analysis tests specification sensitivity.
+- **WHEN:** Translating landmark cluster-randomized trial findings into global mass-treatment policy recommendations.
+- **WHY:** While primary behavioral outcomes like school attendance may replicate, secondary clinical claims such as anemia reduction can fail under alternative analytical specifications and statistical assumptions.
+- **PROOF:** Aiken, Davey, and colleagues (LSHTM / 3ie) pure replication and re-analysis of Miguel and Kremer's 2004 Kenya school-based deworming cluster-RCT confirmed worm-burden and attendance gains while showing secondary endpoints like anemia prevalence were sensitive to statistical specification choices. ([source](https://pubmed.ncbi.nlm.nih.gov/26203169/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 

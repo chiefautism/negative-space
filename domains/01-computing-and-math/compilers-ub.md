@@ -1,9 +1,9 @@
-# Compilers, UB & Formal Verification (`154` distilled walls · `38` Diamond S3)
+# Compilers, UB & Formal Verification (`248` distilled walls · `64` Diamond S3)
 
 > Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (76)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (140)
 
 ### `COMP-009` — compiler_fuzzing_impact (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT use compilation-time bug-trigger frequency or binary propagation counts of fuzzer-found miscompilation bugs as a proxy for real-world runtime divergence or test-suite failure rates in mature C/C++ compilers.
@@ -83,6 +83,144 @@
 - **WHY:** Branch misprediction transiently executes bounds-checked paths and loads secret-indexed cache lines before architectural rollback, bypassing sequential constant-time guarantees.
 - **PROOF:** Jasmin and modified-CompCert speculative constant-time frameworks demonstrated sequential CT code leaks secrets under Spectre v1/v1.1/RSB semantics unless hardened with SLH or fence insertion. ([source](https://softwarefoundations.cis.upenn.edu/secf-current/Postscript.html))
 
+### `COMP-275` — r1cs_compiler_optimization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER declare a public input in a Circom 2.0 circuit solely to bind metadata to a proof without referencing it in at least one R1CS constraint.
+- **WHEN:** Writing Circom 2.0 circuits that expose public signals like message or signal hashes compiled with the default R1CS optimizer.
+- **WHY:** Circom 2.0's default R1CS optimizer strips unconstrained signals from the constraint system even when listed in main{public [...]}, allowing anyone to mutate that public input on an existing valid proof and replay it successfully.
+- **PROOF:** 0xPARC/zk-bug-tracker README.md section '5. Unused Public Inputs Optimized Out' (UnusedPubInput / Semaphore signal hash example). ([source](https://github.com/0xPARC/zk-bug-tracker/blob/main/README.md))
+
+### `COMP-288` — ffi_heap_overflow (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER copy or clone an FFI context's internal tables using sizes read from `appliedParams` when a multithreaded mode mutates parameters without resizing the context's own tables.
+- **WHEN:** Copying C compression contexts whose single-threaded workspace tables coexist with multithreaded worker parameter blocks (`NbWorkers`).
+- **WHY:** Starting a multithreaded frame overwrites the context's applied parameters with the workers' parameters without resizing the parent context's tables, causing a subsequent context clone after an abandoned frame to read or write up to 512 KiB past heap allocations.
+- **PROOF:** RUSTSEC-2026-0402 (zstd-rs commit 682b8b29 / PR #384) in zstd_safe::CCtx::try_clone with `zstdmt`. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0402.md))
+
+### `COMP-290` — rust_lifetime_variance_ffi (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER constrain only the inner payload lifetime `'b: 'a` on a reference `&Wrapper<'b>` passed to an FFI context `'a` without tying the outer reference lifetime (`&'a Wrapper<'b>`) to `'a`.
+- **WHEN:** Binding Rust references to FFI-backed dictionary or handle wrappers inside a context struct with lifetime `'a`.
+- **WHY:** Requiring only `'b: 'a` on `&CDict<'b>` leaves the `CDict` handle's own borrow unconstrained, allowing safe code to drop the `CDict` struct while the C context `'a` retains a dangling raw pointer to it, triggering use-after-free.
+- **PROOF:** RUSTSEC-2026-0399 (zstd-rs commit e00e7928 / PR #384) in zstd_safe::{CCtx::init_using_cdict, DCtx::init_using_ddict}. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0399.md))
+
+### `COMP-294` — interior_mutability_aliasing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a zero-copy wrapper `Ref<B, T>` to project an inner lifetime `'a` out into `&'a T` or `&'a mut T` while dropping `B` when `B` can be an interior-mutability RAII guard.
+- **WHEN:** Designing generic zero-copy view types parameterized over arbitrary `Deref`/`ByteSlice` buffer containers in Rust.
+- **WHY:** When `B` is `core::cell::Ref` or `RefMut`, consuming `Ref<B, T>` to return `&'a T` drops the runtime `RefCell` borrow guard while keeping the `'a` reference alive, enabling safe code to call `RefCell::borrow_mut()` and violate Rust's aliasing rules.
+- **PROOF:** RUSTSEC-2023-0074 (GHSA-3mv5-343c-w2qg / google/zerocopy#716) in zerocopy::Ref::{into_ref,into_mut,into_slice,into_mut_slice}. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zerocopy/RUSTSEC-2023-0074.md))
+
+### `COMP-300` — smt_regex_proof_generation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume enabling SMT proof generation (proof=true) is a passive observer that leaves solver semantics unchanged on regex formulas.
+- **WHEN:** Enabling proof=true in Z3 when solving string or regular-expression equality constraints (RegLan, re.++, re.*).
+- **WHY:** Proof-producing solver and rewriter paths diverge from the default solving pipeline and can turn a trivially satisfiable regex equality into a false unsat verdict.
+- **PROOF:** Z3Prover/z3#10137: Enabling proof=true flips (= pre (re.++ (re.++ (re.* re.allchar) (str.to_re "@")) (str.to_re "a"))) from sat to unsat. ([source](https://github.com/Z3Prover/z3/issues/10137))
+
+### `COMP-306` — smt_transcendental_arithmetic (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust an SMT solver's sat verdict or model_validate=true check on queries combining transcendental functions (sin) with nonlinear polynomial constraints.
+- **WHEN:** Verifying or falsifying real-arithmetic constraints containing sin/cos over bounded intervals alongside any polynomial equations (even variable-disjoint ones).
+- **WHY:** Even a variable-disjoint nonlinear constraint like e*e=2 shifts the NLSAT/transcendental solver path to return a bogus sat model (h = -1/8 for sin(h)=0 on [-0.314, -0.105]) that model_validate=true silently accepts without error.
+- **PROOF:** Z3Prover/z3#11361: Z3 returns sat with h = -1/8 (and passes model_validate=true) for sin(h)=0 on [-0.314, -0.104] when unrelated e*e=2 is asserted. ([source](https://github.com/Z3Prover/z3/issues/11361))
+
+### `COMP-307` — smt_theory_combination (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bundle variable-disjoint FiniteSet cardinality assertions into the same SMT query as transcendental (sin, exp) arithmetic constraints.
+- **WHEN:** Checking satisfiability or proving unreachability across independent formula components in a single monolithic Z3 context.
+- **WHY:** Including an unrelated (= (set.size S) 1) assertion alters theory/tactic dispatch and causes Z3's transcendental reasoning to return a false unsat in 0.01s on satisfiable inequalities like sin(x)+exp(x) >= 4.
+- **PROOF:** Z3Prover/z3#11431: Adding variable-disjoint (= (set.size S) 1) causes Z3 to return false unsat on (>= (+ (sin x) (exp x)) 4.0) (sat at x=y=2, S={0}). ([source](https://github.com/Z3Prover/z3/issues/11431))
+
+### `COMP-311` — smt_floating_point_incremental (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume incremental push or check-sat-assuming queries over QF_FP formulas with symbolic RoundingMode conditions preserve monolithic solver soundness.
+- **WHEN:** Solving incremental floating-point formulas where a symbolic RoundingMode equality like (= r RTP) selects between floats via ite before push/assert.
+- **WHY:** FPA-to-BV rewriting state desynchronizes across incremental scopes, turning trivially unsatisfiable constraints into sat with an invalid model across Float16, Float32, and Float64.
+- **PROOF:** Z3Prover/z3#12523: Z3 4.8.17 to 5.5.0 returns false sat on (fp.isZero x), (not (fp.isZero (ite (= r RTP) x y))), (push 1), (= r RTP). ([source](https://github.com/Z3Prover/z3/issues/12523))
+
+### `COMP-320` — trait_specialization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow trait specialization dispatch to depend on erased lifetime constraints or unenforced impl bounds when lifetimes are erased before monomorphization.
+- **WHEN:** Designing or implementing specialization rules in a monomorphizing compiler where lifetime parameters are erased before code generation.
+- **WHY:** Because lifetimes do not exist at monomorphization time, dispatching to a specialized impl based on lifetime equality or `'static` bounds cannot be soundly checked at runtime, letting non-`'static` or mismatched-lifetime types execute specialized code and trigger UB in safe code.
+- **PROOF:** rust-lang/rust#31844 (RFC 1210 specialization tracking issue documenting lifetime dispatch and unenforced bounds as soundness holes causing UB without unsafe) ([source](https://github.com/rust-lang/rust/issues/31844))
+
+### `COMP-321` — lifetime_subtyping_variance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER combine implied outlives bounds from nested references with function-pointer subtyping or variance without re-validating implied bounds across coerced signatures.
+- **WHEN:** Type-checking function pointer coercions and well-formedness implied bounds on nested references like `&'a &'b ()` in the presence of variance.
+- **WHY:** A nested reference `&'a &'b ()` implies `'b: 'a`, which variance lets a caller satisfy by supplying `&'static &'static ()` after coercing the function pointer type, turning the implied outlives relation into an unsound `'a -> 'static` lifetime extension.
+- **PROOF:** rust-lang/rust#25860 (coercing `fn(&'a &'b (), &'b T, &()) -> &'a T` to `fn(_, &'a T, &()) -> &'static T` and passing `&'static &'static ()` extends `'a` to `'static`) ([source](https://github.com/rust-lang/rust/issues/25860))
+
+### `COMP-322` — borrow_checker_and_variance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow covariant field assignment on a generic struct with lifetime bounds and `Drop` without proving the struct's type-parameter bounds hold for the assigned value.
+- **WHEN:** Checking partial field writes or subtyping-mediated field assignments on structs whose generic parameters carry `'static` bounds and custom destructors.
+- **WHY:** If initializing `Q(None)` lets field assignment `q.0 = Some(&l)` narrow or unify `T` via covariance without re-checking `T: 'static`, the destructor `Drop` runs under the assumption that `T: 'static` holds and can store the local reference in global state, causing stack use-after-scope.
+- **PROOF:** rust-lang/rust#164250 (`struct Q<T: 'static + Send>(Option<T>)` initialized with `Q(None)` then `q.0 = Some(&l)` compiles and leaks dangling `&'static String` on `Drop`, triggering ASan stack-use-after-scope) ([source](https://github.com/rust-lang/rust/issues/164250))
+
+### `COMP-324` — pointer_provenance_codegen (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume pointer equality (`a == b`) agrees with integer address equality (`a as usize == b as usize`) across non-overlapping stack allocations under optimizing compilers.
+- **WHEN:** Comparing pointers derived from distinct stack-allocated objects whose lifetimes do not overlap, or relying on pointer equality after stack-slot reuse.
+- **WHY:** Optimizer alias analysis treats pointers originating from separate `alloca` allocations as non-aliasing and folds `a == b` to `false`, even when stack coloring reuses the exact same physical stack address for both variables.
+- **PROOF:** rust-lang/rust/issues/107975 (sequential block-scoped stack arrays `[u8; 16]` at the same address print `(140728325198984, 140728325198984, false)` for `(a as usize, b as usize, a == b)` at `-Copt-level=3`) ([source](https://github.com/rust-lang/rust/issues/107975))
+
+### `COMP-325` — llvm_codegen_miscompilation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lower side-effect-free infinite loops to an IR backend that assumes forward progress when uninhabited return types rely on non-termination for soundness.
+- **WHEN:** Compiling safe languages with empty/uninhabited types (`!` or zero-variant enums) onto backends like C/LLVM whose loop optimizations assume finite progress.
+- **WHY:** Because C-style forward-progress semantics permit deleting pure endless loops as dead or terminating, the backend eliminates `loop {}` and falls straight through into unreachable pattern matches on uninhabited types, turning sound divergence into UB and crashes.
+- **PROOF:** rust-lang/rust/issues/28728 (`fn foo() -> Null { loop {} }` called before a finite loop is deleted by LLVM's loop optimization in release mode, causing execution to enter empty `match n {}` and crash) ([source](https://github.com/rust-lang/rust/issues/28728))
+
+### `COMP-328` — concurrency_memory_ordering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use a `Relaxed` atomic load to check uniqueness in reference-counted `get_mut` / `is_unique` methods before granting `&mut T` access.
+- **WHEN:** Implementing atomic reference-count decrement and uniqueness-promotion paths (`Arc::drop` paired with `Arc::get_mut`).
+- **WHY:** Even when `drop` performs a `Release` decrement, a `Relaxed` load observing `strong_count == 1` establishes no happens-before edge, so prior reads or writes on the dropping thread race with the surviving thread's newly granted `&mut T` mutation.
+- **PROOF:** rust-lang/rust/issues/51780 (`Arc::drop` used a `Release` store while `Arc::get_mut` via `is_unique` used a `Relaxed` load on the strong count, creating a data race between `*a1` read + `drop(a1)` and `*m = 1u32`) ([source](https://github.com/rust-lang/rust/issues/51780))
+
+### `COMP-335` — pointer_provenance_codegen (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on comparing an external pointer's integer address against `alloca.wrapping_add(i).addr()` over the entire address space to escape optimizer provenance folding.
+- **WHEN:** Exhaustively comparing or reconstructing pointer addresses from a local stack allocation via `wrapping_add` in LLVM-backed code.
+- **WHY:** Even when `i` spans `0..=usize::MAX` and `.addr()` is extracted under strict provenance, LLVM propagates provenance/non-aliasing assumptions from `&local` across `wrapping_add` and constant-folds every address comparison against `x` to `false`.
+- **PROOF:** rust-lang/rust/issues/130388 (looping `i in 0..=usize::MAX` comparing `x.addr() == ptr::from_ref(&local).wrapping_add(i).addr()` compiles to `ret i1 false` in LLVM IR) ([source](https://github.com/rust-lang/rust/issues/130388))
+
+### `COMP-344` — axiom_tracking_and_codegen_soundness (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit axioms or sorry used inside @[csimp] rewrite proofs from axiom-dependency tracking when native_decide or compiled evaluation executes the rewritten code.
+- **WHEN:** Supporting proven compiler-substitution attributes (@[csimp]) alongside native compiled proof evaluation (native_decide / Lean.ofReduceBool).
+- **WHY:** Because native_decide evaluates compiled code where @[csimp] rewrites were applied without propagating the rewrite lemma's axiom footprint, an axiom or sorry inside @[csimp] silently proves false theorems while #print axioms looks clean.
+- **PROOF:** leanprover/lean4#7463: @[csimp] can be used to smuggle axioms and unsafe into a proof — a theorem proved via native_decide using a cheating @[csimp] lemma reports only [Lean.ofReduceBool] in #print axioms. ([source](https://github.com/leanprover/lean4/issues/7463))
+
+### `COMP-358` — wasm_runtime_stack_isolation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER recompute a fresh stack-limit offset from the current stack pointer when synchronously re-entering sandboxed guest code on an already-active async fiber.
+- **WHEN:** Host lowering or component-model adapters (such as guest realloc or task.return) invoke a guest function on the same native fiber stack.
+- **WHY:** A fresh max_wasm_stack budget added on top of an already-deep guest frame lets the guest consume up to 2x max_wasm_stack, blowing past async_stack_size into the fiber guard page and aborting the host process instead of raising a StackOverflow trap.
+- **PROOF:** bytecodealliance/wasmtime GHSA-gcf4-4grr-pjg8 ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gcf4-4grr-pjg8))
+
+### `COMP-361` — sandbox_trap_poisoning (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce a poisoned or trapped sandbox invariant only on forward host-to-guest entry while allowing host callbacks or destructors to swallow nested traps and return Ok to executing guest frames.
+- **WHEN:** Host resource destructors, inline stream producers, or host functions make nested calls into multi-component stores and catch or handle errors from those calls.
+- **WHY:** Swallowing the nested trap lets the outer guest resume inside a poisoned store with stale current-task state pointing at the trapped component, pairing one component instance with another's internal indices and panicking the host.
+- **PROOF:** bytecodealliance/wasmtime GHSA-68w3-gjjh-vrrc ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-68w3-gjjh-vrrc))
+
+### `COMP-367` — constant_merging_lto (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow unnamed_addr constant merging to coalesce constants containing undef bytes with zero-initialized constants while optimization passes assume distinctness.
+- **WHEN:** Lowering private unnamed_addr constants with undef bytes for linker ICF alongside pointer-equality assumptions in GVN or SCCP.
+- **WHY:** The linker treats undef as compatible with zeroinitializer and gives @a and @b the same address at runtime, whereas GVN/SCCP assume @a's undef bytes remain uninitialized and fold a valid load from @b (via %p == @a) into undef.
+- **PROOF:** LLVM Issue #220091: Linker merges `private unnamed_addr constant` `@a` (`{ [4 x i8] undef, [4 x i8] zeroinitializer }`) with `@b` (`zeroinitializer`) so `icmp ne ptr @a, @b` evaluates to 0, while GVN and SCCP optimize a load after `assume(%p == @a)` to `undef`. ([source](https://github.com/llvm/llvm-project/issues/220091))
+
+### `COMP-368` — wasm_lowering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lower zero-length llvm.memcpy directly to WebAssembly bulk-memory memory.copy without guarding out-of-bounds pointers.
+- **WHEN:** Compiling llvm.memcpy with dynamic or sentinel out-of-bounds pointers and length 0 for WebAssembly with bulk-memory enabled.
+- **WHY:** LLVM LangRef guarantees zero-length memcpy is a no-op even when pointers are not dereferenceable, whereas WebAssembly's memory.copy instruction traps on out-of-bounds addresses even when the copy length is 0.
+- **PROOF:** LLVM Issue #63755: Lowering `@llvm.memcpy` with length 0 and destination `inttoptr (i32 -1 to ptr)` under WebAssembly `bulk-memory` emits an unguarded `memory.copy` instruction that traps at runtime. ([source](https://github.com/llvm/llvm-project/issues/63755))
+
+### `COMP-369` — pointer_provenance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER blindly simplify inttoptr(ptrtoint(x)) to x or replace integer comparisons of ptrtoint values with direct pointer comparisons.
+- **WHEN:** Running peephole or InstCombine passes on pointer-to-integer round-trips and integer comparisons across adjacent stack or heap allocations.
+- **WHY:** Integer equality between addresses (such as &x and one-past-the-end y+1) does not equate their pointer provenance; collapsing inttoptr(ptrtoint(x)) to x lets alias analysis discard valid writes through the cast pointer.
+- **PROOF:** LLVM Issue #33896: InstCombine folds `inttoptr(ptrtoint(x)) == x` and replaces `(uintptr_t)&x != (uintptr_t)(y+1)` with pointer comparison, miscompiling `*(int *)pi = 15` to print `a=0 x=0` at `-O2` instead of `a=0 x=15` or `a=100 x=0`. ([source](https://github.com/llvm/llvm-project/issues/33896))
+
+### `COMP-375` — calling_conventions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER save and restore return-value registers (such as rdx) in the callee-saved epilogue of a coldcc function returning multi-register aggregates.
+- **WHEN:** Generating prologue/epilogue callee-saved spills and caller assumptions for coldcc functions with multi-register struct returns on x86_64.
+- **WHY:** Treating ABI return registers as callee-saved causes the epilogue restore pop to overwrite the returned value right before ret, while optimizer passes mismodel the calling convention and optimize callers into unreachable.
+- **PROOF:** LLVM Issue #72321: A `coldcc` function returning `{ptr, i64}` on x86_64 emits `pop rdx` in the epilogue at `-O0` (clobbering the second return field) and causes `main` to collapse to `unreachable` at `-O2`. ([source](https://github.com/llvm/llvm-project/issues/72321))
+
+### `COMP-381` — bfloat16_rounding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lower integer-to-bfloat (sitofp/uitofp i32 to bfloat) by chaining an integer-to-f32 conversion into f32-to-bf16 truncation.
+- **WHEN:** Lowering scalar or vector integer-to-bfloat conversions in SelectionDAG for sources with magnitude >= 2^24.
+- **WHY:** The intermediate f32 conversion rounds values >= 2^24 onto an exact bf16 ties-to-even midpoint and destroys lower-bit sticky information, causing the second rounding to go the wrong way by one ULP.
+- **PROOF:** LLVM Issue #235731: X86 lowers `sitofp`/`uitofp` `i32 -> bfloat` via `vcvtsi2ss`/`vcvtusi2ss` followed by `__truncsfbf2`, misrounding `16842753` (`2^24 + 2^16 + 1`) to `0x4B80` (`16777216.0`) instead of `0x4B81` (`16908288.0`). ([source](https://github.com/llvm/llvm-project/issues/235731))
+
 ### `COMP-106` — cpp_placement_new_constructor_leak (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER throw exceptions from a constructor invoked with custom-allocator placement new without explicit deallocation handling.
 - **WHEN:** When instantiating objects into custom memory pools or arenas using placement syntax such as new (pool.alloc()) Fred().
@@ -100,18 +238,6 @@
 - **WHEN:** Implementing Barrett/Montgomery reduction or compression in lattice cryptography in C/C++
 - **WHY:** Compilers may lower constant division or remainder into hardware divide instructions or software helper routines whose cycle count varies with operand magnitude rather than multiply-shift sequences.
 - **PROOF:** KyberSlash1/2 (Bernstein, Kannwischer et al., IACR TCHES 2025) broke Kyber/ML-KEM key secrecy in minutes to hours when compilers emitted variable-time division instructions on Arm Cortex-M4/A7. ([source](https://kyberslash.cr.yp.to/papers.html))
-
-### `COMP-025` — memory_ordering (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume x86-64's strong memory ordering guarantees store-before-load visibility across threads without a barrier.
-- **WHEN:** Concurrent code on x86-64 executing a memory store followed by a memory load across shared addresses without a memory barrier.
-- **WHY:** Despite having the strongest memory model among common architectures, x86-64 hardware may still defer store instructions until after subsequent load instructions, breaking synchronization protocols that assume strict sequential consistency.
-- **PROOF:** x86-64 StoreLoad reordering rule (deferring memory store instructions until after memory load instructions). ([source](https://en.wikipedia.org/wiki/Memory_ordering))
-
-### `COMP-031` — numerical_analysis (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume exact floating-point subtraction guaranteed by the Sterbenz lemma prevents catastrophic cancellation.
-- **WHEN:** Subtracting two nearby floating-point values whose stored bits already reflect prior rounding or measurement error.
-- **WHY:** Sterbenz lemma only eliminates new rounding error during the subtraction step itself; prior rounding/measurement errors embedded in the operands still dominate once leading digits cancel.
-- **PROOF:** Sterbenz lemma guarantees zero rounding error in floating-point subtraction of nearby numbers, yet catastrophic cancellation still occurs when inputs carry prior approximation error. ([source](https://en.wikipedia.org/wiki/Catastrophic_cancellation))
 
 ### `COMP-006` — compiler_backend_testing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT rely on generic end-to-end fuzzing or unconstrained IR mutations to test compiler backend code generation and instruction selection.
@@ -347,6 +473,312 @@
 - **WHY:** Serialization mismatches between internal ASTs and reflected inductive signatures let metaprograms assert false invariants and derive `False` without custom axioms.
 - **PROOF:** FStarLang/FStar Issue #4480 ("`inspect_pack_sigelt` is false for *every* Sg_Inductive: the reflection API proves `False`") demonstrated proof forgery via reflection round-trip inconsistency. ([source](https://github.com/FStarLang/FStar/issues/4480))
 
+### `COMP-276` — rust_abi_memory_layout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use bare #[repr(packed)] when unsafe code, transmutes, or zero-copy derives assume declaration field order; require #[repr(C, packed)].
+- **WHEN:** Defining packed Rust structs accessed via raw pointers, byte slices, or zero-copy serialization macros.
+- **WHY:** Rust's #[repr(packed)] only eliminates inter-field padding and does not guarantee declaration field order; compiler versions starting with rustc 1.80.0-beta reorder #[repr(packed)] fields, causing illegal memory accesses and type confusion.
+- **PROOF:** RUSTSEC-2024-0346 (GHSA-74r5-g7vc-j2v2) in zerovec-derive referencing rust-lang/rust#125360 ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zerovec-derive/RUSTSEC-2024-0346.md))
+
+### `COMP-277` — jit_metering_optimizations (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow Loop-Invariant Code Motion (LICM) or loop optimizations to hoist or reorder metered operations independently of fuel checks.
+- **WHEN:** Compiling sandboxed guest code with compiler-inserted fuel or instruction-count metering.
+- **WHY:** When LICM moves work or alters loop structure across fuel-accounting boundaries, actual execution time can become superlinear in consumed fuel, breaking bounded-execution guarantees and enabling CPU DoS within small fuel budgets.
+- **PROOF:** RUSTSEC-2026-0638 (GHSA-pv4f-cfmc-gph7) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0638.md))
+
+### `COMP-279` — baseline_jit_calling_convention (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit baseline JIT sequences for multi-operand bulk table operations (table.copy, table.fill, table.init) without verifying exact stack-pointer restoration across every exit path.
+- **WHEN:** Lowering bulk table instructions via helper calls or inline stack arguments in a single-pass JIT compiler.
+- **WHY:** If the emitted code desynchronizes the native stack pointer across argument pushes or helper returns, subsequent guest frames read and write wrong stack offsets, allowing the guest to corrupt host memory.
+- **PROOF:** RUSTSEC-2026-0692 (GHSA-pjcp-54pf-p75p) in wasmtime Winch ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0692.md))
+
+### `COMP-280` — gc_compiled_code_caching (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER keep a cached GC heap base pointer live in registers or stack slots across operations that can resize or relocate the GC heap.
+- **WHEN:** Generating JIT/AOT code that caches VMContext or GC heap base pointers across allocations or safepoints.
+- **WHY:** When a GC cycle or heap growth reallocates the backing region, any compiled code continuing to dereference a stale cached base pointer accesses unmapped or reallocated memory, allowing a guest to abort the host.
+- **PROOF:** RUSTSEC-2026-0568 (GHSA-43j2-gcp4-m22g) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0568.md))
+
+### `COMP-281` — register_allocation_frame_layout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER encode stack spill-slot offsets in fixed-width narrow integers without overflow checks or large-frame lowering fallback.
+- **WHEN:** Computing stack frame offsets for register-allocator spill slots in JIT/AOT compiler backends.
+- **WHY:** Functions with very large stack frames cause spill-slot byte offsets to wrap around integer bounds, aliasing distinct spill slots or pointing outside the frame and causing silent memory corruption and arbitrary code execution.
+- **PROOF:** RUSTSEC-2026-0634 (CVE-2026-147383, GHSA-grwg-pjfq-cww7) in wasmtime Cranelift ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0634.md))
+
+### `COMP-282` — cross_engine_type_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow host-created GC struct types with supertypes to be shared or matched across separate compiler or runtime engine instances without engine-scoped identity checks.
+- **WHEN:** Supporting host-defined nominal or structural subtyped GC types in runtimes with multiple independent Engine registries.
+- **WHY:** Type indices or canonical type IDs generated in one engine can collide or misalign with another engine's subtype hierarchy, leading to cross-engine type confusion when passing host-created typed values across stores.
+- **PROOF:** RUSTSEC-2026-0423 (CVE-2026-126409, GHSA-qw58-7h65-crq2) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0423.md))
+
+### `COMP-284` — ffi_integer_overflow (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate an FFI buffer's total length by summing an untrusted element-size array with unchecked addition or `.sum()` in Rust.
+- **WHEN:** Passing a flat data buffer alongside an array of element lengths into a C FFI function that accepts no explicit buffer-length parameter.
+- **WHY:** Rust release builds disable integer overflow checks, so adversarial sample sizes summing to 2^64 + buffer.len() wrap around modulo 2^64, pass the equality check against buffer.len(), and cause the C library to read past the end of the Rust slice.
+- **PROOF:** RUSTSEC-2026-0401 (zstd-rs commit 781ea454 / PR #384) in zstd_safe::train_from_buffer wrapping ZDICT_trainFromBuffer. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0401.md))
+
+### `COMP-285` — ffi_uninitialized_memory (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commit an FFI output cursor or extend a Rust Vec via `set_len` using a C routine's reported written-position before checking the call's error status.
+- **WHEN:** Wrapping streaming C decoders or encoders that update an out-buffer `pos` field alongside returning an error code.
+- **WHY:** On error paths—such as a 5-byte corrupt zstd legacy frame—the C library can set `output.pos` to full buffer capacity without writing any bytes, causing `Vec::set_len(pos)` to mark up to 32 KiB of stale heap memory as initialized and leak it to safe code.
+- **PROOF:** RUSTSEC-2026-0403 (zstd-rs commit 006e1d1a / PR #384) in zstd_safe::DCtx::decompress_stream on legacy v0.4-v0.7 frames. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0403.md))
+
+### `COMP-286` — ffi_concurrency_soundness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit dictionary unloading, session resets, or worker-count changes on a multithreaded FFI context while an unfinished frame's background jobs may still be running.
+- **WHEN:** Wrapping multithreaded C libraries (`zstdmt`) that spawn internal worker threads and only join them on context drop or next frame start.
+- **WHY:** Resetting the session allows Rust to free a borrowed dictionary or resize the job table while C worker threads from an abandoned frame are still asynchronously reading them, causing cross-thread use-after-free until workers are explicitly joined.
+- **PROOF:** RUSTSEC-2026-0406 (zstd-rs commit e224018a / PR #384) in zstd_safe::CCtx with `zstdmt` (`NbWorkers`). ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0406.md))
+
+### `COMP-289` — ffi_state_machine_uaf (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a C library's one-shot API call resets or isolates context state when an unfinished stream may still be open on that context.
+- **WHEN:** Allowing both streaming and one-shot FFI methods with temporarily borrowed dictionaries or buffers on the same context object.
+- **WHY:** The C library leaves the open stream intact during the one-shot call and binds the one-shot call's temporary dictionary/buffer pointer into the active stream, causing subsequent streaming calls to dereference freed heap memory after the temporary borrow ends.
+- **PROOF:** RUSTSEC-2026-0400 (zstd-rs commit d34502a0 / PR #384) in zstd_safe::DCtx::decompress_using_dict / CCtx. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0400.md))
+
+### `COMP-291` — ffi_pointer_caching (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expose an FFI "stable/zero-copy buffer" parameter when the safe Rust wrapper only borrows the buffer slice for a single method call.
+- **WHEN:** Wrapping C stateful streaming APIs that offer optimization flags to retain input/output pointers across calls.
+- **WHY:** With `StableInBuffer(true)`, the C library caches the input pointer and reads from it during later `flush_stream` or `end_stream` calls that take no input slice, causing safe Rust code that drops or reuses the slice between calls to compress freed memory.
+- **PROOF:** RUSTSEC-2026-0395 (zstd-rs commit 53a8a290 / PR #384) in zstd_safe::CCtx::set_parameter(CParameter::StableInBuffer). ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0395.md))
+
+### `COMP-292` — llvm_codegen_tco (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on implicit LLVM tail-call optimization for recursive state-machine transitions on untrusted input in Rust without an explicit `loop + match` driver.
+- **WHEN:** Implementing parsers, decompressors, or VM dispatch loops in Rust using tail-recursive helper calls without guaranteed `become` TCO.
+- **WHY:** LLVM can centralize function epilogue cleanup into a shared basic block (`jmp .LBB...`) that invalidates tail-call lowering into a `jmp`, allowing specially crafted inputs to trigger unbounded stack-frame growth and fatal stack-overflow crashes.
+- **PROOF:** RUSTSEC-2024-0401 (GHSA-j3px-q95c-9683 / zlib-rs#248) in zlib_rs::inflate::inflate. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zlib-rs/RUSTSEC-2024-0401.md))
+
+### `COMP-293` — abi_layout_reordering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume source-declaration field order on `#[repr(packed)]` structs for unsafe zero-copy memory overlays without explicitly writing `#[repr(C, packed)]`.
+- **WHEN:** Defining packed structs in Rust for transmuting or casting raw byte slices into typed views.
+- **WHY:** The Rust reference does not guarantee field order for `#[repr(packed)]` alone (only alignment=1); compiler updates (Rust 1.80) actively reorder `#[repr(packed)]` fields, silently turning assumed field offsets into illegal memory accesses and UB.
+- **PROOF:** RUSTSEC-2024-0347 (GHSA-xrv3-jmcp-374j / rust-lang/rust#125360) in zerovec. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zerovec/RUSTSEC-2024-0347.md))
+
+### `COMP-301` — smt_local_search_assumptions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run stochastic local search (SLS) sub-solvers on asserted formulas alone without injecting active assumption literals and :named core proxies.
+- **WHEN:** Implementing or integrating local search propagation (such as Z3 theory_sls::propagate) inside an SMT solver supporting check-sat-assuming or unsat cores.
+- **WHY:** When local search finds a model for only the unassumed assertions (e.g., setting assumed p=false to falsify p => phi), check_finalize promotes it to l_true (sat) despite violating the active assumptions.
+- **PROOF:** Z3Prover/z3#12487: theory_sls::propagate ignores m_assumptions, causing smt.sls.enable=true to return sat with p=false for (check-sat-assuming (p)) on (=> p (= (* x x) (+ 2 (* 5 y)))). ([source](https://github.com/Z3Prover/z3/issues/12487))
+
+### `COMP-302` — smt_theory_model_construction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER materialize finite-set or container models in mk_value() by collecting term members without preserving negative membership polarity.
+- **WHEN:** Constructing candidate set or collection models from recorded membership atoms in an SMT theory solver combined with MBQI.
+- **WHY:** Retaining an element whose (set.in 0 S) assignment is false and unioning it into S without its polarity produces a corrupted proto-model that slips past Boolean-only model validation and satisfies quantified MBQI checks erroneously.
+- **PROOF:** Z3Prover/z3#11250: In Z3 theory_finite_set.cpp, collect_members/get_dependencies/mk_value unions excluded element 0 into S without polarity, returning sat on unsatisfiable quantified FiniteSet membership. ([source](https://github.com/Z3Prover/z3/issues/11250))
+
+### `COMP-303` — nlsat_transcendental_refinement (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lift a single-point transcendental evaluation into an output bound across a widened input box during NLSAT refinement.
+- **WHEN:** Implementing interval or box refinement clauses for transcendental functions like atan2 in a nonlinear real arithmetic (QF_NTA) solver.
+- **WHY:** Comparing a candidate model's assigned output v against f(x_0) at one point does not hold uniformly over the widened box, so asserting that point bound over the whole box prunes valid solutions and causes refutational unsoundness (unsat).
+- **PROOF:** Z3Prover/z3#11033: Z3 nlsat_transcendentals.cpp atan2 refinement imposes a single-point bound over a widened box, returning false unsat on y < 1 and atan2(y, 1) > 0.5 (sat at y = 3/4). ([source](https://github.com/Z3Prover/z3/issues/11033))
+
+### `COMP-304` — smt_bitvector_ast_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate slice or bitvector extract ranges with only (low <= high && high < width) without enforcing (low >= 0) when indices pass through signed integers.
+- **WHEN:** Parsing or constructing indexed operations (such as SMT-LIB (_ extract hi lo) or Z3_mk_extract) where unsigned 32-bit parameters are stored as signed int.
+- **WHY:** Values like 4294967295 (0xFFFFFFFF) wrap to -1, pass low <= high, compute an inflated width (high - (-1) + 1), and trigger downstream segfaults in power_of_two or assertion failures in model evaluators.
+- **PROOF:** Z3Prover/z3#11891: bv_decl_plugin::get_extract_size omits low >= 0, allowing ((_ extract 3 4294967295) x) to be accepted as width 5 and crash in model evaluation. ([source](https://github.com/Z3Prover/z3/issues/11891))
+
+### `COMP-305` — smt_preprocessing_witness_reconstruction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER abstract multiple bitvector comparator predicates sharing a variable into unconstrained Boolean proxies unless witness reconstruction enforces their joint range.
+- **WHEN:** Running preprocessing passes like smt.elim_unconstrained alongside alternate solver cores (such as sat.smt=true) on boolean combinations of BV inequalities.
+- **WHY:** Witness reconstruction satisfies each abstracted comparator predicate independently without checking cross-predicate consistency, emitting models (e.g., k=0 for 1 <= k < 3) that falsify the original conjunction, disjunction, or xor.
+- **PROOF:** Z3Prover/z3#9463: Combining sat.smt=true with smt.elim_unconstrained produces invalid model k=#x0 for (and (bvuge k #x1) (bvult k #x3)). ([source](https://github.com/Z3Prover/z3/issues/9463))
+
+### `COMP-308` — smt_array_lambda_theory (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER equate two array store chains whose base arrays are a lambda expression and a const array without extensional quantifier checks.
+- **WHEN:** Encoding array equivalence or datatype-wrapped array equality in Z3 when identical outer stores mask distinct default/lambda base arrays.
+- **WHY:** Z3 fails to propagate the base-array discrepancy past matching outer stores (e.g., store(lambda x. x, 7, 0) = store(const 3, 7, 0)), returning sat with contradictory select values at index 0 while model_validate=true stays silent.
+- **PROOF:** Z3Prover/z3#11267: Z3 returns unsound sat (and passes model_validate=true) for (= (store (lambda ((x Int)) x) 7 0) (store ((as const (Array Int Int)) 3) 7 0)). ([source](https://github.com/Z3Prover/z3/issues/11267))
+
+### `COMP-309` — smt_finiteset_cardinality (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on Z3 FiniteSet set.size constraints over set.union or intersection-emptiness formulas without independent model checking and solver cross-verification.
+- **WHEN:** Using Z3's FiniteSet theory with cardinality (set.size) assertions, self-unions (set.union B B), or non-default relevancy settings.
+- **WHY:** FiniteSet cardinality propagation both emits invalid set.unique models that evade model_validate=true (for C U A = empty and |A| != 0) and falsely reports unsat on satisfiable self-unions like |B U B| = 4.
+- **PROOF:** Z3Prover/z3#11747: Z3 FiniteSet returns bogus set.unique model for empty union with |A|!=0 (unflagged by model_validate=true) and false unsat for |B U B|=4. ([source](https://github.com/Z3Prover/z3/issues/11747))
+
+### `COMP-312` — smt_sequence_theory (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept an unsat verdict on sequence formulas mixing seq.extract over concatenated elements with out-of-bounds seq.nth equalities without cross-checking another solver.
+- **WHEN:** Verifying parameterized sequence properties (such as (Seq String) or nested (Seq (Seq Int))) where seq.nth may be evaluated at index 0 of empty sequences.
+- **WHY:** Z3's sequence solver decomposes concatenated/extracted terms into internal seq.nth_i axioms that generate spurious unsatisfiable conflict kernels even when substituting the empty sequence trivially satisfies both sides.
+- **PROOF:** Z3Prover/z3#11545: Z3 4.13.3 to 5.3.4 returns false unsat when comparing (seq.nth b 0) = (seq.nth c 0) with empty seq.extract terms (sat in cvc5). ([source](https://github.com/Z3Prover/z3/issues/11545))
+
+### `COMP-313` — smt_datatype_array_quantifiers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER wrap (Array U Bool) fields inside algebraic datatype constructor equalities alongside quantified finite-universe cardinality bounds in Z3's default core.
+- **WHEN:** Encoding state-machine or model-checking records containing map/set arrays over bounded uninterpreted sorts (forall x: x = c).
+- **WHY:** Z3's default SMT core (unlike field-flattened equalities or sat.euf=true) fails to reconcile constructor-wrapped array stores with finite sort cardinality axioms, silently returning false unsat across releases 4.8.17 to 5.4.1.
+- **PROOF:** Z3Prover/z3#11927: Default Z3 core returns false unsat on datatype mkS((Array U Bool), Bool) equality under (forall ((x U)) (= x c)), whereas flattened fields return sat. ([source](https://github.com/Z3Prover/z3/issues/11927))
+
+### `COMP-323` — trait_solver_normalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit cyclically-defined associated types in trait bounds or impls to discharge type-equality obligations without productive cycle rejection.
+- **WHEN:** Resolving and normalizing associated-type projections inside `where` bounds when trait implementations can reference their own associated types recursively.
+- **WHY:** Without strict cycle detection during projection normalization, a recursive associated-type definition can coinductively manufacture a witness equating two distinct types `L` and `R`, allowing safe code to coerce `L` into `R` and perform arbitrary memory transmutation.
+- **PROOF:** rust-lang/rust/issues/135011 (cyclic `type ProofDef = <P::Proof<()> as TyEq>::ProofDef` with `RewriteReflRight<FakeRefl<L, R>>` normalizes `TypeIs<RHS, Is = LHS>` and achieves safe `transmute`) ([source](https://github.com/rust-lang/rust/issues/135011))
+
+### `COMP-326` — opaque_types_unsizing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow coercion or unsizing of a function item with an opaque `impl Trait` return type to `dyn Fn(...) -> ConcreteType` without constraining the hidden return type.
+- **WHEN:** Type-checking trait-object coercions (`Box::new(fn_item)`) when the source function's signature contains an existential opaque return type.
+- **WHY:** If `Fn` trait-goal matching fails to unify or reject mismatches between the opaque return type's hidden concrete type (`*const u8`) and the target `dyn Fn` return type (`Box<u8>`), vtable codegen pairs an incompatible callee with a caller expecting a valid `Box<u8>` and dereferences null.
+- **PROOF:** rust-lang/rust/issues/98608 (`fn hi() -> impl Sized { std::ptr::null::<u8>() }` coerced to `Box<dyn Fn() -> Box<u8>>` compiles on nightly and segfaults on dereference) ([source](https://github.com/rust-lang/rust/issues/98608))
+
+### `COMP-330` — macro_expansion_hygiene (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on built-in `#[derive]` macro expansions remaining sound when user-defined attribute macros in the same attribute stack can discard or replace the item.
+- **WHEN:** Ordering built-in derive macros and procedural attribute macros on ADTs whose generated code assumes closed variant exhaustiveness.
+- **WHY:** Built-in derives like `PartialEq` inspect the pre-attribute AST and emit code assuming an exact variant count; if a subsequent attribute macro discards the item and another definition with the same identifier exists, the generated impl enters unreachable UB branches.
+- **PROOF:** rust-lang/rust/issues/148423 (`#[derive(PartialEq)]` above `#[dep::discard]` on a 2-variant `enum Thing` expands against the discarded enum while a second 3-variant `enum Thing` takes its name, hitting UB in `discriminant_value` matching under Miri) ([source](https://github.com/rust-lang/rust/issues/148423))
+
+### `COMP-331` — type_identity_and_hashing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER derive runtime `TypeId` hashes from non-canonicalized higher-ranked binder syntax when the type checker treats mutually subtyping types as identical.
+- **WHEN:** Implementing `TypeId` generation and `Any::downcast` soundness invariants for types containing higher-ranked lifetime binders (`for<'a>`).
+- **WHY:** Type equality via mutual subtyping ignores redundant or merged lifetime binders, whereas hashing unnormalized binder syntax assigns distinct `TypeId`s to interchangeable types, violating `Any::downcast` guarantees after valid coercions.
+- **PROOF:** rust-lang/rust/issues/97156 (`for<'a> fn(&'a (), &'a ())` and `for<'a, 'b> fn(&'a (), &'b ())` are mutually subtypes and interchangeable in `Foo<T>`, yet yield different `TypeId::of::<T>()` values and trigger `unreachable_unchecked` UB on `downcast_ref`) ([source](https://github.com/rust-lang/rust/issues/97156))
+
+### `COMP-332` — closures_and_lifetimes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mark a closure, `FnDef`, or future type `'static` solely from its captured environment without checking lifetimes in its return or associated signature types.
+- **WHEN:** Computing outlives bounds (`'static`) for callable or generator types whose signatures project non-captured lifetimes as associated types.
+- **WHY:** A trait impl mapping `F: Fn() -> R` to `type Associated = R` lets `F: 'static` prove `F::Associated: 'static`; if `F` is `'static` despite returning `&'a str`, the type system launders a short-lived `'a` reference into `'static` and causes use-after-free.
+- **PROOF:** rust-lang/rust/issues/84366 (zero-capture closure `|| -> &'a str { "" }` satisfies `T: 'static`, allowing `impl<R, F: Fn() -> R> Trait for F` to infer `T::Associated: 'static` for `&'a str` and print dangling stack memory) ([source](https://github.com/rust-lang/rust/issues/84366))
+
+### `COMP-333` — trait_coherence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER check trait-object coherence only against direct `impl Trait for dyn Trait` definitions while ignoring blanket `impl<T: ?Sized> Trait for T` implementations.
+- **WHEN:** Validating coherence between compiler-synthesized trait-object implementations and user-written blanket trait implementations over `?Sized` types.
+- **WHY:** Because `dyn Trait` is `?Sized`, a blanket `impl<T: ?Sized> Trait for T` overlaps with the builtin object impl; if trait selection prefers the builtin candidate while coherence misses the blanket impl, conflicting associated-type projections yield arbitrary safe `transmute`.
+- **PROOF:** rust-lang/rust/issues/57893 (blanket `impl<T: ?Sized, U> Object<U> for T { type Output = U; }` overlaps with the builtin `dyn Object<U, Output = T>` candidate and permits safe `transmute<T, U>`) ([source](https://github.com/rust-lang/rust/issues/57893))
+
+### `COMP-334` — borrow_checker_mir (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat `ConstantIndex` and dynamic `Index` projections on the same aggregate as disjoint paths during borrow-checker move and alias analysis.
+- **WHEN:** Checking partial-move conflicts and subpath aliasing across MIR `PlaceElem::ConstantIndex` and `PlaceElem::Index` projections.
+- **WHY:** Treating `ConstantIndex{0}` and runtime `Index(_6)` as non-overlapping siblings misses that the runtime index can evaluate to `0`, letting an index expression move and drop the backing array while a mutable reference to `arr[0][idx]` survives.
+- **PROOF:** rust-lang/rust/issues/160525 (`&mut arr[0][{ let [row] = arr; drop(row); 0 }]` compiles despite moving `arr` inside the index expression, causing use-after-free of `arr`'s dead stack slot under Miri) ([source](https://github.com/rust-lang/rust/issues/160525))
+
+### `COMP-336` — abi_and_target_features (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER link crates or precompiled standard libraries compiled with mismatched `-C target-feature` or `-C target-cpu` flags across a feature-sensitive `"Rust"` ABI without ABI isolation.
+- **WHEN:** Using `RUSTFLAGS="-C target-cpu=native"` or per-crate `-C target-feature` when precompiled crates such as `libstd` remain compiled with baseline features.
+- **WHY:** Target features like `sse` alter the calling convention (for example passing `f32` in XMM vs x87 registers) of the `"Rust"` ABI, so safe cross-crate calls between differently-featured compilation units corrupt arguments and invoke ABI mismatch UB.
+- **PROOF:** rust-lang/rust/issues/64609 (compiling crate A without SSE and crate B with `-C target-feature=+sse` causes safe `A::foo(42.0)` calls to mismatch x87 vs XMM registers and trigger call-ABI UB) ([source](https://github.com/rust-lang/rust/issues/64609))
+
+### `COMP-337` — ffi_codegen_and_llvm_ir (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit external FFI function declarations from separate modules into a shared global LLVM symbol namespace where one declaration's attributes overwrite another's.
+- **WHEN:** Lowering multiple `extern` declarations of the same C symbol name with differing Rust return/parameter types into LLVM IR.
+- **WHY:** Because LLVM keys declarations in a module-global namespace by symbol name, a second ill-typed FFI signature—even if never called—mutates or replaces attributes like `nonnull` on the shared declaration, silently deleting null checks in unrelated valid callers.
+- **PROOF:** rust-lang/rust/issues/46188 (an uncalled `bad::malloc(usize) -> &'static mut ()` declaration overwrites LLVM's global `malloc` symbol with `nonnull`, causing `good::foo`'s `if p.is_null()` check to miscompile and print `p is not null and 0x0`) ([source](https://github.com/rust-lang/rust/issues/46188))
+
+### `COMP-338` — unsafe_abstractions_and_traits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke an untrusted safe trait method like `Borrow::borrow()` twice (first to compute allocation length and again to copy data) when initializing a string or buffer.
+- **WHEN:** Writing `unsafe` buffer-allocation and initialization code generic over safe traits such as `Borrow`, `AsRef`, or `Iterator` that lack purity guarantees.
+- **WHY:** Safe implementations of `Borrow::borrow()` can use interior mutability to return a longer `&str` during the sizing pass and a shorter `&str` during the copy pass, leaving the tail of the buffer uninitialized when `set_len` commits the first length.
+- **PROOF:** rust-lang/rust/issues/80335 (`[Borrow<str>]::join` via `join_generic_copy` called `.borrow()` once for length calculation and a second time inside `spezialize_for_lengths` before `set_len`, creating non-UTF-8 strings with uninitialized bytes in safe Rust) ([source](https://github.com/rust-lang/rust/issues/80335))
+
+### `COMP-339` — dependent_type_kernel_soundness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept Expr.proj nodes in a dependent type checker's kernel without verifying that the projected expression's inferred type head matches the projection's declared structure name.
+- **WHEN:** Type-checking or reducing structural projection expressions (mkProj) submitted through checked kernel declaration APIs.
+- **WHY:** Accepting mismatched structure names lets an attacker reinterpret fields of an arbitrary inductive value at an unrelated structure's field layout and type, forging inhabitants of empty or contradictory types and deriving False with zero axioms.
+- **PROOF:** leanprover/lean4#14576: Kernel accepts wrong-structure projections, allowing an axiom-free proof of False via addDecl and mkProj ``C 0 (mkProj ``C 0 w) on w : W. ([source](https://github.com/leanprover/lean4/issues/14576))
+
+### `COMP-340` — kernel_expression_hashing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow expression equality checks, deduplication, or kernel caches to treat matching (hash, approxDepth) pairs as structural equivalence without full structural verification.
+- **WHEN:** Comparing, memoizing, or normalizing syntax/AST Expr nodes in a proof kernel or elaborator cache.
+- **WHY:** Fixed-width hashes and shallow depth tags are non-injective, so crafted padding terms (e.g., dummy lambda-nat applications) can force Bool.false and Bool.true to collide and bypass equality or cache invariants, enabling soundness exploits.
+- **PROOF:** leanprover/lean4#14576: Repro constructs pad (mkConst ``Bool.false) 78670 and pad (mkConst ``Bool.true) 24083 with colliding f.hash == t.hash && f.approxDepth == t.approxDepth to derive False without axioms. ([source](https://github.com/leanprover/lean4/issues/14576))
+
+### `COMP-341` — kernel_elaborator_trust_boundary (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let a proof-checking kernel infer inductive properties like large elimination, rule-K, projections, or eta via implicit heuristics independently of the elaborator.
+- **WHEN:** Designing the interface between a dependent type elaborator and its trusted checking kernel for inductive declarations.
+- **WHY:** When both elaborator and kernel run separate heuristics or per-instantiation feature checks, slight corner-case discrepancies between code paths create unsoundness holes and complicate formal verification of the kernel.
+- **PROOF:** leanprover/lean4#14977: Meta issue: Lean Kernel Logic renovation notes summer soundness bugs from kernel inference/heuristics diverging across code paths and mandates explicit elaborator-to-kernel feature flags. ([source](https://github.com/leanprover/lean4/issues/14977))
+
+### `COMP-342` — proof_irrelevance_and_conversion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke whnf or definitional reduction on terms known to be proofs during kernel type checking or conversion.
+- **WHEN:** Implementing definitional equality conversion and weak-head normal form reduction inside a proof-irrelevant dependent type kernel.
+- **WHY:** Reducing proof terms during type checking leaks proof bodies into conversion, breaks modular compilation when proofs are omitted from module interfaces, and introduces unnecessary non-termination or kernel divergence vectors.
+- **PROOF:** leanprover/lean4#14977: Meta issue: Lean Kernel Logic renovation requires that whnf only be called on non-proof terms so proofs never have to be reduced and modules can safely omit proofs. ([source](https://github.com/leanprover/lean4/issues/14977))
+
+### `COMP-343` — definitional_equality_transitivity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit eta-expansion in conversion for partial constructor/recursor applications, subsingleton recursor majors, or Pi types with unit-like codomains and proof-irrelevant structures.
+- **WHEN:** Implementing structural eta-equality and recursor reduction inside a kernel conversion checker.
+- **WHY:** Missing eta rules on partial applications, subsingleton majors, or unit-like Pi codomains make definitional equality non-transitive, causing terms equal via an intermediate eta-expanded form to fail direct conversion checks.
+- **PROOF:** leanprover/lean4#14977: Meta issue: Lean Kernel Logic renovation (#15371, #15372, #15373, #15374) fixes eta-conversion gaps on unit-like Pi codomains, proof-irrelevant structures, subsingleton majors, and partial applications. ([source](https://github.com/leanprover/lean4/issues/14977))
+
+### `COMP-353` — termination_and_logical_consistency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compile partial or non-terminating recursive functions into axiom-free opaque kernel definitions without enforcing an Inhabited witness on the return type.
+- **WHEN:** Adding pre-definition elaboration strategies for non-terminating, monadic, or tail-recursive functions in a consistent dependent type theory.
+- **WHY:** Making a non-terminating function opaque without an Inhabited witness would allow defining an element of an empty type like False or Empty without any explicit axiom, rendering the logic inconsistent.
+- **PROOF:** leanprover/lean4#2812: RFC: Extensible pre-definition-elaboration notes partial definitions avoid axioms by becoming opaque, which strictly requires the result type to be Inhabited. ([source](https://github.com/leanprover/lean4/issues/2812))
+
+### `COMP-359` — jit_compiler_codegen (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit register spills inside an inline codegen loop body instead of hoisting them to the pre-loop prologue when lowering bulk table or memory instructions.
+- **WHEN:** Compiling loop-lowered instructions (e.g., Wasm table.copy, table.fill, table.init) in a single-pass baseline JIT that tracks stack-pointer offsets statically.
+- **WHY:** Executing the spill on every iteration shifts the native stack pointer by N-1 extra slots for any count != 1, desynchronizing subsequent stack slot reads and writes and letting guest code corrupt saved frame pointers and return addresses in the epilogue.
+- **PROOF:** bytecodealliance/wasmtime GHSA-pjcp-54pf-p75p ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p))
+
+### `COMP-362` — concurrent_gc_stack_walking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trigger or run garbage collection on a different OS thread using a Store or Caller moved out of an active sync host call when stack activation roots live in thread-local storage.
+- **WHEN:** A synchronous host function transfers its Caller or Store handle to a worker thread while guest Wasm frames remain suspended on the originating thread's native stack.
+- **WHY:** Thread-local activation lists on the new thread omit the suspended Wasm frames on the original thread, causing GC to collect live externrefs or objects still held on that stack and leaving dangling references upon return.
+- **PROOF:** bytecodealliance/wasmtime GHSA-2fwf-9c8x-wc25 ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2fwf-9c8x-wc25))
+
+### `COMP-364` — alias_analysis (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mark recursive alias-analysis queries as definitive in the cache when their evaluation depended on an optimistic NoAlias cycle-breaking assumption.
+- **WHEN:** Evaluating def-use cycles (such as cross-iteration loop alias queries in BasicAA) before SLP vectorization or load/store widening.
+- **WHY:** A dependent node whose recursion hit an unverified NoAlias assumption gets committed as definitive once its own edges finish, allowing SLP vectorization to merge overlapping memory accesses into wider vector loads and stores.
+- **PROOF:** LLVM Issue #98978: BasicAliasAnalysis.cpp initializes cycle-breaking entries with optimistic NoAlias and promotes dependent query %7 to definitive while relying on assumption-based %3, causing slp-vectorizer to merge overlapping 8-byte accesses into 16-byte vector ops. ([source](https://github.com/llvm/llvm-project/issues/98978))
+
+### `COMP-365` — riscv_vector_codegen (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit RISC-V Vector vsetvl or vsetivli with fractional LMUL=1/8 (mf8) on zve32* embedded targets where ELEN=32.
+- **WHEN:** Selecting vector register multipliers for 8-bit element operations on embedded RVV targets such as rv32gcv_zve32x.
+- **WHY:** When VLEN=ELEN=32, LMUL=1/8 provides only 4 bits of storage (< SEW_MIN=8) and violates LMUL >= SEW_MIN/ELEN; compliant implementations set vill, crashing all subsequent vector instructions.
+- **PROOF:** LLVM Issue #92772: Compiling with `-march=rv32gcv_zve32x -O3` emits `vsetivli zero, 2, e8, mf8, ta, ma`, which sets `vill` in Spike (`vsew > min(vflmul, 1.0f) * ELEN`) per RVV 1.0 Section 3.4.2. ([source](https://github.com/llvm/llvm-project/issues/92772))
+
+### `COMP-366` — abi_inlining (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER inline a callee into a caller with different ABI-affecting target features (e.g., +avx) without preserving the original call-site ABI classification.
+- **WHEN:** Applying alwaysinline or cross-function inlining between functions compiled with heterogeneous target-features attributes.
+- **WHY:** Lowering of an LLVM call instruction inspects the enclosing caller's target features, so relocating a call into a caller with +avx silently changes register-vs-stack argument passing for wide vectors and mismatches the callee's ABI.
+- **PROOF:** LLVM Issue #70563: Inlining `alwaysinline` callee `@no_target_feature_intermediate` into `+avx` caller `@with_target_feature` moves the `<8 x float>` call into an AVX context, switching the call site from no-avx ABI to AVX ABI and breaking the callee contract. ([source](https://github.com/llvm/llvm-project/issues/70563))
+
+### `COMP-370` — x86_64_variadic_abi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let frontend ABI classification and backend calling-convention rules disagree on whether a named wide vector in a variadic call uses registers or stack.
+- **WHEN:** Compiling variadic x86-64 functions with -mavx that take a named <=256-bit vector parameter before variadic arguments.
+- **WHY:** Frontend and backend diverge on register accounting (%al=6 vs 7 SSE registers), causing the caller to pass the vararg in memory while the callee's va_arg reads uninitialized register-save slots at every optimization level.
+- **PROOF:** LLVM Issue #241282: Under `-mavx`, Clang's `X86_64ABIInfo` counts a named 256-bit vector in a variadic function as one SSE register and spills a `_Complex double` vararg to memory, while `CC_X86_64_C` (`CCIfNotVarArg`) puts the vector on the stack, causing `va_arg` to read stale `xmm6`/`xmm7` save slots. ([source](https://github.com/llvm/llvm-project/issues/241282))
+
+### `COMP-373` — cpp_memory_model_forward_progress (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER classify a loop whose only side effect is std::atomic_thread_fence as lacking forward progress or compile it to unreachable.
+- **WHEN:** Running loop deletion or forward-progress UB optimizations at -O3 on loops containing memory fences.
+- **WHY:** Under the C++ forward-progress rules, atomic operations—including std::atomic_thread_fence—constitute valid forward progress, so an infinite loop executing a fence is legal and deleting it as unreachable breaks standard conformance.
+- **PROOF:** LLVM Issue #96702: Compiling `while (b) { std::atomic_thread_fence(std::memory_order_seq_cst); }` with `clang -O3` eliminates the loop into `unreachable`. ([source](https://github.com/llvm/llvm-project/issues/96702))
+
+### `COMP-374` — x86_simd_lowering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lower upper-half vector lane extractions or zero-extensions to AMD SSE4A EXTRQ when any extracted field bit offset exceeds 63.
+- **WHEN:** Lowering vector zext or upper-half lane shuffles on x86 targets with +sse4a and without SSE4.1 (such as barcelona or btver1).
+- **WHY:** The SSE4A EXTRQ instruction only extracts from the low 64 bits of an XMM register and masks the bit index to 6 bits, so bit offsets 64 and 80 silently wrap to 0 and 16 and read the lower half.
+- **PROOF:** LLVM Issue #255955: `lowerShuffleAsSpecificExtension` emits `extrq $64, $16` and `extrq $80, $16` for upper-half `<8 x i16>` lanes under `-march=barcelona -O2`, duplicating elements 0..3 instead of 4..7 and miscomputing a sum loop as 12 instead of 28. ([source](https://github.com/llvm/llvm-project/issues/255955))
+
+### `COMP-376` — vector_legalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER widen non-power-of-2 vector reductions (e.g., 3/5/7/9 lanes) for demanded-sign-bit folding without ensuring padding lanes hold the reduction's identity element.
+- **WHEN:** Legalizing and optimizing demanded-bits vector reductions on non-power-of-2 vector widths in the backend.
+- **WHY:** When demanded-sign-bit analysis lowers a umax reduction into an any-lane-sign-bit check over a power-of-2 widened vector, non-neutral or uninitialized padding lanes flip the aggregate sign bit and corrupt active lanes.
+- **PROOF:** LLVM Issue #244753: `lshr (xor V, splat(vector.reduce.umax A)), 63` on `<9 x i64>` (and 3/5/7 lanes) miscompiles at `-O1` and above, returning `0` instead of `1` in lane 8 because widened padding lanes are non-neutral. ([source](https://github.com/llvm/llvm-project/issues/244753))
+
+### `COMP-378` — ir_alloca_sinking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sink a static entry-block alloca into a conditionally executed or loop-nested select-conversion block.
+- **WHEN:** Running SelectOptimize or branch-sinking passes on an entry-block alloca referenced by a select instruction inside a loop.
+- **WHY:** Sinking an entry-block alloca into a loop block converts a single static frame slot into a dynamic stack allocation per iteration, yielding fresh uninitialized storage on each pass and causing unbounded stack growth.
+- **PROOF:** LLVM Issue #248694: `select-optimize` sinks a single-use entry-block `alloca` into `select.true.sink` inside a loop on AArch64 (`llc -O3`), losing prior iterations' stores and growing the stack on every iteration. ([source](https://github.com/llvm/llvm-project/issues/248694))
+
+### `COMP-379` — aarch64_windows_abi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit copying the x1 sret pointer into x0 before returning from a Windows AArch64 MSVC-ABI non-static member function returning a >16-byte struct.
+- **WHEN:** Lowering sret aggregate return values (>16 bytes) for C++ non-static member functions under aarch64-pc-windows-msvc.
+- **WHY:** Unlike free functions, Windows ARM64 member functions pass `this` in x0 and the sret pointer in x1 while still obligating the callee to return the sret pointer in x0; omitting `mov x0, x1` breaks ABI compatibility with MSVC callers.
+- **PROOF:** LLVM Issue #225060: Targeting `aarch64-pc-windows-msvc` with `clang-cl`, `Big Holder::make() const` fails to copy `x1` (sret) into `x0` before returning, crashing callers compiled with MSVC. ([source](https://github.com/llvm/llvm-project/issues/225060))
+
+### `COMP-380` — wasm_reference_types (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER constant-fold a const local of an opaque WebAssembly target("wasm.funcref") type into a ptrtoint constant expression.
+- **WHEN:** Folding constant local initializers of opaque target("wasm.funcref") reference types in Clang IRGen on wasm32.
+- **WHY:** Bypassing `@llvm.wasm.ptr.to_funcref` with a `ptrtoint` constant leaves the Wasm backend unable to materialize a `funcref` local, feeding an uninitialized `i32` into `table.set` and failing module validation.
+- **PROOF:** LLVM Issue #223672: Compiling `const Fn t = (Fn)f;` (`__funcref`) at `-O0` for `wasm32 -mreference-types` emits `ptrtoint (ptr @_Z1fv to target("wasm.funcref"))`, causing the backend to pass an uninitialized `i32` local to `table.set` and fail V8 Wasm validation. ([source](https://github.com/llvm/llvm-project/issues/223672))
+
+### `COMP-382` — ms_abi_inline_asm (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ignore sub-register aliasing between wider vector registers (YMM6-YMM15) and callee-saved XMM6-XMM15 in MS-ABI inline assembly when AVX flags are disabled.
+- **WHEN:** Tracking clobbers in Intel-style inline assembly blocks inside MS-ABI functions when -mavx/-mavx2 is not passed.
+- **WHY:** In MS-ABI, XMM6-XMM15 are callee-saved, and YMM6 aliases XMM6; failing to record YMM6 clobbers as XMM6 clobbers without -mavx2 skips prologue/epilogue spills and silently corrupts caller XMM state.
+- **PROOF:** LLVM Issue #50566: Compiling `VPXOR YMM6, YMM6, YMM6` inside `__asm` in an MS-ABI function with `clang-cl /O2` (or `-fasm-blocks` without `-mavx2`) omits the `XMM6` spill/reload and clobbers the caller's `XMM6`. ([source](https://github.com/llvm/llvm-project/issues/50566))
+
 ### `COMP-042` — rust_unsafe_ub (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER execute code compiled with CPU target features that the executing thread does not support.
 - **WHEN:** Invoking `unsafe` functions or intrinsics compiled with architecture-specific target features without verifying support on the current thread of execution.
@@ -401,67 +833,19 @@
 - **WHY:** Instruction selection for arithmetic, division, and shifts differs by ABI and target microarchitecture, introducing variable-time instructions only on specific targets.
 - **PROOF:** KyberSlash (IACR TCHES 2025) bypassed x86-oriented reviews and leaked keys on Arm Cortex-M4/Cortex-A7, prompting Valgrind secret-taint checks across compiled SUPERCOP primitives. ([source](https://kannwischer.eu/papers/2024_kyberslash_preprint20240628.pdf))
 
-### `COMP-002` — binary_representation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER hardcode two's complement bit-level assumptions as universal across all computing hardware.
-- **WHEN:** Writing low-level bit-manipulation, serialization, or portable binary integer code targeting heterogeneous or mainframe hardware such as Unisys ClearPath Dorado series.
-- **WHY:** Bit sequences encoding negative numbers differ fundamentally between two's complement, ones' complement (used by ClearPath Dorado), sign-magnitude, and offset binary, misinterpreting values and signs when two's complement layout is assumed.
-- **PROOF:** Unisys ClearPath Dorado series mainframes using ones' complement signed integer representation alongside sign-magnitude, offset binary, and base -2 representations. ([source](https://en.wikipedia.org/wiki/Signed_number_representations))
+### `COMP-310` — smt_simplifier_unsat_core (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER combine (set-simplifier elim-predicates) with :unsat_core true and :named assertions in SMT-LIB scripts.
+- **WHEN:** Extracting unsat cores on named assertions in Z3 (4.12.2+) while applying predicate-elimination simplifiers.
+- **WHY:** Predicate elimination interacts unsoundly with the internal tracking literals generated for :named assertions under unsat_core=true, flipping an unsatisfiable formula (p = (y>0) and p and y<0) to sat with an invalid model.
+- **PROOF:** Z3Prover/z3#11983: Combining (set-option :unsat_core true), (set-simplifier elim-predicates), and :named assertions causes Z3 4.12.2 to master to return false sat. ([source](https://github.com/Z3Prover/z3/issues/11983))
 
-### `COMP-005` — cache_coherency (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER co-locate thread-private or read-mostly data inside the same cache block (cache line) as data modified by another core.
-- **WHEN:** Multicore or multiprocessor systems with hardware cache coherence where one participant reads immutable data sharing a cache block with data mutated by another participant.
-- **WHY:** Coherence hardware tracks ownership at the smallest cache-block unit rather than per variable; mutations by one core invalidate the entire block, forcing unaffected readers to reload the full cache block and pay true-sharing coherence overhead.
-- **PROOF:** False sharing across distributed coherent caches operating at fixed cache-block granularity. ([source](https://en.wikipedia.org/wiki/False_sharing))
+### `COMP-314` — smt_integer_euclidean_division (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT enable sat.smt=true on integer arithmetic queries containing Euclidean div with disequality (distinct 0 (div x k)) or sign-dependent branches.
+- **WHEN:** Using Z3's sat.smt=true solver core on QF_LIA or QF_NIA constraints where dividends can be negative.
+- **WHY:** The sat.smt arithmetic integration effectively ignores negative dividend ranges for Euclidean div (treating (div x 5) != 0 as x >= 5, missing x = -1 where div(-1, 5) = -1), yielding both false unsat and invalid sat models.
+- **PROOF:** Z3Prover/z3#11746: z3 sat.smt=true returns false unsat for (<= x 4) and (distinct 0 (div x 5)) (sat at x = -1) and invalid sat on QF_NIA div. ([source](https://github.com/Z3Prover/z3/issues/11746))
 
-### `COMP-015` — cpu_speculative_execution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on software bounds checks or branch conditions alone to isolate private memory from untrusted code or JIT-compiled scripts on speculative-execution CPUs.
-- **WHEN:** Modern microprocessors with branch prediction and speculative execution, including browser JavaScript JIT engines and OS/user-mode boundaries.
-- **WHY:** On branch misprediction, the CPU speculatively executes memory accesses that depend on private data; even though architectural state is rolled back, the resulting data cache state creates an observable timing side-channel that attackers probe to extract the private data.
-- **PROOF:** CVE-2017-5753 (Spectre-V1 bounds check bypass) and CVE-2017-5715 (Spectre-V2 branch target injection), including JavaScript JIT engines reading cross-origin or browser process memory. ([source](https://en.wikipedia.org/wiki/Spectre_%28security_vulnerability%29))
-
-### `COMP-016` — cpu_speculative_execution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume Intel's 2018 CPU hardware redesigns for Meltdown and Spectre-V2 eliminate Spectre-V1 bounds-check bypass vulnerabilities.
-- **WHEN:** Deploying software on processors with Meltdown and Spectre-V2 hardware mitigations without software-level Spectre-V1 protections.
-- **WHY:** The 2018 microarchitectural redesign specifically addressed Spectre-V2 and Meltdown, leaving Spectre-V1 bounds-check bypass speculative cache side-channels unmitigated in hardware and requiring OS/application software patches at a performance cost.
-- **PROOF:** Intel's early 2018 CPU hardware mitigation announcement, which explicitly targeted Spectre variant 2 and Meltdown while excluding Spectre variant 1 (CVE-2017-5753). ([source](https://en.wikipedia.org/wiki/Spectre_%28security_vulnerability%29))
-
-### `COMP-019` — hardware_fpu_verification (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER ship hardware floating-point division units without exhaustively validating every entry in the FPU division lookup table.
-- **WHEN:** Designing or qualifying hardware floating-point division algorithms (such as early Intel Pentium FPUs) for high-precision binary floating-point operands.
-- **WHY:** Missing values in the FPU's division lookup table inject small calculation errors on specific high-precision operand pairs that can recur frequently and compound into significant deviations.
-- **PROOF:** Intel Pentium FDIV bug (1994, discovered by Prof. Thomas R. Nicely), forcing Intel's first full microprocessor recall and a $475 million pretax charge. ([source](https://en.wikipedia.org/wiki/Pentium_FDIV_bug))
-
-### `COMP-021` — integer_arithmetic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume integer overflow wraps modulo 2^W across all processor classes when targeting GPUs or DSPs.
-- **WHEN:** Executing integer arithmetic that exceeds representable bounds on GPUs or DSPs using saturation arithmetic rather than modular wrap-around.
-- **WHY:** Saturating hardware clamps out-of-range values to the representable minimum or maximum instead of reducing modulo 2^W, breaking algorithms that depend on wrap-around bit patterns.
-- **PROOF:** Saturation arithmetic on graphics processing units (GPUs) and digital signal processors (DSPs) clamping overflowed results to representable min/max bounds. ([source](https://en.wikipedia.org/wiki/Integer_overflow))
-
-### `COMP-026` — memory_ordering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER port lock-free or concurrent code to weakly ordered architectures such as DEC Alpha without explicit memory barrier instructions.
-- **WHEN:** Running multithreaded algorithms relying on inter-thread memory visibility order on DEC Alpha or similar weakly ordered CPUs.
-- **WHY:** DEC Alpha makes practically no guarantees about cross-thread memory ordering to maximize cache and memory-bank bandwidth, causing arbitrary reordering failures unless explicit memory barrier instructions are inserted.
-- **PROOF:** DEC Alpha weak memory ordering model providing practically no hardware memory-order guarantees. ([source](https://en.wikipedia.org/wiki/Memory_ordering))
-
-### `COMP-028` — memory_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow a garbage-collected object's finalizer to create new incoming references to that object unless the runtime performs object resurrection.
-- **WHEN:** Executing a finalizer on an unreachable object immediately prior to garbage-collector destruction.
-- **WHY:** If the GC destroys the object after its finalizer re-attaches a reachable reference, the newly created reference becomes a dangling reference pointing to reclaimed memory.
-- **PROOF:** Tracing and reference-counting GC finalizer resurrection requirement to prevent dangling references upon object reclamation. ([source](https://en.wikipedia.org/wiki/Dangling_pointer))
-
-### `COMP-030` — numerical_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER subtract two approximate numbers of nearly equal magnitude expecting bounded relative error in the difference, even when each operand has <0.2% relative error.
-- **WHEN:** Computing a - b on measured or rounded inputs whose true difference |a - b| is comparable to the absolute input approximation error.
-- **WHY:** Leading matching digits cancel while input approximation errors do not, shrinking the true difference signal while preserving full absolute error and driving relative error toward or beyond 100%.
-- **PROOF:** Catastrophic cancellation of L1=253.51 cm and L2=252.49 cm rounded to 254 cm and 252 cm (<0.2% input error) yields 2 cm vs true 1.02 cm (~100% difference error). ([source](https://en.wikipedia.org/wiki/Catastrophic_cancellation))
-
-### `COMP-032` — numerical_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume increasing operand magnitude or shifting units (e.g., cm to km) reduces subtraction cancellation error.
-- **WHEN:** Subtracting two large-magnitude approximate quantities separated by a small difference comparable to their input error.
-- **WHY:** Cancellation relative error is invariant to input scale and depends solely on the magnitude of the difference relative to the absolute input errors.
-- **PROOF:** Subtracting 2.00052 km from 2.00054 km (approximating 2.0005249 km and 2.0005351 km) produces the exact same relative error explosion as 54 cm - 52 cm. ([source](https://en.wikipedia.org/wiki/Catastrophic_cancellation))
-
-## Tier A — Empirical Failure Modes & Postmortems (78)
+## Tier A — Empirical Failure Modes & Postmortems (101)
 
 ### `COMP-093` — cpp_placement_new_mmio_hardware (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use placement new with constructing classes to bind C++ objects onto memory-mapped hardware device registers
@@ -559,6 +943,30 @@
 - **WHY:** Mid-end and pre-RA machine passes treat generic `select` nodes as optimizable value choices, converting them into branches when heuristic cost models favor jumping.
 - **PROOF:** Trail of Bits and LLVM developers ("Constant-Time Coding Support in LLVM") deferred `llvm.ct.select` expansion to Post-RA Expansion so `cmov`/`csel` survives optimizer lowering. ([source](https://llvm.org/devmtg/2025-10/slides/quick_talks/alexandre.pdf))
 
+### `COMP-319` — smt_quantified_strings_uf (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a quantified disjunction with a trivially satisfiable UF branch protects an SMT query from refutational unsoundness in adjacent string/regex terms.
+- **WHEN:** Checking satisfiability of universally quantified formulas that combine uninterpreted functions with str.replace_re_all, str.at, and integer mod.
+- **WHY:** Solver simplifications and string/quantifier interactions can still derive a false unsat verdict even when setting an uninterpreted function (e.g., n(y, "") = 0) vacuously satisfies the entire forall disjunction.
+- **PROOF:** Z3Prover/z3#9943: Z3 returns false unsat on a quantified disjunction satisfiable via n(y, "") = 0 alongside str.replace_re_all/str.at/mod (sat in cvc5 --mbqi). ([source](https://github.com/Z3Prover/z3/issues/9943))
+
+### `COMP-327` — concurrency_auto_traits (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER implement `Sync` for a lock-guard type `MutexGuard<T>` gated only on `T: Send` instead of `T: Sync`.
+- **WHEN:** Writing `unsafe impl Sync` bounds for RAII guard or smart-pointer types that implement `Deref<Target = T>`.
+- **WHY:** Sharing `&MutexGuard<T>` across multiple threads grants simultaneous `&T` access via `Deref`; when `T` is `Send` but `!Sync` (such as `Cell<i32>`), concurrent threads perform unsynchronized interior mutations and trigger an immediate data race.
+- **PROOF:** rust-lang/rust/issues/41622 (`MutexGuard<Cell<i32>>` satisfied `Sync` because `MutexGuard<T>: Sync` required only `T: Send`, enabling unsynchronized `Cell::get`/`set` data races across `rayon::join` threads) ([source](https://github.com/rust-lang/rust/issues/41622))
+
+### `COMP-363` — llvm_ir_pointer_semantics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER infer a nonnull return or pointer attribute from a non-inbounds getelementptr whose base pointer is nonnull.
+- **WHEN:** Propagating nonnull attributes in interprocedural analyses (like FunctionAttrs) across pointer arithmetic.
+- **WHY:** Without the inbounds guarantee, pointer arithmetic can wrap or offset back to zero and legitimately evaluate to null (e.g., %arg + -8 when %arg is 8), causing downstream null-check elimination to miscompile.
+- **PROOF:** LLVM Issue #91177: FunctionAttrs.cpp incorrectly infers nonnull on `getelementptr i8, ptr %arg, i64 -8` from a nonnull `%arg` because it lacks the inbounds constraint. ([source](https://github.com/llvm/llvm-project/issues/91177))
+
+### `COMP-372` — linker_script_optimization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume linker-script section boundary symbols (__start_* and __stop_*) denote distinct non-empty memory ranges during loop optimization.
+- **WHEN:** Optimizing loops bounded by linker-synthesized __start_<section> and __stop_<section> symbols that may refer to an empty section.
+- **WHY:** Because the optimizer assumes two distinct external symbols cannot share the same address, it can eliminate the initial loop guard (converting for into do-while) and dereference an empty linker section.
+- **PROOF:** LLVM Issue #61173: Under `-O1` with lld linker scripts, iterating over an empty `soc_observer` section delimited by linker-generated `__start`/`__stop` symbols converts the `for` loop into a `do-while` loop and crashes at runtime. ([source](https://github.com/llvm/llvm-project/issues/61173))
+
 ### `COMP-068` — rust_type_casts (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER cast a raw slice pointer (`*const [T] as *const [U]`) expecting Rust to rescale the slice length metadata to match the byte size of the new element type.
 - **WHEN:** Using `as` to cast raw slice pointers between element types of different sizes (`*const [u16] as *const [u8]`).
@@ -582,6 +990,12 @@
 - **WHEN:** When marking functions containing `if`/`match` conditionals (like `@[inline] protected def List.insert`) that are later evaluated by `decide`.
 - **WHY:** `@[inline]` optimizes compiled code used by `native_decide` (which runs fast on `parts`), but Lean's kernel reducer ignores compilation inlining during `decide`, still requiring `maxHeartbeats 600000` to reduce the unreduced `match` trees.
 - **PROOF:** leanprover/lean4#2564: `@[inline] protected def List.insert` runs fast via `native_decide` on `parts`, yet `decide` on `parts` still blows past default heartbeats and needs `maxHeartbeats 600000`. ([source](https://github.com/leanprover/lean4/issues/2564))
+
+### `COMP-316` — smt_parallel_solving (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER trust sat models returned under Z3 parallel.enable=True without re-evaluating every original assertion against the returned model.
+- **WHEN:** Enabling parallel bitvector solving (set_option("parallel.enable", True)) on combined hash, rotation, and byte-range constraints.
+- **WHY:** Parallel solving can emit sat models whose variable assignments blatantly violate explicit input range bounds (e.g., returning 0xf00039 for a variable constrained to ASCII hex digits).
+- **PROOF:** Z3Prover/z3#7596: Z3 with parallel.enable=True returns sat with flag_1=0xf00039 and flag_d=0x3d despite explicit [0-9a-f] range assertions. ([source](https://github.com/Z3Prover/z3/issues/7596))
 
 ### `COMP-064` — language_design (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not design or demand C++ to abolish all undefined behavior, implementation-defined behavior, and portability differences to emulate one fixed virtual machine (e.g., 32-bit x86 Linux) forever.
@@ -817,6 +1231,90 @@
 - **WHY:** Theory-solver or preprocessor bugs in Z3/cvc5 can return false `unsat` on satisfiable attack formulas, silently certifying broken assembly or under-constrained circuits.
 - **PROOF:** Studies on SMT oracle reliability in program verifiers show bit-vector and nonlinear theory bugs in Z3/cvc5 compromise end-to-end soundness unless proof-producing checkers (e.g., eDRAT) verify verdicts. ([source](https://arxiv.org/html/2611.05668))
 
+### `COMP-278` — type_soundness_table_growth (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commit a table resize or leave uninitialized sentinel nulls in a non-nullable reference table when a resource-limiter call hook errors during table.grow.
+- **WHEN:** Growing runtime-managed reference tables with non-nullable element types under fallible host hooks.
+- **WHY:** A call-hook error after partial growth leaves null references inside a table statically typed as non-nullable, violating type soundness and causing a host segfault when compiled code dereferences those entries without null checks.
+- **PROOF:** RUSTSEC-2026-0636 (GHSA-3w86-2w25-m799) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0636.md))
+
+### `COMP-283` — serialization_memory_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER clone or embed full type-signature metadata inside every nested node of a deserialized dynamic value AST without sharing or enforcing an allocation budget.
+- **WHEN:** Deserializing untrusted nested wire formats (e.g., D-Bus/GVariant Value trees) into dynamically typed container representations.
+- **WHY:** Each small nested container duplicates its parent/self signature string or AST metadata, enabling ~1,000x memory amplification (1 MiB wire input expanding to 1 GiB heap) and panicking when mismatched runtime struct arities are converted into fixed-size tuples.
+- **PROOF:** RUSTSEC-2026-0741 (GHSA-v9rf-3vmw-55xv / zbus#2273) in zvariant: per-container signature copies amplify 1 MiB of input to 1 GiB of RAM. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zvariant/RUSTSEC-2026-0741.md))
+
+### `COMP-287` — ffi_ownership_aliasing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER implement `Clone` or `try_clone` on an FFI context via a C shallow-copy primitive without rejecting owned sub-pointers, mid-stream states, and re-applying excluded limits.
+- **WHEN:** Exposing context duplication for opaque C structs that may hold owned dictionaries, active stream state, or non-copied resource limits.
+- **WHY:** Shallowly duplicating the C struct aliases raw pointers to owned dictionaries into a double-free on drop, leaves mid-frame clones resuming on uninitialized stream state, and silently strips safety caps like `WindowLogMax`.
+- **PROOF:** RUSTSEC-2026-0404 (zstd-rs commit cee6529b / PR #384) in zstd_safe::DCtx::try_clone. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd-safe/RUSTSEC-2026-0404.md))
+
+### `COMP-329` — abi_and_linking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat `#[no_mangle]` symbols as safe to call across Rust crates when linkers can silently resolve duplicate symbol names to an incompatible signature.
+- **WHEN:** Linking multiple static or dynamic libraries where unmangled symbol names bypass compiler type-encoded name mangling.
+- **WHY:** Static and dynamic linkers match unmangled symbols purely by string name (often picking the first library), so an unmangled function with an incompatible parameter or return type silently shadows another crate's definition and breaks type safety without `unsafe`.
+- **PROOF:** rust-lang/rust/issues/28179 (crates `one` and `two` both export `#[no_mangle] pub fn convert` taking `&'static i32` vs `&'static f32`; linking both silently calls `one::convert` from `two::convert(&X)` and reinterprets `f32` bits as `i32`) ([source](https://github.com/rust-lang/rust/issues/28179))
+
+### `COMP-345` — definitional_equality_performance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER defer universe-level canonicalization until after syntactic equality or structure-eta fast paths in a definitional equality checker.
+- **WHEN:** Checking definitional equality of polymorphic terms instantiated with algebraically equivalent but syntactically distinct universe levels (e.g., max u v vs max v u).
+- **WHY:** Syntactic comparison rejects {max v u} != {max u v} before normalization runs, causing the checker to miss the identical-head fast path and recursively unfold massive proof/data terms, triggering orders-of-magnitude slowdowns or timeouts.
+- **PROOF:** leanprover/lean4#12102: Universe normalization is too late to prevent unfolding in defeq check — B.toA bar.{max v u} = B.toA bar.{max u v} misses fast path and unfolds bar, inflating kernel heartbeats from 97 to 114,901. ([source](https://github.com/leanprover/lean4/issues/12102))
+
+### `COMP-346` — universe_polymorphism_normalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit the identity imax 1 u = u from universe-level normalization in dependent type theories with impredicative Prop (Sort 0).
+- **WHEN:** Normalizing impredicative function universe levels (imax) for Pi types whose domain lives in Type 0 (Sort 1) during elaboration or kernel conversion.
+- **WHY:** Since imax 1 0 = 0 and imax 1 (v+1) = v+1, failing to simplify imax 1 u to u breaks syntactic/level equality for auto-generated recursor auxiliaries like .below, triggering spurious application type mismatches.
+- **PROOF:** leanprover/lean4#7096: Normalization of imax 1 u — missing imax 1 u -> u causes inductive Bar with Foo Bar := Unit -> Bar to fail generating .below due to Sort (max 1 u) vs Sort (max (max 1 (imax 1 u)) 1 u) mismatch. ([source](https://github.com/leanprover/lean4/issues/7096))
+
+### `COMP-348` — higher_order_unification_performance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER discard or reset transient unification memoization caches between pairwise argument unification and head-constant unfolding when metavariables are present.
+- **WHEN:** Solving higher-order unification goals f a1 .. an =?= f b1 .. bn containing metavariables, especially across nested typeclass projections like Field/CommRing -> Mul.
+- **WHY:** Unfolding f exposes the same arguments a_i and b_i across multiple levels, so clearing the transient metavariable cache forces identical sub-unifications to be recomputed repeatedly, causing exponential blowups and deterministic timeouts.
+- **PROOF:** leanprover/lean4#10414: Exponential slowness in unification when there are metavariables — resetting the transient cache between argument unification and head unfolding forces repeated subgoals a_i =?= b_i to re-run from scratch. ([source](https://github.com/leanprover/lean4/issues/10414))
+
+### `COMP-349` — tactic_axiom_hygiene (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit Classical.em inside case-splitting tactics on ite or dite expressions that already carry an explicit Decidable witness.
+- **WHEN:** Implementing proof-state splitting tactics over decidable conditional expressions (ite/dite) in a constructive or axiom-audited proof assistant.
+- **WHY:** Falling back to Classical.em ignores the constructive Decidable witness embedded in the term, silently tainting computable or axiom-free theorems with Classical.choice, propext, and Quot.sound.
+- **PROOF:** leanprover/lean4#2414: RFC: avoid using Classical.em to split ifs — split on (if n = 0 then 0 else 0) = 0 injects [Classical.choice, Quot.sound, propext] despite Nat equality having a Decidable instance. ([source](https://github.com/leanprover/lean4/issues/2414))
+
+### `COMP-350` — runtime_representation_soundness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER keep generated constructors, projections, or eliminators computable when overriding an inductive type's runtime representation, or permit @[implemented_by] on regular inductive projections.
+- **WHEN:** Decoupling a type's logical proof-friendly model from an optimized or coinductive runtime memory representation via FFI/representation attributes.
+- **WHY:** Default compiled constructors, projections, and casesOn assume the logical inductive's memory layout; running them against an overridden runtime representation causes type-confused memory reads unless marked noncomputable and explicitly replaced.
+- **PROOF:** leanprover/lean4#9508: RFC: @[override_repr] attribute — overriding runtime representation of InfiniteList with InfiniteListImpl invalidates default constructor/projection layouts and requires noncomputable defaults plus unsafeCast. ([source](https://github.com/leanprover/lean4/issues/9508))
+
+### `COMP-351` — elaborator_variable_binding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume local let-binding abstraction across nested dependent if-then-else (dite) proof branches preserves closedness before kernel declaration checking.
+- **WHEN:** Compiling or elaborating functions with shadowed or deeply nested let bindings interleaved with dependent if-then-else branches that bind proof witnesses.
+- **WHY:** Improper fvar abstraction across shadowed let bindings and dependent dite hypothesis binders leaves dangling free variables in the elaborated Expr, causing the kernel to reject valid user definitions.
+- **PROOF:** leanprover/lean4#4375: Bug with nested ifs and lets — getHexDigit? with three nested let bindings and dependent if h : n < 16 branches fails with (kernel) declaration has free variables. ([source](https://github.com/leanprover/lean4/issues/4375))
+
+### `COMP-360` — gc_host_ffi_rooting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER return a LIFO-scoped GC root handle that aliases the raw rooting-table index of a long-lived OwnedRooted or ManuallyRooted handle during downcast.
+- **WHEN:** Designing host FFI APIs that downcast or project owned or manual garbage-collected references into scoped handles.
+- **WHY:** Sharing the same rooting slot decouples handle lifetime from slot ownership, allowing slot reuse or unrooting to leave the derived handle pointing to freed memory or an unrelated GC object, causing host panics or GC heap corruption.
+- **PROOF:** bytecodealliance/wasmtime GHSA-5465-gf7f-ghgp ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5465-gf7f-ghgp))
+
+### `COMP-371` — x86_64_variadic_abi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume va_arg lowering on x86_64 works when a va_list pointer parameter is spilled to and reloaded from an alloca stack slot.
+- **WHEN:** Emitting or lowering LLVM IR that spills a va_list pointer argument through a stack alloca before passing it to va_arg on x86_64.
+- **WHY:** Backend x86_64 va_arg lowering mishandles the reloaded pointer indirection from the stack alloca, dereferencing uninitialized stack data instead of the caller's va_list structure.
+- **PROOF:** LLVM Issue #141361: Storing `ptr %0` (`va_list`) into `alloca ptr`, reloading `%2`, and calling `va_arg ptr %2, i64` miscompiles on x86_64 and segfaults reading uninitialized stack memory (`0x100000000000011`), while direct `va_arg ptr %0, i64` succeeds. ([source](https://github.com/llvm/llvm-project/issues/141361))
+
+### `COMP-377` — cpp_consteval_semantics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a non-consteval lambda returned from a consteval function to invoke a consteval callee at runtime without enforcing constant evaluation.
+- **WHEN:** Type-checking and codegen of nested lambdas where an immediate consteval outer lambda returns a non-consteval inner lambda referencing an immediate function.
+- **WHY:** Because consteval functions have no runtime symbol or address, failing to reject or immediate-escalate the indirect call outside a manifestly constant-evaluated context produces an unresolvable runtime PLT call and linker error.
+- **PROOF:** LLVM Issue #183415: Clang 22.1.0 accepts a `consteval` lambda returning a non-`consteval` lambda `[](int x){ f(x); }` calling `consteval void f(int)`, emitting a PLT call to `f` when called with runtime `x = 42` and failing at link time. ([source](https://github.com/llvm/llvm-project/issues/183415))
+
+### `COMP-383` — tail_call_optimization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER perform tail-call optimization (TCO) between functions whose calling conventions have incompatible caller-saved and callee-saved register sets.
+- **WHEN:** Lowering sibling or tail calls when caller and callee differ in register-preservation calling conventions (such as no_caller_saved_registers).
+- **WHY:** A tail jump transfers control without running the caller's epilogue to restore preserved registers, allowing a callee with a broader volatile register set to clobber registers the caller promised to preserve.
+- **PROOF:** LLVM Issue #52734: Functions marked `no_caller_saved_registers` must imply no TCO because tail-calling across mismatched volatile/nonvolatile register conventions breaks register preservation. ([source](https://github.com/llvm/llvm-project/issues/52734))
+
 ### `COMP-071` — undefined_behavior (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not use hyperbolic "nasal demons" metaphors—claiming library Undefined Behavior will magically delete hard-drive files or emit arbitrary syscalls—when debating UB with developers.
 - **WHEN:** When educating C++ users or discussing the impact of Undefined Behavior in production libraries.
@@ -907,26 +1405,94 @@
 - **WHY:** Higher optimization and link-time optimization passes apply cross-procedural constant propagation and path splitting that undo local inline obfuscations or volatile barriers.
 - **PROOF:** Geimer & Maurice (arXiv:2507.06112) and LLVM constant-time RFC findings show compiler flag variations and mid-end passes silently reintroduce secret-dependent branches across optimization tiers. ([source](https://discourse.llvm.org/t/rfc-constant-time-coding-support/87781))
 
-### `COMP-059` — algorithms_and_invariants (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT default to binary search over linear search on small arrays, or over hash tables for pure exact-match lookups.
-- **WHEN:** Searching small arrays below the linear-scan crossover, or pure membership lookups that do not require next-smallest/next-largest range queries.
-- **WHY:** Linear search executes faster than binary search on small arrays, and specialized structures like hash tables answer exact lookups more efficiently than binary search.
-- **PROOF:** Complexity and empirical crossover between O(log n) binary search, linear search on small n, and hash tables. ([source](https://en.wikipedia.org/wiki/Binary_search))
+### `COMP-295` — dynamic_symbolic_execution (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on standalone coverage-driven symbolic exploration alone to detect multi-transaction state corruption or threshold bugs that reuse already-explored branches.
+- **WHEN:** Running automated symbolic execution (such as Manticore standalone mode) on smart contracts to verify multi-transaction invariants without scripted call sequences.
+- **WHY:** Standalone DSE halts adding symbolic transactions as soon as a new transaction fails to explore new control-flow paths, and stops extending paths after any revert. Bugs requiring multiple identical-path calls (such as repeated add() accumulations) are silently missed unless explicitly scripted.
+- **PROOF:** running-under-manticore.md documents that standalone Manticore stops adding symbolic transactions once no new paths are explored and does not continue after a failing/reverting transaction. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/manticore/running-under-manticore.md))
 
-### `COMP-060` — compiler_optimization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a variable or pointer target remains unchanged across a write through a different symbolic name without proving non-aliasing.
-- **WHEN:** Programs or compiler optimization passes where two distinct symbolic names or pointers can refer to the same memory location.
-- **WHY:** Modifying data through one symbolic name implicitly mutates the value read through every aliased name, breaking local reasoning and invalidating unverified compiler optimizations unless aliasing analysis proves disjointness.
-- **PROOF:** Memory aliasing implicit mutation across multiple symbolic names referencing the same memory location. ([source](https://en.wikipedia.org/wiki/Aliasing_%28computing%29))
+### `COMP-296` — symbolic_execution_oracles (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER evaluate exploit reachability across m.all_states without filtering to m.ready_states, nor evaluate DoS or assertion-failure properties solely on m.ready_states.
+- **WHEN:** Writing custom Manticore Python verification scripts that inspect symbolic blockchain states to detect exploit conditions or unexpected reverts.
+- **WHY:** m.all_states mixes surviving non-reverting states (m.ready_states) with aborted states that hit REVERT or INVALID (m.killed_states). Querying exploits over all_states yields false positives from transactions that reverted on-chain, while ignoring killed states blinds the check to forced-revert DoS paths.
+- **PROOF:** getting-throwing-paths.md and exercise1.md distinguish m.ready_states (alive non-reverting states required to confirm free-token exploits) from killed states that reached REVERT/INVALID. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/manticore/getting-throwing-paths.md))
 
-### `COMP-062` — floating_point (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume fixed-width floating-point registers preserve meaningful significant digits across massive operation counts (e.g., petaflop workloads).
-- **WHEN:** Large-scale numerical computations at high operation counts (petaflop scale) where significant data digits fall beyond fixed register capacity.
-- **WHY:** Because real numbers cannot be represented accurately in fixed register space, accumulated rounding pushes the major portion of significant digits past register capacity, leaving results meaningless or totally erroneous.
-- **PROOF:** Huberto M. Sierra 1956 patent ("Floating Decimal Point Arithmetic Control Means for Calculator") and contrast between 1936 Zuse Z1 millisecond rates and modern petaflop error accumulation. ([source](https://en.wikipedia.org/wiki/Floating-point_error_mitigation))
+### `COMP-297` — property_based_fuzzing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER replace unclamped fuzz-target functions solely with modulo-clamped wrappers (MIN + x % (MAX - MIN)) to avoid reverts without retaining an unclamped entrypoint.
+- **WHEN:** Optimizing Echidna fuzzing throughput by narrowing large uint256 input domains with modulo arithmetic instead of require() filters.
+- **WHY:** While modulo clamping eliminates high revert rates and accelerates happy-path exploration, it makes every out-of-range input unreachable to the fuzzer, silently hiding integer overflows, boundary bypasses, and missing-require bugs in production code.
+- **PROOF:** fuzzing_tips.md warns that modulo input filtering prevents code paths from being tested unless both unclamped operation(uint256) and clamped safeOperation(uint256) are exposed. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/fuzzing_tips.md))
 
-### `COMP-063` — hardware_fpu_verification (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss ultra-rare random hardware arithmetic defect rates (e.g., 1 in 9 billion random divides) as operationally negligible.
-- **WHEN:** Evaluating silicon FPU flaws affecting specific high-precision parameter combinations to decide on remediation or recall.
-- **WHY:** Although random inputs hit missing lookup-table entries only once in ~9 billion divides, structured mathematical workloads can repeatedly hit those parameter regions, turning a rare defect into systemic failure and forced chip recalls.
-- **PROOF:** Pentium FDIV bug (1994): Byte magazine 1-in-9-billion random-divide estimate vs. Thomas R. Nicely's discovery and Intel's December 1994 $475 million full recall. ([source](https://en.wikipedia.org/wiki/Pentium_FDIV_bug))
+### `COMP-298` — smart_contract_fuzzing_configuration (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on Echidna's testMode: "overflow" to detect arithmetic wrapping bugs in smart contracts compiled with Solidity <0.8.0.
+- **WHEN:** Auditing or fuzzing legacy Solidity codebases (<0.8.0) using automated overflow-detection fuzzer test modes.
+- **WHY:** Echidna's overflow test mode depends on Solidity >=0.8.0 checked-arithmetic traps and is unavailable on <0.8.0 contracts where arithmetic silently wraps without reverting, yielding zero findings even when overflows are trivially exploitable.
+- **PROOF:** configuration.md explicitly notes that testMode "overflow" is only available in Solidity 0.8.0 or greater. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/configuration.md))
+
+### `COMP-299` — property_based_fuzzing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER write Echidna echidna_* invariant functions that either mutate state expecting persistence across calls or perform operations that can revert on valid reachable states.
+- **WHEN:** Authoring Solidity property predicates (echidna_*) for property-based smart contract fuzzing.
+- **WHY:** Echidna discards all state side-effects produced inside a property check after evaluating it, while treating any thrown error or revert inside an echidna_* function as a violated invariant—turning benign property reverts into false-positive failures and stateful property updates into no-ops.
+- **PROOF:** how-to-test-a-property.md states that Echidna discards side-effects when calling a property and reports any transaction leading a property to return false or throw an error. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/introduction/how-to-test-a-property.md))
+
+### `COMP-315` — smt_floating_point_tactics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT bypass the default floating-point bit-blasting tactic with (check-sat-using smt) on QF_FP formulas distinguishing +zero and -zero.
+- **WHEN:** Solving IEEE-754 floating-point queries involving fp.max/fp.min signed-zero edge cases and equality (=) vs distinct.
+- **WHY:** Invoking the raw smt tactic without FPA bit-blasting can conflate +zero and -zero under fp.max(-zero, +zero), returning sat with x = +zero despite explicit assertions requiring x = -zero and (distinct x +zero).
+- **PROOF:** Z3Prover/z3#4843: (check-sat-using smt) returns an invalid model (x = +zero) for (= x (fp.max -zero +zero)) and (= x -zero) and (distinct x +zero). ([source](https://github.com/Z3Prover/z3/issues/4843))
+
+### `COMP-317` — smt_tactic_goal_api (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER call Z3_goal_convert_model() on a Z3_goal unless you created that goal with models_enabled=true and tracked that invariant externally.
+- **WHEN:** Using Z3's C/C++ tactic-and-goal API to apply tactics and convert subgoal models back to original variables.
+- **WHY:** Z3 provides no public API to inspect whether a goal has model generation enabled and silently converts against a missing or disabled model converter, returning corrupted garbage models instead of raising Z3_INVALID_ARG.
+- **PROOF:** Z3Prover/z3#12540: Z3_goal_convert_model() silently produces garbage when the goal lacks /*models=*/true, with no public API to query the flag. ([source](https://github.com/Z3Prover/z3/issues/12540))
+
+### `COMP-318` — smt_bindings_memory_management (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER assume repeatedly creating and calling Dispose() on managed Z3 Context instances frees all native memory, nor that reusing one Context across queries is side-effect-free.
+- **WHEN:** Running high-volume SMT solving loops in managed language bindings (such as .NET C# Z3.Context) across hundreds of thousands of queries.
+- **WHY:** Disposing Context objects in a tight loop leaks gigabytes of native working set despite GC.Collect(), while reusing a single Context carries over internal solver state that can induce non-termination on later queries.
+- **PROOF:** Z3Prover/z3#5043: 100,000 Context create/Dispose cycles leak ~12 GB in .NET despite GC.Collect(), whereas Context reuse triggers cross-query non-termination. ([source](https://github.com/Z3Prover/z3/issues/5043))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
+
+### `COMP-347` — universe_level_canonicalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER normalize associative universe-level operators like max in the opposite associativity direction from the surface parser without aligning canonical representations.
+- **WHEN:** Parsing and normalizing multi-argument universe level expressions such as max u v w in dependent type elaborators.
+- **WHY:** Divergent associativity between parsed user annotations (max u (max v w)) and auto-derived normalized levels (max (max u v) w) creates unnecessary syntactic tree mismatches and confusing pretty-printed type signatures.
+- **PROOF:** leanprover/lean4#5695: Universe level normalization has associativity of max backwards from parsing associativity — max u v w parses right-associatively but normalizes to max (max u v) w. ([source](https://github.com/leanprover/lean4/issues/5695))
+
+### `COMP-352` — nested_inductive_elaboration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse an existing type's private constructor naming scheme when lowering nested inductive recursion into auxiliary flat inductives.
+- **WHEN:** Lowering nested inductive types that recurse through wrapper structures or inductives declared with private constructors.
+- **WHY:** The nested-inductive auxiliary constructor synthesis generates the same mangled _private module-scoped constant name as the original wrapper's private constructor, triggering a fatal kernel name-collision error.
+- **PROOF:** leanprover/lean4#10789: Cannot recurse through type with a private constructor — structure Rec referencing Option (Box Rec) where Box has private mk fails with (kernel) constant has already been declared. ([source](https://github.com/leanprover/lean4/issues/10789))
+
+### `COMP-354` — typeclass_diamond_coherence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER combine a non-canonical implicit instance {inst : C alpha} in the expected type with typeclass synthesis [C alpha] in structure or where elaboration without explicit qualification.
+- **WHEN:** Defining structures or functions via where-notation when multiple distinct instances of the same typeclass are simultaneously in the local context.
+- **WHY:** Typeclass search resolves [C alpha] to the canonical local instance while typing rules infer the non-canonical implicit instance from the signature, causing an unexpected definitional-equality mismatch before any fields are written.
+- **PROOF:** leanprover/lean4#5086: myKernel (alpha : Type) {noncanonical : MeasurableSpace alpha} [canonical : MeasurableSpace alpha] : @Kernel alpha alpha noncanonical canonical where fails with synthesized TC instance not defeq to inferred expression. ([source](https://github.com/leanprover/lean4/issues/5086))
+
+### `COMP-355` — namespace_and_projection_resolution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on dot-notation field projection (.field) resolving uniformly on a def alias of a protected structure across open namespaces.
+- **WHEN:** Using named dot-notation field accessors on values typed by a non-reducible or def alias of a protected structure inside an open namespace.
+- **WHY:** Opening the target namespace causes field-projection resolution to attempt matching a shadowed Foo.field helper rather than unfolding the alias to Special.Foo.field, breaking code that works with numeric .1 projections.
+- **PROOF:** leanprover/lean4#16044: Field projections may fail due to open namespaces — for def Foo := Special.Foo, h.a works outside open Special but fails inside open Special even though h.1 still succeeds. ([source](https://github.com/leanprover/lean4/issues/16044))
+
+### `COMP-356` — kernel_reduction_stack_limits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expect kernel reduction over DecidableRel and if-then-else expressions to remain stack-safe when wrapping Option binds around symbolic BitVec.toNat arithmetic.
+- **WHEN:** Type-checking theorems containing monadic Option-wrapper binds, if-then-else conditionals, and synthesized DecidableRel proofs over symbolic bitvector arithmetic.
+- **WHY:** Interleaving structure-wrapped Option binds with branching and unfolded DecidableRel terms triggers deep recursive reduction inside the kernel's definitional equality checker, crashing with deep recursion detected.
+- **PROOF:** leanprover/lean4#8898: (kernel) deep recursion detected with BitVec.umulOverflow in an if-then-else — PoisonOr Option wrapper + bind + unfolded DecidableRel over x.toNat * y.toNat >= 0 exhausts kernel recursion stack. ([source](https://github.com/leanprover/lean4/issues/8898))
+
+### `COMP-384` — static_tensor_typing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume variadic-generic static tensor shape annotations can verify general matmul broadcasting or dynamic concatenation ops like Tensor.cat
+- **WHEN:** Applying static shape type checkers (e.g., Pyre variadic tensor stubs) to PyTorch neural network code
+- **WHY:** Variadic tensor shape typing only handles simple cases like scalar rhs broadcasting on __add__, failing to statically verify general Tensor.matmul broadcasting or shape-concatenating ops like Tensor.cat without manual annotations.
+- **PROOF:** PyTorch issue #26889 (Statically checked tensor shapes known limitations) ([source](https://github.com/pytorch/pytorch/issues/26889))
+
+### `COMP-357` — kernel_match_reduction_complexity (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on kernel decide to efficiently evaluate Decidable match chains over non-literal terms built from @[inline] functions like List.insert instead of canonical literals.
+- **WHEN:** Using kernel-checked decide on quantified Decidable predicates over data structures constructed via helper functions rather than reduced constructor literals.
+- **WHY:** Unlike native_decide, kernel decide reduces nested match and Decidable combinators symbolically over unreduced helper applications, causing massive heartbeat blowups even on small data sets that are trivially defeq to literals.
+- **PROOF:** leanprover/lean4#2564: match reduction is slow — decide succeeds rapidly on literal list parts2 and rfl proves parts = parts2 quickly, yet decide on List.insert-constructed parts hits maxHeartbeats 600000. ([source](https://github.com/leanprover/lean4/issues/2564))

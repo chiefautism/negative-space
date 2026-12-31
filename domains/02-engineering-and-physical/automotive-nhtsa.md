@@ -1,9 +1,9 @@
-# Automotive Mechanics & NHTSA Recalls (`142` distilled walls · `18` Diamond S3)
+# Automotive Mechanics & NHTSA Recalls (`129` distilled walls · `14` Diamond S3)
 
 > Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (105)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (94)
 
 ### `AUTO-081` — seatbelt_nonuse_evidentiary_bar (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a state mandatory seatbelt-use gag statute to exclude evidence of occupant seatbelt use or nonuse in a crashworthiness products liability suit alleging a defective restraint system.
@@ -82,24 +82,6 @@
 - **WHEN:** When testing a Honda Valve Pause System (VPS) or similar oil-actuated solenoid while live oil pressure switch PIDs show unintended activation at startup.
 - **WHY:** An electrical click only confirms coil continuity and armature travel, not hydraulic sealing; a distorted, loose, or ridged pintle still bleeds pressurized oil past the tiny port and falsely actuates the valvetrain circuit.
 - **PROOF:** South Main Auto LLC ('Other Shop Claims It Needs An Engine!') commanding a new aftermarket VPS solenoid on a 2015 Honda Pilot 3.5L—it clicked loudly on bi-directional test yet leaked oil pressure because its loose pintle had a chewed ridge that failed to seal. ([source](https://www.youtube.com/watch?v=gpl3IRmlMW4))
-
-### `AUTO-022` — exhaust_aftertreatment (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER install a three-way catalytic converter expecting NOx reduction on a lean-burn or diesel engine operating lean of stoichiometry.
-- **WHEN:** Lean-burn gasoline or diesel internal combustion engines operating with excess oxygen (lean combustion) rather than stoichiometric or fuel-rich air-fuel mixtures.
-- **WHY:** Three-way catalytic converters require fuel-rich or stoichiometric exhaust gas to chemically reduce NOx; excess oxygen in lean-burn/diesel exhaust prevents NOx reduction, limiting effective catalysis to two-way oxidation of particulate matter, CO, and hydrocarbons.
-- **PROOF:** Emissions-control chemistry constraint driving 1975/1981 US gasoline three-way converter adoption versus continued use of two-way oxidation-only converters on lean-burn and diesel engines. ([source](https://en.wikipedia.org/wiki/Catalytic_converter))
-
-### `AUTO-056` — steering_stability_dynamics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate a single-steering-pivot vehicle at high speed—or susceptible tricycle-gear light aircraft below 80 km/h (50 mph)—without sufficient steering damping against wheel-shimmy resonance.
-- **WHEN:** Vehicles with a single steering pivot point and free-steerable wheel exposed to an initial road/runway disturbance at speed (including <80 km/h / 50 mph on some tricycle-gear light aircraft).
-- **WHY:** Insufficient steering damping allows the initial disturbance to excite a 4–10 Hz steerable-wheel oscillation resonance that amplifies and couples into growing vehicle yaw oscillation, culminating in loss of control.
-- **PROOF:** Empirical 4–10 Hz speed-wobble (tank-slapper / death wobble) instability across motorcycles, bicycles, skateboards, and tricycle-gear light aircraft landing gear. ([source](https://en.wikipedia.org/wiki/Speed_wobble))
-
-### `AUTO-064` — vehicle_cornering_dynamics (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER abruptly close the throttle (lift off the accelerator) while cornering at high speed.
-- **WHEN:** High-speed cornering near tire grip limits when longitudinal deceleration shifts vertical load forward.
-- **WHY:** Closing the throttle triggers sudden deceleration and forward weight/load transfer off the rear axle; reduced vertical load drops rear tire lateral force capacity, tightening turn-in until the rear breaks traction and swings tailfirst off the road.
-- **PROOF:** Well-established vehicle dynamics failure mode of lift-off / trailing-throttle oversteer causing tailfirst spinouts on fast turns. ([source](https://en.wikipedia.org/wiki/Lift-off_oversteer))
 
 ### `AUTO-002` — adas_longitudinal_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT allow automated speed-control software to under-react to posted speed-limit transitions or ignore driver speed adjustments that exceed posted limits.
@@ -587,67 +569,13 @@
 - **WHY:** Dealers assume boilerplate "As Is" clauses in the final bill of sale control warranty liability. Under 16 CFR Part 455, the window Buyers Guide is incorporated into the contract and legally overrides any conflicting contract terms; failing to match state warranty bans or provide Spanish guides triggers FTC penalties and strict repair liability.
 - **PROOF:** FTC Used Car Rule (16 CFR Part 455): applies to dealers selling >=5 used vehicles in 12 months (including consignment and public consumer auctions), mandates Spanish Buyers Guides for Spanish-conducted sales, and makes Buyers Guide terms override contrary sales-contract language. ([source](https://www.ftc.gov/legal-library/browse/rules/used-car-rule))
 
-### `AUTO-028` — friction_braking_hardware (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT equip primary high-energy front axles with enclosed drum brakes where vented disc brakes are required to reject braking heat.
-- **WHEN:** Front-axle vehicle braking systems subjected to repeated high-speed deceleration or sustained steep-hill braking loads.
-- **WHY:** Drum brake enclosures trap heat around the shoes and drum surface, whereas disc rotors and pads vent heat directly to airflow; trapped heat drives earlier thermal fade and loss of braking torque.
-- **PROOF:** Industry-wide replacement of front drum brakes with front disc brakes on modern vehicles due to drum brakes' higher susceptibility to brake fade. ([source](https://en.wikipedia.org/wiki/Brake_fade))
-
-### `AUTO-051` — reciprocating_engine_mechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow a volume of liquid exceeding the minimum cylinder clearance volume at top dead center to enter a reciprocating internal combustion engine cylinder.
-- **WHEN:** Reciprocating internal combustion engines (or any gas-compressing piston device) during the compression stroke when liquid enters the combustion chamber above end-of-stroke clearance volume.
-- **WHY:** Because liquids are incompressible, the rising piston physically hits a solid fluid barrier before completing its stroke, stalling rotation and inducing catastrophic mechanical failure.
-- **PROOF:** Physical hydrolock (hydrostatic/hydraulic lock) failure mechanism in reciprocating gas-compression internal combustion engines. ([source](https://en.wikipedia.org/wiki/Hydrolock))
-
-### `AUTO-054` — spark_ignition_combustion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow pockets of air/fuel mixture in a spark-ignition cylinder to explode outside the normal spark-plug flame front or shift peak combustion away from optimal stroke timing.
-- **WHEN:** Four-stroke spark-ignition internal combustion engines operating under cylinder pressure/thermal conditions where unburned end-gas auto-ignites before flame-front arrival.
-- **WHY:** Off-schedule detonation creates supersonic shock waves (audible metallic pinging) and extreme cylinder pressure spikes outside the optimal piston-stroke window, hammering and destroying internal engine components.
-- **PROOF:** Investigated by Lodge Brothers (November 1914) in motorcycles and Harry Ricardo (1916–1919) in aircraft engine failure studies on spark knock/detonation. ([source](https://en.wikipedia.org/wiki/Engine_knocking))
-
-### `AUTO-058` — thermal_electrical_feedback (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT permit temperature rise to outpace heat rejection in exothermic chemical systems or electrical circuits where heating increases current flow and power dissipation.
-- **WHEN:** Chemical or electrical systems where elevated temperature accelerates reaction rates or increases current flow and I²R/power dissipation beyond cooling capacity.
-- **WHY:** Each temperature increment drives greater exothermic energy release or electrical power dissipation, locking the system into uncontrolled positive feedback that escalates to destructive failure.
-- **PROOF:** Universal positive-feedback thermal runaway mechanism governing chemical exothermic reactions and electrical current/power-dissipation failures. ([source](https://en.wikipedia.org/wiki/Thermal_runaway))
-
-### `AUTO-065` — vehicle_electrical_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER design an ignition switch assembly that can slip out of the run position while the vehicle is in motion and cut power to airbag deployment circuits.
-- **WHEN:** Vehicles in motion where mechanical vibration, key-ring torque, or switch detent weakness rotates the ignition switch out of the run state.
-- **WHY:** Turning off the ignition switch shuts down the engine mid-drive and simultaneously de-energizes or disables the airbag deployment system, leaving occupants unshielded during the resulting crash.
-- **PROOF:** 2014 General Motors ignition switch recalls (~800,000 small cars initially, expanding to ~30 million vehicles worldwide and compensation for 124 deaths). ([source](https://en.wikipedia.org/wiki/General_Motors_ignition_switch_recalls))
-
-### `AUTO-024` — exhaust_toxicology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT allow CO exposure to exceed 25 mL/m³ (8-hour TWA) or blood COHb to exceed 15%, and NEVER terminate 100% oxygen therapy before symptoms resolve and HbCO falls below 3% (nonsmokers) or 10% (smokers).
-- **WHEN:** Occupational exposure monitoring and clinical management of suspected or confirmed carbon monoxide poisoning.
-- **WHY:** Above 15% COHb toxicity is consistently observed (30% is severe; arrhythmias, seizures, loss of consciousness, or death occur), and premature cessation of 100% oxygen leaves persistent carboxyhemoglobin impairing cellular respiration.
-- **PROOF:** Clinical and occupational toxicology limits (TLV-TWA 25 mL/m³, FDA 14% COHb clinical cap, 15% toxicity threshold, 30% severe poisoning, and 3%/10% HbCO discharge criteria). ([source](https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning))
-
-### `AUTO-029` — friction_braking_thermodynamics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER sustain continuous or repeated friction braking down long, steep descents or across consecutive high-speed stops without cooling margin.
-- **WHEN:** High-load, high-speed, or prolonged steep-grade descents using friction braking systems.
-- **WHY:** Cumulative thermal energy cannot dissipate quickly enough, overheating braking surfaces and inducing friction fade, mechanical distortion/fade, or brake fluid fade, sharply reducing stopping power.
-- **PROOF:** Documented across automobiles, trucks, motorcycles, airplanes, and bicycles experiencing friction fade, mechanical fade, or fluid fade under sustained downhill or high-speed braking. ([source](https://en.wikipedia.org/wiki/Brake_fade))
-
-### `AUTO-030` — fuel_delivery_thermodynamics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER continue using winter-blend gasoline during hot summer weather.
-- **WHEN:** Warm ambient summer temperatures in gasoline-fueled vehicles loaded with winter-grade fuel formulated with lower viscosity and a lower boiling threshold for cold starts.
-- **WHY:** Lower-boiling-point winter fuel flashes from liquid to vapor inside fuel lines or the fuel pump, disrupting pump suction/feed pressure to the carburetor or fuel injection system and causing power loss, stalling, and hard hot-restarts.
-- **PROOF:** Empirical vapor-lock stalling failures in gasoline internal combustion engines operated in summer on winter-formulated low-boiling-threshold fuel. ([source](https://en.wikipedia.org/wiki/Vapor_lock))
-
-## Tier A — Empirical Failure Modes & Postmortems (37)
+## Tier A — Empirical Failure Modes & Postmortems (35)
 
 ### `AUTO-185` — motorcycle_body_position_counterlean (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER hang your body off to the inside of a turn during tight low-speed maneuvers or rapid side-to-side pivots.
 - **WHEN:** Performing tight low-speed turns, rapid chicanes, or late-braking V-shaped corner pivots on street, dirt, or supermoto bikes.
 - **WHY:** Moving a rider's heavy torso from one extreme side to the other is slow and destabilizing, slowing direction changes and upsetting slow-speed balance compared to keeping the torso upright while leaning the bike underneath.
 - **PROOF:** FortNine analysis of supermoto/dirt pivots and retired police instructor/crash investigator demonstration showing counterbalance keeps the torso stationary for rapid V-shaped direction changes and tight low-speed equilibrium. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
-
-### `AUTO-067` — combustion_diagnostics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER conflate engine knocking (detonation) with pre-ignition during combustion diagnostics, while still guarding against pre-ignition triggering detonation.
-- **WHEN:** Troubleshooting abnormal combustion in spark-ignition internal combustion engines.
-- **WHY:** Pre-ignition (ignition before the spark event) and knocking (uncontrolled end-gas explosion outside the flame front) are distinct phenomena; misidentifying one misses the root cause, though early pre-ignition can escalate cylinder heat/pressure and trigger subsequent knocking.
-- **PROOF:** Combustion physics separation established in spark-ignition engine diagnostics (Lodge Brothers 1914; Harry Ricardo 1916–1919 aircraft engine investigations). ([source](https://en.wikipedia.org/wiki/Engine_knocking))
 
 ### `AUTO-072` — compressed_air_rail_induction_limit (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER attempt to replace a four-stroke engine intake manifold and throttle butterfly with a high-pressure compressed-air common-rail injector system.
@@ -852,9 +780,3 @@
 - **WHEN:** Cornering on public street roads or in urban traffic where unseen hazards or braking demands can arise mid-turn.
 - **WHY:** Tucking inside drops rider eye height and blocks forward sightlines while slowing emergency inputs, whereas staying upright in a counterlean maximizes view across the corner and improves braking and chassis stability.
 - **PROOF:** FortNine street-riding comparison with retired police instructor and major crash investigator contrasting tucked inside blind spots against upright counterleaning for full corner vision and braking stability. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
-
-### `AUTO-068` — fuel_delivery_thermodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expose liquid gasoline delivery lines or pumps to excessive engine heat or high-altitude low-boiling-point conditions without vapor-pressure margin.
-- **WHEN:** Gasoline fuel delivery systems operating under elevated under-hood/ambient heat or reduced atmospheric pressure at high altitude.
-- **WHY:** Reduced boiling margin vaporizes liquid fuel before it reaches metering components, breaking hydraulic pump feed pressure and starving the engine of fuel.
-- **PROOF:** Vapor lock fuel-starvation stalls in carburetor and fuel-injected gasoline engines operating under high engine heat, hot climate, or high altitude. ([source](https://en.wikipedia.org/wiki/Vapor_lock))

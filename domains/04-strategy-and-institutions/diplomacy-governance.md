@@ -1,9 +1,9 @@
-# Governance, Diplomacy & Institutions (`81` distilled walls · `22` Diamond S3)
+# Governance, Diplomacy & Institutions (`65` distilled walls · `18` Diamond S3)
 
 > Emergency-power capture, kleptocracy, sovereign defaults & voting traps  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `GOV-042` — arrow_intransitive_all_cycle (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume that dropping transitivity while preserving Arrow's remaining fairness axioms—even with voter indifference allowed—leaves partial global ranking structure intact
@@ -94,24 +94,6 @@
 - **WHEN:** Designing digital, cryptographic, or blockchain-based voting systems for high-stakes political elections subject to bribery or voter coercion.
 - **WHY:** Any credential or transaction ID enabling a voter to trace their cast vote becomes a coercion and vote-buying oracle that attackers can steal, extort, or pay to inspect, destroying ballot secrecy; conversely, issuing multiple plausible-deniability decoy IDs destroys the voter's ability to verify which vote was actually counted.
 - **PROOF:** Cryptographic secret-ballot vs. individual-traceability impossibility in public-ledger/GUID e-voting designs and the self-verification breakdown of decoy plausible-deniability IDs. ([source](https://politics.stackexchange.com/questions/13519/is-it-possible-to-use-blockchain-or-public-ledgers-for-voting))
-
-### `GOV-013` — security_and_arms_control (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy military capabilities whose offensive and defensive roles are indistinguishable during mutual distrust under offense-dominant conditions.
-- **WHEN:** In an interstate security environment where rivals cannot verify peaceful intent, offensive and defensive weapons look identical, and military technology or geography gives offense the advantage over defense.
-- **WHY:** Because adversaries cannot distinguish defensive strengthening from offensive preparation, one state's security buildup triggers fear, reciprocal arming, and an escalatory conflict spiral that leaves all parties worse off than mutual restraint.
-- **PROOF:** Security dilemma (spiral model) formalized by John H. Herz (1950) and Herbert Butterfield (History and Human Relations), showing how offense-defense indistinguishability and offense advantage trap security-seeking states in a prisoner's dilemma. ([source](https://en.wikipedia.org/wiki/Security_dilemma))
-
-### `GOV-020` — voting_systems (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT adopt instant-runoff voting (IRV/RCV) or a two-round system (TRS) assuming complete immunity to spoiler effects.
-- **WHEN:** When choosing a ranked or runoff single-winner voting rule for multi-candidate elections to eliminate spoilers
-- **WHY:** Both IRV/RCV and TRS remain susceptible to spoiler effects during sequential elimination rounds, unlike Condorcet methods (vulnerable only to rare cyclic ties) or consistent-rating cardinal voting systems outside Arrow's theorem.
-- **PROOF:** Arrow's impossibility theorem and social-choice comparisons of IRV/RCV and TRS against Condorcet and consistent-rating cardinal voting systems. ([source](https://en.wikipedia.org/wiki/Spoiler_effect))
-
-### `GOV-021` — voting_systems (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use the largest remainders method or single transferable vote (STV/RCV-PR) in proportional representation if seat allocations must be invariant to zero-seat minor-party entrants.
-- **WHEN:** When designing multi-member proportional representation seat-allocation formulas open to new minor-party ballot entrants
-- **WHY:** Under largest remainders (new states paradox) or STV, a new party winning zero seats still perturbs remainders or transfer thresholds enough to shift seats between unrelated parties—a failure avoided by divisor methods and proportional approval.
-- **PROOF:** The new states paradox in largest-remainders party-list PR and spoiler seat shifts in STV (RCV-PR), compared against divisor methods and proportional approval. ([source](https://en.wikipedia.org/wiki/Spoiler_effect))
 
 ### `GOV-045` — restricted_domain_arrovian_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that restricting voter preference domains away from the unrestricted domain automatically avoids Arrow's dictatorship impossibility
@@ -263,55 +245,7 @@
 - **WHY:** Contractual bans on expanding adjacent free lanes become politically untenable once regional congestion chokes commuters, sparking legislative intervention, litigation, and forced public buyouts rather than decades of protected toll monopoly.
 - **PROOF:** California's 1990s SR 91 Express Lanes private franchise included a strict non-compete clause blocking competing free capacity; severe corridor congestion triggered public controversy and legal gridlock until the Orange County Transportation Authority (OCTA) bought out the private franchise. ([source](https://legal-planet.org/2025/04/14/wildfire-liability-in-california-a-primer/))
 
-### `GOV-005` — currency_union_macroeconomics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT run persistent structural deficits inside a currency union without independent monetary policy, nor rely on procyclical austerity and nominal creditor haircuts without funding bank recapitalization.
-- **WHEN:** When a currency-union member with structural economic weaknesses enters a recession unable to devalue its currency or conduct independent monetary policy.
-- **WHY:** Without exchange-rate or monetary flexibility, adjustment falls entirely on repeated tax increases and spending cuts that contract GDP, spark social unrest and skilled emigration, and erode private-bank capital so heavily that nominal debt haircuts are partially eaten back by bank recapitalization costs.
-- **PROOF:** Greek government-debt crisis (2009–2016): lack of eurozone monetary flexibility, 12 rounds of tax hikes/cuts triggering riots and brain drain, longest recession of any advanced mixed economy, and a 2011 50% private-bank haircut (€100bn nominal relief partially offset by bank recapitalization needs). ([source](https://en.wikipedia.org/wiki/Greek_government-debt_crisis))
-
-### `GOV-007` — electoral_systems (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT adopt single-member district plurality (first-past-the-post) voting when the constitutional objective is sustained multiparty competition across non-localized electorates.
-- **WHEN:** When designing legislative elections with single-member districts and plurality seat-allocation rules without geographically concentrated minor-party strongholds
-- **WHY:** The mechanical effect denies seats to smaller parties falling short of district pluralities, triggering a psychological effect in which voters and parties defect to perceived viable contenders and compress competition into two parties.
-- **PROOF:** Duverger's law comparing single-member plurality democracies against proportional representation and two-round majority systems. ([source](https://en.wikipedia.org/wiki/Duverger%27s_law))
-
-### `GOV-009` — international_institutions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT build a collective-security institution lacking its own armed force and relying on member states to enforce economically self-harming sanctions.
-- **WHEN:** When designing an intergovernmental body to deter military aggression via collective security and economic sanctions
-- **WHY:** Because sanctions impose economic losses on enforcing members and military intervention requires voluntary great-power commitments, Council powers shirk compliance and enforcement collapses.
-- **PROOF:** The League of Nations (1920–1946), whose dependence on Britain, France, Italy, and Japan for troops and costly sanctions left it unable to enforce resolutions and led to its replacement by the UN. ([source](https://en.wikipedia.org/wiki/League_of_Nations))
-
-### `GOV-010` — international_monetary_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate a multilateral fixed-exchange-rate gold-dollar convertibility system once low capital mobility, tight financial regulation, or reserve-issuer dominance erodes.
-- **WHEN:** In a negotiated multi-state pegged currency order where foreign central banks convert national currencies into an anchor currency redeemable for gold bullion.
-- **WHY:** Removing any of the three structural supports—capital immobility, tight regulation, or reserve-issuer dominance—undermines fixed-rate credibility, amplifies balance-of-payments deficits, and makes gold-dollar convertibility unsustainable.
-- **PROOF:** Bretton Woods system (1944–1976): 44-nation IMF/IBRD regime requiring currency-to-USD and official USD-to-gold convertibility, which Barry Eichengreen showed depended on low international capital mobility, tight financial regulation, and dominant U.S. economic/gold reserves (two-thirds of global gold in 1944). ([source](https://en.wikipedia.org/wiki/Bretton_Woods_system))
-
-### `GOV-011` — monetary_regime_stability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER unilaterally cancel the anchor currency's core gold convertibility while expecting the surrounding fixed-exchange-rate treaty regime to pause and later resume via reform.
-- **WHEN:** When the reserve-currency issuer faces rising domestic inflation and currency-crisis threats under a fixed gold-exchange standard.
-- **WHY:** Suspending the single load-bearing convertibility pledge immediately renders the entire Bretton Woods architecture non-functional; announced intent to resume convertibility after reforms fails because anchor credibility cannot be retroactively restored, permanently converting the system to floating fiat exchange rates.
-- **PROOF:** Nixon shock (15 August 1971): unilateral cancellation of direct USD-to-gold convertibility alongside wage/price freezes and import surcharges, rendering the Bretton Woods system inoperative and forcing a de facto transition to floating fiat currencies by 1973 after all reform efforts failed. ([source](https://en.wikipedia.org/wiki/Nixon_shock))
-
-### `GOV-014` — sovereign_debt_monetary_policy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER instruct a central bank to buy foreign hard currency with unbacked domestic paper currency "at any price" to service external obligations on top of unfinanced sovereign debt.
-- **WHEN:** When a state holds massive wartime domestic debt (e.g., 156 billion marks in 1918) plus large external hard-currency or in-kind liabilities (e.g., 50 billion marks in 1921 reparations)
-- **WHY:** Price-insensitive dumping of domestic fiat for hard cash destroys exchange-rate anchoring and ignites exponential currency collapse, wiping out nominal debt claims and triggering severe internal political instability.
-- **PROOF:** Weimar Papiermark hyperinflation (August 1921–November 1923), where Reichsbank open-ended paper-for-cash purchases drove the mark from 320/USD (mid-1922) to 7,400/USD (Dec 1922) and 4,210,500,000,000/USD (Nov 1923). ([source](https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic))
-
-### `GOV-015` — sovereign_debt_structuring (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER finance long-term public obligations predominantly through short-term sovereign bonds.
-- **WHEN:** When a government relies on frequent short-term debt rollovers against a long-duration tax base and bondholders begin suspecting default risk.
-- **WHY:** Maturity mismatch forces continuous refinancing; once lenders doubt repayment capacity, they immediately demand punitive interest rates on maturing tranches, turning liquidity anxiety into a self-reinforcing sovereign debt crisis.
-- **PROOF:** Sovereign default vulnerability analysis: maturity mismatch between short-term bond financing and long-term tax-base asset value triggering abrupt sovereign debt crises. ([source](https://en.wikipedia.org/wiki/Sovereign_default))
-
-### `GOV-016` — sovereign_debt_structuring (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER accumulate heavy foreign-currency-denominated sovereign debt without corresponding foreign-currency repayment capacity.
-- **WHEN:** When international investors refuse domestic-currency debt ('original sin') and a sovereign issues foreign-currency-denominated bonds exposed to exchange-rate depreciation.
-- **WHY:** Any decline in the domestic currency's value instantaneously multiplies the local-currency fiscal burden of foreign-currency principal and interest, making repayment prohibitively expensive and forcing default.
-- **PROOF:** Sovereign 'original sin' currency-mismatch trap in sovereign debt crises, where domestic currency depreciation renders foreign-currency-denominated bonds prohibitively expensive to service. ([source](https://en.wikipedia.org/wiki/Sovereign_default))
-
-## Tier A — Empirical Failure Modes & Postmortems (27)
+## Tier A — Empirical Failure Modes & Postmortems (22)
 
 ### `GOV-039` — sovereign_default_correlation_illusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER infer heightened cross-sector shock contagion during a sovereign default from unadjusted equity correlations or rely on macro indicators for 30-day risk forecasts
@@ -330,12 +264,6 @@
 - **WHEN:** MMP electoral systems where parties can win more geographic constituencies than their proportional list share and compensatory seats are calculated separately per state.
 - **WHY:** When a party wins more direct district seats than its proportional entitlement (overhang seats) and retains them, compensatory seats must be added to all other parties to restore proportionality; performing this allocation independently across 16 states compounds overhang creation and triggers runaway legislative expansion.
 - **PROOF:** 2017 German Bundestag expansion from its 598-seat baseline (299 districts + 299 list) to 631 seats and then 709 seats (+12%) driven by overhang and state-level leveling seats. ([source](https://politics.stackexchange.com/questions/25493/why-is-the-new-german-parliament-12-bigger))
-
-### `GOV-026` — coordinated_fx_intervention (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT execute coordinated foreign-exchange interventions to sharply appreciate surplus-partner currencies without accounting for domestic asset-price bubble spillovers.
-- **WHEN:** When major economies conduct concerted FX market intervention to drive rapid depreciation of the reserve currency against major trade partners' currencies.
-- **WHY:** Rapidly forcing down the reserve currency over two years (before requiring reversal under the Louvre Accord) distorts capital and liquidity conditions inside appreciating partner economies, fueling severe domestic asset-price bubbles such as late-1980s Japan.
-- **PROOF:** Plaza Accord (22 September 1985): joint intervention by France, West Germany, Japan, the UK, and the U.S. to depreciate the USD against franc, Deutsche Mark, yen, and pound, requiring replacement by the Louvre Accord in 1987 and linked by commentators to Japan's late-1980s asset price bubble. ([source](https://en.wikipedia.org/wiki/Plaza_Accord))
 
 ### `GOV-037` — sovereign_uncertainty_premia (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT model or price sovereign default risk and bond spreads assuming investors trust a single known state-probability distribution
@@ -450,30 +378,6 @@
 - **WHEN:** Holding senior regime officials accountable from Western capitals whose domestic laws authorize universal-jurisdiction prosecution.
 - **WHY:** Slow-walking or skipping criminal prosecution leaves regime officials facing only financial inconveniences rather than arrest risk, weakening accountability and forfeiting a high-leverage legal complement to targeted sanctions.
 - **PROOF:** Middle East Institute panelist Karam urging Western states to move beyond shy initial steps and expedite universal-jurisdiction legal cases alongside Syria sanctions. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
-
-### `GOV-023` — alliance_logistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on military assistance guarantees from a non-contiguous ally without pre-negotiated overland transit rights through intervening states.
-- **WHEN:** When a mutual-defense commitment requires an allied army to cross third-party sovereign territory to reach the conflict theater
-- **WHY:** Intervening states fearing the transit force can deny passage during mobilization, nullifying the military guarantee in practice.
-- **PROOF:** The September 1938 Czechoslovak crisis, when Poland and Romania refused Red Army transit across their territories, blocking Soviet military assistance to Czechoslovakia. ([source](https://en.wikipedia.org/wiki/Munich_Agreement))
-
-### `GOV-030` — organizational_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on formal direct-democratic charters or prophylactic bylaws alone to prevent administrative elite capture in a large organization.
-- **WHEN:** When scaling a democratic party, union, or complex organization beyond direct small-group decision-making
-- **WHY:** Technical and tactical coordination necessities force delegation to paid administrators, executives, spokespersons, and strategists who monopolize organizational machinery ("dominion of the elected over the electors") and steer member votes.
-- **PROOF:** Robert Michels's 1911 study Political Parties analyzing European mass political parties and trade unions failing to sustain non-oligarchic internal democracy. ([source](https://en.wikipedia.org/wiki/Iron_law_of_oligarchy))
-
-### `GOV-034` — regulatory_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT structure regulatory programs or subsidies with concentrated benefits for a small industry or group and diffuse costs spread across all taxpayers.
-- **WHEN:** When designing statutory agencies, licensing rules, or fiscal programs affecting concentrated special interests versus the general public
-- **WHY:** Under client politics, the small beneficiary constituency has intense incentives to co-opt policymakers while dispersed taxpayers lack coordination incentives to resist, resulting in agency capture and net societal loss.
-- **PROOF:** Empirical studies of regulatory capture and client politics / rent-seeking where agencies are co-opted by regulated professions, industries, or localities. ([source](https://en.wikipedia.org/wiki/Regulatory_capture))
-
-### `GOV-035` — sovereign_debt_covenants (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume altering fixed metal/FX convertibility or inflating away nominal obligations avoids credit-rating default penalties.
-- **WHEN:** When a sovereign seeks to escape real debt burdens by printing money or ending/altering fixed convertibility into precious metals or foreign currency.
-- **WHY:** Although nominal principal is formally paid in devalued currency, unilaterally altering convertibility terms breaches debt instrument covenants and is graded by credit rating agencies as an extraneous or procedural default, raising future risk premia.
-- **PROOF:** Credit rating agency default taxonomy covering extraneous and procedural defaults when sovereigns unilaterally breach bond convertibility terms. ([source](https://en.wikipedia.org/wiki/Sovereign_default))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

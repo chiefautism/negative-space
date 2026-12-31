@@ -1,4 +1,4 @@
-# Hiring, Management & Org Design (`125` distilled walls · `15` Diamond S3)
+# Hiring, Management & Org Design (`120` distilled walls · `13` Diamond S3)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -137,7 +137,7 @@
 - **WHY:** Under the ACA Look-Back Measurement Method, any variable-hour guard or cleaner averaging 30+ hours/week across the 3-to-12-month measurement period locks into "full-time" status for the entire matching Stability Period—even after hours drop back to part-time—forcing unbudgeted health coverage or IRS penalties on low-margin posts.
 - **PROOF:** IRS / ADP ACA Employer Shared Responsibility rules: Applicable Large Employers face penalties if variable-hour workers averaging 30+ hours/week (130 hours/month) in a 3-to-12-month measurement period are not offered health coverage for the entire locked-in stability period. ([source](https://www.irs.gov/affordable-care-act/employers/identifying-full-time-employees))
 
-## Tier A — Empirical Failure Modes & Postmortems (87)
+## Tier A — Empirical Failure Modes & Postmortems (82)
 
 ### `ORG-065` — erisa_plan_request_penalty_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER ignore or refuse a written request for employee benefit plan documents solely because the requester was classified as an independent contractor.
@@ -168,18 +168,6 @@
 - **WHEN:** When derisking a new platform or infrastructure architecture after drafting and shopping the initial design doc.
 - **WHY:** Starting with simple teams creates a false sense of security that hides fatal design flaws until broad rollout, forcing teams to revert or abandon half-finished migrations and destroying organizational trust for future migrations.
 - **PROOF:** Will Larson in "Migrations: the sole scalable fix to tech debt", drawing on Uber's Puppet-to-self-service migration to warn that leaving one migration partially finished makes teams "exceedingly suspicious" of the next. ([source](https://lethain.com/migrations/))
-
-### `ORG-027` — incentives_and_metrics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use a quantitative social or performance indicator directly for high-stakes rewards, penalties, or institutional decisions.
-- **WHEN:** Education, management, commerce, healthcare, or public policy regimes where a quantitative monitoring indicator becomes the basis for high-stakes decisions.
-- **WHY:** Concentrating decision-making pressure on a quantitative indicator subjects it to corruption pressures (related to the cobra effect), both destroying its validity as a measure of the underlying state and distorting the social process it monitors—such as teaching to test scores rather than general competence.
-- **PROOF:** Donald T. Campbell (1976), documenting metric distortion and loss of diagnostic validity under high-stakes achievement and objective testing in U.S. education. ([source](https://en.wikipedia.org/wiki/Campbell%27s_law))
-
-### `ORG-035` — project_staffing (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT add new engineers to an already late, complex software project to accelerate delivery.
-- **WHEN:** Late-stage complex software projects where new workers require codebase education and integration into an existing engineering team.
-- **WHY:** New hires need ramp-up time before contributing meaningfully, and experienced engineers already on the project must divert their own time day by day to educate and integrate each newcomer in their areas of the codebase—temporarily cutting total productive output and pushing completion even later.
-- **PROOF:** Fred Brooks, The Mythical Man-Month (1975), formulating Brooks's law on software ramp-up and coordination drag. ([source](https://en.wikipedia.org/wiki/Brooks%27s_law))
 
 ### `ORG-002` — co-founder conflict & governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT treat co-founder harmony as surface concordance—never suppress product disagreements or capitulate on core pivots simply because you hold the CTO title or a minority equity split (e.g., 40/60).
@@ -642,24 +630,6 @@
 - **WHEN:** When a recruiter or application form asks for your compensation expectations early in the hiring process before a formal offer is drafted.
 - **WHY:** Rather than correcting upward to fair market value or even the midpoint of their own compensation band, employers routinely take your understated number literally and lock in a significantly lower offer.
 - **PROOF:** Ben (Ben Talks Talent) observes that many employers do not voluntarily pay fair market value and instead take a candidate's low stated figure at face value, extending an offer below the salary band midpoint. ([source](https://www.youtube.com/watch?v=P-GoorT5UQE))
-
-### `ORG-020` — headcount_and_bureaucracy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow administrative departments to grow headcount without tying staffing strictly to external workload.
-- **WHEN:** Public administration and hierarchical bureaucracies where managers add subordinates and internal administrative processes.
-- **WHY:** Through 'The Law of Multiplication of Subordinates' and 'The Law of Multiplication of Work,' managers generate subordinates and internal work for each other, causing staff count to expand regardless of the actual volume of underlying work to be done.
-- **PROOF:** C. Northcote Parkinson's 1955 The Economist analysis following the report of the Royal Commission on the Civil Service. ([source](https://en.wikipedia.org/wiki/Parkinson%27s_Law))
-
-### `ORG-033` — organizational_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design a technical system architecture whose component boundaries conflict with the communication structure of the organization building it.
-- **WHEN:** Multi-team or multi-department organizations building complex systems whose components must interoperate across social boundaries.
-- **WHY:** Authors of interdependent components must communicate to maintain compatibility; wherever communication is impeded across organizational boundaries, technical coordination degrades, constraining the final product architecture to mirror the organization's communication structure rather than the intended design.
-- **PROOF:** Melvin Conway (1967), formulating Conway's law across software architecture and complex technical organizations. ([source](https://en.wikipedia.org/wiki/Conway%27s_law))
-
-### `ORG-036` — promotions_and_career_ladders (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER promote employees solely based on performance in their current role when the next hierarchy level requires different skills.
-- **WHEN:** Hierarchical organizations using upward promotion as the standard reward for competence in an existing job.
-- **WHY:** Competence in one job does not translate to competence in a role requiring different skills; successful performers keep getting promoted until they land in a position whose required skills they lack, halting further promotion and leaving them permanently stuck at their level of incompetence.
-- **PROOF:** Laurence J. Peter and Raymond Hull, The Peter Principle (1969), based on Peter's research into hierarchical organizations. ([source](https://en.wikipedia.org/wiki/Peter_principle))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (16)
 

@@ -1,9 +1,9 @@
-# Railways, Signaling & Freight (`87` distilled walls · `17` Diamond S3)
+# Railways, Signaling & Freight (`71` distilled walls · `17` Diamond S3)
 
 > Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `RAIL-043` — fra_fela_training_preclusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on Federal Railroad Administration (FRA) regulations to preempt or preclude an employee's FELA failure-to-train claim.
@@ -371,73 +371,7 @@
 - **WHY:** CWR relies on lateral ballast-and-sleeper friction to resist massive thermal compression; tamping loosens crib and shoulder ballast, dropping lateral restraint so abruptly that moderate heat plus dynamic train loads cause explosive lateral sun-kink buckling
 - **PROOF:** DOT/FRA and railway CWR stability analyses establish that when rail temperatures rise above neutral temperature (~27°C / 80°F typical baseline) and maintenance such as tamping disturbs ballast lateral resistance, longitudinal compressive forces trigger sudden lateral rail buckling (sun kinks). ([source](https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3036/TR_Track_Buckling_Prevention_Theory_Safety_Concepts_Applications_20130321_final.pdf))
 
-### `RAIL-001` — air_brake_failsafe_logic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER design or configure a railway air brake system so that positive air-line pressure is required to apply the brakes rather than to release them.
-- **WHEN:** Multi-car railway rolling stock operating with compressed-air continuous braking.
-- **WHY:** In a fail-safe Westinghouse system, full air pressure holds brakes released while pressure reduction or loss applies them; requiring positive pressure to brake would leave cars unbraked upon train-line pressure loss or rupture.
-- **PROOF:** George Westinghouse fail-safe railway air brake (patented April 13, 1869). ([source](https://en.wikipedia.org/wiki/Railway_air_brake))
-
-### `RAIL-009` — high_speed_rolling_stock (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy high-speed train wheel designs whose rim geometry permits fatigue crack initiation under service loads.
-- **WHEN:** High-speed passenger rail operations (e.g., ICE 1 on Hanover-Hamburg line)
-- **WHY:** A single fatigue crack propagates to fracture on the wheel rim; a detached rim fragment catches in a railroad switch (points), throwing the switch under the moving train and splitting carriages across two tracks.
-- **PROOF:** Eschede train disaster (ICE 1, 101 killed, >=88 injured) ([source](https://en.wikipedia.org/wiki/Eschede_train_disaster))
-
-### `RAIL-013` — post_buckling_capacity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply additional unredistributed load to an already buckled structural member unless the surrounding assemblage is explicitly engineered for post-buckling load sharing or buckled-skin load carrying.
-- **WHEN:** Structural members that have already deformed past critical buckling load without immediate complete collapse.
-- **WHY:** Incremental loading beyond the buckling point triggers large, unpredictable deformations and can cause complete loss of the member's load-carrying capacity unless loads redistribute into an engineered surrounding structure.
-- **PROOF:** Post-buckling collapse behavior vs. engineered aircraft thin-skin post-buckling load redistribution. ([source](https://en.wikipedia.org/wiki/Buckling))
-
-### `RAIL-014` — rail_metallurgy_maintenance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER maintain full line speed over mainline rail sections exhibiting unaddressed rolling contact fatigue (RCF) defects.
-- **WHEN:** High-speed or high-tonnage mainline steel rails accumulating rolling contact fatigue
-- **WHY:** Cyclic wheel loads propagate RCF cracks through the rail until brittle/sudden rail fracture occurs under traffic, derailing passenger trains at line speed.
-- **PROOF:** Hatfield rail crash (4 killed, >70 injured; nationwide speed restrictions) ([source](https://en.wikipedia.org/wiki/Hatfield_rail_crash))
-
-### `RAIL-015` — rail_wheel_tribology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave rails or wheels containing subsurface crack-like flaws such as white etching cracks in continued cyclic rolling/sliding service.
-- **WHEN:** Wheel-on-rail rolling/sliding contact where small contact patches create very high contact pressure
-- **WHY:** Repeated passes of high contact-pressure wheels nucleate white etching cracks that grow and coalesce into larger cracks, producing surface spalling or complete rail break and derailment.
-- **PROOF:** Rolling contact fatigue (RCF) rail break and surface spalling failure mechanism ([source](https://en.wikipedia.org/wiki/Rolling_contact_fatigue))
-
-### `RAIL-018` — structural_buckling_mechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER design compressive columns or shear-loaded plates solely against material yield/failure stress without checking Euler's critical load and Johnson's parabolic buckling criteria.
-- **WHEN:** Structural components under gradually increasing axial compression or shear loading.
-- **WHY:** Once load reaches the critical buckling threshold, sudden geometric deformation (column bowing or plate wrinkling) occurs even while internal material stresses remain well below material failure limits.
-- **PROOF:** Euler's critical load and Johnson's parabolic structural buckling instability. ([source](https://en.wikipedia.org/wiki/Buckling))
-
-### `RAIL-020` — track_civil_structures (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER locate unshielded concrete overpass support pillars immediately downstream of high-speed railroad switches without derailment containment.
-- **WHEN:** High-speed railway lines with road overpasses positioned directly beyond turnouts/points
-- **WHY:** Carriages split onto separate tracks at a fouled switch derail laterally into the bridge piers, collapsing the concrete road deck directly onto passenger coaches and causing rear cars and the rear power car to slam into the wreckage.
-- **PROOF:** Eschede train disaster (collapsed concrete road bridge crushing two carriages) ([source](https://en.wikipedia.org/wiki/Eschede_train_disaster))
-
-### `RAIL-002` — air_brake_reservoir_charge (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER dispatch or attempt to operate Westinghouse-air-braked railcars without adequately charged per-car air reservoirs.
-- **WHEN:** Charging, releasing, and braking multi-car trains equipped with Westinghouse compressed-air brakes.
-- **WHY:** Brake application upon train-line air pressure reduction relies on compressed air stored locally in each car's reservoir; uncharged reservoirs deprive cars of stored braking energy when line pressure drops.
-- **PROOF:** Westinghouse railway air brake per-car reservoir architecture. ([source](https://en.wikipedia.org/wiki/Railway_air_brake))
-
-### `RAIL-005` — freight_securement (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER park a heavy freight consist on a 1.2% or steeper grade with an insufficient number of manually applied handbrakes.
-- **WHEN:** Stationary loaded freight cars held on a 1.2% descending main-line grade
-- **WHY:** Down-slope gravitational force of the heavy consist overcomes insufficient handbrake friction once primary holding fades, initiating an uncontrolled runaway derailment.
-- **PROOF:** Lac-Mégantic rail disaster (TSB Canada principal finding: failure to set enough handbrakes) ([source](https://en.wikipedia.org/wiki/Lac-M%C3%A9gantic_rail_disaster))
-
-### `RAIL-007` — high_speed_operations (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER continue running a high-speed train over railroad switches (points) without halting after a wheel rim fracture or abnormal running event.
-- **WHEN:** High-speed passenger consist approaching turnouts/switches after wheel-rim failure
-- **WHY:** Passing over switch points with a broken wheel causes the detached rim segment to jam and reverse the points mid-consist, forcing trailing carriages onto a diverging track and causing catastrophic derailment.
-- **PROOF:** Eschede train disaster (failure to stop train before switch points) ([source](https://en.wikipedia.org/wiki/Eschede_train_disaster))
-
-### `RAIL-012` — pneumatic_braking (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER operate a train without verifying that air-brake pipe valves between every wagon are open along the entire consist.
-- **WHEN:** Multi-wagon trains coupled with continuous air-brake piping after switching or crew intervention
-- **WHY:** An accidentally closed inter-wagon pipe valve isolates all downstream wagons from air-brake actuation, drastically reducing total braking power so the train cannot stop safely and becomes a runaway.
-- **PROOF:** 1953 Pennsylvania Railroad train wreck and 1988 Gare de Lyon train accident ([source](https://en.wikipedia.org/wiki/Runaway_train))
-
-## Tier A — Empirical Failure Modes & Postmortems (15)
+## Tier A — Empirical Failure Modes & Postmortems (10)
 
 ### `RAIL-069` — double_track_breakage_current_sensing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT attempt to isolate broken rails on double-track sections without measuring all eight rail currents across both emitting and receiving ends.
@@ -498,33 +432,3 @@
 - **WHEN:** Slowing a heavy multi-mile freight train on downgrades or through valleys using traction motors as dynamic generators.
 - **WHY:** Dynamic braking applies retarding drag exclusively at the front locomotives, causing tens of thousands of tons of unbraked rear cars to slam forward into the head end ('slack running in') like an accordion unless balanced with air brakes and route-specific throttle timing.
 - **PROOF:** Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') practitioner breakdown of head-end dynamic braking bunching trains and why engineers blend it with air brakes and route-specific grade timing. ([source](https://www.youtube.com/watch?v=5b9unlGuJGo))
-
-### `RAIL-028` — rolling_stock_bearings (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT continue operating rolling-contact bearings, gears, or coated/hybrid-ceramic interfaces once alternating stress fields initiate pitting or delamination.
-- **WHEN:** Rolling/sliding components in conventional bearing steels, hybrid ceramics, or overlay coatings under alternating stress fields
-- **WHY:** Cyclic rolling/sliding contact stress drives progressive material removal—from micro- and macro-pitting in steels to overlay delamination in hybrid ceramics and coatings—culminating in structural fracture.
-- **PROOF:** Rolling contact fatigue (RCF) micro-/macro-pitting and delamination mechanism ([source](https://en.wikipedia.org/wiki/Rolling_contact_fatigue))
-
-### `RAIL-030` — signaling_and_track_protection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow an uncontrolled or errant rail movement to stay routed onto a high-consequence main line when derails or catch points can deliberately derail it.
-- **WHEN:** Emergency runaway or unauthorized movement approaching conflicting main-line traffic or hazards
-- **WHY:** Failing to divert an uncontrolled consist off the rails via derails or catch points allows it to reach occupied tracks or high-consequence zones, turning a localized derailment into a much deadlier accident.
-- **PROOF:** Deliberate derailment emergency protection via derails and catch points ([source](https://en.wikipedia.org/wiki/Derailment))
-
-### `RAIL-031` — traction_power_distribution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER select low-voltage DC third-rail electrification (<=750 V) for long-distance main-line railways requiring wide substation spacing.
-- **WHEN:** Long-distance main-line railway electrification design (outside small-tunnel rapid transit/metro niches).
-- **WHY:** Low third-rail operating voltages (rarely above 750 V DC) cannot support the long distances between electrical substations achieved by higher-voltage overhead line systems.
-- **PROOF:** Third-rail <=750 V substation spacing limitation relative to high-voltage overhead lines. ([source](https://en.wikipedia.org/wiki/Third_rail))
-
-### `RAIL-032` — wheel_rail_braking_lockup (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow a locomotive or railcar wheelset to lock and stop rotating while the train remains in motion during emergency braking or low-adhesion conditions.
-- **WHEN:** Emergency brake applications or slippery rail conditions caused by autumn fallen leaves or winter ice.
-- **WHY:** When a non-rotating steel wheel slides against hardened steel rails, localized frictional scraping ablates the wheel tread, creating a structural flat spot (spalling/shelling).
-- **PROOF:** Rail wheel flat spot (spalling / shelling) ablation defect. ([source](https://en.wikipedia.org/wiki/Flat_spot))
-
-### `RAIL-026` — low_adhesion_railhead (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER apply full traction power or unmodified braking profiles over railheads contaminated by fallen leaves ("leaves on the line").
-- **WHEN:** Rail operations during autumn leaf-fall or railhead contamination events reducing wheel-rail contact friction.
-- **WHY:** Fallen leaves adhering to the top surface of the railhead drastically lower wheel-rail friction, causing wheelslip when taking power, wheelslide during braking, and in extreme cases rendering the track temporarily unusable.
-- **PROOF:** Slippery rail / low railhead adhesion ("leaves on the line") operational degradation. ([source](https://en.wikipedia.org/wiki/Slippery_rail))

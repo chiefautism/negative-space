@@ -1,9 +1,9 @@
-# Personal Finance, Scams & Freelancing (`95` distilled walls · `5` Diamond S3)
+# Personal Finance, Scams & Freelancing (`97` distilled walls · `6` Diamond S3)
 
 > Predatory debt, scams, scope creep, non-payment & sequence-of-returns  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
 
 ### `PERS-057` — usury_borrower_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume proving a loan is usurious allows the borrower to retain the principal completely free of statutory interest penalties.
@@ -22,6 +22,12 @@
 - **WHEN:** Drafting mental-incapacity succession provisions in a living trust, especially for grantors holding active businesses or real estate in escrow.
 - **WHY:** Escrow companies and third parties reject family verbal claims and require formal proof; a court-order clause forces a probate petition, physician medical examination, and judge review taking 3 to 4 months, killing buyer escrows and halting business payroll, rent, and vendor payments.
 - **PROOF:** Talai Law Offices, Inc. ("LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust") reports that 90–95% of 3,000+ reviewed trusts require a 3–4 month probate court order for incapacity, versus their private disability panel notarized in 1 hour. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
+
+### `PERS-156` — retirement_wash_sales (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT buy or dividend-reinvest substantially identical securities inside any IRA within 30 days before or after a taxable tax-loss sale.
+- **WHEN:** When harvesting capital losses in a taxable brokerage account while holding overlapping ETFs or stocks in Traditional or Roth IRAs.
+- **WHY:** Under IRS Revenue Ruling 2008-5, a replacement purchase inside an IRA within the 61-day window triggers IRC § 1091 wash-sale disallowance, yet IRC § 1091(d) cannot step up IRA cost basis, permanently destroying the tax loss.
+- **PROOF:** IRS Revenue Ruling 2008-5 & IRC § 1091(d) (IRS.gov): taxable loss disallowed when substantially identical stock is bought in a Traditional or Roth IRA within 61 days, with zero basis adjustment permitted—permanently forfeiting the deduction. ([source](https://www.irs.gov/irb/2008-03_IRB))
 
 ### `PERS-001` — credit-card (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat a "0% promotional financing" offer as zero-cost credit without factoring upfront setup or administrative fees into the effective interest rate.
@@ -221,6 +227,18 @@
 - **WHY:** Adding a child directly onto title gives them an attachable ownership interest immediately while you are still living; if that child gets into a car accident, goes through a divorce, or faces personal creditors, claimants can reach into and seize your bank account.
 - **PROOF:** Glenn R. Matecun ("Top Five Estate Planning Mistakes") warns that placing a son directly on a bank account exposes the parent's funds during the parent's lifetime to the son's car accidents, divorces, and creditors. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
 
+### `PERS-152` — startup_equity_iso_amt (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a massive AMT capital loss from crashed ISO shares can be carried back or deducted in full against prior-year AMT.
+- **WHEN:** When selling or writing off ISO shares in a year after exercise where the AMT cost basis far exceeds the collapsed sale price.
+- **WHY:** Even though AMT creates a higher separate tax basis in exercised ISO shares, the standard $3,000/year ($1,500 married filing separately) capital loss deduction limit applies equally under AMT, blocking a lump-sum offset or carryback.
+- **PROOF:** U.S. Tax Court precedent in Merlo v. Commissioner (Journal of Accountancy): upheld that separate AMT basis capital losses remain strictly capped at $3,000/year ($1,500 MFS) and cannot carry back to erase prior-year AMT. ([source](https://www.journalofaccountancy.com/issues/2006/sep/cancapitallossesbecarriedbackfortheamt/))
+
+### `PERS-157` — retirement_prohibited_transactions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER borrow from an IRA, sell personal property to it, or use IRA-owned property for personal benefit even briefly.
+- **WHEN:** When using a self-directed IRA to invest in real estate, private business deals, or related-party transactions involving disqualified persons.
+- **WHY:** Under IRC § 4975 and § 408(e)(2)(A), a prohibited transaction strips the entire IRA of tax-exempt status retroactively to January 1 of that year, taxing 100% of the account balance as ordinary income plus early-distribution penalties.
+- **PROOF:** U.S. Tax Court ruling in Marks v. Commissioner under IRC § 408(e)(2)(A) (Greenleaf Trust): affirmed that a prohibited transaction deems 100% of the IRA distributed on January 1 of the violation year with ordinary income and penalty taxes. ([source](https://greenleaftrust.com/missives/ira-prohibited-transactions-beating-the-irs-with-its-own-rules/))
+
 ### `PERS-002` — credit-card (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on store-card billing reminders to pay off a deferred-interest 0% promotional balance before the expiration date.
 - **WHEN:** When holding a deferred-interest promotional balance on a retail credit card with a fixed payoff deadline.
@@ -233,25 +251,13 @@
 - **WHY:** Loan servicers may apply uninstructed overpayments toward future scheduled interest/installments instead of reducing principal balance, negating compound interest savings, or trigger contractual early-repayment fees.
 - **PROOF:** Early extra payments on multi-year loans create large compound savings only if applied to principal rather than interest and not offset by early repayment penalties. ([source](https://money.stackexchange.com/a/3795))
 
-### `PERS-015` — mortgages_debt (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT take a reverse mortgage assuming your remaining home equity will stay positive for heirs or future sale.
-- **WHEN:** Older homeowners deferring monthly mortgage payments via a reverse mortgage over many years or during periods of declining home values.
-- **WHY:** Because no monthly payments are required, unpaid interest capitalizes onto the loan principal every month; this compounding balance grows continuously and can surpass the market value of the home, consuming all remaining equity (even though non-recourse terms generally shield the estate from owing the excess).
-- **PROOF:** Wikipedia's Reverse mortgage article explains that without monthly payments, interest is added to the loan balance each month, causing the rising balance to eventually exceed the home's value in declining markets or long borrower lifespans. ([source](https://en.wikipedia.org/wiki/Reverse_mortgage))
+### `PERS-154` — startup_equity_83b (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER file an IRC Section 83(b) election with substantial upfront tax outlay unless you have high conviction you will clear the vesting schedule.
+- **WHEN:** When early-exercising options or taking restricted stock with a meaningful spread subject to a multi-year vesting cliff or high termination risk.
+- **WHY:** Filing an 83(b) election accelerates income recognition to the grant or exercise date; if you leave or are terminated before vesting and forfeit the unvested shares, you cannot easily reclaim the upfront taxes already paid.
+- **PROOF:** IRC Section 83(b) forfeiture rule (Sprintlaw): election cannot be undone once filed, and subsequent forfeiture of unvested shares does not permit easily reclaiming taxes paid upfront. ([source](https://www.sprintlaw.com/articles/83-b-election-timing-what-to-review-before-a-new-deal-or-raise/))
 
-### `PERS-016` — mortgages_debt (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT take a reverse mortgage assuming deferred monthly loan payments eliminate all ongoing housing obligations.
-- **WHEN:** Older homeowners using a reverse mortgage to eliminate monthly cash outlays because principal and interest payments are deferred until death, sale, or moving out.
-- **WHY:** Deferral applies only to the mortgage loan payments; legal and contractual responsibility for paying ongoing property taxes and homeowner's insurance remains with the borrower throughout occupancy.
-- **PROOF:** Wikipedia's Reverse mortgage entry explicitly notes that although reverse mortgages do not require monthly mortgage payments, 'Borrowers are still responsible for property taxes or homeowner's insurance.' ([source](https://en.wikipedia.org/wiki/Reverse_mortgage))
-
-### `PERS-017` — mortgages_debt (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT sign an adjustable-rate or variable-rate mortgage that lacks a direct, legally defined link to an external market index.
-- **WHEN:** Reviewing variable-rate or standard-variable-rate mortgage contracts without statutory index-linking protections.
-- **WHY:** Without a legally defined link to an observable market index, the lender holds unilateral discretion to alter your interest rate irrespective of external credit-market rates.
-- **PROOF:** Wikipedia's Adjustable-rate mortgage article states that 'where the lender offers no specific link to the underlying market or index, the rate can be changed at the lender's discretion.' ([source](https://en.wikipedia.org/wiki/Adjustable-rate_mortgage))
-
-## Tier A — Empirical Failure Modes & Postmortems (36)
+## Tier A — Empirical Failure Modes & Postmortems (37)
 
 ### `PERS-032` — freelancing:contracts (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT demand a 50% upfront deposit on multi-month or multi-year contracts, nor weight the final milestone smaller than earlier milestones.
@@ -259,11 +265,11 @@
 - **WHY:** Requiring half of a large multi-year sum before work begins creates prohibitive counterparty risk for the client, while under-weighting the final milestone weakens the contractor's financial incentive to finish end-stage deliverables.
 - **PROOF:** Top answer (22 upvotes) contrasts short single-deliverable jobs (50% upfront / 50% delivery) with multi-month/year projects where 50% upfront blocks client buy-in and a larger final milestone preserves completion incentive and client satisfaction. ([source](https://freelancing.stackexchange.com/a/470))
 
-### `PERS-041` — mortgages_debt (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume an adjustable-rate mortgage indexed to the lender's own cost of funds protects you like an independent market benchmark.
-- **WHEN:** Choosing among ARM benchmarks where a lender uses its internal cost of funds rather than standard market indices like 1-year CMT, COFI, or LIBOR.
-- **WHY:** Indexing to the lender's internal funding cost is designed to preserve a steady margin for the lender, passing changes in that lender's own borrowing costs directly into your required payments or loan duration.
-- **PROOF:** Wikipedia's Adjustable-rate mortgage entry states that lenders using their own cost of funds as an index do so 'to ensure a steady margin for the lender,' causing borrower payments or loan terms to shift accordingly. ([source](https://en.wikipedia.org/wiki/Adjustable-rate_mortgage))
+### `PERS-153` — startup_equity_iso_amt (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on the Form 8801 Minimum Tax Credit to quickly refund ISO AMT cash if your future income drops.
+- **WHEN:** When forecasting post-exercise cash recovery after an ISO AMT event followed by layoff, lower compensation, or stock collapse.
+- **WHY:** While Form 8801 Minimum Tax Credits carry forward indefinitely, they can only be claimed in years when regular income tax exceeds tentative minimum tax; low or stagnant future income traps the cash with the IRS for years.
+- **PROOF:** IRS Form 8801 Minimum Tax Credit rules (Propulsion Capital Management): MTC offsets tax only to the extent regular tax exceeds tentative minimum tax, delaying recovery indefinitely without high future ordinary income. ([source](https://www.propulsioncapitalmanagement.com/post/recovering-the-amt-credit-after-an-iso-exercise-a-multi-year-process))
 
 ### `PERS-021` — credential_vs_continuity (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not leave an already well-performing applied technical career for a multi-year Ph.D. expecting academic credentials alone to put you ahead in industry.
@@ -451,6 +457,18 @@
 - **WHY:** Retirement accounts carry distinct statutory tax and distribution consequences depending on the beneficiary structure chosen; assigning beneficiaries blindly without retirement-tax analysis triggers avoidable income tax burdens for heirs.
 - **PROOF:** Glenn R. Matecun ("Top Five Estate Planning Mistakes") highlights that clients routinely misunderstand the specific tax consequences of naming beneficiaries on 401(k)s and IRAs compared to non-retirement assets. ([source](https://www.youtube.com/watch?v=yZTJWQXPQZs))
 
+### `PERS-155` — variable_annuity_share_classes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER purchase a short-surrender L-share variable annuity if your holding horizon is long-term or you are attaching a long-term income rider.
+- **WHEN:** When evaluating multi-share-class deferred variable annuities (B-share vs. L-share) for retirement income or multi-decade accumulation.
+- **WHY:** L-share variable annuities trade a shorter surrender period for permanently higher ongoing mortality and expense charges; holding long-term or pairing with long-term income riders creates severe uncompensated fee drag.
+- **PROOF:** FINRA multi-share-class variable annuity enforcement actions (Carlton Fields): firms penalized for recommending short-term L-share contracts with higher mortality/expense fees to long-horizon investors or income-rider buyers. ([source](https://www.carltonfields.com/insights/publications/finra-fines-firms-for-not-supervising-l-share-annu))
+
+### `PERS-158` — consumer_credit_fintech (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat employer-partnered Earned Wage Access (Covered EWA) expedite fees and tips as TILA-regulated or capped credit charges.
+- **WHEN:** When employees repeatedly draw accrued wages early through Covered EWA apps charging optional expedite fees or voluntary tips.
+- **WHY:** Under the CFPB advisory opinion, Covered EWA advances (capped at accrued wages with no legal recourse or credit underwriting) are not 'credit' under Regulation Z, excluding expedite fees and tips from TILA APR disclosures.
+- **PROOF:** CFPB Earned Wage Access Advisory Opinion (Thomson Reuters): excludes employer-partnered non-recourse Covered EWA from Regulation Z 'credit', meaning expedite fees and voluntary tips are not treated as TILA finance charges. ([source](https://tax.thomsonreuters.com/news/cfpb-issues-advisory-opinion-clarifying-earned-wage-access-is-not-credit-under-tila/))
+
 ### `PERS-027` — freelancing:contracts (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT engage in social coffee meetings, emotional persuasion, or non-payment discussions with a delinquent client who happens to be a friend after contract delivery.
 - **WHEN:** After delivering completed contract work to a personal acquaintance or "friend" whose payment is past due.
@@ -462,12 +480,6 @@
 - **WHEN:** When cold-calling or emailing local businesses in your geographic market to land long-term website or software contracts.
 - **WHY:** Businesses without fresh capital rarely have spare budget or urgency for web revamps, whereas scanning local news for recent grant recipients or funding windfalls targets owners actively looking to spend new cash on upgrading their online presence.
 - **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter CowboyRobot) landing long-term contracts by monitoring local news for businesses that recently won grants or windfall funding before cold calling. ([source](https://news.ycombinator.com/item?id=4471030))
-
-### `PERS-026` — fraud_scams (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out a Ponzi scheme merely because the operator conducts some visible, legitimate business activity.
-- **WHEN:** Auditing or investing in high-yield funds or ventures that point to real operating businesses to justify consistently high returns.
-- **WHY:** An operator need not fake the entire enterprise; by exaggerating a real business's profitability and silently using incoming investor funds to supplement thin or insufficient operating profits, the scheme replicates the exact same inflow-dependent collapse when redemptions outpace new deposits.
-- **PROOF:** Wikipedia's Ponzi scheme article notes that schemes mislead investors either by fabricating non-existent business activities 'or by exaggerating the extent and profitability of legitimate business activities, using new investments to fabricate or supplement these profits.' ([source](https://en.wikipedia.org/wiki/Ponzi_scheme))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (18)
 

@@ -1,9 +1,9 @@
-# Localization, Unicode & Culture (`83` distilled walls · `7` Diamond S3)
+# Localization, Unicode & Culture (`70` distilled walls · `8` Diamond S3)
 
 > Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
 
 ### `LOC-085` — forensic_translation_audit (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely solely on the written English trial transcript or assume appellate counsel will preserve interpreter-error claims without reviewing the original trial audio recording.
@@ -11,17 +11,17 @@
 - **WHY:** The written trial transcript preserves only the English output of the court interpreters rather than the source-language Hmong testimony, so three bilingual Hmong experts on remand had to examine both the audio tape and the transcript to identify translation problems—and appellate counsel omitted the issue on direct appeal, forcing the defendant to raise it in a pro se supplemental brief.
 - **PROOF:** State v. Her, 510 N.W.2d 218 (Minn. Ct. App. 1994) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `LOC-014` — unicode_compatibility_equivalence (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate Unicode compatibility equivalence with canonical equivalence or blindly substitute compatibility-equivalent sequences across visual rendering contexts.
-- **WHEN:** Handling typographic ligatures (e.g., U+FB00 ﬀ vs. U+0066 U+0066) or other compatibility-equivalent forms across both indexing and display pipelines.
-- **WHY:** Canonical equivalence implies compatibility, but compatibility equivalence does NOT imply canonical equivalence; compatible sequences can have distinct visual appearances and are substitutable in sorting or indexing but not unconditionally in all applications.
-- **PROOF:** Unicode compatibility vs. canonical equivalence asymmetry (U+FB00 ﬀ ligature vs. U+0066 U+0066). ([source](https://en.wikipedia.org/wiki/Unicode_equivalence))
+### `LOC-130` — unicode_case_folding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume lowercasing a string preserves UTF-16 or code-point length or that Unicode NFC normalization collapses the resulting combining dot.
+- **WHEN:** When calling locale-independent .toLowerCase() or Python str.lower()/str.casefold() on Turkish uppercase 'İ' (U+0130) before length checks or equality tests.
+- **WHY:** Unicode's SpecialCasing.txt unconditionally maps 'İ' (U+0130) under default rules to two code points: 'i' (U+0069) followed by U+0307 COMBINING DOT ABOVE. This expands 5-letter 'İzmir' to 6 code units, and NFC normalization does NOT recombine i+U+0307 into 'i', causing silent inequality against 'izmir'.
+- **PROOF:** Tests on Node v20.15.1 (ICU 74.2) and Python 3.12.13 proved 'İ'.lower() outputs U+0069 U+0307, 'İzmir'.lower() has length 6 (vs 5 under tr-TR) even after unicodedata.normalize('NFC', ...), and 'İSTANBUL'.casefold() == 'istanbul'.casefold() evaluates to False. ([source](https://yemre.com.tr/en/blog/turkish-i-problem/))
 
-### `LOC-009` — numeric_localization (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER say "point" or "comma" to read a decimal separator in ICAO-regulated air traffic control voice transmissions.
-- **WHEN:** Spoken air traffic control (ATC) communications governed by ICAO rules, especially across multilingual crews and controllers.
-- **WHY:** Everyday speakers call the radix mark "point" or "comma" depending on native convention, creating cross-locale confusion over fractional vs. grouping boundaries; ICAO mandates "decimal" to prevent dangerous numeric misreads.
-- **PROOF:** International Civil Aviation Organization (ICAO) radio communication standard mandating the spoken word "decimal" instead of "point" or "comma". ([source](https://en.wikipedia.org/wiki/Decimal_separator))
+### `LOC-135` — utf16_surrogate_encoding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER binary-search UTF-16 string slice offsets against a UTF-8 byte budget using Node's Buffer.byteLength(str.slice(0, mid), 'utf8').
+- **WHEN:** When slicing JavaScript/Node.js UTF-16 strings to fit a maximum UTF-8 byte budget in NDJSON framers or streaming transport buffers.
+- **WHY:** Node's Buffer.byteLength encodes an unpaired high surrogate ('\\uD83D') as the 3-byte replacement character U+FFFD (EF BF BD) instead of failing or counting 4 bytes. Whenever exact 3 UTF-8 bytes remain in the budget for a 4-byte astral character ('😀' U+1F600), the binary search accepts the split midpoint and returns an invalid lone surrogate.
+- **PROOF:** Orca GitHub issue #58418 showed boundedUtf8Prefix('😀', 3) returning '\\uD83D' and boundedUtf8Prefix('a😀b', 4) returning 'a\\uD83D' in MainProcessNdjsonFramer because Node's Buffer.byteLength counts a trailing lone surrogate as 3 bytes (U+FFFD). ([source](https://github.com/stablyai/orca/issues/58418))
 
 ### `LOC-049` — machine_translation_invertibility (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use round-trip back-translation as an automated fidelity check or assume machine translation is mathematically invertible.
@@ -89,61 +89,67 @@
 - **WHY:** A strict 1-bundle-per-language loader permanently blocks loading distinct user-selectable variants such as feminine vs. masculine UI strings in Hebrew/Arabic or simplified reading-level UI for 7–9-year-old children in Japanese.
 - **PROOF:** Gilad Almosnino (Localization Academy Podcast #36) on Windows' resource loader blocking dual gender-specific Hebrew/Arabic UI bundles and blocking a child-readable Japanese UI variant. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
 
+### `LOC-132` — unicode_normalization_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on NFC, NFD, NFKC, or NFKD Unicode normalization to neutralize invisible adversarial Unicode characters or bidirectional controls.
+- **WHEN:** When sanitizing untrusted code repositories, RAG retrieval queries, or LLM context inputs against hidden-character injection or retrieval poisoning.
+- **WHY:** Invisible perturbation and format characters reside in Unicode General Categories Mn (Nonspacing Mark) and Cf (Format), which lack canonical or compatibility decomposition mappings, so running NFKC leaves every injected character intact in the token stream.
+- **PROOF:** In the RAG-Pull evaluation (arXiv:2510.11195v2, Table 5) across 14 embedding models from 7 providers, all 382 invisible attack characters (262 Mn and 120 Cf) survived every Unicode normalization form, leaving NFKC defense at 50.2% Top-1 attack success (mean rank 4.9) on jina-base Java VFD. ([source](https://arxiv.org/html/2510.11195v2))
+
+### `LOC-133` — unicode_normalization_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER strip Unicode General Categories Mn and Cf globally across stored documents, UI outputs, or multilingual code comments.
+- **WHEN:** When deploying category-based Unicode sanitization (removing Mn and Cf) on pipelines that index or display multilingual text, RTL scripts, or emoji.
+- **WHY:** Category Mn carries essential linguistic marks (Vietnamese tonal vowels, Arabic harakat, Hebrew niqqud, Thai vowel signs, Devanagari matras), while Cf carries ZWJ (U+200D) and ZWNJ (U+200C) required for Arabic/Persian/Urdu letter joining, Indic conjuncts, composite emoji, and legitimate Bidi controls. Global removal silently alters words and corrupts rendering.
+- **PROOF:** Appendix B.1 of arXiv:2510.11195v2 documented concrete corruption in Vietnamese, Arabic, Hebrew, Thai, Devanagari, Bengali, Tamil, and composite emoji when Mn+Cf filtering is applied globally, recommending stripping only in the retrieval embedding index after NFC normalization while preserving raw text. ([source](https://arxiv.org/html/2510.11195v2))
+
+### `LOC-136` — utf16_surrogate_encoding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER truncate JavaScript or TypeScript UTF-16 strings at an arbitrary maxChars code-unit index without backing off unpaired high surrogates.
+- **WHEN:** When generating fixed-length previews, UI excerpts, or log truncations from UTF-16 strings containing supplementary-plane emojis or symbols.
+- **WHY:** JavaScript .slice(0, maxChars) counts 16-bit code units rather than Unicode scalar values, splitting a 2-unit surrogate pair (U+D800–U+DBFF followed by U+DC00–U+DFFF) whenever the cutoff falls between them and emitting a lone high surrogate that breaks downstream UTF-8 serialization.
+- **PROOF:** ScienceDiscovery GitHub issue #660 reproduced markdown, latex, and structure preview generators on 'a'.repeat(9) + '\\u{1F600}' + 'tail' with maxCharsParam='10' (Node v22.23.2), all three returning invalid UTF-16 ending in 'aaaaaaaaa\\ud83d'. ([source](https://github.com/openJiuwen-ai/sciencediscovery/issues/660))
+
+### `LOC-137` — utf16_surrogate_encoding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER serialize unvalidated LLM completions, binary-adjacent tool outputs, or session histories directly with Python UTF-8 json.dumps().
+- **WHEN:** When forwarding LLM responses, tool output chunks, or long conversation histories in Python into strict UTF-8 JSON HTTP payloads.
+- **WHY:** Python str permits lone surrogate code points (U+D800–U+DFFF) from decoded binary-adjacent text or malformed model tokens, but Python's UTF-8 encoder raises UnicodeEncodeError on surrogates, exhausting retry loops and aborting the entire agent session.
+- **PROOF:** Hermes Agent GitHub issue #5059 (v0.7.0, commit 77a2aad7) documented Ollama-hosted glm-5:cloud, kimi-k2.5:cloud, and Qwen emitting lone surrogates at payload position 45559-45560, crashing json.dumps() across all 3 retries with UnicodeEncodeError: surrogates not allowed. ([source](https://github.com/NousResearch/hermes-agent/issues/5059))
+
+### `LOC-138` — utf16_surrogate_encoding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER write custom stateful UTF-16 decoders or surrogate-repair loops that invoke error handlers without revalidating internal buffer bounds.
+- **WHEN:** When decoding or repairing untrusted UTF-16 inputs containing mismatched surrogates in C/C++, runtimes, or browser engines.
+- **WHY:** If an ill-formed surrogate sequence triggers an error callback and the decoder fails to update its remaining-length bound afterward, subsequent reads overrun the input buffer, causing crashes or process memory disclosure; use audited U+FFFD-replacement primitives like simdutf or JS toWellFormed().
+- **PROOF:** Clausecker and Lemire (arXiv:2601.06349, Software: Practice and Experience 56(12), 2026) cited CPython 3.1 to 3.3's UTF-16 decoder failing to update an internal bound after invoking its error handler on unpaired surrogates, enabling out-of-bounds reads and process memory disclosure. ([source](https://arxiv.org/abs/2601.06349))
+
+### `LOC-139` — filesystem_unicode_normalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compare macOS APFS readdir filenames byte-for-byte against Git index entries without honoring core.precomposeunicode.
+- **WHEN:** When implementing Git status scanners, custom VCS libraries, or worktree watchers on macOS APFS/HFS+ repositories.
+- **WHY:** On macOS, git init enables core.precomposeunicode = true so the Git index stores composed NFC bytes, whereas APFS returns the decomposed NFD bytes written on disk (e.g., 'e' + U+0301). Byte-exact comparison fails to match the two representations, reporting clean committed files as simultaneously deleted and untracked.
+- **PROOF:** Blood issue #5820 (pkg/git on macOS 27.2 arm64, dev 49c5ff1) contrasted git 2.56.1 (clean tree) with pkg/git/status.blood on committed 'nfd-e\\314\\201', which reported the single clean file twice as both 'status D nfd-é' (NFC) and 'status ?? nfd-é' (NFD). ([source](https://github.com/anomalyco/blood/issues/5820))
+
+### `LOC-140` — filesystem_unicode_normalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER key IDE file-explorer status badges, open tabs, or Quick Open lookups by unnormalized macOS filesystem path bytes.
+- **WHEN:** When correlating OS directory listings with Git status output or terminal paths for Hangul or accented filenames on macOS.
+- **WHY:** macOS filesystems preserve NFD decomposed filenames from Finder and apps while Git (with core.precomposeunicode) outputs NFC composed paths. Byte-exact dictionary lookups silently drop status decorations, tab indicators, and link resolution for every NFD-stored non-ASCII file.
+- **PROOF:** Orca GitHub issue #48396 (main at 55d03a652) reproduced 'nfd-한글.md' showing no untracked 'U' badge or color in explorer and editor tabs on macOS while 'nfc-한글.md' worked, noting identical NFD/NFC bugs previously fixed in Quick Open (#41827) and terminal links (#13397). ([source](https://github.com/stablyai/orca/issues/48396))
+
 ### `LOC-059` — interlinear_gloss_notation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use hyphens in an interlinear gloss for grammatical features fused within one source morpheme, and NEVER allow mismatched hyphen counts between source and gloss lines.
 - **WHEN:** Authoring, parsing, or validating linguistic interlinear morphemic glosses in documentation, corpora, or NLP datasets.
 - **WHY:** Under the Leipzig Glossing Rules, hyphens strictly align 1-to-1 with segmentable source morphemes while periods join multiple target gloss elements fused into a single source morpheme; violating hyphen parity or adding trailing dots on abbreviations corrupts morphological segmentation alignment.
 - **PROOF:** Leipzig Glossing Rules cited on Linguistics.SE ('Where this notation comes from and what it means'), contrasting 'am-ō' -> 'love-1P.SING.PRES' and 'çık-mak' -> 'come.out-INF' and flagging non-standard trailing periods like 'plr.'. ([source](https://linguistics.stackexchange.com/questions/28868/where-this-notation-comes-from-and-what-it-means))
 
-### `LOC-002` — bidi_text_rendering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply blanket RTL reversal to an entire Arabic, Urdu, or Persian text run without isolating embedded LTR spans.
-- **WHEN:** Rendering or reversing Arabic, Urdu, or Persian strings containing mathematical expressions, numeric dates, numbers with units, or embedded English—or embedding Arabic inside English.
-- **WHY:** Arabic and Arabic-derived scripts are bidirectional rather than purely RTL: numbers bearing units, numeric dates, formulas, and embedded English run LTR inside the RTL stream, so naive global reversal scrambles values, equations, and cross-script phrases.
-- **PROOF:** Bidirectional embedding rule for Arabic and Arabic-derived scripts (Urdu, Persian) mixing RTL prose with LTR mathematics, numeric dates, unit-bearing numbers, and English. ([source](https://en.wikipedia.org/wiki/Bidirectional_text))
+### `LOC-128` — database_collation_locale (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run pg_upgrade, restore pg_basebackup, or stream physical WAL replication to a standby with a different OS glibc version.
+- **WHEN:** When upgrading PostgreSQL major versions, provisioning physical standbys, or restoring binary backups across different Linux OS or glibc releases.
+- **WHY:** Physical page files persist B-tree sort orders built under the source host's glibc, while the target host evaluates comparisons under a different glibc version. Streaming standbys silently corrupt lookups even while the primary remains healthy, whereas logical dumps rebuild sort order cleanly.
+- **PROOF:** PostgreSQL's Locale_data_changes wiki documents that glibc 2.28 (released 2018-08-01) and cross-OS pg_upgrade, pg_basebackup, or streaming replication silently corrupt B-tree indexes and range partitions on text, varchar, and char columns while the primary stays intact; only logical pg_dump or logical replication avoids the mismatch. ([source](https://wiki.postgresql.org/wiki/Locale_data_changes))
 
-### `LOC-003` — character_encoding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER parse, sanitize, or render every code point in a character encoding as a printable natural-language symbol.
-- **WHEN:** Processing byte or code-point streams in ASCII, ISO/IEC 8859, UTF-8, or UTF-16 text pipelines.
-- **WHY:** Code spaces include control characters and whitespace whose roles are structural or functional outside spoken language; stripping, printing, or misclassifying them as language glyphs breaks framing, delimiters, and layout semantics.
-- **PROOF:** Non-linguistic functional code points (control characters and whitespace) embedded within character sets alongside natural-language symbols. ([source](https://en.wikipedia.org/wiki/Character_encoding))
+### `LOC-134` — bidirectional_text_security (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER approve or merge source code in diff viewers that render Unicode bidirectional controls without explicit Bidi-character warnings or compiler checks.
+- **WHEN:** When reviewing pull requests, comments, or string literals that may embed hidden Unicode bidirectional control characters (CVE-2021-42574).
+- **WHY:** Human-facing code UIs execute the Unicode Bidirectional Algorithm to visually reorder text segments, making active statements appear safely inside comments or strings, whereas compilers parse the sequential byte stream and execute logic that differs from what reviewers saw.
+- **PROOF:** GitHub's October 31, 2021 changelog deployed hidden bidirectional Unicode warnings across file views specifically to counter CVE-2021-42574 (Trojan Source), matching Visual Studio Code highlighting of disguised Bidi control characters. ([source](https://blog.github.com/changelog/2021-10-31-warning-about-bidirectional-unicode-text/))
 
-### `LOC-004` — character_encoding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume application programs or OS APIs encode strings in UTF-8 solely because 99.0% of web sites serve UTF-8.
-- **WHEN:** Passing character data across web frontends, native desktop/mobile applications, and operating-system interfaces.
-- **WHY:** While UTF-8 dominates the World Wide Web, operating systems and application programs widely operate on UTF-16 alongside UTF-8; assuming UTF-8 without explicit encoding checks or transcoding misdecodes multi-byte code points.
-- **PROOF:** Web UTF-8 dominance (99.0% of surveyed websites as of September 2026) versus dual UTF-8/UTF-16 usage in application programs and OS tasks. ([source](https://en.wikipedia.org/wiki/Character_encoding))
-
-### `LOC-010` — search_and_indexing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate unordered classification with collation, or run binary/interpolation search on data not ordered by a consistent collation algorithm.
-- **WHEN:** Implementing fast item lookup, range queries, or absence confirmation on localized lists and catalogs.
-- **WHY:** Classification groups items without ordering the classes, whereas binary search, interpolation search, and boundary/absence checks depend on a total sort-key order (such as the Unicode Collation Algorithm); violating collation order breaks search correctness.
-- **PROOF:** Collation vs. classification prerequisite for binary search and absence confirmation. ([source](https://en.wikipedia.org/wiki/Collation))
-
-### `LOC-011` — turkic_case_folding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply English/ASCII case-folding (i <-> I) to identifiers, keys, or protocol strings under a Turkish or Turkic locale, nor conflate dotted İ/i and dotless I/ı as one letter.
-- **WHEN:** Uppercasing, lowercasing, or case-insensitive matching Latin-script strings when the system or user locale is Turkish or a Turkic language.
-- **WHY:** Unlike English, Turkic alphabets treat dotted İ/i and dotless I/ı as two distinct letters: lowercasing "I" yields "ı" and uppercasing "i" yields "İ", breaking string equality, parser keywords, and round-trip case conversion.
-- **PROOF:** Turkish dotted İ/i and dotless I/ı case-mapping failure (i uppercasing to İ and I lowercasing to ı instead of I/i). ([source](https://en.wikipedia.org/wiki/Dotted_and_dotless_I_in_computing))
-
-### `LOC-012` — unicode_canonical_equivalence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER compare, search, or alphabetize Unicode strings by raw code-point sequence without applying Unicode normalization first.
-- **WHEN:** Comparing, indexing, or sorting text containing combining diacritics (e.g., U+006E + U+0303 vs. U+00F1) or Hangul (precomposed syllable blocks vs. conjoining jamo).
-- **WHY:** Canonically equivalent code-point sequences represent the exact same character in appearance and meaning, yet raw unnormalized byte/code-point comparisons treat decomposed and precomposed forms as distinct strings and fail lookups.
-- **PROOF:** Unicode canonical equivalence failure (U+006E U+0303 vs. U+00F1 and Hangul jamo vs. syllable blocks). ([source](https://en.wikipedia.org/wiki/Unicode_equivalence))
-
-### `LOC-013` — unicode_collation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a collation sort produces a deterministic total order or stable tie-breaking among items sharing identical sort keys.
-- **WHEN:** Sorting localized records, paginating results, or comparing items with equal collation keys.
-- **WHY:** A collation method defines a total order only on sort-key identifiers, yielding merely a total preorder on the underlying items; items mapped to the same sort key have no defined relative order.
-- **PROOF:** Collation total order on sort keys inducing only a total preorder on items. ([source](https://en.wikipedia.org/wiki/Collation))
-
-### `LOC-007` — glyph_rendering (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER misdiagnose missing-font or missing-glyph rendering fallbacks (hex-codepoint blocks or valid ⟨⟩ placeholders) as mojibake or re-transcode the underlying bytes.
-- **WHEN:** Triaging UI or document text displaying hexadecimal code-point boxes or generic replacement characters when the character encoding is already valid.
-- **WHY:** Missing-glyph boxes and fallback ⟨⟩ glyphs result from correct software error handling when a font lacks the required glyph, not from encoding mismatch; re-encoding already valid bytes destroys intact text data.
-- **PROOF:** Missing-glyph rendering fallback (hex blocks / valid ⟨⟩) vs. mojibake encoding corruption. ([source](https://en.wikipedia.org/wiki/Mojibake))
-
-## Tier A — Empirical Failure Modes & Postmortems (40)
+## Tier A — Empirical Failure Modes & Postmortems (42)
 
 ### `LOC-066` — mt_stale_preference_dpo (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER run standard DPO on legacy human post-edits from an older MT model after upgrading to a stronger base model.
@@ -162,6 +168,18 @@
 - **WHEN:** Localizing UI copy for grammatically gendered languages (such as Hebrew or Arabic) across platforms whose strings feed machine translation, text prediction, or spell-checking corpora.
 - **WHY:** Masculine-only UI strings exclude female users in direct interaction and poison the training/reference corpora used by MT, text prediction, and spell-checking, degrading linguistic accuracy across all downstream language technologies.
 - **PROOF:** Gilad Almosnino (Chairman of Hebrew Support Committee at Standards Institution of Israel, Localization Academy Podcast #36) on single-gender UI strings hurting both user inclusivity and downstream MT, text prediction, and spellcheck accuracy. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
+
+### `LOC-123` — database_collation_locale (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume PostgreSQL collation version tracking protects functional indexes, CHECK constraints, or ILIKE queries from OS glibc upgrades.
+- **WHEN:** When upgrading glibc on a Linux host running PostgreSQL with locale-dependent functional indexes, regex character classes, or text CHECK constraints.
+- **WHY:** PostgreSQL tracks version numbers for LC_COLLATE in pg_collation and pg_database, but does NOT version LC_CTYPE, which governs lower(), upper(), ILIKE, and [[:alpha:]]. When glibc reclassifies code points as letters or alters lower() mappings, functional indexes silently miss rows and stored data violates CHECK rules with zero mismatch warnings.
+- **PROOF:** Percona's glibc 2.28 vs 2.34 audit (Case 4) compared the full Unicode catalog across two nodes and showed unversioned LC_CTYPE drift changing lower() outputs and alphabetic classification, breaking lower(login) functional indexes and invalidating historical CHECK constraints forbidding letters without triggering any version warning. ([source](https://www.percona.com/blog/ten-ways-a-glibc-change-can-break-your-postgresql-cluster/))
+
+### `LOC-124` — database_collation_locale (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on REINDEX DATABASE to repair PostgreSQL string-keyed range-partitioned tables after a glibc collation change.
+- **WHEN:** When upgrading glibc beneath PostgreSQL range-partitioned tables whose partition key is a locale-collated text, varchar, char, or citext column.
+- **WHY:** Rows stay physically located in the partition selected by the old glibc sort order at INSERT time, while partition pruning uses the live OS collation to pick which partitions to scan. Because REINDEX only rebuilds indexes inside existing partitions and never moves heap tuples between partitions, pruned queries silently return missing rows and new duplicates route to another partition.
+- **PROOF:** Percona's glibc 2.28-to-2.34 reproduction (Case 7) showed string 'waa000' sorted before boundary 'vz' under glibc 2.28 and after 'vz' under 2.34, causing partition pruning to skip the lower partition and hide existing rows until rows are manually deleted from old partitions and reinserted into the parent table. ([source](https://www.percona.com/blog/ten-ways-a-glibc-change-can-break-your-postgresql-cluster/))
 
 ### `LOC-051` — cross_linguistic_metrics_and_subtitling (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use subtitle reading speed, word counts, or text-length ratios to claim one language is more information-dense or complete than another.
@@ -307,6 +325,30 @@
 - **WHY:** BiDi specialists create orders of magnitude more leverage by catching and fixing structural architectural/design flaws across locales before code freezes than by writing automated checks on top of a broken UI design.
 - **PROOF:** Gilad Almosnino (Localization Academy Podcast #36) on struggling against managers demanding QA automation while his real impact came from driving cross-product architectural and design changes. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
 
+### `LOC-125` — database_collation_locale (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume non-B-tree PostgreSQL indexes (partial, GiST, or BRIN) are immune to or loudly fail under glibc collation upgrades.
+- **WHEN:** When operating PostgreSQL partial indexes with text predicates, GiST text indexes, or BRIN min/max text indexes across an OS glibc upgrade.
+- **WHY:** Partial index predicates evaluate only at write time so stale rows remain indexed after violating the predicate; GiST returns plausible non-zero partial subsets that mask corruption; and wide-range BRIN block-group min/max bounds appear healthy until entire block ranges get pruned away.
+- **PROOF:** In Percona's glibc 2.28-to-2.34 benchmark (Case 5), a partial index WHERE w < 'vz' still returned 19,232 rows when nearly 10,000 violated its own predicate, GiST returned plausible partial subsets instead of zero, and BRIN silently dropped rows across 206 of 2,704 three-letter prefixes (such as 'vfx'). ([source](https://www.percona.com/blog/ten-ways-a-glibc-change-can-break-your-postgresql-cluster/))
+
+### `LOC-126` — database_collation_locale (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave locale-dependent CHECK constraints, STORED generated columns, or materialized views unvalidated after a glibc collation upgrade.
+- **WHEN:** When upgrading glibc on PostgreSQL schemas containing text comparison CHECK constraints, STORED generated columns, or materialized views.
+- **WHY:** PostgreSQL evaluates CHECK constraints only on insert or validation, treats text comparison as immutable in pg_catalog so STORED generated columns persist a one-time value, and snapshots materialized views. None are re-evaluated on restarts, upgrades, or REINDEX, leaving invalid data marked valid.
+- **PROOF:** Percona's glibc audit (Cases 8 and 9) demonstrated that stored rows violating text CHECK constraints stay marked valid until recreated NOT VALID and checked via VALIDATE CONSTRAINT, while STORED generated columns silently diverge from live re-evaluation of the exact same expression. ([source](https://www.percona.com/blog/ten-ways-a-glibc-change-can-break-your-postgresql-cluster/))
+
+### `LOC-127` — database_collation_locale (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow production writes before reindexing UNIQUE or EXCLUDE text indexes after a glibc upgrade, nor assume sequential scans stay invariant.
+- **WHEN:** When resuming PostgreSQL write traffic or executing text range queries after an OS or container glibc upgrade (e.g., glibc 2.28 or 2.34).
+- **WHY:** UNIQUE and EXCLUDE constraints probe B-tree indexes using the new glibc rules and miss existing keys stored under old sort orders, admitting duplicates that then cause REINDEX to fail until manually deleted. Even unindexed sequential scans change row counts when collation equivalence classes shift.
+- **PROOF:** Percona (Cases 2, 6, and A) documented UNIQUE and EXCLUDE constraints admitting conflicting duplicates that subsequently block REINDEX, and showed an unindexed sequential scan for w >= 'wa' AND w < 'wb' dropping from 775 rows under glibc 2.28 to 388 rows under glibc 2.34 (losing 387 'V'-prefixed rows). ([source](https://www.percona.com/blog/ten-ways-a-glibc-change-can-break-your-postgresql-cluster/))
+
+### `LOC-131` — unicode_case_folding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on JS RegExp /i (even with /u), locale-dependent .toUpperCase(), or lossy ASCII folding for Turkish/Azerbaijani identifiers or auth checks.
+- **WHEN:** When matching identifiers, regex patterns, search queries, or authentication keys across English and Turkish/Azerbaijani (tr/az) text.
+- **WHY:** Turkish and Azerbaijani separate dotted i/İ from dotless ı/I, so JS /i regexes fail to equate them even under Unicode mode, tr-TR uppercasing turns ASCII 'file' into 'FİLE', and folding Turkish characters to ASCII collapses distinct lexical words in authentication lookups.
+- **PROOF:** Node v20.15.1 (ICU 74.2) verification showed both /İSTANBUL/i.test('istanbul') and /istanbul/i.test('İSTANBUL') return false even with the u flag, 'file'.toLocaleUpperCase('tr-TR') outputs 'FİLE', and ASCII-folding merges distinct Turkish words 'kır' and 'kir'. ([source](https://yemre.com.tr/en/blog/turkish-i-problem/))
+
 ### `LOC-063` — nmt_beam_search_decoding (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use a fixed-width beam size in left-to-right NMT decoding without score-adaptive candidate pruning.
 - **WHEN:** When decoding left-to-right neural machine translation outputs under latency or compute budgets.
@@ -355,43 +397,13 @@
 - **WHY:** Hasty translators ignore developer context notes and expand single letters as days of the week—turning 'S / M / L' into 'Saturday / Medium / Large' or Chinese 'Sunday / Monday / Large'—which ships nonsensical UI labels.
 - **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on 'S, M, L' (Small, Medium, Large) being translated as 'Saturday, Medium, Large' and Chinese 'Sunday, Monday, Large' despite developer string descriptions. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
 
-### `LOC-017` — date_time_localization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume one rigid timestamp parser can consume email, calendaring, and modern web internet RFC dates interchangeably.
-- **WHEN:** Integrating email headers (RFC 822), iCalendar objects (RFC 2445), and modern JSON/web timestamps (RFC 3339).
-- **WHY:** Even official internet RFCs encode timestamps with incompatible syntax—space-separated month names in RFC 822, compact unhyphenated "T...Z" strings in RFC 2445, and hyphenated ISO dates in RFC 3339—causing single-format parsers to reject valid inputs.
-- **PROOF:** Format divergence across internet standards: RFC 822 ("[day ,] 20 Jun 82 14:01:17"), RFC 2445 ("19960401T235959Z"), and RFC 3339 ("1982-06-20"). ([source](https://en.wikipedia.org/wiki/Date_and_time_notation))
+### `LOC-129` — database_collation_locale (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER upgrade a Linux distribution or container base image over an existing PostgreSQL data directory using libc collations without reindexing.
+- **WHEN:** When upgrading OS packages or container base images beneath an existing PostgreSQL data directory on text, varchar, char, or citext columns.
+- **WHY:** PostgreSQL defaults to OS-provided glibc collations, so keeping the persisted B-tree files across an OS glibc jump desynchronizes on-disk index key order from runtime comparison rules, causing wrong ORDER BY results, missed equality lookups, and duplicate entries unless C, POSIX, or ICU collations are used.
+- **PROOF:** Crunchy Data documented glibc 2.28 transitions across Ubuntu 18.10 (cosmic), RHEL/CentOS 8, and Debian 10 (buster) corrupting indexes on text, varchar, char, and citext columns while databases or columns using C, POSIX, or ICU collations remain unaffected. ([source](https://www.crunchydata.com/blog/glibc-collations-and-data-corruption))
 
-### `LOC-023` — localization_terminology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume target languages share English's terminological distinction between written "translation" and oral or signed "interpretation."
-- **WHEN:** Designing multilingual localization UIs, vendor contracts, or service taxonomy labels across languages.
-- **WHY:** The written-translation versus oral/signed-interpretation split exists in English but not in all languages, so mapping English UI labels one-to-one without disambiguation creates ambiguous or inaccurate target terminology.
-- **PROOF:** Non-universal English lexical boundary between translation and interpretation. ([source](https://en.wikipedia.org/wiki/Translation))
-
-### `LOC-025` — multilingual_tokenization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume code-switching occurs only at sentence or whitespace-separated word boundaries in multilingual speech or text.
-- **WHEN:** Tokenizing, language-identifying, or translating multilingual discourse involving synthetic languages.
-- **WHY:** Multilingual speakers switch codes across sentences, sentence fragments, words, and individual morphemes in synthetic languages while obeying each variety's syntax and phonology, breaking word-level language splitters.
-- **PROOF:** Intra-word morpheme-level code-switching in synthetic languages. ([source](https://en.wikipedia.org/wiki/Code-switching))
-
-### `LOC-026` — numeric_localization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT modify a locale's decimal separator independently without updating its thousands/digit-grouping separator to match.
-- **WHEN:** Configuring custom numeric formatting templates or overriding locale separators in UI and data-export pipelines.
-- **WHY:** The choice of decimal separator directly constrains the valid thousands separator; changing one without the other can assign the same symbol (comma or dot) to both fractional separation and digit grouping, making numbers unreadable.
-- **PROOF:** Coupled dependency between official decimal mark choice and thousands separator selection in digit grouping. ([source](https://en.wikipedia.org/wiki/Decimal_separator))
-
-### `LOC-022` — lexical_false_friends (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER assume a borrowed loanword preserves the full semantic range of its source language when translating back or across languages.
-- **WHEN:** Translating loanwords such as "Angst" or "gymnasium" between German, English, Latin, or Ancient Greek contexts.
-- **WHY:** Loanwords borrowed into a narrow domain shed their broader original senses and evolve separate meanings, turning historical cognates into false friends across academic, psychological, and everyday registers.
-- **PROOF:** Loanword semantic restriction in German Angst ('fear' general vs. English psychological anxiety) and gymnasium (Latin/Ancient Greek 'education' + 'exercise' vs. German academic school vs. English athletic facility). ([source](https://en.wikipedia.org/wiki/False_friend))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (20)
-
-### `LOC-041` — pragmatics_ambiguity (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER attempt to resolve ambiguity by narrowing word-level boundary precision as if you were fixing vagueness.
-- **WHEN:** Messages, specifications, or prompts where multiple distinct interpretations compete because context or a shared interpretive frame is missing.
-- **WHY:** Ambiguity is caused by an undefined frame of meaning rather than fuzzy boundaries; refining thresholds or word precision leaves the competing mental models intact and forces readers to project prior assumptions and imagination.
-- **PROOF:** Ambiguity vs. vagueness epistemic conflation: competing discrete interpretations versus a single fuzzy-bounded concept. ([source](https://en.wikipedia.org/wiki/Ambiguity))
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 
 ### `LOC-056` — toponym_localization (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat recent English exonym changes as purely phonetic corrections toward endonyms while ignoring political regime shifts and diplomatic intermediary languages.
@@ -405,104 +417,14 @@
 - **WHY:** An idiom that is benign in Iberian and most LatAm Spanish can be a vulgar slang double entendre in one country—translating 'find a time' as 'encontrar un hueco' meant 'sexually find a hole' in Chile, sparking 'Google porn' blog backlash.
 - **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on Google Calendar's 'find a time' feature being translated as 'encontrar un hueco' and triggering backlash in Chile. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
 
+### `LOC-141` — cross_script_search_collation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER persist or query macOS-originated Japanese text with SQL LIKE without normalizing both stored strings and search queries to NFC.
+- **WHEN:** When building substring LIKE search over filenames or text ingested from macOS browsers/Finder containing Japanese dakuten or handakuten characters.
+- **WHY:** NFD decomposes voiced and semi-voiced kana such as 'プ' (U+30D7) into base 'フ' (U+30D5) plus combining handakuten U+309A, whereas user keyboard input sends NFC 'プ', causing partial SQL LIKE queries to succeed on non-decomposed prefixes while failing silently on the full term.
+- **PROOF:** A February 2026 Japanese production search postmortem documented SQL LIKE '%サン%' matching NFD-stored '資料サンプル' while LIKE '%サンプル%' and 'プル' returned zero rows because macOS stored 'プ' (U+30D7) decomposed as 'フ' + '゜' (U+30D5 + U+309A). ([source](https://zenn.dev/haru24/articles/nfc_nfd_problem?locale=en))
+
 ### `LOC-055` — pragmatic_focus_translation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER translate sentences solely at the lexical and syntactic surface level while discarding prosodic focus and pragmatic information structure.
 - **WHEN:** Translating between languages that use different grammatical channels (e.g., intonational stress vs. word order) to mark topic and focus.
 - **WHY:** Because languages deploy different toolkits across phonetics, morphology, and syntax, an English distinction carried by spoken stress must be forced into explicit word-order choices in languages like Latin (verb-first vs. subject-first vs. object-first), forcing constant trade-offs between under- and over-specification.
 - **PROOF:** Linguistics.SE analysis of translating English spoken stress ('the dog is chasing the rat') into Latin word-order permutations ('Is there any formally recognised concept of a standard translation?'). ([source](https://linguistics.stackexchange.com/questions/43987/is-there-any-formally-recognised-concept-of-a-standard-translation))
-
-### `LOC-029` — cognitive_linguistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER build localization or cross-cultural UX assumptions on strong linguistic determinism (assuming a user's language blocks them from conceiving categories it lacks).
-- **WHEN:** Designing cross-language conceptual workflows, user education, or cognitive accessibility models across distinct language families.
-- **WHY:** Strong linguistic determinism—that language strictly limits and restricts cognitive categories—is rejected by contemporary linguists; empirical evidence supports only weak linguistic relativity where structures influence perception without obstructing thought.
-- **PROOF:** Post-WWII rejection of strong linguistic determinism in favor of weak linguistic relativity. ([source](https://en.wikipedia.org/wiki/Linguistic_relativity))
-
-### `LOC-031` — cross_cultural_face (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume the English idiom "face" captures the full normative structure of Chinese or Confucian-influenced face obligations.
-- **WHEN:** Interpreting interpersonal leverage, deference, and honor obligations in Chinese, Japanese, Korean, or Vietnamese negotiations.
-- **WHY:** Although English borrowed the term from Chinese, Chinese face operates through complex Confucian rules of morality, authority, and group honor rather than simple personal embarrassment, causing outsiders to misread concessions and refusals.
-- **PROOF:** Lexical borrowing of "face" into English from Chinese versus deeper Confucian social-hierarchy dynamics in China, Japan, Vietnam, and Korea. ([source](https://en.wikipedia.org/wiki/Face_%28sociological_concept%29))
-
-### `LOC-032` — cultural_dimensions_modeling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER project Hofstede's national cultural dimension scores (PDI, IDV, MAS, UAI, LTO, IVR) onto an individual user, customer, or employee.
-- **WHEN:** Personalizing interfaces, evaluating individual behavior, or making management decisions for specific people using Hofstede's six dimensions.
-- **WHY:** Hofstede's dimensions capture aggregate national-level tendencies rather than individual-level preferences; applying country averages to an individual commits the ecological fallacy and ignores within-nation variance.
-- **PROOF:** Scope limit of Hofstede's factor analysis (derived from 1967–1973 IBM employee surveys) measuring national rather than individual cultural preferences. ([source](https://en.wikipedia.org/wiki/Hofstede%27s_cultural_dimensions_theory))
-
-### `LOC-036` — high_low_context_communication (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat the high-context / low-context continuum as an empirically validated predictive law or a purely national label.
-- **WHEN:** Building communication models, localization heuristics, or cultural training programs around high-context vs. low-context classifications.
-- **WHY:** The framework has been criticized as lacking empirical validation and varies across professions, corporations, and online vs. offline settings, so stereotyping people purely by nationality yields brittle mispredictions.
-- **PROOF:** Criticism of the high-context/low-context model for lacking empirical validation, plus its applicability across corporations, professions, and online/offline settings. ([source](https://en.wikipedia.org/wiki/High-context_and_low-context_cultures))
-
-### `LOC-039` — linguistic_historiography (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attribute the "Sapir–Whorf hypothesis" or the "weak vs. strong" dichotomy as formal claims authored by Edward Sapir and Benjamin Lee Whorf.
-- **WHEN:** Grounding localization, anthropology, or cognitive-linguistics specifications in primary scholarship.
-- **WHY:** Neither Sapir nor Whorf stated their relativity principle as a formal hypothesis or used the weak-versus-strong dichotomy; citing retrospective labels as their stated framework misrepresents the primary record.
-- **PROOF:** The "Sapir–Whorf hypothesis" misnomer and retrospective weak/strong split. ([source](https://en.wikipedia.org/wiki/Linguistic_relativity))
-
-### `LOC-042` — pragmatics_ambiguity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat ambiguity as informational uncertainty solvable by probability estimates or raw data alone without defining the shared frame.
-- **WHEN:** Cross-group communication or requirements resolution where participants disagree on what the problem is or what counts as a valid answer.
-- **WHY:** Uncertainty assumes meanings and outcomes are known while likelihoods are unknown, whereas ambiguity means even the problem definition and valid resolution criteria are undefined—more facts without explicit framing just reinforce divergent interpretations.
-- **PROOF:** Ambiguity vs. uncertainty category error: undefined interpretive frame versus known outcomes with unassessed likelihoods. ([source](https://en.wikipedia.org/wiki/Ambiguity))
-
-### `LOC-043` — register_modeling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT model sociolinguistic registers as discrete, cleanly separated buckets isolated from regional or age dialects.
-- **WHEN:** Designing style-transfer systems, discourse classifiers, or multi-register localization pipelines.
-- **WHY:** Registers form a continuous spectrum without sharp boundaries and intersect with user-based variation such as regional and age dialects, causing rigid discrete-bucket schemas to misclassify real-world utterances.
-- **PROOF:** Continuous register spectrum overlapping regional and age dialects. ([source](https://en.wikipedia.org/wiki/Register_%28sociolinguistics%29))
-
-### `LOC-044` — register_terminology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat "register", "field", or "tenor" as standardized, consensus-defined technical primitives across sociolinguistics frameworks.
-- **WHEN:** Reconciling style, genre, diatype, sociolect, or register specifications across different linguistics papers or annotation guides.
-- **WHY:** Scholars hold contradictory definitions of register, field, and tenor—and Crystal and Davy critique the indiscriminate use of "register"—so assuming uniform terminology across sources silently introduces annotation mismatches.
-- **PROOF:** Crystal and Davy critique and contradictory scholarly definitions of register, field, and tenor. ([source](https://en.wikipedia.org/wiki/Register_%28sociolinguistics%29))
-
-### `LOC-045` — sociolinguistic_taxonomy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT enforce a single universal distinction among "jargon", "slang", and "argot" across linguistic taxonomies or localization style guides.
-- **WHEN:** Classifying, tagging, or translating specialized and nonstandard vocabularies across multiple reference sources.
-- **WHY:** Authors interpret these terms inconsistently—some define jargon as secretive like argot, others tie it strictly to professional/technical circles, and others treat all three as synonymous—breaking cross-source tag consistency.
-- **PROOF:** Contradictory scholarly definitions splitting or equating jargon, slang, and argot. ([source](https://en.wikipedia.org/wiki/Jargon))
-
-### `LOC-046` — sociolinguistics_modeling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate plurilingualism (individual multi-language ability) or static lexical borrowing with active code-switching.
-- **WHEN:** Annotating multilingual datasets, modeling user language profiles, or analyzing mixed-language conversations.
-- **WHY:** Plurilingualism measures an individual's capability, whereas code-switching is real-time alternation signaling shared identity, audience alignment, or expressive need—and linguists separate stable word/morpheme borrowing from true syntactic/phonological code-switching.
-- **PROOF:** Code-switching vs. plurilingualism and linguistic borrowing distinction. ([source](https://en.wikipedia.org/wiki/Code-switching))
-
-### `LOC-047` — specialized_terminology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy field-specific jargon—especially terms sharing surface forms with everyday words but carrying narrower, exact definitions—to outgroup audiences without explicit disambiguation.
-- **WHEN:** Technical documentation, cross-functional communication, or localization targeting audiences outside the originating profession, trade, or ingroup.
-- **WHY:** Outgroup readers lack the specialized context and decode familiar terms under their broader colloquial meanings instead of the narrower, exact ingroup definition, producing systematic misinterpretation.
-- **PROOF:** Jargon semantic narrowing vs. colloquial polysemy causing outgroup comprehension failure. ([source](https://en.wikipedia.org/wiki/Jargon))
-
-### `LOC-033` — euphemism_translation (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT translate euphemisms literally or take euphemistic phrasing at surface value in clinical, safety, or sensitive cross-cultural communication.
-- **WHEN:** Localizing, moderating, or triaging speech and text involving disability, sex, bodily functions, pain, violence, illness, death, or profanity.
-- **WHY:** Euphemisms deliberately replace unpleasant or offensive words with mild, neutral, or humorous substitutes to downplay severity; literal translation either misses the actual symptom/harm referent or strips the social buffer and causes acute offense.
-- **PROOF:** Euphemistic substitution masking or softening taboo topics (disability, sex, bodily functions, pain, violence, illness, death). ([source](https://en.wikipedia.org/wiki/Euphemism))
-
-### `LOC-035` — high_low_context_communication (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER take minimalist or indirect verbal responses at literal face value inside high-context cultures, professions, or corporate settings.
-- **WHEN:** Operating in high-context national communities, tightly knit professions, corporate subcultures, or offline relational meetings.
-- **WHY:** High-context communicators pack critical meaning into indirect wording, small behavioral cues, and shared relational history; treating brief or polite surface remarks as literal consent misses active disagreement or hidden constraints.
-- **PROOF:** High-context encoding of substantive meaning in small gestures, relations, and indirect verbal phrasing. ([source](https://en.wikipedia.org/wiki/High-context_and_low-context_cultures))
-
-### `LOC-037` — identity_markers (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT paraphrase, normalize, or swap out a single word or phrasing that operates as a group shibboleth without verifying its insider/outsider signaling role.
-- **WHEN:** Localizing community-identifying copy, cultural passwords, or phrasing tied to group loyalty, segregation, or unreflective moral formulas.
-- **WHY:** Because a shibboleth distinguishes insiders from outsiders via a specific custom, phrasing, or single word, substituting a semantically equivalent synonym erases the loyalty signal or exposes the speaker as an outgroup member.
-- **PROOF:** Shibboleth single-word/phrasing ingroup-outgroup boundary signaling. ([source](https://en.wikipedia.org/wiki/Shibboleth))
-
-### `LOC-038` — lexical_gaps (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT treat a lexical gap (lacuna) as an absolute barrier that renders a source text's meaning untranslatable.
-- **WHEN:** Localizing source concepts or culturally specific words that have no one-to-one target-language equivalent.
-- **WHY:** A lacuna indicates the absence of a single matching word, not impossibility of meaning transfer; translators can compensate via translation procedures so meaning is virtually always conveyed, even if not with exact technical equivalence.
-- **PROOF:** Lexical lacuna compensated via translation procedures without absolute untranslatability. ([source](https://en.wikipedia.org/wiki/Untranslatability))
-
-### `LOC-048` — translation_ideology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT label words "untranslatable" to claim that a language possesses an irreducible "national genius" or unique cultural "soul."
-- **WHEN:** Authoring localization commentary, translation rationales, or cross-cultural product notes on culturally loaded terms.
-- **WHY:** Invoking untranslatability reinforces nationalist essentialism—treating lexical gaps as proof of a distinct cultural essence—which obscures standard translation procedures and exaggerates inter-lingual barriers.
-- **PROOF:** Brian James Baer and Alexandra Jaffe's critique of "untranslatable" national-genius essentialism. ([source](https://en.wikipedia.org/wiki/Untranslatability))

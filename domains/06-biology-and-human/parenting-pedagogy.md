@@ -1,9 +1,9 @@
-# Parenting & Child Development (`95` distilled walls · `6` Diamond S3)
+# Parenting & Child Development (`81` distilled walls · `5` Diamond S3)
 
 > Whole-language failures, learned helplessness, fixed-mindset praise & SIDS  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (21)
 
 ### `PED-073` — idea_litigation_mootness_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT transfer a disabled child to a new school district and agree to a new IEP while an appeal over the prior district's IEP is pending if you require a live appellate ruling on that IEP.
@@ -28,12 +28,6 @@
 - **WHEN:** Designing age-band capacity allocation and pricing when public pre-K programs or competitors target preschool rooms
 - **WHY:** 1:4 infant classrooms systematically lose money under market-clearing tuition and stay solvent only by cross-subsidizing from 1:10 or 1:12 preschool rooms; losing high-ratio preschool capacity leaves the center stranded with structurally unprofitable infant and toddler labor overhead.
 - **PROOF:** NAEYC and U.S. Treasury analyses confirm 1:4 infant classrooms operate at a loss subsidized by 1:10-1:12 preschool rooms; KinderCare Learning Companies FY2025 Form 10-K posted a $(20.1)M operating loss (-0.7% operating margin) on $2.73B revenue with 72%-83% cost of services. ([source](https://analytics.stackrader.com/news/4155))
-
-### `PED-007` — pediatric_forensics_aht (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER infer violent shaking or criminal child abuse solely from the classic SBS triad (retinal hemorrhage, encephalopathy, subdural hematoma).
-- **WHEN:** Pediatric forensic diagnosis and courtroom attribution of abusive head trauma in children under five lacking independent eyewitnesses.
-- **WHY:** The triad can arise from non-abusive mechanisms—including respiratory abnormalities causing hypoxia and brain swelling, naturally occurring retinal hemorrhage, or non-specific intracranial pathology—while independent-witness shaking cases show lower triad rates and retinal hemorrhage odds (78–85% AHT vs. 5% non-AHT) rely on contested methodology.
-- **PROOF:** 2023 evidence-based medicine review of SBS/AHT finding the diagnostic triad insufficient to infer shaking or abuse. ([source](https://en.wikipedia.org/wiki/Shaken_baby_syndrome))
 
 ### `PED-056` — education_research_statistics (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER fit single-level linear or logistic regression models to nested student-within-course datasets expecting a post hoc statistical fix.
@@ -137,19 +131,7 @@
 - **WHY:** Swaddling restricts the infant's arm movement while sharing an adult sleep surface and compounds thermal insulation from caregiver body heat, elevating overheating, entrapment, and suffocation hazards compared to an arms-out safe sleeping bag.
 - **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') explicitly prohibiting wrapping or swaddling during bed sharing and instructing caregivers to use an arms-out safe sleeping bag on cold nights. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
 
-### `PED-005` — infant_sleep_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on infant positioning devices, baby monitors, or room fans as SIDS prevention measures.
-- **WHEN:** Selecting sleep equipment and monitoring gear for infants under one year old.
-- **WHY:** Positioners and monitors fail to reduce SIDS mortality while inducing caregiver complacency, leaving the actual lethal stressors (prone posture, soft bedding, overheating, smoke) unmitigated.
-- **PROOF:** Clinical SIDS evidence reviews explicitly find positioning devices and baby monitors "not shown to be useful" and fan evidence insufficient, unlike supine sleep, firm separate mattresses, pacifiers, breastfeeding, and immunization. ([source](https://en.wikipedia.org/wiki/SIDS))
-
-### `PED-006` — pediatric_diagnostics_aht (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out severe intracranial or ocular trauma in a child under five solely because outward signs of physical trauma are absent.
-- **WHEN:** Pediatric clinical evaluation of children under five presenting with suspected head injury or neurological symptoms.
-- **WHY:** Severe internal brain and eye injuries frequently occur with no outwardly visible signs of trauma, so relying on surface inspection misses life-threatening pathology requiring head CT, eye exam, and skeletal survey.
-- **PROOF:** Pediatric clinical diagnostic protocols ordering head CT, eye exam, and skeletal survey for suspected AHT/SBS without external trauma signs. ([source](https://en.wikipedia.org/wiki/Shaken_baby_syndrome))
-
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (24)
 
 ### `PED-101` — family_neighborhood_and_peer_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER prioritize micro-optimizing inside-the-home parenting tactics over selecting the neighborhood, school, peer group, and community resources available to your child.
@@ -295,67 +277,7 @@
 - **WHY:** Maternal milk production depends on suckling-driven stimulation—the more the baby sucks, the more milk output the mother produces; early formula and bottle feeds reduce direct suckling frequency and undermine breastmilk supply.
 - **PROOF:** Consultant neonatologist Dr. Satyaprakash (Yashoda Hospitals) flagging early formula and bottle reliance as a neonatal feeding trap because maternal milk output scales directly with infant sucking. ([source](https://www.youtube.com/watch?v=Woqwv2AWn-4))
 
-### `PED-009` — assessment_cognitive_load (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume an examinee is immune to stereotype threat simply because they personally reject or disbelieve the stereotype.
-- **WHEN:** Evaluating members of negatively stereotyped groups on difficult, stereotype-relevant assessments.
-- **WHY:** The situational risk of confirming a group stereotype induces working-memory-depleting anxiety even when the examinee does not subscribe to the stereotype.
-- **PROOF:** Stereotype threat activation research demonstrating working-memory impairment independent of personal stereotype endorsement. ([source](https://en.wikipedia.org/wiki/Stereotype_threat))
-
-### `PED-010` — assessment_cognitive_load (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT interpret laboratory stereotype-threat findings as an uncontested primary explanation for real-world racial or gender achievement gaps.
-- **WHEN:** Extrapolating controlled psychology experiments to macro-level demographic achievement disparities.
-- **WHY:** Critics highlight potential publication bias and methodological limits that prevent lab-induced stereotype threat from directly accounting for real-life performance gaps without independent real-world validation.
-- **PROOF:** Methodological critiques of stereotype-threat literature citing publication bias and weak extrapolation to real-life performance gaps. ([source](https://en.wikipedia.org/wiki/Stereotype_threat))
-
-### `PED-012` — assessment_grading_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT declare grade inflation solely on the basis of rising average grades over time.
-- **WHEN:** Auditing institutional GPA or standardized grading increases across cohorts.
-- **WHY:** Higher average grades alone cannot separate grading leniency from genuine improvements in student work; diagnosing grade inflation requires demonstrating that the underlying work quality does not deserve the elevated grade.
-- **PROOF:** Evidentiary definition of grade inflation requiring demonstration that work quality fails to merit the higher grades. ([source](https://en.wikipedia.org/wiki/Grade_inflation))
-
-### `PED-013` — curriculum_pacing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT advance students to new cumulative material on a fixed calendar pace before they reach high mastery (e.g., ~90% accuracy) on prerequisites.
-- **WHEN:** Teaching sequential or prerequisite-dependent subjects within fixed-term schedules.
-- **WHY:** Fixed-pace advancement pushes students forward with unresolved foundational deficits instead of providing targeted remediation and re-testing, causing cumulative failure despite their ability to learn given sufficient time and support.
-- **PROOF:** Mastery learning instructional methodology contrasts fixed-timeframe material coverage against ~90% prerequisite mastery gating paired with individualized support and repeated assessments. ([source](https://en.wikipedia.org/wiki/Mastery_learning))
-
-### `PED-014` — early_literacy_phonics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT teach beginning English readers a strict 1-to-1 letter-to-sound rule across words containing multi-letter graphemes.
-- **WHEN:** Beginning phonics and synthetic-phonics decoding instruction in General American or British English orthography.
-- **WHY:** Letter counts frequently diverge from phoneme counts—e.g., "shape" contains five letters but only three spoken sounds—so assuming single-letter sound mapping breaks phoneme–grapheme blending.
-- **PROOF:** Alphabetic-principle phonics breakdown contrasting "cat" (3 letters, 3 sounds c-a-t) with "shape" (5 letters, 3 sounds sh-a-p). ([source](https://en.wikipedia.org/wiki/Phonics))
-
-### `PED-015` — early_literacy_phonics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply alphabetic phonics directly to non-alphabetic logographic scripts without an alphabetic transcription bridge.
-- **WHEN:** Teaching reading and writing of non-alphabetic writing systems such as Chinese characters.
-- **WHY:** Phonics encodes the alphabetic principle—mapping spoken phonemes to letters or letter groups—so it cannot decode non-alphabetic glyphs directly unless routed through an alphabetic system like pinyin.
-- **PROOF:** Cross-script phonics instructional practice using alphabetic pinyin to teach Chinese characters. ([source](https://en.wikipedia.org/wiki/Phonics))
-
-### `PED-017` — learning_science (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT optimize study or instructional tasks for effortless fluency and easy immediate performance when durable comprehension is the goal.
-- **WHEN:** Structuring practice schedules, study conditions, and instructional difficulty for long-term knowledge retention and transfer.
-- **WHY:** Easy tasks create smooth short-term fluency without demanding effortful cognitive processing, starving the encoding and retrieval mechanisms needed for long-term comprehension and future performance.
-- **PROOF:** Cognitive psychology research on "desirable difficulties" demonstrates that learning conditions yielding slow, effortful initial practice outperform easy tasks on long-term performance and retention. ([source](https://en.wikipedia.org/wiki/Desirable_difficulty))
-
-### `PED-018` — learning_science (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume any arbitrary increase in learning difficulty or friction qualifies as a desirable difficulty that improves retention.
-- **WHEN:** Introducing friction, complexity, or struggle into a curriculum or practice regimen.
-- **WHY:** Non-desirable difficulties impose extra cognitive load and slow progress without triggering productive retrieval or deeper comprehension, yielding worse effort-to-retention outcomes.
-- **PROOF:** Desirable difficulty literature explicitly distinguishes productive effortful conditions from general obstacles, noting only a subset of difficulties enhance learning, comprehension, and future performance. ([source](https://en.wikipedia.org/wiki/Desirable_difficulty))
-
-### `PED-019` — literacy_instruction (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT teach initial English reading via whole-language or balanced-literacy context-cue guessing instead of explicit phonics and phonemic awareness instruction.
-- **WHEN:** Teaching young children to read English during early literacy acquisition.
-- **WHY:** Unlike spoken language, reading English is not a biologically natural process; omitting direct instruction in alphabetic coding, phonemic awareness, phonics, and spelling forces students to guess printed words from context cues, causing persistent decoding failure.
-- **PROOF:** Widespread adoption of whole language across the US, Canada, New Zealand, and the UK in the 1980s–1990s lacked scientific support; researchers including Reid Lyon established reading is not natural, and rejecting whole language/balanced literacy drove the 2010s–2020s "Mississippi Miracle" literacy gains. ([source](https://en.wikipedia.org/wiki/Whole_language))
-
-### `PED-022` — pedagogical_expectations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume that raising teacher expectations alone reliably yields large, statistically significant student performance gains.
-- **WHEN:** Designing school or leadership interventions predicated on expectation-only performance boosts.
-- **WHY:** Although targets may internalize positive labels, subsequent researchers have repeatedly failed to replicate Rosenthal and Jacobson's original finding of a strong, statistically significant Pygmalion effect, making expectation-only interventions unreliable.
-- **PROOF:** Failed social-psychology replications of Robert Rosenthal and Lenore Jacobson's "Pygmalion in the Classroom". ([source](https://en.wikipedia.org/wiki/Pygmalion_effect))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (37)
+## Tier B — Behavioral, Cognitive & Social Mechanics (36)
 
 ### `PED-027` — communication (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT delay telling a child about her birth mother's death past early childhood (ages 4–5).
@@ -572,9 +494,3 @@
 - **WHEN:** When a newly mobile toddler repeatedly requests one more drink, hug, or story or leaves their open bed after lights-out.
 - **WHY:** Engaging in negotiations or occasionally giving in to extra demands rewards stalling behavior and turns bedtime into an escalating power struggle rather than extinguishing boundary-testing.
 - **PROOF:** Little Health Matters doctor in 'Toddler Won't Stay in Bed? Here's What Actually Works' calls toddlers 'bedtime lawyers' and instructs calm, boring walk-backs with identical words and tone. ([source](https://www.youtube.com/watch?v=8QUqtJWuw74))
-
-### `PED-042` — family_systems_parentification (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT classify developmentally appropriate chores as parentification merely because they help the family, relieve parental burden, or are disliked by the child.
-- **WHEN:** Evaluating routine age-graded chores such as a young child fetching items, helping adults cook, or a teenager preparing a family meal.
-- **WHY:** Treating any burdensome or non-preferred family chore as role reversal conflates healthy age-appropriate contribution with clinical parentification whenever a child's task happens to reduce parental workload.
-- **PROOF:** Developmental boundary criteria distinguishing a young child fetching an item/assisting adults or a teenager cooking a meal from true parentification. ([source](https://en.wikipedia.org/wiki/Parentification))

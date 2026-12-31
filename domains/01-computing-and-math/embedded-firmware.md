@@ -1,9 +1,9 @@
-# Embedded Systems, RTOS & IoT (`82` distilled walls · `13` Diamond S3)
+# Embedded Systems, RTOS & IoT (`81` distilled walls · `15` Diamond S3)
 
 > Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `FW-012` — heterogeneous_dram_rowhammer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT bound DRAM Rowhammer threat models on heterogeneous FPGA-CPU servers using CPU-achievable hammering rates or bit-flip counts.
@@ -76,6 +76,18 @@
 - **WHEN:** Locking down SWD/JTAG debug ports in production microcontroller silicon where non-volatile protection bits load into debug control registers at reset.
 - **WHY:** A single precisely timed voltage or EM pulse during the reset-to-main transfer window corrupts the fuse-state load or protection branch, leaving SWD unlocked for the entire power cycle without triggering tamper alarms.
 - **PROOF:** CVE-2020-27211 (Nordic Semiconductor nRF52840) allowed attackers to re-enable locked SWD debug interfaces and dump internal flash via a single voltage or EM glitch during boot-time APPROTECT evaluation. ([source](https://nvd.nist.gov/vuln/detail/CVE-2020-27211))
+
+### `FW-107` — x86_extended_state_tracking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on XGETBV XINUSE flags or XSAVE xstate_bv headers being deterministic across executions or context switches on x86 processors.
+- **WHEN:** Implementing deterministic record-and-replay engines (such as rr), kernel lazy-restore invariants, or cryptographic equality checks using XGETBV/XSAVE state headers
+- **WHY:** On affected Intel CPUs, executing AVX instructions followed by VZEROALL causes XINUSE flags read via XGETBV to fluctuate non-deterministically—accelerating under context switches—which breaks deterministic replay and state-tracking invariants.
+- **PROOF:** google/security-research pocs/cpus/xgetbv/README.md (XGETBV non-determinism between XINUSE=0 and XINUSE=2 under AVX/VZEROALL and context switching) ([source](https://github.com/google/security-research/blob/master/pocs/cpus/xgetbv/README.md))
+
+### `FW-109` — x86_stack_engine_errata (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER encode EVEX-prefixed GPR-to-vector transfers that read RSP with the EVEX.X bit set on AMD Zen 4 processors.
+- **WHEN:** Using EVEX-encoded mixed GPR/vector instructions (vmovq, vpinsrw, vcvtsi2ss) on stack-pointer values after push/pop sequences on Zen 4 cores
+- **WHY:** Stack-engine updates from prior push/pop instructions are not tracked as dependencies when EVEX.X is set, causing instructions such as {evex} vmovq xmm13, rsp to silently load stale stack-pointer values lagging behind the true RSP.
+- **PROOF:** google/security-research pocs/cpus/errata/amd/genoa-evex-rsp/README.md (AMD Zen 4 Family 0x19 Model 0x11 Stepping 0x01 Patch 0xa10113b EVEX.X RSP lag erratum) ([source](https://github.com/google/security-research/blob/master/pocs/cpus/errata/amd/genoa-evex-rsp/README.md))
 
 ### `FW-003` — cross_architecture_leakage_testing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT rely exclusively on hardware-in-the-loop dynamic testing to validate cache side-channel security across diverse or emerging CPU architectures.
@@ -335,31 +347,7 @@
 - **WHY:** ESP32 timer hardware enforces a 16-bit prescaler and 64-bit counter; passing a divider or target count exceeding those register widths silently truncates or overflows the configuration, causing wildly wrong interrupt frequencies.
 - **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") notes each of the ESP32's four timers has a 16-bit prescaler and 64-bit counter on an 80 MHz base clock, warning to verify the divider fits 16 bits and the max count fits 64 bits. ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
 
-### `FW-002` — clocks_and_security (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use computer clock drift as the basis for random number generators without protection against timing observation.
-- **WHEN:** Random number generation on computing systems relying on local oscillator/clock drift.
-- **WHY:** Clock-drift-derived RNGs expose timing behavior that attackers can exploit via timing attacks to compromise unpredictability.
-- **PROOF:** Wikipedia "Clock drift" explicitly notes that random number generators built from computer clock drift can be exploited by timing attacks (no specific CVE or incident is named in the provided excerpt). ([source](https://en.wikipedia.org/wiki/Clock_drift))
-
-### `FW-016` — radiation_effects (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat all radiation-induced single-event effects (SEEs) as non-destructive, recoverable soft errors like single-event upsets (SEUs).
-- **WHEN:** Operating live microelectronic devices (microprocessors, semiconductor memory, or power transistors) exposed to ionizing particles such as ions, electrons, or photons.
-- **WHY:** While an SEU only flips a logic or memory bit via free charge from ionization without permanently damaging functionality, single-event latch-up (SEL), single-event gate rupture (SEGR), and single-event burnout (SEB) permanently damage transistors and circuits.
-- **PROOF:** Physical distinction in semiconductor SEE classification between non-destructive SEU bit flips and permanently destructive SEL, SEGR, and SEB events (no specific hardware incident is named in the source text). ([source](https://en.wikipedia.org/wiki/Single-event_upset))
-
-### `FW-020` — signal_integrity_and_pcb (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume a logic gate's local ground potential remains fixed relative to its input gate voltage during transistor switching.
-- **WHEN:** Fast or simultaneous transistor switching in digital logic circuits.
-- **WHY:** Transistor switching induces ground bounce, causing the gate voltage to appear lower than the local ground potential and driving unstable logic-gate operation.
-- **PROOF:** Ground bounce switching transient phenomenon in transistor logic gates (no specific board failure is named in the source text). ([source](https://en.wikipedia.org/wiki/Ground_bounce))
-
-### `FW-022` — signal_integrity_and_pcb (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT transfer on-chip signal-integrity design assumptions directly to chip-to-chip, PCB, or backplane interconnects.
-- **WHEN:** Engineering signal integrity across electronics packaging levels from internal IC routing to package, PCB, backplane, and inter-system links.
-- **WHY:** The ratio of interconnect flight time to bit period differs substantially between on-chip paths and chip-to-chip connections, requiring different signal-integrity mitigation approaches to avoid bit errors and failure.
-- **PROOF:** Interconnect flight-time versus bit-period scaling difference between internal IC connections and chip-to-chip interconnects (no specific hardware incident is named in the source text). ([source](https://en.wikipedia.org/wiki/Signal_integrity))
-
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (22)
 
 ### `FW-095` — dma_cache_coherency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER call SCB_InvalidateDCache_by_Addr on a Cortex-M7 DMA receive buffer whose start address or byte size is not 32-byte aligned.
@@ -456,6 +444,12 @@
 - **WHEN:** Updating bootloader swap trailers or embedded filesystems on SPI NOR/internal flash during peak radio current or battery droop.
 - **WHY:** Flash sector erasure relies on high-voltage charge pumps; power droop mid-erase leaves floating-gate cells at indeterminate intermediate thresholds (half-erased garbage), corrupting single-sector boot flags and bricking recovery.
 - **PROOF:** NXP LittleFS SPI NOR integration and power-loss resilience documentation requires dual-block copy-on-write metadata pairs and BOR guards because mid-erase power cuts leave SPI NOR sectors half-erased and unmountable. ([source](https://mcuxpresso.nxp.com/mcuxsdk/latest/middleware/littlefs/DESIGN.html))
+
+### `FW-108` — x86_avx512_silicon_errata (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit EVEX-encoded three-operand VMOVLPS or VMOVHPS instructions in compilers or kernels targeting unpatched AMD Zen 4 (Genoa) processors.
+- **WHEN:** Generating AVX-512VL SIMD code via compiler intrinsics or hand-written assembly for AMD Zen 4 server cores
+- **WHY:** Three-operand EVEX VMOVLPS/VMOVHPS sequences (such as merging into distinct XMM destinations like xmm1 and xmm17) non-deterministically corrupt or zero out the destination vector register on affected Genoa steppings.
+- **PROOF:** google/security-research pocs/cpus/errata/amd/genoa-lps-hps/README.md (AMD Zen 4 Family 0x19 Model 0x11 Stepping 0x01 Patch 0xa10113b EVEX VMOVLPS/VMOVHPS erratum) ([source](https://github.com/google/security-research/blob/master/pocs/cpus/errata/amd/genoa-lps-hps/README.md))
 
 ### `FW-061` — sdbusplus_long_inline_lambdas (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER write inline lambdas of 10 or more lines inside Boost.Asio or sdbusplus::asio::connection::async_method_call callbacks instead of named functions with std::bind_front.

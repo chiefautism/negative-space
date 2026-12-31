@@ -1,9 +1,9 @@
-# Poker, Betting & Tail Risk (`86` distilled walls · `15` Diamond S3)
+# Poker, Betting & Tail Risk (`68` distilled walls · `12` Diamond S3)
 
 > Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (10)
 
 ### `RISK-066` — strict_local_martingale_bsde (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume uniqueness of BSDE pricing or quasi-linear PDE viscosity solutions when the driving local martingale lacks a Lyapunov function.
@@ -35,24 +35,6 @@
 - **WHY:** Losers who pay $10 or more from a single sitting can sue in general assumpsit ("money had and received") without even pleading the gambling statute specifically, overcoming technical pleading objections and indirect-recipient variance defenses to claw back full losses.
 - **PROOF:** Zeller v. White (Appellate Court of Illinois, 1903-01-27): Saloon-upstairs poker operator Jacob Zeller suffered an $870 judgment under Illinois Criminal Code § 132 ($10 loss threshold) via general assumpsit pleading, with the appellate court rejecting his failure-to-cite-statute and indirect-loss variance objections. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `RISK-009` — bet_sizing (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT size a sequence of reinvested bets to maximize arithmetic expected wealth instead of maximizing the expected value of the logarithm of wealth.
-- **WHEN:** Sequential capital allocation across repeated gambling or investment rounds.
-- **WHY:** Maximizing the expected value of log-wealth is mathematically equivalent to maximizing the long-term expected geometric growth rate, whereas linear arithmetic expectation ignores geometric compounding dynamics.
-- **PROOF:** John Larry Kelly Jr. (1956, Bell Labs), Kelly criterion for log-wealth maximization. ([source](https://en.wikipedia.org/wiki/Kelly_criterion))
-
-### `RISK-014` — ergodicity_economics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT optimize sequential decisions under uncertainty using ensemble expectation values when the underlying economic process is non-ergodic.
-- **WHEN:** Single-trajectory decision-making or wealth accumulation over time in non-ergodic processes.
-- **WHY:** In a non-ergodic process, the ensemble expectation value of an observable does not equal its time average along a single agent's path, so expectation-value maximization misrepresents actual realized performance over time.
-- **PROOF:** Ergodicity economics non-ergodicity framework (expectation value != time average). ([source](https://en.wikipedia.org/wiki/Ergodicity_economics))
-
-### `RISK-016` — game_theory_and_markov_dynamics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume alternating between two individually negative-EV strategies always produces a negative-EV combined strategy when payoffs are state-dependent.
-- **WHEN:** Combining two losing games where one game's odds depend on current state (e.g., even/odd winnings parity) and the second game resets transitions into favorable states.
-- **WHY:** Naive linear addition of standalone expectations ignores Markov state occupancy; alternating shifts the distribution toward the favorable branch of the state-dependent game, flipping net expectation positive.
-- **PROOF:** Parrondo's paradox (Juan Parrondo, 1996: Game A 50.5%-loss coin + state-parity Game B) ([source](https://en.wikipedia.org/wiki/Parrondo%27s_paradox))
-
 ### `RISK-073` — gambling_credit_draft_unenforceability (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT cash commercial drafts or partnership checks to supply gambling cash or chips expecting judicial collection upon dishonor.
 - **WHEN:** When a gaming-house manager or creditor advances money or chips against checks or drafts (even partnership-drawn drafts payable to "Cash") used for gambling.
@@ -82,66 +64,6 @@
 - **WHEN:** When equipping a private residence with card or dice tables and inviting casual acquaintances or prospective dealers to play even modest stakes ($22).
 - **WHY:** Residential privacy does not bar criminal liability: a single undercover guest asking to shoot dice in a private basement establishes multi-count "common gambler" and "possession of gambling devices" convictions for the host and gambling convictions for participating and watching players.
 - **PROOF:** State v. Coleman, 1 Wn. App. 315, 461 P.2d 351 (Wash. Ct. App. 1969): After hosting a $22 craps game in his private basement for an undercover officer recruited as a construction worker/prospective dealer, Coleman was convicted of 4 counts of being a common gambler (RCW 9.47.010) and 3 counts of possessing gambling devices (RCW 9.47.030), while guests Priest and Goree were convicted of gambling. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `RISK-003` — bankroll_sizing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume repeated fixed-exposure gambling preserves a constant per-session survival probability over unbounded trials.
-- **WHEN:** Multiple-bet sequences under persistent play with finite bankroll and a minimum-stake floor for continuing play.
-- **WHY:** Risk of ruin accumulates monotonically with each additional bet played, driving persistent play toward the stochastic certainty of extinguishing capital below the minimum continuation threshold.
-- **PROOF:** Multi-bet cumulative risk of ruin convergence to gambler's ruin ([source](https://en.wikipedia.org/wiki/Risk_of_ruin))
-
-### `RISK-005` — bankroll_sizing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER raise wager size to a fixed fraction of bankroll after wins while failing to reduce wager size proportionally after losses—even in positive-EV games.
-- **WHEN:** Repeated positive-expected-value (+EV) wagering where bet size ratchets upward as a fixed bankroll fraction on wins without shrinking after drawdowns.
-- **WHY:** Because bet size expands during peaks and remains oversized during losing streaks, drawdowns consume an accelerating share of remaining capital, yielding eventual and inevitable bankruptcy despite positive per-bet EV.
-- **PROOF:** Asymmetric fixed-fraction bankroll ratchet corollary of Gambler's ruin ([source](https://en.wikipedia.org/wiki/Gambler%27s_ruin))
-
-### `RISK-006` — bankroll_sizing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER play a fair (zero-EV) game persistently with finite wealth against an opponent or market with effectively infinite wealth.
-- **WHEN:** Symmetric fair-odds wagering (EV = 0) between a finite-bankroll player and an infinitely capitalized counterparty over unbounded trials.
-- **WHY:** Modeled as an unbiased random walk on the real line with an absorbing barrier only at the finite player's origin (zero), the walk returns to zero with virtual certainty, ruining the finite player.
-- **PROOF:** Christiaan Huygens's Gambler's ruin theorem and 1D random-walk absorption at zero ([source](https://en.wikipedia.org/wiki/Gambler%27s_ruin))
-
-### `RISK-007` — bayesian_decision_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use probability matching (predicting classes at rates p and 1-p) in stationary independent classification or betting tasks when class base rates differ (p != 0.5).
-- **WHEN:** Independent classification or binary prediction with unequal base rates (e.g., 60%/40% class split) and no additional discriminating signal.
-- **WHY:** Randomizing predictions proportional to base rates yields p^2 + (1-p)^2 accuracy (e.g., 0.6^2 + 0.4^2 = 52%) instead of the Bayesian-optimal max(p, 1-p) (60%) achieved by deterministically predicting the majority class.
-- **PROOF:** Probability matching accuracy p^2 + (1-p)^2 vs. Bayesian majority-class optimum max(p, 1-p) ([source](https://en.wikipedia.org/wiki/Probability_matching))
-
-### `RISK-012` — decision_theory_and_arbitrage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER set or accept a collection of betting odds whose implied subjective probabilities violate the mathematical axioms of probability.
-- **WHEN:** Posting prices, odds, or event-probability beliefs across exhaustive/mutually exclusive outcomes in a betting or prediction market.
-- **WHY:** Any incoherence with probability axioms lets a counterparty assemble a Dutch book—a portfolio of bets at your quoted odds that guarantees you a strict financial loss under every possible event outcome.
-- **PROOF:** Dutch book argument / Bayesian coherence theorem (Bruno de Finetti; Frank P. Ramsey) ([source](https://en.wikipedia.org/wiki/Dutch_book_arguments))
-
-### `RISK-013` — decision_theory_and_arbitrage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER act on wager or trade preferences that violate the von Neumann-Morgenstern (VNM) axioms of rational choice.
-- **WHEN:** Sequential or simultaneous choice under uncertainty where preference orderings fail VNM axioms (such as transitivity or independence).
-- **WHY:** Incoherent preferences allow an adversary to construct a money pump—a cycle of trades the agent willingly accepts that deterministically drains wealth for zero net reward.
-- **PROOF:** Savage / von Neumann-Morgenstern rational-choice money-pump Dutch book theorem ([source](https://en.wikipedia.org/wiki/Dutch_book_arguments))
-
-### `RISK-018` — probability_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat a random variable's expected value as a guaranteed long-run sample average unless the expectation is finite and trials are independent repetitions of the same experiment.
-- **WHEN:** Applying expected-value averages to distributions with infinite/undefined first moments or to dependent, non-identical trials.
-- **WHY:** By the Law of Large Numbers, the Lebesgue integral (first moment) converges to the long-run sample average only provided the expected value is finite and drawn from independent repetitions of the same random experiment.
-- **PROOF:** Formal Expected Value theorem (Lebesgue integral / Law of Large Numbers finiteness condition). ([source](https://en.wikipedia.org/wiki/Expected_value))
-
-### `RISK-020` — sports_betting_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate bookmaker overround (o) with bookmaker vigorish (v) when computing the house fee or break-even hurdle on a wagering market.
-- **WHEN:** Whenever converting total implied probabilities exceeding 100% (overround o) into the bookmaker's expected percentage profit on total stakes (vigorish v).
-- **WHY:** Overround measures excess implied probability above 100% while vigorish is v = o / (1 + o) (and o = v / (1 - v)); treating them as identical distorts edge, margin, and fair-odds calculations by o^2 / (1 + o).
-- **PROOF:** Vigorish-to-overround identity v = o / (1 + o), where a 20% overround yields 16.66% vigorish ([source](https://en.wikipedia.org/wiki/Vigorish))
-
-### `RISK-024` — tail_risk (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat the probabilities of consequential rare outlier events as scientifically computable.
-- **WHEN:** Risk modeling in history, economics, science, or technology exposed to extreme, outside-expectation events.
-- **WHY:** Because of the mathematical nature of very small probabilities, scientific estimation methods cannot compute reliable occurrence probabilities for rare consequential events, even though those extreme outliers collectively dominate regular occurrences.
-- **PROOF:** Nassim Nicholas Taleb's Black Swan theory (2001/2010) and monograph 'Silent Risk'. ([source](https://en.wikipedia.org/wiki/Black_swan_theory))
-
-### `RISK-025` — tail_risk (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT model empirical processes in economics, political science, physics, or earth sciences with normal or exponential distributions when their tails decay as power laws or log-normals.
-- **WHEN:** Estimating tail probabilities, skewness, or kurtosis in empirical domains governed by slowly decaying distributions.
-- **WHY:** Fat-tailed distributions exhibit vastly larger skewness or kurtosis than normal or exponential distributions because of slow tail decay (e.g., power-law or log-normal), causing thin-tailed models to mischaracterize extreme tail behavior.
-- **PROOF:** Fat-tailed distribution characterization (power-law and log-normal empirical tail decay across physics, earth sciences, economics, and political science). ([source](https://en.wikipedia.org/wiki/Fat-tailed_distribution))
 
 ## Tier A — Empirical Failure Modes & Postmortems (51)
 
@@ -451,7 +373,7 @@
 - **WHY:** While betting the flop with two cards to come retains enough equity to happily call off a check-raise all-in, betting the turn with only one card left invites check-raise jams from vulnerable pairs and draws, forcing you to fold substantial equity because you lack pot odds to call.
 - **PROOF:** Jonathan Little breaking down Charlie Carrel's turn check-back with Q8c on 9c-4c-3h-7s ("INSANE READ By Charlie Carrel!!!!!"), contrasting profitable flop betting against folding equity to a turn check-raise jam. ([source](https://www.youtube.com/watch?v=UiIsCD60qG4))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (12)
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `RISK-097` — asymmetric_session_quitting (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER cut winning cash-game sessions short to lock in a fixed profit target while staying longer in losing sessions to recoup losses.
@@ -494,33 +416,3 @@
 - **WHEN:** When you reach the river with a clear bluff-shove candidate where checking feels close enough to rationalize avoiding stack risk.
 - **WHY:** Choosing emotional comfort over risking your stack surrenders immediate bluff EV and builds a recurring under-bluffing pattern on rivers, which observant opponents exploit by folding far more often to your river shoves.
 - **PROOF:** Phil Galfond ("Why Comfort is Your Biggest Poker Enemy") explaining how competent players justify checking instead of bluff-shoving the river out of discomfort rather than outright fear, creating exploitable tendencies. ([source](https://www.youtube.com/watch?v=QmxPBfKWrvU))
-
-### `RISK-028` — ambiguity_aversion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT choose a prospect with lower utility solely because its risk probabilities are transparent and calculable over an ambiguous alternative with unknown probabilities.
-- **WHEN:** Comparing choices with known, quantifiable odds against alternatives with unknown, incalculable likelihoods.
-- **WHY:** Ambiguity aversion drives decision-makers to systematically overweight probability transparency, causing them to reject unknown-risk alternatives that likely produce greater utility.
-- **PROOF:** Daniel Ellsberg's 1961 paper 'Risk, Ambiguity, and the Savage Axioms' (building on John Maynard Keynes, 1921). ([source](https://en.wikipedia.org/wiki/Ellsberg_paradox))
-
-### `RISK-034` — decision_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use subjective expected utility theory (Savage axioms) to predict human choices across known-risk versus ambiguous-risk prospects.
-- **WHEN:** Behavioral modeling or mechanism design where agents choose between quantifiable risks and unknown, incalculable risks.
-- **WHY:** Observed human ambiguity aversion produces choice reversals directly inconsistent with Savage's subjective expected utility axioms whenever transparent likelihoods compete against unquantified uncertainty.
-- **PROOF:** Ellsberg paradox (Ellsberg 1961; Keynes 1921). ([source](https://en.wikipedia.org/wiki/Ellsberg_paradox))
-
-### `RISK-035` — expected_utility_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume human choice preferences remain invariant when two lotteries are altered by equal proportions, especially under immediate decision pressure.
-- **WHEN:** Evaluating or predicting immediate human choices across lottery pairs scaled or shifted by equal proportions.
-- **WHY:** Human decision-makers rarely maintain consistent rationality when required to decide immediately, systematically violating the independence axiom of expected utility theory and reversing predicted lottery rankings.
-- **PROOF:** Maurice Allais's 1953 choice problem (Allais paradox). ([source](https://en.wikipedia.org/wiki/Allais_paradox))
-
-### `RISK-040` — sports_analytics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume a large, universal 'hot hand' performance boost across all athletes or across dynamic variable-location plays like live basketball field goals.
-- **WHEN:** Sizing sports bets or evaluating athlete streaks in variable-context play versus fixed-location tasks.
-- **WHY:** Statistical studies show conflicting evidence for the hot hand; even where detected, it appears in only a small subset of players, exhibits a small effect size, and may apply strictly to identical-location sequences (free throws, three-point contests) rather than field goals.
-- **PROOF:** Basketball hot-hand statistical studies (contrasting free throws/three-point contests with general field goals). ([source](https://en.wikipedia.org/wiki/Hot_hand))
-
-### `RISK-041` — tail_risk (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT define or model a Black Swan event as an objective, observer-invariant property across all participants.
-- **WHEN:** Assessing surprise risk or adversarial threats involving asymmetric information between planners and targets.
-- **WHY:** Black Swan status is strictly observer-relative ('in the eye of the beholder'): an event that is an unforeseeable catastrophic shock to outside observers can be fully anticipated and engineered by insiders or perpetrators.
-- **PROOF:** Nassim Nicholas Taleb's 9/11 attacks analysis (Black Swan for targets and observers, not for its planners and perpetrators). ([source](https://en.wikipedia.org/wiki/Black_swan_theory))

@@ -1,9 +1,9 @@
-# Food Safety, Agriculture & Ecology (`147` distilled walls · `13` Diamond S3)
+# Food Safety, Agriculture & Ecology (`138` distilled walls · `11` Diamond S3)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
 
 ### `AGRI-021` — raw_dairy_pathogen_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat a 60-day or 3+ month aging period for raw-milk cheddar as a pathogen kill step capable of eliminating Listeria monocytogenes.
@@ -52,12 +52,6 @@
 - **WHEN:** Siting a residential or commercial freezer in an unheated outbuilding, basement, or garage exposed to ambient air below 10°C (50°F).
 - **WHY:** Cold ambient air thickens compressor oil, increasing viscosity until the compressor lubricates poorly, loses cooling capacity, or suffers mechanical damage—threatening internal freezer temperatures.
 - **PROOF:** "How long can I store a food in the pantry, refrigerator, or freezer?" warns: 'if the environmental temperature drops below 10°C (50°F), oil might be too viscous and work less well or damage the compressor [7], so please refer to the operating manual before deciding on an unheated garage.' ([source](https://cooking.stackexchange.com/a/21069))
-
-### `AGRI-026` — thermal_food_safety (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT shave small margins off target cooking temperatures assuming linear pathogen reduction.
-- **WHEN:** Thermal cooking or pasteurization of potentially hazardous foods near minimum kill-step temperatures.
-- **WHY:** Because microbial thermal death scales logarithmically with temperature, even a small drop in cooking temperature leaves orders-of-magnitude more viable bacterial cells surviving in the finished food.
-- **PROOF:** Wikipedia (Danger zone (food safety)): "A logarithmic relationship exists between microbial cell death and temperature, so a small decrease of cooking temperature can result in considerable numbers of cells surviving the process." ([source](https://en.wikipedia.org/wiki/Danger_zone_%28food_safety%29))
 
 ### `AGRI-004` — cold-chain-storage (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT apply 0°F (-18°C) freezer storage-life tables or indefinite-safety assumptions to one-star (-6°C) freezers or no-frost units with >3°C (5°F) defrost swings.
@@ -323,31 +317,7 @@
 - **WHY:** While roughly 70% of crops tolerate ~7.0 pH, acid-loving species like blueberries require pH 4.5–5.0; forcing both onto one reservoir locks out nutrients for either the outlier or the rest of the garden, requiring outlier species to be excluded.
 - **PROOF:** Humble Growth Hydroponics ("Hydroponics 101") advising growers to list every plant's target pH before planting and cut out outlier crops like blueberries (4.5–5.0 pH) from shared towers. ([source](https://www.youtube.com/watch?v=0EklopLQqyk))
 
-### `AGRI-015` — food_web_ecology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT increase top predator abundance expecting every lower trophic level in the food web to expand or remain unaffected.
-- **WHEN:** Multi-level top-down aquatic or terrestrial food webs (e.g., 4-level lake trophic chains).
-- **WHY:** Top-down trophic cascades invert signs across alternating levels (N suppresses N-1, releasing N-2, which suppresses N-3), so stocking top predators unexpectedly depletes primary producers two steps below the intermediate prey.
-- **PROOF:** Increasing large piscivorous fish in a lake reduces smaller planktivorous fish, which increases zooplankton abundance and in turn drives phytoplankton biomass down. ([source](https://en.wikipedia.org/wiki/Trophic_cascade))
-
-### `AGRI-016` — food_web_ecology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attempt to expand higher trophic-level populations solely via predator manipulation when the ecosystem is bottom-up nutrient limited.
-- **WHEN:** Nutrient-limited ecosystems where energy flow is constrained at the photosynthetic primary-producer base.
-- **WHY:** Because nutrient supply caps primary-producer biomass and energy fixation, higher trophic levels cannot sustainably grow beyond the resource ceiling regardless of top-down predator adjustments.
-- **PROOF:** In a bottom-up trophic cascade, primary producer populations (plants and phytoplankton) are governed by nutrient availability, which strictly controls energy increases or decreases across all higher trophic levels. ([source](https://en.wikipedia.org/wiki/Trophic_cascade))
-
-### `AGRI-024` — thermal_food_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on >85 °C heating (toxin-inactivation temperatures) to eliminate Clostridium botulinum spores when preserving food.
-- **WHEN:** Canning or thermally processing foods contaminated with soil/water-borne Group I C. botulinum spores (or relying on sub-120 °C pasteurization for Group II spores in complex food matrices).
-- **WHY:** Heating above 85 °C for >5 minutes denatures preformed botulinum toxin but leaves bacterial spores intact (Group I requires 121 °C for 3 min or 120 °C moist autoclave heat for ≥15 min; even milder Group II treatments of 80–90 °C may fail in some foods), allowing surviving spores to germinate and produce fresh toxin after sealing.
-- **PROOF:** Wikipedia (Botulism): "The toxin, though not the spores, is destroyed by heating it to more than 85 °C (185 °F) for longer than five minutes. The clostridial spores can be destroyed in an autoclave with moist heat (120°C/ 250°F for at least 15 minutes) or dry heat (160°C/ 320°F for 2 hours) or by irradiation. The spores of group I strains are inactivated by heating at 121°C (250°F) for 3 minutes during commercial canning." ([source](https://en.wikipedia.org/wiki/Botulism))
-
-### `AGRI-013` — food_microbiology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT store unsterilized foods containing soil- or water-derived C. botulinum spores in low-oxygen (anaerobic) environments within growth temperatures.
-- **WHEN:** Packaging or preserving foods (such as canned goods or oil-immersed/sealed items) that have not undergone spore-destroying sterilization or acidification.
-- **WHY:** Because C. botulinum spores are ubiquitous in soil and water and survive normal cooking, sealing them into an anaerobic microenvironment at permissive temperatures triggers germination and synthesis of lethal botulinum neurotoxin.
-- **PROOF:** Wikipedia (Botulism): "The bacterial spores that cause it are common in both soil and water and are very resistant. They produce the botulinum toxin when exposed to low oxygen levels and certain temperatures." ([source](https://en.wikipedia.org/wiki/Botulism))
-
-## Tier A — Empirical Failure Modes & Postmortems (86)
+## Tier A — Empirical Failure Modes & Postmortems (82)
 
 ### `AGRI-097` — detritivore_bed_management (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT spare dense millipede populations in greenhouse or emergent seedling beds on the assumption that detritivores only eat dead matter.
@@ -366,12 +336,6 @@
 - **WHEN:** Applying organic or biological pest control to potted or garden plants with visible ant trails running to aphid colonies.
 - **WHY:** Mutualistic ants actively farm aphids for honeydew and replenish colonies wiped off stems or leaves, rendering foliar-only aphid eradication futile until the ant nest itself is destroyed.
 - **PROOF:** Gardening.SE #4166 ("Ants and aphids - which should I fight first"): distinct ant trails up an aphid-infested pot plant indicate ant farming, where tackling aphids first fails because ants immediately replace the lost aphids. ([source](https://gardening.stackexchange.com/questions/4166/ants-and-aphids-which-should-i-fight-first))
-
-### `AGRI-046` — invasive_species_monitoring (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT extrapolate landscape-wide invasive species acreage or budget priorities from casual or roadside visual density.
-- **WHEN:** Estimating spread rates and prioritizing control budgets for edge-preferring invasive plants alongside interior-invading species.
-- **WHY:** Species that prefer high-sun edge habitats cluster visibly along roadsides, creating sampling bias that inflates perceived spread (a 60x gap between 2,500 and 150,000 acres/year) and misallocates control funds away from more damaging interior invaders.
-- **PROOF:** USDA (2009) estimated kudzu spread at up to 150,000 acres/year versus USFS (2015) at 2,500 acres/year; proponents of the lower figure show kudzu's preference for high-sun edge habitats (wooded roadsides) makes it look far more numerous to casual observers than greater threats like Asian privet and invasive roses. ([source](https://en.wikipedia.org/wiki/Kudzu_in_the_United_States))
 
 ### `AGRI-039` — fermentation_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT equate the absence of Clostridium botulinum conditions with overall safety in ambient-temperature food ferments.
@@ -846,24 +810,6 @@
 - **WHEN:** Keeping an uncovered clear mason jar Kratky showcase in a kitchen or living space where roots remain visible.
 - **WHY:** Because clear glass admits light into the nutrient solution, slow crops sit long enough for algae to establish and overtake the jar, whereas fast-turnaround leafy greens and herbs mature and finish before algae gets an opportunity to bloom.
 - **PROOF:** Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') advises that if you want a clear kitchen showcase jar to see the roots, you should grow fast-maturing leafy greens and herbs that outpace algae, reserving 5-gallon buckets or opaque tubs for anything bigger. ([source](https://www.youtube.com/watch?v=UBPCGwkyUZ8))
-
-### `AGRI-031` — crop_genetics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT replace one globally dominant clonal cultivar with another single resistant cultivar as a permanent fix to a monoculture epidemic.
-- **WHEN:** Post-epidemic cultivar replacement in commercial perennial crops (e.g., Gros Michel -> Cavendish bananas).
-- **WHY:** Replacing one uniform cultivar with another preserves homogeneous selection pressure; fungal pathogens evolve new virulent strains (such as TR4) that overcome the replacement cultivar's resistance and recreate the same global wipeout exposure.
-- **PROOF:** After 1950s Panama disease nearly wiped out the dominant Gros Michel banana, producers switched to the resistant Cavendish cultivar; since the 2010s, the Tropical Race 4 (TR4) strain has emerged to threaten global Cavendish production. ([source](https://en.wikipedia.org/wiki/Panama_disease))
-
-### `AGRI-035` — famine_policy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT condition emergency famine or workhouse relief on recipients owning no more than a tiny land threshold (such as one-quarter acre).
-- **WHEN:** Subsistence crises where smallholder households hold plots too small or blighted to survive without public aid.
-- **WHY:** Starving smallholders must sell or surrender their land to cross the eligibility threshold for survival aid, converting temporary famine relief into permanent land dispossession and mass evictions.
-- **PROOF:** A relief provision forbade access to workhouse aid for anyone possessing more than one-quarter acre of land, forcing households to sell or surrender their land and indirectly causing the eviction of tens of thousands of households. ([source](https://en.wikipedia.org/wiki/Great_Famine_%28Ireland%29))
-
-### `AGRI-048` — plant_pathology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on fungicides to treat or contain Panama disease (Fusarium wilt) in banana plantations.
-- **WHEN:** Once Fusarium oxysporum f. sp. cubense enters banana (Musa spp.) cultivation areas.
-- **WHY:** The fungal pathogen possesses innate resistance to fungicides, so chemical treatment fails to stop plant wilting and wastes time while soil-borne contamination spreads unless strict phytosanitary quarantine is enforced.
-- **PROOF:** Panama disease (Fusarium oxysporum f. sp. cubense) is resistant to fungicides, limiting effective control strictly to phytosanitary measures. ([source](https://en.wikipedia.org/wiki/Panama_disease))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 

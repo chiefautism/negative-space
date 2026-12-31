@@ -1,9 +1,9 @@
-# Oil & Gas, Offshore & Pipelines (`88` distilled walls · `25` Diamond S3)
+# Oil & Gas, Offshore & Pipelines (`69` distilled walls · `21` Diamond S3)
 
 > Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
 
 ### `OIL-001` — blowout_preventer_mechanics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume a closed-in drill pipe stays straight and centered inside a subsea Blowout Preventer (BOP) when high internal-to-external differential pressure develops, nor assume standard blind shear rams can sever pipe under those conditions.
@@ -124,18 +124,6 @@
 - **WHEN:** When displacing heavy drilling mud and viscous lost-circulation-material (LCM) spacers across a closed subsea annular preventer during negative-pressure testing.
 - **WHY:** Under-displacing viscous spacer fluid pushes gelling material up into the narrow kill line, plugging it so formation pressure cannot reach the surface kill gauge. Operators mistake 0 psi and zero flow on the plugged kill line for a sealed barrier while 1,500 psig on the open drill pipe signals active reservoir communication.
 - **PROOF:** CSB Deepwater Horizon BOP Failure Analysis (June 2, 2014, pp. 4-5, 14): 65 bbls of dense spacer under-displaced ~1,500 ft below the BOP and ~600 ft into the kill line gelled and blocked ~800 psi surface kill-line indication while drill-pipe pressure read 1,500 psig instead of 0 psig; ignoring BOP transducers masked the live kick. ([source](https://www.csb.gov/assets/1/20/appendix_2_a__deepwater_horizon_blowout_preventer_failure_analysis1.pdf?15262))
-
-### `OIL-013` — sour_service_metallurgy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume ambient or sub-ambient operating temperatures protect wet H2S steel equipment from sulfide stress cracking.
-- **WHEN:** Susceptible steels in wet H2S environments operating at or slightly below ambient temperature.
-- **WHY:** Because sulfide stress cracking is a form of hydrogen embrittlement rather than an elevated-temperature mechanism, alloys are most susceptible to cracking at or slightly below ambient temperature.
-- **PROOF:** Maximum susceptibility of Sulfide stress cracking (SSC) at or slightly below ambient temperature. ([source](https://en.wikipedia.org/wiki/Sulfide_stress_cracking))
-
-### `OIL-016` — stress_corrosion_cracking (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss trace concentrations of active chemical species as benign to stressed alloys, and DO NOT extrapolate pure-metal corrosion immunity to alloyed equipment.
-- **WHEN:** Alloyed chemical process equipment operating under tensile stress at elevated temperature in the presence of small concentrations of environment-specific active chemicals.
-- **WHY:** SCC is highly chemically specific and disproportionately attacks alloys rather than pure metals; even very small concentrations of specific active chemicals initiate rapid, unexpected catastrophic cracking under tensile load.
-- **PROOF:** Chemical-specificity and trace-concentration Stress Corrosion Cracking (SCC) vulnerability of alloys relative to pure metals. ([source](https://en.wikipedia.org/wiki/Stress_corrosion_cracking))
 
 ### `OIL-032` — opa_moratorium_economic_loss (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on Oil Pollution Act (OPA) strict liability to recover offshore economic losses caused by a post-spill federal drilling moratorium.
@@ -389,67 +377,13 @@
 - **WHY:** Decoupled permits hide an open-ended blind-flanged PSV port from control-room operators restarting a backup pump, causing instant hydrocarbon blowdown; simultaneously, placing firewater pumps in manual mode for divers disables automatic deluge when blast damage blocks physical access to the pump room.
 - **PROOF:** IChemE Loss Prevention Bulletin 261 (June 2018, Piper Alpha, pp. 25-26): Pump A overhaul and PSV removal used separate unlinked permits; operators restarted Pump A into a hand-tight blind flange when Pump B tripped, and diesel firewater pumps switched to manual for divers could not be reached after the explosion, leaving deluge inoperable amid corroded/blocked nozzles. ([source](https://www.icheme.org/media/1988/lpb261_pg25.pdf))
 
-### `OIL-007` — pipeline_hydraulic_transients (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT close pipeline discharge-end valves rapidly under significant fluid flow without surge-damping protection (accumulators, expansion tanks, surge tanks, or blowoff valves).
-- **WHEN:** Flowing liquid (or gas) pipelines operating at significant velocity where an end-of-line valve shuts suddenly or forces an abrupt change in fluid direction.
-- **WHY:** Rapidly arresting fluid momentum converts kinetic energy into a high-amplitude pressure wave (estimated via the Zhukovsky/Joukowsky equation) that propagates along the pipe, exceeding structural wall ratings and causing severe vibration, rupture, or collapse.
-- **PROOF:** Hydraulic shock (water hammer / fluid hammer) causing severe vibration, pipe rupture, and pipe collapse. ([source](https://en.wikipedia.org/wiki/Hydraulic_shock))
-
-### `OIL-009` — pipelines_and_process_equipment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow moisture ingress or water-absorbing insulation to remain unsealed on carbon or low-alloy steel process equipment operating between 10 and 350 °F (-12 and 177 °C).
-- **WHEN:** Insulated carbon or low-alloy steel refinery/process equipment at 10-350 °F (-12 to 177 °C) where water can be absorbed or collected alongside oxygen.
-- **WHY:** Water absorbed by or trapped in the insulation contacts the steel surface together with oxygen, driving severe localized external corrosion beneath the insulation.
-- **PROOF:** Corrosion under insulation (CUI) in carbon and low-alloy steels. ([source](https://en.wikipedia.org/wiki/Corrosion_under_insulation))
-
-### `OIL-010` — pipelines_and_process_equipment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume austenitic stainless steels or duplex stainless steels are immune to corrosion under insulation when operated between 140 and 400 °F (60 and 204 °C).
-- **WHEN:** Insulated austenitic stainless steel or duplex stainless steel equipment operating at 140-400 °F (60-204 °C) with moisture and oxygen access.
-- **WHY:** Water collected in the insulation exposes the underlying alloy surface to aqueous oxygen-driven corrosion, producing severe localized external attack (CUI).
-- **PROOF:** Corrosion under insulation (CUI) in austenitic and duplex stainless steels. ([source](https://en.wikipedia.org/wiki/Corrosion_under_insulation))
-
-### `OIL-011` — sour_gas_and_h2s_cracking (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expose stressed piping or equipment carrying H2S sour gas to water without sulfide-stress-cracking (SSC) mitigation.
-- **WHEN:** Piping, wellheads, and gas-handling equipment transporting H2S-containing natural gas (from ppm levels up to tens of percent or 90% H2S) in the presence of liquid water or moisture.
-- **WHY:** Hydrogen sulfide reacts in the presence of water to induce sulfide stress cracking (SSC) in stressed metallic piping and equipment alongside extreme H2S toxicity, causing structural failure.
-- **PROOF:** Sulfide stress cracking (SSC) of sour-gas piping and process equipment in the presence of water. ([source](https://en.wikipedia.org/wiki/Sour_gas))
-
-### `OIL-014` — sour_service_metallurgy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER operate susceptible carbon steel alloys at high temperature and high hydrogen partial pressure, or evaluate that regime using wet-H2S atomic-hydrogen corrosion criteria.
-- **WHEN:** Carbon steel alloys exposed to high temperature and high hydrogen partial pressure.
-- **WHY:** Unlike SSC, High Temperature Hydrogen Attack (HTHA) does not require corrosion-derived atomic hydrogen; hydrogen diffuses into carbon steel and reacts with alloy carbon to form methane, creating internal pressure buildup in metal lattice voids that causes embrittlement and cracking.
-- **PROOF:** High Temperature Hydrogen Attack (HTHA) decarburization and methane void-pressure embrittlement in carbon steel. ([source](https://en.wikipedia.org/wiki/Sulfide_stress_cracking))
-
-### `OIL-015` — stress_corrosion_cracking (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT place cold-worked, assembly-stressed, or crevice-loaded ductile metal alloys into elevated-temperature SCC-susceptible chemical service without annealing or surface stress-relief treatment.
-- **WHEN:** Ductile metal alloys retaining residual tensile stresses from fabrication (e.g., cold working), assembly constraints, or crevice loads when operated at elevated temperature in specific corrosive environments.
-- **WHY:** Unrelieved tensile stresses concentrate at crevices or fabrication defects and drive rapid crack propagation once exposed to an SCC-active medium, triggering sudden brittle-like rupture of normally ductile equipment unless relieved by annealing or surface treatments.
-- **PROOF:** Residual-stress and crevice-load Stress Corrosion Cracking (SCC) causing premature failure of chemical process equipment. ([source](https://en.wikipedia.org/wiki/Stress_corrosion_cracking))
-
-### `OIL-017` — tank_pool_fire_hazards (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow firefighters or bystanders to remain within range of an open-top storage tank fire burning multi-boiling-point hydrocarbons (crude oil, kerosene, diesel) above a water bottom.
-- **WHEN:** Open-top tank pool fires involving liquid fuel mixtures of diverse-boiling-point chemical species (crude oil, kerosene, some diesel oils) resting over an underlying layer of water.
-- **WHY:** Heat conducted downward through the multi-component fuel eventually superheats and flashes the underlying water layer to steam, triggering an unpredictable, sudden boilover that violently expels burning fuel outward and escalates fire intensity.
-- **PROOF:** Industrial boilover phenomenon causing sudden violent expulsion of burning fuel and firefighter/bystander fatalities. ([source](https://en.wikipedia.org/wiki/Boilover))
-
-### `OIL-019` — tank_pool_fire_hazards (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow a water layer to remain beneath non-burning viscous fuel whose temperature exceeds the boiling point of water.
-- **WHEN:** Unignited storage tanks or vessels holding viscous fuel above 100 °C (the boiling point of water) sitting on top of a water bottom.
-- **WHY:** Thermal energy from the superheated viscous fuel boils the trapped underlying water layer beneath the high-viscosity liquid cap, producing violent steam-driven frothing and overflow (frothover) even without fire.
-- **PROOF:** Frothover phenomenon in heated viscous-fuel vessels and tanks. ([source](https://en.wikipedia.org/wiki/Boilover))
-
-## Tier A — Empirical Failure Modes & Postmortems (11)
+## Tier A — Empirical Failure Modes & Postmortems (6)
 
 ### `OIL-096` — flow_assurance_hydrates (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT apply external heat to the midsection of an unvented hydrate plug whose upstream and downstream faces remain bonded and impermeable.
 - **WHEN:** When attempting thermal remediation (hot-oiling, trace heating, or direct electrical heating) of a trapped hydrate plug in piping or subsea jumpers.
 - **WHY:** Dissociating hydrate liberates massive volumes of gas per unit solid; if heating occurs internally or mid-plug while impermeable hydrate end caps remain frozen to the pipe wall, the trapped pocket of liberated gas builds extreme localized pressure and bursts the pipe wall from within.
 - **PROOF:** GATE Energy Flow Assurance Technical Analysis ("Hydrates: Prediction, Mitigation & Remediation Techniques"): external heating liberates large volumes of gas inside the center of a non-porous hydrate plug while both ends remain sealed, overpressurizing and bursting the pipeline locally. ([source](https://www.gate.energy/viking/insights/hydrates-prediction-mitigation-amp-remediation-techniques))
-
-### `OIL-024` — tank_pool_fire_hazards (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume a water-immiscible liquid fuel is immune to boilover solely because it lacks a wide multi-species boiling-point mixture.
-- **WHEN:** Pool fires of single-component or narrow-boiling-range water-immiscible liquid fuels sitting over water.
-- **WHY:** While full deep-tank boilover requires diverse boiling points, any water-immiscible liquid fuel over water can still undergo a thin-layer boilover when heat reaches the fuel-water interface.
-- **PROOF:** Thin-layer boilover phenomenon arising from any water-immiscible liquid fuel over a water layer. ([source](https://en.wikipedia.org/wiki/Boilover))
 
 ### `OIL-079` — deepwater_casing_design (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT select a continuous long-string production casing over a two-stage liner-and-tieback solely to save rig time and completion cost in a fragile, narrow-margin formation.
@@ -481,58 +415,10 @@
 - **WHY:** Depressurizing one side causes the plug to dissociate radially from the warm pipe wall first while remaining solid across the bore. The instant wall shear friction fails, upstream trapped pressure accelerates the solid ice mass like a piston past 1,000 ft/s (300 m/s), rupturing downstream bends, tees, or valves on impact.
 - **PROOF:** GATE Energy Flow Assurance Technical Analysis ("Hydrates: Prediction, Mitigation & Remediation Techniques"): radial melting at the pipe wall unseats the solid hydrate plug under differential pressure, hurling it down the line at >1,000 ft/sec and shattering elbows or manifolds; two-sided depressurization via coiled tubing or ROV stab-in is required. ([source](https://www.gate.energy/viking/insights/hydrates-prediction-mitigation-amp-remediation-techniques))
 
-### `OIL-020` — pipeline_cathodic_protection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on passive galvanic sacrificial-anode cathodic protection for long steel pipelines; power the protection system with an external DC electrical source.
-- **WHEN:** Long steel fuel or water pipelines where passive sacrificial-anode galvanic voltage is insufficient to polarize the full pipe length.
-- **WHY:** Passive galvanic anodes lack sufficient driving potential and current capacity over long pipeline runs, leaving distant steel segments unprotected against electrochemical corrosion and susceptible forms of stress corrosion cracking.
-- **PROOF:** Impressed-current external DC cathodic protection requirement for long steel pipelines where passive galvanic anodes fail to deliver adequate current. ([source](https://en.wikipedia.org/wiki/Cathodic_protection))
-
-### `OIL-021` — pipeline_hydraulic_transients (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume hydraulic shock is confined to liquids or rely solely on rough Zhukovsky (Joukowsky) estimates instead of the method of characteristics when designing surge protection for critical pipelines.
-- **WHEN:** Gas or liquid pipeline networks subject to sudden valve closures or abrupt flow-direction reversals where accurate transient peak-pressure sizing is required.
-- **WHY:** Gases can also suffer momentum-change pressure waves, and simplified Zhukovsky approximations miss reflected wave interactions captured by the method of characteristics, risking undersized accumulators, surge tanks, or blowoff valves.
-- **PROOF:** Hydraulic shock (water hammer / fluid hammer) affecting compressible gases as well as liquids, where rough Zhukovsky calculations under-resolve transient dynamics compared to the method of characteristics. ([source](https://en.wikipedia.org/wiki/Hydraulic_shock))
-
-### `OIL-022` — pipelines_and_process_equipment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on high steady-state operating temperatures to keep insulated refinery or process equipment dry across shutdowns or thermal cycles.
-- **WHEN:** High-temperature insulated refinery and process plant equipment undergoing thermal cycling.
-- **WHY:** During cool-down phases of thermal cycling, moisture condenses back onto the core metal beneath the insulation and corrodes the steel until it is flashed off when the plant returns to operation.
-- **PROOF:** Thermal-cycling moisture condensation mechanism in Corrosion under insulation (CUI). ([source](https://en.wikipedia.org/wiki/Corrosion_under_insulation))
-
-### `OIL-023` — sour_service_metallurgy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy H2S-contacting equipment without qualifying materials to the sector-specific sour-service standard (NACE MR0175/ISO 15156 for production; NACE MR0103/ISO17945 for refining).
-- **WHEN:** Equipment exposed to H2S-containing streams in oil and gas production versus oil and gas refining environments.
-- **WHY:** Unqualified alloys in H2S service suffer sulfide corrosion and atomic hydrogen diffusion leading to sulfide stress cracking unless rated under the governing production or refining sour-service standard.
-- **PROOF:** NACE MR0175/ISO 15156 and NACE MR0103/ISO17945 sour-service rating requirements for Sulfide stress cracking. ([source](https://en.wikipedia.org/wiki/Sulfide_stress_cracking))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
-
-### `OIL-030` — stress_corrosion_cracking (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT clear tensile-stressed metal alloys in chemical process service based on a bright, shiny, uncorroded external surface appearance.
-- **WHEN:** Normally ductile metal alloys subjected to tensile stress in chemically specific, only mildly corrosive environments (especially at elevated temperature).
-- **WHY:** SCC-active environments produce minimal general surface corrosion, leaving parts bright and shiny while microscopic cracks grow rapidly through the stressed alloy until sudden catastrophic failure occurs without visible rust warning.
-- **PROOF:** Stress corrosion cracking (SCC) undetected-failure trap in bright, shiny alloy equipment. ([source](https://en.wikipedia.org/wiki/Stress_corrosion_cracking))
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 
 ### `OIL-078` — contractor_well_control_governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT execute a critical barrier test or temporary abandonment sequence without written pass/fail criteria posted in the driller's doghouse and a forced stop-work trigger on conflicting gauges.
 - **WHEN:** Running late-stage temporary abandonment procedures across multiple contractors on a behind-schedule rig burning ~$1M/day.
 - **WHY:** Without explicit written failure thresholds in the doghouse and an enforced pause when lines disagree, confirmation bias and intense day-rate schedule pressure push crews to invent physical rationalizations rather than halt operations.
 - **PROOF:** Failure Point Docs & Fractograph Macondo postmortem: 38-43 days behind schedule (~$1M/day burn rate), late BP abandonment edits left no written anomaly criteria in the doghouse, letting Donald Vidrine and the night crew rationalize 1,400 psi and start pumping seawater. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
-
-### `OIL-027` — sour_gas_and_h2s_cracking (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat "acid gas" and "sour gas" as interchangeable terms or apply CO2-only acid-gas tolerances to H2S-bearing gas streams.
-- **WHEN:** Natural gas streams containing acidic components where CO2-rich gas must be distinguished from H2S-bearing gas (from >4 ppm up to 90% H2S).
-- **WHY:** Although both CO2 and H2S produce acid gas, only H2S defines sour gas; treating an H2S stream under CO2-only acid-gas assumptions overlooks lethal H2S toxicity and sulfide stress cracking in wet steel piping.
-- **PROOF:** Sour gas vs. acid gas classification failure: CO2 alone forms an acid gas, whereas sour gas specifically contains hydrogen sulfide (H2S) causing acute toxicity and sulfide stress cracking. ([source](https://en.wikipedia.org/wiki/Sour_gas))
-
-### `OIL-028` — sour_gas_and_h2s_cracking (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume natural gas below 100 ppm H2S is "sweet" or exempt from sour-gas controls across all upstream operations and regulatory regimes.
-- **WHEN:** Transitioning between pipeline specs (>100 ppm H2S), upstream Texas Commission on Environmental Quality operations (>24 ppm H2S), and general STP sour-gas criteria (~4 ppm / 5.7 mg/m3 H2S).
-- **WHY:** Regulatory and engineering definitions of sour gas span a 25x range (4 ppm vs 24 ppm vs 100 ppm), so gas meeting a 100 ppm pipeline threshold can still breach 24 ppm upstream emission/permitting rules and >4 ppm sour-gas limits.
-- **PROOF:** Divergent sour-gas H2S thresholds: ~4 ppm (5.7 mg/m3) at STP, >24 ppm for TCEQ upstream permitting/controls, and >100 ppm for Texas Railroad Commission sour-gas pipelines (with some Canadian wells reaching 90% H2S). ([source](https://en.wikipedia.org/wiki/Sour_gas))
-
-### `OIL-029` — sour_service_metallurgy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate sulfide stress cracking (SSC) with stress corrosion cracking (SCC) during failure analysis or corrosion-control design.
-- **WHEN:** Material selection, root-cause failure analysis, or mitigation engineering for alloys exposed to H2S environments.
-- **WHY:** SSC is a cathodic cracking mechanism driven by atomic hydrogen embrittlement inside the metal matrix, whereas stress corrosion cracking is an anodic cracking mechanism; confusing the two misidentifies the cracking driver.
-- **PROOF:** Cathodic hydrogen embrittlement mechanism of Sulfide stress cracking (SSC) vs. anodic Stress corrosion cracking. ([source](https://en.wikipedia.org/wiki/Sulfide_stress_cracking))

@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`161` distilled walls · `39` Diamond S3)
+# Investing, Trading & Financial Risk (`155` distilled walls · `38` Diamond S3)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (93)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
 
 ### `FIN-002` — backtest_overfitting_mean_reversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
@@ -184,12 +184,6 @@
 - **WHEN:** Managing an options market-making or volatility-arbitrage book into expiration Friday under OCC Rule 805.
 - **WHY:** OCC Rule 805 gives option holders until 5:30 p.m. ET—90 minutes after the 4:00 p.m. equity close—to submit Contrary Exercise Advices; post-close earnings or macro news lets counterparties selectively exercise OTM shorts after protective long legs have lapsed, leaving unhedged Monday stock exposure.
 - **PROOF:** OCC Rule 805 Exercise-by-Exception ($0.01 ITM automatic exercise at 4:00 p.m. ET) combined with the 5:30 p.m. ET Contrary Exercise Advice deadline documented in Nasdaq/OCC expiration guidance. ([source](https://listingcenter.nasdaq.com/rulebook/phlx/rules/Phlx%20Options%206B))
-
-### `FIN-051` — trading_desk_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER promote or move a middle-office compliance employee onto an active front-office derivatives trading desk without independent, tamper-proof oversight and strict control separation.
-- **WHEN:** Staffing high-velocity Delta One desks (ETFs, swaps, index and program trading) at a major bank with former compliance or middle-office staff who know internal monitoring workflows.
-- **WHY:** Compliance alumni understand exact surveillance thresholds and computer-access blind spots; when unauthorized or unhedged positions implode, the bank's own established control failures can legally strip it of civil recourse against the trader.
-- **PROOF:** Jérôme Kerviel worked in Société Générale's middle-office compliance department from 2000 before being promoted to its Paris Delta One trading team in 2005; after a €4.9 billion trading loss in January 2008 involving breach-of-trust and illegal computer-access charges, a French jurisdiction established Société Générale's own control wrongs, leading the Cour de cassation to cancel the €4.9 billion sanction on Kerviel. ([source](https://en.wikipedia.org/wiki/2008_Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale_trading_loss))
 
 ### `FIN-001` — backtest_overfitting_correction (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not evaluate or select parameterized systematic portfolio strategies using unpenalized historical risk/return metrics without applying a degrees-of-freedom penalty (such as Covariance-Penalty Correction) for parameter count and sample size.
@@ -557,13 +551,7 @@
 - **WHY:** Under CME Rule 534, opposing buy and sell fills between accounts with common beneficial ownership that negate market risk—even via uncoordinated automated bots—constitute prohibited wash trades triggering disciplinary fines, profit disgorgements, and multi-year exchange suspensions.
 - **PROOF:** CME Rule 534 Notices of Disciplinary Action (including fines and profit disgorgements against Virtu Financial subsidiaries and individual prop traders) prohibiting direct/indirect cross-trades and common-ownership wash fills. ([source](https://www.cmegroup.com/notices/disciplinary/2022/07/COMEX-20-1273-BC-2-VIRTU-FINANCIAL-GLOBAL-MARKETS-LLC.html))
 
-### `FIN-038` — position_sizing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT raise your bet to a fixed fraction of bankroll after wins without proportionally shrinking it after losses.
-- **WHEN:** Sequential betting or trading with finite capital, even when every individual wager has a positive expected value.
-- **WHY:** Bet sizes ratchet upward during winning streaks while remaining elevated during drawdowns; given an unbounded sequence of trials, an inevitable losing streak strikes at an inflated stake size and exhausts the entire finite bankroll.
-- **PROOF:** Gambler's ruin formulation (Wikipedia): a persistent bettor who raises stakes to a fixed fraction after a win but fails to reduce them after a loss goes broke with certainty, even on positive-EV bets. ([source](https://en.wikipedia.org/wiki/Gambler%27s_ruin))
-
-## Tier A — Empirical Failure Modes & Postmortems (64)
+## Tier A — Empirical Failure Modes & Postmortems (60)
 
 ### `FIN-065` — manager_selection_and_asymmetry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate an investment manager by headline returns alone or pay active fees for symmetric up/down market capture (e.g., +20%/-20% or +5%/-5% against a +10%/-10% market).
@@ -924,30 +912,6 @@
 - **WHEN:** Implementing vectorized or script-based backtesting engines in Python, NumPy, or Pandas.
 - **WHY:** Entangling pipeline stages obscures subtle alignment and indexing bugs—especially optimistic look-ahead errors—that survive researcher selection precisely because they make the equity curve look attractive.
 - **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') warning that mixing the five backtest building blocks into one clever line hides optimistic bugs. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
-
-### `FIN-053` — asset_liability_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER fund surging, flight-risk commercial deposits with long-term fixed-rate securities parked in hold-to-maturity (HTM) accounting to chase yield during a low-rate cycle.
-- **WHEN:** A commercial bank experiencing rapid deposit inflows during low interest rates while serving clients whose cash burn and liquidity needs rise when monetary policy tightens.
-- **WHY:** Rate hikes attack both sides of the balance sheet simultaneously: they slash the market value of long-duration HTM bonds while raising depositors' borrowing costs, forcing cash withdrawals that compel the bank to sell depreciated securities and crystallize hidden unrealized losses.
-- **PROOF:** Silicon Valley Bank dramatically increased long-term securities holdings from 2021 using hold-to-maturity accounting; as the Federal Reserve raised interest rates in 2022–2023, bond market values dropped sharply while higher borrowing costs pushed clients to withdraw cash, forcing SVB to sell >$21 billion in securities and culminating in its March 10, 2023 failure—the third-largest bank failure in U.S. history. ([source](https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank))
-
-### `FIN-054` — bank_liquidity_crisis_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT publicly announce a multibillion-dollar distressed securities sale alongside an emergency equity raise to cover depositor withdrawals without locked-in liquidity backstops.
-- **WHEN:** A bank sitting on large unrealized bond losses with a concentrated, tightly networked depositor base facing accelerating cash withdrawals.
-- **WHY:** Publicly pairing realized asset-sale losses with emergency stock dilution signals acute balance-sheet impairment to sophisticated depositors and investors, triggering coordinated panic and an instant bank run before new capital can settle.
-- **PROOF:** On March 8, 2023, SVB announced it had sold over $21 billion in securities, borrowed $15 billion, and would hold an emergency sale of treasury stock to raise $2.25 billion; paired with warnings from prominent Silicon Valley investors, the announcement triggered a bank run that killed SVB two days later on March 10, 2023. ([source](https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank))
-
-### `FIN-056` — counterparty_credit_risk (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT extend total return swap or derivative margin financing to a client without visibility into their aggregate concentrated single-stock exposure across competing lenders.
-- **WHEN:** A global investment bank underwriting bilateral swap leverage for a large family office or fund capable of mirroring identical concentrated equity bets across peer prime brokers.
-- **WHY:** Without cross-dealer visibility, each lender underestimates total position size relative to market depth; when prices drop and every broker calls margin at once, collateral liquidation collapses market prices and turns bilateral swaps into unrecovered credit losses.
-- **PROOF:** Lending banks including Credit Suisse, Nomura Holdings, Goldman Sachs, and Morgan Stanley had Archegos's high concentrated exposure hidden from them via total return swaps, leaving them exposed to simultaneous March 26, 2021 margin-call defaults when Archegos's concentrated trades in ViacomCBS, Baidu, Vipshop, and Farfetch turned. ([source](https://en.wikipedia.org/wiki/Archegos_Capital_Management))
-
-### `FIN-057` — distressed_position_liquidation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT liquidate massive uncovered equity-index derivative books via panic closeouts over a 3-day window directly into a sharp market sell-off.
-- **WHEN:** Unwinding billions in uncovered Delta One equity-index positions during an acute broad-market index downturn.
-- **WHY:** Dumping oversized directional exposure in a compressed 3-day window into an already falling market maximizes adverse market impact and slippage, locking in multi-billion-euro losses instead of staging an orderly unwind.
-- **PROOF:** Beginning January 21, 2008 during a large drop in equity indices, Société Générale closed out positions attributed to Jérôme Kerviel over three days of trading and lost approximately €4.9 billion, with Kerviel contending the losses were caused by the bank's panic selling. ([source](https://en.wikipedia.org/wiki/2008_Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale_trading_loss))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 

@@ -1,9 +1,9 @@
-# Veterinary, Pets & Livestock (`120` distilled walls · `7` Diamond S3)
+# Veterinary, Pets & Livestock (`91` distilled walls · `4` Diamond S3)
 
 > Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
 
 ### `VET-061` — feed_ingredient_insurance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a Commercial General Liability (CGL) policy containing a total pollution exclusion to fund defense or indemnity for defective or contaminated livestock feed-fat deliveries.
@@ -16,12 +16,6 @@
 - **WHEN:** When supplying or procuring recycled fat or rendered byproducts blended into commercial swine feed rations.
 - **WHY:** Courts enforce total pollution exclusions broadly against feed-ingredient suppliers, classifying property damage from defective recycled fat in swine feed as arising from the dispersal of pollutants and defeating both the insurer's duty to defend and duty to indemnify.
 - **PROOF:** Restaurant Recycling, LLC v. Employer Mutual Casualty Co., No. 17-2792 (8th Cir. Apr. 29, 2019) (affirming judgment on the pleadings for insurer against supplier sued by New Fashion Pork over defective recycled fat in swine feed). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `VET-007` — canine_toxicology (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER give dogs foods, doughs, or sauces containing cream of tartar or tamarind.
-- **WHEN:** Canine dietary exposure to cream of tartar or tamarind (tartaric acid and tartrate sources).
-- **WHY:** Dogs exhibit identical acute kidney injury symptoms and renal pathological lesions after ingesting cream of tartar or tamarind as after eating grapes or raisins.
-- **PROOF:** Tartaric acid / tartrate-induced canine acute kidney injury matching grape/raisin pathology ([source](https://en.wikipedia.org/wiki/Grape_toxicity_in_dogs))
 
 ### `VET-057` — livestock_interstate_transit (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume the delivering rail carrier escapes liability for initial-carrier negligence—or sue as a beneficial owner without written bill-of-lading assignment—in interstate livestock shipments.
@@ -287,85 +281,7 @@
 - **WHY:** Cats are highly neophobic eaters; sudden diet swaps frequently induce complete food refusal, and fasting in cats triggers hepatic lipidosis (fatty liver damage/failure), compounding any primary illness.
 - **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2 & part 3) warns that slamming down a new diet causes finicky cats to refuse food, risking liver failure or liver damage from hepatic lipidosis. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
 
-### `VET-009` — feedlot_cattle_nutrition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER feed feedlot cattle a diet with an excessively high proportion of cereal grain without bloat control.
-- **WHEN:** Formulating high-grain finishing rations for feedlot cattle.
-- **WHY:** High proportions of rapidly fermentable cereal grain drive excessive microbial gas production trapped within fermenting digesta foam (primary frothy ruminal tympany), preventing eructation and causing fatal respiratory/circulatory distress in 3–4 hours.
-- **PROOF:** Feedlot cereal-grain primary frothy ruminal tympany (dyspnea, bilateral abdominal distension, 3–4 hour lethality). ([source](https://en.wikipedia.org/wiki/Ruminal_tympany))
-
-### `VET-011` — livestock_fomite_biosecurity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER transfer uncleaned farming equipment, vehicles, clothing, animal feed, pets, or recently exposed humans from FMD-affected premises to clean ungulate farms.
-- **WHEN:** Moving machinery, transport vehicles, personnel, companion animals, or feed between premises housing >70 susceptible even-toed ungulate species (note: horses are not susceptible).
-- **WHY:** FMDV is highly infectious via aerosols and contaminated equipment, vehicles, clothing, feed, and pets, and humans can harbor and transmit the virus for a couple of days despite rarely developing mild symptoms.
-- **PROOF:** Foot-and-mouth disease mechanical fomite, pet, airborne, and transient human-carriage outbreak transmission across cloven-hoofed livestock. ([source](https://en.wikipedia.org/wiki/Foot-and-mouth_disease))
-
-### `VET-013` — livestock_quarantine_and_movement (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER move or commingle asymptomatic FMD-exposed even-toed ungulates or clinically recovered cattle into susceptible herds.
-- **WHEN:** Transporting or introducing cattle, sheep, goats, pigs, or other susceptible even-toed ungulates during the 2-day to 2-week incubation window or after recovery from Foot-and-mouth disease.
-- **WHY:** FMDV-infected animals become infectious before oral/hoof blisters and fever develop, and recovered animals—particularly cattle—can continue carrying and shedding FMDV for years after recovery.
-- **PROOF:** Foot-and-mouth disease pre-symptomatic shedding and multi-year persistent FMDV carrier state in recovered cattle. ([source](https://en.wikipedia.org/wiki/Foot-and-mouth_disease))
-
-### `VET-017` — ruminant_pasture_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER turn cattle out to gorge on easily fermenting bloat-prone legumes—specifically alfalfa, red clover, or white clover—without bloat mitigation.
-- **WHEN:** Grazing cattle on lush legume pastures instead of non-bloating legumes (sainfoin, birdsfoot trefoil, or cicer milkvetch).
-- **WHY:** Rapid microbial fermentation of alfalfa, red clover, and white clover traps fermentation gas inside stable rumen foam (frothy bloat) that cannot be expelled by eructation (burping), causing left-then-right abdominal distension, dyspnea, and death within 3–4 hours.
-- **PROOF:** Bovine primary frothy ruminal tympany on alfalfa, red clover, and white clover pastures (death within 3–4 hours of symptom onset). ([source](https://en.wikipedia.org/wiki/Ruminal_tympany))
-
-### `VET-019` — swine_biosecurity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER introduce naive domestic pigs into territories or enclosures overlapping with warthogs, bushpigs, or soft ticks of the genus Ornithodoros.
-- **WHEN:** Domestic swine husbandry in ASFV-endemic regions (such as sub-Saharan Africa) with wild African suids and argasid ticks.
-- **WHY:** ASFV spills over from natural sylvatic cycles into domestic pigs, causing acute hemorrhagic fever with high mortality and death within as little as one week of infection.
-- **PROOF:** African swine fever (ASF) emergence upon European settler introduction of domestic pigs into ASFV-endemic Africa ([source](https://en.wikipedia.org/wiki/African_swine_fever_virus))
-
-### `VET-020` — swine_biosecurity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT clear warthogs, bushpigs, or Ornithodoros soft ticks as free of African swine fever virus based on the absence of outward clinical signs.
-- **WHEN:** Biosecurity screening of wild suids and tick vectors adjacent to domestic swine facilities.
-- **WHY:** Warthogs, bushpigs, and Ornithodoros soft ticks maintain persistent ASFV infection with no outward signs of disease, acting as silent reservoirs and vectors.
-- **PROOF:** Asymptomatic persistent ASFV carriage in warthogs, bushpigs, and Ornithodoros soft ticks ([source](https://en.wikipedia.org/wiki/African_swine_fever_virus))
-
-### `VET-021` — zoonotic_exposure_assessment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER dismiss non-bite mucous membrane contact with saliva—or exposure to tears or nervous tissue—from a suspect mammal as zero-risk for rabies.
-- **WHEN:** Evaluating veterinary, animal-handling, or human exposures where saliva contacts eyes, mouth, or nose, or when handling tears or nervous tissue without a bite or scratch.
-- **WHY:** Lyssaviruses in saliva, tears, and nervous tissue penetrate mucosal surfaces (eyes, mouth, nose) in the absence of skin puncture and travel along peripheral nerves to the central nervous system.
-- **PROOF:** Non-bite mucosal, tear, and nervous-tissue lyssavirus transmission causing fatal rabies encephalitis. ([source](https://en.wikipedia.org/wiki/Rabies))
-
-### `VET-001` — aquaculture_and_aquatic_ecotoxicology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER spray, apply, or discharge permethrin near fish, shrimp, or aquatic aquaculture systems.
-- **WHEN:** Using permethrin sprays, nets, or agricultural treatments adjacent to fish ponds, tanks, waterways, or shrimp habitats.
-- **WHY:** Permethrin disrupts arthropod neuronal function (killing shrimp as well as insects, lice, and mites) and is directly highly toxic to fish at environmental exposure levels.
-- **PROOF:** Acute permethrin neurotoxicity in fish and arthropods (including shrimp) despite low avian/non-feline mammalian toxicity. ([source](https://en.wikipedia.org/wiki/Permethrin))
-
-### `VET-003` — aquaculture_water_chemistry (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT allow water pH to rise in aquariums with detectable ammonia (NH3/NH4+), nor tolerate chronic non-zero trace ammonia levels.
-- **WHEN:** Any fish tank with NH3/NH4+ levels above the ideal target of 0 mg/L (acute gill damage starts at 0.25 mg/L).
-- **WHY:** Ammonia is a base that is only stabilized in acidic water; rising pH accompanies and worsens ammonia toxicity, damaging gills at 0.25 mg/L while trace amounts cause cumulative harm over time.
-- **PROOF:** pH-exacerbated ammonia gill toxicity at >= 0.25 mg/L and chronic trace ammonia injury ([source](https://en.wikipedia.org/wiki/Ammonia_poisoning))
-
-### `VET-005` — canine_emergency_surgery (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER dismiss acute gastric gas distension ("bloat") in a deep-chested or large-breed dog as benign post-eating distension or delay emergency surgery.
-- **WHEN:** Deep-chested or large-breed dogs (and rarely cats or guinea pigs) presenting with acute gastric overstretching by gas.
-- **WHY:** In Gastric Dilatation Volvulus, the gas-distended stomach rotates, mechanically compressing both the diaphragm and the caudal vena cava, rapidly precipitating fatal respiratory and circulatory collapse even with treatment (10–60% mortality; 15–33% with surgery).
-- **PROOF:** Canine Gastric Dilatation Volvulus (GDV / gastric torsion) cardiopulmonary collapse (10–60% treated mortality; 15–33% surgical mortality). ([source](https://en.wikipedia.org/wiki/Gastric_dilatation_volvulus))
-
-### `VET-008` — equine_and_bovine_podiatry (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER ignore early foot tenderness, elevated digital pulses, or warm hooves in horses or cattle by continuing weight-bearing work without intervention.
-- **WHEN:** Horses or cattle presenting with early foot tenderness, increased digital pulses, and elevated hoof temperature.
-- **WHY:** Progressive inflammation of the hoof laminae destroys laminar support of the distal phalanx, leading to severe founder where the coffin bone perforates through the hoof sole or the animal cannot stand, often requiring euthanasia.
-- **PROOF:** Equine and bovine laminitis progression to founder (coffin bone perforation through the sole of the hoof and euthanasia). ([source](https://en.wikipedia.org/wiki/Laminitis))
-
-### `VET-010` — feline_toxicology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER apply permethrin insecticides, creams, or lotions to cats or expose cats to permethrin-treated surfaces or animals.
-- **WHEN:** Treating ectoparasites or insects in environments with cats, even when using permethrin formulations of low toxicity to dogs, birds, or humans (>2 months old).
-- **WHY:** Permethrin is a pyrethroid that disrupts neuronal function; cats have a much slower metabolism than other mammals, preventing timely detoxification and producing severe pyrethroid neurotoxicity.
-- **PROOF:** Feline permethrin (pyrethroid) neurotoxicity resulting from slow feline metabolic clearance. ([source](https://en.wikipedia.org/wiki/Permethrin))
-
-### `VET-015` — ruminant_emergency_triage (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER delay emergency intervention when cattle show left-sided abdominal distension and dyspnea, and NEVER treat free-gas bloat as purely dietary foam without checking for esophageal blockage.
-- **WHEN:** Triaging ruminants with acute left-sided (or progressing bilateral) abdominal distension, dyspnea, and severe distress.
-- **WHY:** Once ruminal gas accumulation progresses to right-sided abdominal distension, cattle die within 3–4 hours of symptom onset; additionally, secondary (free-gas) bloat stems from physical esophageal blockage trapping gas rather than fermentation foam.
-- **PROOF:** Bovine ruminal tympany 3–4 hour lethality post-onset and mechanistic distinction between frothy bloat and esophageal-obstruction free-gas bloat. ([source](https://en.wikipedia.org/wiki/Ruminal_tympany))
-
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (36)
 
 ### `VET-133` — invisible_fence_collateral_conditioning (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT assume an invisible fence's shock stimulus will only suppress boundary-crossing without altering other behaviors.
@@ -583,73 +499,13 @@
 - **WHY:** Feline instinct treats water adjacent to food as potentially contaminated prey-site water; combined with naturally weak thirst drive, side-by-side placement suppresses drinking and promotes chronic kidney and bladder stress over time.
 - **PROOF:** WonderPaws ('10 Things You're Doing That Secretly Hurt Your Cat', part 1) highlights that cats instinctively avoid water placed beside food as potentially contaminated, worsening chronic low water intake and kidney/bladder strain. ([source](https://www.youtube.com/watch?v=OQTCKShlul8))
 
-### `VET-025` — biosecurity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expose susceptible livestock, companion animals, or wildlife to infected human handlers under the assumption that zoonotic transmission only flows from animals to humans.
-- **WHEN:** Infected humans in direct respiratory, saliva, or close-contact proximity to susceptible non-human hosts.
-- **WHY:** Transmission is bidirectional; humans can transmit pathogens back into non-human animals (reverse zoonosis / anthroponosis), seeding animal infection cycles.
-- **PROOF:** Reverse zoonosis (anthroponosis) ([source](https://en.wikipedia.org/wiki/Zoonosis))
-
-### `VET-029` — livestock_vaccination_and_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER administer an FMD vaccine without matching the circulating serotype, assume immunity lasts longer than 4–6 months, or rely on standard diagnostic assays without accounting for vaccine interference.
-- **WHEN:** Conducting Foot-and-mouth disease immunization and post-vaccination herd testing/surveillance in cattle, sheep, goats, or pigs.
-- **WHY:** Seven distinct FMDV serotypes require serotype-matched vaccines, vaccine protection wanes after 4 to 6 months, and prior vaccination renders certain diagnostic methods inaccurate, obscuring true infection status.
-- **PROOF:** Seven-serotype FMDV vaccine specificity failure, 4–6 month immunity decay, and post-vaccination ELISA/diagnostic inaccuracy. ([source](https://en.wikipedia.org/wiki/Foot-and-mouth_disease))
-
-### `VET-030` — neonatal_and_young_stock_triage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER extrapolate low adult FMD mortality to young stock or treat clinical FMD expecting an antiviral cure.
-- **WHEN:** Triaging FMD outbreaks in herds containing young cattle, sheep, goats, or pigs, or planning clinical therapy for infected animals.
-- **WHY:** Although death is uncommon in adults, FMD can kill 25% of young animals in certain species, and once infected there is no specific cure (only secondary bacterial infections can be treated), alongside miscarriage and lost milk production.
-- **PROOF:** Foot-and-mouth disease 25% juvenile mortality rate in certain species, miscarriage, decreased milk output, and lack of specific antiviral cure. ([source](https://en.wikipedia.org/wiki/Foot-and-mouth_disease))
-
-### `VET-032` — swine_reproduction (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT exclude porcine parvovirus from the differential diagnosis of swine herd infertility because breeding pigs lack the severe systemic illness typical of canine or feline parvovirus.
-- **WHEN:** Breeding swine herds presenting with unexplained infertility or reproductive failure.
-- **WHY:** While canine and feline parvoviruses cause severe systemic disease in dogs and cats, porcine parvovirus primarily manifests as a major cause of infertility in pigs after ssDNA viral entry and replication in dividing host cells.
-- **PROOF:** Porcine parvovirus-induced swine infertility ([source](https://en.wikipedia.org/wiki/Parvoviridae))
-
-### `VET-033` — veterinary_parasitology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT restrict Dirofilaria immitis screening and mosquito-vector protection solely to domestic dogs.
-- **WHEN:** Cats, ferrets, captive seals, sea lions, and wild carnivores housed in areas with Aedes, Culex, Anopheles, or Mansonia mosquitoes.
-- **WHY:** Although the dog is the definitive host, all four mosquito genera transmit infective D. immitis across cats, ferrets, pinnipeds, and rarely humans, risking pulmonary vascular injury and heart failure.
-- **PROOF:** Cross-species dirofilariasis in cats, ferrets, seals, sea lions, and humans ([source](https://en.wikipedia.org/wiki/Dirofilaria_immitis))
-
-### `VET-026` — lactation_mammary_medicine (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT discontinue breastfeeding or milk evacuation, nor initiate abrupt weaning, during uncomplicated acute mastitis.
-- **WHEN:** Rapid-onset mastitis within the first few months post-delivery presenting with local pain, redness, fever, and soreness.
-- **WHY:** Emptying the breast/udder is essential for healing; weaning and retained milk are primary risk factors that escalate inflammation and predispose to Staphylococcus aureus abscess formation.
-- **PROOF:** Lactational mastitis worsening and mammary abscess formation from milk stasis ([source](https://en.wikipedia.org/wiki/Mastitis))
-
-### `VET-027` — lactation_mammary_medicine (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on external clinical inspection to rule out a mammary abscess during severe or persistent bacterial mastitis.
-- **WHEN:** Rapid-onset infectious mastitis (most commonly Staphylococcus aureus) unresponsive to conservative emptying alone.
-- **WHY:** Bacterial mastitis frequently complicates into localized abscess formation that requires ultrasound imaging for detection alongside targeted anti-staphylococcal therapy such as flucloxacillin.
-- **PROOF:** Staphylococcus aureus mastitis progressing to deep abscess formation requiring ultrasound and flucloxacillin ([source](https://en.wikipedia.org/wiki/Mastitis))
-
-### `VET-031` — rabies_wound_decontamination (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER omit immediate 15-minute wound washing with soap and water, povidone-iodine, or detergent after a mammal bite or scratch at risk for rabies.
-- **WHEN:** Immediate first aid for any bite or scratch from a dog, bat, or suspect mammal before administering rabies vaccine/immunoglobulin.
-- **WHY:** Failure to wash the wound for 15 minutes with soap and water, povidone-iodine, or detergent leaves lyssavirus at the entry site to invade peripheral nerves and ascend to the brain.
-- **PROOF:** Rabies post-exposure 15-minute soap-and-water, povidone-iodine, or detergent wound-decontamination protocol. ([source](https://en.wikipedia.org/wiki/Rabies))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (16)
+## Tier B — Behavioral, Cognitive & Social Mechanics (9)
 
 ### `VET-105` — feline_nocturnal_behavior_deterrence (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT cushion, muffle, or minimize the falling impact and noise when a cat repeatedly knocks over bedside lamps at night.
 - **WHEN:** When a newly settled indoor cat habitually rubs against and tips over bedside lamps (~35-40 cm tall) while the owner is asleep.
 - **WHY:** Removing the acoustic and physical drawback of a toppling lamp leaves the cat with zero aversive consequence, reinforcing the nighttime rubbing habit; amplifying the startle response (such as glass marbles on a metal plate) creates an immediate unpleasant consequence that extinguishes the behavior.
 - **PROOF:** Pets.SE Q23833 ("Cat is tipping over bed-side lamps during the night"): minimizing inconvenience allowed persistent nocturnal lamp tipping by a 1.5-year-old DSH rescue, whereas placing glass marbles on a metallic plate atop the lamp stopped the behavior after two incidents. ([source](https://pets.stackexchange.com/questions/23833/cat-is-tipping-over-bed-side-lamps-during-the-night))
-
-### `VET-037` — poultry_and_cross_species_virology (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat an avian influenza strain classified as low pathogenic (LPAI) as low-risk or asymptomatic in non-chicken birds or mammals.
-- **WHEN:** Assessing virulence, quarantine, or spillover risk for an influenza A strain designated LPAI outside of domestic chickens.
-- **WHY:** LPAI versus HPAI classification is calibrated strictly to symptom severity in domestic chickens and does not predict clinical severity in other avian or mammalian hosts.
-- **PROOF:** Cross-species LPAI/HPAI severity mismatch in influenza A (including A/H5N1 outbreaks totaling ~500 million farmed birds slaughtered). ([source](https://en.wikipedia.org/wiki/Avian_influenza))
-
-### `VET-040` — veterinary_diagnostics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out arthropod-vector transmission when tracing a swine outbreak solely because the causative agent has a double-stranded DNA genome.
-- **WHEN:** Epidemiological source-tracing of large cytoplasmic double-stranded DNA viral hemorrhagic fever in pigs.
-- **WHY:** ASFV replicates in the host cytoplasm and is the only known double-stranded DNA virus transmitted by arthropods (Ornithodoros soft ticks), sustaining vector-borne reinfection.
-- **PROOF:** African swine fever virus (unique known arthropod-transmitted dsDNA virus in Asfarviridae) ([source](https://en.wikipedia.org/wiki/African_swine_fever_virus))
 
 ### `VET-056` — feline_purring_distress_masking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT interpret feline purring as reliable evidence of contentment, comfort, or absence of injury during care or triage.
@@ -698,33 +554,3 @@
 - **WHEN:** When a dog exhibits coprophagia in front of its handler and attention-seeking is a behavioral driver.
 - **WHY:** To an attention-seeking dog, negative attention still satisfies the desire for social engagement, reinforcing and repeating the feces-eating behavior.
 - **PROOF:** StackExchange Pets Q&A ("Why is my dog eating poop?", 18-vote answer) warning that negative attention still functions as attention for coprophagic dogs. ([source](https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop))
-
-### `VET-035` — canine_cardiopulmonary (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT evaluate heartworm disease pathology exclusively within the cardiac chambers while neglecting the pulmonary arterial vasculature.
-- **WHEN:** Clinical workup of suspected or confirmed Dirofilaria immitis infection prior to overt congestive heart failure.
-- **WHY:** Adult heartworms routinely reside in the pulmonary arterial system (lung arteries) as well as the heart, inflicting major damage on lung vessels and parenchyma before secondary heart failure develops.
-- **PROOF:** Pulmonary arterial colonization and lung tissue injury in dirofilariasis ([source](https://en.wikipedia.org/wiki/Dirofilaria_immitis))
-
-### `VET-038` — prion_disease_surveillance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER clear exposed cattle cohorts of BSE infection based on normal gait, weight, or behavior during the first few years post-exposure.
-- **WHEN:** Tracing feed-exposed cattle cohorts within 4–5 years of suspected prion exposure while animals appear clinically normal.
-- **WHY:** BSE has a prolonged subclinical incubation of approximately 4 to 5 years before abnormal behavior, trouble walking, and weight loss emerge, after which death occurs within weeks to months.
-- **PROOF:** WHO 2002 BSE latency characterization (4–5 year incubation preceding weeks-to-months terminal decline). ([source](https://en.wikipedia.org/wiki/Bovine_spongiform_encephalopathy))
-
-### `VET-039` — rabies_incubation_and_reservoir_bias (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER clear a rabies exposure after a short (<1–3 month) observation window, and NEVER assume low rabies risk in the Americas based on absence of dog bites.
-- **WHEN:** Evaluating post-exposure incubation timelines or regional mammalian vector risk (Americas vs. canine-rabies-endemic countries).
-- **WHY:** Incubation scales with peripheral nerve distance to the CNS—typically 1–3 months but ranging from <1 week to >1 year—and while dogs drive >99% of human rabies in canine-endemic regions, bat bites are the primary human source in the Americas (<5% from dogs).
-- **PROOF:** Peripheral-nerve transit incubation variability (<1 week to >1 year) and Americas bat-reservoir predominance (<5% canine vs. >99% canine in endemic regions). ([source](https://en.wikipedia.org/wiki/Rabies))
-
-### `VET-041` — veterinary_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT exclude African swine fever virus from the differential diagnosis of fatal swine hemorrhagic fever because exposed farm workers remain healthy.
-- **WHEN:** High-mortality hemorrhagic fever killing domestic pigs within a week while human handlers show zero clinical illness.
-- **WHY:** ASFV causes lethal hemorrhagic fever in domestic pigs but does not cause disease in humans, so absence of human symptoms does not rule out ASFV.
-- **PROOF:** Non-zoonotic host restriction of African swine fever virus (ASFV) ([source](https://en.wikipedia.org/wiki/African_swine_fever_virus))
-
-### `VET-036` — lactation_mammary_medicine (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT attribute mastitis directly to breast-pump usage as a primary cause while leaving poor latch, cracked nipples, or weaning stasis uncorrected.
-- **WHEN:** Postpartum mastitis assessment in pumping individuals with concurrent nipple trauma or incomplete milk drainage.
-- **WHY:** Breast-pump use has only an indirect association with mastitis, whereas poor latch, cracked nipples, and weaning are the actual drivers of Staphylococcus aureus entry and inflammatory stasis.
-- **PROOF:** Indirect pump association vs. mechanical latch/nipple-trauma/weaning etiology in mastitis ([source](https://en.wikipedia.org/wiki/Mastitis))

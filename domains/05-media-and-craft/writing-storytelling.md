@@ -1,9 +1,9 @@
-# Writing, Storytelling & Craft (`73` distilled walls · `10` Diamond S3)
+# Writing, Storytelling & Craft (`70` distilled walls · `10` Diamond S3)
 
 > Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (18)
 
 ### `CRAFT-073` — copyright_first_sale_bundling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on copyright infringement claims or a "premium-only" license restriction to stop third-party retailers from unbundling and reselling authorized physical copies.
@@ -112,12 +112,6 @@
 - **WHEN:** Conducting live or online auctions on consigned lots with confidential minimum reserves under Uniform Commercial Code rules.
 - **WHY:** Taking phantom bids toward the reserve without prior notice gives a winning bidder a statutory free option to unwind the transaction or force a markdown to the last independent bid even after the hammer falls.
 - **PROOF:** NY UCC § 2-328(4) grants the winning auction buyer the unilateral option to avoid the sale or take the lot at the price of the last good-faith bid whenever an auctioneer knowingly receives an undisclosed bid on the seller's behalf. ([source](https://law.justia.com/codes/new-york/ucc/article-2/part-3/2-328/))
-
-### `CRAFT-001` — audio_mastering_analog (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER master analog physical releases with peak audio levels exceeding the electronic and mechanical limits of consumer playback chains.
-- **WHEN:** Mastering analog recordings such as 7-inch singles, vinyl records, and cassettes played across heterogeneous consumer hardware chains.
-- **WHY:** Every component from source to consumer vinyl and cassette players enforces varying maximum peak limits; pushing levels beyond those tolerances overloads the analog playback chain and degrades fidelity.
-- **PROOF:** 1940s loudness escalation in 7-inch single mastering bounded by consumer vinyl and cassette player electronic specifications. ([source](https://en.wikipedia.org/wiki/Loudness_war))
 
 ## Tier A — Empirical Failure Modes & Postmortems (31)
 
@@ -307,7 +301,7 @@
 - **WHY:** Structural gaps that are immediately visible on a one-page overview become buried under dozens of scenes once scripted, turning a clean diagnostic fix into a messy, expensive page-one rewrite.
 - **PROOF:** Jill Chamberlain on Film Courage: explains that isolating broken story elements on a one-page form reveals what works visually upfront, whereas trying to fix situational structure after already writing the screenplay creates a much bigger mess requiring a trip back to the drawing board. ([source](https://www.youtube.com/watch?v=8aprQXvWRXU))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (23)
+## Tier B — Behavioral, Cognitive & Social Mechanics (21)
 
 ### `CRAFT-006` — character_archetypes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT force a permanent internal character arc onto a catalytic "Iconic Character" protagonist.
@@ -434,15 +428,3 @@
 - **WHEN:** When writing unconventional non-human fantasy species (such as Seons or Spren) that must read as sympathetic characters rather than inscrutable phenomena.
 - **WHY:** Reader empathy hinges on recognizing personhood through shared emotional drive—even when an alien's object of passion differs from human desires, the existence of passion itself is what bridges the gap so readers accept an odd entity as a person.
 - **PROOF:** Brandon Sanderson designed Seons in Elantris and Spren across the Cosmere to feel alien yet sympathetic by giving even a "floating ball of light" understandable passions so readers recognize it as a person. ([source](https://www.youtube.com/watch?v=PfzTRMFTX-s))
-
-### `CRAFT-016` — plot_structure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT multiply MacGuffins into a sequential fetch-list of objects that characters merely collect to trade in for an ending.
-- **WHEN:** Structuring thrillers or quest narratives around external plot devices that lack intrinsic importance in themselves.
-- **WHY:** A single MacGuffin works by sparking character action in Act 1 and receding in importance, whereas stacking multiple MacGuffins degrades the narrative into mechanical "plot coupons," exposing contrived plot plumbing instead of organic character stakes.
-- **PROOF:** Angus MacPhail and Alfred Hitchcock's thriller MacGuffin formulation contrasted with the critical category of "plot coupons" for multi-MacGuffin collection plots. ([source](https://en.wikipedia.org/wiki/MacGuffin))
-
-### `CRAFT-019` — pov_and_narration (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT open a narrative with plainly false, delusional, or self-undermining framing clues when the plot relies on a late-story unreliability twist.
-- **WHEN:** Designing an unreliable-narrator story whose dramatic payoff requires the audience to reconsider prior events near the ending.
-- **WHY:** Telegraphing unreliability in the opening or frame alerts readers to distrust every claim from page one, eliminating the surprise and retrospective re-evaluation required when concealed or misrepresented facts are revealed at the climax.
-- **PROOF:** Wayne C. Booth's The Rhetoric of Fiction (1961) framework distinguishing immediately evident unreliable openings (plainly false/delusional claims or frame-story clues) from delayed-revelation twist endings. ([source](https://en.wikipedia.org/wiki/Unreliable_narrator))

@@ -1,9 +1,9 @@
-# Military Strategy & History (`80` distilled walls · `11` Diamond S3)
+# Military Strategy & History (`61` distilled walls · `10` Diamond S3)
 
 > Victory disease, mission creep, overextension & historical collapses  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (14)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (12)
 
 ### `STRAT-065` — pretrial_agreement_uci_waiver (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER initiate a pretrial agreement that waives unlawful command influence objections on the assumption that preferral or referral interference is non-waivable on public policy grounds.
@@ -77,19 +77,7 @@
 - **WHY:** Explicitly reciting that a Secretary-level policy letter (such as SECNAV Instruction 5815.2A) is 'invoked' to amplify a guilty-plea specification with pretrial-investigation statements creates an appellate record appearing bound by command policy rather than independent judgment, prompting high-court review over deprivation of a fair and impartial post-trial review.
 - **PROOF:** United States v. Webster (USCMA, 19 Sep 1958): convening authority's explicit invocation of SECNAV Instruction 5815.2A para. 5b(2) to insert a pretrial-investigation offense synopsis triggered USCMA review of whether the policy reference deprived the accused of a fair and impartial review. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `STRAT-001` — carrier_aviation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave aircraft carriers with armed and fueled aircraft massed on decks while an unlocated enemy carrier force may be within strike range.
-- **WHEN:** Transitioning carrier air groups between bombardment and anti-ship configurations during active naval operations.
-- **WHY:** Exposed aviation fuel and live ordnance act as sympathetic explosives, turning a single bomb hit into catastrophic chain-reaction detonations and uncontrollable fires across the flight and hangar decks.
-- **PROOF:** On 4 June 1942 at Midway, U.S. planes surprised Nagumo's force at the exact moment his carriers were rearming and refueling; a single direct hit on Akagi exploded among armed and fueled aircraft, immolating the carrier and leading to the sinking of Akagi, Kaga, Sōryū, and Hiryū. ([source](https://en.wikipedia.org/wiki/Battle_of_Midway))
-
-### `STRAT-002` — signals_intelligence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume operational schedules and targets remain secret when coordinating a surprise attack over encrypted radio against a capable adversary.
-- **WHEN:** Planning a strategic surprise offensive and fleet ambush using radio-transmitted battle orders.
-- **WHY:** Compromised ciphers expose exact timing and coordinates to enemy cryptanalysts, allowing the defender to pre-stage strike forces at the intended point of surprise and turn the planned trap into a counter-ambush.
-- **PROOF:** Prior to the Battle of Midway (4–7 June 1942), U.S. code breakers determined the date and location of Yamamoto's planned attack, enabling Chester Nimitz to pre-position Frank Jack Fletcher's carrier force near Midway and ambush the Japanese fleet. ([source](https://en.wikipedia.org/wiki/Battle_of_Midway))
-
-## Tier A — Empirical Failure Modes & Postmortems (60)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `STRAT-041` — close_range_ballistic_overshoot (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT allow infantry raised on low-powder hunting loads to engage inside 100 yards with full-power military rifles without explicit low-aim fire commands.
@@ -126,12 +114,6 @@
 - **WHEN:** Comparing defense spending power across states where domestic wages and manufacturing costs are significantly lower than Western benchmarks.
 - **WHY:** Even when PPP adjustments suggest a defense budget buys more hardware and manpower, pervasive procurement graft siphons away funds before they reach operational units, yielding far less combat capability than economic math predicts.
 - **PROOF:** Perun ('How Corruption Destroys Armies [part 1]') noting Russia's PPP cost advantages and low soldier pay should have produced a far more capable military than the force that rolled into Ukraine in late February 2022. ([source](https://www.youtube.com/watch?v=i9i47sgi-V4))
-
-### `STRAT-026` — speculative_forward_markets (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow forward asset markets to price on expectations of a legislative decree permitting buyers to void contracts at minimal cost.
-- **WHEN:** Unregulated or informal forward-contract markets where buyers anticipate state intervention capping downside losses.
-- **WHY:** Anticipating low-cost contract voiding converts a binding forward obligation into an asymmetric low-risk bet, encouraging buyers to bid prices far above intrinsic value until market clearing or settlement fails and prices collapse.
-- **PROOF:** Modern economic analyses of the 1634–1637 Dutch tulip mania—where Semper Augustus contracts reached ƒ10,000 (>10x a skilled artisan's annual income) before collapsing in February 1637—identify buyer expectations of a parliamentary decree voiding contracts for a small fee as a driver that lowered buyer risk and fueled extreme prices. ([source](https://en.wikipedia.org/wiki/Tulip_mania))
 
 ### `STRAT-034` — uncontained_fortress_bypass (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER march a field army past an enemy castle or fortified strongpoint without detaching a siege or containment force.
@@ -361,97 +343,7 @@
 - **WHY:** While VisDrone fine-tuning improves overall A2G performance and slightly improves small-object scores, out-of-domain civilian A2G priors fail to close the military domain gap, leaving every tested YOLO and DETR model struggling on small A2G targets.
 - **PROOF:** Comparative Study of Out-of-the-Box Technology for Automatic Target Detection and Recognition (arXiv:2608.17917v1) — VisDrone-finetuned YOLO and DETR models all still struggled to detect small objects in A2G scenarios. ([source](http://arxiv.org/abs/2608.17917v1))
 
-### `STRAT-004` — amphibious_river_withdrawals (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy an airborne force to seize a major river bridgehead without pre-positioning enough river-crossing boats to evacuate the force if the bridgehead fails.
-- **WHEN:** Airborne or forward infantry operations across a major unbridged river barrier dependent on timely ground relief.
-- **WHY:** If the bridge cannot be captured or relieved, an absence of evacuation craft caps withdrawal throughput at the riverbank, stranding most of the surviving force on the hostile shore for capture or destruction.
-- **PROOF:** When the British 1st Airborne Division was ordered to retreat from the north bank of the Lower Rhine at Arnhem in September 1944, there were not enough boats to ferry the troops back across, leaving most of those remaining behind to be rounded up by German forces. ([source](https://en.wikipedia.org/wiki/Operation_Market_Garden))
-
-### `STRAT-005` — artillery_tactics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on conventional counter-battery fire from an exposed valley position against artillery concealed in rear-slope mountain tunnels with firing terraces.
-- **WHEN:** Defending a static low-ground perimeter surrounded by mountain slopes against a besieger capable of tunneling.
-- **WHY:** Shoot-and-retract tunnel emplacements minimize gun exposure to seconds per salvo and shield crews under rock cover, rendering static valley counter-battery fire ineffective while fixed defenses are methodically pounded.
-- **PROOF:** At Điện Biên Phủ (1954), the Viet Minh hauled heavy artillery up rear mountain slopes and dug tunnels with front terraces, pulling guns out to fire brief salvos before retracting them into protective cover, making their artillery nearly impervious to French counter-battery fire. ([source](https://en.wikipedia.org/wiki/Battle_of_Dien_Bien_Phu))
-
-### `STRAT-006` — civil_military_strategy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT launch a proxy amphibious landing whose survival requires direct domestic air support without binding political commitment to sustain that support after public exposure.
-- **WHEN:** Executing a covertly sponsored invasion inherited across administrations where international discovery carries high diplomatic cost.
-- **WHY:** When covert deniability fails and the landing stalls, political leadership withholds further air support to limit diplomatic fallout, leaving the lightly supported ground force stranded against a mobilizing regular army counter-offensive.
-- **PROOF:** The Bay of Pigs plan, devised under Eisenhower, required U.S. air support; when Brigade 2506 lost the initiative after landing on 17 April 1961 and the international community learned of the invasion, President Kennedy withheld further air support, sealing the brigade's defeat. ([source](https://en.wikipedia.org/wiki/Bay_of_Pigs_Invasion))
-
-### `STRAT-009` — commodity_valuation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT extrapolate peak introduction scarcity prices of newly introduced, propagatable biological goods into durable asset valuations.
-- **WHEN:** Early commercialization of rare biological specimens or reproducible luxury varieties prior to propagation scaling.
-- **WHY:** Biological propagation steadily multiplies supply over successive growth cycles, eliminating the initial scarcity premium and driving prices back down toward reproduction cost.
-- **PROOF:** Economists analyzing the 1637 tulip collapse note that other newly introduced flowers such as the hyacinth likewise commanded high initial prices upon introduction that subsequently fell once the plants were propagated. ([source](https://en.wikipedia.org/wiki/Tulip_mania))
-
-### `STRAT-012` — fortification_strategy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave a fixed border fortification line incomplete along an allied frontier on the assumption that your field army can safely advance into the ally's unfortified territory on contact.
-- **WHEN:** Static border-defense architectures abutting a sovereign buffer state that objects to fortifications along its shared frontier.
-- **WHY:** Truncating fortifications at the ally's border compels the defender's mobile armies to abandon prepared lines and march forward into unfortified territory upon invasion, allowing an attacker striking near the terminus to bypass the fixed defenses and outflank the advancing field forces.
-- **PROOF:** France omitted the Maginot Line along its Belgian border to satisfy Belgian diplomatic demands and relied on the Dyle Plan to advance into Belgium; in 1940, Germany invaded through the Belgian Ardennes just north of the main fortifications and outflanked the French forces advancing into Belgium. ([source](https://en.wikipedia.org/wiki/Maginot_Line))
-
-### `STRAT-014` — geopolitical_statecraft (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pair an economic embargo with covert destabilization against a neighboring revolutionary regime while expecting it to stay outside a rival superpower's orbit.
-- **WHEN:** Applying simultaneous economic and covert pressure to a nearby regime during a bipolar Cold War rivalry.
-- **WHY:** Cutting off trade while threatening regime survival creates an immediate structural incentive for the targeted government to seek economic and security alignment with the rival superpower.
-- **PROOF:** In early 1960, alongside covert operations, the U.S. began an embargo of Cuba, which led Fidel Castro to reach out to the Soviet Union and resulted in the U.S. severing diplomatic relations. ([source](https://en.wikipedia.org/wiki/Bay_of_Pigs_Invasion))
-
-### `STRAT-015` — insider_threat_opsec (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT entrust route selection, intelligence, or flank security in frontier terrain to an assimilated native auxiliary commander educated in your own military doctrine.
-- **WHEN:** Marching major formations through contested frontier terrain alongside locally recruited auxiliaries.
-- **WHY:** An insider trained in your doctrine understands your command assumptions and tactical reactions, enabling them to deceive commanders methodically and engineer an ambush that neutralizes standard doctrinal responses.
-- **PROOF:** In the Battle of the Teutoburg Forest (9 AD), Arminius—a Germanic chieftain, Roman citizen, and officer in Varus's auxilia with a Roman military education—used his insider knowledge to deceive Publius Quinctilius Varus, anticipate Roman tactical responses, and ambush three legions. ([source](https://en.wikipedia.org/wiki/Battle_of_the_Teutoburg_Forest))
-
-### `STRAT-018` — naval_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design a naval offensive around wide force dispersal and rigid multi-axis synchronization.
-- **WHEN:** Executing an oceanic campaign to seize an island objective and lure out an opposing carrier fleet.
-- **WHY:** Wide geographical dispersal strips the main carrier strike group of mutual support and surface screening; once timing breaks or an ambush hits, distant fleet elements cannot converge in time to intervene.
-- **PROOF:** At Midway (June 1942), Yamamoto's plan depended on precise timing and wide dispersal of forces (including an Aleutian attack one day earlier), leaving the rest of the Combined Fleet unable to support Nagumo's Kidō Butai when U.S. forces struck. ([source](https://en.wikipedia.org/wiki/Battle_of_Midway))
-
-### `STRAT-019` — naval_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rigidly obey distant rendezvous orders that forbid attacking a vulnerable enemy fleet while it is still confined in harbor.
-- **WHEN:** Expeditionary naval transits passing an enemy fleet inside its home port prior to a planned amphibious linkup.
-- **WHY:** Bypassing a harbor-bound fleet forfeits the chance to neutralize it while immobilized, allowing faster and more maneuverable defenders to sortie into open water, maintain running attrition along the transit corridor, and strike the invasion fleet at its eventual anchorage.
-- **PROOF:** In 1588, Medina Sidonia rejected subordinates' advice to attack the English fleet in Plymouth Sound before it left harbor and occupy the Solent/Isle of Wight, refusing to deviate from orders to join Parma in Flanders; the faster, more maneuverable English ships sortied, harassed the Armada up the Channel, and later struck it at Calais. ([source](https://en.wikipedia.org/wiki/Spanish_Armada))
-
-### `STRAT-020` — naval_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT anchor a large, less maneuverable fleet in tight coastal formation off an enemy shore while waiting passively for unconfirmed land-force communications.
-- **WHEN:** Joint naval-amphibious operations holding position in confined coastal waters before ground-force linkup is verified.
-- **WHY:** Stationary vessels packed in restricted coastal waters cannot maneuver quickly against night fire-ship attacks, forcing crews to scatter into disordered formations vulnerable to superior enemy naval gunnery and lee-shore grounding hazards.
-- **PROOF:** While the Spanish Armada anchored off Calais awaiting communication from the Duke of Parma, English night fire ships scattered the fleet, inflicting losses at the subsequent Battle of Gravelines, threatening grounding on the Dutch coast, and forcing a retreat around Scotland and Ireland in which up to 24 ships were wrecked. ([source](https://en.wikipedia.org/wiki/Spanish_Armada))
-
-### `STRAT-021` — operational_logistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT anchor an isolated forward garrison on air resupply based on the assumption that the adversary lacks anti-aircraft capability.
-- **WHEN:** Establishing a fortified base deep in adversary territory beyond overland reinforcement to bait enemy forces into a pitched battle.
-- **WHY:** If the adversary hauls anti-aircraft weapons and artillery over difficult terrain, they interdict supply flights and crater runways while shrinking the perimeter, severing the garrison's sole lifeline for ammunition and reinforcements.
-- **PROOF:** At Điện Biên Phủ (1954), French planners inserted a fortified garrison deep in northwest Tonkin to be resupplied by air, believing the Viet Minh had no anti-aircraft capability; General Giáp brought in anti-aircraft guns and heavy artillery, shot down aircraft, destroyed runways, and forced the garrison's surrender after a two-month siege. ([source](https://en.wikipedia.org/wiki/Battle_of_Dien_Bien_Phu))
-
-### `STRAT-023` — perimeter_defense (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT spread defending troops thinly along an entire coastline perimeter without maintaining a concentrated mobile reserve.
-- **WHEN:** Island or coastal defense against an amphibious assault where the attacker holds the initiative to choose the landing point.
-- **WHY:** A uniform thin cordon makes every sector locally weak while leaving no mobile reserve to counterattack the actual beachhead; guessing the wrong crossing sector lets the attacker establish a lodgment and collapse the defense before lateral units can redeploy.
-- **PROOF:** Expecting a Japanese crossing in the north, Lieutenant-General Arthur Percival dispersed 85,000 Allied troops across a thin Singapore coastline perimeter without a suitable reserve; on 8 February 1942, Japanese forces landed on the weakest sector, preventing timely reinforcement and forcing surrender in seven days. ([source](https://en.wikipedia.org/wiki/Fall_of_Singapore))
-
-### `STRAT-027` — tactical_formations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT mass heavy infantry into an abnormally deep formation against an adversary capable of flanking maneuvers.
-- **WHEN:** Deploying a numerically superior infantry force (~86,000 troops) in an open set-piece engagement against a tactically agile opponent.
-- **WHY:** Excessive formation depth narrows frontage and sacrifices lateral maneuverability, enabling a smaller enemy to wrap both wings around the flanks, close a double envelopment, and trap the compressed mass so most soldiers cannot fight.
-- **PROOF:** At Cannae (2 August 216 BC), ~86,000 Roman and allied socii troops massed in a deeper formation than usual were surrounded by Hannibal's double envelopment, trapped, and slaughtered in one of the most lethal single days of fighting. ([source](https://en.wikipedia.org/wiki/Battle_of_Cannae))
-
-### `STRAT-028` — terrain_intelligence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave a defensive sector weakly manned or lightly fortified on the assumption that rough terrain renders an enemy advance impossible or too slow to matter.
-- **WHEN:** Operational defensive planning along forested or rugged terrain sectors adjacent to heavily fortified lines.
-- **WHY:** Treating rough terrain as a passive barrier leads planners to under-resource troops and defenses at that hinge, creating a low-resistance corridor that an attacker can traverse to unhinge the entire fortified front before defenders can react.
-- **PROOF:** When drafting the Dyle Plan, General Maurice Gamelin left the French line weak near the Ardennes because he believed its rough terrain made it an unlikely or slow invasion route; in 1940, German forces attacked directly through the Belgian Ardennes immediately beyond the Maginot Line. ([source](https://en.wikipedia.org/wiki/Maginot_Line))
-
-### `STRAT-029` — terrain_intelligence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat dense jungle terrain along a theater approach as impassable to enemy forces when planning rear-area fortress defense.
-- **WHEN:** Strategic defense planning that relies on jungle-covered land approaches to shield a major coastal base from rear attack.
-- **WHY:** Classifying jungle as impassable leaves landward avenues lightly guarded and forces unprepared for flanking, allowing a smaller, mobile attacker to bypass fixed frontages and roll up defensive lines in rapid succession.
-- **PROOF:** British planners erroneously considered the Malayan jungle impassable, enabling Japanese General Tomoyuki Yamashita's ~30,000-man force to advance rapidly down the Malayan Peninsula and repeatedly outflank Allied defenses before capturing Singapore. ([source](https://en.wikipedia.org/wiki/Fall_of_Singapore))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 
 ### `STRAT-033` — encirclement_flank_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume close-order linear or phalanx infantry can neutralize a double envelopment simply by turning outward into a defensive circle.
@@ -482,9 +374,3 @@
 - **WHEN:** Responding to intelligence estimates or media fears that an adversary is about to field an overmatching platform.
 - **WHY:** Reactive technological mirror-imaging locks defense budgets into massive, bespoke development programs that only superpowers can bankroll, starving smaller nations of affordable asymmetric or allied-integrated capabilities.
 - **PROOF:** Perun ('Defence strategy for small nations [part 1]') citing how US fear of a Soviet MiG-25 'super fighter' spurred multi-billion-dollar F-15 development—a luxury unaffordable for smaller countries. ([source](https://www.youtube.com/watch?v=EVqGEtPj0M0))
-
-### `STRAT-032` — intervention_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT incrementally expand an intervention's scope, focus, or objectives in response to early tactical successes without resetting capability and risk boundaries.
-- **WHEN:** Military, peacekeeping, or complex operational interventions experiencing early local gains beyond their original mandate.
-- **WHY:** Early wins trigger a one-way ratchet effect in which leaders continuously add more ambitious goals beyond the original mission envelope, accumulating overcommitment until a catastrophic failure forces total abandonment of the intervention.
-- **PROOF:** Documented in 1993 analyses of the UN peacekeeping mission in the Somali Civil War, mission creep operates as a ratchet effect where initial success spawns progressively more ambitious interventions until a final failure halts the entire operation. ([source](https://en.wikipedia.org/wiki/Mission_creep))

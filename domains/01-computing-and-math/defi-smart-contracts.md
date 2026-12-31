@@ -1,9 +1,9 @@
-# DeFi, Smart Contracts & MEV (`203` distilled walls · `63` Diamond S3)
+# DeFi, Smart Contracts & MEV (`206` distilled walls · `63` Diamond S3)
 
 > Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (145)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (147)
 
 ### `DEFI-004` — amm_fee_accounting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER average or weight swap fees over the pool's asset ratio instead of the actual token amount sold.
@@ -827,6 +827,42 @@
 - **WHY:** Small or expired committees lack full slashable stake guarantees; compromised or stale committee keys can sign arbitrary state roots to a trusting light client.
 - **PROOF:** arXiv "Unconditionally Safe Light Client" and Ethereum weak-subjectivity analyses detailing sync-committee and stale-checkpoint corruption risks. ([source](https://arxiv.org/html/2405.01459v1))
 
+### `DEFI-344` — zk_onchain_verifiers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept uint256 public inputs, nullifiers, or Merkle zero-leaves in an EVM smart contract without requiring value < SNARK_SCALAR_FIELD on-chain.
+- **WHEN:** Bridging 256-bit Solidity uint256 values into a SNARK verifier whose scalar field prime p (e.g., BN254 or zokratesPrime) is smaller than 2^256.
+- **WHY:** Values x and x + p are distinct uint256 values on-chain (bypassing nullifier-spent mappings or corrupting zero leaves) yet reduce to the exact same scalar field element inside the circuit, enabling double-spends or Merkle proof overflows.
+- **PROOF:** 0xPARC/zk-bug-tracker README.md bugs '5. Zk-Kit: Missing Smart Contract Range Check' (IncrementalBinaryTree.sol) and '18. EY Nightfall: Missing Nullifier Range Check'. ([source](https://github.com/0xPARC/zk-bug-tracker/blob/main/README.md))
+
+### `DEFI-345` — solana_program_concurrency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER key a multi-instruction Solana state lock on the initiator's signer pubkey instead of the per-execution temporary storage PDA.
+- **WHEN:** Splitting a single logical Merkle tree insertion across multiple Solana instructions that hold a lock on shared tree state across slots.
+- **WHY:** Binding the lock to signer.key lets the same signer interleave two concurrent multi-instruction transactions, overwriting filled_subtrees[] with the second transaction's data while finalizing payment for the first to insert an unpaid UTXO.
+- **PROOF:** 0xPARC/zk-bug-tracker README.md Light Protocol Solana Poseidon Merkle tree concurrency bug (HashCloak audit, _tmp_storage_pda fix). ([source](https://github.com/0xPARC/zk-bug-tracker/blob/main/README.md))
+
+### `DEFI-346` — solidity_integer_semantics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER cast an unbounded uint256 input to signed int256 in Solidity >=0.8.0 supply-cap or accounting checks without bounding value <= uint256(type(int256).max), because explicit signed casts do not revert on overflow.
+- **WHEN:** Writing Solidity >=0.8.0 minting, vesting, or delta accounting functions that accept uint256 amounts and compare or accumulate them against int256 state variables.
+- **WHY:** Even in Solidity >=0.8.0 where arithmetic overflows revert, explicit integer sign conversions like int256(value) silently reinterpret any uint256 >= 2^255 as a negative int256. The cap check int256(value) + totalMinted < totalMintable trivially passes, totalMinted becomes deeply negative, and balances[msg.sender] += value credits >= 2^255 tokens.
+- **PROOF:** Exercise-3 MintableToken.mint(uint256 value) under pragma solidity ^0.8.0 checks int256(value) + totalMinted < totalMintable, allowing large uint256 values to wrap negative and bypass totalMintable. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/exercises/Exercise-3.md))
+
+### `DEFI-347` — flash_loan_accounting_invariants (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce flash-loan repayment solely by checking the pool contract's raw ETH balance (such as balanceBefore) when the pool also exposes internal balance accounting.
+- **WHEN:** Implementing ETH flash-loan pools that hold user balances alongside flash-loan liquidity and verify post-callback solvency via aggregate contract balance checks.
+- **WHY:** Checking only raw contract ETH balance before and after the flash-loan callback cannot distinguish genuine loan repayment from returning borrowed funds through another internal accounting path, leaving the aggregate balance intact during the loan while inflating claimable liabilities that drain the pool afterward.
+- **PROOF:** Exercise-7 (SideEntranceLenderPool) documents misconfigured ETH balance accounting where balanceBefore tracks the contract's raw balance across a flash loan, violating the invariant that the pool balance cannot change. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/exercises/Exercise-7.md))
+
+### `DEFI-348` — fixed_point_rounding_exploitation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate token-purchase payments with truncating integer division that allows a strictly positive token amount to compute a required wei payment of zero.
+- **WHEN:** Implementing token sale, minting, or swap validation functions (such as is_valid_buy) that relate wei_amount to tokens_amount using EVM integer arithmetic.
+- **WHY:** Because integer division truncates fractional remainders toward zero, small positive token quantities or unscaled denominators produce a required payment of wei_amount == 0 while tokens_amount >= 1, letting attackers repeatedly acquire free tokens on non-reverting execution paths.
+- **PROOF:** Manticore Exercise 1 (Arithmetic rounding in token.sol / is_valid_buy) catches alive ready_states satisfying wei_amount == 0 and tokens_amount >= 1. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/manticore/exercises/exercise1.md))
+
+### `DEFI-349` — multi_transaction_state_overflow (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat single-transaction symbolic checks or per-call input bounds as sufficient proof against integer overflow on cumulative state variables such as sellerBalance.
+- **WHEN:** Auditing or symbolically verifying contracts that accumulate user-supplied values across multiple calls into persistent storage variables.
+- **WHY:** Two individually non-overflowing calls to a state-mutating function like add(x) can sum past the unsigned integer maximum on the second transaction, wrapping sellerBalance below the first deposit even though every single-transaction trace appears safe.
+- **PROOF:** Manticore Exercise 2 (Arithmetic overflow through multiple transactions in Overflow.add) requires two sequential symbolic add calls before sellerBalance() drops below the first input. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/manticore/exercises/exercise2.md))
+
 ### `DEFI-081` — solidity_operator_precedence (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not assume Solidity operator precedence matches JavaScript, C, or other mainstream programming languages.
 - **WHEN:** Writing or auditing compound expressions and conditionals in Solidity without explicit parenthesization.
@@ -851,31 +887,7 @@
 - **WHY:** Setting OnComplete to ClearState routes execution to the clear-state program instead of the approval program, bypassing method-level validation checks.
 - **PROOF:** Trail of Bits not-so-smart-contracts/algorand/clear_state_transaction_check: flash-loan take_flash_loan checks app ID and selector on pay_flash_loan without checking OnComplete. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/clear_state_transaction_check/README.md))
 
-### `DEFI-005` — arbitrage_and_execution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER size or lever statistical arbitrage or convergence trades (such as merger arbitrage between similar assets) as risk-free academic arbitrage.
-- **WHEN:** When trading spreads between similar rather than identical cash-flow assets, across non-simultaneous legs, or where transaction costs and currency/derivative exposures exist.
-- **WHY:** True academic arbitrage requires zero negative cash flow in every probabilistic and temporal state after transaction costs; merely similar assets lack identical payoff states, so interim price fluctuations compress profit margins and currency or derivative devaluation turns expected convergence profits into realized losses.
-- **PROOF:** Economic arbitrage definition vs. practical/statistical arbitrage risks in Arbitrage (Wikipedia): non-identical assets and execution gaps expose trades to price fluctuations and currency or derivative devaluation. ([source](https://en.wikipedia.org/wiki/Arbitrage))
-
-### `DEFI-011` — consensus_and_cryptoeconomics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT execute an irregular state-change hard fork on a live public blockchain assuming the unaltered ledger history will disappear cleanly.
-- **WHEN:** When an irregular state rollback divides miners, node operators, and users over ledger immutability.
-- **WHY:** Because the pre-fork software and ledger history are open source and locally verifiable, dissenting miners and nodes continue validating transactions on the unaltered chain, producing a permanent network split and two competing native assets (ETH and ETC).
-- **PROOF:** Permanent Ethereum (ETH) vs. Ethereum Classic (ETC) chain split following the July 20, 2016 DAO hard fork, with ETC remaining a live proof-of-work smart-contract chain even after Ethereum's 2022 proof-of-stake transition. ([source](https://en.wikipedia.org/wiki/Ethereum_Classic))
-
-### `DEFI-078` — smart_contract_security_and_legal (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT lock large crowdfunded capital pools inside open-source, management-free smart contracts lacking emergency containment or fail-safe governance.
-- **WHEN:** When a smart contract aggregates massive investor-directed capital on-chain with publicly auditable code and zero conventional management or pause authority.
-- **WHY:** Open-source visibility allows adversaries to locate and exploit subtle code vulnerabilities while the lack of a management structure or internal circuit breaker leaves the contract unable to halt ongoing drainage, enabling wholesale siphoning of funds and destroying token liquidity and exchange listings.
-- **PROOF:** The DAO hack (June 2016), in which attackers exploited open-source contract code with no management structure or board to siphon one-third of The DAO's Ether into a subsidiary account, followed by Poloniex and Kraken delistings by September 2016. ([source](https://en.wikipedia.org/wiki/The_DAO))
-
-### `DEFI-085` — stablecoins_and_pegs (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT architect or hold an algorithmic stablecoin whose peg stability depends on an endogenous, protocol-issued reserve cryptocurrency rather than exogenous hard reserves.
-- **WHEN:** When market confidence breaks and both the algorithmic stablecoin and its endogenous reserve token must absorb depeg pressure simultaneously.
-- **WHY:** Coupling an algorithmic supply-demand peg to an endogenous protocol reserve token means the reserve asset's solvency depends on confidence in the stablecoin itself; when confidence fails, both tokens collapse simultaneously, forcing chain halts and evaporating billions in market capitalization within days.
-- **PROOF:** May 2022 collapse of Terra's algorithmic stablecoin TerraUSD (UST) and associated reserve asset LUNA, forcing a temporary halt of the Terra blockchain, wiping out nearly $45 billion in market capitalization within a week, and leading to Terraform Labs' January 21, 2024 bankruptcy. ([source](https://en.wikipedia.org/wiki/Terra_%28blockchain%29))
-
-## Tier A — Empirical Failure Modes & Postmortems (58)
+## Tier A — Empirical Failure Modes & Postmortems (59)
 
 ### `DEFI-094` — security_benchmarking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT benchmark Ethereum smart-contract analysis tools on mainnet contract datasets without accounting for zero-interaction 'failed honeypots'.
@@ -1213,14 +1225,20 @@
 - **WHY:** Standard loan-to-value limits assume orderly marginal liquidation; when a single borrower's collateral exceeds spot market depth, forced liquidation drives execution price below debt value before bots can unwind. The lending protocol absorbs bad debt at the exact moment its native token collapses.
 - **PROOF:** In June 2024, Curve Finance founder Michael Egorov had $140M of leveraged CRV collateral liquidated across five DeFi protocols during a sharp price drop, overwhelming market liquidity and leaving ~$10M in bad debt concentrated in Curve's Llamalend markets. ([source](https://www.binance.com/en/square/post/9420381378458))
 
-### `DEFI-087` — consensus_and_cryptoeconomics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume "code is law" on-chain immutability guarantees settlement finality against social-layer intervention when a catastrophic exploit threatens ecosystem legitimacy.
-- **WHEN:** When a single smart-contract exploit drains systemic capital (such as one-third of The DAO's funds) and core protocol stewards hold trademark and release authority.
-- **WHY:** Core foundations and ecosystem majorities retain out-of-band power to coordinate an irregular state-change hard fork and reassign the canonical trademark, rewriting ledger history to reverse the exploit and invalidating the attacker's expected finality on the main chain.
-- **PROOF:** Ethereum Foundation's July 20, 2016 mainnet hard fork implementing an irregular state change to erase The DAO theft and migrating the Ethereum trademark to the altered chain. ([source](https://en.wikipedia.org/wiki/Ethereum_Classic))
+### `DEFI-352` — consensus_operation_pool_validity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use "not yet slashed" as a proxy for "still slashable" when selecting queued slashing operations for inclusion in a new consensus block.
+- **WHEN:** Building block proposals from an operation pool of gossiped proposer slashings across epoch boundaries where exited validators approach `withdrawable_epoch`.
+- **WHY:** Once an exited validator crosses `withdrawable_epoch`, it becomes unslashable even though its `slashed` flag remains false; including the stale slashing causes honest block proposals to fail consensus validation.
+- **PROOF:** sigp/lighthouse GHSA-22w9-383x-536m ([source](https://github.com/sigp/lighthouse/security/advisories/GHSA-22w9-383x-536m))
 
-### `DEFI-093` — market_microstructure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT grant high-frequency traders priority access or payment-for-order-flow privileges in a dark pool without cross-venue information isolation.
-- **WHEN:** When an ATS/dark pool serves HFT participants who simultaneously trade across connected public exchanges and other dark pools.
-- **WHY:** HFTs infer resting institutional liquidity by probing one dark pool and immediately exploit that information on external venues.
-- **PROOF:** HFT dark pool conflict-of-interest and cross-exchange order-probing mechanism documented in Wikipedia "Dark pool". ([source](https://en.wikipedia.org/wiki/Dark_pool))
+### `DEFI-350` — smart_contract_fuzzing_harnesses (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER fuzz a multi-contract DeFi protocol in Echidna using only the default single-contract target without enabling allContracts or explicit forwarding wrappers.
+- **WHEN:** Setting up stateful property fuzzing across interacting contracts such as a flash-loan pool, a reward distributor, or a separate receiver contract.
+- **WHY:** Without allContracts enabled, the fuzzer restricts transaction generation to the single harness contract and never invokes external entrypoints on sibling protocol contracts directly, completely missing cross-contract attack sequences like flash-borrowing from one pool to manipulate another.
+- **PROOF:** Exercise-8 (TheRewarderPool and FlashLoanerPool) instructs configuring the allContracts option so Echidna can call external protocol contracts during fuzzing. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/exercises/Exercise-8.md))
+
+### `DEFI-351` — smart_contract_fuzzing_harnesses (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on fuzzing dynamic calldata array parameters (e.g., uint256[] calldata) directly in Echidna to uncover unbounded-loop DoS or large-batch edge cases.
+- **WHEN:** Testing smart contract functions that process arbitrary-length arrays, batch payouts, or dynamic queue inputs with property-based fuzzers.
+- **WHY:** Echidna caps dynamic array inputs at 32 elements to bound deserialization cost and memory usage, so bugs that only manifest above 32 elements (such as block-gas exhaustion, pagination off-by-ones, or quadratic storage blowup) remain unreachable unless modeled via storage push()/pop() helpers.
+- **PROOF:** fuzzing_tips.md documents Echidna's 32-element size limit on uint256[] calldata inputs and recommends storage push()/pop() handlers to build larger arrays. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/fuzzing_tips.md))

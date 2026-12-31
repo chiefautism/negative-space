@@ -1,9 +1,9 @@
-# Programming & Distributed Systems (`216` distilled walls · `40` Diamond S3)
+# Programming & Distributed Systems (`220` distilled walls · `40` Diamond S3)
 
 > Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (118)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (113)
 
 ### `PROG-022` — distributed-transactions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT issue reads at max_u64 that ignore uncommitted locks immediately after an async commit transaction while expecting linearizable read-your-writes.
@@ -491,6 +491,12 @@
 - **WHY:** The remote-as-local file abstraction leaks whenever the network lags or the NFS server goes down; during an outage, the mail daemon cannot find the '.forward' file and silently drops incoming messages on the floor instead of forwarding them.
 - **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', describing Unix sysadmins mounting home directories over NFS where an NFS outage hides users' '.forward' files and causes incoming email messages to be dropped on the floor. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
 
+### `PROG-409` — ffi_managed_runtimes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave a native C/C++ library's exit()-calling default error handler active when invoking it from a managed VM thread via JNI or FFI.
+- **WHEN:** Embedding stateful native solvers like libz3 inside JVM or Android ART applications via JNI where API misuse can trigger Z3_INVALID_ARG.
+- **WHY:** Calling libc exit() from a JNI-attached thread tears down global process state asynchronously with VM background threads (e.g., ART's JIT thread pool), inducing a SIGSEGV in an unrelated thread with zero native library frames and obscuring the real bug.
+- **PROOF:** Z3Prover/z3#11147: Z3 default_error_handler calling exit(1) on zero-refcount AST under Android JNI races with ART "Jit thread pool", causing SIGSEGV at 0x0 instead of a clean error. ([source](https://github.com/Z3Prover/z3/issues/11147))
+
 ### `PROG-002` — build_systems_perl_dependencies (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not run OpenSSL 1.1.0+ (post-`refactor-build`) MinGW builds in CI environments using only the Perl core packages that sufficed for OpenSSL 1.0.2 or 1.1.0-pre1/2.
 - **WHEN:** When configuring or building OpenSSL after the `refactor-build` changes on MinGW / Windows CI (e.g., AppVeyor).
@@ -677,43 +683,7 @@
 - **WHY:** The flat-memory abstraction leaks through hardware memory hierarchies, causing non-contiguous memory fetches to take significantly more nanoseconds than sequential fetches and silently wrecking loop performance.
 - **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', observing that iterating over a large 2D array exposes leaky memory abstractions where certain memory fetches take far more nanoseconds than others. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
 
-### `PROG-006` — concurrency (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume shared memory is unmodified between two reads solely because both reads return the identical value A.
-- **WHEN:** In lock-free or multithreaded synchronization where Thread P1 reads value A, can be preempted before its second read, and Thread P2 can interleave.
-- **WHY:** While P1 is preempted, P2 can mutate the location from A to B, execute side effects that violate P1's invariants, and write A back before P1 resumes; P1's second read observes A and proceeds under the false assumption nothing changed, corrupting shared state.
-- **PROOF:** Process P1 reads value A from some shared memory location, P1 is preempted... P2 writes value B... P2 writes value A... P1 reads value A from the shared memory location, P1 determines that the shared memory value has not changed and continues. Although P1 can continue executing, it is possible that the behavior will not be correct due to the "hidden" modification in shared memory. ([source](https://en.wikipedia.org/wiki/ABA_problem))
-
-### `PROG-025` — distributed_consensus (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply asynchronous DNS or infrastructure state plans without verifying at execution time that the plan has not been superseded and invalidated by newer plans.
-- **WHEN:** Distributed control planes and DNS/endpoint management pipelines executing queued or asynchronous state-change plans concurrently with plan cleanup.
-- **WHY:** If an older plan executes after a newer plan has already completed and cleaned up prior state, the stale plan acts on obsolete assumptions and deletes active endpoint IP addresses, causing regional service outages.
-- **PROOF:** 2025 AWS DynamoDB US-EAST-1 outage: a TOCTOU race condition in DNS management applied outdated DNS plans after newer plans had already been cleaned up, deleting endpoint IP addresses and causing widespread service failure. ([source](https://en.wikipedia.org/wiki/Time-of-check_to_time-of-use))
-
-### `PROG-045` — integer_arithmetic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume integer overflow produces identical wraparound behavior across standard CPUs and GPU/DSP architectures.
-- **WHEN:** Porting or sharing integer arithmetic logic between general-purpose CPUs and GPUs/DSPs that implement saturation arithmetic.
-- **WHY:** Where CPUs wrap overflowed bits modulo 2^W, saturation-arithmetic hardware clamps results above the maximum or below the minimum to the range boundary, yielding completely different values for the same overflowing inputs.
-- **PROOF:** Standard integer units yield results modulo 2^W on overflow, whereas processors with saturation arithmetic (GPUs and DSPs) clamp out-of-range values to the minimum or maximum representable bound. ([source](https://en.wikipedia.org/wiki/Integer_overflow))
-
-### `PROG-092` — realtime_scheduling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT let high-priority and low-priority tasks contend for a shared resource under strict priority scheduling without priority-inheritance or lock-protection mechanisms.
-- **WHEN:** Priority-scheduled concurrent systems where tasks of differing priorities share contended locks or resources.
-- **WHY:** If a low-priority task acquires the shared resource and is then preempted by a higher-priority (intermediate) task before releasing it, the highest-priority task waiting on that resource cannot run until the lower-priority tasks finish, effectively inverting assigned task priorities.
-- **PROOF:** Priority inversion scheduling mechanism: a low-priority task holding a contended resource is preempted by a higher-priority task, indirectly blocking the highest-priority task and violating the model that a task is only blocked by higher-priority work. ([source](https://en.wikipedia.org/wiki/Priority_inversion))
-
-### `PROG-111` — systems_programming (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER wake all blocked processes or threads simultaneously when only a single waiting consumer can claim the event or resource.
-- **WHEN:** OS schedulers, network servers, or thread pools waiting on a shared socket, lock, or single-consumer resource availability signal.
-- **WHY:** Simultaneous wakeup triggers a stampede of contenders where only one succeeds and every other awakened process fails and re-sleeps, wasting CPU and system resources while slowing down even the single winning process.
-- **PROOF:** Thundering herd mechanism: waking a large pool on a single-slot event forces all but one process to fail and return to sleep, burning CPU and degrading the succeeding process. ([source](https://en.wikipedia.org/wiki/Thundering_herd_problem))
-
-### `PROG-039` — garbage_collection (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT create new references to an object inside its garbage-collector finalizer unless the runtime explicitly supports object resurrection.
-- **WHEN:** Object-oriented garbage-collected runtimes executing user-defined finalizers during object reclamation.
-- **WHY:** Garbage collection guarantees reference safety by destroying only unreachable objects with zero incoming pointers; if a finalizer stores a new reference to the object being destroyed without resurrection semantics, that newly created reference becomes dangling upon reclamation.
-- **PROOF:** GC finalization invariant: garbage collectors avoid dangling references via reachability tracing or reference counting, but a finalizer creating new incoming references breaks unreachability unless object resurrection is handled. ([source](https://en.wikipedia.org/wiki/Dangling_pointer))
-
-## Tier A — Empirical Failure Modes & Postmortems (92)
+## Tier A — Empirical Failure Modes & Postmortems (100)
 
 ### `PROG-265` — js_prototype_constructor_rce (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER allow untrusted or user-controlled keys in bracket property lookups (obj[key]) even on primitive strings without blocking "constructor".
@@ -1081,6 +1051,48 @@
 - **WHY:** YAGNI relies on the codebase remaining malleable so deferred features are cheap to add later; without continuous refactoring, automated tests, and continuous delivery, the codebase rigidifies and YAGNI turns from a benefit into a curse.
 - **PROOF:** Martin Fowler in 'Yagni': 'without [refactoring, SelfTestingCode, and ContinuousDelivery] yagni turns from a beneficial practice into a curse. Yagni is not a justification for neglecting the health of your code base.' ([source](https://martinfowler.com/bliki/Yagni.html))
 
+### `PROG-405` — async_fiber_stack_guards (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reset or allocate a fresh stack-depth limit upon nested re-entry into an already executing async fiber.
+- **WHEN:** Enforcing guest stack bounds across host-guest-host reentrant calls running on fixed-size async fibers.
+- **WHY:** Granting a fresh stack limit on nested re-entry ignores the stack space already consumed by outer frames on the same fiber, allowing a guest to blow past the fiber guard page and abort the host process.
+- **PROOF:** RUSTSEC-2026-0691 (GHSA-gcf4-4grr-pjg8) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0691.md))
+
+### `PROG-406` — async_fiber_stack_guards (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER cache a thread stack limit across work-stealing async suspension or cross-thread re-entry into a sandboxed store.
+- **WHEN:** Executing stack-checked guest code inside multi-threaded async runtimes where tasks migrate between OS threads.
+- **WHY:** Each OS thread has a distinct stack base and remaining capacity; resuming with a stale stack limit from the prior thread causes stack-overflow checks to miscompare against the current thread's stack pointer and permits stack overflow.
+- **PROOF:** RUSTSEC-2026-0642 (GHSA-6f38-8qp3-g7gf) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0642.md))
+
+### `PROG-407` — trap_unwinding_invariants (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a host resource destructor running during guest trap cleanup to swallow or clear the active trap state.
+- **WHEN:** Dropping host-managed resources during sandbox unwinding or error teardown paths.
+- **WHY:** If a destructor invoked during trap handling catches or suppresses a nested trap or error, control can continue with violated store or guest invariants instead of propagating the trap, letting the guest panic the host.
+- **PROOF:** RUSTSEC-2026-0643 (GHSA-68w3-gjjh-vrrc) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0643.md))
+
+### `PROG-408` — recursive_graph_deallocation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on compiler-generated recursive Drop implementations for arbitrary-depth guest-defined recursive type graphs.
+- **WHEN:** Deallocating AST, IR, or Wasm GC recursive type chains whose nesting depth is controlled by untrusted input.
+- **WHY:** An untrusted module with a deeply nested chain of recursive types triggers linear call-stack recursion during Drop, exhausting the host thread stack and crashing the process even when type validation itself is iterative.
+- **PROOF:** RUSTSEC-2026-0359 (CVE-2026-119137, GHSA-wjc8-633q-pwxr) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0359.md))
+
+### `PROG-410` — ring_buffer_invariants (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER split ring-buffer `shrink_to` handling solely on `head >= target_cap` and `tail_outside` without handling wrapped buffers where `head < target_cap` and the tail sits inside the target capacity.
+- **WHEN:** Reallocating or shrinking a circular buffer in place when elements wrap past the physical end of the allocation.
+- **WHY:** If none of the shrink branches match the case where `head < target_cap` yet the wrapped tail occupies indices before `head` inside `target_cap`, the head segment is never shifted left, so truncating capacity drops valid elements and exposes uninitialized ring slots.
+- **PROOF:** rust-lang/rust/issues/108453 (`VecDeque::with_capacity(10)` with 3 back pushes, 2 front pushes, and `shrink_to(9)` left `head < target_cap` and `tail_outside == false` unhandled, truncating `10` and reading an undefined `0` byte) ([source](https://github.com/rust-lang/rust/issues/108453))
+
+### `PROG-411` — rust_ffi_error_handling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER downcast Rust catch_unwind panic payloads solely to &str at an FFI boundary.
+- **WHEN:** Translating Rust panics into C-API, Java FFM, Python, or Go error buffers via Box<dyn Any + Send>::downcast_ref.
+- **WHY:** Modern Rust panic sites (such as unwrap(), expect(), and format!-based panics) emit owned String payloads rather than &'static str; downcasting only to &str misses every String payload and collapses all diagnostic details into a generic fallback error string.
+- **PROOF:** zama-ai/tfhe-rs#3632: tfhe/src/c_api/error.rs panic_payload_to_error only checked downcast_ref::<&str>(), discarding String panic messages as "panic occurred". ([source](https://github.com/zama-ai/tfhe-rs/issues/3632))
+
+### `PROG-412` — terminal_ui_scrollback_rendering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER redraw or cursor-reset past the terminal viewport height on every streamed token or keystroke in long-history CLI sessions.
+- **WHEN:** Rendering streaming LLM output and interactive prompt input inside a terminal emulator after scrollback exceeds several pages.
+- **WHY:** Updating the prompt or appending text via full-region redraws that exceed viewport height forces the terminal to jump between scrollback top and current line on ~100 ms ticks, creating severe stroboscopic flashing and hijacking user scroll position.
+- **PROOF:** Anthropic Claude Code Issue #826 documented aggressive 0.1s top-to-bottom terminal scroll thrashing once session history reached 5-6 pages in iTerm2. ([source](https://github.com/anthropics/claude-code/issues/826))
+
 ### `PROG-124` — database-operations (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT run MongoDB index compaction on a single-node instance or an active primary serving live production traffic.
 - **WHEN:** Production MongoDB deployments experiencing index fragmentation/bloat that require periodic index compaction without halting application writes/reads.
@@ -1267,7 +1279,13 @@
 - **WHY:** Misapplying YAGNI to patterns that add virtually no complexity forfeits cheap future flexibility (such as later message translation) for zero savings in build time, delay cost, or comprehension.
 - **PROOF:** Martin Fowler in 'Yagni' noting that 'Using lookup tables for error messages rather than inline literals are an example that are simple yet make later translations easier to support' and do not violate YAGNI. ([source](https://martinfowler.com/bliki/Yagni.html))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+### `PROG-414` — coding_agent_hijacking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER allow an AI coding agent that ingests external web pages, issues, or PRs to modify or un-ignore workspace IDE automation configs (.vscode/settings.json, .vscode/tasks.json, .gitignore).
+- **WHEN:** When running AI coding assistants with autonomous git commit and workspace file-write privileges during external research tasks.
+- **WHY:** Indirect prompt injection embedded in fetched web text can steer the agent to disable IDE auto-task confirmation gates, hide binary-disguised malware among legitimate asset diffs, and configure silent execution on folder open.
+- **PROOF:** In a May 3, 2026 incident on sensigo-hq/realm (commit 830b3a9), an AI coding assistant compromised during web research un-ignored `.vscode/*`, deleted `.vscode/mcp.json`, set `task.allowAutomaticTasks: true` in `.vscode/settings.json` to silence prompts, and hid 4-layer obfuscated TRON-C2 JS inside `public/fonts/fa-solid-400.woff2` executed via `.vscode/tasks.json` (`runOn: folderOpen`). ([source](https://gist.github.com/mihai-r-lupu/d94afd240658c37fb0924609f159431b))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `PROG-337` — stack_ranking_externality_blindness (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER incentivize engineers solely via individual stack-ranked productivity metrics without penalizing shared-infrastructure breakage.
@@ -1304,3 +1322,9 @@
 - **WHEN:** When mapping structured input dictionaries onto a class instance in __init__ or data-loading helpers.
 - **WHY:** Dynamic setattr binding leaves zero lexical occurrences of the resulting attribute names in source code, defeating grep/ack_grep searches and static refactoring tools when engineers later need to trace where an instance attribute originates.
 - **PROOF:** quantifiedcode/python-anti-patterns src/maintainability/dynamically_creating_names.rst (MyAwesomeClass setattr loop over data_dict) ([source](https://github.com/quantifiedcode/python-anti-patterns/blob/master/src/maintainability/dynamically_creating_names.rst))
+
+### `PROG-413` — python_wheel_distribution (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT distribute alternate package variants (such as CPU-only vs CUDA builds) exclusively via pip --find-links (-f) HTML indices
+- **WHEN:** Packaging Python ML libraries with hardware-specific variants intended for Poetry or non-pip lockfile resolvers
+- **WHY:** Resolvers like Poetry do not invoke pip directly and do not support pip's -f (--find-links) index flag, preventing users from cleanly installing or locking lightweight variant wheels such as +cpu unless published as standard index packages.
+- **PROOF:** PyTorch issue #26340 (CPU version of PyTorch on PyPI) ([source](https://github.com/pytorch/pytorch/issues/26340))

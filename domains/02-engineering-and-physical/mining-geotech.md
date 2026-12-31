@@ -1,9 +1,9 @@
-# Mining, Tailings Dams & Geotech (`62` distilled walls · `5` Diamond S3)
+# Mining, Tailings Dams & Geotech (`56` distilled walls · `10` Diamond S3)
 
 > Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
 
 ### `GEO-078` — sovereign_concession_constitutionality (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER sink multi-billion-dollar mine CapEx or underwrite a mineral stream on an executive concession renewal without verifying domestic constitutional procurement and legislative ratification validity.
@@ -28,6 +28,18 @@
 - **WHEN:** Designing monitoring and emergency evacuation triggers for brittle contractive tailings dams
 - **WHY:** Brittle static liquefaction initiates deep within saturated contractive zones and transitions almost instantaneously into a domino-effect flowslide without ductile pre-failure creep, rendering deformation-based evacuation alarms fatally late.
 - **PROOF:** Brumadinho Expert Panel (Robertson, de Melo, Williams, Wilson): main slope collapse occurred in under 10 seconds releasing ~9.7 million m³ of mud with virtually zero advance warning, as deep-seated brittle static liquefaction bypassed plastic yielding phases logged by surface instruments. ([source](https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf))
+
+### `GEO-095` — mine_inundation_and_seals (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER seal unmonitored, non-inerted abandoned coal panels with 20 psi low-density block walls or leave conductive cables and metal spanning the seal
+- **WHEN:** Sealing mined-out coal panels that accumulate explosive methane-air mixtures, especially during winter storms prone to positive-polarity upward lightning
+- **WHY:** Confined methane deflagrations in long sealed entries generate blast overpressures far exceeding legacy 20 psi static ratings (requiring >=120 psi if unmonitored), while winter positive-polarity upward lightning strikes can couple high-voltage transients onto abandoned pump cables or metallic conductors bridging into the sealed gob.
+- **PROOF:** WV OMSHS Sago Mine Executive Summary (Jan 2, 2006): Explosion of up to 400,000 cu ft of methane behind 10 Omega-block seals built to the 20 psi standard destroyed every seal, trapping and killing 12 miners via CO; Lake Lynn tests verified blast pressures far above 20 psi and investigators linked ignition to winter lightning transients. ([source](https://minesafety.wv.gov/PDFs/sago/Sagoreport/for%20web%201-20-07/Sago%20Report_by%20Section/Section%201_Exec%20Summary.pdf))
+
+### `GEO-096` — tailings_liquefaction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume drained effective-stress shear strength is conservative over undrained strength in preconsolidated clay foundations subjected to embankment raises
+- **WHEN:** Raising tailings dams or heavy rockfill embankments over stiff, overconsolidated glaciolacustrine silt or clay foundation strata
+- **WHY:** Designers often assume overconsolidated clays dilate under shear (generating negative pore pressure so undrained > drained strength), but once embankment overburden exceeds the clay's geological preconsolidation pressure, it transitions to a normally consolidated contractive state where undrained shear generates positive pore pressure and collapses far below drained strength.
+- **PROOF:** Mount Polley Independent Expert Panel Report (Jan 30, 2015): The Upper GLU layer was preconsolidated before dam construction but became normally consolidated under the ~40 m Perimeter Embankment; engineers disregarded undrained strength assuming dilative behavior, causing sudden undrained shear failure. ([source](https://www.mountpolleyreviewpanel.ca/sites/default/files/report/ReportonMountPolleyTailingsStorageFacilityBreach.pdf))
 
 ### `GEO-041` — msha_warrantless_inspection_authority (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER refuse warrantless entry to an MSHA inspector or demand a search warrant before allowing a Mine Act inspection.
@@ -167,127 +179,67 @@
 - **WHY:** Overburden from upstream sand raises squeezes soft, saturated, low-permeability slimes laterally outward beneath the outer sand shell, imposing extensional strain that triggers undrained static liquefaction in the overlying loose sand dyke.
 - **PROOF:** Independent Tailings Review Panel on Samarco's Fundão Dam (Mariana, 2015; Morgenstern et al.): stacked upstream raises induced high shear stresses causing lateral extrusion and squeezing of low-permeability slimes beneath coarser sand dykes, triggering a liquefaction flowslide. ([source](https://blogdopedlowski.com/wp-content/uploads/2016/08/fundao-finalreport.pdf))
 
-### `GEO-002` — acid_rock_drainage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER disturb sulfide-rich rock formations or coastal/estuarine acid sulfate soils via large-scale excavation without isolating oxidation runoff from watercourses.
-- **WHEN:** Executing large-scale mining, highway cuts, or construction earthworks in rocks abundant in sulfide minerals or coastal/estuarine acid sulfate soils.
-- **WHY:** Large-scale earth disturbance exposes previously isolated sulfide minerals to accelerated weathering and oxidation, generating strongly acidic drainage that lowers stream pH and degrades aquatic ecosystems.
-- **PROOF:** Acid mine drainage (AMD/ARD) from metal/coal mines and highway/construction earthworks in sulfide-bearing rock, plus analogous acidification from disturbed coastal and estuarine acid sulfate soils formed after the last major sea level rise. ([source](https://en.wikipedia.org/wiki/Acid_mine_drainage))
+### `GEO-092` — pillar_retreat_geomechanics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept an empirical ARMPS Stability Factor below 0.75-1.5 for deep-cover barrier pillar retreat by back-calibrating against a single surviving panel
+- **WHEN:** Designing retreat or barrier-slabbing pillar layouts under deep overburden (1,500-2,200 ft) adjacent to previously mined longwall gobs
+- **WHY:** A local surviving panel often stands due to unmodeled overburden arching or narrow panel geometry rather than intrinsic pillar capacity; calibrating ARMPS or LaModel to that panel institutionalizes sub-critical safety factors that fail to account for concentrated side-abutment loads transferred from adjacent longwall gobs, triggering violent massive pillar collapses.
+- **PROOF:** MSHA Crandall Canyon Investigation Report (2008): Agapito Associates calibrated LaModel and ARMPS against 1st North Left where retreat mining survived at ARMPS SF = 0.37, set SF = 0.40 as a lower limit, and justified Main West barrier retreat at SF = 0.53 under 2,200 ft cover, triggering the Aug 6, 2007 collapse killing 6 miners. ([source](https://www.msha.gov/sites/default/files/Data_Reports/CrandallCanyonIRComplete_0.pdf))
 
-### `GEO-004` — colliery_spoil_tip_siting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER construct colliery spoil tips on slopes overlying emerging natural springs.
-- **WHEN:** Siting high mine-waste spoil tips upslope of inhabited valleys in regions subject to multi-week heavy rainfall.
-- **WHY:** Emerging spring water combined with prolonged rainfall infiltrates and accumulates inside the porous spoil mass until full saturation liquefies solid waste into a sudden downhill slurry flow.
-- **PROOF:** Aberfan Tip 7 (started 1958, 34 m / 111 ft high) was built over hillside springs above Aberfan, Wales; after three weeks of heavy rain it slid on 21 October 1966 as ~110,000 m³ of slurry onto Pantglas Junior School and houses, killing 144 people (116 children, 28 adults). ([source](https://en.wikipedia.org/wiki/Aberfan_disaster))
+### `GEO-094` — rib_and_roof_support (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER gate pattern rib bolting strictly on seam-height thresholds (>=7-9 ft) or high ARMPS pillar stability factors when slickensided shale partings exist
+- **WHEN:** Retreating section loading points and belt tailpieces outby into older crosscuts with 6-7 ft seams containing embedded shale partings or slickensides
+- **WHY:** Global ARMPS stability evaluates core pillar strength and ignores skin-level vertical slabbing along low-friction slickensided bedding planes; furthermore, retreating the belt tailpiece outby moves crews into older, weathered crosscuts whose straight rib walls were left unbolted beneath height-only bolting triggers.
+- **PROOF:** Virginia DMME Fatal Rib Fall Report (Deep Mine 41, March 16, 2015): ARMPS exceeded NIOSH stability factors at 700 ft cover and mining height (72-84 in) fell below the 9-ft plan threshold with bolts only at pillar corners, yet slickensides detached a 90 x 45 x 15-18 in (1.4-ton) straight-wall rib slab that killed a foreman near the moved belt. ([source](https://energy.virginia.gov/coal/coal-mine-safety/documents/AccidentsandFatalities/031615Fatality.pdf))
 
-### `GEO-006` — deep_mine_geomechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER open new headings in deep, high-stress rock masses without burst-mitigation and stress-relief controls.
-- **WHEN:** Excavating mine workings in deep, high-stress rock regimes where adjacent rock carries extreme confining pressure.
-- **WHY:** Opening a mine cavity abruptly relieves tremendous confining pressure on neighboring rock, causing stored strain energy to fail explosively into accessible workings or trigger abrupt slip along nearby geological structures.
-- **PROOF:** Recurring fatal rock bursts in deep, high-stress South African mines killing numerous miners annually. ([source](https://en.wikipedia.org/wiki/Rock_burst))
+### `GEO-097` — tailings_liquefaction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT stage an unbuttressed angle-of-repose downstream rockfill slope (1.3H:1V) above weak foundation strata as a temporary embankment-raising expedient
+- **WHEN:** Temporarily steepening downstream tailings dam slopes due to rockfill shortages or schedule pressure while deferring final 2.0H:1V flattening
+- **WHY:** Concentrating a ~40 m embankment's vertical load over a narrow 1.3H:1V footprint transmits intense shear stress directly into weak foundation clays without toe buttressing, triggering brittle undrained foundation collapse before scheduled slope flattening can be constructed.
+- **PROOF:** Mount Polley Expert Panel Report (Jan 30, 2015, Exec Summary): Raising the Perimeter Embankment to nearly 40 m with an unbuttressed 1.3H:1V downstream slope instead of the originally proposed 2.0H:1V profile 'pulled the trigger' on undrained shear failure in the undetected Upper GLU layer. ([source](https://www.mountpolleyreviewpanel.ca/sites/default/files/report/ReportonMountPolleyTailingsStorageFacilityBreach.pdf))
 
-### `GEO-008` — embankment_liquefaction (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume an initial localized liquefaction or slip inside a saturated loose-sand embankment will self-arrest without failing the entire structure.
-- **WHEN:** Initial localized movement or shear concentration in saturated embankment material where pore water carries all overburden load.
-- **WHY:** Initial movement redistributes stress onto adjacent unliquefied zones, accumulating pore pressure first on one point and then on another successively until progressive flow liquefaction collapses the embankment.
-- **PROOF:** 1918 Calaveras Dam progressive flow liquefaction collapse in California documented by Allen Hazen. ([source](https://en.wikipedia.org/wiki/Soil_liquefaction))
+### `GEO-101` — tbm_face_stability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT use compressed-air face access in granular low-fines soil without auxiliary support, and NEVER set slurry TBM pressures ignoring ungrouted urban boreholes or submerged-wall blockages
+- **WHEN:** Calibrating Mixshield slurry TBM pressure envelopes or conducting compressed-air cutterhead interventions beneath urban buildings and reclaimed sand
+- **WHY:** Constant compressed air penetrates granular pores without supporting effective soil-skeleton stresses—over-pressuring and drying the crown while under-balancing the invert; meanwhile, ungrouted boreholes create open blowout conduits that trigger sudden slurry loss and face collapse, and submerged-wall blockages decouple feed and suction lines causing violent pressure surges.
+- **PROOF:** CEDD Hong Kong GEO Report No. 249 (Shirlaw, 2009, Sec 3.6-3.10): Documents compressed air's failure to support soil-skeleton effective stress (drying/raveling saprolite at the crown while admitting water at the invert), slurry blowouts along ungrouted boreholes/wells followed by ground collapse, filter-cake loss from cement/saline water, and Mixshield pressure spikes from submerged-wall blockages. ([source](https://www.cedd.gov.hk/filemanager/eng/content_458/er249links.pdf))
 
-### `GEO-009` — gas_cavern_drilling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER drill into shallow pressurized natural-gas caverns without roof-collapse controls, and DO NOT ignite a breached gas-cavern crater expecting it to burn out rapidly.
-- **WHEN:** Drilling into shallow gas-bearing desert caverns where toxic gas release threatens nearby areas.
-- **WHY:** Puncturing the cavern depressurizes and destabilizes its overburden roof, causing catastrophic ground collapse into a wide crater; igniting the escaping gas converts a toxic leak into a decades-long continuous fire fed by the underlying reservoir.
-- **PROOF:** Darvaza gas crater ("Door to Hell") in the Karakum Desert, Turkmenistan (60–70 m wide, ~30 m deep), formed when drilling punctured a natural-gas cavern whose roof collapsed and was reportedly ignited to stop toxic gas spread, remaining ablaze for decades (since 1971 or 1987–1988). ([source](https://en.wikipedia.org/wiki/Darvaza_gas_crater))
+### `GEO-093` — pillar_retreat_geomechanics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on freestanding steel roof jacks, wire ropes, and chain-link fencing for rib protection during bounce-zone mine rescue or rehabilitation
+- **WHEN:** Re-entering or cleaning collapsed entries in bump-prone coal pillars where high horizontal stress and lateral rib ejection remain active
+- **WHY:** Freestanding hydraulic or steel roof jacks are engineered for vertical roof convergence rather than high-velocity lateral kinetic impulse; a local seismic coal bounce converts unanchored jacks, wire ropes, and fencing into lethal projectiles blown across the entry, while plugged drill steel invalidates borehole gas readings by drawing ambient surface air.
+- **PROOF:** MSHA Crandall Canyon Investigation Report (pp. 10, 108): On Aug 16, 2007, a 1.6 Richter coal bounce near crosscut 127 blew steel roof jacks, chain-link fencing, and wire ropes across No. 1 entry, killing 3 rescuers and injuring 6; separately, mud-plugged drill steel caused a false 20.6% O2 surface sample vs 7.4% actual mine air. ([source](https://www.msha.gov/sites/default/files/Data_Reports/CrandallCanyonIRComplete_0.pdf))
 
-### `GEO-010` — geologic_carbon_storage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER execute large-scale subsurface CO2 sequestration injection assuming the storage reservoir caprock will stay intact under induced crustal stress changes.
-- **WHEN:** Large-scale geologic sequestration injecting captured CO2 into deep crustal formations.
-- **WHY:** Large-scale CO2 injection induces seismic slip that disrupts pre-existing crustal faults and fractures or compromises the structural seal integrity required to contain the sequestered CO2.
-- **PROOF:** CO2-injection-induced seismicity observed in Oklahoma and Saskatchewan during carbon capture and storage operations. ([source](https://en.wikipedia.org/wiki/Induced_seismicity))
+### `GEO-099` — tailings_liquefaction (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT attempt to remediate observed instability on an upstream tailings wall by dumping unengineered surcharge material onto the slope while continuing tailings deposition
+- **WHEN:** Responding to bulging, seepage, or wall distress on legacy upstream fine-tailings facilities built without detailed geotechnical designs
+- **WHY:** Dumping uncompacted material onto a saturated, marginally stable tailings wall adds driving shear weight and undrained pore pressure without foundation keying or internal drainage, accelerating static liquefaction rather than stabilizing the slope—especially when ongoing slurry deposition keeps raising the phreatic surface.
+- **PROOF:** DWS / University of Pretoria & Wits Technical Investigation (released Nov 28, 2025 via SAnews): Jagersfontein operators knew of southern-wall structural instability since 2019 and dumped large volumes of material to buttress it while raising and depositing tailings on conceptual designs without registered engineer supervision, leading to the Sept 11, 2022 ~5.9M m3 mudflow. ([source](https://www.sanews.gov.za/south-africa/jagersfontein-tailings-dam-owner-ignored-structural-instability-warning))
 
-### `GEO-011` — geotechnical_monitoring (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on horizontal slope-displacement monitoring to warn of ground collapse above soluble carbonate rock, underground mines, or fluid-extraction reservoirs.
-- **WHEN:** Surveying or hazard monitoring over carbonate strata undergoing groundwater dissolution, active mines, or fluid-pumping aquifers.
-- **WHY:** Subsidence produces downward vertical movement with little or no horizontal shear motion (distinguishing it from slope movement), bypassing lateral-displacement instruments until vertical surface drop occurs.
-- **PROOF:** Global ground subsidence events up to 9 meters (30 ft) driven by groundwater/petroleum pumping and carbonate rock dissolution. ([source](https://en.wikipedia.org/wiki/Subsidence))
-
-### `GEO-013` — induced_seismicity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER escalate deep disposal-well wastewater injection volumes from oil and gas extraction without seismic volume limits and fault monitoring.
-- **WHEN:** Deep subsurface wastewater disposal in oil and gas extraction basins (such as Oklahoma and the Central/Eastern United States).
-- **WHY:** Increasing injected wastewater volume alters crustal stresses and strains at depth, triggering magnitude 3 to 5+ earthquakes along pre-existing crustal faults even in historically low-seismicity interiors.
-- **PROOF:** 2015 USGS research linking the post-2010 earthquake surge across the Central and Eastern United States (CEUS) and Oklahoma earthquakes such as the 1952 M5.7 El Reno event to deep wastewater injection. ([source](https://en.wikipedia.org/wiki/Induced_seismicity))
-
-### `GEO-014` — karst_sinkhole_geotechnics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat soluble carbonate terrain or karst-drainage features (ponors, swallow holes, suffosion-prone soils) as stable foundation ground under concentrated surface-water infiltration.
-- **WHEN:** Developing surface infrastructure or routing stormwater runoff over carbonate bedrock or soil overlying karst passages and crumbled rock.
-- **WHY:** Infiltrating water chemically dissolves carbonate strata and drives suffosion (washing overburden sediment into underground conduits), eroding subsurface support until the surface layer collapses into a bowl or bedrock chasm.
-- **PROOF:** Karst sinkholes, dolines, ponors, and cenotes formed by chemical dissolution of carbonate rocks, roof collapse, or suffosion, reaching tens to hundreds of meters in diameter and depth and collapsing either gradually or suddenly. ([source](https://en.wikipedia.org/wiki/Sinkhole))
-
-### `GEO-015` — land_subsidence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER pump groundwater or petroleum at sustained high rates over compressible sedimentary basins without engineering surface infrastructure for multi-meter vertical settlement.
-- **WHEN:** High-volume subsurface withdrawal of groundwater or petroleum beneath unconsolidated sediments or urban/industrial zones.
-- **WHY:** Fluid extraction removes subsurface pore support and drives gradual, irreversible compaction of underlying sediments, lowering the ground surface vertically by up to 9 meters (30 ft).
-- **PROOF:** Global groundwater and petroleum pumping sites documenting up to 9 meters (30 ft) of ground subsidence and hundreds of millions of US dollars in damages. ([source](https://en.wikipedia.org/wiki/Subsidence))
-
-### `GEO-016` — liquefaction_mechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER construct earth-fill embankments or load-bearing foundations on uncompacted, saturated loose sand without densifying to a dilative state or ensuring pore-water drainage outpaces cyclic loading.
-- **WHEN:** Saturated cohesionless loose sand below the water table or sea level subjected to rapid or repeated cyclic loading (earthquake shaking, storm wave loading).
-- **WHY:** Unlike dense sand that dilates, loose sand contracts under load; when cyclic loading occurs faster than pore water can drain upward, pore water pressure exceeds grain-to-grain contact stresses, severing the inter-granular friction that transfers structural weight to deeper strata and turning solid ground into quicksand.
-- **PROOF:** 1918 failure of the Calaveras Dam in California, first described by Allen Hazen as flow liquefaction of an embankment dam. ([source](https://en.wikipedia.org/wiki/Soil_liquefaction))
-
-### `GEO-017` — longwall_retreat_caving (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave roof supports behind the advancing face in longwall or retreat mining when extraction geometry requires controlled caving, nor strip active-zone supports prematurely.
-- **WHEN:** Longwall mining and retreat mining operations removing large subsurface panels under overburden load.
-- **WHY:** These methods depend on systematically removing all support behind the active face so the roof settles predictably just beyond the work area; failing to control where and when caving occurs shifts overburden loads onto active headings or triggers uncontrolled surface subsidence.
-- **PROOF:** Longwall and retreat mining roof-fall and surface-subsidence mechanics requiring systematic support withdrawal immediately behind the active working face. ([source](https://en.wikipedia.org/wiki/Cave-in))
-
-### `GEO-018` — marginal_slope_safety_factor (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave an engineered or natural slope unmonitored or unstabilized when its global or local Factor of Safety lies in the 1.0–1.3 range.
-- **WHEN:** Soil or rock slopes exhibiting computed Factors of Safety between 1.0 and 1.3.
-- **WHY:** At FS 1.0–1.3, available shear strength only marginally exceeds acting shear stress, leaving inadequate reserve against routine hydrologic or seismic perturbations that push FS below 1.0.
-- **PROOF:** Geotechnical regulatory slope-stability standards classifying Factors of Safety between 1.0 and 1.3 as marginally stable and requiring active attention, monitoring, or stabilization intervention. ([source](https://en.wikipedia.org/wiki/Slope_stability))
-
-### `GEO-022` — post_blast_mine_reentry (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a single underground methane explosion clears the explosive hazard or plan deep un-inertized re-entry immediately after a blast.
-- **WHEN:** Deep underground coal mines (1.5–2.2+ km from the portal) following an initial methane explosion.
-- **WHY:** Continued methane liberation and lingering ignition sources trigger repeated secondary explosions over subsequent days, killing any survivors, barring rescue teams, and making deep recovery technically and financially prohibitive.
-- **PROOF:** Pike River Mine disaster, New Zealand (19 November 2010), where an initial methane blast killed 29 workers >= 1.5 km underground and three subsequent explosions on 24, 26, and 28 November ended rescue hopes and forced abandonment of full recovery in 2021 after spending ~NZ$50 million to reach 2.2 km. ([source](https://en.wikipedia.org/wiki/Pike_River_Mine_disaster))
-
-### `GEO-023` — seismic_and_piping_slope_triggers (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT ignore internal erosion (piping) or seismic aftershock sequences when assessing post-event slope stability.
-- **WHEN:** Seepage-prone soil slopes or marginal slopes that have survived an initial mainshock earthquake.
-- **WHY:** Internal piping progressively washes out load-bearing fines and degrades shear strength, while aftershocks impose renewed shear-stress spikes onto weakened slip surfaces, causing delayed slope collapse.
-- **PROOF:** Geotechnical slope-stability failure criteria identifying internal erosion (piping) and earthquakes (explicitly including aftershocks) as destabilizing mechanisms that decrease shear strength or raise shear stress. ([source](https://en.wikipedia.org/wiki/Slope_stability))
-
-### `GEO-024` — seismic_hazard_modeling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assess seismic hazard for geothermal reservoirs or deep fluid-injection sites using stationary natural-earthquake historical rates.
-- **WHEN:** Probabilistic seismic hazard analysis around active geothermal extraction, wastewater disposal wells, or large-scale CO2 injection sites.
-- **WHY:** Continuous subsurface fluid withdrawal or injection alters crustal stress-strain fields over time, generating non-stationary seismicity whose frequencies and magnitudes exceed historical natural baselines.
-- **PROOF:** The Geysers geothermal plant in California averaging two M4 and fifteen M3 earthquakes annually from 2004 to 2009, and HiQuake / CEUS post-2010 non-stationary earthquake surges. ([source](https://en.wikipedia.org/wiki/Induced_seismicity))
-
-### `GEO-026` — slope_global_vs_local_stability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT certify a slope as globally stable based solely on a local toe safety factor > 1.
-- **WHEN:** Evaluating multi-surface soil or rock slope stability from crest to toe.
-- **WHY:** A local sliding surface within the toe can satisfy FS > 1 while a deeper top-to-toe sliding surface falls below FS = 1, where acting shear stress exceeds available shear strength and drives full-slope failure.
-- **PROOF:** Geotechnical slope-stability limit-equilibrium criteria distinguishing local stability (FS > 1 along a limited portion such as the toe) from global stability (governed strictly by the smallest FS over all potential top-to-toe sliding surfaces). ([source](https://en.wikipedia.org/wiki/Slope_stability))
-
-### `GEO-028` — tailings_impoundment_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply hydroelectric-dam design lifespans, clean-water assumptions, or finite closure horizons to mine tailings dams.
-- **WHEN:** Engineering, operating, or closing earth-fill tailings dams storing toxic or radioactive slurry from copper, gold, uranium, or oil-sands processing—especially where solid tailings form part of the embankment itself.
-- **WHY:** Unlike hydroelectric dams built for finite operational lifespans holding water, tailings dams are engineered to "remain there forever" retaining toxic and radioactive waste; applying finite-life maintenance and decommissioning standards leaves permanent embankments vulnerable to catastrophic toxic failure.
-- **PROOF:** Syncrude Mildred Lake Tailings Dyke (18 km long, 40–88 m high in Alberta Athabasca oil sands) and World Mine Tailings Failures data showing statistically significant decade-over-decade increases in catastrophic tailings dam failures since 2000. ([source](https://en.wikipedia.org/wiki/Tailings_dam))
-
-### `GEO-032` — underground_methane_pockets (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER penetrate bituminous coal seams or adjacent strata without degassing and pressure-pocket monitoring for firedamp.
-- **WHEN:** Advancing underground coal workings or boreholes through bituminous coal beds and neighboring strata containing occluded gas pockets.
-- **WHY:** Penetrating an unvented, pressurized pocket rapidly discharges flammable coalbed methane into active workings, creating an explosive atmosphere upon contact with an ignition source.
-- **PROOF:** Coal-mine explosions caused by breaching trapped coalbed methane ("firedamp") pockets—historically termed "bags of foulness" when highly pressurized—in bituminous coal seams and adjacent strata. ([source](https://en.wikipedia.org/wiki/Firedamp))
-
-## Tier A — Empirical Failure Modes & Postmortems (14)
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
 ### `GEO-068` — seismic_soil_liquefaction_mechanisms (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume well-compacted or drained saturated granular soils are immune to seismic liquefaction solely because high excess pore fluid pressure cannot develop.
 - **WHEN:** Evaluating liquefaction susceptibility of saturated soils, foundations, or earth structures under seismic shaking in drained or dense states.
 - **WHY:** Conventional shear-compaction pore-pressure criteria miss a second buoyancy-controlled liquefaction mechanism ('shake and sink') that operates without elevated pore fluid pressure, enabling liquefaction and sinking in well-compacted soils, under drained conditions, and in repeated events.
 - **PROOF:** Theory, simulations, and experiments in 'Shake and sink: liquefaction without pressurization' demonstrated seismically triggered buoyancy-driven liquefaction without high pore fluid pressure in well-compacted and drained saturated soils. ([source](http://arxiv.org/abs/1802.04391v1))
+
+### `GEO-098` — tailings_liquefaction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify inactive upstream fine-tailings dams using drained stability analyses or surface-displacement alarms, nor drill boreholes into critical contractive zones without stability checks
+- **WHEN:** Evaluating dormant or marginally stable bonded iron-ore upstream tailings dams (low OCR) or planning intrusive CPTu/drilling near critical slip bands
+- **WHY:** Bonded, loose saturated tailings exhibit brittle strain-softening under consolidated-undrained loading while showing virtually zero precursory surface creep; both wet-season matric suction loss and localized drilling-induced disturbance along a high-static-shear fine-tailings band can initiate progressive undrained rupture missed by standard drained limit-equilibrium manuals.
+- **PROOF:** Oathes & Boulanger (Geotechnics 2025, 5(2):41): FLAC PM4SiltR/PM4Sand viscoplastic modeling of the 86 m Feijao Dam 1 showed marginal undrained stability (SSRM FS = 1.06) with negligible pre-failure deformation before the Jan 25, 2019 collapse, demonstrating that wetting creep or localized borehole B1-SM-13/B1-SM-3 strength loss along the critical band triggers progressive failure. ([source](https://www.mdpi.com/2673-7094/5/2/41))
+
+### `GEO-102` — deep_excavation_support (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model undrained excavation in soft marine clay with effective-stress Mohr-Coulomb parameters ('Method A'), and DO NOT swap plate stiffeners for C-channels or omit strut splays without BS 5950 buckling checks
+- **WHEN:** Designing multi-level strutted diaphragm-wall excavations (>30 m deep) through thick soft marine clays with curved waling beams
+- **WHY:** Effective-stress Mohr-Coulomb modeling in undrained mode suppresses excess pore-pressure generation, inflating modeled shear strength and halving predicted wall bending moments; concurrently, replacing plate stiffeners with C-channels and omitting splays induces asymmetrical waler-web sag and catastrophic connection buckling once wall deflections escalate.
+- **PROOF:** Nicoll Highway Collapse COI Analysis (Tunnels & Tunnelling): Method A overestimated marine clay undrained shear strength by ~50% and underestimated wall bending moments by 2x; omitting curved-wall strut splays raised loads by ~30%, and C-channel stiffeners yielded ~50% of required BS 5950 capacity, buckling strut S338 at level 9 (April 20, 2004; 4 killed, >400 mm deflection). ([source](https://www.tunnelsandtunnelling.com/analysis/factors-in-the-nicoll-highway-collapse/))
+
+### `GEO-103` — urban_cavern_tunneling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER interpret encountering stiffer Class III rock in a cavern crown surrounded by Class IV weathered rock as a benign safety margin without checking for steep-sided differential-weathering ridges
+- **WHEN:** Excavating wide-span (18 m) NATM caverns through transitional saprolite and steeply dipping foliated gneiss beneath pressurized urban water mains
+- **WHY:** A competent Class III rock core flanked by weak Class IV rock and near-vertical foliation forms an unanchored wedge/ridge whose entire 15,000-20,000-ton weight bears onto lattice-girder 'elephant feet' footings; a minor utility-pipe leak lubricating the rear discontinuity triggers instantaneous footing shear, cavern collapse, and lethal tunnel air-blast suction.
+- **PROOF:** Pinheiros Metro Line 4 Forensic Back-Analysis (Tunnels & Tunnelling, Jan 12, 2007): Geologists logged Class III rock (RMR 44-48) in the crown flanked by Class IV rock (RMR 34-36), overlooking an undetected differential-weathering ridge lubricated by a cracked 700 mm pipe; 15,000-20,000 tons collapsed (0.85 m lattice girders + 35 cm shotcrete failed), killing 7 via air-blast suction. ([source](https://www.tunnelsandtunnelling.com/analysis/a-unique-metro-accident-in-brazil/))
 
 ### `GEO-061` — hybrid_fem_mpm_tailings_runout (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER trigger the FEM-to-MPM handoff outside the narrow window between critical liquefaction depth and excessive mesh distortion.
@@ -355,6 +307,18 @@
 - **WHY:** Scalar time-domain and source IMs omit how the dam's dynamic filtering interacts with record frequency content, allowing compliant records to cause drastically different crest settlements up to global failure.
 - **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) reports that records compliant with IMs including PGA, AI, CAV, distance, and duration still produce insignificant damage up to global failure. ([source](http://arxiv.org/abs/2009.06426v2))
 
+### `GEO-105` — rockburst_seismicity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size dynamic rockburst support solely from split-tube lab bolt drop-tests, leave freshly blasted deep headings unshotcreted, or fire toe-only stope blasts that strand shrinking sill pillars
+- **WHEN:** Advancing headings or stopes in high-horizontal-stress (k = 1.5-2.0) brittle rock (>200 MPa UCS) with yielding tendon support
+- **WHY:** Lab drop-test rigs force ideal load transfer onto yielding bolts, whereas in-situ bursts eject small fragments past tendons or strip threads/plates below rated capacity; delaying rapid-set shotcrete or over-scaling past the blast break strips confinement and accelerates strainbursts, while toe-only stope shots isolate stressed 'coiled spring' crown pillars.
+- **PROOF:** JSAIMM Deep Hard Rock Rockburst Review (SciELO, 2024): Notes field thread/plate failures occur below split-tube lab drop-test loads when small fragments eject around tendons; rapid shotcrete before bolting preserved shaft confinement, while toe-only blasting of a 30,000 t stope at 1,355 m depth created a sill pillar that triggered an Mw 1.5 crown burst (mitigated by underhand mining beneath 2 MPa cemented backfill). ([source](https://www.scielo.org.za/j/jsaimm/a/7n4JskJfNSpkwtVPzQBGr5x/?lang=en))
+
+### `GEO-106` — rockburst_seismicity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER advance deep longwall or development faces within 100 m of major reverse faults without accounting for coseismic shear strain energy spikes and fault-cohesion degradation
+- **WHEN:** Planning longwall face advance or roadway development approaching mapped thrust or reverse fault zones (<100 m) at >1,000 m depth
+- **WHY:** As mining distance Dm to a fault shrinks, excavation-induced stress redistribution concentrates shear strain energy (Es) directly at the working face and reduces normal clamping stress across the fault; lower fault cohesion amplifies coseismic slip energy release by orders of magnitude, unleashing regional fault-slip bursts across hundreds of meters of roadway.
+- **PROOF:** Scientific Reports Fault-Slip Study (PMC12044057, PyLith 4.0.0 FEM on Yuejin F16 fault): Approaching <100 m from the F16 reverse fault on LW25110 triggered a 9e7 J (M 2.7) coal burst damaging 362 m of roadway (with Polish >1,150 m fault-slip reaching 2.84e9 J, M 4.2); decreasing face distance Dm and lower fault cohesion sharply concentrate coseismic shear strain energy Es at the face. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12044057/))
+
 ### `GEO-084` — nugget_effect_stope_dilution (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER project mill-head gold grades directly from unadjusted block models in extreme nugget-effect epithermal deposits without tight stope-dilution controls and bulk-sample reconciliation.
 - **WHEN:** When designing underground stopes, grade-control sampling grids, and mill-feed reconciliation protocols for coarse-gold or nugget-effect epithermal deposits.
@@ -367,16 +331,16 @@
 - **WHY:** Excessive face pressure can hydraulically fracture surrounding low-confinement ground, opening artificial recharge conduits around the shield that precipitate sudden pressure loss, water inrush, and shield jamming in squeezing ground.
 - **PROOF:** TBM hydrogeological forensic protocols: analyzing piezometric drawdown and water chemistry identifies whether inrush recharge pathways were natural faults or induced hydraulic fractures triggered by over-pressurization of the excavation face. ([source](https://www.researchgate.net/publication/322128724_Effects_of_Water_Inrush_from_Tunnel_Excavation_Face_on_the_Deformation_and_Mechanical_Performance_of_Shield_Tunnel_Segment_Joints))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+### `GEO-100` — tbm_face_stability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT operate an Earth Pressure Balance (EPB) TBM with a partially full, unpressurized working chamber when tunneling through erratically weathered granite
+- **WHEN:** Driving large-diameter urban EPB TBMs where fresh granite corestones abruptly transition into cohesionless, saturated decomposed granite pockets
+- **WHY:** Incomplete feldspar kaolinitisation leaves decomposed granite granular and cohesionless beneath sound granite arches; an unpressurized EPB chamber over-excavates hidden soft pockets under the rock bridge, creating subsurface cavities that progressively ravel upward and erupt as delayed fatal sinkholes weeks after the shield has passed.
+- **PROOF:** Babendererde, Hoek, Marinos & Cardoso (2004): Two 8.7 m Herrenknecht EPB TBMs on Metro do Porto Line C suffered 3 surface collapses in the first 400 m; the fatal Jan 12, 2001 collapse killing a resident occurred nearly 1 month after TBM passage (Dec 16-18, 2000), fixed only by adding a pressurized bentonite-slurry Active Support System. ([source](https://static.rocscience.cloud/assets/resources/learning/hoek/2004-Geological-Risk-in-the-Use-of-TBMs-in-Heterogeneous-Rock-Masses.pdf))
 
-### `GEO-039` — mine_rescue_communications (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT release unverified survivor counts from underground emergency relays to families or media before physical verification at surface.
-- **WHEN:** Multi-day underground mine-collapse rescues while trapped crews remain unaccounted for below ground.
-- **WHY:** Unverified relay messages introduce fatal count errors into official briefings, amplifying family trauma and shattering emergency-command credibility once actual casualties are confirmed.
-- **PROOF:** Sago Mine disaster, West Virginia (2 January 2006), where 12 of 13 trapped miners died in an explosion and collapse while mining officials released incorrect information causing global media to erroneously report 12 survivors. ([source](https://en.wikipedia.org/wiki/Sago_Mine_disaster))
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 
-### `GEO-040` — occupational_diagnostics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT diagnose upper-lobe pulmonary infiltrates, cough, dyspnea, or cyanosis in miners or rock workers solely as tuberculosis, pneumonia, or pulmonary edema without auditing occupational silica exposure.
-- **WHEN:** Clinical and radiographic evaluation of workers exposed to rock dust presenting with shortness of breath, cough, fatigue, or cyanosis.
-- **WHY:** Silicosis closely mimics tuberculosis, pneumonia, and pulmonary edema on radiographs and clinical exams, leading clinicians to misdiagnose the disease and delay removing workers from ongoing incurable silica exposure.
-- **PROOF:** Documented clinical and radiographic misdiagnosis of silicosis as tuberculosis, pneumonia, or pulmonary edema. ([source](https://en.wikipedia.org/wiki/Silicosis))
+### `GEO-104` — deep_excavation_support (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT leave unverified diaphragm-wall panel joints or improvised boulder-bypass overcuts ungrouted when excavating deep shafts beneath water-bearing sand and gravel
+- **WHEN:** Constructing deep (26 m) slurry-trench diaphragm walls through boulder-bearing alluvial strata adjacent to historic masonry structures
+- **WHY:** Bypassing an obstructed grab panel leaves a localized unsealed hydraulic window in the diaphragm wall; under dewatering gradients, groundwater jets through the gap and progressively pipes fine sand out from beneath adjacent foundations until an unseen subterranean cavity triggers sudden building collapse.
+- **PROOF:** ENR Forensic Trial Report on Cologne Historical Archive Collapse (March 3, 2009): Prosecutors linked the collapse into the 26 m deep North-South subway excavation pit to faulty construction of a diaphragm wall panel allowing groundwater piping beneath the 6-story archive, killing 2 and causing ~$1.1 billion in structural and archival damage. ([source](https://www.enr.com/articles/43934-trial-begins-in-2009-fatal-collapse-in-cologne-germany))

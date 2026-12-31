@@ -1,4 +1,4 @@
-# Procurement & Vendor Management (`79` distilled walls · `15` Diamond S3)
+# Procurement & Vendor Management (`62` distilled walls · `11` Diamond S3)
 
 > Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -251,37 +251,13 @@
 - **WHY:** Public procurement rules treat nominal or artificially skewed unit pricing as a non-waivable material defect designed to extract unauthorized advance payments or windfalls on overestimated quantities, resulting in automatic bid rejection and bid-bond forfeiture risk.
 - **PROOF:** In Montana Construction Corp. v. J. Fletcher Creamer & Son (N.J. App. Div. 2015), a bidder's inclusion of 14 nominal unit-price items rendered its bid materially unbalanced and non-responsive, upholding disqualification despite its competitive total price. ([source](https://procurementoffice.com/court-upholds-rejection-of-unbalanced-bid/))
 
-## Tier A — Empirical Failure Modes & Postmortems (35)
+## Tier A — Empirical Failure Modes & Postmortems (19)
 
 ### `PROC-112` — per_core_licensing_floors (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER deploy low-core-count high-clock dual-socket servers under per-core hypervisor licensing without modeling the 16-core-per-socket billing floor.
 - **WHEN:** When sizing bare-metal hosts for single-thread-optimized VPS workloads using 8-core or 12-core CPUs under per-core licensing.
 - **WHY:** Per-physical-core subscriptions enforce a minimum 16-core floor per CPU socket, so a dual-socket server with 8-core processors pays for 32 licensed cores while only monetizing 16 physical cores—instantly doubling hypervisor software cost per sellable vCPU.
 - **PROOF:** Broadcom's VMware Cloud Foundation (VCF) and vSphere Foundation (VVF) per-core subscription rules enforce a strict 16-core-per-CPU minimum floor regardless of actual socket core count, alongside reported 72-core minimum order controversies that priced smaller deployments out. ([source](https://getuniqcli.com/news/vmware-broadcom-pricing-audits-2026))
-
-### `PROC-020` — trade_finance_lc (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on a documentary Letter of Credit (LC) to verify or guarantee the physical quality or completeness of delivered goods.
-- **WHEN:** Cross-border trade settled via documentary credit against presentation of a bill of lading, commercial invoice, and insurance certificate.
-- **WHY:** A bank's duty to pay is legally separate from the sales contract and turns solely on documentary compliance; if the seller presents compliant paperwork, the bank must pay even if the physical cargo is missing or poor quality (absent proven fraud).
-- **PROOF:** Documentary credit principle under ICC UCP 600 and UCC Article 5 establishing that banks deal with documents, not goods, independent of the underlying sales contract. ([source](https://en.wikipedia.org/wiki/Letter_of_credit))
-
-### `PROC-021` — trade_finance_lc (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT present shipping, invoice, or insurance documents under a Letter of Credit with minor discrepancies assuming substantial compliance will be paid.
-- **WHEN:** Exporter presentation of shipment documents to an issuing or advising bank to draw funds under a Letter of Credit.
-- **WHY:** Banks enforce strict compliance rather than substantial performance; any discrepancy against the LC text allows the bank to withhold payment unless corrected before expiry or waived by the buyer, leaving the seller unpaid after shipment.
-- **PROOF:** ICC UCP 600 strict documentary compliance standard requiring bills of lading, invoices, and insurance certificates to match the credit's terms strictly. ([source](https://en.wikipedia.org/wiki/Letter_of_credit))
-
-### `PROC-023` — trade_finance_lc (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume ICC UCP 600 rules automatically govern a Letter of Credit without explicit incorporation.
-- **WHEN:** Drafting or accepting a documentary credit or standby letter of credit in cross-border trade finance.
-- **WHY:** UCP 600 is not self-executing statute and binds the credit only when expressly incorporated; omitting incorporation leaves documentary standards and bank obligations governed solely by divergent national laws.
-- **PROOF:** ICC Uniform Customs and Practice for Documentary Credits (UCP 600, effective 2007), which applies only when parties include it in their arrangements alongside local statutes like UCC Article 5. ([source](https://en.wikipedia.org/wiki/Letter_of_credit))
-
-### `PROC-024` — trade_incoterms (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on an Incoterms rule (including Incoterms 2020) to establish where legal title or ownership of goods transfers.
-- **WHEN:** International sales and procurement contracts incorporating ICC three-letter Incoterms terms to govern cross-border shipment.
-- **WHY:** Incoterms allocate transport responsibilities, costs, and risk of loss during delivery, but they never define where title passes; omitting a separate title-transfer clause leaves ownership, insolvency reclamation, and collateral rights ambiguous across jurisdictions.
-- **PROOF:** ICC Incoterms rules (1936 through Incoterms 2020), which explicitly govern delivery tasks, costs, and risk transfer while excluding transfer of title to goods. ([source](https://en.wikipedia.org/wiki/Incoterms))
 
 ### `PROC-028` — saas_automation_unbundling_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER build core operational workflows on a SaaS vendor's bundled automation features without contractual protection against future per-event metering.
@@ -391,79 +367,7 @@
 - **WHY:** Post-ATO Continuous Monitoring mandates monthly vulnerability scans, strict POA&M remediation, and formal Significant Change Requests (SCRs) for major architectural or dependency updates—freezing production releases for months pending PMO/agency review and killing commercial product-market velocity.
 - **PROOF:** FedRAMP Continuous Monitoring imposes $100,000-$500,000+ per year in ongoing scans, annual 3PAO assessments, and Significant Change Request (SCR) reviews that stall architectural or dependency updates for months post-ATO. ([source](https://38northsecurity.com/article/understanding-fedramp-certification-cost-a-breakdown-of-expenses-and-tips-to-reduce-expenses/))
 
-### `PROC-007` — aerospace_subcontracting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT roll out a prototype airframe lacking major operating systems while simultaneously relying on unprecedented global subcontractor dispersion and novel composite/electrical integration.
-- **WHEN:** Clean-sheet wide-body airliner development combining a first-of-kind composite primary airframe, expanded electrical systems, and heavily outsourced global subcontractor manufacturing.
-- **WHY:** Rolling out an unintegrated airframe shell masks missing subsystem readiness; combined with global multi-tier subcontractor dependencies and novel composite/electrical integration risks, integration defects cascade into multi-year certification and delivery delays.
-- **PROOF:** Boeing 787 Dreamliner program (launched April 2004 with a 50-aircraft All Nippon Airways order targeting 2008 entry; prototype rolled out July 8, 2007 without major operating systems; delayed until December 15, 2009 maiden flight and September 2011 first delivery). ([source](https://en.wikipedia.org/wiki/Boeing_787_Dreamliner))
-
-### `PROC-008` — bid_rigging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat subcontracting from a winning bidder back to losing co-bidders as benign post-award load-sharing.
-- **WHEN:** Competitive call-for-bids procurement (such as public construction tenders) where losing bidders appear as subcontractors on the winning firm's contract.
-- **WHY:** Subcontracting parts of the awarded work to losing bidders is a standard cartel compensation mechanism enabling firms to submit artificially non-competitive cover bids in exchange for guaranteed downstream revenue at inflated prices borne by taxpayers or buyers.
-- **PROOF:** Government construction contract bid-rigging cartels documented in procurement enforcement, where winning bidders pay off losing co-conspirators by subcontracting portions of the awarded contract ("sharing the spoils"). ([source](https://en.wikipedia.org/wiki/Bid_rigging))
-
-### `PROC-009` — bid_rigging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER audit a competitive call-for-bids in isolation without tracking cross-contract winner rotation and side-payments.
-- **WHEN:** Repeated procurement cycles across multiple tenders or contracts involving an overlapping pool of suppliers or contractors.
-- **WHY:** Colluding firms sustain uncompetitive pricing on any single tender by designating different members to win separate contracts or settling via cash side-payments, so single-tender compliance checks miss systematic market allocation.
-- **PROOF:** Multi-tender bid-rigging and market-allocation schemes in public procurement where losing bidders are compensated via cash payments or designated wins on separate contracts. ([source](https://en.wikipedia.org/wiki/Bid_rigging))
-
-### `PROC-010` — bid_rigging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT limit bid-rigging detection solely to seller-side price inflation.
-- **WHEN:** Call-for-bids or disposal auctions where competing firms act as buyers bidding to acquire contracts, goods, or assets.
-- **WHY:** Buyer-side bid rigging reverses the price distortion—depressing winning bids below competitive levels via coordinated bid suppression or rotation—inflicting equivalent economic loss on the selling agency or public.
-- **PROOF:** Procurement and auction bid-rigging schemes in which colluding buyers coordinate bids to obtain contracts or goods at artificially depressed prices. ([source](https://en.wikipedia.org/wiki/Bid_rigging))
-
-### `PROC-012` — contract_force_majeure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on force majeure for ordinary weather or even severe natural hazards at a site with known exposure.
-- **WHEN:** Performance or event contracts executed in environments with foreseeable weather or sited on a known flood plain or torrential-rain zone.
-- **WHY:** Force majeure excludes the usual and natural consequences of external forces as well as foreseeable location-specific hazards, so even a damaging flash flood fails to qualify as force majeure if the venue was on a known flood plain.
-- **PROOF:** Contract law force majeure precedent for outdoor public events distinguishing unforeseen flash floods from ordinary predictable rain and from venues sited on a known flood plain or torrential-rain area. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `PROC-013` — contract_force_majeure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume force majeure overrides risks or cancellation triggers already expressly contemplated in the contract.
-- **WHEN:** Contracts that contain explicit provisions permitting, requiring, or pricing cancellation for a specific contingency (e.g., rain clauses).
-- **WHY:** Any circumstance specifically contemplated and allocated in the contract falls outside the scope of force majeure, forcing resolution under the contract's explicit cancellation or liability clause rather than suspending obligations.
-- **PROOF:** Contract law force majeure rule excluding circumstances specifically contemplated in the agreement, such as outdoor event contracts explicitly permitting or requiring rain cancellation. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `PROC-014` — contract_force_majeure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat heightened operational difficulty short of material impossibility as valid force majeure.
-- **WHEN:** Disruptions (such as unusually heavy rain) that make contractual fulfillment significantly more difficult or costly without making it impossible.
-- **WHY:** Force majeure requires an irresistible force preventing fulfillment or making performance materially impossible; invoking it merely because performance became burdensome or significantly harder exposes the claiming party to breach liability.
-- **PROOF:** Contract law and international law force majeure standards contrasting borderline heavy-rain difficulty with events making performance or international obligations materially impossible. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `PROC-015` — contract_force_majeure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat a force majeure event as permanently extinguishing contractual obligations rather than temporarily suspending them.
-- **WHEN:** Contract interruption caused by a qualifying temporary extraordinary event such as a labor strike, epidemic, or natural disaster.
-- **WHY:** Most force majeure clauses only suspend performance for the duration of the qualifying event rather than terminating liability outright, so treating the contract as permanently excused puts the party in breach once normal conditions resume.
-- **PROOF:** Commercial contract force majeure practice under which most clauses suspend non-performance for the duration of the event rather than excusing performance entirely. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `PROC-016` — incomplete_contracting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER sink noncontractible, relationship-specific investments before locking down quality specifications, delivery timelines, and unit quantities in an enforceable contract.
-- **WHEN:** Bilateral transactions requiring relationship-specific upfront commitments where optimal quality specs, delivery schedules, or unit volumes cannot be determined with certainty beforehand.
-- **WHY:** Once Party A commits relationship-specific capital to Party B under an incomplete contract, Party B acquires post-commitment bargaining leverage to "hold up" Party A for the value of that sunk commitment, inflicting severe economic loss and inducing chronic underinvestment.
-- **PROOF:** Incomplete-contract hold-up problem in bilateral vendor-buyer transactions where ex-ante relationship-specific investments precede enforceable terms for quality, delivery time, and quantity. ([source](https://en.wikipedia.org/wiki/Hold-up_problem))
-
-### `PROC-019` — tender_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT issue a rigid price-and-quality Invitation to Tender (ITT) when the procurement requires vendors to propose an original, bespoke product or service.
-- **WHEN:** Complex procurement where the buyer defines an organizational need but requires suppliers to architect an original solution.
-- **WHY:** Invitations to Tender award contracts strictly on price and quality against a pre-fixed tender spec, stripping suppliers of the flexibility provided by an RFP reverse auction to propose original solutions aligned with the buyer's actual needs.
-- **PROOF:** Complex procurement tender frameworks contrasting price-and-quality Invitations to Tender with flexible Requests for Proposal (RFPs). ([source](https://en.wikipedia.org/wiki/Request_for_proposal))
-
-### `PROC-022` — trade_finance_lc (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat an unconfirmed Letter of Credit as eliminating issuing-bank failure or sovereign/legal interference risk.
-- **WHEN:** Cross-border exports where the buyer's issuing bank sits in an unfamiliar jurisdiction or carries institutional, legal, or sovereign risk.
-- **WHY:** An LC shifts buyer payment default risk onto the issuing bank, but leaves the exporter exposed to issuing-bank insolvency and legal or government blocking actions unless an independent confirming bank adds its own promise to pay.
-- **PROOF:** International trade finance structure under UCP 600 distinguishing unconfirmed issuing-bank credits from confirmed letters of credit carrying a second bank's independent promise to pay. ([source](https://en.wikipedia.org/wiki/Letter_of_credit))
-
-### `PROC-025` — trade_incoterms (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat an Incoterms trade term as concluding a sales contract or specifying price, currency, credit terms, or governing law.
-- **WHEN:** International purchase orders or commercial quotes referencing a three-letter Incoterm in place of a full governing sales agreement.
-- **WHY:** Incoterms do not themselves conclude a contract, determine price payable, currency, or credit terms, or select governing law; relying on a bare Incoterm leaves essential commercial and legal terms undefined and forces fallback to statutory rules such as CISG Article 66.
-- **PROOF:** ICC Incoterms 2020 scope rules and CISG Article 66 supplementation for inadequate Incoterms specifications. ([source](https://en.wikipedia.org/wiki/Incoterms))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `PROC-079` — supplier_relationship_leverage (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT dismiss a supplier's verified upstream cost pressures ("we can't help that, absorb the cost"); trade operational concessions like partial shipments or extended lead times to preserve unit pricing.
@@ -476,9 +380,3 @@
 - **WHEN:** When market conditions, internal demand timelines, or external shifts are moving in your favor if engagement is deferred.
 - **WHY:** Bargaining prematurely locks your team into weaker initial leverage and invites unnecessary concessions, whereas passive waiting naturally strengthens your position before any offer is exchanged.
 - **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply'), citing Lewicki, Saunders, Barry, and Minton ('Essentials of Negotiation'), advises avoiding negotiation whenever waiting and doing nothing will improve your position. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
-
-### `PROC-026` — agency_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assign a single agent or contractor to act for multiple principals without unified governance alignment.
-- **WHEN:** Public-sector or multi-stakeholder engagements where multiple principals share authority over a single executing agent.
-- **WHY:** The multiple-principal problem triggers a collective-action failure in governance: individual principals privately lobby or steer the agent toward narrow objectives, fracturing accountability and degrading collective outcomes.
-- **PROOF:** Public-sector and organizational multiple-principal governance failures where competing principals lobby shared agents in their individual interests rather than collective goals. ([source](https://en.wikipedia.org/wiki/Principal%E2%80%93agent_problem))

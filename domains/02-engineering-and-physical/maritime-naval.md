@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`101` distilled walls · `19` Diamond S3)
+# Naval Architecture & Shipping (`81` distilled walls · `16` Diamond S3)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
 
 ### `SHIP-043` — maritime_wrongful_death_preemption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume general federal maritime wrongful-death law (Moragne) displaces state wrongful-death and survival statutes for non-seafarers in territorial waters.
@@ -94,24 +94,6 @@
 - **WHEN:** Deciding whether to shift ballast or flood opposite wing tanks in response to an unexplained static heel after damage or slack-tank transfer
 - **WHY:** At an angle of loll (KG > KM), transverse righting arm at upright is negative; shifting weight across the centerline forces the hull to snap past vertical onto its opposite loll angle or past downflooding immersion.
 - **PROOF:** Naval stability analyses and damage-control engineering studies show that adding slack water to counterflood a negative-GM ship increases free-surface moment and lowers freeboard, driving violent flopping to the opposite side or immediate capsizing instead of uprighting. ([source](https://www.researchgate.net/publication/344064507_Chapter_7_Effect_of_free_surface_of_liquids_on_stability))
-
-### `SHIP-012` — intact_and_damage_stability (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER operate a vessel with partially filled ("slack") liquid tanks instead of keeping tanks "pressed up" (full) or empty when stability margin is constrained.
-- **WHEN:** Watercraft undergoing operator-induced maneuvers or wave- and wind-driven sea states that change hull attitude with unpressed liquid tanks.
-- **WHY:** Unrestrained liquid in a slack tank shifts dynamically with changes in tank attitude, creating the free surface effect that degrades transverse stability and can cause the watercraft to capsize.
-- **PROOF:** Free surface effect capsize mechanism in slack vs. pressed-up marine tanks. ([source](https://en.wikipedia.org/wiki/Free_surface_effect))
-
-### `SHIP-013` — intact_ship_stability (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT maximize a passenger ship's metacentric height (GM) without an upper bound in pursuit of static overturning resistance.
-- **WHEN:** Designing or ballasting passenger vessels where GM equals the vertical distance between center of gravity and metacentre.
-- **WHY:** While larger GM increases initial static stability against overturning, GM governs the hull's natural rolling period; an excessively large GM shortens the roll period into stiff, violent accelerations that are severely uncomfortable and hazardous for passengers.
-- **PROOF:** Naval architecture metacentric height (GM) vs. natural roll-period trade-off for passenger ships. ([source](https://en.wikipedia.org/wiki/Metacentric_height))
-
-### `SHIP-026` — shallow_water_hydrodynamics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a uniform squat trim direction across hull forms—do not apply stern-squat assumptions to full-bodied hulls (Cb > 0.7) or bow-squat assumptions to fine-lined hulls (Cb < 0.7).
-- **WHEN:** Calculating bow vs. stern under-keel clearance margins in shallow or confined waters across vessels with differing block coefficients (Cb).
-- **WHY:** Finer-lined vessels (Cb < 0.7) squat by the stern while fuller-bodied vessels (Cb > 0.7) squat by the head (bow), causing unanticipated grounding at the opposite extremity if the wrong trim sign is assumed.
-- **PROOF:** Block-coefficient (Cb = 0.7 threshold) squat trim bifurcation in shallow-water naval hydrodynamics. ([source](https://en.wikipedia.org/wiki/Squat_effect))
 
 ### `SHIP-041` — maritime_wrongful_death_damages (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on loss-of-society damages for surviving nondependent parents or siblings in a maritime wrongful-death suit on state territorial waters.
@@ -340,108 +322,6 @@
 - **WHEN:** Deploying boundary-cooling hoses, fixed deluge sprinklers, or shoreside fireboat streams onto wide hangar, vehicle, or superstructure decks
 - **WHY:** Free-surface moment scales with the cube of compartment width; pooling water high in the hull simultaneously raises the center of gravity and induces a massive virtual GM loss that flips the vessel.
 - **PROOF:** Accident investigations and IMO/SHK free-surface modeling (including MV Estonia wide-deck sloshing and SS Normandie upper-deck firefighting water accumulation) prove thin uncompartmentalized water sheets erase transverse metacentric height (GM) and cause rapid capsizing. ([source](https://shk.se/download/18.4687375319b230b9ea9a7/1765884979411/S-200_20%20ESTONIA%20-%20MV%20ESTONIA%20Final%20Report%20-%20ONLINE2.pdf))
-
-### `SHIP-001` — ballast_water_biosecurity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT discharge untreated coastal ballast water taken from one region into a different port of call during cargo loading.
-- **WHEN:** Cruise ships, large tankers, and bulk cargo carriers taking on coastal ballast after unloading cargo or discharging wastewater in one region and deballasting while loading cargo at the next port of call.
-- **WHY:** Coastal ballast water entrains plants, animals, viruses, and bacteria—including non-native, nuisance, and exotic species—that establish in destination waters, causing extensive ecological and economic damage to aquatic ecosystems plus severe human health hazards including death.
-- **PROOF:** Ballast Water Management Convention (entered into force September 2017) and U.S. national regulations governing cruise ships, large tankers, and bulk cargo carriers. ([source](https://en.wikipedia.org/wiki/Ballast_water_discharge_and_the_environment))
-
-### `SHIP-002` — bulk_cargo_stability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT carry unbound aggregates of small solid objects (seeds, gravel, or crushed ore) across cargo holds or decks without securing against lateral shift.
-- **WHEN:** Carriage of granular bulk solids in holds or on decks exposed to operator-induced motions or wave and wind sea states.
-- **WHY:** Unbound small solid aggregates approximate the behavior of liquids under hull attitude changes, flowing laterally to generate a free-surface destabilizing moment that can make the vessel unstable and capsize.
-- **PROOF:** Free surface effect instability documented for unbound seeds, gravel, and crushed ore cargoes. ([source](https://en.wikipedia.org/wiki/Free_surface_effect))
-
-### `SHIP-003` — damage_stability_and_lifesaving (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on conventional port-and-starboard lifeboat capacity incapable of steep-list deployment on a top-heavy passenger ship.
-- **WHEN:** Side-impact hull breach and asymmetric water ingress on a top-heavy passenger liner.
-- **WHY:** Asymmetric flooding in a top-heavy hull produces an immediate, severe list that prevents lowering davit lifeboats on the high/tilted side, instantly eliminating half the vessel's lifesaving craft during emergency abandonment.
-- **PROOF:** Collision and sinking of Italian ocean liner SS Andrea Doria off Nantucket on 25–26 July 1956, where immediate severe starboard listing rendered half of her lifeboats unusable (46 dead; 1,660 rescued only because nearby ships arrived while she remained afloat >11 hours). ([source](https://en.wikipedia.org/wiki/SS_Andrea_Doria))
-
-### `SHIP-004` — evacuation_and_lifesaving (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on slow sequential davit-lowering of lifeboats as primary evacuation when underwater hull breaches can sink a liner in under 20 minutes.
-- **WHEN:** Catastrophic underwater hull breaches (such as torpedo impacts) on large passenger liners producing rapid sink times (~18 minutes).
-- **WHY:** Manual davit lowering of dozens of boats requires far longer than 18 minutes and jams under rapid list, stranding the majority of boats and passengers before the ship goes under.
-- **PROOF:** RMS Lusitania sank ~18 minutes after U-20's torpedo strike on 7 May 1915; only 6 of several dozen lifeboats and rafts were successfully lowered, leaving 763 survivors out of 1,960 aboard. ([source](https://en.wikipedia.org/wiki/RMS_Lusitania))
-
-### `SHIP-005` — extreme_sea_states (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT size open-ocean ships or isolated offshore structures (lighthouses, platforms) solely for forecast significant wave height (Hs) without margin for waves exceeding 2× Hs (or crests > 1.25× Hs).
-- **WHEN:** Open-ocean transit and offshore structures in high winds and strong currents where crest-trough linear superposition or nonlinear modulational instability (Peregrine soliton / NLS) concentrates wave energy.
-- **WHY:** Physical wave merging and modulational instability draw energy from surrounding waves to create transient rogue waves exceeding 2× Hs—up to ~3× surrounding wave height for Peregrine solitons and ~5× for higher-order breathers—overwhelming structural strength and freeboard designed only for Hs.
-- **PROOF:** Oceanographic rogue-wave threshold (>2× Hs height, >1.25× Hs crest) and Peregrine soliton / higher-order breather wave-tank demonstrations. ([source](https://en.wikipedia.org/wiki/Rogue_wave))
-
-### `SHIP-006` — extreme_sea_states (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT ignore inverse "rogue hole" trough depths exceeding 2× Hs when assessing hull girder sag, slamming, and offshore air-gap/buoyancy margins.
-- **WHEN:** Open-ocean and continental-shelf sea states (such as the North Sea) subject to nonlinear wave focusing.
-- **WHY:** A rogue hole depresses the sea surface more than twice the significant wave height below surrounding waves, abruptly removing local hull buoyancy support and exposing hulls and platforms to extreme drop/slamming loads.
-- **PROOF:** North Sea oil platform rogue-hole field recording and wave-tank replication (>2× Hs trough depth). ([source](https://en.wikipedia.org/wiki/Rogue_wave))
-
-### `SHIP-007` — hull_hydrodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a displacement sailing hull's level-trim waterline length remains constant when predicting hull speed under heel.
-- **WHEN:** Displacement sailing vessels heeling significantly away from a level-trimmed flotation plane under wind load.
-- **WHY:** Heeling alters the three-dimensional intersection between hull geometry and the water surface, significantly shifting effective waterline length and dynamically changing wave-making hull speed.
-- **PROOF:** Displacement-hull lines-plan hydrodynamics where sailing boat waterline length changes significantly as the boat heels, dynamically altering hull speed. ([source](https://en.wikipedia.org/wiki/Waterline))
-
-### `SHIP-011` — hydrostatic_stability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER expect a capsized vessel to self-right passively unless it retains enough flotation to stay afloat and is unstable while inverted.
-- **WHEN:** Post-capsize recovery of boats rolled inverted by wave action or wind knockdown without external mechanical righting.
-- **WHY:** Without adequate reserve flotation the inverted hull sinks, and if its hull/mass distribution has a stable inverted equilibrium, it remains trapped upside down indefinitely unless external mechanical work rights it.
-- **PROOF:** Self-righting naval design criteria requiring both sufficient intact flotation to prevent sinking and an absence of static stability in the inverted attitude. ([source](https://en.wikipedia.org/wiki/Capsizing))
-
-### `SHIP-015` — load_line_hydrostatics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER load a vessel past the Plimsoll (load) line calibrated for the specific water type and temperature of its operating route.
-- **WHEN:** Cargo loading operations across varying water salinities and temperatures where reserve buoyancy is bounded by freeboard.
-- **WHY:** Water density and temperature govern buoyant lift per unit immersed volume; submerging the hull beyond the water-specific Plimsoll line eliminates the legal reserve buoyancy margin required to stay afloat under trim and wave loads.
-- **PROOF:** International naval architecture load-line (Plimsoll line) standard specifying distinct maximum submergence marks per water type and temperature to maintain buoyancy. ([source](https://en.wikipedia.org/wiki/Waterline))
-
-### `SHIP-016` — load_line_hydrostatics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER calculate Deadweight Tonnage (DWT) from cargo weight alone while omitting fuel, fresh water, ballast water, provisions, passengers, and crew.
-- **WHEN:** Voyage load planning when loading a ship toward its maximum permissible deadweight (Plimsoll line at water level).
-- **WHY:** Bunkers, ballast water, fresh water, provisions, passengers, and crew consume the exact same displacement budget as payload; excluding any of them exceeds maximum permissible DWT and forces the Plimsoll line below safe water level.
-- **PROOF:** Standard naval DWT definition tying maximum permissible deadweight at the Plimsoll line to the sum of cargo, fuel, fresh water, ballast water, provisions, passengers, and crew. ([source](https://en.wikipedia.org/wiki/Deadweight_tonnage))
-
-### `SHIP-018` — oil_spill_mitigation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER bomb a grounded crude-oil supertanker wreck or deploy unvetted mitigation chemicals near coastlines without modeling combined coastal toxicity and drift.
-- **WHEN:** Catastrophic nearshore supertanker crude spills (25–36 million gallons) adjacent to multi-jurisdiction coastal waters.
-- **WHY:** Aerial bombing fails to contain massive crude volumes cleanly, while aggressive mitigation substances add secondary chemical toxicity that spreads with oil across hundreds of miles of shoreline.
-- **PROOF:** SS Torrey Canyon (1967) grounded off south-west UK spilling 25–36 million gallons (94–164 million litres) of crude; Royal Navy/RAF bombing and chemical mitigation damaged hundreds of miles of UK, French, Guernsey, and Spanish coastline via both oil and mitigation substances. ([source](https://en.wikipedia.org/wiki/Torrey_Canyon_oil_spill))
-
-### `SHIP-019` — roro_damage_stability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER design roll-on/roll-off (RORO) ferries with undivided vehicle decks where watertight compartments terminate below the car deck.
-- **WHEN:** High-throughput RORO car and passenger ferries operating outside sheltered waters where end doors guard the vehicle deck.
-- **WHY:** Because transverse watertight bulkheads stop beneath the car deck, any breach or unclosed bow door allows seawater to spread unimpeded across the entire beam of the undivided deck, creating catastrophic free-surface instability that capsizes the ship within minutes.
-- **PROOF:** MS Herald of Free Enterprise (6 March 1987) had watertight compartments terminating below an undivided vehicle deck; water pouring through her open bow door flooded the deck and rolled her onto her side in minutes, killing 193 (leading to bans on undivided decks). ([source](https://en.wikipedia.org/wiki/Herald_of_Free_Enterprise))
-
-### `SHIP-020` — roro_damage_stability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER dispatch a RORO ferry without dedicated bridge indicators confirming bow-door closure and inner watertight ramps.
-- **WHEN:** Rapid-turnaround RORO departures where bow-door sealing is the sole barrier against sea ingress onto the vehicle deck.
-- **WHY:** Without positive bridge telemetry showing door state or a secondary watertight ramp, a single crew omission leaves the bow aperture open undetected on the bridge, admitting seawater immediately upon accelerating out of harbor.
-- **PROOF:** MS Herald of Free Enterprise sailed from Zeebrugge on 6 March 1987 with her bow door open and immediately flooded, killing 193; subsequent RORO regulations mandated watertight ramps and bridge bow-door position indicators. ([source](https://en.wikipedia.org/wiki/Herald_of_Free_Enterprise))
-
-### `SHIP-022` — salvage_and_pollution_control (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave unpumped bunker fuel aboard a bulk carrier grounded on a coral reef across multi-week wave exposure without rapid complete defueling.
-- **WHEN:** Bulk carrier groundings on coastal coral reefs exposed to ocean swell during prolonged (~3-week) salvage operations.
-- **WHY:** Delaying complete oil removal allows wave-induced hull stress to fracture the ship in half while residual bunkers remain onboard, abruptly discharging ~1,000 tonnes of fuel oil onto sensitive coastal reefs.
-- **PROOF:** MV Wakashio ran aground on a Mauritius coral reef on 25 July 2020, began leaking fuel oil, and broke apart in mid-August before all oil was pumped out, spilling ~1,000 tonnes into the Indian Ocean. ([source](https://en.wikipedia.org/wiki/MV_Wakashio_oil_spill))
-
-### `SHIP-023` — salvage_structural_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a container ship grounded on an exposed offshore reef will stay structurally intact through months of rough seas.
-- **WHEN:** Multi-month salvage of large container ships (e.g., 3,351 TEU class) unevenly supported on exposed reefs under heavy wind and sea states.
-- **WHY:** Sustained cyclic wave pounding across an unevenly grounded hull induces progressive structural fatigue until the girder snaps in two, allowing severed hull sections to slide off the reef into deep water and release oil.
-- **PROOF:** MV Rena ran aground on Astrolabe Reef near Tauranga, New Zealand on 5 October 2011; after months of heavy winds and rough seas she broke in two on 8 January 2012, and her stern section slipped off the reef bank and sank almost completely by 10 January alongside an oil spill. ([source](https://en.wikipedia.org/wiki/MV_Rena))
-
-### `SHIP-024` — shallow_water_hydrodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT base under-keel clearance (UKC) calculations on static draft alone when transiting shallow water (depth/draft ratio < 4) or sailing near a channel bank.
-- **WHEN:** Vessel transit in confined or shallow waters where depth/draft ratio is less than 4 or close to a bank.
-- **WHY:** Water accelerating through the constricted gap between hull and seabed drops hydrodynamic pressure, pulling the ship downward via vertical sinkage and trim change—unexpectedly reducing under-keel clearance and causing bottom grounding.
-- **PROOF:** Hydrodynamic squat effect and mandatory UKC correction in shallow-water marine navigation. ([source](https://en.wikipedia.org/wiki/Squat_effect))
-
-### `SHIP-025` — shallow_water_hydrodynamics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT hold transit speed in shallow water (depth/draft < 4) assuming squat scales linearly with speed, or ignore vibration, sluggish helm response, sheering off course, trim change, or wash shifts.
-- **WHEN:** Transiting shallow or bank-confined waters (depth/draft < 4) when vibration, poor helm response, sheering, trim change, or wash alteration appears.
-- **WHY:** Squat effect scales approximately with the square of ship speed (halving speed cuts squat by a factor of four), so excess speed sharply erodes under-keel clearance while directional control degrades into sheering and grounding.
-- **PROOF:** Quadratic speed scaling (squat proportional to speed²) and shallow-water grounding indicators of the squat effect. ([source](https://en.wikipedia.org/wiki/Squat_effect))
 
 ## Tier A — Empirical Failure Modes & Postmortems (25)
 

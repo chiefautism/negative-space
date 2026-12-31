@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`184` distilled walls · `19` Diamond S3)
+# Surgery, Anesthesia & Diagnostics (`160` distilled walls · `17` Diamond S3)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (136)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (129)
 
 ### `SURG-051` — defense_expert_consent_cross_exam (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT call a defense expert witness in an oral-surgery trial assuming they are insulated from proving the plaintiff's qualitative informed-consent disclosure standard.
@@ -106,12 +106,6 @@
 - **WHEN:** When assembling trocar/cannula access ports for laparoscopic monopolar electrosurgical dissection.
 - **WHY:** High-frequency AC from the active electrode couples capacitively across intact insulation into the surrounding metal cannula; when a plastic anchor insulates that metal sleeve from the abdominal wall, RF charge accumulates on the cannula and discharges at a single off-screen contact point on bowel, causing delayed perforation.
 - **PROOF:** FDA / SAGES laparoscopic stray-energy findings: hybrid plastic-anchored metal trocars isolate capacitively coupled RF energy from the dispersive abdominal wall, producing off-screen thermal bowel necrosis that presents 4 to 10 days postoperatively as peritonitis and sepsis. ([source](https://www.laparoscopyhospital.com/v32.htm))
-
-### `SURG-008` — hematology_and_vascular_medicine (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT merely stop heparin without initiating a non-platelet-depleting alternative anticoagulant (danaparoid, fondaparinux, argatroban, or bivalirudin) in suspected or confirmed HIT.
-- **WHEN:** Managing heparin-induced thrombocytopenia (HIT) immediately after discontinuing heparin.
-- **WHY:** Antibody-mediated platelet activation and microparticle-driven thrombin generation maintain a high thrombotic risk after heparin cessation; the patient requires both thrombosis protection and an agent that will not reduce platelet counts further.
-- **PROOF:** Progressive thrombosis in heparin-induced thrombocytopenia and thrombosis (HITT) when heparin is withdrawn without alternative anticoagulation. ([source](https://en.wikipedia.org/wiki/Heparin-induced_thrombocytopenia))
 
 ### `SURG-003` — clinical_protocol_implementation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume strong clinical trial evidence alone will cause hospitals to adopt a surgical checklist into routine operating-room care.
@@ -785,49 +779,7 @@
 - **WHY:** Tilting spills liquid volatile anesthetic from the sump into the bypass gas chamber, delivering near-saturated vapor concentrations orders of magnitude above MAC and causing cardiovascular collapse; absent interlocks allow dual-agent administration, and unkeyed fills mix incompatible vapor-pressure agents.
 - **PROOF:** APSF anesthesia workstation hazard reviews: vaporizer tilting spills liquid volatile anesthetic into the bypass chamber causing lethal overdose, while absent backbar interlocks or unkeyed fillers permit simultaneous multi-agent delivery or wrong-agent filling (e.g., desflurane vs sevoflurane). ([source](https://www.apsf.org/article/modern-anesthesia-machines-offer-new-safety-features/))
 
-### `SURG-005` — emergency_and_vascular_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat pulmonary embolism with low-molecular-weight heparin in patients with renal failure or a high risk of bleeding.
-- **WHEN:** Selecting anticoagulation for confirmed or suspected pulmonary embolism in patients with concurrent renal failure or high bleeding risk.
-- **WHY:** Low-molecular-weight heparin is unsafe and not recommended in renal failure or high-bleeding-risk states, requiring alternative safe anticoagulants or mechanical protection such as a temporary vena cava filter when blood thinners are inappropriate.
-- **PROOF:** Low-molecular-weight heparin (LMWH) contraindication in pulmonary embolism (PE) with renal failure or high bleeding risk. ([source](https://en.wikipedia.org/wiki/Pulmonary_embolism))
-
-### `SURG-007` — hematology_and_vascular_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER continue administering any form of heparin when a patient develops falling platelet counts or new/worsening thrombosis on heparin therapy.
-- **WHEN:** In any patient receiving any form of heparin who exhibits thrombocytopenia or new/worsening blood clots.
-- **WHY:** Heparin triggers abnormal antibodies that activate platelets, causing them to release microparticles that activate thrombin and paradoxically drive severe intravascular thrombosis despite falling platelet counts.
-- **PROOF:** Heparin-induced thrombocytopenia and thrombosis (HITT). ([source](https://en.wikipedia.org/wiki/Heparin-induced_thrombocytopenia))
-
-### `SURG-009` — hyperbaric_and_vascular_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume pulmonary alveolar capillaries will trap gas bubbles introduced into the lungs during pulmonary barotrauma or lung over-expansion injury.
-- **WHEN:** Following lung over-expansion injury or pulmonary barotrauma (such as during diving ascent) where gas enters the pulmonary venous system.
-- **WHY:** Unlike systemic venous inert gas bubbles that lodge harmlessly in lung capillaries, gas entering the pulmonary venous system bypasses alveolar capillary filtration and enters the systemic arterial circulation directly, creating a high risk of arterial embolism.
-- **PROOF:** Arterial gas embolism (AGE) secondary to pulmonary barotrauma in divers. ([source](https://en.wikipedia.org/wiki/Air_embolism))
-
-### `SURG-010` — hyperbaric_and_vascular_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER dismiss systemic venous decompression gas bubbles as self-limiting in an individual with a patent foramen ovale (PFO).
-- **WHEN:** During decompression when inert gas bubbles form in the systemic venous circulation of a patient with a patent foramen ovale.
-- **WHY:** Venous bubbles normally filtered by pulmonary capillaries shunt through the patent foramen ovale into the systemic arterial circulation, lodging in cerebral vessels (causing embolic stroke) or coronary capillaries (causing myocardial ischaemia).
-- **PROOF:** Paradoxical arterial gas embolism causing embolic stroke or myocardial ischaemia across a patent foramen ovale. ([source](https://en.wikipedia.org/wiki/Air_embolism))
-
-### `SURG-011` — oncology_medication_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER administer vincristine intrathecally; deliver strictly via the intravenous route.
-- **WHEN:** Chemotherapy administration for acute lymphocytic leukemia, acute myeloid leukemia, Hodgkin lymphoma, neuroblastoma, or small cell lung cancer, especially alongside intrathecal regimens.
-- **WHY:** Vincristine (leurocristine) is a mitotic-inhibiting vinca alkaloid formulated exclusively for intravenous infusion; accidental intrathecal injection into the cerebrospinal fluid causes lethal central neurotoxicity and kills the patient.
-- **PROOF:** Fatal intrathecal vincristine administration (lethal vinca alkaloid route error). ([source](https://en.wikipedia.org/wiki/Vincristine))
-
-### `SURG-014` — orthopedic_and_trauma_surgery (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER delay surgical fasciotomy (opening the compartment) beyond six hours when acute compartment syndrome is present.
-- **WHEN:** Acute compartment syndrome following bone fracture (including 1–10% of tibial shaft fractures), crush injury, or post-ischemic reperfusion, with intracompartmental pressure elevated above the normal 12–18 mmHg.
-- **WHY:** Elevated intracompartmental pressure compromises capillary blood flow and tissue perfusion; exceeding six hours without surgical decompression causes irreversible muscle death, permanent nerve damage, Volkmann's contracture, and potential limb loss.
-- **PROOF:** Volkmann's contracture, irreversible muscle/nerve necrosis, and limb loss from delayed decompression of acute compartment syndrome (>6 hours). ([source](https://en.wikipedia.org/wiki/Compartment_syndrome))
-
-## Tier A — Empirical Failure Modes & Postmortems (32)
-
-### `SURG-022` — orthopedic_and_trauma_surgery (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT discontinue surveillance for acute compartment syndrome once blood flow is restored to a previously ischemic limb.
-- **WHEN:** Immediately after arterial or collateral blood flow returns to a limb following a period of poor circulation.
-- **WHY:** Reperfusion after poor circulation drives acute pressure elevation within the closed fascial compartment above 12–18 mmHg, compromising local perfusion and causing secondary muscle and nerve death unless urgently decompressed.
-- **PROOF:** Reperfusion-induced acute compartment syndrome (ACS) following restoration of circulation after poor perfusion. ([source](https://en.wikipedia.org/wiki/Compartment_syndrome))
+## Tier A — Empirical Failure Modes & Postmortems (28)
 
 ### `SURG-023` — surgical_safety_operations (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not deploy a surgical safety checklist across a hospital or surgical system without executive CEO-level sponsorship and a joint leadership triad of surgeon, anesthesiologist, and nurse leaders.
@@ -997,25 +949,7 @@
 - **WHY:** Because secondary selection relies on hydrostatic head-pressure differential rather than a separate pumping channel, hanging the secondary bag at or below the primary bag—or setting rates >=500 mL/h—causes fluid to pull from or backfeed into the primary bag, delaying drug delivery and contaminating the primary container.
 - **PROOF:** BD Alaris infusion system technical mechanics & clinical engineering guidance: secondary delivery requires greater hydrostatic head height via an extension hook; high secondary rates (>=500 mL/h) or improper bag height induce unintended primary pull or backflow without check-valves. ([source](https://www.bd.com/content/dam/bd-assets/na/medication-management-solutions/documents/brochure/IF_Alaris-Pump-Module_FQ_EN.pdf))
 
-### `SURG-019` — anesthesiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT administer complete neuromuscular blockade (muscle paralysis) when avoidable in high-risk general anesthesia cases without ensuring adequate anesthetic agent delivery.
-- **WHEN:** During general anesthesia in high-risk surgeries or patients (cardiac surgery, trauma/emergency, Caesarean section, reduced cardiovascular reserve, substance use history, or prior intraoperative awareness).
-- **WHY:** Complete paralysis immobilizes the patient and masks motor signs of consciousness while inadequate anesthetic delivery leaves the patient awake and feeling surgical pain, resulting in explicit recall and severe post-traumatic stress disorder.
-- **PROOF:** Accidental awareness during general anesthesia (AAGA) with explicit recall leading to post-traumatic stress disorder (0.1–0.2% incidence). ([source](https://en.wikipedia.org/wiki/Anesthesia_awareness))
-
-### `SURG-020` — anesthesiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use routine anesthetic delivery without heightened dosing vigilance and pre-medication strategies in patients with substance use history, prior awareness, or restricted cardiovascular reserve during high-risk procedures.
-- **WHEN:** Administering general anesthesia (especially intravenous anesthetics) during cardiac surgery, trauma/emergency, or Caesarean section, or in patients with reduced cardiovascular reserve, substance use history, or prior awareness.
-- **WHY:** Delivery of inadequate anesthetic agents relative to the patient's physiological requirements—whether from heightened tolerance, technical/mechanical errors, or constrained dosing in low cardiovascular reserve—permits intraoperative consciousness and explicit recall.
-- **PROOF:** Intraoperative awareness with explicit recall driven by anesthetic, surgical, and patient-specific risk factors in AAGA. ([source](https://en.wikipedia.org/wiki/Anesthesia_awareness))
-
-### `SURG-021` — emergency_and_vascular_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT discontinue anticoagulant therapy earlier than three months following a pulmonary embolism.
-- **WHEN:** Outpatient or inpatient maintenance anticoagulation (heparin, warfarin, or DOACs) after acute pulmonary embolism.
-- **WHY:** Anticoagulants are recommended for at least three months to prevent recurrent deep vein thrombosis and pulmonary arterial embolization leading to obstructive shock and sudden death.
-- **PROOF:** Minimum three-month anticoagulation standard for venous thromboembolism (VTE) / pulmonary embolism (PE). ([source](https://en.wikipedia.org/wiki/Pulmonary_embolism))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (16)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `SURG-163` — resuscitation_cognitive_checkpoints (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT tell a resuscitation team what clinical course to expect without setting explicit failure thresholds and a deliberate 5-minute cognitive rally point.
@@ -1034,81 +968,3 @@
 - **WHEN:** Preparing an alert patient with a 180 bpm supraventricular tachycardia for rapid IV Adenosine conversion.
 - **WHY:** Adenosine abruptly drops the heart rate from roughly 180 bpm to 0 in a split second; without prior warning, the sudden pause makes the patient believe their heart has permanently stopped and they are dying, triggering severe acute panic.
 - **PROOF:** The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' explaining why clinicians must prepare awake SVT patients before the split-second 180-to-0 bpm heart rate drop. ([source](https://www.youtube.com/watch?v=LEaTwBi7hR8))
-
-### `SURG-027` — anesthesiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on bispectral index (BIS) monitoring as proven protection against accidental awareness during general anesthesia.
-- **WHEN:** Monitoring anesthetic depth intraoperatively with a BIS monitor in patients at risk for AAGA.
-- **WHY:** Although BIS or end-tidal anesthetic concentration (ETAC) monitoring may aid depth tracking, clinical trials have not yet demonstrated a decreased incidence of AAGA with BIS monitoring, creating false reassurance if inadequate anesthetic delivery goes uncorrected.
-- **PROOF:** Clinical trial failure of bispectral index (BIS) monitoring to demonstrate a reduced incidence of accidental awareness during general anesthesia (AAGA). ([source](https://en.wikipedia.org/wiki/Anesthesia_awareness))
-
-### `SURG-028` — anesthesiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume normal baseline neuromuscular function rules out malignant hyperthermia susceptibility prior to anesthetic exposure.
-- **WHEN:** Preoperative screening of asymptomatic patients, especially those with a family history of MH or inherited muscle disorders such as central core disease.
-- **WHY:** Most MH-susceptible individuals remain clinically unaffected until exposed to triggering volatile anesthetics or succinylcholine, requiring proactive avoidance and family genetic or muscle biopsy screening rather than relying on baseline clinical appearance.
-- **PROOF:** Latent malignant hyperthermia (MH) susceptibility unmasked during general anesthesia (1 in 5,000 to 50,000 anesthetic gas exposures). ([source](https://en.wikipedia.org/wiki/Malignant_hyperthermia))
-
-### `SURG-029` — clinical_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT interpret the lay or clinical phrase "collapsed lung" as uniquely denoting pneumothorax when triaging respiratory symptoms.
-- **WHEN:** Patient history intake or bedside handoff where a "collapsed lung" is reported without distinguishing pleural air from parenchymal collapse.
-- **WHY:** "Collapsed lung" refers both to pneumothorax (air in the pleural space between lung and chest wall, capable of tension shock) and to atelectasis; conflating the two leads to wrong diagnostic assumptions and mistargeted interventions.
-- **PROOF:** Terminological ambiguity of "collapsed lung" encompassing both pneumothorax and atelectasis. ([source](https://en.wikipedia.org/wiki/Pneumothorax))
-
-### `SURG-030` — clinical_epidemiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT exclude a hospital-acquired (nosocomial) infection classification simply because the isolated microorganism originated from the patient's own skin microbiota.
-- **WHEN:** Post-admission infection following surgery or invasive procedures that breach the skin barrier or compromise host immunity.
-- **WHY:** Surgical incisions and invasive healthcare procedures compromise the protective skin barrier and immune defenses, turning commensal skin flora into opportunistic pathogens; because the infection develops in the healthcare setting, it remains nosocomial despite endogenous origin.
-- **PROOF:** Endogenous opportunistic nosocomial infection following surgical or procedural skin-barrier breach. ([source](https://en.wikipedia.org/wiki/Hospital-acquired_infection))
-
-### `SURG-031` — critical_care_and_emergency_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out sepsis based on normal/low body temperature or the absence of site-specific infection symptoms in infants, elderly, or immunocompromised patients.
-- **WHEN:** Evaluating very young, elderly, or immunocompromised patients (e.g., cancer or diabetes) for suspected infection or acute deterioration.
-- **WHY:** These populations frequently exhibit normal or low body temperature instead of fever and lack localized symptoms (such as cough or dysuria), allowing dysregulated host immune injury and organ hypoperfusion to progress unrecognized into septic shock.
-- **PROOF:** Afebrile/hypothermic and non-focal occult sepsis presentation in very young, elderly, and immunocompromised hosts. ([source](https://en.wikipedia.org/wiki/Sepsis))
-
-### `SURG-032` — critical_care_and_emergency_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT require blood infection (bacteremia) or an identified pathogen to establish a clinical diagnosis of sepsis.
-- **WHEN:** Diagnostic workup of suspected sepsis with organ dysfunction, elevated lactate, low urine output, or qSOFA >= 2 (increased breathing rate, altered consciousness, low blood pressure).
-- **WHY:** An infectious pathogen is identified in only 60–70% of sepsis cases and blood infection is not required for diagnosis; waiting for positive blood cultures delays recognition of life-threatening dysregulated tissue and organ injury.
-- **PROOF:** Culture-negative sepsis diagnostic trap (30–40% of sepsis cases yield no identified infectious pathogen). ([source](https://en.wikipedia.org/wiki/Sepsis))
-
-### `SURG-033` — diagnostic_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on chest X-ray and sputum culture alone without presenting aspiration risk history to rule out aspiration pneumonia.
-- **WHEN:** Workup of hospitalized pneumonia patients—especially older adults and nursing-home residents—whose imaging and sputum cultures resemble non-aspiration pneumonia.
-- **WHY:** Aspiration pneumonia is difficult to differentiate from other pneumonias on clinical and radiographic grounds alone despite causing roughly 10% of hospitalized pneumonia cases; omitting history of swallowing dysfunction or consciousness impairment misses the diagnosis.
-- **PROOF:** Diagnostic mimicry of aspiration pneumonia (~10% of hospitalized pneumonia cases). ([source](https://en.wikipedia.org/wiki/Aspiration_pneumonia))
-
-### `SURG-034` — emergency_and_vascular_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use a D-dimer blood test to rule out pulmonary embolism when clinical pretest risk is not low.
-- **WHEN:** Evaluating suspected pulmonary embolism in patients with elevated risk (e.g., cancer, recent surgery, trauma/bone fracture, prolonged immobilization, >4h travel, stroke, estrogen therapy, pregnancy, or obesity).
-- **WHY:** D-dimer is only valid to rule out PE when clinical risk is low; non-low-risk patients require definitive imaging (CT pulmonary angiography, lung ventilation/perfusion scan, or leg ultrasound) to avoid missing an obstructive clot that can cause shock and sudden death.
-- **PROOF:** Missed pulmonary embolism (PE) from inappropriate D-dimer rule-out outside low-risk stratification. ([source](https://en.wikipedia.org/wiki/Pulmonary_embolism))
-
-### `SURG-035` — emergency_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out bilateral pneumothorax solely because pneumothorax classically presents with one-sided chest pain.
-- **WHEN:** Severe unexplained hypoxia or hemodynamic instability where unilateral pain or asymmetrical exam cues focus attention on a single hemithorax.
-- **WHY:** Although pneumothorax typically produces sharp one-sided chest pain, both pleural spaces can rarely be affected simultaneously; anchoring on unilaterality delays recognition of contralateral lung collapse.
-- **PROOF:** Simultaneous bilateral pneumothorax presentation. ([source](https://en.wikipedia.org/wiki/Pneumothorax))
-
-### `SURG-036` — infection_control (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume an infection is non-nosocomial solely because it occurred in an outpatient clinic, nursing home, rehabilitation facility, or diagnostic laboratory—or without documented evidence it was present at admission.
-- **WHEN:** Diagnostic attribution of infections emerging after entry into hospitals, nursing homes, rehabilitation centers, outpatient clinics, or diagnostic laboratories.
-- **WHY:** Nosocomial/healthcare-associated criteria apply whenever evidence is lacking that the infection existed upon entry; contaminated staff, equipment, bed linens, or air droplets transmit pathogens across all clinical facility types.
-- **PROOF:** Healthcare-associated infection (HAI) / nosocomial attribution criterion across inpatient and outpatient clinical environments. ([source](https://en.wikipedia.org/wiki/Hospital-acquired_infection))
-
-### `SURG-037` — orthopedic_and_trauma_surgery (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT wait for a definitive laboratory or specific diagnostic test to diagnose acute compartment syndrome when classic clinical signs are present.
-- **WHEN:** Evaluating a limb after fracture (up to 75% of ACS cases), crush injury, or restored circulation presenting with severe pain out of proportion to injury, pain on passive muscle stretching, numbness, pallor, or decreased movement.
-- **WHY:** ACS is a clinical diagnosis rather than a test-defined condition (intracompartmental pressure measurement above 12–18 mmHg is supportive only); waiting for a specific confirmatory test wastes the critical 6-hour surgical window before permanent neuromuscular necrosis occurs.
-- **PROOF:** Diagnostic delay trap in acute compartment syndrome (ACS) leading to Volkmann's contracture. ([source](https://en.wikipedia.org/wiki/Compartment_syndrome))
-
-### `SURG-038` — pulmonary_critical_care (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT routinely initiate broad-spectrum aspiration antibiotics (such as clindamycin, meropenem, ampicillin/sulbactam, or moxifloxacin) when lung injury is isolated chemical pneumonitis rather than bacterial infection.
-- **WHEN:** Acute post-aspiration lung inflammation caused by acidic, non-infectious gastric contents without evidence of bacterial pneumonia.
-- **WHY:** Pure chemical pneumonitis is driven by sterile acid-mediated inflammation of lung parenchyma rather than bacterial proliferation; antibiotics are not typically required and are misapplied when clinical overlap masks non-infectious etiology.
-- **PROOF:** Acid-induced non-infectious chemical pneumonitis subtype of aspiration lung injury. ([source](https://en.wikipedia.org/wiki/Aspiration_pneumonia))
-
-### `SURG-039` — surgical_infectious_disease (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out a Surgical Site Infection (SSI) merely because wound symptoms appear after day 30 postoperatively when an implant was placed.
-- **WHEN:** Postoperative surgical site evaluation between day 31 and day 90 following any procedure involving an implanted device.
-- **WHY:** Standard non-implant SSI surveillance ends at 30 days, but implant-involved procedures extend the SSI window to 90 days; applying the 30-day cutoff to implant cases misclassifies late surgical contamination as unrelated to the operation.
-- **PROOF:** SSI diagnostic time-window rule (30-day standard threshold vs. 90-day implant threshold) in surgical infection surveillance. ([source](https://en.wikipedia.org/wiki/Surgical_site_infection))

@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`248` distilled walls · `40` Diamond S3)
+# Piloting, IFR/IMC & ATC (`220` distilled walls · `34` Diamond S3)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (220)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (199)
 
 ### `AVIA-070` — asrs_part107_part61_currency_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT continue exercising Part 107 remote pilot privileges using a Part 61 recurrent certificate after your manned-aircraft flight review expires.
@@ -196,36 +196,6 @@
 - **WHEN:** When flying coupled or semi-manual approaches with autothrottle engaged while changing autopilot pitch or vertical-speed modes
 - **WHY:** In automated flight decks where specific vertical-mode selections transition the autothrottle into HOLD, thrust levers remain idled without active speed-floor protection; a crew with an inaccurate mental model suffers automation surprise as energy decays silently below glidepath.
 - **PROOF:** NTSB investigation of Asiana Airlines Flight 214 (Boeing 777, San Francisco, 2013): flight crew believed autothrottle protected target airspeed with autopilot off, unaware mode transitions placed autothrottle into HOLD and idled thrust levers, allowing fatal airspeed decay on visual approach. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1401.pdf))
-
-### `AVIA-014` — carburetor_icing (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume float-type carburetors are immune to icing in hot ambient air up to 38 °C (100 °F).
-- **WHEN:** Piston aircraft with float-type carburetors operating at outside air temperatures up to 38 °C (100 °F), particularly below 21 °C (70 °F) with relative humidity > 80%
-- **WHY:** Fuel vaporization and the venturi pressure drop cool intake air by up to 39 K (39 °C / 70 °F), dropping 38 °C air to −1 °C (30 °F) and freezing water vapor onto the throttle valve and internal carburetor surfaces.
-- **PROOF:** Venturi-effect carburetor throat freezing at up to 38 °C OAT ([source](https://en.wikipedia.org/wiki/Carburetor_icing))
-
-### `AVIA-017` — convective_downbursts (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat the absence of rain beneath convective clouds or behind decaying squall lines as proof against severe downburst wind shear.
-- **WHEN:** Takeoff or approach beneath cumulus congestus/cumulonimbus with minimal rainfall, or on the backside of old outflow boundaries and squall lines.
-- **WHY:** Dry downbursts and heat bursts form without heavy precipitation; descending currents undergo compressional heating without rain-cooled air and strike the ground to burst radially outward in straight-line gusts, generating lethal vertical wind shear.
-- **PROOF:** Dry downburst and compressional heat burst phenomenon ([source](https://en.wikipedia.org/wiki/Downburst))
-
-### `AVIA-040` — wind_shear_meteorology (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume clear skies and calm surface winds exclude severe low-level vertical wind shear.
-- **WHEN:** Operations under clear skies and calm surface winds where radiation inversions form, or near low-level jets, mountains, buildings, and wind turbines.
-- **WHY:** Radiation inversions and local terrain obstacles decouple air layers, creating steep changes in wind speed or direction over a short vertical or horizontal distance that abruptly alter aircraft control response.
-- **PROOF:** Radiation-inversion vertical wind shear under clear skies and calm winds ([source](https://en.wikipedia.org/wiki/Wind_shear))
-
-### `AVIA-030` — stall_spin_aerodynamics (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER confuse an aerodynamic spin with a spiral dive or apply spiral-dive recovery controls to a spin (or vice versa).
-- **WHEN:** Rotating downward flight upset requiring discrimination between high-AoA stalled autorotation (airspeed below stall on at least one wing, shallow descent) and low-AoA high-airspeed spiral dive
-- **WHY:** In a spin at least one wing is stalled and conventional control inputs fail, whereas in a spiral dive neither wing is stalled and controls respond conventionally—each requires a distinct recovery procedure.
-- **PROOF:** Spin vs. spiral dive misidentification and mismatched recovery control inputs ([source](https://en.wikipedia.org/wiki/Spin_%28aerodynamics%29))
-
-### `AVIA-031` — stall_spin_aerodynamics (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT attempt to arrest an established aerodynamic spin using intuitive conventional roll/pitch control inputs.
-- **WHEN:** Established spin with high angle of attack, below-stall airspeed on at least one wing, and shallow rotating downward path
-- **WHY:** Differential lift loss and higher drag on the stalled inside wing sustain autorotation about the longitudinal axis, requiring a specific counter-intuitive recovery sequence to break the stall and rotation.
-- **PROOF:** Established autorotation spin ("tailspin") crash from intuitive control misuse ([source](https://en.wikipedia.org/wiki/Spin_%28aerodynamics%29))
 
 ### `AVIA-009` — airline_spare_parts_dispatch_readiness (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT send an airline fleet's sole spare safety-critical avionics processor (FQIS) away to external test programs without retaining an inspected, serviceable spare on hand.
@@ -1229,103 +1199,7 @@
 - **WHY:** Inner-ear otolith organs sense the resultant vector of gravity plus forward linear acceleration as backward tilt, creating a compelling false perception of excessive nose-up pitch that drives pilots to push forward directly into terrain or water.
 - **PROOF:** Aerospace vestibular human-factors evidence (somatogravic illusion): otolith organs cannot distinguish linear acceleration from gravitational head/body tilt, causing rapid forward acceleration during night-water takeoffs or IMC climbs to feel like steep pitch-up and induce fatal nose-down pushes. ([source](https://www.psychologytoday.com/us/blog/extreme-fear/201112/what-passengers-experienced-during-af447s-final-moments))
 
-### `AVIA-005` — aircraft_structures_tailstrike (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER return an aircraft to service after an apparently minor tailstrike without thorough structural inspection and repair.
-- **WHEN:** Post-incident inspection and dispatch following any takeoff, landing, or ground-proximity tailstrike, regardless of superficial appearance.
-- **WHY:** Even a minor tailstrike can weaken load-bearing empennage or aft-fuselage structure without immediate loss of control, allowing latent damage to progress into a catastrophic structural failure later in operating life.
-- **PROOF:** Latent structural weakening following minor tailstrike incident ([source](https://en.wikipedia.org/wiki/Tailstrike))
-
-### `AVIA-011` — atmospheric_performance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat field elevation or pressure altitude as equivalent to aircraft lift and engine power capability in hot, low-pressure, or humid weather.
-- **WHEN:** Operations in high ambient temperature, low atmospheric pressure, or high humidity where density altitude rises significantly above true altitude
-- **WHY:** Lower air density simultaneously reduces lift generated by the airfoils and cuts engine power output due to reduced air density and altered atmospheric composition.
-- **PROOF:** High density altitude aerodynamic lift and engine power degradation ([source](https://en.wikipedia.org/wiki/Density_altitude))
-
-### `AVIA-020` — flight_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate swept-wing or high-wing transport aircraft at low airspeed and high altitude with the yaw damper inoperative or disengaged.
-- **WHEN:** Swept-wing, dihedral, or high-wing aircraft operating as airspeed decreases and altitude increases
-- **WHY:** High wing placement above the center of gravity, wing sweep, and dihedral amplify roll-restoring force while Dutch roll damping degrades at lower airspeed and higher altitude, sustaining out-of-phase yaw-roll coupling without a yaw damper.
-- **PROOF:** High-altitude low-airspeed Dutch roll yaw-roll oscillation instability ([source](https://en.wikipedia.org/wiki/Dutch_roll))
-
-### `AVIA-022` — high_altitude_aerodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT execute turning maneuvers or fly unstabilized through clear air turbulence near the high-altitude aerodynamic ceiling.
-- **WHEN:** High-altitude steady flight at the aerodynamic ceiling (coffin corner / Q corner), where high-speed Mach buffet and low-speed stall buffet boundaries converge
-- **WHY:** The allowable speed corridor between Mach buffet and stall buffet narrows so severely that turning load factors or clear air turbulence gusts push the aircraft beyond either aerodynamic limit, inducing loss of control.
-- **PROOF:** Coffin corner (Q corner) dual Mach-buffet and stall-buffet loss of control ([source](https://en.wikipedia.org/wiki/Coffin_corner_%28aerodynamics%29))
-
-### `AVIA-032` — stall_spin_aerodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT equate an aerodynamic stall with engine failure or zero forward motion, or assume engine power prevents a stall.
-- **WHEN:** Fixed-wing aircraft or unpowered glider flight whenever wing angle of attack exceeds the critical angle (~15°, varying with foil shape, size, finish, and Reynolds number)
-- **WHY:** Stall is caused by upper-surface airflow separation when critical angle of attack is exceeded, producing sudden lift loss regardless of whether engines are running or stopped.
-- **PROOF:** Power-independent critical-angle-of-attack upper-surface airflow separation stall ([source](https://en.wikipedia.org/wiki/Stall_%28fluid_dynamics%29))
-
-### `AVIA-033` — stall_spin_aerodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on clean-wing critical angle of attack (~15°) or clean stall speeds once ice has accreted on the wings.
-- **WHEN:** Fixed-wing flight with ice accretion altering wing airfoil shape and surface finish
-- **WHY:** Ice contamination reduces the wing's critical angle of attack below its clean value (~15°), causing sudden upper-surface airflow separation and lift loss at lower angles of attack and higher airspeeds than expected.
-- **PROOF:** Wing-ice accretion lowering critical angle of attack and triggering premature stall ([source](https://en.wikipedia.org/wiki/Stall_%28fluid_dynamics%29))
-
-### `AVIA-037` — transonic_aerodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume transonic nose-down pitch instability ("Mach tuck" / tuck under) only begins at Mach 1.0.
-- **WHEN:** High-subsonic flight significantly below Mach 1.0 as local airflow over the wing reaches supersonic speed
-- **WHY:** Supersonic flow develops locally over the wing well before aircraft flight Mach reaches 1.0, pitching the nose downward in an uncommanded tuck-under diving tendency.
-- **PROOF:** Sub-Mach-1 onset of transonic Mach tuck (tuck under) diving tendency ([source](https://en.wikipedia.org/wiki/Mach_tuck))
-
-### `AVIA-038` — turbine_propulsion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow local compressor blade airflow disruption to persist unchecked in early or non-FADEC gas turbine engines.
-- **WHEN:** Gas turbine or turbocharger operation with simple aerodynamics and manual or hydromechanical fuel control units lacking FADEC protection
-- **WHY:** A local disruption of compressor airflow can propagate through the entire compressor stage as a compressor surge, escalating from momentary power loss to complete loss of compression.
-- **PROOF:** Gas turbine compressor stall propagating into full compressor surge ([source](https://en.wikipedia.org/wiki/Compressor_stall))
-
-### `AVIA-002` — aircraft_fuel_systems (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER perform hard maneuvers, steep climbs, or uncoordinated flight when tank fuel levels are low.
-- **WHEN:** Low-fuel flight regimes in aircraft susceptible to unporting or restricted by steep-climb low-fuel operating limitations.
-- **WHY:** Inertial and lateral accelerations from steep climbs, hard maneuvers, or uncoordinated flight slosh shallow remaining fuel away from the tank pickup line (unporting), interrupting fuel flow and stopping the engine mid-maneuver.
-- **PROOF:** Low-fuel tank unporting starvation ([source](https://en.wikipedia.org/wiki/Fuel_starvation_and_fuel_exhaustion))
-
-### `AVIA-004` — aircraft_fuel_systems (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT wash an aircraft or park it outdoors in wet weather with defective fuel filler cap seals without draining and inspecting fuel afterward.
-- **WHEN:** Aircraft with wing or fuselage filler caps exposed to rain or washing when cap seals are worn or unmaintained.
-- **WHY:** A defective cap seal admits water into the fuel tank during washing or wet outdoor parking, contaminating the fuel supply and causing in-flight fuel starvation and engine stoppage.
-- **PROOF:** Water ingress fuel starvation via degraded filler cap seals ([source](https://en.wikipedia.org/wiki/Fuel_starvation_and_fuel_exhaustion))
-
-### `AVIA-008` — airframe_and_engine_icing (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume clean external airframe surfaces guarantee the absence of carburetor or air-inlet icing.
-- **WHEN:** Flight in potential icing regimes where wings, windshield, and external airframe surfaces remain free of visible ice.
-- **WHY:** Airframe icing and engine icing (carburetor or air-inlet icing) do not necessarily occur together, allowing internal induction ice to accumulate and choke engine operation with zero external visual warning.
-- **PROOF:** Decoupled airframe icing and engine/carburetor/inlet icing ([source](https://en.wikipedia.org/wiki/Icing_%28aeronautics%29))
-
-### `AVIA-015` — carburetor_icing (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT reduce engine power to partial throttle during descent in humid air without applying carburetor heat.
-- **WHEN:** Partial-power descent in piston light aircraft with float-type carburetors when OAT < 21 °C (70 °F) and relative humidity > 80%
-- **WHY:** A partly closed butterfly throttle valve intensifies venturi cooling, accelerating throat ice accretion that initially strengthens the venturi drop further, then blocks airflow and jams mechanical throttle linkages.
-- **PROOF:** Partial-power descent carburetor icing and butterfly throttle valve jamming ([source](https://en.wikipedia.org/wiki/Carburetor_icing))
-
-### `AVIA-016` — carburetor_icing (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT ignore an uncommanded rich-running piston engine symptom during humid flight without applying carburetor heat or leaning mixture.
-- **WHEN:** Carbureted piston aircraft operating in moist air (> 80% relative humidity) without carburetor heat or manual air–fuel ratio adjustment
-- **WHY:** Ice narrowing the carburetor throat chokes intake airflow while fuel delivery persists, driving the air–fuel ratio progressively richer until it falls outside the operable combustion range.
-- **PROOF:** Carburetor throat airflow blockage causing over-rich combustion failure ([source](https://en.wikipedia.org/wiki/Carburetor_icing))
-
-### `AVIA-026` — pitot_static_instruments (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT treat an erroneous airspeed, Mach, or altitude indication as an isolated single-instrument fault when pitot-static pressure is suspect.
-- **WHEN:** Any flight regime exhibiting erratic or implausible airspeed, Mach number, altitude, or altitude-trend readings.
-- **WHY:** The pitot tube and static port simultaneously supply pressure data to airspeed/altimeter indicators, air data computers, flight data recorders, altitude encoders, cabin pressurization controllers, and airspeed switches, causing correlated multi-system failure.
-- **PROOF:** Pitot-static shared pressure bus multi-system corruption ([source](https://en.wikipedia.org/wiki/Pitot%E2%80%93static_system))
-
-### `AVIA-029` — stall_spin_aerodynamics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER apply sustained yaw input while at the stall point in any flight attitude unless intentionally entering a spin.
-- **WHEN:** Any flight attitude while the wing reaches its stall point with sufficient yaw present
-- **WHY:** Yaw creates unequal angle of attack, lift, and drag between the inside and outside wings (inside wing stalled while outside wing flies, or uneven dual stall), driving uncommanded autorotation toward the higher-drag stalled wing.
-- **PROOF:** Asymmetric-wing stall autorotation spin entry ([source](https://en.wikipedia.org/wiki/Spin_%28aerodynamics%29))
-
-### `AVIA-035` — takeoff_landing_aerodynamics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT raise the nose sharply during final approach or flare in an attempt to land right near the runway threshold.
-- **WHEN:** Final approach and landing flare in tricycle-undercarriage fixed-wing aircraft aiming for an early touchdown near the threshold.
-- **WHY:** Abrupt pitch-up close to the surface lowers the empennage below safe clearance while sink rate persists, striking the tail against the runway before or during main-gear touchdown.
-- **PROOF:** Landing excessive-flare threshold tailstrike ([source](https://en.wikipedia.org/wiki/Tailstrike))
-
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (18)
 
 ### `AVIA-331` — pilot_induced_oscillation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER validate fly-by-wire closed-loop handling qualities solely with linear frequency-domain phase margins without computing Open-Loop Onset Point (OLOP) lag under actuator rate saturation.
@@ -1338,12 +1212,6 @@
 - **WHEN:** When returning from the parts room or tool crib and finding that the panel, latch, or fluid reading you left open is suddenly secured or normal.
 - **WHY:** Inventing explanations ('someone else must have closed it') conceals the immediate clue that you are standing beside the wrong aircraft, causing you to skip re-opening/servicing the actual aircraft assigned to your work order.
 - **PROOF:** Overdue Work Order analysis of Heathrow May 2013: upon reaching A321 X-ray India and finding the fan cowls closed and oil normal, technicians tried to explain it away instead of matching the tail number to the work order. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
-
-### `AVIA-042` — flight_dynamics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER design a high-wing aircraft with excessive positive dihedral without compensating roll-to-yaw coupling via anhedral or artificial yaw damping.
-- **WHEN:** Aircraft airframes with wings mounted well above the center of gravity or with swept wings
-- **WHY:** Excessive roll-restoring stiffness overpowers directional damping and drives persistent out-of-phase tail-wagging yaw and side-to-side roll oscillations (Dutch roll), requiring slight anhedral or yaw dampers.
-- **PROOF:** High-wing dihedral-driven Dutch roll tendency requiring anhedral geometry ([source](https://en.wikipedia.org/wiki/Dutch_roll))
 
 ### `AVIA-227` — abnormal_procedures_situational_awareness (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT diagnose sudden takeoff yaw, thrust loss, and blanked instruments as a routine engine failure just because no fire is visible.
@@ -1441,25 +1309,7 @@
 - **WHY:** Rapid collective application turns a caught skid into an instant fulcrum with high upward thrust, accelerating roll rate past the critical angle before the pilot can react, whereas a slow collective lift with light cyclic/pedal feel reveals binding early enough to lower collective safely.
 - **PROOF:** Pilot Yellow demonstration and prevention briefing with Simon on slow collective lift, pedal/cyclic feel test, and skid-snag surfaces (snow, freezing wet concrete, mud, logs, rocks). ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
 
-### `AVIA-041` — atmospheric_performance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use indicated airspeed (IAS) as a direct proxy for true airspeed (TAS) margins at high density altitude.
-- **WHEN:** Hot, humid, or low-pressure atmospheric conditions producing elevated density altitude
-- **WHY:** Air-density reductions shift the relationship between IAS and TAS so a normal IAS corresponds to a significantly higher TAS, masking degraded climb, takeoff, and maneuvering margins.
-- **PROOF:** Density-altitude IAS-to-TAS divergence masking reduced performance margins ([source](https://en.wikipedia.org/wiki/Density_altitude))
-
-### `AVIA-043` — pitot_static_instruments (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate a US-registered aircraft beyond 24 calendar months without testing and inspecting its pitot-static system.
-- **WHEN:** US-registered aircraft approaching or exceeding 24 calendar months since the previous pitot-static test and inspection.
-- **WHY:** Uninspected leaks, obstructions, or calibration drift in pitot tubes, static ports, or connected encoders corrupt safety-critical altitude and airspeed outputs relied upon for flight control, pressurization, and separation.
-- **PROOF:** CFR 24-calendar-month pitot-static inspection requirement ([source](https://en.wikipedia.org/wiki/Pitot%E2%80%93static_system))
-
-### `AVIA-044` — runway_hydroplaning (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume dry-runway braking or directional traction remains intact on wet pavement simply because full aquaplaning has not occurred.
-- **WHEN:** Ground roll, braking, or cornering on wet runways with surface moisture insufficient to lift tires into full hydroplaning.
-- **WHY:** Even before hydrodynamic separation occurs, surface water acts as a lubricant between tire rubber and pavement, measurably diminishing friction and directional/braking traction.
-- **PROOF:** Wet-pavement boundary lubrication traction loss ([source](https://en.wikipedia.org/wiki/Aquaplaning))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `AVIA-296` — maintenance_parts_authority_bias (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER override a parts-store clerk's catalog-backed callout for a specified fastener just because the wrong bolts you removed held the assembly in service before.
@@ -1478,21 +1328,3 @@
 - **WHEN:** Before every takeoff after landing on natural terrain, wet concrete in freezing weather, logs, grass, or unimproved pads.
 - **WHY:** Dynamic rollover catches pilots off guard precisely when they stop expecting a snag (such as after a seemingly solid log landing or on innocent-looking grass or wet pavement that freezes a skid down), leading to an aggressive takeoff input instead of a guarded slow pickup.
 - **PROOF:** Pilot Yellow concluding takeaway from his near-rollover accident ("expect that that skid stuck to the ground even if you're in a nice grassy field area... it's in those instances where you don't expect it that's when dynamic rollover will get you"). ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
-
-### `AVIA-045` — cockpit_automation_human_factors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT bind identical operator control gestures to multiple different responses governed by a system state outside the operator's current locus of attention.
-- **WHEN:** Flight-deck, avionics, or human-machine interfaces where the operator's locus of attention ("heedstead") shifts away from mode indicators.
-- **WHY:** Per Jef Raskin's modality definition, once the current interface state leaves the operator's locus of attention, the operator loses state awareness and the identical physical gesture triggers an unintended mode-dependent system response.
-- **PROOF:** Jef Raskin's locus-of-attention modality trap ([source](https://en.wikipedia.org/wiki/Mode_%28user_interface%29))
-
-### `AVIA-046` — cockpit_automation_human_factors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow automated system mode transitions without strong state-change annunciation directly at the operator's locus of interaction.
-- **WHEN:** Automated or modal control interfaces undergoing state changes not explicitly initiated by the operator or occurring while attention is directed elsewhere.
-- **WHY:** Operators maintain mode awareness only when state changes are purposefully self-initiated or strongly signaled at the exact point of interaction; peripheral or silent transitions detach system behavior from the operator's mental model.
-- **PROOF:** Silent/peripheral mode-change loss of operator state awareness ([source](https://en.wikipedia.org/wiki/Mode_%28user_interface%29))
-
-### `AVIA-047` — high_altitude_physiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out tissue hypoxia solely because blood oxygen concentration is normal (absence of hypoxemia).
-- **WHEN:** Clinical or physiological evaluation where arterial blood oxygenation appears adequate despite suspected cellular oxygen deprivation.
-- **WHY:** Hypoxia is insufficient oxygen at the tissue level rather than in the blood; compromised local or general perfusion or inability of tissues to extract or metabolically process oxygen from oxygenated blood still produces tissue hypoxia.
-- **PROOF:** Hypoxia vs. hypoxemia dissociation via perfusion or cellular extraction failure ([source](https://en.wikipedia.org/wiki/Hypoxia_%28medicine%29))

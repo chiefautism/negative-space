@@ -1,9 +1,9 @@
-# Building Physics, Acoustics & HVAC (`123` distilled walls · `7` Diamond S3)
+# Building Physics, Acoustics & HVAC (`100` distilled walls · `7` Diamond S3)
 
 > Thermal bridging, dew-point condensation, Legionella, room modes & fire codes  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
 
 ### `ARCH-150` — dwv_drain_pipe_grading (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER slope horizontal sanitary drain piping at 1/2 inch per foot or steeper on the assumption that steeper fall drains cleaner.
@@ -197,109 +197,7 @@
 - **WHY:** As demonstrated on a live pipe rig, a standard level bubble just past the gradient line ("breaking the bubble") can read as flat as 1/16 inch per foot, while at 1/4 inch per foot the bubble pegs at the end—making it impossible to tell proper grade from chronic under-slope or over-slope.
 - **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): demonstrates live with a standard level and a grade level that "breaking the bubble" on a standard level still only produces 1/16" per foot of fall. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
 
-### `ARCH-002` — acoustics_signal_processing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT sum a direct audio signal with a delayed copy of itself (feedforward or feedback) in any acoustic or signal path requiring flat frequency response.
-- **WHEN:** Discrete-time or continuous-time audio processing, microphone mixing, or reflective acoustic paths where a signal is added to a time-delayed replica of itself.
-- **WHY:** The time delay creates frequency-dependent phase offsets that alternate between in-phase summation and 180-degree cancellation, carving a periodic series of deep destructive notches between constructive peaks (comb filtering) across the frequency response.
-- **PROOF:** Feedforward and feedback comb filtering interference in discrete-time and continuous-time signal processing. ([source](https://en.wikipedia.org/wiki/Comb_filter))
-
-### `ARCH-004` — architectural_acoustics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply statistical diffuse-field acoustic models below a room's Schroeder transition frequency.
-- **WHEN:** Low and low-mid frequencies below the Schroeder frequency (typically low hundreds of hertz, governed by reverberation time T and room volume V), especially 20 Hz to 200 Hz
-- **WHY:** Below the Schroeder frequency, discrete room modes do not overlap densely enough for statistical averaging; isolated standing resonances dominate, creating sharp frequency-response errors that invalidate diffuse-field assumptions.
-- **PROOF:** Schroeder frequency modal-vs-statistical boundary in enclosed room acoustics (20–200 Hz fundamental resonances) ([source](https://en.wikipedia.org/wiki/Room_modes))
-
-### `ARCH-005` — architectural_acoustics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER place acoustic transducers or listeners inside a resonant cavity without accounting for fixed standing-wave nodes and antinodes.
-- **WHEN:** Opposite-traveling equal-amplitude waves reflecting back and forth inside a resonator at its resonant frequency
-- **WHY:** Counter-propagating waves interfere into a spatially stationary amplitude profile with zero average net energy propagation, locking permanent pressure nulls (nodes) and extreme maxima (antinodes) at fixed room coordinates.
-- **PROOF:** Faraday (1831) and Melde (~1860) standing-wave resonance interference mechanics in bounded resonators ([source](https://en.wikipedia.org/wiki/Standing_wave))
-
-### `ARCH-006` — building_aerodynamics_fire (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave vertical shafts, flue paths, or building-envelope openings unsealed in tall structures exposed to indoor-outdoor temperature or moisture differentials.
-- **WHEN:** Multi-story buildings with unsealed vertical openings under significant indoor-to-outdoor temperature and moisture density differences
-- **WHY:** Air buoyancy force scales with both structure height and indoor-outdoor thermal difference, driving continuous unwanted air infiltration in normal operation and converting vertical shafts into accelerated chimneys during a fire.
-- **PROOF:** Building physics stack effect (chimney effect) buoyancy-driven air infiltration and vertical fire-spread hazard ([source](https://en.wikipedia.org/wiki/Stack_effect))
-
-### `ARCH-007` — building_envelope (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER span high-thermal-conductivity structural members continuously from unconditioned exterior space into conditioned interior space without a continuous thermal break.
-- **WHEN:** Building envelope assemblies penetrated by structural elements bridging conditioned and unconditioned zones, especially in cold climates
-- **WHY:** The conductive member forms a path of least resistance for heat flow, depressing effective envelope thermal resistance, inflating heating/cooling loads, causing occupant thermal discomfort, and chilling interior surfaces enough to condense moisture inside the envelope.
-- **PROOF:** Building envelope thermal-bridge energy-loss and interstitial moisture-condensation failure mechanism ([source](https://en.wikipedia.org/wiki/Thermal_bridge))
-
-### `ARCH-013` — geotechnical_building_physics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT place shallow building foundations or pavements directly on frost-susceptible soil with an active groundwater capillary path into the freezing zone.
-- **WHEN:** Freezing conditions where the freezing front penetrates into soil porous enough for capillary action yet fine enough to maintain capillary continuity.
-- **WHY:** Capillary suction continuously feeds water upward to the freezing front, growing horizontal ice lenses whose expansion force lifts overlying soil by 0.30 m (1 ft) or more; differential uplift across the footprint cracks pavements (contributing to potholes) and damages building foundations.
-- **PROOF:** Differential frost heaving foundation damage and springtime roadway pothole cracking in frost-susceptible soils. ([source](https://en.wikipedia.org/wiki/Frost_heaving))
-
-### `ARCH-017` — hvac_refrigeration_geotechnical (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER construct mechanically refrigerated cold-storage buildings or indoor ice rinks over frost-susceptible, water-bearing soil without isolating the freezing front from the subgrade.
-- **WHEN:** Continuously refrigerated buildings (cold-storage facilities, ice rinks) operating below freezing regardless of ambient outdoor climate.
-- **WHY:** Continuous mechanical refrigeration drives a sub-zero freezing front into underlying frost-susceptible soil, drawing groundwater upward via capillary action to grow ice lenses that heave slabs and structural elements by up to 0.30 m or more.
-- **PROOF:** Sub-slab frost heaving observed in mechanically refrigerated cold-storage buildings and ice rinks. ([source](https://en.wikipedia.org/wiki/Frost_heaving))
-
-### `ARCH-019` — moisture_masonry_durability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow water ingress or external salt-bearing solutions to migrate through unsealed porous masonry (such as brick) toward an evaporative surface.
-- **WHEN:** Porous construction materials containing internal soluble salts (primary efflorescence) or exposed to external dissolved salts (secondary efflorescence) paired with moisture transport and surface evaporation.
-- **WHY:** Water dissolves internal or external salts, carries them in solution to the surface, and evaporates, precipitating salt crystals that clog masonry pores; trapped water behind the clogged surface builds internal pressure that fractures and spalls the brick face.
-- **PROOF:** Efflorescence-driven pore clogging and brick spalling in porous masonry structures. ([source](https://en.wikipedia.org/wiki/Efflorescence))
-
-### `ARCH-021` — moisture_thermodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on a fixed surface temperature threshold as permanently condensation-safe when indoor moisture generation varies.
-- **WHEN:** Indoor absolute humidity increases while envelope surface temperatures and ambient pressure remain unchanged
-- **WHY:** Raising absolute humidity elevates the dew point temperature itself, shifting the 100% relative-humidity condensation threshold upward so previously dry surfaces cross below the new dew point and precipitate liquid water.
-- **PROOF:** Thermodynamic dependence of dew point temperature on absolute humidity and pressure ([source](https://en.wikipedia.org/wiki/Dew_point))
-
-### `ARCH-022` — solar_facade_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER design a concave, sun-facing skyscraper curtain wall clad in reflective glass overlooking occupied outdoor decks or plazas.
-- **WHEN:** Concave curved high-rise facade geometry surfaced with reflective glazing exposed to direct sunlight above occupied exterior spaces
-- **WHY:** The concave reflective curtain wall acts as a giant parabolic mirror, concentrating reflected solar radiation onto a focal zone on the pool deck below and creating dangerously extreme temperatures.
-- **PROOF:** 2008 Vdara Hotel & Spa (57-story tower, CityCenter, Las Vegas Strip, designed by Rafael Viñoly) solar parabolic reflector defect at its pool deck ([source](https://en.wikipedia.org/wiki/Vdara))
-
-### `ARCH-023` — structural_aerodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design long-span suspension decks whose self-exciting torsional aeroelastic flutter threshold falls below moderate sustained wind speeds (~35 mph / 56 km/h).
-- **WHEN:** Long-span flexible suspension bridges exposed to constant sustained winds above ~35 mph (56 km/h), well below extreme storm loads (collapse occurred at 40 mph / 64 km/h).
-- **WHY:** Above the critical wind speed, steady airflow drives self-exciting, unbounded torsional aeroelastic flutter (not simple bounded forced mechanical resonance), continuously feeding energy into alternating twisting oscillations until amplitude increases uncontrollably and tears the deck apart.
-- **PROOF:** Collapse of the 1940 Tacoma Narrows Bridge ('Galloping Gertie') on November 7, 1940 in 40 mph (64 km/h) winds, four months after opening. ([source](https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_%281940%29))
-
-### `ARCH-024` — structural_aerodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on supplemental mechanical damping measures to stabilize a suspension deck already exhibiting wind-induced oscillation without eliminating its aeroelastic flutter instability.
-- **WHEN:** Slender bridge decks exhibiting persistent wind-induced vertical motion from construction onward once sustained winds exceed the torsional flutter threshold (~35 mph / 56 km/h).
-- **WHY:** Added damping measures cannot bound a self-exciting aeroelastic flutter loop above the critical wind speed, allowing alternating twisting oscillations to amplify until structural failure.
-- **PROOF:** 1940 Tacoma Narrows Bridge, which oscillated vertically from construction onward ('Galloping Gertie') and collapsed on November 7, 1940 despite several installed damping measures. ([source](https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_%281940%29))
-
-### `ARCH-025` — structural_facade_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER deploy high-rise curtain-wall glass panels without validating glass-to-frame retention under facade deflection and wind loading.
-- **WHEN:** Tall skyscrapers (e.g., 60 stories / 790 ft / 240 m) clad in large, heavy (500-lb / 230 kg) curtain-wall glazing units
-- **WHY:** A glazing assembly design flaw lets structural/wind loads unseat panes from their frames, dropping 500-pound glass sheets up to the full height of the tower onto pedestrian zones below.
-- **PROOF:** 1970s John Hancock Tower (200 Clarendon Street, Boston, 1976) 500-lb (230 kg) blue window pane detachment failures ([source](https://en.wikipedia.org/wiki/John_Hancock_Tower))
-
-### `ARCH-026` — structural_facade_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER omit full-envelope wind-load overturning stability analysis for slender skyscrapers.
-- **WHEN:** High-aspect-ratio skyscrapers (60 stories, 790 ft / 240 m) exposed to critical directional wind-load regimes
-- **WHY:** Aerodynamic wind pressure integrated across a tall, broad facade generates global overturning moments that can exceed the structure's stabilizing capacity under specific wind directions.
-- **PROOF:** John Hancock Tower (Boston, 1976) structural analysis identifying overturning risk under specific wind loads ([source](https://en.wikipedia.org/wiki/John_Hancock_Tower))
-
-### `ARCH-027` — structural_materials_historic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use rigid Portland cement mortar instead of elastic lime mortar in green oak-framed or intentionally settling structures.
-- **WHEN:** Timber-framed buildings built with unseasoned green oak that shrinks, warps, and settles as its moisture content adjusts over time.
-- **WHY:** Green oak frames undergo inevitable differential settlement and warping during seasoning; rigid Portland cement lacks the elasticity of lime mortar to deform with the frame, causing cracking and disruption of infill masonry.
-- **PROOF:** Traditional green oak-framed construction requiring elastic lime mortar rather than Portland cement to tolerate seasoning settlement. ([source](https://en.wikipedia.org/wiki/Settlement_%28structural%29))
-
-### `ARCH-028` — vapor_control_codes (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER install Class I impermeable (<0.1 US perm / ≤5.7 SI perm) or Class II semi-impermeable (0.1–1 US perm) materials without verifying ASTM E96 Method A permeability and assembly drying paths.
-- **WHEN:** Wall, floor, ceiling, or roof assemblies incorporating polyethylene sheet, sheet metal, rubber membrane, vinyl wall coverings, glass (<0.1 US perm), or exterior oil-based paint, OSB, plywood, and unfaced EPS/XPS (0.1–1 US perm)
-- **WHY:** Misplaced impermeable (<0.1 perm) or semi-impermeable (0.1–1 perm) layers block water-vapor diffusion, trapping migrating moisture inside the assembly and driving hidden interstitial condensation.
-- **PROOF:** 2007 International Residential Code (IRC) Supplement vapor retarder classification & ASTM E96 dry-cup Method A standard ([source](https://en.wikipedia.org/wiki/Vapor_barrier))
-
-### `ARCH-029` — vapor_control_codes (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT specify spunbonded polyolefin building wraps, unpainted gypsum board, unpainted stucco, cement sheathings, or unfaced fiberglass/cellulose insulation to stop water vapor diffusion.
-- **WHEN:** Building envelope assemblies requiring vapor-diffusion resistance tested under ASTM E96 desiccant dry-cup Method A (1.0 US perm ≈ 57 ng/s·m2·Pa)
-- **WHY:** These materials exceed 10 US perms (>570 SI perm) and offer virtually no vapor-diffusion resistance, allowing indoor or outdoor water vapor to pass freely to cold planes and condense interstitially.
-- **PROOF:** ASTM E96 Method A / 2007 IRC permeable material classification (>10 US perm / >570 SI perm) ([source](https://en.wikipedia.org/wiki/Vapor_barrier))
-
-## Tier A — Empirical Failure Modes & Postmortems (73)
+## Tier A — Empirical Failure Modes & Postmortems (67)
 
 ### `ARCH-048` — hvac_split_phase_leg_backfeed (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT dismiss half-house power outages or rely on running a 240V central AC unit to keep dead household circuits energized.
@@ -702,42 +600,6 @@
 - **WHEN:** When troubleshooting recurring slow drainage or repeat soft stoppages in an accessible pier-and-beam or crawlspace plumbing system.
 - **WHY:** Even completely clean, unbroken pipe with zero obstructions will repeatedly generate soft stoppages if any section sits at 1/16 inch per foot or steeper than 1/2 inch per foot, making snaking alone a temporary patch until the grade error is corrected.
 - **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): explains that chronic slow drains and repeat soft stoppages occur in unbroken, unobstructed pipe whenever sections sit off-grade at 1/16" or 1/2" per foot. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
-
-### `ARCH-030` — architectural_acoustics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave hard sound-reflective surfaces untreated in speech-critical rooms or automatic-speech-recognition spaces when background noise is present.
-- **WHEN:** Enclosed rooms where multiple surface reflections arrive within <50 ms (distinct from >=50–100 ms echoes) at frequency-dependent decay rates exceeding speech-activity targets
-- **WHY:** Dense <50 ms reflections persist after each spoken syllable and combine with ambient noise to mask subsequent speech cues, crippling speech intelligibility (especially for hearing-aid users) and inducing ASR transcription failures.
-- **PROOF:** Architectural acoustics speech-intelligibility failure for hearing-aid users and automatic speech recognition (ASR) error degradation under reverberation ([source](https://en.wikipedia.org/wiki/Reverberation))
-
-### `ARCH-031` — architectural_acoustics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design listening rooms or position loudspeakers ignoring room dimensions and their divisors in the 20 Hz to 200 Hz band.
-- **WHEN:** Loudspeaker excitation of an enclosed room at wavelengths matching room dimensions or integer divisors thereof between 20 Hz and 200 Hz
-- **WHY:** Boundary reflections lock into fundamental dimensional resonances, severely skewing low- and low-mid-frequency response and preventing accurate sound reproduction.
-- **PROOF:** Architectural room acoustics discrete modal resonance distortion in the 20–200 Hz band ([source](https://en.wikipedia.org/wiki/Room_modes))
-
-### `ARCH-032` — building_envelope_glazing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT glaze green or moisture-settling timber frames with large monolithic glass panes instead of small leaded lights.
-- **WHEN:** Timber-framed structures undergoing differential settlement and frame warping as wood moisture content equilibrates.
-- **WHY:** Large rigid glass panes cannot accommodate frame distortion and unequal settlement across their edges, whereas small leaded lights absorb movement across ductile lead joints without fracturing.
-- **PROOF:** Traditional green oak-framed building practice employing small leaded lights rather than large panes to accept seasoning settlement. ([source](https://en.wikipedia.org/wiki/Settlement_%28structural%29))
-
-### `ARCH-033` — hvac_microbiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out a building's HVAC cooling tower or plumbing system as an outbreak source merely because cases show no person-to-person spread and symptoms lag exposure.
-- **WHEN:** Clustered atypical pneumonia cases presenting 2–10 days post-occupancy without direct human-to-human transmission
-- **WHY:** Legionella transmits via contaminated water mist rather than person-to-person contagion and has a 2–10 day incubation period, allowing an unmaintained cooling tower or water tank to keep infecting occupants before being traced.
-- **PROOF:** 1976 American Legion convention Legionnaires' disease outbreak investigation ([source](https://en.wikipedia.org/wiki/Legionnaires%27_disease))
-
-### `ARCH-034` — indoor_air_quality (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on increasing outdoor-air dilution ventilation to control indoor air quality when outdoor air is polluted.
-- **WHEN:** Outdoor ambient air contains elevated particulates, ozone, or chemical pollutants above indoor targets
-- **WHY:** Without source control and dedicated air treatment such as filtration, high ventilation rates pull contaminated outdoor air directly into the occupied zone, deteriorating rather than improving indoor air quality.
-- **PROOF:** Indoor Air Quality engineering & WHO pollution-control principles for outdoor-to-indoor contaminant infiltration ([source](https://en.wikipedia.org/wiki/Indoor_air_quality))
-
-### `ARCH-037` — moisture_masonry_durability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss recurring surface efflorescence on structural porous masonry as purely cosmetic staining without investigating internal material degradation.
-- **WHEN:** Porous building elements exhibiting primary or secondary efflorescence coatings in moisture-exposed envelopes.
-- **WHY:** Salt migration to the surface can reflect active dissolution and degradation of internal component materials, weakening structural integrity while progressive pore clogging primes the masonry for pressure-driven spalling.
-- **PROOF:** Primary and secondary efflorescence structural weakness and masonry degradation mechanisms. ([source](https://en.wikipedia.org/wiki/Efflorescence))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

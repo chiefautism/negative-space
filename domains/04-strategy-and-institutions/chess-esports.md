@@ -1,9 +1,9 @@
-# Chess, Esports & Competitive Play (`40` distilled walls · `8` Diamond S3)
+# Chess, Esports & Competitive Play (`33` distilled walls · `7` Diamond S3)
 
 > Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (12)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (6)
 
 ### `CHESS-053` — fide_game_length_bounds (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use the naive arithmetic segment bound of 17,699 or 17,700 plies as the maximum legal chess game length under the 2023 FIDE Laws.
@@ -40,42 +40,6 @@
 - **WHEN:** Evaluating sharp queen-and-rook or bishop-pair endgames lacking pawns, knights, or imminent promotions
 - **WHY:** Exact 8-piece tablebase enumeration proves full-point zugzwang exists even without pawns or knights: in positions like Marc Bourzutschky's 8-piece find, whichever side is to move loses by force because every legal move breaks a critical pin or defensive coordination.
 - **PROOF:** 8-piece endgame tablebase full-point zugzwang (FEN 3R4/8/2q5/8/8/2k1r3/2r5/1R1K1Q2) and Javier Rodriguez Ibran's 10-piece study (FEN 8/8/8/8/8/B6b/1r4R1/1rkqQKR1) ([source](https://chess.stackexchange.com/questions/42441/what-is-the-status-for-eight-piece-endgame-tablebases))
-
-### `CHESS-004` — Chess Tournament Rules & Adjudication (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER execute the repeating move on the chessboard before announcing your threefold repetition draw claim to the arbiter.
-- **WHEN:** On your turn in OTB chess when one of your legal moves will produce the third occurrence of an identical position.
-- **WHY:** Tournament rules require the claim to be made either before playing the move that produces the third repetition or immediately after the opponent plays a move producing it; making the move first passes the turn without a valid claim.
-- **PROOF:** Official OTB threefold repetition claim-timing procedure in FIDE and USCF tournament chess rules. ([source](https://en.wikipedia.org/wiki/Threefold_repetition))
-
-### `CHESS-007` — Chess Variants & Historical Rulesets (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume stalemate is scored as a draw when playing chess variants, other chess-family games, or pre-19th-century historical rulesets.
-- **WHEN:** Competing in chess variants, related chess-family games, or pre-19th-century historical chess rulesets rather than standardized modern chess.
-- **WHY:** Across historical periods and chess-family variants, stalemate has been treated as a win for the stalemating player, a half-win, a loss, an illegal move, or a missed turn, invalidating any strategy built around stalemate as a drawing resource.
-- **PROOF:** Pre-19th-century historical stalemate rulings and variant rules documented in the history of the stalemate rule across chess-family games. ([source](https://en.wikipedia.org/wiki/Stalemate))
-
-### `CHESS-003` — Chess Tournament Rules & Adjudication (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume a tournament chess game is automatically drawn upon the third occurrence of an identical position under over-the-board rules.
-- **WHEN:** Over-the-board tournament chess governed by FIDE or USCF threefold repetition rules (unlike fivefold repetition or automatic internet servers such as Chess.com).
-- **WHY:** Under OTB rules, threefold repetition is never automatic; play continues unless a player on their turn explicitly claims the draw with the arbiter, whereas automatic arbiter intervention without a claim only occurs on fivefold repetition.
-- **PROOF:** FIDE and USCF threefold repetition claim rules versus the mandatory FIDE fivefold repetition rule and Chess.com's automatic third-occurrence draw enforcement. ([source](https://en.wikipedia.org/wiki/Threefold_repetition))
-
-### `CHESS-005` — Chess Tournament Rules & Adjudication (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT claim threefold repetition solely because the same pieces occupy identical squares with the same player to move.
-- **WHEN:** Evaluating whether two or more board occurrences qualify as "the same position" for a threefold repetition draw claim.
-- **WHY:** Position identity strictly requires four invariants: identical piece types and colors on the same squares, the same player to move, identical remaining castling rights, and identical en passant capture possibility; any difference in castling rights or en passant eligibility renders the positions legally distinct and invalidates the claim.
-- **PROOF:** Formal four-part definition of identical position in FIDE threefold repetition and USCF triple occurrence of position rules. ([source](https://en.wikipedia.org/wiki/Threefold_repetition))
-
-### `CHESS-006` — Chess Tournament Rules & Online Platforms (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume repeated positions must occur consecutively to trigger a threefold repetition draw claim or automatic server draw.
-- **WHEN:** Tracking position recurrences across OTB chess or online platforms like Chess.com after intervening move sequences.
-- **WHY:** Repeated positions need not occur in succession; non-consecutive recurrences separated by arbitrary play still accumulate toward the three occurrences, allowing an opponent to claim a draw or causing platforms like Chess.com to terminate the game automatically on the third occurrence.
-- **PROOF:** Non-successive occurrence clause in standard threefold repetition rules and Chess.com's automatic third-occurrence draw behavior. ([source](https://en.wikipedia.org/wiki/Threefold_repetition))
-
-### `CHESS-008` — tournament_rules (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT write your planned move on the score sheet before executing the move on the board in tournament chess.
-- **WHEN:** Over-the-board tournament games governed by FIDE rules (since 2005) or US Chess Federation Rule 15A (effective January 1, 2007).
-- **WHY:** Writing the move down first to take a final look violates FIDE and USCF Rule 15A regulations, which mandate executing the move on the board prior to recording it on the score sheet, exposing the player to tournament rule penalties.
-- **PROOF:** FIDE 2005 rules revision and US Chess Federation Rule 15A change effective January 1, 2007 prohibiting recording a move prior to making it. ([source](https://en.wikipedia.org/wiki/Blunder_%28chess%29))
 
 ## Tier A — Empirical Failure Modes & Postmortems (17)
 
@@ -181,7 +145,7 @@
 - **WHY:** Autopilot execution in familiar opening positions lets a single oversight slip through, resulting in an immediate uncompensated rook hang and forced resignation before the real game even starts.
 - **PROOF:** GM Ben Finegold (GMBenjaminFinegold) citing IM Kamran Shirazi vs. IM Jack Peters in a well-known ~1983 Wing Gambit position (Bb2 / Nf3), where Shirazi immediately hung a rook early and had to resign. ([source](https://www.youtube.com/watch?v=SbF1bRwxIWY))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (11)
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `CHESS-117` — chess_opening_repertoire_study (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat buying an opening course and winning a few blitz games with the first 2–3 moves as learned preparation without unassisted full-line recall.
@@ -242,9 +206,3 @@
 - **WHEN:** Drilling tactical puzzles to build pattern recognition that transfers into unprompted live games.
 - **WHY:** Clicking through puzzles on raw intuition without verbalizing the underlying motif leaves the pattern unindexed in memory, so your brain fails to trigger recognition when the same tactical geometry appears organically in a live game.
 - **PROOF:** GothamChess ("7 MOST COMMON Chess Mistakes", part 3) advising players solving tactics puzzles to conceptualize what they see into words and mark it in their brain so they can spot it in real games later. ([source](https://www.youtube.com/watch?v=SXrKRA_KZ5k))
-
-### `CHESS-013` — Chess Endgame Composition & Analysis (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT prune candidate winning or drawing lines using a fixed move-count horizon when solving a composed chess endgame study.
-- **WHEN:** Analyzing a composed chess endgame study, as distinct from direct-mate problems ("mate in 2") or middlegame tactical puzzles from actual games.
-- **WHY:** Endgame studies impose no limit on the number of moves allowed to achieve the win or draw, so cutting calculation at a fixed move cap misses the essentially unique continuation required to reach the game's end or an obvious outcome.
-- **PROOF:** Standard compositional distinction between unbounded chess endgame studies (unique winning/drawing path against any defense) and fixed-depth direct mate problems (e.g., "mate in 2"). ([source](https://en.wikipedia.org/wiki/Endgame_study))

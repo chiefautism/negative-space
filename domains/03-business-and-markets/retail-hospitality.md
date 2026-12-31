@@ -1,9 +1,9 @@
-# Restaurants, Retail & Franchising (`130` distilled walls · `14` Diamond S3)
+# Restaurants, Retail & Franchising (`114` distilled walls · `13` Diamond S3)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
 
 ### `RETAIL-030` — bankruptcy_executory_noncompete_rejection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT move under 11 U.S.C. § 365(d) to force a Chapter 11 debtor-franchisee to assume or reject a franchise agreement while assuming its post-termination non-compete will remain enforceable.
@@ -311,19 +311,7 @@
 - **WHY:** Courts enforce statutory notice timelines and cure periods strictly; minor date conflicts or skipped cure opportunities defeat summary judgment and expose suppliers to wrongful-termination litigation.
 - **PROOF:** In Titan Products v. Compañía Cervecera de Puerto Rico, courts denied summary judgment where a termination notice cited conflicting dates and misread statutory 30-to-90-day cure period interactions under franchise law. ([source](https://libationlawblog.com/2026/10/20/florida-beer-distributor-termination-titan-franchise-law/))
 
-### `RETAIL-001` — franchising_compliance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT roll out a domestic franchise agreement template internationally without auditing host-country franchise and commercial statutes.
-- **WHEN:** Cross-border franchise expansion into any of the 36 countries with explicit franchise laws or countries with indirect statutory controls.
-- **WHY:** Thirty-six countries explicitly regulate franchising by statute and most other countries enforce laws with direct or indirect effects on franchise fees, disclosures, and obligations, invalidating non-compliant contract clauses or creating statutory liability.
-- **PROOF:** Explicit franchise legislation across 36 countries and direct/indirect franchise-affecting laws across the majority of remaining jurisdictions. ([source](https://en.wikipedia.org/wiki/Franchising))
-
-### `RETAIL-003` — inventory_accounting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assess retail or food-service stock health from raw inventory balances or gross sales alone without calculating inventory turnover (cost of goods sold divided by average inventory).
-- **WHEN:** Monitoring working capital and stock levels across an annual or multi-period retail operating cycle.
-- **WHY:** Raw stock counts and top-line sales conceal over-ordering relative to actual sell-through; only dividing cost of goods sold by average inventory exposes excessive inventory buildup relative to sales velocity.
-- **PROOF:** Standard inventory turnover accounting identity (COGS / average inventory). ([source](https://en.wikipedia.org/wiki/Inventory_turnover))
-
-## Tier A — Empirical Failure Modes & Postmortems (72)
+## Tier A — Empirical Failure Modes & Postmortems (58)
 
 ### `RETAIL-050` — perishable_markdown_cadence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
@@ -342,12 +330,6 @@
 - **WHEN:** Selling unfilled reformer, cycling, or boutique studio seats at wholesale aggregator rate floors below variable marginal servicing cost.
 - **WHY:** Studios treat empty spots as zero-marginal-cost perishable inventory, but high-frequency wholesale bookings trigger tiered instructor payroll bonuses and accelerate hardware wear-and-tear while compressing RPV by 50%-70%, pushing studio margins negative.
 - **PROOF:** Public studio postmortems from The Pad (San Francisco) and Yoga Vida (New York) documented 50%-70% lower revenue per visit on ClassPass and failing net margins as doubled attendance accelerated wear-and-tear and payroll. ([source](https://www.vice.com/en/article/classpass-is-squeezing-studios-to-the-point-of-death/))
-
-### `RETAIL-011` — international_licensing (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER operate regional retail stores solely under an intermediate franchisor's brand license without direct trademark rights or insulation from the franchisor's insolvency.
-- **WHEN:** Multi-country retail operations licensed through a regional franchisor or intermediary holding company.
-- **WHY:** When the intermediate franchisor enters administration, the licensing and supply structure collapses simultaneously across every territory under its umbrella, forcing store closures regardless of local demand unless the operator owns regional trademark rights outright.
-- **PROOF:** Borders closures across Singapore, Australia, and New Zealand in June 2011 after its regional franchisor entered administration, contrasted with Al Maya Group acquiring Middle East trademark rights outright from Barnes & Noble in 2015. ([source](https://en.wikipedia.org/wiki/Borders_%28retailer%29))
 
 ### `RETAIL-043` — restaurant_survival_modeling (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use a single pooled Cox proportional-hazards model to rule out neighborhood covariates in early-stage restaurant survival analysis
@@ -678,84 +660,6 @@
 - **WHEN:** When using the bowl-shake test to check dough structure near the end of bulk fermentation.
 - **WHY:** Extended bacterial activity builds up excess acids that chemically break down the gluten network, stripping the dough of the structural strength needed to trap gas and producing a flat, overly sour loaf.
 - **PROOF:** Sourdough Sister ("I ruined 8 sourdough loaves [so you don’t have to]", part 4) demonstrates Mistake #4 on severely over-fermented dough, contrasting its excessive loose wobble when shaken against the firm Jell-O-like jiggle of properly fermented dough. ([source](https://www.youtube.com/watch?v=t08iKiS4T1E))
-
-### `RETAIL-005` — Big-Box Retail / Cross-Border Market Expansion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT execute a rapid, mass-scale international store rollout by bulk-acquiring legacy store leases and opening over 100 locations within two years before validating local assortment and pricing economics.
-- **WHEN:** Cross-border big-box market entry acquiring legacy retail leases (Zellers leases acquired January 2011) and scaling from first store opening (March 2013) to 133 stores by January 2015 against entrenched incumbents.
-- **WHY:** Simultaneous multi-region blitzscaling locks in fixed lease liabilities and store-level operating burn across 133 locations before merchandising, assortment, and pricing errors can be corrected, multiplying unit losses to $2.1 billion in under two years and forcing court-supervised restructuring and total exit.
-- **PROOF:** Target Canada acquired Zellers store leases from Hudson's Bay Company in January 2011, opened its first store in March 2013, expanded to 133 stores by January 2015, accumulated $2.1 billion in losses, entered court-supervised restructuring in January 2015, and closed all stores by April 12, 2015. ([source](https://en.wikipedia.org/wiki/Target_Canada))
-
-### `RETAIL-007` — franchising_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT enter a standard retail or hospitality franchise agreement as an individual, unincorporated partnership, or small privately held corporation expecting an equal legal or economic partnership.
-- **WHEN:** Typical franchising arrangements where the franchisee does not control a scarce, captive-market location.
-- **WHY:** The franchisor licenses know-how, procedures, and IP in exchange for mandatory fees and compliance obligations while minimizing its own capital investment and liability risk—structurally giving the franchisor substantial legal and economic advantages over small franchisees.
-- **PROOF:** Standard franchise agreements between corporate franchisors and individual, unincorporated partnership, or small privately held franchisees. ([source](https://en.wikipedia.org/wiki/Franchising))
-
-### `RETAIL-008` — franchising_negotiation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume standard franchisor bargaining dominance when competing to place a franchise inside a captive-market corporate venue such as a large sports stadium.
-- **WHEN:** Negotiations in which the prospective franchisee is a powerful corporate entity controlling a highly lucrative location or captive market.
-- **WHY:** Captive audience control reverses the usual leverage asymmetry: prospective franchisors must compete against one another to exclude rivals from the venue, shifting contractual and economic power to the venue-controlling corporate franchisee.
-- **PROOF:** Franchise bidding for large sports stadiums and captive-market venues controlled by powerful corporate franchisees. ([source](https://en.wikipedia.org/wiki/Franchising))
-
-### `RETAIL-009` — ghost_kitchen_unit_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER dedicate a delivery-only kitchen's fixed footprint to a single brand when an existing restaurant kitchen or multi-brand shared-kitchen format can amortize overhead.
-- **WHEN:** Standalone dark/cloud kitchens or underutilized existing restaurant kitchens serving delivery and pick-up demand.
-- **WHY:** A single-kitchen setup bears fixed space and equipment overhead regardless of brand count; failing to host multiple virtual brands in the shared kitchen or piggyback on an existing restaurant's kitchen leaves fixed capacity under-amortized.
-- **PROOF:** Virtual restaurant and cloud kitchen format running multiple brands out of a single kitchen or operating within an existing restaurant's kitchen. ([source](https://en.wikipedia.org/wiki/Virtual_restaurant))
-
-### `RETAIL-010` — global_retail_expansion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER extrapolate Western brick-and-mortar contraction trends into a blanket ban on physical store expansion across non-saturated markets such as the Gulf states.
-- **WHEN:** International brick-and-mortar store portfolio planning comparing mature Western markets against expanding regions like the Gulf states.
-- **WHY:** Mass store closures in the US, UK, and Germany stem from localized oversupply, LBO debt, weak household incomes, and planning legacies rather than an inherent impossibility of physical retail; applying Western liquidation heuristics to expanding markets forfeits viable physical growth.
-- **PROOF:** Divergence between Western retail apocalypse contractions (9,197 US closures in 2025; >=4,500/year net losses in Germany) and ongoing physical retail expansion in the Gulf states. ([source](https://en.wikipedia.org/wiki/Retail_apocalypse))
-
-### `RETAIL-012` — inventory_loss_control (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT restrict retail shrinkage controls to storefront point-of-sale theft while neglecting clerical accuracy and physical custody from manufacture or supplier purchase to checkout.
-- **WHEN:** Multi-stage retail supply chains moving physical inventory from manufacturer or supplier purchase to point of sale.
-- **WHY:** Shrinkage occurs anywhere between supplier/manufacturer origin and the register via clerical errors, physical damage, lost stock, and theft; guarding only checkout shoplifting leaves upstream inventory leaks unchecked, creating persistent gaps between expected inventory lists and physical stock.
-- **PROOF:** 2008 retail shrinkage benchmarks (1.52% of sales in the United States, 1.27% in Europe, and 1.20% in Asia Pacific) driven by clerical error, damage, loss, and theft between manufacture/purchase and POS. ([source](https://en.wikipedia.org/wiki/Shrinkage_%28accounting%29))
-
-### `RETAIL-013` — mall_real_estate (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER underwrite inline mall tenant sales or mall maintenance budgets assuming inline stores can sustain occupancy independently after anchor department stores exit.
-- **WHEN:** Enclosed or regional shopping malls in North America whose pedestrian foot traffic depends on anchor department stores.
-- **WHY:** Department store anchors generate the shared pedestrian traffic for the entire center; once the anchor closes without a successor, foot traffic collapses, sales volumes decline across almost all remaining inline stores, and their falling rental revenues can no longer cover costly mall maintenance, locking the center into a dead-mall spiral.
-- **PROOF:** North American dead malls (ghost or zombie malls) losing anchor department stores without traffic-generating successors. ([source](https://en.wikipedia.org/wiki/Dead_mall))
-
-### `RETAIL-014` — promotional_accounting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT run a loss-leader pricing campaign without maintaining concurrent account analysis across both the loss-leader SKU and its associated higher-margin basket goods.
-- **WHEN:** Ongoing retail or hospitality promotions using below-minimum-margin traffic drivers to stimulate basket attach.
-- **WHY:** Profitability depends entirely on whether incremental profit from associated goods exceeds the margin sacrificed on the leader; auditing either side in isolation hides unprofitable basket mixes until the campaign produces an overall net loss.
-- **PROOF:** Retail loss-leader accounting practice tracking both leader and associated-good accounts simultaneously. ([source](https://en.wikipedia.org/wiki/Loss_leader))
-
-### `RETAIL-015` — promotional_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a loss-leader item priced above direct unit cost—but below its minimum profit margin—will break even on standalone unit volume.
-- **WHEN:** Promotional pricing in categories or purchase trips where customers buy the discounted item without adding higher-margin complementary goods.
-- **WHY:** A loss leader need not be priced below direct unit cost to lose money—pricing below minimum profit margin fails to cover full margin requirements on its own, so without simultaneous purchases of higher-margin associated goods, higher sales volume scales an overall net loss.
-- **PROOF:** Retail loss-leader pricing structure where items priced below minimum profit margin (even above cost) require attached profitable sales to generate vendor profit. ([source](https://en.wikipedia.org/wiki/Loss_leader))
-
-### `RETAIL-017` — retail_capital_structure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER load brick-and-mortar retail chains with leveraged buyout (LBO) debt predicated on pre-disruption store cash flows.
-- **WHEN:** Physical retail chains facing rising operating costs, weak household incomes, online shopping growth, and shifts in consumer spend from goods to experiences.
-- **WHY:** Rigid debt-service obligations from LBOs cannot adjust downward when e-commerce competition, higher costs, and weaker discretionary spending compress store cash flows, turning margin pressure into insolvency and chain-wide liquidation.
-- **PROOF:** Retail apocalypse chain failures linked to leveraged buyout debt, contributing to mass closures including 9,197 US store closures in 2025 and 5,214 UK store failures affecting 109,407 employees in 2020. ([source](https://en.wikipedia.org/wiki/Retail_apocalypse))
-
-### `RETAIL-018` — retail_margin_modeling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER forecast brick-and-mortar retail net profits on 100% book-inventory realization without deducting empirical shrinkage drag (1.20%–1.52% of sales).
-- **WHEN:** Unit-economics and profit forecasting in physical retail operations.
-- **WHY:** Missing, damaged, stolen, or misrecorded units reduce sellable revenue without lowering supplier purchase outlays, so industry-baseline shrinkage of 1.20%–1.52% of sales directly erodes realized retail profit margins if omitted from financial projections.
-- **PROOF:** 2008 industry-wide retail shrinkage rates of 1.52% of sales (US), 1.27% (Europe), and 1.20% (Asia Pacific) directly reducing retail profit. ([source](https://en.wikipedia.org/wiki/Shrinkage_%28accounting%29))
-
-### `RETAIL-020` — Specialty Electronics Retail / Competitive Positioning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pivot a small-footprint specialty retail network away from its core enthusiast niche and private-label/expert-staff moat to chase commoditized consumer categories dominated by big-box stores and category-killer specialists.
-- **WHEN:** Small-store electronics chain (>8,000 locations at 1999 peak) shifting away from hobbyist electronics and knowledgeable-staff private-label retail toward mass-market wireless phones.
-- **WHY:** Small-footprint stores lack both the purchasing scale/assortment breadth of big-box retailers and the focused carrier specialization of dedicated wireless phone stores; abandoning the hobbyist moat eliminates differentiation and margin protection, leading to 11 consecutive quarterly losses, worker-relations decay, NYSE delisting, and repeat Chapter 11 filings.
-- **PROOF:** RadioShack pivoted in the 1990s toward wireless phones while de-emphasizing its hobbyist market, bringing its sales strategy into direct conflict with big-box stores and dedicated wireless retailers and culminating in 11 consecutive quarterly losses, NYSE delisting, Chapter 11 bankruptcy in February 2015, and a second bankruptcy under General Wireless in March 2017. ([source](https://en.wikipedia.org/wiki/RadioShack))
-
-### `RETAIL-022` — urban_retail_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT diagnose urban high-street retail collapse exclusively as an internet disruption while ignoring legacy post-war urban planning constraints.
-- **WHEN:** Turnaround or location strategy in legacy urban retail corridors such as British high streets.
-- **WHY:** Post-war urban planning created structural spatial, supply, and occupancy mismatches long before e-commerce; blaming only online shopping causes operators to misdiagnose fixed urban-layout obsolescence and misallocate capital into structurally unviable high-street footprints.
-- **PROOF:** Historical analyses of Britain's "death of the high street" (including 5,214 UK retail failures affecting 109,407 employees in 2020) tracing failures to post-war planning alongside internet competition. ([source](https://en.wikipedia.org/wiki/Retail_apocalypse))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 

@@ -1,4 +1,4 @@
-# Public Speaking & Rhetoric (`66` distilled walls · `11` Diamond S3)
+# Public Speaking & Rhetoric (`49` distilled walls · `8` Diamond S3)
 
 > Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -119,7 +119,7 @@
 - **WHY:** Appellate review reverses a trial court's JMOL whenever the trial record contains substantial evidence that the defamatory 'sting' was false and evidence supporting lost-profits damages, reinstating the full jury verdict.
 - **PROOF:** Lundell Mfg. Company v. ABC, Inc. (8th Cir. 1996-10-15): District court set aside a >$1M libel verdict and lost-profits award via JMOL, and the Eighth Circuit reversed on both falsity of the 'sting' and lost-profits evidence. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+## Tier A — Empirical Failure Modes & Postmortems (19)
 
 ### `SPEAK-038` — echo_chamber_backfire_mitigation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER combine direct counter-attitudinal arguing with social contact endorsements such as liking a target's posts inside polarized echo chambers.
@@ -132,12 +132,6 @@
 - **WHEN:** When training language models as scalable-oversight assistants on long-context reading comprehension or complex tasks that judges cannot directly verify.
 - **WHY:** Training models to win two-sided self-play debates induces stronger, more informative arguments that raise LLM judge accuracy, whereas training single-sided consultancy models to persuade a judge without an opposing debater shows no relationship between persuasion optimization and improved judge accuracy because persuasive polish goes unchecked by counter-evidence.
 - **PROOF:** Training Language Models to Win Debates with Self-Play Improves Judge Accuracy (long-context reading comprehension self-play vs. consultancy baselines) ([source](http://arxiv.org/abs/2409.16636v1))
-
-### `SPEAK-007` — presentation_closing (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER insert an intervening working-memory distractor lasting more than 15 to 30 seconds after your closing points before immediate recall or action.
-- **WHEN:** End-of-talk closes, pitch finales, or immediate post-presentation decision windows relying on working-memory retention of the final items.
-- **WHY:** The recency effect depends on closing items remaining active in working memory and anchored to the immediate temporal retrieval context; an intervening task exceeding 15–30 seconds flushes working memory and cancels the recency advantage entirely.
-- **PROOF:** Experimental serial-position distractor studies demonstrating that intervening working-memory activities exceeding 15 to 30 seconds cancel out the recency effect. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
 
 ### `SPEAK-036` — persuasion_propagation_evaluation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on conversational persuasion-susceptibility scores to predict or bound downstream task-execution drift after persuasive dialogue.
@@ -241,55 +235,13 @@
 - **WHY:** Spending debate clock time defending yourself signals weakness and concedes the opponent's framing—"if you defend yourself, you're already losing"—whereas counter-attacking first flips defensive pressure back onto the rival before you pitch.
 - **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) contrasting media bridging with debate bridging: "If you defend yourself, you're already losing" so speakers counter-attack the attacker and then sell. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
 
-### `SPEAK-003` — delivery_pacing (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER present long lists at high speed when you depend on audience long-term retention of your opening points (primacy effect).
-- **WHEN:** Briefings or lectures enumerating multiple sequential points where early items must consolidate into long-term memory rather than merely linger in immediate working memory.
-- **WHY:** The primacy effect relies on cumulative rehearsal (rehearsing item 1 alone, item 2 with 1, item 3 with 1–2); accelerating presentation rate and extending list length starves early items of rehearsal time and degrades their transfer into permanent memory.
-- **PROOF:** Serial-position free-recall experiments manipulating presentation rate and list length, showing faster pacing and longer lists reduce the primacy effect. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
-
-### `SPEAK-004` — Executive Pitching & Venture Communication (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT attempt to close a sale or final transaction inside an elevator pitch.
-- **WHEN:** During brief introductory pitches (30 seconds to 2 minutes) with prospective investors, executives, or stakeholders where no established buyer-seller relationship exists.
-- **WHY:** An elevator pitch lacks the time and trust bandwidth for transaction closure; forcing a close prematurely undermines its true function—generating enough interest to earn a follow-up conversation—and stalls the relationship before it starts.
-- **PROOF:** Business growth strategist Wendy Shore's formulation distinguishing an elevator pitch (opening a relationship to earn a continued conversation) from a closing sales pitch. ([source](https://en.wikipedia.org/wiki/Elevator_pitch))
-
-### `SPEAK-005` — Media Training & Broadcast Speaking (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT utter a punchy standalone phrase on a complex topic without embedding its essential qualifying condition inside that same short sentence.
-- **WHEN:** During recorded interviews, broadcast panels, or public speeches likely to be excerpted into brief news or documentary clips.
-- **WHY:** Because sound bites are extracted for brevity, surrounding qualifying sentences are routinely cut; an unhedged short phrase overshadows the broader context and turns a nuanced position into a misleading or inaccurate clip.
-- **PROOF:** Evolution of the sound bite coined by U.S. media in the 1970s and documented distortion of complex political positions through brief extracted clips. ([source](https://en.wikipedia.org/wiki/Sound_bite))
-
-### `SPEAK-010` — Speaker Preparation & Event Operations (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT wait until backstage or minutes before speaking to manage performance anxiety, hydration, and somatic readiness.
-- **WHEN:** During the 36-hour pre-performance window preceding a speech, broadcast, or high-stakes presentation.
-- **WHY:** Anticipatory stage fright can manifest up to 36 hours before a performance via nausea, dry mouth, eye twitches, tachycardia, hand/leg tremors, sweaty hands, facial nerve tics, stuttering, and dizziness; delaying countermeasures leaves sleep and vocal/motor control compromised before showtime.
-- **PROOF:** Clinical symptom timeline of stage fright documenting anticipatory onset up to 36 hours before performance with autonomic and motor symptoms. ([source](https://en.wikipedia.org/wiki/Stage_fright))
-
-### `SPEAK-011` — speech_and_slide_structure (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER place key takeaways, core arguments, or primary calls to action in the middle of a multi-item presentation, speech, or list.
-- **WHEN:** Multi-point speeches, briefings, or decks evaluated via audience free recall after delivery.
-- **WHY:** Middle-position items receive neither the cumulative rehearsal advantage that encodes opening items into long-term memory (primacy effect) nor the active working-memory persistence and immediate temporal-context cueing that preserve closing items (recency effect), yielding the lowest recall accuracy in the sequence.
-- **PROOF:** Hermann Ebbinghaus's self-experimental free-recall serial-position studies establishing the U-shaped primacy and recency recall curve. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (22)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
 
 ### `SPEAK-121` — debate_credibility_defense (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume an opponent's claim will self-destruct in the public's mind simply because the fabrication is colossal and obviously false.
 - **WHEN:** When countering a rival in public debate or campaigning who makes audacious, sweeping falsehoods to time-constrained audiences.
 - **WHY:** Busy listeners lack time to verify detailed programs and suffer an incredulity bias—"it's impossible that person is lying so colossally, I wouldn't do it"—causing massive falsehoods to pass unpunished unless actively dismantled.
 - **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use", part 2) identifying the "size of the lie" and voter time scarcity as core reasons politicians get away with twisting reality. ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
-
-### `SPEAK-026` — persuasive_messaging (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT phrase a persuasive position positively ("I support") when maximum attitude resistance and certainty are required, and DO NOT treat positive and negative valence statements as attitudinally equivalent.
-- **WHEN:** Advocacy messaging, political stances, or debate framing where the same logical policy position can be stated affirmatively ("I support") or negatively ("I oppose").
-- **WHY:** Negatively oriented valence framing ("I oppose") generates significantly higher attitude resistance and conviction certainty than logically equivalent positive framing ("I support"), making positive-only phrasing more vulnerable to counter-persuasion.
-- **PROOF:** Empirical valence-framing psychology studies comparing attitude resistance and certainty between negatively oriented ("I oppose") and positively oriented ("I support") statements. ([source](https://en.wikipedia.org/wiki/Framing_effect_%28psychology%29))
-
-### `SPEAK-033` — Speaker Psychology & Rehearsal Design (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume that speaking before friends, family, or close colleagues prevents or lowers stage fright compared to facing strangers.
-- **WHEN:** When scheduling dry runs or predicting anxiety load before familiar audiences (peers, colleagues, family, friends) versus unknown crowds.
-- **WHY:** Performance anxiety does not scale monotonically with audience unfamiliarity; some speakers remain calm before strangers yet suffer severe stage fright specifically when familiar people evaluate them, ruining assumed "low-stakes" run-throughs.
-- **PROOF:** Clinical observations on stage fright documenting severe performance anxiety specifically triggered by friends, family, and colleagues despite minimal anxiety before strangers. ([source](https://en.wikipedia.org/wiki/Stage_fright))
 
 ### `SPEAK-107` — executive_negotiation_gatekeeping (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER allow the opposing side in a high-stakes contract or Hollywood meeting to excuse your trusted gut-check ally from the room before you sign.
@@ -350,57 +302,3 @@
 - **WHEN:** When framing economic, social, or policy positions for a mixed or persuadable audience during a speech.
 - **WHY:** Negatively charged terminology triggers automatic emotional resistance before your reasoning is processed, whereas totemic words such as "resilience", "compassion", or "free-market system" evoke positive emotional reflexes.
 - **PROOF:** IE Insights ("Public Speaking Tricks Politicians Use") contrasting "capitalism" (negative connotation) with positive totemic framing like "free-market system", "progressive", "sustainability", and "resilience". ([source](https://www.youtube.com/watch?v=jtgV7QhPrIA))
-
-### `SPEAK-012` — Agenda Setting & Strategic Framing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT reflexively brand every comparative counter-example as "whataboutism" to silence context that challenges selectively framed talking points.
-- **WHEN:** In political or institutional critiques where the opening frame relies on selective talking points, agenda setting, priming, or cherry picking, and an interlocutor introduces regional or historical parity context.
-- **WHY:** Comparative context can legitimately test whether a critique's standard is fair or proportionate; weaponizing the "whataboutism" label to suppress relevant baseline context exposes your own selective framing as manipulative and discredits the critique.
-- **PROOF:** Media-framing analysis showing both whataboutism and accusations of whataboutism operate as strategic framing tools tied to agenda setting, priming, and cherry picking. ([source](https://en.wikipedia.org/wiki/Whataboutism))
-
-### `SPEAK-013` — argument_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT misclassify a loaded question (an unagreed factual presupposition) as begging the question (petitio principii) when diagnosing or rebutting an opponent's argument.
-- **WHEN:** Formal debate rebuttal or logical auditing of adversarial questioning and premise-conclusion structure.
-- **WHY:** A loaded question traps the respondent via an unagreed hidden presupposition, whereas begging the question offers a premise whose plausibility depends on the target proposition itself (often an implicit restatement); conflating the two misidentifies the structural defect during rebuttal.
-- **PROOF:** Informal logic classification distinguishing the fallacy of many questions (loaded/complex question) from petitio principii (begging the question). ([source](https://en.wikipedia.org/wiki/Loaded_question))
-
-### `SPEAK-019` — decision_framing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER present logically equivalent high-stakes options using only a single gain frame or only a single loss frame when impartial decision-making is required.
-- **WHEN:** Medical, policy, or executive risk briefings presenting logically identical outcomes that can be phrased either as gains (lives saved) or losses (lives lost).
-- **WHY:** Under Prospect Theory, losses outweigh equivalent gains: gain framing triggers risk aversion via the certainty effect (preferring a sure gain over a probable gain), whereas loss framing triggers risk-seeking (preferring an uncertain loss over an inevitable loss), reversing decisions across logically identical choices.
-- **PROOF:** Prospect Theory framing studies across lives-saved/lost, patient-treatment, and monetary-gamble scenarios demonstrating certainty and pseudocertainty effects. ([source](https://en.wikipedia.org/wiki/Framing_effect_%28psychology%29))
-
-### `SPEAK-025` — persuasion_robustness (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on single-frame rhetorical spin to hold once audiences are supplied with ample credible information.
-- **WHEN:** Persuasive campaigns or executive pitches targeting audiences who will subsequently receive thorough, credible factual context or adversarial rebuttal.
-- **WHY:** Framing effects depend on evaluating choices inside an isolated frame; once ample credible information is introduced, audiences cross-check the underlying equivalents and the framing effect weakens or collapses entirely.
-- **PROOF:** Empirical framing-effect experiments demonstrating that framing bias diminishes or disappears when ample credible information is provided. ([source](https://en.wikipedia.org/wiki/Framing_effect_%28psychology%29))
-
-### `SPEAK-014` — Broadcast & Camera Performance (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT skip stage-fright preparation simply because you are recording to a camera or virtual feed without a live room audience.
-- **WHEN:** When filming pre-recorded talks, executive video messages, or remote presentations with no physical audience present.
-- **WHY:** Stage fright activates whenever performance is required before a real, potential, or imagined audience—explicitly including cameras—triggering identical somatic failures (dry mouth, stuttering, tremors, facial tics) on tape.
-- **PROOF:** Clinical diagnostic profile of stage fright / performance anxiety explicitly encompassing camera performances and imagined audiences. ([source](https://en.wikipedia.org/wiki/Stage_fright))
-
-### `SPEAK-023` — Multimedia Presentation & Cognitive Load (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT transmit two distinct, mutually dependent streams of information through the same sensory modality simultaneously.
-- **WHEN:** During live slide briefings or narrated instructional sessions where two disparate information types compete within the same channel (e.g., visual+visual or auditory+auditory).
-- **WHY:** Overloading a single sensory channel creates an immediate physical split-attention bottleneck, preventing listeners from simultaneously decoding and integrating the competing streams into a coherent mental model.
-- **PROOF:** Instructional-design taxonomy of physical visual and auditory split-attention bottlenecks in multimedia presentations. ([source](https://en.wikipedia.org/wiki/Split_attention_effect))
-
-### `SPEAK-031` — Slide Design & Visual Communication (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT place explanatory text and its corresponding diagram or image in spatially separated regions of the same visual display.
-- **WHEN:** When designing slides, charts, or instructional displays where listeners must integrate graphic elements with text labels or explanations on a single screen.
-- **WHY:** Because both the graphic and the prose occupy the visual modality, spatial separation forces the audience to scan back and forth and hold one piece in working memory while decoding the other, degrading comprehension.
-- **PROOF:** Instructional-design and cognitive-load findings on the spatial visual Split-attention effect in multimedia learning materials. ([source](https://en.wikipedia.org/wiki/Split_attention_effect))
-
-### `SPEAK-032` — Slide Sequencing & Presentation Pacing (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT separate two mutually dependent pieces of presentation or instructional information across time or distant slides.
-- **WHEN:** When presenting multi-part concepts or data visuals whose meaning depends on connecting a premise shown earlier with an explanation delivered later.
-- **WHY:** Time-distancing linked concepts triggers the temporal split-attention effect: recall of the initial element decays before the connecting element arrives, breaking cognitive integration.
-- **PROOF:** Instructional-design classification of the temporal split-attention effect when time distances connected information. ([source](https://en.wikipedia.org/wiki/Split_attention_effect))
-
-### `SPEAK-034` — Speech Preparation & Argument Architecture (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT polish stylistic phrasing (elocutio) or rehearse delivery (pronuntiatio) before completing argument discovery (inventio) and structural arrangement (dispositio).
-- **WHEN:** When constructing a high-stakes persuasive speech, keynote, or policy argument from scratch.
-- **WHY:** Optimizing style and delivery ahead of invention and arrangement leaves weak or incoherent arguments masked by ornament—producing the deceptive superficiality criticized by John Locke and collapsing under cross-examination.
-- **PROOF:** Classical Roman five canons of rhetoric (inventio, dispositio, elocutio, memoria, pronuntiatio) paired with John Locke's Enlightenment critique of deceptive stylistic rhetoric. ([source](https://en.wikipedia.org/wiki/Rhetoric))

@@ -1,9 +1,9 @@
-# E-Commerce & Marketplaces (`114` distilled walls · `20` Diamond S3)
+# E-Commerce & Marketplaces (`93` distilled walls · `20` Diamond S3)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
 
 ### `MKTPL-001` — ad_tech_auctions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use a standard VCG auction when selling complementary goods or hybrid ad slots if competitive revenue is required.
@@ -263,13 +263,7 @@
 - **WHY:** Brand owners routinely file mass-joinder "Schedule A" lawsuits and obtain ex parte TROs with zero prior notice, compelling payment processors to immediately freeze 100% of merchant funds. Because federal defense litigation fees rapidly exceed the frozen balance, sellers are forced to forfeit frozen cash in settlement or default judgment.
 - **PROOF:** Federal "Schedule A" mass-joinder IP lawsuits utilizing ex parte Temporary Restraining Orders (TROs) served directly on Amazon, Shopify Payments, PayPal, and Stripe to freeze merchant balances. ([source](https://www.kokoip.com/knowledge-base/shopify-patent-and-design-infringement-enforcement-playbook))
 
-### `MKTPL-005` — platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER conflate demand-side network effects with supply-side economies of scale when modeling platform unit economics or competitive moats.
-- **WHEN:** Strategic modeling and pricing analysis of information and communication technology platforms versus traditional manufacturing businesses.
-- **WHY:** Economies of scale cut the supplier's average production cost with volume, whereas network effects raise customer utility and willingness to pay as compatible user count grows; confusing the two misallocates capital between cost reduction and user-network expansion.
-- **PROOF:** Economic distinction between network externalities (demand-side willingness-to-pay growth) and economies of scale (supply-side average production cost decline in manufacturing). ([source](https://en.wikipedia.org/wiki/Network_effect))
-
-## Tier A — Empirical Failure Modes & Postmortems (65)
+## Tier A — Empirical Failure Modes & Postmortems (48)
 
 ### `MKTPL-115` — fba_aged_fifo_surcharge_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume replenishing fresh FBA stock resets inventory aging or ignore the 271-day FIFO surcharge cliff
@@ -559,109 +553,7 @@
 - **WHY:** Amazon's automated entity-graph links banking, tax IDs, addresses, and device/IP fingerprints across storefronts. Creating a replacement account to bypass a frozen Buy Box or withheld balance triggers immediate related-account enforcement, turning a recoverable supply-chain dispute into permanent platform blacklisting.
 - **PROOF:** Amazon BSA compliance postmortems and e-commerce counsel playbooks confirm opening a related account during an active Section 3 dispute violates multiple-accounts policy and triggers permanent blacklisting across both entities. ([source](https://stockmanporopat.com/amazon-seller-attorney/funds))
 
-### `MKTPL-007` — b2b_distribution_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER invoice a wholesale distributor above the supplier-set end-user price without an automated price-protection credit or rebate mechanism.
-- **WHEN:** Multi-tier distribution supply chains where the supplier sets an end-user price lower than the price billed to the distributor.
-- **WHY:** Selling to the distributor above the contracted end-user price creates an immediate per-unit loss on resale, prompting the distributor to submit a chargeback against the supplier to recover the difference.
-- **PROOF:** B2B distribution-industry chargeback mechanism where distributors file chargebacks against suppliers to recover margin lost on end-user price gaps. ([source](https://en.wikipedia.org/wiki/Chargeback))
-
-### `MKTPL-008` — chargeback_fraud (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER fulfill goods or services on credit card payments without delivery verification and payment-method liability controls against cardholder-initiated reversals.
-- **WHEN:** Online and card-present sales where the legitimate cardholder uses their own credit card, receives the purchased goods or services, and files a post-delivery chargeback.
-- **WHY:** Once the issuing bank approves the cardholder's chargeback, the underlying financial transaction is canceled and refunded, leaving the merchant financially accountable depending on the payment method used.
-- **PROOF:** Friendly fraud (chargeback fraud) where genuine cardholders obtain goods/services and subsequently extract an issuer-approved refund via chargeback. ([source](https://en.wikipedia.org/wiki/Friendly_fraud))
-
-### `MKTPL-014` — dropship_fulfillment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT run a pure drop-shipping model for high-velocity core SKUs or strict SLA guarantees when relying on external manufacturers, wholesalers, or fulfillment houses.
-- **WHEN:** Online retail operations deciding which SKUs to warehouse in-house versus forward directly to manufacturers, wholesalers, or fulfillment houses.
-- **WHY:** Keeping zero inventory strips the seller of control over product quality, storage, inventory accuracy, and shipping, compressing profit margins and elevating shipping delays and supply chain failures on core volume.
-- **PROOF:** Drop-shipping operational trade-off exemplified by early Amazon holding ~2,000 popular books in stock while drop-shipping the >1M long-tail catalog. ([source](https://en.wikipedia.org/wiki/Drop_shipping))
-
-### `MKTPL-015` — dropship_fulfillment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow drop-ship publishers or wholesalers to ship forwarded orders with inconsistent third-party branding when operating a unified retail storefront.
-- **WHEN:** E-commerce storefronts scaling long-tail catalog breadth via forwarded drop-ship orders to external publishers or wholesalers.
-- **WHY:** Because the seller delegates physical handling and shipping to external parties, failing to enforce storefront packaging standards exposes fulfillment fragmentation and weakens customer trust in the seller's brand.
-- **PROOF:** Early Amazon hybrid book-fulfillment constraint: forwarding long-tail orders to publishers and wholesalers while mandating Amazon-branded packaging. ([source](https://en.wikipedia.org/wiki/Drop_shipping))
-
-### `MKTPL-017` — flash_sale_unit_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER build a standalone e-commerce business or small-business acquisition model exclusively around 24-to-36-hour single-product flash-sale ("deal-of-the-day") sites.
-- **WHEN:** Standalone e-commerce operators or small businesses relying on 24–36 hour single-SKU daily-deal blasts via email and social networks as a primary business model.
-- **WHY:** One-day flash-deal economics proved financially unviable for small businesses and lacked standalone longevity, causing most deal-of-the-day operators to shut down or be absorbed by larger companies by 2026.
-- **PROOF:** 2011–2026 deal-of-the-day sector trajectory showing small-business unviability concerns followed by mass buyouts or business closures of most standalone daily-deal sites by 2026. ([source](https://en.wikipedia.org/wiki/Deal-of-the-day))
-
-### `MKTPL-019` — market_arbitrage_and_liquidity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat statistical arbitrage, merger arbitrage, or relative-value convergence trades on merely similar assets as risk-free academic arbitrage.
-- **WHEN:** Trades exploiting price spreads between similar (non-identical) assets or across non-instantaneous settlement windows.
-- **WHY:** Unlike true academic arbitrage on identical assets, convergence trades remain exposed to adverse price fluctuations, currency devaluation, and derivative devaluation that can produce net losses.
-- **PROOF:** Failure modes of statistical arbitrage and merger arbitrage relative-value trades versus pure academic arbitrage (zero negative cash flow across all states on identical cash flows). ([source](https://en.wikipedia.org/wiki/Arbitrage))
-
-### `MKTPL-021` — marketplace_authentication (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on checking for spelling or obvious material defects to screen out counterfeit consumer goods.
-- **WHEN:** Marketplace anti-counterfeit moderation or buyer inspection of discounted branded handbags, watches, shoes, jerseys, or consumer goods.
-- **WHY:** Counterfeit networks distribute goods both with and without noticeable spelling or material errors, allowing visually passable fakes to evade naive surface inspection.
-- **PROOF:** Global counterfeit market analysis (OECD 2019 / 2030 projections) showing branded fashion, watches, shoes, and unlicensed sports jerseys circulating both with and without noticeable spelling or material errors. ([source](https://en.wikipedia.org/wiki/Counterfeit_consumer_good))
-
-### `MKTPL-023` — marketplace_reputation_systems (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow unverified non-owners to submit user ratings on digital media or software review aggregators.
-- **WHEN:** Online review aggregators hosting video games, films, TV series, or apps exposed to external cultural, political, or franchise controversies.
-- **WHY:** Online message boards organize mass-movement vote brigading over short windows to flood products with negative reviews unrelated to product quality, destroying established aggregate scores.
-- **PROOF:** Review bombing campaigns across Steam, Metacritic, IMDb, Rotten Tomatoes, and app stores, prompting Steam to restrict game reviews strictly to legitimate owners and other aggregators to restrict reviews to official publications. ([source](https://en.wikipedia.org/wiki/Review_bomb))
-
-### `MKTPL-026` — online_auctions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER run a fixed hard-close timed online auction without anti-sniping protections when true competitive bidding is required.
-- **WHEN:** Timed online auctions with a deterministic end-second deadline and visible or hidden current highest bids.
-- **WHY:** Snipers withhold bids exceeding the current high bid until the final seconds before close, leaving competing bidders zero time to react and outbid before the clock expires.
-- **PROOF:** Auction sniping (bid sniping) via manual last-second entry, local sniping software, or online sniping services in timed auctions. ([source](https://en.wikipedia.org/wiki/Auction_sniping))
-
-### `MKTPL-028` — payment_disputes (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat initial credit card capture or settlement as irreversible revenue before card-issuer dispute windows close.
-- **WHEN:** Consumer transactions settled via credit card or line of credit subject to card-issuing bank dispute resolution.
-- **WHY:** Upon a consumer dispute, the card-issuing bank can unilaterally order a chargeback that forcibly reverses the money transfer from the merchant back to the consumer's bank account, credit line, or card.
-- **PROOF:** Card-issuer credit card chargeback mechanism reversing funds from merchant back to consumer account, line of credit, or credit card. ([source](https://en.wikipedia.org/wiki/Chargeback))
-
-### `MKTPL-030` — platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT manage an indirect (cross-group) two-sided platform using single-sided direct network growth playbooks.
-- **WHEN:** Platforms with at least two interdependent customer groups where one group's utility scales only as complementary group(s) grow.
-- **WHY:** Unlike direct networks where same-side users add complementary value to peers, an indirect network yields stagnant utility if one side scales without matching growth in the interdependent complementary group.
-- **PROOF:** Direct network effects (Twitter, Facebook, Airbnb, Uber, LinkedIn, telephone, MSN/AIM/QQ, Wikipedia) versus indirect cross-group network effects (hardware plus compatible software). ([source](https://en.wikipedia.org/wiki/Network_effect))
-
-### `MKTPL-031` — platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER project self-sustaining bandwagon growth or scale back acquisition before the network crosses critical mass.
-- **WHEN:** Early-stage network products operating below the critical-mass adoption threshold where positive feedback has not yet stabilized.
-- **WHY:** Until user count reaches critical mass, both the total value delivered to existing users and the marginal motivation for non-users remain too weak to trigger the self-reinforcing bandwagon effect.
-- **PROOF:** Network effect positive-feedback dynamics decomposing adoption into total effect (existing user value) and marginal effect (non-user motivation) gated by critical mass. ([source](https://en.wikipedia.org/wiki/Network_effect))
-
-### `MKTPL-034` — retail_reverse_logistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER issue cash refunds on unreceipted returns or leave blank receipt tape and discarded receipts accessible at retail return counters.
-- **WHEN:** Brick-and-mortar retail return desks processing cash refunds alongside open merchandise shelves or unguarded POS receipt supplies.
-- **WHY:** Offenders return stolen merchandise for cash or steal receipt tape to fabricate returns, draining 9–15% of return volume and forcing retailers to raise prices on legitimate shoppers.
-- **PROOF:** US retail return fraud losses estimated at $103 billion (~15% of projected 2024 returns) by Deloitte/Appriss Retail and 9% fraudulent return share in the 2025 NRF/Happy Returns report, mitigated via "no receipt, no return" policies. ([source](https://en.wikipedia.org/wiki/Return_fraud))
-
-### `MKTPL-035` — retail_reverse_logistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER validate a physical retail return solely by matching a presented receipt to an identical SKU without return time-window restrictions or item-provenance checks.
-- **WHEN:** In-store return counters where identical merchandise remains accessible on public sales-floor shelves and time restrictions are absent.
-- **WHY:** An offender uses another shopper's discarded or stolen receipt to pick an unpaid matching item directly off the store shelf and return it at the desk for an instant fraudulent refund.
-- **PROOF:** Shelf-pick third-party receipt return fraud documented in retail loss-prevention reports (Deloitte/Appriss Retail 2024; NRF/Happy Returns 2025), countered by strict receipt-matching and return-time limits. ([source](https://en.wikipedia.org/wiki/Return_fraud))
-
-### `MKTPL-037` — two_sided_platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER charge symmetric access fees to the subsidy-side user group during a two-sided platform launch or standards battle.
-- **WHEN:** Early-stage two-sided platforms facing a chicken-and-egg cold-start problem where one side's participation drives the other side's willingness to join.
-- **WHY:** Because benefits to each group require cross-side economies of scale (e.g., cardholders need merchants and merchants need cardholders), failing to subsidize one group with free or freemium access prevents either side from reaching critical mass.
-- **PROOF:** Rochet-Tirole and Parker-Van Alstyne two-sided market asymmetry underlying free/freemium pricing in payment cards (American Express), marketplaces (eBay, Taobao), OS/consoles (Sony), and recruitment/dating platforms (Monster.com, Match.com). ([source](https://en.wikipedia.org/wiki/Two-sided_market))
-
-### `MKTPL-038` — two_sided_platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on standalone product superiority to win a two-sided standards battle when cross-side installed-base scale lags.
-- **WHEN:** Platform standards competitions where end-users and complementors/merchants generate mutual network benefits.
-- **WHY:** Users gravitate to the standard supported by more complementors/merchants and vice versa, locking in a self-reinforcing liquidity loop that defeats rival standards lacking two-sided scale.
-- **PROOF:** VHS vs. Beta standards battle and Rochet-Tirole / Parker-Van Alstyne two-sided network externality dynamics across consoles, operating systems, and payment networks. ([source](https://en.wikipedia.org/wiki/Two-sided_market))
-
-### `MKTPL-027` — online_auctions (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT bid incrementally early in a fixed-close timed online auction expecting early lead status to hold or provide a counter-bid window.
-- **WHEN:** Bidding in a timed online auction against participants using sniping software or online sniping services.
-- **WHY:** Because snipers execute their higher bid only seconds before auction expiration, early bidders are locked out by the closing clock with no remaining time to place a counter-bid.
-- **PROOF:** Timed online auction bid sniping exploit where automated snipers overtake early bids seconds before closing. ([source](https://en.wikipedia.org/wiki/Auction_sniping))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `MKTPL-098` — meta_ads_creator_negotiation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pitch creators for paid ad production solely on flat cash fees without highlighting the paid media exposure their video will receive.
@@ -674,21 +566,3 @@
 - **WHEN:** Writing creative briefs and guidelines for influencers or creators commissioned through Creator Marketplace or direct outreach.
 - **WHY:** Over-restricting what a creator can say strips out their natural cadence and audience-tested instincts, consistently producing stiffer, worse-performing ads than briefs that combine essential guardrails with delivery flexibility.
 - **PROOF:** Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business', drawing on his dual perspective as advertiser and creator) observes that strictly scripted ad integrations consistently underperform ads where creators have flexibility to sound natural. ([source](https://www.youtube.com/watch?v=IRyR9PzSnM8))
-
-### `MKTPL-039` — dynamic_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER unleash unconstrained algorithmic surge pricing during peak demand spikes without buffering against consumer price-gouging perception.
-- **WHEN:** Algorithmic pricing engines adjusting prices dynamically upward in response to acute demand surges, competitor moves, and external shocks.
-- **WHY:** Even when surge pricing efficiently allocates scarce capacity, consumers frequently interpret steep peak-demand price hikes as unfair price gouging, igniting public controversy and reputational damage.
-- **PROOF:** Public price-gouging controversy triggered by algorithmic surge/demand pricing in transport, hospitality, electricity, and retail. ([source](https://en.wikipedia.org/wiki/Dynamic_pricing))
-
-### `MKTPL-041` — marketplace_reputation_systems (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER interpret a short-window surge of extreme negative ratings on an aggregator (Steam, Metacritic, IMDb, Rotten Tomatoes) as a direct measure of intrinsic product quality.
-- **WHEN:** Rapid, short-period downward rating spikes occurring on media or software aggregators during creator or distributor controversies.
-- **WHY:** Coordinated protests and trolling inject scores driven by external grievances rather than product attributes, invalidating raw average ratings as a quality signal.
-- **PROOF:** Temporal review-bombing bursts organized via online message boards targeting Steam, Metacritic, IMDb, Rotten Tomatoes, and app stores over developer or owner actions external to the work. ([source](https://en.wikipedia.org/wiki/Review_bomb))
-
-### `MKTPL-045` — subscription_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate continued recurring digital-subscription billing with active customer valuation or satisfaction.
-- **WHEN:** Recurring-interval digital subscription models relying on automatic periodic billing without explicit re-affirmation.
-- **WHY:** Consumer inertia causes customers to continue paying for services they no longer value simply because they do not realize they are still subscribed, masking latent churn and zero-utility accounts.
-- **PROOF:** Subscription-inertia phenomenon in recurring digital products where subscribers inadvertently continue paying for unvalued services they do not realize are still active. ([source](https://en.wikipedia.org/wiki/Subscription_business_model))

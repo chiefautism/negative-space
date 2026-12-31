@@ -1,9 +1,21 @@
-# Product Design, UX & Human Factors (`74` distilled walls · `6` Diamond S3)
+# Product Design, UX & Human Factors (`66` distilled walls · `6` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (3)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (11)
+
+### `UX-108` — mode_confusion_controls (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER decouple linked ('ganged') multi-actuator controls as an implicit side effect of transferring station ownership one channel at a time on a touchscreen
+- **WHEN:** Implementing touchscreen control surfaces for coupled physical actuators (dual engines, twin shafts, synchronized valves, or paired motors) across distributed stations
+- **WHY:** Splitting a coupled control across sequential per-channel UI transfers breaks invariant symmetry without physical lever mismatch cues, producing severe uncommanded torque/yaw even though rudder or steering indicators show neutral.
+- **PROOF:** NTSB MAR-19-01 (DCA17PM024) and ProPublica investigation (Dec 20, 2019): transferring propulsion control from helm to lee helm required transferring port and starboard shafts separately via dropdowns, silently unganging the two throttles; when ordered to slow to 10 knots, the lee helmsman slowed only the port shaft while starboard stayed near 20 knots, turning the USS John S. McCain >45 degrees into tanker Alnic MC while rudders read 0 degrees. ([source](https://features.propublica.org/navy-uss-mccain-crash/navy-installed-touch-screen-steering-ten-sailors-paid-with-their-lives/))
+
+### `UX-112` — medical_device_ui_concurrency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on shared cursor-position state flags to infer that prescription or form editing is finished during asynchronous hardware transitions
+- **WHEN:** Coupling interactive operator text/form editors with multi-second concurrent hardware actuation loops in medical or industrial equipment
+- **WHY:** Expert operators type faster than electro-mechanical settling windows (8s); an edge-triggered 'visited command line' boolean races with concurrent edits, silently leaving hardware actuators configured for the stale pre-edit state.
+- **PROOF:** Leveson & Turner, 'An Investigation of the Therac-25 Accidents -- Part III' (IEEE Computer 1993 / MIT 6.033): when an operator edited mode/energy and returned to the command line within the 8-second magnet-setting window, the shared data-entry completion variable only indicated the cursor had visited the command line—not that it remained unedited—causing Datent to skip re-reading edits and deliver lethal unattenuated radiation overdoses. ([source](https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html))
 
 ### `UX-001` — dark-patterns (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely solely on self-reported UI selection prompts without systemic penalties, constraints, or counter-incentives when users choose between free and paid tiers on an unmonitored resource.
@@ -17,19 +29,61 @@
 - **WHY:** Allergic shoppers rely on standardized ingredient and "Contains" panels to verify safety—especially given widespread gluten-free and alternative-flour tortillas—so omitting "wheat" from the ingredient block breaks the consumer safety lookup path regardless of the front title.
 - **PROOF:** FDA Food Recall H-0231-2027 (Class II): Even though the retail package was named "Tortilleria Salazar Flour Tortillas" (24 oz flexible plastic bag, UPC 7 503007 867025), Salazar Tortilleria, LLC had to recall it because the ingredient statement omitted "wheat." ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0231-2027))
 
+### `UX-105` — alerting_and_emergency_ux (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship a high-consequence broadcast or publishing workflow with a 'Cancel' control that only halts downstream propagation without a pre-built public retraction or 'All Clear' template
+- **WHEN:** Designing push-notification, emergency-alert, or mass-broadcast origination systems where false positives require active user retraction
+- **WHY:** Operators assume 'Cancel' recalls already-delivered messages, when in distributed push/EAS networks it only stops future retransmissions; forcing teams to invent an ad-hoc correction code and compose copy mid-crisis delays retraction for tens of minutes.
+- **PROOF:** FCC Report DOC-350119A1 (April 2018, pp. 12-16, n.58-59, n.66): HI-EMA sent a cancellation at 8:12 a.m. HST (5 minutes after the false alert) that only stopped EAS/WEA retransmission without notifying already-alerted phones; lacking a pre-scripted false-alert correction protocol, staff took 38 minutes (until 8:45 a.m. HST) to issue a Civil Emergency Message (CEM) and even omitted TTS audio in the rush. ([source](https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf))
+
+### `UX-106` — alerting_and_emergency_ux (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER embed live-trigger phrases such as 'This is not a drill' or 'Real world' inside exercise scripts wrapped only by a brief header/footer marker
+- **WHEN:** Authoring audio prompts, training simulations, or system-test messages that share communication channels with live incident responses
+- **WHY:** Attention is asynchronous and partial under multitasking or shift change; if an operator tunes in mid-stream or misses the framing prefix, high-salience emergency tokens inside the payload hijack their mental model and trigger real-world escalation.
+- **PROOF:** FCC Report DOC-350119A1 (April 2018, pp. 11, 14-15, n.76): the midnight-shift supervisor blended 'Exercise, Exercise, Exercise' at the beginning/end with 'This is not a drill' inside the recorded phone drill script; the day-shift warning officer missed the wrapper, heard 'This is not a drill,' and triggered a live ballistic missile alert. ([source](https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf))
+
+### `UX-107` — safety_critical_hmi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER silently drop two-party acknowledgment handshakes during control-station transfers when switching a multi-console system into an emergency or backup mode
+- **WHEN:** Designing distributed multi-operator control consoles that include degraded, manual, or emergency fallback modes
+- **WHY:** Operators transfer habits learned in normal mode into backup mode; when backup mode silently converts a two-key handshake into a unilateral takeover while rendering ownership only in small (~12pt) green corner text, the primary operator diagnoses a hardware failure instead of a silent handoff.
+- **PROOF:** NTSB Marine Accident Report MAR-19-01 (DCA17PM024) and ProPublica reconstruction (Dec 20, 2019): normal computer-assisted mode on the USS John S. McCain IBNS required both stations to press buttons to acknowledge a steering transfer, whereas Backup Manual mode made unilateral automatic offers to all consoles; an unintended tap shifted steering to lee helm, causing a perceived loss of steering and a collision killing 10 sailors and injuring 48 (>$100M damage). ([source](https://www.ntsb.gov/investigations/Pages/DCA17PM024.aspx))
+
+### `UX-109` — safety_critical_hmi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER label a console-local takeover switch with generic 'emergency override' wording that hides whether pressing it seizes or cedes control
+- **WHEN:** Designing physical or digital emergency-override controls on multi-station equipment where multiple backup locations exist
+- **WHY:** Under acute stress, operators will not actuate an irreversible-sounding emergency button if its label omits the target authority ('Take Steering Here' vs 'Override to Manual'), turning the intended failsafe into an unused ornament.
+- **PROOF:** NTSB MAR-19-01 (DCA17PM024, Section 2.6 & Finding 10): 5 of 6 bridge watchstanders on USS John S. McCain (JOOD, JOOW, conning officer, BMOW, helmsman) falsely believed the SCC 'emergency-override-to-manual' big red button ceded steering to aft steering rather than seizing control at the SCC helm—so nobody pressed it during the perceived loss of steering, missing the action NTSB found would likely have avoided the collision. ([source](https://www.ntsb.gov/investigations/Pages/DCA17PM024.aspx))
+
+### `UX-110` — financial_wire_interfaces (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER default high-value financial disbursement forms to full-balance payoff while burying interest-only vs. principal-withholding flags in cryptic cross-field overrides
+- **WHEN:** Building enterprise treasury, loan-servicing, or payment-origination UIs that support both routine interest/fee disbursements and full principal payoffs
+- **WHY:** Defaulting to the maximum destructive outflow (full principal payoff) and requiring multi-field negative overrides invites catastrophic fat-finger errors whenever an operator misunderstands a checkbox-plus-wash-account interaction.
+- **PROOF:** PRMIA Citibank-Revlon Case Study (Feb 2022, citing In re Citibank Aug. 11, 2020 Wire Transfers, SDNY Case 1:20-cv-06539-JMF) and Loeb & Loeb summary (Oct 2022): Oracle Flexcube defaulted to wiring full principal unless cryptic fields ('front'/'fund'/'principal' wash-account routing) were set, causing Citibank to wire ~$900M (including ~$500M of its own funds) instead of a $7.8M Revlon interest payment. ([source](https://prmia.org/common/Uploaded%20files/ORM%20Designation/PRMIA_Citibank-Revlon_021122.pdf))
+
+### `UX-111` — financial_wire_interfaces (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on multi-person ('six-eyes') approval workflows over legacy forms that omit a plain-language summary of computed dollar outflow and destination accounts on the final sign-off screen
+- **WHEN:** Designing maker-checker-approver sign-off pipelines for high-value financial transfers or destructive administrative mutations
+- **WHY:** Human reviewers share the same UI-induced mental model when reviewing raw input flags rather than computed consequences; adding more approvers without changing the representation creates an illusion of safety while failing to catch $500M+ errors.
+- **PROOF:** PRMIA Citibank-Revlon Case Study (Feb 2022, pp. 3-5): Citibank's 'six eyes protocol' (Wipro maker, Wipro checker, Citibank approver) failed to catch the $900M Revlon miswire because all three reviewers inspected the same confusing Flexcube UI without a confirmation box explicitly displaying the resolved $900M principal transfer amount. ([source](https://prmia.org/common/Uploaded%20files/ORM%20Designation/PRMIA_Citibank-Revlon_021122.pdf))
+
 ### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT assume platform UI bridges, pixel APIs, or OAuth endpoints carry the same deprecation overlap guarantees as core REST/GraphQL APIs
 - **WHEN:** Architecting embedded storefront widgets, checkout pixels, or auth flows on host marketplace surfaces
 - **WHY:** Breaking mutations to unversioned host surfaces ship without release-candidate staging windows or 9-month deprecation clocks, causing silent frontend or tracking outages across all merchant storefronts simultaneously.
 - **PROOF:** Shopify's API Versioning specification guarantees 12-month support and 9-month overlap only for versioned GraphQL/Function/Polaris APIs, explicitly classifying Ajax API, App Home, App Bridge APIs, Catalog API, Customer Privacy API, Liquid, OAuth endpoints (including AccessScope), Shop Minis, Shop Pay Wallet, Storefront Web Components, and Web Pixels API as unversioned surfaces that "might change at any time." ([source](https://shopify.dev/docs/api/usage/versioning))
 
-## Tier A — Empirical Failure Modes & Postmortems (49)
+## Tier A — Empirical Failure Modes & Postmortems (45)
 
 ### `UX-070` — disabled_submit_button_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types.
 - **WHEN:** Multi-field forms using inline validation where untouched required fields do not yet display error messages.
 - **WHY:** Because un-interacted fields display no error indicators, disabling the Continue button strands users on an unresponsive control with no hint as to what is missing or invalid; disabled submit gates only succeed on minimal single-purpose screens (like password creation) with live checklist feedback.
 - **PROOF:** Usability testing observation and Nielsen's "Visibility of System Status" heuristic cited in ux.stackexchange.com/questions/73728 (+75/+111 votes). ([source](https://ux.stackexchange.com/questions/73728/should-form-continue-button-be-disabled-if-validation-is-incomplete))
+
+### `UX-113` — deployment_and_feature_flags (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER repurpose dormant legacy feature flags across fleet deployments without atomic version verification, and NEVER roll back only the updated nodes during a flag-mismatch incident
+- **WHEN:** Shipping new routing behavior behind recycled boolean flags across multi-server clusters and writing incident rollback runbooks
+- **WHY:** Any straggler node still running legacy code interprets the newly emitted flag under its defunct meaning; worse, rolling back healthy nodes during triage amplifies traffic through the legacy flag-interpretation path instead of draining or killing the flagged flow.
+- **PROOF:** Quantt case analysis citing SEC Order paragraphs 13-16 (Aug 1, 2012 Knight Capital incident): Knight repurposed a dormant 2003 'Power Peg' flag (whose share-count stop check was moved in 2005) for NYSE RLP across 8 servers, missed patching 1 server, ignored 97 pre-open warning emails, and then rolled back the 7 updated servers—routing even more orders into the unpatched Power Peg loop for >$460M loss on 4M+ orders in 45 minutes. ([source](https://www.quantt.co.uk/resources/how-a-software-bug-destroyed-a-400m-firm-in-45-minutes))
 
 ### `UX-024` — navigation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT immediately collapse a hover-triggered dropdown or mega-menu the instant the cursor leaves the parent trigger area without a directional aiming corridor.
@@ -289,55 +343,7 @@
 - **WHY:** External proxies mask origin request signals or bypass the host's native DDoS challenge layers, allowing automated bot loops to strike metered serverless functions and origin egress unchecked until massive overage invoices accrue.
 - **PROOF:** Postmortems of Vercel and Netlify bill-shock incidents revealed developers placing Cloudflare proxies in front of hosted apps to save bandwidth inadvertently broke native WAF/DDoS protection layers, leaving origin meters exposed to bot traffic. ([source](https://www.reddit.com/r/nextjs/comments/1knfwt5/vercels_pricing_makes_no_sense_if_you_get_hit_by/))
 
-### `UX-008` — error_proofing_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on operator memory or vigilance to prevent hazardous action sequences when a forcing function (poka-yoke) can interlock the step.
-- **WHEN:** Equipment operation and sequential processes where omitting a prerequisite action causes manufacturing defects or unintended physical actuation.
-- **WHY:** Human operators inevitably make slips and omissions; without a behavior-shaping constraint or mechanical/logical interlock blocking invalid sequences before execution, errors propagate directly into physical hazards or defects.
-- **PROOF:** Shigeo Shingo's poka-yoke framework in the Toyota Production System—exemplified by manual-transmission clutch interlocks that prevent engine ignition until the clutch pedal is depressed—prevents unintended car movement and defects. ([source](https://en.wikipedia.org/wiki/Poka-yoke))
-
-### `UX-031` — product_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT resolve internal product disagreements through committee compromises that ship every stakeholder's requested feature together.
-- **WHEN:** During roadmap and specification reviews involving multiple competing stakeholder groups or committees.
-- **WHY:** Additive political compromise eliminates scope filtering, accumulating uncoordinated features that over-complicate the interface for end users and drive schedule and cost overruns across engineering.
-- **PROOF:** Empirical analysis of feature creep shows committee compromises implementing multiple competing requests routinely produce over-complicated, bloated software and fatal schedule/budget overruns. ([source](https://en.wikipedia.org/wiki/Feature_creep))
-
-### `UX-032` — product_scope (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT continuously bolt secondary features onto a product that already fulfills its core purpose solely to chase broader sales appeal.
-- **WHEN:** When a product already performs its primary designed function reliably and stakeholders push for extra features to boost marketing differentiation.
-- **WHY:** Adding functions extraneous to the core workflow compounds UI and codebase complexity, degrading core task efficiency while inflating engineering cost and schedule risk until the project collapses under its own weight.
-- **PROOF:** Historical software and consumer electronics post-mortems identify feature creep—adding unneeded functions beyond core utility—as causing software bloat, reduced efficiency, and one of the most common drivers of cost and schedule overruns that kill products. ([source](https://en.wikipedia.org/wiki/Feature_creep))
-
-### `UX-035` — software_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pack every deferred V1 improvement, optional feature, and speculative generalization en masse into the second major version after a lean first system succeeds.
-- **WHEN:** When designing a successor (V2) system immediately following the success of a small, spare, and clean first system.
-- **WHY:** Post-V1 confidence erodes the caution that kept the first system lean, tempting architects to dump every previously deferred idea and over-generalization at once—yielding an over-engineered successor far harder to build, comprehend, and evolve.
-- **PROOF:** Fred Brooks documented the Second-System Effect in The Mythical Man-Month (1975) via IBM's leap from simple IBM 700/7000 OS software to the bloated, over-engineered OS/360 (1964). ([source](https://en.wikipedia.org/wiki/Second-system_effect))
-
-### `UX-038` — wearable_hardware_ux (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT ship consumer head-mounted displays with an integrated outward-facing camera at luxury prototype pricing without resolving bystander privacy-law conflicts.
-- **WHEN:** Always-worn consumer smart glasses and head-up display wearables equipped with integrated cameras entering public consumer markets.
-- **WHY:** Combining high prototype pricing ($1,500) with a face-mounted camera provokes intense public backlash and criticism over potential violations of existing privacy laws, collapsing consumer acceptance and forcing product withdrawal.
-- **PROOF:** Google Glass ($1,500 Explorer prototype with a 5-megapixel still/720p video camera) launched in 2013 and was pulled in January 2015—seven months after its UK release—following backlash over price and privacy-law concerns. ([source](https://en.wikipedia.org/wiki/Google_Glass))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (22)
-
-### `UX-044` — decision_psychology (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT restructure or fragment menus under the false assumption that user decision time scales linearly with the number of choices (e.g., assuming 2x options takes 2x as long).
-- **WHEN:** When trading off flat multi-item menus against deeper multi-step hierarchies based on predicted user choice latency.
-- **WHY:** Because decision time increases logarithmically with N, assuming linear cost overstates the penalty of larger flat option sets and can push designers into unnecessary depth whose cumulative step-costs exceed marginal flat-choice delay.
-- **PROOF:** The Hick–Hyman law proves decision time grows logarithmically rather than linearly with choice count—doubling choices does not double decision time, and marginal delay per added choice shrinks as choice count rises. ([source](https://en.wikipedia.org/wiki/Hick%27s_law))
-
-### `UX-047` — human_automation_interaction (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT place human operators in a passive observatory role over computerized decision aids while relying on them to catch automation errors.
-- **WHEN:** Automated monitoring architectures built to factor out human error where the human retains nominal decision authority in a supervisory loop.
-- **WHY:** Placing the human in an observatory role dependent on automated aids induces automation bias, eroding independent judgment and causing operators to rubber-stamp erroneous machine recommendations.
-- **PROOF:** Empirical research on automation bias establishes that errors occur when decision-making depends on computers or automated aids and the human acts in an observatory role. ([source](https://en.wikipedia.org/wiki/Automation_bias))
-
-### `UX-054` — visual_hierarchy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT place internal navigational "quick links" or critical site information inside banner-styled containers on task-oriented web pages.
-- **WHEN:** When users visit a website searching for specific information rather than passively browsing.
-- **WHY:** Goal-directed users concentrate visual attention exclusively on small text and standard hyperlinks where they expect target data to reside, filtering out banner-shaped elements as "banner noise" regardless of whether they contain ads or internal navigation.
-- **PROOF:** Usability testing since 1998 (and 2011 eye-tracking research on banner blindness) demonstrated that a majority of test subjects subconsciously or consciously overlooked not only external ad banners but also internal navigational banners ("quick links"). ([source](https://en.wikipedia.org/wiki/Banner_blindness))
+## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
 ### `UX-056` — subscription_phone_only_cancellation_obstruction (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER force subscribers of an online-enrolled membership to call a customer service phone line as the sole cancellation path.
@@ -398,57 +404,3 @@
 - **WHEN:** When designing responsive homepages tested across the most commonly used screen sizes and devices.
 - **WHY:** A visually complete initial frame creates a false floor where a bright CTA button captures user attention, causing visitors to overlook the subtle browser scrollbar and miss all content below the fold.
 - **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") citing Lemonade's homepage animation video and pink CTA button creating a false floor that hides below-the-fold content. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
-
-### `UX-041` — anthropomorphic_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design robots, animatronics, 3D animations, or AI visuals to fall into the "almost human" resemblance range.
-- **WHEN:** Human-facing physical robots, animatronics, lifelike dolls, VR/AR avatars, 3D computer animation, or AI-generated human depictions.
-- **WHY:** Emotional affinity does not increase monotonically with human verisimilitude; entities that appear almost—but not fully—human fall into the uncanny valley and elicit eerie, aversive feelings in viewers.
-- **PROOF:** Masahiro Mori's 1970 uncanny valley hypothesis (Bukimi No Tani) and observations across robotics, animatronics, lifelike dolls, 3D animation, and AI visuals show almost-human entities evoke eerie feelings in viewers. ([source](https://en.wikipedia.org/wiki/Uncanny_valley))
-
-### `UX-042` — decision_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT present users with large assortments of approximately equally good options instead of curated smaller choice sets.
-- **WHEN:** Product catalogs, configurators, or decision workflows where users must select one option from many roughly equivalent alternatives and bear the risk of choosing poorly.
-- **WHY:** Choice satisfaction follows an inverted-U curve: beyond the peak, weighing outcomes and risks across many approximately equally good alternatives becomes mentally draining, distorting time perception and producing pressure, confusion, dissatisfaction, and regret despite initial appeal.
-- **PROOF:** Overchoice research (coined by Alvin Toffler in 1970) models choice satisfaction as an inverted U where larger equivalent choice sets increase confusion and regret compared to smaller choice sets. ([source](https://en.wikipedia.org/wiki/Overchoice))
-
-### `UX-043` — decision_psychology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expand the number of simultaneous choices in rapid-selection or reaction-time-sensitive interfaces without accounting for cognitive processing delay.
-- **WHEN:** When designing menus, control panels, or action palettes where users must quickly identify and select one stimulus from multiple concurrent options.
-- **WHY:** Human choice reaction time is bounded by the rate of gain of information; adding simultaneous options increases the bits of uncertainty a user must resolve, directly lengthening selection latency.
-- **PROOF:** Founded on Donders (1868), Merkel (1885), and the Hick–Hyman law, controlled choice-reaction experiments establish that decision time increases logarithmically with stimulus-set size via human information-processing rate limits. ([source](https://en.wikipedia.org/wiki/Hick%27s_law))
-
-### `UX-046` — human_automation_interaction (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT present automated decision-aid outputs in ways that encourage operators to ignore contradictory non-automated evidence.
-- **WHEN:** Computerized monitoring and decision-support systems in high-stakes environments (ICUs, nuclear plants, cockpits) or everyday tools where independent human cross-checking is required.
-- **WHY:** Humans exhibit a positivity bias toward automated aids analogous to human-human positivity bias, rating automated suggestions more favorably than neutral baselines and disregarding contradictory non-automated information even when it is correct.
-- **PROOF:** Human-automation studies in intensive care units, nuclear power plants, aircraft cockpits, and spell-checkers document automation bias where operators favor automated recommendations over correct contradictory non-automated data. ([source](https://en.wikipedia.org/wiki/Automation_bias))
-
-### `UX-048` — modal_interface_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT map the same user gesture to different system behaviors across states that the user did not purposefully initiate.
-- **WHEN:** Interactive software or hardware systems where a persistent state alters the rule set used to interpret operator input.
-- **WHY:** When a state is not purposefully initiated by the user, it falls outside the user's locus of attention; executing a familiar gesture then triggers a different, unexpected system response under the hidden mode.
-- **PROOF:** Larry Tesler's mode definition and Jef Raskin's The Humane Interface (p. 42) establish that interfaces become modal error traps when the active state is outside the user's locus of attention and alters gesture interpretation. ([source](https://en.wikipedia.org/wiki/Mode_%28user_interface%29))
-
-### `UX-050` — motor_ergonomics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT place rapidly or frequently clicked targets at large distances (D) from the user's current pointer/hand position while shrinking target width/tolerance (W).
-- **WHEN:** When positioning and sizing interactive buttons, links, or physical controls intended for rapid pointing or touch acquisition.
-- **WHY:** Under Fitts's law, raising travel distance D or narrowing target tolerance W increases the index of difficulty (D/W ratio), forcing slower corrective motor movement and higher miss rates.
-- **PROOF:** Paul Fitts's 1954 information-analogy pointing model and decades of HCI validation prove rapid target-acquisition time scales directly with the ratio of distance (D, signal) to target width (W, noise/tolerance). ([source](https://en.wikipedia.org/wiki/Fitts%27s_law))
-
-### `UX-051` — motor_ergonomics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT calibrate clickable or touch target tolerances (W) solely around young, unimpaired desktop mouse users in stable conditions.
-- **WHEN:** When sizing hit targets for interfaces used via touch, alternative manipulanda, moving/unfamiliar environments, or diverse populations (older or motor-impaired users).
-- **WHY:** Tight target widths (W) that remain barely tolerable for calm mouse pointing sharply penalize acquisition speed and error rates when applied to less precise limbs, physical environments, or populations with reduced motor control.
-- **PROOF:** Empirical replications of Fitts's law across hands, feet, head-mounted sights, underwater environments, and young, older, special-educational-needs, and drugged populations show D/W scaling holds universally while baseline motor precision varies across limbs and user groups. ([source](https://en.wikipedia.org/wiki/Fitts%27s_law))
-
-### `UX-052` — visual_attention (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT change critical visual UI elements during a flicker, frame blanking, or brief view obstruction without emitting a localizable transient signal.
-- **WHEN:** Visual interfaces, dashboards, or displays undergoing transitions, reloads, or brief occlusions where the user's attention is not fixed on the changed element.
-- **WHY:** Human visual attention cannot maintain a complete scene representation across interruptions; observers fail to detect even major image differences unless the change produces a localizable transient signal at a specific position on the retina.
-- **PROOF:** Change-blindness experiments consistently demonstrate that observers fail to notice major differences introduced into a visual stimulus while it flickers off and on or undergoes brief obstructed swaps. ([source](https://en.wikipedia.org/wiki/Change_blindness))
-
-### `UX-049` — modal_interface_design (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT place mode-state indicators away from the user's immediate locus of attention where interaction occurs.
-- **WHEN:** Modal interfaces in which a state persists across shifts in user focus and changes how subsequent gestures are interpreted.
-- **WHY:** Once the user's locus of attention moves away from a distant or peripheral indicator, the user loses awareness of the active mode and mispredicts how the interface will respond to their input.
-- **PROOF:** Jef Raskin's locus-of-attention principle specifies that a user remains aware of system state only if purposefully initiated or signaled strongly in the exact place where interaction occurs. ([source](https://en.wikipedia.org/wiki/Mode_%28user_interface%29))

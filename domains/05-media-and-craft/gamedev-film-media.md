@@ -1,9 +1,9 @@
-# Game Dev, Film & Virtual Economies (`110` distilled walls · `17` Diamond S3)
+# Game Dev, Film & Virtual Economies (`98` distilled walls · `15` Diamond S3)
 
 > Netcode cheats, virtual hyperinflation, development hell & box-office flops  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (31)
 
 ### `MEDIA-002` — deterministic_lockstep (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume IEEE-754 compliance alone enables cross-platform deterministic lockstep networking or input-only replay sharing across differing CPUs, compilers, or optimization flags.
@@ -46,18 +46,6 @@
 - **WHEN:** Monetizing short-form video or creator content through a platform revenue program capped by a static dollar pool rather than ad-auction share.
 - **WHY:** Fixed-pool payouts create negative economies of scale: because the dollar numerator is capped while total creator supply and views compound, aggregate platform growth mathematically dilutes every individual creator's RPM regardless of viewership gains.
 - **PROOF:** TikTok's original fixed-pool Creator Fund suffered plunging per-1,000-view RPMs down to pennies as total platform views scaled exponentially against a static payout pot, forcing TikTok to phase out the fund for the dynamic Creator Rewards Program (Brandeal). ([source](https://brandeal.ai/en/blog/tiktok-creator-rewards-program-explained))
-
-### `MEDIA-003` — entertainment_finance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER sign film, television, music, or video profit-sharing or royalty agreements defined against "net profit" rather than gross revenue.
-- **WHEN:** Profit-participation, royalty, or co-financing contracts between entertainment studios/distributors and talent, producers, or external investors.
-- **WHY:** Studios can legally and structurally allocate inflated project expenditures against a production's ledger to reduce or eliminate reported net profit on paper, zeroing out net-profit-pegged payouts regardless of commercial performance unless contested in court.
-- **PROOF:** Hollywood accounting practices across major entertainment studios routinely wipe out reported net profits on profitable releases, triggering lawsuits by writers, actors, producers, and investors. ([source](https://en.wikipedia.org/wiki/Hollywood_accounting))
-
-### `MEDIA-007` — mmorpg_state_machines (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow player-summoned companions to retain combat or raid debuffs in suspended state across deactivation and reactivation.
-- **WHEN:** MMORPGs with zone-scoped proximity debuffs and dismissible player pets or temporary entities.
-- **WHY:** Deactivating an infected pet inside a raid freezes its debuff state and bypasses boss-death or zone-exit cleansing; reactivating that pet inside densely populated non-combat hubs reintroduces live proximity contagion outside the quarantined encounter.
-- **PROOF:** World of Warcraft's Corrupted Blood incident (Blizzard Entertainment, Zul'Gurub patch, September 13 – October 8, 2005). ([source](https://en.wikipedia.org/wiki/Corrupted_Blood_incident))
 
 ### `MEDIA-001` — anti_cheat_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER trust the client as authoritative on player movement or pathing outcomes to mask network latency.
@@ -203,49 +191,7 @@
 - **WHY:** Multi-layered virtual currencies that obscure real-dollar pull costs plus misrepresented five-star drop framing violate FTC Act Section 5, while youth-appealing art and influencer marketing trigger COPPA child-directed liability and age-gated purchase bans.
 - **PROOF:** In January 2025, Cognosphere (HoYoverse / Genshin Impact) agreed to a $20 million FTC/DOJ settlement and was barred from selling loot boxes to users under age 16 without explicit parental consent over deceptive odds and obfuscated currency layers. ([source](https://fkks.com/passle-post/the-cost-of-non-compliance-federal-trade-commission-fines-hoyoverse-20-million-over-genshin-impact-loot-boxes/))
 
-### `MEDIA-005` — live_service_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER ship a game whose core playability depends exclusively on publisher-hosted remote servers without an offline mode or self-hosted server path.
-- **WHEN:** Online-only multiplayer or live-service titles requiring continuous remote server connectivity to launch or play.
-- **WHY:** Centralized server authentication and world-state execution create a hard single point of failure; once the publisher sunsets servers for financial or lifecycle reasons, every client copy loses its required runtime authority and is permanently bricked.
-- **PROOF:** BioWare / Electronic Arts' Anthem (2019–2026): when EA shut down Anthem's servers on January 12, 2026, the game became permanently unplayable despite over 5 million lifetime copies sold. ([source](https://en.wikipedia.org/wiki/Anthem_%28video_game%29))
-
-### `MEDIA-006` — mmorpg_live_ops (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on partial live hotfixes or voluntary player quarantine to halt a self-replicating state bug once adversarial griefers actively spread it.
-- **WHEN:** Active multiplayer world contagion where malicious players intentionally contract and transport a debuff into population centers.
-- **WHY:** Griefers deliberately exploit remaining transmission edges faster than incremental hotfixes can patch individual vectors, keeping the infection alive in persistent entity state until a hard server reset purges all active instances simultaneously.
-- **PROOF:** World of Warcraft's Corrupted Blood incident (2005): after multiple failed hotfixes, Blizzard ended the pandemic only via a full server hard reset plus a patch blocking companion infection. ([source](https://en.wikipedia.org/wiki/Corrupted_Blood_incident))
-
-### `MEDIA-008` — mmorpg_state_machines (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT permit proximity-transmitted infectious debuffs to attach to unkillable or non-combat NPCs without automatic clearance or immunity.
-- **WHEN:** Persistent multiplayer worlds where stationary or non-combat NPCs share proximity-trigger radiuses with players in safe hubs.
-- **WHY:** Unlike players whose death or logout removes them as transmission nodes, unkillable NPCs survive the debuff indefinitely in high-traffic hubs, converting into permanent asymptomatic reservoirs that continuously reinfect passing players.
-- **PROOF:** World of Warcraft's Corrupted Blood incident (Blizzard Entertainment, September–October 2005): city NPCs functioned as persistent asymptomatic carriers. ([source](https://en.wikipedia.org/wiki/Corrupted_Blood_incident))
-
-### `MEDIA-009` — multiplayer_netcode (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT instantaneously snap a predicted object's position to the server update for minor desyncs, and DO NOT interpolate gradually when desync exceeds error threshold epsilon.
-- **WHEN:** Real-time networked games running local client-side prediction against authoritative remote server updates.
-- **WHY:** Instantaneous correction on every small divergence produces jarring visual snapping/teleportation, whereas smooth step-delta interpolation across errors larger than epsilon leaves the client visibly diverged from authoritative server truth for too long.
-- **PROOF:** Standard multiplayer client-side prediction smoothing algorithms balancing error threshold epsilon against maximum interpolation step delta. ([source](https://en.wikipedia.org/wiki/Client-side_prediction))
-
-### `MEDIA-010` — multiplayer_netcode (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT omit monotonically ordered input sequence numbers and local input copies when pairing client-side prediction with server reconciliation.
-- **WHEN:** High-latency client-server games where the client predicts movement locally before server acknowledgment.
-- **WHY:** When an authoritative server snapshot arrives, the client cannot tell which local inputs were already integrated by the server unless the update echoes the last processed sequence number, causing the client either to snap backward into stale positions or double-apply already-processed inputs.
-- **PROOF:** Authoritative server reconciliation architectures in networked action games using sequence-numbered input streams. ([source](https://en.wikipedia.org/wiki/Client-side_prediction))
-
-### `MEDIA-011` — multiplayer_netcode (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER place players on opposite sides of the Earth on a single authoritative server for real-time twitch gameplay such as first-person shooters or fighting games.
-- **WHEN:** Real-time twitch multiplayer genres requiring <100 ms total round-trip latency (and ideally <20 ms / 50 Hz) across intercontinental or antipodal player pairs.
-- **WHY:** Signal propagation across half the globe imposes a hard 133 ms physical speed-of-light latency floor before adding router header processing, queuing, serial transmission, or congestion jitter—guaranteeing degraded responsiveness and unplayable twitch combat.
-- **PROOF:** Telecommunications propagation physics dictate a 133 ms theoretical minimum ping between antipodal endpoints, exceeding the 100 ms (10 Hz) general playability ceiling and far above the <20 ms (50 Hz) target for twitch genres. ([source](https://en.wikipedia.org/wiki/Lag_%28computing%29))
-
-### `MEDIA-020` — virtual_economies (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy chance-based paid loot boxes in games accessible to minors or connected to gray-market skin-gambling item liquidity.
-- **WHEN:** Games offering randomized real-money virtual item drops where minors participate or items can be traded on external skin-gambling markets.
-- **WHY:** External cash-out markets convert randomized paid drops into de facto wagering instruments, crossing statutory definitions of gambling and triggering national gambling-law regulation and legal liability.
-- **PROOF:** Global regulatory crackdowns classifying loot boxes linked to youth exposure and gray-market skin gambling under national gambling laws. ([source](https://en.wikipedia.org/wiki/Loot_box))
-
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (52)
 
 ### `MEDIA-022` — anti_cheat_architecture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT escalate technical anti-bot obfuscation and challenge difficulty when a commercial black market exists for bots.
@@ -558,24 +504,6 @@
 - **WHEN:** When fighting high post-ATT midcore CPIs by advertising simplified puzzle, shooting, or runner hooks to broaden top-of-funnel installs.
 - **WHY:** Disconnected bait-and-switch ads buy cheap installs that immediately churn on mismatch, tanking D1 retention and ROAS; sustainable genre-mashing requires putting the advertised loop at minute zero and piping its rewards into the core meta.
 - **PROOF:** Naavik's Strategy & Card report contrasts unsustainable fake ads with FunPlus's Stormshot placing its advertised shooting minigame at session start (feeding 4X resources) and Tap4Fun's Age of Apes pivoting three minigame designs before scaling. ([source](https://naavik.co/deep-dives/mobile-f2p-strategy-card-genre-report-2023/))
-
-### `MEDIA-027` — film_distribution_editing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pull a theatrical feature immediately after opening backlash and rush a truncated re-cut back into cinemas expecting to rescue box-office performance.
-- **WHEN:** High-cost studio films suffering severe premiere critical backlash.
-- **WHY:** Hasty truncation mangles narrative and pacing—destroying artistic coherence that later full edits recover—while failing to erase negative critical consensus or recoup sunk production capital.
-- **PROOF:** United Artists' handling of Heaven's Gate (pulled Nov 1980; truncated re-edit released April 1981 grossing only $3.5M on a $44M budget while being condemned by critics, despite later restored cuts winning acclaim). ([source](https://en.wikipedia.org/wiki/Heaven%27s_Gate_%28film%29))
-
-### `MEDIA-037` — live_service_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER require a persistent internet connection for single-player gameplay execution and save-state persistence.
-- **WHEN:** Primarily single-player games (such as city builders) exposed to launch-day concurrency spikes on authentication, gameplay, or save servers.
-- **WHY:** Server overload, network outages, and connection bottlenecks block solo play and corrupt or halt save-state persistence, turning a playable local simulation into an unreviewable launch failure and destroying studio reputation.
-- **PROOF:** Electronic Arts and Maxis Emeryville's SimCity (March 2013) mandated a persistent connection for playing and cloud-saving; launch server outages and connection failures made it "unplayably broken" for players and reviewers, preceding Maxis Emeryville's 2015 closure. ([source](https://en.wikipedia.org/wiki/SimCity_%282013_video_game%29))
-
-### `MEDIA-041` — retail_inventory_planning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT size physical cartridge or boxed-media manufacturing runs directly off a licensed film's box-office gross regardless of game quality.
-- **WHEN:** Physical-media tie-in launches where large cartridge inventories must be manufactured ahead of post-launch quality validation.
-- **WHY:** Assuming film IP popularity guarantees sell-through ignores software quality risk; when a rushed adaptation triggers retail returns, pre-printed inventory becomes stranded dead stock requiring massive write-offs and physical disposal.
-- **PROOF:** Atari, Inc.'s E.T. the Extra-Terrestrial (1982–1983): overproduction and retail returns contributed to Atari burying 728,000 unsold cartridges in an Alamogordo, New Mexico landfill. ([source](https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_%28video_game%29))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (15)
 

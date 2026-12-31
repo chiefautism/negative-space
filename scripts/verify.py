@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_JSONL = ROOT / "data" / "constraints.jsonl"
+DIAMOND_JSONL = ROOT / "data" / "diamond.jsonl"
 ORACLE_JSONL = ROOT / "data" / "oracle_routes.jsonl"
 MANIFEST = ROOT / "data" / "manifest.json"
 README = ROOT / "README.md"
@@ -49,10 +50,11 @@ ORACLE_REQUIRED = {
 
 def main() -> None:
     errors: list[str] = []
-    if not DATA_JSONL.exists() or not MANIFEST.exists() or not ORACLE_JSONL.exists():
-        sys.exit("Missing data/constraints.jsonl, data/oracle_routes.jsonl, or data/manifest.json")
+    if not DATA_JSONL.exists() or not DIAMOND_JSONL.exists() or not MANIFEST.exists() or not ORACLE_JSONL.exists():
+        sys.exit("Missing data/constraints.jsonl, data/diamond.jsonl, data/oracle_routes.jsonl, or data/manifest.json")
 
     rows = [json.loads(line) for line in DATA_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
+    diamonds = [json.loads(line) for line in DIAMOND_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
     oracles = [json.loads(line) for line in ORACLE_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 
@@ -60,6 +62,9 @@ def main() -> None:
         errors.append(f"JSONL rows ({len(rows)}) != manifest total_constraints ({manifest.get('total_constraints')})")
     if len(oracles) != manifest.get("oracle_routes_count"):
         errors.append(f"Oracle routes ({len(oracles)}) != manifest oracle_routes_count ({manifest.get('oracle_routes_count')})")
+    expected_diamonds = sum(1 for r in rows if r.get("surprisal") == 3)
+    if len(diamonds) != expected_diamonds:
+        errors.append(f"data/diamond.jsonl ({len(diamonds)}) != surprisal==3 rows in constraints.jsonl ({expected_diamonds})")
 
     seen_ids: set[str] = set()
     by_dom: Counter[str] = Counter()
@@ -74,8 +79,8 @@ def main() -> None:
         seen_ids.add(cid)
         if r["signal_tier"] not in ("S", "A", "B"):
             errors.append(f"{cid}: invalid tier {r['signal_tier']}")
-        if r["source_kind"] not in ("primary_blood", "encyclopedia"):
-            errors.append(f"{cid}: invalid source_kind {r['source_kind']}")
+        if r["source_kind"] != "primary_blood" or "wikipedia.org" in str(r["source_url"]).lower():
+            errors.append(f"{cid}: encyclopedia/Wikipedia entry leaked into 100% primary-blood corpus: {r['source_url']}")
         if r["verifiability"] not in ("non_formal", "partial_sim"):
             errors.append(f"{cid}: machine_oracle or invalid verifiability leaked into constraints.jsonl: {r['verifiability']}")
         if r["surprisal"] not in (2, 3):
@@ -142,8 +147,8 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"ALL CHECKS PASSED: {len(rows):,} distilled non-formal walls + {len(oracles):,} CLI oracle routes "
-        f"across {len(by_dom)} domains in {len(manifest['pillars'])} pillars + MCP + Skill + Benchmark + clean root."
+        f"ALL CHECKS PASSED: {len(rows):,} 100% primary-blood non-formal walls ({len(diamonds):,} Diamond S3 in diamond.jsonl) "
+        f"+ {len(oracles):,} CLI oracle routes across {len(by_dom)} domains in {len(manifest['pillars'])} pillars + zero Wikipedia + clean root."
     )
 
 

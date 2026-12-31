@@ -1,9 +1,9 @@
-# Corporate Accounting & Tax Audits (`165` distilled walls · `48` Diamond S3)
+# Corporate Accounting & Tax Audits (`143` distilled walls · `45` Diamond S3)
 
 > WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (135)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (118)
 
 ### `ACCT-043` — litigation_contingency_footnote_bankruptcy_lag (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat management and legal counsel's 'more likely than not' non-recovery footnote opinion and an unqualified audit report as sufficient protection against catastrophic loss from pending fraud or rescission suits.
@@ -262,24 +262,6 @@
 - **WHEN:** Collecting 2-year, 3-year, or lifetime upfront cash packages on accrual accounting to fund CAC or commissions
 - **WHY:** While ASC 606 spreads deferred revenue over all service years, IRC § 451(c) caps tax deferral at the immediately following tax year—accelerating 100% of remaining Year 2+ cash into Year 2 taxable income and creating a phantom tax bill after cash was spent.
 - **PROOF:** ASC 606 vs. IRC § 451(c)(1)(B) and Treas. Reg. § 1.451-8 allow at most a 1-year tax deferral of advance payments, accelerating all remaining Year 2+ unearned cash from multi-year memberships into Year 2 taxable income. ([source](https://www.thetaxadviser.com/issues/2022/jul/sec-451-regulations-reduce-revenue-acceleration/))
-
-### `ACCT-006` — corporate_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume privately held companies are exempt from the Sarbanes–Oxley Act (SOX) when destroying records or impeding federal investigations.
-- **WHEN:** Privately held U.S. corporations facing or anticipating a federal investigation.
-- **WHY:** While most SOX governance sections target public company boards, management, and public accounting firms, SOX criminal provisions—including willful destruction of evidence to impede a federal investigation—apply directly to private companies as well.
-- **PROOF:** Sarbanes–Oxley Act of 2002 (Pub. L. 107–204, 116 Stat. 745, enacted July 30, 2002). ([source](https://en.wikipedia.org/wiki/Sarbanes%E2%80%93Oxley_Act))
-
-### `ACCT-009` — forensic_accounting (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply Benford's law as a fraud test to single-order-of-magnitude datasets or treat leading significant digits as statistically independent of subsequent digits.
-- **WHEN:** Running digit-distribution tests on narrowly bounded number sets or testing multi-digit combinations across first, second, and third positions.
-- **WHY:** Benford's law requires values spanning multiple orders of magnitude to approximate logarithmic uniformity, and the 1995 joint-distribution corollary proves significant digits are statistically dependent; ignoring either condition yields false-positive anomaly flags.
-- **PROOF:** Frank Benford (1938), "The Law of Anomalous Numbers", and the 1995 nth-digit and joint-distribution generalizations. ([source](https://en.wikipedia.org/wiki/Benford%27s_law))
-
-### `ACCT-019` — payroll_tax_liability (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER fail to remit withheld employee Medicare and Social Security deductions to tax authorities under the assumption that corporate business-entity status shields directors or officers.
-- **WHEN:** U.S. business entity obligated to collect and pay over required payroll deductions on behalf of employees.
-- **WHY:** Unpaid employee-side payroll deductions pierce entity insulation, triggering personal assessment of the Trust Fund Recovery Penalty directly against the business entity's directors or officers.
-- **PROOF:** U.S. Trust Fund Recovery Penalty enforcement assessing personal tax penalties against directors or officers of business entities that failed to pay employee Medicare and Social Security deductions. ([source](https://en.wikipedia.org/wiki/Trust_Fund_Recovery_Penalty))
 
 ### `ACCT-041` — securitization_lease_model_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on unverified custom financial models to project income and expense across multi-year auto lease securitization transactions without independent model-logic verification.
@@ -731,91 +713,7 @@
 - **WHY:** Unlike general B2B SaaS NDAs, § 7216 contains no automatic exception for 'enterprise AI' or anonymized prompts, and return preparation cannot be conditioned on signing consent—exposing preparers to criminal misdemeanor prosecution and FTC Safeguards Rule enforcement.
 - **PROOF:** Under Treas. Reg. § 301.7216-1(b)(5) and Rev. Proc. 2013-14, sending client data to external AI platforms (even no-training enterprise tiers) or overseas preparers without explicit, non-conditioned prior consent naming the vendor violates IRC § 7216 (criminal misdemeanor: up to 1 year prison/$1,000 fine) and § 6713 ($250/disclosure, up to $10,000/yr). ([source](https://www.cpajournal.com/2025/08/26/considerations-for-tax-return-preparers-outsourcing-overseas/))
 
-### `ACCT-001` — audit_cutoff_forensics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on point-in-time published balance-sheet snapshots to verify deleveraging without auditing post-publication cash borrowings and repurchases of recently "sold" assets.
-- **WHEN:** External audits or forensic leverage reviews of financial institutions reporting asset sales and debt reductions right before financial-statement cutoff dates.
-- **WHY:** Period-end snapshots completely miss circular repo-as-sale maneuvers in which debt is paid down solely for the reporting date and immediately reinstated once financial reports are issued.
-- **PROOF:** Lehman Brothers' Repo 105 mechanism, where temporary debt paydowns lasted only long enough to appear on published balance sheets before post-publication borrowing and asset repurchase. ([source](https://en.wikipedia.org/wiki/Repo_105))
-
-### `ACCT-003` — audit_risk (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave substantive Detection Risk (DR) high or rely on light sampling when Inherent Risk (IR) or Control Risk (CR) is elevated.
-- **WHEN:** Auditing financial statements under ISA 200 for cash-settled transactions (elevated IR) or entities lacking well-defined separation of duties (elevated CR).
-- **WHY:** Audit risk multiplies across AR = IR × CR × DR; when IR and CR are elevated, failing to lower DR by controlling both sampling error and non-sampling error causes the auditor to issue an inappropriate opinion on materially misstated statements.
-- **PROOF:** ISA 200 Audit Risk Model (AR = IR × CR × DR). ([source](https://en.wikipedia.org/wiki/Audit_risk))
-
-### `ACCT-004` — balance_sheet_window_dressing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER classify a short-term repurchase agreement (repo) as an asset sale to temporarily pay down debt solely across published balance-sheet reporting dates.
-- **WHEN:** Leveraged financial institutions preparing period-end published balance sheets while using short-term repo financing.
-- **WHY:** Treating a collateralized borrowing as a sale temporarily strips liabilities from the published balance sheet at the reporting snapshot, only for the firm to re-borrow cash and repurchase the same assets immediately after publication—misrepresenting true leverage.
-- **PROOF:** Lehman Brothers' Repo 105 accounting maneuver used prior to its 2008 collapse. ([source](https://en.wikipedia.org/wiki/Repo_105))
-
-### `ACCT-007` — earnings_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT book discretionary expenses unlinked to a specific accounting period as inflated reserve liabilities in profitable years to release and mask losses in lean years ("cookie jar accounting").
-- **WHEN:** Public company financial reporting in high-profit periods used to absorb discretionary liabilities that can be drawn down during subsequent low-profit periods.
-- **WHY:** Reducing the pre-built reserve liability instead of recognizing current-period expenses understates actual lean-year losses, misleads investors about true operating performance, and violates SEC rules.
-- **PROOF:** U.S. Securities and Exchange Commission (SEC) prohibition on cookie jar reserves for public companies. ([source](https://en.wikipedia.org/wiki/Cookie_jar_accounting))
-
-### `ACCT-008` — forensic_accounting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER fabricate or expect uniform ~11.1% leading-digit frequencies in multi-order-of-magnitude natural or financial datasets.
-- **WHEN:** Forensic auditing in base 10 of datasets spanning multiple orders of magnitude (e.g., electricity bills, stock prices, house prices, population numbers), especially power-law processes.
-- **WHY:** Values uniformly distributed on a logarithmic scale produce ~30% leading '1's and <5% leading '9's; uniform ~11.1% fabricated numbers violate the Newcomb–Benford distribution and immediately flag manipulation.
-- **PROOF:** Simon Newcomb (1881) and Frank Benford (1938), "The Law of Anomalous Numbers". ([source](https://en.wikipedia.org/wiki/Benford%27s_law))
-
-### `ACCT-010` — ifrs_ebitda_distortion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat EBITDA—especially after adjusting back IFRS 16 capitalized lease expenses—as a complete measure of economic profitability or cash sustainability.
-- **WHEN:** Financial analysis of indebted, capital-intensive, or lease-heavy companies reporting operating profitability under IFRS 16 or GAAP.
-- **WHY:** EBITDA explicitly excludes interest on debt, government tax obligations, and depreciation/amortization required to maintain the asset base—and adding back IFRS 16 lease depreciation as "operational" further masks real lease-asset consumption.
-- **PROOF:** IFRS 16 lease-capitalization treatment and SEC GAAP exclusion of EBITDA (omitting indebtedness, state-mandated payments, and asset-base maintenance costs). ([source](https://en.wikipedia.org/wiki/Earnings_before_interest%2C_taxes%2C_depreciation_and_amortization))
-
-### `ACCT-011` — intangible_assets (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER recognize self-created (internally generated) goodwill as an intangible asset on the balance sheet.
-- **WHEN:** Balance-sheet recognition of customer acquisition/retention capacity or going-concern value outside an arm's-length business acquisition.
-- **WHY:** Under U.S. GAAP and IFRS, goodwill exists solely as the acquisition premium paid over the net value of identifiable assets when purchasing a firm as a going concern; self-created goodwill is barred from balance-sheet capitalization.
-- **PROOF:** U.S. GAAP and IFRS goodwill recognition standards. ([source](https://en.wikipedia.org/wiki/Goodwill_%28accounting%29))
-
-### `ACCT-012` — intangible_assets (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT amortize goodwill at a public company under U.S. GAAP or IFRS.
-- **WHEN:** Post-acquisition accounting for publicly traded companies (unlike U.S. private companies, which may elect ≤10-year amortization under the FASB Private Company Council alternative).
-- **WHY:** Public-company goodwill is classified as having an indefinite useful life and must be evaluated annually for impairment rather than written off via scheduled amortization.
-- **PROOF:** U.S. GAAP, IFRS, and FASB Private Company Council (PCC) 10-year private-company amortization election. ([source](https://en.wikipedia.org/wiki/Goodwill_%28accounting%29))
-
-### `ACCT-013` — intangible_assets (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER write up goodwill above its historical acquisition cost when fair market value rises, and NEVER skip recording an impairment when fair market value falls below historical cost.
-- **WHEN:** Annual management valuation of goodwill carrying amounts against fair market value under U.S. GAAP and IFRS.
-- **WHY:** Goodwill valuation is strictly one-way downward: drops below historical purchase cost require an impairment charge down to fair market value, whereas increases in fair market value cannot be recognized as goodwill gains (and must be attributed to other assets if applicable).
-- **PROOF:** U.S. GAAP and IFRS annual goodwill impairment rules. ([source](https://en.wikipedia.org/wiki/Goodwill_%28accounting%29))
-
-### `ACCT-014` — international_transfer_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER price cross-border intragroup transfers of goods, services, loans, or IP/brand royalties away from arm's-length market rates.
-- **WHEN:** Cross-border controlled transactions between enterprises under common ownership or control across OECD/G20 jurisdictions.
-- **WHY:** Tax authorities will override distorted intragroup prices under the arm's-length principle—reducing purchase deductions for goods from affiliated foreign manufacturers or raising royalties charged to foreign subsidiaries—and assess higher domestic taxable income.
-- **PROOF:** OECD Transfer Pricing Guidelines for Multinational Enterprises and Tax Administrations (implemented by 19 of 20 G20 member states via treaties and domestic law). ([source](https://en.wikipedia.org/wiki/Transfer_pricing))
-
-### `ACCT-015` — international_transfer_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT omit Country-by-Country (CbC) reporting or treat aggressive intragroup debt and intangible pricing as insulated from cross-border profit-shifting enforcement.
-- **WHEN:** Multinational corporate tax structuring utilizing intragroup debt or intellectual property transfers under post-2015 OECD BEPS rules.
-- **WHY:** Aggressive intragroup pricing of debt and intangibles triggered the 2013 OECD BEPS Action Plan and 2015 BEPS Country-by-Country reporting mandates, giving tax administrations cross-border visibility to challenge and reallocate shifted profits.
-- **PROOF:** OECD Base Erosion and Profit Shifting (BEPS) Action Plan (2013) and 2015 Final BEPS Reports. ([source](https://en.wikipedia.org/wiki/Transfer_pricing))
-
-### `ACCT-018` — off_balance_sheet_reporting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT omit legal liabilities or unconsolidated subsidiary obligations from the balance sheet once a loss is probable, measurable, and meaningful.
-- **WHEN:** Evaluating pending damages lawsuits (once judgment against the company is likely and estimable) or debt obligations of non-wholly-owned unconsolidated subsidiaries.
-- **WHY:** While unlikely, unestimable, or trivial claims stay off-balance-sheet, omitting probable, measurable, and meaningful obligations—or hiding parent-binding debt in unconsolidated entities—creates deceptive incognito leverage.
-- **PROOF:** Enron unconsolidated subsidiary accounting fraud and GAAP/IFRS contingent liability recognition thresholds. ([source](https://en.wikipedia.org/wiki/Off-balance-sheet))
-
-### `ACCT-020` — sales_tax_nexus (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume an out-of-state Internet or mail-order seller is exempt from collecting state sales or use tax solely because it lacks physical presence in the buyer's state.
-- **WHEN:** Interstate remote/electronic sales into U.S. states enforcing remote-seller sales/use tax statutes after June 21, 2018.
-- **WHY:** Wayfair abolished Quill's Dormant Commerce Clause physical-presence rule as "unsound and incorrect" in the Internet age, allowing states to compel out-of-state sellers without local stores, warehouses, or staff to collect and remit sales/use taxes.
-- **PROOF:** South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018) (5–4 Supreme Court decision overturning Quill Corp. v. North Dakota, 1992, following >20 state "kill Quill" laws and a 2017 GAO estimate of >$13B in uncollected state taxes). ([source](https://en.wikipedia.org/wiki/South_Dakota_v._Wayfair%2C_Inc.))
-
-### `ACCT-021` — sec_non_gaap_reporting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER present EBITDA in U.S. SEC securities registration statements or periodic filings without reconciling it directly to GAAP net income.
-- **WHEN:** Companies registering securities with the U.S. Securities and Exchange Commission (SEC) or filing periodic SEC reports that display EBITDA on or alongside an income statement.
-- **WHY:** Because the SEC does not recognize EBITDA as part of Generally Accepted Accounting Principles (GAAP), presenting un-reconciled EBITDA omits borrowing costs, taxes, and asset-depreciation charges and violates SEC periodic-reporting rules.
-- **PROOF:** U.S. SEC requirement that companies registering securities with it and filing periodic reports reconcile non-GAAP EBITDA to GAAP net income. ([source](https://en.wikipedia.org/wiki/Earnings_before_interest%2C_taxes%2C_depreciation_and_amortization))
-
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (23)
 
 ### `ACCT-144` — factoring_concentration_cap_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER model working-capital availability as proportional to gross accounts receivable growth when single-customer sales exceed the factor's concentration cap
@@ -954,36 +852,6 @@
 - **WHEN:** Operating a lean CPG finance team selling through UNFI or KeHE without automated deduction portals and EDI root-cause remediation.
 - **WHY:** Strict contractual dispute clocks permanently forfeit invalid deductions once expired, while unaddressed root causes—like wrong Price Spec dimensions or SPS Commerce EDI mismatches—automatically regenerate identical fines on every subsequent PO.
 - **PROOF:** Distributor portal rules enforce a strict ~6-month (180-day) dispute expiration at KeHE and 12 months at UNFI, permanently writing off unchallenged shortages and repeating EDI/case-spec fines. ([source](https://www.confidotech.com/resources/launching-into-kehe-deductions-and-cash-application))
-
-### `ACCT-028` — cross_border_insolvency_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume foreign headquarters or local-market operations insulate a U.S.-listed company from U.S. bankruptcy oversight, class-action liability, or forced management replacement after financial fraud.
-- **WHEN:** Foreign-headquartered (Xiamen, China) corporation listed on a U.S. exchange (NASDAQ) facing verified revenue-inflation allegations.
-- **WHY:** U.S.-listed foreign issuers remain subject to exchange delisting, U.S. Chapter 15 cross-border insolvency proceedings, federal court settlement supervision, and forced replacement of accountable executives.
-- **PROOF:** Luckin Coffee's June 29, 2020 NASDAQ delisting, February 2021 U.S. Chapter 15 bankruptcy filing, December 2021 Manhattan federal judge approval of $460M debt restructuring and class-action settlements, and 2022 top-management replacement. ([source](https://en.wikipedia.org/wiki/Luckin_Coffee))
-
-### `ACCT-031` — fair_value_accounting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely exclusively on historical cost accounting for market-sensitive investment portfolios when current market prices diverge sharply.
-- **WHEN:** Accounting for financial assets and liabilities exposed to fluctuating market prices under U.S. GAAP fair-value principles.
-- **WHY:** Historical cost only summarizes past transactions and conceals real-time balance-sheet deterioration as market conditions shift, masking massive unrealized losses until insolvency erupts.
-- **PROOF:** Orange County Bankruptcy (caused by failure to use mark-to-market accounting). ([source](https://en.wikipedia.org/wiki/Mark-to-market_accounting))
-
-### `ACCT-034` — forensic_asset_tracing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT overlook regional property-market collapses or founder real-estate distress when investigating potential account falsification and cash diversion at founder-led companies.
-- **WHEN:** Forensic audits of public corporations whose founders or directors hold concentrated local property investments during a regional real-estate downturn (Hyderabad, late 2008).
-- **WHY:** External property-market crashes break the asset sink concealing siphoned corporate cash, exposing an unmistakable money trail back to falsified corporate financial statements.
-- **PROOF:** Late-2008 Hyderabad property market collapse leaving a forensic trail back to Satyam Computer Services' falsified accounts and forcing chairman Byrraju Ramalinga Raju's 2009 confession. ([source](https://en.wikipedia.org/wiki/Satyam_scandal))
-
-### `ACCT-035` — forensic_due_diligence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume that restricting all customer purchases to an online mobile app insulates falsified operational and financial figures from external forensic verification.
-- **WHEN:** Audit or market diligence of cashless, app-gated retail networks reporting rapid unit-economic growth.
-- **WHY:** External short-seller investigators can still compile empirical operational and financial dossiers that expose fabricated store-level revenue, collapsing management denials into formal fraud disclosures.
-- **PROOF:** Muddy Waters Research's 2020 89-page investigative report on app-only Luckin Coffee, which forced Luckin to retract its denials and admit up to US$310 million in inflated 2019 sales revenue. ([source](https://en.wikipedia.org/wiki/Luckin_Coffee))
-
-### `ACCT-039` — revenue_recognition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER force more inventory through a distribution channel than downstream distributors can sell (trade loading / channel stuffing) to hit short-term revenue quotas.
-- **WHEN:** End-of-period sales pushes by management or poorly managed sales teams attempting to meet short-term quotas or inflate top-line sales.
-- **WHY:** Stuffing channels beyond true sell-through capacity artificially inflates current sales at the expense of future demand, harming long-term company performance once saturated distributors halt orders or return unsold stock.
-- **PROOF:** Corporate channel stuffing / trade loading practices documented in financial reporting enforcement. ([source](https://en.wikipedia.org/wiki/Channel_stuffing))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

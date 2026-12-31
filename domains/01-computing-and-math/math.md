@@ -1,9 +1,9 @@
-# Mathematics, Statistics & Optimization (`143` distilled walls · `52` Diamond S3)
+# Mathematics, Statistics & Optimization (`121` distilled walls · `51` Diamond S3)
 
 > Counterexamples, paradoxes, false-proof obstructions & numerical traps  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (124)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (101)
 
 ### `MATH-003` — Algebraic Geometry / Scheme Morphisms (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume a formally unramified, flat, finite-type morphism of schemes is étale or open without finite presentation.
@@ -287,23 +287,17 @@
 - **WHY:** Near list-decoding capacity, list sizes can blow up exponentially instead of polynomially, invalidating aggressive conjectured soundness margins.
 - **PROOF:** Diamond & Gruen (ePrint 2025/2010) and Crites & Stewart (ePrint 2025/2046) formally disproved strong Reed-Solomon proximity gaps conjectures up to capacity. ([source](https://ethresear.ch/t/when-lists-go-super-saiyan-a-numerical-example-above-the-elias-bound/23533))
 
-### `MATH-015` — decision-theory-and-statistical-estimation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER estimate three or more parameters separately when your objective is to minimize combined expected mean squared error across the parameter vector, even if the parameters are independent.
-- **WHEN:** Simultaneously estimating a vector of n >= 3 unknown parameters where aggregate expected mean squared error is the evaluation metric.
-- **WHY:** Optimizing combined MSE across n >= 3 dimensions differs fundamentally from optimizing each parameter's individual error independently, so separate estimators yield strictly higher expected combined MSE than a combined estimator.
-- **PROOF:** Stein's example / Stein's phenomenon (Charles Stein, 1955), showing combined estimators strictly dominate separate estimation in expected MSE for n >= 3. ([source](https://en.wikipedia.org/wiki/Stein%27s_example))
+### `MATH-221` — randomized_trial_forensics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat near-identical baseline group means in a randomized controlled trial's Table 1 as proof of rigorous randomization.
+- **WHEN:** Screening Table 1 baseline patient characteristics (age, height, weight) across randomized arms in clinical trials.
+- **WHY:** True random allocation yields uniformly distributed P-values across baseline comparisons; fabricated tables systematically over-suppress variance to look balanced or over-disperse means, clustering combined trial P-values abnormally close to 0 or 1.
+- **PROOF:** In Carlisle (2017, Anaesthesia 72(8):944-952, PMID 28580651) across 5,087 RCTs (72,261 means of 29,789 variables), 43% (31/72) of subsequently retracted trials had combined baseline P-values within 0.05 of 0 or 1 (vs. 10% expected, p = 1.03e-10), and 43 unretracted trials exhibited probabilities under 1 in 10^15. ([source](https://pubmed.ncbi.nlm.nih.gov/28580651/))
 
-### `MATH-026` — game-theory-and-network-optimization (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER add shortcut capacity or new links to a congested network under decentralized self-interested routing without verifying the resulting equilibrium flow.
-- **WHEN:** Expanding road networks, electrical power grids, or routing topologies where individual agents independently select locally quickest paths.
-- **WHY:** When every agent makes a self-interested optimal decision, the new shortcut is over-selected by too many users, shifting the flow equilibrium so that overall network travel time increases—meaning network performance can actually improve by removing edges rather than adding them.
-- **PROOF:** Braess's paradox (Dietrich Braess, 1968; building on Arthur Cecil Pigou, 1920), corroborated by traffic networks, electrical power grids, and real-world cases where closing major roads improved traffic flow. ([source](https://en.wikipedia.org/wiki/Braess%27s_paradox))
-
-### `MATH-047` — measure-theoretic-probability (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat conditional probability distributions conditioned on a probability-zero event (null set) as coordinate-invariant.
-- **WHEN:** Conditioning a continuous probability distribution on a zero-probability lower-dimensional manifold (such as a great circle on a uniform unit sphere).
-- **WHY:** Conditioning on a null set depends on the specific coordinate parameterization used to define the zero-probability slice, producing contradictory conditional densities on geometrically identical subsets.
-- **PROOF:** Borel–Kolmogorov paradox (Émile Borel and Andrey Kolmogorov), where conditioning a uniform sphere on an equator (\varphi = 0) yields uniform f(\lambda \mid \varphi = 0) = 1/(2\pi) whereas conditioning on a meridian (\lambda = 0) yields non-uniform f(\varphi \mid \lambda = 0) = (1/2)\cos\varphi. ([source](https://en.wikipedia.org/wiki/Borel%E2%80%93Kolmogorov_paradox))
+### `MATH-222` — statistical_forensics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER declare data fabrication solely from a single trial's extreme Carlisle-Stouffer-Fisher Table 1 P-value without modeling variable correlation and stratification.
+- **WHEN:** Applying Stouffer-Fisher P-value combination to published Table 1 summary statistics to flag suspected RCT fraud.
+- **WHY:** Anthropometric and clinical baseline variables are correlated rather than independent, and stratified or minimized randomization intentionally reduces between-arm variance, producing extreme combined P-values in honest trials.
+- **PROOF:** Mascha, Vetter, & Pittet (2017, Anesth Analg 125(4):1381-1385, PMID 28786843) documented 10 structural limitations in Carlisle's single-trial method, showing correlated baseline variables, stratified/block randomization treated as simple randomization, and small P-value counts distort combined distributions and create false positives. ([source](https://pubmed.ncbi.nlm.nih.gov/28786843/))
 
 ### `MATH-002` — algebra_exponents (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT evaluate a^(p/q) as (root_q(a))^p or root_q(a^p) directly from an unreduced even-denominator fraction when a < 0 (e.g., writing a^(6/10) = (root_10(a))^6 or root_10(a^6)).
@@ -617,139 +611,7 @@
 - **WHY:** Symmetric uncertainty on the unconstrained linear/log-odds scale becomes skewed and bounded when mapped through a non-linear link function toward outcome limits like 0 or 1, causing symmetric outcome intervals to misrepresent tail risk and coverage.
 - **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): warns that pushing posterior parameter uncertainty through a GLM link function produces highly asymmetric predictive distributions that require explicit attention. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
 
-### `MATH-012` — conditional_probability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply the 2/3 Monty Hall switching probability without verifying the exact protocol governing how the host and contestant choose doors.
-- **WHEN:** Transferring the classic Monty Hall switching advantage to modified elimination games or real-world sequential reveal scenarios.
-- **WHY:** The 2/3 posterior probability depends on host knowledge and non-random elimination of a known losing door; altering the host's selection rule changes what information the reveal carries and invalidates the 2/3 vs. 1/3 split.
-- **PROOF:** The Monty Hall analysis explicitly notes that the 2/3 and 1/3 probabilities depend on specific assumptions about how the host and contestant choose their doors. ([source](https://en.wikipedia.org/wiki/Monty_Hall_problem))
-
-### `MATH-016` — decision-theory-and-statistical-estimation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use a combined multi-parameter estimator when your actual objective is minimizing estimation error for a single individual parameter.
-- **WHEN:** Estimating an individual parameter of specific interest from a multi-parameter problem rather than optimizing aggregate vector MSE.
-- **WHY:** Because combined estimators trade off individual accuracy to reduce aggregate error across the vector, applying them when only one parameter matters does not help and yields worse accuracy on that individual parameter.
-- **PROOF:** Stein's example (Charles Stein, 1955): combined estimators improve average MSE over n >= 3 parameters but perform worse when evaluating an individual parameter. ([source](https://en.wikipedia.org/wiki/Stein%27s_example))
-
-### `MATH-017` — decision_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER evaluate whether to switch in the two-envelopes problem by treating the uninspected chosen envelope's value as fixed and assigning equal probabilities to doubling or halving it.
-- **WHEN:** Applying expected-value decision analysis to swap between two symmetric, uninspected envelopes where one holds twice the money of the other.
-- **WHY:** Treating the unknown selected amount as a fixed baseline with symmetric 2x and 0.5x outcomes creates an inconsistent expected-gain calculation that contradicts the underlying symmetry of the uninspected choice.
-- **PROOF:** In the two envelopes (exchange) paradox, naive expected-value calculation claims switching risks halving the current amount to gain twice as much and is always beneficial, contradicting the exact symmetry of choosing between two identical uninspected envelopes. ([source](https://en.wikipedia.org/wiki/Two_envelopes_problem))
-
-### `MATH-022` — empirical_distributions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER model leading significant digits in multi-order-of-magnitude natural datasets as uniformly distributed (~11.1% each) or statistically independent.
-- **WHEN:** When analyzing numerical datasets spanning multiple orders of magnitude or generated by power-law processes (e.g., stock prices, populations, house prices, electricity bills, river lengths, street addresses).
-- **WHY:** Quantities uniform on a logarithmic scale obey Benford's law rather than uniform digit frequencies: leading digit 1 occurs ~30% of the time and 9 occurs <5%. Moreover, the 1995 generalization to joint leading-n digit distributions establishes that significant digits are statistically dependent.
-- **PROOF:** Benford's law gives ~30% frequency for leading digit 1 and <5% for 9 (vs. 11.1% uniform), and its 1995 joint leading-n digit corollary proves significant digits are statistically dependent. ([source](https://en.wikipedia.org/wiki/Benford%27s_law))
-
-### `MATH-033` — harmonic-analysis-and-signal-processing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attempt to eliminate overshoot or ringing around a jump discontinuity by simply increasing the truncation order N of a partial Fourier series.
-- **WHEN:** Approximating or reconstructing a piecewise continuously differentiable periodic function across a jump discontinuity using the Nth partial sum of its lowest constituent sinusoids.
-- **WHY:** Although the infinite Fourier series converges almost everywhere, the peak oscillatory overshoot and undershoot adjacent to the jump do not decay to zero as N grows, instead converging to a persistent limit of approximately 9% of the full jump magnitude.
-- **PROOF:** Gibbs phenomenon (Josiah Willard Gibbs), which causes ringing artifacts in signal processing and was initially mistaken by experimental physicists for measuring-apparatus imperfections. ([source](https://en.wikipedia.org/wiki/Gibbs_phenomenon))
-
-### `MATH-034` — high-dimensional-data-and-machine-learning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on low-dimensional proximity or similarity-based grouping strategies to organize or search high-dimensional datasets.
-- **WHEN:** Organizing, clustering, or querying high-dimensional databases where standard similarity-group detection is assumed to separate nearby from distant points.
-- **WHY:** In high-dimensional sparse spaces, all objects appear sparse and mutually dissimilar in many ways, causing standard proximity-based grouping and search strategies to break down.
-- **PROOF:** Curse of dimensionality in machine learning, data mining, and databases (Richard E. Bellman). ([source](https://en.wikipedia.org/wiki/Curse_of_dimensionality))
-
-### `MATH-039` — infinite_series (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat a summability value (such as a Cesaro sum) as a standard partial-sum limit, or assume a summation method applies to every divergent series.
-- **WHEN:** Assigning finite values to divergent series via averaging methods (e.g., Cesaro summation) or analytic continuation in specialized contexts.
-- **WHY:** By definition a divergent series' sequence of partial sums has no finite limit, and a summability method is only a partial function that assigns values via averaging or continuation rather than partial-sum convergence.
-- **PROOF:** Cesaro summation averages the partial sums of Grandi's divergent series 1 - 1 + 1 - 1 + ... to assign the value 1/2, and summation methods are defined only as partial functions from series to values. ([source](https://en.wikipedia.org/wiki/Divergent_series))
-
-### `MATH-040` — infinite_series (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER permute or reorder the summation of an infinite series of real numbers without first confirming that the series is absolutely convergent.
-- **WHEN:** Rearranging terms of an infinite real series that converges conditionally (the series converges, but the sum of absolute values diverges).
-- **WHY:** By the Riemann series theorem, a real series is unconditionally convergent if and only if it is absolutely convergent; any conditionally convergent real series can be permuted to converge to any arbitrary real number or to diverge.
-- **PROOF:** The conditionally convergent series 1 - 1 + 1/2 - 1/2 + 1/3 - 1/3 + ... sums to 0 while its absolute values sum to infinity; rearranging it to two positive terms per negative term (1 + 1/2 - 1 + 1/3 + 1/4 - 1/2 + ...) changes its sum to ln(2). ([source](https://en.wikipedia.org/wiki/Riemann_series_theorem))
-
-### `MATH-041` — inverse_problems (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a global optimization or inverse problem has solutions varying continuously with input parameters just because the objective function or forward PDE is smooth.
-- **WHEN:** Reconstructing prior states via inverse problems (e.g., inverse heat equation) or tracking global optima as parameters vary.
-- **WHY:** Smoothness of an objective or well-posedness of the forward model does not satisfy Hadamard's third well-posedness condition (continuous dependence on auxiliary conditions); tiny perturbations in final data or parameters can cause discontinuous or wildly amplified shifts in the recovered solution.
-- **PROOF:** Under Jacques Hadamard's 1902 criteria, global optimization optima can jump discontinuously with objective parameters even when the objective is smooth, and the inverse heat equation is ill-posed because solutions are highly sensitive to changes in final temperature data. ([source](https://en.wikipedia.org/wiki/Well-posed_problem))
-
-### `MATH-052` — number_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume pi(x) < li(x) holds everywhere from reachable numerical checks, and NEVER assume a known upper-bound crossing is the smallest crossing.
-- **WHEN:** Comparing prime-counting function pi(x) against the logarithmic integral li(x) or reporting upper bounds on first sign reversals.
-- **WHY:** Asymptotic sign changes in prime-counting errors can first occur around astronomical scales (~10^{316}) unreachable by direct enumeration, and establishing existence of a crossing near an upper bound does not preclude smaller crossings below it.
-- **PROOF:** A crossing between pi(x) < li(x) and pi(x) > li(x) is known near e^{727.95133} ~ 1.3972 * 10^{316} (Skewes's number), and it is still unknown whether that crossing is the smallest one. ([source](https://en.wikipedia.org/wiki/Skewes%27s_number))
-
-### `MATH-054` — numerical-analysis-and-approximation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT increase polynomial degree to improve interpolation accuracy across a fixed interval using equispaced sample points.
-- **WHEN:** Constructing an n-degree polynomial Pn(x) that interpolates a continuous function f(x) at n+1 equispaced points on an interval [a,b].
-- **WHY:** While the Weierstrass approximation theorem guarantees that some sequence of polynomials converges uniformly to f(x), forcing exact interpolation through equispaced nodes creates severe boundary oscillations at the edges of [a,b] that grow rather than shrink with higher polynomial degree.
-- **PROOF:** Runge's phenomenon (Carl Runge), demonstrating divergence at interval boundaries despite the Weierstrass approximation theorem. ([source](https://en.wikipedia.org/wiki/Runge%27s_phenomenon))
-
-### `MATH-055` — numerical-analysis-and-conditioning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume polynomial root perturbations scale linearly with coefficient error when a polynomial has repeated or multiple roots.
-- **WHEN:** Perturbing coefficients by small \epsilon on a polynomial possessing a multiple root (e.g., double root x^2 = 0).
-- **WHY:** Root displacement scales as a fractional power of the perturbation (\pm\sqrt{\epsilon} for a double root), which is vastly larger than \epsilon whenever \epsilon is small.
-- **PROOF:** Wilkinson's perturbation analysis (1963) showing that perturbing x^2 (double root at 0) to x^2 - \epsilon shifts roots to \pm\sqrt{\epsilon}. ([source](https://en.wikipedia.org/wiki/Wilkinson%27s_polynomial))
-
-### `MATH-056` — numerical-linear-algebra-and-root-finding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT compute the roots of high-degree polynomials directly from their expanded power-basis coefficients c_i under finite-precision arithmetic.
-- **WHEN:** Solving for roots of p(x) = \sum_{i=0}^{n} c_i x^i when coefficients c_i are subject to tiny rounding or measurement perturbations.
-- **WHY:** Mapping from monomial coefficients c_i to polynomial roots is severely ill-conditioned, so minuscule perturbations in c_i cause orders-of-magnitude shifts in root locations.
-- **PROOF:** Wilkinson's polynomial w(x) = \prod_{i=1}^{20} (x - i) (James H. Wilkinson, 1963), used to prove extreme root sensitivity to coefficient perturbations. ([source](https://en.wikipedia.org/wiki/Wilkinson%27s_polynomial))
-
-### `MATH-058` — numerical_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT integrate an ODE initial value problem without dedicated implicit, adaptive time-stepping methods when its stiffness criterion satisfies T*d*(div_u f)(u) << -1.
-- **WHEN:** Numerically integrating u_dot = f(u) with u(0) = u_0 over t in [0, T] where T*d*trace(f'(u)) << -1.
-- **WHY:** Strongly negative Jacobian divergence scaled by horizon T and dimension d signals stiff dynamics that prevent efficient numerical integration unless dedicated implicit and adaptive time-stepping solvers are used.
-- **PROOF:** Computational mathematics characterizes stiff equations by the necessary condition T*d*(div_u f)(u) = T*d*trace(f'(u)) << -1, requiring dedicated implicit time-stepping methods and invariably using adaptive methods in practice. ([source](https://en.wikipedia.org/wiki/Stiff_equation))
-
-### `MATH-059` — numerical_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat stiffness in a nonlinear ODE system u_dot = f(u) as a static global property determined solely at u_0.
-- **WHEN:** Evaluating stiffness or configuring solver behavior along trajectories of a nonlinear ODE system u_dot = f(u) rather than linear u_dot = Au.
-- **WHY:** Unlike constant-coefficient linear systems where divergence is constant globally, nonlinear stiffness varies in both space and time along the solution trajectory u(t), causing solver regimes tuned only at one point to fail elsewhere on the trajectory.
-- **PROOF:** While constant-coefficient linear systems u_dot = Au have constant divergence (global stiffness), nonlinear systems have Jacobian trace f'(u) that varies in space and time along u(t), making T*d*(div_u f)(u) << -1 a local criterion. ([source](https://en.wikipedia.org/wiki/Stiff_equation))
-
-### `MATH-060` — numerical_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a Hadamard well-posed continuum model will remain numerically stable when discretized with finite precision or noisy data.
-- **WHEN:** Discretizing well-posed continuum equations (such as Laplace's equation or the forward heat equation) onto finite-precision computers with imperfect inputs.
-- **WHY:** Continuum well-posedness holds in exact arithmetic and exact limits, whereas numerical discretization interacts with finite machine precision and data errors in ways that can amplify errors into numerical instability.
-- **PROOF:** Even when continuum solutions change continuously with initial conditions (as in well-posed problems), discretizing them can still suffer numerical instability when solved with finite precision or errors in the data. ([source](https://en.wikipedia.org/wiki/Well-posed_problem))
-
-### `MATH-069` — probability_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply the principle of indifference to an infinite domain of possibilities without specifying the exact random generation mechanism.
-- **WHEN:** When computing classical probabilities over continuous or infinite geometric spaces (e.g., selecting a "random chord" of a circle).
-- **WHY:** An infinite possibility space admits multiple equally natural uniform parameterizations (such as uniform random endpoints on the circumference vs. other chord constructions) that induce incompatible probability measures and yield different numerical probabilities for the exact same event.
-- **PROOF:** In Bertrand's paradox (1889), three seemingly valid applications of the principle of indifference to choosing a random chord of a circle produce distinct probabilities that the chord exceeds the inscribed equilateral triangle's side. ([source](https://en.wikipedia.org/wiki/Bertrand_paradox_%28probability%29))
-
-### `MATH-071` — proof_theory_inference_rules (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat an inference rule (which is valid or invalid) as an object-level premise (which is true or false) inside a deduction.
-- **WHEN:** When formalizing deductive reasoning and attempting to justify how a conclusion follows from a set of premises.
-- **WHY:** Adding a premise asserting that the conclusion follows from the premises still requires a further inference rule to apply that new premise, creating an infinite regress in which the conclusion can never be deduced.
-- **PROOF:** What the Tortoise Said to Achilles (Carroll's paradox): if a presumption must be made that a result can be deduced from premises, the result can never be deduced because encoding an inference rule as a premise causes an infinite regress. ([source](https://en.wikipedia.org/wiki/List_of_paradoxes))
-
-### `MATH-073` — real_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume that a function continuous everywhere on [0,1] with derivative equal to zero almost everywhere must be constant or satisfy the Fundamental Theorem of Calculus.
-- **WHEN:** When integrating or analyzing continuous real functions on [0,1] whose derivative vanishes almost everywhere without verifying absolute continuity.
-- **WHY:** Continuity plus f'(x) = 0 almost everywhere does not imply absolute continuity. A singular function can concentrate all its growth on a measure-zero set—the Cantor function ("Devil's staircase") is continuous everywhere and has derivative 0 almost everywhere, yet increases monotonically from f(0) = 0 to f(1) = 1.
-- **PROOF:** The Cantor function (1884) is continuous on [0,1] and has zero derivative almost everywhere, yet grows from 0 to 1, refuting Harnack's proposed extension of the Fundamental Theorem of Calculus (Scheeffer 1884). ([source](https://en.wikipedia.org/wiki/Cantor_function))
-
-### `MATH-074` — set-theoretic-geometry-and-measure-theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume rigid translations and rotations of finite decompositions preserve 3D volume for arbitrary non-solid point-set subsets.
-- **WHEN:** Partitioning a 3D solid into finitely many disjoint subsets that are infinite scatterings of points rather than traditional solids and reassembling them by rotations and translations without stretching, bending, or adding points.
-- **WHY:** Such subsets are not traditional volume-bearing solids, allowing rigid motions alone to double the original ball's volume or transform a pea-sized region into a Sun-sized one without violating set-theoretic geometry.
-- **PROOF:** Banach–Tarski paradox ("pea and the Sun paradox"), proving a 3D solid ball can be split into as few as five disjoint subsets and rigidly reassembled into two identical copies of itself or into a ball of arbitrary size. ([source](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox))
-
-### `MATH-078` — social_choice_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER design a ranked-preference voting or group decision rule expecting it to satisfy Independence of Irrelevant Alternatives (IIA) and eliminate spoiler effects.
-- **WHEN:** When aggregating ordinal rankings across three or more alternatives via majority rule, plurality, instant-runoff voting, oligarchy, collective leadership, or consensus.
-- **WHY:** Arrow's impossibility theorem generalizes Condorcet's non-transitivity paradox to prove that no ordinal group-decision procedure satisfying rational-choice requirements can satisfy IIA (the condition that choosing between A and B cannot depend on a third option C). Consequently, every ranked voting rule admits spoilers, with plurality and instant-runoff being especially sensitive.
-- **PROOF:** Arrow's impossibility theorem proves no ordinal-preference aggregation rule satisfies rational-choice axioms and IIA, showing all ranked voting rules must have spoilers. ([source](https://en.wikipedia.org/wiki/Arrow%27s_impossibility_theorem))
-
-### `MATH-080` — statistical-sampling-and-graphical-models (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER infer a negative correlation between two traits from an observational sample conditioned on a shared selection criterion or outcome.
-- **WHEN:** Running statistical tests of proportions or correlation analyses on a study sample where members lacking both traits are unobserved or excluded (conditioning on a collider).
-- **WHY:** Endogenous selection bias removes observations where both properties are absent, triggering the Bayesian explaining-away effect so that two traits appear negatively correlated in the sample even when they are independent or positively correlated in the underlying population.
-- **PROOF:** Berkson's paradox / collider bias (Joseph Berkson in medical statistics and biostatistics), where conditioning on a collider induces artificial negative association via explaining away. ([source](https://en.wikipedia.org/wiki/Berkson%27s_paradox))
-
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (18)
 
 ### `MATH-180` — treatment_effect_estimation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume additive OLS adjustment yields an unbiased marginal ATE solely because backdoor sufficiency, positivity, and SUTVA hold.
@@ -852,6 +714,12 @@
 - **WHEN:** Allocating effort across study design, modeling, documentation, and reporting during a quantitative research project.
 - **WHY:** Planning elements act multiplicatively rather than additively because each multiplies the possibilities of the others; failing on goals, theory, or transparent documentation/reporting collapses the scientific utility of even a mathematically sophisticated statistical model.
 - **PROOF:** Richard McElreath in Statistical Rethinking 2022 Lecture 20 ("Horoscopes", part 4) states that all elements of planning a research project (explicit goals, theory justifying data and analysis, and ethical documentation/sharing) are equally important because each multiplies the possibilities of the others. ([source](https://www.youtube.com/watch?v=qV3eos7maGs))
+
+### `MATH-223` — statistical_forensics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate suspicious Table 1 baseline distributions paper-by-paper in isolation when a single first or corresponding author has multiple RCTs.
+- **WHEN:** Triage-screening medical journal archives or author publication portfolios for systemic clinical trial fabrication.
+- **WHY:** An isolated outlier trial may arise from clerical error or stratified allocation, whereas repeated p < 0.01 baseline uniformity anomalies across multiple independent trials by the same author strongly distinguish systemic fabrication from noise.
+- **PROOF:** Carlisle (2017, PMID 28580651) showed that requiring a baseline probability below 1 in 100 across two or more trials by the same author flagged three major retracted fraudsters (Boldt, Fujii, and Reuben) plus 21 first or corresponding authors of 65 unretracted trials. ([source](https://pubmed.ncbi.nlm.nih.gov/28580651/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

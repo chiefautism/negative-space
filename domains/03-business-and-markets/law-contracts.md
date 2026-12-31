@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`275` distilled walls · `88` Diamond S3)
+# Law, Contracts & Corporate Governance (`267` distilled walls · `88` Diamond S3)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (228)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (220)
 
 ### `LAW-019` — debt_covenants_balance_sheet_classification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT classify borrowings under a revolving credit facility as long-term debt—even if the facility has a multi-year maturity date or an automatic annual renewal feature—when the loan agreement contains both a subjective acceleration clause and a traditional lock-box arrangement.
@@ -484,12 +484,6 @@
 - **WHEN:** Appealing an order of a New York Supreme Court justice that sua sponte dismisses a commercial-lease unpaid-rent complaint.
 - **WHY:** Under New York CPLR 5701(a)(2), sua sponte dismissal orders are not appealable as of right; unless the appellant moves for leave or persuades the Appellate Division to deem the notice of appeal a motion for leave to appeal (as in Ray v. Chen), the appeal is jurisdictionally defective and cannot reach reinstatement or summary judgment.
 - **PROOF:** 558 Seventh Ave. Corp. v. Times Sq. Photo Inc., 2021 NY Slip Op 03244 (N.Y. App. Div. 1st Dep't May 20, 2021) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `LAW-012` — contract_remedies (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT withhold special operational urgency or downstream shutdown dependencies from a carrier or vendor when contracting for delivery or performance.
-- **WHEN:** Entering a commercial contract where breach or late delivery will trigger extraordinary consequential losses unknown to a counterparty performing a routine service.
-- **WHY:** Under the Hadley foreseeability rule, a breaching party is liable only for losses foreseeable from information available to them at contract formation; uncommunicated special knowledge bars recovery of consequential lost business profits.
-- **PROOF:** Hadley v. Baxendale [1854] EWHC J70, where millers shipping a broken steam-engine crankshaft for £2 4s could not recover lost mill profits caused by delivery delay. ([source](https://en.wikipedia.org/wiki/Hadley_v_Baxendale))
 
 ### `LAW-002` — botanical_misbranding_enforcement (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat a wrong-blend botanical swap (e.g., herbal tea packed inside a decaf spice tea tin) as a harmless non-allergen cosmetic defect when undeclared botanicals contradict the labeled ingredient statement.
@@ -1331,48 +1325,6 @@
 - **WHY:** Joining records on name alone or omitting middle names and updated disposition tracking mixes unrelated consumers' files and reports expunged/dismissed cases, directly violating FCRA's maximum-possible-accuracy standard and triggering multi-million-dollar CFPB/FTC redress orders.
 - **PROOF:** In October 2023, the CFPB and FTC hit TransUnion and TransUnion Rental Screening Solutions with a $23 million total enforcement package ($15M tenant-screening order + $8M security-freeze penalty) under FCRA 15 U.S.C. § 1681e(b) for inaccurate eviction matching and sealed/dismissed record reporting; CFPB similarly ordered $10.5M redress and a $2.5M fine against General Information Services. ([source](https://www.consumerfinance.gov/enforcement/actions/transunion-rental-screening-solutions-inc-and-trans-union-llc/))
 
-### `LAW-004` — contract_drafting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave breach remedies unliquidated ("at large") when performance failure inflicts intangible harm that parties could reasonably estimate by averaging likely costs in advance.
-- **WHEN:** Drafting contracts covering specific breaches (such as late performance) whose real-world losses are intangible or depend on complex post-breach contingencies.
-- **WHY:** Omitting a liquidated damages clause leaves recoverable compensation "at large," forcing costly post-breach litigation or tribunal valuation in a domain where courts struggle to quantify fair intangible damages.
-- **PROOF:** English Hop Growers v. Dering, 2 KB 174, CA (1928) and common-law liquidated damages doctrine, validating pre-agreed averaged damages where actual harm is intangible. ([source](https://en.wikipedia.org/wiki/Liquidated_damages))
-
-### `LAW-006` — contract_enforcement (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT give informal, non-contractual assurances waiving a legal right (such as promising a tenant you will not terminate a lease) if you intend to retain the right to enforce it later.
-- **WHEN:** In common-law jurisdictions where a counterparty can foreseeably spend money or alter their position in reliance on your assurance.
-- **WHY:** Even when an assurance lacks formal consideration or contract validity, promissory estoppel precludes you from asserting the waived right once the counterparty incurs detrimental reliance expenditure and reversing your word becomes inequitable.
-- **PROOF:** Common-law and equity doctrine of promissory estoppel, barring landlords from exercising termination rights after tenants rely on non-contractual promises to improve premises. ([source](https://en.wikipedia.org/wiki/Estoppel))
-
-### `LAW-007` — contract_formation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER publish advertisements promising a fixed monetary payout upon specified product failure or performance criteria while treating the claim as non-binding puffery.
-- **WHEN:** Marketing consumer goods or promotions with objective usage instructions and a definite monetary reward for failure or performance.
-- **WHY:** Specific, verifiable conditions plus a definite reward convert advertising puffery into a binding unilateral offer; any member of the public who performs the stated terms supplies acceptance and consideration, creating an enforceable payout obligation.
-- **PROOF:** Carlill v. Carbolic Smoke Ball Co. [1893] 1 QB 256, holding the manufacturer liable for £100 rewards to flu-stricken buyers who used the smoke ball as advertised. ([source](https://en.wikipedia.org/wiki/Carlill_v_Carbolic_Smoke_Ball_Co))
-
-### `LAW-011` — contract_negotiation_terms (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT give emphatic pre-contractual reassurances as the party with superior expertise under the assumption that pre-signing sales statements cannot create contractual liability.
-- **WHEN:** When negotiating a deal where you possess superior domain expertise, offer explicit reassurances, and the counterparty visibly relies on your statement.
-- **WHY:** Courts evaluate expertise, reliance, speaker reassurances, and trade norms to elevate pre-contractual representations into binding contract terms—exposing the speaker to full breach-of-contract remedies even if they viewed the remarks as informal negotiation talk.
-- **PROOF:** Common law test for incorporation of pre-contractual representations (relative expertise, counterparty reliance, speaker reassurances, and trade custom), triggering full breach-of-contract remedies. ([source](https://en.wikipedia.org/wiki/Misrepresentation))
-
-### `LAW-014` — corporate_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on business judgment rule deference or non-price corporate-preservation defenses once a company's sale or break-up is inevitable.
-- **WHEN:** A Delaware corporation enters Revlon territory ("in play") where a sale or break-up is inevitable.
-- **WHY:** The board's fiduciary duty narrows from defending the corporate entity to maximizing immediate stockholder value; courts replace deferential business judgment review with heightened reasonableness scrutiny strictly measured against securing the highest available sale price.
-- **PROOF:** Revlon, Inc. v. MacAndrews & Forbes Holdings, Inc., 506 A.2d 173 (Del. 1986), where the Delaware Supreme Court stripped business judgment deference and required boards to act solely as price-maximizing auctioneers. ([source](https://en.wikipedia.org/wiki/Revlon%2C_Inc._v._MacAndrews_%26_Forbes_Holdings%2C_Inc.))
-
-### `LAW-015` — corporate_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT explicitly declare or structure corporate operations to benefit employees or customers at the expense of shareholder returns without a rational link to benefiting the corporation as a whole.
-- **WHEN:** Operating a for-profit corporation (including Delaware-domiciled corporations) while holding large cash surpluses, even as president and majority stockholder.
-- **WHY:** Shareholder primacy binds directors; while the business judgment rule gives wide latitude when decisions plausibly benefit the corporation long-term, openly repudiating shareholder profit strips that rationale and invites judicial remedies favoring shareholders.
-- **PROOF:** Dodge v. Ford Motor Co., 204 Mich. 459, 170 N.W. 668 (1919), compelling Ford to prioritize shareholder interests despite $60M in surplus after Henry Ford publicly ended special dividends to cut Model T prices and raise wages. ([source](https://en.wikipedia.org/wiki/Dodge_v._Ford_Motor_Co.))
-
-### `LAW-017` — corporate_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER incorporate a wholly owned, one-person company to compete against a former employer as a workaround for a personal non-compete obligation.
-- **WHEN:** A former director or employee bound by an active personal covenant not to compete sets up and wholly controls a new corporate entity in the same line of business.
-- **WHY:** Although a corporation is ordinarily a separate legal person, courts pierce the corporate veil when a single-owner entity acts as a "sham" or "cover," attributing the corporation's competitive acts directly to the controlling individual as a personal breach.
-- **PROOF:** Common-law veil-piercing precedent cited in corporate personhood doctrine, treating one-person competitive entities formed by departing bound directors as shams. ([source](https://en.wikipedia.org/wiki/Piercing_the_corporate_veil))
-
 ## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `LAW-059` — non-compete (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
@@ -1416,6 +1368,12 @@
 - **WHEN:** When submitting Plan S / cOAlition S-funded manuscripts to subscription or hybrid academic journals using standard copyright transfer agreements
 - **WHY:** Applying a non-negotiable CC BY license to the Author Accepted Manuscript at submission directly contradicts exclusive copyright-transfer clauses presented after peer review, triggering desk rejections, forced APC payments, or legal contract deadlocks.
 - **PROOF:** cOAlition S Plan S Rights Retention Strategy (RRS) compliance framework documenting direct contractual conflicts and publisher submission rejections when pre-applied CC BY Author Accepted Manuscript licenses collide with exclusive copyright transfers. ([source](https://coalition-s.org/opinion-rights-retention-strategy/))
+
+### `LAW-308` — financial_wire_interfaces (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume erroneous multi-hundred-million-dollar UI miswires are automatically recoverable under restitution law if recipients hold a bona fide debt and lack obvious red-flag notice
+- **WHEN:** Designing payment-processing controls and legal risk models for syndicated loans, escrow disbursements, or B2B settlements
+- **WHY:** Under New York's discharge-for-value doctrine, an interface error that pays an exact bona fide debt can legally transfer title to the creditor unless clear red flags establish constructive notice, turning a UX flaw into multi-year $500M balance-sheet exposure.
+- **PROOF:** In re Citibank August 11, 2020 Wire Transfers (SDNY 2021) & Second Circuit reversal (Sept 2022, Loeb & Loeb Oct 2022): SDNY initially held under New York's 'discharge-for-value' rule that 10 Revlon lenders could keep ~$500M of Citibank's mistaken wire because Revlon owed that exact principal to the penny; Citibank only recovered the ~$500M on appeal after two years of litigation because the Second Circuit found external 'red flags' put lenders on inquiry notice. ([source](https://www.loeb.com/en/insights/publications/2022/10/second-circuit-reverses-ruling-500-million-wire-transfer-paying-off-revlon-loan-returned))
 
 ### `LAW-047` — contract_formation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT attempt to bind retail buyers to arbitration or litigation waivers via post-purchase text messages or unilateral after-the-fact notices.
@@ -1632,12 +1590,6 @@
 - **WHEN:** Evaluating or cross-examining on surveillance video offered to establish identity or actions in litigation or criminal defense.
 - **WHY:** Low frame rates (e.g., one still every 3–5 seconds), low-resolution non-HD sensors, monochrome output, and rain leave critical gaps between frames and blur facial/body features, making positive identification vulnerable to systematic dismantling on cross-examination.
 - **PROOF:** BlackBeltBarrister contrasts modern 4K phone cameras with real-world CCTV evidence that frequently consists of small 12-inch pixelated black-and-white monitors capturing one still frame every 3 to 5 seconds in poor weather, missing the exact moment in question. ([source](https://www.youtube.com/watch?v=wsqQkLfGvXo))
-
-### `LAW-048` — contract_risk_allocation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT grant a contractual indemnity without expressly defining the triggering events and capping maximum financial compensation.
-- **WHEN:** When agreeing as an indemnitor (or principal indemnifying an agent) to hold another party harmless against third-party or operational losses.
-- **WHY:** Even when triggering events are specified by contract, the actions required to compensate the indemnitee's resulting losses are largely unpredictable; omitting an express liability cap exposes the indemnitor to open-ended financial loss.
-- **PROOF:** Contract law indemnity structure contrasting indemnities with guarantees, noting remedial compensation actions are largely unpredictable and require express maximum limits. ([source](https://en.wikipedia.org/wiki/Indemnity))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

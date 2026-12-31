@@ -1,9 +1,9 @@
-# Nutrition & Drug Interactions (`84` distilled walls · `8` Diamond S3)
+# Nutrition & Drug Interactions (`70` distilled walls · `10` Diamond S3)
 
 > Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `NUTR-050` — topical_miconazole_warfarin_cyp2c9 (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER prescribe oromucosal or topical miconazole for oral candidiasis to patients stabilized on warfarin without discontinuing or preemptively reducing warfarin and monitoring INR closely.
@@ -41,11 +41,23 @@
 - **WHY:** Once GFR collapses and gut mucosal barrier integrity fails, exogenous mineral loads from daily multivitamins cannot be cleared renally while ACE inhibition blocks aldosterone-mediated potassium excretion, driving simultaneous fatal hyperkalemia and hypermagnesemia.
 - **PROOF:** FAERS #10071712: Concurrent multivitamin intake with benazepril HCl, hydralazine, amlodipine, aspirin, and Prolia during ischemic colitis and acute renal failure produced dual fatal electrolyte toxicity (hyperkalemia and hypermagnesemia). ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10071712))
 
-### `NUTR-023` — micronutrient_toxicity (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use serum retinol concentration to rule out Hypervitaminosis A.
-- **WHEN:** When diagnosing suspected vitamin A toxicity following high-dose liver, supplement, or prescription retinoid intake.
-- **WHY:** Serum retinol is insensitive to toxic total body levels of preformed vitamin A, yielding false-negative exclusions while altered bone metabolism and disrupted metabolism of other fat-soluble vitamins continue.
-- **PROOF:** Hypervitaminosis A serum retinol diagnostic insensitivity ([source](https://en.wikipedia.org/wiki/Hypervitaminosis_A))
+### `NUTR-139` — electrolyte_refeeding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER clear a starved or chronically malnourished patient for full caloric refeeding based on normal baseline serum phosphate or potassium
+- **WHEN:** When initiating oral, enteral, or parenteral nutrition after >5-10 days of starvation, anorexia, or severe weight loss
+- **WHY:** Normal baseline serum electrolytes falsely mask profound total-body intracellular depletion; carbohydrate-triggered insulin surges drive phosphate, potassium, and magnesium into cells alongside sodium/water retention, precipitating fatal arrhythmias, ATP/2,3-DPG depletion, and acute heart/respiratory failure.
+- **PROOF:** Mehanna et al., BMJ / PMC2654033 and ASPEN Consensus Recommendations (da Silva et al., Nutr Clin Pract 2020; PMID 32115791): intracellular phosphate, potassium, and magnesium are severely depleted during starvation while serum concentrations remain normal; refeeding drops electrolytes within 5 days, causing 34% ICU hypophosphatemia within mean 1.9 days and cardiac/respiratory arrest. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2654033/))
+
+### `NUTR-142` — herb_drug_pharmacokinetics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate short 3-to-4-day pharmacokinetic studies or St. John's wort tea safety to standardized extracts in transplant patients
+- **WHEN:** When evaluating drug-interaction risk of St. John's wort (Hypericum perforatum) with cyclosporine or tacrolimus
+- **WHY:** Hyperforin activates nuclear PXR to transcriptionally upregulate hepatic and intestinal CYP3A4 and P-glycoprotein over a 10-to-14-day lag; short trials miss the delayed >50% immunosuppressant drop that triggers irreversible allograft rejection.
+- **PROOF:** Tacrolimus interaction review (PMC9611668) & Ruschitzka/Barone case (PMID 10981246): 3-4 days of 900 mg/day SJW showed no CYP3A4 effect, whereas 14 days at 600 mg/day cut tacrolimus AUC by 57.8%; 4-8 weeks of SJW caused subtherapeutic cyclosporine, kidney-pancreas rejection, and permanent return to dialysis. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9611668/))
+
+### `NUTR-144` — food_drug_interactions (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER advise separating grapefruit juice consumption from oral CYP3A4-substrate medications by a few hours to avoid toxicity
+- **WHEN:** When patients taking felodipine, simvastatin, lovastatin, or tacrolimus consume grapefruit at breakfast and take pills later
+- **WHY:** Grapefruit furanocoumarins cause mechanism-based irreversible degradation of intestinal enterocyte CYP3A4 without triggering compensatory gene transcription, so morning juice maintains presystemic drug-exposure spikes for 24 to 72+ hours regardless of dose timing.
+- **PROOF:** Lown et al., J Clin Invest 1997 (PMID 9153299) & Bailey/PMC2147024: grapefruit juice cuts small-bowel enterocyte CYP3A4 protein by 47% within 4 hours and 62% over 6 days with zero mRNA upregulation; 30% inhibition remains at 24 hours and full recovery takes 3-7 days of de novo protein synthesis. ([source](https://pubmed.ncbi.nlm.nih.gov/9153299/))
 
 ### `NUTR-047` — pgp_inhibitor_dabigatran_hemorrhage (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER co-administer full-dose dabigatran (Pradaxa) with the P-gp inhibitor amiodarone (Cordarone) in octogenarians without dose reduction or alternative anticoagulation.
@@ -323,109 +335,25 @@
 - **WHY:** Energy deficit combined with adequate protein and high fiber drives weight loss and downstream improvements in inflammatory markers (oxLDL, CRP, TNF-alpha, IL-6) and insulin sensitivity directly; postponing energy control to chase unvalidated pre-deficit 'fixes' stalls fat loss and wastes client resources.
 - **PROOF:** Dr. Layne Norton (Biolayne) critique of inflammation/microbiota-first claims alongside PREVENTOMICS trial results showing ~2 kg fat loss and simultaneous inflammatory/metabolic biomarker improvements across both control and stratified groups. ([source](https://www.youtube.com/watch?v=-sARgu_EoGU))
 
-### `NUTR-002` — cardiac_electrophysiology_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rule out hyperkalemia (> 5.5 mmol/L) solely because the patient is asymptomatic or displays a normal electrocardiogram (ECG).
-- **WHEN:** Suspected elevated serum potassium (> 5.5 mmol/L) in hospitalized patients (1–2.5% incidence) or individuals with renal failure, hypoaldosteronism, or rhabdomyolysis.
-- **WHY:** Hyperkalemia is typically asymptomatic even in moderate (6.0–6.5 mmol/L) or severe (> 6.5 mmol/L) ranges, and the predictive measurement properties of ECG changes are unknown, so a clean ECG misses lethal cardiac arrest risk.
-- **PROOF:** Silent hyperkalemia and unvalidated ECG screening sensitivity culminating in sudden cardiac arrhythmia and cardiac arrest. ([source](https://en.wikipedia.org/wiki/Hyperkalemia))
+### `NUTR-133` — supplement_hepatotoxicity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate culinary turmeric safety to commercial turmeric supplements co-formulated with black-pepper piperine
+- **WHEN:** When evaluating or formulating oral curcumin/turmeric supplements containing absorption enhancers such as piperine
+- **WHY:** Unenhanced oral curcumin is poorly absorbed and generally safe up to 6 g/day, but adding just 20 mg of piperine inhibits glucuronidation and increases systemic bioavailability 20-fold, converting a benign spice into an immune-mediated hepatotoxin capable of fatal acute liver failure.
+- **PROOF:** U.S. DILIN 10-case turmeric DILI series (Halegoua-DeMarzio et al., Am J Med 2023; PMC9892270): 5/10 hospitalized, 1 died of acute liver failure, 3/7 tested products contained piperine; cites Shoba showing 20 mg piperine boosts curcumin serum bioavailability 20-fold vs unenhanced 6 g/day oral safety. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9892270/))
 
-### `NUTR-003` — clinical_chemistry_preanalytical (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER escalate hyperkalemia treatment on a single elevated serum potassium result (> 5.5 mmol/L) without first excluding pseudohyperkalemia.
-- **WHEN:** Unexpected laboratory hyperkalemia (> 5.5 mmol/L) in a specimen exposed to mechanical trauma, delayed processing, or cellular fragility during/after phlebotomy.
-- **WHY:** Intracellular potassium released by lysed cells during or after blood collection falsely elevates measured serum K+, misleading clinicians into unnecessary aggressive potassium-lowering therapy.
-- **PROOF:** Pseudohyperkalemia caused by cellular breakdown during or after venipuncture blood sample collection. ([source](https://en.wikipedia.org/wiki/Hyperkalemia))
+### `NUTR-134` — supplement_hepatotoxicity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume green tea extract or turmeric hepatotoxicity is purely dose-dependent and safe at standard label doses
+- **WHEN:** When assessing acute hepatocellular injury risk from green tea extract (EGCG) or bioavailable turmeric supplements
+- **WHY:** Both unrelated botanicals trigger idiosyncratic, T-cell-mediated hepatocellular injury strongly restricted to carriers of the HLA-B*35:01 allele, causing severe hepatitis (35% severe, 8% liver transplant in GTE) at ordinary supplement doses rather than following predictable dose-response curves.
+- **PROOF:** U.S. DILIN cohort of 1,414 patients (Hoofnagle et al., Hepatology 2021; PMID 32892374) found HLA-B*35:01 in 72% (95% CI 58-87%) of 40 green tea DILI cases vs 11% controls; DILIN turmeric series (PMC9892270) found HLA-B*35:01 in 7/10 cases (allele freq 0.450 vs 0.056-0.069 controls). ([source](https://pubmed.ncbi.nlm.nih.gov/32892374/))
 
-### `NUTR-005` — drug_food_interactions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume consuming one whole grapefruit or 200 mL of grapefruit juice even 3 days before taking felodipine or labeled drugs is safe.
-- **WHEN:** Within at least 72 hours (3 days) prior to dosing medications carrying "Do not take with grapefruit" auxiliary warnings.
-- **WHY:** Non-flavonoid grapefruit components produce persistent drug-metabolism inhibition such that a single whole grapefruit or 200 mL glass of juice ingested three days earlier still precipitates drug overdose toxicity and correlates with increased all-cause mortality in frequent consumers.
-- **PROOF:** Grapefruit–felodipine overdose toxicity and 3-day persistence window ([source](https://en.wikipedia.org/wiki/Grapefruit%E2%80%93drug_interactions))
+### `NUTR-143` — fat_soluble_vitamin_toxicity (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rule out hypervitaminosis A cirrhosis on the basis of moderate daily doses or absence of supplement suspicion at initial intake interview
+- **WHEN:** When investigating unexplained cryptogenic cirrhosis, perisinusoidal fibrosis, or non-cirrhotic portal hypertension
+- **WHY:** Preformed retinol accumulates slowly in hepatic stellate (Ito) cells over years, activating fibrogenesis and portal hypertension at chronically ingested 25,000 IU/day doses while remaining clinically unsuspected in two-thirds of patients without biopsy fluorescence.
+- **PROOF:** Geubel et al., Gastroenterology 1991 (PMID 2019375): among 41 consecutive vitamin A hepatotoxicity cases (17 cirrhosis, 5 non-cirrhotic portal hypertension, 6 liver-related deaths), cause was suspected at initial interview in only 13 (32%), and cirrhosis occurred down to 25,000 IU/day for 6 years. ([source](https://pubmed.ncbi.nlm.nih.gov/2019375/))
 
-### `NUTR-006` — electrolyte_repletion_physiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat hypokalemia (< 3.5 mmol/L) with potassium repletion alone while neglecting concurrent hypomagnesemia.
-- **WHEN:** Hypokalemia (< 3.5 mmol/L or severe < 2.5 mmol/L) accompanied by magnesium depletion, diuretic (furosemide)/steroid use, vomiting, or diarrhea.
-- **WHY:** Hypomagnesemia is a direct cause of hypokalemia; omitting magnesium replacement leaves the underlying driver intact and maintains risk of bradyarrhythmia and cardiac arrest.
-- **PROOF:** Refractory hypokalemia driven by uncorrected hypomagnesemia, requiring co-administration of magnesium replacement. ([source](https://en.wikipedia.org/wiki/Hypokalemia))
-
-### `NUTR-008` — gastrointestinal_malabsorption (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on ordinary oral dietary vitamin B12 alone to maintain cobalamin levels in patients with pernicious anemia, gastrectomy, chronic pancreatitis, or intestinal parasites.
-- **WHEN:** Autoimmune gastritis (pernicious anemia), surgical removal of the stomach, chronic pancreatitis, or intestinal parasite infestation.
-- **WHY:** Structural or autoimmune loss of gastric/intestinal absorption mechanisms blocks uptake of food-bound vitamin B12, causing severe deficiency despite normal dietary intake.
-- **PROOF:** Malabsorption-driven vitamin B12 deficiency in autoimmune gastritis (pernicious anemia), stomach resection, chronic pancreatic inflammation, and parasitic infection. ([source](https://en.wikipedia.org/wiki/Vitamin_B12_deficiency))
-
-### `NUTR-009` — heavy_metal_toxicology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply the adult blood-lead upper limit (10 μg/dL) or adult gastrointestinal absorption assumptions when screening children.
-- **WHEN:** During pediatric blood-lead screening or environmental assessment of children exposed to lead paint, dust, toys, water, or soil.
-- **WHY:** Children absorb greater quantities of ingested lead than adults and ingest more via mouthing objects; applying the 10 μg/dL adult threshold misses toxic exposure above the 3.5 μg/dL CDC pediatric limit, risking permanent neurological injury.
-- **PROOF:** Lead poisoning (plumbism/saturnism) CDC pediatric (3.5 μg/dL) vs. adult (10 μg/dL) blood-lead thresholds ([source](https://en.wikipedia.org/wiki/Lead_poisoning))
-
-### `NUTR-010` — heavy_metal_toxicology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat blood, urine, or hair mercury levels as accurate measures of total body mercury burden.
-- **WHEN:** When evaluating suspected elemental, vapor, inorganic salt, or organic methylmercury toxicity.
-- **WHY:** Mercury concentrations in blood, urine, and hair relate poorly to the total quantity stored in the body, risking underestimation of ongoing renal and irreversible neurological damage.
-- **PROOF:** Mercury poisoning blood/urine/hair biomarker-to-body-burden mismatch ([source](https://en.wikipedia.org/wiki/Mercury_poisoning))
-
-### `NUTR-012` — heavy_metal_toxicology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT delay DMSA or DMPS chelation beyond a few hours in acute inorganic mercury salt poisoning, and DO NOT assume chelation works for chronic long-term mercury exposure.
-- **WHEN:** When managing acute inorganic mercury salt ingestion versus long-term low-dose methylmercury exposure.
-- **WHY:** Chelation with DMSA or DMPS improves outcomes only when administered within a few hours of acute inorganic salt exposure, whereas chelation in chronic exposure has unclear benefit and cannot reverse established neurological injury.
-- **PROOF:** Acute inorganic mercury salt DMSA/DMPS time-window vs. chronic mercury chelation uncertainty ([source](https://en.wikipedia.org/wiki/Mercury_poisoning))
-
-### `NUTR-013` — hematology_neuro_nutrition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER defer vitamin B12 testing or treatment on the assumption that mild, absent, or multi-year delayed symptoms indicate benign cobalamin status.
-- **WHEN:** Patients with unexplained hematological or neurological signs (numbness, tingling, tinnitus, fatigue, mouth ulcers, pallor) or long-term risk factors.
-- **WHY:** Large hepatic/body B12 stores and slow turnover delay clinical onset for years, masking progressive deficiency until bone-marrow suppression, cardiac impairment, and permanent central/peripheral neurological damage occur.
-- **PROOF:** Irreversible neurological sequelae (sensory loss, abnormal reflexes, gait failure, vision/memory loss, psychosis), bone-marrow suppression, and reduced heart function in untreated vitamin B12 deficiency. ([source](https://en.wikipedia.org/wiki/Vitamin_B12_deficiency))
-
-### `NUTR-014` — hepatic_toxicology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT withhold Rumack-Matthew blood-level plotting or acetylcysteine based on mild symptoms in the first 24 hours or an asymptomatic interval on days 2–3 after paracetamol overdose.
-- **WHEN:** During the first 72 hours post-overdose of paracetamol (acetaminophen), especially in patients with alcoholism, malnutrition, or concurrent hepatotoxic medications.
-- **WHY:** Hepatocellular necrosis is driven silently by the metabolite NAPQI depleting liver glutathione before jaundice, coagulopathy, hypoglycemia, lactic acidosis, and confusion emerge; withholding early acetylcysteine leads to liver failure and death 4–18 days later.
-- **PROOF:** Paracetamol (acetaminophen) poisoning latent phase, NAPQI glutathione depletion, and Rumack-Matthew nomogram ([source](https://en.wikipedia.org/wiki/Paracetamol_poisoning))
-
-### `NUTR-017` — infectious_gut_pathology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT retest stool for Clostridioides difficile after antimicrobial treatment once symptoms have resolved.
-- **WHEN:** After metronidazole, vancomycin, or fidaxomicin therapy for CDI when diarrhea and abdominal symptoms have resolved.
-- **WHY:** Patients frequently remain asymptomatically colonized after clinical resolution, so positive follow-up DNA/toxin or culture tests reflect harmless colonization rather than active infection.
-- **PROOF:** Clostridioides difficile asymptomatic colonization vs. symptomatic CDI distinction ([source](https://en.wikipedia.org/wiki/Clostridioides_difficile_infection))
-
-### `NUTR-020` — maternal_infant_micronutrition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow vegan mothers to exclusively breastfeed infants without ensuring adequate maternal and infant vitamin B12 supplementation.
-- **WHEN:** Exclusive breastfeeding by mothers following a vegan or animal-product-free diet.
-- **WHY:** Inadequate maternal dietary cobalamin depletes breastmilk B12 supply, causing undetected infantile deficiency that impairs somatic growth, neurodevelopment, and motor function.
-- **PROOF:** Infantile vitamin B12 deficiency syndrome (poor growth, developmental delay, and movement difficulties) in exclusively breastfed infants of vegan mothers. ([source](https://en.wikipedia.org/wiki/Vitamin_B12_deficiency))
-
-### `NUTR-021` — metabolic_refeeding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT reintroduce large amounts of food or liquid nutrition supplements during the first 4 to 7 days after starvation or severe malnutrition.
-- **WHEN:** During the initial 4–7 days of nutritional reinstitution in starved, severely malnourished, or severely ill metabolically stressed patients.
-- **WHY:** Rapid substrate influx drives intracellular glycogen, fat, and protein synthesis that sharply depletes serum potassium, magnesium, and phosphate, triggering potentially fatal cardiac, pulmonary, neurologic, neuromuscular, and hematologic complications.
-- **PROOF:** Refeeding syndrome (RFS) hypokalemia, hypomagnesemia, and hypophosphatemia cascade ([source](https://en.wikipedia.org/wiki/Refeeding_syndrome))
-
-### `NUTR-026` — mineral_overload_pathology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT wait for the classic triad of liver cirrhosis, secondary diabetes mellitus, and bronze skin before evaluating for iron overload.
-- **WHEN:** In patients presenting only with non-specific chronic malaise, arthralgia, or hepatomegaly, or with hereditary haemochromatosis, aceruloplasminemia, or repeated transfusions.
-- **WHY:** Excess intracellular iron catalyzes free-radical generation via the Fenton reaction, progressively injuring the liver, pancreas, skin, heart, and joints long before late-stage bronze skin, cirrhosis, and secondary diabetes appear.
-- **PROOF:** Iron overload (hereditary haemochromatosis / transfusional iron overload) Fenton-reaction oxidative injury ([source](https://en.wikipedia.org/wiki/Iron_overload))
-
-### `NUTR-029` — serotonergic_pharmacology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT wait for a confirmatory laboratory test before stopping offending serotonergic drugs and starting cooling, benzodiazepines, or cyproheptadine in suspected Serotonin Syndrome.
-- **WHEN:** In agitated, tremulous, hyperreflexic, or hyperthermic patients with recent serotonergic drug exposure after ruling out NMS, malignant hyperthermia, anticholinergic toxicity, heat stroke, and meningitis.
-- **WHY:** No laboratory test can confirm serotonin syndrome; delaying drug discontinuation and active cooling while awaiting lab confirmation allows progression to lethal >41.1 °C hyperthermia, seizures, and rhabdomyolysis.
-- **PROOF:** Serotonin syndrome clinical diagnosis without confirmatory laboratory tests ([source](https://en.wikipedia.org/wiki/Serotonin_syndrome))
-
-### `NUTR-016` — infectious_gut_pathology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT rely on alcohol-based hand sanitizer for hand hygiene when managing or exposed to Clostridioides difficile.
-- **WHEN:** In hospital or caregiving environments with fecal contamination or active C. difficile-associated watery diarrhea.
-- **WHY:** C. difficile spreads via resilient fecal bacterial spores that alcohol-based sanitizers fail to inactivate, enabling healthcare-worker hands and surfaces to transmit spores and cause pseudomembranous colitis, toxic megacolon, colonic perforation, and sepsis.
-- **PROOF:** Clostridioides difficile infection (CDI) fecal-spore hospital transmission dynamics ([source](https://en.wikipedia.org/wiki/Clostridioides_difficile_infection))
-
-### `NUTR-018` — intravenous_electrolyte_therapy (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER infuse intravenous potassium faster than 20 mmol/hour when treating hypokalemia (< 3.5 mmol/L), and NEVER administer high-concentration solutions (> 40 mmol/L) through a peripheral vein instead of a central venous catheter.
-- **WHEN:** Intravenous potassium repletion for symptomatic, ECG-abnormal, or severe (< 2.5 mmol/L) hypokalemia caused by vomiting, diarrhea, furosemide, steroids, or dialysis.
-- **WHY:** Exceeding safe infusion rates (> 20 mmol/hour) or infusing concentrated K+ (> 40 mmol/L) outside central venous access risks acute extracellular potassium spikes, severe cardiac rhythm disturbances, and cardiac arrest.
-- **PROOF:** Standard clinical IV potassium replacement ceilings (< 20 mmol/hour rate; central venous catheter requirement for > 40 mmol/L) in hospitalized hypokalemia (~20% admission prevalence). ([source](https://en.wikipedia.org/wiki/Hypokalemia))
-
-## Tier A — Empirical Failure Modes & Postmortems (13)
+## Tier A — Empirical Failure Modes & Postmortems (10)
 
 ### `NUTR-132` — longevity_epidemiology_interpretation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT cite single-site primate caloric-restriction longevity trials as unconditional proof without accounting for site and control-diet confounders.
@@ -451,64 +379,52 @@
 - **WHY:** While a caloric deficit is still required to restore energy balance, Attia observes that profoundly insulin-resistant patients tend to respond worse to straight caloric restriction or fat restriction and achieve better total-intake reduction when using carbohydrate restriction as the primary lever.
 - **PROOF:** Peter Attia MD clinical observation contrasting carbohydrate restriction against straight caloric restriction or fat restriction in profoundly insulin-resistant patients. ([source](https://www.youtube.com/watch?v=lImvn5_Bzpg))
 
-### `NUTR-033` — body_composition_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on declining or low Body Mass Index (BMI) alone to assume low body fat or rule out sarcopenic muscle degeneration in aging adults.
-- **WHEN:** When evaluating aging or immobilized populations where anterior thigh and abdominal muscles degrade first.
-- **WHY:** Loss of skeletal muscle mass pulls BMI downward even as bioelectrical impedance analysis (BIA) shows body-fat proportion rising, masking sarcopenia-driven frailty, falls, fractures, and disability.
-- **PROOF:** Sarcopenia (ICD-10-CM M62.84) BMI-decrease vs. BIA body-fat-rise divergence ([source](https://en.wikipedia.org/wiki/Sarcopenia))
+### `NUTR-136` — supplement_hepatotoxicity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER equate traditional Pacific aqueous kava infusions with Western commercial acetone or ethanol kava extracts
+- **WHEN:** When evaluating safety of commercial kava (Piper methysticum) dietary supplements using traditional ethnobotanical history
+- **WHY:** Organic-solvent extraction concentrates lipophilic kavalactones and flavokawains while stripping co-extracted glutathione that neutralizes reactive o-quinone metabolites, and western products contaminated with stem/leaf pipermethystine or used by CYP2D6 poor metabolizers precipitate acute hepatic necrosis requiring transplantation.
+- **PROOF:** Pantano et al., Molecules 2016 (PMC4849036): aqueous preparations maintain a ~1:1 glutathione-to-kavalactone protective ratio, whereas organic-solvent extracts are GSH-depleted and concentrate flavokawain B/kavalactones; leaf-alkaloid pipermethystine (100 uM) caused 90% HepG2 loss in 24h, and Caucasian CYP2D6 poor-metabolizer prevalence is 12-21% vs 1% in Pacific Islanders. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4849036/))
 
-### `NUTR-034` — drug_food_interactions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT substitute other citrus fruits assuming they lack grapefruit-like drug interactions.
-- **WHEN:** When selecting non-grapefruit citrus fruits or juices while taking medications bearing grapefruit-interaction warnings.
-- **WHY:** Similar adverse drug-interaction effects occur with certain other citrus fruits whose relative risks have not been systematically studied, exposing patients to unquantified overdose toxicity.
-- **PROOF:** Uncharacterized cross-citrus drug interaction risk in grapefruit-sensitive regimens ([source](https://en.wikipedia.org/wiki/Grapefruit%E2%80%93drug_interactions))
+### `NUTR-141` — electrolyte_refeeding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use ASPEN's 10% relative electrolyte-drop threshold alone as a diagnostic trigger for lethal refeeding syndrome without clinical stratification
+- **WHEN:** When designing automated EMR refeeding-syndrome alerts or interpreting relative electrolyte-decline criteria in enterally fed adults
+- **WHY:** Relative percentage drops as small as 10% occur in 90% of routine enteral-feeding hospitalizations due to lab draw timing and regression from high-normal baselines, causing severe alert fatigue while failing to isolate organ dysfunction or mortality risk.
+- **PROOF:** Retrospective cohort of 3,854 enterally fed adults (PMC9464262): 90% (3,480/3,854) met the >=10% ASPEN mild RFS threshold and had lower 30-day mortality than non-RFS patients (18% vs 24%, p<0.01); high pre-feeding serum phosphorus paradoxically yielded >6-fold higher odds of >=50% relative drop. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9464262/))
 
-### `NUTR-036` — drug_nutrient_malabsorption (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT maintain patients on long-term proton pump inhibitors (PPIs), H2-receptor blockers, or metformin without monitoring for vitamin B12 deficiency.
-- **WHEN:** Chronic pharmacotherapy with proton pump inhibitors, H2-receptor antagonists, or metformin, especially in elderly patients.
-- **WHY:** These drugs induce intestinal vitamin B12 malabsorption, progressively exhausting slow-turnover body stores over years and precipitating anemia, neuropathy, or neuropsychiatric decline.
-- **PROOF:** Drug-induced cobalamin malabsorption caused by chronic PPI, H2-blocker, and metformin therapy. ([source](https://en.wikipedia.org/wiki/Vitamin_B12_deficiency))
+### `NUTR-135` — herb_drug_pharmacokinetics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER allow heavy culinary turmeric dosing in transplant recipients stabilized on CYP3A4/P-gp-cleared calcineurin inhibitors
+- **WHEN:** When managing solid-organ transplant recipients on tacrolimus who use whole spices rather than commercial supplement pills
+- **WHY:** Even without piperine pills, high culinary turmeric intake inhibits intestinal CYP3A4 and P-glycoprotein first-pass clearance, multiplying systemic tacrolimus exposure three-fold and precipitating acute calcineurin-inhibitor nephrotoxicity.
+- **PROOF:** Review of tacrolimus interactions (PMC9611668) citing Nayeri et al.: a transplant patient adding >15 spoons/day of culinary turmeric to meals developed a 3-fold surge in blood tacrolimus concentrations and acute calcineurin-inhibitor nephrotoxicity. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9611668/))
 
-### `NUTR-037` — endocrine_bone_prevention (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT delay bone-density monitoring and preventive action until after menopause is established.
-- **WHEN:** Women entering the ~2-year window preceding final menopause.
-- **WHY:** Declining estrogen triggers accelerated bone resorption starting ~2 years before menopause, causing women to lose roughly 10% of their bone density during that narrow premenopausal window.
-- **PROOF:** Accelerated perimenopausal bone-density loss (~10% loss starting ~2 years before menopause). ([source](https://en.wikipedia.org/wiki/Osteoporosis))
+### `NUTR-137` — supplement_hepatotoxicity (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER co-administer acetaminophen (paracetamol) with kava extracts in patients with marginal hepatic glutathione reserves
+- **WHEN:** When patients consuming kava-containing anxiolytic supplements take over-the-counter analgesics
+- **WHY:** Reactive kavalactone electrophiles (such as 11,12-dihydroxykavain-o-quinone) consume hepatic glutathione via the same detoxification pathway as acetaminophen's NAPQI metabolite, producing synergistic 100% hepatocyte collapse and mitochondrial failure.
+- **PROOF:** Yang et al. cited in Pantano et al. (PMC4849036): in rat primary hepatocytes, kava alone reduced viability by 30% and acetaminophen alone by 50%, whereas co-treatment produced 100% cell vitality loss with synergistic GSH depletion, mitochondrial membrane collapse, and elevated ROS. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4849036/))
 
-### `NUTR-039` — glucose_insulin_endocrinology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat sustained hyperinsulinemia as harmless compensation or assume routine clinical workups test directly for insulin resistance.
-- **WHEN:** Chronic hyperinsulinemia in states of obesity, sedentary lifestyle, or metabolic syndrome managed in standard outpatient care.
-- **WHY:** Persistent hyperinsulinemia induces insulin-sensitive tissues to downregulate insulin receptors so normal insulin amounts fail to transport blood glucose into cells—driving prediabetes and type 2 diabetes while gold-standard clamp/suppression/fasting-insulin tests are rarely run clinically.
-- **PROOF:** Hyperinsulinemia-induced insulin receptor downregulation and underutilization of diagnostic clamps/fasting-insulin tests in clinical practice. ([source](https://en.wikipedia.org/wiki/Insulin_resistance))
+### `NUTR-140` — electrolyte_refeeding (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER attempt to correct refeeding hypokalemia with potassium repletion alone without concurrent magnesium replacement
+- **WHEN:** When managing refractory hypokalemia and cardiac arrhythmia risk during refeeding syndrome resuscitation
+- **WHY:** Intracellular magnesium deficiency impairs Na-K-ATPase pump activity and promotes renal potassium wasting, making isolated potassium infusions biochemically futile and leaving myocardial membrane potentials unstable.
+- **PROOF:** Mehanna et al. (PMC2654033): magnesium is an obligate cofactor for Na-K-ATPase and intracellular potassium retention; replacing potassium alone fails to correct serum potassium deficits until concurrent hypomagnesemia is corrected. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2654033/))
 
-### `NUTR-040` — glycemic_metabolism (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use a food's Glycemic Index (GI) table value to predict an individual person's postprandial blood glucose response.
-- **WHEN:** When forecasting a specific individual's 2-hour blood glucose excursion from population GI rankings.
-- **WHY:** GI only reflects population-averaged insulin response burden per available carbohydrate; individual glycemic responses vary greatly and shift with carbohydrate entrapment, fat, protein, fiber, moisture, organic acids (citric/acetic), and cooking method.
-- **PROOF:** Glycemic index (GI) inter-individual postprandial glycemic response variance ([source](https://en.wikipedia.org/wiki/Glycemic_index))
+### `NUTR-145` — food_drug_interactions (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER restrict transplant patients exclusively from grapefruit while permitting pomelo, heavy clementine intake, or pomegranate concentrates
+- **WHEN:** When drafting dietary restriction lists for transplant recipients receiving oral tacrolimus
+- **WHY:** Related citrus species (pomelo) contain identical 6',7'-dihydroxybergamottin furanocoumarins, while furanocoumarin-free clementines and quercetin-rich pomegranate concentrates independently inhibit intestinal CYP3A4 enough to double tacrolimus levels.
+- **PROOF:** PMC9611668: 100 g of pomelo eaten the previous day elevated tacrolimus via 6',7'-DHB; >1 kg/day of furanocoumarin-free clementines caused de-challenge/re-challenge-verified tacrolimus elevation; and 1-2 pomegranate-concentrate popsicles/day doubled blood tacrolimus concentrations. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9611668/))
 
-### `NUTR-041` — glycemic_metabolism (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT evaluate a food's metabolic glucose impact from its Glycemic Index (GI) score without multiplying by actual serving available carbohydrate (Glycemic Load).
-- **WHEN:** When comparing real-world portions across low-GI (≤55), mid-GI (56–69), and high-GI (≥70) foods.
-- **WHY:** GI normalizes only against available carbohydrate (total carbohydrate minus fiber) relative to pure glucose (100), misrepresenting the actual postprandial glycemic load unless scaled by the carbohydrate mass actually consumed in the serving.
-- **PROOF:** Glycemic index (GI) vs. Glycemic load (GL) serving-carbohydrate adjustment ([source](https://en.wikipedia.org/wiki/Glycemic_index))
-
-### `NUTR-043` — hepatology_differential_diagnosis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT misclassify steatotic liver disease with both metabolic risk factors and elevated alcohol intake as pure MASLD or pure ALD, and DO NOT confirm MASLD by liver biopsy before excluding competing fatty-liver causes.
-- **WHEN:** Patients presenting with hepatic steatosis plus metabolic risk factors and concurrent increased alcohol consumption.
-- **WHY:** Failing to separate MetALD from MASLD and alcohol-predominant ALD obscures dual metabolic and alcoholic hepatotoxicity, while premature biopsy without excluding other causes risks misdiagnosis.
-- **PROOF:** Diagnostic differentiation of MetALD (metabolic dysfunction and alcohol-associated liver disease) from MASLD and alcohol-predominant ALD, and exclusion-first biopsy confirmation protocol. ([source](https://en.wikipedia.org/wiki/Metabolic_dysfunction%E2%80%93associated_steatotic_liver_disease))
-
-### `NUTR-038` — food_preparation_micronutrient_loss (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT rely exclusively on cooked foods to supply daily vitamin C in a minimal-produce diet.
-- **WHEN:** Marginal diets devoid of raw citrus fruit, raw vegetables, or oral ascorbic acid supplementation.
-- **WHY:** Cooking reduces residual vitamin C in foods, leaving humans—who lack endogenous ascorbic acid biosynthesis—vulnerable to subclinical depletion crossing the ~1-month scurvy threshold.
-- **PROOF:** Thermal degradation of residual ascorbic acid during cooking versus raw citrus, red peppers, broccoli, and tomatoes required to prevent scurvy. ([source](https://en.wikipedia.org/wiki/Scurvy))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `NUTR-123` — dietary_adherence_psychology (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume proprietary biomarker- or gene-guided diet algorithms are psychologically benign or improve dietary adherence over generic healthy eating guidance.
 - **WHEN:** When assigning clients or patients to highly prescriptive algorithm-generated personalized nutrition plans instead of simple whole-food guidelines.
 - **WHY:** In the PREVENTOMICS trial, the sole statistically significant difference across all measured endpoints was higher dietary disinhibition—the inclination to overeat or binge eat in response to dieting—undermining behavioral adherence without delivering any physiological benefit.
 - **PROOF:** Dr. Layne Norton (Biolayne) on the PREVENTOMICS 10-week RCT outcome showing that across dozens of anthropometric and blood biomarkers, the only statistically significant difference was a slightly higher dietary disinhibition score in the personalized group. ([source](https://www.youtube.com/watch?v=-sARgu_EoGU))
+
+### `NUTR-138` — herb_drug_pharmacokinetics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on prescription dose reduction when supratherapeutic CYP-substrate toxicity co-occurs with mild LFT elevation in a kratom user
+- **WHEN:** When a patient on tricyclic antidepressants or other CYP-cleared drugs presents with supratherapeutic levels and cholestatic/mixed enzymes
+- **WHY:** Kratom simultaneously inflicts direct herb-induced liver injury and inhibits hepatic CYP enzymes, so titrating down the prescription drug neither resolves the ongoing hepatocellular/cholestatic injury nor eliminates variable alkaloid inhibition without complete kratom cessation.
+- **PROOF:** 2026 Cureus case report (PMID 42051846): 45-year-old male taking 2 tbsp/day raw kratom leaf developed AST 33, ALT 70, ALP 136, GGT 141 U/L and toxic nortriptyline of 350 mcg/L; lowering nortriptyline partially reduced drug levels but LFTs remained elevated until kratom cessation normalized both within 3 weeks. ([source](https://pubmed.ncbi.nlm.nih.gov/42051846/))

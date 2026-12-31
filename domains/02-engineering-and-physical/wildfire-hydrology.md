@@ -1,9 +1,9 @@
-# Wildfire, Forestry & Hydrology (`77` distilled walls · `16` Diamond S3)
+# Wildfire, Forestry & Hydrology (`73` distilled walls · `19` Diamond S3)
 
 > Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (48)
 
 ### `HYDRO-048` — dam_covenants_and_indentures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat a historical dam-maintenance indenture as a personal obligation or extinguished by a prior owner's breach when acquiring dammed land.
@@ -53,23 +53,53 @@
 - **WHY:** The 10-year construction statute of repose does not apply to shield the original owner's pre-development site contamination from nuisance claims; even after plaintiffs settle with developers and negligence claims are dismissed on limitations grounds, nuisance causes of action against the original owner survive summary judgment.
 - **PROOF:** The Estuary Owners Assn. v. Shell Oil Co., No. A145516 (Cal. Ct. App. July 26, 2017): Court of Appeal held the trial court erred in applying the 10-year statute of repose to Shell Oil and reversed summary judgment as to the nuisance causes of action. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `HYDRO-118` — wui_conflagration_physics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume 80% to 90% completion of structural ember-hardening retrofits delivers 80% to 90% reduction in WUI structure ignition probability.
+- **WHEN:** When hardening WUI buildings against wind-driven firebrand showers by upgrading roofs and siding while leaving minor vents or gaps unaddressed.
+- **WHY:** Ember ignition behaves as a nonlinear weakest-link threshold: under saturated firebrand attack, a single unscreened vent, open eave, or debris trap admits embers straight into combustible attic or subfloor cavities, bypassing the hardened envelope and collapsing overall survivability.
+- **PROOF:** NIST TN 2205 / USFA HMM Technical Presentation (Maranghides et al., Apr 2022, Slides 65 & 68): Establishes the "80/20 Rule" showing 80% ember hardening yields nominally 20% ember-ignition protection and 90% hardening does not translate to 90% risk reduction; 100% compliance is required under high ember flux. ([source](https://www.nist.gov/system/files/documents/2022/06/28/HMM%2004052022%20USFA.pdf))
+
+### `HYDRO-122` — wui_conflagration_physics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER impose blanket residential irrigation bans in Very High Fire Hazard Severity Zones without mandating removal of high-hazard ornamentals like juniper.
+- **WHEN:** During extended regional droughts (>200 days without significant precipitation) in WUI intermix communities with ornamental landscaping.
+- **WHY:** Drought water restrictions collapse live fuel moisture in unwatered ornamental shrubs such as juniper near walls and eaves, converting suburban greenery into ultra-receptive ember wicks that ignite intense direct flame impingement on siding and subfloor vents.
+- **PROOF:** NIST TN 2135 (2021, Sections 13.1, 13.2 & 14.1, pp. 135-139, Table 35): After 200+ dry days and water limits, responders reported "100% ember ignitions" in desiccated ornamental fuels, and Table 35 recorded juniper directly igniting houses at 0-1.3 m (0-4 ft) on Skyway and Clark Rd. ([source](https://www.nist.gov/system/files/documents/2021/02/01/NIST%20TN%202135%20Report.pdf))
+
+### `HYDRO-123` — levee_geotechnical_piping (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT design cantilevered I-wall floodwalls with shallow sheet-pile cutoffs over permeable sand strata, or expect safety simply because surge stays below crest.
+- **WHEN:** When storm surge loads cantilevered concrete I-walls driven into marsh clays overlying buried Holocene sand channels.
+- **WHY:** Lateral water load deflects the I-wall inboard and opens an extensional crack at the outboard soil contact, letting full canal hydrostatic pressure drop down to the shallow sheet-pile tip, surge through underlying sand, trigger inboard sand boils/piping, and cause posthole toppling 2-3 ft below overtopping.
+- **PROOF:** UC Berkeley/ASCE/NSF Katrina Levee Report (Seed et al., Nov 2005, Sections 2.3.1-2.3.2, 8.1): At London Ave Canal (surge Elev. +11-12 ft, 2-3 ft below crest), sheet piles ending at -16 ft (North) and -26 ft (South) above -40 to -50 ft beach sand opened an 18-28 in outboard gap, leaned the east wall 5° with inboard sand boils/sinkholes, and breached both banks. ([source](https://newsarchive.berkeley.edu/news/media/releases/2005/11/leveereport_prelim.pdf))
+
+### `HYDRO-126` — aquifer_compaction_subsidence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume land subsidence ceases once groundwater pumping stops or hydraulic heads in sand aquifers stabilize above historical lows.
+- **WHEN:** In confined multi-aquifer basins containing thick low-permeability clay aquitards (e.g., Corcoran Clay) after head drops exceed preconsolidation stress.
+- **WHY:** Pore pressure drops instantaneously in permeable sand aquifers but drains vertically out of thick clay aquitards on a hydrodynamic lag scaling with specific storage times thickness squared over vertical hydraulic conductivity—driving irreversible "residual compaction" for decades or centuries after heads stabilize.
+- **PROOF:** USGS SIR 2018-5144 (Sneed, Brandt & Solt, 2018, pp. 1, 10) & USGS PP 437-H (Poland et al., 1975, p. H40): Between Los Banos and Mendota after surface imports cut pumping, >60% of 1963-66 subsidence was delayed residual compaction from earlier head drops; thick clay equilibration takes decades to centuries. ([source](https://pubs.usgs.gov/publication/sir20185144))
+
+### `HYDRO-127` — aquifer_compaction_subsidence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat slow initial lift decline in a clay-rich confined aquifer as sustainable yield, nor equate confined head drop to water-table drop.
+- **WHEN:** When deep wells draw confined artesian heads below historic preconsolidation lows while an overlying unconfined water table stays constant.
+- **WHY:** Up to 60% of extracted water can originate from one-time irreversible clay pore collapse ("water of compaction"), masking overdraft; unlike water-table drops that unload overburden weight, confined head drops leave total stress unchanged and transfer 100% of head loss into downward seepage drag on clay grains.
+- **PROOF:** USGS PP 437-H (Poland et al., 1975, Figs. 42, 44-45, pp. H40-H43): Subsidence-to-pumpage ratios exceeded 0.6 (>60% mined from clay compaction) in Los Banos-Kettleman City; 5,200 sq mi subsided (up to 28+ ft, 15.6M acre-ft lost—half of Lake Mead's initial capacity), permanently reducing storage and vertical leakage. ([source](https://pubs.usgs.gov/pp/0437h/report.pdf))
+
+### `HYDRO-130` — hydropower_cavitation_dead_pool (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route un-aerated steep spillway tunnels into horizontal diversion bends without air slots, nor tolerate millimeter-scale invert surface offsets.
+- **WHEN:** When high-head dams repurpose horizontal construction diversion tunnels into steep (55°) flood spillway chutes without aeration ramps.
+- **WHY:** High-velocity flow over a millimeter-scale irregularity drops local pressure below vapor pressure at the tunnel elbow, generating collapsing vapor bubbles that pulverize reinforced concrete and sandstone bedrock into multi-story craters capable of undermining the dam foundation.
+- **PROOF:** ASDSO Dam Failures Case Study (Glen Canyon Dam, 1983): USBR traced the cavitation trigger to a 6.5 mm high calcite deposit on the spillway invert; 20,000+ cfs flows excavated a 32-ft-deep, 40-ft-wide, 180-ft-long crater in the left elbow (3,000+ yd³ concrete repair), forcing air-slot retrofits before 1984 floods. ([source](https://damfailures.org/case-study/glen-canyon-dam-arizona-1983))
+
 ### `HYDRO-098` — negative_rigging_rope_handling (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER lock off or snub a negative-rigged tree top or heavy trunk chunk abruptly instead of letting the lowering line run smoothly.
 - **WHEN:** When negative-rigging a tree top or heavy trunk section through a block mounted on the same spar while spiked into the tree.
 - **WHY:** Halting the falling wood abruptly converts its momentum into an extreme shock load on the stem, whipping the spar violently, popping the climber's gaffs out of the wood, and slamming or spiking the climber into the trunk.
 - **PROOF:** Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') contrasting failed top/chunk drops—where locking off the line violently shakes the spar and knocks the climber's spikes out—with smooth run-off drops. ([source](https://www.youtube.com/watch?v=3Nkuv57jUBU))
 
-### `HYDRO-002` — aquifer_hydrogeology (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT manage long-term groundwater extraction using "safe yield" (long-term recharge rate alone) when surface-water systems depend on the aquifer; cap withdrawals at "sustainable yield" instead.
-- **WHEN:** Permitting indefinite groundwater withdrawals in basins where aquifer levels sustain streams, wetlands, or surface water hydrology.
-- **WHY:** Safe yield ignores surface-water depletion; pumping up to the long-term recharge rate can preserve gross aquifer balance while still inflicting negative hydrological impacts on connected surface water bodies, violating sustainable yield.
-- **PROOF:** Hydrogeological distinction between safe yield and sustainable yield in groundwater depletion management where recharge-only caps still cause negative surface-water impacts. ([source](https://en.wikipedia.org/wiki/Groundwater_depletion))
-
-### `HYDRO-027` — wildfire_suppression_tactics (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT keep fleeing uphill through unburned grass ahead of an overtaking flame front when an emergency escape fire ("the black") can be lit and entered.
-- **WHEN:** Imminent fire overrun on grassy slopes where foot retreat cannot reach a fuel-free rock ridge or barrier before impact.
-- **WHY:** Remaining in continuous unburned grass feeds the oncoming flame front directly over the crew, whereas burning out a fuel-depleted pocket and lying face down in the black removes local combustion fuel so the main flame front divides around the pocket.
-- **PROOF:** 1949 Mann Gulch fire: Foreman Wagner Dodge survived unharmed by lighting an emergency escape fire and lying face down in the black while the main fire split and passed around him, whereas crews fleeing uphill in unburned fuel were fatally burned (save two who reached a rock-ridge crack). ([source](https://en.wikipedia.org/wiki/Mann_Gulch_fire))
+### `HYDRO-115` — wildfire_entrapment_forensics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat a previously underburned Gambel oak or dense brush stand as a valid safety zone against a wind-driven blowup.
+- **WHEN:** When prior surface fires have consumed ground litter beneath live shrub or oak canopies on steep drainage slopes.
+- **WHY:** Removing surface litter creates a false appearance of burned-out "black," yet the desiccated aerial oak canopy retains ample fuel to sustain high-speed crown runs once pre-heated by a major upslope flaming front, burning even faster than unburned green brush.
+- **PROOF:** USDA Forest Service Res. Pap. RMRS-RP-9 (Butler et al., 1998, Table B-8 & Discussion Points): On the 1994 South Canyon Fire, the fire run through previously underburned Gambel oak between Middle Fatality Site and Zero Point traveled 240 ft in 30 s (8.0 ft/s)—faster than the 6.7 ft/s run through green oak. ([source](https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994))
 
 ### `HYDRO-012` — emergency_spillway_erosion_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT discharge an untested, unlined emergency overflow spillway directly onto a natural soil-and-vegetation hillside (especially upslope of critical infrastructure such as electrical transmission towers).
@@ -155,6 +185,48 @@
 - **WHY:** The standard CGL pollution exclusion bars coverage for property damage arising out of the discharge, dispersal, release, or escape of smoke, soot, waste materials, contaminants, or pollutants into or upon land or water; even if a trial court grants summary disposition for the insured, an appellate court reverses coverage under that exclusion.
 - **PROOF:** Traverse City Light & Power Board v. Home Insurance Co., 209 Mich. App. 112, 530 N.W.2d 150 (1995): Michigan Court of Appeals reversed the trial court's summary disposition order favoring the utility where the 1975-1981 CGL occurrence policies excluded property damage from discharging or releasing waste materials or pollutants into land or water. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `HYDRO-117` — fireline_human_factors (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate escape margins linearly from multi-day steady backing spread rates or deploy uncohesive crews (<6 weeks together) on complex flanks.
+- **WHEN:** When a multi-day wildfire exhibits steady, low-intensity downslope spread before an aligned wind, slope, and live-fuel transition.
+- **WHY:** Human linear intuition systematically underestimates exponential rate-of-spread jumps; under sudden stress, individual cognition regresses from ~7 variables to 1-2 habituated cues and uncohesive crews fragment rather than pool distributed situational factors.
+- **PROOF:** Putnam (1994, Storm King Analysis) & RMRS-RP-9 (1998, p. 51): South Canyon spread rate remained constant for 48+ h (127 acres) while burned area grew exponentially, then exploded to 2,115 acres in 4 hours; Driessen (1990) 12-year USFS study showed crews need ~6 weeks to reach accident-reducing cohesion. ([source](https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994))
+
+### `HYDRO-119` — wui_conflagration_physics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a canyon wildfire igniting 10+ km upwind poses less immediate danger to a WUI town than a fire starting near the town border.
+- **WHEN:** When wind-driven wildland fires ignite kilometers upwind of a WUI community while local surface winds inside town still feel calm.
+- **WHY:** Longer run distance lets the fire-front length (FFL) expand to match the entire community interface length (IL), lofting multi-kilometer spot fires that "backfill" inside town 30-40 min before front arrival and trap evacuees on multi-lane roads in multi-hour burnovers.
+- **PROOF:** NIST TN 2135 (2021, Camp Fire Report, pp. xviii, 117-128, 138-139, Fig. 57): Igniting 12 km from Paradise, the fire widened to a 5-mi front (FFL ≈ IL), threw 65 spot fires up to 3.4-7.4 km into town starting at 07:44, and triggered 19 road burnovers lasting up to 360 min on Skyway and 23 m-wide Clark Rd. ([source](https://www.nist.gov/system/files/documents/2021/02/01/NIST%20TN%202135%20Report.pdf))
+
+### `HYDRO-121` — wui_conflagration_physics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on 30-ft defensible space or exterior cladding alone when neighboring homes (<35 ft), sheds (<25 ft), or wood fences bridge adjacent lots.
+- **WHEN:** In moderate-to-high density WUI neighborhoods where primary homes sit within 35 ft of adjacent structures or have outbuildings/fences within 8-25 ft.
+- **WHY:** Fully involved residential structures emit up to 100 kW/m² radiant heat and oversized embers for tens of minutes, conducting heat right through hardened surface cladding into underlying framing assemblies unless the full assembly is rated or cross-parcel fuel agglomeration is broken.
+- **PROOF:** NIST TN 2135 (2021, Table 35, p. 133) & NIST TN 2205 / USFA HMM (2022, Slides 24, 41, 68-69): Sweetbriar Ln suffered radiative ignition from a neighbor at 11 m (35 ft); Dade Ct spread fence-to-eave at 1.8 m (6 ft) in 2 min; HMM Fig. 10 shows one fence ignition destroying 3 homes across 6 lots even if severed at one wall. ([source](https://www.nist.gov/system/files/documents/2022/06/28/HMM%2004052022%20USFA.pdf))
+
+### `HYDRO-124` — levee_geotechnical_piping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER dismiss 1-to-4-inch soft clay laminae interbedded inside peat foundations during levee stability and sheet-pile cutoff design.
+- **WHEN:** When flood-protection levees and shallow sheet-pile walls sit atop organic marsh/peat deposits with thin alluvial clay layers.
+- **WHY:** Even a centimeter-scale clay seam with ~200 lb/ft² undrained shear strength creates a weak horizontal slip surface beneath short sheet piles, allowing lateral hydrostatic force to push the entire intact landside levee block tens of feet into neighborhoods well below crest height.
+- **PROOF:** UC Berkeley/ASCE/NSF Katrina Levee Report (2005, Section 2.2): At the 17th St Canal east bank breach (water 3-5 ft below floodwall crest), field torvane testing on a 1-4 in soft clay layer inside peat measured ~200 lb/ft² undrained shear strength; a 465-ft breach occurred as the intact embankment slid ~45 ft laterally. ([source](https://newsarchive.berkeley.edu/news/media/releases/2005/11/leveereport_prelim.pdf))
+
+### `HYDRO-125` — levee_geotechnical_piping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER cap an emergency levee-breach closure berm with uncompacted, gap-graded sandy gravel lacking internal filter stability.
+- **WHEN:** During post-breach emergency levee reconstruction over porous sandbag and rock cores exposed to residual canal head.
+- **WHY:** Gap-graded gravel lacks intermediate particle sizes needed to arrest fine-grain migration, making the repair veneer internally unstable so seepage pipes through the fresh fill and opens crest sinkholes within days of emergency closure.
+- **PROOF:** UC Berkeley/ASCE/NSF Katrina Levee Report (2005, Sections 2.2 & 2.3.1): Emergency repair fill using locally available gap-graded sandy gravel at the 17th St Canal breach immediately developed four crest sinkholes with audible running water by Oct 4, 2005, requiring added inboard berms and -65 ft replacement sheet-pile cutoffs. ([source](https://newsarchive.berkeley.edu/news/media/releases/2005/11/leveereport_prelim.pdf))
+
+### `HYDRO-128` — aquifer_compaction_subsidence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER manage drought groundwater overdraft independently of gravity-fed surface aqueduct and flood-bypass elevations across subsiding valleys.
+- **WHEN:** During multi-year droughts when agricultural pumping lowers deep aquifer heads below historic lows near surface canals and flood channels.
+- **WHY:** Differential inelastic compaction warps gravity-canal slopes and reduces freeboard, physically throttling future wet-year surface-water deliveries—locking farms into even more groundwater pumping—while simultaneously crippling flood-bypass capacity and raising wet-year inundation damage.
+- **PROOF:** USGS SIR 2018-5144 (2018, pp. 47-48) & UC Davis California WaterBlog (Lund et al., Dec 2015): 2008-10 subsidence reached >=540 mm near El Nido, stripping freeboard and conveyance capacity on the California Aqueduct and Friant-Kern Canal even during wet 2017 deliveries and shrinking Chowchilla Bypass flood capacity. ([source](https://pubs.usgs.gov/publication/sir20185144))
+
+### `HYDRO-131` — postfire_debris_flows (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT apply unburned watershed rainfall thresholds to steep post-wildfire basins where ash and hydrophobic soil seals cap alluvial fans.
+- **WHEN:** When short-duration, high-intensity winter storm bursts strike steep, recently burned coastal or mountain canyons above urbanized alluvial fans.
+- **WHY:** Wildfire vaporizes litter organics that condense as a water-repellent subsurface layer while ash clogs topsoil pores and charred debris loses cohesion and friction angle, turning modest 5-minute rainfall bursts into instantaneous sheet runoff that bulks into concrete-dense boulder debris flows.
+- **PROOF:** USGS Pub 70203874 (Kean et al., 2019, Geosphere) & NASA Earth Observatory (2018): One month after the 2017 Thomas Fire, an intense burst (>0.5 in in 5 min) on Jan 9, 2018 above Montecito mobilized ~680,000 m³ of mud and >4 m boulders at up to 4 m/s (20 mph), killing 23, injuring 167+, and damaging 408 homes. ([source](https://pubs.usgs.gov/publication/70203874))
+
 ### `HYDRO-019` — spillway_chute_inspection_and_operation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT continue blind full-gate flood releases after spotting an unusual flow pattern mid-chute on a concrete spillway, and do NOT immediately resume full discharge after discovering chute damage without incremental gate testing.
 - **WHEN:** During active floodwater releases when anomalous surface flow appears partway down a concrete spillway chute while heavy storm inflow remains in the forecast.
@@ -197,91 +269,31 @@
 - **WHY:** Carrying tools and packs cuts uphill running speed against 10–18 mph flame runs; perpendicular shelter placement exposes the broad side to convective lift, and fusees carried inside a heated shelter auto-ignite and incinerate the occupant from within.
 - **PROOF:** South Canyon Fire Accident Investigation Report (Aug 1994, pp. 4, 29, 34) found retained packs and tools slowed uphill escape, two shelters placed perpendicular to the fire front were compromised by wind/heat, and a shelter deployed over packs with fusees ignited internally. ([source](https://npshistory.com/publications/fire/south-canyon-fire-investigation.pdf))
 
-### `HYDRO-003` — aquifer_hydrogeology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design extraction wells or surface-infiltration recharge programs for a confined aquifer as if it were an unconfined aquifer.
-- **WHEN:** Siting groundwater wells or artificial recharge basins across stratified subsurface formations.
-- **WHY:** Confined aquifers are sealed beneath an impermeable aquitard through which water cannot be extracted or recharged vertically from the surface, whereas unconfined aquifers lack an aquitard and behave like borrowed storage that depletes rapidly unless matched by direct natural or artificial recharge.
-- **PROOF:** Structural hydrogeological mechanics of aquitard-capped confined aquifers versus unconfined aquifers requiring matched natural or artificial recharge. ([source](https://en.wikipedia.org/wiki/Groundwater_depletion))
+### `HYDRO-113` — wildfire_entrapment_forensics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER abandon an established black safety zone to hike through unburned brush toward a distant ranch when convective cells are building nearby.
+- **WHEN:** When a hotshot or hand crew holds a cold burned ridge perimeter during afternoon thunderstorm buildup over complex canyon terrain.
+- **WHY:** Fading squall lines generate meso-gamma density currents and localized microburst downdrafts (45+ mph) that flip a flanking fire into a high-speed head fire within minutes, cutting off both forward escape and ridge retreat inside box canyons where dense chaparral burns above 2000°F, exceeding fire-shelter survivability.
+- **PROOF:** Yarnell Hill Fire SAIR (2013, pp. 1, 31-32): Granite Mountain IHC left the black after 1604 without notifying IC (30+ min radio gap); at 1630 thunderstorm outflows drove a 10-12 mph fire run that overran 19 firefighters 600 yards short of Boulder Springs Ranch at >2000°F with <2 min to deploy. ([source](https://lessonslearned-prod-media-bucket.s3.us-gov-west-1.amazonaws.com/s3fs-public/irdoc/Yarnell_Hill_Fire_Investigation_Report.pdf))
 
-### `HYDRO-004` — coastal_hydrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER pump freshwater from coastal wells faster than freshwater hydraulic head can oppose denser seawater below.
-- **WHEN:** Coastal freshwater aquifers hydraulically connected to seawater, especially under sea-level rise or hurricane storm surges.
-- **WHY:** Saline water has higher mineral content, making it denser with higher water pressure than freshwater; pumping drops the freshwater level and lowers its pressure, allowing denser saltwater to push inland beneath the freshwater lens.
-- **PROOF:** Coastal groundwater hydrology where extraction drawdown reduces freshwater pressure relative to higher-density saline water, causing inland saline encroachment into drinking-water aquifers. ([source](https://en.wikipedia.org/wiki/Saltwater_intrusion))
+### `HYDRO-114` — wildfire_entrapment_forensics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT drop aerial retardant onto an active division flank without confirming burnout status and verifying matching radio tone guards across crews.
+- **WHEN:** During rapid Type 4 to Type 1 incident escalation when Air Attack directs Single Engine Airtankers over divisions executing a firing operation.
+- **WHY:** Missing radio tone guards sever cross-division communications and force ad-hoc frequency workarounds, leaving Air Attack blind to ground firing intent; dropping retardant onto an active burnout extinguishes the widening black anchor and pushes crews onto an exposed direct fire edge.
+- **PROOF:** Yarnell Hill Fire SAIR (2013, pp. 10, 20): Unprogrammed radio tone guards forced DIVS Z onto an intra-crew radio; at 1136 and 1145 Air Attack directed two SEAT retardant drops directly onto Granite Mountain IHC's burnout, forcing DIVS A to abandon the burnout and shift to direct attack. ([source](https://lessonslearned-prod-media-bucket.s3.us-gov-west-1.amazonaws.com/s3fs-public/irdoc/Yarnell_Hill_Fire_Investigation_Report.pdf))
 
-### `HYDRO-005` — coastal_hydrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT cut unbuffered navigation, agricultural, or drainage channels directly from marine waters into coastal freshwater zones.
-- **WHEN:** Low-lying coastal plains with surface channels linking seawater to freshwater basins or coastal aquifers.
-- **WHY:** Open navigation and drainage channels bypass subsurface hydraulic resistance and provide direct low-friction conduits for seawater—amplified by sea-level rise or storm surges—to penetrate inland.
-- **PROOF:** Hydrological observations of saltwater intrusion identifying navigation, agricultural, and drainage channels as direct conduits for inland saline movement. ([source](https://en.wikipedia.org/wiki/Saltwater_intrusion))
+### `HYDRO-116` — fireline_human_factors (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT estimate canyon blowup winds from calm lee-slope air, nor allow uphill-escaping crews to retain packs and hand tools or enter steep gullies.
+- **WHEN:** When crews build downhill flank lines in steep narrow drainages ahead of a dry cold front and must outrun an upslope fire surge.
+- **WHY:** Cold-front winds evacuating air across ridgetops induce pressure-driven upcanyon jets below sheltered flanks; once upslope runs hit 6-9.6 ft/s, ingrained stigma against dropping gear slows escape just enough to cause fatal overrun yards below the ridge, while gullies funnel lethal convective gas and smoke.
+- **PROOF:** USDA FS RMRS-RP-9 (1998, pp. 44-46, App. C) & Putnam (1994): 45-50 mph ridgetop winds drove 25-35 mph upcanyon suction while lower West Flank stayed calm; 12 firefighters carrying tools/packs died 120-280 ft below Zero Point, 2 helitack members died in a 50-ft gully, and Putnam counted 23 uphill gear-retention fatalities. ([source](https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994))
 
-### `HYDRO-008` — cryosphere_carbon_accounting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume a fixed CO2-only or methane-only emission profile when modeling thawing permafrost carbon release.
-- **WHEN:** Carbon-budget modeling of thawing Arctic tundra, subsea sediment, or high-mountain permafrost such as the Tibetan Plateau.
-- **WHY:** Local conditions at the time of thaw determine whether decomposing biomass emits carbon dioxide or methane; ignoring this split misstates radiative forcing and carbon-budget trajectories.
-- **PROOF:** Permafrost thaw carbon-cycle research demonstrating that thaw-time conditions govern CO2 vs. methane partitioning and drive major projection uncertainty in global carbon budgets. ([source](https://en.wikipedia.org/wiki/Permafrost))
+### `HYDRO-120` — wui_conflagration_physics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on pre-fire street sweeping or roof cleaning to keep defensible space fuel-free throughout a multi-front WUI conflagration under pines.
+- **WHEN:** When drought- or disease-stressed pine canopies overhang cleared streets, roofs, gutters, and fire stations during high-wind firestorms.
+- **WHY:** Convective heat plumes and strong winds strip dry needles from tree crowns mid-event ("needle drop"), re-depositing wind-blown burning "tumbleweed" needle piles against cleared walls and fueling second and third fire fronts hours after initial passage.
+- **PROOF:** NIST TN 2135 (2021, pp. 129-130): Even though Paradise had just swept streets and owners had cleaned roofs, wind-driven needle drop caused the area around Fire Station 35 to burn three separate times, and Eastern Pearson Rd burned under a second front at 13:15 after burning at 09:00-10:30. ([source](https://www.nist.gov/system/files/documents/2021/02/01/NIST%20TN%202135%20Report.pdf))
 
-### `HYDRO-009` — dam_safety_ihl (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat impounding dams as ordinary civil targets or omit downstream catastrophic-release protections in conflict and hazard law.
-- **WHEN:** Armed conflict, targeting assessments, or civil-protection planning involving reservoirs, spillways, or hydroelectric impoundments.
-- **WHY:** Destruction or breach triggers a sudden, rapid, uncontrolled release of impounded water that obliterates downstream civilian populations and environments at catastrophic scale.
-- **PROOF:** International humanitarian law designation of dams as "installations containing dangerous forces" and the 1975 Banqiao Reservoir Dam and Henan Province multi-dam failure (estimated 171,000 killed, 11 million homeless). ([source](https://en.wikipedia.org/wiki/Dam_failure))
-
-### `HYDRO-014` — geotechnical_hydrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pump groundwater or petroleum from sedimentary basins at rates that strip pore-pressure support from compressible strata.
-- **WHEN:** Basins underlain by unconsolidated sediments subjected to high-demand groundwater or petroleum extraction.
-- **WHY:** Withdrawing subsurface fluids depressurizes the reservoir and triggers gradual sediment compaction with little or no horizontal movement, permanently dropping the ground surface by up to 9 meters and damaging surface infrastructure.
-- **PROOF:** Global geotechnical subsidence records documenting vertical ground sinking of up to 9 meters (30 ft) and hundreds of millions of U.S. dollars in damages from groundwater and petroleum withdrawal. ([source](https://en.wikipedia.org/wiki/Subsidence))
-
-### `HYDRO-015` — geotechnical_hydrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER alter groundwater flow regimes or site heavy surface works above carbonate rock without accounting for subsurface dissolution.
-- **WHEN:** Substrates containing underlying carbonate rock exposed to sustained groundwater circulation or altered drainage.
-- **WHY:** Groundwater dissolves carbonate bedrock from below, removing structural roof support and inducing downward vertical subsidence independent of slope-failure mechanics.
-- **PROOF:** Geotechnical and geological subsidence records identifying dissolution of underlying carbonate rock by groundwater as a direct mechanism of vertical surface collapse. ([source](https://en.wikipedia.org/wiki/Subsidence))
-
-### `HYDRO-016` — hydrology_flood_warning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on riverine flood-warning assumptions (>6-hour lead time) in washes, dry lakes, depressions, or steep catchments.
-- **WHEN:** Heavy rain from severe thunderstorms, hurricanes, or tropical storms, rapid snow/ice melt, or dam breaches in low-lying washes, rivers, dry lakes, and depressions.
-- **WHY:** Flash floods develop in fewer than six hours between rainfall and flood onset, outrunning standard slow-rise flood warnings, stripping unadapted floodplain vegetation, and burying floodplains under heavy sediment loads.
-- **PROOF:** U.S. meteorological hazard statistics showing flash floods (under 6-hour onset) kill more people in an average year than lightning, tornadoes, or hurricanes. ([source](https://en.wikipedia.org/wiki/Flash_flood))
-
-### `HYDRO-017` — municipal_water_chemistry (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER switch a municipal water distribution system containing aging lead pipes to a new river source without applying corrosion inhibitors.
-- **WHEN:** Municipalities with legacy lead plumbing undergoing fiscal-emergency or supply-contract water source transitions.
-- **WHY:** Source water lacking corrosion inhibitors corrodes aging distribution pipes and leaches lead directly into tap water—inflicting irreversible IQ and neurological harm on children—and destabilizes system chemistry linked to deadly Legionnaires' disease outbreaks.
-- **PROOF:** 2014-2019 Flint water crisis after emergency manager Darnell Earley switched Flint from Detroit (Lake Huron/Detroit River) water to the Flint River without corrosion control, exposing ~100,000 residents and 6,000-12,000 children to lead and coinciding with a Genesee County Legionnaires' outbreak (12 dead, 87 sickened). ([source](https://en.wikipedia.org/wiki/Flint_water_crisis))
-
-### `HYDRO-022` — wetland_hydrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER drain stagnant water or introduce aerobic conditions into peatland wetlands (bogs, mires, fens, or peat swamp forests).
-- **WHEN:** Histosol peatlands where flooding or stagnant water blocks atmospheric oxygen and Sphagnum moss maintains acidic, slow-decomposition conditions.
-- **WHY:** Stagnant water is the sole barrier keeping oxygen out so annual biomass production exceeds decomposition; draining or aerating peat breaks the equilibrium, accelerates decay of millennial carbon stores (1.5–2.3 m deposits), and flips the sink.
-- **PROOF:** Peatland ecosystem studies covering 3.7 million km² (~4 trillion m³ of peat) showing anaerobic, acidic, waterlogged conditions are required to maintain the planet's most efficient carbon sink. ([source](https://en.wikipedia.org/wiki/Peat))
-
-### `HYDRO-023` — wetland_hydrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT parameterize peatland hydrological models with uniform saturated hydraulic conductivity or homogeneous organic-matter values.
-- **WHEN:** Groundwater flow, drainage, or wetland-restoration modeling in bogs, fens, pocosins, and peat swamp forests.
-- **WHY:** Peat exhibits high spatial heterogeneity in organic-matter content and saturated hydraulic conductivity, so uniform-parameter models mispredict local water-table drawdown and oxygen intrusion zones.
-- **PROOF:** Empirical peat-soil hydrology findings establishing high spatial heterogeneity in both organic matter content and saturated hydraulic conductivity across histosols. ([source](https://en.wikipedia.org/wiki/Peat))
-
-### `HYDRO-024` — wildfire_atmospheric_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat contracting smoke eddies near intense wildfire heat as harmless dust devils or assume vortex hazards require a thunderstorm aloft.
-- **WHEN:** Wildfire fronts combining intense buoyant heat lifting with turbulent fire-generated surface winds.
-- **WHY:** Even without a cloud-base mesocyclone, surface-wind vorticity and rising heat contract eddies into tornado-like vortices that ingest burning debris and combustible gases, rapidly transporting flame and embers.
-- **PROOF:** Surface fire-whirl vortices documented in intense wildfires where heat-induced lifting and surface wind turbulence contract into debris- and gas-ingesting columns without a mesocyclone aloft. ([source](https://en.wikipedia.org/wiki/Fire_whirl))
-
-### `HYDRO-025` — wildfire_suppression_tactics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT route a wildfire crew downhill toward a river or valley floor when fire on an adjacent slope can cast unseen spot fires ahead of the escape path.
-- **WHEN:** Steep canyon or gulch operations where terrain or smoke blocks line-of-sight down-drainage between a retreating crew and a river safety zone.
-- **WHY:** Unseen spot fires igniting ahead of the descent sever the valley-bottom escape route, trapping the crew in the worst terrain geometry and forcing an exhausted reversal uphill ahead of the advancing main fire.
-- **PROOF:** August 5, 1949 Mann Gulch fire (Helena National Forest, Montana), where 16 USFS firefighters descending toward the river to escape a north-facing slope fire were cut off by an unseen spot fire ahead of them. ([source](https://en.wikipedia.org/wiki/Mann_Gulch_fire))
-
-### `HYDRO-026` — wildfire_suppression_tactics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER attempt to outrun a wildfire uphill across dry grass when up-canyon winds and slope gradient align.
-- **WHEN:** Steep slopes covered in cured fine fuels (dry grass) with up-gulch winds pushing fire from below.
-- **WHY:** Aligned wind, steep slope, and fast-igniting fine fuels compound fire spread rate far beyond human uphill running speed, inevitably overrunning retreating personnel.
-- **PROOF:** 1949 Mann Gulch fire fatality of 12 smokejumpers and 1 ground firefighter overrun while retreating uphill on a dry, grassy south-facing slope under up-gulch winds (Norman Maclean, Young Men and Fire, 1992). ([source](https://en.wikipedia.org/wiki/Mann_Gulch_fire))
-
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `HYDRO-059` — watershed_zonal_flood_modeling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT aggregate runoff-converging terrain indicators (slope and distance from stream) using pixel-local values instead of sub-watershed maximum zonal statistics.
@@ -300,12 +312,6 @@
 - **WHEN:** Simulating time-dependent water age or generalized component exposure time distributions in realistic 3-D groundwater flow domains over extended periods.
 - **WHY:** Incorporating water age as an explicit additional coordinate yields an extended transport operator whose extra dimensionality makes direct numerical integration nearly intractable for real 3-D domains over long horizons; applying a Laplace Transform along the age coordinate paired with standard time-marching eliminates that computational wall.
 - **PROOF:** Transient Water Age Distributions in Environmental Flow Systems: The Time-Marching Laplace Transform Solution Technique (arXiv:1109.3133v2): direct solutions of the extended age operator fail in 3-D long-horizon domains unless transformed via Laplace-domain time-marching. ([source](http://arxiv.org/abs/1109.3133v2))
-
-### `HYDRO-039` — wildfire_fuel_management (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER curtail wildfire fuel-mitigation budgets or equipment following wet climatic cycles that precede drought and heat.
-- **WHEN:** Multi-year wet-to-dry climatic oscillations where heavy precipitation grows dense vegetation before hot, dry curing periods.
-- **WHY:** Wet years generate abundant combustible biomass that dries out during subsequent drought and heat waves; cutting mitigation resources leaves continuous cured fuels unreduced, magnifying fire severity and soil/water contamination.
-- **PROOF:** Global wildfire severity analyses linking wet fuel-production cycles followed by drought and heat to severe fires exacerbated by curtailment of mitigation budget and equipment funding. ([source](https://en.wikipedia.org/wiki/Wildfire))
 
 ### `HYDRO-057` — urban_flood_bgi_optimization (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER optimize urban Blue-Green Infrastructure placement and sizing against a single extreme rainstorm return period such as T=100 years.
@@ -403,6 +409,12 @@
 - **WHY:** Floating trash in urban canals is frequently disfigured, partially submerged, decomposed into small fragments, and clumped with other debris that obscures object shape, causing standard object detectors to miss small targets and allowing undetected blockages to trigger sewerage backups, urban flooding, and agricultural soil degradation.
 - **PROOF:** Attention Neural Network for Trash Detection on Water Channels (arXiv:2007.04639v1) ([source](http://arxiv.org/abs/2007.04639v1))
 
+### `HYDRO-129` — hydropower_cavitation_dead_pool (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume hydropower turbines operate down to penstock intake elevation or that low-level river outlet works can sustain full river deliveries.
+- **WHEN:** When mega-drought reservoir levels approach minimum power pool or force prolonged downstream compact releases solely through bypass tubes.
+- **WHY:** Even 20 ft above penstock intakes, insufficient submergence spawns air-sucking surface vortices that cause explosive cavitation inside turbines; closing penstocks shifts all flow to smaller River Outlet Works unrated for continuous duty, where low-head physics triggers tube cavitation and functional failure 24 ft above dead pool.
+- **PROOF:** High Country News & Circle of Blue reporting on USBR Glen Canyon Dam assessments: Minimum power pool (3,490 ft) sits 20 ft above the 15-ft penstocks (3,470 ft) to prevent vortex cavitation; Reclamation found the 4x 96-in ROWs (at 3,370 ft) suffered cavitation in 2023 low-head tests and may fail functionally by 3,394 ft. ([source](https://www.circleofblue.org/2026/supply/glen-canyon-dam-faces-its-existential-moment/))
+
 ### `HYDRO-080` — experimental_water_characterization (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER attribute anomalous phase, structural, or static magnetic-field effects to pure water without first eliminating dissolved solutes and nanobubbles.
 - **WHEN:** When conducting or evaluating laboratory water-physics and water-chemistry experiments investigating non-standard water phases or field effects.
@@ -432,41 +444,3 @@
 - **WHEN:** When ascending and limbing a tree trunk in preparation for rigging down the top or blocking down sections.
 - **WHY:** Leftover stubs snag rigging lines and slam directly into the climber's chest and ribs whenever a rigged top jerks or whips the spar, turning minor trunk movement into severe impact bruising or worse.
 - **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') pointing out a climber beaten up during a violent Norfolk pine top drop because he left un-flushed stubs all over the stem. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
-
-### `HYDRO-029` — dam_safety_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss structural dam or spillway failure as negligible-probability without multi-dam cascade contingency plans.
-- **WHEN:** River systems with aging impoundments, spillways, weirs, or cascading upstream-downstream reservoirs.
-- **WHY:** Although individual failures appear rare locally, over 200 notable failures occurred globally in a single decade (2000–2009), and cascading upstream breaches multiply downstream discharge beyond single-dam design assumptions.
-- **PROOF:** Global dam-safety record of more than 200 notable dam failures between 2000 and 2009 worldwide, alongside the 1975 Henan Province failure of Banqiao Reservoir Dam and adjacent dams (171,000 deaths). ([source](https://en.wikipedia.org/wiki/Dam_failure))
-
-### `HYDRO-031` — forestry_ecology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT enforce blanket total wildfire suppression across fire-adapted forest and grassland ecosystems.
-- **WHEN:** Ecosystems containing plant species that evolved with fire and depend on fire effects for growth and reproduction.
-- **WHY:** Suppressing natural fire cycles blocks fire-dependent regeneration while allowing unburned fuels to accumulate; combined with land-use and climate shifts, this drives larger, more severe fires that double natural burned-area baselines and add CO2 climate feedback.
-- **PROOF:** Global wildfire assessments showing human wildfire suppression, land-use change, and climate change have doubled global land area burned compared to natural levels. ([source](https://en.wikipedia.org/wiki/Wildfire))
-
-### `HYDRO-038` — wildfire_atmospheric_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss extreme wildfire plumes topped by cumulonimbus flammagenitus clouds as incapable of spawning true surface-to-cloud-base tornadoes.
-- **WHEN:** Extreme-intensity wildfires producing pyrocumulonimbus (cumulonimbus flammagenitus) clouds with mesocyclones aloft.
-- **WHY:** While routine fire whirls remain decoupled from cloud bases, extreme fires can build cumulonimbus flammagenitus mesocyclones aloft that drive genuine, intensely rotating tornadic vortices spanning from the surface to the cloud base.
-- **PROOF:** Tornadic fire whirls generated by fire-induced cumulonimbus flammagenitus mesocyclones during the 2003 Canberra bushfires, 2018 Carr Fire (California), 2020 Loyalton Fire (California/Nevada), and 2025 Deer Creek Fire (Utah). ([source](https://en.wikipedia.org/wiki/Fire_whirl))
-
-### `HYDRO-042` — wildland_firefighting_ops (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER commit wildland fire crews to an escape route whose surrounding terrain blocks direct visual contact with the active fire front.
-- **WHEN:** Active wildfire suppression during unstable weather where sudden wind or weather shifts can rapidly intensify and redirect fire spread.
-- **WHY:** Terrain shielding eliminates crew situational awareness of fire-front speed and flanking direction; when weather shifts abruptly, the fire intensifies and severs the escape corridor before crews detect the closure.
-- **PROOF:** Yarnell Hill Fire (June 28–30, 2013, Arizona), where terrain surrounding the escape route obscured the fire front and an extreme weather shift overran and killed 19 Granite Mountain Hotshots. ([source](https://en.wikipedia.org/wiki/Yarnell_Hill_Fire))
-
-### `HYDRO-043` — wildland_firefighting_ops (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT operate ground suppression crews in terrain-obscured sectors without verified, functioning radio links to an elevated lookout.
-- **WHEN:** Multi-unit wildland operations relying on a remote lookout to monitor fire behavior invisible from the crew's canyon or escape route.
-- **WHY:** Degraded radio communications break the real-time warning loop between the lookout—who retains line-of-sight—and the ground crew below, preventing timely rerouting before flames overtake the escape path.
-- **PROOF:** Yarnell Hill Fire (June 30, 2013, Prescott Fire Department), where radio communication problems compounded terrain-limited situational awareness and only separated lookout Brendan McDonough survived out of 20 hotshots. ([source](https://en.wikipedia.org/wiki/Yarnell_Hill_Fire))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
-
-### `HYDRO-045` — wildfire_crew_human_factors (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expect wildfire crews under imminent overrun panic to obey an unfamiliar counter-intuitive survival tactic (such as entering an escape fire) on ad-hoc verbal command without prior agency training.
-- **WHEN:** High-panic fire entrapments where a crew leader improvises an unfamiliar survival maneuver that requires moving toward or into newly lit fire.
-- **WHY:** Under acute flight panic, untrained personnel misinterpret an improvised escape fire as an added threat or command failure, refuse the order, and default to fatal uphill flight.
-- **PROOF:** 1949 Mann Gulch fire: Crew members refused Foreman Wagner Dodge's order to enter his escape fire and kept running to their deaths, prompting the U.S. Forest Service to overhaul firefighter training, safety measures, and fire-behavior science. ([source](https://en.wikipedia.org/wiki/Mann_Gulch_fire))

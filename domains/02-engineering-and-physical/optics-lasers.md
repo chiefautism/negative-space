@@ -1,9 +1,9 @@
-# Optics, Lasers & Photonics (`96` distilled walls · `24` Diamond S3)
+# Optics, Lasers & Photonics (`72` distilled walls · `19` Diamond S3)
 
 > Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (31)
 
 ### `OPT-062` — decimated_autocorrelation_snr (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT decimate a noisy time series by factor D before computing its autocorrelation, even if you only need lags spaced by D.
@@ -52,30 +52,6 @@
 - **WHEN:** When verifying whether an acquisition pipeline is free of Nyquist foldover or sub-Nyquist modulation artifacts.
 - **WHY:** An aliased stationary sinusoid at 2*fs - Q Hz produces discrete samples mathematically indistinguishable from an unaliased Q Hz sinusoid; only a time-varying frequency sweep (chirp) or multi-component waveform reveals spectral folding at fs/2.
 - **PROOF:** dsp.SE question "Demonstrating the effect of aliasing" showing 8 kHz chirp spectrogram foldover vs fixed-tone ambiguity. ([source](https://dsp.stackexchange.com/questions/2326/demonstrating-the-effect-of-aliasing))
-
-### `OPT-001` — coherent_imaging_metrology (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat speckle noise in radar, SAR, medical ultrasound, or optical coherence tomography (OCT) as external additive detector noise.
-- **WHEN:** Coherent illumination or coherent signal processing across finite-resolution cells containing distributed scatterers
-- **WHY:** Speckle is an inherent deterministic fluctuation in diffuse reflections caused by non-identical scatterers within each resolution cell whose phase-sensitive scattered waveforms sum constructively and destructively into bright and dark dots.
-- **PROOF:** Coherent speckle interference in SAR, medical ultrasound, and optical coherence tomography ([source](https://en.wikipedia.org/wiki/Speckle_%28interference%29))
-
-### `OPT-010` — laser_beam_metrology (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT narrow a laser beam's minimum waist diameter expecting to reduce its far-field beam divergence.
-- **WHEN:** Shaping a laser beam at fixed wavelength when poor beam quality is negligible
-- **WHY:** Laser divergence is proportional to wavelength and inversely proportional to the beam diameter at its narrowest point, so reducing the waist diameter increases far-field divergence.
-- **PROOF:** Inverse waist-diameter scaling of diffraction-limited laser divergence ([source](https://en.wikipedia.org/wiki/Beam_divergence))
-
-### `OPT-024` — x_ray_euv_optics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply visible-light total internal reflection (TIR) design rules to extreme ultraviolet (EUV) or X-ray optics.
-- **WHEN:** Oblique boundary reflection in the extreme ultraviolet and X-ray spectral regimes
-- **WHY:** In the extreme ultraviolet and X-ray regimes, the boundary reflection physics inverts relative to visible light, producing total external reflection rather than total internal reflection.
-- **PROOF:** Total external reflection in extreme ultraviolet (EUV) and X-ray regimes ([source](https://en.wikipedia.org/wiki/Total_internal_reflection))
-
-### `OPT-008` — laser_beam_metrology (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT measure beam diameter D_m at the beam's actual shifted focus when calculating divergence via Θ = D_m / f.
-- **WHEN:** Measuring the beam divergence of a divergent laser beam focused by a lens of focal length f
-- **WHY:** For a divergent beam, the actual focus lies behind the lens's rear focal plane; Θ = D_m / f holds strictly when D_m is measured at the rear focal plane where a truly collimated beam would focus, not at the shifted actual focus.
-- **PROOF:** Rear-focal-plane vs. actual-focus error in lens-based divergence measurement (Θ = D_m / f) ([source](https://en.wikipedia.org/wiki/Beam_divergence))
 
 ### `OPT-059` — nonlinear_clipping_aliasing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT apply digital hard clipping or other sharp non-linearities directly at the base sampling rate of a band-limited signal.
@@ -215,49 +191,7 @@
 - **WHY:** An astigmatic cornea focuses wavelengths unevenly across meridians, causing red LED emitters to bloom into a smeared starfish reticle that obscures small aiming points and slows daylight target acquisition compared to green emitters.
 - **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') shares from personal astigmatism experience that a red dot appears as a blurry starfish while a green dot is often much crisper, especially in daylight. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
 
-### `OPT-003` — fiber_optic_communications (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT transmit high-rate optical pulses over long fiber links assuming both polarization modes propagate at identical speeds.
-- **WHEN:** High-speed optical pulse transmission through fiber waveguides containing random imperfections and asymmetries
-- **WHY:** Random waveguide imperfections and asymmetries cause the two orthogonal polarizations to travel at different speeds, creating random pulse spreading (PMD) that is difficult to compensate and ultimately limits data transmission rate.
-- **PROOF:** Polarization mode dispersion (PMD) random pulse spreading and fiber bit-rate limit ([source](https://en.wikipedia.org/wiki/Polarization_mode_dispersion))
-
-### `OPT-017` — nonlinear_acousto_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume laser light transmitted through a crystal, macromolecular chain condensate, viscous liquid, or gas retains its input frequency, energy, and propagation direction under deformation or intense fields.
-- **WHEN:** Light traversing a transparent medium coupled via electrostriction, magnetostriction, or radiation pressure to acoustic phonons, dielectric polarons, or magnetic magnons
-- **WHY:** Because the medium's refractive index depends on compression-distension and shear-skewing deformation, low-frequency material-deformation waves act as an oscillating 3D diffraction grating that redirects a fraction of transmitted light into preferential directions with shifted momentum, frequency, and energy.
-- **PROOF:** Brillouin light-scattering (BLS) frequency and momentum shift ([source](https://en.wikipedia.org/wiki/Brillouin_scattering))
-
-### `OPT-018` — nonlinear_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply the optical superposition principle or assume polarization density P scales linearly with electric field E in high-field laser media.
-- **WHEN:** When optical electric fields in a material medium exceed ~10^8 V/m (approaching atomic electric fields of ~10^11 V/m).
-- **WHY:** Intense fields push bound-electron Coulomb oscillators into an anharmonic regime and trigger vibrational, orientational, acoustic, and thermal responses, making material polarization nonlinear in E and invalidating linear superposition.
-- **PROOF:** Breakdown of optical superposition principle in nonlinear optical media ([source](https://en.wikipedia.org/wiki/Nonlinear_optics))
-
-### `OPT-019` — nonlinear_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use textbook perturbative polynomial-series polarization expansions at laser intensities at or above 10^14 W/cm^2.
-- **WHEN:** When input laser intensity in a nonlinear medium reaches or exceeds 10^14 W/cm^2.
-- **WHY:** The perturbative polynomial sum of order n for material polarization is valid only below 10^14 W/cm^2; at or above this threshold the perturbative regime breaks down.
-- **PROOF:** Breakdown of perturbative nonlinear optics expansion above 10^14 W/cm^2 ([source](https://en.wikipedia.org/wiki/Nonlinear_optics))
-
-### `OPT-020` — nonlinear_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER expect nonlinear optical polarization or wave-mixing interactions in vacuum below the QED Schwinger limit.
-- **WHEN:** When propagating intense laser beams through vacuum at field strengths below the Schwinger limit.
-- **WHY:** Maxwell's equations are strictly linear in vacuum, so nonlinear optical processes require a material medium unless QED field intensities exceed the Schwinger limit.
-- **PROOF:** Vacuum linearity of Maxwell's equations below the QED Schwinger limit ([source](https://en.wikipedia.org/wiki/Nonlinear_optics))
-
-### `OPT-022` — polarization_crystal_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat non-cubic crystalline optics such as calcite (Iceland spar) as isotropic single-ray refractors.
-- **WHEN:** Propagating light through crystals with non-cubic crystal structures
-- **WHY:** Non-cubic crystal symmetry gives a refractive index that varies with propagation direction and transverse field polarization, splitting an incident ray into two distinct refracted paths.
-- **PROOF:** Double refraction in Iceland spar (calcite) and non-cubic crystals ([source](https://en.wikipedia.org/wiki/Birefringence))
-
-### `OPT-009` — laser_beam_metrology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT compute beam divergence Θ = 2 arctan((D_f - D_i) / (2l)) from beam diameters sampled in the near field or close to any focus.
-- **WHEN:** Characterizing laser or RF aperture beam spreading near a beam focus or inside the near-field region
-- **WHY:** Beam divergence is defined strictly in the far field away from any focus, so diameters measured near a focus or inside the near field violate the far-field linear expansion geometry.
-- **PROOF:** Near-field / focal-zone invalidation of far-field divergence Θ ([source](https://en.wikipedia.org/wiki/Beam_divergence))
-
-## Tier A — Empirical Failure Modes & Postmortems (48)
+## Tier A — Empirical Failure Modes & Postmortems (38)
 
 ### `OPT-047` — plasmonic_metasurface_slr_lidt (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER excite a surface lattice resonance (SLR) at the fundamental pump wavelength to boost second-harmonic generation (SHG) in high-power periodic plasmonic metasurfaces.
@@ -324,12 +258,6 @@
 - **WHEN:** When diagnosing surface flatness from moire patterns observed in handheld or off-axis camera images of a pixel grid
 - **WHY:** Perspective projection of straight grids at an angle and camera lens optical distortion both bend straight moire fringes into identical hyperbolic saddle contours; separating true surface non-planarity requires fixing the camera on a tripod and flexing the screen to verify fringe shift.
 - **PROOF:** Physics.SE #417927 tripod-and-screen-flex isolation test and off-axis straight-grid hyperbolae comparison, referencing T. Inoue et al., SID Digest of Technical Papers 33, 256 (2012). ([source](https://physics.stackexchange.com/questions/417927/why-do-i-see-a-saddle-in-this-picture-of-a-computer-screen))
-
-### `OPT-036` — radar_sar_imaging (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume speckle in conventional radar leaves the local average brightness of a region unbiased.
-- **WHEN:** Evaluating local intensity or grey-level averages in conventional coherent radar imagery
-- **WHY:** Coherent superposition of scattered returns across distributed resolution cells in conventional radar systematically increases the mean grey level of a local area.
-- **PROOF:** Local mean grey-level elevation from conventional radar speckle ([source](https://en.wikipedia.org/wiki/Speckle_%28interference%29))
 
 ### `OPT-048` — silica_fiber_fuse_defect_absorption (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER estimate fiber-fuse initiation thresholds in high-power silica ytterbium-doped fiber (YDF) amplifiers using intrinsic silica absorption or isothermal core assumptions.
@@ -493,61 +421,7 @@
 - **WHY:** Factory sights are regulated for either bisecting the bullseye (center), covering point of impact (combat), or sitting beneath the bullseye (6 o'clock); applying the wrong sight picture shifts point of impact vertically despite clean alignment.
 - **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') notes that guns are often factory-zeroed for a specific hold and if rounds are landing low, the shooter is likely using the wrong hold for that setup. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
 
-### `OPT-026` — fiber_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy multi-mode optical fiber by default for communication links exceeding 1,050 meters (3,440 ft).
-- **WHEN:** When designing fiber-optic communication links longer than 1,050 meters (3,440 ft).
-- **WHY:** Multi-mode fibers have wider cores supporting many transverse propagation paths and are suited for short-distance or high-power links, whereas links beyond 1,050 meters require single-mode fibers (SMF) supporting a single mode.
-- **PROOF:** Single-mode fiber transition threshold above 1,050 meters (3,440 ft) ([source](https://en.wikipedia.org/wiki/Optical_fiber))
-
-### `OPT-033` — laser_cavities (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER couple a laser cavity or optical oscillator to reflective downstream optics without an optical isolator (optical diode) in the path.
-- **WHEN:** When downstream components can reflect light backward toward an active optical oscillator or laser cavity.
-- **WHY:** Without an optical isolator permitting unidirectional transmission (such as a magneto-optic Faraday rotator device), backward-propagating reflections re-enter the laser cavity as destabilizing optical feedback.
-- **PROOF:** Unwanted backward optical feedback into a laser cavity ([source](https://en.wikipedia.org/wiki/Optical_isolator))
-
-### `OPT-034` — laser_ocular_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER calculate laser Maximum Permissible Exposure (MPE) using thermal injury thresholds alone across all wavelengths.
-- **WHEN:** When setting exposure limits or specifying PPE under ANSI Z136, IEC 60825, or 21 CFR Part 1040 for specific photochemical-active laser wavelengths.
-- **WHY:** Although thermal effects predominate in most laser accidents, specific laser wavelengths drive photochemical tissue injury mechanisms that violate purely thermal safety assumptions.
-- **PROOF:** Photochemical laser radiation injury ([source](https://en.wikipedia.org/wiki/Laser_safety))
-
-### `OPT-035` — polarization_crystal_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT clamp or subject optical plastics to mechanical stress in polarization-sensitive or single-path imaging assemblies.
-- **WHEN:** Transparent plastic optical elements under mechanical load, mounting strain, or residual molding stress
-- **WHY:** Mechanical stress makes plastics optically anisotropic (birefringent) so their refractive index depends on transverse polarization and propagation direction, splitting an incident ray into two orthogonally polarized rays taking slightly different paths.
-- **PROOF:** Stress-induced birefringence and double refraction in plastics ([source](https://en.wikipedia.org/wiki/Birefringence))
-
-### `OPT-037` — radar_sar_imaging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT interpret synthetic aperture radar (SAR) ocean-wave profiles directly without accounting for the underlying speckle pedestal.
-- **WHEN:** Performing SAR oceanography over sea surfaces covered by gravity-capillary ripples
-- **WHY:** Coherent processing of backscattered signals from elementary scatterers (gravity-capillary ripples) generates severe speckle that manifests as a pedestal image sitting beneath the sea-wave image.
-- **PROOF:** SAR oceanography gravity-capillary ripple speckle pedestal image ([source](https://en.wikipedia.org/wiki/Speckle_%28interference%29))
-
-### `OPT-041` — telescopy_aberrations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume comatic aberration calibrated at one wavelength remains constant across a wide spectral band in refractive or diffractive optics.
-- **WHEN:** When operating refractive or diffractive optical systems across a broad spectral range.
-- **WHY:** In refractive and diffractive systems, coma can vary as a function of wavelength, turning pupil-magnification distortion into wavelength-dependent chromatic aberration.
-- **PROOF:** Wavelength-dependent chromatic coma in wide-band refractive/diffractive systems ([source](https://en.wikipedia.org/wiki/Coma_%28optics%29))
-
-### `OPT-042` — thin_film_coatings (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy a thin-film anti-reflective (AR) coating at steep oblique angles or outside its specified UV, visible, or IR design band.
-- **WHEN:** Using alternating high- and low-refractive-index thin-film AR coatings at oblique incidence or mismatched wavelengths
-- **WHY:** Thin-film AR coatings depend on exact layer thicknesses to create destructive interference for reflected beams and constructive interference for transmitted beams; changing wavelength or incidence angle alters the interference phase condition, degrading reflection suppression and producing oblique color artifacts.
-- **PROOF:** Oblique-angle color shift and band-limited reflection failure in multi-layer AR coatings ([source](https://en.wikipedia.org/wiki/Anti-reflective_coating))
-
-### `OPT-028` — fluorescence_microscopy (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER run time-lapse or single-molecule fluorescence imaging at excessive illumination intensity, long exposure durations, or high photon energy without budgeting total excitation cycles.
-- **WHEN:** During time-lapse microscopy or real-time single-molecule fluorescence imaging (0.1–1 kW/cm^2).
-- **WHY:** Each absorption-emission cycle carries an equal probability of singlet-to-triplet transition that cleaves covalent bonds or triggers non-specific reactions, permanently destroying the fluorophore after a fixed cumulative exposure (intensity x time x cycles).
-- **PROOF:** Irreversible triplet-state photobleaching (fading) of fluorophores ([source](https://en.wikipedia.org/wiki/Photobleaching))
-
-### `OPT-032` — imaging_lens_design (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT validate a zoom lens for uniform frame exposure solely at mid-range or telephoto focal lengths.
-- **WHEN:** Evaluating vignetting across a zoom lens's focal-length and aperture range
-- **WHY:** Vignetting can occur throughout the zoom range depending on aperture and focal length while remaining visually unnoticeable until the widest end (shortest focal length), where peripheral falloff can reach up to 3 EV.
-- **PROOF:** Wide-end zoom lens vignetting causing up to 3 EV peripheral exposure drop ([source](https://en.wikipedia.org/wiki/Vignetting))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `OPT-131` — reflex_sight_focal_plane_discipline (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT stare at or focus on the illuminated red dot itself instead of looking through the glass window at the target.
@@ -566,21 +440,3 @@
 - **WHEN:** Drawing or presenting a pistol-mounted miniature reflex optic from a holster or low-ready position under time pressure.
 - **WHY:** Because miniature pistol reflex windows have a narrow field of view, minor angular wrist deviations project the collimated dot outside the glass boundary, forcing the shooter to hunt and fish for the dot instead of firing cleanly.
 - **PROOF:** TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') warns that a sloppy draw makes the red dot 'ghost you', calling 'fishing for the dot' and poor presentation top red-dot failures unless trained via daily dryfire. ([source](https://www.youtube.com/watch?v=neUQXRJa7F4))
-
-### `OPT-045` — laser_beam_metrology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT report a single unoriented scalar beam divergence for an elliptical laser or RF beam.
-- **WHEN:** Characterizing far-field angular spread of an elliptical-cross-section optical or RF beam
-- **WHY:** Because an elliptical cross section expands differently along its major and minor axes, beam divergence is undefined unless its axis orientation is explicitly specified.
-- **PROOF:** Major- vs. minor-axis divergence ambiguity in elliptical-cross-section beams ([source](https://en.wikipedia.org/wiki/Beam_divergence))
-
-### `OPT-043` — imaging_lens_design (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume an image without visible aperture-shaped ghost artifacts is unaffected by lens flare.
-- **WHEN:** Evaluating optical imaging contrast and saturation in good-quality lenses without discrete bright-source ghosts
-- **WHY:** Widely distributed secondary flare acts as veiling glare that adds light to dark regions and adds white to saturated regions, degrading image contrast and color saturation even when discrete flare shapes are invisible.
-- **PROOF:** Widely distributed veiling glare reducing contrast and color saturation ([source](https://en.wikipedia.org/wiki/Lens_flare))
-
-### `OPT-046` — photodermatology (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT misdiagnose acute light-triggered, sunburn-like skin irritation as an immune-mediated allergic reaction without checking for systemic photoactive drugs or topical plant/chemical contact.
-- **WHEN:** When a human or veterinary patient presents with exaggerated sunburn-like skin lesions restricted to light-exposed areas.
-- **WHY:** Phototoxicity is chemically induced by light-activated molecular changes and does not involve the immune system; framing it as an immune allergy overlooks the causative photoactive drug (e.g., tetracyclines, fluoroquinolones) or plant exposure.
-- **PROOF:** Non-immune mechanism of phototoxicity vs immune photosensitivity ([source](https://en.wikipedia.org/wiki/Phototoxicity))

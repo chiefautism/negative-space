@@ -1,9 +1,9 @@
-# Networking, BGP, DNS, TCP & RF (`101` distilled walls · `29` Diamond S3)
+# Networking, BGP, DNS, TCP & RF (`85` distilled walls · `25` Diamond S3)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
 
 ### `NET-006` — bgp_hijack_bounty_verification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not let the victim prefix owner adjudicate BGP-filtering bounty payouts or omit commit-before-reveal between filterers and route monitors.
@@ -94,24 +94,6 @@
 - **WHEN:** Auditing or troubleshooting an outbound eBGP route-map that attaches BGP communities on a classic Cisco IOS router.
 - **WHY:** Unlike Juniper gear, classic Cisco IOS does not display communities added by outbound route-maps in either 'show ip bgp neighbor <ip> advertised-routes' or 'debug ip bgp update out', creating a local verification blind spot that requires verifying from the remote peer or an upstream lab/looking glass.
 - **PROOF:** Classic Cisco IOS outbound community blind spot in NetworkEngineering.SE 'Cisco BGP - see communities on advertised-routes?' ([source](https://networkengineering.stackexchange.com/questions/5433/cisco-bgp-see-communities-on-advertised-routes))
-
-### `NET-023` — queue_management_bufferbloat (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER configure routers or switches with oversized FIFO packet buffers on the assumption that deeper queues prevent loss or improve throughput.
-- **WHEN:** Congested links—including very high-speed networks—queued by first-in first-out (FIFO) buffers carrying interactive flows (VoIP, audio streaming, online gaming, web browsing).
-- **WHY:** Under congestion, oversized FIFO buffers accumulate long standing queues of packets instead of draining promptly, introducing severe latency and jitter while yielding zero improvement in link throughput and often reducing overall throughput.
-- **PROOF:** Bufferbloat phenomenon first described in 1985 and widely documented from 2009 onward as the leading cause of home-network online gaming lag and VoIP/web failure (Wikipedia: Bufferbloat). ([source](https://en.wikipedia.org/wiki/Bufferbloat))
-
-### `NET-027` — rf_nonlinear_intermodulation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER qualify an audio or RF signal-processing stage for multi-frequency operation using only single-sine-wave Total Harmonic Distortion (THD) tests.
-- **WHEN:** Nonlinear or time-variant signal-processing hardware or algorithms carrying signals with two or more simultaneous frequencies.
-- **WHY:** A solitary sine-wave stimulus only excites integer harmonic multiples (THD), hiding the nonlinear cross-modulation terms; real multi-tone inputs mix through the same nonlinearity to generate new spectral components at sum and difference frequencies and their multiples.
-- **PROOF:** Volterra and Taylor-series analysis demonstrating that single-sine inputs only reveal harmonic multiples while masking sum-and-difference intermodulation products (Wikipedia: Intermodulation). ([source](https://en.wikipedia.org/wiki/Intermodulation))
-
-### `NET-039` — wireless_mac_rf (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume IEEE 802.11 RTS/CTS prevents exposed-node collisions when concurrent senders are unsynchronized or use unequal packet sizes or data rates.
-- **WHEN:** When an exposed wireless node hears a neighbor's RTS without hearing the corresponding CTS and initiates its own concurrent transmission without tight synchronization or matched frame durations and PHY rates.
-- **WHY:** Mismatched packet sizes, data rates, or unsynchronized timing cause the second sender's data transmission to overlap with the returning CTS or ACK window, preventing the first sender from hearing its CTS or link-layer ACK.
-- **PROOF:** IEEE 802.11 RTS/CTS exposed-node synchronization, packet-size, and data-rate equality boundary. ([source](https://en.wikipedia.org/wiki/Exposed_node_problem))
 
 ### `NET-002` — 5g_protocol_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT decouple abstract protocol-level formal verification from implementation-level fuzzing when auditing 5G and beyond protocol stacks.
@@ -293,67 +275,7 @@
 - **WHY:** A 1:1 SWR often occurs over a very narrow slice of spectrum while climbing steeply toward the opposite band edge—even rising from near 1:1 at one end of 6 meters to roughly 4:1 at the other—causing tuner faults or severe power drop-off outside the sweet spot.
 - **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' plotting low/mid/high SWR across 6 meters and showing the curve climbing from near 1:1 at the low end up to ~4:1 at the high end. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
 
-### `NET-004` — bgp_dns_routing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER self-host all authoritative DNS nameservers exclusively behind your own BGP-announced IP prefixes without independent out-of-band reachability.
-- **WHEN:** When BGP routing announcements for an autonomous system's IP prefixes are withdrawn or lost.
-- **WHY:** Loss of IP routes to self-hosted DNS servers makes authoritative name resolution globally unreachable, severing every dependent application, subsidiary service, and third-party identity integration simultaneously until BGP reachability is restored.
-- **PROOF:** October 4, 2021 Facebook global outage (15:39–22:50 UTC), which took Facebook, Messenger, Instagram, WhatsApp, Mapillary, Oculus, and third-party 'Log in with Facebook' offline for 6–7 hours until BGP routes returned at 21:50 UTC and DNS at 22:05 UTC. ([source](https://en.wikipedia.org/wiki/2021_Facebook_outage))
-
-### `NET-016` — ip_path_mtu (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT depend exclusively on standard ICMP-based Path MTU Discovery across paths where ICMP error messages are unsupported or blocked.
-- **WHEN:** When a network path fails to deliver router-generated ICMP 'Fragmentation Needed' or ICMPv6 'Packet Too Big' messages back to the sending host.
-- **WHY:** Classic PMTUD only lowers its MTU estimate upon receiving an ICMP error from a bottleneck router; without ICMP delivery, the sender fails to detect smaller downstream MTUs unless Packetization Layer Path MTU Discovery is used.
-- **PROOF:** RFC 1191 / RFC 8201 ICMP dependency gap addressed by Packetization Layer Path MTU Discovery (PLPMTUD). ([source](https://en.wikipedia.org/wiki/Path_MTU_Discovery))
-
-### `NET-024` — queue_management_bufferbloat (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT share an unmanaged deep FIFO buffer across traffic flows that include slow-speed downstream connections alongside latency-sensitive traffic.
-- **WHEN:** Routers or switches using shared FIFO queues where slow-speed links share buffer occupancy with time-critical packets.
-- **WHY:** Packets bound for slow-speed connections drain slowly and occupy the head of the FIFO queue, delaying subsequent packets behind them and destroying on-time delivery for interactive traffic.
-- **PROOF:** Slow-speed connection queue blocking documented in the 1985/2009 Bufferbloat engineering literature (Wikipedia: Bufferbloat). ([source](https://en.wikipedia.org/wiki/Bufferbloat))
-
-### `NET-026` — rf_multipath_fading (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply a Rayleigh fading model to wireless channels that contain a dominant line-of-sight or specular component, or two dominant multipath waves.
-- **WHEN:** Wireless links experiencing multipath from atmospheric ducting, ionospheric reflection, water, mountains, or buildings where one or two propagation components dominate.
-- **WHY:** Rayleigh statistics assume diffuse multi-path magnitudes with no dominant wave; when one dominant component (Rician) or two dominant waves (TWDP) exist, Rayleigh mispredicts the fading envelope and fade margins.
-- **PROOF:** Empirical channel-modeling separation between Rayleigh (diffuse only), Rician (one dominant component), and Two-Wave with Diffuse Power (TWDP) multipath distributions (Wikipedia: Multipath propagation). ([source](https://en.wikipedia.org/wiki/Multipath_propagation))
-
-### `NET-028` — rf_nonlinear_intermodulation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT drive a multi-carrier RF transmitter or amplifier into its nonlinear region without downstream spectral suppression.
-- **WHEN:** Radio transmission paths carrying two or more frequency components through nonlinear or time-variant amplification stages.
-- **WHY:** Amplitude modulation across the nonlinearity creates unwanted spurious sideband emissions at sum and difference frequencies, widening occupied bandwidth, wasting spectrum, degrading audio clarity, and causing adjacent-channel interference.
-- **PROOF:** Spurious intermodulation sideband emissions expanding occupied RF bandwidth into adjacent channels (Wikipedia: Intermodulation). ([source](https://en.wikipedia.org/wiki/Intermodulation))
-
-### `NET-033` — rf_transmission_lines (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume both a standing-wave voltage maximum (antinode) and minimum (node) exist along a transmission line shorter than one half-wavelength.
-- **WHEN:** When evaluating peak-to-minimum voltage ratio (VSWR) along a transmission line whose electrical length is less than one half-wavelength at the operating frequency.
-- **WHY:** A standing wave requires at least one half-wavelength to span both a full voltage maximum and minimum along the line; shorter line segments do not contain the full peak-to-trough excursion.
-- **PROOF:** Standing-wave voltage antinode-to-node spacing requirement (minimum lambda/2 electrical length) in RF transmission lines. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
-
-### `NET-036` — tcp_transport (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER transmit 1-byte TCP/IPv4 application writes immediately as individual uncoalesced segments while prior segments remain unacknowledged on slow links.
-- **WHEN:** When an interactive application (such as Telnet keypress streaming) emits 1-byte payloads without Nagle buffering over a slow link while unacknowledged packets are in flight.
-- **WHY:** Wrapping each 1-byte payload in a 20-byte TCP header plus a 20-byte IPv4 header creates a 41-byte packet (40 bytes of overhead per byte of data); emitting many such micro-packets simultaneously in transit saturates slow links and triggers congestion collapse.
-- **PROOF:** RFC 896 ('Congestion Control in IP/TCP Internetworks', John Nagle, Ford Aerospace, 1984) Telnet small-packet problem and congestion collapse. ([source](https://en.wikipedia.org/wiki/Nagle%27s_algorithm))
-
-### `NET-037` — tcp_transport (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow TCP sliding-window flow control to shrink the advertised receive window down to sub-header byte counts under slow producer/consumer pacing.
-- **WHEN:** When a sending application generates data slowly, a receiving server consumes data slowly, or both, causing the server to repeatedly advertise progressively smaller TCP window sizes.
-- **WHY:** Once the advertised window shrinks smaller than the packet header size, every transmitted packet incurs fixed per-packet processing and header overhead for tiny payloads, escalating packet counts and CPU/link overhead for ever less useful data until the link enters thrashing.
-- **PROOF:** TCP Silly Window Syndrome (SWS) sliding-window thrashing failure mode. ([source](https://en.wikipedia.org/wiki/Silly_window_syndrome))
-
-### `NET-038` — wireless_mac_rf (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on physical carrier sense to gate transmissions in wireless topologies with co-located transmitters and spatially separated receivers.
-- **WHEN:** When transmitters S1 and S2 are within radio range of each other, while receiver R2 is out of S1's interference range during an active S1-to-R1 transmission.
-- **WHY:** S2 detects S1's carrier and falsely infers that transmitting to R2 will cause co-channel interference, suppressing a valid parallel link even though R2 is physically outside S1's interference footprint.
-- **PROOF:** IEEE 802.11 exposed node problem across the four-node R1–S1–S2–R2 interference topology. ([source](https://en.wikipedia.org/wiki/Exposed_node_problem))
-
-### `NET-032` — rf_transmission_lines (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER measure transmission-line standing wave ratio with an SWR meter designed for a different characteristic impedance than the feedline.
-- **WHEN:** When testing 50-ohm or 75-ohm coaxial transmission lines with an SWR meter built for the opposite reference impedance.
-- **WHY:** An SWR meter computes SWR from the reflection coefficient relative to its internal reference impedance; mismatching the meter's design impedance against the line's characteristic impedance invalidates the reflection calculation and yields erroneous SWR readings.
-- **PROOF:** Coaxial transmission-line SWR measurement mismatch between 50-ohm and 75-ohm SWR meters and cables. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
-
-## Tier A — Empirical Failure Modes & Postmortems (43)
+## Tier A — Empirical Failure Modes & Postmortems (40)
 
 ### `NET-048` — ca_issuance_bgp_hijack_lockdown (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking.
@@ -414,12 +336,6 @@
 - **WHEN:** Maintaining outdoor tower or mast coax runs exposed to UV, moisture, mechanical stress, foot traffic, or animals.
 - **WHY:** UV cracking, water ingress, crushing, and animal chews progressively raise cable attenuation over its lifespan; higher attenuation absorbs more reflected wave on the round trip, causing the shack SWR reading to drop artificially even as the feedline fails.
 - **PROOF:** DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') showing severely degraded 10-year-old tower coax and advising annual physical inspections plus baseline logging because a sudden SWR drop signals cable damage. ([source](https://www.youtube.com/watch?v=L1_NLEpsW90))
-
-### `NET-043` — rf_transmission_lines (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat Power Standing Wave Ratio (PSWR = VSWR^2) as a physical measure of transmitted or reflected RF power.
-- **WHEN:** When evaluating forward power, reflected power, or mismatch loss along a transmission line or waveguide from VSWR measurements.
-- **WHY:** PSWR is merely a deprecated algebraic square of the voltage ratio (VSWR) and bears no direct physical relationship to actual power involved in transmission, causing false power-transfer calculations.
-- **PROOF:** Deprecated PSWR (= VSWR^2) metric in RF transmission-line and waveguide engineering. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
 
 ### `NET-051` — rir_geography_route_filtering (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT build Tier-1 or transit BGP route filters by assuming Regional Internet Registry (RIR) prefix allocations are bound to geographic countries or regional ASNs.
@@ -600,15 +516,3 @@
 - **WHEN:** When provisioning multi-tenant VPS, reseller hosting, or shared IPv4 allocations without automated egress quarantine and KYC.
 - **WHY:** When compromised tenants or snowshoe spammers generate unresolved abuse complaints, Spamhaus escalates from single-IP listings to entire /24 subnets, instantly breaking outbound SMTP for every clean customer on the block and exposing the hoster to rack termination.
 - **PROOF:** Spamhaus Blocklist (SBL) escalates persistent or structurally negligent host abuse to entire CIDR blocks/subnets (such as a /24 block of 256 IPs), causing Google, Microsoft, and Yahoo to reject mail for every clean tenant and prompting upstream carriers to threaten BGP disconnection. ([source](https://www.spamhaus.org/resource-hub/bulletproof-hosting/bulletproof-hosting-cutting-off-the-facilitators/))
-
-### `NET-040` — audio_signal_processing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply equal percentage distortion limits to Intermodulation Distortion (IMD) and Total Harmonic Distortion (THD) in human-facing audio paths.
-- **WHEN:** Audio amplification and playback equipment evaluated against human auditory perception thresholds.
-- **WHY:** Because IMD produces non-harmonic sum and difference tones rather than integer multiples of the fundamental, the human auditory system perceives the same percentage of IMD as significantly more objectionable than equivalent THD.
-- **PROOF:** Psychoacoustic mismatch showing equal-percentage IMD is perceived as substantially more bothersome than harmonic distortion (Wikipedia: Intermodulation). ([source](https://en.wikipedia.org/wiki/Intermodulation))
-
-### `NET-047` — wireless_mac_rf (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER enable RTS/CTS control handshakes unconditionally on wireless links dominated by short data packets.
-- **WHEN:** When average data frame payloads are short relative to RTS/CTS control frames and round-trip handshake latency.
-- **WHY:** Each packet incurs extra RTS/CTS control transmissions and coordination latency whose cumulative airtime overhead exceeds the cost of simply retransmitting occasional collisions.
-- **PROOF:** Wireless MAC RTS/CTS handshake overhead crossover on short-packet traffic. ([source](https://en.wikipedia.org/wiki/Hidden_node_problem))

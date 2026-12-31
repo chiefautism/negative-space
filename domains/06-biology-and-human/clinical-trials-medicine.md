@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`126` distilled walls · `24` Diamond S3)
+# Clinical Trials & Medicine (`121` distilled walls · `24` Diamond S3)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (95)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
 
 ### `BIO-005` — clinical_trial_covariate_adjustment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
@@ -551,31 +551,7 @@
 - **WHY:** Fluid trapped in syringe hubs, needleless connectors, and tubing dead space acts as a concentrated reservoir; pushing a standard flush or raising carrier flow propels that entire dead-space bolus into the bloodstream at the flush's velocity, causing acute hemodynamic crisis or neonatal overdose.
 - **PROOF:** ISMP & NIH neonatal/vasoactive dead-space medication safety alerts: residual dead-space volume in catheter hubs and manifolds produces delayed onset followed by catastrophic bolus overdoses when carrier rates jump or flushes clear trapped high-alert drugs (e.g., digoxin, inotropes). ([source](https://www.ismp.org/sites/default/files/attachments/2017-11/ISMP97-Guidelines-071415-3.%20FINAL.pdf))
 
-### `BIO-003` — biostatistics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER compute statistical improbability or responder efficacy solely over subjects who passed a selection screen while omitting rejected subjects from the effective sample size.
-- **WHEN:** Evaluating high-scoring individuals, responders, or subcohorts filtered out of a larger initial screening pool.
-- **WHY:** Excluding rejected subjects artificially shrinks the effective sample denominator, making ordinary chance streaks from a large trial pool appear astronomically improbable and creating the false inference that selected subjects possess a special causal property.
-- **PROOF:** Joseph Banks Rhine's parapsychology Zener-card ESP experiments, where claims of extraordinary statistical improbability failed to account for the hundreds of rejected subjects excluded from the effective sample size. ([source](https://en.wikipedia.org/wiki/Survivorship_bias))
-
-### `BIO-011` — diagnostic_screening (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER infer high positive predictive value from high test accuracy alone when screening a low-prevalence population.
-- **WHEN:** Deploying a diagnostic test or classifier (even at 99% accuracy) across a large general population (e.g., 10,000+ individuals daily) where true positive prevalence is low.
-- **WHY:** Under Bayes' theorem (the false positive / accuracy paradox), a small false-positive rate multiplied by a large disease-free majority generates more absolute false positives than true positives from the tiny affected minority, collapsing classifier precision.
-- **PROOF:** False positive paradox example of a 99% accurate classifier scanning 10,000 random people per day, producing more false positives than true positives when true prevalence is rare. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
-
-### `BIO-012` — epidemiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER evaluate the life-extending benefit of an early-detection screening test by comparing post-diagnosis survival duration of screen-detected patients against symptom-diagnosed patients.
-- **WHEN:** Assessing screening programs or new diagnostic criteria that detect a disease earlier in its course than traditional clinical presentation.
-- **WHY:** Effective screening introduces lead time by starting the post-diagnosis survival clock earlier; even if the patient dies on the exact same date with zero true extension of life, earlier diagnosis mechanically inflates measured post-diagnosis survival time.
-- **PROOF:** Clinical epidemiology screening evaluations demonstrating artificial lengthening of post-diagnosis survival statistics solely from advancing the time of diagnosis (lead time). ([source](https://en.wikipedia.org/wiki/Lead_time_bias))
-
-### `BIO-014` — forensic_genetics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate a test's random-match or false-positive probability with the posterior probability of innocence or non-liability without conditioning on the population base rate.
-- **WHEN:** Presenting statistical match probabilities (such as DNA test results) as evidence of guilt or liability in legal proceedings.
-- **WHY:** Base rate neglect (extension neglect) breaks Bayes' theorem by conflating P(evidence | innocent) with P(innocent | evidence), ignoring general prevalence in favor of case-specific match statistics and producing invalid imputations of guilt or liability.
-- **PROOF:** William C. Thompson and Edward Schumann (1987) analysis of the prosecutor's fallacy and defense attorney's fallacy in DNA statistical evidence in court proceedings. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
-
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `BIO-048` — erratum_to_retraction_escalation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat an initial publisher correction or erratum on an image-error paper as a permanent integrity clearance when an author is tied to a federal research misconduct finding.
@@ -738,12 +714,6 @@
 - **WHEN:** At prescription pickup when a pharmacist hands medication to a patient, especially in busy high-volume settings.
 - **WHY:** Skipping the counseling questions prevents comparing the patient's expected indication and directions against the dispensed drug label, missing the pharmacist's best final opportunity to catch their own wrong-drug or wrong-dose error before ingestion.
 - **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): details that asking what the physician said the drug is for and how to take it lets the pharmacist compare against the label and catch mismatches before the patient takes the drug. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
-
-### `BIO-032` — clinical_trials (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER substitute a correlated biomarker for a true clinical endpoint on the assumption that statistical correlation guarantees treatment surrogacy.
-- **WHEN:** Designing or evaluating clinical trials where the primary clinical endpoint (such as death) is rare, delayed, or undesired, and markers like qEEG, MRI, PET, cognitive scores, or biochemical assays are used instead.
-- **WHY:** A correlate does not make a surrogate: correlation between a biomarker and a clinical outcome does not guarantee a causal or treatment-invariant link, so an intervention can move the surrogate marker without delivering—or while failing—the true clinical benefit.
-- **PROOF:** NIH clinical trial methodology definition and FDA regulatory warning that outcomes correlated with true clinical endpoints frequently fail as valid surrogate replacements. ([source](https://en.wikipedia.org/wiki/Surrogate_endpoint))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

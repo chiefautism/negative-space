@@ -1,9 +1,9 @@
-# Survival & Extreme Environments (`136` distilled walls · `25` Diamond S3)
+# Survival & Extreme Environments (`116` distilled walls · `17` Diamond S3)
 
 > Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (89)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
 
 ### `SURV-064` — new_jersey_wrongful_death_waivers (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT count on a participant's signed scuba exculpatory release to bar statutory wrongful death claims by heirs under New Jersey law.
@@ -76,54 +76,6 @@
 - **WHEN:** When diving a closed-circuit rebreather with a functioning scrubber and inline loop CO2 monitoring under workload or depth
 - **WHY:** Loop CO2 sensors only measure gas exiting the scrubber and are completely blind to arterial CO2 retention caused by dense-gas respiratory loading or hydrostatic counterlung imbalance; simultaneously, hypercapnia impairs cognition and varies wildly in symptoms from dive to dive.
 - **PROOF:** Lagona Divers Technical Hypercapnia Review (lagona-divers-technical.com, citing 2026 RCT on diver hypercapnia recognition) shows loop CO2 sensors (e.g., XCCR) miss arterial CO2 retention and only ~50% of divers show correlated symptoms across repeated hypercapnic exposures. ([source](https://lagona-divers-technical.com/hypercapnia-in-ccr-diving/))
-
-### `SURV-006` — cold_injury_medicine (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rewarm or thaw frostbitten tissue until a consistent warm temperature can be maintained without risk of refreezing.
-- **WHEN:** Managing frozen skin or deeper tissue (fingers, toes, nose, ears, cheeks, chin) in cold-exposure environments where re-exposure to freezing temperatures remains possible.
-- **WHY:** Frostbite pathology involves ice-crystal injury and blood clots in small blood vessels following thawing; refreezing partially thawed tissue compounds mechanical crystal damage and microvascular thrombosis.
-- **PROOF:** Clinical frostbite treatment guidelines strictly restrict warm-water (near body temperature) or body-contact rewarming to environments where refreezing is not a risk. ([source](https://en.wikipedia.org/wiki/Frostbite))
-
-### `SURV-014` — diving_breathing_gas_physics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume replacing nitrogen with non-helium breathable gases prevents depth narcosis, and DO NOT tolerate carbon dioxide retention on deep dives.
-- **WHEN:** Selecting breathing gases or managing respiratory effort on dives deeper than 30–40 m (98–130 ft).
-- **WHY:** Narcotic potency scales with lipid solubility across all breathable gases except helium (and presumably neon), while elevated carbon dioxide acts synergistically to amplify narcosis—turning mild depth impairment into incapacitation unless helium-diluted mixes (trimix or heliox) and low CO2 retention are maintained.
-- **PROOF:** Inert gas narcosis lipid-solubility pharmacology: every breathable gas except helium (and presumably neon) is narcotic, CO2 toxicity acts synergistically with inert gas narcosis, and deep dives >40 m (130 ft) require helium mixes (trimix/heliox). ([source](https://en.wikipedia.org/wiki/Nitrogen_narcosis))
-
-### `SURV-020` — endurance_hydration (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER drink fluids—whether plain water or sports drinks—faster than your kidneys can excrete them during or within 24 hours after prolonged endurance exercise.
-- **WHEN:** During prolonged physical exertion (such as marathons) and for up to 24 hours post-exercise.
-- **WHY:** Excess fluid intake beyond renal clearance—even when consuming commercial sports drinks—dilutes blood sodium below levels required for cellular and neurological function, causing potentially fatal cerebral dysfunction.
-- **PROOF:** 2002 Boston Marathon study showing 13% of runners developed exercise-associated hyponatremia (EAH), with at least 8 documented EAH fatalities since 1985. ([source](https://en.wikipedia.org/wiki/Exercise-associated_hyponatremia))
-
-### `SURV-021` — heat_illness_diagnosis (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out heat stroke solely because a victim is still sweating during physical exertion in high heat.
-- **WHEN:** Evaluating an athlete, worker, or trekker with confusion, dizziness, headache, or red skin at core temperature > 40.0 °C (104.0 °F) during exertional heat exposure.
-- **WHY:** While classic (non-exertional) heatstroke suppresses sweating, exertional heatstroke typically presents with ongoing sweating; mistaking active perspiration for effective thermoregulation delays aggressive cooling while core temperature drives seizures, rhabdomyolysis, and kidney failure.
-- **PROOF:** Clinical distinction between classic and exertional heatstroke (>40.0 °C / 104.0 °F core temperature, contributing to >600 US deaths annually). ([source](https://en.wikipedia.org/wiki/Heat_stroke))
-
-### `SURV-024` — high_altitude_pulmonary (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume lifelong high-altitude residents are immune to pulmonary edema after returning from lowlands, nor treat altitudes between 1,500–2,500 m (4,900–8,200 ft) as safe for vulnerable individuals.
-- **WHEN:** Ascending above 2,500 m (8,200 ft), ascending to 1,500–2,500 m in genetically/physiologically susceptible individuals, or returning to high altitude after a lowland stay ("re-entry").
-- **WHY:** Non-cardiogenic fluid floods the alveoli (producing breath crackles, rest dyspnea, and cyanosis) regardless of prior highland residency, carrying a 50% mortality rate without urgent descent or oxygen/pharmacologic intervention.
-- **PROOF:** High-altitude pulmonary edema (HAPE) epidemiology: major cause of high-altitude death with 50% untreated mortality, documented both in vulnerable individuals at 1,500–2,500 m and as "re-entry HAPE" in highland natives returning from low altitude. ([source](https://en.wikipedia.org/wiki/High-altitude_pulmonary_edema))
-
-### `SURV-027` — hypothermia_resuscitation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER roughly handle, shake, or rapidly jostle a patient with moderate or severe hypothermia, and DO NOT stop CPR before core temperature exceeds 32 °C (90 °F) unless blood potassium exceeds 12 mmol/L.
-- **WHEN:** Moving or resuscitating a pulseless or moderately/severely hypothermic patient (< 32–35 °C) during active rewarming (warmed IV fluids, heating blankets, ECMO, or cardiopulmonary bypass).
-- **WHY:** Rough physical handling of a severely cooled body can precipitate cardiac arrest, while declaring death before rewarming past 32 °C (barring serum potassium > 12 mmol/L) abandons viable patients whose profound hypothermia has preserved brain tissue during prolonged arrest.
-- **PROOF:** Clinical resuscitation guidelines for severe hypothermia, supported by documented survival after >6 hours of CPR and survival from 12.7 °C (54.9 °F) core temperature (2-year-old boy Adam in Poland). ([source](https://en.wikipedia.org/wiki/Hypothermia))
-
-### `SURV-036` — thermal_emergency_medicine (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat core body temperature above 40 °C (104 °F) from heat exposure or CNS drugs as a fever or delay immediate emergency cooling.
-- **WHEN:** Body temperature exceeds 40 °C (104 °F) during excessive heat and humidity exposure, adverse CNS-drug reactions, or general anesthesia (malignant hyperthermia).
-- **WHY:** Unlike fever, hyperthermia leaves the body's temperature set point unchanged while heat production or absorption overwhelms dissipation (especially under heat plus humidity), rapidly causing disability or death without immediate emergency intervention.
-- **PROOF:** The International Emergency Medicine Education Project designates hyperthermia > 40 °C (104 °F) an immediate medical emergency, with nearly 500,000 deaths recorded annually worldwide (highest survived case: 46.5 °C on 10 July 1980). ([source](https://en.wikipedia.org/wiki/Hyperthermia))
-
-### `SURV-042` — wilderness_medicine_recovery (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT consume lactose without lactase supplementation immediately after recovering from giardiasis.
-- **WHEN:** Post-infection dietary recovery following symptomatic Giardia duodenalis infection.
-- **WHY:** Giardia infection induces secondary lactose intolerance via intestinal malabsorption damage, so ingesting lactose without lactase triggers continued diarrhea and gastrointestinal distress.
-- **PROOF:** Clinical post-giardiasis guidance explicitly recommends temporarily avoiding lactose or using lactase supplements following infection. ([source](https://en.wikipedia.org/wiki/Giardiasis))
 
 ### `SURV-057` — expedition_liability_releases (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume a boilerplate "Exemption from Obligation" waiver shields expedition operators or guides from negligence liability.
@@ -473,73 +425,7 @@
 - **WHY:** Carbon dioxide is a potent cerebral vasodilator that surges brain blood flow and multiplies effective brain-tissue oxygen delivery even at constant loop ppO2 (1.3–1.6 ATA), abruptly triggering a tonic-clonic CNS seizure, mouthpiece loss, and drowning well inside nominal CNS% clocks.
 - **PROOF:** Divesoft PO2 Limits Guide (divesoft.com) and Lagona Divers Hypercapnia Review (lagona-divers-technical.com) highlight that hypercapnic cerebral vasodilation accelerates CNS O2 toxicity, restricting 1.6 ATA (45 min NOAA limit) strictly to resting shallow decompression. ([source](https://www.divesoft.com/en/blog/po-limits-1-4-1-6-when-to-use-which-and-why))
 
-### `SURV-003` — avalanche_terrain_assessment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume tightly packed, firm snow on a slope is stable against avalanches or treat avalanche risk as confined to winter and spring.
-- **WHEN:** Traversing slopes with an enduring snowpack in any season, especially when dense snow overlies a weak snowpack layer under precipitation or external triggers (human, animal, or seismic).
-- **WHY:** Collapse of the buried weak layer releases the overlying tightly packed snow as a slab avalanche that rapidly accelerates, entrains mass and volume, and mixes with air into a high-velocity powder snow avalanche capable of sweeping ice, rocks, and trees.
-- **PROOF:** Snowpack physics of slab avalanches across mountain ranges with enduring snowpacks, where underlying weak-layer collapse produces accelerating powder-snow avalanches carrying ice, rocks, and trees at any time of year. ([source](https://en.wikipedia.org/wiki/Avalanche))
-
-### `SURV-009` — cold_water_cardiac_risk (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expose individuals with pre-existing cardiovascular disease to sudden cold-water immersion or assume rapid immersion deaths are caused only by hypothermia or drowning.
-- **WHEN:** Abrupt full-body or facial immersion in very cold water (< ~15 °C / 59 °F), particularly under high stress or with underlying cardiovascular disease.
-- **WHY:** Severe cold-induced vasoconstriction spikes afterload and cardiac workload (precipitating myocardial infarction or acute heart failure), while simultaneous sympathetic stress activation and parasympathetic diving-reflex coactivation create autonomic conflict that triggers fatal tachyarrhythmias or cardiac arrest.
-- **PROOF:** Cold shock response cardiac pathophysiology: severe vasoconstriction-induced myocardial infarction/acute heart failure and autonomic conflict arrhythmias upon abrupt cold immersion. ([source](https://en.wikipedia.org/wiki/Cold_shock_response))
-
-### `SURV-011` — cold_wet_injury_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume above-freezing ambient temperatures (> 0 °C) protect feet from severe cold injury.
-- **WHEN:** Feet remain exposed to cold, damp, and unsanitary conditions for 10 hours or more at temperatures above freezing.
-- **WHY:** Prolonged cold-wet exposure triggers sustained blood-vessel constriction and insufficient blood flow to the feet, causing non-freezing cold injury (trench foot) in as little as 10 hours that progresses from numbness to swelling, decay, skin breakdown, infection, and amputation.
-- **PROOF:** Military medical history dating to Napoleon Bonaparte's winter 1812 retreat from Russia and clinical trench-foot pathology establishing onset as rapid as 10 hours above freezing. ([source](https://en.wikipedia.org/wiki/Trench_foot))
-
-### `SURV-015` — diving_decompression (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a dive profile that caused no decompression sickness yesterday—or left your dive partner asymptomatic today—is safe for you under identical depth and time exposure.
-- **WHEN:** Planning or executing repetitive or deep dives breathing inert-gas mixtures under ambient pressure, or ascending via decompression schedules/dive computers.
-- **WHY:** Individual DCS susceptibility fluctuates day-to-day and differs markedly between divers on identical profiles, so relying on prior personal tolerance or a buddy's lack of symptoms misses silent inert-gas bubble formation in tissues and joints that can progress to paralysis or death.
-- **PROOF:** Clinical hyperbaric medicine observations of decompression sickness (DCS / the bends) across divers exposed to identical inert-gas pressure profiles. ([source](https://en.wikipedia.org/wiki/Decompression_sickness))
-
-### `SURV-016` — diving_gas_narcosis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on repeated deep-dive exposure to build physiological tolerance to nitrogen narcosis below 30 m (98 ft), nor treat your dive-to-dive susceptibility as constant.
-- **WHEN:** Scuba or surface-supplied diving on compressed air or non-helium mixes at depths >= 30 m (98 ft), especially approaching or exceeding 40 m (130 ft).
-- **WHY:** High partial pressure of narcotic gas induces reversible alcohol/nitrous-oxide-like central nervous system anesthesia; because true physiological tolerance never develops and susceptibility fluctuates between dives, overconfident divers hit sudden judgment failure at depth unless ascending shallower.
-- **PROOF:** Hyperbaric diving physiology of nitrogen narcosis: noticeable >=30 m (98 ft), recreational ceiling ~40 m (130 ft); behavioral coping is learnable, but physiological tolerance is impossible and susceptibility varies dive to dive. ([source](https://en.wikipedia.org/wiki/Nitrogen_narcosis))
-
-### `SURV-017` — diving_saturation_aviation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT govern saturation decompression by fast-outgassing tissues or fly in an unpressurised aircraft at high altitude shortly after pressurized diving or caisson exposure.
-- **WHEN:** Decompressing from inert-gas saturation or transitioning from pressurized diving/caisson work to unpressurised high-altitude flight or EVA depressurization.
-- **WHY:** Decompression ceiling risk is controlled by the tissue compartment retaining the highest inert-gas concentration (the slowest outgassing tissue in saturation); dropping ambient pressure faster than that slowest compartment can eliminate dissolved gas via respiration causes bubbles to emerge inside body tissues.
-- **PROOF:** Decompression compartment theory and depressurization DCS cases occurring after diving ascents, caisson exits, saturation decompression, and unpressurised high-altitude flight. ([source](https://en.wikipedia.org/wiki/Decompression_sickness))
-
-### `SURV-022` — heat_illness_resuscitation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on placing ice packs around a heat-stroke victim as your primary cooling method, and NEVER leave an incapacitated person in a heat-stroke environment assuming they will self-limit.
-- **WHEN:** Treating core temperature > 40.0 °C (104.0 °F) or managing non-exertional/passive heat exposure in vulnerable or immobilized individuals.
-- **WHY:** Ice packs alone fail to achieve maximal heat-transfer rate compared with evaporative spray-plus-fanning, full ice-water immersion, or cold IV fluids, and passive/non-exertional victims lack the cramp-or-exhaustion stop signal of exercise, deteriorating uninterruptedly to multi-organ failure.
-- **PROOF:** US heat-stroke clinical outcomes: purely exertional heatstroke is typically self-limiting (<5% fatal), whereas non-exertional heatstroke carries 21%–65% in-hospital mortality when rapid cooling (water spray + fan, ice-water immersion, or cold IV fluids) is delayed. ([source](https://en.wikipedia.org/wiki/Heat_stroke))
-
-### `SURV-026` — hypothermia_field_triage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT interpret the cessation of shivering in a cold-exposed person (< 35.0 °C / 95.0 °F) as warming up or stabilization, and DO NOT give alcohol to "warm" a cold-exposed person.
-- **WHEN:** Monitoring cold-exposed individuals whose core temperature drops below 35.0 °C (95.0 °F) into moderate or severe hypothermia, or managing field rewarming.
-- **WHY:** Shivering halts when thermogenesis fails in moderate hypothermia while confusion deepens toward hallucinations, paradoxical undressing, and cardiac arrest; meanwhile alcohol accelerates heat loss and suppresses thermoregulation, worsening core cooling.
-- **PROOF:** Hypothermia clinical staging and etiology (>=1,500 US deaths/year): mild hypothermia exhibits shivering, moderate hypothermia extinguishes shivering while worsening confusion, and alcohol intoxication directly induces hypothermia via heat loss. ([source](https://en.wikipedia.org/wiki/Hypothermia))
-
-### `SURV-037` — toxicology_clinical_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use the nonsmoker 3% HbCO cutoff to clear smokers, and NEVER stop 100% oxygen therapy before symptoms resolve and HbCO drops below baseline (<3% nonsmokers, <10% smokers).
-- **WHEN:** Diagnosing or treating carbon monoxide poisoning via blood carboxyhemoglobin (HbCO) levels and 100% oxygen therapy.
-- **WHY:** Smokers carry elevated baseline HbCO (diagnostic threshold >10% vs. >3% in nonsmokers), while prematurely halting 100% oxygen before HbCO normalizes leaves cellular targets (myoglobin, Cytochrome P450, mitochondrial cytochrome oxidase) impaired, risking persistent neurological sequelae such as chronic fatigue, memory deficits, and movement disorders.
-- **PROOF:** Standard clinical diagnostic and treatment protocol for CO poisoning (3% nonsmoker vs. 10% smoker HbCO diagnostic thresholds; 15% COHb biological tolerance limit; 14% FDA clinical-trial cap). ([source](https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning))
-
-### `SURV-038` — toxicology_shelter_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on odor, airway irritation, or the presence of "cherry red skin" to detect or rule out carbon monoxide poisoning, nor dismiss flu-like symptoms after heater/engine exposure.
-- **WHEN:** Operating carbon-based fuel cooking equipment, heaters, or motor vehicles in enclosed or poorly vented spaces where CO can exceed the 25 mL/m³ 8-hour TWA limit.
-- **WHY:** CO is colorless, odorless, and initially non-irritating, silently binding hemoglobin into COHb (blocking O2 delivery and CO2 expulsion via carbaminohemoglobin) and inhibiting myoglobin and mitochondrial cytochrome oxidase, producing deceptive flu-like symptoms before sudden loss of consciousness, seizures, or fatal arrhythmias.
-- **PROOF:** Clinical toxicology of carbon monoxide poisoning: cherry red skin rarely occurs, toxicity is consistently observed above 15% COHb (severe at 30% COHb), and misattribution of flu-like symptoms leads to arrhythmias, seizures, and death. ([source](https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning))
-
-### `SURV-010` — cold_water_survival (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER attempt to hold your breath underwater or rely on normal 60–90 second breath-hold capacity during sudden immersion in water below ~15 °C (59 °F).
-- **WHEN:** Sudden immersion (such as falling through thin ice) in water colder than ~15 °C (59 °F).
-- **WHY:** Abrupt cutaneous cold contact triggers an involuntary gasp reflex and uncontrollable tachypnea that collapses breath-hold duration from 60–90 seconds to just a few seconds, forcing water inhalation and fatal drowning within moments—long before hypothermia develops.
-- **PROOF:** Neurogenic cold shock response physiology documented in thin-ice and cold-water immersion drownings, identified as the most common cause of death in sudden cold-water immersions. ([source](https://en.wikipedia.org/wiki/Cold_shock_response))
-
-## Tier A — Empirical Failure Modes & Postmortems (45)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `SURV-201` — chargeback_bonding_overlap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume ATOL, ABTA, or statutory travel-bonding schemes shield your merchant acquirer from cardholder chargeback exposure on credit-card bookings
@@ -804,12 +690,6 @@
 - **WHEN:** During initial descent on a closed-circuit rebreather from surface pressure to working depth
 - **WHY:** Because loop partial pressure scales directly with ambient pressure (PO2 = FO2 × Pabs), rapid descent on an un-flushed or high-setpoint loop compresses oxygen faster than metabolic consumption or solenoid control can offset, creating transient >1.6 bar spikes in shallow water.
 - **PROOF:** Silent Diving CCR Oxygen Toxicity Guide (silentdiving.com) mandates a 0.7 bar low setpoint during surface and descent phases with automatic transition only below ~10 m to prevent compression-induced hyperoxic spikes above 1.6 bar. ([source](https://silentdiving.com/blog/ccr-oxygen-toxicity/))
-
-### `SURV-047` — mountaineering_route_rigging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT commit a high-altitude summit push reliant solely on fixed rope lines anchored through an overhead serac or ice-avalanche choke point for the return descent.
-- **WHEN:** Ascending above a narrow overhead-ice constriction (such as K2's Bottleneck) where fixed lines serve as the descent corridor.
-- **WHY:** An ice avalanche through the constriction severs and strips the fixed rope lines below the climbers, trapping the descent party at extreme altitude with no intact anchor system to rappel down.
-- **PROOF:** 2008 K2 disaster (1 August 2008), where an ice avalanche at "the Bottleneck" destroyed climbers' rope lines, leaving them unable to descend and causing 11 deaths and 3 serious injuries. ([source](https://en.wikipedia.org/wiki/2008_K2_disaster))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

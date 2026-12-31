@@ -1,9 +1,9 @@
-# Macroeconomics & Public Policy (`104` distilled walls · `21` Diamond S3)
+# Macroeconomics & Public Policy (`89` distilled walls · `13` Diamond S3)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
 
 ### `ECON-018` — monetary_policy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT charge positive interest on central-bank base-money loans while keeping the monetary base fixed and withholding central-bank net interest profits from fiscal or public circulation.
@@ -46,12 +46,6 @@
 - **WHEN:** Designing CCP end-of-waterfall loss-allocation rules and modeling equilibrium spillovers across clearing members and bilateral markets
 - **WHY:** Although VMGH extends CCP survival under extreme shortfalls beyond finite assessment caps, haircutting outgoing VM gains starves liquidity-constrained winning firms of cash needed to honor external bilateral and client obligations. Those secondary defaults cascade back across the payment network onto clearing members—inflicting greater equilibrium losses on members than if they had funded direct assessments or IMH.
 - **PROOF:** Paddrik & Zhang (OFR WP 20-04, June 2020, Appendix D, Fig. D.2 & Table D.1) compute network equilibria at α = 1.35× CCAR shock (Assessments cap at α=1.36, IMH at α=1.87): VMGH generates $4.9B total systemic loss vs $4.2B under Assessments/IMH, and clearing members themselves suffer higher absolute losses ($3.2B under VMGH vs $3.1B under Assessments and $3.0B under IMH). ([source](https://www.financialresearch.gov/working-papers/files/OFRwp-20-04_central-counterparty-default-waterfalls-and-systemic-loss.pdf))
-
-### `ECON-014` — international_monetary_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely exclusively on merchandise trade deficits to supply global FX reserve liquidity instead of using non-trade mechanisms like central bank swap lines or direct transfers when trade drains threaten domestic external balances.
-- **WHEN:** Operating a fiat global reserve currency regime where annual goods trade deficits scale to persistent structural drains (e.g., post-1985 U.S. debtor transition and ~$1 trillion/year goods deficits).
-- **WHY:** Fulfilling global reserve demand solely via the goods trade deficit creates a continuous balance-of-trade drain that permanently shifts the reserve issuer from a creditor to a debtor nation, whereas direct transfers and swap lines supply liquidity without requiring merchandise deficits.
-- **PROOF:** "the United States accepted the burden of such an ongoing trade deficit in 1985 with its permanent transformation from a creditor to a debtor nation. The U.S. goods trade deficit is currently on the order of one trillion dollars per year. Such a continuing drain to the United States in its balance of trade leads to ongoing tension... Alternatives to international trade that address this tension include direct transfer of dollars via foreign aid and swap lines." ([source](https://en.wikipedia.org/wiki/Triffin_dilemma))
 
 ### `ECON-001` — capital_taxation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT tax nominal capital gains without indexing the cost basis for inflation.
@@ -227,25 +221,7 @@
 - **WHY:** Backward-looking VaR IM models drift down during calm markets and then spike violently on volatility jumps, whereas slower-moving bilateral IM regimes remain flat—creating an abrupt, unpredictable cash drain toward CCPs at the exact moment participants face peak Variation Margin outflows and forcing procyclical asset sales.
 - **PROOF:** BCBS-CPMI-IOSCO (Review of Margining Practices, Oct 2021) documents that during March 2020's 'dash for cash', variation margin calls surged sharply above Feb 2020 levels and centrally cleared Initial Margin spiked substantially with wide dispersion across/within asset classes, whereas non-centrally cleared IM stayed relatively stable. ([source](https://www.bis.org/publications/202110-consultation-review-margining-practices))
 
-### `ECON-013` — international_monetary_policy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attempt to simultaneously maintain global reserve currency status for a national currency and eliminate structural trade deficits through national trade policy.
-- **WHEN:** Managing trade and monetary policy for a sovereign state whose currency serves as the world's primary foreign exchange (FX) reserve asset.
-- **WHY:** Other nations must acquire the reserve currency for FX reserves to support international trade; when supplied through trade, the reserve issuer is structurally required to run a persistent trade deficit, creating an irreconcilable conflict between domestic trade-balance goals and global reserve provision.
-- **PROOF:** "a country whose currency is the global reserve currency, held by other nations as foreign exchange (FX) reserves to support international trade, must somehow supply the world with its currency in order to fulfill world demand for these FX reserves. This supply function is nominally accomplished by international trade, with the country holding reserve currency status being required to run an inevitable trade deficit... ongoing tension between its national trade policies and its global monetary policy to maintain the U.S. dollar as the current global reserve currency." ([source](https://en.wikipedia.org/wiki/Triffin_dilemma))
-
-### `ECON-016` — macroeconomic_modeling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT predict the effects of a macroeconomic policy change solely from relationships observed in historical, highly aggregated data or fixed Keynesian decision rules.
-- **WHEN:** Evaluating or forecasting the impact of a change in government fiscal, monetary, or regulatory policy variables using econometric models estimated under a prior policy regime.
-- **WHY:** Aggregate economic relationships such as the consumption function reflect agents' optimal decision rules under existing rules; when government policy variables shift, those decision rules are not policy-invariant and change endogenously, invalidating predictions extrapolated from historical correlations.
-- **PROOF:** "The Lucas critique argues that it is naive to try to predict the effects of a change in economic policy entirely on the basis of relationships observed in historical data, especially highly aggregated historical data. More formally, it states that the decision rules of Keynesian models—such as the consumption function—cannot be considered as structural in the sense of being invariant with respect to changes in government policy variables." ([source](https://en.wikipedia.org/wiki/Lucas_critique))
-
-### `ECON-019` — monetary_regimes (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT legally mandate equal face value (par legal tender) for circulating monies or coins that have different intrinsic or commodity values.
-- **WHEN:** Monetary systems with two or more circulating currencies or metallic coins of unequal intrinsic value forced by law to exchange at the same face value.
-- **WHY:** Because the intrinsic value of the "good" money exceeds its legally fixed face value while the debased "bad" money is overvalued at par, holders hoard, melt, or export the good money and spend only the bad money, driving good money out of circulation.
-- **PROOF:** Gresham-Copernicus Law (named by Henry Dunning Macleod in 1857 after Sir Thomas Gresham's Tudor coinage warnings to Queen Elizabeth; defined by Nicolaus Copernicus and observed since Classical Antiquity). ([source](https://en.wikipedia.org/wiki/Gresham%27s_law))
-
-## Tier A — Empirical Failure Modes & Postmortems (58)
+## Tier A — Empirical Failure Modes & Postmortems (50)
 
 ### `ECON-033` — inflation-targeting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT target 0% inflation in labor markets exhibiting downward nominal wage rigidity.
@@ -282,30 +258,6 @@
 - **WHEN:** When policymakers attempt to boost domestic manufacturing by keeping rates low to depreciate the exchange rate in an import-dependent economy.
 - **WHY:** Unlike major net exporters, a trade-deficit economy buys more foreign goods than it sells; weakening the currency raises the local cost of imported inputs and consumer goods, directly accelerating domestic inflation and stifling local industries.
 - **PROOF:** Economics Explained ("How Has Turkey Been Going?"), explaining why Turkey's attempt to emulate China's currency-driven export model backfired because Turkey is a net importer with a large trade deficit. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
-
-### `ECON-035` — international_monetary_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT anchor the global monetary system on a single country's domestic currency without a widely adopted supranational reserve asset (like Bancor or scaled SDRs) if global savings and investment imbalances must be prevented.
-- **WHEN:** Architecting or operating an international reserve system (e.g., Bretton Woods or the post-1971 dollar reserve regime) across interconnected surplus and deficit economies.
-- **WHY:** Using one nation's domestic currency as the global reserve asset subordinates global liquidity to domestic monetary conditions and forces asymmetric reserve accumulation, generating global savings and investment imbalances that contribute to systemic crises such as 2008.
-- **PROOF:** "John Maynard Keynes had anticipated this difficulty and had advocated the use of a global reserve currency called 'Bancor'. Historically, the IMF's SDRs have been the closest thing to the proposed Bancor but they have not been adopted widely enough to replace the dollar as the global reserve currency. During the 2008 financial crisis, the governor of the People's Bank of China named the reserve currency status of the US dollar as a contributing factor to global savings and investment imbalances that led to the crisis." ([source](https://en.wikipedia.org/wiki/Triffin_dilemma))
-
-### `ECON-042` — regulatory_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT enact or evaluate moral, public-interest market restrictions without auditing for covert "bootlegger" suppliers profiting from the suppression of legal competition.
-- **WHEN:** Regulatory politics surrounding restricted goods, operating hours, or licensing where both public-interest advocates and illicit or protected competitors are active.
-- **WHY:** Public-interest advocates ("Baptists") supply moral legitimacy that lowers politicians' cost of granting favors, while rent-seeking restricted or illegal suppliers ("Bootleggers") quietly lobby for the rules because curtailing legal supply expands their monopoly or illicit profits.
-- **PROOF:** Bruce Yandle's analysis of 20th-century US Sunday alcohol closing laws, supported publicly by evangelical Baptists on moral grounds and quietly by illegal bootleggers behind closed doors. ([source](https://en.wikipedia.org/wiki/Bootleggers_and_Baptists))
-
-### `ECON-044` — resource_and_environmental_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on technological improvements in resource-use efficiency to reduce aggregate consumption of a resource when demand is price-elastic.
-- **WHEN:** Production or energy sectors where resource demand is sufficiently price-elastic and efficiency gains raise real incomes and growth.
-- **WHY:** Greater efficiency reduces the resource required per unit of output, lowering the effective cost of using the resource and boosting real incomes and economic growth; under elastic demand, the resulting expansion in quantity demanded outweighs per-unit savings and increases total consumption.
-- **PROOF:** William Stanley Jevons's 1865 finding that steam-engine technological improvements increasing coal-use efficiency led to rising total coal consumption across British industries rather than a decline. ([source](https://en.wikipedia.org/wiki/Jevons_paradox))
-
-### `ECON-049` — trade_and_exchange_rates (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow large foreign-currency inflows from a booming natural-resource sector, foreign aid surge, or FDI wave to appreciate the domestic currency unchecked if you intend to preserve non-boom tradable sectors.
-- **WHEN:** Open economies experiencing a rapid natural-resource export boom or a sudden large inflow of foreign currency from aid or foreign direct investment.
-- **WHY:** Surging foreign-currency inflows strengthen the domestic exchange rate against foreign currencies, simultaneously raising the foreign-currency price of non-boom exports (manufacturing, agriculture) and cheapening competing imports, eroding competitiveness and contracting traditional tradable industries.
-- **PROOF:** Corden & Neary (1982) Dutch disease model and the historical contraction of the Dutch manufacturing sector following the 1959 Groningen gas field discovery (coined by The Economist, 1977). ([source](https://en.wikipedia.org/wiki/Dutch_disease))
 
 ### `ECON-024` — capital_taxation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT cut long-term capital gains tax rates expecting to raise net national savings in a fully leveraged economy.
@@ -571,49 +523,7 @@
 - **WHY:** As the nonlinear feedback exponent approaches zero, the power-law singularity degenerates into a linear feedback formulation that mathematically admits no finite-time critical crash date.
 - **PROOF:** "Hyperinflation in Brazil, Israel, and Nicaragua revisited" (2016-01-01) demonstrates that fitting Israel's weaker hyperinflation yields beta -> 0, collapsing to linear feedback with no predictable crash time t_c. ([source](http://arxiv.org/abs/1601.00092v3))
 
-### `ECON-031` — hyperinflation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT direct a central bank to purchase hard foreign currency with newly printed domestic paper money at any price to cover sovereign debt or hard-cash external obligations.
-- **WHEN:** Post-war sovereign debt overhangs paired with hard-currency external payment demands (such as reparations).
-- **WHY:** Price-insensitive central-bank purchases of hard currency with paper notes expand the domestic money supply without bound and drive exponential exchange-rate depreciation, wiping out nominal debts, forcing retroactive debt revaluations, and triggering severe internal political instability.
-- **PROOF:** Weimar Papiermark hyperinflation (1921–1923): facing 156B marks in WWI debt and 50B marks in reparations, the German central bank began buying hard cash with paper marks at any price in August 1921, collapsing the mark from 320 per USD (mid-1922) to 7,400 (Dec 1922) to 4,210,500,000,000 (Nov 1923) until paper printing was blocked and the mortgage-backed Rentenmark stabilized the currency in 1924. ([source](https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic))
-
-### `ECON-040` — public_infrastructure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT build large-scale public irrigation schemes evaluated solely on agricultural water delivery without controlling for waterborne disease vector expansion.
-- **WHEN:** Planning and deploying agricultural irrigation infrastructure in regions susceptible to waterborne parasitic or infectious diseases.
-- **WHY:** Expanding standing and slow-moving surface water for crops simultaneously creates breeding and transmission habitats for aquatic vectors and pathogens, producing an unexpected public-health drawback (rising prevalence of diseases such as schistosomiasis) alongside crop benefits.
-- **PROOF:** "Unexpected drawback: an unexpected detrimental effect, occurring in addition to the desired one. For example, while irrigation schemes may provide farmers with water for agriculture, they may also lead to a rise in the prevalence of waterborne diseases such as schistosomiasis." ([source](https://en.wikipedia.org/wiki/Unintended_consequences))
-
-### `ECON-043` — regulatory_policy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT establish regulatory authorities or public programs where most or all benefits accrue to a single small interest while costs are dispersed across a large population (all taxpayers) without structural anti-capture safeguards.
-- **WHEN:** Designing sector-specific regulation, licensing, or subsidy programs governing concentrated industries, professions, or localities funded or borne by dispersed taxpayers.
-- **WHY:** Concentrated beneficiaries capture disproportionate returns from lobbying and co-opting the regulator or policymaker (rent-seeking), while the diffused public lacks equivalent per-capita incentive to monitor, causing the authority to serve the minor constituency over the public interest and generating a net societal loss.
-- **PROOF:** "When regulatory capture occurs, a special interest is prioritized over the general interests of the public, leading to a net loss for society... client politics 'occurs when most or all of the benefits of a program go to some single, reasonably small interest (e.g., industry, profession, or locality) but most or all of the costs will be borne by a large number of people (for example, all taxpayers)'." ([source](https://en.wikipedia.org/wiki/Regulatory_capture))
-
-### `ECON-045` — resource_and_environmental_policy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pursue sustainability solely through resource-efficiency policies without pairing them with cost-raising conservation instruments (such as green taxes or cap-and-trade) when true social cost exceeds market price.
-- **WHEN:** Commodities or fuels whose market price omits external costs (true cost exceeds market price).
-- **WHY:** Without policy instruments that keep the effective cost of use flat or higher, efficiency gains further cheapen usage and trigger a demand rebound that accelerates overall resource depletion.
-- **PROOF:** Environmental economics analysis of the Jevons rebound effect warning that efficiency gains are self-defeating for sustainability where true commodity cost exceeds market price unless paired with cap-and-trade or green taxes. ([source](https://en.wikipedia.org/wiki/Jevons_paradox))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
-
-### `ECON-053` — behavioral_public_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume fixed driver spacing and braking margins when calculating net collision reductions from vehicle safety hardware such as anti-lock braking systems (ABS).
-- **WHEN:** Forecasting safety outcomes of automotive safety mandates or engineering interventions that lower drivers' perceived crash risk.
-- **WHY:** Motorists compensate for feeling better protected by reducing safety margins—such as driving closer to the vehicle ahead with ABS—which erodes the engineering intervention's expected safety benefit or can increase net risk.
-- **PROOF:** "people typically adjust their behavior in response to perceived levels of risk, becoming more careful where they sense greater risk and less careful if they feel more protected. This effect is usually small in comparison to the fundamental benefits of safety interventions, but it can reduce the overall benefits or even result in increased risks. For example, it has been observed that motorists drove closer to the vehicle in front when their vehicles were fitted with anti-lock brakes." ([source](https://en.wikipedia.org/wiki/Risk_compensation))
-
-### `ECON-054` — behavioral_public_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy public-health barrier distribution programs (such as condom distribution for HIV prevention) while assuming baseline sexual risk-taking behavior remains invariant.
-- **WHEN:** Designing and evaluating infectious-disease prevention campaigns centered on distributing protective barriers to curb HIV prevalence.
-- **WHY:** Perceived protection from barrier availability can trigger behavioral disinhibition, leading participants to engage in riskier sexual behavior both with and without condoms and preventing the program from reversing population HIV prevalence.
-- **PROOF:** "There is also evidence that the risk compensation phenomenon could explain the failure of condom distribution programs to reverse HIV prevalence and that condoms may foster disinhibition, with people engaging in risky sex both with and without condoms." ([source](https://en.wikipedia.org/wiki/Risk_compensation))
-
-### `ECON-055` — behavioral_public_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT engineer urban streets to maximize drivers' perceived safety and certainty if the policy objective is slowing traffic and reducing crash injury severity.
-- **WHEN:** Designing mixed-use urban streetscapes and traffic-calming policy interventions.
-- **WHY:** Lowering perceived risk and uncertainty prompts motorists to compensate with higher speeds and lower vigilance, whereas deliberately raising perceived risk and uncertainty via shared-space design forces slower driving and reduces both injury frequency and severity.
-- **PROOF:** "By contrast, shared space is an urban street design method which consciously aims to increase the level of perceived risk and uncertainty, with the intention of slowing traffic and reducing the number and seriousness of injuries." ([source](https://en.wikipedia.org/wiki/Risk_compensation))
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `ECON-107` — fomc_political_timing_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT price Federal Reserve rate decisions scheduled days before national elections or under intense presidential pressure as purely apolitical.

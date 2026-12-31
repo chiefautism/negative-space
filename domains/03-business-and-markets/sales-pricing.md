@@ -1,9 +1,9 @@
-# Sales, Pricing & Negotiations (`213` distilled walls · `25` Diamond S3)
+# Sales, Pricing & Negotiations (`194` distilled walls · `23` Diamond S3)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
 
 ### `SALES-094` — counterfactual_policy_evaluation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
@@ -40,12 +40,6 @@
 - **WHEN:** Closing front-end course buyers into $5,000-$50,000 backend coaching or transferring calls to a closer
 - **WHY:** Under 16 CFR § 310.2(jj) and § 310.6(b)(4)-(5), an upsell during a customer-initiated call is a separate telemarketing transaction that strips the inbound exemption, triggering mandatory upfront oral disclosures and 5-year call/script recordkeeping under § 310.5.
 - **PROOF:** 16 CFR § 310.6(b)(4)-(5), § 310.2(jj), and § 310.5 (5-year recordkeeping); FTC judgments against Lurn/Anik Singal ($14.08M) and Online Trading Academy ($362M) combined TSR counts with FTC Act claims. ([source](https://www.rosenberger.law/blog/tsr-upselling-inbound-calls/))
-
-### `SALES-005` — competitive_bidding_rfp (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER submit an unadjusted private valuation in a common-value competitive bid or RFP without shading downward to account for the winner's curse.
-- **WHEN:** Bidding in common-value auctions or competitive enterprise RFPs where the asset value or delivery cost is fixed ex-post, bidders hold noisy private estimates, and the highest bid (or lowest-cost quote) wins.
-- **WHY:** Winning conditional on competition mathematically implies your estimate was the most optimistic order statistic among all bidders; even if every bidder's signal is unbiased on average, the winning estimate is systematically biased toward overvaluation, guaranteeing overpayment or negative-margin deals unless shaded downward.
-- **PROOF:** Wikipedia 'Winner's curse': 1971 study by three Atlantic Richfield petroleum engineers documenting that oil companies suffered unexpectedly low returns 'year after year' in Outer Continental Shelf common-value lease auctions due to failing to discount bids for selection bias. ([source](https://en.wikipedia.org/wiki/Winner%27s_curse))
 
 ### `SALES-097` — post_selection_ab_inference (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT apply blanket full-dimensional Bonferroni simultaneous confidence intervals across all tested variants when only a few contenders can realistically win.
@@ -257,37 +251,7 @@
 - **WHY:** Skool Pro's fee jumps from 2.9% to 3.9% + $0.30 at $900+ while split-pay stacks fixed $0.30/installment, ~0.5% billing, and 1.5% international fees; omitting automated Ethoca/Verifi RDR interception turns preventable buyer's-remorse complaints into permanent VAMP strikes.
 - **PROOF:** Skool Pro jumps transaction fees from 2.9%+$0.30 to 3.9%+$0.30 at $900+ (Skool Hobby takes 10%+$0.30), Stripe adds ~0.5% billing and 1.5% international fees, and Verifi RDR/Ethoca Alerts auto-refund before TC15 dispute posting. ([source](https://www.pocketsflow.com/blog/skool-fees-explained))
 
-### `SALES-002` — bargaining-range-zopa (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT keep negotiating terms or conceding margin when reservation bounds do not overlap (NOPA), or before discovering interests early to verify a ZOPA.
-- **WHEN:** Sales negotiations where the buyer's maximum willingness to pay is below the seller's BATNA walk-away minimum, or before mutual interests are surfaced.
-- **WHY:** When reservation intervals are disjoint (NOPA), the feasible agreement set is mathematically empty—no amount of persuasion or tactical bargaining can produce a mutually rational deal, burning sales capacity until interests are re-mapped or the deal is exited.
-- **PROOF:** Wikipedia entry on Zone of possible agreement (ZOPA / NOPA), establishing that no rational agreement exists outside overlapping minimum walk-away positions. ([source](https://en.wikipedia.org/wiki/Zone_of_possible_agreement))
-
-### `SALES-003` — checkout_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER advertise consumer-facing headline prices that exclude value-added tax (VAT) or reveal mandatory fees, taxes, and surcharges incrementally late in checkout.
-- **WHEN:** Selling online to consumers in the European Economic Area (EEA), most of Europe, or jurisdictions with anti-drip-pricing statutes.
-- **WHY:** Disclosing the true final price only after a buyer invests checkout effort deceives consumers and distorts competition, violating statutory VAT-inclusive pricing mandates and anti-drip-pricing laws.
-- **PROOF:** Many jurisdictions have enacted legislation to outlaw drip pricing of fees, taxes and surcharges. For example, throughout the European Economic Area and most of the rest of Europe, retailers must include value added tax in prices given to consumers. ([source](https://en.wikipedia.org/wiki/Drip_pricing))
-
-### `SALES-004` — checkout_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use pre-ticked checkboxes or default selections to opt consumers into additional drip-priced charges on checkout pages.
-- **WHEN:** Operating an online retail checkout flow serving consumers in the EU/EEA or the United Kingdom.
-- **WHY:** Default selection of extra charges via pre-ticked boxes is explicitly outlawed by Article 22 of EU Directive 2011/83/EU and UK Consumer Contracts Regulation 40, triggering direct statutory illegality.
-- **PROOF:** Article 22 of Directive 2011/83/EU on Consumer Rights outlaws the default selection of additional drip-priced charges such as pre-ticked boxes on websites; in the United Kingdom, this is enacted under Regulation 40 of the Consumer Contracts... ([source](https://en.wikipedia.org/wiki/Drip_pricing))
-
-### `SALES-007` — market-signaling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT offer high-quality products in an opaque market with severe buyer-seller information asymmetry without credible quality verification or signaling.
-- **WHEN:** Markets where sellers observe true product quality ex ante while buyers can only price expected average quality before purchase.
-- **WHY:** Buyers discount bids to the market average to hedge against defective "lemons"; high-quality sellers refuse to sell at that depressed price and exit, causing adverse selection that progressively collapses average quality and market liquidity.
-- **PROOF:** George Akerlof (1970), "The Market for 'Lemons': Quality Uncertainty and the Market Mechanism", Quarterly Journal of Economics (used car adverse-selection proof). ([source](https://en.wikipedia.org/wiki/The_Market_for_Lemons))
-
-### `SALES-009` — Sales Compensation & Governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER tie aggressive frontline sales quotas and compensation directly to multi-product cross-selling unit counts ("solutions" per client) without independent client-consent verification and fee-triggering audits.
-- **WHEN:** Multi-product financial or enterprise sales organizations enforcing top-down cross-sell quotas on frontline reps and branch/account managers.
-- **WHY:** Extreme quota pressure decouples rep incentives from genuine customer demand, driving frontline staff to fabricate unauthorized accounts or add-ons; clients discover unexpected fees, cards, or credit lines, triggering regulatory enforcement, massive civil/criminal liability, and decade-long reputational collapse.
-- **PROOF:** Wells Fargo cross-selling scandal (2016–2018): millions of unauthorized checking/savings accounts and credit lines created under aggressive internal cross-sell goals resulted in US$185M in CFPB/regulatory fines in 2016 and an estimated $2.7B in civil and criminal suits by late 2018. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
-
-## Tier A — Empirical Failure Modes & Postmortems (117)
+## Tier A — Empirical Failure Modes & Postmortems (109)
 
 ### `SALES-015` — b2b_agency_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not keep SMB-tier agency retainer pricing when your customer base has moved up-market to mid-size companies, and do not assume raising prices will hurt conversion.
@@ -943,55 +907,7 @@
 - **WHY:** Low-personalization volume blasts trigger spam-trap hits and recipient complaints within 3-6 weeks, blacklisting adjacent sending domains across Google/Microsoft postmaster filters and permanently poisoning the buyer's core brand reputation across its Tier-1 TAM
 - **PROOF:** B2B outbound postmortems document secondary lookalike domains hitting ISP blacklists within 3-6 weeks when exceeding safe caps (~30 emails/day/mailbox) or lacking aligned SPF/DKIM/DMARC records ([source](https://smirnovartem.com/blog/pay-per-lead))
 
-### `SALES-022` — channel-discounting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use steep trade-loading discounts to force quota volume into distributors at the expense of prospect qualification.
-- **WHEN:** Sales reps under short-term quota pressure rely on deep wholesale price cuts to offload excess inventory into channel partners.
-- **WHY:** Discount-driven volume stops reps from qualifying buyers properly, slashes unit profitability, and leaks underpriced inventory into unauthorized gray market channels that cannibalize primary full-price sales.
-- **PROOF:** Wikipedia entry on Channel stuffing noting margin erosion, abandoned prospect qualification, and unauthorized gray market emergence from trade-loading discounts. ([source](https://en.wikipedia.org/wiki/Channel_stuffing))
-
-### `SALES-026` — competitive_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER initiate or reflexively match repeated competitor price cuts in an undifferentiated market to chase or defend short-term volume.
-- **WHEN:** Competing in an industry where rivals promptly match or undercut discounts, triggering "price-cutting momentum".
-- **WHY:** Retaliatory matching locks firms into a downward price spiral that compresses margins to unsustainable levels; even after cuts stop, participants struggle to recover lost profits or hold the market share they fought over.
-- **PROOF:** leads to a cycle, where each competitor attempts to match or undercut the price of the other. Competitors are driven to follow the initial price-cut due to the downward pricing pressure, referred to as "price-cutting momentum"... can have a negative impact on the companies involved by reducing their profit margins. Moreover, the negative effects of price wars on companies can extend beyond the short term, as the companies involved may struggle to recover their lost profits and maintain their market share. ([source](https://en.wikipedia.org/wiki/Price_war))
-
-### `SALES-029` — deal-valuation-batna (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT value an enterprise deal solely on nominal contract price without quantifying your BATNA and WATNA adjusted for execution risk and time value.
-- **WHEN:** Evaluating B2B contracts with multi-period payouts, counterparty delivery risk, or strategic partner dependencies.
-- **WHY:** Omitting counterparty fulfillment likelihood, time value of money, and ongoing relationship equity distorts both your walk-away floor (BATNA) and worst-case downside (WATNA), causing negotiators to sign risky nominal deals or misjudge bilateral leverage.
-- **PROOF:** Wikipedia entry on Best alternative to a negotiated agreement (BATNA), highlighting valuation errors when relationship value, time value of money, and fulfillment likelihood are omitted. ([source](https://en.wikipedia.org/wiki/Best_alternative_to_a_negotiated_agreement))
-
-### `SALES-048` — high_tech_gtm (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume early-market adoption of an innovative high-tech product automatically translates into mainstream customer adoption without crossing a distinct market gap.
-- **WHEN:** Transitioning an innovative high-tech product from early-adopter sales into mainstream enterprise or consumer segments.
-- **WHY:** An explicit adoption gap ("the chasm") separates early and mainstream markets, causing go-to-market motions that fail to adjust for mainstream buyer requirements to stall between segments.
-- **PROOF:** examines the market dynamics faced by innovative new products, with a particular focus on the "chasm" or adoption gap that lies between early and mainstream markets... Real-world examples of companies that have struggled in the chasm are also provided. ([source](https://en.wikipedia.org/wiki/Crossing_the_Chasm))
-
-### `SALES-050` — innovation_strategy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assign early-stage disruptive innovation development to large incumbent teams governed by near-term profitability and sustaining-innovation priorities.
-- **WHEN:** An established market-leading firm attempts to incubate a nascent disruptive technology while defending existing market share.
-- **WHY:** Early disruptive initiatives lack immediate profitability and compete for scarce resources needed for sustaining innovations against current rivals, so incumbent incentives and large-team dynamics starve them while small outsider startups capture the disruption.
-- **PROOF:** The business environment of market leaders does not allow them to pursue disruptive innovations when they first arise, because they are not profitable enough at first and because their development can take scarce resources away from sustaining innovations (which are needed to compete against current competition). Small teams are more likely to create disruptive innovations than large teams. ([source](https://en.wikipedia.org/wiki/Disruptive_innovation))
-
-### `SALES-051` — innovation_strategy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER classify an expensive luxury breakthrough or an incremental generational product upgrade as a disruptive innovation capable of displacing a mass-market category.
-- **WHEN:** Forecasting whether a high-priced luxury launch or an evolutionary upgrade to an existing product line will unseat entrenched substitutes.
-- **WHY:** Luxury pricing and incremental upgrades neither enter at the bottom of an existing market nor establish a broader affordable value network; entrenched alternatives remain undisplaced until mass-market affordability is achieved.
-- **PROOF:** the first automobiles in the late 19th century were not a disruptive innovation, because early automobiles were expensive luxury items that did not disrupt the market for horse-drawn vehicles. Mass production made automobiles affordable to a wider group of buyers, allowing them to compete with horse-drawn vehicles. Another example of a product that is not disruptive innovation is the iPhone 18. This product was created to upgrade something that has already been in use... ([source](https://en.wikipedia.org/wiki/Disruptive_innovation))
-
-### `SALES-063` — promotional_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER run a loss-leader promotion without maintaining continuous joint account tracking across both the discounted leader SKU and attached profitable goods.
-- **WHEN:** Pricing a traffic-driving SKU below its minimum profit margin (or cost) to stimulate cross-selling of higher-margin items.
-- **WHY:** Because the leader item yields sub-minimum margin or direct loss, overall profitability depends entirely on attached basket purchases; without ongoing joint accounting across both buckets, unmonitored promos quietly generate an overall net loss.
-- **PROOF:** The vendor expects that the typical customer will purchase other goods at the same time as the loss leader and that the profit made on these goods will be such that an overall profit is generated for the vendor. The vendor tries to maintain a current analysis of its accounts for both the loss leader and the associated goods, so it can monitor how well the scheme is doing to avoid an overall net loss. ([source](https://en.wikipedia.org/wiki/Loss_leader))
-
-### `SALES-071` — sales_incentive_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER tie sales commissions, partner rebates, or procurement bounties to a raw, unvalidated count metric that agents can manufacture more cheaply than the payout.
-- **WHEN:** Structuring variable compensation, channel bounties, or vendor incentives where agents control or can fabricate the measured proxy output.
-- **WHY:** Agents rationally optimize the rewarded proxy rather than the principal's net outcome, deliberately manufacturing the underlying problem to farm payouts (the cobra effect); terminating the program then dumps accumulated inventory and leaves the problem worse than baseline.
-- **PROOF:** Wikipedia 'Perverse incentive': British Raj Delhi cobra bounty caused locals to breed cobras for income and release them once the bounty was canceled, increasing wild snakes; similarly seen in the 1902 Great Hanoi Rat Massacre 1-cent tail bounty. ([source](https://en.wikipedia.org/wiki/Perverse_incentive))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (49)
+## Tier B — Behavioral, Cognitive & Social Mechanics (44)
 
 ### `SALES-214` — saas_pricing_software_gtm (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT launch a pure self-serve algorithmic pricing software product without attaching human advisory support to close the buyer trust gap.
@@ -1010,12 +926,6 @@
 - **WHEN:** Requesting an immediate, time-sensitive commitment or payment across time zones before inventory expires or a deadline closes.
 - **WHY:** A "yes"-framed ask triggers commitment hesitation and slow deliberation, risking missed deadlines, whereas flipping to "Are you against..." lowers psychological friction and prompts fast, decisive action.
 - **PROOF:** Chris Voss in "The 6 Deadly Negotiation Mistakes You’re Probably Making (Former FBI Expert Explains) Ft. Chris Voss (Part 2)": recounts emailing Robert Herjavec "Are you against committing for three tickets now? Are you against paying for those tickets before the start of business tomorrow" ahead of a 3-hour time-zone deadline, receiving an affirmative commitment in under 30 minutes and payment within the hour after 5:00 PM in Los Angeles. ([source](https://www.youtube.com/watch?v=zDyTHye3Y0c))
-
-### `SALES-092` — pricing-tier-architecture (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume adding a third tier or SKU preserves proportional market share under the Independence of Irrelevant Alternatives (IIA) or choice regularity.
-- **WHEN:** Structuring three-option pricing tables or proposals where one option is asymmetrically dominated (strictly inferior to one option and mixed against the other).
-- **WHY:** Buyers systematically violate IIA and regularity: an asymmetrically dominated third option boosts preference for the option that strictly dominates it rather than drawing share evenly, invalidating rational-choice cannibalization models and skewing tier selection.
-- **PROOF:** Wikipedia entry on the Decoy effect (attraction / asymmetric dominance effect), documenting empirical violations of IIA and axiomatic choice regularity. ([source](https://en.wikipedia.org/wiki/Decoy_effect))
 
 ### `SALES-103` — negotiation_simulator_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on solver reasoning benchmarks or move-level trajectory diversity to validate an LLM acting as a human negotiation simulator.
@@ -1262,27 +1172,3 @@
 - **WHEN:** Challenging a prospect who agrees they have a problem but wants to push the decision down the road.
 - **WHY:** A plain 'why now?' prompts rationalized excuses to wait, whereas contrasting them with peers who procrastinate and fail (e.g., executives who keep delaying and never get promoted) triggers identity distancing that drives immediate action.
 - **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): Miner asks 'Why not push it down the road like a lot of executives do who end up never fixing their health and never get promoted?' calling it an 'identity frame' that forces the prospect to distance themselves from failing peers. ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
-
-### `SALES-087` — negotiation_framing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER frame a SaaS price change, renewal adjustment, or contract trade-off as a loss relative to the buyer's status quo when an equivalent gain framing is possible.
-- **WHEN:** Structuring enterprise renewals, pricing migrations, or bilateral deal concessions evaluated under uncertainty against an existing baseline.
-- **WHY:** Because human decision-makers experience losses roughly twice as intensely as economically identical gains, presenting a change as surrendering an existing discount or entitlement triggers disproportionate resistance and deal stall compared to framing the same net economics as a new gain.
-- **PROOF:** Wikipedia 'Loss aversion': Kahneman and Tversky's (1979) Prospect Theory and Cumulative Prospect Theory empirical finding that the subjective utility curve is roughly twice as steep for losses as for equivalent gains. ([source](https://en.wikipedia.org/wiki/Loss_aversion))
-
-### `SALES-089` — packaging-complexity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expand SKU, tier, and configuration options indefinitely under the assumption that more choice always increases buyer conversion and satisfaction.
-- **WHEN:** Designing multi-option pricing menus or product catalogs, especially when buyers exhibit "maximizer" comparison behavior.
-- **WHY:** Excessive choice induces overchoice—raising cognitive evaluation friction, decision anxiety, and regret—which depresses buyer well-being and stalls selection compared to constrained, curated options.
-- **PROOF:** Barry Schwartz (2004), The Paradox of Choice – Why More Is Less, documenting decision anxiety and reduced subjective satisfaction among maximizers facing overchoice. ([source](https://en.wikipedia.org/wiki/The_Paradox_of_Choice))
-
-### `SALES-090` — price_anchoring (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER present a target B2B package price in isolation without first establishing a higher reference anchor, nor leave a counterparty's extreme opening number uncountered as the baseline.
-- **WHEN:** Quoting multi-tier enterprise pricing or negotiating deal values under uncertainty where the counterparty lacks an exact objective valuation benchmark.
-- **WHY:** Under the anchoring-and-adjustment heuristic, initial reference numbers—even arbitrary ones—pull all subsequent estimates and counteroffers toward themselves; omitting a high anchor depresses willingness-to-pay, while failing to reject a buyer's low anchor locks negotiations around their favorable reference point.
-- **PROOF:** Wikipedia 'Anchoring effect': Tversky and Kahneman's (1974) anchoring-and-adjustment heuristic research and empirical car-sales pricing demonstration showing placement next to a more expensive anchor increases purchase likelihood. ([source](https://en.wikipedia.org/wiki/Anchoring_effect))
-
-### `SALES-093` — surge_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER deploy algorithmic peak-demand surge pricing in consumer-facing categories without anticipating intense reputational backlash over perceived price gouging.
-- **WHEN:** Raising prices dynamically during demand spikes in hospitality, tourism, entertainment, retail, electricity, or public transport.
-- **WHY:** Even when variable pricing allocates scarce capacity more efficiently than uniform pricing, sharp peak-hour price increases are routinely interpreted by consumers as unfair price gouging, sparking public controversy.
-- **PROOF:** It usually entails raising prices during periods of peak demand and lowering prices during periods of low demand... Its usage often stirs public controversy, as people frequently think of it as price gouging. ([source](https://en.wikipedia.org/wiki/Dynamic_pricing))

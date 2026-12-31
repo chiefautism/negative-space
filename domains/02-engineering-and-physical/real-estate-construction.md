@@ -1,9 +1,9 @@
-# Real Estate & Construction (`208` distilled walls · `28` Diamond S3)
+# Real Estate & Construction (`198` distilled walls · `26` Diamond S3)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (143)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (133)
 
 ### `REAL-028` — structural_framing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT substitute standard screws for nails when attaching structural joists or other shear-loaded framing connections, even if the screws are at least as thick and long as the specified nails.
@@ -124,18 +124,6 @@
 - **WHEN:** Operating automated ECRI and dynamic street-rate pricing engines across self-storage portfolios in emergency-regulated states like California.
 - **WHY:** Because statutory price-gouging laws like California Penal Code § 396 cover storage services for 30+ days post-wildfire or disaster proclamation, automated double-digit ECRI cycles or post-discount rate resets trigger misdemeanor liability, DA enforcement, mandatory refunds, and permanent injunctions.
 - **PROOF:** Under California Penal Code § 396—which explicitly caps "storage services" price hikes at 10% during declared emergencies—Napa, Sonoma, and Solano County District Attorneys obtained a stipulated judgment against Public Storage (PS Orangeco, Inc.) requiring $140,000 in civil penalties/costs, full refunds, courtesy credits, and a permanent injunction. ([source](https://www.napacounty.gov/Archive.aspx?ADID=867))
-
-### `REAL-004` — concrete_curing_and_thermal_control (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow the temperature of fresh concrete to exceed 65 °C during setting and hardening.
-- **WHEN:** Fresh concrete placement, setting, and hardening phases.
-- **WHY:** Exceeding 65 °C during setting and hardening triggers Delayed Ettringite Formation (DEF), an internal sulfate attack (ISA) that degrades hardened concrete from within.
-- **PROOF:** Delayed ettringite formation (DEF), also known as internal sulfate attack (ISA) when the temperature of fresh concrete exceeds 65 °C during its setting and hardening; ([source](https://en.wikipedia.org/wiki/Concrete_cancer))
-
-### `REAL-022` — property_law (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume a knowing trespasser ("bad-faith" occupant) is legally barred from acquiring title via adverse possession.
-- **WHEN:** Evaluating title risk from unauthorized property occupation in common-law jurisdictions lacking an explicit statutory good-faith requirement.
-- **WHY:** Because common-law adverse possession requires no subjective belief of ownership entitlement, an occupant who openly knows the land belongs to someone else can still perfect legal title unless local statutory law specifically mandates good faith.
-- **PROOF:** Wikipedia property law reference notes that at common law there was no requirement that adverse possession claims be made in good faith—claimants did not have to subjectively believe they were entitled to the property—unless a jurisdiction later imposed good faith by statute. ([source](https://en.wikipedia.org/wiki/Adverse_possession))
 
 ### `REAL-013` — electrical_systems (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that dimming lights to 50% on a modern TRIAC dimmer produces a proportional 50% reduction in electricity consumption.
@@ -814,54 +802,6 @@
 - **WHEN:** Remediating a leaking low-slope roof where the existing membrane has gaps or failed adhesion along a vinyl-siding wall.
 - **WHY:** Un-adhered membrane gaps along a siding wall allow wind-driven rain and runoff to bypass the perimeter seam behind the siding; only stripping at least two siding courses lets ice-and-water shield bond to solid wall sheathing beneath the cap sheet.
 - **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Goderich Damaged Flat Roof Quote' traced the lower-roof leak to un-adhered membrane gaps along the vinyl siding wall and planned to strip two siding courses, adhere ice-and-water shield to the substrate behind, and lap a cap layer over it. ([source](https://www.youtube.com/watch?v=wMBS3nThXSo))
-
-### `REAL-003` — building_materials (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT install imported or unvetted gypsum drywall without screening for volatile sulfurous gas off-gassing (carbon disulfide, carbonyl sulfide, hydrogen sulfide), especially in warm or humid residential buildings.
-- **WHEN:** Sourcing gypsum plasterboard for residential construction, particularly in warm and humid climates.
-- **WHY:** Elevated temperature and humidity accelerate sulfurous off-gassing from contaminated gypsum, triggering chemical corrosion across copper MEP systems (wiring, plumbing, HVAC coils) and exposing occupants to toxic respiratory irritants.
-- **PROOF:** Chinese drywall imported to the US (2001–2009, ~100,000 homes across >20 states) off-gassed carbon disulfide, carbonyl sulfide, and hydrogen sulfide—intensifying with higher temperature and humidity—corroding copper pipes, electrical wiring, and AC coils while causing asthma attacks, chronic coughing, headaches, and sinus issues. ([source](https://en.wikipedia.org/wiki/Chinese_drywall_scandal))
-
-### `REAL-006` — concrete_materials_chemistry (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use reactive amorphous silica aggregates in concrete exposed to alkaline (high-pH) conditions.
-- **WHEN:** Concrete mix design and aggregate selection where pore chemistry has alkaline (high-pH) conditions.
-- **WHY:** Reactive amorphous silica aggregates react under high-pH alkaline conditions via alkali–silica reaction (ASR/AAR) and swell internally inside the cured concrete matrix, fracturing the concrete with a pervasive network of cracks.
-- **PROOF:** Alkali–silica reaction (ASR), also known as alkali-aggregate reaction (AAR), when reactive amorphous silica aggregates exposed to alkaline conditions (high pH) swell inside the concrete matrix leading to the development of a network of cracks. ([source](https://en.wikipedia.org/wiki/Concrete_cancer))
-
-### `REAL-014` — geotechnical_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT skip laboratory shrink–swell testing (such as Atterberg limits) on clay building sites, or assume a 2:1 clay mineral structure alone distinguishes expansive from non-expansive clay.
-- **WHEN:** Site characterization and geotechnical soil classification on clay-bearing parcels prior to foundation design.
-- **WHY:** Because both expansive clays and some non-expansive clays share a 2:1 tetrahedral-octahedral-tetrahedral sheet ratio, skipping dedicated lab shrink–swell tests (e.g., Atterberg limits) risks misclassifying high-shrink–swell smectite soils (montmorillonite/bentonite) as stable ground.
-- **PROOF:** Expansive clays have an expanding crystal lattice in a 2:1 ratio; however, there are 2:1 non-expansive clays... To confirm the presence of expansive clay soils, geotechnical engineers may perform laboratory testing techniques to assess shrink-swell potential. Atterberg limits... ([source](https://en.wikipedia.org/wiki/Expansive_clay))
-
-### `REAL-015` — geotechnical_foundation_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT subject foundations on smectite-rich (montmorillonite/bentonite) expansive clay soils (vertisols) to unmitigated water-content fluctuations.
-- **WHEN:** Sites underlain by smectite/montmorillonite/bentonite-rich clay soils experiencing wet–dry moisture cycles or dry seasons.
-- **WHY:** The 2:1 expanding crystal lattice of smectite clays retains moisture and undergoes large volume expansion when wetted and dramatic shrinkage—forming deep ground cracks—during dry seasons or years, directly driven by changes in water content.
-- **PROOF:** Expansive clay, also called expansive soil, is a clay soil prone to large volume changes (swelling and shrinking) directly related to changes in water content. Soils with a high content of expansive minerals can form deep cracks in drier seasons or years; such soils are called vertisols. Soils with smectite clay minerals, including montmorillonite, kaolinite, and illite group minerals, such as montmorillonite-containing bentonite, have the most dramatic shrink–swell capacity. ([source](https://en.wikipedia.org/wiki/Expansive_clay))
-
-### `REAL-021` — property_law (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow unauthorized occupants to continuously possess real property without granting explicit license/permission or initiating legal recovery such as an ejectment action.
-- **WHEN:** Holding real property in common-law or civil-law jurisdictions where squatters, neighbors, or third parties occupy land without permission.
-- **WHY:** Continuous occupation without the record owner's permission satisfies the core legal mechanism of adverse possession (common law) and usucaption (civil law), extinguishing the owner's recovery claim and transferring legal title to the occupant.
-- **PROOF:** Wikipedia summary of common-law adverse possession and civil-law usucaption (acquisitive prescription) establishes that a non-owner acquires legal ownership through continuous possession or occupation without the legal owner's permission unless the owner exercises recovery rights like ejectment. ([source](https://en.wikipedia.org/wiki/Adverse_possession))
-
-### `REAL-024` — real_estate_finance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT execute "betting agreements" carrying massive cash repurchase obligations tied to a conditional stock listing or reverse takeover that your balance sheet cannot absorb if the listing fails.
-- **WHEN:** Structuring pre-IPO or restructuring equity financing around backdoor listings / reverse takeovers subject to regulatory approval.
-- **WHY:** When the reverse takeover fails to close, the valuation-adjustment ("betting") repurchase clause converts contingent equity into an immediate cash debt; if the developer lacks liquidity to pay the buyback, its capital chain breaks.
-- **PROOF:** In August 2020, after Evergrande failed to list in mainland China via a reverse takeover of Shenzhen Real Estate, it could not bear the huge repurchase amount required by its betting agreement and faced an imminent broken capital chain requiring investor and government intervention. ([source](https://en.wikipedia.org/wiki/Collapse_of_Evergrande_Group))
-
-### `REAL-025` — structural_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT construct high-rise residential buildings using bolted precast concrete large-panel systems whose load-bearing walls lack resistance to localized blowout.
-- **WHEN:** High-rise tower blocks (e.g., 22-storey residential buildings) built from off-site cast precast concrete sections bolted together with load-bearing walls and potential gas-explosion exposure.
-- **WHY:** In a bolted precast large-panel system where exterior panels act as load-bearing walls, a localized internal gas explosion blowing out a small number of load-bearing walls removes vertical support for the bolted panels above, causing an entire corner of the tower to collapse.
-- **PROOF:** A gas explosion blew out some load-bearing walls, causing the collapse of one entire corner of the building; four people died and 17 were injured. The nature of the failure (caused by both poor design and poor construction)... using the large panel system building technology, which involves casting large concrete sections off-site and bolting them together to construct the building. ([source](https://en.wikipedia.org/wiki/Ronan_Point))
-
-### `REAL-001` — building_diagnostics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT dismiss a sulfuric ("rotten egg") odor or blackened, powdery copper on AC coils, plumbing pipes, or electrical wiring as harmless tarnish or routine component wear.
-- **WHEN:** Inspecting or servicing HVAC, electrical, or plumbing failures in homes built or renovated with suspect drywall.
-- **WHY:** Black, powdery corrosion on copper is caused by active hydrogen sulfide off-gassing rather than normal aging; misdiagnosing it as isolated equipment wear leaves the toxic drywall in place to corrode replacement components and harm occupant respiratory health.
-- **PROOF:** Laboratory and field findings in the Chinese drywall scandal establish that blackened, powdery copper surfaces (affecting pipes, electrical wiring, AC coils, and silver) alongside a rotten-egg odor are a specific chemical reaction with hydrogen sulfide and an early diagnostic indicator of contaminated drywall. ([source](https://en.wikipedia.org/wiki/Chinese_drywall_scandal))
 
 ## Tier A — Empirical Failure Modes & Postmortems (59)
 

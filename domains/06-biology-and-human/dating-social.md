@@ -1,9 +1,9 @@
-# Social Dynamics, Dating & Relations (`100` distilled walls · `5` Diamond S3)
+# Social Dynamics, Dating & Relations (`96` distilled walls · `6` Diamond S3)
 
 > Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (13)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (21)
 
 ### `SOCIAL-118` — prenup_res_judicata (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT wait until after a final divorce decree enters to file a separate lawsuit against a spouse for breaching a prenuptial agreement's waivers.
@@ -16,6 +16,18 @@
 - **WHEN:** When defending a decedent's estate in Tennessee probate court against a surviving spouse's claim allegedly barred by a prenuptial agreement.
 - **WHY:** Even when an executed prenuptial agreement bars all claims to non-joint property at death and makes written-modification rules unwaivable, the estate's failure to file a timely procedural exception prevents dismissal as void, resulting in appellate reversal.
 - **PROOF:** Dorothy J. Ethridge v. The Estate of Bobby Ray Ethridge, No. M2012-01449-COA-R3-CV (Tenn. Ct. App. Aug. 6, 2013) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SOCIAL-207` — attachment_demand_withdraw (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume demand-withdraw roles are fixed traits independent of whose problem is being discussed in a couple conflict
+- **WHEN:** Diagnosing or intervening in pursue-withdraw conflict cycles between partners across alternating conversation topics
+- **WHY:** Topic ownership dynamically rewires who demands and who withdraws; stereotyping one partner as permanently avoidant or pursuing misses the situational trigger and cross-partner reactivity driving the loop.
+- **PROOF:** In an APIM multilevel study of 63 cisgender heterosexual couples during moderate conflict (PMID: 39049455), men withdrew more specifically during the woman's issue, whereas during the man's issue preoccupied attachment in either partner predicted more demand and anxious women demanded more, with one partner's demand predicting the other's withdrawal. ([source](https://pubmed.ncbi.nlm.nih.gov/39049455/))
+
+### `SOCIAL-201` — marital_dissolution_physiology (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER settle for a polite 1:1 ratio of positives to negatives during couple conflict assuming emotional parity equals stability
+- **WHEN:** Evaluating conflict balance or coaching partners on acceptable disagreement dynamics during a 15-minute relationship dispute
+- **WHY:** Relationship stability is governed by an asymmetric ~5:1 positive-to-negative affective set point rather than zero-sum fairness; hovering near a 1:1 exchange during conflict flips a couple into the nonregulated regime and doubles 4-year separation and divorce risk.
+- **PROOF:** Gottman & Levenson (1992, JPSP 63(2):221-233; 73 couples tracked 1983-1987) showed unregulated couples averaged positive-to-negative RCISS ratios of 0.67 (wives) and 1.06 (husbands) vs 5.76 and 5.82 for regulated couples (97.7%/94.3% classification accuracy, canonical R=.84, p<.001), suffering 71.0% vs 33.0% dissolution consideration, 36.8% vs 16.7% separation, and 19.0% vs 7.1% divorce over 4 years. ([source](https://bpl.studentorg.berkeley.edu/docs/41-Marital%20Processes92.pdf))
 
 ### `SOCIAL-113` — prenup_execution_timing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume executing a prenuptial agreement 10 days before a wedding invalidates the contract or guarantees an evidentiary hearing on duress.
@@ -83,7 +95,49 @@
 - **WHY:** In White v. White, the Tenth Court of Appeals of Texas reversed the 255th District Court's declaratory judgment holding a pre-marriage agreement unenforceable for lacking an exchange of community interests and rendered judgment for the enforcing spouse.
 - **PROOF:** Charles Clinton White v. Lynda White, No. 10-94-094-CV (Tex. App.—Waco Mar. 8, 1995) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (9)
+### `SOCIAL-203` — marital_dissolution_physiology (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume chronic unresolved relationship conflict only damages emotional satisfaction without causing asymmetric bodily illness
+- **WHEN:** Repeatedly engaging in unregulated 15-minute conflict cycles without physiological recovery or affective repair
+- **WHY:** Nonregulated conflict induces acute sympathetic vasoconstriction and faster heart rates—disproportionately in wives—which tracks longitudinally into measurable physical health deterioration four years later.
+- **PROOF:** Gottman & Levenson (1992, Table 4, N=73 couples) found nonregulated wives during a 15-minute conflict exhibited shorter cardiac interbeat intervals (731.10 ms vs 789.48 ms) and smaller finger pulse amplitudes (6.58 vs 9.38) alongside significantly worse Time-2 physical illness scores four years later (27.91 vs 18.88, Group F=6.20, p<.01, Spouse F=5.40, p<.05). ([source](https://bpl.studentorg.berkeley.edu/docs/41-Marital%20Processes92.pdf))
+
+### `SOCIAL-202` — marital_dissolution_physiology (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER keep pushing a high-conflict relationship argument once both partners synchronize into mutual physiological arousal linkage
+- **WHEN:** Navigating an escalating domestic problem discussion where both partners' stress responses mirror and amplify each other
+- **WHY:** Distressed couples become autonomic echo chambers during conflict: cross-partner physiological linkage locks both nervous systems into reciprocal negative affect exchange that explains 60% of satisfaction variance and cannot be talked down mid-spike.
+- **PROOF:** Levenson & Gottman (1983, JPSP 45(3):587-597; N=30 married couples, PMID: 6620126) recorded heart rate, skin conductance, pulse transmission time, and somatic activity via bivariate time-series analysis and found physiological linkage during high-conflict marital problem talks alone accounted for 60% of the variance in marital satisfaction. ([source](https://pubmed.ncbi.nlm.nih.gov/6620126/))
+
+### `SOCIAL-206` — psychological_reactance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT tack 'but you are free to refuse' onto a pressured request as a verbal compliance trick expecting reliable persuasion gains
+- **WHEN:** Attempting to defuse resistance to a high-pressure ask by appending a scripted autonomy disclaimer
+- **WHY:** Once bias-prone studies are stripped out, the 'but you are free' verbal formula fails to reliably shift compliance; when the listener senses social pressure behind a scripted exit line, it backfires and erodes source trust.
+- **PROOF:** Adrien Fillon et al. (2023) pre-registered meta-analysis of 52 experiments on the 'but you are free' technique found a medium aggregate effect, yet the 7 studies rated at low risk of bias showed no reliable effect and low replicability. ([source](https://influenceinstitute.ai/blog/psychological-reactance))
+
+### `SOCIAL-208` — price_anchoring (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER open a high-stakes price negotiation with a clean round number thinking it sounds reasonable and leaves safer bargaining room
+- **WHEN:** Submitting a first-offer price or valuation anchor in a commercial, M&A, or real-estate negotiation
+- **WHY:** Round anchors signal rough guesswork and cushion, inviting aggressive counter-anchors and forcing larger subsequent concessions, whereas granular precision projects market expertise and pins the counterpart closer to your opening figure.
+- **PROOF:** In Harvard PON / Loschelder et al. chemical-plant experiments comparing round (EUR 5M / 36M), moderately precise (EUR 5,818,600), and highly precise (EUR 5,818,614.76) first offers, highly precise offerors were less ambitious initially yet won better final deals because recipients judged them more knowledgeable, countered less aggressively, and required smaller concessions. ([source](https://www.pon.harvard.edu/daily/dealmaking-daily/negotiation-research-can-use-effective-first-offer-strive-precision-nb/))
+
+### `SOCIAL-209` — loss_aversion_framing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT frame an aggressive opening anchor as a 'request' (what the counterpart must give up) instead of an 'offer' (what they gain)
+- **WHEN:** Delivering an opening proposal or counter-proposal that requires a counterparty concession or restructuring
+- **WHY:** Because human decision-making weighs losses more heavily than equivalent gains, request framing activates loss-aversion resistance that neutralizes or flips the psychological pull of your opening anchor.
+- **PROOF:** Majer, Trotschel, Galinsky, & Loschelder (2019, JPSP; 5 experiments, reviewed by Harvard PON) proved opening proposals anchored talks only when framed as gain-oriented offers; request-framed proposals triggered loss aversion that eliminated or reversed anchoring to the counterpart's advantage—mirrored by Greece's 2015 bailout loan-extension request being rejected in 5 hours vs its later budget offer leading to agreement. ([source](https://www.pon.harvard.edu/daily/negotiation-skills-daily/negotiation-research-you-can-use-when-offers-are-more-appealing-than-requests-nb/))
+
+### `SOCIAL-210` — price_anchoring (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER withhold a well-researched first offer out of anxiety or judge its strategic success by how uncomfortable you feel afterward
+- **WHEN:** Deciding whether to speak first when you have verified market data and ZOPA estimates, or debriefing right after anchoring
+- **WHY:** Economic payoff and emotional comfort diverge in anchoring: letting anxiety scare you out of making the first offer surrenders the bargaining midpoint, while trusting post-offer discomfort as feedback falsely penalizes winning moves.
+- **PROOF:** Rosette, Kopelman, & Abbott's MBA single-issue negotiation experiment (reported by Harvard PON) found negotiators who made the first offer secured superior economic outcomes yet simultaneously experienced higher anxiety and lower subjective satisfaction than second-movers. ([source](https://www.pon.harvard.edu/daily/dealmaking-daily/resolving-the-first-offer-dilemma-in-business-negotiations/))
+
+## Tier A — Empirical Failure Modes & Postmortems (11)
+
+### `SOCIAL-205` — dyadic_conflict_escalation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT interpret a partner's sudden silence, gaze aversion, and lack of verbal nods (stonewalling) as cold indifference and push harder
+- **WHEN:** Seeing a partner go silent, look away, and stop giving listener acknowledgement during an intense disagreement
+- **WHY:** Stonewalling is usually an involuntary autonomic shutdown against sensory overload rather than apathy; escalating demands to get a reaction pushes the flooded listener deeper into physiological freeze or explosive counterattack.
+- **PROOF:** Yalom's clinical synthesis of Gottman & Levenson's Love Lab research documents that stonewalling (ceasing eye contact and listener back-channels) typically reflects diffuse physiological arousal (flooding) shutting down input capacity, and pressing harder on a stonewalling partner floods them further. ([source](https://www.yalom.com/flooding-explained/))
 
 ### `SOCIAL-111` — conversational_engagement (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on pure 'Politeness' framing when conversational retention, surprise, or emotional engagement is required alongside compliance.
@@ -133,31 +187,25 @@
 - **WHY:** Physiological flooding locks the nervous system into fight-or-flight, rendering the flooded partner unable to hear or process what their spouse is actually saying and turning further discussion into unproductive escalation.
 - **PROOF:** John and Julie Gottman (Big Think Clips, "Happy couples don't solve their problems") explaining that "getting flooded" puts partners into fight-or-flight so "they're not going to be able to hear what their partner is really saying." ([source](https://www.youtube.com/watch?v=cuNPqmX15gs))
 
-### `SOCIAL-002` — group_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT misdiagnose group underperformance as accidental coordination failure when members have unchallenging tasks, low personal satisfaction, or unclear individual contributions.
-- **WHEN:** Auditing why a team or group produces less than the combined output of its members working individually.
-- **WHY:** Tweaking logistics or coordination fails to fix output when the root cause is motivational social loafing driven by low group unity, unchallenging work, low personal satisfaction, and missing accountability for equal participation.
-- **PROOF:** "This is seen as one of the main reasons groups are sometimes less productive than the combined performance of their members working as individuals, but should be distinguished from the accidental coordination problems that groups sometimes experience. Several studies found the most prevalent motivational origins of social loafing to be the lack of an understanding of individual contributions, unchallenging tasks given to the individual, low personal satisfaction from the task, and lack of a united group." ([source](https://en.wikipedia.org/wiki/Social_loafing))
+### `SOCIAL-204` — dyadic_conflict_escalation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER attempt to 'communicate better' or force logical problem-solving once either partner crosses ~100 bpm into physiological flooding
+- **WHEN:** Observing tunnel vision, raised voice, or rapid pulse (~100 bpm+) mid-argument with an intimate partner
+- **WHY:** Above roughly 100 bpm, sympathetic threat arousal takes prefrontal processing and social decoding offline; continuing to argue forces two threat-reactive nervous systems into destructive escalation until a genuine 20+ minute physiological reset occurs.
+- **PROOF:** Gottman Love Lab diffuse physiological arousal findings summarized by Dr. John Schinnerer and the Yalom clinical review report that heart rates exceeding ~100 bpm during conflict trigger adrenaline/cortisol surges that impair prefrontal flexible thinking and empathy, requiring a 20-30 minute break before rational dialogue resumes. ([source](https://proximitycoaching.com/blog/why-conversations-with-your-partner-escalate-so-fast))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (78)
+### `SOCIAL-211` — concession_asymmetry (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER signal unreciprocated cooperativeness or make unilateral concessions under monopolistic or asymmetrical power expecting mutual-gain reciprocity
+- **WHEN:** Bargaining against a monopolist, sole-source buyer, or power-advantaged counterparty using interest-based principles
+- **WHY:** Power-advantaged actors treat unconditioned flexibility as weakness and urgency rather than goodwill, pocketing premature concessions without reciprocating and shifting the baseline against your BATNA.
+- **PROOF:** Dr. Raphael Schoen's peer-reviewed review (International Journal of Conflict Management) and 15+ years of corporate negotiation consulting show that under one-sided dependency or monopolistic leverage, cooperative Harvard-style signals are read as high closing readiness and exploited to extract one-sided concessions unless tied to concrete counter-concessions and BATNA benchmarks. ([source](https://www.schoen-negotiation.com/harvard-method-en/))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (64)
 
 ### `SOCIAL-167` — intimacy_vs_erotic_desire (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that building high emotional intimacy, safety, and closeness will automatically generate or preserve erotic desire.
 - **WHEN:** In long-term committed relationships where partners deeply love and trust each other yet experience declining sexual desire.
 - **WHY:** Security, predictability, and familiarity ("home") conflict with the adventure, mystery, risk, and surprise ("journey") that fuel desire; optimizing purely for closeness can unintentionally extinguish erotic tension.
 - **PROOF:** Esther Perel (TED, "The secret to desire in a long-term relationship") challenging the belief that good intimacy guarantees good sex and framing desire as the tension between security and mystery. ([source](https://www.youtube.com/watch?v=sa0RUmGTCYY))
-
-### `SOCIAL-076` — motivation_and_incentives (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT introduce expected external rewards (such as money or prizes) to incentivize someone for an activity they already perform out of intrinsic interest.
-- **WHEN:** Managing partners, collaborators, or learners who already engage in a behavior voluntarily without reward contingencies or external control.
-- **WHY:** Expected external incentives trigger motivational "crowding out": through cognitive re-evaluation, the individual reattributes their effort to the external reward rather than internal enjoyment, so when the reward ceases, intrinsic motivation falls below its pre-reward baseline.
-- **PROOF:** Empirical psychology research by Edward Deci and Mark Lepper on the overjustification effect, showing post-reward drops in baseline engagement once expected extrinsic incentives are removed. ([source](https://en.wikipedia.org/wiki/Overjustification_effect))
-
-### `SOCIAL-089` — rapport_and_reciprocity (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT rely exclusively on doing unsolicited favors for a cold or hostile acquaintance to win their liking while never letting them do a small favor for you.
-- **WHEN:** When attempting to thaw interpersonal animosity or convert a skeptical rival or distant acquaintance into a warmer ally.
-- **WHY:** Receiving favors does not force the recipient to update their feelings toward you; by contrast, performing a small requested favor creates cognitive dissonance if they still dislike you, compelling them to adjust their attitude toward liking you to keep their behavior and self-concept consistent.
-- **PROOF:** Benjamin Franklin's 18th-century Pennsylvania Provincial Assembly account of borrowing a scarce book from a rival legislator, supported by cognitive dissonance theory in Wikipedia's Benjamin Franklin effect entry. ([source](https://en.wikipedia.org/wiki/Benjamin_Franklin_effect))
 
 ### `SOCIAL-007` — apologies (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT contact a past victim of sexual harassment directly—or name specific victims and acts—to apologize when you do not know whether she remembers or wants contact.
@@ -536,75 +584,3 @@
 - **WHEN:** When raising unmet emotional needs or recurring relationship problems with a partner who carries avoidant attachment patterns.
 - **WHY:** Avoidant individuals already operate near a baseline shame belief of being a failure; hearing they are failing or not measuring up strikes directly at their core identity wound and triggers immediate withdrawal or defensive shutdown.
 - **PROOF:** Jimmy on Relationships ("Healing Avoidant Attachment: The Essential First Step", part 2) identifying "you're failing" as one of the worst things an avoidant partner can hear because they already feel one step from failure. ([source](https://www.youtube.com/watch?v=itjiaFQPXcU))
-
-### `SOCIAL-021` — cognitive_diagnosis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate rational caution under imperfect information or passive psychological inertia with status quo bias when diagnosing why someone resists change.
-- **WHEN:** Diagnosing why an individual or counterparty keeps an existing arrangement instead of switching to an alternative.
-- **WHY:** Misattributing imperfect-information caution or superior current utility (or simple lack of intervention) to irrational status quo bias leads you to push premature changes without resolving the actual information deficit or intervention friction.
-- **PROOF:** "Status quo bias should be distinguished from a rational preference for the status quo, in which the current state of affairs is more beneficial than the available alternatives, and when imperfect information is present. Status quo bias should also be distinguished from psychological inertia, which refers to a lack of intervention in the current course of affairs." ([source](https://en.wikipedia.org/wiki/Status_quo_bias))
-
-### `SOCIAL-028` — conflict_diagnosis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT automatically classify every post-conflict silence as malicious manipulation without ruling out emotional overwhelm or learned self-protection.
-- **WHEN:** A partner or peer stops speaking immediately following conflict, hurt, anger, or emotional distress.
-- **WHY:** Withdrawal can function as a coping mechanism when someone feels overwhelmed, hurt, inadequate, or unsafe expressing anger due to their upbringing; treating protective silence as calculated malice escalates conflict against someone who lacks safe emotional-expression pathways.
-- **PROOF:** "it is not necessarily abusive or even malevolent, and might range from protective silence as a survival mechanism, to a learned behavior, not necessarily malicious, possibly stemming from growing up in an environment where openly expressing anger or disagreement was discouraged or unsafe" ([source](https://en.wikipedia.org/wiki/Silent_treatment))
-
-### `SOCIAL-056` — decision_making (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat the current baseline as an automatic positive default when evaluating economic, retirement, health, or ethical alternatives without applying a reversal test.
-- **WHEN:** Deciding whether to maintain an existing state of affairs versus switching options in economics, retirement plans, health, or ethical choices.
-- **WHY:** Anchoring to the current baseline frames deviations as losses; combined with loss aversion (weighting losses more heavily than gains), endowment effect, mere exposure, and regret avoidance, this creates non-rational attachment to inferior defaults.
-- **PROOF:** "The current baseline (or status quo) is taken as a reference point, and any change from that baseline is perceived as a loss or gain. Corresponding to different alternatives, this current baseline or default option is perceived and evaluated by individuals as a positive... The bias intersects with other non-rational cognitive processes such as loss aversion, in which losses comparative to gains are weighed to a greater extent... Experimental evidence for the detection of status quo bias is seen through the use of the reversal test." ([source](https://en.wikipedia.org/wiki/Status_quo_bias))
-
-### `SOCIAL-061` — emotional_regulation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume your internal mood stays insulated from the facial expressions, vocal tone, postures, and movements you mirror in conversation.
-- **WHEN:** When spending close time with distressed, hostile, or visibly emotional companions or groups.
-- **WHY:** Emotional contagion operates as a two-step feedback loop: automatic mimicry of a companion's nonverbal cues causes your own body to emit matching expressions and postures, which then shifts your actual emotional state to mirror theirs (e.g., frowning back makes you feel worse).
-- **PROOF:** "First, we imitate people (e.g., if someone smiles at you, you smile back). Second, our own emotional experiences change based on the non-verbal signals of emotion that we give off. For example, smiling makes one feel happier, and frowning makes one feel worse." ([source](https://en.wikipedia.org/wiki/Emotional_contagion))
-
-### `SOCIAL-062` — empathy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT confuse catching another person's emotional state via contagion with empathy when you lack individuation between their feelings and yours.
-- **WHEN:** When experiencing strong emotional synchrony or convergence with a partner or group.
-- **WHY:** Without individuation—the boundary separating personal experience from another's induced state—unconscious emotional contagion masquerades as empathy while actually collapsing your emotional autonomy into theirs.
-- **PROOF:** "Emotional contagion and empathy share similar characteristics, with the exception of the ability to differentiate between personal and pre-personal experiences, a process known as individuation." ([source](https://en.wikipedia.org/wiki/Emotional_contagion))
-
-### `SOCIAL-081` — persuasion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expect identical factual or ambiguous evidence to bridge an emotionally charged disagreement between entrenched positions.
-- **WHEN:** When debating deeply entrenched beliefs, desired outcomes, or emotionally charged issues where both sides hold strong prior attitudes.
-- **WHY:** Confirmation bias triggers selective exposure, one-sided interpretation of ambiguous facts as validating prior beliefs, and biased memory recall, causing attitude polarization in which the disagreement grows more extreme despite both parties reviewing the exact same evidence.
-- **PROOF:** "People display this bias when they select information that supports their views, ignoring contrary information or when they interpret ambiguous evidence as supporting their existing attitudes... Biased search for information, biased interpretation of this information and biased memory recall have been invoked to explain... attitude polarization (when a disagreement becomes more extreme despite the different parties being exposed to the same evidence" ([source](https://en.wikipedia.org/wiki/Confirmation_bias))
-
-### `SOCIAL-104` — social_cognition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT estimate how often peers cheat, defect, or act opportunistically by extrapolating from your own behavioral inclinations.
-- **WHEN:** When judging baseline trustworthiness or predicting whether others will cheat or defect in social-dilemma situations.
-- **WHY:** Egocentric projection under the false consensus effect correlates estimates of others' dishonesty or political choices directly with one's own behavior, systematically skewing risk calibration in trust and cooperation decisions.
-- **PROOF:** "Katz and Allport in 1931 illustrated that students’ estimates of the frequency of cheating by others was positively correlated to their own behavior. Later, around 1970, the same phenomena were found on political beliefs and prisoner's dilemma situation." ([source](https://en.wikipedia.org/wiki/False_consensus_effect))
-
-### `SOCIAL-033` — conflict_resolution (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT keep pressing, criticizing, or demanding immediate answers once a partner has entered physiological shutdown and stonewalling.
-- **WHEN:** Mid-conflict when the other person exhibits withdrawal signs (avoiding contact, sparse vague replies, non-response) due to emotional flooding.
-- **WHY:** In Gottman's interpersonal definition, stonewalling is an involuntary physiological nervous-system shutdown caused by being flooded; continued pursuit or criticism cannot restore cooperation and instead entrenches the criticism-stonewalling feedback loop.
-- **PROOF:** John Gottman's original definition of interpersonal stonewalling as involuntary nervous-system shutdown from flooding, documented in Wikipedia's Stonewalling entry. ([source](https://en.wikipedia.org/wiki/Stonewalling))
-
-### `SOCIAL-037` — conversational_conditioning (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT treat brief verbal expressions of disapproval as socially harmless when someone makes a conversational or behavioral initiative you want repeated.
-- **WHEN:** Immediately following a desired or vulnerable social response (such as speaking up or answering a prompt) in an ongoing interaction.
-- **WHY:** In operant conditioning, punishment requires neither pain nor overt aggression; even a brief spoken expression of disapproval acts as punishment that suppresses the future likelihood of that response recurring.
-- **PROOF:** Operant conditioning framework documented in Wikipedia's Reinforcement (psychology) entry, explicitly classifying brief spoken disapproval as response-suppressing punishment. ([source](https://en.wikipedia.org/wiki/Reinforcement_%28psychology%29))
-
-### `SOCIAL-083` — persuasion_and_compliance (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT pitch a moderate-to-high-effort compliance ask cold in isolation when you can frame it as a concession after an extreme initial request is refused.
-- **WHEN:** Soliciting a meaningful one-off favor or volunteer commitment from a cold respondent with no prior relationship leverage.
-- **WHY:** Presenting a nontrivial request standalone forces the respondent to evaluate its full cost without a contrast or concession anchor, yielding lower compliance than retreating from a declined extreme ask to the reasonable target request.
-- **PROOF:** Robert Cialdini's 1975 door-in-the-face experiment: participants asked directly in isolation to chaperone juvenile delinquents for a one-day trip complied at a lower rate than those who first refused counseling delinquents 2 hours/week for two years before receiving the one-day ask. ([source](https://en.wikipedia.org/wiki/Door-in-the-face_technique))
-
-### `SOCIAL-084` — persuasion_and_compliance (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT ask a stranger or cold prospect for a large, intrusive, or high-commitment favor upfront without first securing agreement to a modest, low-friction request.
-- **WHEN:** Attempting to gain major time, access, or behavioral compliance from someone with no prior commitment to you.
-- **WHY:** Pitching a large demand cold triggers immediate refusal because no prior commitment exists; by contrast, granting a small initial request creates an internal sense of obligation to stay consistent and comply with subsequent larger demands.
-- **PROOF:** Classic California housewives foot-in-the-door experiment: women asked a few household-product questions and asked 3 days later to let 5–6 men spend 2 hours enumerating their cupboards were more than twice as likely to comply as controls asked only the 2-hour request cold. ([source](https://en.wikipedia.org/wiki/Foot-in-the-door_technique))
-
-### `SOCIAL-106` — status_and_attraction (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT intentionally perform blunders or highlight clumsiness to appear relatable before establishing high perceived competence.
-- **WHEN:** In early social evaluation, interviews, or dating impressions where your baseline competence is perceived as average or unproven.
-- **WHY:** The pratfall effect reverses sign based on prior competence: while a minor mistake humanizes a high-competence person (raising likability), the exact same error committed by an average individual reduces likability.
-- **PROOF:** Elliot Aronson's 1966 University of Minnesota College Bowl experiment showing blunders increased appeal for a 92%-accurate contestant but decreased appeal for an average contestant. ([source](https://en.wikipedia.org/wiki/Pratfall_effect))

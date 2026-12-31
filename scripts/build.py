@@ -276,19 +276,21 @@ def main() -> None:
     oracle_tools_count = len({o["oracle_tool"] for o in oracles})
 
     manifest = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "total_constraints": len(enriched),
         "primary_blood_count": pb_count,
         "primary_blood_pct": pb_pct,
         "encyclopedia_count": enc_count,
         "diamond_s3_count": s3_count,
+        "diamond_path": "data/diamond.jsonl",
         "practitioner_s2_count": surprisals[2],
         "spec_scope_count": spec_count,
         "craft_scope_count": scopes["craft"],
         "verifiability": {"non_formal": vers["non_formal"], "partial_sim": vers["partial_sim"]},
         "oracle_routes_count": len(oracles),
         "oracle_tools_count": oracle_tools_count,
-        "purged_obvious_count": 4997,
+        "purged_obvious_count": 5112,
+        "purged_wikipedia_count": 1392,
         "total_domains": len(DOMAIN_MAP),
         "total_pillars": len(PILLARS),
         "unique_source_urls": unique_urls,
@@ -297,27 +299,48 @@ def main() -> None:
     }
     (DATA / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    # Emit compact agent-first data/diamond.jsonl (only counter-intuitive Diamond S3 walls)
+    diamonds = sorted(
+        [r for r in enriched if r["surprisal"] >= 3],
+        key=lambda x: (x["pillar"], x["domain"], x["id"]),
+    )
+    (DATA / "diamond.jsonl").write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in diamonds) + "\n",
+        encoding="utf-8",
+    )
+
     llms = [
         "# negative-space",
         "",
-        f"> {len(enriched):,} distilled, non-formal, high-surprisal negative constraints ({pb_count:,} primary-blood / {pb_pct}% non-Wikipedia; {s3_count:,} counter-intuitive Diamond S3; 4,997 obvious filler walls purged) + {len(oracles):,} deterministic CLI oracle routes across {oracle_tools_count} verifiers, spanning {len(DOMAIN_MAP)} domains in {len(PILLARS)} pillars.",
+        f"> {len(enriched):,} distilled, non-formal, 100% primary-blood negative constraints (0% Wikipedia; {s3_count:,} counter-intuitive Diamond S3; 5,112 obvious filler walls & 1,392 legacy encyclopedia rows purged) + {len(oracles):,} deterministic CLI oracle routes across {oracle_tools_count} verifiers, spanning {len(DOMAIN_MAP)} domains in {len(PILLARS)} pillars.",
         "",
-        "## Machine-Readable Entry Points",
-        "- [data/constraints.jsonl](data/constraints.jsonl): Canonical distilled non-formal dataset (`surprisal >= 2`, `verifiability in {non_formal, partial_sim}`)",
-        "- [data/oracle_routes.jsonl](data/oracle_routes.jsonl): Deterministic CLI oracle routes (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `lean4`, `stockfish`, etc.)",
-        "- [data/manifest.json](data/manifest.json): Domain taxonomy, counts, primary-blood share & Diamond S3 stats",
-        "- [BENCHMARK.md](BENCHMARK.md): Blind A/B/C empirical benchmark (falsifying naive Cage-First, validating Draft -> Hybrid Negative-Space Prosecutor -> Repair)",
-        "- [SOURCES.md](SOURCES.md): Curated open registry of 40+ primary-blood failure archives & prior art",
+        "## Agent-First Entry Points (Built for `rg`, `duckdb` & `jq` — No Embeddings Needed)",
+        f"- [data/diamond.jsonl](data/diamond.jsonl): Compact high-surprisal concentrate ({len(diamonds):,} Diamond S3 walls only — fastest first scan)",
+        f"- [data/constraints.jsonl](data/constraints.jsonl): Complete distilled 100% primary-blood corpus ({len(enriched):,} non-formal walls, `surprisal >= 2`)",
+        f"- [data/oracle_routes.jsonl](data/oracle_routes.jsonl): {len(oracles):,} machine-checkable rules routed to {oracle_tools_count} deterministic CLI verifiers (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `lean4`, `stockfish`)",
+        "- [data/manifest.json](data/manifest.json): Domain taxonomy, counts & Diamond S3 stats",
+        "- [BENCHMARK.md](BENCHMARK.md): Blind A/B/C + Paired CRN empirical evaluation (falsifying naive Cage-First, validating Draft -> Hybrid Prosecutor -> Repair)",
+        "- [SOURCES.md](SOURCES.md): Curated open registry of primary-blood failure archives & prior art",
         "- [skill/SKILL.md](skill/SKILL.md): Drop-in Agent Skill for Claude Code / Codex / Antigravity",
         "- [src/negspace/mcp_server.py](src/negspace/mcp_server.py): Zero-dependency stdio MCP server (`negspace mcp`)",
         "- [src/negspace/cli.py](src/negspace/cli.py): SQLite FTS5 CLI (`negspace cage | loop | oracles | mcp | search | add --local | export | stats`)",
         "",
-        "## Pillars & Domains",
+        "## Pillars, Domains & Top Failure Subdomains",
     ]
     for pm in manifest_pillars:
         llms.append(f"\n### {pm['title']} ({pm['count']:,} walls · {pm['diamond_s3']:,} Diamond S3)")
         for de in pm["domains"]:
-            llms.append(f"- [{de['title']} ({de['count']})]({de['path']}): {de['focus']}")
+            d_rows = by_domain[de["domain"]]
+            # Prioritize Diamond S3 subdomains, deduplicated, up to 8 crisp keywords per domain
+            seen_subs: list[str] = []
+            for r in sorted(d_rows, key=lambda x: (0 if x["surprisal"] >= 3 else 1, x["id"])):
+                sub = r["subdomain"]
+                if sub not in seen_subs:
+                    seen_subs.append(sub)
+                if len(seen_subs) >= 8:
+                    break
+            sub_str = ", ".join(seen_subs)
+            llms.append(f"- [{de['title']} ({de['count']} | S3:{de['diamond_s3']})]({de['path']}): {de['focus']} — *top traps:* `{sub_str}`")
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 
     readme = [
@@ -326,7 +349,7 @@ def main() -> None:
         "> **Experience is the entire space of what you could do, minus everything you learned NOT to do.**  ",
         "> Inspired by [*The Constraints Are the Spec*](https://chiefofautism.com/blog/constraints-are-the-spec/) · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)",
         "",
-        f"**`{len(enriched):,}`** distilled non-formal walls (**`{pb_count:,}` primary blood · `{pb_pct}%`** · **`{s3_count:,}` Diamond S3**) · **`{len(oracles):,}`** deterministic CLI oracle routes (**`{oracle_tools_count}`** tools) · **`4,997`** Captain-Obvious walls purged · **`{len(DOMAIN_MAP)}`** domains · **`{unique_urls:,}`** verified source URLs · **<15 ms SQLite FTS5** · **zero dependencies**.",
+        f"**`{len(enriched):,}`** distilled non-formal walls (**`100%` primary blood · `0%` Wikipedia** · **`{s3_count:,}` Diamond S3** in [`data/diamond.jsonl`](data/diamond.jsonl)) · **`{len(oracles):,}`** deterministic CLI oracle routes (**`{oracle_tools_count}`** tools) · **`5,112`** obvious & **`1,392`** Wikipedia walls purged · **`{len(DOMAIN_MAP)}`** domains · **`{unique_urls:,}`** verified source URLs · **zero dependencies**.",
         "",
         "---",
         "",
@@ -339,8 +362,8 @@ def main() -> None:
         "",
         "Every raw record was audited across **3 strict axes**:",
         f"1. **Oracle Separation:** `{len(oracles):,}` machine-checkable rules were extracted out of prose into `data/oracle_routes.jsonl`.",
-        f"2. **Surprisal Distillation:** `4,997` zero-entropy / Captain-Obvious walls (`surprisal = 1`) were **permanently purged**, leaving `{surprisals[2]:,}` practitioner scars (`S2`) and `{s3_count:,}` counter-intuitive Diamond walls (`S3`) that actively trap smart humans and frontier LLMs.",
-        f"3. **Scope Tagging:** `{spec_count:,}` high-leverage `spec` walls (architecture, models, contracts, law, economics, physics) separated from `{scopes['craft']:,}` hands-on `craft` micro-procedures.",
+        f"2. **Surprisal & Source Distillation:** `5,112` zero-entropy / Captain-Obvious walls (`surprisal = 1`) and all `1,392` legacy Wikipedia entries were **permanently purged**, leaving **100% primary blood**: `{surprisals[2]:,}` practitioner scars (`S2`) and `{s3_count:,}` counter-intuitive Diamond walls (`S3`, mirrored in [`data/diamond.jsonl`](data/diamond.jsonl)).",
+        f"3. **Scope Tagging:** `{spec_count:,}` high-leverage `spec` walls (architecture, protocols, contracts, law, economics, physics) separated from `{scopes['craft']:,}` hands-on `craft` micro-procedures.",
         "",
         "## Empirical Benchmark ([Full Report → `BENCHMARK.md`](BENCHMARK.md))",
         "",
@@ -365,6 +388,10 @@ def main() -> None:
         "```bash",
         "git clone https://github.com/chiefautism/negative-space.git && cd negative-space",
         "pip install -e .   # optional (or run `PYTHONPATH=src python3 -m negspace`)",
+        "",
+        "# 0. Direct agent bash/rg/duckdb queries (no embeddings or MCP required)",
+        "rg -i \"fiat-shamir|ckks|halo2|disintermediation|fsync\" data/diamond.jsonl",
+        "duckdb -c \"SELECT id, domain, dont FROM 'data/diamond.jsonl' WHERE domain = 'cryptography_math_protocols' LIMIT 20;\"",
         "",
         "# 1. Compile a high-surprisal primary-blood Cage + automatic CLI oracle routing",
         "negspace cage \"Solidity staking vault division rounding and Postgres migration locking\" --top 8",
@@ -430,7 +457,8 @@ def main() -> None:
         "```text",
         "negative-space/",
         "├── data/",
-        f"│   ├── constraints.jsonl    # {len(enriched):,} distilled non-formal walls (surprisal >= 2; 4,997 obvious rows purged)",
+        f"│   ├── diamond.jsonl        # {len(diamonds):,} counter-intuitive Diamond S3 walls only (agent fast-scan concentrate)",
+        f"│   ├── constraints.jsonl    # {len(enriched):,} distilled 100% primary-blood non-formal walls (0% Wikipedia, 5,112 obvious purged)",
         f"│   ├── oracle_routes.jsonl  # {len(oracles):,} machine-checkable rules routed to {oracle_tools_count} deterministic CLI tools",
         "│   └── manifest.json        # Compact taxonomy, primary-blood share & Diamond S3 stats",
         "├── domains/                 # 85 Markdown catalogs grouped into 6 pillars (Diamond S3 sorted first)",

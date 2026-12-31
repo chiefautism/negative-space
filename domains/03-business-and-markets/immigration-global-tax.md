@@ -1,9 +1,9 @@
-# Immigration, Visas & Global Taxes (`90` distilled walls · `26` Diamond S3)
+# Immigration, Visas & Global Taxes (`71` distilled walls · `25` Diamond S3)
 
 > Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (81)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
 
 ### `TAX-003` — citizenship_and_expatriation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that accepting a policy-level position in a foreign government is shielded by the State Department's automatic presumption of intent to retain US citizenship.
@@ -130,12 +130,6 @@
 - **WHEN:** Traveling overland between two visa-requiring jurisdictions (e.g., exiting Russia at Ivangorod–Narva toward Estonia/Schengen) while holding only a single-entry visa for the exited country.
 - **WHY:** Receiving an exit stamp exhausts your single-entry visa, making you simultaneously inadmissible to return backward and refused forward, which triggers detention (e.g., Viru or Sheremetyevo 2), magistrate/EEA proceedings, a multi-year (5-year) entry ban, financial billing for detention/removal expenses, and forced civil-flight deportation to your country of citizenship.
 - **PROOF:** Ivangorod–Narva (Russia–Estonia) land-border double-inadmissibility detention and deportation pipeline (Viru, Tallinn Airport, Sheremetyevo 2, and Russian Мировой суд 5-year ban). ([source](https://travel.stackexchange.com/a/55765))
-
-### `TAX-053` — us_extraterritorial_reporting_fatca (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume residents of unincorporated U.S. territories or customers of Territory Financial Institutions avoid U.S. TINs, W-8BEN/W-8BEN-E forms, or FATCA-equivalent bank reporting.
-- **WHEN:** Opening or holding financial accounts in American Samoa, CNMI, Guam, Puerto Rico, or the U.S. Virgin Islands under Resident Based Taxation outside Puerto Rico Act 273 International Financial Entities.
-- **WHY:** Even though territorial residents do not pay mainland U.S. income taxes and Puerto Rican banks are classified as Territory Financial Institutions exempt from FATCA bank status, financial institutions must still collect mandatory U.S. TINs and W-8BEN/W-8BEN-E forms with near-identical reporting; only Puerto Rico Act 273 International Financial Entities are exempt from FATCA, CRS, and IGAs.
-- **PROOF:** FATCA territorial TIN rules, Puerto Rico Territory Financial Institution W-8BEN/W-8BEN-E onboarding rules, and the narrow Puerto Rico Act 273 carve-out. ([source](https://en.wikipedia.org/wiki/Foreign_Account_Tax_Compliance_Act))
 
 ### `TAX-004` — citizenship_and_expatriation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT renounce US citizenship expecting to sever all US tax obligations unless you also obtain alternative citizenship, change legal domicile, eliminate US-source income, and re-title US-situs property.
@@ -389,109 +383,7 @@
 - **WHY:** Exit immigration and boarding gates in Country A verify that your ticket matches your Country A passport; booking under Country B's name creates a name mismatch at exit and boarding, whereas booking under Country A's name lets you clear A's exit/gate and show both A (ticket match) and B (entry authority) at check-in.
 - **PROOF:** Dual-citizenship mismatched-name ticketing, gate check, and exit-immigration procedure. ([source](https://travel.stackexchange.com/a/52101))
 
-### `TAX-001` — accidental_citizenship_and_expatriation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume leaving the United States as an infant or never entering the U.S. shields you from U.S. tax/banking reporting or lets you enter the U.S. on a foreign passport.
-- **WHEN:** Individuals deemed U.S. citizens by birth on U.S. territory (jus soli, even with non-citizen parents) or abroad to a U.S. citizen parent (jus sanguinis).
-- **WHY:** U.S. nationality law imposes citizenship automatically at birth and links it via tax treaties and IGAs to worldwide FATCA and FBAR reporting, causing foreign home-country banks to restrict or deny financial accounts and U.S. border control to bar entry on a non-U.S. passport.
-- **PROOF:** Boris Johnson (U.S.-born, left as a child, subject to U.S. nationality until 2016 renunciation) and FATCA/FBAR Inter-Governmental Agreements. ([source](https://en.wikipedia.org/wiki/Accidental_American))
-
-### `TAX-002` — accidental_citizenship_and_expatriation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume severing accidental U.S. citizenship is free or clears tax exposure without formal expatriation filings.
-- **WHEN:** When an "accidental American" seeks legal expatriation or a Certificate of Loss of Nationality from the U.S. State Department.
-- **WHY:** Informal non-use does not end U.S. citizen tax status; formal renunciation requires paying a US$450 State Department fee and triggers separate expatriation tax reporting requirements that impose additional financial burdens.
-- **PROOF:** U.S. Department of State US$450 Certificate of Loss of Nationality fee and statutory expatriation tax reporting requirements. ([source](https://en.wikipedia.org/wiki/Accidental_American))
-
-### `TAX-006` — corporate_permanent_establishment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER maintain a fixed place of business inside a foreign treaty or EU VAT country assuming non-resident corporate registration shields local revenue from host income tax or VAT.
-- **WHEN:** Foreign enterprises operating cross-border in civil-law, EU VAT, or bilateral tax-treaty jurisdictions.
-- **WHY:** A fixed place of business constitutes a Permanent Establishment (PE) under domestic law and treaties—the exact trigger that grants countries like Germany and EU VAT jurisdictions authority to levy income tax and VAT on non-resident enterprises, with treaty-specific inclusions and exclusions overriding generic assumptions.
-- **PROOF:** Permanent Establishment (PE) taxation of non-German enterprises in Germany and EU Value Added Tax / bilateral treaty PE rules. ([source](https://en.wikipedia.org/wiki/Permanent_establishment))
-
-### `TAX-007` — cross_border_document_authentication (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER pursue redundant destination-state consular legalisation on a foreign public document that already carries a Hague Apostille—and DO NOT rely on un-apostilled local notarisation alone across treaty states.
-- **WHEN:** Presenting a public document issued in one contracting state of the 1961 Apostille Convention for legal use in another contracting state.
-- **WHY:** Where the Convention applies between both states, an apostille issued by the state of origin legally suffices to certify the document and eliminates destination-state certification, whereas local notarisation without an apostille lacks international treaty certification.
-- **PROOF:** Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents (HCCH Apostille Convention). ([source](https://en.wikipedia.org/wiki/Apostille_Convention))
-
-### `TAX-011` — double_taxation_and_treaty_relief (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume foreign-source income exemptions cover tax-haven income or that avoiding jurisdictional overlap eliminates corporate-shareholder double taxation.
-- **WHEN:** Receiving foreign-source income from low-tax jurisdictions or distributing corporate profits across borders as dividends.
-- **WHY:** Exemption regimes often require foreign tax to have been paid above a statutory benchmark specifically to exclude tax havens; separately, economic double taxation taxes the exact same profit twice in different hands—first via corporation tax on the entity and again via dividend tax on the shareholder.
-- **PROOF:** Benchmark-conditioned foreign-income exemptions and corporate-versus-dividend economic double taxation rules. ([source](https://en.wikipedia.org/wiki/Double_taxation))
-
-### `TAX-018` — expatriation_and_exit_taxation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER change domicile, sever tax residence, transfer assets to a non-resident, or surrender U.S. citizenship or a long-term Green Card without modeling exit tax on unrealized gains.
-- **WHEN:** Ceasing tax residency, changing domicile, transferring assets to a non-resident, or abandoning U.S. citizenship or long-term Green Card status.
-- **WHY:** When a jurisdiction loses its right to tax future appreciation—or upon formal U.S. expatriation—an exit tax treats the departure or transfer as a taxable event, levying capital gains tax immediately on unrealized gains despite no market sale.
-- **PROOF:** U.S. expatriation tax on citizenship/long-term green card abandonment and cross-border capital-gains exit tax triggers. ([source](https://en.wikipedia.org/wiki/Exit_tax))
-
-### `TAX-024` — individual_and_corporate_tax_residence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate immigration residence, common-law domicile, or single-country physical presence with tax residence when maintaining homes, family, or financial ties across borders.
-- **WHEN:** Individuals relocating internationally or retaining accommodation, family, or financial interests in a prior jurisdiction.
-- **WHY:** Tax residence differs from non-tax immigration residence and common-law domicile; beyond physical presence, domestic statutes trigger tax residence—and worldwide taxation—via home ownership/availability, family, or financial interests, creating simultaneous dual domestic tax-residence claims unless restricted by a double taxation treaty.
-- **PROOF:** Divergence between domestic tax-residence criteria, common-law domicile, and double-taxation treaty residence rules under worldwide taxation systems. ([source](https://en.wikipedia.org/wiki/Tax_residence))
-
-### `TAX-025` — individual_and_corporate_tax_residence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume foreign incorporation shields a company from corporate tax residency in the country where its management sits.
-- **WHEN:** Structuring a company incorporated in one jurisdiction while directing or managing it from another.
-- **WHY:** While some jurisdictions test corporate tax residence by place of incorporation, others test by place of management and some apply both tests concurrently—pulling a foreign-incorporated entity into local corporate tax residency where management operates.
-- **PROOF:** Dual place-of-incorporation and place-of-management corporate tax-residence tests across domestic tax regimes. ([source](https://en.wikipedia.org/wiki/Tax_residence))
-
-### `TAX-031` — offshore_corporate_tax_deferral (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER park low-taxed or undistributed income inside an offshore foreign corporation controlled by you or related persons expecting indefinite home-country tax deferral.
-- **WHEN:** Taxpayers resident in jurisdictions enforcing Controlled Foreign Corporation (CFC) rules who hold controlling ownership (directly or via related persons) in a low-taxed foreign entity whose income is not currently taxed to owners.
-- **WHY:** CFC statutes pierce corporate deferral by forcing qualifying owners to include specified undistributed foreign-entity earnings in current personal taxable income—and because ownership/income definitions differ sharply across countries, an offshore structure compliant in one country fails in another.
-- **PROOF:** Controlled Foreign Corporation (CFC) statutes in the United States (since 1962), Russia (since 2015), UK, Germany, Japan, Australia, New Zealand, Brazil, and Sweden. ([source](https://en.wikipedia.org/wiki/Controlled_foreign_corporation))
-
-### `TAX-034` — schengen_border_controls (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume EU membership or a Schengen visa grants border-free entry into Cyprus or Ireland.
-- **WHEN:** Traveling across the 27 EU member states under Schengen Area open-border rules or a common Schengen visa.
-- **WHY:** Only 25 of 27 EU states belong to the 29-country Schengen Area: Ireland opted out to preserve its Common Travel Area with the non-EU UK and enforces a separate visa policy, while Cyprus (aiming for 2027) remains outside Schengen due to the 1974 Turkish occupation of Northern Cyprus.
-- **PROOF:** 1985 Schengen Agreement / 1990 Schengen Convention opt-out of Ireland (Common Travel Area) and non-implementation in Cyprus (2027 target delayed by 1974 Northern Cyprus occupation). ([source](https://en.wikipedia.org/wiki/Schengen_Area))
-
-### `TAX-035` — schengen_border_controls (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat non-EU EFTA countries or European microstates and territories (Monaco, Andorra, San Marino, Vatican City, Gibraltar) as outside Schengen external border and visa controls.
-- **WHEN:** Entering or transiting EFTA states or open-border European microstates/territories from outside the Schengen Area.
-- **WHY:** All four EFTA states joined Schengen via association agreements, Monaco is de facto inside via French border administration, Andorra/San Marino/Vatican City keep open borders with Schengen, and Gibraltar moved Schengen external checks to its airport and seaport to eliminate land checks with Spain—subjecting travelers to Schengen rules despite non-EU status.
-- **PROOF:** EU–EFTA Schengen association agreements (Iceland, Liechtenstein, Norway, Switzerland), French border administration of Monaco, and Gibraltar airport/seaport Schengen external control regime. ([source](https://en.wikipedia.org/wiki/Schengen_Area))
-
-### `TAX-046` — tax_treaty_scope_and_limits (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a Double Tax Agreement (DTA/DTAA) covers all tax types (such as inheritance or VAT) or replicates the withholding rates and exemptions of another country's treaty.
-- **WHEN:** Relying on a bilateral tax treaty for withholding reductions on interest, dividends, royalties, salaries, pensions, or indirect/inheritance taxes.
-- **WHY:** Very few tax treaties are alike: each specifies its own covered taxes, treaty-resident eligibility, withholding reductions, and permanent-establishment/income carve-outs, leaving uncovered taxes (like VAT or inheritance in many income DTAs) exposed unless governed by separate multilateral agreements.
-- **PROOF:** Bilateral treaty variations across OECD Model Convention and UN Model Convention frameworks, plus separate EU VAT and OECD/Council of Europe mutual-assistance treaties. ([source](https://en.wikipedia.org/wiki/Tax_treaty))
-
-### `TAX-052` — us_extraterritorial_reporting_fatca (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT file only FinCEN Form 114 (FBAR) and skip IRS Form 8938, or assume Green Card holders and non-resident citizens abroad escape FATCA account disclosure.
-- **WHEN:** U.S. citizens, U.S. residents, and Green Card holders (treated as U.S. persons) holding non-U.S. financial assets inside or outside the United States.
-- **WHY:** Form 8938 is an independent statutory filing on top of the redundant FinCEN Form 114 (FBAR), while FATCA compels non-U.S. foreign financial institutions (FFIs) to scan customer records for U.S. indicia (birthplace or prior U.S. residency) and report those accounts and identities directly to the U.S. Treasury.
-- **PROOF:** Foreign Account Tax Compliance Act (FATCA) within the 2010 Hiring Incentives to Restore Employment (HIRE) Act; IRS Form 8938 and FinCEN Form 114 (FBAR). ([source](https://en.wikipedia.org/wiki/Foreign_Account_Tax_Compliance_Act))
-
-### `TAX-055` — us_offshore_investment_pfic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER buy shares in a foreign mutual fund or foreign corporation meeting passive income or asset tests as a U.S. person expecting ordinary capital-gains tax deferral.
-- **WHEN:** U.S. persons owning shares in a foreign corporation that meets either the PFIC income test or asset test (outside the 1997 carve-out for U.S. Shareholders of CFCs).
-- **WHY:** Enacted to put foreign funds on par with U.S. regulated investment companies, PFIC rules deny normal deferral and force the U.S. owner into either current taxation on PFIC income or a deferral regime carrying deemed tax and interest charges.
-- **PROOF:** Passive Foreign Investment Company (PFIC) provisions of the U.S. Tax Reform Act of 1986 and 1997 CFC-overlap amendments. ([source](https://en.wikipedia.org/wiki/Passive_foreign_investment_company))
-
-### `TAX-058` — us_tax_residency_tests (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume keeping physical presence days below the IRS Substantial Presence Test avoids U.S. tax residency if you held a valid Green Card on any day of the year.
-- **WHEN:** Non-U.S.-citizens determining U.S. resident vs. nonresident tax status for a calendar year.
-- **WHY:** The IRS applies the Substantial Presence Test in conjunction with the Green Card Test: satisfying either test alone—including holding a valid Green Card at any time during the year regardless of zero or minimal physical presence days—triggers full U.S. tax resident status.
-- **PROOF:** IRS Substantial Presence Test paired cumulatively (OR-trigger) with the Green Card Test. ([source](https://en.wikipedia.org/wiki/Substantial_Presence_Test))
-
-### `TAX-059` — us_visa_waiver_program (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT exceed 90 days in the United States under the Visa Waiver Program (VWP), and DO NOT assume mainland VWP nationality rules match Guam/CNMI or American Samoa.
-- **WHEN:** Nationals of VWP-designated high-HDI countries entering the U.S. or U.S. territories without a visa for tourism, business, or transit.
-- **WHY:** VWP entry across the 50 U.S. states, D.C., Puerto Rico, and the U.S. Virgin Islands strictly caps stays at 90 days; meanwhile, Guam and the Northern Mariana Islands run an expanded waiver covering additional nationalities and American Samoa runs an independent program, so territorial waiver eligibility does not generalize across U.S. jurisdictions.
-- **PROOF:** U.S. Visa Waiver Program 90-day limit across 50 states/D.C./Puerto Rico/USVI versus separate Guam/CNMI additional-nationality waivers and American Samoa's separate program. ([source](https://en.wikipedia.org/wiki/Visa_Waiver_Program))
-
-### `TAX-061` — us_work_visas_h1b (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT equate possessing or lacking a physical H-1B visa stamp in a passport with holding or lacking lawful H-1B status inside the United States.
-- **WHEN:** Foreign nationals physically present inside the United States in H-1B classification.
-- **WHY:** Under USCIS regulations, a foreign national may hold valid H-1B status while inside the U.S. with or without a physical H-1B visa stamp; treating the passport stamp as synonymous with domestic status misstates legal authorization to remain and work.
-- **PROOF:** USCIS/DHS separation of domestic H-1B non-immigrant status from physical passport visa stamps under INA § 101(a)(15)(H)(i)(b). ([source](https://en.wikipedia.org/wiki/H-1B_visa))
-
-## Tier A — Empirical Failure Modes & Postmortems (6)
+## Tier A — Empirical Failure Modes & Postmortems (5)
 
 ### `TAX-093` — dutch_permit_renewal_income (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT quit your salaried day job right after unlocking Dutch labor-market freedom at year 3 if a residence permit renewal falls within the next 18 months.
@@ -522,12 +414,6 @@
 - **WHEN:** Parents obtaining an Israeli birth certificate prior to filing for a newborn's US consular birth record and passport.
 - **WHY:** Misrad haPnim can easily print the English translation at issuance but will omit it unless explicitly requested, and the US consular process cannot proceed without that English translation.
 - **PROOF:** Israeli Ministry of Interior (Misrad haPnim) bilingual birth certificate issuance requirement ([source](https://expatriates.stackexchange.com/a/75))
-
-### `TAX-066` — statelessness_and_legal_identity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume statelessness requires crossing an international border, automatically equals refugee status, or is captured by UNHCR registries or formal ID records.
-- **WHEN:** Determining statelessness status in international law or interpreting global statelessness statistics.
-- **WHY:** International law defines statelessness strictly by whether any state considers the person a national under its law; many stateless people never crossed a border, not all refugees are stateless, UNHCR's 4.4 million figure omits 22+ countries and ~850 million de facto stateless people without legal ID, and ambiguous cases turn on prima facie evidence of the state's view.
-- **PROOF:** 2022 UNHCR statelessness estimate (4.4 million, missing at least 22 mass-statelessness countries) and World Bank figure of 850+ million lacking legal identification. ([source](https://en.wikipedia.org/wiki/Statelessness))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

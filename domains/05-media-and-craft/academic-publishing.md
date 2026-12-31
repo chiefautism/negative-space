@@ -1,9 +1,9 @@
-# Academic Research & Peer Review (`90` distilled walls · `13` Diamond S3)
+# Academic Research & Peer Review (`69` distilled walls · `10` Diamond S3)
 
 > HARKing, predatory journals, salami slicing, paper mills & replication crises  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
 
 ### `ACAD-070` — misconduct_investigation_disclosure (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume university officials who defeat federal § 1983 due process claims in a grant-plagiarism non-renewal are insulated from state-law fraud-by-omission liability.
@@ -35,17 +35,11 @@
 - **WHY:** Book returns are billed as full wholesale-price chargebacks rather than zeroed-out reversals; because a sale nets only wholesale minus printing and access fees, a single returned copy destroys the profit of 2.7 to nearly 4 prior sales and pushes balances negative.
 - **PROOF:** IngramSpark unit economics on a $16.99 paperback at 55% discount ($7.65 wholesale, $3.15 print cost, ~$2.81 net compensation): a 'Yes-Destroy' return charges back $7.65 (wiping out ~2.7 sales), while 'Yes-Deliver' adds ~$3.00+ shipping ($10.65 total, wiping out ~3.8 sales). ([source](https://podvector.ai/articles/products-and-print-methods/paper-goods-journals-and-books/ingramspark-print-on-demand-pricing))
 
-### `ACAD-012` — statistical_inference (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER estimate or test a subset of parameters selected based on already-observed dataset values without multiplicity compensation.
-- **WHEN:** Choosing a subset of parameters or inferences after inspecting observed values within the same dataset.
-- **WHY:** Selecting parameters conditional on observed values performs implicit multiple testing over all candidate parameters, invalidating unadjusted significance thresholds and inflating false-positive rates.
-- **PROOF:** Multiple-comparisons theory on post-selection parameter estimation and multiplicity control. ([source](https://en.wikipedia.org/wiki/Multiple_comparisons_problem))
-
-### `ACAD-015` — statistical_reasoning (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume correcting base-rate neglect via Bayes's theorem eliminates all invalid statistical imputations of guilt or liability.
-- **WHEN:** When auditing probabilistic expert testimony and statistical liability arguments in courtroom proceedings.
-- **WHY:** Scholars note that invalid imputations of guilt or liability under the prosecutor's fallacy encompass flawed statistical inferences that cannot be reduced solely to missing base rates or arithmetic errors in Bayes's theorem.
-- **PROOF:** Post-1987 legal-statistics analyses of William C. Thompson and Edward Schumann's prosecutor's fallacy framework ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
+### `ACAD-133` — spreadsheet_data_forensics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER trust an .xlsx dataset's visible row sort order without unzipping the workbook and auditing xl/calcChain.xml formula evaluation order.
+- **WHEN:** Auditing published Excel datasets containing formulas that appear sorted by condition and participant ID.
+- **WHY:** Dragging or moving a row in Excel changes its visible sheet position without rewriting its sequence in xl/calcChain.xml, which preserves the original calculation creation order and exposes rows manually shifted between experimental conditions.
+- **PROOF:** In Data Colada [109] on Shu, Mazar, Gino, Ariely, & Bazerman (2012) Study 1 (N=101), unzipping the OSF .xlsx revealed row 70 (Condition 2, ID #7) sat between rows 3 and 4 (Condition 0, IDs #3 and #10) in xl/calcChain.xml, exposing manual cross-condition row tampering where the 8 flagged rows alone produced t(6)=21.92 on commuting claims and t(6)=4.48 (p=.004) on puzzle over-reporting. ([source](https://datacolada.org/109))
 
 ### `ACAD-065` — retraction_public_records_exposure (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume postpublication correspondence with academic journals and university officials over retracted papers is shielded from public-records disclosure at a public institution.
@@ -119,6 +113,18 @@
 - **WHY:** The 2022 OSTP Nelson Memo eliminated the 12-month embargo grace period in favor of zero-embargo public availability upon publication, erasing the temporary paywall exclusivity that historically forced university libraries to renew hybrid subscriptions.
 - **PROOF:** White House Office of Science and Technology Policy (OSTP) August 2022 Nelson Memo superseding the 2013 Holdren Memo's 12-month embargo rule to require immediate zero-embargo public access across U.S. federal funding agencies. ([source](https://axial.acs.org/publishing/immediate-public-access-to-research-what-it-means-for-authors))
 
+### `ACAD-139` — peer_review_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on identity verification of Special Issue guest editors to defend a journal against paper-mill capture.
+- **WHEN:** Approving Special Issue proposals and vetting external guest editors in open-access or hybrid publishing workflows.
+- **WHY:** Paper mills deploy real researchers whose publication credentials are superficially legitimate—often built on prior mill papers—or impersonate scholars, using broad catch-all Special Issue scopes to bypass permanent editorial boards at scale.
+- **PROOF:** After Hindawi retracted >8,000 paper-mill Special Issue articles in 2023 and banned "several hundred" guest editors (Retraction Watch, Dec 19, 2023), Jennifer Byrne warned guest editors can carry convincing CVs padded by paper-mill papers and catch-all topics invite mills, while Adam Day's Papermill Alarm still spotted mill papers after Special Issues resumed. ([source](https://retractionwatch.com/2023/12/19/hindawi-reveals-process-for-retracting-more-than-8000-paper-mill-articles/))
+
+### `ACAD-141` — bibliometric_forensics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a paper is peer-reviewed or from an authentic journal because it appears in Scopus, WHO libraries, or a reputable journal's reference list.
+- **WHEN:** Curating literature reviews, building RAG corpora, or verifying references from major citation databases.
+- **WHY:** Hijacked journals clone established ISSNs and infiltrate Scopus ("indexjacking"), triggering "citejacking" where legitimate authors and automated aggregators unwittingly cite and legitimize fabricated pseudo-articles.
+- **PROOF:** Abalkina, Cabanac, Labbé, & Magazinov (Peer Review Congress, 2022) screened 12 hijacked journals in Dimensions (Jan 2021–Jan 2022) and found 828 of 1,421 citing articles (58.3%) in Norwegian-Register reputable journals across 67 publishers cited hijacked articles (~2/day); Abalkina (FU Berlin, 2022) also found ~400 hijacked-journal papers inside the WHO COVID-19 library. ([source](https://peerreviewcongress.org/abstract/improper-legitimization-of-hijacked-journals-through-citations))
+
 ### `ACAD-105` — scientific_data_forensics_digit_analysis (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT vet suspect quantitative papers solely on theoretical biological plausibility while skipping terminal-digit distribution checks on decimal measurements.
 - **WHEN:** When auditing experimental datasets or high-volume publications under suspicion of manual data fabrication or sculpting.
@@ -137,55 +143,25 @@
 - **WHY:** Human reviewers routinely miss localized regions that have been cloned, spliced, or mirrored to appear distinct across panels, whereas automated AI visual models scan hundreds of images in seconds and expose manipulations missed by elite journals.
 - **PROOF:** 台灣民政府影片 ("orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box") documenting Gang's AI visual screening of mouse scans and blots that forced retractions across flagship Nature journals and penalized Tongji University's Dean of Life Sciences. ([source](https://www.youtube.com/watch?v=AKxEGNcH7n0))
 
-### `ACAD-001` — academic_integrity_ip (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume that copying or passing off another person's ideas, expressions, or phrasing is safe from sanctions merely because it avoids legal copyright infringement.
-- **WHEN:** Reusing another's thoughts, ideas, or expressions in academic or journalistic writing without attribution where legal copyright thresholds are not met.
-- **WHY:** Plagiarism and copyright infringement overlap functionally but are not legally equivalent; passing off non-copyrightable ideas or non-infringing excerpts still violates academic and journalistic integrity, incurring suspension, expulsion, fines, or job loss.
-- **PROOF:** Distinction between institutional plagiarism codes and statutory copyright infringement adjudication. ([source](https://en.wikipedia.org/wiki/Plagiarism))
+### `ACAD-134` — digital_file_forensics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT accept an OS file-catalog timestamp on an .xlsx file as proof of creation date when it precedes the workbook's internal XML last-modified date.
+- **WHEN:** Validating disputed Excel evidence files in research misconduct investigations or civil discovery.
+- **WHY:** Saving an .xlsx file updates both the internal Excel timestamp and the OS catalog date, whereas copying updates only the OS catalog date; therefore an OS timestamp older than the internal Excel save date is causally impossible without manual filesystem backdating.
+- **PROOF:** In Data Colada [136] citing Julian Ackert's 42-page forensic report (Document #222) in Gino v. Harvard, Gino's "Cover-Up File" showed an internal Excel last-modified date of September 23, 2023 alongside a macOS catalog date of July 17, 2010 (13 years earlier), while macOS Unified Logs recorded a black USB drive (Serial #21013403D7FFA005) overwriting the file at 5:32 PM on September 23, 2023. ([source](https://datacolada.org/136))
 
-### `ACAD-002` — academic_retractions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER scrub or delete a retracted academic article from the published archival record unless it triggers a narrow legal or public-safety exception.
-- **WHEN:** When retracting a flawed or misconduct-tainted paper outside the five removal exceptions: defamation, copyright breach, personal privacy violation, court order, or public health risk.
-- **WHY:** Removing the article erases the scholarly audit trail; standard archival practice preserves the text visibly marked as retracted so citing researchers recognize its findings are disavowed, restricting full deletion to active legal liability or physical danger.
-- **PROOF:** Academic publishing retraction and archival preservation guidelines governing literature integrity ([source](https://en.wikipedia.org/wiki/Retraction_%28publishing%29))
+### `ACAD-135` — behavioral_survey_forensics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on OSF-posted analysis spreadsheets without cross-matching row-level free-text participant fingerprints against original Qualtrics raw exports.
+- **WHEN:** Auditing published behavioral datasets that combine numeric scale scores with open-ended participant text responses.
+- **WHY:** Post-collection tampering of numeric dependent variables leaves idiosyncratic participant essays untouched, producing measurable coherence inversions between text and ratings as well as ungrounded rows absent from raw survey logs.
+- **PROOF:** In Data Colada [114] citing Harvard's forensic Exhibits 4 and 5 in Gino v. Harvard, matching essays/reflections ("Gross", "Slimy") in Gino, Kouchaki, & Casciaro (2020) Study 3a against the original Qualtrics export exposed 168 altered observations, and matching Gino, Galinsky, & Kouchaki (2015) Study 4 uncovered 25 unmatched rows yielding p < 1 in 1.1 billion while the original Qualtrics data showed p > .86. ([source](https://datacolada.org/114))
 
-### `ACAD-004` — financial_fraud_detection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT exempt repeated micro-transfers below single-transaction alert thresholds when auditing financial or payment ledgers.
-- **WHEN:** When designing anomaly-detection thresholds and reconciliation controls for automated financial transfers.
-- **WHY:** Fraudsters deliberately calibrate transfers to imperceptibly small amounts below single-event escalation limits so cumulative large-sum theft proceeds undetected across many transactions.
-- **PROOF:** Financial "salami attack" micro-skimming schemes (structurally analogous to Mátyás Rákosi's 1945–1949 incremental salami tactics) ([source](https://en.wikipedia.org/wiki/Salami_slicing_tactics))
+### `ACAD-142` — metadata_forensics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER trust publication years or author rosters in Scopus or on a journal site without cross-checking Crossref DOI creation timestamps and topic scope.
+- **WHEN:** Auditing non-English or specialized journals in Scopus and Web of Science for hijacking or post-publication authorship fraud.
+- **WHY:** Hijackers exploit language barriers (e.g., Chinese titles), backdate newly minted papers into historical issues, inject paying co-authors after initial DOI registration, and publish off-discipline articles directly into Scopus profiles.
+- **PROOF:** Abalkina (Oct 30, 2026) documented >150 cloned papers indexed in Scopus under Power System Technology (nearly 1 in 5 papers in 2025), 2026-indexed papers already cited in 2025, a Journal of Ballistics paper assigned to a 2019 Scopus issue whose Crossref record was created in 2024, and single-author Crossref papers rewritten to 3 authors on the hijacked site and Scopus. ([source](https://abalkina.com/hijacked-journals-in-scopus-here-we-go-again/))
 
-### `ACAD-009` — statistical_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT compare subgroups for mean differences or variable breakdowns without disclosing the total number of subgroup comparisons examined.
-- **WHEN:** Slicing a single dataset into subgroups or categorical breakdowns after data collection to locate significant mean differences.
-- **WHY:** Almost any dataset with randomness contains spurious subgroup differences; hiding how many subgroup splits were inspected prevents readers from detecting multiple-testing Type I error inflation.
-- **PROOF:** Multiple-comparisons data-dredging critique in social science methodology literature (Data Colada, 2014). ([source](https://en.wikipedia.org/wiki/Data_dredging))
-
-### `ACAD-010` — statistical_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER present correlations or group patterns uncovered via exhaustive variable-combination searching on one dataset as confirmatory hypothesis tests.
-- **WHEN:** Applying exhaustive search or data-mining sweeps across variable combinations within a single empirical sample.
-- **WHY:** Once enough variable combinations are tested on a dataset containing randomness, it becomes virtually certain that spurious correlations will cross conventional significance thresholds purely by chance.
-- **PROOF:** Statistical probability analysis of exhaustive data-mining search on noisy datasets (Data Colada, 2014). ([source](https://en.wikipedia.org/wiki/Data_dredging))
-
-### `ACAD-011` — statistical_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply unadjusted single-test significance thresholds when performing a series of statistical tests on the same dataset.
-- **WHEN:** Running multiple simultaneous statistical inferences on one dataset without FWER adjustment or stricter per-comparison thresholds.
-- **WHY:** Each individual test carries its own Type I error probability, causing the family-wise error rate—the probability of making at least one false positive—to grow rapidly as the number of tests increases.
-- **PROOF:** Family-wise error rate (FWER) multiplicity principle in statistical inference. ([source](https://en.wikipedia.org/wiki/Multiple_comparisons_problem))
-
-### `ACAD-013` — statistical_power (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat a failure to reject the null hypothesis (H0) as proof that no true effect exists when sample size is small or data variability is high relative to effect size.
-- **WHEN:** In frequentist hypothesis testing where statistical power (1 − β) is depressed by small sample size, stringent significance thresholds, or high data variance relative to effect size.
-- **WHY:** The Type II error rate β = 1 − power equals the probability of a false negative conditional on H1 being true; inadequate sample size or noisy measurements inflate β, systematically hiding real effects or correlations behind non-significant p-values.
-- **PROOF:** Frequentist statistical power law (power = 1 − β conditional on alternative hypothesis H1) ([source](https://en.wikipedia.org/wiki/Power_%28statistics%29))
-
-### `ACAD-014` — statistical_reasoning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate a DNA or statistical test's low false-positive rate directly with the probability of guilt or innocence while ignoring population prevalence.
-- **WHEN:** When evaluating forensic DNA matches or diagnostic test evidence in criminal trials and low-prevalence populations.
-- **WHY:** Ignoring the prior base rate (extension neglect) violates Bayes's theorem: when true prevalence in the suspect or screened pool is very low, even a tiny false-positive rate yields mostly false positives, invalidating direct conditional-probability inversions.
-- **PROOF:** William C. Thompson and Edward Schumann (1987), prosecutor's fallacy and defense attorney's fallacy in forensic DNA legal proceedings ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
-
-## Tier A — Empirical Failure Modes & Postmortems (54)
+## Tier A — Empirical Failure Modes & Postmortems (39)
 
 ### `ACAD-101` — experimental_power_replication (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT trust headline effect sizes from underpowered studies with small samples or insensitive measures as representative of true physical or psychological effects.
@@ -204,18 +180,6 @@
 - **WHEN:** Translating newly published statistically significant medical findings into guidelines, press coverage, or trial sizing.
 - **WHY:** Empirical meta-research shows most claimed statistically significant effects in traditional medical research are either outright false positives or substantially exaggerated in magnitude, causing downstream trials and clinical expectations to fail.
 - **PROOF:** John Ioannidis (EQUATORNetwork talk) noted that empirical evaluations consistently show most claimed statistically significant effects in traditional medical research are either false positives or substantially inflated in magnitude. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
-
-### `ACAD-021` — bibliometrics_integrity (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER accuse named journals or authors of running a "citation cartel" without intent proof, and NEVER delay sanctions while waiting to prove subjective intent.
-- **WHEN:** When editorial teams or publishers adjudicate suspected citation-stacking anomalies identified in citation networks.
-- **WHY:** Proving collusive intent is difficult enough that publishers avoid the formal "citation cartel" label; waiting for proof of intent lets citation inflation persist, whereas acting on objective citation-graph anomalies curbs individual journals and authors without defamation exposure.
-- **PROOF:** Publisher enforcement practices against suspected citation stacking detected through citation-graph network analysis ([source](https://en.wikipedia.org/wiki/Citation_cartel))
-
-### `ACAD-038` — scientometrics_incentives (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER convert an observed statistical regularity or proxy metric into an institutional target for control or evaluation.
-- **WHEN:** Applying administrative or control pressure onto an empirical indicator or statistical regularity as a performance target.
-- **WHY:** Once a measure becomes a target, actors optimize directly for the indicator rather than the underlying reality, causing the observed statistical regularity to collapse.
-- **PROOF:** Charles Goodhart's 1975 article on United Kingdom monetary policy establishing Goodhart's law. ([source](https://en.wikipedia.org/wiki/Goodhart%27s_law))
 
 ### `ACAD-042` — erratum_to_retraction_escalation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume an image error in a published biomedical paper will remain contained as a minor correction or erratum rather than escalating to full retraction.
@@ -403,115 +367,37 @@
 - **WHY:** Credit-based audiobook platforms historically shifted full return/exchange costs onto authors via opaque net statements—wiping out 15%-50%+ of income on fully listened books—and still claw back creator royalties on returns made within 7 days of purchase.
 - **PROOF:** The 2020 'Audiblegate' crisis documented by The Guardian and Authors Guild (>12,000 signatories), where Audible's 365-day exchange policy caused 15%-50%+ hidden royalty losses before Audible shifted in Nov 2020 to absorb returns only after 7 days (leaving <=7-day return clawbacks intact). ([source](https://www.theguardian.com/books/2020/nov/26/audible-adjusts-terms-after-row-over-easy-exchanges-that-cut-royalties-amazon))
 
-### `ACAD-016` — academic_authorship (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT claim or grant academic authorship solely for writing an entire scholarly manuscript without participating in at least one other research phase.
-- **WHEN:** When assigning co-authorship under scholarly publishing standards that require multi-phase intellectual contribution beyond drafting prose.
-- **WHY:** Academic authorship establishes accountability for both research integrity and discovery priority; composing the text alone without participating in experimental design, execution, or analysis fails multi-phase authorship criteria and invalidates credit claims during tenure and promotion review.
-- **PROOF:** Multi-phase scholarly journal authorship standards governing academic employment, promotion, and tenure evaluation ([source](https://en.wikipedia.org/wiki/Academic_authorship))
+### `ACAD-137` — peer_review_auditing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume flagship general medical journals have cleaner underlying trial data than specialty journals merely because their retraction rate is lower.
+- **WHEN:** Weighting journal prestige during systematic reviews, meta-analyses, or editorial integrity benchmarking.
+- **WHY:** Identical proportions of statistically abnormal baseline distributions appear in elite general medical journals and specialty titles alike, indicating that lower flagship retraction rates reflect slower or weaker enforcement rather than cleaner data.
+- **PROOF:** Carlisle (2017, PMID 28580651) compared 1,453 RCTs in JAMA and NEJM against 3,634 RCTs in six anaesthesia journals: baseline mean distributions did not differ (p = 0.30), yet JAMA/NEJM's retraction rate (6/1,453 or 1 in 242) was one-quarter that of anaesthesia journals (66/3,634 or 1 in 55, RR = 0.23, p = 0.00022). ([source](https://pubmed.ncbi.nlm.nih.gov/28580651/))
 
-### `ACAD-017` — academic_authorship (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume experimental design and data analysis automatically guarantee authorship—or exclude a non-writing analyst—without checking the target journal's writing-contribution mandate.
-- **WHEN:** When allocating authorship across research consortia, students, or assistants where data analysts or designers did not draft the manuscript text.
-- **WHY:** Disciplinary norms conflict: some fields credit experimental design and data analysis with authorship despite minimal text composition, whereas many scholarly journals strictly require contributing to writing the article itself, causing improper exclusion or editorial rejection.
-- **PROOF:** Divergent disciplinary and scholarly journal authorship rules documented in academic publishing norms ([source](https://en.wikipedia.org/wiki/Academic_authorship))
+### `ACAD-138` — image_forensics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat rotated, stretched, or intra-panel cloned images as isolated figure errors while leaving companion numeric tables and line graphs unverified.
+- **WHEN:** Evaluating the overall trustworthiness of biomedical papers flagged for deliberate image manipulation.
+- **WHY:** Photographic blots and micrographs retain pixel artifacts that expose tampering, whereas numeric tables and line graphs do not; deliberate image doctoring signals that underlying wet-lab experiments may never have been performed.
+- **PROOF:** Bik, Casadevall, & Fang's screen of 20,621 biomedical papers (Retraction Watch, Apr 19, 2016; The Publication Plan, Nov 29, 2022) found 782 (~3.8%–4%) with duplicated images—including 196 with alterations—estimating ~50% (~2% overall) were deliberate and warning that uncheckable numeric tables and line graphs leave no visual trace of manipulation. ([source](https://retractionwatch.com/2016/04/19/one-in-25-papers-contains-inappropriately-duplicated-images-screen-finds/))
 
-### `ACAD-018` — academic_retractions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT issue a retraction for minor localized errors or deploy retraction as a punitive sanction against authors.
-- **WHEN:** When handling post-publication errors in academic articles that do not render the core results and conclusions seriously flawed or essentially incorrect.
-- **WHY:** Retraction exists solely to disavow unreliable literature and protect record integrity, not to punish researchers; using retraction for minor typos or disciplinary retaliation distorts the boundary between routine corrections and invalidated science.
-- **PROOF:** Academic retraction guidelines distinguishing full disavowal from minor corrections (illustrated by Benjamin Wilson's 1756 paper retracted for serious error) ([source](https://en.wikipedia.org/wiki/Retraction_%28publishing%29))
+### `ACAD-140` — retraction_forensics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT use publisher mass-retraction notices as ground-truth labels to classify whether a paper failed from data fraud or peer-review capture.
+- **WHEN:** Training scientometric classifiers or auditing root causes from publisher retraction notices.
+- **WHY:** To retract thousands of mill articles rapidly while avoiding legal exposure or tipping off mill operators, publishers strip specific forensic causes and emit uniform boilerplate claiming only that the publication process was undermined.
+- **PROOF:** In its December 2023 whitepaper covered by Retraction Watch (Dec 19, 2023), Hindawi explicitly stated it "intentionally limited the specific details of what is under investigation in the retraction notice" using standardized boilerplate across >8,000 retracted papers to restrict intelligence shared with bad actors. ([source](https://retractionwatch.com/2023/12/19/hindawi-reveals-process-for-retracting-more-than-8000-paper-mill-articles/))
 
-### `ACAD-019` — academic_retractions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT cite retraction volumes as proof that science reliably self-corrects, nor assume every retraction originates from misconduct.
-- **WHEN:** When auditing biomedical and life sciences literature integrity or diagnosing the cause of a specific paper's retraction.
-- **WHY:** Although most biomedical and life sciences retractions involve scientific misconduct, treating retractions as automatic self-correction is a documented myth because much misconduct goes unflagged, while honest fundamental mistakes like Benjamin Wilson's 1756 paper also trigger retractions.
-- **PROOF:** Biomedical and life sciences retraction analyses alongside Benjamin Wilson's 1756 error-based retraction ([source](https://en.wikipedia.org/wiki/Retraction_%28publishing%29))
+### `ACAD-136` — spreadsheet_data_forensics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT skip inspecting cell fill colors, gray highlighting, and earlier workbook drafts in multi-version dataset audits before concluding anomalies were accidental.
+- **WHEN:** Reviewing archived analysis workbooks across multiple project versions during institutional misconduct inquiries.
+- **WHY:** Manipulators frequently mark candidate rows with cell shading in intermediate spreadsheets before altering binary indicators or dependent variables, leaving a direct visual audit trail of targeted records across file revisions.
+- **PROOF:** In Data Colada [114], Harvard's forensic Exhibit 4 for Gino & Wiltermuth (2014) Study 4 reproduced an earlier 2012 Excel workbook ("created and last saved by Dr. Gino") containing gray-highlighted rows that matched the exact cells flipped from 0s to 1s in reported_guessed_correctly, turning a non-significant Remote Associates Task effect statistically significant. ([source](https://datacolada.org/114))
 
-### `ACAD-022` — evidence_synthesis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT weight small, non-randomized studies on par with large randomized studies when evaluating empirical literature.
-- **WHEN:** Reviewing or synthesizing a body of published empirical studies vulnerable to selective positive-result reporting.
-- **WHY:** Small and non-randomized studies exhibit disproportionately high susceptibility to error and analytical bias, amplifying false-positive distortion in published literatures unless systematically discounted.
-- **PROOF:** Metascience publication-bias controls combining p-curve analysis with disfavoring small and non-randomized studies. ([source](https://en.wikipedia.org/wiki/Publication_bias))
+### `ACAD-143` — journal_verification (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat an indexing database helpdesk confirmation or top search-engine rank as proof that a journal domain is authentic.
+- **WHEN:** Verifying regional, print-only, or discontinued journals before submission or database indexing.
+- **WHY:** Hijackers register expired journal domains or clone print-only titles with aggressive SEO, causing bibliographic database links and even database support staff to vouch for counterfeit websites unless audited via WHOIS, ISSN records, and archive overlap.
+- **PROOF:** Abalkina (FU Berlin, May 2, 2022) documented a scholar who emailed Scopus four times to verify a journal and received four false confirmations that it was legitimate, while hijacked sites like Waffen- und Costumekunde published psychology papers; the Retraction Watch Checker methods require WHOIS, ISSN portal, template, and archive-overlap audits. ([source](https://www.fu-berlin.de/en/featured-stories/research/2022/hijacked-journals/index.html))
 
-### `ACAD-023` — publication_ethics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER partition a single coherent research dataset into multiple fragmented papers ("salami slicing") to multiply publication counts.
-- **WHEN:** When preparing manuscripts from a unified research dataset for submission to scholarly journals.
-- **WHY:** Splitting one dataset across multiple minimally publishable papers inflates publication metrics while severing statistical and methodological context that would reveal limitations or non-independence if reported together.
-- **PROOF:** Academic salami-slicing publication malpractice (named after Mátyás Rákosi's 1945–1949 USSR Eastern Bloc incremental takeover strategy) ([source](https://en.wikipedia.org/wiki/Salami_slicing_tactics))
-
-### `ACAD-024` — publishing_ethics_coi (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat conflict-of-interest (COI) disclosure alone as sufficient to neutralize bias or protect research integrity.
-- **WHEN:** When managing financial, sponsor, editorial, or reviewer conflicts of interest in peer-reviewed publishing.
-- **WHY:** Disclosing a conflict does not remove the underlying incentive or cognitive skew; disclosed COIs continue to bias study framing, peer evaluation, and editorial decisions, degrading research quality and harming the public good.
-- **PROOF:** Academic publishing conflict-of-interest governance studies demonstrating residual harm even after disclosure ([source](https://en.wikipedia.org/wiki/Conflicts_of_interest_in_academic_publishing))
-
-### `ACAD-025` — publishing_ethics_coi (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT restrict conflict-of-interest screening solely to manuscript authors while exempting sponsors, peer reviewers, journal staff, and publishers.
-- **WHEN:** When establishing or auditing conflict-of-interest policies at scholarly journals and research institutions.
-- **WHY:** Conflicts operate at every gatekeeping layer—sponsors, reviewers, editorial staff, and publishers—so author-only COI declarations leave upstream funding pressure and downstream peer-review or publisher biases unchecked.
-- **PROOF:** Academic publishing COI standards covering sponsors, authors, journals, journal staff, publishers, and peer reviewers ([source](https://en.wikipedia.org/wiki/Conflicts_of_interest_in_academic_publishing))
-
-### `ACAD-026` — publishing_ghostwriting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on euphemistic "researcher" or "research assistant" credits to mask uncredited ghostwriting in authenticity-driven genres.
-- **WHEN:** When attributing lyrics, memoirs, or creative works in high-visibility commercial markets where audiences expect sole-author authenticity.
-- **WHY:** While classical patron commissions and visual-art silk-screen workshops openly relied on uncredited or assistant labor, modern authenticity-sensitive genres treat concealed or euphemistically disguised writing as deceptive, triggering reputational backlash when exposed.
-- **PROOF:** Hip-hop ghostwriting controversies contrasted with historical patron and studio workshop attribution (Wolfgang Amadeus Mozart; Andy Warhol) ([source](https://en.wikipedia.org/wiki/Ghostwriter))
-
-### `ACAD-027` — replication_methodology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate validating an analysis on an existing dataset (narrow reproducibility) with independent empirical replication.
-- **WHEN:** Auditing or verifying published empirical claims in psychology, medicine, or other natural and social sciences.
-- **WHY:** Re-running code or statistical checks on the original dataset only verifies analytical consistency and cannot expose dataset-specific noise, sampling artifacts, or experimental flaws that only new, independent data reveal.
-- **PROOF:** Metascience distinction between narrow reproducibility and independent replication established during the 2010s replication crisis. ([source](https://en.wikipedia.org/wiki/Replication_crisis))
-
-### `ACAD-028` — replication_methodology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat single or classic published empirical findings as settled scientific knowledge prior to independent replication with new data.
-- **WHEN:** Relying on published studies in psychology, medicine, or natural/social sciences as foundational premises for theory, clinical practice, or further research.
-- **WHY:** Systematic reexaminations during the replication crisis proved that widely cited classic findings frequently fail to reproduce with independent data, collapsing downstream theories built on unreplicated results.
-- **PROOF:** 2010s replication crisis systematic reexaminations of classic studies in psychology and medicine. ([source](https://en.wikipedia.org/wiki/Replication_crisis))
-
-### `ACAD-029` — research_design_reporting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT begin collecting empirical data without first preregistering study methods and planned analyses on an open registry.
-- **WHEN:** Designing confirmatory empirical studies intended for peer-reviewed publication where outcome-dependent analytical flexibility could arise.
-- **WHY:** Without pre-collection preregistration (e.g., at the Center for Open Science), analytical choices cannot be audited against a priori plans, enabling post hoc dredging and selective suppression of null outcomes.
-- **PROOF:** Journal preregistration requirements instituted with the Center for Open Science to curb publication bias and data dredging. ([source](https://en.wikipedia.org/wiki/Publication_bias))
-
-### `ACAD-030` — research_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT equate unaccounted measurement error or uncontrolled experimental parameters with intentional data fabrication without establishing intent to deceive.
-- **WHEN:** When triaging anomalous experimental results where researchers failed to control parameters or account for measurement error.
-- **WHY:** Intentional fabrication (reporting unconducted experiments or manipulating data for a desired outcome) requires intent to deceive, whereas failing to control parameters or account for measurement error reflects academic incompetence or malpractice; conflating them misclassifies negligence as fraud or obscures genuine deception.
-- **PROOF:** Research misconduct adjudication standards distinguishing intentional data fabrication from measurement-error and parameter-control malpractice ([source](https://en.wikipedia.org/wiki/Data_fabrication))
-
-### `ACAD-031` — research_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on internal university investigations as definitive, impartial adjudications of data fabrication allegations.
-- **WHEN:** When assessing institutional responses to suspected data fabrication in published faculty research (as distinct from routine student lab/homework cheating).
-- **WHY:** Unlike minor student assignment cheating contained internally, faculty misconduct implicates institutional reputation, causing university investigations to be frequently inadequate, opaque, and poorly conducted and undermining institutional self-policing of research integrity.
-- **PROOF:** Empirical critiques of university research-misconduct investigations demonstrating inadequate, opaque self-policing ([source](https://en.wikipedia.org/wiki/Data_fabrication))
-
-### `ACAD-032` — research_reporting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER present a post hoc hypothesis formulated after inspecting study results in a report's introduction as if it were an a priori hypothesis.
-- **WHEN:** Drafting the introduction and theoretical framing of an empirical paper after conducting post hoc analysis or theorizing on observed results.
-- **WHY:** Falsely portraying post hoc theorizing as pre-existing prediction disguises exploratory data-fitting as confirmatory testing and corrupts the evidentiary weight of statistical significance.
-- **PROOF:** Norbert Kerr's formalization of HARKing (Hypothesizing After the Results are Known) in social psychology. ([source](https://en.wikipedia.org/wiki/HARKing))
-
-### `ACAD-033` — research_reporting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT omit an original a priori hypothesis from a research report after seeing its test results fail.
-- **WHEN:** Writing up a study whose pre-test a priori hypothesis was disconfirmed or yielded null results while post hoc patterns appear publishable.
-- **WHY:** Deleting failed a priori predictions alongside post hoc hypothesis substitution conceals falsified expectations and systematically overstates theoretical predictive accuracy in the literature.
-- **PROOF:** Norbert Kerr's taxonomy of HARKing practices in empirical research reporting. ([source](https://en.wikipedia.org/wiki/HARKing))
-
-### `ACAD-036` — scientometrics_evaluation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use Journal Impact Factor (JIF) to compare journals or research output across different academic disciplines.
-- **WHEN:** Ranking journals, departments, or interdisciplinary proposals using Clarivate's 2-year mean article citation metric.
-- **WHY:** Both total citation volume and citation timing—specifically first-year versus second-year-and-beyond citation accrual—vary widely across disciplines, rendering cross-field JIF comparisons meaningless.
-- **PROOF:** Scientometric analysis of Clarivate Web of Science Journal Impact Factor's 2-year citation window across subject areas. ([source](https://en.wikipedia.org/wiki/Impact_factor))
-
-### `ACAD-037` — scientometrics_evaluation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use a journal's Impact Factor as a decision criterion for faculty promotion or grant funding quality assessments.
-- **WHEN:** Evaluating individual manuscripts, researchers, or funding proposals based on the publishing venue's JIF score.
-- **WHY:** JIF reflects only a 2-year journal-level citation mean rather than individual paper quality; tying career rewards to it distorts good scientific practices while persisting solely because it is easy to calculate.
-- **PROOF:** Critiques of university promotion boards and funding bodies misusing Clarivate Web of Science Journal Impact Factor. ([source](https://en.wikipedia.org/wiki/Impact_factor))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 
 ### `ACAD-088` — blind_review_anonymity (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER answer an author who asks whether you reviewed their paper with a rule-citing refusal like "I am not allowed to tell you" if you want to remain anonymous.
@@ -536,15 +422,3 @@
 - **WHEN:** When evaluating high-stakes papers from elite institutions or adjudicating whistleblower allegations of fabricated data inside a university.
 - **WHY:** Reviewers often belong to the same elite social circles where trust is the default, while internal university committees face strong institutional incentives to protect reputation and grant funding—resulting in ignored or silenced whistleblowers until external automated audits force action.
 - **PROOF:** 台灣民政府影片 ("orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box") detailing how PhD dropout Gang bypassed closed peer review and university committees to expose fabricated papers at elite Chinese institutions including Tongji University. ([source](https://www.youtube.com/watch?v=AKxEGNcH7n0))
-
-### `ACAD-040` — cognitive_bias_methodology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expect identical ambiguous evidence to resolve polarized disputes, and DO NOT anchor on early-series evidence or retain beliefs after falsification.
-- **WHEN:** When interpreting sequential evidence streams or adjudicating polarized scientific, organizational, or political disagreements.
-- **WHY:** Biased interpretation and selective recall cause shared ambiguous evidence to intensify disagreement (attitude polarization), overweight initial items in a sequence (irrational primacy effect), and sustain discredited conclusions (belief perseverance) long after supporting evidence is falsified.
-- **PROOF:** Empirical psychology findings on attitude polarization, belief perseverance, and the irrational primacy effect ([source](https://en.wikipedia.org/wiki/Confirmation_bias))
-
-### `ACAD-041` — metascience_publishing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER withhold or decline to submit empirical study results simply because they yield null findings or fail to replicate an established effect.
-- **WHEN:** Completing a methodologically sound study whose null results lead investigators to assume an error, lose interest, or anticipate reviewer disinterest.
-- **WHY:** Investigator self-censorship generates non-response bias and creates a 3:1 publication skew toward positive findings, leaving unpublished null evidence virtually impossible to retrieve and distorting scientific consensus.
-- **PROOF:** Metascience finding that statistically significant studies are 3x more likely to be published than null-result studies of equivalent design and execution quality. ([source](https://en.wikipedia.org/wiki/Publication_bias))

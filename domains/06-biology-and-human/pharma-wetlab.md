@@ -1,9 +1,9 @@
-# Pharma Manufacturing & Wet-Lab (`100` distilled walls · `15` Diamond S3)
+# Pharma Manufacturing & Wet-Lab (`83` distilled walls · `14` Diamond S3)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `LAB-069` — bankruptcy_mdl_jurisdiction_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on local state-court venue protections to isolate downstream clinics once a bankrupt compounder's trustee invokes federal MDL transfer.
@@ -58,12 +58,6 @@
 - **WHEN:** When executing preclinical in vitro human whole-blood or PBMC cytokine-release assays for therapeutic IgG antibodies targeting immune receptors.
 - **WHY:** Monomeric IgG antibodies in liquid suspension fail to replicate the multivalent receptor cross-linking created in vivo by endothelial surfaces or Fc-gamma receptors, producing complete false negatives in standard soluble PBMC wells for lethal superagonists.
 - **PROOF:** Post-incident testing at NIBSC (nibsc.org) proved the exact clinical TGN1412 batch caused no reaction when added in solution to human blood cells, but when dried/coated onto plastic culture wells (solid-phase immobilization), it triggered cytokine release more potently than the strongest laboratory mitogen positive control. ([source](https://nibsc.org/about_us/latest_news/nibsc_and_tgn1412.aspx))
-
-### `LAB-015` — parenteral_presystemic_loss (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume switching from oral to intravenous (IV) or intramuscular (IM) administration eliminates first-pass metabolism for every drug
-- **WHEN:** Delivering drugs susceptible to pulmonary or vascular metabolism via IV or IM injection
-- **WHY:** Although the liver is the major site, first-pass metabolism also occurs in the lungs, vasculature, and other metabolically active tissues, reducing active drug concentration prior to reaching the site of action even via parenteral routes.
-- **PROOF:** Presystemic first-pass metabolism occurring in lungs, vasculature, and extrahepatic tissues during IV and IM delivery ([source](https://en.wikipedia.org/wiki/First_pass_effect))
 
 ### `LAB-001` — adulterated_supplement_api_screening (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT wholesale or retail "sexual enhancement" chocolates (e.g., Rhino-branded 10X chocolate bars) on vendor ingredient claims alone without independent analytical testing (LC-MS/HPLC) for undeclared PDE-5 inhibitors like Tadalafil.
@@ -353,79 +347,7 @@
 - **WHY:** CBER treats product-process identity as inseparable: shifting manufacturing scale or lacking a quantitative lot-release potency assay invalidates clinical comparability, resulting in multi-cycle CRLs or clinical holds that force repeated 66%–75% equity drawdowns while re-running comparability bridging.
 - **PROOF:** Mesoblast received multiple FDA Complete Response Letters on remestemcel-L intersecting with potency/CMC assay controls and pre-license plant checks, triggering 66%–75% single-day stock crashes and payroll/executive pay cuts; Ultragenyx's UX111 gene therapy also stalled on a manufacturing CRL. ([source](https://www.biospace.com/fda-blocks-mesoblast-cell-therapy-again-asks-for-more-data))
 
-### `LAB-004` — bioprocessing_bioreactors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT run un-immobilized suspension cultures in a continuously operated bioreactor when biomass retention is required.
-- **WHEN:** Continuous-flow bioreactor operation (e.g., chemostat) where liquid medium continuously exits the vessel as effluent without cell attachment or entrapment.
-- **WHY:** Because suspended organisms lack surface anchoring or matrix entrapment, continuous effluent outflow physically sweeps the cells or biocatalysts out of the reactor along with the liquid stream.
-- **PROOF:** Continuous stirred-tank / chemostat effluent washout of suspended cultures versus biomass-retaining immobilized reactors (MBBR, packed bed, fibrous bed, membrane). ([source](https://en.wikipedia.org/wiki/Bioreactor))
-
-### `LAB-005` — bioprocessing_bioreactors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expect immobilized-cell bioreactors to scale proportionally with bulk vessel liquid volume.
-- **WHEN:** Scaling up continuously operated immobilized-cell bioreactors where organisms or enzymes are attached to or entrapped on solid media.
-- **WHY:** Immobilized microbes reside only on the surfaces of the vessel or carrier media rather than throughout the bulk liquid volume, bounding total capacity and scale by available surface area.
-- **PROOF:** Surface-area scale limitation observed across large-scale immobilized bioreactors (moving-bed biofilm [MBBR], packed-bed, fibrous-bed, and membrane reactors) relative to suspension reactors. ([source](https://en.wikipedia.org/wiki/Bioreactor))
-
-### `LAB-006` — carcinogenic_impurity_chemistry (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT permit deprotonated alkyl/secondary amines (R2N-) to contact nitrosating nitroso (NO+) or nitrite sources during synthesis, formulation, or storage
-- **WHEN:** Chemical synthesis, pharmaceutical formulation, or preservation regimes where deprotonated amines coexist with nitrites or nitroso (NO+) donors
-- **WHY:** Bonding of a nitroso group (NO+) to a deprotonated amine yields N-nitrosamines (R2N-N=O), potent human carcinogens strongly associated with gastrointestinal, oesophageal, pancreatic, and liver cancers.
-- **PROOF:** Toxicological and epidemiological evidence linking N-nitrosamines (R2N-N=O) to gastric, oesophageal, pancreatic, and liver cancers ([source](https://en.wikipedia.org/wiki/Nitrosamine))
-
-### `LAB-008` — chiral_qc_polarimetry (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat zero optical rotation in polarimetry as proof that a chiral synthesis or API batch is achiral or isomerically pure
-- **WHEN:** Testing optical activity of a batch containing equal amounts of opposing mirror-image enantiomers (a racemate)
-- **WHY:** Opposite enantiomers rotate plane-polarized light in opposite directions; a 1:1 racemic mixture cancels out net optical rotation completely, masking chiral impurity or racemization.
-- **PROOF:** Equimolar racemates exhibiting zero net rotation of plane-polarized light despite consisting of chiral molecules ([source](https://en.wikipedia.org/wiki/Enantiomer))
-
-### `LAB-011` — heteroatom_stereocenters (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT restrict chiral stereocenter screening and R/S control exclusively to tetrahedral carbon atoms
-- **WHEN:** Synthesizing or characterizing APIs and intermediates containing N, P, S, or Si atoms bearing four distinct substituents (counting lone-pair electrons)
-- **WHY:** N, P, S, and Si atoms form true R/S stereocenters whenever four distinct substituents (including lone pairs) are attached, generating overlooked enantiomers or diastereomers if only carbon centers are controlled.
-- **PROOF:** Stereogenic N, P, S, and Si centers with four distinct substituents including lone-pair electrons generating R/S isomers ([source](https://en.wikipedia.org/wiki/Chirality_%28chemistry%29))
-
-### `LAB-013` — nitrosamine_product_withdrawal (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT manufacture, hold, or dispense unreformulated legacy ranitidine products vulnerable to N-nitrosodimethylamine (NDMA) formation
-- **WHEN:** Commercial production, distribution, or dispensing of legacy oral or injectable ranitidine formulations prior to 2024–2025 reformulation approvals
-- **WHY:** Presence/formation of the probable human carcinogen NDMA in ranitidine across multiple manufacturers forced sweeping September 2019 recalls and April 2020 US withdrawal alongside EU and Australian suspensions.
-- **PROOF:** September 2019 multi-manufacturer NDMA ranitidine recalls and April 2020 US withdrawal plus EU and Australian market suspensions ([source](https://en.wikipedia.org/wiki/Ranitidine))
-
-### `LAB-016` — pharma_clinical_trials (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER dose first-in-human clinical volunteers with a strong CD28-superagonist monoclonal antibody (such as TGN1412 / theralizumab) without mitigating direct T-cell co-receptor activation.
-- **WHEN:** First-in-human Phase I administration of a humanized monoclonal antibody engineered to act as a strong agonist (rather than antagonist) of the T-cell CD28 co-receptor.
-- **WHY:** Strong agonism of the CD28 T-cell co-receptor mimics B7-family ligand co-stimulation and triggers uncontrolled systemic T-cell activation, driving severe inflammatory reactions and chronic organ failure.
-- **PROOF:** March 2006 Parexel London first-in-human Phase I clinical trial of TeGenero's TGN1412 (CD28-SuperMAB, manufactured by Boehringer Ingelheim), which caused severe inflammatory reactions, chronic organ failure, and TeGenero's 2006 bankruptcy. ([source](https://en.wikipedia.org/wiki/Theralizumab))
-
-### `LAB-023` — racemic_solid_state_formulation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT substitute an equimolar racemic mixture for a single pure enantiomer assuming equivalent bulk physical or chemical properties
-- **WHEN:** Formulating, crystallizing, or substituting an equal-part homogeneous mixture of both enantiomers in place of an enantiopure drug substance
-- **WHY:** A homogeneous 50:50 racemic mixture differs both chemically and physically from the isolated pure enantiomers, invalidating assumptions of identical physical or chemical behavior.
-- **PROOF:** Homogeneous 50:50 racemic mixtures diverging chemically and physically from pure R/S enantiomers ([source](https://en.wikipedia.org/wiki/Chirality_%28chemistry%29))
-
-### `LAB-024` — stability_qualification (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use infrared (IR) or thermal aging assays as a proxy to clear a product for photostability
-- **WHEN:** Qualifying material or drug shelf-life solely under heat or infrared exposure protocols without UV testing
-- **WHY:** Photodegradation excludes infrared and heat-driven aging while spanning all ultraviolet wavebands, so passing thermal/IR stress testing leaves UV-initiated oxidation and hydrolysis completely undetected.
-- **PROOF:** Exclusion of infrared light and thermal aging from UV-waveband photodegradation mechanisms ([source](https://en.wikipedia.org/wiki/Photodegradation))
-
-### `LAB-027` — toxicology_dose_escalation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT extrapolate maximum safe human doses directly from historical animal lethality ratios (LD50/ED50)
-- **WHEN:** Translating animal LD50/ED50 therapeutic index metrics into human dosing ceilings
-- **WHY:** For many drugs, severe and dose-limiting human toxicities occur at sublethal doses well below lethality, causing animal LD50/ED50 ratios to overestimate safe human exposure.
-- **PROOF:** Sublethal severe human toxicities restricting maximum clinical drug doses below lethal dose thresholds ([source](https://en.wikipedia.org/wiki/Therapeutic_index))
-
-### `LAB-028` — wetlab_contamination_biofilm (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dose planktonic bacterial contamination with sub-inhibitory concentrations of antibiotics.
-- **WHEN:** Antimicrobial treatment or decontamination of free-swimming planktonic bacteria when local antibiotic concentration falls below the inhibitory threshold.
-- **WHY:** Sub-inhibitory antibiotic stress triggers a phenotypic shift in gene regulation across large suites of genes, causing planktonic cells to adhere to surfaces and secrete an extracellular polymeric substance (EPS) hydrogel matrix (polysaccharides, proteins, lipids, DNA) that physically shields the community from antibiotics, toxins, desiccation, bacterivory, and host immune attack.
-- **PROOF:** Sub-inhibitory antibiotic exposure drives planktonic-to-biofilm switching and hydrated EPS matrix formation on hospital/industrial surfaces and teeth (dental plaque causing tooth decay and gum disease). ([source](https://en.wikipedia.org/wiki/Biofilm))
-
-### `LAB-029` — wetlab_contamination_mycoplasma (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use beta-lactam antibiotics or cell-wall-synthesis inhibitors to prevent or eradicate Mycoplasma or Mollicutes contamination.
-- **WHEN:** Prophylactic antibiotic dosing or treatment targeting Mycoplasma or any member of class Mollicutes in culture or clinical infection.
-- **WHY:** Mycoplasma and all Mollicutes completely lack a peptidoglycan cell wall around their cell membrane, leaving beta-lactam antibiotics—which inhibit peptidoglycan cell-wall synthesis—without a molecular target and rendering the organisms naturally resistant.
-- **PROOF:** Universal intrinsic beta-lactam resistance across the genus Mycoplasma and class Mollicutes (including clinically significant species reassigned to other Mollicutes genera in 2018). ([source](https://en.wikipedia.org/wiki/Mycoplasma))
-
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `LAB-054` — vaccine_epitope_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rank annual influenza vaccine candidate strains using phylogenetic or whole-sequence distance of hemagglutinin and neuraminidase under a monotonic effectiveness assumption.
@@ -582,27 +504,3 @@
 - **WHEN:** When setting up an Invitrogen pre-coated ELISA plate run that requires fewer than all 96 wells on the plate.
 - **WHY:** Exposing unused capture-antibody-coated strips to ambient humidity and room temperature degrades the adsorbed capture antibody over time, ruining binding capacity and reproducibility when those strips are used in a later assay.
 - **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) specifies removing unneeded eight-well strips right after opening the foil pouch, re-bagging them, and storing them at 2 to 8°C for future use. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
-
-### `LAB-030` — clinical_gastroenterology_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT prescribe ranitidine long-term for upper-GI symptoms without excluding gastric malignancy and monitoring for enteric infection
-- **WHEN:** Initiating H2 histamine receptor antagonist acid suppression in patients with undiagnosed peptic or reflux symptoms
-- **WHY:** Lowering gastric acid alleviates dyspeptic symptoms while masking underlying stomach cancer and increases susceptibility to Clostridioides difficile colitis and pneumonia.
-- **PROOF:** Ranitidine safety profile associating H2 acid blockade with masked stomach cancer and increased Clostridioides difficile colitis risk ([source](https://en.wikipedia.org/wiki/Ranitidine))
-
-### `LAB-032` — pharma_clinical_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT administer thalidomide to HIV-positive patients without monitoring HIV viral load and severe systemic toxicities.
-- **WHEN:** Thalidomide treatment for HIV-associated complications (aphthous ulcers, HIV-associated wasting syndrome, diarrhea, or Kaposi's sarcoma).
-- **WHY:** Thalidomide use in HIV-infected patients has been reported to increase HIV viral load alongside inducing severe adverse events including tumor lysis syndrome, blood clots, and peripheral neuropathy.
-- **PROOF:** Clinical reports of increased HIV viral load in patients treated with thalidomide for HIV-associated aphthous ulcers, wasting syndrome, diarrhea, and Kaposi's sarcoma. ([source](https://en.wikipedia.org/wiki/Thalidomide))
-
-### `LAB-033` — pk_pd_index_calculation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT confuse safety-based therapeutic index (TD50/ED50) with efficacy-based therapeutic index, or equate clinical administered-dose TI with development plasma-exposure TI
-- **WHEN:** Evaluating or comparing therapeutic index metrics between preclinical/development plasma-exposure models and clinical approved-indication dosing
-- **WHY:** Drug development computes TI from plasma exposure levels whereas clinical TI uses TD50/ED50 doses, and safety-based TI requires a higher ratio while efficacy-based TI requires a lower ratio—inverting interpretation if confused.
-- **PROOF:** Opposite optimization directions of safety-based TI (higher preferable) versus efficacy-based TI (lower preferable) and dose vs plasma-exposure calculation bases ([source](https://en.wikipedia.org/wiki/Therapeutic_index))
-
-### `LAB-034` — wetlab_contamination_biofilm (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply planktonic-calibrated antibiotic killing or clearance assumptions to surface-adherent microbial colonies.
-- **WHEN:** Eradicating bacteria already embedded in a three-dimensional surface-attached biofilm on biotic tissues or abiotic equipment surfaces.
-- **WHY:** Biofilm cells are physiologically distinct from planktonic cells of the same organism and sit inside a water-retaining polymeric EPS hydrogel that acts as a physical barrier against toxins, antibiotics, bacterivory, and host immune defenses while sharing nutrients internally.
-- **PROOF:** Physiological resistance and EPS barrier behavior of surface-bound biofilm communities versus planktonic cells in hospital, industrial, and oral plaque settings. ([source](https://en.wikipedia.org/wiki/Biofilm))

@@ -1,9 +1,9 @@
-# Live Events, Festivals & Venues (`90` distilled walls · `10` Diamond S3)
+# Live Events, Festivals & Venues (`76` distilled walls · `9` Diamond S3)
 
 > Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
 
 ### `EVENT-050` — cgl_custody_exclusion_deferred_delivery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume commercial liability insurance covers sold third-party property or livestock held on-site for deferred delivery simply because title passed or a stampede broke physical control
@@ -58,12 +58,6 @@
 - **WHEN:** When a live-event venue books a "trained" wild animal performance for paying spectators and relies on its rehearsed stage behavior as a safety baseline.
 - **WHY:** Courts irrebuttably presume wild animals are vicious and impute knowledge of their dangerous propensities to everyone regardless of training, eliminating any requirement for an injured patron to prove prior vicious incidents or ordinary negligence.
 - **PROOF:** Stamp v. Eighty-Sixth Street Amusement Co. — despite the act featuring trained vaudeville lions, the court held a lion is a wild animal presumed vicious with universal imputed knowledge of its propensities. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `EVENT-011` — stadium_ingress_and_crowd_control (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER open an exterior stadium exit gate to relieve outside queue pressure when incoming flow feeds directly into capacity-constrained or fenced internal standing pens.
-- **WHEN:** Shortly before kick-off or main-act start when exterior queues back up outside turnstiles while interior standing-only pens are already densely packed.
-- **WHY:** Opening an unmetered exit gate sends an uncontrolled surge directly into overcrowded standing pens with no overflow relief, causing fatal compressive crushing (97 dead, 766 injured; deadliest disaster in British sporting history).
-- **PROOF:** 1989 Hillsborough disaster (FA Cup semi-final at Hillsborough Stadium, Sheffield; police match commander David Duckenfield ordered exit gate C opened shortly before kick-off, flooding the Leppings Lane central pens and killing 97 people while injuring 766). ([source](https://en.wikipedia.org/wiki/Hillsborough_disaster))
 
 ### `EVENT-045` — event_security_contracting (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume outsourcing concert security to an independent contractor gives injured patrons a direct third-party-beneficiary claim against that contractor
@@ -347,49 +341,7 @@
 - **WHY:** A single locked wheel cannot restrain frightened draft animals; they pivot the wagon around, drag it across neutral grounds, and retain enough momentum to shatter another carriage and throw its passengers onto the street.
 - **PROOF:** Karstendiek v. Jackson Brewing Co. — despite the brewery's contention that one wagon wheel was locked, the startled mules turned around and collided with the Karstendiek surrey with enough force to break it to pieces. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `EVENT-002` — egress_geometry_and_crowd_flow (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER funnel primary festival crowd ingress and emergency escape through a single confined ramp chokepoint.
-- **WHEN:** When routing ingress and emergency egress for massive festival crowds entering or exiting an enclosed event footprint.
-- **WHY:** Attendees attempting to escape back along the same ramp collide with dense incoming or stalled crowds inside confined walls, triggering lethal compressive suffocation and multi-year criminal prosecution of municipal and event planners.
-- **PROOF:** 2010 Love Parade disaster in Duisburg, Germany (21 attendees died of suffocation and 652 were injured while trying to escape a ramp leading to the closed-off festival area, leading to negligent homicide and mayhem prosecutions against 10 city and organizer employees). ([source](https://en.wikipedia.org/wiki/Love_Parade_disaster))
-
-### `EVENT-003` — emergency_communications_resilience (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on battery arrays alone to back up critical site telecommunications without providing a dedicated tie-in socket for an external generator.
-- **WHEN:** During extended utility blackouts caused by severe weather, earthquakes, or cascading grid failures where outage duration exceeds battery bank capacity.
-- **WHY:** Lead–acid battery banks provide only finite bridge power; without a pre-installed generator connection socket, critical telecommunications fail completely once the batteries exhaust during prolonged outages.
-- **PROOF:** Telephone exchange battery-room resilience architecture (pairing arrays of lead–acid backup batteries with a dedicated socket for connecting a generator during extended power outages). ([source](https://en.wikipedia.org/wiki/Power_outage))
-
-### `EVENT-012` — venue_architecture_and_barriers (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER enclose high-density standing spectator zones inside rigid fenced pens at major stadiums.
-- **WHEN:** When designing or operating spectator stands for high-attendance matches or concerts in large sports grounds.
-- **WHY:** Rigid perimeter fencing around standing-only pens blocks lateral and forward crowd dispersion during surges, trapping spectators in fatal chest compression and irreversible hypoxic brain injury.
-- **PROOF:** 1990 Taylor Report following the 1989 Hillsborough disaster (led to the elimination of fenced standing terraces in favor of all-seater stadiums in the top two tiers of English football). ([source](https://en.wikipedia.org/wiki/Hillsborough_disaster))
-
-### `EVENT-017` — venue_egress (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER terminate an emergency exit path inside an adjoining structure unless it is fire-isolated and has clear exits of its own
-- **WHEN:** Multi-building or interconnected venue layouts where exits cannot discharge directly to open outdoor areas
-- **WHY:** Routing evacuees into an un-isolated or dead-end adjacent space merely moves them into the spreading fire/smoke envelope without onward escape to safety
-- **PROOF:** Emergency-exit discharge requirement stipulating exits must direct people outside or into an adjoining, fire-isolated structure with independent clear exits ([source](https://en.wikipedia.org/wiki/Emergency_exit))
-
-### `EVENT-019` — weather_risk_ops (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on a single deterministic long-range weather forecast for outdoor event safety or go/no-go planning without ensemble and model-consensus checks
-- **WHEN:** Multi-day or extended-lead planning for outdoor venues vulnerable to heavy rain, snow, or wind chill
-- **WHY:** Atmospheric chaos amplifies small initial-condition measurement errors exponentially with forecast lead time, causing single-run long-range predictions to miss severe weather events unless uncertainty is bounded by ensembles and model consensus
-- **PROOF:** Numerical weather-prediction error-growth principles (chaotic atmospheric dynamics and initial-condition measurement errors degrade accuracy with forecast range, requiring ensembles and model consensus) ([source](https://en.wikipedia.org/wiki/Weather_forecasting))
-
-### `EVENT-006` — medical_heat_ops (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT overlook heat-illness acceleration in attendees taking diuretics, antihypertensives, anticholinergics, or antidepressants during hot, humid events
-- **WHEN:** Hot and humid outdoor/indoor events with prolonged exposure or exertion, especially involving older adults, children, or medicated patrons
-- **WHY:** These drug classes directly amplify fluid and electrolyte depletion or blunt thermoregulation, causing rapid progression from mild heat stress to heat exhaustion and heat stroke
-- **PROOF:** Clinical heat-exhaustion risk-factor profile identifying diuretics, antihypertensives, anticholinergics, and antidepressants as exacerbating fluid and serum electrolyte losses ([source](https://en.wikipedia.org/wiki/Heat_exhaustion))
-
-### `EVENT-010` — pyrotechnics_fire_safety (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT discharge tour pyrotechnics as production or management personnel without independently verifying non-flammable venue clearances
-- **WHEN:** Touring staff operating pyrotechnic displays inside third-party music venues
-- **WHY:** Personally triggering pyrotechnics that ignite a fatal venue fire establishes direct criminal causation, resulting in felony involuntary manslaughter prosecution against the individual operator
-- **PROOF:** Criminal prosecution following The Station nightclub fire (2003): Great White tour manager Daniel Biechele pleaded guilty to 100 counts of involuntary manslaughter and was sentenced to 15 years in prison (4 years to serve) ([source](https://en.wikipedia.org/wiki/The_Station_nightclub_fire))
-
-## Tier A — Empirical Failure Modes & Postmortems (25)
+## Tier A — Empirical Failure Modes & Postmortems (19)
 
 ### `EVENT-037` — crowd_density_agency_loss (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on attendee self-restraint, verbal warnings, or anti-pushing etiquette to prevent crowd crushes in packed corridors or gathering spaces.
@@ -504,42 +456,6 @@
 - **WHEN:** Equipping high-volume stadium beverage stands that face intense halftime or intermission queue spikes.
 - **WHY:** Manual pouring prevents staff from assembling orders or taking payment while a cup fills, whereas automated bottoms-up taps let servers perform other tasks simultaneously and recover 5 to 15 seconds per transaction across peak demand.
 - **PROOF:** The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on bottoms-up beer taps shaving 5–15 seconds off stadium transactions. ([source](https://www.youtube.com/watch?v=L2XfHREa0j0))
-
-### `EVENT-021` — crowd_ingress (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT keep multiple arena entry doors shut while opening only a few doors to an awaiting crowd
-- **WHEN:** High-demand arena concert ingress when a dense crowd is massed outside prior to doors opening
-- **WHY:** Restricting ingress to a small subset of doors concentrates crowd forward pressure into narrow bottlenecks, causing fatal crushing as attendees surge into the few open entries
-- **PROOF:** The Who concert disaster (Riverfront Coliseum, Cincinnati, Ohio, Dec 3, 1979), where shut arena entry doors funneled a rush of concertgoers into the few open doors, killing 11 people ([source](https://en.wikipedia.org/wiki/The_Who_concert_disaster))
-
-### `EVENT-023` — crowd_safety_and_promoter_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat the absence of criminal indictments or an "accidental" medical-examiner manner-of-death ruling as evidence of legally defensible crowd-safety operations.
-- **WHEN:** When organizing high-density, one-off touring music festivals at major park or stadium grounds where crowd surges can compress spectators chest-to-chest.
-- **WHY:** Uncontrolled crowd compression causes fatal compressive asphyxiation (8 dead on-site, 2 later in hospital), exposing both headline performers and promoters to mass civil negligence litigation even when criminal grand juries decline to indict.
-- **PROOF:** 2021 Astroworld Festival crowd crush at NRG Park, Houston (Harris County medical examiner ruled 10 compressive asphyxiation deaths an accident and a Texas grand jury declined indictment on June 29, 2023, yet numerous civil negligence lawsuits still proceeded against Travis Scott and promoter Live Nation). ([source](https://en.wikipedia.org/wiki/Astroworld_Festival_crowd_crush))
-
-### `EVENT-027` — festival_ops (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT overprice food and drinking water for a captive multi-day festival crowd under harsh environmental conditions
-- **WHEN:** Multi-day outdoor festivals (~220,000 attendees over 3 days) sited in exposed terrain with captive on-site consumption
-- **WHY:** Pricing essentials out of reach during physical environmental stress compounds dehydration/fatigue with acute resentment, catalyzing looting, vandalism, rioting, and arson
-- **PROOF:** Woodstock '99 (Griffiss Air Force Base, Rome, NY, July 22–25, 1999), where overpriced food and water amid difficult environmental conditions helped precipitate rioting, looting, arson, and three deaths ([source](https://en.wikipedia.org/wiki/Woodstock_%2799))
-
-### `EVENT-030` — festival_site_selection_and_capacity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER relocate a historically free-access street-parade mega-festival drawing hundreds of thousands to over a million attendees into a closed-off perimeter compound.
-- **WHEN:** When moving an established open-street, non-ticketed mass parade (200,000–1.4M attendees) into an enclosed fairground or walled site.
-- **WHY:** Closing off the venue eliminates open-street crowd dispersion while preserving mega-event attendance demand, saturating perimeter portals beyond the control capacity of even 3,200 police officers and forcing permanent festival cancellation after mass fatalities.
-- **PROOF:** 2010 Love Parade disaster in Duisburg, Germany (first time the free-access parade, which had 200,000 to 1.4 million reported attendees and 3,200 police, was held in a closed-off area; 21 died, 652 were injured, and the festival was permanently cancelled). ([source](https://en.wikipedia.org/wiki/Love_Parade_disaster))
-
-### `EVENT-032` — production_and_staging_flow (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER shift or design the slowest bottleneck process to sit at the tail end of a sequential production or staging line while running faster upstream stations continuously.
-- **WHEN:** When operating sequential multi-station assembly, fabrication, or event-staging pipelines where upstream stations outpace the final stage.
-- **WHY:** Running faster upstream machines continuously to keep a slower tail-end bottleneck from stopping creates supply overstock, queuing stalls, customer pressure, and low employee morale, producing an overall degradation in total process performance.
-- **PROOF:** Surface-mount technology (SMT) printed circuit board assembly line bottleneck behavior documented in production and project management. ([source](https://en.wikipedia.org/wiki/Bottleneck_%28production%29))
-
-### `EVENT-022` — crowd_ingress (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT leave concert start-time communication ambiguous while crowds wait outside closed arena doors
-- **WHEN:** Large venue ingress queues where waiting patrons cannot confirm whether the performance has already begun
-- **WHY:** Uncertainty over whether the show has started triggers simultaneous urgency surges toward available doors, converting an orderly queue into a lethal crowd crush
-- **PROOF:** The Who concert disaster (Riverfront Coliseum, Cincinnati, Dec 3, 1979), where confusion about the concert's start time triggered a fatal rush toward limited open doors killing 11 attendees ([source](https://en.wikipedia.org/wiki/The_Who_concert_disaster))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

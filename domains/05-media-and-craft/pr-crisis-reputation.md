@@ -1,9 +1,9 @@
-# PR Crises & Reputation Warfare (`79` distilled walls · `10` Diamond S3)
+# PR Crises & Reputation Warfare (`63` distilled walls · `8` Diamond S3)
 
 > Streisand traps, non-apologies, SLAPP backfires & fabrication scandals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
 
 ### `PR-041` — federal_antislapp_jurisdiction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on the District of Columbia anti-SLAPP statute to obtain dismissal or attorney's fees when defending a defamation suit in D.C. federal court.
@@ -28,12 +28,6 @@
 - **WHEN:** When a public figure sues an investigative journalist or media outlet over stories summarizing pleadings and documents filed in existing lawsuits, and seeks discovery before dismissal.
 - **WHY:** Actual malice is not an element of the fair report privilege; the privilege turns on whether the broadcast is a fair and accurate report of official court filings rather than the reporter's subjective state of mind, so compelling or surrendering investigative files to hunt for actual malice is legal error.
 - **PROOF:** Glenn R. Funk v. Scripps Media, Inc., No. M2017-00256-COA-R3-CV (Tenn. Ct. App. Nov. 30, 2017): Tennessee Court of Appeals reversed an order compelling production of the defendants' investigative files, holding that actual malice is not an element of the Tennessee fair report privilege and compelling discovery on that theory was error. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `PR-001` — cross_border_media_law (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume factual truth or purely spoken delivery shields reputation-injuring statements from civil or criminal defamation liability across jurisdictions.
-- **WHEN:** Publishing, broadcasting, or speaking critically across international borders or targeting heads of state, state symbols, armed forces, the judiciary, or religions.
-- **WHY:** Defamation statutes vary widely by country and are not universally limited to false assertions; oral slander, truthful statements harming abstract dignity or honour, and criticism of protected state or religious entities remain actionable under civil or criminal penalties.
-- **PROOF:** Comparative defamation law frameworks distinguishing libel and slander across civil torts and criminal offences, including liability for true dignity/honour harms, blasphemy, contempt of court, and insults against heads of state or state institutions. ([source](https://en.wikipedia.org/wiki/Defamation))
 
 ### `PR-042` — social_media_actual_malice_pleading (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER sue a journalist for defamation over a retweeted caption characterizing an ambiguous viral hand gesture unless your complaint pleads concrete facts showing actual malice.
@@ -257,19 +251,7 @@
 - **WHY:** Third-party litigation funding eliminates plaintiff cost sensitivity and can sustain multi-year state-court privacy trials whose punitive damages dwarf media E&O insurance caps, forcing immediate Chapter 11 liquidation regardless of editorial traffic.
 - **PROOF:** In 2016, Terry Bollea (Hulk Hogan) won a $140M Florida state-court invasion-of-privacy judgment against Gawker Media in litigation secretly financed by billionaire Peter Thiel, forcing Gawker into Chapter 11 bankruptcy and asset liquidation (First Amendment Watch). ([source](https://firstamendmentwatch.org/deep-dive/hulk-hogan-v-gawker-invasion-of-privacy-free-speech-in-a-digital-world/))
 
-### `PR-002` — environmental_crisis_communications (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat an initial well-seal declaration or massive chemical dispersant deployment as completed remediation without multi-year benthic and shoreline surveillance.
-- **WHEN:** Post-blowout offshore spill containment relying on capping declarations and millions of gallons of chemical dispersants.
-- **WHY:** Residual seepage can persist years after sealing while oil-dispersant mixtures embed in coastal sediments and resurface downstream, doubling shoreline cleanup tonnage years later and causing chronic wildlife deformities and mortality that invalidate premature "all-clear" messaging.
-- **PROOF:** Deepwater Horizon oil spill (4.9 million barrels discharged; well declared sealed September 19, 2010 but reported leaking in early 2012; 1.84 million gal dispersant mixture embedded in Florida sands; 4.9 million lb oily material removed in 2013, double 2012, alongside 6x infant dolphin mortality and fish cardiotoxicity). ([source](https://en.wikipedia.org/wiki/Deepwater_Horizon_oil_spill))
-
-### `PR-004` — platform_data_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER permit third-party platform apps to harvest personal data of a consenting user's social graph friends without those friends' informed consent, nor repurpose academic-framed datasets into political ad targeting.
-- **WHEN:** Operating open social-graph developer APIs or acquiring third-party psychographic survey data for political campaign targeting.
-- **WHY:** Transitive friend-data permissions multiply each quiz taker into dozens of non-consenting records; subsequent insider leaks to investigative media trigger global regulatory fines, legislative hearings, user boycotts, and insolvency of the consulting firm.
-- **PROOF:** Facebook–Cambridge Analytica scandal: Global Science Research's "This Is Your Digital Life" harvested up to 87 million profiles via Open Graph; 2018 whistleblower disclosures by Christopher Wylie led to Congressional testimony, a $5 billion FTC fine, a £500,000 UK ICO fine, and Cambridge Analytica's Chapter 7 bankruptcy. ([source](https://en.wikipedia.org/wiki/Facebook%E2%80%93Cambridge_Analytica_data_scandal))
-
-## Tier A — Empirical Failure Modes & Postmortems (32)
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
 ### `PR-063` — counter_messaging_persuasion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER pair affiliative engagement ("contact", such as liking a user's posts) with exclusively opposing counter-messaging ("arguing") when engaging entrenched online critics.
@@ -294,12 +276,6 @@
 - **WHEN:** Running automated or AI-assisted public counterspeech interventions on X/Twitter against users who posted hateful or abusive content.
 - **WHY:** Directly referencing the content of a user's hostile post triggers psychological reactance; in a pre-registered Twitter/X field experiment (N=2,664), LLM-generated contextualized counterspeech failed to improve effectiveness over generic messages and risked backfiring, whereas non-contextualized warning-of-consequences replies significantly reduced hate speech.
 - **PROOF:** Contextualized counterspeech generated by Generative AI may backfire (arXiv:2411.14986v3, N=2,664 pre-registered Twitter/X field experiment) ([source](http://arxiv.org/abs/2411.14986v3))
-
-### `PR-026` — investigative_journalism_legal_risk (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume an investigative journalism outlet or public critic is operationally safe from a lawsuit merely because the plaintiff has no realistic expectation of winning in court.
-- **WHEN:** When publishing investigative reporting or public criticism that triggers repeated frivolous litigation or pre-suit legal threats.
-- **WHY:** SLAPP plaintiffs accomplish their goal without winning on the merits: mounting legal defense costs exhaust the target into abandoning criticism, while repeated litigation spikes D&O and liability insurance premiums enough to cripple the organization's ability to operate.
-- **PROOF:** Empirical pattern of Strategic Lawsuits Against Public Participation (SLAPPs) against investigative journalism organizations, where plaintiffs use repeated meritless litigation to drive up Directors and Officers (D&O) and liability insurance costs and exhaust defendants. ([source](https://en.wikipedia.org/wiki/Strategic_lawsuit_against_public_participation))
 
 ### `PR-064` — narrative_repositioning (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT confront echo-chamber audiences solely with opposing viewpoints from the outset without first pacing their existing stance before gradually leading toward the target message.
@@ -397,73 +373,7 @@
 - **WHY:** Debating charging mechanics derails the interview into legalistic weeds where the host loses narrative control; briefly acknowledging the procedural posture and immediately locking back onto the central contradiction keeps the factual record in focus.
 - **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 2): when Tarrio argued the DOJ "paraded" a co-defendant across superseding indictments to "muddy the waters," Coates acknowledged the pardon and conviction posture and redirected: "but I want to stay on this point. You really didn't know that there was an extent of the violence..." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
 
-### `PR-011` — corporate_governance_and_reputation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER enforce aggressive top-down cross-selling account quotas on frontline financial staff without strict customer-consent verification.
-- **WHEN:** When setting retail banking incentive targets to sell multiple financial "solutions" per customer across distributed branches.
-- **WHY:** Unchecked quota pressure pushes branch employees to open millions of fraudulent checking, savings, card, and credit-line accounts without consent, triggering multi-agency fines, billions in litigation, executive ouster, and nearly a decade of reputational fallout.
-- **PROOF:** Wells Fargo cross-selling scandal (exposed late 2016), where aggressive internal sales goals drove millions of unauthorized accounts, triggering $185 million in initial regulatory fines (including CFPB), ~$2.7 billion in civil/criminal suits by end of 2018, and CEO John Stumpf's resignation. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
-
-### `PR-013` — crisis_accountability_and_pr (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER scapegoat frontline branch workers and local managers for widespread fraud when top-down sales targets incentivized the misconduct.
-- **WHEN:** During initial public and regulatory disclosures of systemic retail misconduct across multiple company branches.
-- **WHY:** Blame-shifting onto low-level staff collapses under investigation as causal responsibility traces back to executive pressure, triggering deeper scrutiny of the core business model and forcing top executive resignations.
-- **PROOF:** Wells Fargo cross-selling scandal, where initial blame placed on individual branch workers and managers shifted to top-down executive pressure, leading to CEO John Stumpf's resignation and an investigation of the bank-led model. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
-
-### `PR-015` — editorial_framing_bias (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER grant proportional weight or an illusion of symmetrical debate to baseless claims alongside established scientific evidence in an effort to appear unbiased.
-- **WHEN:** Reporting on settled scientific or public-health consensus where commercial or ideological actors promote unsupported counterclaims.
-- **WHY:** Omitting disproving context and weighting evidence disproportionately fabricates public perception of active scientific controversy, generating misinformation that organized lobbies exploit to delay policy or behavioral consensus.
-- **PROOF:** Documented false-balance ("bothsidesism") coverage exploited by fossil fuel, tobacco, anti-vaccination, and creationist campaigns to manufacture doubt around settled scientific consensus. ([source](https://en.wikipedia.org/wiki/False_balance))
-
-### `PR-019` — film_distribution_and_crisis_response (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on physical theatrical exhibition chains as an unbacked single distribution channel for a politically threatened film release.
-- **WHEN:** When adversaries issue publicized threats of terrorist attacks against cinemas scheduled to screen a controversial release.
-- **WHY:** Major theater chains absorb direct venue liability and opt out en masse, stranding the studio's formal premiere and mainstream theatrical rollout unless direct digital distribution is ready to absorb the release.
-- **PROOF:** Cancellation of Sony Pictures' formal premiere and mainstream theatrical release of *The Interview* in December 2014 after "Guardians of Peace" threatened terrorist attacks at screening venues and major US chains opted out, forcing an immediate pivot to downloadable digital release. ([source](https://en.wikipedia.org/wiki/2014_Sony_Pictures_hack))
-
-### `PR-022` — institutional_crisis_response (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT impose sweeping collective sanctions on institutional groups solely on initial media outrage before police or independent fact-finding corroborates the reported events.
-- **WHEN:** University or executive leadership reacting to viral investigative coverage of alleged group misconduct prior to law-enforcement verification.
-- **WHY:** When law enforcement fails to substantiate the underlying narrative and the publication retracts the story, premature collective penalties undermine administrative credibility and tie the institution's reputation to discredited claims.
-- **PROOF:** University of Virginia president Teresa A. Sullivan suspending all fraternities after Rolling Stone's November 2014 article, before Charlottesville Police reported no confirming evidence on January 12, 2015 and suspended their investigation on March 23, 2015. ([source](https://en.wikipedia.org/wiki/A_Rape_on_Campus))
-
-### `PR-028` — media_law_and_speech_protection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat a threatened defamation or civil suit against a critic as a routine merits dispute without screening for obfuscated SLAPP censorship intent.
-- **WHEN:** When courts, legal counsel, or editorial defenders evaluate legal threats or suits aimed at participants in public controversy.
-- **WHY:** Plaintiffs deliberately obfuscate their intent to censor, intimidate, and silence critics, making SLAPPs difficult to filter out and penalize while generating a chilling effect that intimidates third parties out of participating in the debate.
-- **PROOF:** Documented SLAPP litigation dynamics in which plaintiffs disguise censorship motives behind civil claims preceded by legal threats, suppressing both targeted critics and wider debate. ([source](https://en.wikipedia.org/wiki/Strategic_lawsuit_against_public_participation))
-
-### `PR-030` — organizational_crisis_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on pre-event risk management frameworks to run response operations once an unexpected crisis has materialized.
-- **WHEN:** When an event hits with all three crisis elements: organizational threat, surprise, and compressed decision time.
-- **WHY:** Risk management is designed to assess and avoid potential future threats beforehand; it does not provide the rapid assessment, decision-making, and stabilization techniques required between initial impact and the start of recovery procedures.
-- **PROOF:** Crisis management discipline originating from 1980s industrial and environmental disasters, which distinguishes pre-event threat avoidance (risk management) from active crisis response through recovery start. ([source](https://en.wikipedia.org/wiki/Crisis_management))
-
-### `PR-031` — organizational_crisis_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER manage a true organizational crisis as a routine incident under the assumption that the pre-crisis system can be maintained unchanged.
-- **WHEN:** When threat, surprise, and short decision time expose that existing operational structures are no longer viable.
-- **WHY:** A defining quality of a crisis is the mandatory need for structural change; attempting to preserve the old system leaves the organization treating systemic breakdown as a minor incident and prolongs vulnerability.
-- **PROOF:** Venette's crisis management definition separating a routine "failure or incident" from a crisis ("a process of transformation where the old system can no longer be maintained"). ([source](https://en.wikipedia.org/wiki/Crisis_management))
-
-### `PR-035` — pr_spin_and_product_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER try to neutralize a major safety defect in a flagship product by attacking competitors' safety records or highlighting category-wide risk.
-- **WHEN:** When a company's top-selling product is exposed as having a significant safety defect.
-- **WHY:** Reframing via competitor attacks and category-wide risk functions as deceptive spin to divert public attention rather than remediating the defect, branding the company as disingenuous and manipulative once exposed.
-- **PROOF:** PR "spin" reframing tactic documented in *Spin (propaganda)*, where companies whose top-selling product has a significant safety problem attack competitors' safety or category-wide risks using catchy slogans or sound bites. ([source](https://en.wikipedia.org/wiki/Spin_%28propaganda%29))
-
-### `PR-017` — executive_crisis_communications (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER issue an initial executive statement describing forceful physical harm to a customer with sanitized corporate euphemisms while bystander video is circulating online.
-- **WHEN:** Within the first 24 hours after a customer-mistreatment incident recorded on passenger or eyewitness smartphones goes viral.
-- **WHY:** Euphemistic wording directly contradicts graphic visual evidence already circulating on social media, portraying leadership as callous and out of touch, amplifying outrage, and forcing a humiliating public reversal.
-- **PROOF:** United CEO Oscar Munoz's April 10, 2017 statement characterizing the bloody forcible dragging of Dr. David Dao off Flight 3411 as "re-accommodating the customers," which ignited intense public backlash and forced an unqualified apology two days later ("No one should ever be mistreated this way"). ([source](https://en.wikipedia.org/wiki/2017_United_Express_passenger_removal))
-
-### `PR-024` — investigative_journalism_and_media_analysis (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER treat negative corporate or political disclosures released at the end of the workday right before a long weekend as routine low-significance news.
-- **WHEN:** When monitoring press releases, regulatory disclosures, or government announcements issued late on the final business day before a holiday weekend.
-- **WHY:** Timing disclosures for the pre-weekend close is a deliberate spin tactic designed to "bury" damaging facts during reduced newsroom coverage and low public attention, allowing major controversies to pass unexamined.
-- **PROOF:** PR and political "burying" spin tactic documented in *Spin (propaganda)*—releasing potentially negative information at the end of the workday on the last day before a long weekend. ([source](https://en.wikipedia.org/wiki/Spin_%28propaganda%29))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `PR-110` — coupled_brand_contagion (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT market two partners, executives, or co-founders as an inseparable "dream team" without crisis-isolation boundaries
@@ -476,9 +386,3 @@
 - **WHEN:** When a former group figurehead tries to distance themselves from an organization's conduct during ongoing legal or media scrutiny.
 - **WHY:** Withholding organizational facts while dictating terminology signals evasion rather than separation; journalists will simply quote your refusal on-air and continue holding you to the leadership standard implied by your public record and subgroups.
 - **PROOF:** Laura Coates (CNN interview with Enrique Tarrio, part 2): Coates explicitly noted Tarrio's statement telling media not to call him "ex-leader" and declining to provide structure details, then immediately asked: "assuming you are viewed as the leader of the Proud Boys, do you take any responsibility..." ([source](https://www.youtube.com/watch?v=m86JdXK7JLU))
-
-### `PR-038` — editorial_precision_and_discourse (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT apply the clinical label "gaslighting" to ordinary interpersonal, political, or editorial disagreements.
-- **WHEN:** When characterizing disputes that lack deliberate manipulation aimed at making someone question their perception of reality.
-- **WHY:** Over-broad usage converts a specific term for reality-distortion manipulation into generic "therapy speak," eroding analytical precision and undermining credibility when reporting genuine psychological manipulation.
-- **PROOF:** Mental health experts' warnings and *The Washington Post* (2022) critique classifying casual misuse of "gaslighting" as "therapy speak" and a diluted buzzword applied to ordinary disagreements. ([source](https://en.wikipedia.org/wiki/Gaslighting))

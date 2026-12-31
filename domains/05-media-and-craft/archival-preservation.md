@@ -1,9 +1,9 @@
-# Archival Decay & Conservation (`97` distilled walls · `10` Diamond S3)
+# Archival Decay & Conservation (`77` distilled walls · `9` Diamond S3)
 
 > Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
 
 ### `ARCHIVE-058` — provenance_forced_sale_chain (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat a 1938-1939 European dealer chain of title and decades of continuous museum possession as immune from forced-sale title challenges.
@@ -40,12 +40,6 @@
 - **WHEN:** Lining the exposed reverse of a newly de-panelled oil-on-paper painting with Kozo Japanese tissue paper for support
 - **WHY:** Gloves insulate your fingers and prevent natural hand warmth from driving uniform moisture/thermal expansion across both sheets, causing differential expansion that traps permanent wrinkles and ripples into the fragile paper artwork.
 - **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), explicitly explaining working bare-handed when applying Kozo tissue so hand warmth lets the paper expand evenly on both sides ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
-
-### `ARCHIVE-007` — climate_psychrometrics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume displacing air with nitrogen or evacuating a chamber to a vacuum eliminates water-vapor capacity inside a sealed enclosure
-- **WHEN:** Designing anoxic nitrogen-purged or vacuum-sealed preservation chambers under the assumption that air "holds" water vapor
-- **WHY:** At a given temperature, maximum water-vapor capacity is set by equilibrium vapor pressure and is nearly independent of nitrogen or oxygen air presence, so a vacuum has roughly the same equilibrium water-vapor capacity as an air-filled volume
-- **PROOF:** Equilibrium vapor pressure equivalence showing a vacuum holds roughly the same equilibrium water vapor as air at a given temperature ([source](https://en.wikipedia.org/wiki/Humidity))
 
 ### `ARCHIVE-057` — provenance_nazi_era_screening (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER restrict Nazi-era museum provenance screening to Jewish-owned collections or post-1938 direct state confiscations.
@@ -323,85 +317,7 @@
 - **WHY:** Once the wood panel and adhesive residue are scraped away, the bare paper and brittle oil film have almost no tensile strength and will tear, crease, or deform under the solvent softening and mechanical peeling of facing removal.
 - **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), adhering a Kozo tissue backing layer to the cleaned paper reverse before applying solvent and scalpel to peel off the front Belgian linen and tissue facing ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
 
-### `ARCHIVE-001` — archaeological_documentation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate archaeological provenience with provenance or omit three-dimensional findspot coordinates during excavation
-- **WHEN:** Excavation and cataloging of archaeological or paleontological artifacts
-- **WHY:** Provenience captures the exact 3D spatial context of discovery whereas provenance tracks subsequent custody and storage; failing to record 3D findspot destroys primary contextual evidence that later ownership records cannot recover
-- **PROOF:** Modern archaeological and paleontological protocol separating 3D findspot provenience from full post-discovery ownership provenance ([source](https://en.wikipedia.org/wiki/Provenance))
-
-### `ARCHIVE-003` — cellulose_acetate_decay (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT store cellulose diacetate or cellulose triacetate media at high temperatures or under fluctuating relative humidity
-- **WHEN:** Storage of cellulose acetate photographic film, older magnetic tape on a cellulose acetate base, or liquid-crystal display polarizers
-- **WHY:** Elevated temperatures and relative-humidity fluctuations accelerate deacetylation of cellulose diacetate and triacetate, releasing acetic acid and triggering shrinkage, embrittlement, and surface plasticizer crystallization
-- **PROOF:** Vinegar syndrome (acetic acid syndrome) in cellulose acetate photographic film, older acetate-base magnetic tape, and LCD polarizers ([source](https://en.wikipedia.org/wiki/Vinegar_syndrome))
-
-### `ARCHIVE-005` — climate_psychrometrics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT cool a warm, humid archival vault without dehumidification or dew-point monitoring
-- **WHEN:** Cooling an enclosed air parcel containing fixed water-vapor mass (for example, lowering 30 °C air holding up to 28 g/m³ toward 8 °C where saturation is 8 g/m³)
-- **WHY:** Lowering temperature sharply reduces saturation vapor capacity, driving relative humidity upward until the air hits its dew point and condenses liquid moisture onto artifacts without adding any water mass
-- **PROOF:** Water-vapor saturation curve dropping from 28 g/m³ at 30 °C to 8 g/m³ at 8 °C and dew-point condensation physics ([source](https://en.wikipedia.org/wiki/Humidity))
-
-### `ARCHIVE-006` — climate_psychrometrics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assess archival moisture safety using absolute humidity alone without pairing it with ambient temperature and relative humidity
-- **WHEN:** Comparing moisture risk across cooled vaults, unheated storage, or seasonal temperature swings using absolute water-vapor mass (g/m³)
-- **WHY:** The exact same absolute water-vapor concentration yields much higher relative humidity in cool air than in warm air, disguising condensation and hydrolysis risk whenever temperatures drop
-- **PROOF:** Thermodynamic dependence of relative humidity on temperature for constant absolute humidity (g/m³) ([source](https://en.wikipedia.org/wiki/Humidity))
-
-### `ARCHIVE-012` — digital_storage_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave archived digital files unverified in idle cold storage on the assumption that unused data remains intact.
-- **WHEN:** Retaining digital archives on magnetic, optical, or solid-state storage media over multi-year periods without reading or scrubbing.
-- **WHY:** Non-critical failures inside storage devices accumulate silently over time, causing bit rot that progressively corrupts data quality even when files are never accessed.
-- **PROOF:** Observed phenomenon of silent data degradation (bit rot / data decay) across computer storage devices holding unaccessed data. ([source](https://en.wikipedia.org/wiki/Data_degradation))
-
-### `ARCHIVE-013` — fire_suppression_hydraulics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on nearby municipal fire hydrants for museum fire defense without verifying dynamic water pressure at building elevation and maintaining on-site reserves.
-- **WHEN:** Siting or protecting museums and archives on hilltops or elevated terrain served by municipal water mains.
-- **WHY:** Even when municipal hydrants contain water, insufficient static/dynamic pressure at hilltop elevation renders them unusable for firefighting, forcing slow improvised pumping from distant water bodies.
-- **PROOF:** 2018 National Museum of Brazil fire, where two nearby hydrants had unusable low pressure due to the museum's hilltop elevation (per Rio's fire chief and CEDAE), forcing firefighters to pump from a nearby lake while 92% of the archive burned. ([source](https://en.wikipedia.org/wiki/National_Museum_of_Brazil_fire))
-
-### `ARCHIVE-019` — nitrate_media_hazards (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER handle or store nitrocellulose-based heritage objects (such as 1860s collodion photographic emulsions or cellulose nitrate substrates) under ordinary paper or inert-plastic storage conditions.
-- **WHEN:** Archiving early collodion photography, flash paper/cotton, or cellulose nitrate materials in general museum vaults.
-- **WHY:** Nitrated cellulose is the exact same highly flammable compound used as guncotton propellant and mining explosive, creating extreme ignition and rapid-combustion hazard in standard vaults.
-- **PROOF:** Chemical equivalence of archival collodion/pyroxylin nitrocellulose—formed by nitrating cellulose with nitric and sulfuric acids—to guncotton firearm propellant and low-order mining explosives. ([source](https://en.wikipedia.org/wiki/Nitrocellulose))
-
-### `ARCHIVE-022` — photochemical_conservation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on infrared or heat filtering alone to stop photodegradation, nor leave any ultraviolet waveband unfiltered around light-sensitive collections
-- **WHEN:** Museum lighting or glazing design where thermal/IR load is controlled while ultraviolet wavelengths remain present
-- **WHY:** Photodegradation operates across all ultraviolet light wavebands independently of infrared light or thermal aging, so removing heat leaves UV-driven photochemical alteration intact
-- **PROOF:** Photodegradation spectral boundary encompassing all ultraviolet wavebands while excluding infrared light and heat aging ([source](https://en.wikipedia.org/wiki/Photodegradation))
-
-### `ARCHIVE-023` — provenance_authentication (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on comparative style analysis, expert opinions, or scientific material tests to authenticate a historical object without documentary provenance
-- **WHEN:** Museum acquisition, art-trade vetting, or scholarly authentication of historical artworks and antiquities
-- **WHY:** Physical tests and connoisseurship cannot reconstruct the formal sequence of ownership, custody, and storage locations required to verify an object's historical trajectory and authenticity
-- **PROOF:** Provenance authentication standard (established in English since the 1780s) requiring documentary chronology alongside scientific tests and expert opinion ([source](https://en.wikipedia.org/wiki/Provenance))
-
-### `ARCHIVE-004` — cellulose_acetate_decay (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT delay intervention or expect remediation to reverse damage once cellulose acetate items emit a vinegar odor, shrink, or form surface crystals
-- **WHEN:** Inspection of cellulose acetate film, acetate-base magnetic tape, or acetate plastics showing vinegar odor, dimensional shrinkage, embrittlement, or crystalline bloom
-- **WHY:** Acetic acid deacetylation is autocatalytic—the acid byproduct drives accelerating breakdown—and the resulting plasticizer migration, shrinkage, and embrittlement are physically irreversible
-- **PROOF:** Autocatalytic and irreversible deacetylation and plasticizer-migration crystallization in vinegar syndrome ([source](https://en.wikipedia.org/wiki/Vinegar_syndrome))
-
-### `ARCHIVE-009` — conservation_adhesives (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT apply nitrocellulose (pyroxylin) adhesives or lacquers to museum artifacts, conservation repairs, or archival storage housings.
-- **WHEN:** Selecting commercial lacquers, coatings, or structural adhesives for artifact repair or display-case finishing.
-- **WHY:** Pyroxylin adhesives and lacquers consist of highly flammable nitrated cellulose (guncotton), directly embedding explosive-grade flammability onto treated heritage objects.
-- **PROOF:** Dual industrial use of nitrated cellulose as both guncotton explosive/propellant and 20th-century commercial adhesives and automobile lacquers. ([source](https://en.wikipedia.org/wiki/Nitrocellulose))
-
-### `ARCHIVE-015` — magnetic_tape_decay (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER play or keep rewinding a magnetic tape that exhibits sluggish transport, tearing sounds, or screeching and squeaking noises
-- **WHEN:** Rewinding, inspection, or playback of aged magnetic tape showing mechanical drag or acoustic squeal
-- **WHY:** Running a binder-degraded tape across guides and heads strips the ferric oxide coating off the plastic carrier as dusty, rusty particles, destroying the signal layer and fouling the transport path
-- **PROOF:** Sticky-shed syndrome transport failure depositing dusty, rusty ferric oxide particles onto tape guides and playback heads ([source](https://en.wikipedia.org/wiki/Sticky-shed_syndrome))
-
-### `ARCHIVE-016` — magnetic_tape_decay (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume digital magnetic tapes are free of sticky-shed syndrome merely because audible squealing or visible oxide shedding is absent
-- **WHEN:** Condition screening and migration of legacy digital magnetic tape archives
-- **WHY:** In digital magnetic tapes, binder hydrolysis initially causes subtle intermittent dropouts rather than dramatic tearing or screeching sounds, allowing silent data loss during unmonitored playback
-- **PROOF:** Sticky-shed syndrome failure mode on digital magnetic tapes manifesting as subtle intermittent dropouts ([source](https://en.wikipedia.org/wiki/Sticky-shed_syndrome))
-
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `ARCHIVE-051` — rl_model_failure_disclosure_drift (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that reproducing benchmark task accuracy across outcome-based RL training runs guarantees consistent failure admission.
@@ -552,41 +468,3 @@
 - **WHEN:** Sanding or shaping putty fills in paint and paper losses before applying reversible retouching pigments and varnish
 - **WHY:** Minor depressions and ridges in white or neutral fill putty often disappear under flat studio lighting, only to catch raking light and create glaring texture disruptions once dark retouching paint and a glossy synthetic varnish are applied over them.
 - **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), emphasizing that it is crucial to use sense of feel and touch to verify all low or uneven areas are filled flush before retouching ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
-
-### `ARCHIVE-025` — antiquities_acquisition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER acquire unexcavated carvings, busts, or masks attributed to poorly documented cultures based solely on textual allusions or market demand.
-- **WHEN:** Purchasing artifacts tied to surging Indigenous-art demand or obscure ancient cultures with sparse comparative corpora (e.g., Moabite).
-- **WHY:** Absence of verified comparative artifacts prevents connoisseurs from falsifying invented styles, enabling forgers to fabricate entire pseudo-ancient cultures unnoticed.
-- **PROOF:** Post-1950s/1960s surge of faked Indigenous busts, ceremonial masks, and fabricated "Moabite" Semitic artifacts sold to prestigious institutions such as the British Museum. ([source](https://en.wikipedia.org/wiki/Art_forgery))
-
-### `ARCHIVE-026` — art_authentication_forensics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat standard, publicly known authentication criteria as sufficient protection against professional art forgers.
-- **WHEN:** Screening high-value attributed works using routine, well-publicized inspection protocols.
-- **WHY:** Proficient forgers study current authentication methods specifically to reverse-engineer their fakes and cover up every defect those tests detect.
-- **PROOF:** Empirical pattern in art-forgery prosecutions showing skilled forgers mastering contemporary authentication techniques to conceal telltale material or stylistic errors. ([source](https://en.wikipedia.org/wiki/Art_forgery))
-
-### `ARCHIVE-028` — digital_backup_recovery (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume standard file-copy backups alone can reconstitute complex stateful systems such as computer clusters, Active Directory servers, or database servers
-- **WHEN:** IT disaster recovery planning for stateful enterprise infrastructure including clusters, directory services, and database engines
-- **WHY:** File-level backup copies preserve data files but cannot automatically reconstruct complex system configurations, service state, and inter-node topology required to bring complex servers back online
-- **PROOF:** System-reconstitution limitation of standard data backup systems for computer clusters, Active Directory servers, and database servers ([source](https://en.wikipedia.org/wiki/Backup))
-
-### `ARCHIVE-035` — magnetic_tape_decay (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat standard audio, video, or legacy magnetic tape as a permanent archival medium beyond 10–20 years without scheduled migration
-- **WHEN:** Multi-decade archival retention of audio, video, or general computer data on non-LTO magnetic tape formats
-- **WHY:** Standard magnetic tape begins degrading after 10–20 years; unlike specialized archival data tape formats such as LTO, unmigrated legacy tapes deteriorate before long-term retrieval
-- **PROOF:** Empirical 10–20 year degradation onset of standard magnetic tape compared with specialized archival data formats like LTO ([source](https://en.wikipedia.org/wiki/Magnetic_tape))
-
-### `ARCHIVE-039` — mycological_diagnostics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT classify mold infestations on damaged heritage materials solely by visual spore morphology when species-specific remediation is required.
-- **WHEN:** Diagnosing fungal contamination species in archival collections or organic specimens.
-- **WHY:** Molds are not a unified taxonomic group and resemble unrelated water/slime molds morphologically, causing visual spore inspection to misidentify species compared to DNA analysis.
-- **PROOF:** Modern mycological shift from classic spore-morphology classification (and obsolete Deuteromycota groupings) to DNA analysis across Zygomycota, Ascomycota, and non-fungal slime/water molds. ([source](https://en.wikipedia.org/wiki/Mold))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
-
-### `ARCHIVE-041` — format_obsolescence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate backward compatibility with forward compatibility when designing long-term digital standards
-- **WHEN:** Designing archival software or format specifications intended to survive hardware and standard transitions
-- **WHY:** Backward compatibility only ensures older legacy inputs still work today; without an explicit forward-compatibility roadmap for future standards and products, newly archived artifacts become incompatible with future systems
-- **PROOF:** Structural separation between backward compatibility (legacy input interoperability) and forward compatibility (future-standard roadmaps) ([source](https://en.wikipedia.org/wiki/Backward_compatibility))

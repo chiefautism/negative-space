@@ -1,9 +1,9 @@
-# Chemistry & Industrial Process Safety (`96` distilled walls · `15` Diamond S3)
+# Chemistry & Industrial Process Safety (`83` distilled walls · `12` Diamond S3)
 
 > US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
 
 ### `CHEM-087` — static_electricity_solvent_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely solely on standard equipment bonding and grounding without inerting, anti-static additives, or reduced flow rates when transferring nonconductive flammable liquids.
@@ -58,24 +58,6 @@
 - **WHEN:** Selecting structural and trim metals for high-pressure gaseous oxygen or liquid oxygen valves, seats, filters, and impingement elbows.
 - **WHY:** Aluminum's static passivity vanishes the instant rubbing, galling, or entrained-particle impact breaches the brittle Al2O3 film; bare aluminum exhibits a massive heat of combustion and low promoted-combustion threshold, consuming entire components in oxygen fires.
 - **PROOF:** NASA-STD-6001 / NSS 1740.15 oxygen compatibility standards (Everyspec / NASA O2 manual): while static Al tanks resist ignition via a 2342°C Al2O3 film, friction or particle impact strips that oxide skin and triggers violent promoted combustion, mandating Monel, nickel, or bronze in dynamic/filter zones. ([source](https://everyspec.com/NASA/NASA-NSS-PUBS/download.php?spec=NSS_1740x15.033322.pdf))
-
-### `CHEM-011` — corrosive_toxic_reagents (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT wait for pain before initiating emergency decontamination and medical care after hydrofluoric acid (HF) skin contact.
-- **WHEN:** Any skin contact, inhalation, or suspected exposure to hydrofluoric acid (typically 48–52% aqueous or anhydrous HF).
-- **WHY:** Because dilute HF behaves as a weak acid (pKa ≈ 3.2), it does not trigger immediate nociceptive acid-burn pain, masking deep tissue penetration and systemic toxicity until lethal injury develops.
-- **PROOF:** Hydrofluoric acid (HF) toxicology: despite being a weak acid in dilute solution (pKa ≈ 3.2), skin exposure produces initially painless burns while remaining lethal upon dermal contact, inhalation, or ingestion. ([source](https://en.wikipedia.org/wiki/Hydrofluoric_acid))
-
-### `CHEM-028` — lab_ppe_toxicology (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER handle dimethylmercury (Hg(CH3)2) relying on standard laboratory protective gloves as a dermal barrier.
-- **WHEN:** Any laboratory transfer or manipulation of liquid dimethylmercury (Hg(CH3)2), even at single-drop volumes.
-- **WHY:** Dimethylmercury rapidly permeates inadequate glove polymers on contact, delivering a lethal dose of organic mercury transdermally from just one or two drops.
-- **PROOF:** Death of Dartmouth chemistry professor Karen Wetterhahn (1997): one or two drops of dimethylmercury absorbed through the protective gloves in use proved fatal within less than a year. ([source](https://en.wikipedia.org/wiki/Karen_Wetterhahn))
-
-### `CHEM-051` — pyrophoric_reagents (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT rely on Class D metal fire extinguishers to suppress fires involving general pyrophoric chemicals.
-- **WHEN:** Fire-response planning or suppression for non-metal pyrophoric compounds such as organolithiums or triethylborane.
-- **WHY:** Class D agents are engineered for metal fires and fail to safely extinguish general air- and water-reactive pyrophoric compounds.
-- **PROOF:** Fire-suppression classification: Class D extinguishers are designated for combustible metal fires, not pyrophoric materials in general. ([source](https://en.wikipedia.org/wiki/Pyrophoricity))
 
 ### `CHEM-003` — chemical_process_scale_up (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not scale an exothermic chemical process directly from a laboratory-scale reactor (e.g., 1 liter) to full commercial production (e.g., 2,500 gallons) or expand batch size (e.g., by one-third) without re-evaluating total energy release and cooling capacity at production scale.
@@ -419,60 +401,6 @@
 - **WHY:** Single or leaking isolation valves pass wash water into storage tanks where exothermic hydrolysis heats the inventory; resulting acidic corrosion strips iron from carbon steel, and dissolved iron acts as a potent homogeneous catalyst that accelerates polymerization runaway.
 - **PROOF:** IChemE / CCPS Bhopal Disaster analyses (Dec 3, 1984): bypassing slip-blind isolation during vent-header water washing let water backflow via leaking valves/jumper line into 42 tonnes of chilled-off MIC in Tank E-610; acid corrosion of carbon-steel piping leached iron ions that catalyzed runaway MIC trimerization. ([source](https://www.icheme.org/media/12469/sieso-2019.pdf))
 
-### `CHEM-008` — confined_space_atmospheres (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER enter an atmosphere purged with physiologically inert gases without O2 monitoring and supplied air, and DO NOT rely on suffocation/air-hunger sensations as a warning.
-- **WHEN:** Spaces containing nitrogen, argon, helium, or xenon where oxygen concentration is diluted below breathable levels.
-- **WHY:** Respiration continues normally and metabolic CO2 is still exhaled without restriction, preventing hypercapnic acidosis and suffocation alarm while inspired O2 dilution causes unconsciousness in one or two breaths.
-- **PROOF:** U.S. Chemical Safety Board findings and >=80 US accidental nitrogen asphyxiation deaths (1992–2002) involving nitrogen, argon, helium, or xenon. ([source](https://en.wikipedia.org/wiki/Inert_gas_asphyxiation))
-
-### `CHEM-013` — dense_toxic_gas_dispersion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow personnel to occupy or shelter in trenches, pits, or low-lying unventilated depressions near a phosgene (COCl2) source.
-- **WHEN:** During accidental release or thermal generation of phosgene gas near depressed terrain, pits, or trenches.
-- **WHY:** Because phosgene is denser than ambient air, it settles and concentrates in low-lying spaces rather than dispersing upward, rapidly turning trenches and depressions into lethal gas traps.
-- **PROOF:** During World War I, phosgene quickly filled enemy trenches because it is a heavy gas, causing 85,000 deaths. ([source](https://en.wikipedia.org/wiki/Phosgene))
-
-### `CHEM-019` — exothermic_batch_reactors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on a pressure-relief rupture disc alone to stop a thermal runaway when solvent decomposition temperatures can be reached.
-- **WHEN:** Thermal runaways in batch reactors containing thermally decomposable solvents (e.g., diglyme) above rupture-disc setpoints (400 psi / 28 bar).
-- **WHY:** Rupture-disc venting relieves initial pressure without removing enough heat or reactants to arrest runaway self-heating, allowing temperature to reach exothermic solvent decomposition and cause violent detonation.
-- **PROOF:** 2007 T2 Laboratories CSB investigation: reactor pressure hit 400 psi (28 bar) and burst the rupture disc, venting high-pressure gas, yet temperatures kept climbing until the diglyme solvent reached decomposition and detonated the reactor. ([source](https://en.wikipedia.org/wiki/T2_Laboratories_explosion_and_fire))
-
-### `CHEM-021` — firefighting_hazmat_response (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER keep emergency responders in close firefighting proximity to an active fire at a bulk ammonium nitrate storage facility.
-- **WHEN:** Active structure or storage fires involving bulk ammonium nitrate at fertilizer storage and distribution facilities.
-- **WHY:** Fire heating can drive bulk ammonium nitrate from burning/confinement into sudden high-order detonation without warning during active firefighting operations.
-- **PROOF:** 2013 West Fertilizer Company explosion (West, Texas): bulk ammonium nitrate detonated while emergency personnel were responding to a facility fire, killing 15 people, injuring over 160, and damaging or destroying over 150 buildings. ([source](https://en.wikipedia.org/wiki/West_Fertilizer_Company_explosion))
-
-### `CHEM-031` — maritime_collision_ignition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a low-speed (~1 knot) vessel collision involving deck-stowed volatile drums cannot trigger ignition.
-- **WHEN:** During low-speed (~1 knot / 1.9 km/h) harbour manoeuvring of vessels carrying flammable liquid barrels on deck.
-- **WHY:** Even minimal-speed steel hull contact fractures deck barrels and strikes metal-on-metal sparks sufficient to ignite escaping hydrocarbon vapours into an unstoppable fire.
-- **PROOF:** SS Mont-Blanc collided with unladen SS Imo at roughly 1 knot (1.2 mph / 1.9 km/h) in Halifax Harbour on December 6, 1917; the impact ruptured deck benzol barrels and collision sparks ignited the vapours, leading to the 9:04:35 am detonation. ([source](https://en.wikipedia.org/wiki/Halifax_Explosion))
-
-### `CHEM-040` — pressurized_vessels (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume non-flammable pressurized liquids or absence of an ignition source prevents a BLEVE blast.
-- **WHEN:** Assessing explosion hazards for superheated pressurized vessels containing non-flammable liquids or operating in ignition-free zones.
-- **WHY:** Mechanical energy is released by rapid liquid-to-vapor phase expansion when containment fails, producing a destructive blast even without combustion.
-- **PROOF:** BLEVE physical mechanism: explosive boiling is driven purely by pressure-drop phase change; flammable vapors such as hydrocarbons or alcohols merely add a secondary fireball upon ignition. ([source](https://en.wikipedia.org/wiki/Boiling_liquid_expanding_vapor_explosion))
-
-### `CHEM-061` — sediment_mercury_biotransformation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER discharge inorganic mercury salts (such as mercury sulfate) into aquatic environments on the assumption they remain biologically non-methylated.
-- **WHEN:** Releasing mercury-salt industrial wastewater over aquatic sediments hosting bacterial populations.
-- **WHY:** Sediment bacteria metabolize inorganic mercury sulfate into neurotoxic methylmercury, initiating the same aquatic food-chain bioaccumulation and biomagnification pathway as direct methylmercury release.
-- **PROOF:** Minamata disease investigations found that mercury sulfate in Chisso Corporation's wastewater was metabolized to methylmercury by bacteria in Minamata Bay sediment, feeding into shellfish and fish biomagnification. ([source](https://en.wikipedia.org/wiki/Minamata_disease))
-
-### `CHEM-048` — pyrophoric_reagent_handling (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER transfer pyrophoric reagents such as tert-butyllithium between sealed containers using a plastic syringe.
-- **WHEN:** During bench-scale syringe transfer of air-reactive pyrophoric organolithium liquids between sealed containers.
-- **WHY:** If a plastic syringe comes apart during manipulation, the pyrophoric liquid spills directly into ambient air and ignites instantaneously on contact, enveloping the operator in fire.
-- **PROOF:** December 29, 2008 fatal accident in Patrick Harran's UCLA lab, where a plastic syringe transferring tert-butyllithium came apart, spilling the chemical and igniting a fatal fire that killed research assistant Sheharbano 'Sheri' Sangji. ([source](https://en.wikipedia.org/wiki/Sheri_Sangji_case))
-
-### `CHEM-050` — pyrophoric_reagents (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER expose pyrophoric materials to ambient air, humid air, or water, and DO NOT blanket all pyrophoric reagents with nitrogen without verifying compatibility.
-- **WHEN:** Handling gases <=54 °C or liquids/solids exposed to air or moisture for up to 5 minutes, or selecting inert glovebox/Schlenk atmospheres.
-- **WHY:** Atmospheric oxygen, water, or humidity triggers immediate spontaneous ignition, and incompatible pyrophorics react even under nitrogen purge, requiring argon inerting.
-- **PROOF:** Pyrophoricity hazard profile (organolithiums, triethylborane, actinides): spontaneous ignition occurs in air <=54 °C (gases) or within 5 minutes (liquids/solids), and pyrophorics are often water-reactive; argon is generally safe while nitrogen has exceptions. ([source](https://en.wikipedia.org/wiki/Pyrophoricity))
-
 ## Tier A — Empirical Failure Modes & Postmortems (16)
 
 ### `CHEM-078` — nfpa_oxidizer_flammability_misreading (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
@@ -571,16 +499,10 @@
 - **WHY:** O2F2 locks high formation energy (700 °C synthesis) into unstable bonds so it decomposes exothermically even in isolation at -160 °C into OF2 and O2, driving thermal runaway and guaranteed explosion near room temperature, while explosively oxidizing classically non-combustible containment materials (sand, concrete, metals, asbestos, fiberglass) on contact.
 - **PROOF:** Dr. Derek Lowe's 'Things I Won't Work With' characterization of dioxygen difluoride (O2F2) synthesis energy (700 °C) and -160 °C decomposition into OF2 and O2. ([source](https://chemistry.stackexchange.com/questions/4624/please-explain-why-dioxygen-difluoride-is-so-dangerous))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 
 ### `CHEM-083` — food_grade_reagent_bench_exposure (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER handle pure concentrated food-flavoring reagents on an open lab bench without a fume hood on the assumption that food ingredients are inherently safe.
 - **WHEN:** When opening, weighing, or formulating pure neat flavoring or aroma chemicals (e.g., diacetyl, allyl hexanoate, cinnamaldehyde) during 8-hour/5-day lab shifts.
 - **WHY:** Consumer safety applies only to ppm-to-ppb trace levels in finished food; opening pure reagent bottles on a benchtop—especially in older rooms with inadequate air turnover—exposes workers to high-concentration chronic inhalation of severe irritants and toxicants (such as diacetyl and allyl hexanoate) that require SDS-mandated fume hood containment.
 - **PROOF:** Formulation lab exposure report contrasting ppm-ppb food concentrations against 8-hour/5-day unventilated bench exposure to pure benzaldehyde, cinnamaldehyde, limonene, diacetyl, and allyl hexanoate. ([source](https://chemistry.stackexchange.com/questions/139930/is-this-poor-laboratory-safety))
-
-### `CHEM-070` — toxic_gas_detection_human_factors (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER rely on odor perception or dismiss a faint musty 'freshly cut hay or grass' smell near chlorinated processes as benign.
-- **WHEN:** Human olfactory exposure to low-concentration phosgene (COCl2) leaks or decomposition plumes.
-- **WHY:** At low concentrations phosgene's mild, grassy odor creates false reassurance instead of an immediate irritant warning, allowing continued inhalation of an acutely toxic pulmonary agent.
-- **PROOF:** Phosgene (COCl2) is a colorless, extremely poisonous pulmonary irritant whose low-concentration musty odor resembles freshly cut hay or grass. ([source](https://en.wikipedia.org/wiki/Phosgene))

@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`305` distilled walls · `64` Diamond S3)
+# Cybersecurity, AppSec & OpSec (`336` distilled walls · `80` Diamond S3)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (228)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (241)
 
 ### `SEC-002` — aead_modes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
@@ -335,6 +335,84 @@
 - **WHY:** An Endorsement Certificate proves only that a key belongs to a genuine manufacturer TPM—not which physical motherboard or enclosure houses it. Compromised host software or an interposer can wormhole attestation challenges to a remote clean TPM and return a valid signed quote for an untrusted platform.
 - **PROOF:** Bryan Parno (USENIX HotSec 2008, 'Bootstrapping Trust in a Trusted Platform') formalized the 'cuckoo attack', proving local malware can relay TPM_Quote challenges over a network link to an attacker-controlled genuine TPM unless timing/proximity bounds are verified. ([source](https://www.usenix.org/legacyurl/bootstrapping-trust-trusted-platform))
 
+### `SEC-462` — sandbox_resource_metering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER meter guest-to-host list or array marshaling fuel solely by byte payload size when elements can be zero-sized types (ZSTs).
+- **WHEN:** Enforcing deterministic fuel or gas limits across FFI, ABI, or component-model boundaries that accept typed lists.
+- **WHY:** A list of ZSTs has zero total byte stride even at huge element counts, so byte-based fuel accounting charges zero fuel while the host still spends O(N) CPU time validating, iterating, or lowering elements, allowing the guest to stall the host.
+- **PROOF:** RUSTSEC-2026-0648 (GHSA-fc7q-w4mv-833p) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0648.md))
+
+### `SEC-467` — parser_differential (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER inspect an untrusted ZIP archive via its Central Directory and extract it via a streaming Local File Header reader without enforcing cross-header consistency.
+- **WHEN:** Validating or filtering ZIP entries before extraction when different pipeline stages use random-access (`ZipArchive`) vs streaming (`ZipStreamReader`) APIs.
+- **WHY:** ZIP stores filenames, sizes, and metadata redundantly in both Local File Headers and the Central Directory; attackers craft mismatched entries so security scanners see benign Central Directory names while streaming extractors write arbitrary files under Local Header names.
+- **PROOF:** RUSTSEC-2026-0548 (CVE-2026-115905 / GHSA-m665-v7pm-7grj) in zip::ZipStreamReader vs ZipArchive. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zip/RUSTSEC-2026-0548.md))
+
+### `SEC-474` — cpu_microarchitectural_leaks (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume speculative rollback of register-zeroing instructions such as VZEROUPPER preserves cross-tenant register-file isolation on shared physical CPU cores.
+- **WHEN:** Co-scheduling mutually untrusted processes, hyperthreads, or VM guests on AMD Zen 2 cores without microcode mitigation
+- **WHY:** On AMD Zen 2, rolling back a speculatively executed VZEROUPPER after an XMM/YMM merge dependency leaves the upper YMM bits in an undefined state mapped to stale physical register-file entries from other processes, threads, or guests, leaking data architecturally without a timing side channel.
+- **PROOF:** ZenBleed (CVE-2023-20593) in google/security-research pocs/cpus/zenbleed/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/zenbleed/README.md))
+
+### `SEC-475` — speculative_execution_mitigations (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER design return-address speculation mitigations assuming CPUs always consult the RSB/RAS before the BTB and ignore speculative stack-slot writes.
+- **WHEN:** Architecting retpolines, RSB stuffing, or compiler indirect-branch defenses across Intel Skylake/Cascade Lake and AMD Zen 1/Zen 2 microarchitectures
+- **WHY:** Certain microarchitectures deviate from strict RSB-then-BTB fallback ordering or forward speculative overwrites to the return address via the store buffer, causing ret instructions to mispredict to attacker-controlled targets despite RSB-based defenses.
+- **PROOF:** google/security-research pocs/cpus/top-of-stack/README.md (Unexpected Speculation Control of RETs on Skylake, Cascade Lake, Zen 1, and Zen 2) ([source](https://github.com/google/security-research/blob/master/pocs/cpus/top-of-stack/README.md))
+
+### `SEC-479` — aslr_and_branch_predictor_isolation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER flush Branch Target Buffer (BTB) state only on untrusted-to-trusted context transitions while omitting flushes on trusted-to-untrusted switches.
+- **WHEN:** Implementing Spectre-BTI mitigations across user-to-user or kernel-to-user boundaries to preserve victim ASLR
+- **WHY:** Flushing only attacker-to-victim prevents forward BTI injection but leaves BTB entries populated by the victim's own return instructions intact when switching back to the attacker, enabling RET2ASLR to leak victim code pointers and defeat ASLR.
+- **PROOF:** RET2ASLR in google/security-research pocs/cpus/ret2aslr/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/ret2aslr/README.md))
+
+### `SEC-484` — branch_history_injection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume disabling unprivileged eBPF and deploying cross-mode BHB untraining fully mitigates Branch History Injection against kernel indirect branches.
+- **WHEN:** Relying on eBPF restrictions and user-to-kernel BHB clearing on Intel Skylake and Cascade Lake systems to prevent arbitrary kernel memory disclosure
+- **WHY:** Generic native kernel constructs such as standard loop paths leading to indirect jumps allow intra-mode branch history training inside the kernel itself, bypassing cross-mode untraining to reach native disclosure gadgets.
+- **PROOF:** Intra-mode BHI in google/security-research pocs/cpus/intra-mode-bhi/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/intra-mode-bhi/README.md))
+
+### `SEC-485` — speculative_return_stack_overflow (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume dispatch-serializing instructions such as lfence, cpuid, or rdtscp purge or block PhantomJMP/PhantomCALL RAS poisoning on AMD Zen 3 or Zen 4.
+- **WHEN:** Mitigating Inception/SRSO across KVM guests and hosts on AMD Zen 3/Zen 4 by relying on call-stack depth or dispatch-serializing barriers
+- **WHY:** Injecting a colliding PhantomJMP after a dispatch-serializing instruction (cpuid, lfence, rdtscp, wrmsr, invlpga) preserves all PhantomCALL-injected RAS entries across subsequent returns, making even shallow-stack code on Zen 3 and Zen 4 directly exploitable.
+- **PROOF:** Novel Inception/SRSO exploitation method in google/security-research pocs/cpus/inception/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/inception/README.md))
+
+### `SEC-486` — x86_context_switch_errata (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on user-space vector-zeroing instructions alone to guarantee secret erasure or XMM/YMM persistence across syscalls on unpatched AMD Zen 2 CPUs.
+- **WHEN:** Wiping sensitive XMM/YMM state (e.g., via vpxor or vzeroall) or saving extended state across context switches on Zen 2 prior to microcode patch 0x08301055
+- **WHY:** Specific SSE instructions such as UCOMISS xmm, m32 corrupt XSAVES state tracking during syscall context switches, causing recent vector-register modifications or zeroization to be discarded and previously saved secret values to reappear.
+- **PROOF:** AMD Errata 1386 in google/security-research pocs/cpus/errata/amd/1386/README.md (Zen 2 pre-patch 0x08301055 XSAVES + UCOMISS register corruption) ([source](https://github.com/google/security-research/blob/master/pocs/cpus/errata/amd/1386/README.md))
+
+### `SEC-488` — microcode_integrity_and_threat_modeling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume an untrusted host OS or ring-0 VMM is cryptographically prevented from forging and loading custom CPU microcode patches in confidential computing threat models.
+- **WHEN:** Designing confidential VM attestation or root-of-trust threat models against a compromised ring-0 host on AMD Zen processors
+- **WHY:** Bypassable microcode signature verification allows a root-privileged attacker to modify microcode headers, re-sign custom patches with zentool, and load arbitrary instruction behavior onto cores via MSR writes.
+- **PROOF:** EntrySign and Zentool in google/security-research pocs/cpus/entrysign/zentool/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/entrysign/zentool/README.md))
+
+### `SEC-490` — sandbox_host_resource_exhaustion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pass an untrusted-guest-populated hash map bounded only by byte size directly to a downstream library that mutates it via infallible panicking inserts.
+- **WHEN:** Forwarding guest-constructed HTTP HeaderMap instances from a sandboxed runtime (e.g., WASI-HTTP) into a host HTTP stack like hyper that appends its own headers.
+- **WHY:** Even when total byte size is capped, an attacker can craft ~6553 header names with colliding FNV-1a hashes or contiguous runs to exhaust the map's slot headroom, causing hyper's subsequent infallible insert to panic and crash the host.
+- **PROOF:** bytecodealliance/wasmtime GHSA-gwgc-gc57-mv5f ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gwgc-gc57-mv5f))
+
+### `SEC-492` — metering_and_dos_amplification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER meter FFI or hostcall deserialization cost solely by multiplying element count by sizeof(host_type) when zero-sized types (ZSTs) can appear in nested lists.
+- **WHEN:** Lifting guest-controlled lists or nested structures (e.g., WIT list<list<T>> where T is a single-case no-payload variant) across an execution-metered boundary.
+- **WHY:** ZST elements charge zero fuel while still forcing per-element validation, and multiple outer elements can alias the same inner guest memory slice, amplifying 1 MiB of fuel into 2^31 validation steps that stall the host thread uninterruptibly.
+- **PROOF:** bytecodealliance/wasmtime GHSA-fc7q-w4mv-833p ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-fc7q-w4mv-833p))
+
+### `SEC-494` — url_parser_differential (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER approximate RFC 3986 per-segment path parameters (`;param`) by truncating everything after the first semicolon in the URL path when fronting servlet backends.
+- **WHEN:** Enforcing path-based routing or RBAC in a reverse proxy ahead of backends like Apache Tomcat that strip `;matrix` parameters per individual path segment.
+- **WHY:** First-semicolon truncation (RFC 1808 style) and raw matching both disagree with per-segment stripping on paths with intermediate parameters, letting attackers dodge protected route prefixes at the proxy while reaching restricted endpoints upstream.
+- **PROOF:** envoyproxy/envoy GHSA-m745-gh6x-349x (CVE-2026-73511) ([source](https://github.com/envoyproxy/envoy/security/advisories/GHSA-m745-gh6x-349x))
+
+### `SEC-497` — policy_evaluation_semantics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER collapse regex encoding or domain errors (such as invalid UTF-8 in RE2's default UTF-8 mode) into a boolean non-match when evaluating security DENY policies over RFC-valid binary HTTP headers.
+- **WHEN:** Applying UTF-8-mode regex matchers (e.g., Envoy safe_regex) to HTTP header values where RFC 9110 permits raw `obs-text` octets (`0x80`-`0xff`), such as `If-Match` entity tags.
+- **WHY:** Appending a single `0xff` byte to an otherwise prohibited ASCII header causes `RE2::FullMatch` to abort UTF-8 consumption and return false, turning positive RBAC DENY rules fail-open while byte-oriented upstream consumers still match the intact ASCII tag.
+- **PROOF:** envoyproxy/envoy GHSA-23xh-2qxr-3xv8 (CVE-2026-73552) ([source](https://github.com/envoyproxy/envoy/security/advisories/GHSA-23xh-2qxr-3xv8))
+
 ### `SEC-062` — os_privilege_portability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
 - **WHEN:** When writing or porting privilege-check or root-ownership logic in C/OpenSSL targeting HPE NonStop NSX and NSE platforms.
@@ -352,12 +430,6 @@
 - **WHEN:** Compiling cryptographic primitives holding key material across high-register-pressure loops or inlined functions.
 - **WHY:** Compilers promote secrets into CPU registers and spill them to hidden temporary stack slots outside the declared buffer; wiping only the source buffer leaves shadow stack copies and register state intact.
 - **PROOF:** C23 memset_explicit design records and compiler hardening analyses show explicit buffer wipes miss spilled stack slots and caller-saved registers without -fzero-call-used-regs or stack scrubbing. ([source](https://abstractmachine.dev/writing/zeroization-blogpost/))
-
-### `SEC-057` — mac_constructions (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT replace a vulnerable prefix MAC with a secret-suffix construction Hash(message || secret) using Merkle–Damgård hashes.
-- **WHEN:** Attempting to remediate length extension attacks in MACs built on collision-susceptible or standard iterative hash primitives.
-- **WHY:** Although secret-suffix MACs block length extension, any collision in the underlying hash lets an attacker substitute colliding messages with identical tags.
-- **PROOF:** Secret-suffix MACs remain vulnerable to hash-collision attacks despite resisting length extension. ([source](https://en.wikipedia.org/wiki/Length_extension_attack))
 
 ### `SEC-006` — api_security_graphql (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not expose GraphQL endpoints without query cost/expense limits and protections against query batching attacks.
@@ -1295,6 +1367,66 @@
 - **WHY:** Origin-bound signatures verify the relying party string seen by the client, not physical co-location or uncompromised local IPC. Without strict cryptographic channel binding and physical distance-bounding/proximity verification, an adversary can relay QR/BLE/NFC assertions or abuse local CTAP handlers/extensions to authorize a remote attacker session.
 - **PROOF:** Drimer and Murdoch (USENIX Security 2007) demonstrated smartcard relay/wormhole bypasses without breaking cryptography (requiring RF distance-bounding), and Mitra et al. (arXiv:2609.03789v1, 2026) and IETF Cross-Device Security (draft-ietf-oauth-cross-device-security-11) show hybrid QR/BLE/NFC flows and CTAP/extension boundaries remain vulnerable to channel-relay and consent-phishing exploits. ([source](https://arxiv.org/html/2609.03789v1))
 
+### `SEC-463` — speculative_execution_sandboxing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit Spectre bounds-check speculation guards on bulk memory intrinsics like memory.copy and memory.fill while guarding only scalar loads and stores.
+- **WHEN:** Implementing software fault isolation (SFI) or Spectre-mitigated linear memory sandboxes for untrusted guests.
+- **WHY:** Bulk memory operations inspect length and offset bounds before copying or filling; without speculation barriers or branchless clamping on those bounds, speculative execution can read out-of-bounds host memory across the sandbox boundary.
+- **PROOF:** RUSTSEC-2026-0639 (GHSA-2w65-gj86-pqc2) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0639.md))
+
+### `SEC-468` — path_traversal_symlinks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER confine archive symlink extraction by comparing lexically normalized paths or stripping root prefixes from symlink targets before comparing against the destination directory.
+- **WHEN:** Extracting untrusted archives that permit symbolic links on Unix or Windows filesystems.
+- **WHY:** Chained archive symlinks (a first symlink pointing outside, then a second symlink whose lexical path stays inside but traverses the first) or Windows cross-drive/share targets bypass text-based containment checks and let later entries overwrite arbitrary host files.
+- **PROOF:** RUSTSEC-2026-0546 (CVE-2026-115908 / GHSA-hjqx-j4rw-g7xv) in zip::ZipArchive::extract. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zip/RUSTSEC-2026-0546.md))
+
+### `SEC-470` — ipc_type_confusion_auth_bypass (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pass D-Bus variant dictionary security attributes (such as polkit's `unix-process` `uid`) without exact wire-type parity (`i32` `'i'` vs `u32` `'u'`).
+- **WHEN:** Constructing `org.freedesktop.PolicyKit1.Authority` subjects or typed D-Bus `a{sv}` dictionaries from `SO_PEERCRED` peer credentials.
+- **WHY:** Encoding `uid` as unsigned `'u'` instead of polkit's specified signed `'i'` causes `polkitd` to silently discard the caller-supplied UID and fall back to `/proc/<pid>` lookup, nullifying PID-reuse TOCTOU defenses and letting local attackers hijack terminated PIDs' authorizations.
+- **PROOF:** RUSTSEC-2026-0278 (CVE-2026-78422 / zbus_polkit#101) in zbus_polkit::Subject::new_for_owner. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zbus_polkit/RUSTSEC-2026-0278.md))
+
+### `SEC-471` — ipc_shared_bus_dos (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER abort or close a shared multiplexed IPC/bus connection on unknown protocol header fields or flags when the specification mandates ignoring unknown extensions.
+- **WHEN:** Implementing D-Bus or brokered message-bus clients and services that share one persistent socket behind `dbus-daemon` or `dbus-broker`.
+- **WHY:** Because the bus daemon forwards unknown header field codes and flags to peers, terminating the read loop on an unrecognized header lets any unprivileged local user permanently sever a root service's bus connection with a single message while its bus name stays stuck unresponsive.
+- **PROOF:** RUSTSEC-2026-0724 (GHSA-pw6x-mf6v-82h4 / zbus#2251) in zbus D-Bus header parsing. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zbus/RUSTSEC-2026-0724.md))
+
+### `SEC-472` — parser_differentials_and_ssrf (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate a JNDI or URL host against an allowlist like localhost with one URI parser and pass the raw un-normalized string containing fragment delimiters to the resolver.
+- **WHEN:** Enforcing host allowlists (such as localhost-only resolution) before invoking JNDI, LDAP, or external URI lookups
+- **WHY:** A host validator may parse localhost#attacker.com:1389 as targeting localhost with a URL fragment, whereas the downstream JNDI/LDAP provider resolves the hostname after the delimiter, enabling arbitrary remote deserialization or TOCTOU bypasses.
+- **PROOF:** google/security-research pocs/log4j/README.md (Log4j 2.15.0 localhost#... bypass and o=toctou PoC) ([source](https://github.com/google/security-research/blob/master/pocs/log4j/README.md))
+
+### `SEC-476` — confidential_computing_tee_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow resumable multi-step TEE state-import APIs to leave initialization entrypoints callable after an interrupted import returns a resumable status.
+- **WHEN:** Designing live-migration state-import state machines in confidential VM modules (such as Intel TDX) exposed to an untrusted host VMM
+- **WHY:** An untrusted destination VMM can flood the importing logical processor with interrupts so tdh_import_state_immutable returns TDX_INTERRUPTED_RESUMABLE, then invoke tdh_mng_init via TOCTOU to flip the TD attributes from migratable to debug and decrypt confidential guest state.
+- **PROOF:** digby (CVE-2025-30513) in google/security-research pocs/cpus/tdxploits/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/tdxploits/README.md))
+
+### `SEC-477` — confidential_computing_tee_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust encrypted or authenticated migration bundles in a TEE module against parser integer underflows when the untrusted VMM can bind a malicious migration peer.
+- **WHEN:** Parsing migration bundle metadata sequences inside a trusted confidential-computing module using a Migration Session Key (MSK) provisioned via host-bound template TDs
+- **WHY:** A compromised host VMM can bind a malicious migration TD to a template TD, obtain the MSK, craft encrypted metadata sequences that trigger an integer underflow during import, and read up to 8 KB out-of-bounds from the trusted module's stack.
+- **PROOF:** mellver (CVE-2025-32007) in google/security-research pocs/cpus/tdxploits/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/tdxploits/README.md))
+
+### `SEC-480` — x86_instruction_decoding_errata (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pad x86 machine code to alignment boundaries using redundant rep or rex instruction prefixes instead of explicit NOP encodings.
+- **WHEN:** Writing assemblers, JIT compilers, or compiler code-alignment passes targeting x86-64 CPUs including Intel Ice Lake
+- **WHY:** Redundant prefix sequences such as repeated rep prefixes combined with rex and movsb (especially spanning 16-byte instruction decoder windows) are not always benignly ignored and can corrupt microarchitectural state across privilege and VM boundaries.
+- **PROOF:** Reptar (CVE-2023-23583) in google/security-research pocs/cpus/reptar/README.md and pocs/cpus/reptar/minimized/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/reptar/README.md))
+
+### `SEC-482` — microarchitectural_cross_process_state (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume process termination or spawning a fresh process clears hardware prefetcher state on modern ARM processors.
+- **WHEN:** Running microarchitectural side-channel benchmarks, timing isolation tests, or sequential untrusted workloads on modern ARM cores
+- **WHY:** Advanced prefetchers on modern ARM CPUs retain learned state for many seconds across process exits and fresh invocations, introducing cross-process timing artifacts and potential cross-tenant leakage across sequential executions.
+- **PROOF:** google/security-research pocs/cpus/pt_side_channel/README.md (ARM prefetcher state persisting across new processes for many seconds) ([source](https://github.com/google/security-research/blob/master/pocs/cpus/pt_side_channel/README.md))
+
+### `SEC-498` — p2p_rpc_lifecycle_accounting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER tie the cleanup of in-flight RPC request state solely to response transmission while scoping per-peer concurrency limits to the active connection lifetime.
+- **WHEN:** Tracking pending P2P RPC requests (e.g., `BlobsByRoot`) in memory alongside per-peer max-active-request rate limits.
+- **WHY:** A peer can send maximum-size requests and immediately disconnect before the response; disconnecting clears its active-request quota so it can reconnect endlessly, while orphaned request records accumulate 30-46 KiB per cycle until OOM.
+- **PROOF:** sigp/lighthouse GHSA-8rp4-6f4x-5j4p ([source](https://github.com/sigp/lighthouse/security/advisories/GHSA-8rp4-6f4x-5j4p))
+
 ### `SEC-275` — single_pass_sanitization_collapse (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER rely on a single non-recursive string-removal pass to neutralize multi-character dangerous sequences.
 - **WHEN:** When sanitizing paths or inputs by deleting traversal tokens or redundant separators in one pass.
@@ -1319,61 +1451,7 @@
 - **WHY:** Upright spraying only emits room-temperature gas that fails to create a sharp thermal delta; inverting the can boils off liquid R-134a into a dense cold cloud, and stepping the nozzle slightly out ensures the vapor plume enters the gap into the sensor's view.
 - **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): Babak coaches Ross to reposition the inverted duster slightly outward from the glass/door gap so the boiling R-134a cold cloud reaches and trips the REX sensor. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
 
-### `SEC-008` — applied_crypto_padding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expose distinguishable padding-validation feedback (explicit errors or side-channel differences) when decrypting unauthenticated ciphertext.
-- **WHEN:** Symmetric CBC-mode decryption or RSA PKCS #1 v1.5 decryption endpoints that process attacker-submitted ciphertexts.
-- **WHY:** An oracle confirming whether modified ciphertexts have valid padding leaks plaintext structure iteratively, letting an attacker decrypt arbitrary ciphertexts without the key.
-- **PROOF:** Bleichenbacher's RSA attack and Vaudenay's CBC padding oracle attack both recover plaintext by querying padding validation responses. ([source](https://en.wikipedia.org/wiki/Padding_oracle_attack))
-
-### `SEC-021` — compiler_side_channels (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume source-level constant-time cryptographic code remains constant-time after compiler optimization without inspecting the compiled output.
-- **WHEN:** Compiling cryptographic implementations under optimizing compilers across target CPU architectures.
-- **WHY:** Compiler optimizations can silently rewrite branchless or uniform logic into data-dependent branches or shortcuts, reintroducing timing side-channels.
-- **PROOF:** Timing-attack literature documents that compiler optimizations unintentionally introduce data-dependent timing variations into cryptographic implementations. ([source](https://en.wikipedia.org/wiki/Timing_attack))
-
-### `SEC-026` — cryptographic_prng_entropy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER patch cryptographic random number generators (such as OpenSSL's PRNG) solely to silence memory-analysis warnings (such as Valgrind) without verifying entropy and cryptographic behavior.
-- **WHEN:** When packaging or maintaining cryptographic libraries and resolving Valgrind or similar dynamic/static-analysis warnings in PRNG code paths.
-- **WHY:** Removing or altering flagged PRNG code to appease the analyzer breaks randomness generation, making outputs predictable and compromising every cryptographic key produced by that version.
-- **PROOF:** Debian OpenSSL bug (September 2006 – April 2008): a Debian maintainer patched OpenSSL to fix a Valgrind warning, breaking the random number generator so that every key generated with the broken release was compromised. ([source](https://en.wikipedia.org/wiki/List_of_software_bugs))
-
-### `SEC-031` — csprng_standards (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy pseudorandom number generators with opaque or suspect algebraic parameters (such as Dual_EC_DRBG) merely because they carry standards-body endorsement.
-- **WHEN:** Selecting cryptographic random bit generators for key generation or protocol security.
-- **WHY:** An algebraic relationship hidden in elliptic-curve constants can embed a kleptographic backdoor that lets the constant creator predict future PRNG outputs.
-- **PROOF:** Dual_EC_DRBG was standardized in NIST SP 800-90A for seven years before withdrawal due to structural weaknesses enabling a potential NSA backdoor. ([source](https://en.wikipedia.org/wiki/Dual_EC_DRBG))
-
-### `SEC-037` — enterprise_authentication (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use authentication protocols (such as NTLM or LM) where static password hashes serve directly as valid session authentication tokens.
-- **WHEN:** Enterprise networks and services accepting NTLM/LM challenge-response authentication across multiple hosts.
-- **WHY:** Because the underlying password hash stays static until password rotation, stealing the hash from memory or storage grants full remote authentication without cracking the plaintext.
-- **PROOF:** Pass-the-hash attacks authenticate directly to remote Windows or Unix services using captured LM/NT hashes instead of plaintext passwords. ([source](https://en.wikipedia.org/wiki/Pass_the_hash))
-
-### `SEC-049` — hardware_memory_isolation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on logical memory isolation to protect adjacent data in high-density DRAM when untrusted code can rapidly trigger repeated row activations.
-- **WHEN:** High-density DRAM modules exposed to unprivileged processes performing rapid, targeted memory access patterns.
-- **WHY:** Electrical charge leakage between densely packed DRAM cells allows repeated row activations to flip bits in neighboring unaddressed rows, bypassing OS memory boundaries.
-- **PROOF:** Rowhammer exploits induce cross-row bit flips in DRAM to achieve privilege escalation. ([source](https://en.wikipedia.org/wiki/Row_hammer))
-
-### `SEC-050` — hardware_microarchitecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT share CPU data caches across trust boundaries alongside secret-dependent speculative execution paths without hardware or software speculation barriers.
-- **WHEN:** Multi-tenant CPUs or browser JavaScript JIT engines executing untrusted code alongside sensitive memory.
-- **WHY:** Branch mispredictions execute transient memory accesses whose cache footprint persists after rollback, creating a timing side-channel that leaks private data.
-- **PROOF:** Spectre variants (bounds check bypass and branch target injection) allow untrusted apps or browser scripts to read cross-origin or browser memory via cache timing. ([source](https://en.wikipedia.org/wiki/Spectre_%28security_vulnerability%29))
-
-### `SEC-056` — mac_constructions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT build a message authentication code as Hash(secret || message) using Merkle–Damgård hash functions (such as MD5, SHA-1, or non-truncated SHA-2).
-- **WHEN:** Authenticating messages where the attacker knows the message content, the MAC tag, and the secret length.
-- **WHY:** Merkle–Damgård hashes expose their internal state via the digest, enabling an attacker to append arbitrary data and compute a valid tag without knowing the secret.
-- **PROOF:** Length extension attacks forge Hash(message1 || message2) from Hash(message1) and its length; HMAC, SHA-3, and truncated SHA-2 prevent this. ([source](https://en.wikipedia.org/wiki/Length_extension_attack))
-
-### `SEC-096` — side_channel_crypto (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT implement secret-dependent cryptographic routines using variable-time operations or non-constant-time branching.
-- **WHEN:** Any cryptographic algorithm handling private keys or secret inputs where execution duration can be observed locally or remotely.
-- **WHY:** Data-dependent timing differences correlate directly with secret bit values, allowing an attacker to reconstruct secret inputs via statistical timing measurements.
-- **PROOF:** Timing attacks recover cryptographic inputs from execution-time variations unless mitigated by constant-time functions or blinding. ([source](https://en.wikipedia.org/wiki/Timing_attack))
-
-## Tier A — Empirical Failure Modes & Postmortems (71)
+## Tier A — Empirical Failure Modes & Postmortems (88)
 
 ### `SEC-211` — oauth_open_redirect_exfiltration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
@@ -1404,6 +1482,30 @@
 - **WHEN:** Protecting long-lived userspace CSPRNG state in applications running inside cloud VMs subject to live snapshots.
 - **WHY:** MADV_WIPEONFORK zeroes tagged copy-on-write pages only during fork() or clone() syscalls; VM snapshot rollback resumes guest memory without invoking fork, silently duplicating RNG state.
 - **PROOF:** Linux 4.14 MADV_WIPEONFORK behavior and Everspaugh et al. (IEEE S&P 2014, "Not-So-Random Numbers in Virtualized Linux") establish that VM snapshot restores bypass process-fork memory hooks. ([source](https://wisdom.cs.wisc.edu/workshops/spring-14/talks/Adam.pdf))
+
+### `SEC-481` — cache_and_page_walk_side_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow secret-dependent pointer dereferences even in constant-time control flow when the pointer value itself must remain hidden from local observers.
+- **WHEN:** Implementing ASLR-hardened runtimes or cryptographic routines that mask secret indices within a single data cache line while still dereferencing secret-derived pointers
+- **WHY:** Even before data is returned or used, the hardware page-table walk across page-directory levels leaves address-dependent footprints in shared caches that Evict+Time and Prime+Probe recover to guess the secret pointer on x86 and ARM CPUs.
+- **PROOF:** Page table side channels (Evict+Time and Prime+Probe) in google/security-research pocs/cpus/pt_side_channel/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/pt_side_channel/README.md))
+
+### `SEC-489` — os_ipc_access_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER overwrite an entire OS-handle bitmask or mode field inside a fluent builder setter when orthogonal security flags share that underlying parameter.
+- **WHEN:** Implementing or configuring builder APIs wrapping Win32 CreateNamedPipe or OS IPC descriptors where default security flags like reject_remote_clients coexist with mode options.
+- **WHY:** Calling an unrelated mode setter later (e.g., pipe_mode) re-initializes the shared flag word and silently resets reject_remote_clients from true back to false, exposing local pipes over SMB shares.
+- **PROOF:** tokio-rs/tokio GHSA-7rrj-xr53-82p7 (CVE-2023-22466) ([source](https://github.com/tokio-rs/tokio/security/advisories/GHSA-7rrj-xr53-82p7))
+
+### `SEC-493` — http_proxy_filter_safety (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume every valid HTTP request carries a `:path` pseudo-header or rely on debug-only ASSERTs to guard `:path` dereferences in HTTP filter chains.
+- **WHEN:** Writing L7 proxy filters (e.g., OAuth2, credential stripping, routing) that inspect request paths on listeners accepting HTTP/1.1 or HTTP/2 CONNECT requests.
+- **WHY:** Authority-form CONNECT requests legitimately omit `:path`, and release builds strip debug ASSERTs, letting a single unauthenticated CONNECT request dereference null and segfault the entire multi-worker proxy process.
+- **PROOF:** envoyproxy/envoy GHSA-8vc2-jrm4-835w ([source](https://github.com/envoyproxy/envoy/security/advisories/GHSA-8vc2-jrm4-835w))
+
+### `SEC-495` — url_canonicalization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER match `.` and `..` traversal segments via literal string equality alone during URL path normalization without accounting for RFC 3986 `;param` suffixes.
+- **WHEN:** Canonicalizing HTTP request paths in proxies or WAFs before evaluating path-based access control or routing rules.
+- **WHY:** Paths such as `/user/..;foo=bar/admin` evade literal `..` segment collapsing at the proxy while parameter-aware upstreams resolve them to `/admin`, causing path confusion and RBAC bypass.
+- **PROOF:** envoyproxy/envoy GHSA-2w8w-rfw7-8gg4 (CVE-2026-73551) ([source](https://github.com/envoyproxy/envoy/security/advisories/GHSA-2w8w-rfw7-8gg4))
 
 ### `SEC-126` — application_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT deploy security-by-design abstractions (such as parameter binding frameworks) to teams without developer comprehension and dedicated testing budgets.
@@ -1699,6 +1801,84 @@
 - **WHY:** Any parser laxity in ASN.1 framing or scalar normalization lets a third party mutate signature bytes and alter the digest while verification still passes.
 - **PROOF:** Security advisories on certificate fingerprint pinning and signature malleability show non-canonical encodings bypass raw-byte blocklists. ([source](https://github.com/advisories/ghsa-69x3-g4r3-p962))
 
+### `SEC-461` — dependency_trust_stores (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume bumping a compatibility shim crate marks a bundled root CA store as clean when it re-exports roots from a separately resolved major version.
+- **WHEN:** Auditing or patching distrusted root certificates across semver compatibility wrapper packages.
+- **WHY:** Compatibility packages like webpki-roots 0.26.11 contain no independent trust store and merely re-export TLS_SERVER_ROOT_CERTS from a separately resolved 1.x dependency; if the 1.x crate resolves to an unpatched version, distrusted CAs with leaked intermediate keys remain trusted.
+- **PROOF:** RUSTSEC-2026-0381 (CVE-2026-111943) in webpki-roots ([source](https://github.com/rustsec/advisory-db/blob/main/crates/webpki-roots/RUSTSEC-2026-0381.md))
+
+### `SEC-464` — backpressure_memory_exhaustion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enqueue empty (zero-byte) write chunks into an async stream or HTTP/2 body sink without charging per-item queue capacity or coalescing them.
+- **WHEN:** Implementing byte-bounded backpressure on async write streams or HTTP/2 body forwarders fed by untrusted code.
+- **WHY:** Byte-counter backpressure treats 0-byte writes as free, while each write still allocates queue entries, frame metadata, or buffer nodes on the host heap, enabling unbounded heap exhaustion from repeated empty writes.
+- **PROOF:** RUSTSEC-2026-0571 (GHSA-f8mm-ggr3-89wh) in wasmtime-wasi-http ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0571.md))
+
+### `SEC-465` — component_resource_accounting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER cap component handle tables solely with a per-instance limit without charging allocations against a shared store-wide memory budget.
+- **WHEN:** Enforcing memory limits in multi-instance component runtimes where untrusted guests can spawn sub-instances.
+- **WHY:** If handle tables are bounded only per instance and exempt from the global store limiter, a guest can multiply instances or fill uncharged tables to exhaust host memory without triggering store-level OOM enforcement.
+- **PROOF:** RUSTSEC-2026-0363 (CVE-2026-119134, GHSA-q554-3cjc-rx7p) in wasmtime ([source](https://github.com/rustsec/advisory-db/blob/main/crates/wasmtime/RUSTSEC-2026-0363.md))
+
+### `SEC-466` — context_reuse_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse a pooled stateful FFI compression or decompression context across independent streams without unconditionally resetting its session state at acquisition.
+- **WHEN:** Pooling codec contexts across user requests or security boundaries where streams may error out and drop before `finish()`.
+- **WHY:** An attacker can supply invalid input to force an early drop of the previous stream, leaving up to 128 KiB of buffered plaintext or undelivered decoded output inside the context that silently prepends to the next tenant's stream.
+- **PROOF:** RUSTSEC-2026-0391 (zstd-rs commit 74ace2dc / PR #384) in zstd::stream::raw::{Encoder,Decoder}::with_context. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zstd/RUSTSEC-2026-0391.md))
+
+### `SEC-469` — privilege_escalation_extraction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER forward raw Unix mode bits from archive `external_attributes` to filesystem permission APIs without masking off special bits (`0o7000`: SUID, SGID, sticky).
+- **WHEN:** Extracting untrusted archives in installers, container builds, CI/CD runners, or services running with elevated privileges.
+- **WHY:** Preserving unmasked `external_attributes` allows a malicious archive extracted by `root` or a privileged daemon to materialize setuid-root or setgid executables on disk, creating an immediate local privilege escalation vector.
+- **PROOF:** RUSTSEC-2026-0367 (GHSA-vv5m-jxxh-4627) in zip::ZipArchive::extract and stream extraction. ([source](https://github.com/rustsec/advisory-db/blob/main/crates/zip/RUSTSEC-2026-0367.md))
+
+### `SEC-473` — java_jndi_deserialization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume disabling remote codebase classloading neutralizes JNDI injection when untrusted lookup strings can reach LDAP reference resolution.
+- **WHEN:** Hardening Java applications on JDK 8u191+ by relying on trustURLCodebase=false while allowing untrusted JNDI lookup names
+- **WHY:** Attackers bypass remote classloading restrictions by returning LDAP references that instantiate local ObjectFactory gadgets already on the classpath (such as Tomcat BeanFactory, GroovyShell, or WebSphere ServiceFactory) to achieve RCE or OOB XXE.
+- **PROOF:** google/security-research pocs/log4j/rogue-jndi/README.md (Rogue JNDI ObjectFactory RCE/XXE payloads bypassing jdk8u191 remote classloading block) ([source](https://github.com/google/security-research/blob/master/pocs/log4j/rogue-jndi/README.md))
+
+### `SEC-478` — kernel_speculative_gadgets (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume hardware MDS=full mitigations neutralize kernel Spectre-v1 gadgets when untrusted threads can co-locate on sibling SMT threads.
+- **WHEN:** Hardening OS kernels against transient memory disclosure while keeping SMT/hyperthreading enabled with default mds=full mitigations
+- **WHY:** Branch-guarded user-controlled values used in pointer arithmetic or array offsets followed by speculative dereferences still populate microarchitectural fill/load buffers that a co-located sibling thread can sample via MDS even under mds=full.
+- **PROOF:** CVE-2023-0458 (do_prlimit) and CVE-2023-0459 (copy_from_user) in google/security-research pocs/cpus/spectre-gadgets/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/spectre-gadgets/README.md))
+
+### `SEC-483` — cryptographic_implementation_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on constant-time, branch-free cryptographic implementations like X25519 to defend private keys against co-scheduled sibling hyperthreads.
+- **WHEN:** Running BoringSSL or other constant-time elliptic-curve operations on SMT-enabled x86 CPUs susceptible to MDS/RIDL/MLPDS without core isolation
+- **WHY:** Constant-time control flow and memory-access patterns still transfer intermediate key bytes through CPU load and line-fill buffers, allowing a sibling hyperthread with TSX/MDS to recover the full private key over iterative runs.
+- **PROOF:** MDS/MLPDS X25519 exploit in google/security-research pocs/cpus/mds-x25519/README.md ([source](https://github.com/google/security-research/blob/master/pocs/cpus/mds-x25519/README.md))
+
+### `SEC-487` — hardware_rng_consumption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER consume the register output of x86 RDRAND without checking that the Carry Flag (CF == 1) confirms valid hardware entropy generation.
+- **WHEN:** Consuming hardware randomness from RDRAND in bootloaders, kernels, cryptographic libraries, or confidential computing workloads
+- **WHY:** When hardware RNG fails or is subverted to fail safely by microcode patches, RDRAND returns a deterministic constant (such as 4) with CF=0; callers that omit the CF==1 check silently ingest predictable zero-entropy constants as cryptographic randomness.
+- **PROOF:** google/security-research pocs/cpus/entrysign/README.md (EntrySign RDRAND constant-4 with CF=0 PoC) ([source](https://github.com/google/security-research/blob/master/pocs/cpus/entrysign/README.md))
+
+### `SEC-491` — http_request_smuggling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate streaming HTTP body byte counts against Content-Length concurrently with or after forwarding the chunk to the underlying transport sink.
+- **WHEN:** Implementing proxy or WASI-HTTP body streams that enforce Content-Length framing on untrusted guest or client writes.
+- **WHY:** Even when the parallel length check detects an overflow and returns an error to the caller, the overflowing final chunk has already been handed to the transport and emitted on the wire, enabling HTTP request/response smuggling.
+- **PROOF:** bytecodealliance/wasmtime GHSA-w2v8-7333-jx5p ([source](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w2v8-7333-jx5p))
+
+### `SEC-496` — observability_ui_xss (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat metric or stat names as trusted constants in HTML admin renderers when telemetry plugins derive dynamic stat keys from request headers or paths.
+- **WHEN:** Rendering internal counters, gauges, or histograms in an admin web interface alongside features like per-method gRPC stats that embed `:path` segments into stat names.
+- **WHY:** Sanitizing only string values while emitting stat names raw allows unauthenticated traffic to poison cached telemetry keys with JavaScript payloads, yielding stored XSS on the privileged same-origin admin interface.
+- **PROOF:** envoyproxy/envoy GHSA-pv9h-4fxf-7vrg (CVE-2026-73546) ([source](https://github.com/envoyproxy/envoy/security/advisories/GHSA-pv9h-4fxf-7vrg))
+
+### `SEC-499` — backpressure_and_rate_limiting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce peer RPC rate limits only at response-egress time after reading from storage and materializing full payloads in memory.
+- **WHEN:** Serving bulk P2P data requests (e.g., `DataColumnsByRange` or `DataColumnsByRoot`) where database generation vastly outpaces throttled network egress.
+- **WHY:** Responses are produced far faster than the egress rate limiter drains them, queuing gigabytes of un-sent sidecars per peer in unbounded memory until the node OOMs.
+- **PROOF:** sigp/lighthouse GHSA-rvxr-393q-q925 ([source](https://github.com/sigp/lighthouse/security/advisories/GHSA-rvxr-393q-q925))
+
+### `SEC-500` — protocol_composition_leaks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER attach username discovery or auxiliary status subsystems to metadata-private messaging without server-correlation audits.
+- **WHEN:** Adding identity lookup or UX convenience layers to end-to-end encrypted communication protocols.
+- **WHY:** Distributed auxiliary services create cross-component timing and state side-channels that erode core metadata protections.
+- **PROOF:** USENIX Security audits of Signal Protocol extensions showed username resolution and Sealed Sender components leaked correlation metadata to malicious servers. ([source](https://www.usenix.org/conference/usenixsecurity26/presentation/truong))
+
 ### `SEC-342` — elevator_attendant_vs_independent_mode (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT confuse Attendant mode with Independent Service mode when attempting to isolate an elevator cab from public floor traffic or hall calls.
 - **WHEN:** When operating an elevator in a special service mode during a physical assessment or controlled cab movement.
@@ -1801,7 +1981,7 @@
 - **WHY:** Object stores without strict atomic compare-and-swap let simultaneous writers corrupt or fork Merkle tree state, while unfiltered public append endpoints allow unbounded log-bloat spam.
 - **PROOF:** Boneff and Ng (Google TrustFabric, Tessera, Transparency.dev Summit 2025) warned "not all S3 compliant storage systems are equal" for tree atomicity and noted Tessera performs no payload filtering—servers must enforce root and age limits. ([source](https://transparency.dev/pdfs/summit2025/tessera.pdf))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `SEC-222` — unverified_account_gating (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT grant unverified accounts access to meaningful application features—and DO NOT falsely report invalid credentials when the submitted password is correct.
@@ -1814,6 +1994,12 @@
 - **WHEN:** When security guards or staff respond to a sudden, localized badge-reader denial-of-service failure at a critical doorway.
 - **WHY:** Attackers who have implanted a reader sniffer deliberately DoS the door for 15-20 minutes to frustrate guards, then walk up in a matching integrator shirt offering to "fix" the trouble while gaining escorted access.
 - **PROOF:** Deviant Ollam (SANS ICS Summit 2018, "You’re Probably Not Red Teaming") describes denying service to a sniffed door for 15-20 minutes until guards are frustrated, then arriving in an integrator-logo shirt as the pretext repairman. ([source](https://www.youtube.com/watch?v=S75Fti-7Y9Q))
+
+### `SEC-501` — cover_traffic_limits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat mobile transport padding as sufficient defense against multi-epoch statistical disclosure attacks.
+- **WHEN:** Threat-modeling persistent mobile messaging usage against global passive network adversaries.
+- **WHY:** Mobile power and latency limits prevent constant-rate dummy traffic, letting persistent observers aggregate weak timing leaks across sessions.
+- **PROOF:** arXiv metadata-private messaging studies (PingPong/DenIM) note battery and latency limits force lightweight padding vulnerable to long-term traffic correlation. ([source](https://arxiv.org/html/2210.12776v3))
 
 ### `SEC-352` — physical_pentest_elevator_pretext (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT assume an elevator emergency phone routes to an external vendor like Otis when running a technician pretext.

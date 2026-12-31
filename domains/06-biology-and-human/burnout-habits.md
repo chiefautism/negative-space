@@ -1,9 +1,9 @@
-# Burnout, Addiction & Habits (`120` distilled walls · `12` Diamond S3)
+# Burnout, Addiction & Habits (`101` distilled walls · `11` Diamond S3)
 
 > Allostatic load, variable-ratio loops, hyperbolic discounting & rumination  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
 
 ### `MIND-072` — suicide_superseding_cause_defense (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on an outpatient's suicide as a per se superseding, intervening cause to obtain summary judgment in a medical malpractice action.
@@ -46,12 +46,6 @@
 - **WHEN:** When assessing severe depression, anxiety, insomnia, or suicidality in patients actively engaging in chronic heavy substance or digital dopamine overconsumption.
 - **WHY:** Chronic dopamine overload drives compensatory 'gremlins' onto the pain side of the balance, producing a prolonged dopamine-deficit withdrawal state (dysphoria, anxiety, insomnia) clinically indistinguishable from primary depression; medicating without resetting the reward pathway treats a secondary deficit state while leaving the driver intact.
 - **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): cites Mark Schuckit's hospital study where 80% of alcohol-addicted men meeting DSM Major Depressive Disorder criteria remitted after 30 days of abstinence with zero depression treatment, matching her Silicon Valley clinical cases recovering without antidepressants or psychotherapy. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
-
-### `MIND-011` — hepatic_reverse_tolerance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on prior heavy-drinker alcohol tolerance as protection against intoxication from small alcohol doses once chronic drinking has progressed.
-- **WHEN:** Chronic heavy alcohol users who have developed alcohol-induced liver damage.
-- **WHY:** Initial tolerance forces heavy drinkers to consume larger quantities to achieve the same effect, causing liver damage that flips physiology into reverse tolerance—putting them at acute risk of intoxication from very small amounts of alcohol.
-- **PROOF:** Alcohol tolerance transitioning to reverse tolerance via liver damage in heavy drinkers (Drug tolerance). ([source](https://en.wikipedia.org/wiki/Drug_tolerance))
 
 ### `MIND-067` — nonclinical_counselor_suicide_duty (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume a non-licensed veterans' services counselor owes a legal duty to prevent a client's suicide merely from regular contact or military suicide-prevention training.
@@ -305,67 +299,7 @@
 - **WHY:** Your brain rapidly down-regulates dopamine receptors and transmission after a pleasure spike, tilting the scale to pain; redosing instead of waiting for re-regulation prevents return to chronic baseline and compounds the pain deficit.
 - **PROOF:** Dr. Anna Lembke and Andrew Huberman ("Essentials: Understanding & Treating Addiction", part 3), explaining how clicking "one more YouTube video" during the immediate post-reward comedown prevents dopamine re-regulation back to baseline. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
 
-### `MIND-001` — addiction_neurobiology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat physical substance dependence and drug addiction as mechanistically identical or attribute physical withdrawal dependence to ΔFosB transcription factor induction.
-- **WHEN:** Mechanistic modeling or clinical differentiation between withdrawal-necessitated re-consumption and compulsive addiction.
-- **WHY:** Substance dependence is an adaptive physiological state requiring drug re-consumption to avoid withdrawal, whereas addiction is compulsive reward-reinforcement driven by ΔFosB—a critical common factor across addictions, not physical dependence.
-- **PROOF:** ΔFosB gene transcription factor specificity to behavioral/drug addictions versus adaptive withdrawal in Substance dependence. ([source](https://en.wikipedia.org/wiki/Substance_dependence))
-
-### `MIND-003` — burnout_clinical_misdiagnosis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat WHO ICD-11 occupational burnout as an established medical/psychiatric disorder distinct from depression, or reduce it to a one-dimensional fatigue metric
-- **WHEN:** When evaluating chronic unmanaged workplace stress presenting with exhaustion, cynicism, and reduced professional efficacy
-- **WHY:** WHO classifies burnout solely as an occupational phenomenon rather than a medical or psychiatric condition, Maslach demonstrated it is not one-dimensional, and clinical evidence indicates burnout overlaps with and is indistinct from depression, risking misdiagnosis.
-- **PROOF:** WHO ICD-11 occupational phenomenon classification & Maslach multidimensional burnout / depression overlap ([source](https://en.wikipedia.org/wiki/Occupational_burnout))
-
-### `MIND-005` — circadian_sleep_pathology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER force conventional work or school sleep-wake schedules onto an unaligned circadian oscillator without addressing the biological clock phase mismatch
-- **WHEN:** When an individual has biological clock dysfunction or misalignment between their endogenous oscillator and externally imposed social/work cues
-- **WHY:** Clock-cue misalignment prevents falling asleep or waking at conventional hours; forcing sleep resistance causes excessive daytime sleepiness, unconventional sleep timing, and recurring cycles of disrupted rest and wakefulness.
-- **PROOF:** Circadian rhythm sleep–wake disorders (CRSD / CRSWD: Delayed, Advanced, Non-24-Hour, Irregular) ([source](https://en.wikipedia.org/wiki/Circadian_rhythm_sleep_disorder))
-
-### `MIND-006` — clinical_nosology_boundary (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat impostor syndrome as a recognized DSM-5 or ICD-11 psychiatric disorder with established prevalence data or validated clinical treatment guidelines
-- **WHEN:** When clinicians assess or design interventions for workplace patients experiencing persistent feelings of intellectual or professional fraudulence
-- **WHY:** Because impostor syndrome is not listed in DSM-5 or ICD-11, clinicians lack standardized empirical data on prevalence, comorbidities, and best practices for assessing and treating it.
-- **PROOF:** DSM-5 and ICD-11 diagnostic exclusion of impostor syndrome ([source](https://en.wikipedia.org/wiki/Impostor_syndrome))
-
-### `MIND-007` — clinical_nosology_dependence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT diagnose drug addiction (compulsive, out-of-control use) solely from physiological tolerance and withdrawal on prescribed central nervous system medications.
-- **WHEN:** Patients taking prescribed central nervous system medications who exhibit physiological tolerance or withdrawal upon dose reduction or cessation.
-- **WHY:** Tolerance and withdrawal are normal physiological adaptations to CNS-active medications rather than indicators of compulsive, out-of-control use despite harm, which prompted DSM-5 to replace substance dependence and abuse with substance use disorders.
-- **PROOF:** DSM-5 (2013) elimination of substance dependence/abuse due to normal CNS medication tolerance and withdrawal (Substance dependence). ([source](https://en.wikipedia.org/wiki/Substance_dependence))
-
-### `MIND-008` — clinical_pharmacology_terminology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate drug tolerance (reduced reaction after repeated use) with drug tolerability (patient endurance of overt adverse effects) or assume all tolerance is undesirable.
-- **WHEN:** Titrating clinical drugs, evaluating adverse-effect burden, or performing allergen immunotherapy (drug desensitization).
-- **WHY:** Confusing tolerance with tolerability misclassifies adverse-effect endurance as receptor/metabolic insensitivity, while overlooking desirable side-effect tolerance or deliberate allergen desensitization risks prematurely halting effective regimens.
-- **PROOF:** Pharmacodynamic drug tolerance versus patient drug tolerability and allergen immunotherapy drug desensitization (Drug tolerance). ([source](https://en.wikipedia.org/wiki/Drug_tolerance))
-
-### `MIND-009` — cross_sensitization_escalation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume repeated exposure to a sensitizing drug or stressor only amplifies reactivity to that single original stimulus rather than generalizing across a stimulus class.
-- **WHEN:** Repeated exposure to sensitizing drugs or pathological stimuli.
-- **WHY:** Sensitization and cross-sensitization progressively enhance responses not specific to the original trigger, amplifying reactivity across an entire class of stimuli and contributing to broader health disorder pathologies.
-- **PROOF:** Drug sensitization and cross-sensitization across stimulus classes in Aplysia models and health disorders (Sensitization). ([source](https://en.wikipedia.org/wiki/Sensitization))
-
-### `MIND-010` — habituation_experimental_confound (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attribute a progressive response decline during repeated stimulus presentation to habituation without first ruling out nonspecific physiological fatigue.
-- **WHEN:** Interpreting declining response curves in behavioral experiments or clinical habituation assessments.
-- **WHY:** Nonspecific fatigue produces an indistinguishable progressive decline in behavior over repeated trials, falsely simulating non-associative habituation learning unless fatigue is explicitly excluded.
-- **PROOF:** Nonspecific fatigue confound in behavioral habituation procedures (Habituation). ([source](https://en.wikipedia.org/wiki/Habituation))
-
-### `MIND-016` — neuropsychiatric_habituation_deficit (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expect normative sensory habituation or cognitive resource freeing from repeated inconsequential stimuli in patients with autism, schizophrenia, migraine, or Tourette syndrome.
-- **WHEN:** Exposing individuals with autism, schizophrenia, migraine, or Tourette syndrome to repeated simple or complex non-reinforced stimuli.
-- **WHY:** These neuropsychiatric conditions exhibit reduced habituation, preventing normal attenuation of responses to inconsequential stimuli and denying the cognitive resource freeing required for biologically important events.
-- **PROOF:** Reduced habituation phenotypes across simple and complex stimuli in autism, schizophrenia, migraine, and Tourette syndrome (Habituation). ([source](https://en.wikipedia.org/wiki/Habituation))
-
-### `MIND-017` — opioid_withdrawal_complications (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER dismiss opioid withdrawal as medically benign or non-lethal during pregnancy or in patients with cardiovascular vulnerability.
-- **WHEN:** Abrupt cessation or acute withdrawal from opioids (such as heroin) in pregnant users or cardiac-vulnerable patients.
-- **WHY:** Although opioid withdrawal is seldom fatal in healthy non-pregnant adults, autonomic surges (increased heart rate and blood pressure, vomiting, diarrhea) can trigger cardiac arrest in some cases and miscarriages due to fetal withdrawal.
-- **PROOF:** Opioid withdrawal-induced cardiac arrest and miscarriage from fetal withdrawal (Drug withdrawal). ([source](https://en.wikipedia.org/wiki/Drug_withdrawal))
-
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (22)
 
 ### `MIND-133` — bipolar_ii_ssri_misdiagnosis (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER accept standard unipolar depression SSRIs for recurring burnout cycles without screening for Bipolar Type II hypomanic episodes first.
@@ -499,31 +433,7 @@
 - **WHY:** Withholding direct screening questions leaves the central driver of the patient's pathology hidden, whereas patients typically welcome a safe space to discuss what is actually driving their deterioration.
 - **PROOF:** Dr. Anna Lembke (Stanford Addiction Clinic) on Doctor Mihail podcast noting from clinical experience that the assumption patients will not disclose addictions is false—once physicians open a safe door, patients are eager to talk about the central problem in their lives. ([source](https://www.youtube.com/watch?v=3u3CUVxITjQ))
 
-### `MIND-022` — intertemporal_choice_inconsistency (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER model or forecast human short-term versus long-term intertemporal choices using a constant exponential discount rate
-- **WHEN:** When evaluating behavioral incentives or delay tradeoffs spanning immediate periods (now to one week) versus multi-month or multi-year horizons
-- **WHY:** Human discount rates fall sharply over early delays and slowly over longer delays (e.g., annualized indifference rates dropping from 277% at 3 months to 139% at 1 year and 63% at 3 years), violating constant exponential discounting and underpredicting immediate-reward bias.
-- **PROOF:** Hyperbolic discounting empirical rate decay (277% -> 139% -> 63%) ([source](https://en.wikipedia.org/wiki/Hyperbolic_discounting))
-
-### `MIND-023` — pharmacokinetic_withdrawal_severity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT forecast drug withdrawal severity solely from substance class or dose while ignoring the route of administration.
-- **WHEN:** Assessing withdrawal risk and symptom trajectory across intravenous, intramuscular, oral, or alternate dosing routes.
-- **WHY:** The route of administration directly modulates the severity and progression (crash/comedown, escalation, plateau, dissipation) of withdrawal manifestations.
-- **PROOF:** Route-of-administration modulation of withdrawal severity across IV, IM, and oral dosing (Drug withdrawal). ([source](https://en.wikipedia.org/wiki/Drug_withdrawal))
-
-### `MIND-025` — secondary_trauma_exposure (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER restrict traumatic-stress monitoring and support exclusively to people who directly experienced physical trauma themselves
-- **WHEN:** When managing helping/protecting professionals (nurses, doctors, paramedics, police, firefighters, social workers, child protection, veterinarians, journalists, palliative care, teachers, clergy, animal welfare, health unit coordinators, student affairs) or informal family caregivers exposed daily to traumatized victims or aversive trauma details
-- **WHY:** Repeated indirect exposure to traumatized individuals or aversive details of traumatic events induces Secondary Traumatic Stress (compassion fatigue), inflicting traumatic stress without firsthand trauma exposure.
-- **PROOF:** Compassion fatigue / Secondary Traumatic Stress (Carla Joinson, 1992) ([source](https://en.wikipedia.org/wiki/Compassion_fatigue))
-
-### `MIND-026` — time_inconsistent_preference (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on a commitment to wait for a larger delayed reward made when both choices are distant to hold once the smaller reward becomes immediate
-- **WHEN:** When an individual prefers waiting one extra day in a distant pair ("$1 in 1 year vs $3 in 1 year and 1 day") and later faces the same delay gap immediately ("$1 today vs $3 tomorrow")
-- **WHY:** Because hyperbolic discounting is time-inconsistent, steep immediate-delay valuation triggers preference reversal, causing the individual to abandon the larger delayed payoff for the lesser immediate reward.
-- **PROOF:** Hyperbolic discounting dynamic preference reversal ("$1 today vs $3 tomorrow") ([source](https://en.wikipedia.org/wiki/Hyperbolic_discounting))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (34)
+## Tier B — Behavioral, Cognitive & Social Mechanics (30)
 
 ### `MIND-044` — dunning_kruger_mount_stupid_curve (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER model or diagnose novice overconfidence using the popular "Mount Stupid" curve where beginners rate themselves higher in absolute terms than experts.
@@ -704,27 +614,3 @@
 - **WHEN:** Trying to overcome solo founder or freelance isolation burnout by attending general tech meetups.
 - **WHY:** Generic meetups often feel one-way and fail to provide mutual accountability or clinical support, whereas burnout frequently equates to depression that requires real peer dialogue, group therapy, or outsourcing execution.
 - **PROOF:** HN practitioner lakotasapa in "Ask HN: Any freelancers here? I need burnout advice", noting meetup.com felt one-way while group therapy exposed burnout as depression and writing specs to outsource coding unblocked starting. ([source](https://news.ycombinator.com/item?id=36988192))
-
-### `MIND-028` — age_stratified_isolation_screening (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply an age-invariant symptom checklist when screening for social isolation across pediatric, adult, and geriatric cohorts.
-- **WHEN:** Clinical or social-service screening for social isolation across different age groups.
-- **WHY:** Although behavioral markers (extended home confinement, zero communication) recur across ages, social isolation symptoms differ by age group, causing missed diagnoses under uniform screening criteria.
-- **PROOF:** Age-group symptom divergence across lifelong and temporary Social isolation cycles. ([source](https://en.wikipedia.org/wiki/Social_isolation))
-
-### `MIND-030` — behavioral_addiction_nosology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat behavioral addiction diagnostic frameworks as settled psychiatric consensus when classifying non-substance process disorders.
-- **WHEN:** Formal psychiatric diagnosis, nosological coding, or clinical classification of non-substance compulsive behaviors.
-- **WHY:** Despite established ΔFosB and neuroimaging overlap with substance addiction, the formal framework to diagnose and categorize behavioral addictions remains a controversial, unsettled topic in psychopathology.
-- **PROOF:** Psychopathology controversy over diagnostic categorization of Behavioral addiction. ([source](https://en.wikipedia.org/wiki/Behavioral_addiction))
-
-### `MIND-038` — self_doubt_persistence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume presenting objective external evidence of competence or accomplishments will dispel impostor thoughts
-- **WHEN:** When individuals in achievement contexts suffer internalized fear of being exposed as intellectual or professional frauds
-- **WHY:** Impostor thoughts persist specifically despite external evidence of competence, as sufferers attribute success to luck or deception rather than deserving ability.
-- **PROOF:** Impostor phenomenon subjective fraudulence despite competence evidence ([source](https://en.wikipedia.org/wiki/Impostor_syndrome))
-
-### `MIND-040` — social_disconnection_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate social isolation with temporary involuntary loneliness when evaluating individuals who stay home for lengthy periods or willfully avoid available human contact.
-- **WHEN:** Individuals staying home for extended periods with zero communication with family/friends or actively avoiding human contact when opportunities arise.
-- **WHY:** Loneliness reflects temporary, involuntary lack of human contact, whereas social isolation is a complete or near-complete severance from society—spanning temporary or lifelong cycles—that frequently involves willful refusal of available contact.
-- **PROOF:** Clinical distinction between temporary involuntary loneliness and willful or lifelong Social isolation. ([source](https://en.wikipedia.org/wiki/Social_isolation))

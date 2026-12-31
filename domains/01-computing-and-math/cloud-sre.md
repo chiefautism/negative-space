@@ -1,9 +1,9 @@
-# Cloud Infrastructure & SRE Outages (`125` distilled walls · `26` Diamond S3)
+# Cloud Infrastructure & SRE Outages (`123` distilled walls · `27` Diamond S3)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (48)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
 
 ### `SRE-015` — multi_tenant_cloud_covert_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume isolating or monitoring the memory subsystem prevents cross-core, cross-VM covert channels in public cloud multi-tenant environments.
@@ -52,6 +52,12 @@
 - **WHEN:** Web or application servers running on Windows hosts that map URL segments to filesystem paths.
 - **WHY:** Passing reserved device names such as AUX or CON to file handlers blocks worker I/O on character devices, hanging requests and causing denial of service.
 - **PROOF:** CWE-67; CVE-2002-0106 and CVE-2002-0200 (HTTP/JSP requests with MS-DOS device names trigger DoS). ([source](https://cwe.mitre.org/data/definitions/67.html))
+
+### `SRE-175` — python_wheel_distribution (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER serve a PEP 503 Python package index from S3 with s3:ListBucket disabled such that nonexistent files return HTTP 403 instead of 404
+- **WHEN:** Hosting private or custom PyPI-compatible wheel repositories on object storage like AWS S3
+- **WHY:** Package resolvers such as Poetry expect HTTP 404 when probing nonexistent resources or optional metadata; returning HTTP 403 because s3:ListBucket is omitted causes resolution to fail instead of treating the resource as absent.
+- **PROOF:** PyTorch issue #76557 (Pip packaging and publishing improvements in pytorch wheels for better integration with poetry, item 3) ([source](https://github.com/pytorch/pytorch/issues/76557))
 
 ### `SRE-005` — database_version_arch_migration (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume an existing Redis 5.x (x86 `z1d.xlarge`) replica `bgsave` backup pipeline remains reliable after migrating a cluster to Redis 6.0.9 on ARM (`r6gd.xlarge`) without post-migration RDB restore testing.
@@ -281,19 +287,7 @@
 - **WHY:** Unexpected operator precedence miscomputes required buffer lengths, producing undersized allocations that trigger memory corruption and service crashes.
 - **PROOF:** CWE-783; CVE-2026-7270 and CVE-2008-0599 (unparenthesized precedence errors miscalculate buffer sizes). ([source](https://cwe.mitre.org/data/definitions/783.html))
 
-### `SRE-012` — load_shedding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT select buses for emergency load shedding without factoring in bus distance from the contingency location.
-- **WHEN:** Executing automatic UFLS or UVLS load disconnection during an active power-grid contingency.
-- **WHY:** The physical act of disconnecting load introduces an additional disturbance into the grid; selecting buses without accounting for distance from the contingency location compounds disturbance dynamics instead of safely stabilizing supply and demand.
-- **PROOF:** Contingency-distance bus selection criteria in staged UFLS/UVLS power-grid load shedding. ([source](https://en.wikipedia.org/wiki/Load_shedding))
-
-### `SRE-019` — traffic_shaping_and_dos_defense (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT set per-source HTTP GET rate limits above 20 requests per second or deploy rate limiting in isolation without a throttling pattern
-- **WHEN:** When configuring HTTP GET rate limiting on a network interface controller to filter zombie-machine flooding from legitimate user traffic
-- **WHY:** Empirical network research shows single zombie machines flood in excess of 20 HTTP GET requests per second while legitimate user rates are much lower, so permissive limits fail to separate floods from normal traffic; moreover, omitting a complementary throttling pattern increases throttling errors.
-- **PROOF:** Network interface controller HTTP GET rate-limiting research (>20 req/s zombie machine flood rate) ([source](https://en.wikipedia.org/wiki/Rate_limiting))
-
-## Tier A — Empirical Failure Modes & Postmortems (76)
+## Tier A — Empirical Failure Modes & Postmortems (74)
 
 ### `SRE-024` — managed_database_disaster_recovery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a deleted managed database's backups are permanently erased merely because they disappear from the cloud provider's web console after instance removal.
@@ -739,22 +733,16 @@
 - **WHY:** The Dockerfile builder does not interpolate ARG or ENV variables inside the --chown flag and instead performs UID/GID lookup on the literal "$owner" string, immediately failing docker build with a missing-user error.
 - **PROOF:** moby/moby#35018 on Docker 17.09.0-ce (API 1.32): ADD --chown=$owner . /tmp/build/platform3 fails with "unable to convert uid/gid chown string to host mapping: can't find uid for user $owner: no such user: $owner". ([source](https://github.com/moby/moby/issues/35018))
 
-### `SRE-027` — sla_and_maintenance_contracts (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat a contractual Mean Time to Recovery (MTTR) target (such as 24 hours or 7 days) as a guaranteed worst-case recovery deadline for individual outages
-- **WHEN:** When procuring or enforcing vendor maintenance contracts whose SLA metric is specified as Mean Time to Recovery rather than Maximum Time to Recovery
-- **WHY:** MTTR is only an arithmetic average across failures, so the supplier is not guaranteeing restoration within 24 hours (or 7 days) of a given failure notification—only that mean repair duration tends toward that figure—leaving individual outages unbounded unless Maximum Time to Recovery is contracted.
-- **PROOF:** Enterprise maintenance contracts specifying 24-hour vs. 7-day MTTR instead of maximum time to recovery ([source](https://en.wikipedia.org/wiki/Mean_time_to_recovery))
-
-### `SRE-028` — sla_and_maintenance_contracts (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER execute a supplier SLA using the abbreviation "MTTR" without contractually locking down whether R means "respond" or "replace/repair/recover/resolve"
-- **WHEN:** When negotiating third-party support or hardware maintenance agreements governed by an MTTR clause
-- **WHY:** Suppliers interpret "MTTR" inconsistently: defining it as "mean time to respond" legally obligates the vendor only to acknowledge the incident and initiate mitigation within the timeframe, not to complete replacement, repair, or service restoration.
-- **PROOF:** Vendor maintenance agreements exploiting "mean time to respond" vs. "mean time to recover/resolve" ambiguity ([source](https://en.wikipedia.org/wiki/Mean_time_to_recovery))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `SRE-140` — capacity_headroom_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER optimize a system solely for the common/happy case or strip excess capacity down to the minimum required for steady-state traffic.
 - **WHEN:** When tuning resource utilization, cost efficiency, and capacity margins in large-scale distributed services or operational systems.
 - **WHY:** Common-case optimizations shrink the error margin and push the system to operate at a larger multiple of the threshold between stable and vulnerable states, exacerbating feedback loops when even minor load spikes or efficiency drops occur.
 - **PROOF:** Marc Brooker ("Metastability and Distributed Systems") citing AWS experience, Jens Rasmussen's "error margin" in "Risk Management in a Dynamic Society", and pandemic supply-side mask shortages. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-176` — python_wheel_distribution (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER publish large ML wheels on a PEP 503 index without appending #<hashname>=<hashvalue> file hashes and exposing PEP 658 metadata
+- **WHEN:** Publishing large binary distributions (such as PyTorch CUDA wheels) to custom PEP 503 package indices
+- **WHY:** Without PEP 503 URL hashes and PEP 658 metadata sidecars, dependency resolvers like Poetry cannot inspect Requires-Dist or verify artifact hashes remotely and must repeatedly download entire multi-hundred-MB wheels.
+- **PROOF:** PyTorch issue #76557 (Pip packaging and publishing improvements in pytorch wheels for better integration with poetry, items 1 and 2) ([source](https://github.com/pytorch/pytorch/issues/76557))

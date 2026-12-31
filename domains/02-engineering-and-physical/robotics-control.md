@@ -1,9 +1,9 @@
-# Robotics, Control & Autonomous Vehicles (`89` distilled walls · `14` Diamond S3)
+# Robotics, Control & Autonomous Vehicles (`87` distilled walls · `14` Diamond S3)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
 
 ### `ROBO-008` — control_barrier_functions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER formulate a torque-level quadrotor Control Barrier Function (CBF) without resolving the fourth-order mixed-relative-degree coupling between position safety constraints and body torques.
@@ -71,23 +71,23 @@
 - **WHY:** Vehicles without steering wheels or pedals require temporary exemptions from Federal Motor Vehicle Safety Standards under 49 U.S.C. § 30114 and 49 CFR Part 555, which legally caps exempted deployment at 2,500 vehicles per year, capping fixed-cost amortization across the fleet.
 - **PROOF:** Under 49 U.S.C. § 30114 and 49 CFR Part 555 (and NHTSA's Automated Vehicle Exemption Program used by operators like Zoox), commercial deployment of FMVSS-exempt non-traditional autonomous vehicles is capped at up to 2,500 vehicles annually. ([source](https://environmentalhealthsafetybrief.sidley.com/2026/08/04/nhtsa-announces-a-host-of-actions-on-autonomous-vehicles/))
 
+### `ROBO-132` — fluid_structure_actuation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT drive a fluid-coupled syringe plunger with a bare constant force when air or a cap can occupy the needle while the plunger carries liquid-column armature.
+- **WHEN:** Simulating force-controlled syringe actuation or compliant finger pushes on a plunger stabilized by static liquid-column added mass (inertance rho*L*A^2/a).
+- **WHY:** Because the liquid-column armature is fixed in the model to prevent <8 us explicit instability, the plunger carries ~1 kg of phantom mass while air escapes unresisted, gathering momentum to slam the liquid meniscus, rebound below 101 kPa, and aspirate air back through the needle.
+- **PROOF:** alloy docs/known_gaps/syringe-force-push-air-phase.md: a 2 N push on a 3 mL barrel with 0.3 mL air and 1.01 kg armature accelerated to 0.11 m/s in 60 ms, rammed the liquid, oscillated 50-205 kPa, and drew air back in below 101 kPa. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/syringe-force-push-air-phase.md))
+
+### `ROBO-138` — gpu_float32_solver_stability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER step long chains of light ball-jointed bodies (>=6-10 links) on float32 GPU Newton solvers at default impratio, and NEVER override automatic CG fallback with explicit <option solver="Newton">.
+- **WHEN:** Simulating necklaces, bead chains, or multi-link rigid ropes loaded via MJCF/URDF/USD on MuJoCo Warp (GPU or CPU warp route).
+- **WHY:** Ill-conditioned mass matrices of long nested chains of tiny inertias under impact impulse blow up the single-precision Newton solver upon first contact, whereas double-precision CPU MuJoCo C or the CG solver remains finite unless <option solver=...> blocks screening.
+- **PROOF:** alloy docs/known_gaps/robot-long-chain-first-contact.md: 10-30 8 mm steel beads on ball joints stayed finite in air and on CPU MuJoCo C, but went NONFINITE_Q/QD (INVALID) immediately at ground contact (t=0.047 s) on MuJoCo Warp Newton solver. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/robot-long-chain-first-contact.md))
+
 ### `ROBO-105` — betaflight_cell_count_detection (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER set Betaflight's Maximum Cell Voltage to 4.2V or lower on standard LiPos, or leave it below 4.4V when plugging in 4.35V LiHV packs.
 - **WHEN:** Configuring the Power and Battery tab for automatic cell-count detection on multi-cell packs, especially right after hot-off-the-charger plug-in.
 - **WHY:** Betaflight guesses cell count solely by dividing total pack voltage at plug-in by Maximum Cell Voltage; plug-in voltage spikes or 4.35V LiHV cells exceed a tight limit and misidentify a 4S pack as 5S, corrupting per-cell OSD voltage and triggering false alarms.
 - **PROOF:** Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') demonstrates live on the bench that changing Maximum Cell Voltage to 4.1V causes a 16.6V 4S battery (4.15V/cell) to be misread as a 5S battery at 3.3V/cell, recommending 4.25-4.3V for LiPo and 4.4V for LiHV. ([source](https://www.youtube.com/watch?v=Je6eFQKbPBw))
-
-### `ROBO-002` — actuators_and_materials (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume slowing down the input sweep rate eliminates hysteresis offset in rate-independent hysteretic components.
-- **WHEN:** Quasi-statically cycling rate-independent hysteretic materials (such as ferromagnetic cores) in an effort to eliminate loop lag.
-- **WHY:** Only rate-dependent dynamic lag disappears as input variation slows; rate-independent hysteresis retains a persistent multi-valued loop and remanent memory regardless of sweep speed.
-- **PROOF:** Rate-independent magnetic hysteresis loops versus rate-dependent dynamic lag. ([source](https://en.wikipedia.org/wiki/Hysteresis))
-
-### `ROBO-011` — control_theory (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use Bode plot stability rules on open-loop transfer functions that contain right-half-plane (RHP) singularities.
-- **WHEN:** Assessing closed-loop stability of feedback systems whose open-loop transfer function has singularities in the right half of the complex plane.
-- **WHY:** Standard Bode plots cannot handle open-loop transfer functions with right-half-plane singularities, whereas the Nyquist stability criterion explicitly accounts for them via contour encirclements.
-- **PROOF:** Strecker–Nyquist stability criterion vs. Bode plot failure on transfer functions with RHP singularities. ([source](https://en.wikipedia.org/wiki/Nyquist_stability_criterion))
 
 ### `ROBO-003` — adaptive_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume online Nelder-Mead simplex auto-tuning of servo PID gains converges to a true stationary optimum.
@@ -233,6 +233,24 @@
 - **WHY:** Software state anomalies during mode transitions or console hand-control synchronization can inject unexpected torques into master controllers that directly couple into slave instrument tip trajectories inside constrained patient anatomy before a surgeon can clutch out.
 - **PROOF:** FDA Class II Recall Z-0315-2017 (Event ID 75473, 677 da Vinci Xi IS4000 systems with P5 software): Software design anomaly in da Vinci Xi P5 software caused unexpected master hand-control movement and potential uncommanded instrument tip movement under specific clinical circumstances. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=150460))
 
+### `ROBO-131` — mujoco_constraint_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat MJCF <weld> or <connect> equality constraints as rigid kinematic joints under heavy loads or rotational acceleration without verifying inverse-mass compliance and step-size lag.
+- **WHEN:** Welding tools, payloads, or multi-body assemblies with MJCF <weld> or <connect> equality rows in MuJoCo C or MuJoCo Warp simulations.
+- **WHY:** MuJoCo equality constraints are spring-dampers whose steady-state deflection r = F*W*(1-d)/(d^2*k) grows with inverse-mass sum W (so lighter bodies stretch more) and whose direction is held fixed per step h, leaving a damping-induced velocity lag of roughly (5/3)*a*h^2 in curved motion that grows quadratically with rigid step size.
+- **PROOF:** alloy docs/known_gaps/weld-stretch-under-load.md (ERR-11 rig & tests/precision/test_weld_stiff_law.py): default welds separated 7.0-70.0 mm at 3-30 kN (JOINT_FAIL), and even stiff welds lag by (5/3)*a*h^2 (0.066 mm at 8 rad/s). ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/weld-stretch-under-load.md))
+
+### `ROBO-133` — fem_cutting_and_contact (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER press flat tool faces or misaligned knife edges against pre-split/virtual-node FEM soft material, and NEVER damage seam bonds without gating on blade-to-seam normal alignment.
+- **WHEN:** Executing robotic slicing or tool contact tasks against seam-based or virtual-node FEM deformable models.
+- **WHY:** Seam-based cutting models only cleave along pre-defined seam planes; flat faces or transverse blades cannot open orthogonal seams, crushing tetrahedra past inversion while naive edge-depth damage criteria sever unaligned bonds and spike gripper reaction torques.
+- **PROOF:** alloy docs/known_gaps/soft-flat-tool-compression.md (JOBRK finding 1): pushing a knife onto flat-lying cucumber slices (seam normals 81-89 deg off) inverted tets up to 208% strain, rotated the knife 22 deg in grip, and broke 86-87% of bonds with |n . blade_normal| < 0.5. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/soft-flat-tool-compression.md))
+
+### `ROBO-134` — deformable_fabric_grasping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat valid simulation health checks as proof of a successful multi-ply cloth pinch grasp when high pad normal forces crush coarse cloth meshes without sufficient self-contact thickness.
+- **WHEN:** Simulating robotic pinching or lifting of stacked fabric plies using small gripper pads on coarse vertex meshes under heavy normal preload.
+- **WHY:** When each pad bears on a single mesh vertex per ply, high normal force (100 N) collapses the multi-ply stack to a quarter of its free thickness (0.31 mm vs 1.22 mm) unless self-contact radius keeps plies separated, causing the closing pads to rise empty while reporting valid world health.
+- **PROOF:** alloy docs/known_gaps/sewing-pinch-heavy-press.md (alloy.tasks.sew_ply_pinch): pressing two 16x6.4 mm pads at 100 N on 2-3 muslin plies (10 mm cells) yielded -0.93 to -0.80 mm carry (left on table) with no health flag, whereas a 1 mm self-contact radius lifted 9.81 mm (99%). ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/sewing-pinch-heavy-press.md))
+
 ### `ROBO-007` — collaborative_manipulation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER maintain static robot holding poses or apply unmonitored peel forces during collaborative composite layup on curved molds.
 - **WHEN:** Mobile manipulators co-holding fiber-reinforced tacky adhesive sheets with human operators as manual pressing advances the attachment boundary across curved mandrel geometries.
@@ -311,49 +329,7 @@
 - **WHY:** Pit mode only reduces how much heat is generated and conducted inside the drone rather than eliminating it, so a stationary board without prop wash or fan cooling can still overheat past safe limits and break.
 - **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") warns that even after enabling `pit` mode in Betaflight, you must keep a fan blowing on the board (or blow on it periodically) so it does not overheat and break. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
 
-### `ROBO-001` — actuators_and_materials (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER model ferromagnetic, ferroelectric, elastomer, or shape-memory alloy components as memoryless single-valued functions.
-- **WHEN:** Bidirectional actuation or sensing cycles involving phase transitions, internal friction, or magnetic/ferroelectric memory effects.
-- **WHY:** Current state depends on past input history and direction of change, producing multi-valued hysteresis loops, strong nonlinearity, and irreversible thermodynamic energy dissipation that memoryless models fail to predict.
-- **PROOF:** Ferromagnetic/ferroelectric hysteresis loops, rubber band deformation, and shape-memory alloys requiring history-dependent Preisach, Bouc–Wen, or Jiles–Atherton models. ([source](https://en.wikipedia.org/wiki/Hysteresis))
-
-### `ROBO-004` — attitude_kinematics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on a three-gimbal mechanical suspension for unrestricted 3-axis rotational freedom across full-attitude maneuvers.
-- **WHEN:** Vehicle or payload rotation drives the axes of two of the three gimbals into a parallel configuration.
-- **WHY:** Although all three individual gimbals still spin freely about their respective bearings, the two parallel axes span the same rotational direction, collapsing the mechanism into a degenerate 2D space and locking out rotation about the remaining orthogonal axis.
-- **PROOF:** Three-dimensional three-gimbal mechanism degeneracy into a 2D rotational subspace under parallel-axis alignment. ([source](https://en.wikipedia.org/wiki/Gimbal_lock))
-
-### `ROBO-006` — autonomous_vehicle_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume autonomous self-drive mode legally shields a human safety backup driver from personal criminal liability during road testing.
-- **WHEN:** Testing an autonomous vehicle on public roads in self-drive mode with a human safety backup driver seated at the controls.
-- **WHY:** Even when prosecutors find the corporate vehicle developer not criminally responsible for a fatal collision, the human safety driver can be held individually criminally liable for failing to prevent the strike.
-- **PROOF:** March 2019 Arizona prosecutorial ruling in the Death of Elaine Herzberg (Tempe Uber self-driving crash): Uber was ruled not criminally responsible while the backup driver was charged with negligent homicide and sentenced to three years' probation for endangerment. ([source](https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg))
-
-### `ROBO-012` — control_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER evaluate the graphical Nyquist stability criterion from an open-loop frequency response curve without knowing the exact count of open-loop right-half-plane singularities.
-- **WHEN:** Using the open-loop Nyquist plot to determine closed-loop stability without explicitly solving for all poles and zeros.
-- **WHY:** Although the Nyquist test avoids computing exact pole/zero locations, determining closed-loop stability from encirclements strictly requires knowing the count of each type of open-loop RHP singularity; omitting that count misclassifies unstable loops.
-- **PROOF:** Strecker–Nyquist stability criterion requirement that the number of each type of RHP singularity be known. ([source](https://en.wikipedia.org/wiki/Nyquist_stability_criterion))
-
-### `ROBO-013` — control_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply the standard Nyquist stability criterion directly to nonlinear or time-varying feedback systems.
-- **WHEN:** Feedback systems containing nonlinear operators or time-varying dynamics rather than LTI transfer functions.
-- **WHY:** The Nyquist criterion is strictly restricted to linear time-invariant (LTI) systems; nonlinear or time-varying elements violate LTI frequency-response invariance and require nonlinear generalizations (circle criterion, scaled relative graph, or Lyapunov methods).
-- **PROOF:** Linear time-invariant (LTI) restriction of the Strecker–Nyquist stability criterion (1930/1932), requiring the circle criterion, scaled relative graph, or Lyapunov methods for nonlinear operators. ([source](https://en.wikipedia.org/wiki/Nyquist_stability_criterion))
-
-### `ROBO-021` — mechanical_transmission (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER specify literal zero backlash in reversing mechanical couplings, gear trains, or mechanical valve tappets.
-- **WHEN:** Physical mechanical transmissions subject to lubrication requirements, manufacturing tolerances, load deflection, and thermal expansion.
-- **WHY:** Eliminating all clearance removes the physical allowance required for lubricant films, thermal expansion, elastic deflection under load, and machining errors, causing mated parts to bind and jam.
-- **PROOF:** Mated gear trains and valve-train mechanical tappets requiring specified lash clearance to operate without binding. ([source](https://en.wikipedia.org/wiki/Backlash_%28engineering%29))
-
-### `ROBO-016` — flight_control (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER chase a lagging flight instrument (such as a vertical speed indicator) with continuous manual control reversals.
-- **WHEN:** Human-in-the-loop vertical-rate tracking (e.g., targeting a 500 ft/min descent) where instrument response lags actual aircraft vertical speed.
-- **WHY:** Because the VSI lags real vertical speed, the aircraft already slows below target descent rate while the pilot holds up-elevator waiting for the gauge; seeing the delayed gauge pass target prompts down-elevator overcorrection, adding pilot-response lag that reduces phase margin and couples into sustained porpoising oscillations.
-- **PROOF:** MIL-HDBK-1797A Pilot-induced oscillation (PIO) vertical speed indicator (VSI) lag scenario and phase-margin erosion. ([source](https://en.wikipedia.org/wiki/Pilot-induced_oscillation))
-
-## Tier A — Empirical Failure Modes & Postmortems (29)
+## Tier A — Empirical Failure Modes & Postmortems (32)
 
 ### `ROBO-051` — damage_aware_simulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER train, collect demonstrations for, or benchmark household manipulation policies in damage-blind simulators that omit mechanical, thermal, and fluid damage physics.
@@ -475,6 +451,24 @@
 - **WHY:** A conventional 24V DC output lacks timed off-pulse readback circuitry; if an external 24V line shorts onto the signal wire or an output transistor fails shorted-high, neither the sensor nor a downstream safety relay can distinguish the fault from an active safe-to-run signal.
 - **PROOF:** Safety-Products OSSD Engineering Note: Explains that conventional 24V DC outputs cannot detect external 24V short circuits; dual-channel OSSDs switch off out-of-phase while an internal readback input checks that voltage drops to 0V, faulting both outputs via dual processors if 24V persists. ([source](https://www.safety-products.de/ossd-outputs/))
 
+### `ROBO-135` — coupled_solver_performance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place an elastic VBD rod within contact reach of a lightweight MuJoCo robot link without accounting for sub-stepped exchange slowdown vs rigid-chain routing.
+- **WHEN:** Simulating robot grippers manipulating cables or elastic rods when choosing between rod_vbd and MuJoCo chain routes.
+- **WHY:** The cross-solver coupler enforces an exchange step <= 0.5*sqrt(m_lightest/k_contact); light gripper pads against stiff contact (2e6 N/m) force dozens of full MuJoCo steps and VBD coupling sweeps per control interval.
+- **PROOF:** alloy docs/known_gaps/rod-vbd-beside-robot-cost.md: squeezing a 20-segment rod with 0.2 kg wrist pads required 64 solver exchanges per 10 ms step (158 us interval), running 95x slower on CPU (94.9 s vs 1.00 s) and 10-21x slower on L4 GPU than the chain route. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-vbd-beside-robot-cost.md))
+
+### `ROBO-136` — robotic_cable_grasping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expect a twisted rigid-chain cable held between rigid gripper pads to hold static twist indefinitely without high friction impedance (impratio) or explicit stick anchors.
+- **WHEN:** Holding a twisted cable in a robotic pinch grasp on MuJoCo C or MuJoCo Warp over multi-second manipulation horizons.
+- **WHY:** Solver friction compliance under sustained tangential twist torque permits micro-slip in contact patches; on GPU Warp without stick anchoring, numerical relaxation lets gripped cables unwind roughly 10x faster than on CPU MuJoCo C.
+- **PROOF:** alloy docs/known_gaps/rod-chain-grip-slips.md (test_rods_grip.py rig): a 0.3 rad twisted cable crept back at ~0.14%/s on MuJoCo C (falling from 0.69% to 0.01% over 5 s as impratio increased) and ~2%/s on GPU MuJoCo Warp when stick anchors were disabled. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-chain-grip-slips.md))
+
+### `ROBO-137` — robot_initialization_and_servos (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER initialize articulated robots at zero joint angles with default zero position targets and assume uncommanded robots remain motionless or healthy checks catch resting drift.
+- **WHEN:** Spawning standard robot models (Franka FR3/Panda, Unitree Go2/G1/H1-2) at q=0 without setting an in-range neutral pose or gravity-compensated initial targets.
+- **WHY:** Source MJCF joint ranges can exclude q=0 (forcing immediate violent limit projection against a zero servo target), and finite position gains kp produce steady-state gravitational sag equal to torque / kp—neither of which violates solver health flags.
+- **PROOF:** alloy docs/known_gaps/robots-at-rest-joint-drift.md: uncommanded FR3/Panda arms snapped +0.439/-0.117 rad into joint limits within 0.2 s while Go2/H1-2/G1 servos sagged 0.022-0.147 rad under gravity, all with sim.check()['ok'] == True. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/robots-at-rest-joint-drift.md))
+
 ### `ROBO-094` — plc_failsafe_nc_logic (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat normally closed Stop, E-Stop, or thermal overload inputs as FALSE-when-healthy inside PLC ladder logic.
 - **WHEN:** Programming start-enable rungs and fault interlocks for fail-safe NC field inputs in a PLC.
@@ -529,16 +523,10 @@
 - **WHY:** Betaflight frequently places newly checked OSD readouts directly behind existing items on the preview grid so they appear invisible, and forgetting to Save (or Save and Reboot in Configuration) silently discards the entire setup on disconnect.
 - **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") notes that newly enabled OSD elements often stack on top of existing ones on screen, requiring users to drag items to reveal hidden readouts and always click Save. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 
 ### `ROBO-118` — fpv_radio_audible_arm_cue (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT set up an FPV radio profile without mapping an audible "Armed" track via Special Functions to the arm switch position.
 - **WHEN:** Creating a new EdgeTX/RadioMaster model profile before binding and flying an FPV quad.
 - **WHY:** Relying on silent switch positions leaves no immediate auditory warning if you accidentally bump or toggle the arm switch while handling the controller or wearing goggles, risking unexpected prop spin-up.
 - **PROOF:** Alec Searle ("How I Set Up My First FPV Drone (Beginner Guide)") configures Page 10 Special Functions on his RadioMaster Pocket to `Play Track` ("armed") on switch `SA` down so the radio speaks "Armed" whenever the quad arms. ([source](https://www.youtube.com/watch?v=r8WMn2OeP4Q))
-
-### `ROBO-057` — flight_control (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat elevator pitch commands as decoupled from airspeed during manual climb or descent stabilization.
-- **WHEN:** Manually regulating climb or descent rate in fixed-wing flight via elevator and power inputs.
-- **WHY:** Applying up-elevator to climb simultaneously reduces airspeed while throttle changes do not register immediately on indicated airspeed, shifting aircraft response and inducing pilots to command alternating opposing overcorrections.
-- **PROOF:** Aircraft-pilot coupling (porpoising) from up-elevator airspeed loss and delayed airspeed indication in MIL-HDBK-1797A Pilot-induced oscillation. ([source](https://en.wikipedia.org/wiki/Pilot-induced_oscillation))

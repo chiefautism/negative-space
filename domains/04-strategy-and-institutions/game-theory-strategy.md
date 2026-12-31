@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`133` distilled walls · `38` Diamond S3)
+# Game Theory & Mechanism Design (`110` distilled walls · `35` Diamond S3)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `GAME-002` — algorithmic_game_theory (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -112,12 +112,6 @@
 - **WHEN:** When an auctioneer awards high-value spectrum or regulatory licenses on deferred credit terms to special-purpose subsidiary bidders.
 - **WHY:** In Chapter 11 reorganization, the subsidiary debtors can challenge the subsidiary-signed promissory notes as constructive fraudulent transfers under 11 U.S.C. § 548, avoiding nearly the entire auction debt ($894 million of a $954 million obligation) while retaining the auctioned licenses.
 - **PROOF:** In re GWI PCS 1 Inc., 230 F.3d 788 (5th Cir. 2000), affirming a reorganization plan that avoided ~$894M of GWI PCS subsidiaries' $954M FCC spectrum-auction notes under 11 U.S.C. § 548 while debtors retained the 14 licenses. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `GAME-035` — social_choice_theory (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT select choose-one plurality or instant-runoff voting when low spoiler sensitivity in multi-candidate contests is required.
-- **WHEN:** Multi-candidate elections or group rankings where minor third-party alternatives can enter the ballot.
-- **WHY:** While no ranked rule eliminates spoilers entirely, plurality-based procedures like choose-one and instant-runoff voting amplify spoiler vulnerability and trigger outcome flips in scenarios where less sensitive rules do not.
-- **PROOF:** Social choice results following Arrow's impossibility theorem show that spoiler frequency varies dramatically by rule and that plurality-rule methods like choose-one and instant-runoff voting are highly sensitive to spoilers. ([source](https://en.wikipedia.org/wiki/Arrow%27s_impossibility_theorem))
 
 ### `GAME-005` — all_pay_auctions (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not apply standard zero-failure all-pay auction equilibrium strategies when participating agents have a non-zero probability of failing to participate.
@@ -377,61 +371,7 @@
 - **WHY:** Once the employer sees your tax details and catches the interview lie, they gain cause to fire you immediately whenever you displease your boss, forfeiting all the statutory employment protections you would otherwise hold outside at-will regimes.
 - **PROOF:** HN veteran rmc in Salary negotiations for techies (2011): warns that lying about prior pay is exposed by tax details in non-US, non-at-will countries, stripping away statutory job protections and allowing immediate dismissal if you ever displease your boss. ([source](https://news.ycombinator.com/item?id=8908301))
 
-### `GAME-012` — congestion_games (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER deploy an identical deterministic decision rule across symmetric agents competing for a capacity-constrained resource without communication.
-- **WHEN:** Simultaneous binary attendance choices by a fixed population without visibility into others' choices, where utility turns negative above a crowding threshold (e.g., 60% attendance).
-- **WHY:** Any shared deterministic pure strategy is mathematically self-defeating: if it predicts under-capacity, every agent attends and causes overcrowding; if it predicts overcrowding, nobody attends and everyone misses the utility. Only probabilistic mixed strategies sustain equilibrium.
-- **PROOF:** Analysis of the single-stage El Farol Bar problem proves every symmetric deterministic pure strategy fails at the 60% crowding threshold, whereas a unique symmetric mixed-strategy Nash equilibrium exists. ([source](https://en.wikipedia.org/wiki/El_Farol_Bar_problem))
-
-### `GAME-013` — contract_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT make noncontractible, relationship-specific upfront investments before locking down optimal transaction terms (quality, quantity, delivery) with a counterparty.
-- **WHEN:** Incomplete-contract settings where upfront assets must be tailored to a specific partner before exact quality specs, delivery schedules, or quantities can be contracted with certainty.
-- **WHY:** Once the irreversible relationship-specific commitment is made, your outside options drop and the counterparty acquires ex-post bargaining leverage to expropriate the surplus created by your investment.
-- **PROOF:** Incomplete-contract theory establishes that once party A commits to a relationship-specific investment before optimal specifications can be determined, party B gains bargaining power and can 'hold up' party A for the value of that commitment. ([source](https://en.wikipedia.org/wiki/Hold-up_problem))
-
-### `GAME-014` — contract_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expect partners to invest efficiently in relationship-specific cooperation when incomplete contracts leave future transaction terms open to ex-post hold-up.
-- **WHEN:** Joint production or supply relationships requiring pre-transaction relationship-specific investments under uncertain future operational parameters.
-- **WHY:** Because rational investors foresee that a partner can hold them up after commitments are sunk and cannot guarantee a return on their investment, they withhold capital and cooperate below the efficient level.
-- **PROOF:** Hold-up theory proves that parties refrain from optimal cooperation and underinvest in relation-specific capital because they cannot guarantee themselves protection against ex-post hold-up, generating severe economic cost. ([source](https://en.wikipedia.org/wiki/Hold-up_problem))
-
-### `GAME-027` — public_goods_free_riding (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design a collective safeguard or public-good trigger that relies on one uncompensated bystander paying a private cost while non-volunteers capture the full benefit.
-- **WHEN:** Multi-actor situations where a public good is created only if at least one person pays an arbitrary private sacrifice, non-volunteers benefit freely, and inaction harms everyone.
-- **WHY:** Because the sole volunteer receives no differential reward beyond the shared good while paying the full cost, every individual has a greater incentive to freeride than to sacrifice themselves, driving diffusion of responsibility and mutual failure.
-- **PROOF:** The Volunteer's Dilemma (illustrated by neighborhood power-outage reporting) shows that independent bystanders face a dominant incentive to freeride rather than bear the sacrifice, leading to the worst outcome for all if no one volunteers. ([source](https://en.wikipedia.org/wiki/Volunteer%27s_dilemma))
-
-### `GAME-032` — security_studies (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT field weapons or force postures with indistinguishable offensive/defensive signatures during crises when offense holds a tactical advantage over defense.
-- **WHEN:** Geopolitical or military rivalries governed by technologies and geography that favor offensive first strikes and blur offensive versus defensive capabilities.
-- **WHY:** When defensive deployments look identical to offensive preparations and striking first yields a decisive edge, rivals cannot afford to wait for proof of benign intent, maximizing preemptive fear and spiral intensity.
-- **PROOF:** Security dilemma theory explicitly demonstrates that escalation spirals become particularly intense when (1) offensive and defensive weapons are hard to distinguish and (2) offense has the advantage over defense due to technology or geography. ([source](https://en.wikipedia.org/wiki/Security_dilemma))
-
-### `GAME-033` — sequential_auctions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT enter a low opening bid in a second-loser-pays sequential auction assuming short-term marginal profit calculations will keep total bids bounded.
-- **WHEN:** Non-zero-sum sequential bidding contests where the highest bidder wins the prize and the second-highest bidder must also forfeit their bid amount.
-- **WHY:** Once outbid, the runner-up faces a guaranteed sunk loss for nothing versus bidding one small increment higher to pursue a positive net return or smaller loss; this asymmetric margin forces rational step-by-step escalation past the prize's actual value.
-- **PROOF:** Martin Shubik's dollar auction shows that starting at a 5-cent bid for a $1 bill invites 10-cent and 15-cent counterbids, forcing the trailing bidder to bid 20 cents to convert a 10-cent loss into an 80-cent gain, spiraling short-term rational moves into long-run irrational overbidding. ([source](https://en.wikipedia.org/wiki/Dollar_auction))
-
-### `GAME-034` — social_choice_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design or adopt an ordinal ranked-choice voting or group aggregation rule expecting it to eliminate spoiler effects or satisfy independence of irrelevant alternatives.
-- **WHEN:** Group decision-making or elections over three or more alternatives that aggregate individual ordinal preference rankings.
-- **WHY:** By Arrow's impossibility theorem, no ordinal-utility rule satisfies independence of irrelevant alternatives, so the group choice between A and B can flip based on the quality or presence of a third unrelated option C, while majority rule can produce non-transitive self-contradictory cycles.
-- **PROOF:** Kenneth Arrow's impossibility theorem generalizes Condorcet's voting paradox to prove that no ordinal-utility group decision rule—including majoritarian, oligarchic, collective, or consensus rules—can satisfy independence of irrelevant alternatives or eliminate spoilers. ([source](https://en.wikipedia.org/wiki/Arrow%27s_impossibility_theorem))
-
-### `GAME-036` — social_choice_voting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume majority pairwise voting across three or more options yields a transitive group preference or a stable winner.
-- **WHEN:** Group decisions or elections over three or more alternatives aggregated via pairwise majority rule, even when every individual voter holds strictly rational, non-contradictory preferences.
-- **WHY:** Aggregating individually rational rankings via majority rule can produce intransitive Condorcet cycles where every choice is defeated by more than half the electorate in favor of another option, creating self-contradictory outcomes and spoiler effects.
-- **PROOF:** Marquis de Condorcet's voting paradox demonstrates that rock-paper-scissors preference cycles (A > B, B > C, C > A) emerge under majority rule with three or more alternatives even when every individual voter's preferences are rational and transitive. ([source](https://en.wikipedia.org/wiki/Condorcet_paradox))
-
-### `GAME-038` — timing_games (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT enter a war-of-attrition timing contest or all-pay auction treating endurance costs as recoverable or assuming only the winner pays.
-- **WHEN:** Dynamic timing contests or second-price all-pay auctions where competitors wait each other out for a prize of value V while incurring real time-dependent or bid costs.
-- **WHY:** Because every participant pays real accumulated costs from elapsed time (or the loser's bid in an all-pay auction) regardless of outcome, losing yields -b and prolonged contests erode even the winner's net payoff to V - b.
-- **PROOF:** John Maynard Smith's war of attrition model (with ESS solved by Bishop & Cannings) models the contest as a second-price all-pay auction where a player bidding b receives -b if they lose and V - b if they win. ([source](https://en.wikipedia.org/wiki/War_of_attrition_%28game%29))
-
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `GAME-089` — disclosure_cream_skimming (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT mandate public provider performance report cards in heterogeneous-risk services without shielding high-severity cases from selection.
@@ -583,43 +523,7 @@
 - **WHY:** Taking a stated lack of budget at face value cuts off discovery prematurely or triggers needless discounting, when a simple mirror would get the buyer to reveal next-quarter budget availability or ROI thresholds.
 - **PROOF:** Chris Voss & The Black Swan Group ("How To UNFCK Your Sales In 15 Minutes or Less! [part 1]"): shows that mirroring "The budget right now?" unlocks the true story behind the objection—such as budget opening next quarter or being available for the right ROI. ([source](https://www.youtube.com/watch?v=yTF3qQUXiDE))
 
-### `GAME-040` — asymmetric_signaling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy targeted signals or unguarded observable actions in open channels without accounting for unintended signals and third-party reaction costs.
-- **WHEN:** Asymmetric-information environments where actions or signals aimed at a target receiver are observable by unintended third-party audiences.
-- **WHY:** Observable behavior transmits unintended signals to receivers even without deliberate intent to communicate, and targeted signals trigger "reaction costs" whenever unintended observers perceive them and retaliate or respond negatively.
-- **PROOF:** Economic signaling analysis identifies both unintentional signals from observable behavior and "reaction costs" when unintended audiences respond negatively to a signal directed elsewhere. ([source](https://en.wikipedia.org/wiki/Signalling_%28economics%29))
-
-### `GAME-041` — attritional_strategy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT trade irreplaceable veteran forces, key commanders, or finite capital for tactical wins against an adversary with a continuous replenishment pipeline.
-- **WHEN:** Multi-battle attritional campaigns where the victor lacks local recruiting or reinforcement capacity while the opponent can continuously replenish manpower and materiel.
-- **WHY:** Winning engagements at high irreplaceable cost permanently hollows out your operational core and leadership, whereas the opponent absorbs defeats and regenerates fresh capacity, converting cumulative tactical victories into strategic ruin.
-- **PROOF:** In the Pyrrhic War (280–279 BC), Pyrrhus defeated Rome at Heraclea and Asculum but lost most of his army and principal commanders with no replacements available, while Rome refilled its camp 'as from a fountain,' leading Pyrrhus to warn that one more such victory would ruin him. ([source](https://en.wikipedia.org/wiki/Pyrrhic_victory))
-
-### `GAME-042` — institutional_inertia (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER authorize temporary crisis spending, emergency bureaucracies, or provisional scope expansions assuming they can be cleanly rolled back after the emergency ends.
-- **WHEN:** Expanding government budgets, bureaucratic organizations, or corporate scope ostensibly for temporary emergencies such as wars, natural disasters, or economic crises.
-- **WHY:** Like a mechanical ratchet that moves forward easily but locks against reversal, temporary crisis expansions create entrenched bureaucratic layers and organizational interests that resist dismantling, locking in permanent scope, mission, and feature creep.
-- **PROOF:** Peacock and Wiseman (1961) documented public spending ratcheting up after UK crises, and Robert Higgs (1987, Crisis and Leviathan) showed temporary wartime/disaster/crisis bureaucracies resist dismantling afterward. ([source](https://en.wikipedia.org/wiki/Ratchet_effect))
-
-### `GAME-043` — macroeconomic_coordination (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave interdependent firms to make uncoordinated defensive cuts during a demand scare, expecting decentralized rationality to preserve high-output equilibrium.
-- **WHEN:** Multiple-equilibrium economic systems where interdependent firms set prices or employment independently amid expectations shocks or non-fundamental "sunspot" variables.
-- **WHY:** When one firm anticipates a downturn and fires workers, other firms lose demand from those layoffs and rationally fire their own workers in response—turning expectations or sunspot signals into a self-fulfilling prophecy that traps everyone in an underemployment equilibrium.
-- **PROOF:** Economic coordination failure models explain recessions and underemployment equilibria as self-fulfilling layoff spirals across uncoordinated price setters, reversible via focal-point coordination or fiscal policy. ([source](https://en.wikipedia.org/wiki/Coordination_failure_%28economics%29))
-
-### `GAME-044` — moral_hazard_charity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER structure short-term charity or bailout transfers as open-ended unconditional relief without dependency guardrails.
-- **WHEN:** A benevolent donor or institution transferring intended short-term relief to recipients who can choose between investing in self-improvement or relying on aid for survival.
-- **WHY:** Unconditional relief creates a moral hazard in which recipients find it advantageous to rely on ongoing charity rather than improving their condition, trapping both donor and recipient in worse long-term outcomes.
-- **PROOF:** James M. Buchanan (1970, "The 'Social' Efficiency of Education", Mont Pelerin Society) formalized the Samaritan's dilemma as a moral hazard where short-term relief causes recipient dependence and mutual harm. ([source](https://en.wikipedia.org/wiki/Samaritan%27s_dilemma))
-
-### `GAME-045` — principal_agent_compensation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pay bare market-clearing wages when worker effort cannot be reliably measured or incentivized via piece-rate commissions.
-- **WHEN:** Employment relationships where measuring effort quantity or quality is difficult and piece-rate or commission contracts are impossible.
-- **WHY:** At the market-clearing equilibrium wage, losing a job carries minimal financial penalty, stripping the threat of firing of its sting and giving workers a rational incentive to shirk rather than deliver full effort.
-- **PROOF:** Efficiency wage theory establishes that when effort quantity or quality is unobservable and piece rates or commissions are impossible, managers must pay above-market wages to create a sufficient cost of job loss. ([source](https://en.wikipedia.org/wiki/Efficiency_wage))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (31)
+## Tier B — Behavioral, Cognitive & Social Mechanics (24)
 
 ### `GAME-100` — coercive_punishment_sequencing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on randomized or undisclosed single-target punishment to coerce universal compliance across a group of N agents.
@@ -668,18 +572,6 @@
 - **WHEN:** Dealing with aggressive or guarded counterparts in high-stakes business deals or crises where you appear to have little leverage.
 - **WHY:** Rational bargaining and "getting to yes" push counterparts into cornered defensiveness and conceal true deal-breakers, destroying your leverage when a counterpart feels pressured rather than safe to voice "no" and reveal real constraints.
 - **PROOF:** Chris Voss & Foundr ("FBI Negotiator Explains How to Win Any Deal (Without Compromise) [part 1]"): contrasts FBI hostage-tested tactical empathy against rational bargaining models taught in business schools, explaining that chasing "yes" destroys leverage and costs millions while forcing or allowing "no" unlocks real control and hidden information. ([source](https://www.youtube.com/watch?v=awJUQ-ucNP8))
-
-### `GAME-057` — sequential_bargaining (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use backward-induction subgame perfect equilibrium to trigger immediate round-1 defection in finite sequential-exchange negotiations with human counterparts.
-- **WHEN:** Finite alternating-turn sequential games where passing grows a shared pot and further switches yield larger rewards, even though taking now beats letting the opponent take next round.
-- **WHY:** Backward induction predicts immediate round-1 taking as the unique subgame perfect and Nash equilibrium, destroying almost all joint surplus, whereas human players regularly pass early rounds and realize substantially higher payoffs.
-- **PROOF:** Empirical tests of Robert Rosenthal's (1981) Centipede game show relatively few players take the pot on round 1, achieving higher payoffs than predicted by the unique subgame perfect and Nash equilibria. ([source](https://en.wikipedia.org/wiki/Centipede_game))
-
-### `GAME-058` — social_learning_cascades (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER collect sequential, publicly visible binary decisions when later participants can observe prior choices without inspecting the private evidence behind them.
-- **WHEN:** Sequential binary adoption or voting decisions where actors hold private information and observe predecessors' choices but cannot directly observe predecessors' outside information.
-- **WHY:** Unable to inspect the private evidence motivating earlier actors, subsequent decision-makers infer information purely from observed choices and override their own private signals to follow the sequence, locking in uniform collective decisions.
-- **PROOF:** Behavioral economics and network theory models of information cascades establish that sequential binary choices with hidden private signals cause agents to infer from prior actors' choices and converge into cascades. ([source](https://en.wikipedia.org/wiki/Information_cascade))
 
 ### `GAME-055` — negotiation_preparation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not hold yourself back from coming to the negotiation table until you have gathered all information upfront out of fear of being caught off guard.
@@ -776,33 +668,3 @@
 - **WHEN:** When positioning yourself on a resume or during compensation and value-framing discussions, especially when transitioning from academia to industry.
 - **WHY:** Business decision-makers dismiss small absolute sums like a $7,000 scholarship as minor in commercial terms; leading with relative selectivity (such as two best out of 10,000 graduate students or only 0.05% of applicants) immediately proves top-1% caliber and raises callbacks.
 - **PROOF:** HN veteran SatvikBeri in patio11's Salary Negotiation thread: recounts a friend whose $7,000 graduate grant looked minor until she led on line one with 'only 0.05% of applicants got the grant' (two out of 10,000), driving significantly more callbacks. ([source](https://news.ycombinator.com/item?id=3501366))
-
-### `GAME-048` — collective_action (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave free-riders unaddressed in a group of naturally cooperative contributors assuming prosocial norms alone will sustain contribution.
-- **WHEN:** Collective-action groups or shared-resource communities composed primarily of prosocial, naturally cooperative participants.
-- **WHY:** Unchecked free-riding demonstrates to cooperative members that others are extracting benefits without paying costs, triggering a collapse of prosocial reciprocity that degrades overall group cooperation.
-- **PROOF:** Social-science evidence in free-rider research shows that even though people tend to be prosocial and cooperative by nature, the presence of free-riders causes cooperation to deteriorate and perpetuates free-riding. ([source](https://en.wikipedia.org/wiki/Free-rider_problem))
-
-### `GAME-051` — conflict_bargaining (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT taunt an adversary or escalate the reputational shame of backing down during a collision-course standoff.
-- **WHEN:** Two-player Chicken / Hawk-Dove conflicts where mutual refusal to yield causes catastrophic loss (such as a head-on crash or mutual destruction) and yielding carries reputational stigma.
-- **WHY:** Taunting raises the opponent's perceived social cost and shame of capitulating, making it harder for them to swerve out of pride and increasing the likelihood that neither side yields until both crash.
-- **PROOF:** The Chicken / Hawk-Dove game-theoretic model identifies that while conflict is only avoided when one player yields, players taunt each other to raise the shame of looking like a 'chicken,' driving pride-based refusal to yield toward the worst mutual outcome. ([source](https://en.wikipedia.org/wiki/Chicken_%28game%29))
-
-### `GAME-053` — fairness_and_ultimatums (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER propose a maximally lopsided take-it-or-leave-it split assuming a counterparty will accept any tiny positive sum over zero, even in a strictly one-shot deal.
-- **WHEN:** Two-player division of a sum where the responder holds binary accept/reject veto power and rejection leaves both players with nothing, including one-shot interactions.
-- **WHY:** Because humans evolved in societies that interact repeatedly, responders implicitly bring fairness norms and repeated-interaction consequences into one-shot encounters, rejecting insulting splits and destroying the entire pot for both sides.
-- **PROOF:** Experimental economics tests of John Harsanyi's (1961) Ultimatum game demonstrate that responders reject unfair one-shot offers at zero payout to both players rather than accepting meager gains. ([source](https://en.wikipedia.org/wiki/Ultimatum_game))
-
-### `GAME-059` — tacit_coordination (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on a tacit focal point (Schelling point) as a universal or guaranteed coordination mechanism across differing times, locations, or populations.
-- **WHEN:** No-communication coordination games where actors rely on environmental salience to converge on one equilibrium among many (such as choosing a meeting spot and time in a city).
-- **WHY:** Because salience is context-dependent rather than fixed, a landmark or default option that seems obvious to one cohort at a given time and place may not stand out to counterparties with different priors, causing coordination failure.
-- **PROOF:** Thomas Schelling's The Strategy of Conflict (1960) establishes that a focal point's conspicuousness depends on time, place, and the people themselves, making it an indefinite solution rather than a guaranteed equilibrium. ([source](https://en.wikipedia.org/wiki/Focal_point_%28game_theory%29))
-
-### `GAME-060` — unilateral_allocation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT model unilateral allocation decisions solely on narrow self-interested profit maximization, even when the counterparty is completely passive and lacks veto power.
-- **WHEN:** Unilateral distribution of an endowment where the allocator has complete action space from zero to full transfer and the recipient has zero influence over the outcome.
-- **WHY:** Social norms and internalized fairness preferences still govern allocator behavior even without formal retaliation or veto power, causing non-zero transfers that falsify models built solely on narrow self-interest.
-- **PROOF:** In Dictator Game experiments (a derivative of the Ultimatum Game with a passive recipient), most dictators choose to send money rather than keeping the entire endowment. ([source](https://en.wikipedia.org/wiki/Dictator_game))

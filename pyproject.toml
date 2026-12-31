@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "negative-space"
-version = "1.0.0"
-description = "Distilled, high-surprisal, non-formal negative constraints across 85 domains + deterministic CLI oracle routing, SQLite FTS5 cage compiler, MCP server & Adversarial Prosecutor loop."
+version = "2.0.0"
+description = "100% primary-blood, high-surprisal, non-formal negative constraints across 85 domains + diamond.jsonl concentrate, deterministic CLI oracle routing, SQLite FTS5 & MCP server."
 readme = "README.md"
 license = {text = "CC0-1.0"}
 requires-python = ">=3.10"

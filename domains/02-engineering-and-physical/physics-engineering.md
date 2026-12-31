@@ -1,9 +1,9 @@
-# Physics & Hard Engineering (`57` distilled walls · `18` Diamond S3)
+# Physics & Hard Engineering (`66` distilled walls · `20` Diamond S3)
 
 > Aerospace, civil, structural, nuclear, thermal & control-system disasters  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
 
 ### `PHYS-009` — geotechnical_computational_mechanics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT use standalone FEM to model post-failure slope runout, and do NOT use standalone MPM to model slope failure initiation.
@@ -94,6 +94,18 @@
 - **WHEN:** Planning mixed-gas switches in saturation habitats, deep trimix decompression stops, or chamber atmospheres without changing depth
 - **WHY:** Counter-current inert gas transport across inner-ear labyrinth membranes or lipid tissues causes transient local partial-pressure sum to exceed ambient pressure, nucleating debilitating gas bubbles at constant depth.
 - **PROOF:** NOAA diving standards and UHMS/USN documentation establish that helium diffuses ~2.5-2.65x faster than nitrogen while nitrogen is far more lipid-soluble; unbuffered switches spike tissue supersaturation via isobaric counterdiffusion, causing vestibular DCS unless bounded by NOAA's Rule of Fifths. ([source](https://www.omao.noaa.gov/sites/default/files/2025-06/2025%20NDSSM%20NOAA%20Diving%20Standards%20and%20Safety%20Manual%20.pdf))
+
+### `PHYS-106` — vbd_cloth_soft_body_dynamics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume cloth or soft bodies with VBD self-contact enabled obey physical free-fall or high-speed kinematics without checking the solver's per-step reach velocity cap.
+- **WHEN:** Simulating dropping, snapping, or high-speed manipulation of cloth or soft solids in Vertex Block Descent (VBD) with self-contact active.
+- **WHY:** VBD self-contact limits per-step travel to 0.85*(margin + gap)/step, silently clamping motion (e.g. to 3 m/s, or even lower on fine meshes where 0.75 * median_edge_length binds), while outer control dt values above 1.25 ms leave the internal cloth physics step unchanged.
+- **PROOF:** alloy docs/known_gaps/vbd-self-contact-speed-cap.md: a 0.3 m sheet dropped from 1.6 m caps at 3.00 m/s instead of 3.68-3.92 m/s free fall across Scene dt 10/1.25/0.625 ms unless step < 0.85*h/3 m/s or self_contact=False. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/vbd-self-contact-speed-cap.md))
+
+### `PHYS-108` — vbd_rigid_body_integration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply significant torques or rely on sustained rolling/spinning kinematics for rigid bodies stepped on stock SolverVBD using first-order quaternion inertial targets.
+- **WHEN:** Stepping spinning, rolling, or torque-loaded thin rigid bodies (such as cables or capsules with small axial inertia) on stock SolverVBD rather than exp-map or MuJoCo routes.
+- **WHY:** The first-order Cayley-like target normalize(q + dt/2 * omega * q) maps requested rotation x = dt^2*tau/I to 2*atan(x/2) (under-rotating and wrapping light bodies) and bleeds (omega*dt)^2 / 12 of rotational energy every step regardless of contact stiffness or friction.
+- **PROOF:** alloy docs/known_gaps/vbd-rigid-first-order-rotation.md: a 12-segment rod twisted only 0.51 and 0.21 of TL/(GJ) at 0.01/0.03 Nm, and rolling down a 20 deg incline lost 15% energy (0.830 expected accel) independently of contact stiffness or damping. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/vbd-rigid-first-order-rotation.md))
 
 ### `PHYS-103` — capacitor_dielectric_absorption (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER remove a temporary short-circuiting strap from a high-voltage capacitor bank after reading 0 V and treat the terminals as permanently de-energized without leaving a physical shorting bar clamped
@@ -239,6 +251,48 @@
 - **WHY:** Low-ESR capacitor banks discharge tens of joules in microseconds regardless of upstream supply current limits, delivering peak currents capable of inducing ventricular fibrillation and severe arc-blast burns even from compact benchtop supplies.
 - **PROOF:** DOE-HDBK-1092 and Fermilab FESHM 9110 standards establishing that >50 V capacitor banks storing >=10 J constitute a shock hazard and >=50 J constitute a lethal electrocution hazard requiring engineered shorting switches and fastened conductors. ([source](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1092-2013.pdf))
 
+### `PHYS-107` — vbd_collision_detection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on default fixed per-element VBD self-contact buffers in dense multi-layer cloth folds or large-reach scenes without monitoring collision-count overflow.
+- **WHEN:** Simulating layered cloth, tight folds, or deformable contact pairs using Newton VBD fixed particle_vertex_contact_buffer_size (32) and particle_edge_contact_buffer_size (64) allocations.
+- **WHY:** Fixed per-vertex and per-edge contact buffers count all candidate pairs but silently drop every pair past capacity; dropped pairs are never resolved, allowing surfaces to pass straight through each other while basic check() calls can still report ok.
+- **PROOF:** alloy docs/known_gaps/vbd-self-contact-buffer-overflow.md: with 7.35 mm reach on a skin/fat pad, 1,890 vertices (up to 85/32) and 4,527 edges (up to 151/64) overflowed fixed buffers, letting skin penetrate 1.02 mm into fat. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/vbd-self-contact-buffer-overflow.md))
+
+### `PHYS-110` — multiphase_sph_mpm_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume SPH liquids and MPM granular powders or pastes wet, percolate, dissolve, or experience capillary adhesion and Terzaghi effective stress relief in coupled multi-material scenes.
+- **WHEN:** Co-simulating liquids (SPH) alongside powders, batters, or pastes (MPM) in mixing, pouring, or cooking tasks.
+- **WHY:** The SPH-MPM coupler models the paste strictly as an impermeable moving surface wall with wall viscosity off by default; fluid never enters inter-particle pores, carries full hydrostatic pressure against dry grains, and exerts pressure without skin drag.
+- **PROOF:** alloy docs/known_gaps/sph-mpm-mixing.md: Archimedes buoyancy and hydrostatic column weight hold within 0.65-5%, yet flour in milk behaves as dry impervious grains with zero wetting, contact angle, or default wall skin friction. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/sph-mpm-mixing.md))
+
+### `PHYS-111` — soft_body_impact_dissipation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on contact-record damping or material-card restitution to control the bounce of rigid bodies impacting VBD tetrahedral soft solids.
+- **WHEN:** Dropping rigid objects or tools onto VBD tetrahedral foam, silicone, or tissue pads where rebound height affects grasp or placement dynamics.
+- **WHY:** VBD tetrahedral elasticity lacks bulk volumetric material damping, so impact strain energy is stored elastically and returned almost intact as rebound; contact-record damping only acts across a thin surface layer and leaves restitution unchanged across 0.2x-3x scaling.
+- **PROOF:** alloy docs/known_gaps/soft-solid-bounce.md: dropping a 0.515 kg wood platen 1 mm onto a silicone pad (card restitution 0.2) rebounded at e = 0.89 (x1 damping), 0.88 (x0.2), and 0.88 (x3). ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/soft-solid-bounce.md))
+
+### `PHYS-112` — vertex_contact_discretization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place a tetrahedral soft solid flush at z=0 on a support or rest rigid objects smaller than the mesh vertex spacing onto coarse soft-solid meshes without lifting by one particle radius.
+- **WHEN:** Initializing or dropping small rigid objects onto coarse VBD soft solids whose contact geometry uses one sphere per surface vertex (r = 1/5 shortest edge).
+- **WHY:** A flush pad starts with its bottom vertex spheres embedded one radius r into the ground, causing violent initial ejection, while small rigid objects fall between adjacent surface vertices and concentrate their entire weight onto one vertex sphere until penetration exceeds health's r limit.
+- **PROOF:** alloy docs/known_gaps/soft-small-body-rests-on-one-particle.md (ab_drop4 probe): a flush silicone pad launched 3.6 cm upward within 0.09 s, and an 80 g 27 mm steel ball sank 3.36 mm into a single 2.5 mm radius vertex particle, triggering PEN_FAIL. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/soft-small-body-rests-on-one-particle.md))
+
+### `PHYS-114` — thin_rod_torsional_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on either rigid-chain rods or backward-Euler Cosserat VBD rods to capture real high-frequency torsional ringing dynamics in thin cables.
+- **WHEN:** Simulating dynamic snap-back, whipping, or release of twisted thin wires and cables where transient torsional frequency matters rather than just static T*L/(G*J) equilibrium.
+- **WHY:** Rigid-chain twist DOFs require huge stability armatures (~2,000x the link's physical axial inertia) that artificially inflate torsional inertia, whereas backward Euler integration in VBD Cosserat rods introduces heavy numerical damping across production step sizes.
+- **PROOF:** alloy docs/known_gaps/rod-twist-dynamics.md: a 2 mm radius rod twisted 0.5 rad (486 Hz first mode) rang 2.58x too slowly on chain even at 25 us steps due to 1,923x stability armature, while VBD backward Euler damped the mode out in ~2 steps at 1.25 ms. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-twist-dynamics.md))
+
+### `PHYS-116` — elastoplastic_rod_mechanics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER load an elastic-perfectly-plastic J2 wire close to its fully plastic moment M_p under explicit rest-shape updates and expect rapid convergence or sub-percent curvature accuracy.
+- **WHEN:** Simulating bending or forming of yielding metal wires above ~0.9*M_p using explicit per-step rest-shape updates with low or zero strain hardening.
+- **WHY:** Explicit rest updates contract by (1 - k_t / k), so as tangent stiffness k_t -> 0 near M_p settling stalls asymptotically, and the flat moment-curvature slope (dM/dkappa -> 0) magnifies tiny 0.35% fibre-section moment errors into multi-percent curvature errors.
+- **PROOF:** alloy docs/known_gaps/rod-plastic-near-full-yield.md (test_rod_plastic.py rig): at 1.65*M_y (0.97*M_p), a copper-like wire had -17% curvature error after 0.4 s hold and still +1.9% (+3.2% residual) after 1.6 s, despite 0.35% moment fidelity. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-plastic-near-full-yield.md))
+
+### `PHYS-117` — cross_solver_collision_geometry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER drop thin elastic rods or wires onto coarse tetrahedral soft bodies without verifying that wire diameter plus twice vertex sphere radius exceeds the soft mesh surface spacing.
+- **WHEN:** Simulating sutures, wires, or thin cables resting on or pressed into coarse vertex-contact soft solids (soft_vbd).
+- **WHY:** Because soft solids collide strictly via spherical particles centered at surface mesh vertices with no triangle-face collision primitive, any rod thinner than the inter-sphere gap slips right through undetected without triggering penetration warnings.
+- **PROOF:** alloy docs/known_gaps/rod-on-soft-body-falls-through.md: a 1.5 mm radius copper wire dropped onto a silicone pad (12.5 mm vertex spacing, 2.5 mm vertex radius) left a 4.5 mm collision-free gap and fell straight through to the floor at 0.15 s with sim.check()['ok'] == True. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-on-soft-body-falls-through.md))
+
 ### `PHYS-086` — truss_bridge_connections (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT dismiss visible bowing or out-of-plane distortion in truss gusset plates as benign fabrication variance
 - **WHEN:** Conducting routine fracture-critical steel truss bridge inspections and reviewing historical inspection photos
@@ -257,25 +311,7 @@
 - **WHY:** Failed steering diodes, auxiliary control transformers, or trapped inductive ring-down transients isolate sections of the discharge bus from the main crowbar or ground hook, energizing disconnected leads when technicians shift harnesses.
 - **PROOF:** Fermilab operational shock reports (including accelerator division chassis incidents and OSTI pulsed-power analyses) showing unsequenced maintenance on crowbar/diode paths and inductive loads leaves full DC or transient ring-down voltages on supposedly isolated cable ends. ([source](https://lss.fnal.gov/archive/2025/conf/fermilab-conf-25-0060-esh.pdf))
 
-### `PHYS-001` — aerospace_avionics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave dead legacy flight-software routines active on a new launch vehicle when its trajectory exceeds the predecessor's kinematic bounds without integer-overflow protection.
-- **WHEN:** Reusing inertial reference platform software from an earlier rocket (Ariane 4) on a launch vehicle (Ariane 5) with higher early-ascent horizontal velocity values.
-- **WHY:** Higher horizontal velocity drives the legacy alignment calculation (Horizontal Bias, BH) past its integer representation limit; lacking overflow protection, unneeded code throws a runtime arithmetic exception in flight.
-- **PROOF:** Ariane 5 Flight 501 (V88, 4 June 1996) executed dead Ariane 4 inertial alignment code calculating Horizontal Bias (BH); higher Ariane 5 horizontal velocity caused an unprotected integer overflow 37 seconds after launch, leading to a >US$370M loss. ([source](https://en.wikipedia.org/wiki/Ariane_flight_V88))
-
-### `PHYS-002` — aerospace_avionics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER configure an exception handler on a non-essential or alignment routine to halt the entire primary inertial navigation system during powered flight.
-- **WHEN:** Real-time guidance execution during powered atmospheric ascent under high aerodynamic loads.
-- **WHY:** Shutting down the whole inertial navigation system removes valid attitude and trajectory state; the launch vehicle immediately veers off its flight path, breaks apart under aerodynamic forces, and triggers automated flight termination.
-- **PROOF:** On Ariane flight V88 (4 June 1996), an unhandled/inappropriately handled overflow exception halted the otherwise unaffected inertial navigation system, causing the rocket to veer off course 37 seconds post-launch, disintegrate under aerodynamic forces, and self-destruct with the four Cluster satellites. ([source](https://en.wikipedia.org/wiki/Ariane_flight_V88))
-
-### `PHYS-020` — structural_aerodynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT keep a long-span suspension bridge in service relying solely on retrofit damping measures when wind induces persistent vertical deck oscillation from construction onward.
-- **WHEN:** Long-span suspension bridges (third-longest main span class) exposed to moderate steady winds (~40 mph / 64 km/h) after exhibiting vertical deck galloping.
-- **WHY:** Surface damping retrofits fail to eliminate the underlying aeroelastic instability; steady wind feeds energy into an alternating twisting (torsional) oscillation whose amplitude grows until the deck structurally tears apart.
-- **PROOF:** The 1940 Tacoma Narrows Bridge ("Galloping Gertie") exhibited vertical wind-driven motion from deck construction onward that persisted despite several damping measures, before collapsing on November 7, 1940 in 40 mph (64 km/h) winds. ([source](https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_%281940%29))
-
-## Tier A — Empirical Failure Modes & Postmortems (12)
+## Tier A — Empirical Failure Modes & Postmortems (15)
 
 ### `PHYS-070` — alternator_isolation_switch_load_dump (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER shut down an operating machine using the battery isolation switch while the alternator field winding remains energized.
@@ -300,6 +336,30 @@
 - **WHEN:** When operating or wiring power-train transmission ECUs without proactive surge isolation, where faults are only investigated after failure.
 - **WHY:** A shorting sensor power surge overloads the transmission ECU rail, blowing fuses and inflicting permanent electrical damage on the ECU and connected components before fault detection occurs.
 - **PROOF:** fmea_dataset_filled.csv entry #17 (Power Train / Transmission / Electronic control unit (ECU), Severity 4, Detection 4, RPN 32): shorting of a sensor power surge overloads the ECU, causing blown fuses or permanent ECU/component damage. ([source](https://github.com/nlp-tlp/Paper_Archive_Hybrid_RAG_FMEA/blob/main/data/dataset/fmea_dataset_filled.csv))
+
+### `PHYS-109` — surface_film_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expect rigid robot links, cloth, soft bodies, or MPM pastes to displace, float on, or be wetted by a height-field surface film unless explicitly registered as film tools or charts.
+- **WHEN:** Mixing a chart-based SurfaceFlow height-field film with undeclared colliding bodies, robot grippers, cloth, or particle solvers in the same scene.
+- **WHY:** A height-field surface film only queries geometry declared via Applicator, lumped films, or sph=True drops; all other solvers lack contact queries against the chart, so objects pass straight through without buoyancy or absorption while the film's mass ledger reports exact conservation.
+- **PROOF:** alloy docs/known_gaps/surface-film-one-way.md (material-combination matrix finding F3): a block, cloth, paper, sponge, paste, or pusher landed onto 1 mm of water as if bare plate (to 0.1 mm), leaving every film cell depth unchanged. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/surface-film-one-way.md))
+
+### `PHYS-113` — multi_solver_scene_composition (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER combine uncoupled cross-solver material pairs (such as MPM sand/paste with fabric cloth, soft bodies, or clamped elastic rods) or spawn liquids inside deformable containers or pastes.
+- **WHEN:** Composing hybrid robotic manipulation scenes mixing MPM grains/pastes, VBD cloth/soft solids, paper/foil sheets, clamped cables, and SPH liquids.
+- **WHY:** Distinct continuum and discrete solvers without implemented contact-exchange couplers cannot trade collision impulses—meaning objects would tunnel completely through each other or treat a second liquid on MPM as an impenetrable solid wall.
+- **PROOF:** alloy docs/known_gaps/scene-pairs-not-built.md: alloy.build rejects these pairs with UnsupportedPairError even when spatially separated, or objects fall through one another if unguarded (e.g., fabric cloth over paper/foil sheets). ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/scene-pairs-not-built.md))
+
+### `PHYS-115` — elastic_rod_self_contact (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT discretize elastic rods that undergo tight bends, hairpins, or coils with segment lengths larger than the rod's own diameter.
+- **WHEN:** Routing or coiling elastic cables (rod_vbd) into tight U-turns, knots, or hairpins where non-neighboring segments compress together.
+- **WHY:** Straight segments longer than the fold radius cannot articulate smoothly around a tight hairpin and instead bridge across it into overlap, compounded by weaker Jacobi self-contact iterations that hold the opposing segment fixed per pass.
+- **PROOF:** alloy docs/known_gaps/rod-self-contact-segment-length.md: a 6 mm diameter USB cable in a hairpin failed sim.check() at 0.55 s with 5.7 mm penetration and ENERGY_JUMP at 8.7 mm segments (1.45 diameters), whereas 4.3 mm segments (0.72 diameters) held cleanly. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-self-contact-segment-length.md))
+
+### `PHYS-118` — cross_solver_rod_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT cross a MuJoCo rigid-chain rod over a VBD elastic rod and expect resting contact without significant interpenetration or PEN_FAIL freezes.
+- **WHEN:** Simulating scenes containing multiple cables routed on different solvers (chain vs rod_vbd) that physically rest on or cross one another.
+- **WHY:** Cross-solver rod contacts are mediated by an external coupler softer than either solver's native contact enforcement; reducing dt does not mitigate the sink depth, so thin underlying wires exceed the half-radius PEN_FAIL threshold.
+- **PROOF:** alloy docs/known_gaps/rod-chain-on-elastic-rod-sinks.md: a 4 mm chain rod resting across a 1.5 mm clamped VBD copper wire sank 1.5 mm (100% radius) at both dt=0.01 and 0.005 s, latching PEN_FAIL at 0.285 s; across a 3 mm wire it sank 2.5 mm (84% radius). ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-chain-on-elastic-rod-sinks.md))
 
 ### `PHYS-040` — articulation_driveline_slip_joint_lubrication (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely solely on visual inspection at 125-hour service intervals without actively re-lubricating articulation driveline slip joints and universal joints.
@@ -342,9 +402,3 @@
 - **WHEN:** Conducting forensic chemical and electrochemical diagnostics on post-tensioned bridge ducts
 - **WHY:** Free sulfates and altered pore-water pH inside moist, unhydrated chalky grout pockets depassivate high-strength steel strands even at negligible chloride levels, causing false-negative inspection clearances when only chlorides and air voids are checked.
 - **PROOF:** FHWA & peer-reviewed PT tendon forensics (Ringling Causeway / Niles Channel): segregated grout pore-water analyses revealed dangerously high free-sulfate concentrations and half-cell potentials below -300 mV CSE despite low total chlorides and full duct fill. ([source](https://www.mdpi.com/2673-7108/3/4/29))
-
-### `PHYS-024` — aerospace_tps_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat prior non-fatal launches with external-tank insulating foam shedding as acceptable safety margin to continue flying without eliminating debris strikes on fragile thermal protection tiles.
-- **WHEN:** Reusable orbital launch systems with foam-insulated cryogenic external tanks mounted adjacent to wing thermal protection system (TPS) tiles across multi-flight programs.
-- **WHY:** Survival of prior minor or near-catastrophic debris hits reflects statistical luck in strike mass and location rather than structural tolerance; continuing operations without eliminating shedding eventually produces a strike energetic enough to breach the heat shield.
-- **PROOF:** Prior Space Shuttle missions experienced external-tank foam shedding causing minor to near-catastrophic damage, normalizing the risk until a foam strike on Space Shuttle Columbia (STS-107) breached left-wing thermal protection tiles and killed all seven astronauts on February 1, 2003. ([source](https://en.wikipedia.org/wiki/Space_Shuttle_Columbia_disaster))

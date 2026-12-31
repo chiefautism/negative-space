@@ -1,9 +1,9 @@
-# Electrical Engineering & Thermal (`93` distilled walls · `17` Diamond S3)
+# Electrical Engineering & Thermal (`80` distilled walls · `14` Diamond S3)
 
 > Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
 
 ### `EE-006` — emi_shielding_usb (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT isolate a USB connector shield or couple it to shield/logic ground through a resistor or capacitor simply to block ground loops in standard USB hardware.
@@ -76,24 +76,6 @@
 - **WHEN:** Setting BMS thermal trip limits and safety margins for battery packs exposed to repeated cold fast-charging
 - **WHY:** Plated metallic lithium is far more reactive than intercalated LiC6; it slashes the activation energy threshold for exothermic reaction with organic carbonate electrolyte right as SEI breakdown starts around 80-120 C, well before separator melt.
 - **PROOF:** Calorimetry and thermal-runaway studies (ResearchGate / Nature portfolio literature) show plated metallic lithium reacts violently with organic liquid electrolyte upon SEI decomposition (80-120 C), dramatically lowering thermal runaway activation energy compared to unplated cells (researchgate.net). ([source](https://www.researchgate.net/publication/337371091_Thermal_Runaway_Triggered_by_Plated_Lithium_on_the_Anode_after_Fast_Charging))
-
-### `EE-026` — materials_corrosion_mechanics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on bright, uncorroded surface appearance to rule out structural failure in tensile-stressed metal alloys exposed to chemically specific environments, especially at elevated temperatures.
-- **WHEN:** Normally ductile alloys carrying tensile stress in chemical process or service environments containing trace alloy-specific active agents, particularly at elevated temperature.
-- **WHY:** Stress corrosion cracking attacks selectively along stress paths with minimal uniform surface corrosion, hiding dense networks of rapidly propagating microscopic cracks beneath a shiny surface until sudden brittle rupture occurs.
-- **PROOF:** "The chemical environment that causes SCC for a given alloy is often one which is only mildly corrosive to the metal. Hence, metal parts with severe SCC can appear bright and shiny, while being filled with microscopic cracks... only very small concentrations of certain highly active chemicals are needed to produce catastrophic cracking" ([source](https://en.wikipedia.org/wiki/Stress_corrosion_cracking))
-
-### `EE-028` — materials_fatigue_testing (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT predict variable-amplitude fatigue crack-growth life solely from constant-amplitude long-crack coupon averages when short cracks or underloads occur.
-- **WHEN:** When projecting component crack-growth lifetime from constant-amplitude coupon fatigue data under variable service load spectra.
-- **WHY:** Short cracks and intermittent underload cycles accelerate crack propagation significantly faster than constant-amplitude long-crack averages predict, yielding non-conservative lifetime estimates and premature fracture.
-- **PROOF:** Wikipedia Fatigue explicitly warns that crack-growth rates differ significantly from constant-amplitude coupon test averages due to 'the increased rate of crack growth associated with short cracks or after the application of an underload.' ([source](https://en.wikipedia.org/wiki/Fatigue_%28material%29))
-
-### `EE-047` — power_grid_protection (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attempt repeated re-energization of a tripped high-voltage AC tie-line once a large phase angle difference has developed across the open circuit.
-- **WHEN:** Immediately after a major AC transmission corridor trips off-line while power continues flowing through longer/higher-impedance parallel paths.
-- **WHY:** Diverted current across parallel corridors creates an angular phase separation across the open breaker; closing onto a large phase difference is physically impossible/blocked, so futile re-close attempts waste irrecoverable minutes before parallel lines cascade-trip.
-- **PROOF:** Wikipedia 2003 Italy blackout documents that the Swiss operator repeatedly tried to re-energize the 400 kV Lukmanier line, 'which was impossible because a large phase difference had developed across the line,' burning 10 minutes of the 15-minute parallel-line overload grace period. ([source](https://en.wikipedia.org/wiki/2003_Italy_blackout))
 
 ### `EE-007` — esd_ground_loops (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT hard-ground a shielded cable (USB, Ethernet) to earth/circuit ground at both ends when one end is floating (e.g., battery laptop) and the other is mains-earth-referenced.
@@ -382,66 +364,6 @@
 - **WHEN:** Immediately after an overcurrent or dead-short fault trips a parallel BMS-protected LiFePO4 battery bank.
 - **WHY:** Electronic BMS overcurrent protection interrupts the fault faster than thermal breakers, dropping bus voltage below 1 V, then automatically resets and re-energizes the bank after a few seconds—creating an unexpected live-bus re-arc and electrocution hazard.
 - **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") dead-shorted an 88 kWh bank, measured below 1 V after BMS shutdown, and observed the batteries beep, auto-reset, and restore bus voltage a few seconds later. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
-
-### `EE-004` — digital_signal_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow parasitic oscillation to occur on logic transitions in digital circuits driving edge-sensitive downstream stages.
-- **WHEN:** Digital logic gates undergoing switching transitions while driving counters or other edge-triggered sequential stages.
-- **WHY:** Self-sustaining oscillation superimposed on a logic transition crosses switching thresholds repeatedly, causing downstream edge-sensitive logic such as counters to register multiple spurious clock/trigger pulses instead of one transition.
-- **PROOF:** "In digital circuits, parasitic oscillations may only occur on particular logic transitions and may result in erratic operation of subsequent stages; for example, a counter stage may see many spurious pulses and count erratically." ([source](https://en.wikipedia.org/wiki/Parasitic_oscillation))
-
-### `EE-005` — electromagnetics_power_transmission (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use thick solid conductors sized solely by DC cross-section for high-frequency AC, RF, or long-distance AC power transmission instead of litz wire, tubular conductors, or HVDC.
-- **WHEN:** High-frequency AC/RF windings and transmission lines, or large-diameter 50–60 Hz AC power conductors.
-- **WHY:** Changing magnetic fields induce opposing eddy currents that push current exponentially to the outer skin depth, leaving the conductor core carrying negligible current and sharply increasing effective AC resistance and copper loss/weight.
-- **PROOF:** "It is caused by opposing eddy currents induced by the changing magnetic field resulting from the alternating current... Skin effect reduces the effective cross-section of the conductor and thus increases its effective resistance. At 60 Hz in copper, skin depth is about 8.5 mm. At high frequencies, skin depth becomes much smaller." ([source](https://en.wikipedia.org/wiki/Skin_effect))
-
-### `EE-022` — ic_reliability_cmos (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow voltage on an input or output pin of a CMOS/MOSFET digital IC to exceed a supply rail by more than one diode drop (including from ESD or voltage spikes).
-- **WHEN:** Digital ICs built with complementary PMOS/NMOS output drivers exposed to I/O overvoltage spikes, rail transients, or ESD.
-- **WHY:** Exceeding the rail by >1 diode drop forward-biases the parasitic PNPN thyristor formed by adjacent PMOS and NMOS structures, locking both parasitic transistors into mutual saturation as a low-impedance rail-to-rail short that persists until power-down or overcurrent destruction.
-- **PROOF:** "A common cause of latch-up is a positive or negative voltage spike on an input or output pin of a digital chip that exceeds the rail voltage by more than a diode drop... triggering a parasitic structure... equivalent to a thyristor (or SCR), a PNPN structure... They both keep each other in saturation... until a power-down." ([source](https://en.wikipedia.org/wiki/Latch-up))
-
-### `EE-025` — manufacturing_stress_relief (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave un-annealed cold-working residual stresses or high crevice stress concentrations in metal alloys intended for mildly corrosive service environments.
-- **WHEN:** Cold-worked, tightly assembled, or crevice-loaded alloy hardware exposed to chemical process environments.
-- **WHY:** Locked-in fabrication or assembly tensile stress supplies the mechanical driving force needed for trace corrosive species to nucleate and propagate stress-corrosion cracks prematurely without external overload.
-- **PROOF:** "The stresses can be the result of the crevice loads due to stress concentration, or can be caused by the type of assembly or residual stresses from fabrication (e.g. cold working); the residual stresses can be relieved by annealing or other surface treatments." ([source](https://en.wikipedia.org/wiki/Stress_corrosion_cracking))
-
-### `EE-031` — metallurgy_structural_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT subject stressed high-strength steels (or Fe, Ni, Ti, Co, or Pd alloys) near room temperature (< 150 °C) to atomic hydrogen sources such as acid pickling, aqueous corrosion, or cathodic protection.
-- **WHEN:** High-strength steel or susceptible alloy parts under applied or residual tensile stress at low strain rates around ambient temperature.
-- **WHY:** Small atomic hydrogen rapidly permeates the metal lattice and lowers the critical stress required for crack initiation and propagation, causing sudden brittle fracture well below normal ductile limits.
-- **PROOF:** "Hydrogen embrittlement is maximised at around room temperature in steels, and most metals are relatively immune to hydrogen embrittlement at temperatures above 150 °C. Hydrogen embrittlement requires the presence of both atomic ('diffusible') hydrogen and a mechanical stress to induce crack growth... higher-strength steels are more susceptible" ([source](https://en.wikipedia.org/wiki/Hydrogen_embrittlement))
-
-### `EE-046` — power_grid_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT delay requesting import/load reduction while parallel transmission corridors carry redistributed overload current inside a short stability window.
-- **WHEN:** Following an automatic N-1 trip of a heavily loaded cross-border or regional high-voltage AC tie-line (e.g., 400 kV).
-- **WHY:** Power diverted onto parallel interconnect paths can exceed their continuous rating with only a brief thermal/stability grace period (~15 minutes); spending minutes troubleshooting before shedding load leaves insufficient time to execute demand cuts, triggering cascading trips and total grid collapse.
-- **PROOF:** In the 2003 Italy blackout, after the 400 kV Lukmanier line tripped, redistributed current overloaded parallel French lines that could hold stably for ~15 min; waiting 10 min before requesting GRTN load reduction (which took another 10 min) exceeded the window and blacked out 56 million people across Italy for 12 hours. ([source](https://en.wikipedia.org/wiki/2003_Italy_blackout))
-
-### `EE-049` — power_protection_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT select fuses or circuit breakers solely from steady-state full-load current ratings for AC motors, transformers, or power converters with input capacitance.
-- **WHEN:** Switch-on energization of inductive machines, transformers, or capacitive-input power supplies.
-- **WHY:** Initial magnetizing or capacitor-charging surge currents exceed steady-state current by multiple times for several cycles, causing fast steady-state-sized protection to nuisance-trip on normal startup if inrush tolerance is ignored.
-- **PROOF:** "Alternating-current electric motors and transformers may draw several times their normal full-load current when first energized, for a few cycles... Power converters also often have inrush currents much higher than their steady-state currents, due to the charging current of the input capacitance." ([source](https://en.wikipedia.org/wiki/Inrush_current))
-
-### `EE-051` — power_sequencing_digital (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT sequence multi-rail systems such that active data lines drive a digital IC whose power supply rails have not yet reached nominal voltage.
-- **WHEN:** Power-up transients in multi-voltage-domain boards and mixed-rail digital systems.
-- **WHY:** Signals arriving on I/O pins before the receiving IC's supply rail rises exceed the unpowered rail plus a diode drop, breaking down internal junctions and firing parasitic SCR latch-up across the device.
-- **PROOF:** "This frequently happens in circuits which use multiple supply voltages that do not come up in the required sequence on power-up, leading to voltages on data lines exceeding the input rating of parts that have not yet reached a nominal supply voltage." ([source](https://en.wikipedia.org/wiki/Latch-up))
-
-### `EE-054` — signal_integrity_pcb (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT share a non-zero-impedance signal return path across multiple electrical circuits or channels.
-- **WHEN:** In PCBs, structured cabling, audio electronics, or integrated circuits where multiple signal channels share a return conductor.
-- **WHY:** Return currents from one channel flowing through the shared return path's finite resistance and inductance generate a voltage drop across that impedance, directly superimposing interference onto every other channel referencing the same return.
-- **PROOF:** Wikipedia Crosstalk states: 'In electrical circuits sharing a common signal return path, electrical impedance in the return path creates common impedance coupling between the signals, resulting in crosstalk.' ([source](https://en.wikipedia.org/wiki/Crosstalk))
-
-### `EE-024` — manufacturing_metallurgy (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER weld susceptible steels with damp welding rods or perform poorly controlled electroplating without controlling surface atomic hydrogen ingress.
-- **WHEN:** Fabricating, welding, acid-etching, or electroplating steels and susceptible alloys that retain fabrication residual stresses.
-- **WHY:** Electrochemical plating reactions or moisture contacting molten weld metal generate atomic hydrogen directly at the metal surface, where it dissolves quickly at room temperature and combines with residual stress to trigger hydrogen-induced cracking.
-- **PROOF:** "Hydrogen can also be introduced during manufacturing by the presence of moisture during welding or while the metal is molten. The most common causes of failure in practice are poorly controlled electroplating or damp welding rods." ([source](https://en.wikipedia.org/wiki/Hydrogen_embrittlement))
 
 ## Tier A — Empirical Failure Modes & Postmortems (20)
 

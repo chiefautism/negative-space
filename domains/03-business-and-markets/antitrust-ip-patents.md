@@ -1,9 +1,9 @@
-# Antitrust, Patents & Trademarks (`135` distilled walls · `43` Diamond S3)
+# Antitrust, Patents & Trademarks (`108` distilled walls · `40` Diamond S3)
 
 > Pre-filing disclosure destroying patents, genericide, naked licensing & GPL  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (118)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (92)
 
 ### `IP-054` — anda_filing_willful_infringement (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER predicate a claim or finding of willful patent infringement under 35 U.S.C. § 271(e)(2) solely on a generic drugmaker's filing of an Abbreviated New Drug Application (ANDA).
@@ -232,24 +232,6 @@
 - **WHEN:** When warehousing, parking, or offering for sale domain portfolios resembling existing distinctive or famous trademarks.
 - **WHY:** While ICANN UDRP panels cannot award money damages, trademark plaintiffs can file in federal court under the Anticybersquatting Consumer Protection Act (15 U.S.C. § 1125(d)) and elect $1,000–$100,000 per domain in statutory damages under § 1117(d), wiping out an entire portfolio's equity.
 - **PROOF:** Under 15 U.S.C. § 1125(d) and 15 U.S.C. § 1117(d), federal courts—unlike ICANN UDRP panels that only order transfer or cancellation—can award statutory damages from $1,000 to $100,000 per domain name plus attorneys' fees upon finding bad-faith intent to profit. ([source](https://fasthofflawfirm.com/blog/acpa-cybersquatting-federal-court))
-
-### `IP-011` — ip_clean_room_design (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on clean-room design ('Chinese wall' reimplementation) as a defense against patent infringement claims.
-- **WHEN:** When reverse-engineering and reimplementing a competitor's system whose underlying technical methods or structures are covered by active patents.
-- **WHY:** Clean-room design establishes independent creation, which defeats copyright infringement, but independent invention is not a defense to patent infringement—so an independently built clean-room implementation practicing patented claims still infringes.
-- **PROOF:** Clean-Room Design ('Chinese wall' technique) Copyright-vs-Patent Defense Asymmetry ([source](https://en.wikipedia.org/wiki/Clean-room_design))
-
-### `IP-027` — patent_prosecution_submarine (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume widespread industry adoption or an absence of published patents guarantees freedom to operate against technologies rooted in pre-November 2000 U.S. patent filings.
-- **WHEN:** When clearing freedom to operate in patent systems or legacy cohorts where applications were not automatically published and patent terms ran from grant date rather than filing date (e.g., U.S. applications filed before November 2000).
-- **WHY:** Applicants using a submarine patent strategy intentionally delay pendency and issuance for years or a decade while applications remain secret; once competitors widely adopt the technology, the patent emerges upon grant with a full grant-measured term and enforces unexpected claims against locked-in market participants.
-- **PROOF:** Pre-November 2000 U.S. Patent Prosecution Regime (unpublished applications until grant; submarine patent / patent ambush practice) ([source](https://en.wikipedia.org/wiki/Submarine_patent))
-
-### `IP-033` — standards_frand_licensing (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume an implementer lacks enforceable rights under a F/RAND commitment merely because the agreement was signed only between the patent holder and the standard-setting organization.
-- **WHEN:** When asserting or negotiating standard-essential patents against a firm manufacturing products or rendering services using the standard in the U.S. or other recognizing jurisdictions.
-- **WHY:** U.S. courts and courts in other jurisdictions recognize standard implementers as intended third-party beneficiaries of the voluntary FRAND agreement between the SEP holder and the SSO, entitling implementers to enforce rights conferred by that commitment.
-- **PROOF:** U.S. and International Judicial Decisions Recognizing Standard Implementers as Intended Third-Party Beneficiaries of FRAND Agreements ([source](https://en.wikipedia.org/wiki/Reasonable_and_non-discriminatory_licensing))
 
 ### `IP-046` — covenant_not_to_sue_fee_survival (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that executing a stipulation of covenant not to sue and withdrawing patent infringement claims will moot an accused infringer's pending counterclaims for conspiracy to commit fraud or attorney's fees under 35 U.S.C. § 285.
@@ -575,145 +557,7 @@
 - **WHY:** Even 'narrow' parity clauses restricting a hotel's own direct website or penalizing non-compliant properties in search ranking now trigger existential administrative fines (hundreds of millions of euros) plus multi-year retroactive private damages class actions across national hotel associations.
 - **PROOF:** In July 2024, Spain's CNMC fined Booking.com €413M ($530M loss accrued in Booking Holdings' 2024 10-K) over rate-parity clauses and ranking criteria; following 2024 DMA gatekeeper designation and parity bans, over 10,000 hotels backed by 30 national associations filed a pan-European class action in August 2025. ([source](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001075531/e0e850e1-13b4-4573-9f95-32ab043c6488.pdf))
 
-### `IP-001` — antitrust_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat simultaneous, nearly identical price increases across undifferentiated commodities following a natural disaster or demand surge as automatic proof of price fixing.
-- **WHEN:** Analyzing parallel price movements in homogeneous, undifferentiated goods (e.g., wheat) during market-wide supply disruptions or consumer demand surges.
-- **WHY:** Price fixing strictly requires an express or implied conspiracy between market participants; undifferentiated commodities lack product distinction and naturally experience simultaneous, uniform price shifts under common supply or demand shocks without any collusion.
-- **PROOF:** Normal competitive pricing of undifferentiated agricultural commodities (such as wheat) during natural disasters or demand increases. ([source](https://en.wikipedia.org/wiki/Price_fixing))
-
-### `IP-002` — antitrust_tying (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER condition the sale of a critical or high-market-share product on the buyer's mandatory contractual purchase of a separate, non-naturally-related good in U.S. commerce.
-- **WHEN:** When a supplier holds a significantly large market share in a tying good or controls a key product critical to customers and structures sales contracts in the United States.
-- **WHY:** Threatening to withhold a critical good forces buyers to purchase less necessary or undesired tied goods, foreclosing single-component competitors and allowing low-quality tied products to gain market share—triggering state government anti-tying enforcement and federal U.S. Department of Justice prosecution.
-- **PROOF:** U.S. State Anti-Tying Statutes and U.S. Department of Justice Federal Anti-Tying Enforcement ([source](https://en.wikipedia.org/wiki/Tying_%28commerce%29))
-
-### `IP-003` — antitrust_tying (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT deploy contractual product tying as a substitute for patents or copyrights to block market entry, nor conflate illegal tying with legal freebie marketing.
-- **WHEN:** When designing bundled or aftermarket consumable pricing models where a firm either discounts a primary item or contractually mandates purchasing an unrelated secondary good.
-- **WHY:** Giving away or deeply discounting one item to drive continual sales of a related item (freebie marketing) is legal, whereas making acquisition of a tying good de facto or de jure conditional on buying a distinct, unrelated good to protect market entry and discourage innovation is prosecuted as anticompetitive tying.
-- **PROOF:** U.S. Department of Justice Federal Anti-Tying Doctrine vs. Razor-and-Blade Freebie Marketing Distinction ([source](https://en.wikipedia.org/wiki/Tying_%28commerce%29))
-
-### `IP-006` — copyright_fair_use (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on U.S. fair use scope when using unlicensed copyrighted material in jurisdictions governed by English common-law 'fair dealing' regimes.
-- **WHEN:** When publishing, excerpting, or transforming copyrighted works outside the United States in countries that inherited English common law.
-- **WHY:** Unlike the U.S. fair use doctrine—a general exception applicable to all types of uses and works—most countries inheriting English common law rely on narrower 'fair dealing' rights, leaving uses permitted under U.S. fair use vulnerable to copyright infringement abroad.
-- **PROOF:** U.S. Fair Use Doctrine (Copyright Act of 1976) vs. English Common-Law Fair Dealing Divergence ([source](https://en.wikipedia.org/wiki/Fair_use))
-
-### `IP-009` — horizontal_price_fixing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER coordinate with horizontal competitors on price books, cooperative price advertising, standardized financial credit terms, uniform trade-in allowances, discount limits, mandatory surcharges, uniform cost/markup formulas, or discontinuing free services.
-- **WHEN:** Competing sellers or buyers setting non-headline commercial terms, financing rules, or promotional conditions across a market.
-- **WHY:** Antitrust law prohibits fixing any individual price component, surcharge, discount cap, or credit/trade-in term because standardizing ancillary terms stabilizes or inflates total transaction prices just like fixing headline prices.
-- **PROOF:** Horizontal price-fixing doctrine covering ancillary commercial terms, price books, credit/trade-in standardization, surcharges, and free-service withdrawal. ([source](https://en.wikipedia.org/wiki/Price_fixing))
-
-### `IP-012` — ip_clean_room_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow reverse-engineering examiners to communicate with or join the clean-room implementation team, nor hand off an unreviewed specification without legal clearance.
-- **WHEN:** When executing a clean-room reimplementation intended to preserve an independent-creation defense against copyright infringement.
-- **WHY:** Without a lawyer reviewing the examiner-written specification to strip copyrighted material and strict isolation keeping implementers unconnected to original examiners, the build team becomes contaminated by proprietary knowledge, destroying the clean-room copyright defense.
-- **PROOF:** Clean-Room Design Two-Team Separation and Legal Specification Review Protocol ([source](https://en.wikipedia.org/wiki/Clean-room_design))
-
-### `IP-013` — merger_control_hsr (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER complete a reportable merger, acquisition, or transfer of securities or assets—including covered executive compensation grants—before filing with the FTC and DOJ and waiting out the statutory clearance period.
-- **WHEN:** Covered U.S. mergers, acquisitions, asset/security transfers, or executive compensation grants governed by 15 U.S.C. § 18a.
-- **WHY:** The HSR Act prohibits consummating covered transactions until parties submit detailed premerger filings to the Federal Trade Commission and Department of Justice and those agencies complete their review confirming the transaction will not adversely affect U.S. commerce.
-- **PROOF:** Hart–Scott–Rodino Antitrust Improvements Act of 1976 (Public Law 94-435, 15 U.S.C. § 18a, Title II). ([source](https://en.wikipedia.org/wiki/Hart%E2%80%93Scott%E2%80%93Rodino_Antitrust_Improvements_Act))
-
-### `IP-014` — merger_control_hsr (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER transfer operational control or begin integrating operations between merging parties during pre-closing due diligence and post-merger integration planning.
-- **WHEN:** The pre-closing window after signing while carrying out due diligence and integration planning prior to FTC/DOJ HSR clearance.
-- **WHY:** Although the HSR Act permits due diligence and planning for post-merger integration, taking any step to integrate operations or transfer operational control before clearance violates 15 U.S.C. § 18a's pre-closing waiting-period bar.
-- **PROOF:** Hart–Scott–Rodino Antitrust Improvements Act of 1976 (15 U.S.C. § 18a) pre-closing operational-independence rule. ([source](https://en.wikipedia.org/wiki/Hart%E2%80%93Scott%E2%80%93Rodino_Antitrust_Improvements_Act))
-
-### `IP-019` — patent_double_patenting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER pursue two separate patents for the same invention by the same proprietor within the same country or regional patent system.
-- **WHEN:** When filing or prosecuting overlapping patent applications for the same applicant covering a single invention in mainstream patent jurisdictions such as the European Patent Office.
-- **WHY:** It is an accepted principle across most patent systems (including the European Patent Office) that two patents cannot be granted to the same applicant for one invention in the same country or countries, resulting in refusal or invalidation of the duplicate patent.
-- **PROOF:** European Patent Office Double Patenting Prohibition Principle ([source](https://en.wikipedia.org/wiki/Double_patenting))
-
-### `IP-020` — patent_double_patenting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume that clearing a double-patenting threshold in one country's patent office guarantees counterpart applications will pass in other jurisdictions.
-- **WHEN:** When prosecuting related patent applications for the same proprietor across multiple national or regional patent offices.
-- **WHY:** While the general bar against double patenting is broadly recognized, the legal threshold for what constitutes double patenting varies from jurisdiction to jurisdiction, causing filings permitted in one office to fail elsewhere.
-- **PROOF:** Cross-Jurisdictional Variance in Double Patenting Thresholds (EPO and National Patent Systems) ([source](https://en.wikipedia.org/wiki/Double_patenting))
-
-### `IP-022` — patent_inequitable_conduct (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assert a U.S. patent in infringement litigation on validity and infringement merits alone without auditing the prosecution record for candor violations.
-- **WHEN:** When preparing to enforce a U.S. patent against accused infringers in court.
-- **WHY:** Inequitable conduct operates as an affirmative defense to patent infringement: even if the patent is valid and literally infringed, proven deceptive omission or misrepresentation during USPTO prosecution allows the court to render the patent completely unenforceable.
-- **PROOF:** U.S. Patent Infringement Affirmative Defense of Inequitable Conduct (Equitable Unenforceability) ([source](https://en.wikipedia.org/wiki/Inequitable_conduct))
-
-### `IP-023` — patent_litigation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER file frivolous or vexatious U.S. patent infringement lawsuits—or enforce patents far beyond their prior-art contribution—assuming the American rule shields you from paying the defendant's attorney's fees.
-- **WHEN:** Patent assertion entity (PAE/NPE) or patent-holder litigation in U.S. federal courts following April 29, 2014.
-- **WHY:** While the U.S. generally follows the American rule (each party pays its own fees), the U.S. Supreme Court's Octane Fitness decision made it substantially easier for courts to award defense attorney's fees against plaintiffs bringing frivolous patent suits.
-- **PROOF:** Octane Fitness, LLC v. ICON Health & Fitness, Inc. (U.S. Supreme Court, April 29, 2014). ([source](https://en.wikipedia.org/wiki/Patent_troll))
-
-### `IP-028` — patent_prosecution_submarine (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attempt a classic submarine patent delay strategy in patent systems that enforce automatic pre-grant publication and measure patent term from the priority or filing date.
-- **WHEN:** When prosecuting patent applications in modern jurisdictions with automatic application publication and priority- or filing-date term calculation.
-- **WHY:** A submarine strategy requires secret pendency until grant plus a grant-date-measured term; automatic publication exposes claims to competitors before market lock-in, and measuring term from priority or filing date erodes enforceable patent life during artificial prosecution delays.
-- **PROOF:** Submarine Patent Structural Prerequisites vs. Post-November 2000 U.S. Automatic Publication Shift ([source](https://en.wikipedia.org/wiki/Submarine_patent))
-
-### `IP-031` — standard_essential_patents (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER refuse to license—or demand unfair, unreasonable, or discriminatory terms for—a standard-essential patent (SEP) required to comply with a technical standard after joining the governing standard-setting organization (SSO).
-- **WHEN:** Holding a patent whose claimed invention must be practiced to comply with an SSO-adopted technical standard while holding SSO membership.
-- **WHY:** SSOs require members to commit to licensing essential patents on fair, reasonable, and non-discriminatory (FRAND) terms; demanding non-FRAND terms violates SSO membership obligations and obstructs standard compliance.
-- **PROOF:** Standard-setting organization (SSO) FRAND licensing mandates for standard-essential patents (SEPs). ([source](https://en.wikipedia.org/wiki/Essential_patent))
-
-### `IP-034` — trademark_dilution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assert a trademark dilution claim to stop an unauthorized third-party use if your mark is not legally famous.
-- **WHEN:** When seeking to block unauthorized use of a non-famous trademark, especially against products or services in unrelated markets.
-- **WHY:** Trademark dilution applies exclusively to famous marks; owners of non-famous marks lack dilution standing and must prove a likelihood of confusion as to source, which is highly unlikely to succeed when the accused goods operate in unrelated, non-competing markets.
-- **PROOF:** Trademark Dilution Famous-Mark Standing Requirement vs. Likelihood-of-Confusion Standard ([source](https://en.wikipedia.org/wiki/Trademark_dilution))
-
-### `IP-035` — trademark_dilution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT adopt a mark similar to a famous trademark on the assumption that selling completely unrelated, non-competing goods avoids trademark liability.
-- **WHEN:** When branding a product or service in an industry wholly unconnected to an existing famous trademark (e.g., breakfast cereals or spark plugs vs. hair care).
-- **WHY:** Famous mark owners hold standing under trademark dilution law to forbid unauthorized uses that lessen the mark's uniqueness even on non-competing, unrelated products, and consumers may still assume affiliation with the famous mark owner regardless of the product category.
-- **PROOF:** Trademark Dilution Doctrine for Famous Marks Across Unrelated Markets (Hair Care vs. Breakfast Cereals / Spark Plugs) ([source](https://en.wikipedia.org/wiki/Trademark_dilution))
-
-### `IP-036` — trademark_genericization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use your own registered trademark alongside generic product terms or without clear trademark significance in advertisements and promotional copy.
-- **WHEN:** Advertising a dominant or category-defining branded product whose trademark is at risk of becoming synonymous with a general product class.
-- **WHY:** When a mark owner uses its own brand name interchangeably with generic descriptors without trademark significance, trademark examiners and courts treat the owner's own usage as proof that the mark no longer identifies a single source, justifying cancellation for genericization.
-- **PROOF:** USPTO cancellation of Otis Elevator Company's "escalator" trademark upon petition by Haughton Elevator Company, citing Otis's own ads using "escalator" alongside "elevator" without trademark significance. ([source](https://en.wikipedia.org/wiki/Generic_trademark))
-
-### `IP-037` — trademark_genericization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER launch a market-dominant or category-creating trademarked product without establishing an alternative generic name for the product, and NEVER leave widespread generic public use unchallenged.
-- **WHEN:** A brand acquires substantial market dominance or mind share and risks becoming a proprietary eponym for a class of products, services, or actions.
-- **WHY:** Lacking an alternative generic descriptor and active policing, the public and competitors adopt the brand name as the sole generic label for the category, severing source association and exposing the mark to challenge and revocation.
-- **PROOF:** Genericized trademarks linoleum, bubble wrap, thermos, and aspirin, and the Otis Elevator "escalator" trademark revocation. ([source](https://en.wikipedia.org/wiki/Generic_trademark))
-
-### `IP-038` — trademark_registration_scope (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER copy a competitor's distinctive 3D product shape, packaging design, color, sound, or scent on the assumption that trademark protection covers only words and logos.
-- **WHEN:** When designing product shapes, packaging, or sensory brand elements for markets protected under USPTO, EUIPO, or TRIPS-compliant trademark regimes.
-- **WHY:** Trademarks extend beyond words and symbols to non-traditional source identifiers—including 3D packaging shapes like the Coca-Cola bottle, specific colors, sounds, and scents—giving registered owners exclusive rights and legal remedies for infringement, dilution, or unfair competition.
-- **PROOF:** Coca-Cola Bottle 3D Shape Trademark Registration; USPTO, EUIPO, and TRIPS Non-Traditional Trademark Protections ([source](https://en.wikipedia.org/wiki/Trademark))
-
-### `IP-040` — us_sherman_act (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assess U.S. antitrust exposure assuming liability is capped at government injunctions or single-damages restitution.
-- **WHEN:** Commercial conduct affecting U.S. commerce subject to the Sherman Antitrust Act (15 U.S.C. §§ 1–7).
-- **WHY:** Beyond Department of Justice suits to enjoin violations, the Sherman Act authorizes any injured private party to sue for mandatory treble damages (3x the financial loss inflicted), tripling civil financial exposure.
-- **PROOF:** Sherman Antitrust Act of 1890 (26 Stat. 209, 15 U.S.C. §§ 1–7) private right of action for treble damages alongside DOJ injunctions. ([source](https://en.wikipedia.org/wiki/Sherman_Antitrust_Act))
-
-### `IP-042` — us_sherman_act (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a trade restraint under U.S. antitrust law will receive favorable case-by-case economic balancing if federal courts classify that category of agreement as per se illegal.
-- **WHEN:** Structuring horizontal or vertical restraints affecting U.S. interstate commerce governed by the Sherman Act.
-- **WHY:** Federal courts treat certain classic anticompetitive categories as per se illegal—meaning liability attaches automatically without case-by-case examination of whether the restraint was reasonable or pro-competitive.
-- **PROOF:** Sherman Antitrust Act of 1890 (15 U.S.C. §§ 1–7) federal judicial framework separating per se illegal conduct from case-by-case unreasonable-restraint analysis. ([source](https://en.wikipedia.org/wiki/Sherman_Antitrust_Act))
-
-### `IP-043` — vertical_restraints_rpm (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER bind distributors or resellers to fixed resale prices, minimum resale price floors, or maximum resale price ceilings in jurisdictions where resale price maintenance (RPM) is illegal.
-- **WHEN:** Vertical distribution contracts between a manufacturer and independent resellers—particularly for fungible goods—in anti-RPM jurisdictions.
-- **WHY:** Vertical price floors, ceilings, or fixed resale prices prevent resellers from competing on price and artificially prop up reseller and manufacturer margins, rendering RPM unlawful across many jurisdictions.
-- **PROOF:** Competition-law prohibitions on fixed, minimum, and maximum resale price maintenance (RPM). ([source](https://en.wikipedia.org/wiki/Resale_price_maintenance))
-
-### `IP-044` — vertical_restraints_rpm (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER terminate supply or stop doing business with a distributor or reseller for discounting below manufacturer-set prices—whether openly or covertly via grey-market sales—in jurisdictions prohibiting RPM.
-- **WHEN:** Policing reseller pricing compliance in vertical supply chains within jurisdictions where resale price maintenance is illegal.
-- **WHY:** Refusing to deal with discounting resellers is an enforcement mechanism for illegal resale price maintenance, exposing the manufacturer to vertical price-restraint liability.
-- **PROOF:** Anti-RPM enforcement against manufacturers cutting off openly or covertly (grey-market) discounting resellers. ([source](https://en.wikipedia.org/wiki/Resale_price_maintenance))
-
-## Tier A — Empirical Failure Modes & Postmortems (16)
+## Tier A — Empirical Failure Modes & Postmortems (15)
 
 ### `IP-118` — frand_cross_licensing_comparison (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT allege a FRAND non-discrimination violation solely because your quoted cash royalty rate exceeds what other licensees pay net after cross-licensing.
@@ -804,12 +648,6 @@
 - **WHEN:** Acquiring or scaling personality-driven podcasts, newsletters, or editorial collectives under traditional work-for-hire IP contracts.
 - **WHY:** Trademarks and back-catalog RSS feeds do not compel parasocial audience retention; when star hosts feel undercompensated or restricted, they walk out and reconstitute 80%-90% of listeners on a fresh feed or newsletter, leaving the acquirer with an empty brand shell.
 - **PROOF:** Barstool Sports' corporate ownership of the Call Her Daddy IP triggered an existential host split between Alex Cooper and Sofia Franklyn; similarly, Deadspin's unionized writers walked out en masse to launch worker-owned Defector Media, capturing ~$5M in annual revenue (For Founders Law; Defector). ([source](https://www.forfounderslaw.com/insights/call-her-daddy-cofounder-split/))
-
-### `IP-045` — pharma_patent_evergreening (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume a pharmaceutical product is clear for unrestricted generic entry solely because its primary patent is about to expire.
-- **WHEN:** When evaluating generic launch timing or competitive entry against expiring pharmaceutical or regulated product patents.
-- **WHY:** Producers routinely deploy evergreening—securing new secondary patents over associated delivery systems or new pharmaceutical mixtures, or buying out or frustrating competitors—to artificially extend the monopoly period and retain revenues beyond the original patent's lifespan.
-- **PROOF:** Pharmaceutical Evergreening Practices (UC Law SF Professor Robin Feldman's Exclusivity-Extension Research) ([source](https://en.wikipedia.org/wiki/Evergreening))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

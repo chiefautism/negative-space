@@ -1,4 +1,4 @@
-# GPU Kernels, HPC & ML Infra (`111` distilled walls · `22` Diamond S3)
+# GPU Kernels, HPC & ML Infra (`115` distilled walls · `22` Diamond S3)
 
 > Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -161,31 +161,31 @@
 - **WHY:** Undrawn commitment fees (0.50%), mandatory 75%-notional swap execution within 45 days, and rigid monthly/quarterly amortization schedules kick in on fixed calendar dates even if data center energization or customer acceptance lags.
 - **PROOF:** CoreWeave's 2025 Form 10-K (Note 10, Debt) discloses its $2.6B DDTL 3.0 (SOFR+4.00%) mandates interest-rate swaps covering >=75% of anticipated floating loans within 45 days of close, monthly principal amortization starting April 2026 (9 months post-close), and 0.50% undrawn commitment fees, driving $6,708M in 2026 current debt maturities. ([source](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm))
 
-### `HPC-005` — floating_point_numerics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT add small floating-point increments to large-magnitude accumulators assuming uniform numeric spacing across exponents.
-- **WHEN:** Fixed-significand floating-point arithmetic combining values separated by orders of magnitude.
-- **WHY:** Representable spacing varies with the exponent rather than staying uniform, so rounding the sum to the fixed significand width truncates or drops low-order digits of the smaller operand.
-- **PROOF:** Non-uniform floating-point spacing and significand rounding loss (e.g., 12.345 + 1.0001 rounding to 13.345 in 5-digit significand FP) ([source](https://en.wikipedia.org/wiki/Floating-point_arithmetic))
+### `HPC-134` — disaggregated_prefill_decode (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER initiate asynchronous KV-cache transfers between prefill and decode instances or external KV databases without pinning source and destination blocks against swap-out or eviction.
+- **WHEN:** Pipelining KV-cache transfers over NVLink or network fabrics between disaggregated prefill/decode workers and host/disk KV stores.
+- **WHY:** Under memory pressure, the block manager can evict, overwrite, or swap out unpinned blocks mid-RDMA/NVLink transfer, causing silent KV tensor corruption or use-after-reclaim reads on the receiving worker.
+- **PROOF:** vLLM Disaggregated Prefilling RFC (vllm-project/vllm#5557) explicitly flags preventing blocks from being swapped out while the KV communicator is transferring them as a core safety requirement. ([source](https://github.com/vllm-project/vllm/issues/5557))
 
-### `HPC-021` — memory_reliability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on parity-enabled non-ECC memory to maintain error-free operation under single-bit flips.
-- **WHEN:** Systems substituting parity-checked non-ECC memory for full error correction code (ECC) DRAM.
-- **WHY:** Parity support on non-ECC memory detects bit corruption without an error correction code to reconstruct the flipped bit, leaving the read word uncorrectable.
-- **PROOF:** Non-ECC parity error-detection-only limitation ([source](https://en.wikipedia.org/wiki/ECC_memory))
+### `HPC-137` — distributed_spmd_scheduling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER schedule step n+1 asynchronously with stateful diff-based SPMD workers under pipeline parallelism without routing sampled output token IDs from the final PP stage back to the first PP stage.
+- **WHEN:** Overlapping CPU step-(n+1) scheduling with GPU step-n execution in stateful SPMD workers partitioned across Pipeline Parallelism.
+- **WHY:** Because the driver only dispatches incremental diffs (scheduled request IDs and new block IDs) to stateful workers, the first PP stage lacks the newly sampled token IDs produced on the final PP stage unless an explicit feedback path supplies them.
+- **PROOF:** vLLM V1 Engine Architecture (vllm-project/vllm#8779) specifies that async single-step scheduling with diff-only driver updates requires special PP handling to send output token IDs from the last stage to the first stage. ([source](https://github.com/vllm-project/vllm/issues/8779))
 
-### `HPC-023` — mixed_precision_fp16 (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT accumulate or compare values near 1.0 with step increments finer than 1/1024 in IEEE 754-2008 binary16 (FP16).
-- **WHEN:** FP16 reductions, weights, or numerical updates operating around magnitude 1.0.
-- **WHY:** Because the minimum representable binary16 number strictly greater than 1 is 1 + 1/1024, smaller increments cannot be resolved and round away.
-- **PROOF:** IEEE 754-2008 binary16 minimum representable value above 1 (1 + 1/1024) ([source](https://en.wikipedia.org/wiki/Half-precision_floating-point_format))
+### `HPC-138` — cudagraph_and_startup_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit Python garbage collection to run during CUDA Graph capture or execute redundant GPU P2P topology probes and dynamic config checks on every engine cold start.
+- **WHEN:** Capturing CUDA Graphs inside Python-orchestrated PyTorch/vLLM worker processes and optimizing cold-start initialization.
+- **WHY:** A GC pass triggered mid-capture can finalize objects holding CUDA streams, events, or memory allocations inside an active stream-capture state, causing capture failure or memory corruption, while repeated P2P checks stall distributed startup.
+- **PROOF:** vLLM Q3 2025 Roadmap (vllm-project/vllm#20336) explicitly tracks skipping GC during cudagraph capture (#21146), skipping p2p checks by default (#21904), and validating @config in pre-commit instead of dynamically (#20200) to fix capture/startup stability and latency. ([source](https://github.com/vllm-project/vllm/issues/20336))
 
-### `HPC-026` — virtual_memory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT touch unmapped or disk-backed virtual memory pages inside latency-critical execution paths without prior mapping and resident preparation.
-- **WHEN:** Processes accessing virtual memory pages lacking an active virtual-address mapping or resident physical RAM backing.
-- **WHY:** The memory management unit raises a page-fault exception that traps to the operating system kernel to install the virtual mapping and potentially load the page contents from disk backup.
-- **PROOF:** MMU page-fault exception kernel trap and disk-backing load latency ([source](https://en.wikipedia.org/wiki/Page_fault))
+### `HPC-139` — dp_attention_synchronization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store mutable per-batch scheduling state inside attention backend objects or scatter collective sync positions inconsistently across Data-Parallel (DP) attention ranks.
+- **WHEN:** Combining Data-Parallel attention with overlap scheduling, piecewise CUDA Graphs, and mixed chunked prefill across multi-rank deployments.
+- **WHY:** Stateful attention backends leak step-specific metadata across overlapped batches or graph replays, while non-uniform collective sync points across DP ranks with asymmetric workloads trigger cross-rank stalls or NCCL hangs.
+- **PROOF:** SGLang 2026 Q1 Roadmap (sgl-project/sglang#12780) prioritizes refactoring DP attention and attention backends to make attention backends fully stateless and unify the synchronization positions of DP attention. ([source](https://github.com/sgl-project/sglang/issues/12780))
 
-## Tier A — Empirical Failure Modes & Postmortems (80)
+## Tier A — Empirical Failure Modes & Postmortems (85)
 
 ### `HPC-038` — nccl_grouped_collective_ordering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume NCCL command group submission order determines collective execution order or share aliased buffers across concurrent CUDA streams without distinguishing matching from execution semantics.
@@ -559,6 +559,48 @@
 - **WHY:** Because Linux load averages conflate runnable CPU demand with uninterruptible I/O or lock waits and exponentially damp prior spikes, exceeding CPU count is ambiguous on its own and misleads operators into scaling CPUs when I/O or lock contention is the bottleneck.
 - **PROOF:** Brendan Gregg's "Linux Load Averages: Solving the Mystery", explicitly qualifying "higher than your CPU count" as "(it depends)" and noting load averages are difficult to interpret without companion metrics. ([source](https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html))
 
+### `HPC-133` — cuda_multi_gpu_probing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER query CUDA device 0 attributes or compile-time CUDA_ARCH constants to configure PBS kernels or thresholds on an arbitrary gpu_index.
+- **WHEN:** Selecting Cooperative Groups or Thread Block Clusters PBS variants, SM counts, max shared memory, or multi-GPU thresholds on non-zero gpu_index or heterogeneous GPUs.
+- **WHY:** Hardcoding device 0 in cudaDeviceGetAttribute/cudaGetDeviceProperties or caching GPU 0's SM count misdetects compute capability and shared memory on non-zero device indices or mixed-capability GPUs, selecting incompatible PBS kernels or wrong multi-GPU thresholds.
+- **PROOF:** zama-ai/tfhe-rs#3908: cuda_check_support_cooperative_groups, cuda_check_support_thread_block_clusters, cuda_get_number_of_sms, supports_specialized_2_2_params, and get_threshold_multi_gpu_classical all hardcoded device 0. ([source](https://github.com/zama-ai/tfhe-rs/issues/3908))
+
+### `HPC-135` — moe_fp8_tensor_parallelism (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER shard block-quantized FP8 MoE gate or up projection weights across a tensor-parallel degree whose per-rank output dimension is not divisible by the quantization block size.
+- **WHEN:** Deploying block-quantized FP8 Mixture-of-Experts models (e.g., Qwen3MoE) at high Tensor Parallelism (TP=8).
+- **WHY:** Block-wise FP8 weight quantization binds scale factors to fixed tile dimensions (such as block_n=128); excessive TP slicing shrinks per-rank expert dimensions below block alignment and fails weight allocation unless replaced with Expert Parallelism.
+- **PROOF:** vLLM Qwen3 Usage Guide (vllm-project/vllm#17327) documents ValueError in fp8.py create_weights where gate/up output_size=192 is not divisible by weight quantization block_n=128 under high TP, requiring lower TP or --enable-expert-parallel. ([source](https://github.com/vllm-project/vllm/issues/17327))
+
+### `HPC-136` — pipeline_parallel_sampling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume per-request random seeds preserve deterministic sampling across pipeline-parallel (PP) deployments without explicit seed propagation to the sampling stage.
+- **WHEN:** Serving stochastic sampling with client-supplied seed parameters across multi-stage pipeline-parallel worker groups.
+- **WHY:** When layers are partitioned across independent PP ranks, per-request generator state initialized on the driver or first rank is absent or desynchronized on the final sampling rank, silently ignoring client reproducibility seeds.
+- **PROOF:** vLLM Meta Llama 3.1 FAQ (vllm-project/vllm#6689, referencing #6449) explicitly notes that per-request random seeds do not work under pipeline-parallel deployments. ([source](https://github.com/vllm-project/vllm/issues/6689))
+
+### `HPC-140` — disaggregated_topology_mapping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER hardcode symmetric Tensor Parallelism or Pipeline Parallelism mappings into disaggregated prefill-decode KV-cache transfer layers.
+- **WHEN:** Designing KV-cache transfer layouts and NIXL/RDMA communicators between separate prefill (xP) and decode (yD) worker pools.
+- **WHY:** Compute-bound prefill and memory-bandwidth-bound decode stages scale optimally at different TP/PP degrees; assuming identical shard layouts breaks head/layer KV tensor mapping across heterogeneous pools.
+- **PROOF:** vLLM Q2 2025 Roadmap (vllm-project/vllm#15735) explicitly calls out supporting asymmetric TP/PP, XPYD, and Data Parallel compatibility for disaggregated prefill/decode KV transfer in V1. ([source](https://github.com/vllm-project/vllm/issues/15735))
+
+### `HPC-142` — fsdp_distributed_training (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mix frozen and trainable parameters—or FP8 weights and non-FP8 parameters—into the same flat-parameter FSDP communication group expecting zero overhead
+- **WHEN:** Sharding mixed-precision (e.g., FP8 + non-FP8) or partially frozen models with flat-parameter FSDP
+- **WHY:** Flattening parameters into a single FlatParameter tensor couples their dtype and gradient state within the communication group, preventing flexible mixed-dtype all-gathers and forcing extra memory consumption when mixing frozen and non-frozen parameters.
+- **PROOF:** PyTorch issue #114299 ([RFC] Per-Parameter-Sharding FSDP motivation section) ([source](https://github.com/pytorch/pytorch/issues/114299))
+
+### `HPC-143` — fsdp_distributed_training (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT shard parameters along a non-zero dimension (dim > 0) in per-parameter-sharding FSDP assuming zero copy overhead during collectives
+- **WHEN:** Choosing sharding dimensions for parameters in per-parameter FSDP (fully_shard)
+- **WHY:** Unlike dim-0 sharding, sharding a parameter along dim-i (i > 0) incurs extra memory copies to make the parameter contiguous after all-gather and before reduce-scatter, increasing memory traffic and copy overhead.
+- **PROOF:** PyTorch issue #114299 ([RFC] Per-Parameter-Sharding FSDP major updates on dim-i sharding) ([source](https://github.com/pytorch/pytorch/issues/114299))
+
+### `HPC-144` — fsdp_distributed_training (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT use flat-parameter FSDP when you require communication-free sharded state dicts or partial-graph compiler collective re-grouping
+- **WHEN:** Designing distributed training pipelines that combine FSDP with sharded checkpointing or torch.compile communication optimization
+- **WHY:** FlatParameter's training representation differs from the logical parameter state dict, forcing communication during checkpointing, and blocks partial-graph compilers like torch.compile from changing all-gather/reduce-scatter communication groups.
+- **PROOF:** PyTorch issue #114299 ([RFC] Per-Parameter-Sharding FSDP motivation points 3 and 4) ([source](https://github.com/pytorch/pytorch/issues/114299))
+
 ### `HPC-059` — blackwell_cuda_build_isolation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER install precompiled vLLM wheels or skip python use_existing_torch.py when building vLLM for NVIDIA RTX 5080 or RTX 5090 Blackwell GPUs.
 - **WHEN:** Deploying vLLM on consumer Blackwell GPUs (RTX 5080/5090) inside an NGC PyTorch container (nvcr.io/nvidia/pytorch:25.02-py3).
@@ -649,28 +691,8 @@
 - **WHY:** Mercurial cores pass factory ATE and standard diagnostics, manifesting corruptions only when narrow instruction sequences, operand patterns, microarchitectural state, or voltage/temperature corners align in real workloads.
 - **PROOF:** Google's HotOS '21 paper 'Cores That Don't Count' (Hochschild et al.) observed on the order of a few mercurial cores per several thousand machines whose Corrupt Execution Errors evade manufacturing screening and surface only on specific code or workload updates. ([source](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s01-hochschild.pdf))
 
-### `HPC-027` — cache_coherency (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT place independently read-only or thread-private data inside the same cache block as data actively mutated by another processor.
-- **WHEN:** Multiprocessor systems with distributed, coherent caches managing memory at fixed cache-block granularity.
-- **WHY:** The caching protocol is unaware of independent sub-block fields and forces the non-mutating participant to repeatedly reload the entire cache block without logical necessity, incurring true-sharing coherence overhead.
-- **PROOF:** False sharing cache-block coherence invalidation overhead ([source](https://en.wikipedia.org/wiki/False_sharing))
-
-### `HPC-032` — numa_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT place a processor's active working memory on a non-local NUMA node instead of its node-local memory.
-- **WHEN:** Multiprocessing NUMA systems where memory access time depends on physical memory placement relative to the processor.
-- **WHY:** Accessing memory attached to another processor or shared across processors is slower than accessing local memory and increases contention traffic on the memory bus.
-- **PROOF:** Non-uniform memory access (NUMA) remote-memory latency and memory-bus traffic penalty ([source](https://en.wikipedia.org/wiki/Non-uniform_memory_access))
-
-### `HPC-033` — numa_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT run low-locality or high-lock-contention workloads across NUMA nodes expecting symmetric multiprocessing (SMP) scaling.
-- **WHEN:** Parallel workloads with frequent cross-node synchronization or scattered memory access running on NUMA servers.
-- **WHY:** NUMA only delivers performance benefits when processors operate primarily within their own local cache node with low lock contention; scattered access and lock contention force repeated slow non-local bus transfers.
-- **PROOF:** NUMA locality-of-reference and lock-contention scaling bottleneck ([source](https://en.wikipedia.org/wiki/Non-uniform_memory_access))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
-
-### `HPC-034` — memory_bandwidth (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT budget or model kernel memory throughput using advertised theoretical peak memory bandwidth.
-- **WHEN:** Performance estimation for data-intensive reads/stores on semiconductor memory systems.
-- **WHY:** Advertised memory bandwidth is a theoretical upper bound that real workloads are guaranteed not to reach; sustained observed bandwidth is strictly lower and varies with the kernel's memory access pattern.
-- **PROOF:** Theoretical peak vs. access-pattern-dependent sustained memory bandwidth ceiling ([source](https://en.wikipedia.org/wiki/Memory_bandwidth))
+### `HPC-141` — cuda_kernel_compatibility (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat torch.cuda.is_available() == True or successful .cuda() tensor allocation as proof that CUDA kernels can execute on the device
+- **WHEN:** Validating GPU compatibility at startup in PyTorch CUDA deployments across heterogeneous NVIDIA GPUs
+- **WHY:** Device detection and .cuda() tensor allocation succeed even when the binary lacks kernel images for the GPU's compute capability, deferring 'CUDA error: no kernel image is available for execution on the device' until the first kernel launch such as __repr__ calling isfinite/masked_select.
+- **PROOF:** PyTorch issue #31285 (Cuda error: no kernel image is available for execution on the device) ([source](https://github.com/pytorch/pytorch/issues/31285))

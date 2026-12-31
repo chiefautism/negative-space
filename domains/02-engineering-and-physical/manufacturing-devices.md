@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`207` distilled walls · `29` Diamond S3)
+# Manufacturing & Medical Devices (`200` distilled walls · `26` Diamond S3)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (125)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (122)
 
 ### `MFG-020` — metal_detection_and_process_equipment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely solely on permanent magnetic traps or ferrous-only metal detectors to catch metallic wear debris when product-contacting equipment uses austenitic stainless steel.
@@ -130,18 +130,6 @@
 - **WHEN:** When indicating chucks, tramming milling heads, or sweeping internal bores and rotating journals with a swiveling lever dial test indicator.
 - **WHY:** Setting the indicator finger off-parallel introduces cosine error that distorts needle deflection by over 13% at 30° and over 29% at 45°, causing a mystery 0.0003-in error or leading the machinist to over-correct chuck jaws and send an out-of-round spindle into high-speed service.
 - **PROOF:** The Forgotten Machinist ('Origins of the Dial Indicator') documents how a lever test indicator stylus cocked at 30° introduces >13% cosine error (>29% at 45°), causing a mystery 0.0003-in error and chuck-jaw over-correction. ([source](https://www.youtube.com/watch?v=RhBiXrRE8fQ))
-
-### `MFG-008` — electronics-metallurgy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use pure or almost-pure tin solder across closely spaced solder pads in electrical assemblies without whisker-suppression controls (alloying additions like copper, nickel, or lead; controlled annealing; or conformal coatings).
-- **WHEN:** Electrical devices with adjacent exposed metal solder pads operating under residual or mechanical compressive stress over multi-year service lives.
-- **WHY:** Compressive stress drives crystalline metal whisker extrusion from pure tin over time; conductive hair-like tendrils grow across the gap between adjacent solder pads and bridge them, causing delayed electrical short circuits.
-- **PROOF:** Documented tin-whisker short circuits in early 20th-century vacuum-tube electronics built with pure or almost-pure tin solder. ([source](https://en.wikipedia.org/wiki/Whisker_%28metallurgy%29))
-
-### `MFG-015` — materials-compliance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT replace tin-lead solder with lead-free tin solder to meet hazardous-substance mandates (such as EU RoHS) without concurrently re-engineering annealing schedules, copper/nickel alloying, or conformal coatings.
-- **WHEN:** Transitioning consumer or industrial electronics manufacturing from traditional tin-lead solders to lead-free tin solders under environmental regulations (e.g., EU RoHS lead ban effective 2006).
-- **WHY:** Lead traditionally acts as a metallurgical inhibitor that slows whisker growth in tin-based solders; stripping lead out without compensatory mitigation restores rapid whisker growth under compressive stress, reintroducing short-circuit failures across solder pads.
-- **PROOF:** Post-2006 EU RoHS lead ban in consumer electronics forced an industry-wide re-focus on whisker formation and mitigation in lead-free solders. ([source](https://en.wikipedia.org/wiki/Whisker_%28metallurgy%29))
 
 ### `MFG-001` — aseptic_vial_fill_finish_inspection (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not release single-dose sterile injectable vials (Vancomycin HCl 1.25 g in 30 mL vials) without 100% particulate inspection and strict glass-breakage line-clearance protocols around vial washing, filling, and crimping zones.
@@ -749,13 +737,7 @@
 - **WHY:** Electronically transmitting controlled technical data abroad purely to obtain a price quote or supplier bid constitutes an unauthorized export under ITAR § 128.11 and EAR, triggering simultaneous DDTC, BIS, and DOJ False Claims Act enforcement when parts link to DoD or NASA programs.
 - **PROOF:** 3D Systems Corp. (~$27M Feb/Mar 2023 coordinated settlement: DDTC $20M 36-month Consent Agreement with $10M suspended + SCO, BIS $2.77775M for 19 EAR violations, and DOJ FCA $2.27M-$4.54M) after Quickparts emailed aerospace/spacecraft CAD and metal alloy powder data to China and Germany for quotes. ([source](https://www.justice.gov/usao-ndtx/pr/3d-printing-company-pay-454-million-settle-false-claims-act-allegations-export))
 
-### `MFG-007` — electronic-components (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use non-solid aluminum electrolytic capacitors whose liquid electrolyte composition has not been chemically validated against internal corrosion and gas evolution under load.
-- **WHEN:** High-volume PC and power electronics (motherboards, video cards, power supplies) incorporating sealed, non-solid aluminum electrolytic capacitors.
-- **WHY:** A faulty electrolyte formulation corrodes the internal capacitor structure while generating gas; because the aluminum can is sealed, gas pressure builds until the capacitor case physically ruptures, causing premature board-level failure.
-- **PROOF:** The 1999–2007 Capacitor Plague across major electronics brands (motherboards, video cards, power supplies), traced to Taiwanese-manufactured capacitors with faulty electrolyte composition. ([source](https://en.wikipedia.org/wiki/Capacitor_plague))
-
-## Tier A — Empirical Failure Modes & Postmortems (82)
+## Tier A — Empirical Failure Modes & Postmortems (78)
 
 ### `MFG-155` — small_batch_enclosure_manufacturing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume buying an off-the-shelf enclosure and CNC-machining custom cutouts ("semi-custom") is inexpensive in small production quantities.
@@ -786,12 +768,6 @@
 - **WHEN:** Inspecting fired pots showing popped craters, blisters, and slumped glaze on vertical walls or bowls.
 - **WHY:** Sharp crater edges combined with visible glaze movement prove the glaze became overly molten and exceeded its materials' thermal decomposition limit, causing gas boiling; refiring hotter will worsen boiling and running rather than healing it.
 - **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 2) distinguishes overfired boiling craters (sharp edges plus wall runs/sliding) from underfired bubbles that lack movement and sharp edges. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
-
-### `MFG-040` — supply-chain-operations (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER run sales or marketing promotions to liquidate excess finished-goods inventory without explicitly notifying upstream manufacturing and production planning.
-- **WHEN:** Vertically or multi-functionally siloed manufacturing firms using promotional discounts to clear a SKU-level inventory glut while factories schedule output from observed unit sales.
-- **WHY:** Uninformed manufacturing planners misinterpret the promotion-induced spike in sales volume as organic growth in baseline consumer demand and ramp up factory production of the exact overstocked SKU, worsening the inventory glut.
-- **PROOF:** Stanford University supply-chain study on Volvo: sales and marketing ran a promotion to clear excess green-car inventory without informing manufacturing, which read the sales surge as growing demand and ramped up green-car production. ([source](https://en.wikipedia.org/wiki/Bullwhip_effect))
 
 ### `MFG-114` — cross_grain_fastening (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER substitute solid lumber for plywood in a plan and screw it straight through circular pre-drilled holes into perpendicular cross rails without slotting the rail holes.
@@ -1230,21 +1206,3 @@
 - **WHEN:** Assembling surface-mount boards using broker-sourced, surplus, or aged-date-code integrated circuits during component shortages
 - **WHY:** Even 100% genuine, non-counterfeit chips suffer silent moisture ingress and lead oxidation when stored outside sealed dry-packs. Standard automated pick-and-place reflow temperatures flash absorbed moisture inside the mold compound, cracking dies or lifting wire bonds invisibly until boards fail months later in the field.
 - **PROOF:** Authentic gray-market components outside SAE AS6496 authorized channels routinely arrive with compromised Moisture Barrier Bags (MBBs), missing desiccant/HICs, or expired floor life; reflowing moisture-laden ICs exceeding IPC/JEDEC J-STD-020 MSL limits causes instant internal steam vaporization, die delamination ("popcorning"), and latent field failures with zero OCM warranty. ([source](https://www.ozdisan.com/componentbyozdisan/en/all/moisture-sensitivity-level))
-
-### `MFG-037` — component-manufacturing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER manufacture or source specialty chemical components (such as electrolytic capacitor formulations) from an informally copied competitor trade-secret recipe acquired via employee defection without full analytical chemistry verification.
-- **WHEN:** Sub-tier component suppliers attempting to replicate an incumbent manufacturer's proprietary chemical formulation through personnel turnover.
-- **WHY:** Incomplete or erroneous transcription of a secret chemical formula corrupts stabilizing chemical balances; the resulting electrolyte corrodes internal metals and evolves gas, triggering delayed mass case-rupture failures across downstream OEM hardware.
-- **PROOF:** 2003 investigation by The Independent tracing the 1999–2007 Capacitor Plague to an incorrectly copied Rubycon Corporation electrolyte formula carried from a departing scientist to Luminous Town Electric in China and then by defecting team members to Taiwan. ([source](https://en.wikipedia.org/wiki/Capacitor_plague))
-
-### `MFG-038` — consumer-hardware (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT build an expensive, connected proprietary hardware appliance locked to single-serving consumable packets when the factory-prepped packet can be squeezed or actuated just as easily by bare human hands.
-- **WHEN:** Hardware-plus-consumable subscription devices ($399–$699 class) where upstream packaging already pre-processes the raw input (e.g., pre-chopped produce pouches).
-- **WHY:** Because the consumable already performs the hard mechanical preparation upstream, the expensive Wi-Fi press provides no irreducible physical utility over manual squeezing; once users or media expose hand-squeezing parity, negative publicity destroys demand, forces premature price cuts, and collapses the business despite large venture funding.
-- **PROOF:** Juicero (backed by $120M VC) launched its Wi-Fi Juicero Press at $699 in March 2016, cut price to $399 in January 2017 (12–18 months early) amid slow sales, and ceased operations in 2017 after journalists and consumers showed its juice packets could be squeezed just as easily by hand. ([source](https://en.wikipedia.org/wiki/Juicero))
-
-### `MFG-039` — supply-chain-dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT let upstream suppliers and factories set production and inventory levels solely from immediate downstream order variability without visibility into actual end-customer point-of-sale demand.
-- **WHEN:** Multi-tier manufacturing and distribution chains experiencing modest shifts in consumer demand (such as a 5% point-of-sale demand fluctuation).
-- **WHY:** Each tier upstream buffers and extrapolates from the order stream of the tier immediately below it rather than true end-demand, causing order variability and inventory swings to amplify progressively at every stage further up the supply chain (the Forrester / bullwhip effect).
-- **PROOF:** Jay Forrester's Industrial Dynamics (1961) and Stanford University supply-chain research documenting amplified upstream order and inventory variability driven by modest point-of-sale demand fluctuations. ([source](https://en.wikipedia.org/wiki/Bullwhip_effect))

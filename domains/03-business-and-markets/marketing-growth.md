@@ -1,21 +1,15 @@
-# Marketing, Branding & Growth (`129` distilled walls · `11` Diamond S3)
+# Marketing, Branding & Growth (`109` distilled walls · `4` Diamond S3)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `MKT-176` — medspa_glp1_compounding_chargebacks (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER market compounded semaglutide/GLP-1 peptides as "generic," "identical," or "FDA-approved" equivalents to Ozempic/Wegovy, or add B12 to dodge compounding bans.
 - **WHEN:** Selling cash-pay GLP-1 weight-loss memberships at MedSpas using compounded semaglutide billed via standard credit-card merchant processors.
 - **WHY:** FDA warning letters and state AG deceptive-trade suits over false equivalence claims trigger waves of patient "goods not as described / unapproved drug" credit card chargebacks, pushing chargeback ratios past processor thresholds and freezing or terminating merchant payouts.
 - **PROOF:** The FDA issued sweeps of warning letters penalizing MedSpas and telehealth clinics marketing compounded GLP-1 drugs as "generic," "identical," or "FDA-approved" equivalents to brand-name Ozempic or Wegovy. ([source](https://www.fda.gov/news-events/press-announcements/fda-warns-30-telehealth-companies-against-illegal-marketing-compounded-glp-1s))
-
-### `MKT-002` — pricing_demand_elasticity (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume raising prices reduces unit demand or cutting prices raises demand when pricing deeply inferior staples for low-income markets (Giffen goods).
-- **WHEN:** Adjusting prices on a strongly inferior staple good consumed heavily by budget-constrained buyers where the income effect dominates substitution.
-- **WHY:** Unlike ordinary goods where substitution dominates, a price increase makes low-income buyers poorer and forces them to buy even more of the inferior staple instead of pricier substitutes, inverting the standard law of demand.
-- **PROOF:** In microeconomics, a Giffen good is so strongly an inferior good (higher demand at lower incomes) that the contrary income effect of a price rise more than offsets the substitution effect, causing demand to increase as price rises and fall as price drops (the Giffen paradox). ([source](https://en.wikipedia.org/wiki/Giffen_good))
 
 ### `MKT-052` — ftc_common_enterprise_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT split deceptive ad marketing and backend hosting across separate corporate entities expecting corporate separateness to block FTC injunctions.
@@ -161,19 +155,7 @@
 - **WHY:** Lead buyers inherit the consent defects of the aggregator under federal agency and vicarious liability doctrines. High-volume autodialer or text blasts with invalid consent expose the retaining law firm—not just the vendor—to multi-million-dollar statutory class-action damages.
 - **PROOF:** Under the Telephone Consumer Protection Act (47 U.S.C. § 227) and FCC vicarious-liability rules, law firms buying leads generated via defective web-form consent or autodialers face direct class-action liability of $500 per negligent call/text and up to $1,500 per willful violation. ([source](https://www.broughtonpartners.com/what-lawyers-need-to-know-about-legal-marketing-fraud-in-2025/))
 
-### `MKT-001` — growth-metrics-optimization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT elevate an observational correlational marketing or growth KPI into a rigid control target or incentive benchmark.
-- **WHEN:** When evaluating complex, subtle, or multi-step acquisition and retention outcomes where teams or optimization loops are pressured or rewarded to maximize the metric directly.
-- **WHY:** Once control pressure is placed on a statistical regularity, actors and algorithms optimize the literal proxy rather than the underlying value—introducing divergent sub-goals and gaming behaviors that collapse the empirical correlation between the metric and true performance.
-- **PROOF:** Charles Goodhart's 1975 UK monetary policy observation ("Any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes"), corroborated by Campbell's law (1969) and Jerome Ravetz's 1971 analysis of experts substituting proxy goals in metricized complex tasks. ([source](https://en.wikipedia.org/wiki/Goodhart%27s_law))
-
-### `MKT-003` — sustainability_claims_compliance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER spend significantly more resources advertising a "green" image than executing environmentally sound practices, or assume green-claim enforcement stops at voluntary US FTC Green Guides.
-- **WHEN:** Promoting environmental product claims, sustainability PR, or green positioning across markets with differing regulatory regimes.
-- **WHY:** Disproportionate spend on green marketing over real environmental action triggers regulatory fines and criminal liability in stricter jurisdictions and destroys consumer trust in environmental claims market-wide, even deterring legitimate firms from publishing true sustainability efforts ("greenhushing").
-- **PROOF:** A standard rule of thumb identifies greenwashing when an organization spends significantly more on advertising a green image than on environmentally sound practices; rules on misleading environmental claims vary by country from voluntary FTC Green Guides up to fines and criminal liability, while greenwashing erodes overall consumer confidence and pushes companies into "greenhushing." ([source](https://en.wikipedia.org/wiki/Greenwashing))
-
-## Tier A — Empirical Failure Modes & Postmortems (80)
+## Tier A — Empirical Failure Modes & Postmortems (66)
 
 ### `MKT-016` — early-stage positioning & segmentation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT try to win early market share for an innovative startup by building a better product and charging half the incumbent competitor's price.
@@ -192,36 +174,6 @@
 - **WHEN:** Writing the opening hook lines of a Facebook ad targeting a specific local demographic or user attribute.
 - **WHY:** Facebook ad compliance algorithms penalize or reject copy that directly calls out personal attributes of the individual reader; copy must describe the target audience in the third person (e.g., "residents in this area") to pass review.
 - **PROOF:** Alex Hormozi breaking down Facebook ad copywriting compliance rules: warning never to write "you" or "you ladies" and instead calling out "residents that are in this area". ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
-
-### `MKT-008` — brand_identity_and_reformulation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER replace an iconic heritage flagship product solely on the basis of blind taste-test superiority.
-- **WHEN:** When an established consumer brand with deep emotional attachment and identity equity evaluates a core formula overhaul using isolated blind-sip preference tests.
-- **WHY:** Blind taste tests measure isolated sensory preference divorced from brand identity, ritual, and emotional attachment. Removing the original product severs the psychological bond customers have with the flagship identity, turning a marginal taste optimization into perceived betrayal and mass rejection.
-- **PROOF:** In April 1985, Coca-Cola replaced its flagship formula with sweeter "New Coke" after blind taste tests showed consumers preferred rival Pepsi-Cola; widespread public backlash forced Coca-Cola to reintroduce the original formula as "Coca-Cola Classic" within three months (spurring a notable sales rebound), while New Coke was later renamed Coke II (1990) and discontinued in July 2002. ([source](https://en.wikipedia.org/wiki/New_Coke))
-
-### `MKT-013` — competitive_strategy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER build a new sub-category around an easily imitated visual cue without structural defensibility against incumbent sabotage cloning.
-- **WHEN:** When a challenger opens a niche positioning wedge defined primarily by a surface attribute (e.g., color or format) against a dominant incumbent with superior distribution and brand-portfolio flexibility.
-- **WHY:** If the differentiating cue lacks IP protection or functional superiority, an incumbent can deploy a sacrificial clone (e.g., Tab Clear) to confuse consumers, dilute the sub-category's positioning, and poison trial before the challenger reaches sustainable repeat velocity.
-- **PROOF:** After Crystal Pepsi captured 1% US market share in its 1992 debut, rival Coca-Cola launched Tab Clear as a deliberate copycat specifically to sabotage Crystal Pepsi; combined with fading novelty, Crystal Pepsi production ended in late 1993. ([source](https://en.wikipedia.org/wiki/Crystal_Pepsi))
-
-### `MKT-027` — pr-brand-suppression (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT file public lawsuits, cease-and-desist threats, or privacy takedowns to suppress obscure, low-traffic unflattering imagery or commentary.
-- **WHEN:** When the offending asset has negligible organic distribution (single-digit views/downloads) and no legal barrier blocks public reporting of your takedown or legal action.
-- **WHY:** Initiating legal action creates a public record and a censorship narrative that journalists and aggregators amplify, converting an obscure item into high-velocity earned media for the exact information you tried to bury—while losing on the merits can also saddle you with opposing legal fees.
-- **PROOF:** In 2003, Barbra Streisand sued Kenneth Adelman and Pictopia.com for US$50M to remove "Image 3850" (her Malibu residence) from 12,000 California Coastal Records Project photos; the image had 6 prior downloads (2 by her attorneys), yet lawsuit publicity drove >420,000 site visits the next month, the suit was dismissed, and she owed $177,000 in attorney fees. ([source](https://en.wikipedia.org/wiki/Streisand_effect))
-
-### `MKT-030` — product_launch_and_comms (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER pre-announce superior next-generation product prototypes more than a year before commercial availability while your business still depends on cashflow from the current-generation model.
-- **WHEN:** For hardware or durable-goods companies operating on current-SKU unit revenue when successor models remain in prototype stage with >12-month lead times.
-- **WHY:** Highlighting unreleased superior replacements induces rational buyers to defer or cancel current-generation orders to avoid immediate obsolescence. This self-inflicted demand freeze starves operating cashflow during the long pre-ship window, potentially forcing insolvency before the new product ever reaches market.
-- **PROOF:** In 1983, Osborne Computer Corporation founder Adam Osborne pre-announced next-generation prototype computers (Osborne Executive and Osborne Vixen) highlighting their performance and assembly-time advantages over the existing Osborne 1, even though the second product did not ship for over a year; sales of the Osborne 1 dropped sharply as buyers waited, contributing to the company's subsequent bankruptcy. ([source](https://en.wikipedia.org/wiki/Osborne_effect))
-
-### `MKT-035` — promotional_economics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER offer a promotional reward whose retail value exceeds the minimum qualifying purchase threshold while relying on application friction, fine print, or voluntary customer upselling to cap redemptions.
-- **WHEN:** During a recession or margin-pressured demand slump when offering high-value third-party rewards (e.g., travel) gated by a low minimum spend and bureaucratic claim hoops.
-- **WHY:** When reward value vastly exceeds qualifying spend (here 6:1), rational consumers arbitrage the offer by buying exactly the minimum qualifying tier and enduring high form friction to capture the surplus. Expected "breakage" collapses, leaving the promoter with uncapped negative-margin liability on every transaction.
-- **PROOF:** In late 1992, Hoover's UK division offered two free round-trip US flights (~£600 value) to anyone spending at least £100 on Hoover products, counting on customers spending more than £100 or being deterred by difficult forms and strict terms. Instead, buyers purchased the exact £100 minimum and completed the applications for millions of pounds' worth of tickets, creating a financial disaster for the 84-year-old company. ([source](https://en.wikipedia.org/wiki/Hoover_free_flights_promotion))
 
 ### `MKT-006` — b2b_product_positioning (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume that interviewing prospective customers beforehand about what features they want guarantees market adoption, pricing power, or product-market fit at launch.
@@ -601,67 +553,7 @@
 - **WHY:** Bidding on brand or TM+ terms drives up the merchant's own brand CPC and double-charges them for existing organic intent; modern affiliate TOS enforce zero-tolerance termination plus retroactive 30-90 day commission forfeiture and balance clawbacks
 - **PROOF:** Modern merchant Affiliate TOS enforce immediate termination and forfeiture of all accrued commissions from the preceding 30-90 days—plus post-lock offset/refund clawbacks—upon detected brand or TM+ bidding violations ([source](https://lawyerd.net/blog/affiliate-program-brand-bidding-policies/))
 
-### `MKT-004` — ad_fraud_attribution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat raw impression, click, conversion, cookie, or brand-named publisher signals as proof of genuine user engagement in digital ad attribution.
-- **WHEN:** Running or auditing banner, video, in-app, search, or affiliate campaigns without independent identity, bot, and domain-spoofing verification.
-- **WHY:** Fraudulent operators combine fake social accounts, falsified cookies, and scam pages mimicking famous brands to simulate impressions, clicks, conversions, and data events via bots, extracting ad spend without real human buyers.
-- **PROOF:** Ad-fraud campaigns combine identity fraud and attribution fraud—routing bot traffic through fake social accounts and falsified cookies to click ads on scam pages faking famous brands—and HP Enterprise (2016) highlighted ad fraud as the easiest, most lucrative cybercrime while Google's CFO (2004) called click fraud the biggest threat to the Internet economy. ([source](https://en.wikipedia.org/wiki/Ad_fraud))
-
-### `MKT-009` — brand_repositioning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER attempt to shed a child-centered, mass-value brand image and capture an older, upscale demographic solely by launching a chef-branded sub-line with record ad spend while leaving the core menu and strategy unchanged.
-- **WHEN:** When a heritage family/value brand tries to upmarket-reposition toward an aging or "sophisticated" demographic via an isolated hero SKU rather than systemic brand transformation.
-- **WHY:** Advertising spend cannot override entrenched brand associations when the rest of the menu, store experience, and core positioning remain unchanged; core customers reject higher-complexity "sophisticated" items (e.g., Dijonnaise) as off-brand, while upscale adults do not look to a child-centered fast-food chain for gourmet dining.
-- **PROOF:** In 1996, McDonald's commissioned Executive Chef Andrew Selvaggio to create the "adult" Arch Deluxe (potato-flour bun, peppered bacon, Dijonnaise) and backed it with the largest advertising and promotional budget in fast-food history at the time, without changing existing menu items or overarching marketing strategy; it failed to gain popularity and became one of the most expensive product flops of all time. ([source](https://en.wikipedia.org/wiki/Arch_Deluxe))
-
-### `MKT-012` — competitive_positioning (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT misdiagnose structural category share loss (migration to adjacent product segments) as a head-to-head flavor gap against a direct rival and reformulate your core SKU to mimic that rival.
-- **WHEN:** When a category leader bleeds share to emerging adjacent categories (e.g., diet or non-cola substitutes) rather than losing exclusively on parity with its traditional direct competitor.
-- **WHY:** Mimicking a direct rival's sensory profile fails to recapture buyers who exited the core category altogether (for diet or non-cola alternatives), while simultaneously alienating existing core buyers who preferred the original differentiation.
-- **PROOF:** Prior to 1985, Coca-Cola had been losing market share for several years specifically to diet soft drinks and non-cola beverages, yet responded to blind taste tests favoring sweeter Pepsi-Cola by reformulating classic Coca-Cola into New Coke—triggering a three-month market rejection until the original formula returned. ([source](https://en.wikipedia.org/wiki/New_Coke))
-
-### `MKT-017` — esg_rating_diligence (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat ESG disclosure ratings as proof that a company is managing its real environmental and social risks.
-- **WHEN:** Evaluating supplier, partner, or corporate sustainability claims via ESG rating scores.
-- **WHY:** Because rating frameworks award credit for information disclosure alone, organizations can score well on paper while leaving underlying environmental and social risks unmitigated, masking greenwashing.
-- **PROOF:** In the ESG ratings arena, companies can receive credit merely for disclosing information rather than managing their real environmental and social risks. ([source](https://en.wikipedia.org/wiki/Greenwashing))
-
-### `MKT-023` — luxury_positional_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER cut the price of a Veblen or positional luxury good expecting lower prices to expand demand.
-- **WHEN:** Pricing luxury or positional goods whose primary consumer appeal is conspicuous status signaling and exclusivity.
-- **WHY:** Because high price itself manufactures the status signal and positional exclusivity that buyers pay for, discounting degrades perceived prestige and weakens demand rather than stimulating volume.
-- **PROOF:** Named after Thorstein Veblen, Veblen goods exhibit an upward-sloping demand curve where demand increases as price increases because high price and positional scarcity ("something few others can own") drive desirability as status symbols in conspicuous consumption and conspicuous leisure. ([source](https://en.wikipedia.org/wiki/Veblen_good))
-
-### `MKT-025` — ppc_fraud_detection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely solely on automated script or browser-signature detection to eliminate PPC click fraud.
-- **WHEN:** Filtering invalid traffic in paid search or publisher-hosted PPC ad placements.
-- **WHY:** Even if bot scripts imitating web browsers are blocked, publishers can substitute low-wage human click workers who pass browser checks while clicking repeatedly with zero purchase intent.
-- **PROOF:** Click fraud is executed both by automated scripts, computer programs, or auto-clickers imitating legitimate web browsers and by publishers employing low-wage human workers to click ads on their sites repeatedly without genuine buyer interest. ([source](https://en.wikipedia.org/wiki/Click_fraud))
-
-### `MKT-026` — ppc_intermediary_incentives (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume ad networks or your own campaign agents are incentive-aligned to self-police pay-per-click (PPC) traffic quality.
-- **WHEN:** Buying PPC or paid search advertising where publishers, agents, and ad networks are compensated per recorded click.
-- **WHY:** Because every recorded click—whether genuine or fraudulent—generates payouts from the advertiser to the publisher, the ad network, and any intermediary agent, the network profits directly from inflated click volume rather than bearing the loss.
-- **PROOF:** Click fraud is the subject of controversy and increasing litigation specifically because advertising networks are a key beneficiary of the fraud, as repeated fake clicks generate fees paid by the advertiser to both the publisher and any agent the advertiser uses. ([source](https://en.wikipedia.org/wiki/Click_fraud))
-
-### `MKT-033` — product_positioning_and_line_extensions (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT launch a cosmetic "health-halo" line extension in an indulgent category backed by heavy ad spend when the formula delivers only trivial nutritional change and relies on visual novelty.
-- **WHEN:** When attempting to capture health-oriented growth in a legacy indulgent CPG category through sensory/color re-skinning rather than substantive nutritional reformulation.
-- **WHY:** Heavy launch marketing buys initial curiosity trial (1% share), but because removing color and trimming 20 calories does not satisfy genuinely health-seeking buyers—nor improve on the flagship for indulgent buyers—repeat purchase collapses once novelty decays.
-- **PROOF:** Seeking to ride 1991 healthy-food trends in a slowing cola market, PepsiCo launched Crystal Pepsi in 1992—a clear cola removing caramel color via modified food starch with just 20 fewer calories and a standard Pepsi-like taste. Despite a massive launch campaign reaching 1% US soft-drink share in year one, consumer enthusiasm rapidly faded and production ceased in late 1993. ([source](https://en.wikipedia.org/wiki/Crystal_Pepsi))
-
-### `MKT-043` — viral_distribution_mechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER label any popular campaign "viral marketing" or assume viral spread occurs without sponsor-funded production and high-SNP (social networking potential) targeting.
-- **WHEN:** Designing or budgeting social media video, advergame, or content campaigns intended to spread across social networks.
-- **WHY:** Treating virality as magic free organic reach ignores that viral hits still require sponsor-paid seeding and transmission hooks engineered for high-SNP sharers and engagement algorithms; without a transmission vehicle, campaigns stall instead of propagating.
-- **PROOF:** Viral marketing is frequently misused for any successful story; most well-known online viral ads are paid for by a sponsor company on owned platforms or YouTube, and successful viral programs target individuals with high social networking potential (SNP) so messages spread rapidly peer-to-peer or via algorithmic engagement boosts. ([source](https://en.wikipedia.org/wiki/Viral_marketing))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (21)
-
-### `MKT-046` — consumption_spirals (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER model or budget an upgraded flagship purchase or gift as an isolated, single-item expenditure.
-- **WHEN:** Acquiring, gifting, or pitching an upgraded item that stands out visually or qualitatively from a consumer's existing set of possessions.
-- **WHY:** Each new item induces dissatisfaction with surrounding older possessions, compelling the buyer to acquire matching items to "go with it" or "keep up with it," turning a one-off purchase into an escalating overspending spiral.
-- **PROOF:** Described by Denis Diderot and formalized by Grant McCracken (1986), the Diderot effect shows that acquiring a new possession or gift creates dissatisfaction with existing possessions and environment, triggering a spiraling chain reaction of complementary purchases, overspending, and negative psychological, social, and environmental impacts. ([source](https://en.wikipedia.org/wiki/Diderot_effect))
+## Tier B — Behavioral, Cognitive & Social Mechanics (18)
 
 ### `MKT-048` — influencer-category-saturation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT market an anti-status, low-density lifestyle niche through influencer popularity-and-aspiration packages.
@@ -770,15 +662,3 @@
 - **WHEN:** Asking prospects to click, opt in, book a call, or act on a limited offer in direct-response copy.
 - **WHY:** Unexplained demands trigger skepticism and inaction, whereas even a simple "because" justification measurably raises compliance (as shown in Cialdini's copy-line experiment) and removes friction when anchored to urgency or scarcity.
 - **PROOF:** Alex Hormozi ("14 Years of Marketing Advice in 35 Minutes") citing Robert Cialdini's copy-machine line-cutting study (where even "because my cat is back home" boosted compliance) and his "fraternity party planner" rule for always attaching a reason why. ([source](https://www.youtube.com/watch?v=JDR-R--4HhM))
-
-### `MKT-045` — consumer_psychology_feedback (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat post-purchase customer comparisons between your product and rejected competitors as objective, uncorrupted feature feedback.
-- **WHEN:** Collecting retrospective satisfaction interviews, win/loss comparisons, or post-decision product feedback after a consumer has already committed to one option over alternatives.
-- **WHY:** Once a choice is made, post-purchase rationalization retroactively inflates advantages and downplays faults of the chosen option while amplifying or inventing faults for foregone options, embedding false feature memories indistinguishable from real experience.
-- **PROOF:** Cognitive science research shows choice-supportive bias causes buyers who choose option A over B to remember positive aspects as part of A (whether originally true or not) and negative faults as part of B, because true and false memories arise via the same storage mechanism and the brain cannot distinguish their origin. ([source](https://en.wikipedia.org/wiki/Choice-supportive_bias))
-
-### `MKT-047` — decision_evaluation_bias (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on unaided retrospective memory when evaluating whether a past strategic or marketing choice outperformed the alternatives you rejected.
-- **WHEN:** Conducting post-hoc reviews of past product, vendor, or campaign selections to guide subsequent strategic choices.
-- **WHY:** Because post-decision memory systematically upgrades the selected path and demotes rejected options—storing distorted attributions identically to true memories—biased self-evaluation corrupts future decision-making.
-- **PROOF:** Choice-supportive bias occurs after an action is taken, distorting memory of rejected vs. selected options and biasing how decision-makers evaluate effectiveness and make future decisions. ([source](https://en.wikipedia.org/wiki/Choice-supportive_bias))

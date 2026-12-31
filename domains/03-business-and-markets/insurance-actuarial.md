@@ -1,9 +1,9 @@
-# Insurance & Actuarial Risk (`162` distilled walls · `44` Diamond S3)
+# Insurance & Actuarial Risk (`139` distilled walls · `38` Diamond S3)
 
 > Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (74)
 
 ### `INS-070` — reinsurance_late_notice_prejudice (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume a cedent's late loss notice or omitted notice of an industry settlement agreement automatically forfeits facultative reinsurance coverage under New York law.
@@ -154,24 +154,6 @@
 - **WHEN:** When architecting dispatch, insurance APIs, and coverage-period telemetry for TNCs or commercial robotaxi services.
 - **WHY:** Statutory TNC frameworks mandate immediate primary $1,000,000 coverage from the exact millisecond a ride request is accepted (Period 2 deadhead en route through Period 3 drop-off); any logging gap or personal-auto P2P exclusion leaves the operator exposed to uncovered statutory liability.
 - **PROOF:** California Public Utilities Code § 5433(b)(1) requires primary commercial TNC insurance of at least $1,000,000 for death, personal injury, and property damage from ride acceptance through trip completion, while insurers enforce strict P2P/sharing-economy exclusions on underlying policies. ([source](https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/transportation-network-companies/tnc-insurance-requirements))
-
-### `INS-021` — subrogation_recovery (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume an indemnity payout or debt satisfaction extinguishes legal recovery rights against a third party, nor assume subrogation requires an express contractual clause.
-- **WHEN:** Third-party insurers or second creditors (subrogees) paying claims or satisfying obligations on behalf of an insured or primary obligee (subrogor).
-- **WHY:** Subrogation typically arises automatically by operation of law or statute—not solely by contract—transferring and keeping alive the subrogor's subsisting or revived legal rights so the subrogee can enforce debt or damage collection for its own benefit.
-- **PROOF:** Common-law equitable doctrine of subrogation developed in the English Court of Chancery (with analogous civil-law doctrines), operating by law, statute, or agreement between subrogee and subrogor. ([source](https://en.wikipedia.org/wiki/Subrogation))
-
-### `INS-022` — title_insurance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume recording a deed at a US state recorder of deeds office grants indefeasible title or eliminates the need for title insurance.
-- **WHEN:** Acquiring real property or originating real-estate-backed mortgages in US jurisdictions using county/state recorders of deeds.
-- **WHY:** Unlike indefeasible title registration systems outside the US, US state recorders of deeds generally do not guarantee indefeasible title, leaving un-insured owners and lenders exposed to prior title defects, mortgage unenforceability, and title-attack litigation costs.
-- **PROOF:** US deed recording framework contrasted with guaranteed land registration systems (prompting formation of the first title insurer, Law Property Assurance and Trust Society, in Pennsylvania in 1853). ([source](https://en.wikipedia.org/wiki/Title_insurance))
-
-### `INS-024` — underinsurance_average (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER underinsure property (Sum Insured < Current Value) on a policy subject to the condition of average while expecting partial losses up to Sum Insured to be paid in full.
-- **WHEN:** Partial loss claims on property or indemnity policies containing an average/underinsurance clause where Sum Insured is less than Current Value.
-- **WHY:** Insurers price premiums on total-destruction exposure; under the condition of average, Sum Insured is paid in full only upon total destruction, while more frequent partial losses are reduced pro rata by (Sum Insured / Current Value), forcing the policyholder to absorb the proportional shortfall even on claims below Sum Insured.
-- **PROOF:** Condition of average / US underinsurance / Commonwealth pro rata condition of average formula: Payout = Adjusted Loss * (Sum Insured / Current Value). ([source](https://en.wikipedia.org/wiki/Condition_of_average))
 
 ### `INS-036` — mortgage_insurance_economic_loss_rule (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT plead tort or statutory claims to recover purely contractual losses in a mortgage insurance coverage dispute
@@ -467,85 +449,7 @@
 - **WHY:** Relying on a General Liability COI, an expired start-of-year certificate, or a 'no employees' waiver fails workers' comp audit standards. Auditors inspect general-ledger cash disbursements and reclassify uninsured subcontractor payments as direct payroll—and if invoices do not separate materials from labor, rating-bureau rules apply steep roofing/HVAC workers' comp rates to 100% of material and labor spend retroactively.
 - **PROOF:** During annual workers' compensation audits, missing or lapsed subcontractor COIs trigger 'statutory employer' reclassification of payouts as direct high-hazard payroll, and non-itemized lump-sum invoices (e.g., '$40,000 roof') let auditors charge premium on the entire invoice including materials. ([source](https://subdoc.io/resources/contractor-insurance-audit-penalties))
 
-### `INS-001` — adverse_selection_and_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER offer a single pooled price for heterogeneous-quality risks or goods when only the counterparty observes true quality.
-- **WHEN:** Markets or insurance pools operating under one-sided asymmetric information where quality or risk level is private to the seller or applicant and unobservable to the buyer or underwriter.
-- **WHY:** Because the uninformed party cannot verify quality, its willingness to pay drops below the true value of high-quality offerings to price in the risk of hidden "lemons"; high-quality holders refuse the discounted price and exit, concentrating low-quality risks until mutually beneficial trades collapse into market failure.
-- **PROOF:** George Akerlof's "The Market for 'Lemons'" adverse selection model and life insurance adverse selection documented since the 1860s. ([source](https://en.wikipedia.org/wiki/Adverse_selection))
-
-### `INS-002` — bond_financial_guaranty (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow a statutory financial guaranty ("monoline") bond insurer to simultaneously underwrite life, health, or property-and-casualty insurance lines.
-- **WHEN:** Licensing, structuring, or capitalizing a bond ("financial guaranty") insurer under statutory monoline rules.
-- **WHY:** Statutes restrict bond insurers to monoline status specifically to forbid participation in unrelated lines (life, health, P&C) whose claim shocks could cross-contaminate and impair reserves backing guaranteed principal and interest payments.
-- **PROOF:** Statutory monoline insurance regulation governing bond/financial guaranty insurers ("the monolines") separating bond wraps from life, health, and P&C lines. ([source](https://en.wikipedia.org/wiki/Bond_insurance))
-
-### `INS-005` — catastrophe_and_contract_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat a standard contractual force majeure clause as a permanent discharge of performance obligations.
-- **WHEN:** An extraordinary event beyond the parties' control prevents fulfillment of an active contract containing a standard force majeure clause.
-- **WHY:** In practice, most force majeure clauses do not permanently excuse non-performance but merely suspend obligations for the duration of the event, putting a party in breach if it refuses to resume performance once the force majeure subsides.
-- **PROOF:** Contract-law doctrine governing force majeure clauses across war, strike, riot, crime, epidemic, natural disaster, and sudden legal change events. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `INS-007` — catastrophe_and_contract_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on force majeure to excuse cancellation or non-performance caused by ordinary, predictable natural forces such as routine rain.
-- **WHEN:** Executing weather-exposed contracts (such as outdoor public events) without a specific contractual weather-cancellation clause.
-- **WHY:** Force majeure excludes usual and natural consequences of external forces; ordinary predictable rain is foreseeable rather than extraordinary, so canceling under force majeure leaves the canceling party liable for breach.
-- **PROOF:** Contract-law outdoor public event cancellation rule classifying ordinary predictable rain as outside force majeure. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `INS-008` — catastrophe_and_contract_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER expect force majeure protection for a flash flood or torrential-rain disruption if the venue was sited on a known flood plain or in a known torrential-rain area.
-- **WHEN:** Selecting or contracting outdoor venues or physical sites in areas with documented flood-plain or torrential-rain exposure.
-- **WHY:** While a flash flood damaging a venue normally qualifies as force majeure, pre-existing site knowledge of flood-plain or torrential-rain risk removes the element of unforeseeability beyond reasonable control and voids force majeure immunity.
-- **PROOF:** Contract-law flood-plain exception barring force majeure relief for flash-flood event cancellations on known flood plains or torrential-rain zones. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `INS-009` — catastrophe_and_contract_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT invoke a general force majeure clause to excuse or reallocate a risk specifically contemplated elsewhere in the contract.
-- **WHEN:** A contract already contains express terms governing cancellation, suspension, or liability for a named contingency (e.g., an explicit rain-cancellation clause).
-- **WHY:** Force majeure does not apply to circumstances specifically contemplated in the agreement; express risk-allocation provisions supersede general force majeure relief and enforce the contract's stated remedies.
-- **PROOF:** Contract-law exclusion denying force majeure relief where an outdoor event contract expressly permits or requires cancellation for rain. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `INS-010` — catastrophe_and_contract_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER conflate "act of God" with a contractual force majeure clause as legally interchangeable doctrines.
-- **WHEN:** Drafting or litigating liability excuses involving natural disasters alongside human-made disruptions (war, strikes, riots, sudden legal changes).
-- **WHY:** Acts of God and force majeure remain legally distinct categories; force majeure encompasses non-natural extraordinary events and operates under contract-specific suspension rules, so treating them as identical misstates scope and legal defenses.
-- **PROOF:** Contract-law distinction holding that acts of God remain legally distinct from force majeure clauses even when included within them. ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `INS-011` — catastrophe_and_contract_liability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume mere increased difficulty or hazard automatically triggers force majeure when performance remains possible.
-- **WHEN:** Asserting force majeure under international-law obligations or borderline commercial disruptions such as unusually heavy rain that impedes but does not prevent performance.
-- **WHY:** Under international law, force majeure requires an irresistible force making performance materially impossible, while commercial cases where performance is merely more difficult fall into fact-intensive borderline disputes rather than assured legal excuse.
-- **PROOF:** Borderline heavy-rain contract-law standard ("significantly more difficult, but not impossible") and the international-law requirement that force majeure render fulfillment "materially impossible." ([source](https://en.wikipedia.org/wiki/Force_majeure))
-
-### `INS-012` — credit_derivatives_cds (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat a Credit Default Swap (CDS) as regulated indemnity insurance or assume the protection buyer holds an insurable interest in the underlying debt.
-- **WHEN:** Over-the-counter credit derivative trading under ISDA forms, especially post-2000 US regulatory exemption.
-- **WHY:** Unlike indemnity insurance, CDSs require neither debt ownership nor an actual suffered loss and fall outside insurance regulation, allowing "naked" speculative buyers to dominate the market and scale credit exposure far beyond the underlying debt's face value.
-- **PROOF:** 2000 US statutory exemption of CDSs from regulation and market dominance of "naked" CDS contracts (buyers not owning the debt) held by speculators by 2002 under ISDA standard forms. ([source](https://en.wikipedia.org/wiki/Credit_default_swap))
-
-### `INS-018` — risk_pooling_and_plan_design (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER structure insurance plans with pooled premiums that allow lower-risk policyholders to switch plans or drop coverage without risk-adjustment or retention mechanisms.
-- **WHEN:** Voluntary or multi-plan insurance markets (such as health insurance pools) where lower-risk members pay pooled rates above their individual risk.
-- **WHY:** Lower-risk policyholders exit for cheaper policies or uninsurance, raising the average risk of the remaining covered population; insurers must rapidly raise premiums, triggering further defections by remaining lower-risk members until costs supposedly covered by insurance are pushed back onto the insured.
-- **PROOF:** Cutler and Zeckhauser (1998), "Adverse Selection in Health Insurance," defining the "adverse selection death spiral." ([source](https://en.wikipedia.org/wiki/Death_spiral_%28insurance%29))
-
-### `INS-019` — self_insurance_compliance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT self-insure statutory compulsory lines or regulated benefit exposures without verifying legal permissibility and obtaining required special self-insurance licenses.
-- **WHEN:** Operating in jurisdictions with mandatory third-party auto liability laws or sponsoring regulated lines such as employee benefits insurance.
-- **WHY:** Compulsory third-party statutes legally prohibit unapproved self-retention outright, and self-insuring regulated benefit programs without the required special license violates regulatory authorization requirements.
-- **PROOF:** Statutory compulsory insurance restrictions (e.g., mandatory third-party car insurance in certain jurisdictions) and special licensing mandates for self-insured employee benefits insurance. ([source](https://en.wikipedia.org/wiki/Self-insurance))
-
-### `INS-020` — self_insurance_reserving (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat unreserved risk retention ("going bare") as self-insurance without funding captive or on-balance-sheet provisions calibrated to actuarial data and the law of large numbers.
-- **WHEN:** Organizations replacing commercial insurance policies with internal risk retention to save on commercial carrying-costs.
-- **WHY:** Savings come only from eliminating commercial insurer carrying-costs, not from eliminating expected loss funding; skipping actuarially provisioned reserves leaves future claims unfunded and forces emergency liquidation of operating assets when losses hit.
-- **PROOF:** Prudent self-insurance reserving rule requiring captive or on-balance-sheet provisions sized via actuarial calculations and the law of large numbers to match future uncertain losses. ([source](https://en.wikipedia.org/wiki/Self-insurance))
-
-### `INS-023` — title_insurance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume a mortgage lender's loan title policy provides any defense or financial loss coverage for the property buyer/owner.
-- **WHEN:** Closing a financed real estate purchase where an institutional mortgage lender mandates a lender's title policy.
-- **WHY:** A loan policy protects solely the lender's collateral interest in the mortgage loan and provides zero coverage for the buyer/owner; without purchasing a separate owner policy, the buyer bears full monetary loss and legal defense costs from title defects.
-- **PROOF:** US/Canada title insurance dual-policy structure separating lender loan policies from independent buyer owner policies (often issued together at a simultaneous-issue discount). ([source](https://en.wikipedia.org/wiki/Title_insurance))
-
-## Tier A — Empirical Failure Modes & Postmortems (71)
+## Tier A — Empirical Failure Modes & Postmortems (64)
 
 ### `INS-047` — parisian_ruin_hjb_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
@@ -624,24 +528,6 @@
 - **WHEN:** Placing D&O coverage for venture-backed, PE-backed, or closely held companies where major investors appoint board directors.
 - **WHY:** Although shareholder suits are a core reason D&O exists, a board director is an insured under the policy, so a lawsuit brought by an investor who sits on the board can run straight into the Insured-vs-Insured exclusion unless explicitly carved out.
 - **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) flags investor board seats as one of two hidden exceptions to D&O investor-lawsuit coverage, warning that an investor-director triggers the Insured-vs-Insured exclusion. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
-
-### `INS-026` — bond_financial_guaranty (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT misconstrue "monoline" bond insurers as legally restricted to a single securities market such as municipal bonds.
-- **WHEN:** Analyzing counterparty concentration and asset-class diversification of monoline bond insurers.
-- **WHY:** "Monoline" prohibits mixing insurance lines (life, health, P&C), not underwriting across multiple distinct securities markets; assuming a monoline only wraps municipal bonds hides multi-market credit exposure across other wrapped securities.
-- **PROOF:** Statutory definition of monoline financial guaranty insurers contrasted against the common misconception limiting them to municipal bonds. ([source](https://en.wikipedia.org/wiki/Bond_insurance))
-
-### `INS-030` — credit_derivatives_cds (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume the borrower (reference entity) is a party to a CDS contract or that overlapping credit-event contracts can settle physically without an auction.
-- **WHEN:** Credit event settlement (failure to pay or bankruptcy) when numerous CDS contracts—including naked positions—reference the same corporate or government borrower.
-- **WHY:** Because the borrower is not a contract party and total CDS notional often exceeds physical deliverable bonds, physical delivery of defaulted bonds for face value fails at scale and requires a unified settlement auction to set a single cash payout price (face value minus bond market value).
-- **PROOF:** ISDA standard CDS settlement mechanics: reference entities are non-parties, and multi-contract credit events trigger market-wide settlement auctions to fix one cash settlement price. ([source](https://en.wikipedia.org/wiki/Credit_default_swap))
-
-### `INS-034` — syndicate_and_reinsurance_markets (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT model or underwrite counterparty exposure at Lloyd's of London as a single balance-sheet insurance company.
-- **WHEN:** Placing specialty, marine, or reinsurance "slips" or evaluating claim-paying solvency across the Lloyd's marketplace.
-- **WHY:** Lloyd's is not an insurance company but a statutory partially mutualised marketplace of independent syndicates backed by corporate and private "Names" through a three-tier chain of security (syndicate assets, members' funds at Lloyd's, and the Council-controlled Central Fund), so solvency and risk backing reside at syndicate and layered mutual tiers rather than one corporate balance sheet.
-- **PROOF:** Lloyd's Act 1871 governance and 31 December 2024 "chain of security" (£92.5 billion syndicate-level assets, £30.5 billion members' funds at Lloyd's, and £2.9 billion third mutual link including the Central Fund across 78 syndicates and 51 managing agencies). ([source](https://en.wikipedia.org/wiki/Lloyd%27s_of_London))
 
 ### `INS-050` — life_catastrophe_reinsurance_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT price excess life catastrophe reinsurance using a single-regime aggregate death process without contract-level microsimulation
@@ -948,30 +834,6 @@
 - **WHEN:** Underwriting orthopedic risks or writing pet insurance policy exclusions and claim-appeal playbooks
 - **WHY:** Omitting clear bilateral-condition disclosures invites high-severity TPLO/orthopedic claim disputes and state DOI complaints when a second knee tears, while failing to define clean 6-to-12-month curable recovery rules causes unnecessary denials on resolved ear or GI episodes that spike early churn.
 - **PROOF:** Industry policy structures under NAIC Model #633 frameworks frequently enforce bilateral exclusion clauses—barring future right-side cruciate ligament (CCL/ACL), patellar luxation, or hip dysplasia claims if left-side symptoms predated coverage—while distinguishing permanent chronic exclusions from curable issues symptom-free for 6-12 months. ([source](https://www.poundfinance.com/costs/pet-insurance-waiting-periods-and-pre-existing-conditions/))
-
-### `INS-025` — bond_financial_guaranty (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT underwrite bond insurance ("wraps") on sub-investment-grade securities whose underlying ("shadow") rating falls below triple-B.
-- **WHEN:** Underwriting financial guaranty credit enhancement for municipal or structured debt securities.
-- **WHY:** Bond wrapping guarantees timely principal and interest payments on issuer default and depends on preserving the insurer's top claims-paying rating; insuring speculative-grade debt below triple-B exposes the guarantor to elevated default rates that erode its claims-paying rating.
-- **PROOF:** Bond insurer investment-grade underwriting standard limiting wraps to securities with unenhanced shadow ratings between triple-B and triple-A. ([source](https://en.wikipedia.org/wiki/Bond_insurance))
-
-### `INS-029` — credit_derivatives_cds (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate gross uncancelled bilateral CDS notional volume with net cleared credit risk exposure.
-- **WHEN:** Evaluating aggregate counterparty exposure in bilateral OTC derivatives books vs centrally cleared portfolios.
-- **WHY:** Uncancelled offsetting bilateral trades stack up gross notional figures without netting economic exposure, obscuring true net risk until central clearing compresses redundant contracts.
-- **PROOF:** Post-2008 introduction of central clearing and cancellation of offsetting contracts, which shrank total CDS notional value from $62.2 trillion at end-2007 to roughly $8 trillion by mid-2018. ([source](https://en.wikipedia.org/wiki/Credit_default_swap))
-
-### `INS-032` — management_liability_underwriting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT procure D&O coverage limited strictly to civil lawsuits without defense-cost advancement for criminal and regulatory investigations or trials.
-- **WHEN:** Structuring D&O and broader management liability insurance for corporate executives facing enforcement-exposed wrongful-act allegations.
-- **WHY:** Civil and criminal actions are frequently filed against directors and officers simultaneously alongside regulatory investigations; civil-only defense wording leaves executives unfunded during parallel criminal and regulatory proceedings.
-- **PROOF:** D&O liability coverage practice extending defense-cost advancement to criminal and regulatory proceedings because civil and criminal actions are often brought against directors and officers simultaneously. ([source](https://en.wikipedia.org/wiki/Directors_and_officers_liability_insurance))
-
-### `INS-035` — title_insurance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume title insurance applies only to fee simple deeds or mortgages while leaving easements, leases, or life estates uninsured.
-- **WHEN:** Acquiring, encumbering, or financing non-freehold or partial real property interests in US or Canadian transactions.
-- **WHY:** Title defects and enforceability challenges impair easements, leases, and life estates just like fee simple titles, leaving partial-interest holders undefended and unindemnified if they skip dedicated title coverage.
-- **PROOF:** Real property title insurance scope covering fee simple ownership, mortgages, easements, leases, and life estates in US and Canadian indemnity practice. ([source](https://en.wikipedia.org/wiki/Title_insurance))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

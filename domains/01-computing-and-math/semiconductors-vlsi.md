@@ -1,9 +1,9 @@
-# Semiconductors, VLSI & ASIC Tape-Out (`118` distilled walls · `22` Diamond S3)
+# Semiconductors, VLSI & ASIC Tape-Out (`99` distilled walls · `18` Diamond S3)
 
 > CDC metastability, hold-time violations, antenna effect, electromigration & yield  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (83)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
 
 ### `VLSI-017` — on_chip_sca_fault_countermeasures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT implement fault-injection detection and power side-channel masking as separate, single-vector hardware countermeasures when securing FPGA/ASIC cryptographic circuits.
@@ -100,18 +100,6 @@
 - **WHEN:** Implementing out-of-order SIMD scatter/gather (`vgather*`) execution paths over shared physical vector register buffers on SMT cores.
 - **WHY:** Multiplexing scattered loads through shared temporary vector structures allows transient execution to forward stale register contents left by a sibling hyperthread, kernel call, or SGX enclave into attacker-observable side channels.
 - **PROOF:** Daniel Moghimi's Downfall / Gather Data Sampling disclosure (CVE-2022-40982) extracted AES-128/256 keys and kernel secrets 8 bytes at a time across process, VM, and SGX boundaries on Skylake–Ice Lake/Rocket Lake CPUs via vgather transient forwarding. ([source](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/advisory-guidance/gather-data-sampling.html))
-
-### `VLSI-004` — device_reliability_aging (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER clock-gate pMOS-heavy low-power logic to a complete static stop for extended intervals without NBTI wake-up guardbands (switch to a low-frequency clock instead).
-- **WHEN:** Portable or low-power CMOS designs using full clock gating under sustained negative gate-to-source bias on pMOS transistors.
-- **WHY:** Halting switching prevents the millisecond-to-hour dissipation of positive charges trapped at the oxide-semiconductor boundary, rapidly increasing Vth and reducing drain current/transconductance so the block fails when the clock resumes.
-- **PROOF:** Clock-gating-accelerated Negative-Bias Temperature Instability (NBTI) causing circuit failure upon clock re-enable. ([source](https://en.wikipedia.org/wiki/Negative-bias_temperature_instability))
-
-### `VLSI-020` — power_thermal_architecture (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT size power delivery systems or peak power budgets of a CPU, GPU, or SoC to its Thermal Design Power (TDP) rating.
-- **WHEN:** CPUs, GPUs, and SoCs operating above non-turbo base frequency during peak power bursts.
-- **WHY:** TDP only represents maximum heat a component generates and its cooling system dissipates during normal operation at a non-turbo base frequency; microprocessor peak power typically reaches 1.5x TDP, and GPUs exhibit an even larger peak-to-TDP discrepancy.
-- **PROOF:** Microprocessor 1.5x peak-to-TDP power ratio and larger GPU peak-vs-TDP power excursion. ([source](https://en.wikipedia.org/wiki/Thermal_design_power))
 
 ### `VLSI-008` — gpu_fault_modeling (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT model GPU Silent Data Corruption or validate hardware resilience using single-bit-flip fault injection alone.
@@ -443,67 +431,7 @@
 - **WHY:** Concurrent sibling-thread execution triggers a pipeline hazard in <64-instruction loops that combine legacy 8-bit high-byte registers with parent 32/64-bit registers, producing silent corruption, segfaults, or system lockups.
 - **PROOF:** Intel Specification Updates SKZ7/SKW144/SKL150/KBL095 and INRIA/OCaml investigations confirm unpredictable crashes and data corruption in <64-instruction loops mixing AH/BH/CH/DH and wider registers only when both SMT logical processors are active. ([source](https://gallium.inria.fr/blog/intel-skylake-bug/))
 
-### `VLSI-003` — device_reliability_aging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER operate MOS transistors in channel electric-field regimes that accelerate electrons or holes past the gate-dielectric interface potential barrier without hot-carrier aging margining.
-- **WHEN:** Solid-state MOS transistors where channel electric fields raise electron or hole kinetic energy enough to break interface states at the gate dielectric.
-- **WHY:** Energetic carriers surmount the interface barrier, break interface states, and become trapped in the gate dielectric, permanently altering transistor switching characteristics.
-- **PROOF:** Hot-carrier injection (HCI) permanently shifting MOSFET switching characteristics via trapped dielectric charge. ([source](https://en.wikipedia.org/wiki/Hot-carrier_injection))
-
-### `VLSI-005` — dram_physical_security (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on physical row isolation in high-density DRAM when software can rapidly activate the same rows without hardware Rowhammer mitigation.
-- **WHEN:** High-cell-density modern DRAM modules subjected to specially crafted memory access patterns that rapidly and repeatedly activate identical memory rows.
-- **WHY:** Close physical proximity in high-density DRAM causes electrical interaction and charge leakage from repeatedly activated rows into adjacent unaddressed rows, flipping stored bits and breaking memory isolation.
-- **PROOF:** Rowhammer charge-leakage bit flips in unaddressed neighboring DRAM rows enabling privilege-escalation exploits. ([source](https://en.wikipedia.org/wiki/Row_hammer))
-
-### `VLSI-007` — esd_protection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER permit highly charging materials, ungrounded human workers, or uncontrolled humidity inside IC handling areas, and DO NOT qualify IC ESD tolerance using only a single discharge model.
-- **WHEN:** Semiconductor manufacturing EPAs and device-level ESD simulator qualification testing.
-- **WHY:** Triboelectric charging materials, ungrounded operators, and uncontrolled humidity allow static accumulation and corona, brush, or spark breakdown; both Human Body Model (HBM) and Charged Device Model (CDM) ESD simulators are required to cover distinct human-contact and charged-package discharge mechanisms.
-- **PROOF:** Human Body Model (HBM) and Charged Device Model (CDM) ESD failures and Electrostatic Protective Area (EPA) breaches. ([source](https://en.wikipedia.org/wiki/Electrostatic_discharge))
-
-### `VLSI-012` — latchup_and_esd (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow data-driving supply rails to power up ahead of a receiving multi-supply IC's nominal supply voltage.
-- **WHEN:** Multi-supply digital ICs during power-up when active data lines exceed the input voltage rating of blocks whose local rail has not reached nominal voltage.
-- **WHY:** Over-driven input lines trigger internal junction breakdown and fire the parasitic PNPN thyristor (SCR) formed by totem-pole PMOS/NMOS drivers, locking PNP and NPN transistors in saturation between rails.
-- **PROOF:** Multi-supply power-up sequencing latch-up causing rail-to-rail shorting and destructive overcurrent. ([source](https://en.wikipedia.org/wiki/Latch-up))
-
-### `VLSI-015` — microarchitecture_security (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow speculative execution following a branch misprediction to perform memory accesses dependent on private data, even behind an architectural bounds check.
-- **WHEN:** Modern microprocessors using branch prediction and speculative execution running security-sensitive code.
-- **WHY:** Although mispredicted speculative execution is architecturally discarded, data-dependent speculative memory reads leave persistent state changes in the CPU data cache, creating a timing side-channel through which attackers extract private data.
-- **PROOF:** Spectre Variant 1 (CVE-2017-5753, Bounds Check Bypass) speculative data-cache timing side-channel. ([source](https://en.wikipedia.org/wiki/Spectre_%28security_vulnerability%29))
-
-### `VLSI-018` — photolithography_opc (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER tape out sub-wavelength IC layouts to photomasks without Optical Proximity Correction (OPC) for pattern-density linewidth bias and line-end shortening.
-- **WHEN:** Photolithographic wafer patterning across differing feature densities (array center vs. edge, nested vs. isolated lines) and critical line ends such as gate-over-field-oxide overlaps.
-- **WHY:** Optical diffraction and process effects narrow or widen lines by density and shorten line ends relative to drawn layout, distorting device electrical behavior unless edges are shifted or augmented with scattering bars and hammerhead/dog-ear serifs.
-- **PROOF:** Diffraction- and process-induced linewidth variation and line-end shortening (e.g., degraded gate overlap on field oxide) altering fabricated electrical properties. ([source](https://en.wikipedia.org/wiki/Optical_proximity_correction))
-
-### `VLSI-019` — power_thermal_architecture (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT architect advanced-node ICs (e.g., 8 nm class) assuming all on-die transistors can be powered on simultaneously at nominal operating voltage within the Thermal Design Power (TDP) constraint.
-- **WHEN:** Post-Dennard-scaling integrated circuits, projected at 8 nm nodes, even under server workloads with abundant client request-level parallelism.
-- **WHY:** Because Dennard scaling broke down, efficiency gains in smaller transistors do not scale proportionally with transistor count per unit area; powering all transistors at nominal voltage spikes power density beyond cooling limits, forcing 50–80% of circuitry to remain dark silicon to stay within safe operating temperatures.
-- **PROOF:** Dark Silicon power-density wall (50–80% unpowered circuitry projected at 8 nm technology nodes). ([source](https://en.wikipedia.org/wiki/Dark_silicon))
-
-### `VLSI-022` — radiation_effects (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT classify all single-event effects (SEEs) from ionizing particle strikes on live microelectronic devices as transient, non-destructive soft errors (SEUs) recoverable via state reset.
-- **WHEN:** Live microprocessors, semiconductor memories, or power transistors struck by ionizing particles (ions, electrons, or photons).
-- **WHY:** While a Single-Event Upset (SEU) only alters a logic or memory bit via free ionization charge without permanent damage, ionizing strikes within the same SEE class can trigger SEL, SEGR, or SEB, inflicting permanent physical damage on transistors and circuits.
-- **PROOF:** Single-Event Latch-up (SEL), Single-Event Gate Rupture (SEGR), and Single-Event Burnout (SEB) permanent device destruction vs. non-destructive Single-Event Upset (SEU). ([source](https://en.wikipedia.org/wiki/Single-event_upset))
-
-### `VLSI-031` — transistor_reliability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate MOSFETs continuously close to or beyond their specified operating voltages merely because they survive initial operation without immediate oxide breakdown.
-- **WHEN:** Long-time MOSFET operation under relatively low electric fields when biased close to or beyond specified operating voltages.
-- **WHY:** Unlike immediate strong-field breakdown, prolonged bias drives electron tunneling current through the gate oxide, progressively forming a conducting path through the gate oxide to the substrate until dielectric breakdown permanently destroys the MOSFET.
-- **PROOF:** Time-Dependent Gate Oxide Breakdown / Time-Dependent Dielectric Breakdown (TDDB) transistor aging failure. ([source](https://en.wikipedia.org/wiki/Time-dependent_gate_oxide_breakdown))
-
-### `VLSI-032` — wafer_fabrication (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER transport in-process wafers with copper interconnect wiring in ambient cleanroom air outside nitrogen-purged sealed FOUPs.
-- **WHEN:** Inter-tool automated wafer transport in modern semiconductor fabs using copper wiring.
-- **WHY:** Oxygen in ambient air oxidizes exposed copper wiring on wafers, while surrounding cleanroom air is dirtier than the sealed FOUP mini-environment; nitrogen-purged FOUPs prevent copper oxidation and protect working-die wafer yield.
-- **PROOF:** Copper interconnect oxidation and wafer yield loss outside nitrogen-purged Front Opening Unified Pods (FOUPs). ([source](https://en.wikipedia.org/wiki/Semiconductor_device_fabrication))
-
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (28)
 
 ### `VLSI-123` — sta_crosstalk_signal_integrity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT omit -allow_paths on set_clock_groups -asynchronous when cross-talk analysis is still required between physically adjacent asynchronous clocks
@@ -516,12 +444,6 @@
 - **WHEN:** Constraining asynchronous FIFO Gray-coded pointers or multi-bit counters across unrelated clock domains during place-and-route.
 - **WHY:** Gray coding only guarantees single-bit transitions at launch; if P&R routing skew exceeds one destination clock cycle or source update interval, bits from non-adjacent counts latch on different destination edges and recombine into an invalid state.
 - **PROOF:** Clifford Cummings' SNUG asynchronous FIFO and CDC papers establish that Gray-code single-bit safety breaks when datapath skew spans destination clock edges, mandating bounded `set_max_delay -datapath_only` constraints and clustered `ASYNC_REG` flops. ([source](http://www.r-5.org/files/books/computers/hw-layers/hardware/verilog/John_Williams-Digital_VLSI_Design_with_Verilog-EN.pdf))
-
-### `VLSI-037` — device_reliability_aging (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat bias-temperature threshold instability as exclusively a pMOS degradation mode in accumulation-biased nMOS or high-κ metal-gate stacks.
-- **WHEN:** nMOS transistors biased in accumulation (negative gate bias) or positively biased in high-κ metal-gate CMOS processes.
-- **WHY:** Negative gate bias traps boundary charges in accumulation-mode nMOS via the same NBTI mechanism, while positive gate bias induces significant PBTI threshold drift in high-κ metal-gate nMOS devices.
-- **PROOF:** Accumulation-mode nMOS NBTI and high-κ metal-gate nMOS Positive-Bias Temperature Instability (PBTI) threshold degradation. ([source](https://en.wikipedia.org/wiki/Negative-bias_temperature_instability))
 
 ### `VLSI-076` — pcb_substrates_packaging (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT deploy standard FR4 glass-epoxy or untreated polyimide/Kapton PCBs expecting 5% KCl down-hole brine to dissolve the board.
@@ -678,41 +600,3 @@
 - **WHEN:** When bringing up very low-current circuits where final PCB geometry and substrate material leakage noticeably affect current draw.
 - **WHY:** In very low-current designs, the final PCB layout and dielectric material alter real current consumption compared to breadboard or eval tests, so omitting a zero-ohm placeholder footprint that can be swapped for a milliohm shunt resistor forces engineers to physically cut traces on the final board to measure current.
 - **PROOF:** electronics.SE question "What is the usage of Zero Ohm & MiliOhm Resistor?" (PCB layout and board material altering very low-current draw, forcing trace cuts if no 0-ohm shunt placeholder exists) ([source](https://electronics.stackexchange.com/questions/42756/what-is-the-usage-of-zero-ohm-miliohm-resistor))
-
-### `VLSI-035` — device_reliability_aging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER reduce supply operating voltage in portable CMOS designs without proportionally expanding relative NBTI threshold-drift margins.
-- **WHEN:** Low-voltage portable CMOS circuits operating under negative gate-to-source bias over power-law aging timescales.
-- **WHY:** Trapped positive interface charges partially cancel negative gate voltage and elevate Vth; at lower supply voltages, that same delta-Vth becomes a much larger fraction of the logic swing and disrupts circuit operation.
-- **PROOF:** Low-voltage NBTI operational disruption where threshold shift consumes an excessive fraction of VDD. ([source](https://en.wikipedia.org/wiki/Negative-bias_temperature_instability))
-
-### `VLSI-036` — device_reliability_aging (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume adjacent minimum-area MOSFETs will maintain matched electrical parameters over lifetime in scaled technologies.
-- **WHEN:** Deeply scaled MOSFET circuits relying on close matching of adjacent small-gate-area transistors.
-- **WHY:** Shrinking gate area reduces spatial averaging of trapped positive oxide-semiconductor charges, causing different adjacent transistors to accumulate divergent NBTI threshold shifts.
-- **PROOF:** Small-area stochastic NBTI divergence defeating transistor-matching variability tolerance schemes. ([source](https://en.wikipedia.org/wiki/Negative-bias_temperature_instability))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
-
-### `VLSI-040` — device_reliability_aging (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rule out hot-carrier injection (HCI) reliability degradation solely because bulk device temperature is nominal.
-- **WHEN:** Evaluating solid-state MOS transistor reliability under high local fields at nominal ambient or junction temperatures.
-- **WHY:** "Hot" in HCI denotes the effective temperature modeling high-kinetic-energy carrier density rather than bulk device thermal temperature, so interface-state breakage and dielectric trapping proceed even when overall device temperature is unremarkable.
-- **PROOF:** Diagnostic blind spot in HCI qualification caused by conflating carrier-density effective temperature with overall device temperature. ([source](https://en.wikipedia.org/wiki/Hot-carrier_injection))
-
-### `VLSI-041` — latchup_and_esd (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER attempt to clear an active CMOS latch-up via logic reset or signal toggling without cycling rail power.
-- **WHEN:** Debugging or recovering an IC whose parasitic PNPN structure has latched into low-impedance conduction.
-- **WHY:** Once triggered, the stacked parasitic PNP and NPN transistors keep each other in saturation as long as the SCR remains forward-biased and current flows; only a power cycle breaks conduction.
-- **PROOF:** Persistent SCR saturation maintaining rail-to-rail latch-up short circuit until full power-down. ([source](https://en.wikipedia.org/wiki/Latch-up))
-
-### `VLSI-042` — microarchitecture_security (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume silicon or firmware mitigations for Spectre-V2 and Meltdown protect against Spectre-V1 (bounds check bypass) vulnerabilities.
-- **WHEN:** Microprocessors incorporating Intel 2018 hardware/firmware Spectre-V2 and Meltdown redesigns without OS/user-mode software mitigations.
-- **WHY:** Intel's early-2018 CPU redesign specifically targeted Spectre-V2 (branch target injection) and Meltdown while leaving Spectre-V1 (bounds check bypass) unmitigated in hardware, requiring OS kernel and user-mode software patches (at performance cost) to prevent exploitation.
-- **PROOF:** Persistence of CVE-2017-5753 (Spectre-V1) despite early-2018 Intel CPU hardware redesigns for Spectre-V2 (CVE-2017-5715) and Meltdown. ([source](https://en.wikipedia.org/wiki/Spectre_%28security_vulnerability%29))
-
-### `VLSI-043` — static_timing_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on Static Timing Analysis (STA) as an exact model of circuit timing where logical interactions between signals govern path behavior.
-- **WHEN:** Synchronous digital circuits analyzed via STA during synthesis, placement and routing, or signoff.
-- **WHY:** STA achieves its computational speedup over full circuit simulation by using simplified timing models and mostly ignoring logical interactions in circuits, which blinds it to timing dependencies caused by logical interactions.
-- **PROOF:** Static Timing Analysis (STA) speedup approximation that mostly ignores logical interactions. ([source](https://en.wikipedia.org/wiki/Static_timing_analysis))

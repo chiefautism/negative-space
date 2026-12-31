@@ -1,9 +1,9 @@
-# Apparel, Textiles & Consumer Goods (`139` distilled walls · `20` Diamond S3)
+# Apparel, Textiles & Consumer Goods (`122` distilled walls · `18` Diamond S3)
 
 > Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
 
 ### `CPG-052` — fabric_dresser_tv_stand_sturdy_act_tip_over (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER classify lightweight (31.5 lb) metal-frame, fabric-drawer units marketed as TV stands as exempt from STURDY Act Clothing Storage Unit stability requirements.
@@ -419,73 +419,7 @@
 - **WHY:** Repurposing Amazon variation trees to transfer "Best Seller" badges and thousands of reviews to new SKUs—or auto-holding <4-star reviews—constitutes per-se deceptive endorsement manipulation under FTC enforcement.
 - **PROOF:** In 2023, the FTC fined supplement maker The Bountiful Company (Nature's Bounty) $600,000 in its first-ever "review hijacking" enforcement over false Amazon variation relationships, following Fashion Nova's $4.2M penalty for suppressing 1–3 star reviews. ([source](https://www.dglaw.com/ftc-orders-the-bountiful-company-to-pay-600000-in-fines-in-first-case-challenging-review-hijacking/))
 
-### `CPG-002` — coatings_and_hazardous_pigments (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume the 1978 US household lead-paint ban eliminates lead from specialty coatings, artists' paints, or imported domestic goods.
-- **WHEN:** Sourcing imported painted consumer goods or specifying road-marking and artists' paints within the United States.
-- **WHY:** US household bans do not cover road-marking or artists' paints, and many foreign jurisdictions still permit lead paint for domestic use, leaving active pathways for toxic PbCrO4, Pb3O4, and PbCO3 contamination.
-- **PROOF:** Post-1978 US exemptions for road-marking paint and artists' paints alongside ongoing domestic lead-paint legality in non-US/UK/EU countries. ([source](https://en.wikipedia.org/wiki/Lead_paint))
-
-### `CPG-003` — consumer_product_compliance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER ship apparel, shoes, jewelry, bedding, home furnishings, personal care items, books, or school supplies into the US assuming CPSIA testing, documentation, and substance limits apply only to toys.
-- **WHEN:** Importing, manufacturing, or distributing consumer goods in the United States under CPSC jurisdiction.
-- **WHY:** CPSIA explicitly regulates apparel, footwear, accessories/jewelry, home furnishings, bedding, personal care products, electronics, books, and school supplies—exposing non-compliant non-toy manufacturers to CPSC enforcement, escalated civil fines, and criminal jail time.
-- **PROOF:** Consumer Product Safety Improvement Act of 2008 (signed August 14, 2008), expanding CPSC budget, substance thresholds, mandatory testing/documentation, fines, and jail time across all listed non-toy categories. ([source](https://en.wikipedia.org/wiki/Consumer_Product_Safety_Improvement_Act_of_2008))
-
-### `CPG-004` — esg_and_environmental_claims (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on voluntary domestic standards like the US FTC Green Guides as a safe harbor when making environmental marketing claims across international markets.
-- **WHEN:** Cross-border CPG/apparel sustainability marketing or multi-jurisdiction environmental PR campaigns.
-- **WHY:** Because no universally agreed legal definition of greenwashing exists, claims tolerated under voluntary US FTC Green Guides can trigger statutory fines and criminal liability in stricter national jurisdictions.
-- **PROOF:** Regulatory divergence between the voluntary US FTC Green Guides and foreign statutes imposing civil fines and criminal liability for misleading green claims. ([source](https://en.wikipedia.org/wiki/Greenwashing))
-
-### `CPG-005` — fabric_dimensional_stability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT finalize garment sizing, cutting patterns, or dimensional specs directly from unrelaxed post-spinning, post-weaving, or post-knitting fabric without accounting for wet residual shrinkage.
-- **WHEN:** Converting fibre to yarn and fabric via spinning, weaving, or knitting prior to consumer laundering (especially hot-water washing) or wet immersion.
-- **WHY:** Manufacturing introduces mechanical stresses and strains into the fabric; when immersed in water, water acts as a relaxing medium that releases those stresses, causing the textile to contract toward its original pre-stressed state (residual shrinkage).
-- **PROOF:** Empirical textile mechanics of residual shrinkage in spun, woven, and knitted fabrics upon immersion in water and hot-water laundering. ([source](https://en.wikipedia.org/wiki/Dimensional_stability_%28fabric%29))
-
-### `CPG-009` — industrial_fire_and_dust_physics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER extrapolate a solid material's bulk ignition resistance to finely divided dust, fibers, or mist of the exact same chemical composition.
-- **WHEN:** Milling, cutting, sanding, or handling combustible solids (wood, pulp, fibers) in facilities where airborne dust or mist accumulates.
-- **WHY:** Flammability scales with vaporization rate, which increases drastically with surface area; pulverizing a slow-burning solid into dust maximizes vapor output and converts a routine fire hazard into an explosive blast wave.
-- **PROOF:** Surface-area vaporization physics contrasting a hard-to-ignite heavy oak desk and easy-to-ignite pulp paper against finely divided wood dust producing explosive flames and a blast wave. ([source](https://en.wikipedia.org/wiki/Combustibility_and_flammability))
-
-### `CPG-010` — industrial_fire_and_dust_physics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT interpret "inflammable" as non-flammable, or conflate "combustible" with "flammable" in room-temperature storage and hazard protocols.
-- **WHEN:** Warehouse chemical labeling, textile-finishing solvent storage, and fire-code compliance.
-- **WHY:** "Inflammable" is synonymous with flammable; misreading it as fireproof—or treating high-vapor-pressure flammable liquids like slower-igniting combustible solids—leads to immediate room-temperature ignition upon minor flame exposure.
-- **PROOF:** Standard combustion physics defining "flammable"/"inflammable" as immediate room-temperature ignition via composition-specific vapor pressure versus "combustible" requiring higher ignition effort. ([source](https://en.wikipedia.org/wiki/Combustibility_and_flammability))
-
-### `CPG-012` — polymer_and_carbohydrate_chemistry (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT expose condensation-synthesized macromolecules or carbohydrates to unbuffered moisture when covalent polymer/molecular integrity must be maintained.
-- **WHEN:** Storing, laundering, or processing materials or biomolecules formed via condensation reactions (dehydration synthesis) in aqueous or humid regimes.
-- **WHY:** Water acts as a nucleophile in substitution and elimination reactions, breaking chemical bonds and directly reversing the condensation reaction that originally joined the monomers by ejecting water.
-- **PROOF:** Chemical hydrolysis and carbohydrate saccharification (e.g., water cleaving sucrose into glucose and fructose) reversing dehydration synthesis. ([source](https://en.wikipedia.org/wiki/Hydrolysis))
-
-### `CPG-014` — polymer_specification_nomenclature (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat "phthalate" and "plasticizer" as interchangeable terms in polymer specifications, material declarations, or compliance documentation.
-- **WHEN:** Specifying, sourcing, or auditing softened PVC or flexible polymer components (tubing, packaging, wire sheathing, consumer goods).
-- **WHY:** While phthalates are widely used as plasticizers, not all plasticizers are phthalates; conflating the two specific, unique terms corrupts material specs and chemical compliance screening.
-- **PROOF:** Polymer chemistry classification defining phthalate esters (esters of phthalic acid) as only one specific subset of plasticizers used to soften polyvinyl chloride (PVC). ([source](https://en.wikipedia.org/wiki/Phthalates))
-
-### `CPG-015` — technical_documentation_specs (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER build parsers, LLM formatting pipelines, or cross-platform spec documentation against John Gruber's original 2004 Markdown description instead of CommonMark.
-- **WHEN:** Implementing, validating, or exchanging formatted plain-text specs across collaborative software, README files, and LLM tooling.
-- **WHY:** Gruber's initial 2004 specification left structural edge cases ambiguous and unanswered, causing independent parsers to render identical plain-text markup differently until CommonMark standardized the grammar and test suite in 2014.
-- **PROOF:** 2004 Markdown specification ambiguities causing intentional and accidental parser divergence until resolved by the 2014 CommonMark specification and test suite. ([source](https://en.wikipedia.org/wiki/Markdown))
-
-### `CPG-017` — textile_fastness_specification (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate textile lightfastness grades (1–8 scale) with wash fastness grades (1–5 scale), or omit rub fastness when specifying dyed fabrics.
-- **WHEN:** Qualifying dyed apparel or upholstery textiles against fading, bleeding, or surface transfer across different use regimes.
-- **WHY:** Lightfastness (1–8), wash fastness (1–5), and rub fastness measure separate standardized failure mechanisms; substituting one scale or omitting another misrepresents real-world dye durability.
-- **PROOF:** International textile colour fastness standards categorizing lightfastness from 1 to 8 and wash fastness from 1 to 5 alongside rub fastness. ([source](https://en.wikipedia.org/wiki/Colour_fastness))
-
-### `CPG-018` — textile_fastness_specification (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT evaluate or guarantee textile colour fastness from dye-fibre chemistry alone while ignoring manufacturing processing techniques and chemical auxiliaries.
-- **WHEN:** Designing or altering textile dyeing, finishing, and chemical auxiliary recipes for apparel or upholstery.
-- **WHY:** Even high-affinity dye-fibre combinations suffer degraded fastness if downstream processing techniques or chemical auxiliaries weaken the dye-fibre binding force.
-- **PROOF:** Textile dyeing mechanics establishing that colour fastness depends jointly on dye-fibre binding force, processing techniques, and chemical/auxiliary selection. ([source](https://en.wikipedia.org/wiki/Colour_fastness))
-
-## Tier A — Empirical Failure Modes & Postmortems (56)
+## Tier A — Empirical Failure Modes & Postmortems (51)
 
 ### `CPG-078` — ecommerce_product_returns (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER model online fashion advertising solely as a demand stimulus without jointly modeling its causal increase in product returns.
@@ -498,18 +432,6 @@
 - **WHEN:** Solving estimate-then-robustify (ETR) joint inventory and advertising models across multiple fashion SKUs using affine recourse adaptation.
 - **WHY:** The mixed-integer conic reformulation via affine recourse adaptation is provably exact only for a single product; in multi-product assortments with spillovers it yields an approximation rather than an exact global optimum.
 - **PROOF:** Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), affine recourse adaptation mixed-integer conic theorem. ([source](http://arxiv.org/abs/2611.16778v1))
-
-### `CPG-024` — esg_and_environmental_claims (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat high ESG ratings earned through information disclosure as proof that underlying environmental and social supply-chain risks are controlled.
-- **WHEN:** Evaluating supplier or brand ESG scores based on corporate disclosure metrics.
-- **WHY:** ESG scoring arenas frequently award credit merely for disclosing policies or data, masking unmanaged operational hazards and exposing the firm to greenwashing accusations when real-world lapses surface.
-- **PROOF:** ESG ratings distortion where firms receive credit for disclosing information rather than managing real environmental and social risks. ([source](https://en.wikipedia.org/wiki/Greenwashing))
-
-### `CPG-028` — retail_return_fraud (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT leave POS receipt tape unsecured or accept unverified physical receipts for shelf-stocked SKUs at return counters.
-- **WHEN:** Managing in-store point-of-sale receipt consumables and customer-service returns where identical inventory sits on open store shelves.
-- **WHY:** Offenders steal receipt tape to fabricate returns or use another customer's receipt to pick an item directly off the store shelf and return it at the counter for fraudulent cash or credit.
-- **PROOF:** Deloitte and Appriss Retail (2024) $103 billion US return fraud loss estimate and National Retail Federation / Happy Returns (2025) 9% fraudulent return finding. ([source](https://en.wikipedia.org/wiki/Return_fraud))
 
 ### `CPG-059` — digital_textile_tileability (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use unmodified pre-trained image classifiers or generic texture quality losses to enforce textile texture tileability.
@@ -805,25 +727,7 @@
 - **WHY:** Channel-specific compliance gates freeze 100% of payouts in funds reserves for 2–8 weeks during re-testing, and TikTok's NIH UL bot invalidates mega-dosed hero formulas outright until a new batch is manufactured and certified.
 - **PROOF:** Amazon mandates Seller Central routing through approved TICs (NSF, Eurofins, Mérieux, Certified Labs) with ISO 17025 lab data and suppresses ASINs over minor Supplement Facts mismatches, while TikTok Shop auto-freezes supplements exceeding NIH adult ULs until reformulated and re-tested. ([source](https://northwestpn.com/assets/docs/NWPN-Amazon-TikTok-Shop-Un-Gating-Guide.pdf))
 
-### `CPG-020` — apparel_sizing_and_grading (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT use lower-priced brands' garment measurements to infer physical fit dimensions for higher-priced brands carrying the same nominal size tag.
-- **WHEN:** Competitive fit benchmarking, return-rate modeling, or multi-tier apparel sourcing in women's trousers.
-- **WHY:** Vanity sizing scales positively with brand price tier, so higher-priced trousers systematically measure larger than budget trousers bearing the exact same size label, breaking cross-tier sizing equivalence.
-- **PROOF:** 2003 empirical measurement study of over 1,000 pairs of women's pants showing more expensive brands cut physically larger dimensions than cheaper brands at identical nominal sizes. ([source](https://en.wikipedia.org/wiki/Vanity_sizing))
-
-### `CPG-026` — labor_compliance_and_sourcing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume sweatshop, debt-bondage, and human-trafficking risks exist only inside physical textile and garment factories.
-- **WHEN:** Sourcing digital data annotation, content moderation, or prison-affiliated manufacturing services.
-- **WHY:** Non-factory "digital sweatshops," scam compounds, and penal labor units replicate coercive underpaid labor through deceptive recruitment without informed consent and debt bondage, creating severe human-trafficking exposure.
-- **PROOF:** Documented worker trickery without informed consent and debt bondage inside "digital sweatshops" (LLM training, content moderation), scam centers, and penal labor facilities. ([source](https://en.wikipedia.org/wiki/Sweatshop))
-
-### `CPG-021` — counterfeit_detection (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on spelling errors or obvious material flaws to screen out counterfeit handbags, watches, shoes, or sports jerseys.
-- **WHEN:** Inspecting suspected counterfeit fashion items (handbags, watches, footwear, unlicensed sports jerseys) sourced from street markets or online retailers.
-- **WHY:** Counterfeit fashion goods circulate both with and without noticeable errors in spelling or materials, so naive visual defect screening lets compliant-looking unauthorized goods pass through.
-- **PROOF:** OECD (2019) global counterfeit trade assessment ($464 billion / 2.5% of global trade) documenting high-volume fashion counterfeits sold with and without noticeable spelling or material defects. ([source](https://en.wikipedia.org/wiki/Counterfeit_consumer_good))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `CPG-149` — apparel_tech_pack_ownership (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT hand off raw hand sketches to a manufacturer expecting them to draft the formal tech pack for you.
@@ -836,9 +740,3 @@
 - **WHEN:** Weighing domestic US garment production against China or Pakistan on lead times, freight costs, and marketing value.
 - **WHY:** The 'Made in the US' claim carries negligible weight compared to actual garment quality, air freight is available from overseas factories when speed matters, and domestic factory-to-warehouse shipping still incurs freight fees that erase most perceived savings.
 - **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") noting that 'Made in the US' carries zero weight over build quality, air freight works from overseas, and domestic factory shipping still costs money. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
-
-### `CPG-029` — apparel_sizing_and_grading (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT inflate core numerical apparel sizes upward without reserving 0, 00, and subzero size grades when serving naturally petite demographics.
-- **WHEN:** Expanding garment block dimensions under vanity sizing in markets with substantial naturally petite customer bases.
-- **WHY:** Pushing traditional numerical sizes larger strips naturally petite shoppers of any wearable base size, forcing ad-hoc invention of 0, 00, and subzero size tiers to prevent lost sales.
-- **PROOF:** Nicole Miller's 2000s California launch of size 0, 00, and subzero grades to accommodate naturally petite and Asian American customers displaced by upward size inflation. ([source](https://en.wikipedia.org/wiki/Vanity_sizing))

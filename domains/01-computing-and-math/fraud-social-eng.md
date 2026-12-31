@@ -1,9 +1,9 @@
-# Social Engineering & Corporate Fraud (`87` distilled walls · `20` Diamond S3)
+# Social Engineering & Corporate Fraud (`67` distilled walls · `20` Diamond S3)
 
 > BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
 
 ### `FRAUD-111` — identity_theft_charging_unit (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER split repeated fraudulent uses of a single stolen payment card obtained in one course of conduct into multiple RCW 9.35.020(1) identity theft counts.
@@ -221,19 +221,7 @@
 - **WHY:** The Equity Receiver assumes all rights and powers of the fraudulent entities and management to bring plenary asset-collection actions against individual investor households to recover distributed funds on behalf of the claimant pool.
 - **PROOF:** Johnson v. Studholme, 619 F. Supp. 1347 (D. Colo. 1985) (CFTC No. 81-F-999 Equity Receiver for Chilcott Futures Fund suing Joseph and Renabelle Studholme to collect assets for claimants). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `FRAUD-005` — ransomware_defense (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT pay a ransomware extortion demand before analyzing the malware's encryption implementation and key handling.
-- **WHEN:** Immediately after systems report locked files and attackers demand untraceable cryptocurrency or stored-value cards.
-- **WHY:** Flawed cryptography, leaked keys, or fake encryption often permit full data recovery without transferring irreversible funds to extortionists.
-- **PROOF:** Ransomware decryption recoveries achieved via implementation mistakes, leaked cryptographic keys, or non-encrypting binaries. ([source](https://en.wikipedia.org/wiki/Ransomware))
-
-### `FRAUD-003` — idn_homograph (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER rely on visual character inspection to verify domain authenticity when URLs or hyperlinks can mix Unicode scripts.
-- **WHEN:** Evaluating hyperlinks containing Latin-lookalike characters from Cyrillic or Greek scripts or ambiguous pairs (l/I, i/j, 0/O).
-- **WHY:** Identically shaped glyphs across Unicode scripts resolve to distinct code points and unrelated domains, routing users who trust visual parity to attacker-controlled infrastructure.
-- **PROOF:** IDN homograph (script spoofing) attacks substituting Cyrillic or Greek glyphs such as exаmple.com and bаnk. ([source](https://en.wikipedia.org/wiki/IDN_homograph_attack))
-
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `FRAUD-045` — spear_phishing_feature_engineering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume adding LinkedIn social-profile features improves ML spear-phishing classifiers over pure email stylometry
@@ -409,97 +397,7 @@
 - **WHY:** Editors and the common libraries they share can contain memory-corruption flaws such as buffer overflows; complex editors like Visual Studio Code carry a far larger codebase and attack surface than minimal editors like Windows Notepad, enabling spray-n-pray attachment exploits aimed at popular editors.
 - **PROOF:** Security StackExchange #206364 ("Is it ever safe to open a suspicious HTML file?", 41-vote answer) analyzing buffer-overflow spray-n-pray exploits targeting popular editors like Visual Studio Code vs. Notepad on safe-link.html attachments. ([source](https://security.stackexchange.com/questions/206364/is-it-ever-safe-to-open-a-suspicious-html-file-e-g-email-attachment))
 
-### `FRAUD-008` — check_kiting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER permit funds to be drawn or credited as settled liquidity against uncollected interbank check float.
-- **WHEN:** Honoring check deposits across checking accounts prior to final clearing and settlement.
-- **WHY:** Kiting exploits clearing-window float to manufacture unauthorized, unsecured credit from non-existent funds, leaving the bank exposed when the unbacked cycle fails to settle.
-- **PROOF:** Check kiting (cheque kiting) float-timing bank fraud. ([source](https://en.wikipedia.org/wiki/Check_kiting))
-
-### `FRAUD-009` — corporate_accounting_fraud (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat blue-chip index membership, a subsidiary banking license, or clean sign-offs from a long-tenured auditor as proof of solvency.
-- **WHEN:** When evaluating a payment processor or financial firm with multi-year allegations of accounting irregularities.
-- **WHY:** Long-standing external auditors and national regulators can fail to detect fabricated reporting over years, letting missing cash compound until sudden insolvency.
-- **PROOF:** Wirecard scandal (June 2020 insolvency over €1.9 billion missing despite DAX membership, Wirecard Bank AG license, and Ernst & Young audits). ([source](https://en.wikipedia.org/wiki/Wirecard_scandal))
-
-### `FRAUD-010` — corporate_accounting_fraud (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss documentary whistleblower complaints and investigative reporting solely because a financial regulator has not intervened.
-- **WHEN:** When journalists or internal whistleblowers present documentary evidence of balance-sheet fraud at a regulated financial services provider.
-- **WHY:** Supervisory watchdogs may fail to act for years while executives maintain fraudulent accounts until cash shortfalls force bankruptcy.
-- **PROOF:** Wirecard scandal (2019 Financial Times investigations and whistleblower documents preceding BaFin scrutiny and Markus Braun's 2020 arrest). ([source](https://en.wikipedia.org/wiki/Wirecard_scandal))
-
-### `FRAUD-013` — credential_security (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on per-account failed-attempt lockouts to stop automated login attacks.
-- **WHEN:** When defending public authentication endpoints against scripts testing one breached password per username across thousands of accounts.
-- **WHY:** Unlike brute force, credential stuffing avoids repeated wrong guesses on a single account, slipping past naive lockout thresholds.
-- **PROOF:** Distributed credential stuffing using Selenium, cURL, Sentry MBA, SNIPR, and Openbullet. ([source](https://en.wikipedia.org/wiki/Credential_stuffing))
-
-### `FRAUD-014` — email_authentication (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT exempt internal network mail traffic from sender verification and anti-spoofing controls.
-- **WHEN:** When an attacker compromises an insider's workstation inside the corporate network and sends forged mail laterally.
-- **WHY:** Perimeter email filters provide no protection when internal networks lack defenses against spoofed messages originating from a peer machine.
-- **PROOF:** Internal network email spoofing from a compromised colleague's computer. ([source](https://en.wikipedia.org/wiki/Email_spoofing))
-
-### `FRAUD-017` — idn_homograph (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume defenses targeting manual typing errors protect against clickable lookalike domains.
-- **WHEN:** Assessing domain-spoofing exposure in clickable hyperlinks rather than manually typed URLs.
-- **WHY:** Users rarely mistype cross-script characters (e.g., Cyrillic а inside an English word), whereas clickable homograph links bypass keyboard-proximity assumptions and exploit font-indistinguishable glyphs.
-- **PROOF:** Combined IDN homograph spoofing and font-ambiguous character abuse (l/I, i/j, 0/O). ([source](https://en.wikipedia.org/wiki/IDN_homograph_attack))
-
-### `FRAUD-019` — investment_governance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow an executive's regulatory pedigree or a legitimate market-making arm to waive forensic audits of reported investment returns.
-- **WHEN:** When whistleblowers flag implausible returns at a firm led by a prominent industry figure or operating a top-ranked legitimate trading desk.
-- **WHY:** Institutional halo effects cause regulators to overlook mathematical red flags for years, allowing Ponzi liabilities to grow to tens of billions of dollars.
-- **PROOF:** Madoff investment scandal (SEC failure to act on Harry Markopolos's warnings from 1999 until the 2008 collapse). ([source](https://en.wikipedia.org/wiki/Madoff_investment_scandal))
-
-### `FRAUD-020` — market_spoofing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER interpret large one-sided limit-order book imbalances as durable supply or demand without checking for cancellation spoofing.
-- **WHEN:** Pricing or executing trades in order-driven futures or equity markets during sudden one-sided order-book depth.
-- **WHY:** Spoofers and layering algorithms post large limit orders intended to cancel before execution, fabricating directional pressure that moves market prices so the spoofer profits on the opposite side.
-- **PROOF:** Navinder Singh Sarao spoofing case tied to the 2010 Flash Crash and 2010 Dodd-Frank Act enforcement. ([source](https://en.wikipedia.org/wiki/Spoofing_%28finance%29))
-
-### `FRAUD-021` — market_spoofing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume exchange self-regulators will promptly stop high-frequency order-book manipulation when exchange profits depend on HFT volume.
-- **WHEN:** Relying on self-regulatory exchange oversight to curb persistent algorithmic spoofing in futures markets.
-- **WHY:** Revenue conflicts from high-frequency trading fees can delay regulatory intervention for years, leaving participants exposed to market distortion and flash-crash amplification.
-- **PROOF:** Five-year arrest delay of Navinder Singh Sarao and CME Group HFT conflict of interest in the 2010 Flash Crash. ([source](https://en.wikipedia.org/wiki/Spoofing_%28finance%29))
-
-### `FRAUD-022` — phishing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat password and MFA submission on a linked login flow as proof of direct session integrity against relay proxies.
-- **WHEN:** Authenticating through links delivered via email, smishing, vishing, or QR codes.
-- **WHY:** Adversary-in-the-middle proxies transparently relay credentials and authentication responses to the real site, capturing both raw secrets and the resulting authenticated session for hijacking or command execution.
-- **PROOF:** Adversary-in-the-middle phishing attacks capturing credentials and authenticated sessions via email, SMS, voice, or QR lures. ([source](https://en.wikipedia.org/wiki/Phishing))
-
-### `FRAUD-024` — pii_breach_triage (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT equate a low immediate ratio of detected fraud claims after a breach with low long-term compromise risk for stolen PII.
-- **WHEN:** When assessing residual exposure after a multi-million-record data breach shows relatively few initial fraud reports.
-- **WHY:** Most breaches do not produce immediately attributed identity theft, creating false confidence while stolen records remain exploitable for delayed financial or security harm.
-- **PROOF:** U.S. Government Accountability Office (GAO) study on the 4-million-record payment card breach yielding ~1,800 detected identity theft cases. ([source](https://en.wikipedia.org/wiki/Identity_theft))
-
-### `FRAUD-027` — ransomware_defense (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT scope ransomware financial exposure or incident budgets solely around direct ransom payments.
-- **WHEN:** When modeling organizational risk, cyber insurance coverage, or post-incident costs from ransomware and data-leak extortion.
-- **WHY:** Reported ransom figures omit business downtime, remediation expenses, and damage from exfiltrated records threatened with public release.
-- **PROOF:** FBI Internet Crime Complaint Center (IC3) 2025 ransomware loss reporting ($32 million+ direct losses excluding remediation and lost business). ([source](https://en.wikipedia.org/wiki/Ransomware))
-
-### `FRAUD-028` — targeted_malware_delivery (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on domain blacklisting or signature-based antivirus alone to stop malware from external sites frequented by employees.
-- **WHEN:** When employees routinely visit legitimate external websites and attackers selectively serve payloads only to the organization's IP addresses.
-- **WHY:** Legitimate sites cannot be blacklisted without breaking operations, IP-gated delivery hides payloads from researchers, and custom scripts evade antivirus signatures.
-- **PROOF:** Watering hole attack strategy (named in The RSA Blog, 2012) targeting legitimate websites. ([source](https://en.wikipedia.org/wiki/Watering_hole_attack))
-
-### `FRAUD-031` — wash_trading (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat raw trading volume or rising trade prints in unregulated or illiquid markets (crypto, NFTs) as evidence of organic demand.
-- **WHEN:** Evaluating asset liquidity, price history, or venue popularity in unregulated or low-liquidity markets.
-- **WHY:** Wash traders simultaneously buy and sell the same instrument without market risk to fabricate volume and upward price trails, inducing genuine traders into illiquid positions before real activity collapses.
-- **PROOF:** Gotbit market-maker wire fraud prosecution (Aleksei Andriunin, 2025) and Advait Jayant NFT study (>70% wash-trade volume). ([source](https://en.wikipedia.org/wiki/Wash_trade))
-
-### `FRAUD-032` — wash_trading (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER deploy or trust an electronic order book without technical self-trade prevention blocking an entity from filling its own orders.
-- **WHEN:** Operating or trading on exchanges where a single entity or coordinated accounts can cross their own bid and ask orders.
-- **WHY:** Absent controls such as ICE STPF, actors execute riskless self-trades to inflate volume, manipulate illiquid prices, or disguise illicit broker compensation as demonstrated in the Libor scandal and Gotbit case.
-- **PROOF:** Commodity Exchange Act (1936) wash-trade ban, ICE Self-Trade Prevention Functionality (STPF), Libor scandal fee-masking, and Gotbit prosecution. ([source](https://en.wikipedia.org/wiki/Wash_trade))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `FRAUD-057` — persuasion_authority_exploitation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume users detect phishing and spear-phishing equally across persuasion cues when emails invoke organizational authority
@@ -512,21 +410,3 @@
 - **WHEN:** When designing or operating internal security awareness and phishing simulation testing programs for employees.
 - **WHY:** When simulated phishes are indistinguishable from legitimate daily emails and failures trigger penalties, employees experience the program as an unfair trap, generating organizational pushback rather than progressive resilience; effective programs instead use non-punitive comprehension framing and graduated difficulty.
 - **PROOF:** Employee pushback against senior IT security team's role-targeted simulations mimicking daily work/social-media emails when framed as punitive tests in Security.SE #207389. ([source](https://security.stackexchange.com/questions/207389/when-is-phishing-education-going-too-far))
-
-### `FRAUD-034` — affinity_fraud (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT restrict suspected group-promoted investment disputes to internal community mediation instead of notifying authorities.
-- **WHEN:** Experiencing payout stalls or irregularities in an affinity-marketed investment scheme.
-- **WHY:** Internal resolution shields operators from regulatory detection and legal remedies, buying time to siphon remaining investor funds before recruitment dries up.
-- **PROOF:** Affinity fraud cases where tight-knit victims attempt internal resolution rather than contacting regulators or law enforcement. ([source](https://en.wikipedia.org/wiki/Affinity_fraud))
-
-### `FRAUD-035` — credential_vetting (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT accept autobiographical claims of past exploits or credentials without verifying primary court, prison, and public records.
-- **WHEN:** When hiring or granting authority to consultants, speakers, or experts whose reputation rests on unverified self-published memoirs.
-- **WHY:** Fabricated timelines and inflated fraud stories gain institutional credibility through media repetition even when prison and court archives contradict them.
-- **PROOF:** Frank Abagnale Jr. (Alan C. Logan's 2020 archival investigation vs. Catch Me If You Can; documented federal Pan Am case totaled under $1,500). ([source](https://en.wikipedia.org/wiki/Frank_Abagnale))
-
-### `FRAUD-041` — pretexting (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER treat victim-initiated inbound contact as proof of an interaction's legitimacy.
-- **WHEN:** Handling support or verification calls triggered after a user acts on a prior notice or pretext.
-- **WHY:** Reverse social engineering constructs a scenario that induces the victim to contact the attacker first, lowering threat perception so the victim discloses restricted information voluntarily.
-- **PROOF:** Reverse social engineering and telephone pretexting attacks. ([source](https://en.wikipedia.org/wiki/Pretexting))

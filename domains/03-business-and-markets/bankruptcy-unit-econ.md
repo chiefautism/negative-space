@@ -1,9 +1,9 @@
-# Business & Chapter 11 Bankruptcies (`217` distilled walls · `49` Diamond S3)
+# Business & Chapter 11 Bankruptcies (`214` distilled walls · `49` Diamond S3)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (155)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (153)
 
 ### `BIZ-004` — bank_holding_company_ring_fencing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a parent bank holding company's Chapter 11 bankruptcy filing forces the closure or operational freeze of its subsidiary bank branches.
@@ -923,19 +923,7 @@
 - **WHY:** Federal Rule of Bankruptcy Procedure 7001(2), (7), and (9) entitles opposing parties to formal adversary-proceeding procedures for lien validity, equitable relief, and declaratory judgments, barring Rule 9014 motion adjudication absent an explicit waiver stipulation.
 - **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): U.S. Bank sought a declaratory judgment under § 362(a)(4), and the court proceeded by Rule 9014 motion only because counsel stipulated to waive adjudication as an adversary proceeding under Fed. R. Bankr. P. 7001(2), (7), and (9). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `BIZ-005` — banking_deposit_concentration (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER allow a commercial bank's funding base to reach ~30% concentration in a single volatile sector (cryptocurrency businesses) while nearly 90% of total deposits sit above insured coverage limits.
-- **WHEN:** A commercial bank with $82.6B in deposits relies heavily on uninsured specialty balances and peer banks in the same niche or uninsured tier fail.
-- **WHY:** Uninsured depositors face principal loss above statutory FDIC caps, so peer bank closures trigger immediate, correlated panic withdrawals ($10B+ in days) that exhaust liquidity and force state banking regulators to seize and close the institution.
-- **PROOF:** By 2021 cryptocurrency businesses represented 30 percent of Signature Bank's deposits and 89.3 percent of its deposits were uninsured (4th highest in the U.S.); following Silvergate Bank's closure and Silicon Valley Bank's collapse, nervous customers withdrew over $10 billion and New York officials closed Signature on March 12, 2023. ([source](https://en.wikipedia.org/wiki/Signature_Bank))
-
-### `BIZ-039` — m_and_a_antitrust_execution (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER walk away from an agreed strategic merger (Frontier) to accept a higher competing bid (JetBlue) without pricing in fatal DOJ and state antitrust block risk.
-- **WHEN:** A financially vulnerable airline receives a higher rival takeover offer that raises clear federal and state horizontal antitrust concerns.
-- **WHY:** Antitrust litigation delays closure for years and ends in a court injunction terminating the deal, stranding the standalone target without its original merger partner and pushing it into bankruptcy months later.
-- **PROOF:** After agreeing to merge with Frontier Airlines in 2022, Spirit accepted a competing JetBlue proposal; a federal judge blocked the JetBlue deal in January 2024 following a DOJ and state attorneys general antitrust suit, the airlines terminated the deal in March 2024, and Spirit filed Chapter 11 in November 2024. ([source](https://en.wikipedia.org/wiki/Spirit_Airlines))
-
-## Tier A — Empirical Failure Modes & Postmortems (45)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `BIZ-140` — startup_cash_flow_contingency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
@@ -1200,12 +1188,6 @@
 - **WHEN:** When designing charging logistics and battery architecture for dockless micro-mobility fleets.
 - **WHY:** Whole-vehicle overnight pickup bounties scale steeply for stranded or dispersed units, turning charging and retrieval into the single largest variable cost per trip; a single $10-$20 retrieval bounty wipes out the gross contribution of multiple entire charge cycles.
 - **PROOF:** Leaked Bird financial data showed $3.65 average revenue per ride (at $1.00 unlock + $0.15/min) yielding ~$0.70 net ride profit (19% margin) before depreciation and overhead, as charging alone cost ~$1.72 per ride on top of $0.51 maintenance, while "Charger"/"Juicer" bounties ranged from $3-$6 standard up to $10-$20 for hard-to-find units. ([source](https://news.crunchbase.com/venture/the-revenue-costs-and-margins-behind-birds-scooters/))
-
-### `BIZ-080` — unit_economics_and_pricing_moats (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on an ultra-low-cost, unbundled base-fare airline model without a cost buffer against legacy 'basic economy' price matching and input-cost inflation.
-- **WHEN:** An ultra-low-cost carrier dependent on price-conscious leisure travelers faces legacy airlines launching basic-economy fares alongside rising labor, aircraft, and oil prices.
-- **WHY:** Legacy basic-economy products erode the ULCC's price advantage while thin base-fare margins cannot absorb simultaneous spikes in labor, fleet, and fuel costs, exhausting cash and forcing shutdown when financing dries up.
-- **PROOF:** Spirit Airlines' ultra-low-cost unbundled model left it sensitive to cost and demand shifts; as legacy carriers expanded basic economy offerings and labor, aircraft, operating, and oil costs rose, Spirit filed Chapter 11 twice (Nov 2024, Aug 2025) and ceased all flights on May 2, 2026. ([source](https://en.wikipedia.org/wiki/Spirit_Airlines))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (17)
 

@@ -1,9 +1,9 @@
-# Film, Photography & Data Viz (`176` distilled walls · `17` Diamond S3)
+# Film, Photography & Data Viz (`153` distilled walls · `14` Diamond S3)
 
 > 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (21)
 
 ### `VIS-080` — copyright_claim_assignment_standing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on after-the-fact photographer assignment agreements that transfer only the right to sue on already-accrued infringement claims to cure a licensing agency's lack of copyright standing.
@@ -28,24 +28,6 @@
 - **WHEN:** When seeking both monetary damages and injunctive relief in federal copyright litigation while preserving a Rule 38 jury demand on infringement.
 - **WHY:** Per Bruckman v. Hollzer and Frazier / Tynan v. R. K. O. Radio Pictures cited in Berlin v. Club 100, Inc., the jury right on infringement survives only if damages and injunctive relief are pleaded as separate causes of action in separate paragraphs (tried to the jury first) or if injunctive relief is waived.
 - **PROOF:** Berlin v. Club 100, Inc. (D. Mass. 1951), contrasting Bruckman v. Hollzer, 152 F.2d 730 (9th Cir.) with Frazier v. New England Newspaper Publishing Co., 1 F.R.D. 734 and Tynan v. R. K. O. Radio Pictures, 77 F.Supp. 238. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `VIS-004` — color_accessibility (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat color-blind corrective glasses as restoring normal trichromatic vision or qualifying CVD individuals for color-critical roles.
-- **WHEN:** Accommodating or screening personnel for safety-critical careers (aircraft pilots, train drivers, police, firefighters, armed forces).
-- **WHY:** Color-blind glasses only aid certain red-green tasks and never grant normal color vision or the ability to see new colors, leaving underlying cone deficiencies intact on diagnostic tests like Ishihara.
-- **PROOF:** Ishihara screening / occupational CVD ineligibility ([source](https://en.wikipedia.org/wiki/Color_blindness))
-
-### `VIS-009` — color_science (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT infer identical spectral power distributions from a perceptual human color match (equal tristimulus values).
-- **WHEN:** Matching samples, illuminants, or colorants where full wavelength composition matters beyond a single human visual comparison.
-- **WHY:** Most human eyes have only three cone types that integrate cumulative energy across broad wavelength bands into three tristimulus values, allowing completely different spectral power distributions (metamers) to produce identical receptor responses.
-- **PROOF:** Trichromatic metamerism (non-unique spectral power distribution mapping) ([source](https://en.wikipedia.org/wiki/Metamerism_%28color%29))
-
-### `VIS-013` — lighting_colorimetry (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on Kelvin color temperature or correlated color temperature to specify or match green or purple light sources.
-- **WHEN:** Measuring, specifying, or color-matching narrow-band or non-blackbody emitters such as green or purple lights.
-- **WHY:** Color temperature is defined by matching an idealized blackbody emitter (spanning red, orange, yellow, white, and bluish white); although correlated color temperature extends mathematically to any visible light, values for green or purple light carry practically no useful color information.
-- **PROOF:** Blackbody emission range boundary of Kelvin color temperature and correlated color temperature (CCT). ([source](https://en.wikipedia.org/wiki/Color_temperature))
 
 ### `VIS-076` — pre_release_film_copyright_collateral (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat pre-general-release screenings or private commercial dealings in an unreleased motion picture as divestive publications that void common-law copyright or impair a film security interest under the 1909 Act.
@@ -149,73 +131,7 @@
 - **WHY:** Matching incident and reflection angles bounce direct specular glare straight into the B-camera lens, creating harsh reflections and clipping facial skin highlights that do not appear in the A-cam wide shot.
 - **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') detailing an on-set mistake from his documentary where placing the B-cam at 45° opposite a 45° light caused harsh reflections and clipped highlights on the subject. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
 
-### `VIS-001` — camera_optics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT image sharp dark-to-bright luminance boundaries through uncorrected dispersive refractive lens elements.
-- **WHEN:** Scenes containing high-contrast edges between dark and bright regions captured with transparent refractive optics.
-- **WHY:** Because lens refractive index decreases with increasing wavelength, different colors focus at different focal distances or magnifications, producing color or purple fringes along high-contrast boundaries.
-- **PROOF:** Axial and lateral chromatic aberration (purple/color fringing) ([source](https://en.wikipedia.org/wiki/Chromatic_aberration))
-
-### `VIS-006` — color_quantization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT render gradual tonal gradients (sunsets, dawns, clear blue skies) or heavy blurs in 8-bit-per-channel or 4–8 BPP modes without dithering or higher bit depth.
-- **WHEN:** Rendering smooth gradients or heavily blurred regions in 24-bit colour (8 bits per channel in Rec. 709 or sRGB) or 4–8 BPP (16–256 colour) formats.
-- **WHY:** Rounding pixels to the nearest discrete digital level creates sharp borders between large adjacent uniform colour bands, and the eye's Mach bands effect exaggerates the visible step contrast between those levels.
-- **PROOF:** Digital colour banding exaggerated by the human visual Mach bands effect. ([source](https://en.wikipedia.org/wiki/Colour_banding))
-
-### `VIS-008` — color_science (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT target colors outside an output device's convex trichromatic gamut triangle during grading or print preparation.
-- **WHEN:** Translating scenes or working color spaces onto a specific printer or display output device.
-- **WHY:** An output device can only accurately reproduce colors lying within its own convex gamut set; colors outside that device's representable triangle cannot be reproduced accurately.
-- **PROOF:** Out-of-gamut color reproduction failure ([source](https://en.wikipedia.org/wiki/Gamut))
-
-### `VIS-016` — sensor_shutter_physics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use an electronic or mechanical rolling-shutter CMOS sensor to capture fast-moving objects when instantaneous frame geometry is required.
-- **WHEN:** Still or video capture of fast-moving subjects on consumer CMOS cameras that scan vertically, horizontally, or rotationally across the frame.
-- **WHY:** Different regions of the frame are recorded at different instants during the scan, yet playback displays the entire frame simultaneously as a single instant, producing predictable geometric distortions of moving objects.
-- **PROOF:** CMOS rolling shutter temporal-scan distortion (avoided by global-shutter CCD or global-shutter CMOS sensors). ([source](https://en.wikipedia.org/wiki/Rolling_shutter))
-
-### `VIS-019` — virtual_reality_ergonomics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT ignore vergence-accommodation conflict in stereoscopic virtual reality displays.
-- **WHEN:** Viewing stereoscopic virtual environments at fixed display focal planes while simulated objects span varying depths.
-- **WHY:** Mismatched eye vergence and optical accommodation cues strain the visual system and trigger VR sickness symptoms such as eye strain, headache, nausea, and disorientation.
-- **PROOF:** Vergence-accommodation conflict (VAC) driver of virtual reality sickness. ([source](https://en.wikipedia.org/wiki/Virtual_reality_sickness))
-
-### `VIS-021` — visual_psychophysics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT calibrate display or lighting flicker-fusion thresholds using a single fixed frequency across all intensities, wavelengths, and retinal positions.
-- **WHEN:** Evaluating time-variant light modulation across varying brightness, modulation depth, wavelength, peripheral vs. foveal viewing, adaptation state, or observer age/fatigue.
-- **WHY:** Flicker detectability shifts with seven distinct parameters (modulation frequency, modulation depth, mean/peak intensity, wavelength, retinal photoreceptor distribution, light/dark adaptation, and age/sex/fatigue), so a rate steady under one condition flickers under another.
-- **PROOF:** Critical flicker frequency (CFF) 7-parameter dependence ([source](https://en.wikipedia.org/wiki/Flicker_fusion_threshold))
-
-### `VIS-005` — color_quantization (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER attempt to fix colour banding by blurring an image at the same or lower bits-per-pixel (BPP) bit depth.
-- **WHEN:** Post-processing an image showing posterised gradient steps without first increasing its bits per pixel (BPP) above the original image.
-- **WHY:** Colour banding arises from pixel values rounding to discrete presentation levels; blurring at the same BPP cannot introduce finer colour levels and can actually produce or worsen banding across large blurred gradients unless BPP is increased or dithering is applied.
-- **PROOF:** Quantization-limited colour banding and Mach bands persistence under same-BPP blurring. ([source](https://en.wikipedia.org/wiki/Colour_banding))
-
-### `VIS-011` — digital_imaging (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT allow any individual color channel to exceed representable minimum or maximum intensity bounds during capture or editing.
-- **WHEN:** Capturing or post-processing saturated colored subjects near peak or floor intensity limits.
-- **WHY:** Color images can clip in individual color channels independently, flattening that channel into a uniform extreme while unclipped channels vary, corrupting overall color reproduction.
-- **PROOF:** Single-channel color clipping distortion ([source](https://en.wikipedia.org/wiki/Clipping_%28photography%29))
-
-### `VIS-012` — digital_imaging_optics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT photograph subjects with fine periodic or ruled patterns at a pitch or angle slightly mismatched to the camera sensor grid.
-- **WHEN:** Digital photography or television capture of objects bearing fine repeating patterns over a discrete array of light sensors.
-- **WHY:** When two similar periodic patterns are displaced, rotated, or differ slightly in pitch rather than being completely identical, spatial wave interference between the object pattern and light-sensor geometry generates unwanted large-scale moiré fringes.
-- **PROOF:** Digital photography and television optical moiré interference pattern (wave-interference beat artifact). ([source](https://en.wikipedia.org/wiki/Moir%C3%A9_pattern))
-
-### `VIS-015` — print_reproduction (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT overlay a halftone printing dot pattern onto an image containing a similar periodic pattern without matching or decoupling pitch and rotation.
-- **WHEN:** Printing screened dot matrices over images containing existing fine ruled or periodic structures.
-- **WHY:** Partial occlusion of the underlying pattern by the printed dot matrix at a displaced, rotated, or slightly different pitch creates large-scale wave interference fringes across the printed output.
-- **PROOF:** Print halftone dot-grid moiré interference fringe artifact. ([source](https://en.wikipedia.org/wiki/Moir%C3%A9_pattern))
-
-### `VIS-017` — sensor_shutter_physics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER image rapid flashes of light or strobes using a rolling-shutter camera.
-- **WHEN:** Still or video imaging under fast-flashing illumination using an electronic or mechanical rolling shutter rather than a global shutter.
-- **WHY:** Because pixels across the sensor are scanned sequentially rather than exposed at a single relative instant, a rapid light flash illuminates only the scanlines active during the flash, distorting the frame.
-- **PROOF:** Rolling shutter partial-frame flash artifact on sequential-scan sensors. ([source](https://en.wikipedia.org/wiki/Rolling_shutter))
-
-## Tier A — Empirical Failure Modes & Postmortems (129)
+## Tier A — Empirical Failure Modes & Postmortems (121)
 
 ### `VIS-066` — scatterplot_regression_perception (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume that adding confidence intervals, bounding boxes, or residual error lines makes visual validation of scatterplot slopes accurate.
@@ -943,55 +859,7 @@
 - **WHY:** Forcing the visuals alone to carry an edit across contrasting shots exposes hard edges and disrupts perceived flow, whereas overlapping an audio transition or sound effect across the cut boundary bridges the shots seamlessly.
 - **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": highlights spanning sound effects across two shots as an audio transition that often glues edits together much better than the shots themselves. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
 
-### `VIS-026` — cinematography_anamorphic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT conflate optical anamorphic format capture with anamorphic widescreen video encoding.
-- **WHEN:** Specifying camera optical capture pipelines alongside digital video encoding workflows.
-- **WHY:** Optical anamorphic format uses cylindrical lenses on film or sensors, whereas anamorphic widescreen is a distinct video encoding concept achieving widescreen through different means; treating them as identical breaks capture-to-delivery specifications.
-- **PROOF:** Terminological and pipeline confusion between optical anamorphic format and anamorphic widescreen video encoding. ([source](https://en.wikipedia.org/wiki/Anamorphic_format))
-
-### `VIS-023` — camera_optics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume an unshaded lens suffers zero flare degradation merely because no discrete aperture-shaped artifacts are visible.
-- **WHEN:** Evaluating image contrast in systems without a bright direct light source creating obvious geometric ghosts.
-- **WHY:** Even in good-quality optics without visible aperture reflections, secondary light scattering remains widely distributed across the image and silently reduces overall contrast.
-- **PROOF:** Sub-visible widely distributed lens flare contrast loss ([source](https://en.wikipedia.org/wiki/Lens_flare))
-
-### `VIS-024` — cinematography_anamorphic (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT light or expose anamorphic cylindrical-lens cinematography using spherical-lens light budgets without compensating for light loss.
-- **WHEN:** Shooting low-light scenes with multi-element cylindrical anamorphic lenses on film or low-ISO sensors.
-- **WHY:** Anamorphic lenses contain more complex optics than standard spherical lenses and require more light, causing underexposure unless additional illumination or higher base-ISO digital sensors are used.
-- **PROOF:** Cylindrical anamorphic lens light-requirement penalty versus spherical cinema lenses. ([source](https://en.wikipedia.org/wiki/Anamorphic_format))
-
-### `VIS-028` — color_reproduction (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume RGB color-balance sliders in consumer image editors operate on a physical color-sensing or color-reproduction model.
-- **WHEN:** Adjusting color balance in popular image-editing software across non-neutral tones or mixed lighting.
-- **WHY:** Popular editors apply global arithmetic adjustments directly to red, green, and blue pixel values without modeling sensor spectral response or display reproduction, causing uncontrolled shifts relative to physical color perception.
-- **PROOF:** Model-free direct RGB pixel manipulation limitation in standard image-editing color balance tools. ([source](https://en.wikipedia.org/wiki/Color_balance))
-
-### `VIS-032` — film_editing (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT cut between consecutive shots of the same subject with less than a 30-degree change in camera position.
-- **WHEN:** Classical continuity editing intended to show continuous action from a shifted point of view.
-- **WHY:** A camera shift smaller than 30 degrees (especially without a framing change like medium shot to close-up) is too minor to read as a new POV, causing viewers to experience a jarring spatial jump in the subject's position.
-- **PROOF:** 30-degree rule violation / unintended spatial jump cut ([source](https://en.wikipedia.org/wiki/Jump_cut))
-
-### `VIS-035` — lens_optics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT assume a zoom lens verified at longer focal lengths is free of severe edge darkening at its widest focal length.
-- **WHEN:** Operating zoom lenses at their widest end (shortest focal length) and specific apertures after checking exposure at longer focal lengths.
-- **WHY:** Zoom-lens vignetting varies with focal length and aperture and may stay hidden across much of the zoom range until the widest focal length, where peripheral brightness and saturation can drop by up to 3 EV relative to the center.
-- **PROOF:** Wide-end zoom lens optical vignetting up to 3 EV peripheral exposure drop. ([source](https://en.wikipedia.org/wiki/Vignetting))
-
-### `VIS-036` — lens_optics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT photograph or film a projected screen image directly without accounting for center-to-edge hotspot falloff.
-- **WHEN:** Capturing still photographs or video off a projection screen.
-- **WHY:** Imaging a projected display off a screen induces a vignetting-like "hotspot" effect in which brightness and saturation drop off toward the periphery compared to the center.
-- **PROOF:** Projection-screen "hotspot" peripheral brightness and saturation vignetting effect. ([source](https://en.wikipedia.org/wiki/Vignetting))
-
-### `VIS-037` — typography (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT substitute uniform tracking across a range of characters to fix uneven spacing between specific glyph pairs.
-- **WHEN:** Typesetting proportional letterforms where adjacent character pairs exhibit uneven visual gaps.
-- **WHY:** Tracking alters spacing uniformly over all characters in a run rather than adjusting individual glyph pairs, failing to equalize the two-dimensional blank area between asymmetric character pairs.
-- **PROOF:** Tracking-vs-kerning unequal pair-area spacing error ([source](https://en.wikipedia.org/wiki/Kerning))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (12)
+## Tier B — Behavioral, Cognitive & Social Mechanics (11)
 
 ### `VIS-131` — perceptual_color (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER try to make low-light gold surfaces look golden by shifting the target RGB values in isolation without contrasting surrounding colors.
@@ -1058,9 +926,3 @@
 - **WHEN:** During the first 3 seconds of a hook or across sustained story segments where viewers have adapted to your established editing rhythm.
 - **WHY:** Once an audience can predict the next cut, brightness, or music beat, passive viewing sets in and people tune out; well-placed story-relevant surprises—such as freezing a frame with unexpected text or dropping abruptly to silence—trigger spikes in focus.
 - **PROOF:** Tim Runia (15+ years editing experience) in "The ONLY 5 Editing Secrets You Need to Tell Any Story": froze the frame and dropped text unexpectedly in the first 3 seconds of his hook, and later cut abruptly to silence at an empty desk to spike viewer focus. ([source](https://www.youtube.com/watch?v=dhpazqW_OaU))
-
-### `VIS-038` — data_visualization (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume an accurately plotted statistical graph prevents viewers from deriving false conclusions.
-- **WHEN:** Presenting data in charts or diagrams that are excessively complex or poorly constructed, even when plotted data characteristics are technically accurate.
-- **WHY:** Excessive visual complexity or poor chart construction causes viewers to form divergent interpretations and erroneously derive unintended relationships from accurate underlying data.
-- **PROOF:** Misleading / distorted graph misinterpretation documented by Darrell Huff (How to Lie with Statistics, 1954). ([source](https://en.wikipedia.org/wiki/Misleading_graph))

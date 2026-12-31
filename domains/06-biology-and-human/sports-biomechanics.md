@@ -1,9 +1,9 @@
-# Sports Science & Biomechanics (`96` distilled walls · `11` Diamond S3)
+# Sports Science & Biomechanics (`83` distilled walls · `7` Diamond S3)
 
 > ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (18)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (13)
 
 ### `SPORT-051` — sideline_staff_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume ordinary-negligence claims by an assigned athletic trainer against a hockey club or player will remain dismissed under a willful-and-wanton bar.
@@ -22,12 +22,6 @@
 - **WHEN:** When experts quantify civil fraud damages arising from concealed performance-enhancing drug (PED) use by a sponsored professional cycling team.
 - **WHY:** Courts reject legally impermissible zero-FMV damages theories and unsubstantiated opinions asserting late PED-scandal publicity outweighed earlier promotional value, resulting in partial exclusion of expert testimony on motions in limine.
 - **PROOF:** Landis v. Tailwind Sports Corp. (D.D.C. 2017): Court excluded government expert opinions that USPS cycling sponsorship FMV was zero or that negative PED publicity necessarily outweighed prior sponsorship benefits. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `SPORT-003` — endurance_electrolyte_balance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER drink water or sports drinks faster than the kidneys can excrete fluid during or up to 24 hours after prolonged endurance exercise.
-- **WHEN:** Marathons and prolonged endurance events during exertion and up to 24 hours post-finish.
-- **WHY:** Fluid intake exceeding renal excretion rate—even with sports drinks—severely dilutes blood sodium below the concentration required for organ and brain function, risking fatal EAH.
-- **PROOF:** A 2002 Boston Marathon study documented exercise-associated hyponatremia (EAH) in 13% of runners, and 8 deaths from EAH have been recorded since 1985. ([source](https://en.wikipedia.org/wiki/Exercise-associated_hyponatremia))
 
 ### `SPORT-052` — concussion_mdl_litigation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT oppose multidistrict centralization of athlete concussion litigation solely on low initial filing counts or assume product claims stay separate automatically.
@@ -89,31 +83,7 @@
 - **WHY:** Supplying goggles known to fog over blinds the wearer mid-play, predictably inducing novice participants to remove eye protection on the field and exposing the eye directly to high-velocity projectile impact.
 - **PROOF:** Leonard Ex Rel. Meyer v. Behrens (Iowa 1999): 15-year-old first-time paintball player removed goggles supplied by peer after they fogged over as expected, and was shot in the eye by a slingshot paintball. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-### `SPORT-006` — limb_compartment_ischemia (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER delay surgical fasciotomy past 6 hours in suspected acute compartment syndrome (ACS) when pain is out of proportion, passive muscle stretch causes severe pain, or compartment pressure exceeds 12–18 mmHg.
-- **WHEN:** Bone fractures (especially tibial shaft), crush injuries, or post-ischemic blood-flow return where intracompartmental pressure rises above the normal 12–18 mmHg range.
-- **WHY:** Elevated pressure inside an unyielding fascial compartment chokes off capillary blood flow; exceeding 6 hours of compromised perfusion causes irreversible muscle and nerve necrosis, contracture, or limb loss.
-- **PROOF:** ACS complicates 1–10% of tibial shaft fractures (with fractures accounting for up to 75% of ACS cases); delayed treatment past 6 hours causes permanent nerve/muscle damage and Volkmann's contracture (described by Richard von Volkmann in 1881). ([source](https://en.wikipedia.org/wiki/Compartment_syndrome))
-
-### `SPORT-007` — limb_compartment_ischemia (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT wait for a specific laboratory or imaging test to diagnose acute compartment syndrome when clinical signs (pain out of proportion, passive-stretch pain, numbness, pallor) are present.
-- **WHEN:** Trauma evaluation (particularly males under 35 with limb fractures or crush injuries) where no single definitive diagnostic test exists.
-- **WHY:** Relying on unavailable or non-definitive standalone tests instead of immediate clinical recognition consumes the 6-hour salvage window and results in permanent neuromuscular deficit.
-- **PROOF:** Clinical guidelines since Volkmann (1881) classify ACS diagnosis as strictly clinical (with pressure measurement only supportive) because waiting beyond 6 hours causes permanent tissue necrosis. ([source](https://en.wikipedia.org/wiki/Compartment_syndrome))
-
-### `SPORT-009` — thermoregulation_heat_illness (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely solely on placing ice packs around a heat-stroke victim (core temperature >40.0 °C / 104.0 °F) instead of ice-water immersion, water spray + fan cooling, or cold IV fluids.
-- **WHEN:** Exertional or classic heat stroke presenting with core temperature >40.0 °C (104.0 °F), red skin, dizziness, headache, or confusion.
-- **WHY:** Ice packs alone provide insufficient cooling speed, leaving hyperthermia >40.0 °C unchecked and allowing progression to seizures, rhabdomyolysis, kidney failure, and multi-organ death.
-- **PROOF:** Heat stroke causes >600 US deaths annually (with 21%–65% mortality among hospitalized patients); emergency treatment specifies water spray + fan, ice-water immersion, or cold IV fluids because ice packs alone do not achieve fastest cooling. ([source](https://en.wikipedia.org/wiki/Heat_stroke))
-
-### `SPORT-002` — barotrauma_respiratory_mechanics (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** DO NOT expire against a closed glottis (modified Valsalva) when attempting to equalize ear or sinus pressure.
-- **WHEN:** During ambient pressure changes in scuba diving, hyperbaric oxygen therapy, or air travel.
-- **WHY:** Expiring against a closed glottis raises lung pressure and elicits cardiovascular responses, but because the glottis blocks airflow, it will not force air into the Eustachian tubes—unlike closing the mouth and pinching the nose shut.
-- **PROOF:** Physiological distinction between the standard mouth-closed/nose-pinched Valsalva maneuver (used to equalize Eustachian tubes in scuba diving, hyperbaric oxygen therapy, and air travel) and the closed-glottis modified Valsalva (used for cardiac/autonomic testing). ([source](https://en.wikipedia.org/wiki/Valsalva_maneuver))
-
-## Tier A — Empirical Failure Modes & Postmortems (76)
+## Tier A — Empirical Failure Modes & Postmortems (68)
 
 ### `SPORT-039` — concussion_injury_risk_modeling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use peak rotational acceleration as the primary or standalone classifier for human concussion risk ahead of peak linear acceleration.
@@ -138,24 +108,6 @@
 - **WHEN:** When rehabilitating painful Achilles tendinopathy that limits running or sport performance.
 - **WHY:** Achilles tendinopathy is a load-capacity strength deficit rather than simple muscle tightness, so passive foam rolling and aggressive wall stretching fail to build tendon capacity and leave the underlying weakness unresolved.
 - **PROOF:** Squat University and Graham Tuttle ('How to Fix Achilles Tendonitis') explicitly calling out endless foam rolling and wall calf stretching as ineffective because tendinopathy is a load-related strength issue. ([source](https://www.youtube.com/watch?v=zw43enZOyc8))
-
-### `SPORT-013` — exertional_rhabdomyolysis (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT mistake a urine dipstick positive for "blood" with zero microscopic red blood cells for benign negative bleeding, and DO NOT use early sodium bicarbonate or mannitol in place of large-volume IV fluids.
-- **WHEN:** Initial ER triage and resuscitation of suspected rhabdomyolysis prior to establishing urine output.
-- **WHY:** Myoglobin triggers the dipstick blood pad without intact RBCs; delaying aggressive IV volume expansion or substituting unvalidated early bicarbonate/mannitol leaves myoglobin-induced tubular kidney injury unmitigated.
-- **PROOF:** Rhabdomyolysis diagnostic criteria rely on dipstick-positive "blood" without microscopic RBCs plus CK >1000 U/L; clinical guidelines mandate large-volume IV fluids (or dialysis/hemofiltration) while discouraging early sodium bicarbonate/mannitol due to poor evidence. ([source](https://en.wikipedia.org/wiki/Rhabdomyolysis))
-
-### `SPORT-014` — knee_orthopedics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT perform arthroscopic ACL reconstruction before initial joint inflammation subsides, and DO NOT harvest an autograft tendon without first strengthening the donor muscle.
-- **WHEN:** Pre-operative surgical planning for ACL rupture patients returning to frequent-pivoting sports (e.g., basketball or soccer).
-- **WHY:** Operating into an acutely inflamed knee worsens surgical/rehab outcomes, while harvesting a graft from an unconditioned donor muscle increases donor-site injury risk.
-- **PROOF:** Orthopedic ACL reconstruction protocols require waiting for initial post-injury inflammation resolution and pre-building strength in the donor-tendon muscle to reduce subsequent injury risk. ([source](https://en.wikipedia.org/wiki/Anterior_cruciate_ligament_injury))
-
-### `SPORT-016` — shoulder_orthopedics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT ignore inability to elevate the arm above 90 degrees lasting >2 weeks, and DO NOT perform arthroscopic subacromial decompression for >3-month subacromial pain syndrome expecting benefit over exercise or placebo.
-- **WHEN:** Anterior shoulder-to-elbow pain worsened by reaching up/back, either with <90° elevation at 2 weeks or subacromial pain syndrome >3 months.
-- **WHY:** Failing to evaluate <90° elevation after 2 weeks misses acute/large rotator cuff tears needing assessment, whereas subacromial decompression for chronic subacromial pain exposes patients to surgical risk with zero 10-year efficacy over exercise or placebo.
-- **PROOF:** A 2025 10-year follow-up study showed arthroscopic subacromial decompression offered no benefit over placebo diagnostic arthroscopy or exercise for >3-month subacromial pain syndrome; guidance requires further assessment if elevation remains <90° after 2 weeks. ([source](https://en.wikipedia.org/wiki/Rotator_cuff_tear))
 
 ### `SPORT-041` — football_helmet_impact_mitigation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT engineer or evaluate football helmet padding exclusively for rotational acceleration damping at the expense of linear acceleration attenuation.
@@ -540,36 +492,6 @@
 - **WHEN:** During twice-weekly 6–30 second post-run neuromuscular strides or hill bursts in a distance or marathon block
 - **WHY:** Distance races never require a true 100% maximal sprint, so straining all-out converts low-cost fiber maintenance into excessive mechanical and muscular stress rather than controlled race-relevant pop.
 - **PROOF:** Paul Stafford on The Jeremy Miller Podcast #073 ("Marathon Training 101"), correcting distance runners who mistakenly treat 15-second post-run neuromuscular strides as 100% all-out sprints. ([source](https://www.youtube.com/watch?v=jxBSciHtHXg))
-
-### `SPORT-012` — concussion_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rule out a concussion based on normal CT/MRI scans, lack of loss of consciousness, or absence of symptoms immediately after impact.
-- **WHEN:** Direct head blows or body-transmitted forces within the first 72 hours post-impact, even when Glasgow Coma Scale is 13–15.
-- **WHY:** Concussion is a functional neurometabolic crisis—increased neuronal glucose demand with inadequate blood supply—rather than a macroscopic bleed visible on CT/MRI, so normal imaging or delayed symptom onset masks ongoing brain dysfunction.
-- **PROOF:** Fewer than 10% of sports-related concussions in children involve loss of consciousness, symptoms may delay 1–2 days (lasting 2 weeks in adults and 4 weeks in children), and routine CT/MRI is normal by definition. ([source](https://en.wikipedia.org/wiki/Concussion))
-
-### `SPORT-015` — neurotrauma_cte (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER use the absence of diagnosed concussions as a safety metric against Chronic Traumatic Encephalopathy (CTE) during repetitive head-impact exposure.
-- **WHEN:** Cumulative exposure to striking combat sports (boxing, kickboxing, MMA), collision sports (gridiron football, rugby, Australian rules, ice hockey, pro wrestling), soccer heading, or military combat arms.
-- **WHY:** CTE tauopathy is driven by the total cumulative number of repetitive subconcussive head impacts (RHI) rather than diagnosed concussions, progressively causing mood/behavioral disorders and dementia detectable only at autopsy.
-- **PROOF:** Post-mortem brain donation studies found CTE in 99% of donated NFL player brains and 87% of all former American football players (vs. ~0.6%–6% general population), driving dementia pugilistica/tauopathy regardless of diagnosed concussion count. ([source](https://en.wikipedia.org/wiki/Chronic_traumatic_encephalopathy))
-
-### `SPORT-017` — spinal_diagnostics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rule out a spinal disc-ring tear as the cause of severe back pain solely because nerve root compression is absent.
-- **WHEN:** When evaluating acute or severe back pain following spinal trauma, lifting, or twisting.
-- **WHY:** A tear in the annulus fibrosus releases inflammatory chemicals locally, causing severe pain even when the disc does not compress any nerve root.
-- **PROOF:** Clinical cases of severe disc-tear pain occurring without nerve root compression, diagnosed conclusively via MRI. ([source](https://en.wikipedia.org/wiki/Disc_herniation))
-
-### `SPORT-019` — tendon_biomechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT combine fluoroquinolone or corticosteroid exposure or chronic tendinosis with sudden increases in physical activity, forceful push-offs, or abrupt foot dorsiflexion while the calf is engaged.
-- **WHEN:** Adults (especially >30 years old) with chronic tendinosis or taking fluoroquinolones/corticosteroids who perform sudden forceful push-offs or abrupt dorsiflexion under calf contraction.
-- **WHY:** Chronic tendon degeneration and drug-induced weakening from fluoroquinolones or corticosteroids reduce tendon structural tolerance so abrupt dorsiflexion against an engaged calf or sudden push-off snaps the Achilles tendon.
-- **PROOF:** Achilles tendon rupture incidence reaches up to 40 per 100,000 annually, with 75% of recreational-sports ruptures occurring in men in their third and fourth decades of life alongside fluoroquinolone/corticosteroid use and sudden activity spikes. ([source](https://en.wikipedia.org/wiki/Achilles_tendon_rupture))
-
-### `SPORT-020` — tendon_orthopedics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT delay appropriate surgical or conservative treatment beyond 4 weeks after an Achilles tendon rupture.
-- **WHEN:** Post-acute Achilles tendon rupture (sudden sharp heel pain, audible snap, impaired walking) prior to the 4-week post-injury mark.
-- **WHY:** Failing to initiate surgical repair or structured conservative management within 4 weeks compromises tendon healing and produces worse long-term functional outcomes.
-- **PROOF:** Clinical Achilles tendon rupture outcomes degrade when appropriate treatment is delayed past 4 weeks, whereas quick return to weight bearing within 4 weeks is acceptable and often recommended. ([source](https://en.wikipedia.org/wiki/Achilles_tendon_rupture))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

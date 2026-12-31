@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`138` distilled walls · `30` Diamond S3)
+# Power Grids, Blackouts & Dams (`114` distilled walls · `27` Diamond S3)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (107)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (92)
 
 ### `GRID-013` — grid_topology_robustness (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not evaluate or optimize electric power grid topology robustness against cascading failures using purely topological graph metrics that ignore power flow physics.
@@ -148,12 +148,6 @@
 - **WHEN:** When designing protection coordination and NERC TPL-007 GMD mitigation for EHV grids over high-resistivity bedrock with grounded-wye transformers and shunt reactive banks.
 - **WHY:** Quasi-DC geomagnetically induced currents (<0.1 Hz) bias transformer cores into asymmetric half-cycle saturation, simultaneously turning transformers into massive reactive power sinks while flooding the grid with even and odd harmonics (2nd, 3rd, 4th, 5th); if SVCs and capacitor banks trip on harmonic distortion, reactive support vanishes right as VAR demand explodes.
 - **PROOF:** 1989 Hydro-Quebec Geomagnetic Storm Blackout: GIC-saturated transformers flooded 735 kV lines with harmonics and VAR deficits, tripping 7 SVCs in 92 seconds and collapsing ~9,500 MW from James Bay into a system-wide blackout. ([source](https://www.hydroquebec.com/learning/notions-de-base/tempete-mars-1989.html))
-
-### `GRID-020` — hydro_dam_engineering (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume soils emerging from multi-year drought can absorb extreme storm runoff at baseline rates when managing reservoir inflows and damaged spillways.
-- **WHEN:** Severe wet storms hitting reservoirs immediately following multi-year droughts (e.g., 5-year drought).
-- **WHY:** Drought-degraded soils fail to absorb excess precipitation, accelerating reservoir rise and trapping operators between eroding an unarmored emergency spillway or exacerbating structural scour on a damaged main spillway.
-- **PROOF:** 2017 Oroville Dam crisis: after a 5-year California drought, the ground could not absorb severe storm precipitation, rapidly filling Lake Oroville, fracturing the main spillway (Feb 7), forcing emergency spillway use, and worsening main spillway/hillside damage when main outflow was raised again (Feb 13). ([source](https://en.wikipedia.org/wiki/Oroville_Dam_crisis))
 
 ### `GRID-002` — cascading_failure_interaction_graphs (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not restrict cascading-failure interaction analysis solely to physically adjacent components or static physical topology models.
@@ -563,91 +557,7 @@
 - **WHY:** Dry surface crust from benign flange leaks visually conceals active wet sub-crust boric-acid corrosion tunneling sideways along CRDM J-groove welds beneath mirror insulation. Leaving deposits uncleaned allows deep structural cavities to grow undetected across multiple fuel cycles.
 - **PROOF:** NRC NUREG-1823 and NRC Bulletins 2001-01 and 2002-01/02 findings on Davis-Besse, documenting how accumulated boric-acid crust and insulation interference masked multi-year active carbon-steel wastage beneath surface deposits. ([source](https://www.nrc.gov/docs/ML0430/ML043000274.pdf))
 
-### `GRID-007` — grid_communications_resilience (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT depend on short-wave (HF) radio as an unbacked emergency communication link for daylight-side grid or remote energy operations during active solar cycles.
-- **WHEN:** Solar flare electromagnetic bursts irradiating the daylight side of Earth's upper atmosphere with extreme ultraviolet (EUV) and X-ray radiation.
-- **WHY:** Although surface equipment is shielded from the flare EUV/X-rays, absorption in the sunlit ionosphere abruptly increases ionospheric ionization, corrupting or blacking out short-wave skywave radio links when needed most.
-- **PROOF:** Daylight-side short-wave radio interference during 11-year solar cycle flare events via EUV/X-ray ionospheric absorption. ([source](https://en.wikipedia.org/wiki/Solar_flare))
-
-### `GRID-011` — grid_restoration_black_start (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT designate arbitrary or distant generating plants as black-start resources without dedicated black-start hardware, standby contracts, and proximity to load centers.
-- **WHEN:** System restoration planning after wide-area blackouts.
-- **WHY:** Non-equipped plants lack the complex self-starting hardware to energize dead buses, and plants sited far from users cannot safely re-energize long unloaded transmission paths to restore local loads.
-- **PROOF:** Black-start grid planning rules: not all plants are technically suitable for black start, capability requires costly specialized technology and contractual agreements, and black-start plants must be located close to electricity users. ([source](https://en.wikipedia.org/wiki/Black_start))
-
-### `GRID-015` — grid_winterization_generation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT skip cold-weather winterization on natural gas infrastructure and wind turbines in warm-climate power grids.
-- **WHEN:** Multi-day sub-freezing winter storms striking grids heavily reliant on uninsulated natural gas supply and thermal/wind generation.
-- **WHY:** Unwinterized gas supply chains and thermal/wind plants freeze offline simultaneously just as electric heating demand peaks, collapsing available generation capacity.
-- **PROOF:** 2021 Texas power crisis (Winter Storm Uri): failure to winterize natural gas systems (which suffered >5x the output drop of wind turbines) and wind turbines left >4.5 million homes/businesses powerless, killed 246–702 people, and caused >=$26.5 billion in damages. ([source](https://en.wikipedia.org/wiki/2021_Texas_power_crisis))
-
-### `GRID-016` — high_voltage_electrical_safety (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on Category-4 arc-flash PPE alone as protection against high-energy electrical arc faults without engineering or procedural blast controls.
-- **WHEN:** Energized electrical systems where a phase-to-ground or phase-to-phase air fault can vaporize conductors into rapidly expanding plasma.
-- **WHY:** An arc fault generates both radiative heat/light (arc flash) and a supersonic shockwave from rapidly expanding plasma (arc blast); Category-4 PPE shields against fatal flash burns but cannot stop violent concussion, molten metal, or flying debris from a large blast.
-- **PROOF:** Category-4 arc-flash PPE failure limits against supersonic plasma arc-blast concussion, molten metal, and flying projectiles in high-voltage arc faults. ([source](https://en.wikipedia.org/wiki/Arc_flash))
-
-### `GRID-018` — hydro_dam_engineering (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT size dam flood-control capacity solely to nominal 1-in-1,000-year daily rainfall averages (e.g., 300 mm/day) without margin for an entire year's rainfall arriving in 24 hours.
-- **WHEN:** Hydrological design of reservoirs located in stalled-typhoon or extreme convective rainfall corridors.
-- **WHY:** Extreme cyclonic stagnation can deliver >3.5x the 1,000-year daily design storm in one day, exhausting reservoir freeboard and overwhelming spillways before emergency releases can compensate.
-- **PROOF:** 1975 Banqiao Dam failure: Banqiao Dam was engineered for a 1-in-1,000-year rainfall event of 300 mm/day, but Typhoon Nina dropped 1,060 mm in a single day near the storm center, exceeding normal annual rainfall. ([source](https://en.wikipedia.org/wiki/1975_Banqiao_Dam_failure))
-
-### `GRID-026` — nuclear_instrumentation_and_control (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER infer primary-system pilot-operated relief valve (PORV) closure from control commands without direct physical valve-position and coolant-inventory level indication.
-- **WHEN:** Pressurized reactor primary coolant loop experiencing pressure relief after a non-nuclear secondary system failure.
-- **WHY:** When a PORV sticks open and instrumentation fails to display either valve position or coolant-inventory level, large amounts of water escape the pressurized isolated coolant loop unnoticed, turning a secondary trip into an unrecognized loss-of-coolant accident (LOCA) and partial core meltdown.
-- **PROOF:** Three Mile Island Unit 2 (TMI-2) partial nuclear meltdown, March 28, 1979 (INES Level 5). ([source](https://en.wikipedia.org/wiki/Three_Mile_Island_accident))
-
-### `GRID-030` — power_grid_dispatch_margins (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate transmission corridors within ~10 MW of an uncharacterized damping limit or assume operators will receive advance warning before oscillations turn unstable.
-- **WHEN:** High-transfer AC grids operating with decaying oscillations near their stability damping boundary.
-- **WHY:** A power-flow increment as small as 10 MW can flip the grid from stable decaying oscillations into growing-amplitude instability, while operators frequently receive zero warning because pinpointing instability sources in live grids remains difficult.
-- **PROOF:** 1996 Western North America blackouts and Northeast blackout of 2003 (10 MW flow-margin bifurcation threshold in grid oscillation damping). ([source](https://en.wikipedia.org/wiki/Grid_oscillation))
-
-### `GRID-031` — power_grid_protection_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on slow manual operator response as the primary mitigation for geomagnetic storms on long-distance transmission grids.
-- **WHEN:** Severe-to-extreme geomagnetic storms during active solar cycles (e.g., Solar Cycle 22) exhibiting exceptionally rapid onset upon Earth impact.
-- **WHY:** Exceptionally rapid storm onset drives GIC-induced transmission collapse faster than manual dispatchers can diagnose and reconfigure the grid, resulting in multi-hour system-wide blackouts.
-- **PROOF:** March 13, 1989 geomagnetic storm causing a 9-hour outage of Hydro-Québec's electricity transmission system. ([source](https://en.wikipedia.org/wiki/March_1989_geomagnetic_storm))
-
-### `GRID-032` — power_grid_protection_relays (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT allow sequential automatic protection relay openings during lightly damped low-frequency grid oscillations without accounting for damping loss.
-- **WHEN:** Cascading line/equipment faults occurring while an interconnected grid is already oscillating below 1 Hz (e.g., 0.26 Hz).
-- **WHY:** Each automatic protection relay trip removes transmission paths and strips away system damping, accelerating oscillation amplitude growth and breaking the synchronous network into isolated blackout islands.
-- **PROOF:** 1996 Western North America blackouts (sequence of faults and automatic protection relay openings caused loss of damping and system islanding). ([source](https://en.wikipedia.org/wiki/Grid_oscillation))
-
-### `GRID-033` — power_grid_space_weather (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT operate interconnected electric power distribution grids unhardened against quasi-DC geomagnetically induced currents (GICs) during solar maxima.
-- **WHEN:** Coronal mass ejections (CMEs) or corotating interaction regions (CIRs) compress Earth's magnetosphere and amplify magnetospheric/ionospheric currents.
-- **WHY:** Enhanced electric fields and currents in the magnetosphere and ionosphere drive ground-induced currents (GICs) into grounded transmission infrastructure, tripping and disrupting regional electric power distribution.
-- **PROOF:** 1989 geomagnetic storm disruption of electric power distribution across most of Quebec. ([source](https://en.wikipedia.org/wiki/Geomagnetic_storm))
-
-### `GRID-034` — power_grid_stability_and_damping (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss sustained sub-1 Hz power-flow oscillations following grid disturbances as harmless negative-feedback control ringing.
-- **WHEN:** Interconnected AC power grids exhibiting low-frequency (< 1 Hz) periodic power-flow swings after switching events or faults.
-- **WHY:** Because oscillations originate from negative feedback in grid control algorithms, insufficient system damping allows oscillation amplitudes to grow instead of decay, ultimately fracturing the interconnected grid into disconnected islands and blacking out customers.
-- **PROOF:** 1996 Western North America blackouts (0.26 Hz oscillations for ~30 seconds after each disturbance); Northeast blackout of 2003; 2009 Texas sub-synchronous oscillations. ([source](https://en.wikipedia.org/wiki/Grid_oscillation))
-
-### `GRID-037` — renewables_grid_integration (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT integrate high-penetration variable solar generation into a utility grid without matching fast-dispatchable generation to cover non-solar demand ramps.
-- **WHEN:** Utility-scale grids with substantial daytime solar PV capacity where peak consumer demand does not align with solar output.
-- **WHY:** Variable solar depresses midday net demand and drops off abruptly relative to evening demand, creating a timing imbalance that destabilizes grid supply unless dispatchable units ramp in to fill the gap.
-- **PROOF:** CAISO Duck Curve (coined 2012): subtracting variable solar output from daily demand reveals a deep daytime net-load trough and steep timing imbalance that must be filled by dispatchable generation. ([source](https://en.wikipedia.org/wiki/Duck_curve))
-
-### `GRID-038` — reservoir_emergency_mitigation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT delay reservoir drawdown until slope failure is imminent, and DO NOT underestimate maximum credible landslide volume when sizing drawdown margins.
-- **WHEN:** Active reservoir slope instability displaying danger signals and adverse stability appraisals during impoundment.
-- **WHY:** Underestimating slide volume and initiating lake drawdown too late—when failure is almost imminent—leaves enough impounded water behind the dam for the landslide to displace a catastrophic overtopping wave.
-- **PROOF:** Vajont Dam disaster (ENEL late lake-lowering attempt before the 9 October 1963 Monte Toc collapse). ([source](https://en.wikipedia.org/wiki/Vajont_Dam))
-
-### `GRID-043` — wireline_and_grid_protection (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT run long grounded metallic wirelines (telegraph, communications, or control circuits) without GIC/surge isolation during extreme CME-driven geomagnetic storms.
-- **WHEN:** Extreme geomagnetic storms driven by major solar coronal mass ejections impacting Earth's magnetosphere.
-- **WHY:** Geomagnetically induced currents energize long metallic conductors directly to hazardous potentials and currents, igniting facility fires and electrocuting operators at terminals.
-- **PROOF:** Carrington Event (September 1859), which disabled parts of the US telegraph network, started fires, and electrically shocked telegraph operators. ([source](https://en.wikipedia.org/wiki/Geomagnetic_storm))
-
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (22)
 
 ### `GRID-061` — n_minus_1_load_monotonicity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume large-blackout cascading failure risk increases monotonically with system load level, even in N-1 secure grids.
@@ -666,18 +576,6 @@
 - **WHEN:** Calculating contingency reserves and N-1 protection margins in grids with high penetrations of inverter-based generation
 - **WHY:** Correlated inverter-control responses across geographically dispersed solar plants can multiply a single localized fault by more than 8x within seconds, exhausting conventional single-contingency reserves and forcing emergency customer load shedding if a second fault occurs.
 - **PROOF:** Practical Engineering ("Connecting Solar to the Grid is Harder Than You Think") showing how the 300 MW Odessa lightning arrestor failure multiplied into a 2,500 MW loss (~5% of Texas demand) that nearly breached ERCOT's Resource Loss Protection Criteria. ([source](https://www.youtube.com/watch?v=7G4ipM2qjfw))
-
-### `GRID-048` — nuclear_emergency_response (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT order sweeping indefinite mass evacuations around nuclear accidents without weighing non-radiological evacuation mortality against actual radiation dose risk.
-- **WHEN:** Post-accident radiological protective actions across large civilian populations including vulnerable hospital and elderly residents.
-- **WHY:** Rapid mass displacement imposes acute physical stress, medical-care disruption, and chronic dislocation fatalities that can exceed the health risk posed by low-level environmental radiation.
-- **PROOF:** 2011 Fukushima Daiichi nuclear accident: evacuation of >=164,000 residents caused at least 51 displacement deaths (with >41,000 still evacuees 10 years later) and was criticized for causing more harm than it prevented, while UNSCEAR documented no health effects among residents directly attributable to radiation. ([source](https://en.wikipedia.org/wiki/Fukushima_nuclear_accident))
-
-### `GRID-050` — nuclear_epidemiology (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat elevated post-accident disease detection rates from intensive population screening as proof of radiation causation without correcting for surveillance bias.
-- **WHEN:** Post-accident targeted ultrasound or diagnostic screening campaigns launched across exposed populations.
-- **WHY:** High-sensitivity screening uncovers pre-existing subclinical conditions far above baseline passive clinical rates, creating spurious statistical spikes if compared directly to unscreened historical baselines.
-- **PROOF:** Fukushima Daiichi health surveys: large-scale pediatric thyroid screening reported elevated detection rates, which experts attributed largely to enhanced medical surveillance rather than radiation exposure itself. ([source](https://en.wikipedia.org/wiki/Fukushima_nuclear_accident))
 
 ### `GRID-056` — adversarial_substation_hardening (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on deterministic load-based (DLB) station hardening against adaptive adversaries even when it matches minimax performance on average.
@@ -792,45 +690,3 @@
 - **WHEN:** Operating public DC fast-charging fleets funded by federal/state grants with strict uptime SLAs (such as NEVI's 97% mandate) and complex payment/cellular stacks.
 - **WHY:** A charger reporting "online" via backend telemetry still fails drivers at the stall due to payment terminal freezes, blank screens, broken connector latches, or OCPP handshake drops—creating a ~25-point gap between claimed uptime and actual functionality.
 - **PROOF:** A UC Berkeley field study of Bay Area public DC fast chargers found only 72.5%-73.3% of EVSEs were fully functional (citing screen, connector, and payment errors), versus 95%-98% network-reported uptime and NEVI's mandatory 97% uptime threshold. ([source](https://ww2.arb.ca.gov/sites/default/files/BARCU/barcu-attach/20-electifyamericacycl4-AncCZ1QKVWQCYQBy.pdf))
-
-### `GRID-045` — grid_market_regulation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on deregulated wholesale price competition alone to fund grid winterization, or leave federal cold-weather failure warnings unmandated.
-- **WHEN:** Competitive wholesale electricity markets lacking enforceable reliability and winterization standards.
-- **WHY:** Wholesale price competition pressures operators to cut capex on rare-event contingency preparation, leaving generation fleet-wide vulnerable to correlated extreme-weather failures.
-- **PROOF:** 2021 Texas power crisis: 1990s electricity market deregulation drove contingency cost-cutting, and Texas failed to act on a federal regulatory report 10 years earlier warning that its plants would fail in cold conditions; wholesale prices hit $9,000/MWh, bankrupting some firms while others profited billions. ([source](https://en.wikipedia.org/wiki/2021_Texas_power_crisis))
-
-### `GRID-047` — nuclear_control_room_human_factors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT design nuclear control-room annunciators with multiple similar alarms that trigger simultaneously during cascading plant faults.
-- **WHEN:** Off-normal reactor transients progressing from secondary-system failures into primary-system coolant loss.
-- **WHY:** Multiple indistinguishable alarms flood operator cognition during a deteriorating transient, obscuring the primary-system loss-of-coolant condition and delaying corrective recognition.
-- **PROOF:** Three Mile Island Unit 2 (TMI-2) partial nuclear meltdown, March 28, 1979. ([source](https://en.wikipedia.org/wiki/Three_Mile_Island_accident))
-
-### `GRID-051` — nuclear_operations_and_procedures (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT omit secondary-fault-initiated loss-of-coolant accident (LOCA) progression from reactor operator training and emergency operating procedures.
-- **WHEN:** Commercial reactor operations transitioning from non-nuclear secondary-system failures to primary relief-valve actuation.
-- **WHY:** Operators and management unprepared for LOCA deterioration misread the event trajectory, compounding mechanical and instrumentation failures until partial core meltdown and radioactive gas/iodine release occur.
-- **PROOF:** Three Mile Island Unit 2 (TMI-2) nuclear accident, March 28, 1979. ([source](https://en.wikipedia.org/wiki/Three_Mile_Island_accident))
-
-### `GRID-052` — offshore_spill_remediation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT apply bulk chemical oil dispersants indiscriminately over multi-month offshore blowouts without accounting for coastal sand sequestration and marine cardiotoxicity.
-- **WHEN:** Prolonged offshore crude blowouts near continental-shelf fisheries, estuaries, and sandy coastlines.
-- **WHY:** Chemically dispersed oil persists as an oil-dispersant mixture that embeds into coastal sediments far from the spill site and induces fatal cardiotoxicity and organ deformities in marine wildlife.
-- **PROOF:** 2010 Deepwater Horizon oil spill (4.9 million bbl, Macondo Prospect): deployment of 1,840,000 US gal of dispersant left oil-dispersant mixtures embedded in Florida panhandle and Tampa Bay sands, with infant dolphin deaths at 6x normal rate (2013) and fatal heart/organ deformities in tuna and amberjack (2014). ([source](https://en.wikipedia.org/wiki/Deepwater_Horizon_oil_spill))
-
-### `GRID-053` — renewable_grid_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT build transmission lines or storage to absorb 100% of surplus variable renewable generation without comparing against the cost of curtailment.
-- **WHEN:** Surplus wind or solar electricity output exceeding local grid demand or transmission capacity.
-- **WHY:** Capturing every remaining unit of surplus generation can require capital-intensive new power lines or storage whose cost exceeds the value of the curtailed energy, making zero-curtailment overbuild economically inferior to dispatching down surplus.
-- **PROOF:** Grid-balancing curtailment economics in 21st-century wind and solar power projects. ([source](https://en.wikipedia.org/wiki/Curtailment_%28electricity%29))
-
-### `GRID-054` — renewable_project_finance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT underwrite wind or solar power purchase agreements (PPAs) using conventional fuel-plant dispatch-down assumptions when grid curtailment is possible.
-- **WHEN:** Grid operators intentionally reduce renewable generation output ("dispatch down") to maintain grid stability.
-- **WHY:** Unlike conventional thermal generators that save expendable fuel costs when turned down, variable renewables have near-zero marginal production cost, so every curtailed MWh inflicts unoffset revenue loss directly on project economics and PPAs.
-- **PROOF:** 21st-century variable renewable energy PPA impairment under grid-balancing curtailment. ([source](https://en.wikipedia.org/wiki/Curtailment_%28electricity%29))
-
-### `GRID-055` — space_weather_navigation_and_grid (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on magnetic compass navigation or assume geomagnetic storm disruptions stay confined to high magnetic latitudes during CME main phases.
-- **WHEN:** Main phase of severe geomagnetic storms when enhanced ring currents weaken Earth's dayside magnetic field and solar wind pressure compresses the magnetopause inward.
-- **WHY:** Dayside field weakening and magnetopause compression shift auroral, GIC, ionospheric scintillation, and magnetic-compass disturbance regimes far equatorward of normal high-latitude boundaries, invalidating compass headings and mid-latitude risk exclusions.
-- **PROOF:** 1989 geomagnetic storm (aurorae observed as far south as Texas alongside Quebec power collapse) and Carrington Event (September 1859). ([source](https://en.wikipedia.org/wiki/Geomagnetic_storm))

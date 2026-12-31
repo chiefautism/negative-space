@@ -1,9 +1,9 @@
-# Database Internals & Storage (`249` distilled walls · `71` Diamond S3)
+# Database Internals & Storage (`258` distilled walls · `76` Diamond S3)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (151)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (154)
 
 ### `DB-031` — distributed_locking_redlock (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use Redlock (locking 3 of 5 independent Redis nodes) to protect money or enforce strict safety invariants; restrict Redis locks strictly to efficiency (avoiding duplicate work).
@@ -287,17 +287,47 @@
 - **WHY:** O_DIRECT pins user pages via get_user_pages() for hardware DMA; a concurrent fork() marks those PTEs read-only for Copy-on-Write, causing subsequent writes to allocate a new physical page while DMA continues reading or writing the old frame.
 - **PROOF:** LWN.net analysis of O_DIRECT, get_user_pages(), and fork() Copy-on-Write hazards: documented Linux kernel races where fork() COW/THP page splitting desynchronizes user memory from device DMA frames. ([source](https://lwn.net/Articles/876148/))
 
-### `DB-005` — concurrency_snapshot_isolation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume an isolation level passing all ANSI SQL-92 anomaly checks—or labeled "serializable" by Oracle—provides true serializability.
-- **WHEN:** Executing concurrent transactions under MVCC Snapshot Isolation (including Oracle's "serializable" isolation mode).
-- **WHY:** Snapshot isolation exhibits none of the anomalies prohibited by ANSI SQL-92 yet is strictly weaker than true serializability, allowing non-serializable schedules to commit under the "serializable" label.
-- **PROOF:** Snapshot isolation ANSI SQL-92 critique and Oracle's "serializable" naming of snapshot isolation across MVCC engines (InterBase, Firebird, Oracle, PostgreSQL, MySQL, SQL Server, MongoDB, SQL Anywhere). ([source](https://en.wikipedia.org/wiki/Snapshot_isolation))
+### `DB-339` — raft_lease_management (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple range-lease renewal to node-level liveness heartbeats without requiring the leaseholder replica to have locally applied the lease entry
+- **WHEN:** Designing lease-based Raft KV stores where lease expiration relies on a separate node liveness record rather than local range log progress.
+- **WHY:** A replica that holds a lease in the replicated state machine but lags behind a Raft snapshot cannot see its own lease locally and bounces callers back to the old leaseholder, while its healthy liveness heartbeat prevents lease expiry and locks the range in prolonged unavailability.
+- **PROOF:** cockroachdb/cockroach#81561: A range leaseholder needing a Raft snapshot does not recognize locally that it holds the lease and redirects KV requests to the prior leaseholder in a loop, while its healthy node liveness record keeps extending the lease indefinitely. ([source](https://github.com/cockroachdb/cockroach/issues/81561))
 
-### `DB-006` — concurrency_snapshot_isolation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume MVCC snapshot isolation aborts transactions when concurrent commits invalidate their read set without a write-write conflict.
-- **WHEN:** Concurrent transactions reading from their start-time MVCC snapshot and updating disjoint items.
-- **WHY:** Because commit validation checks only whether a transaction's own updates conflict with concurrent updates made since its snapshot, transactions writing disjoint keys based on stale snapshot reads succeed and violate serializability.
-- **PROOF:** Snapshot isolation MVCC commit rule (reads see last committed values at start time; commit fails only if transaction updates conflict with concurrent updates since that snapshot). ([source](https://en.wikipedia.org/wiki/Snapshot_isolation))
+### `DB-342` — consensus_networking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trip an RPC circuit breaker to hard-fail flapping peer connections without verifying that the cluster retains Raft quorum without them
+- **WHEN:** Adding circuit breakers to stop repeated RPC connection flapping over multiplexed HTTP/2-over-TCP links under partial packet loss.
+- **WHY:** Multiplexed TCP streams suffer head-of-line blocking under packet loss and flap on heartbeat timeouts, yet hard-failing those unstable links in small clusters severs required quorum paths and converts degraded connectivity into total cluster unavailability.
+- **PROOF:** cockroachdb/cockroach#110099: Under ~30% packet loss, RPC connections flap every 6s heartbeat timeout and re-dial; hard-failing flapping connections in small clusters needing those links for quorum takes the entire cluster offline. ([source](https://github.com/cockroachdb/cockroach/issues/110099))
+
+### `DB-343` — network_partitions_leases (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume node-level liveness heartbeats guarantee the pairwise reachability a range leaseholder needs to reach Raft quorum
+- **WHEN:** Using a cluster-wide liveness service to govern range lease ownership in multi-datacenter or full-replication topologies.
+- **WHY:** During an asymmetric or partial partition that leaves liveness peers reachable, a partitioned leaseholder continues renewing its liveness and retaining leases while being unable to reach enough peers for range quorum, causing client queries to hang indefinitely.
+- **PROOF:** cockroachdb/cockroach#49220: Dropping outbound traffic from one node to a remote datacenter (DC B) in a 6-node, num_replicas=6 cluster lets the isolated node keep its liveness record via DC A peers without revoking its leases, hanging queries forever. ([source](https://github.com/cockroachdb/cockroach/issues/49220))
+
+### `DB-344` — storage_corruption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume SSTable data checksums and RPC-level CRCs prevent silent data loss or corrupted-state replication under single-block disk faults
+- **WHEN:** Operating Raft-replicated databases atop LSM-tree engines (e.g., RocksDB) on standard filesystems without end-to-end metadata verification.
+- **WHY:** Block corruptions hitting unchecksummed LSM log metadata or index structures evade SSTable payload checksums, allowing a leader to return empty result sets silently, crash followers in lockstep, or propagate corrupt data across replicas.
+- **PROOF:** cockroachdb/cockroach#20337: CORDS filesystem-fault injection showed single-block corruptions in RocksDB log/metadata structures can bypass CRC checks, silently return zero rows, cascade follower crashes, or replicate corruption to followers. ([source](https://github.com/cockroachdb/cockroach/issues/20337))
+
+### `DB-345` — mvcc_range_splitting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce write backpressure on oversized ranges waiting for a split without exempting ranges composed of a single unsplittable MVCC key
+- **WHEN:** Applying write admission backpressure to ranges exceeding their split size threshold in MVCC key-value engines.
+- **WHY:** When all bytes in an oversized range belong to MVCC versions of a single primary key, no valid split point exists; backpressuring incoming writes until a split succeeds permanently deadlocks write availability for that row.
+- **PROOF:** cockroachdb/cockroach#92705: Repeatedly updating a single key with large values grows a range past max size; write backpressure fires expecting a split, which always fails with 'could not find valid split key' and permanently blocks writes to that row. ([source](https://github.com/cockroachdb/cockroach/issues/92705))
+
+### `DB-347` — raft_commit_protocol (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let a Raft follower advance its commit index to min(leaderCommit, lastIndex) before accepting an append from the current leader's term, nor send uncapped commit indices to older peers
+- **WHEN:** Decoupling Raft commit-index propagation from per-follower Match indices to speed up follower commit advancement in rolling-upgraded clusters.
+- **WHY:** Prior to accepting an append from the new leader, a follower's tail entries can come from a conflicting uncommitted fork; furthermore, older cluster binaries that assert commit <= lastIndex on receipt will panic if sent uncapped commit indices.
+- **PROOF:** cockroachdb/cockroach#122100: A follower panics if commitIndex exceeds lastIndex (requiring a version gate in mixed clusters), and advancing locally to min(commit, lastIndex) is only safe once the follower has accepted at least one append from the current leader to rule out a forked log tail. ([source](https://github.com/cockroachdb/cockroach/issues/122100))
+
+### `DB-349` — raft_lease_management (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow lease-revocation entries proposed by a deposed Raft leader to execute unconditionally after a new leader has promoted and renewed those leases
+- **WHEN:** Implementing TTL leases and ephemeral distributed locks atop Raft where leaders propose lease-expiry revocations through the replicated log.
+- **WHY:** In-flight revoke entries from an old leader's term can commit after leadership changes and lease promotion, deleting active leases milliseconds after successful client keepalive responses and silently breaking mutual exclusion without clock skew.
+- **PROOF:** etcd-io/etcd#22714: Partitioning a leader during an expiry pass caused 168-184 of 200 leases to be deleted seconds later by the new leader even though clients had renewed them 0.05-0.47s earlier, breaking concurrency.Mutex and Election mutual exclusion. ([source](https://github.com/etcd-io/etcd/issues/22714))
 
 ### `DB-002` — agentic_filesystem_crash_testing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not apply traditional file-system crash-consistency checkers blindly to LLM agent workloads without mapping system calls to agent runtime tool-call semantics.
@@ -797,6 +827,36 @@
 - **WHY:** If a node's physical or monotonic clock runs slower or jumps relative to peers beyond the assumed lease uncertainty margin, a deposed leader believes its lease is still valid and serves stale reads after a new leader has already committed writes.
 - **PROOF:** Jepsen analysis of YugaByte DB 1.3.1 (jepsen.io): skewing clocks beyond YugaByteDB's 50 ms CLOCK_MONOTONIC_RAW leader-lease bound broke single-key linearizability on YSQL counters, returning stale values. ([source](https://jepsen.io/analyses/yugabyte-db-1.3.1.pdf))
 
+### `DB-338` — telemetry_write_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER stream high-frequency agent debug telemetry into a local SQLite WAL database paired with continuous row-retention pruning.
+- **WHEN:** Building local telemetry, feedback logging, or session-trace persistence for long-running coding agents on consumer or developer SSDs.
+- **WHY:** Continuous insert-and-prune churn creates extreme row-ID turnover (~10,000x ratio between allocated IDs and retained rows), forcing relentless WAL checkpoints, B-tree page rewrites, and filesystem write amplification that hit ~37 TB in 21 days (~640 TB/year) and rapidly exhausts SSD TBW endurance.
+- **PROOF:** OpenAI Codex Issue #28224 documented ~/.codex/logs_2.sqlite writing 37 TB in 21 days (~640 TB/year) with 5,543,677,486 allocated AUTOINCREMENT IDs for only 506,149 retained rows (~1.2 GiB). ([source](https://github.com/openai/codex/issues/28224))
+
+### `DB-341` — query_execution_memory (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit per-request KV byte budgets (TargetBytes) to enable parallel range scans while relying solely on a fixed span-count cap
+- **WHEN:** Parallelizing distributed KV index or lookup joins across ranges where batch-size limits normally disable parallel fan-out.
+- **WHY:** Span-count limits ignore row width; on tables with multi-megabyte columns, a single parallelized scan capped only by span count can materialize tens or hundreds of gigabytes in KV memory before SQL-layer accounting can halt execution.
+- **PROOF:** cockroachdb/cockroach#54680: SQL index/lookup joins omit TargetBytes to unlock dist_sender parallelism and cap requests at 10,000 spans; scanning 10,000 rows with 10 MB blobs pulls 100 GiB into memory and OOMs despite SQL memory accounting. ([source](https://github.com/cockroachdb/cockroach/issues/54680))
+
+### `DB-346` — mvcc_garbage_collection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deprecate or strip MVCC timestamp flag bits without preserving legacy-bit matching in range-key tombstone annihilation during schema GC
+- **WHEN:** Using LSM range keys with encoded MVCC timestamp suffixes to mask and asynchronously garbage-collect dropped tables or indexes across versions.
+- **WHY:** Range-key unset operations only annihilate prior range-key sets when suffixes match bit-for-bit; removing a legacy timestamp flag bit causes new GC operations to emit mismatched suffixes, leaving dropped-schema range keys orphaned permanently.
+- **PROOF:** cockroachdb/cockroach#129592: Dropping a table writes a RANGEKEYSET with a synthetic timestamp suffix (trailing 10e); after synthetic timestamps were removed, schema GC emits a non-synthetic RANGEKEYUNSET (trailing 0d) that never matches suffixes and leaves the rangekey uncollected forever. ([source](https://github.com/cockroachdb/cockroach/issues/129592))
+
+### `DB-348` — auth_state_machine (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let replicated Raft state-machine application reject or skip committed entries based on local auth-revision checks that can lag the leader
+- **WHEN:** Evaluating authentication or authorization preconditions inside the apply loop of a consensus-replicated KV state machine.
+- **WHY:** Followers advance raftIndex and raftAppliedIndex alongside the leader while silently dropping mutations whose auth revision mismatches local state, causing silent state-machine divergence and missing keys across quorum nodes.
+- **PROOF:** etcd-io/etcd#11651: With auth enabled in etcd3, a follower whose local auth revision lagged behind the leader failed to apply committed KV commands while advancing raftIndex and raftAppliedIndex identically (392), leaving KV revision at 1 vs 11 and losing keys on that member. ([source](https://github.com/etcd-io/etcd/issues/11651))
+
+### `DB-350` — wal_crash_consistency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave truncated or zeroed torn-write WAL tail residue un-fsynced during recovery before writing new log records
+- **WHEN:** Opening a write-ahead log in write mode on crash-consistent filesystems (e.g., ext4 data=ordered) where subsequent appends may precede the next sync.
+- **WHY:** Without an fsync after truncation and zeroing, a second crash before metadata journal commit restores old extent blocks and loses page-cache zeros; new writes then partially overwrite resurrected torn-write garbage and permanently corrupt the WAL with CRC errors.
+- **PROOF:** etcd-io/etcd#22709: WAL.ReadAll calls fileutil.ZeroToEnd (Truncate + Preallocate) without fsync before Save appends; a second power loss before journal commit resurrects old torn-write residue behind the zero record, causing unrepairable CRC mismatches on reopen. ([source](https://github.com/etcd-io/etcd/issues/22709))
+
 ### `DB-014` — database_backup_and_recovery (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely exclusively on Firebird's standard whole-database backup utility (gbak) when you need to recover individual corrupted tables.
 - **WHEN:** Backing up Firebird databases that may suffer localized table corruption requiring selective table-level restoration.
@@ -863,55 +923,13 @@
 - **WHY:** Concurrent DDL mutations on catalog entries and table constraints race without sufficient synchronization on catalog entry lifetimes/state, triggering undefined behavior (UBSAN failure) in catalog access.
 - **PROOF:** duckdb/duckdb#5435: Two threads concurrently running `CREATE TABLE t2 (c2 DOUBLE CONSTRAINT k2 USING COMPRESSION RLE, c0 INT CONSTRAINT k2 CHECK ((1 LIKE '1')));` and `CREATE TABLE t0 AS ...` intermittently trigger a UBSAN catalog entry race condition error. ([source](https://github.com/duckdb/duckdb/issues/5435))
 
-### `DB-004` — concurrency_linearizability (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat overlapping concurrent operations on a shared object as safe unless in-flight invocations can be completed into a valid sequential history.
-- **WHEN:** Multiple processes concurrently reading and mutating a shared object with overlapping invocations and unreturned responses.
-- **WHY:** Without linearizability making each operation appear instantaneous within an extendable sequential history, another process's mutation during an active access causes operations to complete unexpectedly and unpredictably.
-- **PROOF:** Linearizability formal safety condition requiring invocation-response histories (extended with pending responses) to match a sequential/serializable schedule. ([source](https://en.wikipedia.org/wiki/Linearizability))
+### `DB-352` — mvcc_snapshot_restore (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER restore a consensus MVCC database from a historical snapshot without bumping the global revision and marking the gap compacted
+- **WHEN:** Restoring point-in-time backups for clients and control planes (such as Kubernetes) that depend on strictly monotonic revisions and watch streams.
+- **WHY:** Rolling back the revision counter violates API monotonicity, allowing active watches and cached resource versions to miss intermediate mutations or accept stale writes instead of receiving explicit compacted/watch-broken notifications.
+- **PROOF:** etcd-io/etcd#16028: Restoring an etcd snapshot directly decreases the MVCC revision counter, breaking etcd's monotonic revision invariant and silently desynchronizing Kubernetes watches unless --bump-revision and --mark-compacted are applied. ([source](https://github.com/etcd-io/etcd/issues/16028))
 
-### `DB-008` — connection_management (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT forego reusing established connections under high throughput on stateless HTTP NoSQL databases assuming statelessness eliminates connection cost.
-- **WHEN:** In high-throughput applications issuing frequent requests to stateless HTTP-based NoSQL databases like Azure Cosmos DB or Amazon DynamoDB.
-- **WHY:** Even though stateless HTTP removes the need to track SQL-style session state per connection, creating a fresh connection for every request still incurs connection-creation overhead that bottlenecks throughput unless connections are reused.
-- **PROOF:** Azure Cosmos DB and Amazon DynamoDB stateless HTTP connection reuse guidance for high-throughput workloads. ([source](https://en.wikipedia.org/wiki/Connection_pool))
-
-### `DB-009` — consensus_paxos_flp (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER expect a deterministic fault-tolerant consensus protocol (including Paxos) to guarantee progress in an asynchronous network.
-- **WHEN:** Deterministic fault-tolerant consensus protocols operating over an asynchronous network with unreliable or unresponsive processors.
-- **WHY:** By the FLP impossibility result, no deterministic fault-tolerant consensus protocol can guarantee liveness in an asynchronous network; Paxos preserves safety (consistency) by allowing progress to stall under adversarial timing or unresponsiveness.
-- **PROOF:** Fischer, Lynch, and Paterson (FLP) impossibility theorem applied to Paxos state machine replication. ([source](https://en.wikipedia.org/wiki/Paxos_%28computer_science%29))
-
-### `DB-018` — distributed_atomic_commitment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume two-phase commit (2PC) recovers automatically from every possible failure configuration without operator intervention.
-- **WHEN:** Under compound or non-recoverable process, network node, or communication failure configurations during 2PC.
-- **WHY:** 2PC is not resilient to all possible failure configurations; when an unhandled failure state blocks automated log-based recovery, the transaction outcome remains unresolved until manual intervention remedies it.
-- **PROOF:** Two-phase commit protocol resilience boundary: documented as non-resilient to all possible failure configurations, requiring manual intervention in rare cases. ([source](https://en.wikipedia.org/wiki/Two-phase_commit_protocol))
-
-### `DB-074` — storage_indexing_btrees (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT ignore node fanout and block packing when deploying search trees purely in main memory.
-- **WHEN:** In-memory index trees executing on modern CPUs that rely heavily on hardware CPU caches.
-- **WHY:** Low-fanout binary trees increase tree height and scatter nodes across memory, triggering CPU cache misses whose subsequent main-memory reads cost significant time compared to cache hits.
-- **PROOF:** CPU cache-hierarchy latency behavior on in-memory B-trees vs. two-child binary search trees. ([source](https://en.wikipedia.org/wiki/B-tree))
-
-### `DB-075` — storage_media_integrity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume idle, unaccessed data on storage devices remains free from corruption over time.
-- **WHEN:** When storing cold or infrequently accessed data long-term on physical storage devices.
-- **WHY:** Non-critical failures in storage hardware accumulate gradually regardless of read/write activity, causing silent bit rot and declining data quality even when the data is never utilized.
-- **PROOF:** Data degradation (bit rot / data decay / digital decay) across storage media affecting unutilized data. ([source](https://en.wikipedia.org/wiki/Data_degradation))
-
-### `DB-077` — timekeeping_leap_seconds (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume UTC advances monotonically without discontinuities or equals International Atomic Time (TAI) in systems requiring continuous timestamping.
-- **WHEN:** Computational, networking, or satellite systems relying on UTC for continuous, precise timestamp ordering.
-- **WHY:** Because UTC receives positive leap-second adjustments to stay within ±0.9 s of solar time (UT1) and different systems implement those adjustments non-uniformly, timestamp discontinuities trigger anomalies across distributed clocks and networks.
-- **PROOF:** IERS leap-second record (27 positive leap seconds added 1972-2016, leaving UTC 37 seconds behind TAI) causing anomalies in computational, networking, and satellite systems. ([source](https://en.wikipedia.org/wiki/Leap_second))
-
-### `DB-078` — timekeeping_leap_seconds (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT hardcode a fixed schedule or long-horizon forecast for UTC-UT1 leap-second insertions or thresholds.
-- **WHEN:** Long-lived timekeeping, scheduling, or satellite software projecting UTC-UT1 offsets beyond a six-month window.
-- **WHY:** Earth's rotation varies unpredictably with climatic and geological events—limiting IERS advance notice to roughly six months—and standards themselves shift, such as the CGPM vote increasing maximum DUT1 from 0.9 s to 3600 s effective May 2027.
-- **PROOF:** IERS irregular leap-second cadence (announced ~6 months ahead due to climatic/geological rotation changes) and CGPM's 15 October 2026 vote raising DUT1 to 3600 s effective 20 May 2027. ([source](https://en.wikipedia.org/wiki/Leap_second))
-
-## Tier A — Empirical Failure Modes & Postmortems (98)
+## Tier A — Empirical Failure Modes & Postmortems (104)
 
 ### `DB-088` — postgresql_query_observability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not leave `pg_stat_statements` tracking enabled for all queries by default in production PostgreSQL clusters when you are not actively investigating an issue.
@@ -1405,6 +1423,24 @@
 - **WHY:** If a blocked waiter's lease expires while waiting for an earlier key deletion, returning lock ownership upon notification without validating the waiter's lease grants concurrent mutual exclusion in a completely healthy cluster without external faults.
 - **PROOF:** Jepsen analysis of etcd 3.4.3 (jepsen.io): while KV operations remained strict-serializable under partitions and clock skew, etcd's Lock() violated mutual exclusion even in healthy clusters due to failing to re-check expired waiter leases. ([source](https://jepsen.io/analyses/etcd-3.4.3))
 
+### `DB-340` — raft_lease_management (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a lagging Raft follower to propose RequestLease transactions before catching up to the current log prefix
+- **WHEN:** Implementing non-cooperative lease acquisition via Raft compare-and-swap proposals in distributed range-partitioned stores.
+- **WHY:** A follower behind on its log proposes a lease CAS against an expired base that is guaranteed to fail, stalling local requests until a full Raft snapshot arrives just to inform the replica that its proposal was rejected.
+- **PROOF:** cockroachdb/cockroach#81561 (referencing #37906 and #55148): Follower replicas behind on their Raft log proposed stale-base RequestLease CAS operations and blocked local requests until receiving a snapshot to discover the CAS failed. ([source](https://github.com/cockroachdb/cockroach/issues/81561))
+
+### `DB-354` — node_drain_lifecycle (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mark a decommissioning node permanently rejected by the cluster immediately after its last consensus range leaves without draining client connections first
+- **WHEN:** Orchestrating stateful database node decommissioning while external SQL clients and load balancers maintain active sessions to the exiting node.
+- **WHY:** Once the node is marked permanently removed, cluster heartbeats reject it with PermissionDenied before load-balancer readiness checks and graceful SQL connection shutdown complete, causing abrupt query failures on live traffic.
+- **PROOF:** cockroachdb/cockroach#72754: Transitioning to decommissioned right after the final range migrated away caused active SQL client connections on that node to fail abruptly with PermissionDenied ('not allowed to rejoin') instead of gracefully draining via readiness probes. ([source](https://github.com/cockroachdb/cockroach/issues/72754))
+
+### `DB-355` — membership_quorum (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rehydrate cluster membership entries from persistent storage across upgrades without deduplicating stale member IDs that share peer addresses
+- **WHEN:** Upgrading consensus software versions that migrate or reload membership metadata from an internal persistent store.
+- **WHY:** Historical or superseded member records left in the store can be loaded alongside active members under distinct IDs, creating duplicate peer-URL entries that confuse cluster topology and peer routing.
+- **PROOF:** etcd-io/etcd#20967: Upgrading a node from 3.5.25 to 3.6.6 recovered duplicate members from the store with distinct member IDs (e.g., fc2bc6ba22cf8949 and 2c242739ba404a36) pointing to the exact same peer URL (https://node1:2380). ([source](https://github.com/etcd-io/etcd/issues/20967))
+
 ### `DB-135` — alembic_concurrent_index_autocommit (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT call Alembic op.drop_index or op.create_index inside a default migration transaction without autocommit_block and postgresql_concurrently=True.
 - **WHEN:** When writing Python schema upgrade or downgrade migrations in Alembic/SQLAlchemy targeting live PostgreSQL tables.
@@ -1500,3 +1536,21 @@
 - **WHEN:** Inspecting live command traffic with Redis MONITOR to diagnose production script behavior or performance issues.
 - **WHY:** EVALSHA transmits and exposes opaque SHA hashes rather than named procedures, producing meaningless hashes in MONITOR sessions that prevent operators from readily identifying which server-side logic is executing.
 - **PROOF:** redis/redis#8693 documents that with EVAL/EVALSHA, 'Meaningless SHAs are harder to identify and debug, e.g. in a MONITOR session'. ([source](https://github.com/redis/redis/issues/8693))
+
+### `DB-351` — observability_syscalls (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER instrument only fsync() latency when diagnosing WAL-induced Raft heartbeat timeouts and leader instability
+- **WHEN:** Tracking storage-path latency metrics in write-ahead logs and embedded key-value engines to diagnose consensus leader flapping.
+- **WHY:** Filesystem or kernel page-cache contention can stall buffered write() syscalls for seconds before fsync() is ever invoked, leaving fsync-only histograms green while Raft heartbeats time out and elections thrash.
+- **PROOF:** etcd-io/etcd#17615: Cluster suffered constant leader changes and 4s boltdb commits while WAL fsync stayed <=70ms and CPU looked normal; eBPF/kernel tracing revealed stalls inside the write() syscall itself due to a Linux kernel bug. ([source](https://github.com/etcd-io/etcd/issues/17615))
+
+### `DB-353` — membership_quorum (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT immediately activate a newly added voting member in Raft quorum before verifying peer-URL reachability or providing an out-of-band update path
+- **WHEN:** Expanding a single-node or minimal consensus cluster via synchronous voting-member addition before the new peer has joined.
+- **WHY:** Increasing the voting set from 1 to 2 instantly requires 2/2 agreement; any typo or firewall block on the new peer URL immediately forfeits quorum and blocks the administrative RPC needed to correct or remove the bad peer.
+- **PROOF:** etcd-io/etcd#6420: Adding a second voting member with a wrong peer URL (--peer-urls=https://localhost:22379 instead of 22380) to a 1-node cluster raises quorum from 1 to 2 immediately, bricking the cluster so even 'member update' fails with context deadline exceeded. ([source](https://github.com/etcd-io/etcd/issues/6420))
+
+### `DB-356` — disaster_recovery_quorum (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER initiate offline quorum-loss recovery on an arbitrary surviving minority node without first comparing committed revisions across all survivors
+- **WHEN:** Recovering a multi-node consensus cluster after irreparable loss of quorum where more than one minority member survives offline.
+- **WHY:** Surviving minority nodes can hold different Raft/MVCC revisions; forcing a new single-member cluster or offline membership rewrite from a lagging survivor permanently discards committed writes present only on a fresher survivor.
+- **PROOF:** etcd-io/etcd#17638: After permanent majority loss (e.g., 3 of 5 members destroyed), online etcdctl fails without quorum; choosing which of the 2 remaining members to continue from requires checking snapshot/store revisions first to avoid discarding newer committed data. ([source](https://github.com/etcd-io/etcd/issues/17638))

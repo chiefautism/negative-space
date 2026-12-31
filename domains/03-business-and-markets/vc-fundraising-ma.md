@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`135` distilled walls · `25` Diamond S3)
+# Venture Capital, Boards & M&A (`119` distilled walls · `23` Diamond S3)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
 
 ### `VC-017` — divestiture_foreign_currency_translation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT leave accumulated foreign currency translation adjustment (CTA) balances on the balance sheet after a foreign business or investment is sold or abandoned.
@@ -94,18 +94,6 @@
 - **WHEN:** When managing or soliciting capital commitments from U.S. state, county, or municipal pension plans.
 - **WHY:** Rule 206(4)-5 enforces strict liability without requiring quid pro quo intent: a single $151 out-of-district donation—even made before an employee joined—bans the adviser from collecting fees from that pension for two years.
 - **PROOF:** SEC Rule 206(4)-5 imposes strict-liability two-year fee bans on donations >$350 (if entitled to vote) or >$150 (if not), including a look-back to pre-employment donations of newly hired covered associates. ([source](https://cogentlaw.com/blog/pay-to-play-rule))
-
-### `VC-003` — board_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume fiduciary compliance across common-law jurisdictions is satisfied solely by refraining from prohibited self-dealing.
-- **WHEN:** Operating boards, funds, or advisory mandates across multiple common-law jurisdictions such as Australia and Canada.
-- **WHY:** While Australia recognizes only proscriptive (negative) fiduciary obligations, jurisdictions like Canada enforce both proscriptive and prescriptive (positive) fiduciary duties, creating legal liability for failures to take affirmative protective action.
-- **PROOF:** Australian vs. Canadian fiduciary obligation split in Wikipedia "Fiduciary". ([source](https://en.wikipedia.org/wiki/Fiduciary))
-
-### `VC-010` — convertible_instruments (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT issue or model public convertible bonds assuming holders will act as passive, long-only debt investors.
-- **WHEN:** Public convertible bonds trading below theoretical fair value while the issuer's underlying equity can be shorted.
-- **WHY:** Because convertible bonds frequently trade below fair value while embedding an equity call option, arbitrageurs go long the convertible bond and short the underlying stock, creating sustained short-selling pressure on the issuer's equity.
-- **PROOF:** Convertible arbitrage strategy documented in Wikipedia "Convertible bond". ([source](https://en.wikipedia.org/wiki/Convertible_bond))
 
 ### `VC-001` — bankruptcy_asset_carveouts (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a day-one Chapter 11 stalking-horse Asset Purchase Agreement will absorb every subsidiary in the filing debtor group.
@@ -407,73 +395,7 @@
 - **WHY:** A termination call option creates a structural poison pill that traps shareholders with an underperforming manager, deters third-party acquirers from bidding full market value, and transfers exit surplus from asset owners to the adviser.
 - **PROOF:** Hipgnosis Songs Fund Recommended Cash Offer RNS (April 18, 2024): Hipgnosis Song Management's Investment Advisory Agreement included a portfolio Call Option on termination that chilled rival bids until Concord structured a $25M Contingent Consideration carve-out explicitly conditioned on an IAA Termination Agreement. ([source](https://www.londonstockexchange.com/en/news/article/recommended-cash-offer-for-hipgnosis/16428681))
 
-### `VC-004` — Bridge Financing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT evaluate a bridge loan on its headline interest rate alone while ignoring upfront points, short-window cost amortization, fees, and lender equity sweeteners.
-- **WHEN:** Short-term interim debt spanning 2 weeks to 3 years pending larger permanent or next-stage financing.
-- **WHY:** Amortizing upfront points and origination costs over a compressed 2-week-to-3-year duration—layered onto higher nominal rates, extra fees, and equity participation—drives the effective annualized cost of capital far above conventional financing.
-- **PROOF:** Standard bridge loan (bridging/caveat/swing loan) terms combine higher interest rates, points, costs amortized over 2 weeks to 3 years, fees, and equity participation sweeteners to price interim risk. ([source](https://en.wikipedia.org/wiki/Bridge_loan))
-
-### `VC-005` — cap_table_and_equity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT value founder or employee common stock assuming pari passu payouts with preferred shareholders during an exit or dividend distribution.
-- **WHEN:** Evaluating common equity outcomes in any company whose articles of incorporation or association include preferred stock or private preferred equity.
-- **WHY:** Preferred stock is contractually senior to common stock, granting preferred holders priority over ordinary shares in both dividend payments and liquidation proceeds before common receives anything.
-- **PROOF:** Preferred vs. common claim hierarchy in Wikipedia "Preferred stock". ([source](https://en.wikipedia.org/wiki/Preferred_stock))
-
-### `VC-006` — cap_table_and_equity (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT underwrite preferred stock or private preferred equity with bond-equivalent credit safety or creditor recovery expectations.
-- **WHEN:** Comparing preferred stock against corporate bonds in capital-structure underwriting or distressed recovery analysis.
-- **WHY:** Preferred shares are subordinate to all bonds and creditors in asset claims upon liquidation, and preferred dividends lack the binding payment guarantee of bond interest, causing credit agencies to rate preferreds below bonds.
-- **PROOF:** Credit rating agency subordination mechanics in Wikipedia "Preferred stock". ([source](https://en.wikipedia.org/wiki/Preferred_stock))
-
-### `VC-011` — convertible_instruments (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT underwrite convertible bonds or seed convertible notes expecting full non-convertible bond yields or full senior creditor guarantees.
-- **WHEN:** Pricing convertible debt or investing in early-stage startups via convertible notes prior to a priced equity round.
-- **WHY:** The embedded equity conversion option reduces the coupon yield below comparable non-convertible debt, and startup convertible notes provide only limited debt protection at the start while deferring valuation until a future financing round.
-- **PROOF:** Wikipedia "Convertible bond" yield-tradeoff and seed-note risk analysis. ([source](https://en.wikipedia.org/wiki/Convertible_bond))
-
-### `VC-013` — Corporate Governance & Takeovers (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attempt to bypass a target's board by negotiating takeover share prices directly with shareholders while a poison pill is in force.
-- **WHEN:** Unsolicited takeover bids against corporations whose board has attached shareholder rights options or warrants to existing stock.
-- **WHY:** Because only the board of directors has discretion to revoke the plan—and direct purchases past the trigger unleash massive dilution against the bidder—bypassing the board fails and forces the acquirer to negotiate revocation with the board.
-- **PROOF:** Shareholder rights plans are issued by the board as options or warrants attached to existing shares to block direct bidder-shareholder price negotiations and can only be revoked at the board's discretion. ([source](https://en.wikipedia.org/wiki/Shareholder_rights_plan))
-
-### `VC-020` — Hostile M&A & Boards (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT accumulate target company shares past a shareholder rights plan ('poison pill') ownership threshold without securing prior board revocation.
-- **WHEN:** Share accumulation in a target company with an active poison pill approaching the trigger percentage (such as 20% of shares).
-- **WHY:** Breaching the trigger automatically entitles every non-bidder shareholder to buy newly issued shares at a discount, mechanically diluting the bidder's ownership percentage and inflating the total capital required to complete the takeover.
-- **PROOF:** Shareholder rights plans devised in the early 1980s trigger at a set threshold (e.g., 20% ownership), granting all other shareholders discounted new shares that dilute the bidder's stake and substantially raise the bid cost. ([source](https://en.wikipedia.org/wiki/Shareholder_rights_plan))
-
-### `VC-021` — IPO Governance Transition (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely on private-company drag-along provisions to force minority participation in corporate transactions after an initial public offering.
-- **WHEN:** Any post-IPO corporate sale, takeover, or restructuring involving legacy VC/PE shareholders agreements.
-- **WHY:** Drag-along clauses typically terminate automatically at IPO, leaving majority shareholders without contractual power to compel public minority holders to tender or sell.
-- **PROOF:** Standard VC/PE drag-along rights terminate upon an initial public offering (IPO). ([source](https://en.wikipedia.org/wiki/Drag-along_right))
-
-### `VC-024` — M&A Exit Mechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT exercise a drag-along right while offering dragged minority shareholders worse price, consideration, or terms than the majority sellers receive.
-- **WHEN:** Majority shareholders triggering a contractual drag-along clause to compel minority equity holders to join a sale.
-- **WHY:** Drag-along rights balance majority exit liquidity with a contractual parity safeguard; offering inferior terms violates the same-terms-and-conditions requirement protecting minority investors.
-- **PROOF:** Standard VC/PE stock purchase and shareholders agreement drag-along provisions require the prospective owner to offer the same terms and conditions to minority shareholders as to majority shareholders. ([source](https://en.wikipedia.org/wiki/Drag-along_right))
-
-### `VC-027` — Seed Financing & SAFEs (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT underwrite or treat a SAFE ('SAFE note') as convertible debt carrying a maturity date or principal repayment obligation.
-- **WHEN:** Early-stage startup investing via SAFEs instead of convertible promissory notes prior to a priced equity round or exit.
-- **WHY:** Because a SAFE has neither a maturity date nor a repayment obligation, investors have no contractual debt-maturity trigger to demand principal repayment if the startup never raises a priced round or achieves a liquidity event.
-- **PROOF:** Y Combinator's Simple Agreement for Future Equity (SAFE, misnamed 'SAFE note') grants stock only upon a priced funding round or liquidity event and explicitly lacks the maturity date and repayment obligation of a convertible note. ([source](https://en.wikipedia.org/wiki/Simple_agreement_for_future_equity))
-
-### `VC-028` — Shareholders Agreements (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume majority shareholders possess an automatic statutory right to force minority shareholders into a company sale.
-- **WHEN:** Structuring VC/PE governance or negotiating an exit to a buyer demanding 100% ownership in jurisdictions without statutory drag-along rights.
-- **WHY:** Without explicit contractual drag-along provisions and a specified shareholder trigger threshold in the shareholders agreement or articles of association, holdout minority investors cannot be compelled to sell and can block a full-control acquisition.
-- **PROOF:** In most jurisdictions, VC/PE drag-along and tag-along rights are non-statutory and must be explicitly written into the shareholders agreement or articles of association with a defined trigger percentage. ([source](https://en.wikipedia.org/wiki/Drag-along_right))
-
-### `VC-030` — Venture Debt (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume venture debt facilities are completely non-dilutive without accounting for attached lender equity warrants.
-- **WHEN:** Startups and growth companies without positive cash flows or substantial collateralizable assets raising venture debt or venture leasing to extend runway.
-- **WHY:** Because specialized lenders offset elevated default risk from cash-negative, collateral-light borrowers by attaching equity purchase warrants to the debt, exercising those warrants dilutes existing founders and equity investors.
-- **PROOF:** Specialized banks and non-bank venture debt lenders frequently pair loans to cash-negative, low-collateral startups with warrants (rights to purchase equity) to compensate for higher default risk. ([source](https://en.wikipedia.org/wiki/Venture_debt))
-
-## Tier A — Empirical Failure Modes & Postmortems (47)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `VC-089` — ma_acquisition_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume M&A creates net market value just because target shareholders earn a ~20% announcement-day windfall.
@@ -738,24 +660,6 @@
 - **WHEN:** When recruiting early beta users face-to-face at demos, meetings, or peer startup environments.
 - **WHY:** Diffident follow-up emails let initial interest decay and setup friction kill activation before the prospect ever logs in; taking their laptop and installing them on the spot converts verbal agreement into immediate live usage.
 - **PROOF:** Paul Graham in "Do Things that Don't Scale" describing the Collison brothers' "Collison installation" at YC, where they said "Right then, give me your laptop" and set up Stripe on the spot. ([source](https://paulgraham.com/ds.html))
-
-### `VC-034` — Bridge Financing (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT enter a fast-close, light-documentation bridge loan carrying cross-collateralization and a lower loan-to-value (LTV) ratio unless the follow-on 'take-out' financing is highly certain.
-- **WHEN:** Interim borrowing prior to permanent capitalization where the lender imposes cross-collateralization and reduced LTV thresholds.
-- **WHY:** Repayment depends directly on proceeds from the next financing round taking out the bridge; if the follow-on financing delays or fails, cross-collateralization exposes additional borrower assets under tight LTV coverage.
-- **PROOF:** Bridge loans are structured to be paid back ('taken out') by subsequent permanent financing, while lenders demand lower LTV ratios and cross-collateralization in exchange for rapid, low-documentation execution. ([source](https://en.wikipedia.org/wiki/Bridge_loan))
-
-### `VC-045` — M&A Deal Structuring (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT accept a buyer-managed M&A earnout without strict post-closing operational covenants protecting target attainment.
-- **WHEN:** Valuation disagreements bridged by a 3–5 year earnout deferring 10%–50% of purchase price while the buyer assumes operational management post-closing.
-- **WHY:** Once the buyer controls operations, buyer mismanagement or poor execution can cause the business to miss earnout thresholds, permanently forfeiting the seller's deferred 10%–50% consideration.
-- **PROOF:** M&A earnouts (typically deferring 10%–50% of purchase price over 3–5 years) expose sellers to buyer mismanagement causing the acquired company to miss predefined performance targets when the buyer runs the business. ([source](https://en.wikipedia.org/wiki/Earnout))
-
-### `VC-046` — M&A Deal Structuring (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT grant a seller-managed M&A earnout without strict accounting controls over expense recognition and revenue reporting.
-- **WHEN:** Acquisitions (especially by PE sponsors lacking operational expertise) where sellers continue managing the business during a 3–5 year earnout period.
-- **WHY:** Because deferred payouts hinge on predefined financial performance metrics, seller-managers face a direct moral hazard to understate or defer expenses and inflate revenue, distorting earnout payouts against the buyer.
-- **PROOF:** M&A and private equity earnout structures (10%–50% deferred over 3–5 years) create incentives for sellers managing post-closing operations to minimize/understate expenses or overstate revenue to manipulate earnout calculations. ([source](https://en.wikipedia.org/wiki/Earnout))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 

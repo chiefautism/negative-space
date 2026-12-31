@@ -1,9 +1,9 @@
-# Intelligence, OSINT & Counterintel (`82` distilled walls · `14` Diamond S3)
+# Intelligence, OSINT & Counterintel (`67` distilled walls · `15` Diamond S3)
 
 > Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
 
 ### `INTEL-044` — comsec_qkd_side_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER modulate coherent-state QKD optical pulses beyond sending-or-not-sending when claiming side-channel-free source security.
@@ -11,11 +11,29 @@
 - **WHY:** Modulating weak coherent pulses risks side-channel leakage across photon frequency spectrum, emission time, propagation direction, and spatial angular momentum; only a 3-state no-touch sending-or-not-sending protocol mapped from an ideal source achieves both source side-channel-free and measurement-device-independent security.
 - **PROOF:** Practical scheme for long distance side-channel-free quantum key distribution with weak coherent states only (arXiv:1806.01708v1) ([source](http://arxiv.org/abs/1806.01708v1))
 
-### `INTEL-004` — counterintelligence (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat an agent's delivery of accurate, verifiable intelligence as proof of loyalty or clearance against double-agentry.
-- **WHEN:** Vetting human sources embedded in a target organization who receive compensation or handling from both services.
-- **WHY:** Target services deliberately feed double agents true but useless or counterproductive information to build extreme trust with the controlling service, enabling them to inject disinformation and identify other assets.
-- **PROOF:** Counterintelligence tradecraft on target-controlled double agents passing true-but-useless feeds. ([source](https://en.wikipedia.org/wiki/Double_agent))
+### `INTEL-123` — registry_anomaly_filtering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT suppress civil registry histories or attach 'Do Not Provide Information' flags to covert cover dossiers.
+- **WHEN:** Backstopping cover identities in state administrative, tax, or migration databases.
+- **WHY:** Selective suppression acts as a database-query beacon that separates intelligence officers from ordinary citizens with normal multi-year records.
+- **PROOF:** Bellingcat showed GRU dossiers had missing pre-issuance histories, blank pages, and 'Do Not Provide Information' markers in leaked databases. ([source](https://www.bellingcat.com/news/europe/2018/09/20/skripal-suspects-confirmed-gru-operatives-prior-european-operations-disclosed/))
+
+### `INTEL-127` — traffic_analysis_deanonymization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume sealed-sender headers hide communication graphs when delivery receipts trigger immediate network responses.
+- **WHEN:** Using E2EE messaging apps with automatic delivery receipts against network-monitoring adversaries.
+- **WHY:** Correlating outbound message timestamps with server-relayed receipt bursts reveals who is communicating with whom without breaking encryption.
+- **PROOF:** arXiv traffic-analysis research on Signal Sealed Sender shows delivery-receipt timing correlations deanonymize sender-receiver pairs across message flurries. ([source](https://arxiv.org/abs/2305.09799))
+
+### `INTEL-131` — multimedia_chronolocation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat EXIF-stripped audio recordings as unattributable when captured near mains power or AC equipment.
+- **WHEN:** Publishing sensitive voice or ambient audio recordings requiring location and time deniability.
+- **WHY:** Micro-second power-grid frequency fluctuations bleed electromagnetically into audio tracks, matching public historical grid logs for exact timestamping.
+- **PROOF:** arXiv and European forensic ENF studies demonstrate inter-grid localization and exact timestamping by matching 50/60 Hz bleed-through to historical grid logs. ([source](https://arxiv.org/html/2502.10011v1))
+
+### `INTEL-132` — optical_chronolocation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT omit optical Electric Network Frequency checks on muted video filmed under indoor artificial lighting.
+- **WHEN:** Sanitizing indoor video recordings where audio has been removed to conceal location or time.
+- **WHY:** Rolling-shutter CMOS sensors encode subtle illumination flicker from mains-powered lights, preserving the grid's ENF timestamp without audio.
+- **PROOF:** PubMed/NIH and European forensic research confirms rolling-shutter cameras capture ambient light flicker embedding grid ENF fingerprints in video. ([source](https://publications.jrc.ec.europa.eu/repository/handle/JRC141581))
 
 ### `INTEL-045` — comsec_qkd_loss_misalignment (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT bound QKD link security with nominal channel-loss assumptions or ignore single-photon-interference misalignment error scaling.
@@ -107,95 +125,29 @@
 - **WHY:** Even extensive pre-seizure corroboration and active physical surveillance across multiple motels cannot validate an unlawful warrantless physical seizure, resulting in reversible trial error when the seized objects are not suppressed.
 - **PROOF:** United States v. William Edward Hayes, Jr., 518 F.2d 675 (6th Cir. 1975) (holding failure to suppress seized physical objects was reversible error) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `INTEL-124` — personnel_deanonymization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit personnel to upload workouts to social 'Explore' fitness platforms even outside classified perimeters.
+- **WHEN:** Enforcing wearable device hygiene for cleared staff rotating between secure facilities and residences.
+- **WHY:** Public tracks inside a sensitive site let observers pivot from a user's exercise profile to their real name, home address, and daily routine.
+- **PROOF:** Bellingcat & De Correspondent proved Polar Flow's Explore feature linked users exercising at nuclear storage sites and embassies to home addresses. ([source](https://www.bellingcat.com/resources/articles/2018/07/08/strava-polar-revealing-homes-soldiers-spies/))
+
+### `INTEL-125` — infrastructure_fingerprinting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT reuse identical JavaScript, Java, Flash, or CGI templates across supposedly independent covert web portals.
+- **WHEN:** Building web front sites for clandestine agent communications across multiple regions.
+- **WHY:** Identical client-side artifacts let adversaries query search engines with Boolean strings to discover sibling covert sites globally.
+- **PROOF:** Iran and China used Boolean search strings on shared front-site code artifacts (e.g., iraniangoals.com), leading to ~30+ compromised CIA sources in China. ([source](https://www.businessinsider.com/iran-used-google-in-cia-breach-that-led-to-dozens-dead-2018-11))
+
+### `INTEL-129` — certificate_transparency_opsec (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse organizational SSL/TLS certificate templates or strings across isolated operational servers.
+- **WHEN:** Provisioning HTTPS infrastructure for discrete surveillance or covert operational deployments.
+- **WHY:** Internet-wide scanners index TLS certificate metadata, enabling instant pivoting from one discovered host to all servers sharing the fingerprint.
+- **PROOF:** Citizen Lab used Censys certificate telemetry (including candirusecurity.com strings) to map Candiru's mercenary spyware server fleet globally. ([source](https://censys.com/case-studies/citizen-lab-uses-censys-data-exposing-mercenary-spwyware-candiru/))
+
 ### `INTEL-083` — hotel_guest_registry_linkage (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT register at commercial lodging under true city-of-origin records when arriving for clandestine meetings expected to involve visitors from that region.
 - **WHEN:** When traveling from a specific metropolitan area to conduct covert transactions where adversaries or investigators may already know the participants' origin.
 - **WHY:** Investigators with a tip about incoming participants from a target city routinely audit hotel guest registries, immediately matching home-address entries such as suburban Virginia to Washington, D.C. and triggering multi-subject surveillance.
 - **PROOF:** United States v. William Edward Hayes, Jr., 518 F.2d 675 (6th Cir. 1975) (DEA Holiday Inn registry check matching Jose Ringgold of Alexandria, VA to D.C. area tip) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
-
-### `INTEL-001` — compartmentalization_opsec (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER grant a single counterintelligence officer unsegmented access to both foreign human-asset identities and sensitive technical-collection or nuclear war plans.
-- **WHEN:** Structuring internal access privileges for counterintelligence officers and federal agents across human-source rosters, strategic defense plans, and high-cost technical collection infrastructure.
-- **WHY:** Unsegmented cross-domain access lets a single compromised insider simultaneously burn lethal human networks and neutralize strategic military and technical collection investments.
-- **PROOF:** CIA counterintelligence officer Aldrich Ames compromised numerous Soviet/Russian officials working for the US to arrest and execution (convicted 1994), while FBI agent Robert Hanssen compromised US-recruited KGB agents, ~6,000 documents on nuclear war strategies and weapons technologies, and the multimillion-dollar FBI tunnel under the Soviet Embassy. ([source](https://en.wikipedia.org/wiki/Aldrich_Ames))
-
-### `INTEL-007` — counterintelligence_forensics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT neglect physical dead-drop surveillance and biometric forensics (latent fingerprints, voice matching) in favor of purely financial or digital mole detection.
-- **WHEN:** Tracking a covert insider who avoids overt foreign contacts and receives covert cash or valuables via physical dead drops.
-- **WHY:** Covert cash, diamonds, and anonymous drops bypass routine banking alerts, whereas physical packaging, recorded handler audio, and dead-drop sites leave irrefutable biometric and physical evidence once surveilled.
-- **PROOF:** Despite receiving over $1.4 million in cash, diamonds, and Rolex watches over 22 years, Robert Hanssen was definitively identified through fingerprint and voice analysis on a KGB file and arrested on February 18, 2001, at Foxstone Park in Vienna, Virginia, after servicing a dead drop. ([source](https://en.wikipedia.org/wiki/Robert_Hanssen))
-
-### `INTEL-008` — counterintelligence_mole_hunt (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER close a counterintelligence mole hunt or declare damage contained after arresting one insider while earlier asset compromises or technical breaches remain unexplained.
-- **WHEN:** Conducting post-arrest damage assessments following the capture of a high-level penetration in one intelligence agency while cross-agency leaks fall outside that spy's known access.
-- **WHY:** Adversary services run parallel, compartmentalized moles across separate domestic agencies under the same handler; attributing all historical losses to the first caught spy leaves the second mole free to keep exfiltrating secrets.
-- **PROOF:** After CIA officer Aldrich Ames was arrested in 1994 for spying under KGB officer Victor Cherkashin, unexplained compromises—including executed US-recruited KGB assets and a multimillion-dollar FBI eavesdropping tunnel under the Soviet Embassy—persisted until FBI agent Robert Hanssen (also run by Cherkashin) was caught in 2001. ([source](https://en.wikipedia.org/wiki/Robert_Hanssen))
-
-### `INTEL-009` — counterintelligence_mole_hunt (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely exclusively on internal personnel vetting or adversary-side name rosters to catch an insider who conceals their identity from foreign handlers.
-- **WHEN:** Hunting a suspected penetration inside a counterintelligence agency when routine internal audits fail and foreign liaison or defector lists contain no matching officer name.
-- **WHY:** Anonymous recruitment denies foreign intelligence bureaucracies the mole's true name, rendering standard identity-based defector cross-checks useless unless physical or behavioral forensics are applied to exfiltrated handler files.
-- **PROOF:** Robert Hanssen remained completely anonymous to his Soviet and Russian handlers across 22 years and ~6,000 leaked documents, forcing the FBI to pay $7 million to a KGB agent for a file on the anonymous mole and identify him via fingerprint and voice analysis. ([source](https://en.wikipedia.org/wiki/Robert_Hanssen))
-
-### `INTEL-010` — covert_action_and_maritime_law (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER open fire or commence a naval attack while still flying a neutral or enemy false flag.
-- **WHEN:** Naval warfare engagements using deceptive flags to disguise vessel identity and close distance to a target.
-- **WHY:** International maritime law permits flying a false flag strictly as a pre-attack approach ruse; failing to hoist and display the vessel's true flag before commencing an attack crosses the legal boundary into unlawful combat.
-- **PROOF:** International maritime law governing naval false-flag ruses (pirate, privateer, and warship rules of engagement). ([source](https://en.wikipedia.org/wiki/False_flag))
-
-### `INTEL-011` — covert_communications (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on internet or satellite links for covert one-way agent tasking when infrastructure independence and receiver plausible deniability are mandatory.
-- **WHEN:** Delivering operational instructions to clandestine officers operating inside denied or heavily surveilled foreign territory.
-- **WHY:** Internet and satellite channels depend on third-party infrastructure that logs endpoint routing and device identity, whereas high-frequency ionospheric shortwave broadcasts leave no linkable return path on consumer receivers.
-- **PROOF:** Espionage prosecutions of the Cuban Five (2001) and the Russian Illegals Program (2010) confirmed state services transmitted one-way instructions via shortwave numbers stations reflecting off the ionosphere, requiring only ordinary consumer shortwave radios that preserve plausible deniability and bypass internet/satellite networks. ([source](https://en.wikipedia.org/wiki/Numbers_station))
-
-### `INTEL-013` — cryptanalysis_secrecy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER disclose successful long-term cryptanalytic decryption capabilities immediately upon terminating a signals intelligence program.
-- **WHEN:** Closing out a multi-year or multi-decade decryption effort targeting foreign intelligence communications that uncovered active or historical espionage rings.
-- **WHY:** Immediate acknowledgment reveals cryptanalytic reach, decrypted message boundaries, and counterintelligence lead origins while allied security equities and ongoing investigations remain sensitive.
-- **PROOF:** The US Army Signal Intelligence Service and NSA decrypted ~3,000 Soviet NKVD, KGB, and GRU messages under the Venona project from 1943 to 1980—exposing the Cambridge Five and Manhattan Project espionage—yet kept the program secret for more than 15 years after concluding. ([source](https://en.wikipedia.org/wiki/Venona_project))
-
-### `INTEL-014` — cryptography (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely on per-keypress rotor stepping under shared daily initial key settings across high-volume traffic when the machine design leaks ciphertext patterns.
-- **WHEN:** Bidirectional military, diplomatic, or commercial cipher networks distributing advance daily key lists to high-traffic stations.
-- **WHY:** High daily message volume under shared initial rotor settings provides sufficient aligned ciphertext for cryptanalysts to exploit underlying electromechanical design flaws despite changing keys on every keypress.
-- **PROOF:** Polish Cipher Bureau solution of the Nazi German Enigma machine (December 1932). ([source](https://en.wikipedia.org/wiki/Enigma_machine))
-
-### `INTEL-019` — insider_threat_monitoring (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume an insider espionage threat has ended because active leaks or adversary communications cease during periods of geopolitical upheaval.
-- **WHEN:** Investigating dormant historical leaks or evaluating personnel with prior unattributed access after an adversary regime collapses or communications go dark for multiple years.
-- **WHY:** Moles go dormant when external chaos elevates compromise risk and reactivate once adversary handler networks stabilize, outlasting short-horizon counterintelligence scrutiny.
-- **PROOF:** FBI agent Robert Hanssen spied from 1979 to 1981 and 1985 to 1991, halted communications for eight years during the 1991 Soviet collapse out of fear of exposure, and successfully resumed spying from 1999 until his 2001 arrest. ([source](https://en.wikipedia.org/wiki/Robert_Hanssen))
-
-### `INTEL-025` — source_validation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat apparent corroboration across multiple intelligence reports or media outlets as independent confirmation without tracing each claim back to its originating primary source.
-- **WHEN:** Multi-source intelligence fusion, OSINT verification, or journalism where secondary channels relay unattributed claims.
-- **WHY:** A single erroneous or deliberately contrived fabrication propagates across distinct outlets and loops back into analysis as seeming multi-source consensus (false confirmation).
-- **PROOF:** 2002 Niger uranium forgeries (circular reporting across intelligence agencies). ([source](https://en.wikipedia.org/wiki/Circular_reporting))
-
-### `INTEL-027` — traffic_analysis_comsec (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER transmit stereotyped or operationally synchronized messages over encrypted channels when external operational context is visible to the adversary.
-- **WHEN:** Sending encrypted tactical or command traffic immediately tied to observable troop movements, launches, or routine reporting schedules.
-- **WHY:** Observable external events expose likely message semantics; correlating traffic bursts with operational context supplies known-plaintext cribs that compromise the underlying encryption system.
-- **PROOF:** In historical cryptanalysis, traffic analysis paired with specific operational context enables analysts to make an inspired guess establishing a short "crib" that seeds a known-plaintext attack against encrypted communications. ([source](https://en.wikipedia.org/wiki/Traffic_analysis))
-
-### `INTEL-012` — covert_communications (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER operate covert numbers broadcasts with distinctive interval signals, fixed schedules, or improper one-time pad discipline.
-- **WHEN:** Broadcasting one-way formatted-number transmissions via speech synthesis, PSK, FSK, or Morse over high-frequency shortwave bands to foreign agents.
-- **WHY:** Predictable schedules and signature interval tones enable external monitors to fingerprint active tasking channels and correlate broadcast timing with agent activity, while flawed one-time pad implementation breaks theoretical secrecy.
-- **PROOF:** Shortwave monitoring groups including ENIGMA 2000 systematically detect and classify numbers stations by their distinctive interval signals, schedules, and frequencies, while one-time pad encryption remains theoretically unbreakable only "when applied correctly" (as exposed in prosecutions of the Cuban Five in 2001 and Russian Illegals Program in 2010). ([source](https://en.wikipedia.org/wiki/Numbers_station))
-
-### `INTEL-015` — cryptography (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER encrypt an operator-chosen session rotor setting twice consecutively (e.g., typing a 3-letter key twice as 6 characters) under the daily key.
-- **WHEN:** Transmitting per-message random session indicators before switching electromechanical cipher rotors to the message-body setting.
-- **WHY:** Encrypting the 3-letter session setting twice under identical daily settings creates deterministic cryptographic correlations between positions 1–4, 2–5, and 3–6, exposing day settings and internal wiring while operator-chosen indicators fall short of true randomness.
-- **PROOF:** World War II German Enigma indicator procedure ("GTZ" doubled under day settings) solved by Poland in December 1932. ([source](https://en.wikipedia.org/wiki/Enigma_machine))
-
-### `INTEL-017` — field_tradecraft (`SCAR-S2` · `CRAFT` · `ENCYC`)
-- **DON'T:** NEVER execute a dead drop without pre-agreeing on both the cache location and signal in advance—and DO NOT assume during counter-surveillance that the signal is physically adjacent to the cache.
-- **WHEN:** Asynchronous clandestine transfers between compartmentalized operatives who cannot communicate directly.
-- **WHY:** Without pre-agreed location and signal protocols, uninformed operatives risk exposure searching or revisiting the cache; conversely, sweeping only the cache perimeter misses decoupled signals placed away from the drop site.
-- **PROOF:** Espionage dead-letter-box tradecraft separating pre-arranged signal sites from drop caches. ([source](https://en.wikipedia.org/wiki/Dead_drop))
 
 ## Tier A — Empirical Failure Modes & Postmortems (41)
 
@@ -421,43 +373,31 @@
 - **WHY:** Vivid stories cognitively overpower abstract statistics, leading analysts to explain away a 200% truck-traffic increase on the Ho Chi Minh Trail, captured countrywide offensive plans, and mass troop buildups right up until simultaneous attacks hit over 100 cities.
 - **PROOF:** Stephen Petro citing Richards Heuer's 'vividness criterion' on General Westmoreland's late-1967 Vietnam briefing preceding the Jan 30, 1968 Tet Offensive across 100+ cities, plus higher smoking rates among psychiatrists/dermatologists vs. radiologists/oncologists. ([source](https://www.youtube.com/watch?v=NMElghTG_kI))
 
+### `INTEL-126` — cross_theater_compartmentation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse global covert web-portal architectures across distinct country theaters without structural isolation.
+- **WHEN:** Architecting technical HUMINT communications deployed simultaneously against multiple state adversaries.
+- **WHY:** A single double-agent compromise in one country leaks technical fingerprints that hostile services exploit or share to roll up unrelated networks.
+- **PROOF:** Yahoo News / Axios documented how the 2009-2010 Iranian portal compromise enabled a 2011-2012 Chinese MSS takedown of over two dozen CIA sources. ([source](https://www.axios.com/2018/11/02/iran-compromised-obama-era-cia-communications-using-google))
+
+### `INTEL-128` — encrypted_traffic_fingerprinting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on transport encryption alone to hide group memberships or channel administrative roles.
+- **WHEN:** Operating sensitive group chats or broadcast channels over ISP-monitored mobile networks.
+- **WHY:** Packet-size distributions, upload/download ratios, and burst timing fingerprint specific channels and distinguish senders from passive readers.
+- **PROOF:** arXiv / NDSS 'Practical Traffic Analysis Attacks on Secure Messaging Applications' identified Signal and Telegram channel admins solely from encrypted packet flows. ([source](https://arxiv.org/abs/2005.00508))
+
+### `INTEL-130` — dns_provenance_pivoting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume proxy rotation or IP reassignment erases historical Passive DNS attribution chains.
+- **WHEN:** Repurposing domains, nameservers, or cloud hosts across separate operational campaigns.
+- **WHY:** Passive DNS archives retain historical domain-to-IP resolutions and shared registrar metadata, linking rotated assets to prior clusters.
+- **PROOF:** Citizen Lab spyware attributions pivot via Passive DNS records, nameservers, and global DNS response timing to cluster operator infrastructure. ([source](https://citizenlab.ca/wp-content/uploads/2025/12/Report113-hide-and-seek.pdf))
+
 ### `INTEL-111` — polygraph_physiological_regulation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT mentally simulate or ponder disturbing polygraph questions (such as imagining what killing someone feels like) instead of staring at a fixed speck on the wall and answering strictly 'yes' or 'no'.
 - **WHEN:** When wired to a CIA security-clearance polygraph (for ~20 minutes) in a bare white observation room and asked emotionally jarring yes/no questions.
 - **WHY:** The polygraph cannot read thoughts and only measures heart rate, respiration, and fingertip sweating; visualizing disturbing scenarios triggers involuntary autonomic spikes that register as deception reactions.
 - **PROOF:** John Kiriakou on Dalton Fischer Podcast recounting CIA psychiatrist Dr. Jerry Post's pre-polygraph guidance for the white-room exam wired with blood-pressure cuff, fingertip sweat electrodes, breathing belt, and ankle sensors. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
 
-### `INTEL-028` — counterintelligence_mole_hunt (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume classified strategic weapons R&D or allied intelligence services are secure against deep penetration without sustained SIGINT monitoring.
-- **WHEN:** Protecting foundational defense R&D (e.g., nuclear weapons programs) and senior diplomatic/intelligence corps where ideological or covert foreign networks bypass standard physical screening.
-- **WHY:** Deep-cover ideological networks evade routine vetting inside trusted institutions, leaving long-horizon interception and decryption of adversary traffic as the primary mechanism exposing their existence.
-- **PROOF:** Over 37 years (1943–1980), the Venona project decrypted ~3,000 Soviet messages that uncovered both the Cambridge Five espionage ring in the United Kingdom and Soviet penetration of the US Manhattan Project (Project Enormous) aiding the Soviet atomic bomb project. ([source](https://en.wikipedia.org/wiki/Venona_project))
-
-### `INTEL-032` — institutional_oversight (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER grant a counterintelligence chief unchecked, multi-decade authority to wage internal mole hunts anchored on a single defector's narrative and uncritical executive backing.
-- **WHEN:** Handling conflicting high-level adversary defectors inside an intelligence agency without independent counterintelligence review.
-- **WHY:** Uncritical reliance on one defector's mole claim (Golitsyn) shielded by six directors' trust enabled a two-decade internal hunt around defectors like Yuri Nosenko that became widely criticized as a destructive witch hunt.
-- **PROOF:** CIA Counterintelligence Staff tenure of James Jesus Angleton (1954–1975) and the Anatoliy Golitsyn / Yuri Nosenko defector controversy. ([source](https://en.wikipedia.org/wiki/James_Jesus_Angleton))
-
-### `INTEL-035` — kompromat_and_black_pr (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume leaked kompromat is authentic intelligence—or assume blackmailers seek monetary payout rather than political or operational leverage.
-- **WHEN:** Assessing damaging disclosures ("dark PR" or "black PR") aimed at politicians, businesspeople, or public figures via PR officials or security leaks.
-- **WHY:** Kompromat is routinely outright forged (or selectively obtained from intelligence agencies) and is primarily deployed to exert coercive influence or discredit targets in smear campaigns rather than for financial extortion.
-- **PROOF:** Soviet and post-Soviet "dark PR" / kompromat operational history. ([source](https://en.wikipedia.org/wiki/Kompromat))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (9)
-
-### `INTEL-037` — cognitive_analysis (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER expect exposing opposing analysts or decision-makers to the exact same body of ambiguous evidence to resolve a dispute.
-- **WHEN:** Emotionally charged issues, desired strategic outcomes, or deeply entrenched analytical beliefs where evidence permits multiple interpretations.
-- **WHY:** Biased search, selective exposure, and biased interpretation let each side assimilate ambiguous evidence as support for prior beliefs, driving attitude polarization into more extreme disagreement.
-- **PROOF:** Psychological research on confirmation bias, selective exposure, and attitude polarization. ([source](https://en.wikipedia.org/wiki/Confirmation_bias))
-
-### `INTEL-038` — cognitive_analysis (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume that proving the original supporting evidence false will cause analysts or stakeholders to abandon the resulting conclusion.
-- **WHEN:** Post-hoc intelligence corrections or policy reviews after foundational reporting is retracted or invalidated.
-- **WHY:** Biased memory recall and congeniality bias sustain belief perseverance, leaving the conclusion entrenched long after its evidentiary basis has been falsified.
-- **PROOF:** Empirical psychological studies on confirmation bias and belief perseverance. ([source](https://en.wikipedia.org/wiki/Confirmation_bias))
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
 ### `INTEL-112` — polygraph_interrogation_tactics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT panic, rationalize, or volunteer unasked admissions when a CIA polygrapher pauses to 'consult a boss' and claims your chart is reacting to a specific question.
@@ -470,33 +410,3 @@
 - **WHEN:** When questioned by silent, unreactive CIA assessment panels or multiple headquarters offices that withhold social cues and stop you from deliberating.
 - **WHY:** Interviewers intentionally suppress feedback and cut off rehearsed pauses to observe your uncalibrated 'raw state'; rushing to chatter, justify answers, or improvise rapport distorts your baseline and hurts your evaluation.
 - **PROOF:** John Kiriakou on Dalton Fischer Podcast describing his 15-minute Vienna panel (psychologist, psychiatrist, anthropologist) that cut him off mid-thought and four HQ interviews with zero feedback, which HR Director 'Bob' explained was meant to keep him in his 'raw state'. ([source](https://www.youtube.com/watch?v=FN_F1CSvqac))
-
-### `INTEL-036` — analytical_presentation (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT render unverified oral informant descriptions as polished computer-generated imagery (CGI) for diplomatic or public persuasion.
-- **WHEN:** Briefing international bodies or policymakers on technical facilities or weapons systems known only through uncorroborated human testimony rather than physical inspection or imagery.
-- **WHY:** Visualizing verbal claims as precision CGI creates an illusion of verified physical evidence and conceals benign dual-use explanations for the described equipment.
-- **PROOF:** US Secretary of State Colin Powell's 2003 UN Security Council presentation displayed a computer-generated image of an alleged Iraqi mobile biological weapons lab derived from Curveball's fabricated testimony, depicting trucks later suggested as mobile production units for artillery balloons and disproven by the 2004 Iraq Survey Group. ([source](https://en.wikipedia.org/wiki/Curveball_%28informant%29))
-
-### `INTEL-039` — cognitive_analysis (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER place unvetted, speculative, or single-source claims at the start of a sequential intelligence briefing or serialized reporting stream.
-- **WHEN:** Sequential evaluation of evidence under limited human information-processing capacity.
-- **WHY:** The irrational primacy effect disproportionately weights early-encountered items in a series, distorting interpretation of stronger contradictory evidence arriving later.
-- **PROOF:** Psychological confirmation-bias research documenting the irrational primacy effect. ([source](https://en.wikipedia.org/wiki/Confirmation_bias))
-
-### `INTEL-041` — information_warfare (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER restrict disinformation detection and counter-analysis strictly to fact-checking demonstrably false claims.
-- **WHEN:** Analyzing coordinated state, military, or commercial influence campaigns targeting identity-driven controversies and culture wars.
-- **WHY:** Adversarial campaigns deliberately weaponize truths, half-truths, and value judgments alongside falsehoods, bypassing binary false-claim filters while still achieving strategic deception.
-- **PROOF:** Communications and strategic-deception scholarship on orchestrated adversarial media manipulation. ([source](https://en.wikipedia.org/wiki/Disinformation))
-
-### `INTEL-042` — information_warfare (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT dismiss inadvertent misinformation as benign noise outside adversarial threat models during fast-moving crises.
-- **WHEN:** Public-harm or high-velocity news environments where unverified errors circulate organically.
-- **WHY:** Orchestrated threat actors intentionally harvest and re-disseminate known inadvertent misinformation, converting accidental error into active disinformation.
-- **PROOF:** Information-operations scholarship distinguishing inadvertent misinformation from purposeful disinformation. ([source](https://en.wikipedia.org/wiki/Disinformation))
-
-### `INTEL-043` — intelligence_to_policy (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER deliver single-stream or policy-cherry-picked intelligence to national decision-makers stripped of multi-source analytical context.
-- **WHEN:** Passing raw outputs from specialized collection technologies or selective analytical extracts directly to executive leadership during high-stakes policy debates.
-- **WHY:** Omitting caveats and contradicting streams prevents leadership from weighing alternative hypotheses, concentrating institutional funding and action on one fragile conclusion.
-- **PROOF:** Intelligence stovepiping in national policy structures—caused either by specialized collection security constraints or groups presenting only evidence supporting preferred conclusions—skews policy and resource allocation toward a single uncorroborated remedy. ([source](https://en.wikipedia.org/wiki/Stovepiping))

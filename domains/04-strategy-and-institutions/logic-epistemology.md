@@ -1,9 +1,9 @@
-# Logic, Epistemology & Reasoning (`58` distilled walls · `11` Diamond S3)
+# Logic, Epistemology & Reasoning (`44` distilled walls · `10` Diamond S3)
 
 > Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (20)
 
 ### `LOGIC-048` — multi_factor_simpson_reversal (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume adding extra covariates to a statistical model converges monotonically toward the true causal sign of an explanatory variable.
@@ -125,67 +125,7 @@
 - **WHY:** In Florida death-penalty data, aggregate rates hid anti-Black defendant disparity (making white defendants look slightly more likely to receive death sentences) because white-victim homicides drew far more death sentences and most murders were intra-racial, reversing the trend inside every victim-race stratum.
 - **PROOF:** TED-Ed (Mark Liddell) citation of Florida death-penalty sentencing data reversed by victim-race stratification. ([source](https://www.youtube.com/watch?v=sxYrzzy3cq8))
 
-### `LOGIC-003` — causal_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER conclude that a causal claim is false merely because the correlation-to-causation argument used to support it is fallacious.
-- **WHEN:** Auditing an argument that commits cum hoc ergo propter hoc or post hoc ergo propter hoc to argue for a causal hypothesis.
-- **WHY:** Exposing invalid causal reasoning establishes only that the premise fails to prove the conclusion, not that the underlying causal conclusion itself is false.
-- **PROOF:** Correlation-does-not-imply-causation validity scope (flawed reasoning ≠ false conclusion) ([source](https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation))
-
-### `LOGIC-007` — epistemology (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER claim a non-circular logical justification for inferring unobserved future cases solely from past observed instances.
-- **WHEN:** Attempting to justify inductive empirical laws deductively or non-circularly from past observations alone.
-- **WHY:** Any attempt to justify induction by citing its past reliability presupposes that the future resembles the past, begging the question in an inescapable circularity.
-- **PROOF:** David Hume's problem of induction (1739; C. D. Broad's "the glory of science and the scandal of philosophy") ([source](https://en.wikipedia.org/wiki/Problem_of_induction))
-
-### `LOGIC-009` — epistemology_and_metaethics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT equate moral properties directly with natural empirical properties without surviving the check of whether it remains an open question whether the natural property is actually good.
-- **WHEN:** Defining moral goodness as identical to a measurable or natural property in ethical naturalism.
-- **WHY:** If one can coherently ask whether an instance of that natural property is good, the identity fails to close the fact–value gap and smuggles in an unexamined normative premise.
-- **PROOF:** G. E. Moore's open-question argument against ethical naturalism (naturalistic fallacy debate) ([source](https://en.wikipedia.org/wiki/Is%E2%80%93ought_problem))
-
-### `LOGIC-016` — mereological_logic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER infer that a whole system possesses a property merely because one or even every proper part of that whole possesses it.
-- **WHEN:** Part-to-whole inferences projecting a property of a component (e.g., rubber tire → rubber vehicle) or of every constituent (e.g., non-living atoms → non-living composite) onto the whole.
-- **WHY:** Wholes combine heterogeneous parts and exhibit emergent system-level properties (such as life arising from non-living atoms) that do not exist in or transfer from individual parts.
-- **PROOF:** Fallacy of composition (rubber-tire vehicle / non-living atoms emergence) ([source](https://en.wikipedia.org/wiki/Fallacy_of_composition))
-
-### `LOGIC-017` — mereological_logic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER deduce that an individual member or part possesses a property solely because the aggregate whole or group exhibits it.
-- **WHEN:** Whole-to-part inferences attributing an aggregate group trait or emergent system property to an individual constituent (e.g., second grade eats much ice cream → individual second-grader Carlos eats much ice cream).
-- **WHY:** Aggregate or emergent properties of a whole need not distribute uniformly to—or even exist within—its individual constituents.
-- **PROOF:** Fallacy of division (mereological whole-to-part projection) ([source](https://en.wikipedia.org/wiki/Fallacy_of_division))
-
-### `LOGIC-018` — philosophical_razors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply Occam's razor to choose between competing hypotheses that make different empirical predictions.
-- **WHEN:** Comparing candidate theories whose predictions diverge or whose explanatory power is unequal.
-- **WHY:** Parsimony only arbitrates between theories making the same prediction with equal explanatory power; using simplicity when predictions differ substitutes assumption-counting for empirical falsification or discrimination.
-- **PROOF:** Occam's razor scope constraint (lex parsimoniae / equal explanatory power requirement) ([source](https://en.wikipedia.org/wiki/Occam%27s_razor))
-
-### `LOGIC-019` — philosophy_of_science (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER classify a theory or statement as scientifically falsifiable unless its own logical structure and initial conditions formally exclude some describable empirical observation.
-- **WHEN:** Evaluating whether a hypothesis satisfies the demarcation criterion by making formal, testable predictions within a conventional empirical language.
-- **WHY:** A statement whose logical structure excludes no empirical observation cannot be contradicted by evidence, stripping it of predictive utility and scientific testability.
-- **PROOF:** Karl Popper's falsifiability criterion (The Logic of Scientific Discovery, 1934) ([source](https://en.wikipedia.org/wiki/Falsifiability))
-
-### `LOGIC-020` — philosophy_of_science (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT attempt to verify universal empirical laws by accumulating confirming observations instead of testing for a single falsifying counterexample.
-- **WHEN:** Evaluating universal generalizations across unbounded empirical populations in contrast to logical positivist verifiability.
-- **WHY:** Verifying a universal claim requires empirically observing every instance (pragmatically impossible), whereas a single valid counterexample suffices logically to refute it within an agreed empirical language.
-- **PROOF:** Popper's verification–falsification asymmetry ("All swans are white" vs. observation of a single black swan) ([source](https://en.wikipedia.org/wiki/Falsifiability))
-
-### `LOGIC-021` — philosophy_of_science (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER conflate falsifiability (a logical property of a theory's structure) with falsificationism (the methodological practice of actively seeking disconfirming evidence).
-- **WHEN:** Distinguishing formal logical testability from practical scientific methodology where raw observations remain contested.
-- **WHY:** Conflating logic with methodology obscures the fact that outside a conventionally accepted empirical language, an isolated counter-observation constitutes at best a problematic methodological refutation rather than a clean logical contradiction.
-- **PROOF:** Popperian falsifiability vs. Lakatos's falsificationism distinction ([source](https://en.wikipedia.org/wiki/Falsifiability))
-
-### `LOGIC-022` — probability_logic (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assign a higher probability to a logical conjunction (A ∧ B) than to its constituent claim A alone.
-- **WHEN:** Evaluating compound statements or narratives where adding extra plausible or descriptive details (∧ B) makes the combined statement appear more likely than A by itself.
-- **WHY:** Adding conjunct B can turn a true A into a false A ∧ B when B is false, whereas a false A guarantees A ∧ B is false regardless of B; thus A ∧ B can never be more likely than A.
-- **PROOF:** Conjunction fallacy (Linda problem / A ∧ B probability upper bound) ([source](https://en.wikipedia.org/wiki/Conjunction_fallacy))
-
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
 ### `LOGIC-083` — skepticism_semantic_externalism (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER invoke Wittgenstein's Private Language Argument or Semantic Externalism to prove you are not currently dreaming or hallucinating.
@@ -307,13 +247,7 @@
 - **WHY:** When a hypothesis entails specific physical observables (such as radar returns from a flying sleigh) and targeted observation detects nothing, that is an informative negative observation against the hypothesis; rescuing it with ad-hoc invisibility claims violates Occam's Razor.
 - **PROOF:** Flying-sleigh radar-return negative observation vs. pixie-dust stealth ad-hoc rescue on Philosophy SE #60072 ([source](https://philosophy.stackexchange.com/questions/60072/when-is-absence-of-evidence-not-evidence-of-absence))
 
-### `LOGIC-027` — decision_theory (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER base strategic decisions solely on easily measured quantitative metrics while disregarding, arbitrarily scoring, or treating unmeasurable variables as nonexistent.
-- **WHEN:** High-stakes strategic, military, or organizational decision-making where decisive qualitative factors cannot be cleanly quantified.
-- **WHY:** Progressing from measuring the easy, to discarding or arbitrarily quantifying the hard-to-measure, to assuming the unmeasured is unimportant, to declaring it nonexistent produces institutional blindness and strategic defeat.
-- **PROOF:** McNamara fallacy / quantitative fallacy (Vietnam War enemy body counts analyzed by Yankelovich) ([source](https://en.wikipedia.org/wiki/McNamara_fallacy))
-
-## Tier B — Behavioral, Cognitive & Social Mechanics (7)
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 
 ### `LOGIC-039` — epistemology of tail risk & institutional memory (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT reduce systemic risk analysis solely to formal compressible equations (episteme) while discarding uncompressible historical outlier stories and practical heuristics (techne), or treat a recent milder shock as unprecedented.
@@ -327,12 +261,6 @@
 - **WHY:** Many studies crediting frequency wording actually pre-computed the conditional counts (turning 80% into 72/90 and 8/10), so raw frequency phrasing alone still leaves users doing the conditional multiplication step wrong.
 - **PROOF:** Deciderata critique of frequency-format hypothesis studies showing pre-computed joint counts (72/90, 8/10) drove the observed accuracy gains. ([source](https://www.youtube.com/watch?v=YuURK_q2NR8))
 
-### `LOGIC-034` — dialectics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER equate a mere insult or a traditional dialectical ad hominem (arguing from the target's own premises) with a fallacious ad hominem factual refutation.
-- **WHEN:** Evaluating philosophical arguments tailored to an audience's own beliefs (without the arguer endorsing those beliefs) or rhetorical insults directed at an opponent.
-- **WHY:** Conflating personal insults or legitimate internal critiques from an opponent's own commitments with the ad hominem fallacy misclassifies valid dialectical refutation as an irrelevant diversion.
-- **PROOF:** Ad hominem misconception (abusive insult vs. traditional dialectical ad hominem) ([source](https://en.wikipedia.org/wiki/Ad_hominem))
-
 ### `LOGIC-079` — doxastic_logic_contradictions (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT infer immunity to contradictory beliefs from a person's inability to endorse an explicit A and not-A.
 - **WHEN:** When testing or modeling human adherence to the law of noncontradiction across separate beliefs.
@@ -344,15 +272,3 @@
 - **WHEN:** Explaining false-positive risk in medical consultations, courtroom testimony, or stakeholder briefings.
 - **WHY:** Human intuition anchors on headline accuracy percentages and neglects denominators, whereas reframing "5% false positive" as "50 out of 999 sober drivers test positive" exposes the true 1-in-51 ratio immediately without formulas.
 - **PROOF:** Learn Fast natural-frequencies debiasing method converting a 5% false-positive rate into 50 false positives out of 999 sober drivers. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
-
-### `LOGIC-036` — dialectics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER conflate a bold, controversial position (bailey) with a modest, easily defended claim (motte) by retreating to the modest claim under challenge and claiming the bold position survives unrefuted.
-- **WHEN:** An arguer advances a controversial thesis (bailey), pivots to a modest similar-sounding truism (motte) when challenged, and frames criticism of the bailey as an unreasonable attack on the motte.
-- **WHY:** Establishing or defending the modest motte provides no warrant for the stronger bailey; conflating the two shifts the burden of proof and simulates immunity from refutation without addressing the actual claim.
-- **PROOF:** Motte-and-bailey fallacy (castle-and-courtyard conflation) ([source](https://en.wikipedia.org/wiki/Motte-and-bailey_fallacy))
-
-### `LOGIC-043` — philosophical_razors (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT treat Occam's razor as a rigorous arbiter between candidate scientific models rather than an abductive heuristic for model development.
-- **WHEN:** Validating or finalizing competing scientific models without independent empirical verification.
-- **WHY:** Parsimony aids initial hypothesis generation by avoiding bloated constructs, but provides no deductive guarantee that nature favors the simpler model over a more complex accurate one.
-- **PROOF:** Occam's razor in scientific method (abductive heuristic vs. rigorous arbiter) ([source](https://en.wikipedia.org/wiki/Occam%27s_razor))

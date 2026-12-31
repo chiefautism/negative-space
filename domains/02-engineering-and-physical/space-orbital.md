@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`107` distilled walls · `26` Diamond S3)
+# Orbital Mechanics & Spacecraft (`90` distilled walls · `23` Diamond S3)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (76)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -100,24 +100,6 @@
 - **WHEN:** Formulating gas-generator restart sequences for LOX/RP-1 or LOX/LH2 rocket engines using helium-pressurized TEA-TEB ignition.
 - **WHY:** Residual helium left in igniter lines after initial start alters two-phase mixing and ignition delay in the gas generator, counter-intuitively driving higher peak reaction pressures rather than gentler ignition and causing structural hard-start failures.
 - **PROOF:** NASA NESC 2021 Technical Update (NASA/TM-20210018852, WSTF Parr-vessel testing): Experiments injecting TEA-TEB into O2 with varying helium diluent proved that increasing helium (and excess O2) diluent *decreased* combustion efficiency while *increasing* TEA-TEB/O2 reaction pressure, explaining launch-vehicle gas-generator hard-start restart anomalies. ([source](https://www.nasa.gov/wp-content/uploads/2015/04/techup2021_web_120621_2page.pdf))
-
-### `SPACE-006` — atmospheric_entry_edl (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT model hypersonic reentry heating as primarily skin-friction drag while neglecting frontal gas compression.
-- **WHEN:** Thermal protection analysis for objects entering planetary atmospheres at hypersonic velocities.
-- **WHY:** Aerodynamic heating is caused mostly by compression of the atmosphere directly in front of the object rather than drag friction alone, so omitting frontal compression underestimates thermal ablation and structural failure risk.
-- **PROOF:** Aerothermal heating physics during 7.8–12.5 km/s atmospheric entries (LEO and Stardust) ([source](https://en.wikipedia.org/wiki/Atmospheric_entry))
-
-### `SPACE-008` — attitude_and_orbit_control (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT command attitude control on a momentum-biased spacecraft assuming a perpendicular disturbance torque produces pure rotation about the torque axis.
-- **WHEN:** Attitude control with a reaction wheel spinning at constant or near-constant high speed to store angular momentum (momentum bias).
-- **WHY:** High stored angular momentum alters rotational dynamics so a disturbance torque perpendicular to the wheel's spin axis induces gyroscopic precession of that axis about a perpendicular axis rather than direct rotation about the torque axis.
-- **PROOF:** SCISAT-1 pitch momentum-bias configuration (wheel spin axis parallel to orbit-normal vector) ([source](https://en.wikipedia.org/wiki/Reaction_wheel))
-
-### `SPACE-030` — orbital_debris_dynamics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER rely solely on halting new space-debris emissions to stabilize an already unstable low Earth orbit debris environment.
-- **WHEN:** Once a LEO orbital shell has crossed into collisional instability where existing cataloged objects sustain mutual impact rates.
-- **WHY:** Collisions among already-orbiting objects generate new fragments faster than natural atmospheric drag removes them from orbit, causing net debris growth even with zero new launches or releases.
-- **PROOF:** Donald J. Kessler's 2009 modeling assessment, showing the LEO debris environment had already become unstable such that eliminating past debris sources alone would fail to prevent small-debris growth. ([source](https://en.wikipedia.org/wiki/Kessler_syndrome))
 
 ### `SPACE-009` — autonomous_rendezvous_and_proximity_operations (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT grow sampling-based spacecraft trajectory trees (such as FMT*) across arbitrary collision-free CWH states without restricting expansion to actively-safe samples.
@@ -389,79 +371,7 @@
 - **WHY:** Thermal variations mask early neon-depletion laser power decay in raw LIM telemetry until sudden lasing cessation, while continuous powered operation during quiescent cruise wastes finite RLG operating hours needed for critical orbital maneuvers.
 - **PROOF:** NASA NESC 2022 Technical Update (NASA/TM-20220012239, 12-mission MIMU study): Neon-depletion EOL in Honeywell MIMU RLGs is temperature- and run-time-dependent, halts completely when powered off for months, and is heralded by the derivative of smoothed temperature-detrended LIM rather than raw LIM thresholds; missions preserved life via stellar-only/gyroless modes. ([source](https://www.nasa.gov/wp-content/uploads/2023/06/techup-2022-web-031523-2page-1.pdf))
 
-### `SPACE-005` — atmospheric_entry_edl (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER apply Earth's 120 km entry interface altitude to EDL guidance or aerothermal initiation at Venus or Mars.
-- **WHEN:** Multi-planet EDL trajectory planning and entry-interface trigger design for Earth, Venus, or Mars.
-- **WHY:** Entry interface begins ~130 km higher at Venus (250 km) and ~40 km lower at Mars (80 km) than at Earth (120 km), so reusing Earth's threshold mis-times the onset of aerodynamic drag and compression heating.
-- **PROOF:** Planetary entry interface altitudes: Earth 120 km (75 mi), Venus 250 km (160 mi), Mars 80 km (50 mi) ([source](https://en.wikipedia.org/wiki/Atmospheric_entry))
-
-### `SPACE-021` — launch_vehicles_propulsion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER fly a clustered multi-engine rocket booster without conducting full-stage ground static-fire tests first.
-- **WHEN:** Development of densely clustered liquid-propellant first stages with complex fuel feeder manifolds, such as the 30-engine NK-15 Block A (45 MN thrust) on the Soviet N1.
-- **WHY:** Unverified interactions between the 30-engine cluster and fuel feeder lines remain hidden until liftoff, causing flight-regime failures including a catastrophic pad-area explosion on N1 flight 2 that disabled Baikonur Site 110 for 18 months.
-- **PROOF:** Soviet N1 rocket Block A (four consecutive launch failures 1969–1972; second launch explosion disabling Baikonur Site 110 for 18 months) ([source](https://en.wikipedia.org/wiki/N1_%28rocket%29))
-
-### `SPACE-022` — launch_vehicles_propulsion (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT rely solely on an automated opposite-engine shutdown controller to compensate for failure-prone engines in a 30-engine booster cluster.
-- **WHEN:** Ascent of a clustered booster (N1 Block A) where individual engines are failure-prone and an analog KORD computer shuts down diametrically opposite engines to hold attitude.
-- **WHY:** Symmetry-preserving shutdowns cannot contain systemic hazards in complex fuel feeder networks or cascading engine failures across a 30-engine cluster, leading to total mission loss on all four N1 launch attempts.
-- **PROOF:** Soviet N1 Block A KORD analog shutdown computer across 30 NK-15 engines (0-for-4 flight record) ([source](https://en.wikipedia.org/wiki/N1_%28rocket%29))
-
-### `SPACE-024` — liquid_propulsion_structural_dynamics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER leave liquid-propellant rocket engine combustion/thrust dynamics coupled in phase with flexible vehicle structural acceleration and propellant feedline pressure/flow oscillations.
-- **WHEN:** During powered ascent of flexible-structure liquid-propellant launch vehicles experiencing combustion instability.
-- **WHY:** Unstable combustion varies engine thrust, which modulates longitudinal acceleration on the flexible airframe; structural flexing alters propellant feedline pressure and flow rate into the engine, closing a self-exciting feedback loop that overstresses the vehicle frame.
-- **PROOF:** Pogo oscillation phenomenon in liquid-propellant rocket engines, where coupled thrust, structural acceleration, and propellant flow fluctuations create dangerous longitudinal frame stress. ([source](https://en.wikipedia.org/wiki/Pogo_oscillation))
-
-### `SPACE-026` — orbital_debris_and_mmod (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER treat Space Surveillance Network tracked catalogues as a complete measure of orbital debris collision risk.
-- **WHEN:** Conjunction screening and spacecraft MMOD shielding design in Earth orbit.
-- **WHY:** Tracking catalogues only cover objects large enough and in trackable orbits, omitting ~900,000 pieces in the 1–10 cm range and >128 million sub-centimeter fragments capable of damaging or destroying crewed and uncrewed spacecraft.
-- **PROOF:** ESA Space Environment tracked count (40,230 objects, April 2025) vs. 2019 MMOD estimates (>128 million <1 cm; ~900,000 1–10 cm) ([source](https://en.wikipedia.org/wiki/Space_debris))
-
-### `SPACE-027` — orbital_debris_and_mmod (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume debris in high-apogee Molniya orbits is reliably tracked by Northern Hemisphere surveillance sensors.
-- **WHEN:** Space situational awareness and collision-avoidance screening for Molniya-orbit payloads and derelict stages.
-- **WHY:** Debris in Molniya orbits can pass too high above the Northern Hemisphere to be tracked by Space Surveillance Networks, creating uncatalogued collision hazards invisible to standard screening.
-- **PROOF:** Kosmos Oko series debris tracking limitations in Molniya orbits ([source](https://en.wikipedia.org/wiki/Space_debris))
-
-### `SPACE-028` — orbital_debris_and_mmod (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER vent liquids, unburned solid-rocket motor particles, or paint-shedding coatings in orbit assuming low-mass particulates are benign.
-- **WHEN:** Spacecraft operations, solid rocket motor burns, fluid venting, and surface aging in near-Earth orbit.
-- **WHY:** Expelled liquids solidify, unburned solid-rocket particles persist, and paint flecks detach into untrackable MMOD projectiles that impose unpriced, destructive collision risk as a negative externality on other spacecraft.
-- **PROOF:** MMOD hypervelocity debris population and negative-externality risk documented in ESA Space Environment assessments ([source](https://en.wikipedia.org/wiki/Space_debris))
-
-### `SPACE-031` — orbital_mechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER place an unpropelled spacecraft in a circular Earth orbit below ~150 km altitude expecting it to complete one full revolution.
-- **WHEN:** Unpropelled circular Earth orbit insertion or post-cutoff coast below ~150 km altitude.
-- **WHY:** Atmospheric drag absorbs orbital energy continuously around the orbit, shrinking periapsis so rapidly that the object burns, explodes, or breaks up in the atmosphere before completing a single revolution.
-- **PROOF:** Earth Low Earth Orbit atmospheric drag circular survival floor (~150 km / 93 mi) ([source](https://en.wikipedia.org/wiki/Orbital_decay))
-
-### `SPACE-032` — orbital_mechanics (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER set an unpropelled elliptical Earth orbit's perigee below ~90 km altitude if the vehicle must survive one revolution.
-- **WHEN:** Unpropelled elliptical Earth orbits during insertion, aeropass, or orbital decay.
-- **WHY:** Below a 90 km perigee, atmospheric drag strips enough orbital energy during periapsis passage that the vehicle burns up or breaks apart in the atmosphere before completing one elliptical revolution.
-- **PROOF:** Earth elliptical orbit atmospheric drag perigee floor (~90 km / 56 mi) ([source](https://en.wikipedia.org/wiki/Orbital_decay))
-
-### `SPACE-036` — planetary_lander_deployment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER stow or mount a planetary lander's communications antenna underneath multi-petal deployable solar panels whose partial deployment can obstruct the RF path.
-- **WHEN:** Following planetary Entry, Descent, and Landing (EDL) when an automated surface lander executes sequential petal deployment to expose power and RF hardware.
-- **WHY:** If any overlying solar panel jams during deployment, it physically shields the underlying communications antenna, leaving an otherwise intact and functional lander permanently unable to transmit or receive commands.
-- **PROOF:** Beagle 2 (Mars Express mission, December 25, 2003), which landed intact on Mars as later confirmed by MRO HiRISE imagery in 2015, but two of four solar panels failed to deploy and blocked its antenna. ([source](https://en.wikipedia.org/wiki/Beagle_2))
-
-### `SPACE-041` — space_radiation_environment (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER assume Earth's trapped-particle environment consists solely of two static Van Allen radiation belts when sizing orbital radiation margins.
-- **WHEN:** Long-duration satellite radiation budgeting within the 640–58,000 km magnetospheric zone.
-- **WHY:** Dynamic solar-wind and magnetospheric interactions can generate a transient third radiation belt that persists for weeks, altering trapped particle fluxes beyond static two-belt models.
-- **PROOF:** Van Allen Probes discovery of a transient third radiation belt persisting for four weeks in 2013 ([source](https://en.wikipedia.org/wiki/Van_Allen_radiation_belt))
-
-### `SPACE-043` — spacecraft_power_eclss_coupling (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER co-locate Service Module oxygen tanks without blast isolation or couple breathing air, fuel-cell electrical power, and propulsion exclusively to a single vulnerable tank bay without independent lifeboat reserves.
-- **WHEN:** During deep-space or translunar flight when a spacecraft relies on Service Module oxygen stores for both crew respiration and fuel-cell power generation.
-- **WHY:** An explosion in one oxygen tank breaches its paired tank and vents all Service Module oxygen to vacuum, simultaneously killing electrical power, propulsion, and Command Module life support and forcing a mission abort.
-- **PROOF:** Apollo 13 (April 11–17, 1970), where a single oxygen tank explosion vented both Service Module oxygen tanks to space, disabling SM propulsion, electrical power, and life support and forcing Command Module shutdown. ([source](https://en.wikipedia.org/wiki/Apollo_13))
-
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `SPACE-055` — ground_transport_tribology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT transport lubricated deployable spacecraft mechanisms across long distances by road without re-verifying or re-applying dry lubricants prior to launch.
@@ -636,15 +546,3 @@
 - **WHEN:** When inspecting slow-motion optical footage of booster relight and supersonic exhaust plumes captured on rolling-shutter cameras.
 - **WHY:** A rolling shutter samples different horizontal sensor rows at sequential instants in time, aliasing high-frequency acoustic density waves (sound waves) in the exhaust plume into false horizontal banding across the frame.
 - **PROOF:** Scott Manley's slow-motion breakdown of Starship Flight 14 booster relight footage, explaining that horizontal banding in the plume was a moving-shutter scan timing effect sampling acoustic density waves in the exhaust. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
-
-### `SPACE-046` — aerospace_export_compliance (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** NEVER transfer satellite or launch-vehicle failure-investigation technical data to foreign launch operators without prior government export-control authorization.
-- **WHEN:** During joint post-failure engineering investigations between domestic satellite manufacturers and foreign launch-service providers.
-- **WHY:** Sharing regulated technical root-cause findings across national borders violates export-control laws, triggering munitions reclassification (ITAR), market-wide export bans, and multi-million-dollar enforcement settlements.
-- **PROOF:** Intelsat 708 and Apstar 2 investigations, where unauthorized transfer of report data to China led the U.S. to reclassify satellite technology as an ITAR-restricted munition, block exports to China, and fine Space Systems/Loral US$20 million in 2002. ([source](https://en.wikipedia.org/wiki/Intelsat_708))
-
-### `SPACE-049` — commercial_crew_procurement (`SCAR-S2` · `SPEC` · `ENCYC`)
-- **DON'T:** DO NOT assume fixed-price development contracts prevent multi-billion-dollar cost overruns or multi-year schedule slips on complex human-rated orbital spacecraft.
-- **WHEN:** During multi-year human-spaceflight capsule procurement under fixed-price contracting structures when unresolved management and engineering defects persist.
-- **WHY:** Contractual price caps do not eliminate underlying technical or organizational failures; instead, defects trigger repeated uncrewed re-flights, multi-year schedule erosion, and massive contractor cost overruns.
-- **PROOF:** Boeing CST-100 Starliner (awarded a US$4.2 billion fixed-price contract in 2014 for 2017 operations; exceeded budget by at least US$2 billion by February 2025 after repeated engineering/management delays and partial-failure Orbital Flight Tests in 2019 and 2022). ([source](https://en.wikipedia.org/wiki/Boeing_Starliner))
