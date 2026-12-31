@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`88` constraints)
+# Law, Contracts & Corporate Governance (`98` constraints)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
 
 ### `LAW-002` — botanical_misbranding_enforcement (`PRIMARY`)
 - **DON'T:** Do not treat a wrong-blend botanical swap (e.g., herbal tea packed inside a decaf spice tea tin) as a harmless non-allergen cosmetic defect when undeclared botanicals contradict the labeled ingredient statement.
@@ -322,6 +322,66 @@
 - **WHEN:** When entering commercial commodity sales contracts governed by New York law that incorporate trade-association default and arbitration rules.
 - **WHY:** Even where an incorporated trade-association rule requires arbitrators to award a 2% to 10% "penalty" on market value on top of contract-vs-market price difference with no discretion to omit it when extra loss is absent—a flaw that drew a three-judge dissent—the New York Court of Appeals affirmed confirmation of the arbitral award (4-3) because market-price difference and ordinary statutory costs may fail to cover full damages and litigation expenses, allowing the surcharge to stand as liquidated damages.
 - **PROOF:** In the Matter of Arbitration between East India Trading Co., Inc. and Dada Haji Ebrahim Halari, 305 N.Y. 866 (1953) (confirming arbitral award 4-3 despite Van Voorhis, J., dissenting) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-089` — ny_appellate_procedure (`PRIMARY`)
+- **DON'T:** NEVER assume a New York trial court's sua sponte dismissal of a contract complaint is appealable as of right without seeking leave to appeal.
+- **WHEN:** Appealing an order of a New York Supreme Court justice that sua sponte dismisses a commercial-lease unpaid-rent complaint.
+- **WHY:** Under New York CPLR 5701(a)(2), sua sponte dismissal orders are not appealable as of right; unless the appellant moves for leave or persuades the Appellate Division to deem the notice of appeal a motion for leave to appeal (as in Ray v. Chen), the appeal is jurisdictionally defective and cannot reach reinstatement or summary judgment.
+- **PROOF:** 558 Seventh Ave. Corp. v. Times Sq. Photo Inc., 2021 NY Slip Op 03244 (N.Y. App. Div. 1st Dep't May 20, 2021) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-090` — commercial_lease_jurisdiction (`PRIMARY`)
+- **DON'T:** DO NOT dismiss or seek forum dismissal of a New York Supreme Court commercial lease action when claimed unpaid rent exceeds $25,000.
+- **WHEN:** Litigating an unpaid-rent commercial lease dispute in New York Supreme Court where the landlord's monetary claims exceed Civil Court's $25,000 cap.
+- **WHY:** Because the New York Supreme Court possesses general jurisdiction under N.Y. Constitution art. VI, §§ 7 and 15(b), and Civil Court's monetary jurisdiction is capped at $25,000, a sua sponte dismissal by Supreme Court is reversible legal error that results in reinstatement of the complaint and liability summary judgment for undisputed unpaid rent.
+- **PROOF:** 558 Seventh Ave. Corp. v. Times Sq. Photo Inc., 2021 NY Slip Op 03244 (N.Y. App. Div. 1st Dep't May 20, 2021) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-091` — force_majeure_evidentiary_burden (`PRIMARY`)
+- **DON'T:** NEVER move for summary judgment on a "sickness" force majeure defense while omitting emergency-room records exclusively within your control without explanation.
+- **WHEN:** Defending a cancelled live-performance contract ($125,000 advance) under a "NONPERFORMANCE" force majeure clause covering "sickness or accident" while relying on artist testimony, prior surgery records, and a surgeon's consistency opinion.
+- **WHY:** When a defendant claims an artist visited an emergency room for antibiotics and painkillers on the morning of cancellation but fails to produce those ER records—which are exclusively within its control—or explain their absence, the evidentiary gap defeats summary judgment dismissal of the breach-of-contract refund claim.
+- **PROOF:** Belgium v. Mateo Productions, Inc. (N.Y. App. Div. 1st Dep't, affirming denial of Kon Live Touring's summary judgment motion from N.Y. Sup. Ct. July 9, 2014 order) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-092` — force_majeure_summary_judgment (`PRIMARY`)
+- **DON'T:** DO NOT assume a promoter's cross-motion for summary judgment will succeed solely because the cancelling artist omitted emergency-room records.
+- **WHEN:** Cross-moving for summary judgment to recover a $125,000 concert fee under a nonperformance refund clause after the artist cancels due to alleged illness.
+- **WHY:** Even without the missing ER records, if the defendant submits the performer's sworn testimony of illness, medical records of a surgery three weeks earlier, and the surgeon's testimony that the reported symptoms match tearing of surgical scar tissue, those submissions raise a triable issue of fact on "sickness" force majeure and require denial of plaintiff's cross-motion.
+- **PROOF:** Belgium v. Mateo Productions, Inc. (N.Y. App. Div. 1st Dep't, modifying N.Y. Sup. Ct. July 9, 2014 order to deny plaintiff's cross-motion) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-093` — force_majeure_replacement_supply (`PRIMARY`)
+- **DON'T:** NEVER assume a commodity seller declaring force majeure after physical hurricane damage has an implied duty to seek replacement supply during the force majeure period.
+- **WHEN:** Enforcing or drafting natural-gas supply contracts under Fifth Circuit law after a seller declares force majeure due to hurricane damage without an explicit replacement-gas obligation.
+- **WHY:** Even where a district court splits across two sister-plant agreements and finds an obligation to attempt to secure replacement gas under one contract, the Fifth Circuit holds that absent express contractual wording requiring cover or replacement supply, neither contract imposes a duty to attempt to secure replacement gas during the force majeure period.
+- **PROOF:** Ergon-West Virginia, Inc. v. Dynegy Marketing & Trade, No. 11-60492 (5th Cir. Jan. 22, 2013) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-094` — supply_chain_back_to_back_fm (`PRIMARY`)
+- **DON'T:** NEVER enter back-to-back purchase and resale contracts with non-identical force majeure clauses while directing the upstream manufacturer to drop-ship directly to your buyers.
+- **WHEN:** Intermediating a large manufactured-goods transaction (500,000 yards of overseas fabric) where upstream deliveries go directly to two downstream vendees under separate sales agreements.
+- **WHY:** When the upstream manufacturer halts delivery citing force majeure, differing force majeure language between the upstream supplier contract and the downstream buyer contracts breaks symmetrical pass-through of the excuse, leaving the dealer exposed to downstream breach claims it cannot cleanly mirror upstream.
+- **PROOF:** In re the Arbitration between Materials International, Division of Synthane Taylor Corp. & Manning Fabrics, Inc. (N.Y. App. Div. 1st Dep't, reviewing May 20, 1974 order) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-095` — dealer_vs_manufacturer_fm (`PRIMARY`)
+- **DON'T:** DO NOT rely on an upstream manufacturer's factory-disruption force majeure excuse to automatically shield a middleman dealer from downstream nondelivery claims.
+- **WHEN:** Reselling manufactured goods as a dealer whose upstream Hong Kong factory defaults on full delivery and asserts a force majeure defense against both the dealer and direct-delivery buyers.
+- **WHY:** Facts that excuse nondelivery by a primary manufacturer under a force majeure clause do not necessarily excuse an intermediary dealer, because downstream buyers can assert that the dealer remains obligated to procure equivalent goods elsewhere on the open market.
+- **PROOF:** In re the Arbitration between Materials International, Division of Synthane Taylor Corp. & Manning Fabrics, Inc. (N.Y. App. Div. 1st Dep't, reviewing May 20, 1974 order) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-096` — shortfall_allocation_dispute (`PRIMARY`)
+- **DON'T:** NEVER allow an upstream supplier drop-shipping partial quantities during a force majeure shortfall to deliver materially unequal fulfillment percentages across downstream buyers.
+- **WHEN:** Directing an upstream manufacturer to ship partial deliveries directly to multiple downstream customers (340,000 of 392,000 yards to one buyer vs. 75,000 of 108,000 yards to another).
+- **WHY:** Disproportionate fulfillment during a supply disruption gives the under-allocated buyer a separate factual and legal objection that a competing customer received a higher share of contracted goods, compounding non-delivery exposure with an allocation-fairness dispute.
+- **PROOF:** In re the Arbitration between Materials International, Division of Synthane Taylor Corp. & Manning Fabrics, Inc. (N.Y. App. Div. 1st Dep't, reviewing May 20, 1974 order) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-097` — arbitration_consolidation (`PRIMARY`)
+- **DON'T:** NEVER assume non-identical force majeure clauses or unequal allocation objections will keep parallel supplier and buyer arbitrations from being consolidated.
+- **WHEN:** Opposing consolidation of four related arbitrations across an upstream manufacturer, an intermediary dealer, and two downstream buyers under similar arbitration clauses.
+- **WHY:** Under New York arbitration precedent (Vigo S.S. Corp. and Chariot Textiles Corp.), courts look to whether the controversies involve substantially the same issues and whether a substantial right is prejudiced; where disputes concern the same merchandise and closely related direct-delivery transactions, appellate courts reverse denials and consolidate all proceedings.
+- **PROOF:** In re the Arbitration between Materials International, Division of Synthane Taylor Corp. & Manning Fabrics, Inc. (N.Y. App. Div. 1st Dep't, reviewing May 20, 1974 order) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `LAW-098` — direct_vs_consequential_damages (`PRIMARY`)
+- **DON'T:** NEVER rely on a contractual waiver of consequential "lost profits" to bar a buyer's claim after a force majeure curtailment when the buyer has contractual discretion to use or resell fixed-price gas.
+- **WHEN:** Defending a take-or-pay Gas Purchase Agreement curtailment (following Hurricanes Katrina and Rita) where market prices spike 5x to 10x the agreed Commodity Charge and the buyer may either burn or resell the gas.
+- **WHY:** Because the agreement entitles the buyer to a fixed daily gas volume at the fixed Commodity Charge with discretion to resell to third parties, losses from the seller's undelivered supply during a 5x–10x market spike constitute compensable direct benefit-of-the-bargain damages rather than disclaimed consequential "lost profits," resulting in reversal of summary judgment for the seller.
+- **PROOF:** Cherokee County Cogeneration Partners, L.P. v. Dynegy Marketing & Trade, 305 S.W.3d 309 (Tex. App.—Houston [14th Dist.] Dec. 22, 2009) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `LAW-001` — audit_independence_governance (`ENCYC`)
 - **DON'T:** DO NOT yield to client executive pressure to ignore high-risk accounting practices or reporting irregularities during an external audit.

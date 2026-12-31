@@ -1,9 +1,9 @@
-# Hiring, Management & Org Design (`103` constraints)
+# Hiring, Management & Org Design (`115` constraints)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (13)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `ORG-001` — shift_staffing_and_supervisory_coverage (`PRIMARY`)
 - **DON'T:** Do NOT eliminate redundant control-board operator positions, schedule operators for 30 consecutive 12-hour shifts, allow early lead-operator departures with brief verbal handovers, or leave an active unit startup without replacing a departing supervisor.
@@ -82,6 +82,78 @@
 - **WHEN:** When operating a distributed workforce (e.g., thousands of home agents) performing uniform tasks through a company portal under independent-contractor agreements.
 - **WHY:** Uniform contractor classification coupled with standardized portal-login call routing renders workers similarly situated under the FLSA, enabling a single plaintiff with evidence that others wish to opt in to secure conditional collective-action certification and court-facilitated notice across tens of thousands of workers.
 - **PROOF:** Kerce v. West Telemarketing Corp., No. CV207-081 (S.D. Ga. May 21, 2008) (granting FLSA conditional collective-action certification and court-facilitated notice across a putative class of 30,000 home telemarketing agents classified as independent contractors who logged into West's website for call routing). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-104` — plant_closure_warn_notice (`PRIMARY`)
+- **DON'T:** NEVER order a permanent plant closure without issuing the mandatory 60-day advance WARN Act notice to affected employees and their unions.
+- **WHEN:** When a covered employer permanently closes a manufacturing plant or facility subject to the WARN Act (29 U.S.C. §§ 2101-2109).
+- **WHY:** Failing to provide 60 days' prior notice before ordering a permanent plant shutdown defeats employer summary judgment on appeal and triggers remand for statutory WARN Act damages owed to the displaced unionized workforce.
+- **PROOF:** Graphic Communications International Union, Local 31-N v. Quebecor Printing (USA) Corp., No. 00-2032 (4th Cir. June 4, 2001) (reversing summary judgment for employer after permanent closure of Glen Burnie, Maryland plant without 60-day notice). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-105` — bankruptcy_layoff_eligibility (`PRIMARY`)
+- **DON'T:** DO NOT treat WARN Act severance and statutory damages claims in Chapter 11 restructuring as valid liabilities unless the claimant fits a WARN-protected class.
+- **WHEN:** When evaluating individual or pro se employee proofs of claim for severance pay and damages under 29 U.S.C. §§ 2101-2109 during Chapter 11 bankruptcy.
+- **WHY:** WARN Act remedies are strictly gated by statutory protected-class definitions; claimants who fall outside those protected classes fail to state a claim under Fed.R.Civ.P. 12(b) (made applicable by Fed.R.Bankr.P. 7012), resulting in complaint dismissal and expungement of the bankruptcy proof of claim.
+- **PROOF:** Goodman v. Mr. Goodbuys of New York Corp. (In re Mr. Goodbuys of New York Corp.), 164 B.R. 24 (Bankr. E.D.N.Y. Feb. 18, 1994) (dismissing pro se WARN severance/damages complaint under Rule 12(b) and expunging Proof of Claim No. 833). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-106` — executive_poaching_injunctions (`PRIMARY`)
+- **DON'T:** NEVER onboard a competitor's departing Chief Technology Officer or Executive Vice President before clearing their active employment contract restrictions.
+- **WHEN:** When recruiting C-suite or senior technical executives from a direct industry competitor into a rival product organization.
+- **WHY:** Accepting a rival position in breach of a prior executive employment contract allows the former employer to obtain an immediate preliminary injunction, sidelining the newly hired executive and disrupting leadership and technical roadmaps.
+- **PROOF:** Aspect Software, Inc. v. Barnett, 787 F.Supp.2d 118 (D. Mass. May 27, 2011) (granting preliminary injunction against former EVP and CTO Gary Barnett after he accepted a position with a rival corporation). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-107` — injunction_evidentiary_defense (`PRIMARY`)
+- **DON'T:** DO NOT leave a former employer's verified allegations or supporting affidavits uncontroverted when contesting a preliminary injunction over a senior hire.
+- **WHEN:** When opposing a Federal Rule 52(a)(2) preliminary injunction motion in federal court over an executive's departure to a competitor.
+- **WHY:** Unless the parties' competing versions of events are in sharp dispute such that injunctive relief hinges on credibility determinations, the court may accept well-pleaded complaint allegations and uncontroverted affidavits as true and enter the injunction.
+- **PROOF:** Aspect Software, Inc. v. Barnett, 787 F.Supp.2d 118, 121 (D. Mass. May 27, 2011) (applying Fed.R.Civ.P. 52(a)(2) standard for accepting well-pleaded allegations and uncontroverted affidavits in granting preliminary injunction). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-108` — employee_spinout_antitrust_risk (`PRIMARY`)
+- **DON'T:** NEVER impose restrictive IP licensing agreements on departing technical employees' spinouts to block them from practicing industry manufacturing processes.
+- **WHEN:** When former engineers or researchers form a competing startup in a specialized manufacturing market where the prior employer holds market power.
+- **WHY:** Coercive licensing agreements used to restrain former employees' competing ventures can violate Sherman Act § 1 (unreasonable restraint of trade) and § 2 (attempted monopolization), triggering dismissal of employer counterclaims, declaratory relief, treble damages, and mandatory attorneys' fees.
+- **PROOF:** CVD, Incorporated v. Raytheon Company, 769 F.2d 842 (1st Cir. July 30, 1985) (affirming special jury verdict awarding former Raytheon employees Robert Donadio, Joseph Connolly, and CVD, Inc. treble damages, attorneys' fees, declaratory relief, and dismissing Raytheon's counterclaims). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-109` — noncompete_vs_tradesecret_decoupling (`PRIMARY`)
+- **DON'T:** DO NOT assume winning a preliminary injunction on a post-employment non-compete establishes statutory trade-secret or fiduciary-duty liability.
+- **WHEN:** When suing a departing employee and their new employer for both covenant-not-to-compete breach and statutory trade-secret or fiduciary-duty claims.
+- **WHY:** Courts evaluate contractual non-compete enforcement separately from statutory trade-secret and fiduciary-duty claims; a trial court can grant a non-compete preliminary injunction while simultaneously denying relief under the Illinois Trade Secrets Act (765 ILCS 1065/1 et seq.) and fiduciary-duty counts.
+- **PROOF:** Stenstrom Petroleum Services Group, Inc. v. Mesch, No. 2-07-0504 (Ill. App. Ct. 2d Dist. Sept. 7, 2007) (trial court granted preliminary injunction on covenant not to compete against former employee Robert Mesch and Precision Petroleum Installation, Inc. while denying relief on Trade Secrets Act and fiduciary duty counts). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-110` — spinout_colleague_recruiting (`PRIMARY`)
+- **DON'T:** NEVER allow former employees launching a competing startup to recruit an ex-colleague who signed a post-employment non-competition agreement.
+- **WHEN:** When founders who themselves only signed NDAs leave an employer to form a rival company and seek to hire additional staff from the same employer.
+- **WHY:** Even if the founders lack non-competes, inducing a colleague bound by a non-competition agreement to leave the prior employer exposes both the founders and the new entity to surviving intentional-interference-with-contractual-and-advantageous-relations claims.
+- **PROOF:** Cambridge Internet Solutions, Inc. v. Avicon Group, Mass. Super. Ct. (1999) (C-Bridge sued founders Leary, Peters, and Brown—who signed NDAs—and their startup Avicon for intentional interference after inducing Casgar, who also signed a non-competition agreement, to leave C-Bridge). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-111` — onboarding_strategy_artifact_hygiene (`PRIMARY`)
+- **DON'T:** NEVER use a former employer's written business plan or off-site workshop documents as the template for a competing venture's business plan.
+- **WHEN:** When departing employees bound by Proprietary Information, Invention and Non-Disclosure Agreements establish a competing business.
+- **WHY:** Repurposing internal business plans and off-site workshop materials into a rival startup's founding documents breaches NDAs and grounds claims for trade-secret misappropriation, intentional interference with clients and investors, and state unfair-competition violations.
+- **PROOF:** Cambridge Internet Solutions, Inc. v. Avicon Group, Mass. Super. Ct. (1999) (C-Bridge sued former employees Leary, Peters, Brown, and Avicon for breach of NDA, trade-secret misappropriation, client/investor interference, and G.L. c. 93A over alleged use of C-Bridge's written business plan and off-site workshop documents). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-112` — poached_employee_counterclaims (`PRIMARY`)
+- **DON'T:** DO NOT assume filing an enforcement suit against a poached ex-employee shields the former employer from counterclaims for interfering with their new career.
+- **WHEN:** When an employer litigates against a departing employee who left to join a startup founded by former colleagues.
+- **WHY:** Aggressive litigation or interference around a departing hire's transition can give rise to a viable employee counterclaim for intentional interference with advantageous relations that survives a Rule 12 motion to dismiss.
+- **PROOF:** Cambridge Internet Solutions, Inc. v. Avicon Group, Mass. Super. Ct. (1999) (denying C-Bridge's motion to dismiss Count III of former employee Christopher W. Casgar's counterclaim alleging intentional interference with advantageous relations). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-113` — rehire_noncompete_summary_judgment (`PRIMARY`)
+- **DON'T:** DO NOT expect summary judgment enforcing a non-compete against a departing re-hire merely because their second employment term had a signed agreement.
+- **WHEN:** When a previously employed worker returns for a second employment term governed by confidentiality warnings and a post-employment covenant not to compete.
+- **WHY:** Even with an undisputed second-term employment agreement, summary judgment fails if material factual disputes remain over whether the non-compete is enforceable, whether taken data qualifies as a trade secret, and whether the employer suffered provable harm.
+- **PROOF:** Proctor Group Insurance Agency, Inc. v. Jones, Mass. Super. Ct. (denying plaintiff's summary judgment motion against former two-term employee Michael K. Jones due to material fact issues on non-compete enforceability, trade-secret status, and provable harm). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-114` — employee_interference_pleading_proof (`PRIMARY`)
+- **DON'T:** NEVER seek summary judgment on intentional interference against a former employee without undisputed proof of improper purpose or improper means and provable harm.
+- **WHEN:** When an employer pairs breach-of-contract claims with an intentional-interference count against a former employee over post-departure conduct.
+- **WHY:** Intentional interference with contractual or advantageous relations requires proof of both improper purpose or improper means and provable harm; unresolved factual disputes on either element defeat summary judgment even when an employment contract existed.
+- **PROOF:** Proctor Group Insurance Agency, Inc. v. Jones, Mass. Super. Ct. (denying summary judgment because material factual issues remained on provable harm and whether defendant's actions involved the necessary improper purpose and/or improper means). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ORG-115` — executive_trade_secret_litigation_exposure (`PRIMARY`)
+- **DON'T:** NEVER assume a trade-secret suit against a former executive's rival venture keeps your own trade secrets shielded from the rival's senior employees.
+- **WHEN:** When pursuing misappropriation litigation against a competitor or former executive's company alongside bankruptcy proceedings.
+- **WHY:** To defend itself against a trade-secret misappropriation claim, a competing corporate defendant can obtain court-approved disclosure of the plaintiff's protected trade-secret information to its own high-level employees.
+- **PROOF:** In re Jon S. Wilson (Cook Group, Inc. v. C.R. Bard, Inc.), 149 F.3d 249 (4th Cir. June 26, 1998) (affirming Bankruptcy Court order allowing disclosure of protected trade-secret information to two high-level C.R. Bard employees so Bard could defend against Cook's misappropriation suit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ## Tier A — Empirical Failure Modes & Postmortems (76)
 

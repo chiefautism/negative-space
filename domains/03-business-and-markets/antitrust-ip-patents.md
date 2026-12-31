@@ -1,9 +1,9 @@
-# Antitrust, Patents & Trademarks (`62` constraints)
+# Antitrust, Patents & Trademarks (`104` constraints)
 
 > Pre-filing disclosure destroying patents, genericide, naked licensing & GPL  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (103)
 
 ### `IP-046` — covenant_not_to_sue_fee_survival (`PRIMARY`)
 - **DON'T:** DO NOT assume that executing a stipulation of covenant not to sue and withdrawing patent infringement claims will moot an accused infringer's pending counterclaims for conspiracy to commit fraud or attorney's fees under 35 U.S.C. § 285.
@@ -106,6 +106,258 @@
 - **WHEN:** When a developer sells property parcels while reserving the right of approval over ancillary businesses (such as ski rentals), permits a third-party operator for years, and later revokes permission upon opening its own competing outlet.
 - **WHY:** Even after fifteen years of permitting third-party ski rental operations in its mid-mountain village, a resort developer's revocation of approval under a reserved covenant to capture business for its own newly opened rental store does not violate the antitrust laws, defeating a displaced vendor's antitrust suit.
 - **PROOF:** Christy Sports, LLC v. Deer Valley Resort Co., 555 F.3d 1188 (10th Cir. 2009) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-063` — trademark_licensee_estoppel (`PRIMARY`)
+- **DON'T:** NEVER base a trademark ownership claim on intertwined corporate history once your entity has operated as a licensee of the disputed marks.
+- **WHEN:** When a regional affiliate or spin-off entity licenses service marks (e.g., JOHN C. FLOOD and FLOOD) from a related or successor corporation and later asserts superior title.
+- **WHY:** Under trademark licensee estoppel, a licensee is barred as a matter of law from contesting the licensor's ownership of the licensed marks, defeating ownership counterclaims regardless of prior shared founder or corporate lineage.
+- **PROOF:** John C. Flood of Virginia, Inc. v. John C. Flood, Inc., 642 F.3d 1105 (D.C. Cir. 2011), affirming 700 F. Supp. 2d 90, 98-99 (D.D.C. 2010) (holding Virginia Flood, as licensee of JOHN C. FLOOD and FLOOD, was estopped from challenging 1996 Flood's ownership). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-064` — trademark_injunction_scope (`PRIMARY`)
+- **DON'T:** DO NOT assume a judgment establishing ownership of base marks automatically enjoins a licensee's geographically qualified composite mark.
+- **WHEN:** When enforcing trademark ownership and licensee-estoppel rulings against an entity operating under both the licensed base mark and a geographic variant (e.g., JOHN C. FLOOD OF VIRGINIA).
+- **WHY:** If the judgment resolves rights and estoppel only as to the base and abridged marks without explicitly ruling on the geographically qualified composite name, appellate review requires remanding for clarification rather than enforcing an implied prohibition.
+- **PROOF:** John C. Flood of Virginia, Inc. v. John C. Flood, Inc., 642 F.3d 1105, 1106 (D.C. Cir. 2011) (affirming ownership and licensee estoppel on JOHN C. FLOOD and FLOOD, but remanding for clarification on whether JOHN C. FLOOD OF VIRGINIA was prohibited). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-065` — joint_ip_licensing_antitrust (`PRIMARY`)
+- **DON'T:** NEVER rely on forming a separate corporate IP licensing vehicle to obtain Sherman Act § 1 single-entity immunity for collective licensing.
+- **WHEN:** When separately owned horizontal competitors (such as 32 sports teams) delegate licensing of their individual names, colors, and logos to a jointly formed licensing corporation (such as NFLP).
+- **WHY:** Pooling separately owned intellectual property into a distinct corporate agent does not fuse competing member owners into a single economic entity; their collective authorization of exclusive licenses remains concerted action covered by Sherman Act § 1.
+- **PROOF:** American Needle, Inc. v. National Football League, 560 U.S. 186 (2010) (holding the 32 NFL teams' IP licensing via National Football League Properties constitutes concerted action not categorically immune from Sherman Act § 1). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-066` — ip_pool_revenue_sharing_antitrust (`PRIMARY`)
+- **DON'T:** DO NOT treat equal royalty sharing or charitable disbursement through a joint IP agent as proof of single-entity immunity under Sherman Act § 1.
+- **WHEN:** When a joint IP licensing entity distributes most royalties equally among competing member owners or to charity while members retain the ability to withdraw from the pool.
+- **WHY:** Revenue equalization or charitable payout does not eliminate independent competitive centers of decision-making, especially where members can withdraw; collective voting on exclusive IP licensing still triggers § 1 Rule of Reason review.
+- **PROOF:** American Needle, Inc. v. National Football League, 560 U.S. 186, 187 (2010) (noting NFLP's equal/charitable revenue distribution and teams' ability to withdraw did not exempt the collective exclusive-license vote for Reebok from § 1 Rule of Reason scrutiny). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-067` — exclusive_ip_licensing_transition (`PRIMARY`)
+- **DON'T:** NEVER conflate the antecedent Sherman Act § 1 concerted-action threshold with Rule of Reason legality when defending collective exclusive IP licenses.
+- **WHEN:** When competing IP owners vote through a joint licensing entity to replace long-standing nonexclusive vendor licenses with a single exclusive license.
+- **WHY:** Whether an arrangement is a contract, combination, or conspiracy under § 1 is distinct from and antecedent to whether it unreasonably restrains trade; teams cannot use procompetitive justifications to claim categorical § 1 immunity instead of litigating under the Rule of Reason.
+- **PROOF:** American Needle, Inc. v. National Football League, 560 U.S. 186 (2010) (reversing categorical § 1 exemption after NFLP shifted from 1963-2000 nonexclusive licenses held by vendors like American Needle to an exclusive Reebok license, mandating Rule of Reason analysis). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-068` — trademark_concurrent_use_remedies (`PRIMARY`)
+- **DON'T:** DO NOT assume that proving likelihood of confusion between substantially identical marks guarantees an injunction barring concurrent use across adjacent goods.
+- **WHEN:** When a prior user of a mark on one product line (e.g., shoes since 1941) sues a junior user of a substantially identical mark on related goods (e.g., women's sportswear since 1945).
+- **WHY:** Even after finding likelihood of confusion from substantially identical marks, federal courts can decline to issue an absolute injunction and instead enter a judgment permitting each party to continue using its respective mark on its respective goods.
+- **PROOF:** Avon Shoe Co. v. David Crystal, Inc., 279 F.2d 607, 125 U.S.P.Q. 607 (2d Cir. 1960), as summarized in Haymaker Sports, Inc. v. Turian (C.C.P.A. 1978) (finding likelihood of confusion between HAYMAKERS shoes and HAYMAKER women's sportswear yet permitting continued concurrent use on respective goods). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-069` — trademark_collateral_assignment_cancellation (`PRIMARY`)
+- **DON'T:** NEVER assign a registered trademark to attorney escrowees as collateral security for unpaid legal fees under a net-profits deal without risking registration cancellation.
+- **WHEN:** When a trademark owner settles a fee-collection lawsuit by assigning its registered mark to opposing and defense counsel as "escrowees" for collateral security paired with multi-year net-profit payouts.
+- **WHY:** Encumbering a registered mark through an attorney-escrowee collateral assignment tied to debt collection exposes the registration to third-party cancellation petitions, where even a partial TTAB denial of cancellation can be reversed on appeal.
+- **PROOF:** Haymaker Sports, Inc. v. Turian (C.C.P.A. Aug. 3, 1978), reversing 197 U.S.P.Q. 32 (T.T.A.B. 1977) (reversing TTAB's partial denial of Haymaker Sports' petition to cancel HAYMAKERS after Avon assigned the mark to attorney escrowees Max Block and Eugene Moran as collateral security for unpaid fees). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-070` — bankruptcy_stay_ip_antitrust (`PRIMARY`)
+- **DON'T:** NEVER try to evade a debtor's bankruptcy automatic stay in a copyright or antitrust lawsuit by waiving damages and seeking solely declaratory and injunctive relief.
+- **WHEN:** When competitors or independent service organizations sue a bankrupt OEM or IP licensor (e.g., an OEM controlling ~90% of its aftermarket service market) for copyright and antitrust violations.
+- **WHY:** The Bankruptcy Code's automatic stay under 11 U.S.C. § 362(a) bars claims for declaratory and injunctive relief just as it bars monetary claims, halting non-monetary IP and antitrust litigation unless stay relief is obtained from the bankruptcy court.
+- **PROOF:** Advanced Computer Services of Michigan, Inc. v. MAI Systems Corp., 161 B.R. 771 (E.D. Va. 1993) (holding 11 U.S.C. § 362(a) automatic stay bars copyright and antitrust claims by independent service organizations seeking only declaratory and injunctive relief against debtor MAI). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-071` — bankruptcy_stay_continuing_conduct (`PRIMARY`)
+- **DON'T:** DO NOT assume that post-petition continuation of anticompetitive or copyright-based conduct exempts an IP or antitrust suit from the § 362(a) bankruptcy stay.
+- **WHEN:** When a debtor's challenged copyright licensing or aftermarket service practices began before its bankruptcy filing and continue uninterrupted into the post-petition period.
+- **WHY:** Under 11 U.S.C. § 362(a), lawsuits targeting conduct that commenced pre-petition remain automatically stayed even though the alleged copyright or antitrust violations continue post-petition, preventing plaintiffs from litigating ongoing conduct as purely post-petition claims.
+- **PROOF:** Advanced Computer Services of Michigan, Inc. v. MAI Systems Corp., 161 B.R. 771, 771-72 (E.D. Va. 1993) (concluding § 362(a) bars declaratory and injunctive copyright and antitrust claims based on conduct that commenced pre-petition and continues post-petition). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-072` — state_antitrust_exclusive_territory_licensing (`PRIMARY`)
+- **DON'T:** NEVER assume an exclusive territorial bottling/trademark license bundled with an asset purchase can defeat state antitrust divestiture claims via facial constitutional dismissal.
+- **WHEN:** When a soft-drink bottler acquires distribution assets alongside an exclusive territorial bottling and distribution license (e.g., Dr. Pepper Bottlers License Agreement) and faces state antimerger enforcement under Tex. Bus. & Com. Code § 15.05(d).
+- **WHY:** Sustaining a constitutional special exception to dismiss a state antitrust divestiture suit with prejudice at the pleading stage fails on appellate review, keeping both the asset purchase and the exclusive territorial license exposed to substantive antimerger litigation.
+- **PROOF:** State v. Coca Cola Bottling Co. of the Southwest, 697 S.W.2d 677 (Tex. App. 1985) (reversing trial court's constitutional invalidation of Tex. Bus. & Com. Code § 15.05(d) and dismissal with prejudice of Texas's divestiture suit targeting Dr. Pepper asset acquisition and exclusive San Antonio bottling license). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-073` — antitrust_causation_summary_judgment (`PRIMARY`)
+- **DON'T:** NEVER pursue Sherman Act treble-damages claims blaming competitors or carriers for a startup's failure when operational and technical defects caused the collapse.
+- **WHEN:** When a newly launched broadcaster or enterprise fails and asserts antitrust counterclaims against established carriers or networks without isolating defendant conduct from internal startup non-viability.
+- **WHY:** Even after thousands of pages of depositions and affidavits, speculative antitrust theories fail on summary judgment when the record shows the business never achieved viability due to its own technological limitations and operational startup problems rather than any fault of the defendants.
+- **PROOF:** American Telephone & Telegraph Co. v. Delta Communications Corp., 408 F. Supp. 1075 (S.D. Miss. Feb. 25, 1976) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-074` — healthcare_ppo_exclusion_anticompetitive_effect (`PRIMARY`)
+- **DON'T:** NEVER litigate a PPO membership denial or temporary hospital staff-privilege suspension as an antitrust claim without evidence of market-wide anticompetitive effect.
+- **WHEN:** When an individual physician challenges denial of provider membership in a preferred provider organization (PPO) or physician advocacy group, or a temporary hospital staff-privilege suspension, under federal or state antitrust law.
+- **WHY:** Federal and state antitrust claims require a genuine issue of material fact establishing anticompetitive effect beyond personal exclusion; failing to prove anticompetitive effect resulting from membership denial or temporary suspension entitles the PPO, physician group, and hospital defendants to summary judgment as a matter of law.
+- **PROOF:** Scott D. Levine, M.D. v. Central Florida Medical Affiliates, Inc., 72 F.3d 1538 (11th Cir. Jan. 23, 1996) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-075` — indirect_purchaser_eula_standing (`PRIMARY`)
+- **DON'T:** NEVER assume a post-purchase end-user licensing agreement (EULA) with an upstream software licensor converts an OEM-hardware retail buyer into a direct purchaser for antitrust standing.
+- **WHEN:** When bringing state monopolization damages or restitution claims (e.g., Ind.Code § 24-1-2-2) after buying a computer with preloaded OS software from a third-party retailer.
+- **WHY:** Because the software is licensed to and loaded by the computer manufacturer before retail sale, entering a downstream EULA with the OS vendor does not cure indirect-purchaser status, resulting in Rule 12(b)(6) dismissal affirmed on appeal.
+- **PROOF:** Berghausen v. Microsoft Corp., 765 N.E.2d 592 (Ind. Ct. App. 2002) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-076` — software_bundling_antitrust_injury (`PRIMARY`)
+- **DON'T:** DO NOT plead computer slowdown or degraded software performance by itself as a sufficient "antitrust injury" to sustain an unlawful-bundling claim against dismissal.
+- **WHEN:** When challenging an OS vendor's bundling of an ancillary application (such as an internet browser with Windows 98) on behalf of end-user computer purchasers.
+- **WHY:** Performance degradation on a consumer's machine (e.g., running more slowly due to browser bundling) fails to establish cognizable antitrust injury on the pleadings, causing appellate affirmance of Rule 12(b)(6) dismissal.
+- **PROOF:** Berghausen v. Microsoft Corp., 765 N.E.2d 592 (Ind. Ct. App. 2002) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-077` — state_consumer_antitrust_fallback (`PRIMARY`)
+- **DON'T:** NEVER rely on state deceptive consumer sales statutes or unjust enrichment to salvage an indirect-purchaser monopoly-overcharge and inoperable-software bundling complaint.
+- **WHEN:** When pairing Ind.Code § 24-5-0.5-1 (Indiana Deceptive Consumer Sales Act) and unjust-enrichment restitution counts with indirect-purchaser OS monopolization claims.
+- **WHY:** Courts reject attempts to repackage failed indirect-purchaser pricing and bundling theories over OEM-preloaded inoperable OS copies into consumer-fraud or equitable restitution claims, affirming dismissal on the pleadings.
+- **PROOF:** Berghausen v. Microsoft Corp., 765 N.E.2d 592 (Ind. Ct. App. 2002) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-078` — dual_distribution_territorial_restraints (`PRIMARY`)
+- **DON'T:** NEVER treat a manufacturer's 70% nationwide market share combined with bifurcated dual-distribution territorial policies as sufficient to establish federal or state antitrust liability.
+- **WHEN:** When a manufacturer's company-owned branches stay out of independent distributor territories and distributors may only sell outside their territories if goods first enter their home territory and are placed in stock.
+- **WHY:** Even with ~70% nationwide market share in windmills, conditioning out-of-territory distributor sales on prior home-territory delivery and stocking within a dual-distribution model withstood bench trial and appellate review on all federal and state antitrust counts.
+- **PROOF:** Cowley v. Braden Industries, Inc., 613 F.2d 751 (9th Cir. 1980) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-079` — distributor_litigation_counterclaim_risk (`PRIMARY`)
+- **DON'T:** DO NOT file distributor-termination antitrust and state tort litigation against an upstream manufacturer while leaving unpaid balances outstanding on delivered inventory.
+- **WHEN:** When a former distributor and a downstream retailer bring joint federal/state antitrust and state tort claims against a supplier that previously delivered goods on credit.
+- **WHY:** If the vertical-restraint antitrust and tort claims fail at bench trial, the supplier remains entitled to affirmative judgment—and appellate affirmance—on its counterclaim for amounts due on delivered products.
+- **PROOF:** Cowley v. Braden Industries, Inc., 613 F.2d 751 (9th Cir. 1980) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-080` — aftermarket_warranty_cartridge_tying (`PRIMARY`)
+- **DON'T:** NEVER base a federal or state antitrust tying suit solely on an OEM conditioning free or extended equipment warranties on OEM replacement cartridges when non-warranty service remains available.
+- **WHEN:** When challenging a copier manufacturer's 3-year initial or $200–$500/year extended warranty requirement to use OEM user-replaceable cartridges (~20,000 copies) while time-and-materials service ($155 first half-hour, $120/hr thereafter) and maintenance agreements are offered.
+- **WHY:** Conditioning warranty coverage on using OEM cartridges that house critical limited-life components does not create a triable tying violation under federal or Arkansas law when customers can obtain unbundled service outside the warranty, yielding summary judgment for the OEM.
+- **PROOF:** David Marts, d/b/a Lasertech v. Xerox, Inc., 77 F.3d 1109 (8th Cir. 1996) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-081` — ftaia_extraterritorial_antitrust_bar (`PRIMARY`)
+- **DON'T:** NEVER assert Sherman Act attempted-monopolization claims over cross-border US-foreign telecom or VoIP conduct without pleading statutory exceptions to the Foreign Trade Antitrust Improvements Act (FTAIA).
+- **WHEN:** When a foreign-incorporated or cross-border VoIP provider (e.g., Pvt. Ltd.) challenges alleged monopolization of calls between the United States and a foreign country (e.g., India).
+- **WHY:** Under Rule 12(b)(6), the FTAIA exempts foreign-touching conduct from the applicability of the Sherman Act unless the complaint satisfies FTAIA predicates, stripping federal antitrust coverage at the pleading stage.
+- **PROOF:** TI Investment Services, LLC v. Microsoft Corp. (D.N.J., Wolfson, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-082` — freemium_voip_pstn_market_definition (`PRIMARY`)
+- **DON'T:** DO NOT plead a relevant antitrust market or antitrust injury in VoIP litigation without rigorously delineating free computer-to-computer calls from revenue-generating computer-to-PSTN termination.
+- **WHEN:** When alleging Sherman Act attempted monopolization in VoIP calling between the US and India where PC-to-PC calls are free and provider revenue depends on PSTN-connected calls.
+- **WHY:** Imprecise market boundaries across free PC-to-PC traffic and paid PSTN-interconnected calls fail Rule 12(b)(6) scrutiny, causing the court to hold both relevant market and antitrust injury inadequately pleaded and dismiss for lack of Sherman Act standing.
+- **PROOF:** TI Investment Services, LLC v. Microsoft Corp. (D.N.J., Wolfson, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-083` — investor_standing_conspiracy_pleading (`PRIMARY`)
+- **DON'T:** NEVER assume a related investment entity has co-plaintiff antitrust standing or that conclusory concerted-action allegations will satisfy Sherman Act conspiracy pleading at Rule 12(b)(6).
+- **WHEN:** When an investment LLC (TI Investment Services) joins an operating VoIP provider (World Phone) to plead Sherman Act conspiracy and attempted-monopolization claims.
+- **WHY:** Courts independently screen each plaintiff's antitrust standing—dismissing passive or investment-vehicle co-plaintiffs outright—and dismiss Sherman Act conspiracy counts under Rule 12(b)(6) when concrete conspiracy elements are omitted.
+- **PROOF:** TI Investment Services, LLC v. Microsoft Corp. (D.N.J., Wolfson, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-084` — supplemental_jurisdiction_state_antitrust (`PRIMARY`)
+- **DON'T:** DO NOT rely on federal supplemental jurisdiction to keep state antitrust, unfair competition, or tortious interference claims alive when Sherman Act predicates are vulnerable to 12(b)(6) dismissal.
+- **WHEN:** When pleading New Jersey Antitrust Act and New Jersey common-law unfair competition and tortious interference claims alongside federal Sherman Act counts in federal district court.
+- **WHY:** Once the federal court dismisses the Sherman Act claims on standing, FTAIA, relevant-market, and conspiracy deficiencies under Rule 12(b)(6), it declines supplemental jurisdiction and dismisses all state statutory and common-law counts without reaching the merits.
+- **PROOF:** TI Investment Services, LLC v. Microsoft Corp. (D.N.J., Wolfson, J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-085` — covenant_not_to_sue_mootness (`PRIMARY`)
+- **DON'T:** NEVER assume a post-reexamination covenant not to sue moots 35 U.S.C. § 285 fee claims or fraud-conspiracy counterclaims.
+- **WHEN:** After USPTO reexamination invalidates key asserted patent claims and the patentee executes a stipulation of covenant not to sue to withdraw its infringement suit.
+- **WHY:** While a stipulation of covenant not to sue eliminates the infringement controversy and moots counterclaims for patent invalidity, patent misuse, and inequitable conduct, it does not extinguish plausible counterclaims for 35 U.S.C. § 285 attorney's fees or conspiracy to commit fraud against the plaintiffs and the named inventor.
+- **PROOF:** Tadayon v. DATTCO, Inc. (D. Conn.): after USPTO reexamination invalidated key claims of the Tadayons' wi-fi radiation patent, their Stipulation of Covenant mooted invalidity, misuse, and inequitable conduct counterclaims, but the court held that counterclaims for conspiracy to commit fraud and 35 U.S.C. § 285 attorney's fees survived. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-086` — downstream_enforcement_reexamination_risk (`PRIMARY`)
+- **DON'T:** DO NOT assert an untested patent serially against downstream end-user customers assuming prior non-merits settlements protect your claims.
+- **WHEN:** A patent holder files multiple infringement suits against end-user operators (such as bus companies using onboard wi-fi) whose equipment comes from a common upstream supplier.
+- **WHY:** Implicating an upstream vendor's technology across serial customer lawsuits gives the supplier direct incentive to petition the USPTO for reexamination, invalidating key patent claims and collapsing enforcement leverage even when earlier customer suits settled without merits judgments.
+- **PROOF:** Tadayon v. DATTCO, Inc. (D. Conn.): after the Tadayons sued bus companies like DATTCO over onboard wi-fi and settled most prior suits without merits judgments, equipment supplier Saucon Technologies sought USPTO reexamination, invalidating many key patent claims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-087` — counterclaim_bifurcation_exposure (`PRIMARY`)
+- **DON'T:** NEVER move to bifurcate antitrust and patent misuse counterclaims assuming Phase 1 shields you from § 285 fees or avoids a Phase 2 counterclaims trial.
+- **WHEN:** A patentee sues for infringement, the defendant counterclaims for patent misuse, antitrust violations, unfair competition, and Lanham Act (15 U.S.C. § 1125) violations, and the court bifurcates at the plaintiff's request.
+- **WHY:** The bifurcated Phase 1 bench trial still adjudicates validity, infringement, and defendant's entitlement to exceptional-case attorney's fees under 35 U.S.C. § 285; losing validity and infringement in Phase 1 strips the patent and leaves the plaintiff directly facing a scheduled Phase 2 trial on the antitrust, misuse, and Lanham Act counterclaims.
+- **PROOF:** Torin Corp. v. Philips Industries, Inc., 625 F. Supp. 1077 (S.D. Ohio 1985): at Torin's request the court bifurcated Philips's misuse, antitrust, unfair competition, and Lanham Act counterclaims, tried validity, infringement, and § 285 fees in Phase 1, held Patent No. 3,147,811 invalid and not infringed, and immediately set a conference call to schedule trial on Philips's counterclaims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-088` — third_party_on_sale_bar (`PRIMARY`)
+- **DON'T:** NEVER treat the 35 U.S.C. § 102(b) on-sale bar as limited to the inventor's or patentee's own pre-filing commercial offers.
+- **WHEN:** Filing or asserting patent claims where a third party or accused infringer commercially sold products containing all claimed elements more than one year before the patent's initial filing date.
+- **WHY:** A third party's pre-critical-date commercial sales of devices embodying every element of the claimed invention—including structural features that inherently achieve claimed functional effects like chip clearance and bearing heat dissipation—trigger the 35 U.S.C. § 102(b) on-sale bar and invalidate the patent on summary judgment.
+- **PROOF:** Rock Bit International, Inc. v. Smith International, Inc., 82 F. Supp. 2d 667 (S.D. Tex. 1999): Smith won summary judgment invalidating U.S. Patent No. 5,145,016 under § 102(b) because Smith itself had sold roller cone drill bits containing all claimed elements more than one year before RBI filed its initial application. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-089` — commercial_lease_on_sale_bar (`PRIMARY`)
+- **DON'T:** DO NOT structure a pre-critical-date commercial deployment as a software or network lease expecting to evade the 35 U.S.C. § 102(b) on-sale bar.
+- **WHEN:** An inventor offers to commercially lease a network and software program to a customer (such as a brokerage firm) to practice the patented invention more than one year before filing the patent application.
+- **WHY:** An offer to commercially lease a system and software to practice a claimed invention constitutes a commercial exploitation under 35 U.S.C. § 102(b) just like an outright sale, triggering the on-sale bar and invalidating the resulting patent on summary judgment.
+- **PROOF:** Minton v. National Ass'n of Securities Dealers, Inc., 226 F. Supp. 2d 845 (E.D. Tex. 2002): the court granted summary judgment invalidating U.S. Patent No. 6,014,643 under the § 102(b) on-sale bar because Minton offered to commercially lease a network and software program to a brokerage firm to practice his interactive securities trading invention more than one year before filing. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-090` — on_sale_obviousness_combination (`PRIMARY`)
+- **DON'T:** NEVER assume a pre-critical-date leased system escapes invalidity merely because it omits a claim limitation and avoids strict § 102(b) anticipation.
+- **WHEN:** An inventor commercially offered to lease a network and software program more than one year before the patent filing date and the remaining claim differences are evaluated under Graham v. John Deere obviousness factors.
+- **WHY:** Under a combined 35 U.S.C. §§ 102(b)/103 bar, the inventor's own pre-critical-date leased network and software program enters the prior art; adding that leased system to existing prior art can render the claimed invention obvious and invalid on summary judgment.
+- **PROOF:** Minton v. National Ass'n of Securities Dealers, Inc., 226 F. Supp. 2d 845 (E.D. Tex. 2002): after ordering briefing on the four Graham v. John Deere factual inquiries, the court independently granted summary judgment of invalidity under the § 102(b)/103 bar because Minton's invention was rendered obvious by adding his leased network and software program to the prior art. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-091` — patent_appeal_record_closure (`PRIMARY`)
+- **DON'T:** DO NOT omit any ground of error from your written reasons of appeal or expect to file a reply brief after the Patent Commissioner submits his decision grounds.
+- **WHEN:** An applicant appeals a rejection by the Commissioner of Patents under a statutory judicial-appeal procedure after the Commissioner lays the original papers, evidence, and written grounds of decision before the judge.
+- **WHY:** Once the Commissioner transmits the papers and written grounds touching the points in the reasons of appeal, the case leaves the Office, litigation between appellant and the Office is closed, the statute contemplates no reply brief, and the judge's hearing and decision are strictly confined to the points in the reasons of appeal.
+- **PROOF:** In re Aiken (C.C.D.C., Cranch, J.): when appellant's counsel offered to file a written argument replying to the Commissioner's written grounds of decision on the hearing day, the judge refused to admit it in the appeal or allow it to be filed in the Patent Office. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-092` — anticipation_jmol_sufficiency (`PRIMARY`)
+- **DON'T:** NEVER treat a jury verdict of no anticipation as insulated from appellate reversal when the trial record lacks sufficient evidence refuting anticipation.
+- **WHEN:** A patentee wins a jury verdict of no anticipation and defeats JMOL in district court, and the accused infringer appeals the denial of JMOL on validity to the Federal Circuit.
+- **WHY:** Even after a favorable jury verdict and denial of post-trial JMOL by the district judge, the Federal Circuit conducts an independent sufficiency-of-the-evidence review on validity and will reverse the denial of JMOL outright if insufficient evidence supports the jury's finding of no anticipation.
+- **PROOF:** ORION IP, LLC v. Hyundai Motor America, 605 F.3d 967 (Fed. Cir. 2010): the Federal Circuit reversed the Eastern District of Texas's denial of JMOL on validity for U.S. Patent No. 5,367,627 because there was insufficient evidence to support the jury's verdict of no anticipation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-093` — inequitable_conduct_appellate_standard (`PRIMARY`)
+- **DON'T:** DO NOT assume that winning Federal Circuit JMOL invalidating a patent for anticipation will overturn an adverse inequitable conduct ruling.
+- **WHEN:** An accused infringer appeals both a denial of JMOL on patent validity (anticipation) and a district court bench ruling of no unenforceability due to inequitable conduct.
+- **WHY:** Anticipation JMOL turns on whether sufficient evidence supports the jury's validity verdict, whereas inequitable conduct is committed to the district court's equitable discretion; the Federal Circuit can reverse JMOL to invalidate the patent while simultaneously affirming no inequitable conduct under abuse-of-discretion review.
+- **PROOF:** ORION IP, LLC v. Hyundai Motor America, 605 F.3d 967 (Fed. Cir. 2010): while reversing denial of JMOL on validity for insufficient evidence of no anticipation, the Federal Circuit affirmed the district court's ruling of no unenforceability for inequitable conduct because the district court did not abuse its discretion. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-094` — prior_use_pleading_evidence (`PRIMARY`)
+- **DON'T:** NEVER assume unpleaded product catalogues omitted from a defendant's answer are excluded from proving prior domestic manufacture and on-sale invalidity.
+- **WHEN:** A patent infringement defendant omits specific catalogues from its answer but properly pleads prior knowledge and use by others, then offers those catalogues at trial.
+- **WHY:** Although unpleaded catalogues cannot be treated as statutory "prior publications" that anticipate the invention of themselves, courts properly admit them into evidence to corroborate properly pleaded allegations of prior domestic knowledge, manufacture, and on-sale status before the plaintiff's invention.
+- **PROOF:** Forschner v. Baumgarten (C.C., Wheeler, J., Patent No. 214,643): over plaintiff's objection that catalogues were not set up in the answer, the court admitted them to prove properly pleaded prior knowledge and use showing metallic scale-pans on branching bows were made and on sale in the U.S. prior to plaintiff's invention. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-095` — patent_prosecution_prior_art_disclosure (`PRIMARY`)
+- **DON'T:** NEVER omit closely analogous prior art patents from an original utility patent application when relying on broad independent claims for future enforcement.
+- **WHEN:** Drafting and prosecuting utility patent specifications whose core independent claims (such as claims 1 and 2) cover mechanical or thermal-efficiency improvements.
+- **WHY:** Uncited prior art is never weighed during initial examination, leaving the issued patent exposed on appeal when an appellate court compares the core claims directly against the omitted references and invalidates the patent for anticipation and lack of invention, forcing a belated reissue filing.
+- **PROOF:** Chapman Dehydrater Co. v. Crenshaw, 65 F.2d 69, 71 (1933), recounted in Chapman Dehydrater Co. v. Knipschild (invalidating Puccinelli Patent No. 1,464,338 over uncited Grosvenor No. 1,138,751 and Hoeveler No. 276,405). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-096` — patent_litigation_appellate_risk (`PRIMARY`)
+- **DON'T:** DO NOT appeal a district court noninfringement dismissal on a patent whose validity the trial judge explicitly doubted without confirming claims survive uncited prior art.
+- **WHEN:** Losing on noninfringement before a trial court that openly expressed doubts about invention and only resolved those doubts in favor of validity because it found no infringement.
+- **WHY:** Taking an appeal reopens the entire judgment to appellate scrutiny where the reviewing court will not defer to the trial judge's courtesy validity resolution, instead comparing the claims directly against prior art not referenced in the application and invalidating the patent outright rather than merely affirming noninfringement.
+- **PROOF:** Chapman Dehydrater Co. v. Knipschild (citing unappealed Equity No. 300 noninfringement ruling vs. appealed Equity No. 3216-S in Chapman Dehydrater Co. v. Crenshaw, 65 F.2d 69, 71, which invalidated Patent No. 1,464,338). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-097` — patent_reissue_injunction_standards (`PRIMARY`)
+- **DON'T:** NEVER enjoin a patentee from prosecuting PTO reissue applications during parallel infringement litigation unless formal equitable injunction standards are satisfied.
+- **WHEN:** A patentee facing prior-art invalidity defenses and counterclaims in district court moves to stay the lawsuit while concurrently filing PTO reissue applications on asserted patents.
+- **WHY:** District courts lack plenary power to block administrative reissue prosecution merely to keep disputes in court; an order restraining the patentee from pursuing reissue before the PTO will be reversed on appeal whenever the moving party fails to satisfy the strict legal standards governing injunctions.
+- **PROOF:** The Singer Company v. P. R. Mallory & Co., Inc., 671 F.2d 232 (7th Cir. 1982) (reversing district court order enjoining Singer from prosecuting reissue applications for U.S. Patent Nos. 3,395,585 and 4,001,529). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-098` — patent_office_stay_authority (`PRIMARY`)
+- **DON'T:** DO NOT order the Patent Office to stay pending reissue proceedings without independently satisfying the governing standards for injunctive relief against the agency.
+- **WHEN:** Parallel patent infringement litigation and PTO reissue examination proceed simultaneously over overlapping prior-art validity challenges.
+- **WHY:** A federal trial court cannot halt executive-agency examination of reissue applications by fiat; any judicial stay directed at the Patent Office fails on appellate review unless the record establishes every prerequisite required for issuing an injunction against the Patent Office itself.
+- **PROOF:** The Singer Company v. P. R. Mallory & Co., Inc., 671 F.2d 232 (7th Cir. 1982) (reversing order directing the PTO to stay reissue proceedings because injunction standards were not met as to the Patent Office). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-099` — hatch_waxman_anda_willfulness (`PRIMARY`)
+- **DON'T:** NEVER predicate a willful infringement finding or attorney's fee award solely on a generic manufacturer's filing of an ANDA under 35 U.S.C. § 271(e)(2).
+- **WHEN:** Litigating Hatch-Waxman patent infringement after a generic drugmaker submits an Abbreviated New Drug Application (ANDA) for a patented drug product.
+- **WHY:** Even when the accused ANDA product infringes valid patents under 35 U.S.C. § 271(e)(2), the mere act of filing an ANDA is a statutory trigger for pre-market litigation that cannot legally constitute willful infringement compensable by attorney's fees, causing any willfulness award resting on the filing alone to be reversed.
+- **PROOF:** Glaxo Group Ltd. v. Apotex, Inc., 376 F.3d 1339 (Fed. Cir. 2004) (reversing N.D. Ill., 268 F.Supp.2d 1013 willfulness ruling despite affirming § 271(e)(2) infringement and validity of U.S. Patent Nos. 4,562,181 and 4,820,833). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-100` — patent_enforcement_customer_suits (`PRIMARY`)
+- **DON'T:** DO NOT sue an isolated downstream equipment buyer expecting an under-resourced defense when the upstream machine manufacturer can step in to control the case.
+- **WHEN:** Asserting a mechanical component patent (such as stone-cutting machine chisels) against a single end-user operating an accused machine purchased from a commercial manufacturer.
+- **WHY:** The upstream manufacturer can stipulate to fund and direct the customer's defense, deploying full prior-art invalidation evidence in the customer's forum and obtaining a binding judgment holding the asserted patent invalid as anticipated by prior art.
+- **PROOF:** Imperial Stone Cutters, Inc. v. Schwartz, 370 F.2d 425 (8th Cir. 1966) (manufacturer Park Tool Co. stipulated to bear expense and control defense for buyer Herman Schwartz, invalidating Entz Patent No. 2,762,359 as anticipated). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-101` — patent_clearance_small_batch_sales (`PRIMARY`)
+- **DON'T:** DO NOT ship even two commercial units of an un-cleared product option before discontinuing it and introducing a non-infringing design-around.
+- **WHEN:** Commercializing optional hardware modules for automated assembly equipment ahead of completing patent clearance or engineering a non-infringing successor.
+- **WHY:** Rapidly discontinuing the early option after minimal sales does not extinguish infringement liability for the shipped units; years later the patentee can sue on both the legacy option and the redesigned successor, forcing the manufacturer to concede infringement on the legacy units at trial while defending the design-around.
+- **PROOF:** Aguayo v. Universal Instruments Corp., 356 F.Supp.2d 699 (S.D. Tex. 2005) (Universal sold only two CVS+ units before discontinuing it in 1996 and launching PSV in 1997, yet could not dispute CVS+ infringement of Patent No. 5,283,943 at trial). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-102` — patent_subject_matter_trial_arrest (`PRIMARY`)
+- **DON'T:** DO NOT assume that presenting infringement testimony to a jury shields a patent from immediate mid-trial invalidation on the face of the specification.
+- **WHEN:** Trying a patent infringement action at law before a jury where statutory subject-matter patentability appears doubtful from the patent specification itself.
+- **WHY:** A trial court can arrest the evidentiary hearing mid-trial, withdraw factual issues from the jury, direct counsel to argue patentability purely as a question of law arising on the face of the specification, and declare the patent void before the defense even puts on its case.
+- **PROOF:** Morton v. New York Eye Infirmary (Shipman, D.J., arresting jury trial after infringement testimony started, ordering legal argument on the specification alone, and declaring the patent void). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-103` — patent_specification_form_over_substance (`PRIMARY`)
+- **DON'T:** NEVER rely on artful or technical specification phraseology to bring unpatentable subject matter within statutory patent eligibility.
+- **WHEN:** Drafting or defending patent specifications whose underlying discovery sits outside statutory categories of art, machine, manufacture, or composition of matter.
+- **WHY:** Courts treat subject-matter eligibility strictly as a question of substance rather than form, deliberately stripping away the specification's phrasing to evaluate the alleged invention nakedly against the statute and voiding the patent regardless of drafting skill.
+- **PROOF:** Morton v. New York Eye Infirmary (holding patentability is "one of substance and not of form" and discarding specification phraseology to inspect the naked subject matter before voiding the patent). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `IP-104` — patent_statutory_public_use_onsale_bar (`PRIMARY`)
+- **DON'T:** NEVER assume an inventor holds common-law exclusivity or file a patent application after placing the invention in public use or on sale with the inventor's consent.
+- **WHEN:** Disclosing, commercially using, or selling an art, machine, manufacture, or composition of matter prior to submitting a patent application.
+- **WHY:** An inventor has zero exclusive rights at common law; patent exclusivity exists solely by statutory grant, which explicitly disqualifies any discovery known or used by others beforehand or already in public use or on sale with the inventor's consent or allowance at the time of application.
+- **PROOF:** Morton v. New York Eye Infirmary (explaining absence of common-law exclusive rights and statutory Patent Act bar on inventions in public use or on sale with inventor's consent at application). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `IP-001` — antitrust_inference (`ENCYC`)
 - **DON'T:** NEVER treat simultaneous, nearly identical price increases across undifferentiated commodities following a natural disaster or demand surge as automatic proof of price fixing.

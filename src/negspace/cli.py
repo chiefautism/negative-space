@@ -212,6 +212,16 @@ def cmd_domains(args) -> None:
         print(f"{p:30s} {dom:42s} {cnt:4d}")
 
 
+def cmd_export(args) -> None:
+    docs = _filter(load_constraints(), args.pillar, args.domain, args.tier, args.primary_only)
+    payload = "\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + "\n"
+    if args.out:
+        Path(args.out).write_text(payload, encoding="utf-8")
+        print(f"Exported {len(docs):,} constraints to {args.out}")
+    else:
+        sys.stdout.write(payload)
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="negspace", description="Query negative-space constraints or run an adversarial Constraint Cage.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -268,6 +278,14 @@ def main(argv: list[str] | None = None) -> None:
     p_d.add_argument("--pillar", action="append")
     p_d.add_argument("--primary-only", action="store_true")
     p_d.set_defaults(fn=cmd_domains)
+
+    p_e = sub.add_parser("export", help="Export filtered JSONL slice (e.g. --primary-only)")
+    p_e.add_argument("--pillar", action="append")
+    p_e.add_argument("--domain", action="append")
+    p_e.add_argument("--tier", choices=["S", "A", "B"])
+    p_e.add_argument("--primary-only", action="store_true")
+    p_e.add_argument("--out", help="Output .jsonl path (stdout if omitted)")
+    p_e.set_defaults(fn=cmd_export)
 
     args = ap.parse_args(argv)
     args.fn(args)

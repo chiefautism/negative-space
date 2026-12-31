@@ -1,9 +1,9 @@
-# Compilers, UB & Formal Verification (`179` constraints)
+# Compilers, UB & Formal Verification (`235` constraints)
 
 > Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (145)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (147)
 
 ### `COMP-006` — compiler_backend_testing (`PRIMARY`)
 - **DON'T:** Do NOT rely on generic end-to-end fuzzing or unconstrained IR mutations to test compiler backend code generation and instruction selection.
@@ -695,6 +695,18 @@
 - **WHY:** A `VaList` references stack slots and caller-argument save areas tied to the active variadic call frame; if the compiler fails to synthesize an internal lifetime bounding `VaList<'_>` to that function call, the `VaList` can escape via return values or closures and cause dangling stack-frame UB.
 - **PROOF:** rust-lang/rust#44930 (RFC 2137 requirement that the compiler internally determine `VaList<'_>` lifetime so it cannot outlive its creating variadic function) ([source](https://github.com/rust-lang/rust/issues/44930))
 
+### `COMP-215` — kernel_projection_soundness (`PRIMARY`)
+- **DON'T:** DO NOT treat Lean 4 checked kernel declarations (addDecl) as sound if they contain raw metaprogrammed Expr.proj nodes
+- **WHEN:** When constructing or auditing Lean 4 kernel Expr ASTs via metaprogramming (mkProj) and submitting them through the checked addDecl path.
+- **WHY:** The Lean 4 kernel accepts a checked inductive declaration containing an Expr.proj whose structure name (C) does not match the projected value's type (W), which combined with hash/approxDepth-colliding expressions permits an axiom-free proof of False without sorry, unsafeCast, FFI, or skipKernelTC.
+- **PROOF:** leanprover/lean4#14576: Metaprogrammed Bug.lean submits an inductive declaration E via checked addDecl using mkProj ``C 0 (mkProj ``C 0 w) on w : W and proves False with zero axioms. ([source](https://github.com/leanprover/lean4/issues/14576))
+
+### `COMP-220` — runtime_io_buffer_overflow (`PRIMARY`)
+- **DON'T:** DO NOT pass untrusted or near-SIZE_MAX USize counts directly to IO.FS.Handle.read in Lean 4
+- **WHEN:** When reading from an IO.FS.Handle in Lean 4 with a USize byte count close to USize.size - 1 (e.g., (0 : USize) - 1 on 64-bit).
+- **WHY:** An integer overflow in the C runtime function lean_io_prim_handle_read computes a tiny heap allocation while forwarding the original huge count to fread, triggering a heap buffer overflow and crashing the process with bad address (error code 14).
+- **PROOF:** leanprover/lean4#13388: Calling 'h.read ((0 : USize) - 1)' on Lean 4.31.0-nightly-2026-04-13 triggers Valgrind memcheck errors and crashes with 'uncaught exception: bad address (error code: 14)'. ([source](https://github.com/leanprover/lean4/issues/13388))
+
 ### `COMP-001` — algorithms_and_invariants (`ENCYC`)
 - **DON'T:** NEVER execute binary search on an unsorted array.
 - **WHEN:** Searching an array of n elements via midpoint comparison and half-interval elimination prior to sorting.
@@ -875,7 +887,7 @@
 - **WHY:** Unlike implementation-defined behavior (which defers to ABI/platform docs), UB imposes zero requirements on the language implementation, legally permitting arbitrary miscompilation or "nasal demons" across compilers, flags, or runs.
 - **PROOF:** C specification Undefined Behavior ("nasal demons", comp.std.c) contrasted with unspecified behavior and ABI/translator-governed implementation-defined behavior. ([source](https://en.wikipedia.org/wiki/Undefined_behavior))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (88)
 
 ### `COMP-064` — language_design (`PRIMARY`)
 - **DON'T:** Do not design or demand C++ to abolish all undefined behavior, implementation-defined behavior, and portability differences to emulate one fixed virtual machine (e.g., 32-bit x86 Linux) forever.
@@ -1032,6 +1044,330 @@
 - **WHEN:** Resolving associated types (`<T as Trait>::AssocType`) and unevaluated const generics (`[T; {1+1}]`) in a compiler type checker.
 - **WHY:** Eager normalization forces enclosing definitions to evaluate type-level constants they contain immediately, triggering cyclic dependency errors between a constant and its parent item—so severe that a one-line fix for #43408 breaks `libcore` compilation—whereas deferring normalization until type unification or miri/codegen layout avoids the cycle.
 - **PROOF:** rust-lang/rust#60471 and #72219 (eager constant normalization cycle breaking `libcore` when attempting to fix #43408) ([source](https://github.com/rust-lang/rust/issues/60471))
+
+### `COMP-180` — type_system_generics (`PRIMARY`)
+- **DON'T:** NEVER write generic Go functions expecting duck-typed operations (like arithmetic or ordering) on an unconstrained [T any] type parameter.
+- **WHEN:** Authoring or type-checking generic functions and parameterized types using Go type parameters.
+- **WHY:** Unlike C++ templates that delay operation checks until monomorphized instantiation, Go enforces explicit interface type constraints (including lists of predeclared types) up front, rejecting any operation not explicitly permitted by the parameter's constraint.
+- **PROOF:** golang/go#43651 ("spec: add generic programming using type parameters") specifies that generic functions may only use operations permitted by their interface type constraints, with 'any' permitting arbitrary types. ([source](https://github.com/golang/go/issues/43651))
+
+### `COMP-181` — error_handling_control_flow (`PRIMARY`)
+- **DON'T:** NEVER introduce a try()-style error-propagation builtin that implicitly returns zero values from the enclosing function and delegates error wrapping to defer.
+- **WHEN:** Designing error-handling syntax extensions for languages with multi-value returns and explicit error values.
+- **WHY:** A try() builtin hides early-return control flow inside expressions, restricts usage strictly to functions whose final return parameter is error, forces preceding return values to zero values, and pushes error augmentation into disconnected defer blocks.
+- **PROOF:** golang/go#32437 ("Proposal: A built-in Go error check function, try"), closed in issuecomment-512035919 after community design review. ([source](https://github.com/golang/go/issues/32437))
+
+### `COMP-182` — generic_stdlib_equality (`PRIMARY`)
+- **DON'T:** DO NOT use slices.Equal[T comparable] to compare slices that may contain floating-point NaNs when identical NaN positions should count as equal.
+- **WHEN:** Comparing two []float32 or []float64 slices using Go's generic slices.Equal function.
+- **WHY:** slices.Equal compares elements sequentially with the built-in == operator under the comparable constraint; because IEEE-754 NaN != NaN, any matching NaN pair causes Equal to short-circuit and return false, requiring slices.EqualFunc with custom NaN handling instead.
+- **PROOF:** golang/go#45955 ("slices: new package to provide generic slice functions") explicitly documents on Equal[T comparable] that "Floating point NaNs are not considered equal." ([source](https://github.com/golang/go/issues/45955))
+
+### `COMP-183` — build_system_portability (`PRIMARY`)
+- **DON'T:** DO NOT permit unrestricted Unicode characters in compiler import paths, module paths, or source file names without cross-platform filesystem normalization checks.
+- **WHEN:** Designing compiler package discovery, module resolution, or source file naming rules targeting multiple operating systems.
+- **WHY:** Case-insensitive filesystems and OS-specific Unicode path handling introduce subtle cross-platform resolution and collision bugs, breaking the guarantee that modules work identically across all supported systems.
+- **PROOF:** golang/go#59968 (citing golang/go#45549 on Unicode in import paths, module paths, and file names across case-insensitive filesystems). ([source](https://github.com/golang/go/issues/59968))
+
+### `COMP-184` — compiler_frontend_tooling (`PRIMARY`)
+- **DON'T:** NEVER gate breaking language semantics (such as loop-variable scoping or build-tag parsing) behind an alternate source file extension.
+- **WHEN:** Migrating a language toolchain across incompatible semantic changes in existing compilers, build tools, and editor integrations.
+- **WHY:** Build systems (go/build GoFiles lists), compiler drivers (go tool compile), and editor plugins hardcode the .go suffix, while older toolchains silently ignore unrecognized extensions—causing fractured builds, silent file omission, and broken IDE support.
+- **PROOF:** golang/go#59968 ("cmd/go: add .ʕ◔ϖ◔ʔ as an alternate spelling of .go in file names"), illustrating suffix-based semantic splits for #57001 and #56010. ([source](https://github.com/golang/go/issues/59968))
+
+### `COMP-185` — build_system_reproducibility (`PRIMARY`)
+- **DON'T:** NEVER allow go build or go install to execute arbitrary user code or code generators during compilation to embed static assets.
+- **WHEN:** Designing build-time asset embedding or preprocessing pipelines in Go toolchains (cmd/go).
+- **WHY:** Running arbitrary code during go build or go install violates Go's compilation safety policy; conversely, checking in go:generate-produced *.go asset wrappers bloats Git history with larger duplicate copies, whereas omitting them breaks go install and forces custom Makefiles.
+- **PROOF:** golang/go#35950 ("cmd/go: support embedding static assets (files) in binaries") affirms "No code execution at compilation time; that is a long-standing Go policy" and details go:generate Git-history bloat vs go install breakage. ([source](https://github.com/golang/go/issues/35950))
+
+### `COMP-186` — type_system_dispatch (`PRIMARY`)
+- **DON'T:** NEVER design Go generic libraries, stream pipelines, or fluent DSLs that require declaring new type parameters on receiver methods.
+- **WHEN:** Architecting polymorphic APIs in Go (such as stream Map[OUT], test assertions, or mocking builders) on generic receiver types.
+- **WHY:** Go's type-parameter specification forbids parameterized methods (allowing type parameters only on functions and types), and technical challenges leave generic methods at an impasse—causing chained generic methods like stream[IN].Map[OUT] to be rejected at compile time.
+- **PROOF:** golang/go#49085 ("spec: allow type parameters in methods"), citing #43651 (#no-parameterized-methods), issuecomment-2316352221, and the Go FAQ ("We do not anticipate that Go will ever add generic methods"). ([source](https://github.com/golang/go/issues/49085))
+
+### `COMP-187` — type_system_addressability (`PRIMARY`)
+- **DON'T:** NEVER allow taking the address of an untyped constant literal (such as &3) in Go-like expression semantics.
+- **WHEN:** Extending address-of (&) rules beyond addressable lvalues and typed composite literals (&S{}) to scalar constant expressions.
+- **WHY:** Unlike composite literals that carry an explicit type S, an untyped constant like 3 has no concrete runtime type, leaving storage allocation size, memory representation, and pointer type (*int vs *int64 vs *float64) ambiguous without an explicit type.
+- **PROOF:** golang/go#45624 ("spec: expression to create pointer to simple types") states &3 fails because "3 does not have a type, so that just won't work" (contrasted with typed &S{} or new(int, 3)). ([source](https://github.com/golang/go/issues/45624))
+
+### `COMP-188` — garbage_collection_runtime (`PRIMARY`)
+- **DON'T:** NEVER implement parallel tri-color GC marking as an unclustered, memory-oblivious pointer graph flood on modern multi-core or NUMA systems.
+- **WHEN:** Scaling tracing garbage collection where CPU clock speeds outpace DRAM latency and multiple cores contend on shared memory buses.
+- **WHY:** Processing heap edges without spatial, temporal, or NUMA topology awareness causes random jumps across distant memory pages and repeated accesses spread across the GC cycle; in Go's runtime, 85% of GC time goes to the scan loop and >35% of scan-loop cycles stall solely on memory accesses.
+- **PROOF:** golang/go#73581 ("runtime: green tea garbage collector") measures 85% average GC time spent in the scan loop and >35% of scan-loop CPU cycles stalled solely on memory accesses. ([source](https://github.com/golang/go/issues/73581))
+
+### `COMP-189` — coverage_guided_fuzzing (`PRIMARY`)
+- **DON'T:** NEVER ship or enable a -keepfuzzing (continue-past-first-crash) flag in a coverage-guided fuzzer before implementing crash deduplication.
+- **WHEN:** Designing or operating an automated mutating fuzzer (such as Go's testing.F FuzzFoo engine) over long runs.
+- **WHY:** Without crash deduplication across distinct mutated inputs, a single underlying bug hit by slightly different mutations repeatedly emits duplicate crash reports, drowning unique defects in noise.
+- **PROOF:** golang/go#44551 ("testing: add fuzz test support") explicitly lists deduplication of similar crashes caused by different mutations as a prerequisite to implementing -keepfuzzing ("to reduce noise"). ([source](https://github.com/golang/go/issues/44551))
+
+### `COMP-190` — coverage_guided_fuzzing (`PRIMARY`)
+- **DON'T:** DO NOT rely on Go 1.18's initial testing.F fuzzing engine for -race/-msan sanitized runs, struct parameters, or Go 1 backward-compatibility stability.
+- **WHEN:** Writing Go fuzz targets (FuzzFoo) in Go 1.18 or depending on testing.F APIs and sanitizers.
+- **WHY:** Go 1.18 shipped fuzzing as an experimental feature excluded from the Go 1 compatibility promise, explicitly omitting -race and -msan support, custom dictionaries, per-package coverage scoping, and structured/non-primitive fuzz parameters.
+- **PROOF:** golang/go#44551 ("testing: add fuzz test support") marks Go 1.18 fuzzing as experimental outside the Go 1 compatibility promise and lists -race/-msan, dictionaries, and struct/non-primitive fuzzing as omitted. ([source](https://github.com/golang/go/issues/44551))
+
+### `COMP-191` — lexical_scoping_concurrency (`PRIMARY`)
+- **DON'T:** NEVER capture a for-loop variable declared with := inside a goroutine or deferred closure (such as t.Parallel) in modules targeting pre-fix Go versions without per-iteration shadowing (v := v).
+- **WHEN:** Writing concurrent closures or parallel subtests inside for/range loops under Go module versions using one-instance-per-loop scoping.
+- **WHY:** One-instance-per-loop allocation binds every closure to the same variable address; by the time deferred closures or t.Parallel subtests run after the loop finishes, every invocation reads only the final iteration's value—silently masking earlier failing inputs.
+- **PROOF:** golang/go#60078 ("spec: less error-prone loop variable scoping") demonstrates TestAllEvenBuggy over testCases {1, 2, 4, 6} silently passing because every parallel closure reads the final value 6. ([source](https://github.com/golang/go/issues/60078))
+
+### `COMP-192` — syntax_and_lexer_design (`PRIMARY`)
+- **DON'T:** DO NOT repurpose unescaped '$' or '{}' characters as string interpolation triggers inside Go double-quoted string literals.
+- **WHEN:** When designing string interpolation syntax for an existing language under strict Go 1 source-level backward compatibility.
+- **WHY:** Valid existing Go programs already use literal '$' and '{}' sequences inside standard string literals, so reinterpreting them as interpolation delimiters breaks backward compatibility and silently alters existing string values.
+- **PROOF:** golang/go#34174 (proposal: Go 2: string interpolation) ([source](https://github.com/golang/go/issues/34174))
+
+### `COMP-193` — type_system_and_qualifiers (`PRIMARY`)
+- **DON'T:** DO NOT overload Go's compile-time 'const' keyword to represent runtime immutable type qualifiers.
+- **WHEN:** When adding immutable type qualifiers to Go's type system while preserving existing Go 1.x constant semantics.
+- **WHY:** Overloading 'const' conflates compile-time constants with runtime read-only type qualifiers, creating semantic ambiguity and syntactic friction identified as a major flaw requiring redesign in golang/go#27975.
+- **PROOF:** golang/go#27975 (proposal: spec: immutable type qualifier, Oct 7 revision update) ([source](https://github.com/golang/go/issues/27975))
+
+### `COMP-194` — type_system_and_qualifiers (`PRIMARY`)
+- **DON'T:** DO NOT design Go immutability qualifiers with viral 'const'-poisoning semantics across function and interface signatures.
+- **WHEN:** When introducing immutability into a Go 1.x-compatible type system where existing packages lack immutability annotations.
+- **WHY:** Viral 'const'-poisoning forces cascading qualifier annotations and verbosity across callers and interfaces, making adoption impractical and motivating a second-revision redesign in golang/go#27975.
+- **PROOF:** golang/go#27975 (proposal: spec: immutable type qualifier, Oct 7 revision update) ([source](https://github.com/golang/go/issues/27975))
+
+### `COMP-195` — concurrency_and_shared_state (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on defensive manual copying and prose comments to enforce immutability across concurrent Go APIs.
+- **WHEN:** When sharing mutable composite data structures across goroutines in Go 1.x without language-level immutable type qualifiers.
+- **WHY:** Manual copying degrades runtime performance and code readability while leaving author intent ambiguous and documentation misleading, so mutable shared state bugs remain hard to identify and fix in concurrent code.
+- **PROOF:** golang/go#27975 (proposal: spec: immutable type qualifier, Introduction) ([source](https://github.com/golang/go/issues/27975))
+
+### `COMP-196` — integer_semantics_and_overflow (`PRIMARY`)
+- **DON'T:** DO NOT allow unsigned constants on the scale of math.MaxUint64 to be automatically promoted into Go's signed 'int' type.
+- **WHEN:** When evaluating expressions or untyped large constants in Go where the target or default integer type is platform-sized signed 'int'.
+- **WHY:** Because Go's 'int' is fixed to 32 or 64 signed bits, promoting values like math.MaxUint64 exceeds the maximum signed 'int' range and triggers overflow rather than preserving the constant's magnitude.
+- **PROOF:** golang/go#19623 (proposal: spec: change int to be arbitrary precision) ([source](https://github.com/golang/go/issues/19623))
+
+### `COMP-197` — memory_model_and_addressing (`PRIMARY`)
+- **DON'T:** DO NOT assume a Go '[]byte' slice can allocate or address more than half of the virtual address space on 32-bit targets.
+- **WHEN:** When sizing large byte buffers or slices in Go programs compiled for 32-bit architectures.
+- **WHY:** Go's 'len' and slice indices use the signed platform-sized 'int' type, which on 32-bit machines caps the maximum slice length at 2^31 - 1 and restricts any single '[]byte' slice to half the address space.
+- **PROOF:** golang/go#19623 (proposal: spec: change int to be arbitrary precision) ([source](https://github.com/golang/go/issues/19623))
+
+### `COMP-198` — integer_semantics_and_overflow (`PRIMARY`)
+- **DON'T:** DO NOT use Go's default 'int' type for large-magnitude arithmetic while assuming overflow will trap instead of wrapping.
+- **WHEN:** When writing arithmetic over platform-sized 'int' values in Go without explicit bounds checks or arbitrary-precision integers.
+- **WHY:** Go's 'int' is 32 or 64 bits and overflows silently without a runtime error, corrupting calculations even though developers who intentionally want wraparound semantics use explicitly sized integer types.
+- **PROOF:** golang/go#19623 (proposal: spec: change int to be arbitrary precision) ([source](https://github.com/golang/go/issues/19623))
+
+### `COMP-199` — type_conversions_and_truncation (`PRIMARY`)
+- **DON'T:** DO NOT convert potentially large integer values into Go's 'int' type without explicit range validation prior to conversion.
+- **WHEN:** When converting wider or unsigned integer types into Go's platform-sized 'int' across 32-bit and 64-bit targets.
+- **WHY:** Go integer conversions into fixed-width 32-bit or 64-bit 'int' do not trap on out-of-range inputs, causing upper bits to be discarded and information to be lost silently during conversion.
+- **PROOF:** golang/go#19623 (proposal: spec: change int to be arbitrary precision) ([source](https://github.com/golang/go/issues/19623))
+
+### `COMP-200` — compiler_directives_and_build_tooling (`PRIMARY`)
+- **DON'T:** DO NOT emit or expect '//go:embed' directives to work in a Go source file without an explicit 'import "embed"' (or 'import _ "embed"').
+- **WHEN:** When using '//go:embed' in Go 1.16+ to initialize a 'string' or '[]byte' variable directly without referencing 'embed.FS'.
+- **WHY:** The Go toolchain and tooling such as 'goimports' and 'gopls' use the '"embed"' import as the required signal flagging a file for '//go:embed' processing; without it, embedded file directives are not processed.
+- **PROOF:** golang/go#41191 (embed, cmd/go: add support for embedded files) ([source](https://github.com/golang/go/issues/41191))
+
+### `COMP-201` — compiler_directives_and_build_tooling (`PRIMARY`)
+- **DON'T:** DO NOT use glob patterns or directory-matching paths in a '//go:embed' directive that initializes a plain 'string' or '[]byte' variable.
+- **WHEN:** When using the direct-bytes '//go:embed' form in Go 1.16+ to embed assets into a 'string' or '[]byte' rather than a filesystem type.
+- **WHY:** Direct initialization of a 'string' or '[]byte' via '//go:embed' is restricted to naming a single file with no glob patterns or directory matching allowed, because multi-file sets require the filesystem interface design.
+- **PROOF:** golang/go#41191 (embed, cmd/go: add support for embedded files) ([source](https://github.com/golang/go/issues/41191))
+
+### `COMP-202` — clang_tidy_header_analysis_latency (`PRIMARY`)
+- **DON'T:** DO NOT assume clang-tidy skips analyzing included headers when header-filter diagnostics are suppressed in editor integrations.
+- **WHEN:** Running clang-tidy interactively in an IDE or on-save linter against translation units that include large external headers such as <napi.h>.
+- **WHY:** Even though clang-tidy hides diagnostics from non-matching headers by default, it still executes checks across all included headers (generating 52k+ suppressed warnings), degrading lint latency from near-instant to ~3 seconds per edit while header-filter options fail to prevent the work.
+- **PROOF:** llvm/llvm-project#52959: clang-tidy suppresses output yet checks all #include files, generating 52k+ suppressed warnings and ~3s lag on <napi.h>. ([source](https://github.com/llvm/llvm-project/issues/52959))
+
+### `COMP-203` — libcpp_header_preprocess_bloat (`PRIMARY`)
+- **DON'T:** DO NOT rely on -D_LIBCPP_REMOVE_TRANSITIVE_INCLUDES or C++17 mode to keep libc++ core header preprocessing lightweight.
+- **WHEN:** Compiling C++17 or newer translation units against libc++ that include foundational containers like <vector> or <string>.
+- **WHY:** Internal libc++ headers such as __compare/strong_order.h wrap their implementations in #if _LIBCPP_STD_VER >= 20 while leaving top-level #include directives unguarded, pulling <string>, <cmath>, <tuple>, <locale>, <atomic>, and <mutex> into every TU and expanding #include <vector> alone to 2,077,167 bytes (2,467,776 bytes without transitive-include removal).
+- **PROOF:** llvm/llvm-project#80196: single-line #include <vector> expands to 2,077,167 bytes with -D_LIBCPP_REMOVE_TRANSITIVE_INCLUDES via __format and __compare/strong_order.h. ([source](https://github.com/llvm/llvm-project/issues/80196))
+
+### `COMP-204` — asan_stack_use_after_scope_false_positive (`PRIMARY`)
+- **DON'T:** NEVER treat Clang 15 AddressSanitizer stack-use-after-scope reports inside realloc or memcpy paths as definitive stack bugs without checking pointer provenance.
+- **WHEN:** Upgrading large C++ codebases such as ClickHouse to Clang 15 with AddressSanitizer enabled on custom allocator or realloc paths.
+- **WHY:** Clang 15 ASan interceptor and stack-size limit changes can trigger spurious stack-use-after-scope errors inside __asan_memcpy called from realloc on heap buffers whose target addresses lie ~8 GB away from the thread's bp and sp stack registers.
+- **PROOF:** llvm/llvm-project#58633: Clang 15 ASan reports stack-use-after-scope in __asan_memcpy from Allocator::realloc at 0x7f151225d980 while bp is 0x7f16fbf4f4f0. ([source](https://github.com/llvm/llvm-project/issues/58633))
+
+### `COMP-205` — clang_tidy_quiet_stderr_logging (`PRIMARY`)
+- **DON'T:** DO NOT redirect stderr to /dev/null to silence clang-tidy --quiet warning count summaries in CI or build scripts.
+- **WHEN:** Invoking clang-tidy --quiet across hundreds of source files where build logs must remain clean while still catching setup failures.
+- **WHY:** clang-tidy --quiet still emits 'N warnings generated.' notices to stderr; discarding stderr with 2>/dev/null silently swallows fatal configuration errors such as a missing compile_commands.json.
+- **PROOF:** llvm/llvm-project#47042: 'clang-tidy --quiet tmp.c >/dev/null' still prints '2 warnings generated.' to stderr alongside fatal errors. ([source](https://github.com/llvm/llvm-project/issues/47042))
+
+### `COMP-206` — clang_format_nested_struct_indentation (`PRIMARY`)
+- **DON'T:** NEVER combine IndentAccessModifiers: true with nested struct declarations inside classes in Clang-Format 15 if you expect single-level member indentation.
+- **WHEN:** Using .clang-format (LLVM base style, IndentWidth: 4, BreakBeforeBraces: Allman) with IndentAccessModifiers: true, even when paired with AccessModifierOffset: -4.
+- **WHY:** IndentAccessModifiers: true causes Clang-Format 15.0.6 to add an extra indentation level inside a struct defined under a class access specifier, pushing nested struct fields two indents deeper than the struct braces regardless of setting AccessModifierOffset: -4.
+- **PROOF:** llvm/llvm-project#61631: Clang-Format 15.0.6 indents MyStruct fields by 8 spaces past struct MyStruct braces under public: when IndentAccessModifiers: true. ([source](https://github.com/llvm/llvm-project/issues/61631))
+
+### `COMP-207` — llvm_apt_debian_trixie_sha1_key (`PRIMARY`)
+- **DON'T:** DO NOT run apt.llvm.org/llvm.sh unpatched on Debian Trixie expecting apt-get update to accept the LLVM repository OpenPGP key.
+- **WHEN:** Installing LLVM toolchains on Debian Trixie (where apt uses sqv enforcing the 2026-02-01 SHA1 rejection policy) via apt.llvm.org/trixie.
+- **WHY:** The LLVM repository OpenPGP key 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421 relies on a SHA1 PositiveCertification binding signature, which sqv rejects for lacking second pre-image resistance, causing apt-get update to mark the repo unsigned and abort installation.
+- **PROOF:** llvm/llvm-project#179148: ./llvm.sh 21 on Debian Trixie fails apt-get update as sqv rejects key 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421 for SHA1. ([source](https://github.com/llvm/llvm-project/issues/179148))
+
+### `COMP-208` — clang_tidy_derived_move_ctor_false_positive (`PRIMARY`)
+- **DON'T:** DO NOT pass std::move(derived) directly to the base class move constructor in a member initializer list when clang-tidy bugprone-use-after-move is enforced.
+- **WHEN:** Writing a C++ derived-class move constructor that initializes its base subobject from the parameter before moving derived-class fields from the same parameter.
+- **WHY:** After LLVM commit 8c10256734cd47274671fcabe94f24f15ecd6209 extended bugprone-use-after-move to constructor initializer lists, clang-tidy treats Base{std::move(sp)} as consuming the entire object and flags subsequent member{std::move(sp.field)} initializers as use-after-move unless static_cast<Base&&>(sp) is used.
+- **PROOF:** llvm/llvm-project#63202: 'SpecialPerson(SpecialPerson&& sp) : Person{std::move(sp)}, surname{std::move(sp.surname)}' triggers false-positive bugprone-use-after-move. ([source](https://github.com/llvm/llvm-project/issues/63202))
+
+### `COMP-209` — llvm_sh_all_ubuntu20_aarch64_packaging (`PRIMARY`)
+- **DON'T:** NEVER pass the 'all' meta-argument to apt.llvm.org/llvm.sh in automated Ubuntu 20.04 aarch64 container builds.
+- **WHEN:** Building Docker images from ubuntu:20.04 on aarch64 that install LLVM 18 via './llvm.sh 18 all'.
+- **WHY:** Expanding 'all' instructs apt-get to install every LLVM 18 subpackage simultaneously (including libclang-rt-18-dev, libpolly-18-dev, libc++-18-dev, and lldb-18), triggering unresolved dependency version mismatches on ubuntu:20.04 aarch64 that abort the build.
+- **PROOF:** llvm/llvm-project#99453: Dockerfile on ubuntu:20.04 aarch64 running './llvm.sh 18 all' fails during apt-get install with unmet package dependencies. ([source](https://github.com/llvm/llvm-project/issues/99453))
+
+### `COMP-210` — clang_format_trailing_qualifier_wrapping (`PRIMARY`)
+- **DON'T:** DO NOT assume clang-format will split function parameters across lines before orphaning trailing const, override, or final qualifiers.
+- **WHEN:** Formatting C++ member function declarations near ColumnLimit that carry trailing specifiers such as const, override, or final.
+- **WHY:** When a declaration slightly exceeds ColumnLimit, clang-format can keep the entire parameter list on one line and break immediately before const/override/final onto an indented continuation line, with no configuration option to discourage or forbid breaks before those specifiers.
+- **PROOF:** llvm/llvm-project#90880: 'void MyFunction(const std::string& input1, const std::string& input2) const;' is formatted with 'const;' alone on the next line. ([source](https://github.com/llvm/llvm-project/issues/90880))
+
+### `COMP-211` — clang_format_binpack_columnlimit_coupling (`PRIMARY`)
+- **DON'T:** NEVER expect BinPackParameters: false or break penalties in clang-format to split multi-argument lists that fit within ColumnLimit.
+- **WHEN:** Configuring .clang-format with BinPackParameters, AllowAllParametersOfDeclarationOnNextLine, ExperimentalAutoDetectBinPacking, or PenaltyBreak* to enforce one-per-line parameters or arguments.
+- **WHY:** clang-format's bin-packing and break-penalty settings only govern how lines are split once ColumnLimit is exceeded, leaving multi-parameter declarations and multi-argument calls packed onto a single line whenever they fit within ColumnLimit.
+- **PROOF:** llvm/llvm-project#53190: BinPackParameters, AllowAllParametersOfDeclarationOnNextLine, and PenaltyBreak* options cannot force breaks on short multi-item lists. ([source](https://github.com/llvm/llvm-project/issues/53190))
+
+### `COMP-212` — libcpp_macos_abi_linking (`PRIMARY`)
+- **DON'T:** DO NOT assume macOS libc++ availability markups prevent __hash_memory undefined-symbol link regressions when building C++ projects with a self-built Clang.
+- **WHEN:** Using a self-built Clang from LLVM trunk at or after commit 17d05695388128353662fbb80bbb7a13d172b41d on arm64 macOS 26 beta or x86_64 macOS 13 to build CMake.
+- **WHY:** Starting at commit 17d05695388128353662fbb80bbb7a13d172b41d, instantiated string-hashing templates (std::__1::__do_string_hash[abi:se210000]<char const*>) emit references to std::__1::__hash_memory(void const*, unsigned long) that fail to resolve at link time into binaries such as libCMakeLib.a, even on macOS where libc++ availability markups exist (unlike Linux issue #79933).
+- **PROOF:** llvm/llvm-project#155531: bisected to commit 17d05695388128353662fbb80bbb7a13d172b41d; Undefined symbols for architecture arm64: "std::__1::__hash_memory(void const*, unsigned long)" referenced from libCMakeLib.a(cmBinUtilsLinuxELFLinker.cxx.o). ([source](https://github.com/llvm/llvm-project/issues/155531))
+
+### `COMP-213` — llvm_macos_sdk_toolchain_linking (`PRIMARY`)
+- **DON'T:** DO NOT upgrade macOS builds using -stdlib=libc++ and Xcode's MacOSX.sdk to prebuilt LLVM 21.1.0 without verifying __hash_memory symbol resolution.
+- **WHEN:** Compiling and linking C++ targets (e.g., protobuf 3.21.12.0) with /opt/llvm21.1.0/bin/clang++, -stdlib=libc++, -isysroot MacOSX.sdk, -mmacosx-version-min=15.6, and ld64.lld.
+- **WHY:** LLVM 21.1.0 libc++ headers instantiate std::__1::__do_string_hash[abi:ne210100]<char const*> and std::__1::hash<T const*>::operator()[abi:ne210100] with calls to std::__1::__hash_memory(void const*, unsigned long), which ld64.lld rejects with an undefined symbol error when linking against the MacOSX.sdk target.
+- **PROOF:** llvm/llvm-project#155606: linking protoc-3.21.12.0 with LLVM 21.1.0 and ld64.lld fails with "ld64.lld: error: undefined symbol: std::__1::__hash_memory(void const*, unsigned long)" from command_line_interface.cc.o and file.cc.o. ([source](https://github.com/llvm/llvm-project/issues/155606))
+
+### `COMP-214` — llvm_windows_binary_packaging (`PRIMARY`)
+- **DON'T:** DO NOT treat the official Windows MSVC LLVM binary tarball as self-contained for downstream CMake builds using Visual Studio 2022 Community.
+- **WHEN:** Unpacking clang+llvm-18.1.2-x86_64-pc-windows-msvc.tar.xz and building a downstream CMake/Ninja C++ tool (such as include-what-you-use) under Visual Studio 2022 Community.
+- **WHY:** The 18.1.2 Windows binary distribution retains a hardcoded build-host dependency on C:/Program Files (x86)/Microsoft Visual Studio/2019/Professional/DIA SDK/lib/amd64/diaguids.lib, so Ninja aborts with a missing target rule error on machines without Visual Studio 2019 Professional installed.
+- **PROOF:** llvm/llvm-project#86250: building include-what-you-use.exe against clang+llvm-18.1.2-x86_64-pc-windows-msvc.tar.xz in VS 2022 Community fails because Ninja cannot find 'C:/Program Files (x86)/Microsoft Visual Studio/2019/Professional/DIA SDK/lib/amd64/diaguids.lib'. ([source](https://github.com/llvm/llvm-project/issues/86250))
+
+### `COMP-216` — code_generator_noncomputable (`PRIMARY`)
+- **DON'T:** DO NOT rely on Lean 4's IR generator to automatically flag or reject computable definitions that pattern-match on a noncomputable value
+- **WHEN:** When defining a computable def whose body inspects a noncomputable declaration (such as one built via Classical or Nat.find using @[implemented_by] WellFounded.fix') in a match expression.
+- **WHY:** The code generator can fail to propagate the noncomputable marker from the matched noncomputable helper (char) to the caller (bug), causing compilation to abort late with 'IR check failed at bug._rarg, error: unknown declaration char' instead of an elaboration-time noncomputable diagnostic.
+- **PROOF:** leanprover/lean4#1785: Calling match char R inside computable def bug (where noncomputable def char uses Nat.find and @[implemented_by] WellFounded.fix') fails IR verification with unknown declaration 'char'. ([source](https://github.com/leanprover/lean4/issues/1785))
+
+### `COMP-217` — typeclass_transparency_leak (`PRIMARY`)
+- **DON'T:** DO NOT use a reducible or plain def type synonym to isolate a type from existing typeclass instances
+- **WHEN:** When defining a type copy via 'def my_copy (E : Type*) := E' in Lean 4 to selectively omit instances (like Norm) present on the underlying type E.
+- **WHY:** Typeclass synthesis can see through the def alias during pending-synthesis and projection resolution, erroneously caching and synthesizing the underlying type's Norm instance on 'my_copy E →L[𝕜] my_copy E' even though no Norm instance was registered for my_copy.
+- **PROOF:** leanprover/lean4#9077: In Lean 4.21.0-rc3 with Mathlib, '#synth Norm (my_copy E →L[𝕜] my_copy E)' succeeds despite my_copy E lacking a Norm instance, corrupting Riemannian metric formalizations. ([source](https://github.com/leanprover/lean4/issues/9077))
+
+### `COMP-218` — constructive_axiom_hygiene (`PRIMARY`)
+- **DON'T:** DO NOT use the split tactic on decidable if-then-else (ite/dite) terms in proofs that must remain axiom-free
+- **WHEN:** When proving properties about decidable conditionals (e.g., 'if n = 0 then 0 else 0') in Lean 4 where #print axioms must report no classical axioms.
+- **WHY:** Instead of consuming the Decidable instance already bundled in the ite/dite expression, the split tactic falls back to Classical.em, silently polluting the resulting theorem with [Classical.choice, Quot.sound, propext].
+- **PROOF:** leanprover/lean4#2414: Proving 'ifthisthenthat (n : Nat) : (if n = 0 then 0 else 0) = 0' via 'by split <;> rfl' causes '#print axioms' to depend on [Classical.choice, Quot.sound, propext]. ([source](https://github.com/leanprover/lean4/issues/2414))
+
+### `COMP-219` — typeclass_diamond_synthesis (`PRIMARY`)
+- **DON'T:** NEVER assume diamond class inheritance in Lean 4 avoids generating redundant direct-parent coercion instances
+- **WHEN:** When building multi-layer typeclass hierarchies where a class E extends C and non-preferred parent D, and D extends multiple classes A and B.
+- **WHY:** Lean 4 generates a shortcut instance (E.toB) for the non-direct ancestor B via non-preferred parent D alongside D.toB and E.toD, injecting redundant branches into typeclass search and measurably degrading synthesis performance across large hierarchies.
+- **PROOF:** leanprover/lean4#2905: 'getInstancePriority? `E.toB' returns 'some 1000', causing trace.Meta.synthInstance to try E.toB in addition to D.toB/E.toD; disabling these shortcuts sped up Mathlib4 PR #6403. ([source](https://github.com/leanprover/lean4/issues/2905))
+
+### `COMP-221` — tactic_search_symm_explosion (`PRIMARY`)
+- **DON'T:** DO NOT rely on apply? suggestions without manual editing when symmetric relations or equality hypotheses are in context
+- **WHEN:** When invoking the 'apply?' tactic in Lean 4 with local hypotheses involving relations tagged with @[symm] (including standard equality).
+- **WHY:** apply? interacts pathologically with @[symm], producing syntactically invalid suggestions like '(?_ (id (r.symm h₁)))', multiplying spurious 'h → g' subgoals when 'g' is already open, and flooding the infoview enough to stall VSCode scrolling and typing.
+- **PROOF:** leanprover/lean4#3922: Adding @[symm] to a binary relation r causes 'apply?' to emit broken '(?_ (id (r.symm h₁)))' snippets and blow up subgoal lists in the infoview. ([source](https://github.com/leanprover/lean4/issues/3922))
+
+### `COMP-222` — native_plugin_linking_macos (`PRIMARY`)
+- **DON'T:** DO NOT enable precompileModules in Lake projects targeting macOS 15.4+ without verifying __DATA_CONST segment flags
+- **WHEN:** When building a Lean 4 project with 'precompileModules' enabled on macOS Sequoia 15.4 so Lean dynamically loads compiled .dylib plugins via dlopen.
+- **WHY:** macOS 15.4 dyld rejects the generated plugin shared library because its __DATA_CONST segment lacks the SG_READ_ONLY flag, causing dlopen to throw an uncaught lean::exception and abort the build with exit code 134.
+- **PROOF:** leanprover/lean4#7917: Building PrecompileBugRepro on macOS 15.4 (nightly-2025-04-10) fails at dlopen of PrecompileBugRepro_Basic.dylib with '(__DATA_CONST segment missing SG_READ_ONLY flag)' and exit code 134. ([source](https://github.com/leanprover/lean4/issues/7917))
+
+### `COMP-223` — tactic_auto_param_resolution (`PRIMARY`)
+- **DON'T:** NEVER invoke 'apply lemma' bare or parenthesized as 'apply (lemma)' when expecting auto-param defaults to fire
+- **WHEN:** When applying a Lean 4 theorem that carries an auto-param obligation (e.g., '(hn : 0 < n := by ...)') in tactic mode.
+- **WHY:** Calling bare 'apply my_lemma' silently skips firing the auto-param tactic, while parenthesizing it as 'apply (my_lemma)' wrongly generalizes the target goal to the auto-param type with an unbound variable; only passing an explicit placeholder 'apply my_lemma _' triggers the default tactic.
+- **PROOF:** leanprover/lean4#10681: In Lean 4.25.0-nightly-2025-10-05, 'apply my_lemma; done' leaves the auto-param unsolved and 'apply (my_lemma)' mis-generalizes to '0 < n', whereas 'apply my_lemma _' succeeds. ([source](https://github.com/leanprover/lean4/issues/10681))
+
+### `COMP-224` — universe_level_normalization (`PRIMARY`)
+- **DON'T:** DO NOT rely on Lean 4's kernel or elaborator to reduce 'imax 1 u' to 'u' in nested inductive definitions
+- **WHEN:** When defining an inductive type whose constructors wrap recursive occurrences inside a function space or type alias such as 'Foo (α : Type) := Unit → α'.
+- **WHY:** Neither the kernel nor the elaborator normalizes universe levels of the form 'imax 1 u' to 'u', producing an un-unifiable Sort (max (max 1 (imax 1 u)) 1 u) vs Sort (max 1 u) type mismatch during automatic recursor and .below generation.
+- **PROOF:** leanprover/lean4#7096: In Lean 4.17.0-rc1, 'inductive Bar : Type where | sub : Foo Bar → Bar' (with Foo α := Unit → α) fails .below generation with an application type mismatch on 'imax 1 u'. ([source](https://github.com/leanprover/lean4/issues/7096))
+
+### `COMP-225` — recursive_unfold_lemma_codegen (`PRIMARY`)
+- **DON'T:** DO NOT nest a structural-recursion match underneath an unrelated outer match if callers must unfold the function
+- **WHEN:** When writing a structurally recursive Lean 4 function that branches on an auxiliary expression (like 'match f t with') before pattern-matching on the decreasing argument.
+- **WHY:** Lean 4's unfold-theorem generator fails to synthesize the equation lemma when the structural recursion match is nested inside a non-recursive outer match, causing 'unfold fn' to error even though hoisting the structural match to the outer level succeeds.
+- **PROOF:** leanprover/lean4#2962: In Lean 4.3.0-rc2, 'unfold replace' (outer 'match f t', inner 'match t') fails with 'failed to generate unfold theorem for replace', while 'replace'' with swapped matches succeeds. ([source](https://github.com/leanprover/lean4/issues/2962))
+
+### `COMP-226` — lake_package_manager (`PRIMARY`)
+- **DON'T:** DO NOT run `lake update` on a project with a `[[require]]` `path` dependency unless the required `name` matches the target package's actual name.
+- **WHEN:** In Lean v4.13.0-rc4 when package `A` requires a local package `B` via `path = "../B"` and `B` already has a `lake-manifest.json`.
+- **WHY:** When `name` in `lakefile.toml` differs from the target package name (e.g., `"X"` vs `"B"`), `lake update` prints `error: A: package 'B' was required as 'X'` yet still deletes the entire `B` directory outside `.lake`.
+- **PROOF:** leanprover/lean4#5876: package A requiring `name = "X", path = "../B"` when B has `lake-manifest.json` causes `lake update` to print `error: A: package 'B' was required as 'X'` and delete directory B. ([source](https://github.com/leanprover/lean4/issues/5876))
+
+### `COMP-227` — lake_package_manager (`PRIMARY`)
+- **DON'T:** NEVER point a `lakefile.toml` `[[require]]` `path` to `".."` and run `lake update` without first verifying the exact dependency `name`.
+- **WHEN:** When organizing nested Lean 4 packages where a subpackage requires its parent directory via `path = ".."`.
+- **WHY:** A typo in the required package `name` triggers Lake's directory-removal path on `".."` before aborting, wiping the entire parent directory along with the current working directory (`cwd`) itself.
+- **PROOF:** leanprover/lean4#5876: author reports a `name` typo with `path = ".."` caused `lake update` to delete the whole parent directory including `cwd`. ([source](https://github.com/leanprover/lean4/issues/5876))
+
+### `COMP-228` — build_tool_security (`PRIMARY`)
+- **DON'T:** NEVER execute `lake update` on an untrusted or uninspected `lakefile.toml` that contains `[[require]]` `path` entries.
+- **WHEN:** When cloning, auditing, or building third-party Lean 4 repositories on Lean v4.13.0-rc4.
+- **WHY:** A malicious `lakefile.toml` can pair any target `path` outside `.lake` with a mismatched `name` field, causing `lake update` to delete arbitrary local directories on disk while reporting a package-name error.
+- **PROOF:** leanprover/lean4#5876: issue confirms `lake update` can be made to delete any path outside `.lake` using a malicious `lakefile.toml` with a `name` error on a `[[require]]` `path`. ([source](https://github.com/leanprover/lean4/issues/5876))
+
+### `COMP-229` — kernel_reduction_performance (`PRIMARY`)
+- **DON'T:** DO NOT use the kernel `decide` tactic on nested quantifiers over lists built with `List.insert` instead of constructor literals or `native_decide`.
+- **WHEN:** When checking decidable propositions like `∀ x ∈ parts, ∀ y ∈ parts, x ++ y ∉ parts` with custom `Decidable` `match` instances (`decidableBex`/`decidableBall`).
+- **WHY:** Kernel reduction evaluates `match` and `if a ∈ l then l else a :: l` expressions in `List.insert` slowly during `decide`, exhausting default heartbeats (requiring `set_option maxHeartbeats 600000`) even on a 7-element list where `native_decide` is fast.
+- **PROOF:** leanprover/lean4#2564: `∀ (x) (_ : x ∈ parts) (y) (_ : y ∈ parts), x ++ y ∉ parts` is fast under `native_decide` but requires `set_option maxHeartbeats 600000` under `decide` on a 7-element `List.insert` list. ([source](https://github.com/leanprover/lean4/issues/2564))
+
+### `COMP-230` — kernel_reduction_performance (`PRIMARY`)
+- **DON'T:** NEVER assume that two definitions proven definitionally equal by `rfl` have comparable `decide` kernel-reduction latency.
+- **WHEN:** When replacing an explicit list literal (`parts2`) with an `rfl`-equivalent programmatic construction (`parts` via `List.insert`) in Lean 4.
+- **WHY:** Although `parts = parts2 := rfl` succeeds quickly, `decide` on `parts2` finishes rapidly whereas `decide` on `parts` repeatedly reduces nested `if`/`match` branches inside `List.insert` and `Decidable` instances, hitting heartbeat blowup.
+- **PROOF:** leanprover/lean4#2564: `parts = parts2 := rfl` and `decide` on literal `parts2` are both quick, while `decide` on `parts` (nested `List.insert`) hits heartbeat blowup. ([source](https://github.com/leanprover/lean4/issues/2564))
+
+### `COMP-231` — kernel_reduction_performance (`PRIMARY`)
+- **DON'T:** DO NOT rely on `@[inline]` annotations on recursive list helpers to eliminate kernel `match`-reduction slowdowns under `decide`.
+- **WHEN:** When marking functions containing `if`/`match` conditionals (like `@[inline] protected def List.insert`) that are later evaluated by `decide`.
+- **WHY:** `@[inline]` optimizes compiled code used by `native_decide` (which runs fast on `parts`), but Lean's kernel reducer ignores compilation inlining during `decide`, still requiring `maxHeartbeats 600000` to reduce the unreduced `match` trees.
+- **PROOF:** leanprover/lean4#2564: `@[inline] protected def List.insert` runs fast via `native_decide` on `parts`, yet `decide` on `parts` still blows past default heartbeats and needs `maxHeartbeats 600000`. ([source](https://github.com/leanprover/lean4/issues/2564))
+
+### `COMP-232` — universe_unification (`PRIMARY`)
+- **DON'T:** DO NOT rely on `inferInstance` to synthesize a Lean 4 typeclass instance whose head is `Type max a b` with an unresolved universe variable.
+- **WHEN:** When defining or querying universe-polymorphic typeclasses (such as `HLOS.{a} (Type max a b)`) without explicit universe arguments.
+- **WHY:** Lean 4's universe unification cannot solve `max a b =?= max a ?u` to instantiate `?u`, causing `inferInstance` to fail with `stuck at max a b =?= max a ?u` whereas explicit `HLOS_max.{a, max a b}` succeeds.
+- **PROOF:** leanprover/lean4#2297: with `instance HLOS_max : HLOS.{a} (Type max a b)`, `HLOS_max.{a, max a b}` succeeds while `inferInstance : HLOS.{a} (Type max a b)` fails with `stuck at max a b =?= max a ?u`. ([source](https://github.com/leanprover/lean4/issues/2297))
+
+### `COMP-233` — universe_unification (`PRIMARY`)
+- **DON'T:** NEVER assume Lean 4's universe unifier solves `max u v =?= max u ?v` or `max u v =?= max v ?u` when porting Lean 3 typeclasses.
+- **WHEN:** When migrating Lean 3 universe-inequality patterns (e.g., `HasLimitsOfSize` / `HLOS`) that rely on implicit `max` level unification.
+- **WHY:** Unlike Lean 3, Lean 4 leaves `?u`/`?v` unsolved whenever a constraint has `max` on both sides (`max u v =?= max u ?v` or `max v ?u`), breaking automatic typeclass synthesis and `rfl` equations that worked in Lean 3.
+- **PROOF:** leanprover/lean4#2297: issue notes Lean 3 solved `max u v =?= max u ?v` and `max u v =?= max v ?u`, whereas Lean 4 fails synthesis for mathlib4's `HasLimitsOfSize` pattern. ([source](https://github.com/leanprover/lean4/issues/2297))
+
+### `COMP-234` — universe_unification (`PRIMARY`)
+- **DON'T:** DO NOT partially instantiate a multi-universe `abbrev` (`TypeMax.{v}` for `Type max u v`) and expect `rfl` to unify it with `Type max v u`.
+- **WHEN:** When using an `abbrev TypeMax := Type max u v` alias and omitting one universe argument in equality goals like `Type max v u = TypeMax.{v}`.
+- **WHY:** Omitting the second universe argument introduces an implicit metavariable (`?u`), forcing the unifier to face `max u v =?= max v ?u` (or `max u v =?= max u ?u` for `TypeMax.{u}`), both of which get stuck and fail `rfl`.
+- **PROOF:** leanprover/lean4#2297: `example : Type max v u = TypeMax.{v} := rfl` fails with `max u v =?= max v ?u` and `Type max v u = TypeMax.{u} := rfl` fails with `max u v =?= max u ?u`. ([source](https://github.com/leanprover/lean4/issues/2297))
+
+### `COMP-235` — typeclass_synthesis (`PRIMARY`)
+- **DON'T:** DO NOT treat an `abbrev TypeMax` plus a `(priority := high)` instance as a complete fix for `Type max a b` synthesis failures.
+- **WHEN:** When downstream Lean 4 goals still normalize or appear syntactically as `Type max a b` rather than `TypeMax.{a, b}`.
+- **WHY:** Although `inferInstance` succeeds directly on `HLOS.{a} (TypeMax.{a, b})`, contexts that expose raw `Type max a b` still trigger `max a b =?= max a ?u` unification against the base instance and fail synthesis.
+- **PROOF:** leanprover/lean4#2297: despite `instance (priority := high) HLOS_max' : HLOS.{a} (TypeMax.{a, b})`, mathlib4 still hits failing syntheses of `HLOS.{a} (Type max a b)`. ([source](https://github.com/leanprover/lean4/issues/2297))
 
 ### `COMP-059` — algorithms_and_invariants (`ENCYC`)
 - **DON'T:** DO NOT default to binary search over linear search on small arrays, or over hash tables for pure exact-match lookups.

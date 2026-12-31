@@ -1,9 +1,9 @@
-# Macroeconomics & Public Policy (`83` constraints)
+# Macroeconomics & Public Policy (`94` constraints)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
 
 ### `ECON-001` — capital_taxation (`PRIMARY`)
 - **DON'T:** DO NOT tax nominal capital gains without indexing the cost basis for inflation.
@@ -106,6 +106,72 @@
 - **WHEN:** When defining the admissible preference-profile domain D for a social welfare function S: D -> R over |A| >= 3 alternatives.
 - **WHY:** Requiring only that one triple of alternatives exhibits all conceivable individual preference orderings leaves enough structure for non-dictatorial, complete, transitive social welfare functions to exist alongside Arrow's other four axioms.
 - **PROOF:** Blau (1957), 'The Existence of Social Welfare Functions', Econometrica Vol. 25, No. 2, pp. 302-313, refuting the 1951 first edition of Arrow's Social Choice and Individual Values (corrected to Universal Domain in the 1963 second edition). ([source](https://economics.stackexchange.com/questions/5305/seminal-papers-that-later-were-proven-to-contain-errors))
+
+### `ECON-084` — municipal_zoning_licensing (`PRIMARY`)
+- **DON'T:** DO NOT assume a valid municipal home-business license or topographic impossibility of rear-yard operation exempts ground-anchored equipment from rear-yard structure bans.
+- **WHEN:** When operating a licensed home-based business under zoning ordinances defining "structure" as anything constructed on or attached to the ground.
+- **WHY:** Broadly drafted zoning definitions of "structure" encompass concrete-anchored commercial equipment like a 12-by-12-foot satellite antenna, enabling the municipality to enjoin front-yard placement even where it granted a business license and lot topography prevents line-of-sight reception in the rear yard.
+- **PROOF:** Gouge v. City of Snellville, 249 Ga. 91, 287 S.E.2d 539 (Ga. 1982) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-085` — environmental_mitigation_takings (`PRIMARY`)
+- **DON'T:** NEVER treat mandatory wetland-mitigation land set-asides required as a condition for Clean Water Act Section 404 fill permits as automatically compensable Fifth Amendment takings.
+- **WHEN:** When developing large commercial or industrial parcels (e.g., 2,425 acres) where the Army Corps of Engineers requires setting aside mitigation wetlands under 33 U.S.C. § 1344 to offset filled wetlands.
+- **WHY:** Under the federal "no net loss of wetlands" permit-conditioning framework, requiring a developer to create and set aside mitigation wetlands (here 220.85 acres) in exchange for Section 404 authorization to impact other wetlands does not constitute a compensable taking of property under the Fifth Amendment.
+- **PROOF:** Norman v. United States (Ct. Fed. Cl. post-trial opinion on 220.85-acre Double Diamond Ranch § 404 mitigation wetlands) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-086` — agricultural_quarantine_takings (`PRIMARY`)
+- **DON'T:** DO NOT adjudicate or assert regulatory takings liability for public-health agricultural diversion orders without quantifying economic impact and balancing public versus private interests under Penn Central.
+- **WHEN:** When evaluating Fifth Amendment takings claims arising from USDA/APHIS communicable-disease regulations (such as diverting healthy eggs from farms suspected of salmonella contamination).
+- **WHY:** Public-health police-power restrictions are not per se takings; as shown by the Federal Circuit's reversal in Rose Acre III, trial-level liability findings fail unless the claimant's concrete economic impact is determined and private losses are weighed against public health interests under Penn Central Transp. Co. v. City of New York.
+- **PROOF:** Rose Acre Farms, Inc. v. United States (Rose Acre III), 373 F.3d 1177 (Fed. Cir. 2004), rev'g 55 Fed.Cl. 643 (2003) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-087` — incremental_downzoning_takings (`PRIMARY`)
+- **DON'T:** NEVER assume incremental municipal downzoning that effectively eliminates residential buildability on a sub-threshold parcel will automatically compel Fifth Amendment just compensation.
+- **WHEN:** When holding sub-threshold parcels (under 10 acres) across multi-decade comprehensive plan revisions that step down allowable density (e.g., from 1 home/acre to 1 unit/10 acres) alongside an administrative beneficial-use determination process.
+- **WHY:** As Judge Shepherd's dissent in Ganson Jr. highlights, appellate courts can allow local governments to ratchet down allowable density incrementally over time—effectively eliminating development possibilities on a parcel under 10 acres—without awarding just compensation as a classic physical or regulatory taking.
+- **PROOF:** Ganson Jr. v. City of Marathon (Fla. 3d DCA denial of rehearing en banc, Shepherd, J., dissenting on Monroe County 1986 downzoning of <9-acre Beyer island) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-088` — rent_control_takings_remedies (`PRIMARY`)
+- **DON'T:** DO NOT rely on inverse condemnation damages suits against a municipality to recover losses from confiscatory past rent-control ceilings where future rent adjustments are available.
+- **WHEN:** When challenging California municipal rent-control ceilings that were previously set so low as to be confiscatory.
+- **WHY:** Under the Kavanau rule reaffirmed in Galland v. City of Clovis, an administrative upward adjustment of future rents (a Kavanau adjustment) is generally sufficient to compensate landlords for prior confiscatory rent ceilings, thereby precluding a judicial claim for inverse condemnation damages.
+- **PROOF:** Galland v. City of Clovis, 24 Cal. 4th 1003, 16 P.3d 130 (Cal. 2001), applying Kavanau v. Santa Monica Rent Control Bd., 16 Cal. 4th 761 (1997) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-089` — rent_stabilization_corporate_tenancy (`PRIMARY`)
+- **DON'T:** DO NOT draft or price rent-stabilization statutes assuming primary-residence rules terminate corporate prime tenancies if statutory carve-outs look only to subtenant residency.
+- **WHEN:** When a rent-stabilization amendment (such as New York Chapter 940 of the Laws of 1984) grants not-for-profit institutional prime tenants renewal rights conditioned on "affiliated" subtenants' primary residence.
+- **WHY:** Shifting the primary-residence requirement from the prime tenant to rotating affiliated subtenants enables an interminable corporate entity—which could never itself be a primary resident—to maintain stabilization coverage and compel renewal leases effectively in perpetuity.
+- **PROOF:** Manocherian v. Lenox Hill Hospital (N.Y. App. Div. 1st Dep't Jan. 8, 1993 affirmance & Sullivan, J.P., dissent on N.Y. Laws 1984, ch. 940 covering 6 + 48 NYC units) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-090` — bank_holding_cross_guarantee_liability (`PRIMARY`)
+- **DON'T:** DO NOT assume transferring commercial banking assets to a sister bank insulates a commonly owned depository institution from sister-bank failure assessments under 12 U.S.C. § 1815(e) while it remains FDIC-insured.
+- **WHEN:** When a bank holding company owns multiple FDIC-insured institutions and shifts commercial banking assets and liabilities out of one subsidiary, leaving it operating only trust services while retaining FDIC insurance.
+- **WHY:** Under the Federal Deposit Insurance Act's cross-guarantee provision (12 U.S.C. § 1815(e)), the FDIC can validly assess the surviving commonly owned institution for the full amount of losses caused by its sister bank's failure—even after commercial banking operations ceased—and that assessment is not an unconstitutional Fifth Amendment taking.
+- **PROOF:** Meriden Trust and Safe Deposit Co. v. FDIC, 62 F.3d 449 (2d Cir. 1995) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-091` — rent_control_vacancy_control (`PRIMARY`)
+- **DON'T:** DO NOT enforce or assume "vacancy control" rent caps on incoming mobilehome buyers based on general space-rent review language when the ordinance lacks an express vacancy-control clause.
+- **WHEN:** When a municipal rent-control initiative (such as Escondido Proposition K) regulates mobilehome space rents without an explicit provision maintaining current-tenant rent caps upon coach sale or transfer.
+- **WHY:** Courts will not read implied vacancy control into a rent-review ordinance that omits an express vacancy-control mandate; park owners remain free to negotiate mutually agreeable rents with prospective coach purchasers, and municipal attempts to enforce implied vacancy caps will be enjoined.
+- **PROOF:** Thomsen v. City of Escondido, 49 Cal.App.4th 884 (Cal. Ct. App. 1996) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-092` — wetland_lot_area_zoning (`PRIMARY`)
+- **DON'T:** DO NOT assume a subdivision lot rendered unbuildable by minimum upland-area zoning exclusions (zero wetland or flood-plain overlap) constitutes a per se categorical taking under Lucas.
+- **WHEN:** When a municipal zoning by-law (e.g., Bedford § 6.2.1 requiring at least 26,000 sq ft with zero flood-plain or wetland overlay) causes building-permit denial on a non-compliant subdivision lot.
+- **WHY:** Even where an upland-only minimum lot-area rule prevents residential construction on a specific 1965 subdivision parcel, the Land Court ruled that the permit denial neither deprives the owner of all economically beneficial use under Lucas nor establishes a taking under the four-factor test of FIC Homes of Blackstone.
+- **PROOF:** Zanghi v. Board of Appeals (Mass. App. Ct., upholding Land Court ruling on Bedford zoning by-law § 6.2.1 and Lot 36) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-093` — regulatory_takings_investment_expectations (`PRIMARY`)
+- **DON'T:** NEVER base a Fifth Amendment regulatory takings claim on asset value losses caused by a statutory or regulatory restraint that already existed when the asset was purchased.
+- **WHEN:** When an investor or operating firm acquires commercial assets with prior knowledge of an existing federal or local regulatory restraint.
+- **WHY:** Under Creppel, Concrete Pipe, and Loveladies Harbor, a purchaser with notice of a restraint assumes the risk of economic loss and lacks a reasonable investment-backed expectation because the market already discounted the asset's purchase price for the restraint; takings compensation would confer an unearned windfall.
+- **PROOF:** Maritrans Inc. v. United States (Ct. Fed. Cl., Hodges, J., quoting Loveladies Harbor, 28 F.3d 1171, and Creppel, 41 F.3d 627) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-094` — personal_property_takings_standing (`PRIMARY`)
+- **DON'T:** DO NOT dismiss or discount Fifth Amendment takings exposure merely because the affected assets are personal property rather than real estate or operate in a heavily regulated industry.
+- **WHEN:** When evaluating or defending regulatory mandates imposed on movable commercial capital goods (such as maritime tankers) in heavily regulated federal sectors.
+- **WHY:** As held in Maritrans Inc. v. United States, neither non-real-property status nor heavy pre-existing federal regulation strips commercial chattels of Fifth Amendment property rights; courts reject categorical exclusions and evaluate takings claims on an ad hoc, fact-specific basis.
+- **PROOF:** Maritrans Inc. v. United States (Ct. Fed. Cl., Hodges, J., ruling plaintiffs possess Fifth Amendment property rights in federally regulated tankers) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `ECON-009` — fiscal_macro_accounting (`ENCYC`)
 - **DON'T:** DO NOT treat spending on repairs or recovery from physical destruction as a net economic benefit or wealth-creating stimulus.

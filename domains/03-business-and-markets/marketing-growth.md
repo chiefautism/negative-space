@@ -1,9 +1,9 @@
-# Marketing, Branding & Growth (`64` constraints)
+# Marketing, Branding & Growth (`85` constraints)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (18)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
 
 ### `MKT-050` — search_ad_government_impersonation (`PRIMARY`)
 - **DON'T:** NEVER incorporate federal assistance program names or official government website addresses into search engine ads that route clicks to private lead-generation sites.
@@ -94,6 +94,132 @@
 - **WHEN:** Promoting investment offerings or business opportunities where actual historical customer outcomes show roughly 95% of customers losing money.
 - **WHY:** Pairing "unlimited profit potential" representations with assurances about ways to "limit risk" while 95% of customers lose money creates a heavily distorted picture of the true risk-to-reward ratio compared to reality, which the Eleventh Circuit held constitutes actionable misleading marketing statements.
 - **PROOF:** Commodity Futures Trading Comm'n v. R.J. Fitzgerald & Co., 310 F.3d 1321 (11th Cir. 2002), cited in FTC v. Tashman, 318 F.3d 1273 (11th Cir. 2003) (holding "unlimited profit potential" and "limit risk" statements misleading where 95% of customers lost money) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-065` — auto_lease_conversion_deception (`PRIMARY`)
+- **DON'T:** NEVER pitch an auto lease as a "cheaper way to own" using manipulative calculator comparisons after a customer agrees to purchase.
+- **WHEN:** Dealership finance-and-insurance desk transitions when a buyer with an agreed purchase price, trade-in allowance, and deposit check is steered into a multi-year lease.
+- **WHY:** Misrepresenting a 36-month lease as a cheaper path to ownership through selective calculator framing constitutes an unfair and deceptive trade practice under state UDAP statutes such as FDUTPA, supporting a jury damages verdict against the dealership.
+- **PROOF:** General Motors Acceptance Corp. v. Laesser, 718 So. 2d 276 (Fla. 4th DCA 1998) (jury returned FDUTPA damages verdict where Morse business manager used calculator manipulations to persuade a buyer who had already written a $27,000 purchase check that leasing was a cheaper way to own). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-066` — unsubstantiated_cost_savings_claims (`PRIMARY`)
+- **DON'T:** NEVER claim a premium fuel or consumable reduces maintenance costs unless the claim is substantiated against FTC false-advertising standards.
+- **WHEN:** Mass-market product campaigns asserting ongoing consumer maintenance or operating cost savings to justify a premium price tier.
+- **WHY:** Unsubstantiated maintenance-reduction claims trigger FTC false-and-misleading advertising enforcement, force campaign withdrawal, and spawn follow-on consumer class actions alleging that the deceptive campaign inflated demand and allowed supra-competitive pricing.
+- **PROOF:** Ex parte Exxon Corp., 725 So. 2d 930 (Ala. 1998) (Exxon discontinued its Exxon 93 Supreme "reduce automobile maintenance costs" campaign in September 1996 after FTC false-advertising allegations, triggering November 1996 consumer class actions alleging price inflation). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-067` — loan_refinancing_bait_and_switch (`PRIMARY`)
+- **DON'T:** NEVER market a costlier loan refinancing as an offer to "borrow more money" assuming federal TILA disclosures bar state fraud claims.
+- **WHEN:** Repeat-lending direct solicitations sent to existing installment borrowers offering additional credit when the lender intends only to refinance the prior loan.
+- **WHY:** Technical compliance with federal Truth in Lending Act (15 U.S.C. § 1601 et seq.) disclosures does not immunize deceptive solicitation framing under state consumer fraud statutes when refinancing is more expensive than a new loan and buyers are led to expect a new loan.
+- **PROOF:** Chandler v. American General Finance, Inc., No. 1-01-2789 (Ill. App. Ct. Mar. 27, 2002) (reversing dismissal of Illinois Consumer Fraud Act and Consumer Installment Loan Act bait-and-switch claims despite AGFI's TILA compliance defense). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-068` — ecommerce_ftc_disclosure_placement (`PRIMARY`)
+- **DON'T:** NEVER list treated gemstones online as "genuine" while omitting FTC-mandated treatment and special-care disclosures from the product flow.
+- **WHEN:** E-commerce product pages selling treated gemstones or regulated goods covered by FTC disclosure rules to online retail shoppers.
+- **WHY:** Failing to place FTC-required treatment and special-care disclosures in an appropriate consumer-facing location on the website—especially alongside ambiguous quality words like "genuine"—exposes the retailer to state consumer protection class action claims.
+- **PROOF:** Ferreira v. Sterling Jewelers, Inc. (D. Mass., Woodlock, J.) (putative Mass. Gen. Laws ch. 93A, § 9 class action over an online "genuine 2 millimeter round emerald" charm necklace sold without proper website placement of FTC gemstone treatment and special-care disclosures). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-069` — false_urgency_and_free_offer_traps (`PRIMARY`)
+- **DON'T:** NEVER advertise "free" examination trials, "free" bonus gifts, or 10-day expiration deadlines when hidden conditions or ongoing availability apply.
+- **WHEN:** Direct-response consumer solicitations using time-limited offer urgency, risk-free trial examinations, or complimentary bonus items to drive inquiries.
+- **WHY:** Representing that an examination is without obligation, a bonus item is unconditionally "free," or an offer expires within ten days when conditions or continued availability exist violates FTC Act § 5 (15 U.S.C. § 45) and triggers binding cease-and-desist orders.
+- **PROOF:** Consumers Products of America, Inc. v. FTC, 400 F.2d 930 (3d Cir. 1968) (reviewing FTC § 5 cease-and-desist order finding false representations of a five-day condition-free examination, a ten-day offer expiration, and an unconditional "free" dictionary). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-070` — nonprofit_association_ad_restraints (`PRIMARY`)
+- **DON'T:** NEVER assume 501(c)(6) nonprofit trade association status exempts collective restrictions on member price or quality advertising from FTC jurisdiction.
+- **WHEN:** Professional societies or industry associations adopting ethical codes or rules that restrict members' price, discount, or quality advertising.
+- **WHY:** FTC Act jurisdiction extends to nonprofit associations that provide substantial economic benefit to for-profit members, subjecting member-advertising restraints to federal antitrust scrutiny under the rule of reason.
+- **PROOF:** California Dental Ass'n v. FTC, 526 U.S. 756 (1999) (unanimously holding FTC Act jurisdiction reaches a 26 U.S.C. § 501(c)(6) dental association of ~19,000 dentists because it confers substantial economic benefit on for-profit members). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-071` — negative_option_free_trial_billing (`PRIMARY`)
+- **DON'T:** NEVER bundle an inadequately disclosed recurring continuity charge behind a "free" starter kit requiring only a small shipping-and-handling fee.
+- **WHEN:** Online free-trial or "free kit" acquisition funnels that collect a payment card for shipping and automatically convert non-cancelers into monthly subscribers.
+- **WHY:** Enrolling consumers who believe they ordered a free kit into a negative-option continuity plan ($29.95–$59.95/month) without clear, adequate disclosure violates FTC Act § 5(a) as both deceptive and unfair, inviting massive equitable monetary relief actions.
+- **PROOF:** FTC v. Commerce Planet, Inc. (C.D. Cal.) (FTC sought injunctive and monetary equitable relief under 15 U.S.C. §§ 45(a), 53(b) after OnlineSupplier marketed a "free Online Auction Starter Kit" with S&H that auto-billed >500,000 consumers over $45 million). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-072` — individual_officer_ftc_liability (`PRIMARY`)
+- **DON'T:** NEVER rely on a corporate entity or a non-officer consultant title to shield executives from personal FTC monetary and injunctive liability.
+- **WHEN:** Corporate officers, directors, or senior consultants participating in or overseeing deceptive negative-option or online subscription marketing campaigns.
+- **WHY:** Under FTC Act enforcement, the FTC pursues individual officers and consultants personally for injunctions and monetary equitable relief under 15 U.S.C. §§ 45(a) and 53(b) even after corporate and co-defendant entities settle.
+- **PROOF:** FTC v. Commerce Planet, Inc. (C.D. Cal.) (after all other defendants settled, the FTC proceeded to trial solely against former president and consultant Charles Gugliuzza individually for injunctive and monetary equitable relief under 15 U.S.C. §§ 45(a), 53(b)). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-073` — truthful_specs_bait_advertising (`PRIMARY`)
+- **DON'T:** NEVER rely on literally truthful product specs and pricing in an ad as a defense when you have no intent to sell the advertised unit.
+- **WHEN:** Promotional loss-leader or low-price ads deployed solely to attract inbound leads so salespeople can pivot customers onto different merchandise.
+- **WHY:** Bait advertising without bona fide intent to sell the offered item exposes advertisers to criminal false-advertising convictions and dedicated statutory bait-advertising bans even when every factual statement about the advertised product itself is accurate.
+- **PROOF:** People v. Glubo (N.Y. Ct. App.) (convictions upheld under N.Y. Penal Law § 421 for advertising a $29.50 sewing machine with no intention of selling it, even though the dissent conceded no false statement was made regarding the machine itself, prompting New York's 1958 bait-advertising statute). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-074` — business_opportunity_profit_distortion (`PRIMARY`)
+- **DON'T:** NEVER market business opportunities with "unlimited profit potential" or optimistic earnings claims while obscuring actual customer loss rates.
+- **WHEN:** Promotions for turn-key business opportunities, vending/dispensing machines, or investment offers highlighting potential profits and risk limits.
+- **WHY:** Misrepresenting expected customer profits or pairing "unlimited profit potential" and "limit risk" claims with undisclosed realities—such as 95% of customers losing money—heavily distorts the risk-to-reward ratio and violates FTC Act § 5 (15 U.S.C. § 45).
+- **PROOF:** FTC v. Tashman, 318 F.3d 1273 (11th Cir. 2003) (relying on CFTC v. R.J. Fitzgerald & Co., 310 F.3d 1321 (11th Cir. 2002), where "unlimited profit potential" and "limit risk" claims while 95% of customers lost money distorted risk-to-reward, to evaluate Telecard Dispensing profit misrepresentations under 15 U.S.C. § 45). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-075` — used_vehicle_material_defect_omission (`PRIMARY`)
+- **DON'T:** NEVER omit known significant prior accident damage when merchandising used vehicles, as material history nondisclosure triggers full rescission.
+- **WHEN:** Retail marketing and point-of-sale presentation of pre-owned motor vehicles subject to state consumer sales acts and the FTC Used Motor Vehicle Rule.
+- **WHY:** While purely technical omissions like leaving a dealer's name off the back of a Buyer's Guide (16 C.F.R. § 455.2(c)) may be non-material, concealing significant prior accident damage violates state UDAP statutes such as the Ohio CSPA and triggers contract rescission plus plaintiff attorney-fee awards.
+- **PROOF:** Shumaker v. Hamilton Chevrolet, Inc. (Ohio Ct. App.) (affirming Ohio CSPA violation, sales contract rescission, and $14,250 attorney-fee award for failing to disclose significant prior accident damage on a used 2002 Chevrolet Blazer, while reversing only on the technical 16 C.F.R. § 455.2(c) omission). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-076` — biz_opp_price_threshold (`PRIMARY`)
+- **DON'T:** NEVER price a work-at-home business kit or sourcing plan under $500 expecting to bypass FTC Business Opportunity Rule disclosure mandates.
+- **WHEN:** When marketing any instructional work-at-home kit, business plan, or associate program (such as a $148.00 liquidation sourcing kit plus shipping) to U.S. consumers after March 1, 2012.
+- **WHY:** While pre-2012 versions of 16 C.F.R. § 437 applied only to opportunities costing over $500 (76 FR 76818), the FTC's March 1, 2012 revision eliminated the monetary threshold (76 FR 76821) specifically to capture low-ticket deceptive work-at-home schemes (76 FR 76826), exposing sellers who omit disclosures to summary judgment liability.
+- **PROOF:** United States v. Zaken Corp. (C.D. Cal., Judge Dean D. Pregerson), granting summary judgment against defendants selling a $148.00 "Wealth Building Home Business Plan" under the amended 16 C.F.R. § 437 (76 FR 76816, 76821). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-077` — hedged_earnings_claims (`PRIMARY`)
+- **DON'T:** NEVER publish specific dollar-and-hour income projections in business-opportunity ads behind hedging phrases like "realistic ballpark figure" or "average."
+- **WHEN:** When promoting part-time work-at-home offers or business plans with concrete weekly time-to-payout figures (e.g., "2 to 4 hours a week ... earn an average of $3,000 to $6,0000").
+- **WHY:** Labeling quantitative income promises as a "realistic ballpark figure" or "average" does not neutralize them as puffery; the marketing copy itself serves as direct evidentiary proof on summary judgment of deceptive earnings representations under the FTC Business Opportunity Rule (16 C.F.R. § 437).
+- **PROOF:** United States v. Zaken Corp. (C.D. Cal.), where Zaken's advertised "realistic ballpark figure" of "$3,000 to $6,0000" for "2 to 4 hours a week" (Stagg Dec., Ex. D at 61) supported summary judgment for the United States. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-078` — discretionary_profit_split_copy (`PRIMARY`)
+- **DON'T:** NEVER advertise "a simple seven-word phrase that instantly pays cash profits" when payouts depend on discretionary promoter acquisition and resale.
+- **WHEN:** When selling a lead-sourcing or inventory-brokerage kit where purchasers only submit leads and receive a revenue share (e.g., 50% of net proceeds) if the promoter acts.
+- **WHY:** Promising instant cash profits via "insider secret techniques" while gating compensation on two unilateral promoter steps—whether the promoter negotiates and buys the identified inventory and whether it resells at a profit—creates an actionable deception gap between front-end copy and actual earning mechanics under 16 C.F.R. § 437.
+- **PROOF:** United States v. Zaken Corp. (C.D. Cal.), holding defendants liable on summary judgment for QuikSell Liquidations associate kits promising "instant" cash profits while paying 50% net proceeds only if Zaken bought and profitably resold leads' excess inventory. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-079` — kit_plus_tools_upsell_funnel (`PRIMARY`)
+- **DON'T:** DO NOT split a work-at-home offer into a low-cost introductory kit and paid backend "tools" to keep the advertised entry price artificially low.
+- **WHEN:** When structuring a two-step business-opportunity funnel that sells an initial associate kit (e.g., $148) followed by additional paid "tools" for an extra charge.
+- **WHY:** Unbundling core execution tools into post-purchase upsells neither shields the initial kit from 16 C.F.R. § 437 disclosure rules after the 2012 elimination of the $500 floor (76 FR 76821) nor cures deceptive front-end representations about how effortlessly the base kit generates income.
+- **PROOF:** United States v. Zaken Corp. (C.D. Cal.), noting defendants sold a $148.00 QuikSell Liquidations kit alongside additional "tools" for an extra charge (Stagg Dec., Ex. E at 85-86) while granting summary judgment for the government. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-080` — supplement_oncology_cure_claims (`PRIMARY`)
+- **DON'T:** NEVER market dietary supplements with claims that they treat, cure, or prevent cancer or inhibit tumor growth.
+- **WHEN:** When drafting product pages, brochures, or promotional claims for over-the-counter dietary supplements targeting oncology patients.
+- **WHY:** Representing dietary supplements as cancer treatments, cures, preventatives, or tumor inhibitors violates the FTC Act and leaves no genuine issue of material fact on liability, enabling the government to win summary judgment without trial and pursue permanent injunctions and seven-figure monetary judgments.
+- **PROOF:** United States v. Daniel Chapter One, 896 F. Supp. 2d 1, 17 (D.D.C. 2012) (Civil Action No. 10-1362 (EGS)), granting summary judgment on liability over supplements claimed to treat, cure, or prevent cancer and inhibit tumors. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-081` — chemo_radiation_adjunct_claims (`PRIMARY`)
+- **DON'T:** DO NOT market dietary supplements as ameliorating the adverse effects of radiation or chemotherapy even if you avoid claiming a direct cancer cure.
+- **WHEN:** When positioning dietary supplements as supportive or adjunctive care alongside conventional oncology treatments (radiation and chemotherapy).
+- **WHY:** Side-effect mitigation claims tied to radiation and chemotherapy are treated as serious disease/therapeutic efficacy representations under the FTC Act; pairing or substituting supportive amelioration claims does not evade FTC cease-and-desist orders or DOJ summary judgment liability.
+- **PROOF:** United States v. Daniel Chapter One, 896 F. Supp. 2d 1, 17 (D.D.C. 2012), establishing liability where defendants claimed supplements could "ameliorate the adverse effects of radiation and chemotherapy." ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-082` — ftc_order_defiance_penalties (`PRIMARY`)
+- **DON'T:** DO NOT continue prohibited health-claim marketing after a final FTC cease-and-desist order takes effect.
+- **WHEN:** When an advertiser or supplement marketer is subject to a final FTC cease-and-desist order covering challenged product efficacy claims.
+- **WHY:** Defying a final FTC cease-and-desist order escalates enforcement to a DOJ federal lawsuit under 15 U.S.C. §§ 45(l), 53(b), and 56(a), stacking statutory civil penalties ($3,528,000 sought—over 2.6x disgorgement) on top of equitable monetary relief ($1,345,832.43 sought) and injunctive relief.
+- **PROOF:** United States of America Department of Justice v. Daniel Chapter One, Civil Action No. 10-1362 (EGS) (D.D.C.), seeking injunctive relief, $1,345,832.43 equitable monetary relief, and $3,528,000 civil penalties after liability summary judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-083` — individual_promoter_ftc_liability (`PRIMARY`)
+- **DON'T:** NEVER assume operating deceptive supplement marketing through a separate organization or ministry entity shields individual principals from FTC penalties.
+- **WHEN:** When an individual founder or operator directs or disseminates prohibited health claims on behalf of an organizational entity subject to an FTC order.
+- **WHY:** DOJ enforcement actions under 15 U.S.C. §§ 45(l), 53(b), and 56(a) name individual principals alongside the entity, establishing personal summary judgment liability and exposing individuals directly to multi-million-dollar equitable monetary relief and civil penalty demands.
+- **PROOF:** United States of America Department of Justice v. Daniel Chapter One, Civil Action No. 10-1362 (EGS) (D.D.C.), granting summary judgment on liability against both Daniel Chapter One and James Feijo individually. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-084` — franchise_rule_extraterritorial_limit (`PRIMARY`)
+- **DON'T:** NEVER rely on the FTC Franchise Rule (16 CFR § 436.1) to compel pre-sale disclosures or claw back deposits in foreign-sited franchise deals.
+- **WHEN:** When a non-U.S. citizen negotiates a master franchise agreement to open franchise locations outside the United States and pays a nonrefundable deposit.
+- **WHY:** Under Eleventh Circuit precedent, 16 CFR § 436.1 does not apply extraterritorially to foreign franchise transactions; therefore, omitting FTC Franchise Rule disclosures in offshore franchise negotiations gives the foreign buyer no federal Franchise Rule cause of action to refund a nonrefundable deposit.
+- **PROOF:** Nieman v. Dryclean U.S.A. Franchise Co., No. 97-4745 (11th Cir. June 21, 1999), reversing summary judgment and denying recovery of a $50,000 nonrefundable deposit for drycleaning franchises in Argentina. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `MKT-085` — foreign_franchise_deposit_litigation (`PRIMARY`)
+- **DON'T:** DO NOT accept large nonrefundable deposits from foreign franchise prospects without clear cross-border disclosure terms, assuming district courts will dismiss FTC Franchise Rule suits at the pleading stage.
+- **WHEN:** When a U.S.-based franchisor negotiates master franchise agreements with foreign nationals for overseas territories and collects nonrefundable upfront deposits (e.g., $50,000).
+- **WHY:** Even though the Eleventh Circuit ultimately held 16 CFR § 436.1 does not apply extraterritorially, the Southern District of Florida initially ruled it did apply and entered summary judgment ordering full refund of the $50,000 deposit, forcing four years of federal litigation (1995–1999) to obtain reversal.
+- **PROOF:** Nieman v. Dryclean U.S.A. Franchise Co., No. 97-4745 (11th Cir. June 21, 1999), reversing S.D. Fla. No. 95-1390-CIV-WDF (March 26, 1997 summary judgment ordering return of $50,000 nonrefundable deposit). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `MKT-001` — growth-metrics-optimization (`ENCYC`)
 - **DON'T:** DO NOT elevate an observational correlational marketing or growth KPI into a rigid control target or incentive benchmark.

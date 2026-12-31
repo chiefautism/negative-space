@@ -1,9 +1,9 @@
-# Apparel, Textiles & Consumer Goods (`58` constraints)
+# Apparel, Textiles & Consumer Goods (`147` constraints)
 
 > Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (112)
 
 ### `CPG-031` — footwear_fastener_choking (`PRIMARY`)
 - **DON'T:** NEVER secure removable heel straps on infant or toddler molded EVA clogs with detachable plastic rivets.
@@ -173,6 +173,402 @@
 - **WHY:** Adult portable bed rails carry severe positional asphyxiation and entrapment risks if improperly installed or used on incompatible beds; omitting the mandatory hazard warning labels violates federal compliance and leaves caregivers blind to fatal gap-entrapment installation boundaries, triggering a full destruction recall.
 - **PROOF:** CPSC Recall #26668 (2026-08-06): Liuqibax adult portable bed rails (Model BR-11) recalled in part because the bed rails do not bear the required hazard warning labels under the mandatory standard for adult portable bed rails. ([source](https://www.cpsc.gov/Recalls/2026/Liuqibax-Adult-Bed-Rails-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Entrapment-and-Asphyxiation-Violate-Mandatory-Standard-for-Adult-Portable-Bed-Rails-Sold-on-Amazon-by-Luqiba))
 
+### `CPG-082` — workwear_contract_disclaimers (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on a customer-employer's contractual FR warranty ("none of the employees require flame retardant garments") to obtain full summary judgment immunity from burn-injury product liability.
+- **WHEN:** When leasing or supplying non-flame-retardant work uniforms to industrial or groundskeeping employers under contracts stating FR gear is provided only on request.
+- **WHY:** Even when a rental agreement expressly disclaims flame retardancy and shifts a warranty onto the employer that no workers require FR garments, an injured worker appealing summary judgment on design defect, producing cause, and marketing defect can still force reversal and remand in part.
+- **PROOF:** Coleman v. Cintas Sales Corp., 40 S.W.3d 544 (Tex. App. 2001) — groundskeeper's leased uniform caught fire causing severe burns; despite lease disclaimers and customer warranty that FR garments were not needed, the Court of Appeals affirmed summary judgment only in part and reversed and remanded in part. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-083` — childrens_sleepwear_flammability (`PRIMARY`)
+- **DON'T:** NEVER supply or retail untreated cotton terry cloth robes paired with cotton knit plastic-footed sleeper pajamas for toddlers without mitigating rapid ignition risk.
+- **WHEN:** When manufacturing, wholesaling, or retailing children's nightwear and robes constructed from cotton terry cloth and cotton knit fabrics.
+- **WHY:** Cotton terry robes and cotton knit sleeper pajamas can ignite during unattended domestic play and inflict fatal thermal burns, exposing every tier of the supply chain—knitting mills, garment suppliers, retailers, and corporate parents—to joint negligence, strict liability, implied warranty of merchantability, and wrongful death claims.
+- **PROOF:** Howard v. McCrory Corp. (4th Cir. 1979) — 3-year-old Robert Berry Howard died after a cotton terry cloth robe and cotton knit "Pac-Nit" plastic-footed sleeper pajamas ignited during unattended play, triggering suit against Best & Co., McCrory, Tom & Jerry Boys Wear, S.S. Kresge, and Standard Knitting Mills. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-084` — rainwear_tariff_waterproofness (`PRIMARY`)
+- **DON'T:** DO NOT accept Customs' higher-duty classification as ordinary woven man-made apparel solely because coated or laminated nylon outerwear fails the waterproofness "cup test."
+- **WHEN:** When importing 100% nylon woven jackets coated, filled, or laminated with rubber or plastics and designed for rainwear, hunting, or fishing uses.
+- **WHY:** Where statutory tariff text (TSUS item 376.56) classifies garments of coated, filled, or laminated fabrics at 16.5% ad valorem without mentioning a waterproofness threshold, unexpressed legislative history cannot impose a "cup test" requirement; acquiescing to item 380.84 imposes an avoidable 25 cents per pound plus 27.5% ad valorem duty.
+- **PROOF:** Outerwear v. United States (Ct. Int'l Trade 1985) — Taiwanese men's 100% nylon woven jackets stipulated to fail the waterproofness "cup test" won summary judgment for 16.5% duty under TSUS item 376.56 against Customs' 25¢/lb plus 27.5% rate under TSUS item 380.84. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-085` — textile_trade_relief_eligibility (`PRIMARY`)
+- **DON'T:** DO NOT predicate Trade Act § 222(3) worker adjustment assistance petitions for domestic finished-fabric mills on rising imports of finished knit garments.
+- **WHEN:** When domestic textile producers of finished piece-goods fabric seek federal Trade Act of 1974 adjustment assistance due to increased imports of cut-and-sewn knit apparel.
+- **WHY:** Under 19 U.S.C. § 2272(3), import-injury relief requires increased imports of articles "like or directly competitive" with the domestic firm's output; courts treat a finished garment end-product and its component finished fabric as legally distinct articles rather than directly competitive goods, resulting in administrative denial and judicial affirmance.
+- **PROOF:** Gropper v. Donovan, 569 F. Supp. 883 (Ct. Int'l Trade 1983) — upheld Secretary of Labor's denial of Trade Act adjustment assistance to former Foxco Industries workers because imported knit fabric garments are not "like or directly competitive" with domestic finished fabric. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-086` — apparel_trademark_embroidery_tariffs (`PRIMARY`)
+- **DON'T:** DO NOT embroider a registered brand trademark onto the chest of imported man-made knit apparel assuming Customs will exempt it from "ornamented" garment duty rates.
+- **WHEN:** When importing knit wearing apparel of man-made fibers (such as children's warm-up suits) bearing chest-embroidered corporate trademarks into the United States.
+- **WHY:** Embroidering a registered trademark such as Nike onto the chest portion of knit apparel satisfies the Customs definition of ornamentation rather than merely functional branding, triggering classification as "ornamented" wearing apparel (TSUS item 383.18) upheld by both the Court of International Trade and the Federal Circuit.
+- **PROOF:** Nissho Iwai American Corp. v. United States, 842 F.2d 320 (Fed. Cir. 1988), aff'g 664 F. Supp. 1438 — children's knit warm-up suits of man-made fibers with the Nike trademark embroidered on the chest were affirmed as "ornamented" wearing apparel under TSUS item 383.18. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-087` — cellulosic_sizing_moisture_sensitivity (`PRIMARY`)
+- **DON'T:** DO NOT apply heavy water-sensitive chemical sizing to cellulosic apparel fabrics (linen, ramie, rayon, or cotton) even if dry-cleaning solvents leave the sizing intact.
+- **WHEN:** When finishing woven cellulosic skirts or garments intended for ordinary consumer wear and professional dry-cleaning care.
+- **WHY:** Although dry-cleaning solvents do not disturb the finish, moisture encountered in normal consumer use or accepted care procedures wets out the cellulose fibers and disturbs heavy water-sensitive sizing, causing irreversible discoloration that recleaning cannot cure and breaching the UCC implied warranty of merchantability.
+- **PROOF:** Martin v. Dinmark (Ala. Civ. App. 1988) — two linen skirts developed permanent discoloration after dry cleaning; lab testing proved heavy moisture-sensitive sizing on cellulosic fibers reacted to normal incidental water contact, breaching Ala. Code § 7-2-314. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-088` — apparel_defect_root_cause_triage (`PRIMARY`)
+- **DON'T:** DO NOT attribute post-dry-cleaning discoloration on cellulosic garments to dry-cleaner mishandling without lab testing whether water-sensitive fabric sizing caused the defect.
+- **WHEN:** When dry-cleaned linen, ramie, rayon, or cotton apparel develops persistent discoloration that fails to clear upon recleaning.
+- **WHY:** Heavy sizing on cellulose fabrics can remain completely unaffected by dry-cleaning solvents while degrading visibly upon incidental water contact; laboratory textile analysis exonerates the cleaner and shifts statutory UCC § 2-314 merchantability liability directly onto the boutique retailer and manufacturing chain.
+- **PROOF:** Martin v. Dinmark (Ala. Civ. App. 1988) — recleaning failed to remove discoloration on linen skirts; a textile lab report proved dry-cleaning solvents did not harm the sizing and attributed the damage to moisture-sensitive manufacturing finish. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-089` — fashion_antitrust_style_piracy (`PRIMARY`)
+- **DON'T:** DO NOT organize coordinated garment-maker or textile-converter boycotts to block lower-priced competitors from copying unpatented, uncopyrighted apparel or fabric designs.
+- **WHEN:** When fashion houses, dress manufacturers, or textile dyers and converters confront systematic "style piracy" of original designs lacking copyright or patent protection.
+- **WHY:** Even when existing IP statutes afford zero protection against copyists selling lower-priced knockoffs, private guild combinations and boycotts aimed at suppressing style copyists constitute "unfair methods of competition" tending toward monopoly under the Sherman, Clayton, and FTC Acts, incurring binding FTC cease-and-desist orders.
+- **PROOF:** Fashion Originators' Guild of America, Inc. v. FTC, 312 U.S. 457 (1941) — Supreme Court affirmed FTC cease-and-desist decree against dress and textile makers' anti-"style piracy" combination under the Sherman, Clayton, and FTC Acts. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-090` — synthetic_carpet_fiber_flammability (`PRIMARY`)
+- **DON'T:** NEVER specify or supply readily ignitable, non-self-extinguishing acrylic fibers (such as Type 26) for carpeting in multi-story hospitality buildings.
+- **WHEN:** When producing synthetic carpet fibers or installing tufted/woven acrylic floorcoverings in multi-floor hotels and public accommodations.
+- **WHY:** Synthetic acrylic fiber that ignites readily and fails to self-extinguish accelerates initial outbreak and rapid upper-floor fire spread (contributing to 28 fatalities in the Tucson Pioneer Hotel fire), rendering the fiber unreasonably dangerous under Restatement (Second) of Torts § 402A and exposing the fiber manufacturer to wrongful-death and hotel cross-claim jury verdicts.
+- **PROOF:** d'Hedouville v. Pioneer Hotel Co. (9th Cir. 1977) — Monsanto's Type 26 acrylic fiber, woven into Callaway Mills carpeting, ignited readily and did not self-extinguish, contributing to a Pioneer Hotel fire that killed 28 people and yielding jury verdicts against Monsanto. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-091` — upstream_fiber_intermediary_defense (`PRIMARY`)
+- **DON'T:** DO NOT rely on an intermediate textile mill's awareness of a raw fiber's flammability traits to shield the fiber manufacturer from § 402A strict liability to end occupants and property owners.
+- **WHEN:** When a raw synthetic-fiber manufacturer sells flammable polymer fiber to an intermediate carpet mill for downstream commercial building installation.
+- **WHY:** Selling raw fiber to a knowledgeable intermediate mill (such as Callaway Mills) does not cut off strict products liability under Restatement (Second) of Torts § 402A when the finished carpet contributes to catastrophic fire spread; juries can still return adverse verdicts against the fiber manufacturer on victim and building-owner claims despite intermediate-knowledge, owner-negligence, or arson defenses.
+- **PROOF:** d'Hedouville v. Pioneer Hotel Co. (9th Cir. 1977) — despite Monsanto's defenses that carpet maker Callaway Mills knew Type 26 acrylic's flammability and that hotel negligence or unknown arson caused the fire, the jury returned strict-liability verdicts against Monsanto. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-092` — wool_product_ornamentation_labeling (`PRIMARY`)
+- **DON'T:** NEVER treat wool-mohair piece goods ticketed 'Exclusive of Decoration' as misbranded solely over undeclared synthetic nylon below 5% total weight.
+- **WHEN:** When buying, selling, or auditing wool-mohair fabrics under the Federal Wool Products Labeling Act (15 U.S.C. § 68 et seq.) for fiber-content compliance.
+- **WHY:** 15 U.S.C. § 68 does not require identifying an ornamentation fiber that comprises less than 5% of total product weight; asserting misbranding over trace decorative nylon fails to establish statutory misbranding or excuse nonpayment.
+- **PROOF:** In re Arbitration between Rosenbaum-Grinnell, Inc. & Strong, Hewat & Co., Inc. (N.Y. Sup. Ct. Jan. 11, 1960): buyer withheld payment on Style No. 1511 fabric ticketed '62% wool 38% mohair Exclusive of Decoration' due to synthetic nylon admitted at under 5% total weight for ornamentation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-093` — garment_trade_arbitration_scope (`PRIMARY`)
+- **DON'T:** NEVER petition a court to stay textile-trade arbitration by framing a statutory fiber-misbranding claim as outside merchandise condition or quality.
+- **WHEN:** When a garment manufacturer buys fabric under a mill contract assigning 'condition or quality' disputes to industry arbitration (such as Mutual Adjustment Bureau rules).
+- **WHY:** Courts treat fiber-content misbranding grievances as controversies relating to 'the condition or quality of the merchandise' even when the buyer does not claim nonconformance with contract specifications; motions to stay arbitration fail and compel trade-bureau adjudication.
+- **PROOF:** In re Arbitration between Rosenbaum-Grinnell, Inc. & Strong, Hewat & Co., Inc. (N.Y. Sup. Ct. Jan. 11, 1960): court held buyer's Federal Wool Products Labeling Act misbranding grievance related to 'condition or quality' and was arbitrable before the Mutual Adjustment Bureau. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-094` — tsus_microscopic_coating_rainwear (`PRIMARY`)
+- **DON'T:** DO NOT classify acrylic-polymer waterproofed nylon parkas as ordinary wearing apparel merely because the coating is invisible to the unaided eye.
+- **WHEN:** When classifying imported outerwear under TSUS Schedule 3, Part 4, Subpart C, Headnote 2(a) where a waterproofing polymer is detectable under 35x microscopy.
+- **WHY:** Under TSUS Headnote 2(a), the legal test is whether the coating visibly and significantly affects the fabric surface—not whether the coating itself is visible to the unaided eye; ignoring substantial surface effects misclassifies item 376.56 coated rainwear under item 380.84 and loses on appeal.
+- **PROOF:** United States v. H. Rosenthal Co. (C.C.P.A. Nov. 15, 1979), aff'g 81 Cust. Ct. 77, C.D. 4769 (1978): South Korean nylon parkas with waterproofing acrylic polymer visible at 35x held properly classified under TSUS 376.56 ('coated rainwear') instead of TSUS 380.84. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-095` — htsus_coated_fabric_color_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on fabric color changes or microscopic inspection to prove naked-eye coating visibility for HTSUS Heading 6210 coated-garment duty rates.
+- **WHEN:** When classifying imported outerwear (women's raincoats, cotton anoraks, men's cotton vests) under HTSUS Heading 6210 via Heading 5907 ('textile fabrics impregnated, coated or covered').
+- **WHY:** Note 5(a) to Chapter 59, HTSUS excludes fabrics whose coating cannot be seen with the naked eye and expressly prohibits taking account of any resulting change in color; garments fail Heading 6210/5907 and liquidate under general apparel subheadings such as 6202.12.2010, 6202.92.2061, or 6211.32.0070.
+- **PROOF:** Foxfire, Inc. v. United States, 941 F. Supp. 1258, Slip Op. 96-166 (Ct. Int'l Trade Oct. 8, 1996): court applied HTSUS Chapter 59 Note 5(a) barring consideration of color change in naked-eye visibility tests for Australian outerwear claimed under Heading 6210. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-096` — htsus_functional_finish_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT treat invisible waterproofing, unshrinkable, moth-proof, crease-proof, or starch dressings on gabardines or poplins as Heading 5907 coatings.
+- **WHEN:** When structuring tariff engineering or import entries for chemically finished woven outerwear fabrics under HTSUS Heading 5907 and Heading 6210.
+- **WHY:** The Explanatory Notes to Heading 5907 explicitly exclude fabrics impregnated with size, starch, dressings, or substances designed solely to render them crease-proof, moth-proof, unshrinkable, or waterproof (such as waterproof gabardines or poplins) when the impregnation cannot be seen unaided.
+- **PROOF:** Foxfire, Inc. v. United States, 941 F. Supp. 1258 (Ct. Int'l Trade Oct. 8, 1996): Explanatory Notes for Heading 5907 expressly exclude waterproof gabardines, poplins, and size/starch/crease-proof/moth-proof/unshrinkable dressings when the substance cannot be seen. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-097` — tsus_to_htsus_coating_precedent_drift (`PRIMARY`)
+- **DON'T:** NEVER extrapolate TSUS Headnote 2(a) 'visibly affects the surface' or 35x-microscope coating precedent to HTSUS Heading 5907 or 6210 apparel entries.
+- **WHEN:** When migrating apparel customs classification logic or landed-cost models from pre-HTSUS TSUS Schedule 3 rulings to modern HTSUS Chapter 59 classifications.
+- **WHY:** Whereas TSUS Headnote 2(a) permitted coated-rainwear classification when a 35x-visible polymer substantially affected the fabric surface, HTSUS Chapter 59 Note 5(a) mandates that the coating itself be visible to the naked eye (ignoring color changes), invalidating TSUS-era assumptions.
+- **PROOF:** Contrast United States v. H. Rosenthal Co. (C.C.P.A. 1979) (TSUS Headnote 2(a) 35x-visible acrylic polymer sustained under item 376.56) with Foxfire, Inc. v. United States, 941 F. Supp. 1258 (Ct. Int'l Trade 1996) (HTSUS Chapter 59 Note 5(a) strict naked-eye coating rule). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-098` — fabric_mill_downstream_trademark_rights (`PRIMARY`)
+- **DON'T:** NEVER register a textile mill's established fabric trademark for finished woven garments merely because the mill does not manufacture ready-made clothing.
+- **WHEN:** When branding woven-textile apparel (such as union suits, drawers, nightshirts, or pajamas) with a mark previously commercialized and licensed on piece-goods cloth.
+- **WHY:** A textile fabric mill that licenses downstream garment manufacturers to apply its mark onto finished outer clothing retains enforceable prior trademark rights across related woven-textile apparel, sustaining Patent Office oppositions and blocking registration.
+- **PROOF:** Sexton Manufacturing Co. v. Goodall Worsted Co. (C.C.P.A. May 28, 1930): Goodall Worsted Co., seller of 'Palm Beach' cloth (~$20M sales, ~$3M advertising) licensing clothing makers, defeated Sexton's registration of 'Palm Beach' for woven union suits, drawers, nightshirts, and pajamas. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-099` — apparel_trademark_geographic_estoppel (`PRIMARY`)
+- **DON'T:** DO NOT attack an opposing apparel or fabric mark as an unregistrable geographic style-center name while seeking to register that exact mark yourself.
+- **WHEN:** When defending a trademark application before the Patent Office or appellate court against a prior textile-mill opposer using a city or resort name.
+- **WHY:** Under established opposition precedent, an applicant seeking exclusive registration of the identical geographic term cannot be heard to complain that the opposer lacked a right to register or monopolize the words, collapsing the invalidity defense on appeal.
+- **PROOF:** Sexton Manufacturing Co. v. Goodall Worsted Co. (C.C.P.A. May 28, 1930), citing American Fruit Growers (Inc.) v. Michigan Fruit Growers (Inc.), 17 C.C.P.A. 906: applicant arguing 'Palm Beach' was a style-center town name could not challenge opposer's right while seeking the same mark. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-100` — cotton_velveteen_waterproof_tariff (`PRIMARY`)
+- **DON'T:** DO NOT assume imported plain-back or twill-back cotton velveteens qualify for lower 'waterproof cloth' duty rates over higher pile-fabric rates without meeting T.D. 53630.
+- **WHEN:** When importing cut or uncut cotton pile fabrics (velveteens) under Tariff Act of 1930 Paragraph 909 versus Paragraph 907 waterproof cloth provisions.
+- **WHY:** Customs classifies cotton velveteens as pile fabrics under Paragraph 909 (carrying up to 30% ad valorem or 25 cents per square yard duty floors under GATT protocols) rather than Paragraph 907 waterproof cloth unless the fabric satisfies Treasury Ruling T.D. 53630's functional-use standard for water-protective articles.
+- **PROOF:** Amity Mills, Inc. v. Untied States (U.S. Cust. Ct. Jan. 26, 1970): cotton velveteen assessed at 30% ad valorem or 25 cents/sq yd under Tariff Act of 1930 Para. 909 (GATT T.D. 52739 / T.D. 53865) while importer sought lower Para. 907 waterproof cloth rate (T.D. 51802) subject to T.D. 53630. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-101` — customs_protest_fallback_abandonment (`PRIMARY`)
+- **DON'T:** NEVER abandon an intermediate alternative tariff-rate claim at trial during a textile customs protest unless your primary lower-duty claim is guaranteed.
+- **WHEN:** When litigating multi-tier textile import duty protests (such as claiming Paragraph 907 waterproof-cloth rates while pleading an alternative intermediate Paragraph 909 pile-fabric rate).
+- **WHY:** Abandoning an intermediate alternative tariff claim at trial triggers immediate judicial dismissal of that fallback rate, leaving the importer exposed to the full liquidated assessment (30% ad valorem or 25 cents/sq yd) if the primary waterproof-cloth claim fails.
+- **PROOF:** Amity Mills, Inc. v. Untied States (U.S. Cust. Ct. Jan. 26, 1970): importer's alternative classification claim under Paragraph 909 at an intermediate ad valorem rate was abandoned at trial and dismissed by the Customs Court while pursuing Paragraph 907 waterproof cloth. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CPG-102` — infant_sleep_and_seating_gear (`PRIMARY`)
+- **DON'T:** NEVER market, intend, or design an adjustable infant high chair for sleep when any recline angle exceeds 10 degrees.
+- **WHEN:** Designing, labeling, or marketing multi-recline 4-in-1 infant high chairs with padded headrests and adjustable height/recline mechanisms.
+- **WHY:** Inclining an infant sleep-marketed seat beyond 10 degrees induces fatal positional asphyxia and suffocation risk in violation of federal infant sleep law, while unguarded adjustable/reclining joints simultaneously create finger laceration and entrapment pinch points.
+- **PROOF:** CPSC Recall #24064 (Brandline / Max Lead Int'l HEAO 4-in-1 High Chairs, sold on Amazon.com): recalled for violating the Infant Sleep Products Rule and Safe Sleep for Babies Act (>10-degree recline) plus high chair standard finger laceration and entrapment failures. ([source](https://www.cpsc.gov/Recalls/2024/Brandline-Recalls-HEAO-High-Chairs-Due-to-Risk-of-Suffocation-Entrapment-and-Laceration-Hazards-Violation-of-the-Federal-Safety-Standards-Sold-Exclusively-on-Amazon-com))
+
+### `CPG-103` — childrens_apparel_and_accessories (`PRIMARY`)
+- **DON'T:** DO NOT import or distribute children's dress-up apparel, purses, or pretend accessories without lot-level compliance testing against federal phthalate and lead bans.
+- **WHEN:** Sourcing or importing children's role-play outfits, synthetic handbags, toy cosmetics, or flexible plastic costume accessories.
+- **WHY:** Flexible plasticized trims, faux-leather purses, and coated novelty components routinely leach restricted phthalates and contain prohibited lead concentrations; young children mouth and handle costume accessories directly, resulting in toxic ingestion and mandatory recall.
+- **PROOF:** CPSC Recall #24737 (Litti City doctor playset ASIN B07WMX25SV, Litti City teacher purse playset ASIN B08MB3CJD6, Litti Pritti handbag playset ASIN B06XQXMQFD, and Prextex slime eggs): recalled for exceeding federal phthalate and lead content limits. ([source](https://www.cpsc.gov/Recalls/2024/Litti-City-and-Litti-Pritti-Dress-up-Playsets-and-Prextex-Slime-Eggs-Recalled-Due-to-Violations-of-Federal-Phthalates-and-Lead-Content-Bans-Imported-by-Perch-Amusty-and-Bingo-Deals-Recall-Alert))
+
+### `CPG-104` — bedding_textile_flammability (`PRIMARY`)
+- **DON'T:** NEVER sell quilted cotton mattress pads without passing the mandatory federal mattress pad flammability standard and attaching a permanent identification label.
+- **WHEN:** Manufacturing or retailing natural/unbleached quilted cotton mattress pads across consumer bed sizes (twin through California king).
+- **WHY:** Untreated or unbleached quilted cotton ticking and fill fail to self-extinguish under federal ignition testing, creating rapid bedding fire propagation hazards, while omitting stitched-in product labels eliminates post-sale lot and recall traceability.
+- **PROOF:** CPSC Recall #24058 (Savvy Rest Quilted Cotton Mattress Pads, twin through California king): unbleached cotton ticking mattress pads with corner ties and no attached label failed the mandatory federal mattress pad flammability standard. ([source](https://www.cpsc.gov/Recalls/2024/Savvy-Rest-Recalls-Quilted-Cotton-Mattress-Pads-Due-to-Fire-Hazard-and-Violation-of-Federal-Mattress-Pad-Flammability-Standard))
+
+### `CPG-105` — garment_care_appliances (`PRIMARY`)
+- **DON'T:** NEVER route a travel steam iron's power cord through a bushing lacking strain relief that prevents conductor and insulation fatigue at the housing entry.
+- **WHEN:** Engineering compact corded travel garment irons subject to repeated cord wrapping, packing, and tight-radius flexing near the handle bushing.
+- **WHY:** Repeated tight-radius bending at an inadequate cord bushing fractures copper strands and abrades jacket insulation immediately adjacent to the iron body, causing localized resistive overheating (fire and burn risk) and exposed live copper conductors (electric shock).
+- **PROOF:** CPSC Recall #24050 (Vornado / Steamfast Home and Away Travel Steam Irons models SF-717, SF-720, SF-727): recall expanded to an additional 1.75 million units due to cord damage near the bushing causing fire, burn, and shock hazards. ([source](https://www.cpsc.gov/Recalls/2024/Vornado-Expands-Recall-to-Include-Additional-1-75-Million-Steamfast-Travel-Steam-Irons-Due-to-Fire-Burn-and-Shock-Hazards))
+
+### `CPG-106` — juvenile_stroller_hardware (`PRIMARY`)
+- **DON'T:** NEVER allow a reversible stroller seat's backrest latch in parent-facing orientation to travel downward past horizontal into a negative recline angle.
+- **WHEN:** Designing modular stroller seats that mount onto a chassis in both forward-facing and parent-facing configurations.
+- **WHY:** Reversing seat orientation changes load geometry on the recline stop; if the backrest slips below horizontal into negative recline while parent-facing, gravity pitches an unrestrained infant out of the seat opening onto the ground.
+- **PROOF:** CPSC Recall #24730 (Bugaboo Dragonfly Seat Strollers, serial prefixes S46012302–S46012320): in parent-facing mode, the seat backrest can move downward into a negative recline, allowing an unrestrained infant to tumble out. ([source](https://www.cpsc.gov/Recalls/2024/Bugaboo-Recalls-Dragonfly-Seat-Strollers-Due-to-Injury-Hazard-Recall-Alert))
+
+### `CPG-107` — plush_textile_toys (`PRIMARY`)
+- **DON'T:** NEVER attach rigid plastic eyes to plush textile toys without production-batch-verified retention backing capable of resisting child pull and bite detachment.
+- **WHEN:** Assembling soft plush stuffed animals with rigid polymer eyes intended for infants or young children.
+- **WHY:** A single batch defect in eye stem strength, washer seating, or seam-fabric retention lets rigid eyes snap or pull off during normal play or mouthing, instantly converting a soft textile toy into a small-parts airway obstruction.
+- **PROOF:** CPSC Recall #24042 (Mary Meyer Bubba Bull Plush Toys, Style 45541, date code 1945): plush toy eyes can break off, creating a choking hazard to young children. ([source](https://www.cpsc.gov/Recalls/2024/Mary-Meyer-Recalls-Bubba-Bull-Plush-Toys-Due-to-Choking-Hazard))
+
+### `CPG-108` — bedding_textile_flammability (`PRIMARY`)
+- **DON'T:** NEVER ship compressed-in-a-box hybrid foam-and-spring mattresses without certifying the full multi-layer quilted construction against federal mattress flammability standards.
+- **WHEN:** Manufacturing roll-packed, compressed-in-a-box hybrid mattresses combining memory foam, Bonnell coils, quilted ticking, and 4-inch side mesh borders.
+- **WHY:** Integrating polyurethane/gel foam layers with quilted fabric ticking, striped tape edges, and side mesh alters thermal barrier behavior and oxygen flow; without finished-assembly compliance verification, flame spread violates federal mattress fire standards across every size SKU.
+- **PROOF:** CPSC Recall #24041 (Adven Group Nap Queen 12-inch Maxima Hybrid Cooling Gel Memory Foam and Bonnell Spring Mattresses, NQIH12KK/QQ/FF/TT/TX): single-sided boxed hybrid mattresses failed the mandatory federal mattress flammability standard. ([source](https://www.cpsc.gov/Recalls/2024/Nap-Queen-Maxima-Hybrid-Mattresses-Recalled-by-Adven-Group-Due-to-Fire-Hazard-Violation-of-Federal-Flammability-Standard))
+
+### `CPG-109` — crib_and_playard_mattresses (`PRIMARY`)
+- **DON'T:** NEVER manufacture or sell folding portable playyard mattresses on or after August 15, 2022 that fail crib mattress firmness or thickness limits or lack required warnings.
+- **WHEN:** Producing or selling aftermarket portable playyard or pack-and-play mattresses—especially quilted folding designs—after the August 15, 2022 federal rule effective date.
+- **WHY:** Excess mattress thickness, insufficient surface firmness, and deep longitudinal folding creases allow an infant's face to sink into soft bedding or wedge against playyard mesh/sides, obstructing airways and causing suffocation while missing labels strip safety warnings.
+- **PROOF:** CPSC Recall #24729 (Vibe Bear Playyard Mattresses, Model YX-B17, 38x26x3 in bi-fold): manufactured on or after August 15, 2022, failed federal crib mattress firmness and thickness tests and lacked mandatory warnings and labels. ([source](https://www.cpsc.gov/Recalls/2024/Vibe-Bear-Playyard-Mattresses-Recalled-Due-to-Suffocation-Hazards-for-Infants-Violation-of-the-Federal-Safety-Regulation-for-Crib-Mattresses-Sold-Exclusively-on-Amazon-com-by-Vibe-Bear-Recall-Alert))
+
+### `CPG-110` — consumer_magnet_safety (`PRIMARY`)
+- **DON'T:** NEVER market loose, separable neodymium magnet sets that fit inside CPSC's small-parts cylinder while exceeding federal toy magnetic flux limits.
+- **WHEN:** Selling loose, separable rare-earth magnetic spheres or manipulative sets accessible to children or marketed as consumer desk/toy items.
+- **WHY:** When two or more high-flux small magnets (or one magnet and another metallic object) are swallowed, they attract across separate loops of the bowel, clamping intestinal walls until tissue necrosis, perforation, twisting, blockage, sepsis, and death occur.
+- **PROOF:** CPSC Recall #24048 (XpressGoods 5mm Neodymium Magnetic Balls): 5mm spherical rare-earth magnets fit inside CPSC's small-parts cylinder and exceeded permitted magnetic strength under the federal toy magnet regulation. ([source](https://www.cpsc.gov/Recalls/2024/XpressGoods-Recalls-High-Powered-Magnetic-Balls-Due-to-Ingestion-Hazard-Failure-to-Meet-Federal-Safety-Regulation-for-Toy-Magnet-Sets))
+
+### `CPG-111` — childrens_drinkware_metallurgy (`PRIMARY`)
+- **DON'T:** NEVER leave an exposed or accessible lead-bearing solder bead on the bottom exterior of stainless-steel children's drinkware.
+- **WHEN:** Sealing vacuum-insulated stainless-steel children's cups at the base evacuation port prior to painting or bottom-cap assembly.
+- **WHY:** Using leaded solder on an exterior base seam without a lead-free alloy or permanently sealed cover leaves toxic lead directly accessible to children's hands and mouths, causing lead ingestion exposure and violating the federal lead content ban.
+- **PROOF:** CPSC Recall #24725 (Klickpick Home 8 oz and 12 oz Stainless Steel Children's Cup Sets, marked KPH): bottom exterior contained an accessible solder bead exceeding the federal lead content ban. ([source](https://www.cpsc.gov/Recalls/2024/Klickpick-Home-Recalls-Stainless-Steel-Childrens-Cup-Sets-Due-to-Violation-of-Federal-Lead-Content-Ban-Sold-Exclusively-at-Amazon-com-Recall-Alert))
+
+### `CPG-112` — childrens_drinkware_polymers (`PRIMARY`)
+- **DON'T:** DO NOT mold spill-proof lids for children's stainless-steel cups from brittle polymers prone to cracking or breaking into sharp fragments during use.
+- **WHEN:** Selecting plastics and wall thicknesses for removable spill-proof lids on children's insulated cups subjected to drops and biting.
+- **WHY:** Brittle lid resins or thin stress-concentrating rims fracture under routine toddler drops or chewing, generating razor-sharp polymer edges (oral/hand laceration) and detached small pieces that fit airway dimensions (choking hazard).
+- **PROOF:** CPSC Recall #24725 (Klickpick Home 8 oz and 12 oz Stainless Steel Children's Cup Sets): in addition to base lead solder, lids cracked and broke during use, producing sharp edges and small parts posing laceration and choking hazards. ([source](https://www.cpsc.gov/Recalls/2024/Klickpick-Home-Recalls-Stainless-Steel-Childrens-Cup-Sets-Due-to-Violation-of-Federal-Lead-Content-Ban-Sold-Exclusively-at-Amazon-com-Recall-Alert))
+
+### `CPG-113` — infant_sleep_accessories (`PRIMARY`)
+- **DON'T:** NEVER market a stroller-system accessory bassinet for infant sleep if its sleep surface incline exceeds 10 degrees or it ships without a dedicated stand.
+- **WHEN:** Designing or marketing compact stroller bassinets with zip-on boots, insert pads, and canopies as infant sleep products.
+- **WHY:** An incline angle above 10 degrees allows unrestrained infants to roll from back to stomach or side and suffocate, while omitting a stand violates federal Infant Sleep Products stability and fall-prevention rules.
+- **PROOF:** CPSC Recall #24719 (2023-11-30): Peg Perego YPSI (IN0800NA...) and Z4 Agio (IN0800BX...) compact stroller bassinets manufactured on or after 2022-06-23 violated both the Safe Sleep for Babies Act (>10-degree incline while marketed for sleep) and the federal Infant Sleep Products regulation (no stand). ([source](https://www.cpsc.gov/Recalls/2024/Peg-Perego-Recalls-Inclined-Sleeper-Bassinets-for-YPSI-and-Z4-Strollers-Due-to-Risk-of-Suffocation-and-Fall-Hazard-Violation-of-Federal-Safety-Standards-Recall-Alert))
+
+### `CPG-114` — childrens_drinkware_structural_safety (`PRIMARY`)
+- **DON'T:** DO NOT ship children's stainless steel cup lids made from brittle polymer formulations that can crack into sharp edges or detachable small parts during routine use.
+- **WHEN:** Specifying spill-proof or straw-bearing lids for reusable 8 oz and 12 oz children's insulated cups.
+- **WHY:** Impact or torque during normal toddler use fractures brittle lid plastics into sharp shards that lacerate tissue and small fragments that obstruct a child's airway.
+- **PROOF:** CPSC Recall #24724 (2023-11-30): Tiblue 8 oz and 12 oz Double-Walled Stainless Steel Children's Cups had lids that cracked and broke during use, generating sharp edges and small parts posing laceration and choking hazards. ([source](https://www.cpsc.gov/Recalls/2024/Tiblue-Stainless-Steel-Childrens-Cups-Recalled-Due-to-Violation-of-Federal-Lead-Content-Ban-Sold-Exclusively-on-Amazon-com-by-FENGM-Recall-Alert))
+
+### `CPG-115` — infant_bedding_soft_goods (`PRIMARY`)
+- **DON'T:** NEVER sell foldable portable playyard mattresses without passing federal crib-mattress firmness and thickness tests and affixing required warnings and labels.
+- **WHEN:** Producing portable bi-fold quilted playyard mattresses (around 38 x 26 x 3 inches) manufactured on or after August 2022 for infant sleep environments.
+- **WHY:** Failing firmness and thickness limits—compounded by a lengthwise center folding crease—lets an infant's face sink into soft bedding or gaps, creating an immediate positional suffocation hazard without mandatory safety warnings.
+- **PROOF:** CPSC Recall #24721 (2023-11-30): Beyond Baby Vibe Bear quilted portable playyard mattresses (Model YXB17, ~38" x 26" x 3", folding with a central lengthwise crease) violated Safety Standard for Crib Mattresses firmness, thickness, and labeling rules. ([source](https://www.cpsc.gov/Recalls/2024/Vibe-Bear-Playyard-Mattresses-Recalled-Due-to-Suffocation-Hazards-for-Infants-Violation-of-the-Federal-Safety-Regulation-for-Crib-Mattresses-Sold-Exclusively-on-Amazon-com-by-Beyond-Baby-Recall-Alert))
+
+### `CPG-116` — luxury_footwear_engineering (`PRIMARY`)
+- **DON'T:** NEVER compromise heel-to-sole structural attachment across luxury high-heeled sandal runs even when premium uppers and $900+ price points are used.
+- **WHEN:** Assembling women's high-heeled sandals across multiple upper materials (suede, leather, patent leather, novelty material) for seasonal collection launches.
+- **WHY:** If the heel post or seat attachment fails under walking shear and vertical load, the heel detaches mid-stride, causing sudden loss of balance and fall injuries across the entire multi-style seasonal run.
+- **PROOF:** CPSC Recall #24027 (2023-11-16): Khaite Spring/Summer 2024 Linden, Louisa Strappy, and Seigel Heel Sandals ($920–$1,080 across suede, leather, patent leather, and novelty fabrics; models F3047/F3053/F3057) were recalled because heels can detach. ([source](https://www.cpsc.gov/Recalls/2024/Khaite-Recalls-Womens-High-Heeled-Sandals-Due-to-Fall-Hazard))
+
+### `CPG-117` — juvenile_wooden_toys_small_parts (`PRIMARY`)
+- **DON'T:** NEVER manufacture multi-piece toddler peg-sorter toys with protruding stems that can detach from the toy body under child manipulation.
+- **WHEN:** Constructing multi-component peg-board or mushroom-shaped sorting toys intended for toddlers and young children.
+- **WHY:** If the stem-to-cap joint separates under pulling, dropping, or mouthing forces, the freed cylindrical stem becomes a small-part choking hazard capable of blocking a young child's airway.
+- **PROOF:** CPSC Recall #24715 (2023-11-16): Target Hearth & Hand with Magnolia 13-Piece Toy Mushroom Peg Sorters (model 324-06-3185, 6" x 8" board) were recalled because mushroom stems can detach. ([source](https://www.cpsc.gov/Recalls/2024/Target-Recalls-Hearth-Hand-with-Magnolia-Toy-Mushroom-Peg-Sorters-Due-to-Choking-Hazard-Recall-Alert))
+
+### `CPG-118` — childrens_sleepwear_flammability (`PRIMARY`)
+- **DON'T:** NEVER sell loose-fitting children's nightgowns in sizes 3T–12Y using untreated 100% cotton, mesh-lined cotton/spandex, or polyester/elastane fleece that fail federal flammability tests.
+- **WHEN:** Sourcing or private-labeling full-length, short-sleeve, or fleece children's nightgowns for ages 3T through 12 years for U.S. retail.
+- **WHY:** Loose-fitting nightgowns trap oxygen against the fabric surface and ignite rapidly; neither pure cotton nor polyester/elastane blends automatically pass federal children's sleepwear flame-resistance standards without compliant construction and testing.
+- **PROOF:** CPSC Recall #24712 (2023-11-09): Four iMOONZZZ children's nightgown styles (sizes 3-4T through 10-12 Years; 100% cotton nightdresses, 100% polyester mesh/95% cotton-5% spandex lining, and 95% polyester/5% elastane fleece) failed federal children's sleepwear flammability standards. ([source](https://www.cpsc.gov/Recalls/2024/Childrens-Nightgowns-Recalled-Due-to-Burn-Hazard-and-Violation-of-Federal-Flammability-Standards-Sold-by-iMOONZZZ-Exclusively-on-Amazon-com))
+
+### `CPG-119` — apparel_craft_haberdashery_lead (`PRIMARY`)
+- **DON'T:** DO NOT distribute bulk assorted craft buttons accessible to children without lot-level verification against the federal lead content ban.
+- **WHEN:** Importing and packaging bulk assorted garment/craft buttons in children's art and sewing assortments.
+- **WHY:** Children handle and mouth craft buttons during play and sewing activities; unverified mixed-source button batches can carry lead concentrations above federal limits, causing toxic lead exposure if ingested.
+- **PROOF:** CPSC Recall #24019 (2023-11-02): Dixon Ticonderoga Creativity Street Assorted Craft Buttons (1 lb bag, PAC6121, lot code 02129171221) contained lead levels exceeding the federal lead content ban. ([source](https://www.cpsc.gov/Recalls/2024/Dixon-Ticonderoga-Recalls-Creativity-Street-Childrens-Assorted-Craft-Buttons-Due-to-Violation-of-Federal-Lead-Content-Ban))
+
+### `CPG-120` — juvenile_soft_goods_suspension (`PRIMARY`)
+- **DON'T:** NEVER suspend an infant activity-center seat using strap assemblies that can detach or break under dynamic bouncing and spinning loads.
+- **WHEN:** Engineering three-strap height-adjustable fabric seats suspended from circular-hoop infant activity frames.
+- **WHY:** Cyclic jumping, spinning, and asymmetric weight shifts overload weak strap stitching or attachment hardware, causing sudden strap detachment or rupture that drops the child onto the floor or frame.
+- **PROOF:** CPSC Recall #24014 (2023-10-26): Dorel Juvenile Group Cosco Jump, Spin & Play Activity Centers (models WA105FZW and WA105GML, sold at Walmart) were recalled because the three suspension straps holding the seat can detach or break while a child is inside. ([source](https://www.cpsc.gov/Recalls/2024/Dorel-Juvenile-Group-Recalls-Cosco-Jump-Spin-Play-Activity-Centers-Due-to-Fall-and-Injury-Hazards-Sold-Exclusively-at-Walmart))
+
+### `CPG-121` — infant_apparel_trim_safety (`PRIMARY`)
+- **DON'T:** NEVER sew or bond care-instruction labels onto infant loveys or teething bandana bibs using attachments that can separate under chewing or tugging.
+- **WHEN:** Designing security blankets (loveys) and mealtime/drool/teething bandana bibs for infants and toddlers.
+- **WHY:** Babies constantly suck, chew, and pull on loveys and teething bibs; a weakly anchored care label detaches cleanly into a small, flexible piece that poses an immediate choking hazard.
+- **PROOF:** CPSC Recall #24007 (2023-10-12): Little Sleepies Sleepyhead Loveys and Bandana Bibs were recalled because the care instruction label can detach, posing a choking hazard to babies and toddlers. ([source](https://www.cpsc.gov/Recalls/2024/Little-Sleepies-Recalls-Sleepyhead-Loveys-and-Bandana-Bibs-Due-to-Choking-Hazard))
+
+### `CPG-122` — youth_robes_and_sleepers_flammability (`PRIMARY`)
+- **DON'T:** NEVER assume 100% polyester children's blanket sleepers or hooded robes for ages 6–14 pass federal sleepwear flammability rules without full compliance testing.
+- **WHEN:** Manufacturing 100% polyester blanket sleepers and hooded robes sized for older children (ages 6–14) for U.S. distribution.
+- **WHY:** Despite polyester's reputation for self-extinguishing in some weaves, looser cuts, hood trim, and specific polyester constructions in blanket sleepers and robes still fail federal children's sleepwear burn tests and create severe burn-injury risk.
+- **PROOF:** CPSC Recall #24004 (2023-10-05): International Intimates Rene Rofe Girl 100% polyester blanket sleepers and hooded robes (ages 6–14, styles 426989 and 436989, PO #JZJ0005) failed federal children's sleepwear flammability standards. ([source](https://www.cpsc.gov/Recalls/2024/Childrens-Blanket-Sleepers-and-Robes-Recalled-by-International-Intimates-Due-to-Burn-Hazard-and-Violation-of-Federal-Flammability-Standards))
+
+### `CPG-123` — fashion_jewelry_heavy_metals (`PRIMARY`)
+- **DON'T:** NEVER use lead-contaminated trigger clasps on adult fashion jewelry such as men's beaded bracelets without screening hardware components for household pediatric exposure risk.
+- **WHEN:** Sourcing metal trigger clasps and findings for adult beaded bracelets and everyday fashion accessories.
+- **WHY:** Small metallic jewelry clasps frequently drop or end up within reach of toddlers in a home; high lead content in the clasp alloy creates severe pediatric lead poisoning risk if mouthed or swallowed.
+- **PROOF:** CPSC Recall #23293 (2023-09-21): H&M Men's Clasp Beaded Bracelets (double-strand glass and wood beads with a trigger clasp) were recalled because the clasp contained high levels of lead posing a poisoning hazard if ingested by young children. ([source](https://www.cpsc.gov/Recalls/2023/H-M-Recalls-Mens-Clasp-Beaded-Bracelets-Due-to-Lead-Poisoning-Hazard-High-Levels-of-Lead-Content))
+
+### `CPG-124` — powered_infant_swings_compliance (`PRIMARY`)
+- **DON'T:** NEVER market powered infant swings with seat inclines exceeding 10 degrees for infant sleep, even with a five-point restraint and head pillow, nor fragment model IDs across docs.
+- **WHEN:** Designing and marketing AC/battery-powered infant swings with adjustable reclines, five-point harnesses, and head pillows.
+- **WHY:** Adding restraints or head pillows does not exempt an inclined (>10-degree) product marketed for sleep from fatal infant roll-over/positional suffocation risk under federal law, and mismatched model codes across packaging, manuals, and registration cards cripple recall identification.
+- **PROOF:** CPSC Recall #23290 (2023-09-21): HONEY JOY / Babyjoy infant swings (models BB5569US-GR and BB5569US-BE, sold on Amazon) violated the Safe Sleep for Babies Act (>10° incline + marketed for sleep) and Safety Standard for Infant Swings, while listing divergent model IDs across packaging (BB5569US-GR/BE), manual (BB5569), and registration card (BB5569US). ([source](https://www.cpsc.gov/Recalls/2023/HONEY-JOY-Recalls-Infant-Swings-Due-to-Suffocation-Hazard-and-Violation-of-Federal-Safety-Standards-Sold-Exclusively-on-Amazon-com))
+
+### `CPG-125` — childrens_sensory_toys (`PRIMARY`)
+- **DON'T:** NEVER include uncontained expanding water beads in children's activity kits without ingestion-proof sizing or non-expanding alternatives.
+- **WHEN:** Designing or retailing children's sensory or craft kits containing regular and jumbo water beads accessible to infants and toddlers.
+- **WHY:** Ingested dehydrated water beads absorb fluid inside the child's body and expand dramatically, creating severe choking and intestinal obstruction hazards that cause vomiting, dehydration, and fatal injury.
+- **PROOF:** CPSC Recall #23286 (2023-09-14): Buffalo Games Chuckle & Roar Ultimate Water Beads Activity Kits (UPC 079346627035, 2 oz jumbo and 6 oz regular beads); one infant death reported. ([source](https://www.cpsc.gov/Recalls/2023/Buffalo-Games-Recalls-Chuckle-Roar-Ultimate-Water-Beads-Activity-Kits-Due-to-Serious-Ingestion-Choking-and-Obstruction-Hazards-One-Infant-Death-Reported-Sold-Exclusively-at-Target))
+
+### `CPG-126` — powersports_fuel_systems (`PRIMARY`)
+- **DON'T:** DO NOT ship or release ATV fuel assemblies without verifying check valve orientation and vent hose routing on the assembly line.
+- **WHEN:** Assembling or servicing fuel tank venting and check valve plumbing on off-road all-terrain vehicles (ATVs).
+- **WHY:** Incorrectly installed check valves and fuel tank vent hoses fail to regulate tank pressure and directional flow, causing liquid fuel overflow during operation or thermal expansion and creating an acute fire hazard.
+- **PROOF:** CPSC Recall #23790 (2023-09-07): ARGO Xplorer XR 500, XRT 500 (MY 2020-2021) and XR 570, XRT 570 (MY 2021-2023) ATVs recalled for incorrectly installed check valves and vent hoses. ([source](https://www.cpsc.gov/Recalls/2023/ARGO-Recalls-ARGO-Xplorer-All-Terrain-Vehicles-ATVs-Due-to-Fire-Hazard-Recall-Alert))
+
+### `CPG-127` — bicycle_tubeless_tires (`PRIMARY`)
+- **DON'T:** NEVER release tubeless-ready (TLR) road bicycle tires without validating bead-to-rim retention tolerances across production batches.
+- **WHEN:** Manufacturing or mounting 28-622 tubeless-ready (TLR) high-pressure road bicycle tires onto compatible rims.
+- **WHY:** Insufficient bead retention tolerance allows the tire bead to unseat from the rim flange under riding loads, triggering instantaneous air loss, sudden loss of steering/braking control, and a severe crash or fall hazard.
+- **PROOF:** CPSC Recall #23276 (2023-09-07): Pirelli 28-622 P ZERO Race TLR bicycle tires (Models 3984300, 4149600, 4204400, 4204500, 4204600, 4416600; date codes 1023-2423). ([source](https://www.cpsc.gov/Recalls/2023/Pirelli-Tire-Recalls-P-ZERO-Race-TLR-Bicycle-Tires-Due-to-Fall-Hazard))
+
+### `CPG-128` — childrens_protective_headgear (`PRIMARY`)
+- **DON'T:** NEVER market or sell children's multi-purpose helmets as bike-safe without passing CPSC coverage, positional stability, and labeling tests.
+- **WHEN:** Sourcing or listing Extra Small (18-1/2 to 20-1/2 inch head circumference) children's bicycle or multi-purpose helmets for U.S. sale.
+- **WHY:** Helmets that fail CPSC coverage and positional stability requirements can shift off the child's head or leave vulnerable cranial zones exposed during impact, failing to absorb crash energy and causing severe head injury.
+- **PROOF:** CPSC Recall #23785 (2023-08-24): Ecnup Multi-Purpose Kids Bike Helmets (Size XS, serial SL712-202201, Nov 2022) sold exclusively on Amazon.com. ([source](https://www.cpsc.gov/Recalls/2023/Multi-Purpose-Kids-Bike-Helmets-Recalled-Due-to-Risk-of-Head-Injury-Failure-to-Meet-Bicycle-Helmet-Standard-Requirements-Sold-by-Ecnup-Exclusively-on-Amazon-com-Recall-Alert))
+
+### `CPG-129` — childrens_sleep_furniture (`PRIMARY`)
+- **DON'T:** NEVER space bed frame or guardrail spindles wide enough for a child's torso to pass through while narrow enough to trap the head.
+- **WHEN:** Designing convertible house bed frames, Montessori floor beds, or toddler rail enclosures intended for children 18 months and older.
+- **WHY:** Spindle gaps larger than a child's chest/torso width yet smaller than their head diameter permit the body to slide feet-first or torso-first through the rails while wedging the neck and skull, causing fatal entrapment and strangulation.
+- **PROOF:** CPSC Recall #23263 (2023-08-17): Zipadee Kids Convertible House Bed Frames and Montessori Floor Beds (twin, full, queen shipped Feb 2018-Oct 2021; toddler beds May-Sep 2018). ([source](https://www.cpsc.gov/Recalls/2023/Zipadee-Kids-Recalls-Convertible-House-Bed-Frames-and-Montessori-Floor-Beds-Due-to-Entrapment-and-Strangulation-Hazards))
+
+### `CPG-130` — infant_crib_mattresses (`PRIMARY`)
+- **DON'T:** DO NOT sell natural latex or spring crib mattresses without passing the Federal Safety Standard firmness test and affixing required warnings.
+- **WHEN:** Manufacturing or retailing full-size (52 x 28 inch) infant crib mattresses made with organic latex or spring cores.
+- **WHY:** Mattresses that fail federal firmness standards indent too deeply under an infant's weight, creating a soft pocket around the face that restricts airflow and poses an acute suffocation hazard, compounded by missing safety warnings.
+- **PROOF:** CPSC Recall #23781 (2023-08-10): Restwell Mattress Room & Board Natural Organic Latex and Spring Crib (Model 847564) and Natural Organic Latex Crib (Model 925869) mattresses. ([source](https://www.cpsc.gov/Recalls/2023/Restwell-Mattress-Recalls-Room-Board-Crib-Mattresses-Due-to-Suffocation-Hazard-for-Infants-Failure-to-Comply-with-Federal-Safety-Standard-for-Crib-Mattresses-Sold-Exclusively-at-Room-Board-Recall-Alert))
+
+### `CPG-131` — childrens_metal_drinkware (`PRIMARY`)
+- **DON'T:** DO NOT manufacture or distribute double-walled stainless steel children's cups without verifying every component complies with the federal lead ban.
+- **WHEN:** Sourcing insulated double-walled stainless steel drinkware marketed to young children across 8 oz and 12 oz SKUs.
+- **WHY:** Improperly manufactured stainless steel children's cups can retain accessible lead levels exceeding the federal lead content ban, exposing young children to cumulative toxic lead ingestion during routine drinking.
+- **PROOF:** CPSC Recall #23774 (2023-07-20): Soojimus CUPKIN 8 oz and 12 oz Double-Walled Stainless Steel Children's Cups across 12 color combinations. ([source](https://www.cpsc.gov/Recalls/2023/Soojimus-Recalls-CUPKIN-Stainless-Steel-Childrens-Cups-Due-to-Violation-of-Federal-Lead-Content-Ban-Recall-Alert))
+
+### `CPG-132` — residential_gas_dryers (`PRIMARY`)
+- **DON'T:** DO NOT allow gas laundry center dryer drum felt seals to fold inward during assembly or final inspection.
+- **WHEN:** Assembling drum-to-housing seals in residential gas-fired laundry centers (stacked washer/dryer units).
+- **WHY:** An inward-folded dryer drum felt seal compromises the airflow barrier and creates a pocket that traps lint near the gas heating components, causing progressive lint buildup and igniting a dryer fire.
+- **PROOF:** CPSC Recall #23244 (2023-07-13): Electrolux Group Frigidaire Gas Laundry Centers (Models FFLG4033QW and FFLG4033QT, serial ranges 4E44114739-4E81603034 and 4E44308482-4E81603380). ([source](https://www.cpsc.gov/Recalls/2023/Electrolux-Group-Recalls-Frigidaire-Gas-Laundry-Centers-Due-to-Fire-Hazard))
+
+### `CPG-133` — ceramic_drinkware_labeling (`PRIMARY`)
+- **DON'T:** NEVER label ceramic mugs with metallic paint, foil lettering, or metallic handles as microwave safe.
+- **WHEN:** Applying decorative metallic handles or metallic print lettering to consumer ceramic drinkware sold in gift or promotional sets.
+- **WHY:** A false 'microwave safe' bottom label induces users to microwave the vessel, causing the conductive metallic handle and lettering to concentrate microwave energy, spark, and ignite a fire inside the appliance.
+- **PROOF:** CPSC Recall #23228 (2023-06-22): Michael Giordano International 10-oz navy blue 'Boost The Mood' ceramic mugs with gold metallic handle and lettering mislabeled 'microwave safe'. ([source](https://www.cpsc.gov/Recalls/2023/Boost-The-Mood-Ceramic-Mugs-Recalled-by-Michael-Giordano-International-Due-to-Fire-Hazard))
+
+### `CPG-134` — infant_monitor_batteries (`PRIMARY`)
+- **DON'T:** DO NOT enclose unvetted battery cells inside plush fabric housings for unattended automotive infant monitors.
+- **WHEN:** Integrating rechargeable battery packs into soft plush toy enclosures designed for mounting inside vehicles as car baby monitors.
+- **WHY:** A defective battery cell inside an insulating plush enclosure can malfunction, overheat, and burst without thermal dissipation, igniting the surrounding fabric housing inside an occupied vehicle.
+- **PROOF:** CPSC Recall #23770 (2023-06-22): Infanttech Zooby Video Baby Monitors for Cars (plush giraffe, dog, fox, rabbit, panda) with battery model HJ554050 batch 2136. ([source](https://www.cpsc.gov/Recalls/2023/Infanttech-Recalls-Zooby-Video-Baby-Monitors-for-Cars-Due-to-Fire-Hazard-Recall-Alert))
+
+### `CPG-135` — bath_toy_ergonomics (`PRIMARY`)
+- **DON'T:** NEVER place rigid, narrow, upward-protruding hard plastic fins on children's bath or wading-pool toys.
+- **WHEN:** Designing floating or swimming children's bath toys (4-inch to 7-inch scale) intended for wet bathtubs and wading pools.
+- **WHY:** Because wet bathtubs and wading pools inherently induce slipping, a child who slips, falls, or sits onto a hard plastic vertical dorsal fin concentrates body weight on a narrow rigid protrusion, causing impalement, lacerations, and puncture injuries.
+- **PROOF:** CPSC Recall #23229 (2023-06-22): Zuru 7.5 million Robo Alive Junior Baby Shark Sing & Swim (#25282, DG20190501-DG20220619) and Mini Baby Shark (#7163/#7175/#7166/#25291, DG2020615-DG202352) bath toys with hard plastic top fins. ([source](https://www.cpsc.gov/Recalls/2023/Zuru-Recalls-7-5-Million-Baby-Shark-and-Mini-Baby-Shark-Bath-Toys-With-Hard-Plastic-Top-Fins-Due-to-Risk-of-Impalement-Laceration-and-Puncture-Injuries-to-Children))
+
+### `CPG-136` — scuba_buoyancy_hardware (`PRIMARY`)
+- **DON'T:** DO NOT ship SCUBA buoyancy compensating devices (BCDs) with unverified or non-date-coded quick-release weight pocket handles.
+- **WHEN:** Manufacturing jacket-style SCUBA BCDs equipped with integrated ditchable emergency weight pouches (e.g., QLR4 Pocket Handles).
+- **WHY:** If a weight pocket release handle fractures under load or during an underwater pull, the diver is physically unable to dump ballast weights in an emergency ascent, preventing positive buoyancy recovery and causing drowning.
+- **PROOF:** CPSC Recall #23222 (2023-06-15): Huish Oceanic OceanPro, Excursion, and Hera SCUBA BCDs with QLR4 Pocket Handles lacking an underside date code (serial ranges 608262-695909, 1170357-1180342, 1200001-1200070, 20031001-22082698). ([source](https://www.cpsc.gov/Recalls/2023/Huish-Recalls-Oceanic-SCUBA-Diving-Buoyancy-Compensating-Devices-Due-to-Drowning-Hazard))
+
+### `CPG-137` — childrens_sleepwear_flammability (`PRIMARY`)
+- **DON'T:** NEVER manufacture or import loose-fitting 100% brushed cotton flannel or seersucker cotton nightdresses and traditional pajamas for children aged 2 to 9 years without passing federal sleepwear flammability testing.
+- **WHEN:** When sourcing or importing 100% cotton children's nightdresses, traditional pajamas, or two-piece sleepwear sets in toddler-to-youth sizes (ages 2–3 through 8–9 years) using brushed flannel or puckered seersucker weaves.
+- **WHY:** Untreated 100% brushed cotton flannel and seersucker cotton trap air in raised fibers or puckers and ignite rapidly when cut in loose nightdress or traditional pajama silhouettes, violating federal children's sleepwear flammability standards and posing severe burn risks.
+- **PROOF:** CPSC Recall #23767 (2023-06-08): Little Cotton Clothes recalled 100% cotton Angelica Nightdresses, Pippa Pajamas, and Traditional Pajamas in brushed flannel and white seersucker (ages 2–3 to 8–9 years) for violating federal children's sleepwear flammability standards. ([source](https://www.cpsc.gov/Recalls/2023/Childrens-Pajamas-and-Nightdresses-Recalled-Due-to-Violation-of-Federal-Flammability-Standards-and-Burn-Hazard-Imported-by-Little-Cotton-Clothes-Recall-Alert))
+
+### `CPG-138` — organic_cotton_sleepwear_compliance (`PRIMARY`)
+- **DON'T:** NEVER treat 100% organic cotton certification as an exemption from federal children's sleepwear flammability standards for one-piece or two-piece printed pajama sets sized 9 months to 12 years.
+- **WHEN:** When designing, contracting, or importing 100% organic cotton one-piece sleepers and two-piece long-sleeve pajama sets spanning infant-to-preteen sizes (9 months to 12 years).
+- **WHY:** Organic cultivation alters neither cellulose combustion chemistry nor fabric flame-propagation rate; once sizing extends from 9 months up through 12 years, non-compliant organic cotton sleepwear fails federal ignition and flame-spread standards, triggering recalls across every print colorway.
+- **PROOF:** CPSC Recall #23766 (2023-06-08): Deux Par Deux (Groupe Minimome Inc) recalled 100% organic cotton one-piece and two-piece printed pajama sets in sizes 9 months to 12 years across 11 prints for violating federal children's sleepwear flammability standards. ([source](https://www.cpsc.gov/Recalls/2023/Childrens-Pajamas-Recalled-Due-to-Violation-of-Federal-Flammability-Standards-and-Burn-Hazard-Imported-by-Deux-Par-Deux-Recall-Alert))
+
+### `CPG-139` — childrens_robes_sleepwear_classification (`PRIMARY`)
+- **DON'T:** NEVER classify or sell 100% cotton terry long-sleeved hooded belted robes in sizes 2T through 16 years as unregulated bathwear outside federal children's sleepwear flammability standards.
+- **WHEN:** When merchandising or retailing children's and youth robes (2T through 16 years)—even exclusively via a single brand DTC website—made of 100% cotton terry with long sleeves, hoods, front pockets, and belt loops.
+- **WHY:** Federal children's sleepwear flammability enforcement covers robes across sizes 2T–16 regardless of bathwear positioning or DTC-exclusive distribution; untreated loop-pile 100% cotton terry supports rapid flame propagation, creating burn hazards and forcing a full size-run recall.
+- **PROOF:** CPSC Recall #23754 (2023-05-04): The Company Store (RN#86790) recalled white 100% cotton terry long-sleeved hooded belted children's robes in sizes 2T through 16 years, sold exclusively at thecompanystore.com, for violating federal children's sleepwear flammability standards. ([source](https://www.cpsc.gov/Recalls/2023/The-Company-Store-Recalls-Childrens-White-Robes-Due-to-Violation-of-Federal-Flammability-Standards-and-Burn-Hazard-Sold-Exclusively-at-thecompanystore-com-Recall-Alert))
+
+### `CPG-140` — juvenile_mobility_lead_paint (`PRIMARY`)
+- **DON'T:** NEVER apply uncertified high-gloss yellow or black industrial coatings to the passenger box or frame of front-loading cargo bicycles designed to carry young children without batch-level federal lead paint compliance testing.
+- **WHEN:** When specifying exterior and interior high-gloss paint finishes for preschool passenger transport vehicles such as front-loading electric cargo trikes seating up to six children on internal bench seats.
+- **WHY:** Young children seated inside an enclosed passenger box routinely touch, mouth, or ingest chipped or abraded high-gloss coatings; if yellow or black industrial paints exceed the federal lead paint ban, lead ingestion causes pediatric poisoning and mandates a full recall.
+- **PROOF:** CPSC Recall #23761 (2023-05-25): Bunch Bikes recalled The Preschool front-loading electric cargo tricycles (2020 edition, The Preschool, and The Preschool 3.0) with high-gloss yellow exterior and black interior paint for exceeding the federal lead paint ban. ([source](https://www.cpsc.gov/Recalls/2023/Bunch-Bikes-Recalls-The-Preschool-Electric-Bicycles-Due-to-Violation-of-the-Federal-Lead-Paint-Ban-Lead-Poisoning-Hazard-Recall-Alert))
+
+### `CPG-141` — product_revision_coating_carryover (`PRIMARY`)
+- **DON'T:** DO NOT carry over legacy paint specifications across successive hardware model revisions (e.g., 2020 edition through v3.0) of child-carrying equipment without re-verifying lead-paint test certificates on each production revision.
+- **WHEN:** When iterating a multi-child passenger product across annual or numbered hardware updates while keeping the same colorway and high-gloss coating specification.
+- **WHY:** Treating surface coatings as an unchanged cosmetic BOM item allows non-compliant lead-bearing paint formulations to carry forward undetected across multiple model generations, compounding field exposure and multi-year recall liability.
+- **PROOF:** CPSC Recall #23761 (2023-05-25): Bunch Bikes' federal lead paint violation persisted across three sequential model releases—The Preschool 2020 edition (starting in 2020), The Preschool, and The Preschool 3.0—all retaining the yellow exterior and black interior high-gloss finish. ([source](https://www.cpsc.gov/Recalls/2023/Bunch-Bikes-Recalls-The-Preschool-Electric-Bicycles-Due-to-Violation-of-the-Federal-Lead-Paint-Ban-Lead-Poisoning-Hazard-Recall-Alert))
+
+### `CPG-142` — toddler_furniture_small_part_attachment (`PRIMARY`)
+- **DON'T:** NEVER mount small silver metal bells onto curved metal arches on activity tables intended for children 12 months and older without pull-resistant permanent fastening verified against detachment.
+- **WHEN:** When designing multi-activity wooden-and-metal tabletop play furniture for toddlers aged 12 months and older that integrates suspended metal bells on wire or metal arches.
+- **WHY:** Repeated striking, pulling, and twisting by toddlers fatigues weak arch mounts or crimps until the rigid metal bell separates completely from the arch, converting an attached play component into a loose small-part airway obstruction hazard.
+- **PROOF:** CPSC Recall #23210 (2023-05-25): Juratoys recalled Janod Sweet Cocoon Activity Tables (models J04402 and J04411, for ages 12m+) because the silver metal bell can detach from its metal arch and pose a choking hazard. ([source](https://www.cpsc.gov/Recalls/2023/Juratoys-Recalls-Childrens-Activity-Tables-Due-to-Choking-Hazard))
+
+### `CPG-143` — helmet_positional_stability (`PRIMARY`)
+- **DON'T:** NEVER release adult bicycle helmets for a specific head-circumference size (e.g., Medium 21¼–22¾ inches) based solely on shell impact testing without passing the CPSC positional stability roll-off test with stock straps and buckle.
+- **WHEN:** When certifying adult bicycle helmets equipped with retention straps, buckles, and removable visors for specific head-circumference sizing shells (such as Medium 21¼–22¾ inches).
+- **WHY:** Even if the helmet shell passes energy-absorption tests, inadequate strap geometry, buckle retention, or fit stability allows the helmet to shift or roll off the head under crash dynamics, failing the CPSC positional stability requirement and leaving the rider's head unprotected.
+- **PROOF:** CPSC Recall #23759 (2023-05-18): Cycle Force recalled Ventura Safety Adult Bike Helmets in size Medium (models 731434, 731436, 733192, 733194) for failing to comply with the positional stability requirement of the CPSC federal bicycle helmet safety standard. ([source](https://www.cpsc.gov/Recalls/2023/Cycle-Force-Recalls-Adult-Bike-Helmets-Due-to-Risk-of-Head-Injury-Recall-Alert))
+
+### `CPG-144` — helmet_production_lot_surveillance (`PRIMARY`)
+- **DON'T:** DO NOT ship multi-year factory production runs (spanning 5+ years under a single factory code) of safety helmets across multiple SKUs without periodic positional-stability lot re-testing by month/year batch.
+- **WHEN:** When maintaining long-running OEM helmet manufacturing across multiple model SKUs and colorways stamped with monthly production stickers (e.g., October 2017 through January 2023).
+- **WHY:** Skipping ongoing lot-level positional-stability audits across multi-year production permits sustained manufacturing or retention-assembly noncompliance to accumulate across years of distributed safety equipment before triggering a multi-SKU recall.
+- **PROOF:** CPSC Recall #23759 (2023-05-18): Cycle Force's recall of Ventura Safety Medium helmets encompassed over five years of factory code S-166 production (October 2017 through January 2023) across four model numbers and four color combinations. ([source](https://www.cpsc.gov/Recalls/2023/Cycle-Force-Recalls-Adult-Bike-Helmets-Due-to-Risk-of-Head-Injury-Recall-Alert))
+
+### `CPG-145` — children_accessories_lead_paint (`PRIMARY`)
+- **DON'T:** NEVER distribute multi-color painted metal character pins (painted hair, eyes, shoes, or outfits) to children without verifying every distinct paint pigment passes the federal lead paint ban.
+- **WHEN:** When producing wearable metal doll pins featuring multi-color decorative paint details (such as blue, pink, and purple hair, eyes, and shoes) marketed to children.
+- **WHY:** Multi-hue decorative surface paints on metal pins can harbor lead-contaminated pigments in individual color layers even if the base metal passes; because children wear, handle, and mouth small pins, any violating coating creates a pediatric lead poisoning hazard.
+- **PROOF:** CPSC Recall #23752 (2023-05-04): CultureFly recalled L.O.L. Surprise! Trick or Treat subscription boxes sold with painted metal doll pins (blue, pink, and purple hair, blue eyes, and pink shoes) because the paint exceeded the federal lead paint ban. ([source](https://www.cpsc.gov/Recalls/2023/CultureFly-Recalls-LOL-Surprise-Trick-or-Treat-Subscription-Boxes-Sold-with-Metal-Doll-Pins-Due-to-the-Violation-of-the-Federal-Lead-Paint-Ban-Lead-Poisoning-Hazard-Recall-Alert))
+
+### `CPG-146` — subscription_box_merch_compliance (`PRIMARY`)
+- **DON'T:** DO NOT treat metal pins bundled inside seasonal subscription boxes with magnetic dress-up play outfits as adult collectibles exempt from children's federal lead-paint regulations.
+- **WHEN:** When curating limited-run seasonal subscription boxes branded with youth IP that pair a wearable metal character pin with interactive magnetic cutout clothes.
+- **WHY:** Combining youth-themed packaging with interactive dress-up play accessories pulls the bundled metal pin squarely into federal children's product lead-paint jurisdiction, defeating any assumption that subscription-box pins are exempt novelty collectibles.
+- **PROOF:** CPSC Recall #23752 (2023-05-04): CultureFly's L.O.L. Surprise! Trick or Treat boxes paired painted metal doll pins (in bra and underwear) with magnetic cutout dress-up clothes and were recalled for violating the federal lead paint ban. ([source](https://www.cpsc.gov/Recalls/2023/CultureFly-Recalls-LOL-Surprise-Trick-or-Treat-Subscription-Boxes-Sold-with-Metal-Doll-Pins-Due-to-the-Violation-of-the-Federal-Lead-Paint-Ban-Lead-Poisoning-Hazard-Recall-Alert))
+
+### `CPG-147` — plush_apparel_accessory_choking (`PRIMARY`)
+- **DON'T:** NEVER use lightly secured or pull-vulnerable eyes on large (23-inch) novelty plush toys—especially wearable ones with Velcro paws designed to wrap around a consumer's neck—without high-tension retention verification.
+- **WHEN:** When designing oversized interactive plush toys (23 inches long, sound-activated paws, and Velcro-fastened arms worn around the neck) for consumer retail.
+- **WHY:** Large overall plush dimensions do not neutralize small-part hazards when attached rigid eyes can separate under pulling or chewing; Velcro neck-wrapping paws further position the toy directly around the wearer's neck and face, increasing small-part choking exposure.
+- **PROOF:** CPSC Recall #23194 (2023-04-27): Diamond Visions recalled 23-inch Screaming Plush Monkeys (Model TM-3280, with Velcro neck-wrapping front paws) in brown, blue, and pink because the eyes can detach and pose a small-part choking hazard. ([source](https://www.cpsc.gov/Recalls/2023/Diamond-Visions-Recalls-Plush-Monkey-Toys-Due-to-Choking-Hazard))
+
 ### `CPG-001` — coatings_and_hazardous_pigments (`ENCYC`)
 - **DON'T:** NEVER assume older buildings or painted surfaces predating 1978 in the US (or pre-ban dates in the UK and EU) are free of lead-based pigments.
 - **WHEN:** Renovating, stripping, or occupying properties painted prior to domestic lead-paint prohibitions in the US (pre-1978), UK, or EU.
@@ -281,7 +677,145 @@
 - **WHY:** Even high-affinity dye-fibre combinations suffer degraded fastness if downstream processing techniques or chemical auxiliaries weaken the dye-fibre binding force.
 - **PROOF:** Textile dyeing mechanics establishing that colour fastness depends jointly on dye-fibre binding force, processing techniques, and chemical/auxiliary selection. ([source](https://en.wikipedia.org/wiki/Colour_fastness))
 
-## Tier A — Empirical Failure Modes & Postmortems (10)
+## Tier A — Empirical Failure Modes & Postmortems (33)
+
+### `CPG-059` — digital_textile_tileability (`PRIMARY`)
+- **DON'T:** NEVER use unmodified pre-trained image classifiers or generic texture quality losses to enforce textile texture tileability.
+- **WHEN:** Training or conditioning diffusion and generative models to synthesize seamless, repeatable fabric textures.
+- **WHY:** Generic quality metrics ignore boundary repeatability, and standard pre-trained classifiers exhibit architectural blind spots to wrap-around seam discontinuities unless modified with tileability-specific architecture changes and targeted augmentations, letting repeating seam artifacts slip into generated textiles.
+- **PROOF:** TexTile: A Differentiable Metric for Texture Tileability (arXiv:2403.12961v1) documents baseline pre-trained classifier shortcomings on tileability and introduces architectural modifications plus custom data augmentations. ([source](http://arxiv.org/abs/2403.12961v1))
+
+### `CPG-060` — texture_synthesis_benchmarking (`PRIMARY`)
+- **DON'T:** NEVER benchmark or select tileable textile synthesis models by aggregating ad-hoc legacy texture quality metrics.
+- **WHEN:** Comparing competing tileable texture synthesis pipelines or running automated quality gates on repeatable surface assets.
+- **WHY:** The current mix of existing texture metrics produces mutually uncorrelated scores with respect to true seam repeatability, creating noisy rankings that obscure genuine tileability regressions and hinder model selection.
+- **PROOF:** TexTile: A Differentiable Metric for Texture Tileability (arXiv:2403.12961v1) reports that the current mix of existing evaluation metrics produces uncorrelated scores across tileable synthesis methods. ([source](http://arxiv.org/abs/2403.12961v1))
+
+### `CPG-061` — textile_circular_economy_sme (`PRIMARY`)
+- **DON'T:** NEVER roll out circular-economy mandates across textile SMEs without a structured readiness audit covering supply chain, consumer, and compliance barriers.
+- **WHEN:** Implementing sustainability transitions across small and medium textile enterprises under government policy or transnational partnership programs.
+- **WHY:** Top-down policy initiatives fail to provide SMEs a clear pathway to measure circularity readiness; C-Readiness Tool assessments across 93 textile firms expose 34 barriers across 9 categories, with breakdowns concentrated in supply chain coordination, consumer engagement, and regulatory compliance.
+- **PROOF:** Investigating Circularity in India's Textile Industry: Overcoming Challenges and Leveraging Digitization for Growth (arXiv:2501.15636v1) assessed 93 Indian textile industry cases via the C-Readiness Tool and mapped 34 barriers across 9 categories. ([source](http://arxiv.org/abs/2501.15636v1))
+
+### `CPG-062` — textile_composite_fea_modeling (`PRIMARY`)
+- **DON'T:** NEVER omit explicit inter-fiber contact-friction modeling or robust nonlinear solvers when simulating constitutive behavior of interlocked textiles.
+- **WHEN:** Running finite-element mechanical simulations on woven or interlocked textile composite samples across multiple loading cases.
+- **WHY:** Macroscopic fabric constitutive response is governed by nonlinear slip and interlocking across hundreds of individual fibers; neglecting contact-friction interactions or relying on fragile solvers causes nonlinear convergence failures and inaccurate stress-strain predictions.
+- **PROOF:** Approach of the constitutive material behaviour of textile composites through simulation (arXiv:0804.2946v1) identifies fiber-level contact-friction interactions and robust nonlinear solvers across hundreds of interlocked fibers as the most delicate simulation bottleneck. ([source](http://arxiv.org/abs/0804.2946v1))
+
+### `CPG-063` — textile_defect_multilabel_detection (`PRIMARY`)
+- **DON'T:** NEVER deploy single-label defect classifiers on industrial fabric inspection lines where multiple flaw types can appear in one frame.
+- **WHEN:** Automating visual quality control on real-world textile production webs rather than curated single-defect benchmark crops.
+- **WHY:** Single-label classifiers enforce mutually exclusive class predictions per image and drop co-occurring faults whenever multiple defects coexist in the same fabric region, causing defective yardage to pass quality inspection.
+- **PROOF:** MLMA-Net: multi-level multi-attentional learning for multi-label object detection in textile defect images (arXiv:2102.00376v1) shows single-label models fail under coexisting defects and validates multi-label detection on the industrial DHU-ML1000 dataset. ([source](http://arxiv.org/abs/2102.00376v1))
+
+### `CPG-064` — textile_small_defect_resolution (`PRIMARY`)
+- **DON'T:** NEVER rely exclusively on low-resolution deep feature maps without high-resolution multi-level attention when detecting textile defects.
+- **WHEN:** Designing deep object detection backbones for fine-grained weave, yarn, or pinhole flaws on industrial fabric surfaces.
+- **WHY:** Successive spatial downsampling erases discriminative signal for small-size defects before classification; without higher-resolution feature maps and multi-level attention, small flaws vanish into surrounding fabric texture.
+- **PROOF:** MLMA-Net: multi-level multi-attentional learning for multi-label object detection in textile defect images (arXiv:2102.00376v1) leverages higher-resolution multi-level feature maps and multi-attentional learning to resolve small-size defects on DHU-ML1000. ([source](http://arxiv.org/abs/2102.00376v1))
+
+### `CPG-065` — censored_retail_inventory_control (`PRIMARY`)
+- **DON'T:** NEVER treat fulfilled sales as unconstrained demand or assume stationary demand regimes when stockouts censor unmet customer orders.
+- **WHEN:** Optimizing continuous-time inventory replenishment under unobserved shifting demand states where demand is observed only when completely met.
+- **WHY:** Stockouts truncate observed demand during surges while unobserved Markov regime shifts alter demand rates; without active learning via filtering into sufficient statistics (a posteriori state probability and current inventory level), naive controllers misinfer true demand and misallocate stock.
+- **PROOF:** Inventory Management with Partially Observed Nonstationary Demand (arXiv:1206.6283v1) derives explicit filtering equations showing optimal impulse control requires sufficient statistics combining a posteriori state probability and current inventory level. ([source](http://arxiv.org/abs/1206.6283v1))
+
+### `CPG-066` — apparel_trend_synthesis_bottleneck (`PRIMARY`)
+- **DON'T:** NEVER expect apparel designers to manually convert raw multi-attribute consumer trend analytics into exhaustive seasonal garment lines.
+- **WHEN:** Refreshing seasonal fashion collections at scale while trying to minimize unsold inventory risk from unappealing designs.
+- **WHY:** Consumer analytics produce too many selling and trending attributes for manual enumeration of every viable design combination; without AI-assisted attribute merging and customization, designers hit severe time bottlenecks and miss market-aligned designs, fueling unsold inventory.
+- **PROOF:** AI Assisted Apparel Design (arXiv:2007.04950v2) highlights unsold inventory pressure from seasonal refreshes and notes raw consumer insights are too numerous to exhaust manually without Apparel-Style-Merge and Apparel-Style-Transfer. ([source](http://arxiv.org/abs/2007.04950v2))
+
+### `CPG-067` — apparel_component_landmark_grounding (`PRIMARY`)
+- **DON'T:** NEVER generate fabrication-targeted apparel designs via ungrounded whole-garment style transfer without fine-grained component landmark annotations.
+- **WHEN:** Building AI apparel design tools that combine structural garment parts or customize colors and patterns for downstream manufacturing.
+- **WHY:** Without fine-grained part landmarks (such as neck and sleeve boundaries), generative models cannot cleanly separate structural component recombination from surface color and pattern transfer, degrading design controllability and fabrication readiness.
+- **PROOF:** AI Assisted Apparel Design (arXiv:2007.04950v2) constructs the DeepAttributeStyle dataset with component landmarks (neck, sleeve) to support fabricable outputs across Apparel-Style-Merge and Apparel-Style-Transfer. ([source](http://arxiv.org/abs/2007.04950v2))
+
+### `CPG-068` — flame_retardant_polymer_ml_data (`PRIMARY`)
+- **DON'T:** NEVER train polymer flammability ML predictors on small experimental calorimetry datasets alone without synthetic augmentation and structural descriptors.
+- **WHEN:** Predicting flammability index (FI) and cone-calorimetry outcomes (maximum heat release rate, ignition time, smoke release, fire growth rate) for fire-safe polymers.
+- **WHY:** Thermal degradation under heat exposure is highly complex while experimental cone-calorimetry datasets remain limited; omitting synthetic polymer data augmentation and combined domain plus RDKit descriptors prevents accurate generalization across candidate low-flammability polymers.
+- **PROOF:** A machine learning platform for development of low flammability polymers (arXiv:2504.00223v1, POLYCOMPRED) combines Synthetic Data Vault augmentation with custom polymer descriptors and RDKit descriptors to overcome limited experimental data. ([source](http://arxiv.org/abs/2504.00223v1))
+
+### `CPG-069` — fabric_subtraction_registration (`PRIMARY`)
+- **DON'T:** NEVER run reference-frame image subtraction for textile defect detection without prior resolution matching, histogram normalization, and hysteresis registration.
+- **WHEN:** Inspecting woven or knitted fabric images using template subtraction, edge detection, and Sylvester-matrix rank similarity.
+- **WHY:** Even minor scale differences, illumination shifts, or spatial misalignment between reference and test fabric frames create false difference edges that corrupt Sylvester-matrix rank calculation and misclassify clean fabric as defective.
+- **PROOF:** Sylvester Matrix Based Similarity Estimation Method for Automation of Defect Detection in Textile Fabrics (arXiv:2012.05800v1) requires resolution matching, Histogram Specification/MMSICHE enhancement, and alignment-hysteresis registration prior to subtraction to achieve 93.4% accuracy and 95.8% precision. ([source](http://arxiv.org/abs/2012.05800v1))
+
+### `CPG-070` — textile_smbsm_inline_latency (`PRIMARY`)
+- **DON'T:** NEVER deploy the six-phase Sylvester Matrix Based Similarity Method (SMBSM) inline on high-speed textile looms without budgeting for >2.2 s per-frame latency.
+- **WHEN:** Integrating automated optical defect inspection directly into real-time continuous fabric production lines.
+- **WHY:** Executing all six phases—resolution matching, histogram equalization, alignment-hysteresis registration, subtraction, edge detection, and Sylvester-matrix rank computation—consumes 2275 ms per cycle, causing severe frame drops and uninspected fabric if run synchronously at high web speeds.
+- **PROOF:** Sylvester Matrix Based Similarity Estimation Method for Automation of Defect Detection in Textile Fabrics (arXiv:2012.05800v1) measures SMBSM computational speed at 2275 ms per evaluation alongside 93.4% accuracy and 95.8% precision. ([source](http://arxiv.org/abs/2012.05800v1))
+
+### `CPG-071` — textile_defect_detection (`PRIMARY`)
+- **DON'T:** NEVER rely on randomly initialized CNN filter weights, ad-hoc filter counts/sizes, and iterative backpropagation when training textile anomaly detectors on a single defect-free fabric sample.
+- **WHEN:** Unsupervised patterned-fabric defect detection constrained to one defect-free training image and no labeled defect data.
+- **WHY:** Randomly initialized CNNs trained via backpropagation suffer from vanishing gradients and heavy hyperparameter tuning overhead, whereas dynamic input-domain feature selection avoids filter-size/count guessing and trains in one epoch.
+- **PROOF:** Unsupervised textile defect detection using convolutional neural networks (arXiv:2312.00224v1), Patterned Fabrics benchmark single-epoch validation. ([source](http://arxiv.org/abs/2312.00224v1))
+
+### `CPG-072` — patterned_fabric_inspection (`PRIMARY`)
+- **DON'T:** DO NOT extract anomaly-detection patches at arbitrary fixed scales without first performing automatic pattern period extraction on patterned textiles.
+- **WHEN:** Unsupervised CNN-based defect inspection of repeating or patterned textiles using only a defect-free reference sample.
+- **WHY:** Without automatic pattern period extraction before patch extraction and motif-based feature selection, extracted patches misalign with the repeating fabric motif, degrading recall, precision, accuracy, and F1 on patterned fabrics.
+- **PROOF:** Unsupervised textile defect detection using convolutional neural networks (arXiv:2312.00224v1), five-step motif-based pipeline on Patterned Fabrics benchmark. ([source](http://arxiv.org/abs/2312.00224v1))
+
+### `CPG-073` — 3d_apparel_animation (`PRIMARY`)
+- **DON'T:** NEVER apply the same rigid skeletal body deformation directly to garment meshes during 3D character motion transfer.
+- **WHEN:** Transferring reference motion sequences onto dressed 3D characters with dynamic or loose-fitting apparel.
+- **WHY:** Apparel undergoes local physical-dynamics deformations that diverge from rigid skeletal motion; deforming clothing identically to the body strips garment detail and causes severe body-apparel penetration artifacts.
+- **PROOF:** Towards High-Quality 3D Motion Transfer with Realistic Apparel Animation (arXiv:2407.11266v1), disentangled body and apparel deformation study. ([source](http://arxiv.org/abs/2407.11266v1))
+
+### `CPG-074` — apparel_vertex_dynamics (`PRIMARY`)
+- **DON'T:** DO NOT predict non-linear apparel vertex displacement fields solely from current-frame body joint poses without conditioning on historic apparel states.
+- **WHEN:** Modeling data-driven neural garment deformation across sequential frames in 3D character motion transfer.
+- **WHY:** Apparel motion significantly deviates from instantaneous body joint positions due to dynamic physical inertia; omitting historic garment states prevents the displacement field from reproducing realistic continuous cloth motion.
+- **PROOF:** Towards High-Quality 3D Motion Transfer with Realistic Apparel Animation (arXiv:2407.11266v1), historic-state-conditioned vertex displacement field. ([source](http://arxiv.org/abs/2407.11266v1))
+
+### `CPG-075` — stylized_character_rigging (`PRIMARY`)
+- **DON'T:** NEVER retarget real-world MoCap sequences onto stylized 3D characters using purely geometric skeletal deformation without semantic body-part priors.
+- **WHEN:** Applying skeletal body deformation to stylized avatars with complex non-standard proportions prior to apparel animation.
+- **WHY:** Stylized characters exhibit complex body shapes where pure geometric retargeting misaligns body segments; lacking semantic priors such as geodesic attention corrupts the underlying body deformation that apparel modules depend on.
+- **PROOF:** Towards High-Quality 3D Motion Transfer with Realistic Apparel Animation (arXiv:2407.11266v1), geodesic attention block evaluated on MMDMC. ([source](http://arxiv.org/abs/2407.11266v1))
+
+### `CPG-076` — apparel_motion_datasets (`PRIMARY`)
+- **DON'T:** DO NOT train disentangled body-and-apparel neural deformation models on standard MoCap datasets that lack separate body and garment deformation annotations.
+- **WHEN:** Supervising dual neural deformation pipelines that separate skeletal body motion from dynamic clothing displacement.
+- **WHY:** Existing skeletal motion datasets lack annotations separating rigid body deformation from dynamic apparel motion, preventing neural modules from learning disentangled garment physics without paired stylized-character MoCap annotations.
+- **PROOF:** Towards High-Quality 3D Motion Transfer with Realistic Apparel Animation (arXiv:2407.11266v1), creation of the MMDMC dataset (github.com/rongakowang/MMDMC). ([source](http://arxiv.org/abs/2407.11266v1))
+
+### `CPG-077` — fashion_inventory_advertising (`PRIMARY`)
+- **DON'T:** NEVER optimize fashion inventory and online advertising per SKU in isolation while omitting cross-product spillover effects on demand and returns.
+- **WHEN:** Pre-season joint inventory and advertising optimization across a multi-product e-commerce fashion assortment.
+- **WHY:** Online advertising creates cross-product spillover effects on both demand and product returns; omitting these spillovers collapses the out-of-sample profit improvement of estimate-then-robustify over estimate-then-optimize from 6.39% down to 1.02%.
+- **PROOF:** Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), Amazon fashion retailer spillover ablation (6.39% vs 1.02% gain). ([source](http://arxiv.org/abs/2611.16778v1))
+
+### `CPG-078` — ecommerce_product_returns (`PRIMARY`)
+- **DON'T:** NEVER model online fashion advertising solely as a demand stimulus without jointly modeling its causal increase in product returns.
+- **WHEN:** Setting pre-season inventory levels and online ad spend for e-commerce apparel retailers operating under high return rates.
+- **WHY:** Online advertising simultaneously stimulates gross demand and increases product returns via direct and cross-product effects; planning inventory on gross ad-lifted demand rather than net demand distorts stocking and erodes realized profit.
+- **PROOF:** Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), linear net-demand and return formulation for Amazon fashion retail. ([source](http://arxiv.org/abs/2611.16778v1))
+
+### `CPG-079` — decision_dependent_covariates (`PRIMARY`)
+- **DON'T:** NEVER treat ad-click covariates as exogenous, fully observed pre-season inputs in contextual fashion inventory and advertising optimization.
+- **WHEN:** Jointly committing pre-season inventory and advertising decisions before selling-season ad clicks are realized.
+- **WHY:** Ad clicks are realized only after advertising decisions are made, rendering covariates partially observable and decision-dependent with an unknown joint distribution with demand and return errors, breaking exogenous contextual optimization assumptions.
+- **PROOF:** Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), partially observable decision-dependent covariate model. ([source](http://arxiv.org/abs/2611.16778v1))
+
+### `CPG-080` — scarce_data_inventory_robustness (`PRIMARY`)
+- **DON'T:** NEVER deploy conventional Estimate-Then-Optimize (ETO) on point-estimated demand and return parameters when fashion retail training data are scarce.
+- **WHEN:** Pre-season fashion inventory and ad planning with limited historical samples and unknown covariate-error joint distributions.
+- **WHY:** ETO relies on unrobustified parameter point estimates whose estimation error degrades out-of-sample profit, whereas data-driven robust satisficing (ETR) gives finite-sample guarantees, winning in 74.5% of instances and gaining 6.39% profit overall.
+- **PROOF:** Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), ETR outperforms ETO in 74.5% of instances by 6.39% profit. ([source](http://arxiv.org/abs/2611.16778v1))
+
+### `CPG-081` — conic_recourse_approximation (`PRIMARY`)
+- **DON'T:** NEVER assume an affine-recourse mixed-integer conic reformulation of robust inventory-and-advertising optimization is exact for multi-product portfolios.
+- **WHEN:** Solving estimate-then-robustify (ETR) joint inventory and advertising models across multiple fashion SKUs using affine recourse adaptation.
+- **WHY:** The mixed-integer conic reformulation via affine recourse adaptation is provably exact only for a single product; in multi-product assortments with spillovers it yields an approximation rather than an exact global optimum.
+- **PROOF:** Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), affine recourse adaptation mixed-integer conic theorem. ([source](http://arxiv.org/abs/2611.16778v1))
 
 ### `CPG-019` — apparel_sizing_and_grading (`ENCYC`)
 - **DON'T:** NEVER treat nominal ready-to-wear clothing size labels as fixed anthropometric measurements across eras or brands.

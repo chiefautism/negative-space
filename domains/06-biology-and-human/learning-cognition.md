@@ -1,9 +1,9 @@
-# Learning, Academia & Cognition (`75` constraints)
+# Learning, Academia & Cognition (`76` constraints)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (14)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (15)
 
 ### `PERF-001` — biomechanics_training (`PRIMARY`)
 - **DON'T:** DO NOT regress to knee push-ups when your knees collapse near the bottom of a full push-up.
@@ -88,6 +88,12 @@
 - **WHEN:** When a debtor seeks bankruptcy discharge of law school student loans in an adversary proceeding governed by the prior seven-year statutory lookback under 11 U.S.C. § 523(a)(8).
 - **WHY:** Failing to prove both or either statutory exception—that the loans first became due more than seven years before the bankruptcy petition date or that repayment imposes an undue hardship—results in final nondischargeability orders, which in Woodcock withstood three Tenth Circuit appeals and two U.S. Supreme Court certiorari petitions.
 - **PROOF:** Woodcock v. United States Ex Rel. Department of Education (In re Woodcock), 315 B.R. 487 (Bankr. W.D. Mo. 2004) (Dow, Bankr. J.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PERF-076` — untenured_faculty_reappointment (`PRIMARY`)
+- **DON'T:** NEVER assume an offer letter citing AAUP tenure policies or a probationary faculty member's reasonable expectation of tenure guarantees reappointment or judicial review of faculty selection decisions.
+- **WHEN:** When a probationary or untenured college faculty member on an annual evaluation cycle challenges a university's refusal to reappoint them or grant tenure.
+- **WHY:** Courts lack the resources and expertise to superintend college faculty selection, so universities retain nearly unfettered discretion under Board of Regents v. Roth to decline reappointment of untenured faculty, resulting in summary judgment for the university even when the faculty member reasonably expected tenure.
+- **PROOF:** Taggart v. Drake University, 549 N.W.2d 796 (Iowa 1996), citing Board of Regents v. Roth, 408 U.S. 564, 578 (1972). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ## Tier A — Empirical Failure Modes & Postmortems (17)
 

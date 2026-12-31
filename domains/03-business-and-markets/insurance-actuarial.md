@@ -1,9 +1,9 @@
-# Insurance & Actuarial Risk (`46` constraints)
+# Insurance & Actuarial Risk (`92` constraints)
 
 > Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `INS-036` — mortgage_insurance_economic_loss_rule (`PRIMARY`)
 - **DON'T:** DO NOT plead tort or statutory claims to recover purely contractual losses in a mortgage insurance coverage dispute
@@ -70,6 +70,144 @@
 - **WHEN:** When underwriting or seeking rescission of a multi-insured legal malpractice policy containing a severability clause after one partner fails to disclose known potential claims on a renewal form.
 - **WHY:** A severability clause operates to create separate and distinct contracts for each insured; combined with the innocent insured doctrine, a court can only partially rescind the culpable partner's contract while preserving coverage for innocent partners.
 - **PROOF:** Illinois State Bar Ass'n Mutual Insurance Co. v. Law Office of Tuzzolino & Terpinas, 2013 IL App (1st) 122660 (reversing judgment and preserving innocent attorney coverage via partial rescission) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-070` — reinsurance_late_notice_prejudice (`PRIMARY`)
+- **DON'T:** NEVER assume a cedent's late loss notice or omitted notice of an industry settlement agreement automatically forfeits facultative reinsurance coverage under New York law.
+- **WHEN:** When a reinsurer raises a late-notice defense under a facultative reinsurance certificate governed by New York law, including multi-month delays or omitted notice of signing the Wellington Agreement.
+- **WHY:** Following certification to the New York Court of Appeals (79 N.Y.2d 576), a reinsurer must affirmatively prove actual prejudice resulting from delayed notice to prevail; even a five-month late loss notice and failure to notify the reinsurer of signing the Wellington Agreement did not defeat coverage where the reinsurer failed to prove prejudice.
+- **PROOF:** Unigard Security Insurance Co. v. North River Insurance Co., 4 F.3d 1049 (2d Cir. 1993), citing certified holding at 79 N.Y.2d 576 (1992) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-071` — facultative_reinsurance_expense_limits (`PRIMARY`)
+- **DON'T:** DO NOT reserve, price, or demand facultative reinsurance recoveries assuming the reinsurer must pay loss-adjustment or defense expenses in excess of stated policy liability limits.
+- **WHEN:** When cumulative claim and expense costs under a facultative reinsurance certificate exceed the stated reinsurance policy liability limits.
+- **WHY:** Although the district court (762 F.Supp. 566) held the facultative reinsurer liable for expense costs exceeding policy liability limits, the Second Circuit reversed in part, holding that the reinsurer is not liable for expenses that exceed the reinsurance policy liability limits.
+- **PROOF:** Unigard Security Insurance Co. v. North River Insurance Co., 4 F.3d 1049 (2d Cir. 1993), reversing in part 762 F.Supp. 566 (S.D.N.Y. 1991) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-072` — historical_lost_policy_exposure (`PRIMARY`)
+- **DON'T:** DO NOT write off long-tail environmental liability exposure or decline reserves solely because physical primary policy documents from prior decades are missing.
+- **WHEN:** When insureds face long-tail environmental contamination suits decades after historical policy periods and neither party retains original physical policy contracts.
+- **WHY:** In a dedicated jury-waived 'lost policies trial,' the court can establish by secondary evidence that an insurer's predecessors issued multi-year policies (here four policies spanning October 30, 1969 through October 4, 1977), exposing the successor insurer to jury indemnity trials on a $425,000 settlement and unreimbursed defense fee claims.
+- **PROOF:** Rubenstein v. Liberty Mutual Insurance, Mass. Super. Ct. (Aug. 23, 1995) (1993 lost policies bench trial establishing four 1969-1977 Royal predecessor policies) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-073` — contestability_period_rescission (`PRIMARY`)
+- **DON'T:** DO NOT abandon rescission of a disability policy inside the two-year contestability period merely because the undisclosed medical history involves a different body part than the claimed disability.
+- **WHEN:** When a disability income policyholder files a claim within the two-year contestability window and investigation reveals undisclosed prior surgeries or contemplated procedures unrelated to the disabling condition.
+- **WHY:** A lack of causal nexus between the omitted condition (e.g., an undisclosed right medial meniscectomy and ongoing knee surgical consultations) and the claimed disability (severe lower back condition) does not mean the insurer was unaffected; the New Jersey Appellate Division reversed a motion judge who denied summary judgment rescission on that rationale.
+- **PROOF:** Weinstein v. Mutual Benefit Life in Rehabilitation (N.J. Super. Ct. App. Div. 1998-07-10) — Appellate Division reversed judgment of $81,508 where insured claimed lower back disability within the two-year contestability period after omitting a 1981 right medial meniscectomy and ongoing knee surgery discussions. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-074` — policy_reformation_vs_rescission (`PRIMARY`)
+- **DON'T:** DO NOT accept equitable policy reformation as a substitute remedy for full rescission when material income and medical history misrepresentations are uncovered during contestability.
+- **WHEN:** When an insured seeks benefits within a policy's two-year contestability clause after omitting material medical history and misstating income on the disability application.
+- **WHY:** Treating equitable reformation as preferable to rescission deprives the insurer of its contractual and legal right to void coverage obtained through material misstatements during the contestability period, which the New Jersey Appellate Division rejected by reversing the trial court's $81,508 judgment for the insured.
+- **PROOF:** Weinstein v. Mutual Benefit Life in Rehabilitation (N.J. Super. Ct. App. Div. 1998-07-10) — reversed the motion judge's ruling that reformation was a more equitable remedy than rescission and denial of Mutual Benefit's summary judgment counterclaim. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-075` — mortgage_insurance_economic_loss_rule (`PRIMARY`)
+- **DON'T:** DO NOT plead or rely on tort or statutory claims to recover from lenders or securitization trustees for origination and underwriting breaches already governed by mortgage insurance contracts.
+- **WHEN:** When a mortgage insurer sues affiliated mortgage originators and a securitization trustee over alleged underwriting or policy-related misconduct covered by an existing insurance contract.
+- **WHY:** The economic loss rule generally bars tort claims for contractual breaches, causing courts to dismiss tort and reasserted statutory claims in their entirety and restricting the insurer's viable remedies to breach of contract and breach of the implied covenant.
+- **PROOF:** United Guaranty Mortgage Indemnity Co. v. Countrywide Financial Corp., 660 F. Supp. 2d 1163 (C.D. Cal. 2009) — court granted motions to dismiss reasserted tort and statutory claims in the Amended Complaint in their entirety under the economic loss rule while contract and implied-covenant claims survived. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-076` — agent_application_omission_estoppel (`PRIMARY`)
+- **DON'T:** NEVER allow a selling agent completing a life insurance application to instruct an applicant to omit a disclosed prior medical event based on an asserted company age-cutoff practice.
+- **WHEN:** When an applicant orally discloses an older medical condition (such as a heart attack seven years earlier) during application intake and the agent records answers while advising that conditions over five years old are disregarded.
+- **WHY:** An insurer cannot obtain summary judgment denying policy proceeds based on the resulting omission when the applicant disclosed the condition to the selling agent and relied on the agent's representation; the Utah Supreme Court reversed summary judgment for Prudential on a $300,000 mortgage life policy.
+- **PROOF:** Hardy v. Prudential Insurance Co. of America, 763 P.2d 761 (Utah 1988) — reversed and remanded summary judgment for Prudential where agent Wayne Rigby told applicant Lynn Hardy his 1974 heart attack did not have to be listed under an alleged five-year disregard practice. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-077` — duty_to_defend_reservation_of_rights (`PRIMARY`)
+- **DON'T:** NEVER refuse an insured's defense outright while litigating a declaratory judgment to void a policy over application misstatements or disputed employer coverage.
+- **WHEN:** When an insured is sued by a third party (such as a crew member under the Jones Act) and the insurer disputes policy validity over ownership or home-port representations and challenges employer status.
+- **WHY:** If the court finds the policy enforceable after trial, refusing to defend under a reservation of rights breaches the contractual duty to defend and exposes the insurer to damages for the insured's settlement ($600,000) and substantial defense attorneys' fees and costs.
+- **PROOF:** Connecticut Indemnity Co. v. Perrotti, 390 F. Supp. 2d 158 (D. Conn. 2005) — after bench trial, court held the 121-foot yacht policy enforceable and ruled CIC breached the policy by failing to defend under a reservation of rights in a Jones Act suit settled for $600,000. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-078` — auto_underwriting_household_co_owners (`PRIMARY`)
+- **DON'T:** DO NOT treat undisclosed joint vehicle ownership by household youths or youths temporarily away from home and their driving convictions as immaterial under statutory auto rescission rules.
+- **WHEN:** When an auto liability applicant insures multiple vehicles without identifying youthful children who co-own insured vehicles or are temporarily away from home, omitting speeding and alcohol-related convictions.
+- **WHY:** Misconstruing statutory materiality (such as 24-A M.R.S.A. § 2411) to excuse undisclosed joint ownership with high-risk young drivers who hold multiple speeding, unnecessary tire noise, failure-to-keep-right, and BAC 0.02+ convictions misprices auto liability risk and constitutes reversible legal error.
+- **PROOF:** York Mutual Insurance Co. v. Bowman, 746 A.2d 906, 2000 ME 27 (Me. 2000) — vacated Superior Court judgment denying rescission where applicant omitted sons Chad (age 17, two speeding convictions) and Shawn (age 20, four convictions including BAC 0.02+) who jointly owned two of five vehicles. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-079` — criminal_plea_collateral_rescission (`PRIMARY`)
+- **DON'T:** DO NOT withhold summary-judgment rescission of a professional liability policy out of concern for third-party claimants when a physician's criminal guilty plea admissions prove pre-application knowledge of a fatal overdose and coroner inquiry.
+- **WHEN:** When a physician applies for malpractice coverage after a patient's overdose death, prior prescribing warnings, and a coroner's medical-records request, and later pleads guilty to criminal charges including involuntary manslaughter.
+- **WHY:** Factual admissions supporting a criminal guilty plea bind the insured and legally compel rescission of the liability policy on summary judgment, even though the court explicitly recognizes that rescinding the policy does not inure to the benefit of the deceased patient's family or other injured third parties.
+- **PROOF:** Medchoice Retention Grp., Inc. v. Rand (D. Nev. 2018-09-25) — granted summary judgment for rescission against M.D. Rand after his involuntary manslaughter guilty plea, where December 2015 application followed an October 2, 2015 coroner records request and patient Michael Yenick's oxycodone overdose death. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-080` — post_loss_fraud_voiding (`PRIMARY`)
+- **DON'T:** DO NOT ignore or under-investigate false statements made by the policy applicant during post-loss claims handling even when pre-loss application misstatements are contested.
+- **WHEN:** When a homeowners insurer investigates a property loss and faces breach-of-contract and bad-faith claims from a plaintiff tied to a policy obtained by another individual who makes multiple post-loss misstatements.
+- **WHY:** Multiple misrepresentations during the post-loss investigation that evidence an actual intent to deceive independently void the homeowners policy and entitle the insurer to summary judgment defeating both breach-of-contract and bad-faith claims.
+- **PROOF:** Baker v. Travelers Insurance Co. (N.D. Ala. 2016-09-13) — Judge Kallon granted summary judgment to Travelers on all breach-of-contract and bad-faith claims because multiple misrepresentations by policyholder Soquetta Griffin during the post-loss investigation evidenced actual intent to deceive. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-081` — delivery_health_condition_precedent (`PRIMARY`)
+- **DON'T:** NEVER omit an explicit condition precedent requiring the insured's health at policy delivery to match application representations in life insurance contracts.
+- **WHEN:** When underwriting and drafting life insurance policies where an applicant's health may deteriorate or reveal undisclosed conditions between application submission and physical policy delivery.
+- **WHY:** Without a delivery-health condition precedent, the insurer must rely on proving material misrepresentation or lack of insurable interest, both of which frequently fail summary judgment on disputed facts; an unsatisfied health-at-delivery condition precedent means the contract never took effect as a matter of law.
+- **PROOF:** Berger v. Manhattan Life Insurance Co., 805 F. Supp. 1097 (S.D.N.Y. 1992) — granted summary judgment to Manhattan Life and American International solely because the condition precedent that Seppinni's health at delivery match the application was not satisfied as a matter of law. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-082` — life_rescission_summary_judgment_defenses (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on application misrepresentation and lack-of-insurable-interest defenses to win summary judgment against a disputed life insurance claim.
+- **WHEN:** When moving for summary judgment to defeat unpaid benefit claims under life insurance policies where factual disputes surround what the insured disclosed or the beneficiary's insurable interest.
+- **WHY:** Evidence supporting material application misrepresentations and absence of insurable interest at policy issuance can be ruled insufficient as a matter of law at summary judgment, forcing the insurer to trial unless an independent contractual condition precedent (such as unchanged health at delivery) defeats policy formation.
+- **PROOF:** Berger v. Manhattan Life Insurance Co., 805 F. Supp. 1097 (S.D.N.Y. 1992) — Judge Sand expressly held that the defendants' evidence on (1) material application misrepresentations and (2) lack of insurable interest was insufficient to sustain summary judgment, granting judgment only on the condition precedent. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-083` — application_attachment_rescission_bar (`PRIMARY`)
+- **DON'T:** NEVER raise applicant fraud or misrepresentation to defend a policy rescission in California unless the application was physically attached to or endorsed on the policy when issued.
+- **WHEN:** When underwriting, administering, or rescinding California life or health insurance policies subject to California Insurance Code §§ 10113 and 10381.5.
+- **WHY:** California Insurance Code §§ 10113 and 10381.5 strip an insurer of any fraud defense based on application statements that were neither attached to nor endorsed on the issued policy, rendering post-claims rescission unenforceable regardless of applicant misstatements.
+- **PROOF:** Ticconi v. Blue Shield of California Life & Health Ins. Co., 157 Cal. App. 4th 707, 68 Cal. Rptr. 3d 785 (Cal. Ct. App. Dec. 4, 2007) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-084` — ucl_equitable_defense_bar (`PRIMARY`)
+- **DON'T:** NEVER assert equitable defenses such as unclean hands or fraud to defeat a California Unfair Competition Law (§ 17200) claim challenging unlawful policy rescissions.
+- **WHEN:** When defending an insurer against a California Business & Professions Code § 17200 (UCL) action alleging statutory violations in underwriting or rescission.
+- **WHY:** Under California appellate precedent, equitable defenses cannot be used to defeat a statutory UCL cause of action as a matter of law, causing trial-court rulings that credit unclean hands or fraud defenses against UCL liability to be reversed.
+- **PROOF:** Ticconi v. Blue Shield of California Life & Health Ins. Co., 157 Cal. App. 4th 707, 68 Cal. Rptr. 3d 785 (Cal. Ct. App. Dec. 4, 2007) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-085` — class_certification_fraud_predominance (`PRIMARY`)
+- **DON'T:** DO NOT oppose Proposition 64 UCL class certification by arguing individual insured fraud issues predominate when statutory non-attachment bars the fraud defense.
+- **WHEN:** When opposing class certification under Proposition 64 in a California UCL suit over rescissions of policies issued without attached or endorsed applications.
+- **WHY:** Because Insurance Code §§ 10113 and 10381.5 preclude the fraud defense when applications are unattached and unendorsed, and equitable defenses cannot defeat a UCL claim, individual fraud questions drop out and cannot predominate over common liability issues.
+- **PROOF:** Ticconi v. Blue Shield of California Life & Health Ins. Co., 157 Cal. App. 4th 707, 68 Cal. Rptr. 3d 785 (Cal. Ct. App. Dec. 4, 2007) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-086` — integration_clause_fraud_inducement (`PRIMARY`)
+- **DON'T:** NEVER assume a policy's "declarations" integration clause bars rescission for application fraud merely because the application was not made part of the issued policy.
+- **WHEN:** When evaluating or litigating rescission of an auto liability policy where the application containing false health disclosures was not incorporated into the policy.
+- **WHY:** Where fraudulent misrepresentation or concealment in the application induces the contract of insurance itself, the policy's integration provision does not apply as a matter of law to shield the contract from rescission for fraud in the inducement.
+- **PROOF:** Brook J. Jones and J. Fred Jones v. State Farm Mutual Automobile Insurance Company, 402 F.2d 65 (5th Cir. Oct. 14, 1968), adhering to 343 F.2d 55 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-087` — third_party_creditor_rescission_exposure (`PRIMARY`)
+- **DON'T:** DO NOT assume injured third-party judgment creditors retain enforceable coverage under an auto liability policy when the insured concealed congenital physical defects on the application.
+- **WHEN:** When third-party accident claimants obtain judgments against a defaulting insured who answered "no" to application physical-defect questions despite lifelong epilepsy.
+- **WHY:** A jury verdict and declaratory judgment validating policy rescission for fraudulent concealment of a material physical defect extinguishes the insurer's obligation not only to the defaulting policyholder, but also to any judgment creditors claiming under the policy.
+- **PROOF:** Brook J. Jones and J. Fred Jones v. State Farm Mutual Automobile Insurance Company, 402 F.2d 65 (5th Cir. Oct. 14, 1968) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-088` — pleading_stage_integration_trap (`PRIMARY`)
+- **DON'T:** NEVER rely on judgment on the pleadings to defeat an insurer's fraudulent-concealment rescission claim solely because the application was omitted from an integrated policy.
+- **WHEN:** When third-party judgment creditors challenge an insurer's declaratory-judgment rescission action after the policyholder defaults and the application is unattached.
+- **WHY:** A district court's judgment on the pleadings treating the declarations clause as a bar to unattached-application fraud is reversible legal error on appeal, exposing claimants to remand and an adverse jury verdict sustaining full policy rescission.
+- **PROOF:** Brook J. Jones and J. Fred Jones v. State Farm Mutual Automobile Insurance Company, 402 F.2d 65 (5th Cir. Oct. 14, 1968), noting prior reversal at 343 F.2d 55 ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-089` — sole_ownership_fractional_interest_forfeiture (`PRIMARY`)
+- **DON'T:** DO NOT issue or accept a sole-name fire policy when the named insured owns only a fractional share (e.g., 1/8) and minor co-owners hold the rest without stating it in the written policy.
+- **WHEN:** When insuring co-owned property under a fire policy containing unconditional sole-ownership and interest-disclosure conditions (such as Sections 4 and 14).
+- **WHY:** Policy conditions requiring entire, unconditional, and sole ownership and full disclosure of any lesser insurable interest form part of the contract and render coverage void if a 1/8 co-owner omits the remaining 7/8 share held by a minor child.
+- **PROOF:** Adema v. Lafayette Fire Insurance (Supreme Court of Louisiana, May 15, 1884) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-090` — unreferenced_sheet_conditions_estoppel (`PRIMARY`)
+- **DON'T:** NEVER treat forfeiture conditions printed on the opposite half of a policy sheet or on the policy face as unenforceable merely because the main body lacks an explicit cross-reference.
+- **WHEN:** When underwriting or contesting property policy conditions printed on a split sheet or on the face of an accepted fire insurance contract.
+- **WHY:** When a policy is printed on one half of a sheet and conditions on the other, those conditions are construed together as part of the contract even without cross-reference, and accepting a policy with face-printed conditions estops the assured from denying assent.
+- **PROOF:** Adema v. Lafayette Fire Insurance (Supreme Court of Louisiana, May 15, 1884) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-091` — policy_transferee_title_defect_risk (`PRIMARY`)
+- **DON'T:** NEVER accept transfer of an existing fire insurance policy without auditing whether the original insured held unconditional sole ownership matching the policy's title disclosures.
+- **WHEN:** When taking an assignment or transfer of a $1,500 property policy containing sole-ownership and interest-disclosure voidness clauses after issuance to an individual.
+- **WHY:** Because Sections 4 and 14 void the policy at inception when the original insured fails to disclose partial ownership (owning only 1/8 while a minor child owns 7/8), a subsequent transferee suing after a fire loss faces an adverse defense judgment on the void contract.
+- **PROOF:** Adema v. Lafayette Fire Insurance (Supreme Court of Louisiana, May 15, 1884) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `INS-092` — statutory_auto_termination_vs_rescission (`PRIMARY`)
+- **DON'T:** DO NOT assume unilateral common-law rescission and premium refund for undisputed driving-record fraud avoids administrative reinstatement under Pennsylvania Act 78.
+- **WHEN:** When an insurer discovers material driving-record misrepresentations (speeding fine and license suspension) after an early claim on an issued Pennsylvania auto policy and unilaterally rescinds.
+- **WHY:** Refusing an early $878 vandalism claim and unilaterally notifying the insured of rescission with a premium return outside Act 78 termination rules allowed the insured to seek Section 8 review, resulting in a PA Insurance Commissioner order to reinstate the policy until terminated under Act 78.
+- **PROOF:** Metropolitan Property & Liability Insurance Co. v. Commonwealth of Pennsylvania, Insurance Commissioner, 97 Pa. Commw. 219, 509 A.2d 1346 (Pa. Commw. Ct. May 13, 1986) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `INS-001` — adverse_selection_and_pricing (`ENCYC`)
 - **DON'T:** NEVER offer a single pooled price for heterogeneous-quality risks or goods when only the counterparty observes true quality.
@@ -215,7 +353,145 @@
 - **WHY:** Insurers price premiums on total-destruction exposure; under the condition of average, Sum Insured is paid in full only upon total destruction, while more frequent partial losses are reduced pro rata by (Sum Insured / Current Value), forcing the policyholder to absorb the proportional shortfall even on claims below Sum Insured.
 - **PROOF:** Condition of average / US underinsurance / Commonwealth pro rata condition of average formula: Payout = Adjusted Loss * (Sum Insured / Current Value). ([source](https://en.wikipedia.org/wiki/Condition_of_average))
 
-## Tier A — Empirical Failure Modes & Postmortems (11)
+## Tier A — Empirical Failure Modes & Postmortems (34)
+
+### `INS-047` — parisian_ruin_hjb_control (`PRIMARY`)
+- **DON'T:** DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
+- **WHEN:** Controlling surplus via mean-variance-priced reinsurance to minimize discounted exponential Parisian ruin probability in a classical risk model
+- **WHY:** The Hamilton-Jacobi-Bellman Hamiltonian exhibits a discontinuity that invalidates standard comparison principle proofs for viscosity solutions, requiring stochastic Perron's method instead.
+- **PROOF:** Minimizing the Discounted Probability of Exponential Parisian Ruin via Reinsurance (arXiv:2001.08344v2): proves uniqueness via stochastic Perron's method due to Hamiltonian discontinuity. ([source](http://arxiv.org/abs/2001.08344v2))
+
+### `INS-048` — reinsurance_adverse_selection_screening (`PRIMARY`)
+- **DON'T:** DO NOT offer quota-share reinsurance menus to screen ceding insurers holding private multi-dimensional exposure and VaR risk preferences
+- **WHEN:** A monopolistic reinsurer designing risk-minimizing treaties under asymmetric information across a continuum of insurer types
+- **WHY:** Unlike stop-loss treaties that separate participating types via type-dependent deductibles, quota-share contracts fail to screen private risk types and collapse into complete pooling at full coverage.
+- **PROOF:** Risk-minimizing reinsurance with adverse selection (arXiv:2504.17468v3): proves quota-share contracts induce complete pooling at full coverage under multi-dimensional VaR screening. ([source](http://arxiv.org/abs/2504.17468v3))
+
+### `INS-049` — reinsurance_contract_space_design (`PRIMARY`)
+- **DON'T:** DO NOT expand screening reinsurance menus from optimal stop-loss designs to change-loss policies expecting extra reinsurer profit
+- **WHEN:** Designing optimal reinsurance contracts under adverse selection with VaR preferences and continuous multi-dimensional loss-exposure types
+- **WHY:** Because optimal indirect utility takes a hinge form via a Breeden-Litzenberger representation with an endogenous market-exclusion threshold, change-loss policies yield no extra profit beyond optimal stop-loss designs under mild conditions.
+- **PROOF:** Risk-minimizing reinsurance with adverse selection (arXiv:2504.17468v3): shows change-loss policies add zero profit over optimal stop-loss contracts and leave low-exposure types excluded. ([source](http://arxiv.org/abs/2504.17468v3))
+
+### `INS-050` — life_catastrophe_reinsurance_pricing (`PRIMARY`)
+- **DON'T:** DO NOT price excess life catastrophe reinsurance using a single-regime aggregate death process without contract-level microsimulation
+- **WHEN:** Modeling accidental catastrophic mortality and pricing excess life catastrophe reinsurance treaties with complex contract features
+- **WHY:** A single-regime marked Poisson process fails to flexibly capture both small and big accidents across the full death-count range, and aggregate-only pricing ignores contract-specific insured mortality effects that require simulating population accidents down to individual policies.
+- **PROOF:** Modeling catastrophic deaths using EVT with a microsimulation approach to reinsurance pricing (arXiv:1310.8604v1): separates small and big accidents in a combined MPP model and simulates individual insured deaths. ([source](http://arxiv.org/abs/1310.8604v1))
+
+### `INS-051` — reinsurance_network_rvar_optimality (`PRIMARY`)
+- **DON'T:** DO NOT assume layer reinsurance treaties remain socially optimal under Range-Value-at-Risk without verifying positive risk dependence
+- **WHEN:** Minimizing aggregate capital requirements across n insurers and a representative reinsurer using Range-Value-at-Risk (RVaR)
+- **WHY:** While VaR guarantees social optimality of layer treaties with no dependence assumptions under monotone reinsurance pricing, extending optimality to general RVaR breaks unless individual insurer risks are positively dependent through stochastic ordering.
+- **PROOF:** Optimal Risk Allocation in Reinsurance Networks (arXiv:1711.10210v1): establishes dependence-free layer optimality for VaR but requires positive stochastic-ordering dependence for RVaR. ([source](http://arxiv.org/abs/1711.10210v1))
+
+### `INS-052` — reinsurance_social_vs_individual_optima (`PRIMARY`)
+- **DON'T:** DO NOT equate individually optimal reinsurance treaties with socially optimal network treaties across interconnected insurers
+- **WHEN:** Allocating risk across multiple insurers sharing a representative reinsurer under VaR or RVaR capital requirements
+- **WHY:** Treaties that minimize a single insurer's standalone capital requirement diverge systematically from the layer treaties that minimize the macroeconomic sum of capital requirements across all insurers in the network.
+- **PROOF:** Optimal Risk Allocation in Reinsurance Networks (arXiv:1711.10210v1): demonstrates divergence between socially optimal network treaties and individually optimal treaties in special cases. ([source](http://arxiv.org/abs/1711.10210v1))
+
+### `INS-053` — nested_portfolio_tail_simulation (`PRIMARY`)
+- **DON'T:** DO NOT allocate uniform inner-level Monte Carlo budgets or ignore simulation noise when estimating portfolio VaR and TVaR
+- **WHEN:** Running two-level nested simulations to measure tail-risk capital requirements over outer economic factor scenarios
+- **WHY:** Unadjusted inner Monte Carlo noise and uniform outer-scenario sampling waste compute far from the tail boundary and inflate bias and variance in VaR/TVaR estimators, whereas Gaussian Process spatial emulation with quantile-targeted sequential allocation quantifies noise and cuts error.
+- **PROOF:** Sequential Design and Spatial Modeling for Portfolio Tail Risk Measurement (arXiv:1710.05204v2): reduces VaR/TVaR bias and variance by modeling simulation noise with GP regression and adaptive quantile targeting. ([source](http://arxiv.org/abs/1710.05204v2))
+
+### `INS-054` — reserve_depletion_risk_metrics (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on ruin-based metrics like the Expected Discounted Penalty Function to evaluate insurer reserve health
+- **WHEN:** Monitoring solvency and reserve dynamics for Lévy or Cramér-Lundberg insurance risk processes
+- **WHY:** Classical ruin quantities fail to capture path-dependent reserve trajectories before or without crossing zero, omitting critical operational risk exposures such as drawdown magnitude and speed of reserve depletion.
+- **PROOF:** On the Depletion Problem for an Insurance Risk Process: New Non-ruin Quantities in Collective Risk Theory (arXiv:1406.6952v1): shows ruin metrics miss path-dependent drawdowns and depletion speed. ([source](http://arxiv.org/abs/1406.6952v1))
+
+### `INS-055` — heavy_tailed_lundberg_ruin_bounds (`PRIMARY`)
+- **DON'T:** NEVER apply Lundberg adjustment-coefficient upper bounds to estimate finite-time ruin probability when periodic claims are Pareto-distributed
+- **WHEN:** Evaluating discrete-time risk processes with proportional reinsurance and surplus investment under heavy-tailed claims
+- **WHY:** Unlike light-tailed exponential claims where a Lundberg adjustment coefficient exists to bound ruin probability, the adjustment coefficient does not exist for heavy-tailed Pareto distributions, requiring exact recurrence or large-initial-capital asymptotic approximations instead.
+- **PROOF:** Ruin probability of a discrete-time risk process with proportional reinsurance and investment for exponential and Pareto distributions (arXiv:1306.3479v2): proves Lundberg adjustment coefficient non-existence for Pareto losses. ([source](http://arxiv.org/abs/1306.3479v2))
+
+### `INS-056` — epidemic_heterogeneous_risk_modeling (`PRIMARY`)
+- **DON'T:** DO NOT evaluate portfolio claims or ruin probabilities using static homogeneous-population risk models during active epidemic dynamics
+- **WHEN:** Modeling insured populations exposed to contagion dynamics (such as SIS epidemics) where health status shifts over time
+- **WHY:** Contagion creates time-varying population heterogeneity across interacting subpopulations with distinct claim frequencies and severities, invalidating classical homogeneous aggregate claim assumptions and distorting insurer solvency bounds.
+- **PROOF:** Insurance risk models in a heterogeneous time-dependent population: scaling limits and ruin probabilities (arXiv:2606.28031v1): links claim processes to stochastic population dynamics to capture SIS contagion heterogeneity. ([source](http://arxiv.org/abs/2606.28031v1))
+
+### `INS-057` — lapse_supported_life_pricing (`PRIMARY`)
+- **DON'T:** NEVER price long-duration life products like Term to 100 with lapse-supported premiums when high-mortality lives are least likely to lapse
+- **WHEN:** Designing or pricing lapse-supported life insurance contracts in populations with unobservable mortality heterogeneity
+- **WHY:** Prospective disposal of assumed lapse surplus locks in lower premiums funded by expected healthy-policyholder exits; because the highest-mortality risks persist longest, anti-selective retention strips away the lapse subsidy and magnifies adverse selection costs.
+- **PROOF:** Lapse-supported life insurance and adverse selection (arXiv:2409.01843v1): demonstrates that lapse-supported premiums in Term to 100 contracts magnify adverse selection when high-risk policyholders do not lapse. ([source](http://arxiv.org/abs/2409.01843v1))
+
+### `INS-058` — life_settlement_secondary_markets (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate small asymmetric-information adverse selection loss estimates to markets with active secondary life-settlement trading
+- **WHEN:** Modeling lapse-supported life insurance portfolios where insurers cannot observe private mortality risk such as genetic test results
+- **WHY:** While direct asymmetric-information losses alone may remain small, a secondary market buys and keeps impaired policies in force instead of letting them lapse, destroying expected lapse gains and multiplying adverse selection losses several-fold.
+- **PROOF:** Lapse-supported life insurance and adverse selection (arXiv:2409.01843v1): shows secondary markets prevent high-risk policies from lapsing and increase adverse selection losses by multiples. ([source](http://arxiv.org/abs/2409.01843v1))
+
+### `INS-059` — stoli_financial_underwriting (`PRIMARY`)
+- **DON'T:** NEVER relax financial underwriting or permit third-party investor-originated policies (STOLI) on lapse-supported life insurance contracts
+- **WHEN:** Underwriting lapse-supported life policies where secondary markets exist or third parties can originate coverage as a financial investment
+- **WHY:** Without strict insurable-interest and financial underwriting gates, Stranger-Originated Life Insurance (STOLI) allows third-party investors to systematically target high-mortality risks and hold policies to maturity without lapsing, causing adverse selection losses to escalate almost without limit.
+- **PROOF:** Lapse-supported life insurance and adverse selection (arXiv:2409.01843v1): proves lax financial underwriting and third-party STOLI origination expand adverse selection losses almost without limit. ([source](http://arxiv.org/abs/2409.01843v1))
+
+### `INS-060` — reinsurance_pricing (`PRIMARY`)
+- **DON'T:** NEVER price a post-ruin capital-injection reinsurance contract solely off the first ruin event without summing expected discounted injections over successive ruin events.
+- **WHEN:** Actuarial pricing of capital-injection reinsurance contracts intended to keep an insurer surviving after ruin under subordinator-plus-Brownian claim dynamics.
+- **WHY:** Because capital injections restore the insurer after a qualifying ruin instead of terminating the business, the surplus process remains exposed to repeated future deficits; pricing only the first ruin event omits subsequent capital injections and systematically underprices the fair net reinsurance premium.
+- **PROOF:** arXiv paper "On Fair Reinsurance Premiums; Capital Injections in a Perturbed Risk Model" — establishes that fair net premiums for survival-enabling treaties must equal the discounted expected value of all future capital injections across successive ruin events. ([source](http://arxiv.org/abs/1710.11065v4))
+
+### `INS-061` — capital_injection_treaties (`PRIMARY`)
+- **DON'T:** DO NOT rely on retention-triggered capital-injection reinsurance to absorb Brownian-oscillation ruin or sub-retention claim deficits without shareholder recapitalization.
+- **WHEN:** Structuring capital-injection reinsurance in a perturbed risk model (subordinator claims plus Brownian perturbation) where reinsurer injections trigger only on jumps exceeding a retention level.
+- **WHY:** Ruin arises from two distinct mechanisms—continuous Brownian oscillations or discrete claim jumps—and the treaty injects capital exclusively when ruin is caused by jumps above the retention threshold, leaving oscillatory ruin and small sub-retention deficits completely uncovered and forcing shareholders to raise equity.
+- **PROOF:** arXiv paper "On Fair Reinsurance Premiums; Capital Injections in a Perturbed Risk Model" — restricts reinsurer capital injections to ruin events from jumps exceeding the retention level while requiring shareholders to fund small deficits and Brownian-oscillation ruin. ([source](http://arxiv.org/abs/1710.11065v4))
+
+### `INS-062` — stackelberg_reinsurance_pricing (`PRIMARY`)
+- **DON'T:** NEVER charge the exact theoretical Stackelberg equilibrium reinsurance premium when pricing coverage for power-utility insurers on equity-linked products.
+- **WHEN:** Setting the safety loading as a leader reinsurer in a Stackelberg game against a rational follower insurer with power utility selling capital-guaranteed equity-linked products.
+- **WHY:** In the explicit power-utility Stackelberg equilibrium, the reinsurer selects the highest safety loading at which the insurer can still purchase maximal reinsurance, rendering the insurer strictly indifferent to the reinsurance amount purchased; without discounting below equilibrium, the insurer lacks any strict incentive to buy full coverage.
+- **PROOF:** arXiv paper "Risk sharing in equity-linked insurance products: Stackelberg equilibrium between an insurer and a reinsurer" — proves insurer indifference at the explicit power-utility Stackelberg equilibrium and recommends charging a discounted premium below equilibrium. ([source](http://arxiv.org/abs/2203.04053v2))
+
+### `INS-063` — equity_linked_reinsurance (`PRIMARY`)
+- **DON'T:** DO NOT set reinsurance safety loadings for capital-guaranteed equity-linked products without modeling the insurer's joint investment-and-reinsurance best response.
+- **WHEN:** Optimizing reinsurance contract pricing and portfolio investment as a leader reinsurer transacting with a utility-maximizing primary insurer offering capital guarantees.
+- **WHY:** The primary insurer reacts rationally to both the offered safety loading and the reinsurer's strategy by jointly adjusting its asset allocation and ceded reinsurance quantity; ignoring this coupled follower best response mispredicts reinsurance demand and misaligns wealth-equivalent expected utilities.
+- **PROOF:** arXiv paper "Risk sharing in equity-linked insurance products: Stackelberg equilibrium between an insurer and a reinsurer" — formulates equity-linked risk sharing as a Stackelberg game where the follower simultaneously optimizes investment strategy and reinsurance demand in reaction to the leader's safety loading. ([source](http://arxiv.org/abs/2203.04053v2))
+
+### `INS-064` — capital_allocation_alarms (`PRIMARY`)
+- **DON'T:** NEVER benchmark a dynamic alarm-triggered capital augmentation strategy against a no-alarm baseline that starts with the same initial capital and receives no injections.
+- **WHEN:** Evaluating whether early-warning solvency alarm times and triggered capital augmentations reduce ruin probability across simulated loss-severity distributions.
+- **WHY:** Because an alarm system injects extra capital whenever an alarm fires, comparing it against an un-augmented system with identical starting capital confounds capital-injection timing with greater total capital committed; a fair effectiveness test requires comparing against a no-alarm baseline endowed with equivalently higher initial capital.
+- **PROOF:** arXiv paper "Alarm System for Insurance Companies: A Strategy for Capital Allocation" — explicitly requires benchmarking alarm-based capital augmentation against a corresponding no-alarm system with equivalently higher initial capital to obtain a fair effectiveness measure. ([source](http://arxiv.org/abs/1006.5473v1))
+
+### `INS-065` — longevity_risk_modeling (`PRIMARY`)
+- **DON'T:** NEVER assume country-specific mortality deviations mean-revert in Li-Lee multi-population longevity models when pricing high-longevity clusters.
+- **WHEN:** Forecasting mortality and pricing longevity risk in high-longevity populations such as Sweden and West Germany where historical residuals exhibit non-stationary drift.
+- **WHY:** Mortality residuals in Sweden and West Germany exhibit persistent unit roots—a stationarity paradox marking a systemic break from mean reversion—which causes linear Li-Lee models to systematically misprice longevity risk and trail non-linear Hybrid-Lift forecasts by 17.40% and 12.57% out-of-sample (2012–2020).
+- **PROOF:** arXiv paper "Neural-Actuarial Longevity Forecasting: Anchoring LSTMs for Explainable Risk Management" — identifies persistent unit roots in Sweden and West Germany mortality residuals and documents 17.40% and 12.57% Li-Lee out-of-sample underperformance (2012–2020). ([source](http://arxiv.org/abs/2605.06438v1))
+
+### `INS-066` — neural_actuarial_forecasting (`PRIMARY`)
+- **DON'T:** DO NOT deploy unanchored LSTM neural networks for mortality forecasting without a Mean-Bias Correction (MBC) anchoring mechanism.
+- **WHEN:** Building neural-actuarial longevity models intended for risk management and regulatory capital scrutiny under Solvency II or the Swiss Solvency Test (SST).
+- **WHY:** Unanchored deep sequence models lack structural actuarial anchoring to stabilize long-horizon mortality levels and satisfy governance requirements; coupling Hierarchical LSTMs with Mean-Bias Correction (MBC) anchoring is required to capture non-linear unit-root regimes without losing actuarial grounding.
+- **PROOF:** arXiv paper "Neural-Actuarial Longevity Forecasting: Anchoring LSTMs for Explainable Risk Management" — demonstrates that Hierarchical LSTMs require a Mean-Bias Correction (MBC) anchoring mechanism (Hybrid-Lift) to serve as effective longevity risk tools under SST and Solvency II. ([source](http://arxiv.org/abs/2605.06438v1))
+
+### `INS-067` — actuarial_model_governance (`PRIMARY`)
+- **DON'T:** NEVER replace classical longevity models outright with neural networks in SST or Solvency II risk frameworks instead of deploying an explainable model challenger.
+- **WHEN:** Integrating neural-actuarial longevity forecasters into regulated insurer capital and risk-management workflows subject to SST or Solvency II governance.
+- **WHY:** Replacing classical actuarial baselines outright with opaque neural models undermines regulatory auditability and cross-population attribution; positioning the neural-actuarial system as a governance-friendly model challenger paired with SHAP cross-country influence mapping preserves explainability while flagging linear-model blind spots.
+- **PROOF:** arXiv paper "Neural-Actuarial Longevity Forecasting: Anchoring LSTMs for Explainable Risk Management" — positions Hybrid-Lift strictly as a governance-friendly model challenger augmented with SHAP-based cross-country influence mapping rather than a standalone replacement under SST and Solvency II. ([source](http://arxiv.org/abs/2605.06438v1))
+
+### `INS-068` — multi_population_longevity (`PRIMARY`)
+- **DON'T:** NEVER justify replacing classical Li-Lee mortality models across near-linear country regimes on the expectation of uniform neural-network accuracy gains.
+- **WHEN:** Validating or rolling out hierarchical LSTM longevity challengers across multi-country books containing both unit-root clusters (Sweden, West Germany) and near-linear clusters (Switzerland, Japan).
+- **WHY:** Out-of-sample validation (2012–2020) shows neural-actuarial superiority is strictly regime-selective: Hybrid-Lift beats Li-Lee by 17.40% in Sweden and 12.57% in West Germany, but delivers only comparable performance in near-linear regimes such as Switzerland and Japan where linear assumptions still hold.
+- **PROOF:** arXiv paper "Neural-Actuarial Longevity Forecasting: Anchoring LSTMs for Explainable Risk Management" — shows Hybrid-Lift achieves selective superiority in Sweden (17.40%) and West Germany (12.57%) while remaining only comparable to Li-Lee in Switzerland and Japan (2012–2020). ([source](http://arxiv.org/abs/2605.06438v1))
+
+### `INS-069` — solvency_capital_calibration (`PRIMARY`)
+- **DON'T:** DO NOT calibrate regulatory longevity capital buffers from point forecasts alone without dual uncertainty quantification and reverse stress testing.
+- **WHEN:** Determining regulatory longevity capital requirements such as Swiss ES 99.0% (+1.153 years) under the Swiss Solvency Test (SST) or Solvency II.
+- **WHY:** Point mortality projections omit tail uncertainty and fail to expose the exact shock magnitude that exhausts solvency reserves; pairing a dual uncertainty framework with reverse stress testing is necessary to calibrate tail capital metrics (e.g., Swiss ES 99.0% of +1.153 years) and identify critical buffer-exhaustion shock thresholds.
+- **PROOF:** arXiv paper "Neural-Actuarial Longevity Forecasting: Anchoring LSTMs for Explainable Risk Management" — integrates a dual uncertainty framework (calibrating Swiss ES 99.0% at +1.153 years) and a reverse stress test identifying the critical shock threshold for solvency buffer exhaustion. ([source](http://arxiv.org/abs/2605.06438v1))
 
 ### `INS-025` — bond_financial_guaranty (`ENCYC`)
 - **DON'T:** DO NOT underwrite bond insurance ("wraps") on sub-investment-grade securities whose underlying ("shadow") rating falls below triple-B.

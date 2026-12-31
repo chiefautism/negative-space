@@ -1,9 +1,9 @@
-# Sales, Pricing & Negotiations (`144` constraints)
+# Sales, Pricing & Negotiations (`165` constraints)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (50)
 
 ### `SALES-094` — counterfactual_policy_evaluation (`PRIMARY`)
 - **DON'T:** NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
@@ -124,6 +124,132 @@
 - **WHEN:** When pursuing third-party discovery in support of a price-discrimination counterclaim against a mutual supplier.
 - **WHY:** Because an acknowledged marketplace competitor can object and move to quash on grounds that the subpoena seeks trade-secret and proprietary information conferring a competitive advantage while the issuing party failed its burden to establish relevance and necessity, stalling discovery in motion practice.
 - **PROOF:** Cytodyne Technologies, Inc. v. Biogenic Technologies, Inc. (M.D. Fla. 2003-06-04): Defendant Super Natural Distributors counterclaimed for price discrimination against Cytodyne and subpoenaed non-party competitor Tree of Life for a designated-witness deposition and business/Cytodyne-dealing records, prompting Tree of Life's cross-motion to quash. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-145` — automotive_warranty_liability_caps (`PRIMARY`)
+- **DON'T:** NEVER rely on a tire warranty clause capping liability at refund or replacement of the failed tire to shield against vehicle total-loss property claims.
+- **WHEN:** When selling tires or tire-equipped automobiles in jurisdictions following New Jersey's Collins v. Uniroyal precedent and a tire failure causes total vehicle loss.
+- **WHY:** Under Collins v. Uniroyal, Inc., 64 N.J. 260 (1974), New Jersey trial and appellate courts ruled a tire manufacturer's refund-or-replacement limitation of liability ineffective when a right rear tire failure caused a 1974 Cadillac to leave the roadway and suffer total property loss.
+- **PROOF:** Gladden v. Cadillac Motor Car Division, 83 N.J. 320, 416 A.2d 394 (1980) (trial court and Appellate Division rulings applying Collins v. Uniroyal, Inc., 64 N.J. 260 (1974)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-146` — post_sale_warranty_disclaimers (`PRIMARY`)
+- **DON'T:** DO NOT rely on warranty disclaimers or damage limitations packaged inside an instruction booklet to defeat suit when the signed delivery receipt omits all warranty terms.
+- **WHEN:** When a dealer recommends a product for a buyer's specific crop or application pre-sale and obtains only a bare signed delivery receipt upon drop-off.
+- **WHY:** Because the signed delivery receipt discussed neither express/implied warranties nor damage limitations, packaging disclaimers inside a 32-page instruction booklet delivered with the herbicide failed to establish a pleading-stage bar, causing the court to deny both the dealer's and manufacturer's motions to dismiss.
+- **PROOF:** Lindsay v. Nichino America, Inc., M.D.N.C., Memorandum Opinion and Order by Judge Osteen, Jr. denying Defendants Nichino America, Inc. (Doc. 2) and Crop Production Services, Inc. (Doc. 19) Motions to Dismiss ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-147` — channel_sales_suitability_representations (`PRIMARY`)
+- **DON'T:** NEVER confirm a product's suitability for a buyer's specific application through an intermediary distributor unless prepared to defend direct warranty claims.
+- **WHEN:** When a retail distributor asks the manufacturer to verify application-specific suitability requested by a buyer prior to placing an order.
+- **WHY:** Once the manufacturer confirmed to the distributor that its ET herbicide was suitable as a pre-planting cotton burn-down agent and the buyer ordered in reliance on that advice, the manufacturer could not escape suit at the motion-to-dismiss stage despite selling through a distributor.
+- **PROOF:** Lindsay v. Nichino America, Inc., M.D.N.C. (plaintiffs asked distributor CPS to confirm cotton burn-down suitability with manufacturer Nichino; Nichino confirmed; both defendants' Motions to Dismiss denied) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-148` — unconscionable_warranty_limitations (`PRIMARY`)
+- **DON'T:** NEVER ship goods with packaging that only references an external warranty available on request while omitting implied-warranty disclaimers and labor-cost caps.
+- **WHEN:** When selling building materials or consumer goods whose package label states a limited warranty is available from the distributor or manufacturer without enclosing the terms.
+- **WHY:** Under Pennsylvania Superior Court precedent, delivering shingles whose label only references a 30-year limited warranty available elsewhere—while hiding an implied-warranty disclaimer and a 1-year replacement-labor-cost cap—renders the limitation-of-damages provisions unconscionable and unenforceable.
+- **PROOF:** Antz v. GAF Materials Corp., 719 A.2d 758 (Pa. Super. Ct. 1998) (affirming judgment on 48 squares of Timberline shingles; holding damages limitations unconscionable and unenforceable) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-149` — express_warranty_statute_of_limitations (`PRIMARY`)
+- **DON'T:** DO NOT assume a standard four-year UCC statute of limitations from shipment date bars claims when marketing a multi-decade express product warranty.
+- **WHEN:** When selling goods under a long-duration express warranty (such as a 30-year shingle warranty) and product defects surface more than four years after delivery.
+- **WHY:** Because the 30-year express warranty covered future performance, the four-year statute of limitations under 13 Pa.C.S.A. § 2725 did not expire four years after the August 1989 shipment; filing suit within four years after discovering defects at roughly 48 months was held timely.
+- **PROOF:** Antz v. GAF Materials Corp., 719 A.2d 758, 759 (Pa. Super. Ct. 1998) (holding express-warranty claims timely under 13 Pa.C.S.A. § 2725 when filed within four years of defect discovery) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-150` — consequential_damages_exclusions (`PRIMARY`)
+- **DON'T:** DO NOT assume a sole-discretion repair-or-replace warranty paired with a consequential-damages exclusion guarantees summary judgment against Magnuson-Moss claims.
+- **WHEN:** When defending consumer vehicle warranty litigation under the Magnuson-Moss Warranty Act and state UCC §§ 2-715 and 2-719 remedies provisions.
+- **WHY:** The Utah Supreme Court vacated partial summary judgment that had disallowed a buyer's incidental and consequential damages and reduced his attorney-fee award under a 3-year/38,000-mile sole-discretion repair-or-replace warranty, remanding both issues for further proceedings.
+- **PROOF:** Schurtz v. BMW of North America, Inc., 814 P.2d 1108 (Utah 1991) (vacating partial summary judgment disallowing incidental/consequential damages and vacating reduced attorney-fee award under 15 U.S.C. §§ 2310(d)(1), 2301(6) and Utah Code Ann. §§ 70A-2-715, -719) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-151` — commercial_equipment_lease_disclaimers (`PRIMARY`)
+- **DON'T:** NEVER sign a commercial equipment lease containing an all-caps implied-warranty disclaimer and a payment-capped liability clause expecting consequential-damage recovery.
+- **WHEN:** When a commercial business leases industrial machinery under terms passing through only a factory warranty while barring special, indirect, or consequential damages even for negligence or malfunction.
+- **WHY:** Because Paragraph 17 disclaimed implied warranties of merchantability and fitness in all caps and Paragraph 18 capped lessor liability at lease payments made while barring consequential damages even for negligence or malfunction, the court enforced both clauses as a matter of law on partial summary judgment.
+- **PROOF:** Cole Energy Development Co. v. Ingersoll-Rand Co., 678 F. Supp. 208 (C.D. Ill. 1988) (allowing partial summary judgment enforcing Paragraphs 17 and 18 across two gas compressor leases) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-152` — equipment_financing_parol_bar (`PRIMARY`)
+- **DON'T:** NEVER rely on an equipment dealer's oral performance guarantees when signing a written Equipment Lease Purchase Agreement with the dealer's financing subsidiary.
+- **WHEN:** When a B2B buyer selects industrial machinery based on a dealer's oral assurances of meeting buyer specifications and finances the $94,663 purchase through a captive leasing affiliate.
+- **WHY:** Executing the written Equipment Lease Purchase Agreement with the dealer's wholly owned financing subsidiary without incorporating the dealer's oral specification guarantees led to dismissal with prejudice of all counts for breach of oral contract, express warranty, and implied warranty, affirmed on appeal.
+- **PROOF:** Bowers Manufacturing Co. v. Chicago Machine Tool Co., 117 Ill. App. 3d 226, 453 N.E.2d 61 (Ill. App. Ct. 1983) (affirming dismissal with prejudice of three-count amended complaint) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-153` — software_shrinkwrap_contract_formation (`PRIMARY`)
+- **DON'T:** NEVER assume a commercial purchase order issued to an authorized software dealer is an integrated contract that overrides form license terms shipped with the software.
+- **WHEN:** When procuring specialized B2B software through an authorized reseller using a purchase order and the vendor ships a form license agreement with the installation diskettes.
+- **WHY:** The Washington Court of Appeals held the purchase order was not an integrated contract, ruled the form license terms shipped with the diskettes formed part of the contract, and enforced the license's limitation-of-remedies clause on summary judgment.
+- **PROOF:** M.A. Mortenson Co. v. Timberline Software Corp., 93 Wash. App. 819, 970 P.2d 803 (Wash. Ct. App. 1999) (affirming summary judgment for Timberline Software Corp. and Softworks Data Systems, Inc.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-154` — defective_software_bid_liability (`PRIMARY`)
+- **DON'T:** NEVER submit a binding commercial bid generated by estimation software after observing a program error during execution, expecting warranty recovery for underbidding.
+- **WHEN:** When a contractor encounters an execution error while preparing a construction bid in licensed bidding software subject to a limitation-of-remedies clause.
+- **WHY:** After encountering an error in the program and submitting the generated bid anyway—resulting in a bid $2,000,000 below what it should have been—the contractor's breach-of-warranty claims were defeated on summary judgment because the enforceable shrinkwrap license terms limited available remedies.
+- **PROOF:** M.A. Mortenson Co. v. Timberline Software Corp., 93 Wash. App. 819, 970 P.2d 803 (Wash. Ct. App. 1999) (contractor encountered program error, submitted bid $2,000,000 too low; summary judgment affirmed) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-155` — manufacturer_sales_literature_liability (`PRIMARY`)
+- **DON'T:** DO NOT expect a manufacturer to share its retail dealer's summary-judgment shield when the dealer hands buyers the manufacturer's vehicle weight-rating brochures.
+- **WHEN:** When an OEM supplies model-specific specification literature (such as RV engine/chassis GVWR tables) distributed by an independent dealer under state consumer protection laws.
+- **WHY:** Under the Kansas Consumer Protection Act, the federal district court granted summary judgment to the RV dealer whose president handed the buyers Newmar's spec literature, yet denied summary judgment to manufacturer Newmar on the claims arising from that sales literature.
+- **PROOF:** Tufts v. Newmar Corp., 53 F. Supp. 2d 1171 (D. Kan. 1999) (sustaining dealer Wilcox Homes and RV Center, Inc.'s summary judgment motion while denying manufacturer Newmar Corp.'s summary judgment motion under K.S.A. § 50-623 et seq.) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-156` — used_car_verbal_representations (`PRIMARY`)
+- **DON'T:** NEVER describe a used vehicle with undisclosed prior major engine repairs as a 'cream puff' or 'in tip-top condition' during a retail sale.
+- **WHEN:** Marketing and selling used vehicles (~$5,000, 32,795 miles) without inspecting or disclosing pre-acquisition rebuilds such as five prior engine repairs and an earlier block replacement.
+- **WHY:** Touting the vehicle as a 'cream puff' sets expectations of tip-top mechanical condition; when the transmission fails at day 22 ($468) and the engine block fails ~30 days later ($1,213.28) without buyer misuse, the dealer faces a district-court judgment for breach of implied warranty of merchantability.
+- **PROOF:** Dale v. King Lincoln-Mercury, Inc., 234 Kan. 840, 676 P.2d 744 (Kan. 1984) (Sedgwick County district court judgment against dealer for breach of implied warranty of merchantability on 1978 Buick LeSabre with 5 prior 1979 engine repairs). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-157` — short_express_warranty_exposure (`PRIMARY`)
+- **DON'T:** DO NOT assume a handwritten 30-day or 1,000-mile component express warranty insulates a used-car dealer from implied-warranty liability once day 31 arrives.
+- **WHEN:** Handwriting a limited express warranty ('30 Day or 1000 mile Warranty 100% on Drive Line & Air Conditioner') on the face of a retail used-car sales contract without eliminating implied merchantability obligations.
+- **WHY:** Paying a $468 transmission claim at day 22 under the 30-day express warranty does not shield the dealer when the engine fails ~30 days later ($1,213.28 block replacement) with no buyer misuse; the Sedgwick County district court still entered judgment against the dealer for breach of implied warranty of merchantability.
+- **PROOF:** Dale v. King Lincoln-Mercury, Inc., 234 Kan. 840, 676 P.2d 744 (Kan. 1984) (district court entered implied-warranty judgment after $1,213.28 engine-block failure ~30 days past a $468 day-22 transmission repair under a 30-day/1,000-mile express warranty). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-158` — non_resale_builder_warranty_limits (`PRIMARY`)
+- **DON'T:** NEVER rely on an implied warranty of habitability when buying multi-family buildings that the builder constructed for its own rental inventory rather than for resale.
+- **WHEN:** Purchasing an existing multi-building apartment complex from a developer that built over 100 units exclusively for its own ownership and management and had not listed the property on the market.
+- **WHY:** Because the builder intended to hold the apartments within its own inventory and only agreed to sell after being approached off-market by the buyers' realtor, the foundational condition for an implied warranty of habitability fails, causing the Washington Supreme Court en banc to reverse a buyer's trial victory.
+- **PROOF:** Frickel v. Sunnyside Enterprises, Inc., 106 Wash. 2d 714, 725 P.2d 422 (Wash. 1986) (en banc reversal of trial judgment for buyers of a 5-building apartment complex built for sellers' own ownership and management). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-159` — commercial_investment_disclaimer_risk (`PRIMARY`)
+- **DON'T:** DO NOT expect implied habitability protections to override an explicit contractual warranty disclaimer in an attorney-reviewed commercial income-property acquisition.
+- **WHEN:** Acquiring tenant-occupied apartment buildings (four buildings of 28 units occupied ~18 months, fifth building framed in) for retirement income and tax benefits with buyer counsel present alongside a contractual disclaimer.
+- **WHY:** A trial court judgment granting buyers an implied warranty of habitability without addressing the contractual disclaimer in an attorney-accompanied commercial investment sale cannot survive appellate scrutiny and was reversed by the Washington Supreme Court.
+- **PROOF:** Frickel v. Sunnyside Enterprises, Inc., 106 Wash. 2d 714, 725 P.2d 422 (Wash. 1986) (reversing trial court that held for buyers on implied warranty of habitability without dealing with the contract's warranty disclaimer). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-160` — pre_delivery_defect_promises (`PRIMARY`)
+- **DON'T:** NEVER deliver a new vehicle after a customer reports a mechanical defect on the initial road test on the strength of a salesperson's casual promise to check it.
+- **WHEN:** Handing over a new vehicle ($10,217 Ford Bronco) when the buyer flags a drivetrain 'clunking noise' during the possession road test and the dealership salesperson promises to inspect it.
+- **WHY:** Leaving a customer-identified drivetrain anomaly unresolved at delivery starts a documented defect chain from day one (returning at 740 miles with the same clunking noise, a loose front shock absorber, oil leak, and jerking), contributing to an affirmed judgment against both dealer and manufacturer.
+- **PROOF:** Blankenship v. Northtown Ford, Inc., 95 Ill. App. 3d 303, 420 N.E.2d 167 (Ill. App. Ct. 1981) (affirming judgment for buyers who reported drivetrain clunking noise to salesman at initial possession road test). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-161` — chronic_repair_warranty_failure (`PRIMARY`)
+- **DON'T:** DO NOT expect a 12-month/12,000-mile 'repair or adjust' factory warranty to shield the dealer or manufacturer across double-digit unsuccessful shop visits.
+- **WHEN:** Operating under a standard manufacturer warranty limited to repairing or adjusting defective factory materials or workmanship when a new vehicle requires 11 separate repair visits within four months.
+- **WHY:** Repeatedly cycling a buyer through the service bay (11 separate repair occasions between September 17, 1978 and late January 1979) without curing core defects destroys the protection of a repair-or-adjust warranty posture and resulted in an affirmed judgment against both Northtown Ford and Ford Motor Company.
+- **PROOF:** Blankenship v. Northtown Ford, Inc., 95 Ill. App. 3d 303, 420 N.E.2d 167 (Ill. App. Ct. 1981) (affirming judgment against dealer and manufacturer after 11 repair visits from Sept 1978 to Jan 1979 under 12-month/12,000-mile warranty). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-162` — service_work_order_corroboration (`PRIMARY`)
+- **DON'T:** NEVER underestimate how your own dealership service work orders will corroborate a buyer's defect testimony in post-sale warranty litigation.
+- **WHEN:** Defending a repeat-repair dispute against a mechanically knowledgeable buyer where the dealer's repair shop drafted written work orders for each of 11 service visits.
+- **WHY:** Work orders drafted internally by the dealer's own shop enumerating the requested repairs across all 11 visits fully corroborated the buyer's expert testimony at trial, stripping the dealer and manufacturer of factual credibility to contest the defect timeline on appeal.
+- **PROOF:** Blankenship v. Northtown Ford, Inc., 95 Ill. App. 3d 303, 420 N.E.2d 167 (Ill. App. Ct. 1981) (buyer's testimony on 11 repair visits was 'fully corroborated by the work orders' drafted by dealer's repair shop). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-163` — disguised_lease_title_transfer (`PRIMARY`)
+- **DON'T:** NEVER label a B2B hardware transaction an 'Equipment Lease' to evade UCC Article 2 revocation remedies when title passes to the buyer at contract completion.
+- **WHEN:** Drafting commercial equipment financing contracts where ownership transfers to the customer upon contract compliance and the customer pays ad valorem taxes and receives all tax credits.
+- **WHY:** Under OCGA § 11-2-106(1), a contract of sale is defined by passing title for a price regardless of the 'Equipment Lease' title; allocating ad valorem taxes, tax credits, and end-of-term title to the customer authorizes a jury to reclassify the deal as a UCC sale subject to revocation and a $5,752.44 verdict.
+- **PROOF:** Advanced Computer Sales, Inc. v. Sizemore, 186 Ga. App. 10, 366 S.E.2d 303 (Ga. Ct. App. 1988) (rejecting lease defense under OCGA § 11-2-106(1) and upholding $5,752.44 revocation verdict). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-164` — bundled_software_hardware_liability (`PRIMARY`)
+- **DON'T:** DO NOT invoke passive third-party finance-lessor immunity when your firm recommends the hardware to mesh with software it coordinates or designs for the buyer.
+- **WHEN:** Selling an integrated computer hardware-and-software package where the vendor selects equipment to conform with a software service or program tailored to the customer's stated business requirements.
+- **WHY:** Unlike a pure third-party equipment procurer (as in Petroziello v. U.S. Leasing Corp.), actively recommending hardware to pair with vendor-designed or coordinated software establishes a direct sale of equipment and software, stripping finance-lessor protection and enabling buyer revocation.
+- **PROOF:** Advanced Computer Sales, Inc. v. Sizemore, 186 Ga. App. 10, 366 S.E.2d 303 (Ga. Ct. App. 1988) (distinguishing Petroziello v. U.S. Leasing Corp., 176 Ga. App. 858, 338 S.E.2d 63). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-165` — lease_disclaimer_directed_verdict (`PRIMARY`)
+- **DON'T:** NEVER assume an express disclaimer of all express and implied warranties inside an 'Equipment Lease' guarantees a directed verdict against buyer revocation.
+- **WHEN:** Moving for a directed verdict in a B2B technology dispute by relying on an all-warranties disclaimer in a contract that transfers title, taxes, and tax credits alongside vendor-coordinated software.
+- **WHY:** Once the evidence authorizes a jury to treat the 'Equipment Lease' as a UCC contract of sale of hardware and custom-coordinated software, the seller's directed-verdict defense grounded in the lease's warranty disclaimer is rejected on appeal and the $5,752.44 revocation judgment stands.
+- **PROOF:** Advanced Computer Sales, Inc. v. Sizemore, 186 Ga. App. 10, 366 S.E.2d 303 (Ga. Ct. App. 1988) (affirming denial of directed verdict despite express disclaimer of all express and implied warranties in 'Equipment Lease'). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `SALES-001` — antitrust_pricing (`ENCYC`)
 - **DON'T:** NEVER slash retail prices to loss-making levels as an industry-dominant firm to drive out competitors and later recoup losses through monopoly pricing.

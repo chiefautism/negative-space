@@ -1,9 +1,9 @@
-# Nutrition & Drug Interactions (`86` constraints)
+# Nutrition & Drug Interactions (`121` constraints)
 
 > Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (107)
 
 ### `NUTR-030` — supplement_stimulant_adulteration (`PRIMARY`)
 - **DON'T:** Do not formulate or distribute pre-workout supplement powders containing 1,4-dimethylamylamine (DMAA), and never omit stimulant actives from the product label.
@@ -250,6 +250,216 @@
 - **WHEN:** In colon cancer patients receiving Xeloda (capecitabine) plus oxaliplatin alongside concomitant Fragmin (dalteparin).
 - **WHY:** Malignancy-associated prothrombotic state plus chemotherapy-induced endothelial injury and sepsis can trigger fatal embolism even under dalteparin anticoagulation, while anticoagulation simultaneously exacerbates hemorrhagic and surgical risk once intestinal ischaemia progresses to GI perforation.
 - **PROOF:** FDA FAERS Fatal Drug Interaction Report #10061360 (20140423): 65-year-old colon cancer patient on Xeloda (role=1), oxaliplatin (role=3), and concomitant Fragmin (role=2) suffered simultaneous embolism, intestinal ischaemia, gastrointestinal perforation, and fatal sepsis. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10061360))
+
+### `NUTR-087` — triple_whammy_renal_electrolyte_collapse (`PRIMARY`)
+- **DON'T:** NEVER continue an ACE inhibitor, systemic NSAID, and loop diuretic concurrently during acute diarrheal fluid loss without immediate drug hold and electrolyte/renal panel check.
+- **WHEN:** Patients with congestive heart failure and osteoarthritis taking ACE inhibitors, NSAIDs, and loop diuretics who develop gastrointestinal volume depletion.
+- **WHY:** Diarrhoea plus furosemide depletes intravascular volume while diclofenac constricts the afferent glomerular arteriole and perindopril dilates the efferent arteriole, collapsing glomerular filtration rate into acute renal failure; metabolic acidosis then shifts intracellular potassium extracellularly while impaired filtration causes concurrent hyperphosphataemia and lethal hyperkalaemia.
+- **PROOF:** FDA FAERS #10011344 (fatal hyperkalemia bucket): patient on ACEON (perindopril) for congestive cardiac failure, DICLOFENAC for osteoarthritis, and FUROSEMIDE developed Diarrhoea, Renal failure acute, Acidosis, Hyperphosphataemia, Hyperkalaemia, and Cerebrovascular disorder. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10011344))
+
+### `NUTR-088` — arb_thiazide_ischemic_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER assume the hydrochlorothiazide component in a fixed-dose ARB-thiazide pill prevents fatal hyperkalemia during acute coronary ischemia.
+- **WHEN:** Hypertensive patients maintained on fixed-dose olmesartan-hydrochlorothiazide who experience acute myocardial ischemia or hypoperfusion.
+- **WHY:** Thiazide-induced volume contraction lowers distal nephron sodium and fluid delivery needed for potassium excretion while olmesartan blocks aldosterone-driven potassium secretion; when acute myocardial infarction releases intracellular potassium and impairs cardiac output, the kidney cannot clear the surge, precipitating diastolic cardioplegia and sudden cardiac death.
+- **PROOF:** FDA FAERS #10015694: patient treated with OLMESARTAN-HCTZ for hypertension suffered Acute myocardial infarction, Hyperkalaemia, Cardioplegia, and Sudden cardiac death. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10015694))
+
+### `NUTR-089` — dual_raas_anticoagulant_potassium_wall (`PRIMARY`)
+- **DON'T:** NEVER stack dual RAAS blockade (ACE inhibitor plus mineralocorticoid receptor antagonist) with aspirin and vitamin K antagonists without frequent serum potassium, renal, and hemoglobin monitoring.
+- **WHEN:** Patients with cardiac failure and atrial fibrillation co-prescribed an ACE inhibitor, spironolactone, aspirin, and warfarin anticoagulation.
+- **WHY:** Ramipril and spironolactone simultaneously suppress angiotensin II and mineralocorticoid receptors to block distal tubular potassium excretion, while aspirin impairs renal prostaglandin-mediated perfusion and synergizes with anticoagulants to drive occult blood loss and anaemia, triggering acute myocardial ischemia and uncompensated hyperkalaemia.
+- **PROOF:** FDA FAERS #10020994: patient on RAMIPRIL, SPIRON (spironolactone), ASPIRIN, AMARYL (glimepiride), and duplicated warfarin/MAREVAN developed Hyperkalaemia, Anaemia, Acute myocardial infarction, and elevated coagulation factors V/VII/prothrombin. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10020994))
+
+### `NUTR-090` — heparin_hypoaldosteronism_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER administer heparin alongside dexamethasone without daily potassium surveillance in patients presenting with circulatory shock or substance abuse.
+- **WHEN:** Critically ill or shocked patients receiving systemic heparin and a pure glucocorticoid such as dexamethasone lacking mineralocorticoid activity.
+- **WHY:** Heparin directly inhibits adrenal zona glomerulosa aldosterone synthesis, and dexamethasone suppresses endogenous ACTH without providing compensatory mineralocorticoid potassium clearance; superimposed circulatory shock and metabolic acidosis shift intracellular potassium outward, producing severe hyperkalaemia and hyperkalemic muscular weakness.
+- **PROOF:** FDA FAERS #10026747: patient exposed to HEPARIN and DEXAMETHASONE developed Substance abuse, Shock, Hyperkalaemia, Muscular weakness, Tachypnoea, and Heart rate increased. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10026747))
+
+### `NUTR-091` — nsaid_heparin_aldosterone_blockade (`PRIMARY`)
+- **DON'T:** NEVER combine systemic diclofenac with heparin without monitoring serum potassium and neuromuscular status, even when no ACE inhibitor, ARB, or potassium-sparing diuretic is prescribed.
+- **WHEN:** Patients co-administered systemic diclofenac and heparin concurrently with analgesics or corticosteroids without classic RAAS inhibitors on the medication list.
+- **WHY:** Diclofenac reduces renal prostaglandin-dependent renin release and afferent glomerular filtration while heparin directly suppresses adrenal aldosterone synthase, creating a two-hit blockade of renal potassium excretion that drives life-threatening hyperkalaemia presenting as ascending areflexia, hypokinesia, muscular weakness, and left ventricular dysfunction.
+- **PROOF:** FDA FAERS #10039161: patient receiving DICLOFENAC, HEPARIN, DEXAMETHASONE, TRAMADOL, PHENIRAMINE, and SALBUTAMOL developed Hyperkalaemia, Areflexia, Muscular weakness, Hypokinesia, Tachypnoea, and Left ventricular dysfunction. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10039161))
+
+### `NUTR-092` — beta2_rescue_monotherapy_failure (`PRIMARY`)
+- **DON'T:** NEVER rely on salbutamol rescue alone to treat severe drug-induced hyperkalemia without stopping potassium-retaining agents and initiating definitive potassium elimination.
+- **WHEN:** Patients treated with inhaled or systemic salbutamol specifically for acute hyperkalemia while offending nephrotoxic or hypoaldosteronemic drugs remain active.
+- **WHY:** Beta-2 adrenergic stimulation with salbutamol only produces a temporary intracellular potassium shift via Na+/K+-ATPase without reducing total-body potassium; because diclofenac and heparin continue blocking renal excretion, extracellular potassium rebounds and worsens myocardial excitability, precipitating left ventricular dysfunction and hyperkalemic paralysis.
+- **PROOF:** FDA FAERS #10039161: SALBUTAMOL was explicitly administered for indication HYPERKALAEMIA alongside ongoing DICLOFENAC and HEPARIN, yet the patient progressed to Areflexia, Muscular weakness, Hypokinesia, and Left ventricular dysfunction. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10039161))
+
+### `NUTR-093` — peritoneal_dialysis_peritonitis_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER maintain standard peritoneal dialysis dextrose exchanges as sufficient potassium clearance once peritonitis develops without switching to urgent potassium-lowering and renal-replacement escalation.
+- **WHEN:** End-stage kidney disease patients maintained on Dianeal PD-2 1.5%/2.5% dextrose peritoneal dialysis who develop acute infectious peritonitis.
+- **WHY:** Peritoneal membrane inflammation rapidly collapses osmotic ultrafiltration and diffusive peritoneal solute clearance while septic inflammation accelerates tissue catabolism and cellular potassium release, causing unbuffered serum potassium accumulation that progresses to hyperkalemic flaccid paralysis and cardiac arrest.
+- **PROOF:** FDA FAERS #10041897: patient on DIANEAL PD-2 peritoneal dialysis solutions (1.5% and 2.5% dextrose) developed Peritonitis, Hyperkalaemia, Paralysis, and Cardiac arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10041897))
+
+### `NUTR-094` — beta_blocker_ckd_sepsis_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER continue beta-blocker therapy unadjusted during sepsis and acute respiratory failure in patients taking alfacalcidol for secondary hyperparathyroidism.
+- **WHEN:** Immunosuppressed patients with chronic kidney disease (evidenced by alfacalcidol for secondary hyperparathyroidism) receiving metoprolol who develop sepsis and acute respiratory failure.
+- **WHY:** Acute respiratory failure induces hypercapnic acidosis that drives potassium out of cells, while metoprolol blunts beta-2 mediated cellular potassium re-uptake and underlying CKD limits renal potassium excretion; sepsis-induced hypoperfusion completes the cascade to fatal hyperkalaemia and cardio-respiratory arrest.
+- **PROOF:** FDA FAERS #10038903: patient on ALFACALCIDOL (secondary hyperparathyroidism), METOPROLOL, NIFEDIPINE, REMICADE, and ISONIAZID developed Sepsis, Acute respiratory failure, Pleural effusion, Hyperkalaemia, and Cardio-respiratory arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10038903))
+
+### `NUTR-095` — convulsion_sedative_acidosis_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER stack overlapping benzodiazepine doses with carbamazepine during active status epilepticus and febrile illness without airway and arterial acid-base/potassium support.
+- **WHEN:** Patients with febrile influenza and acute convulsions receiving duplicate diazepam formulations alongside carbamazepine.
+- **WHY:** Stacked benzodiazepines induce respiratory depression and hypotension that superimpose hypercapnic acidosis on seizure-induced lactic acidosis and muscle breakdown; the resulting severe acidemia shifts potassium out of skeletal muscle into plasma, synergizing with carbamazepine conduction slowing to produce hyperkalaemia and bradycardic collapse.
+- **PROOF:** FDA FAERS #10034362: patient given CERCINE and DIAZEPAM (duplicate benzodiazepines for convulsion), TEGRETOL (carbamazepine), TAMIFLU, and ANHIBA developed Convulsion, Respiratory depression, Blood pressure decreased, Hyperkalaemia, and Bradycardia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10034362))
+
+### `NUTR-096` — trimethoprim_enac_urosepsis_aki_wall (`PRIMARY`)
+- **DON'T:** NEVER prescribe trimethoprim without renal function and electrolyte monitoring in patients with urosepsis, acute kidney injury, or concurrent gastrointestinal bleeding.
+- **WHEN:** Patients treated with trimethoprim for urinary infection who have or develop acute kidney injury, urosepsis, or aspirin-associated GI hemorrhage.
+- **WHY:** Trimethoprim blocks epithelial sodium channels (ENaC) in the renal collecting duct in an amiloride-like manner to impair potassium excretion; when urosepsis and acute renal failure collapse filtration while GI haemorrhage adds an endogenous potassium load from digested blood, lethal cardiorespiratory arrest follows.
+- **PROOF:** FDA FAERS #10026533 (from fatal hyperkalemia cohort): patient taking TRIMETHOPRIM, ASPIRIN, TECFIDERA, NEURONTIN, and FERROUS SULFATE developed Urosepsis, Renal failure acute, Gastrointestinal haemorrhage, Respiratory failure, Pulmonary embolism, and Cardio-respiratory arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10026533))
+
+### `NUTR-097` — dual_raas_warfarin_gi_hemorrhage_wall (`PRIMARY`)
+- **DON'T:** NEVER co-administer ramipril, spironolactone, and warfarin without tight INR and GI-bleed surveillance, because upper GI hemorrhage catastrophically destabilizes dual-RAAS heart failure therapy.
+- **WHEN:** Heart failure and atrial fibrillation patients maintained on both ramipril and spironolactone alongside warfarin anticoagulation.
+- **WHY:** Supratherapeutic warfarin (elevated INR) triggers acute haematemesis, delivering both hypovolemic prerenal hypoperfusion and a massive intraluminal potassium load from digested erythrocytes while ramipril and spironolactone prevent compensatory aldosterone-mediated renal potassium clearance, precipitating decompensated cardiac failure.
+- **PROOF:** FDA FAERS #10014722 (from fatal hyperkalemia cohort): patient on RAMIPRIL, SPIRON (spironolactone), and repeated MAREVAN (warfarin) doses developed International normalised ratio increased, Haematemesis, Abdominal pain upper, Cardiac failure, and Infection. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10014722))
+
+### `NUTR-098` — dual_nsaid_acei_metformin_anticoagulant_wall (`PRIMARY`)
+- **DON'T:** NEVER stack two systemic NSAIDs simultaneously on top of an ACE inhibitor, a direct factor Xa anticoagulant, and metformin in diabetic cardiovascular patients.
+- **WHEN:** Patients with diabetes mellitus and vascular disease taking metformin, ramipril, and apixaban who simultaneously ingest ibuprofen and naproxen.
+- **WHY:** Duplicate COX inhibition from ibuprofen plus naproxen erodes gastric mucosa to cause ulcer bleeding and anaemia alongside apixaban, while simultaneously constricting afferent renal arterioles against ramipril efferent dilation—precipitating cardiac failure decompensation and severe renal-metabolic toxicity risk with metformin.
+- **PROOF:** FDA FAERS #10044338 (from fatal hyperkalemia cohort): diabetic patient on METFORMIN, RAMIPRIL, ELIQUIS (apixaban), and dual NSAIDs IBUPROFEN plus NAPROXEN developed Gastric ulcer, Anaemia, Cardiac failure, Atrial fibrillation, and Peripheral arterial occlusive disease. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10044338))
+
+### `NUTR-099` — peritoneal_dialysis_potassium_balance (`PRIMARY`)
+- **DON'T:** NEVER co-prescribe spironolactone (Aldactone) alongside amino-acid peritoneal dialysis solutions (Nutrineal PD4) during catabolic illness or GI dysfunction.
+- **WHEN:** Patients with membranous glomerulonephritis on mixed icodextrin/glucose/amino-acid peritoneal dialysis regimens (Extraneal, Physioneal, Nutrineal) who have systemic inflammation, GI disorder, or pancreatic malignancy.
+- **WHY:** Amino-acid dialysate delivers a nitrogenous and acidogenic load that shifts intracellular potassium outward in catabolic or inflamed states, while mineralocorticoid receptor blockade by spironolactone abolishes residual renal and colonic potassium excretion—triggering refractory hyperkalemia and tachycardia despite ongoing peritoneal dialysis.
+- **PROOF:** FDA FAERS Safety Report #10047945 (2014-05-08): patient receiving Extraneal, Physioneal 40 Clear-Flex 2.27%, Nutrineal PD4 1.1% amino-acid solution, Aldactone, Dialvit, and Dafalgan developed hyperkalaemia, tachycardia, increased inflammatory markers, GI disorder, anaemia, and pancreatic adenocarcinoma with fatal outcome. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10047945))
+
+### `NUTR-100` — multi_nsaid_cardiorenal_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER combine multiple systemic NSAIDs (ibuprofen, diclofenac, ketoprofen, naproxen) in patients taking antihypertensives or experiencing dehydration.
+- **WHEN:** Volume-depleted or dehydrated patients on chronic antihypertensive therapy with underlying chronic cardiac failure exposed to overlapping prescription or OTC NSAIDs.
+- **WHY:** Stacked COX inhibition across multiple NSAIDs eliminates prostaglandin-mediated afferent arteriolar dilation during dehydration-induced hypoperfusion, while antihypertensives impair efferent pressure maintenance and aldosterone responsiveness; GFR collapses into acute nephropathy and renal failure, decompensating heart failure and trapping potassium extracellularly into fatal hyperkalemia.
+- **PROOF:** FDA FAERS Safety Report #10049372 (2014-04-01): concurrent exposure to duplicate ibuprofen, diclofenac, ketoprofen, naproxen, and antihypertensives caused drug interaction, dehydration, acute renal failure, nephropathy, chronic cardiac failure, and fatal hyperkalaemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10049372))
+
+### `NUTR-101` — heparin_nsaid_aldosterone_collapse (`PRIMARY`)
+- **DON'T:** NEVER co-administer systemic heparin with diclofenac and dexamethasone in patients developing sepsis, coagulopathy, or metabolic acidosis.
+- **WHEN:** Patients abusing or dependent on parenteral/off-label heparin, diclofenac, dexamethasone, and tramadol who present with systemic infection, coagulopathy, or acidemia.
+- **WHY:** Heparin directly inhibits adrenal zona glomerulosa aldosterone synthase (inducing hypoaldosteronism), diclofenac suppresses prostaglandin-driven renin release and renal blood flow, and septic metabolic acidosis plus steroid-induced tissue catabolism force intracellular potassium into the bloodstream—producing lethal hyperkalemia alongside coagulopathy.
+- **PROOF:** FDA FAERS Safety Report #10049840 (2014-04-01): combined heparin (drug abuse), dexamethasone, diclofenac, and tramadol exposure culminated in sepsis, metabolic acidosis, coagulopathy, and fatal hyperkalaemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10049840))
+
+### `NUTR-102` — diuretic_diarrhea_paradoxical_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER assume loop diuretic therapy (furosemide/Lasix) combined with active diarrhea protects against fatal hyperkalemia during acute infection or fluid overload.
+- **WHEN:** Fluid-overloaded cardiopulmonary patients maintained on furosemide, inhaled bronchodilators/steroids, and aluminum hydroxide who develop diarrhea and pneumonia requiring carbapenem therapy.
+- **WHY:** Diarrheal fluid loss superimposed on loop-diuretic natriuresis induces prerenal hypoperfusion and reduces distal tubular flow needed for potassium secretion, while pneumonia-driven catabolism and acidosis shift potassium extracellularly—precipitating paradoxical hyperkalemia, new left bundle branch block, and atrial fibrillation.
+- **PROOF:** FDA FAERS Safety Report #10053711 (2014-07-22): patient receiving Lasix for fluid overload alongside Merrem, aluminum hydroxide, fentanyl, tiotropium, and Advair HFA developed diarrhoea, pneumonia, anaemia, left bundle branch block, atrial fibrillation, and fatal hyperkalaemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10053711))
+
+### `NUTR-103` — duplicate_anticoagulant_cardiorenal_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER co-prescribe unreconciled generic warfarin and branded warfarin (Marevan) in heart failure patients taking spironolactone.
+- **WHEN:** Multimorbid patients with atrial fibrillation, cardiac failure, aortic valve stenosis, and peripheral arterial occlusive disease managed with spironolactone and vitamin K antagonists.
+- **WHY:** Duplicate warfarin dosing (generic warfarin plus Marevan) precipitates hemorrhage (acute haemoglobin drop) and systemic hypotension across fixed-output aortic stenosis and atherosclerotic arteries, inducing myocardial infarction and acute renal failure; concurrent spironolactone then blocks renal potassium clearance, escalating into fatal hyperkalemia.
+- **PROOF:** FDA FAERS Safety Report #10055649 (2014-04-03): concurrent Spiron, Warfarin, and Marevan therapy led to decreased haemoglobin, acute myocardial infarction, cardiac failure, renal failure, and death in the hyperkalemia cohort. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10055649))
+
+### `NUTR-104` — oncology_cachexia_acidosis_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER leave progressive failure to thrive during EGFR inhibitor therapy (erlotinib/Tarceva) unmonitored for mixed acidosis and hyperkalemic arrhythmia.
+- **WHEN:** Patients with progressive malignant lung neoplasm on erlotinib developing severe nutritional decline (failure to thrive) and worsening respiratory compromise.
+- **WHY:** Severe cachexia and lean-mass catabolism combined with erlotinib-associated nutritional/GI depletion and neoplastic respiratory failure generate uncompensated metabolic and respiratory acidosis; extracellular proton buffering forces potassium efflux from skeletal muscle and triggers fatal hyperkalemic ventricular tachycardia.
+- **PROOF:** FDA FAERS Safety Report #10061957 (2014-06-16): lung cancer patient treated with Tarceva developed failure to thrive, malignant neoplasm progression, respiratory failure, metabolic acidosis, hyperkalaemia, and fatal ventricular tachycardia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10061957))
+
+### `NUTR-105` — hyperkalemic_neuromuscular_warning_signs (`PRIMARY`)
+- **DON'T:** DO NOT dismiss acute muscular weakness and tachypnoea as opioid sedation or anxiety in patients with poor venous access receiving heparin, diclofenac, and dexamethasone.
+- **WHEN:** Patients with compromised venous access and soft-tissue injury (blisters/sepsis) exposed to heparin, tramadol, diclofenac, pheniramine, and dexamethasone.
+- **WHY:** Muscular weakness signals impending hyperkalemic neuromuscular depolarization block while tachypnoea reflects respiratory compensation for septic metabolic acidosis amplified by heparin-induced hypoaldosteronism and diclofenac nephrotoxicity; failing to intervene immediately on potassium and acid-base balance leads directly to ventricular fibrillation.
+- **PROOF:** FDA FAERS Safety Report #10064157 (2014-04-04): patient given heparin for poor venous access alongside tramadol, diclofenac, pheniramine, and dexamethasone developed blisters, sepsis, muscular weakness, tachypnoea, hyperkalaemia, and fatal ventricular fibrillation. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10064157))
+
+### `NUTR-106` — diabetic_biliary_drainage_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER maintain routine sitagliptin (Januvia) diabetes therapy without intensive renal and electrolyte surveillance after bile duct T-tube insertion or pancreatic malignancy diagnosis.
+- **WHEN:** Type 2 diabetes patients with systemic atherosclerosis (aortic arteriosclerosis) undergoing external biliary T-tube drainage or diagnosed with metastatic pancreatic carcinoma.
+- **WHY:** External bile loss via a T-tube causes volume and bicarbonate depletion that triggers prerenal hypoperfusion and metabolic acidosis on top of diabetic hyporeninemic hypoaldosteronism; declining GFR impairs renal clearance of sitagliptin while tumor catabolism accelerates extracellular potassium rise into fatal hyperkalemia.
+- **PROOF:** FDA FAERS Safety Report #10064475 (2014-06-25): type 2 diabetes patient on Januvia with metastatic pancreatic carcinoma, bile duct T-tube insertion, and aortic arteriosclerosis developed fatal hyperkalaemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10064475))
+
+### `NUTR-107` — myeloma_steroid_hypermagnesemia_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER treat dexamethasone-induced hyperglycemia in plasma cell myeloma without simultaneously tracking serum magnesium and potassium for combined tubular retention.
+- **WHEN:** Patients with plasma cell myeloma receiving pomalidomide (Pomalyst) plus dexamethasone who develop acute hyperglycemia, delirium, or declining renal function.
+- **WHY:** Myeloma-associated renal tubular injury impairs excretion of both divalent magnesium and monovalent potassium, while dexamethasone drives severe hyperglycemia, osmotic volume contraction, and catabolism; concurrent hypermagnesemia and hyperkalemia synergistically depress cardiac conduction and worsen encephalopathy (delirium) before arrest.
+- **PROOF:** FDA FAERS Safety Report #10065037 (2014-04-08): plasma cell myeloma patient receiving Pomalyst, dexamethasone, aspirin, amlodipine, Cardura, and Xanax developed hyperglycaemia, hypermagnesaemia, delirium, and death. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10065037))
+
+### `NUTR-108` — aortic_stenosis_dual_vasodilator_collapse (`PRIMARY`)
+- **DON'T:** NEVER combine dihydropyridine calcium channel blockers (amlodipine) with alpha-1 blockers (doxazosin/Cardura) in patients with fixed-output aortic stenosis.
+- **WHEN:** Patients with documented aortic stenosis (or intracardiac outflow obstruction) and multimorbid polypharmacy concurrently prescribed amlodipine, doxazosin, and benzodiazepines.
+- **WHY:** Fixed mechanical outflow obstruction in aortic stenosis prevents stroke volume from rising when systemic vascular resistance falls; dual arterial and venous vasodilation from amlodipine plus doxazosin collapses diastolic coronary and renal perfusion pressure, precipitating cerebral hypoperfusion (delirium), acute renal electrolyte retention, and death.
+- **PROOF:** FDA FAERS Safety Report #10065037 (2014-04-08): patient with aortic stenosis and cardiac myxoma taking amlodipine and Cardura (doxazosin) alongside Xanax and myeloma therapy suffered delirium, hypermagnesaemia, and fatal outcome. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10065037))
+
+### `NUTR-109` — dual_incretin_stacking_malnutrition (`PRIMARY`)
+- **DON'T:** NEVER co-prescribe a DPP-4 inhibitor (sitagliptin/Januvia) alongside a GLP-1 receptor agonist (exenatide/Byetta) for type 2 diabetes.
+- **WHEN:** Type 2 diabetes patients with vascular angiopathy or cardiac comorbidity placed on redundant dual incretin therapy.
+- **WHY:** Stacking DPP-4 inhibition with exogenous GLP-1 receptor agonism saturates the same incretin pathway without additive glycemic efficacy while compounding gastric emptying delay, anorexia, and low solute intake—precipitating severe malnutrition, hyponatremia, and hemodynamic instability (dizziness, cardiac disorder).
+- **PROOF:** FDA FAERS Safety Report #10065078 (2015-08-21): type 2 diabetes patient concurrently prescribed Januvia (sitagliptin) and Byetta (exenatide) developed malnutrition, hyponatraemia, dizziness, angiopathy, cardiac disorder, and fatal outcome. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10065078))
+
+### `NUTR-110` — incretin_biliary_dysmotility_stenting (`PRIMARY`)
+- **DON'T:** DO NOT continue dual incretin therapy (sitagliptin plus exenatide) when a diabetic patient develops unexplained malnutrition, hyponatremia, or biliary obstruction.
+- **WHEN:** Type 2 diabetes patients on GLP-1 receptor agonist and/or DPP-4 inhibitor regimens exhibiting progressive weight/nutritional loss or requiring biliary intervention.
+- **WHY:** Excessive incretin signaling suppresses gallbladder contractility and cholecystokinin-driven biliary flow while aggravating nausea and fluid/electrolyte depletion; continuing therapy into biliary obstruction and stenting compounds catabolic malnutrition, hyponatremia, and cardiac decompensation.
+- **PROOF:** FDA FAERS Safety Report #10065078 (2015-08-21): concurrent Januvia and Byetta use in a type 2 diabetes patient culminated in bile duct stent insertion alongside malnutrition, hyponatraemia, cardiac disorder, and death. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10065078))
+
+### `NUTR-111` — raas_blockade_hypotensive_aki (`PRIMARY`)
+- **DON'T:** NEVER continue maintenance ACE inhibitor therapy (even low-dose lisinopril 10 mg) in congestive heart failure during acute pneumonia with systemic hypotension without pausing RAAS blockade and monitoring renal potassium clearance.
+- **WHEN:** Patients with congestive heart failure on chronic ACE inhibitors (lisinopril 10 mg) who develop acute lower respiratory infection (pneumonia) and systemic hypotension.
+- **WHY:** Infectious vasodilation and reduced perfusion drop afferent renal blood flow while lisinopril dilates the efferent arteriole by blocking angiotensin II, collapsing glomerular filtration pressure into acute renal failure and shutting down aldosterone-dependent distal potassium excretion.
+- **PROOF:** FAERS #10067288: Lisinopril 10 mg for hypertension and congestive heart failure (co-medicated with buspirone, clonazepam, escitalopram, gabapentin) resulted in pneumonia, hypotension, sinus tachycardia, acute renal failure, and fatal hyperkalemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10067288))
+
+### `NUTR-112` — anesthetic_rhabdomyolysis_potassium_surge (`PRIMARY`)
+- **DON'T:** DO NOT administer depolarizing neuromuscular blockade (succinylcholine) alongside volatile inhalational anesthesia (isoflurane) without screening for myolysis susceptibility and monitoring immediate serum potassium and renal function.
+- **WHEN:** Anesthesia induction using succinylcholine followed by isoflurane maintenance in patients receiving concurrent induction sedatives/analgesics (etomidate, midazolam, fentanyl) and aspirin.
+- **WHY:** Sustained depolarizing stimulation and volatile anesthetic exposure trigger skeletal muscle breakdown (rhabdomyolysis), dumping massive intracellular potassium and myoglobin into circulation while myoglobinuric acute renal failure eliminates renal potassium clearance.
+- **PROOF:** FAERS #10069295: General anesthesia induction and maintenance with succinylcholine, isoflurane (Forane), fentanyl, etomidate, and midazolam (with concomitant aspirin) caused rhabdomyolysis, acute renal failure, and fatal hyperkalemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10069295))
+
+### `NUTR-113` — contrast_nephropathy_volume_depletion (`PRIMARY`)
+- **DON'T:** NEVER administer iodinated CT contrast (iopamidol / Isovue 370) to a patient experiencing active hypophagia, dehydration, and hypotension without prior intravascular volume repletion and hemodynamic stabilization.
+- **WHEN:** Diagnostic CT imaging with hyperosmolar iodinated contrast (Isovue 370) in patients with poor oral intake (hypophagia), volume depletion (dehydration), and low blood pressure.
+- **WHY:** Hypophagia and dehydration deplete intravascular volume and sensitize renal medullary perfusion; iodinated contrast induces sustained intrarenal vasoconstriction and direct tubular toxicity, causing acute renal shutdown, unbuffered potassium retention, and hyperkalemic cardiac arrest.
+- **PROOF:** FAERS #10069987: Administration of Isovue 370 for a computerized tomogram in the setting of hypophagia, dehydration, and hypotension precipitated acute renal failure, hyperkalemia, and fatal cardiac arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10069987))
+
+### `NUTR-114` — atherosclerotic_vasodilator_mesenteric_ischemia (`PRIMARY`)
+- **DON'T:** NEVER stack an ACE inhibitor (benazepril), a dihydropyridine calcium-channel blocker (amlodipine), and a direct arterial vasodilator (hydralazine) in patients with severe aortic arteriosclerosis without safeguarding mesenteric and renal perfusion pressure.
+- **WHEN:** Older or osteoporotic patients with advanced aortic arteriosclerosis maintained on multi-class vasodilator therapy combining benazepril, amlodipine, and hydralazine.
+- **WHY:** Rigid atherosclerotic aortic and splanchnic vessels require adequate mean arterial pressure for end-organ perfusion; triple arteriolar/RAAS vasodilation drops perfusion below critical mesenteric and renal thresholds, inducing ischemic colitis, peritonitis, and acute renal failure with severe electrolyte retention.
+- **PROOF:** FAERS #10071712: Concomitant benazepril HCl, amlodipine, hydralazine HCl, aspirin, denosumab (Prolia), and a multivitamin in a patient with aortic arteriosclerosis led to ischemic colitis, peritonitis, acute renal failure, hyperkalemia, and hypermagnesemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10071712))
+
+### `NUTR-115` — supplement_electrolyte_loading_in_aki (`PRIMARY`)
+- **DON'T:** DO NOT continue daily mineral-containing multivitamin supplements alongside ACE inhibitor therapy (benazepril) once acute kidney injury or ischemic bowel injury begins, even at standard over-the-counter doses.
+- **WHEN:** Patients taking routine multivitamins concurrently with ACE inhibitors (benazepril) who develop acute renal failure and gastrointestinal mucosal ischemia (ischemic colitis/peritonitis).
+- **WHY:** Once GFR collapses and gut mucosal barrier integrity fails, exogenous mineral loads from daily multivitamins cannot be cleared renally while ACE inhibition blocks aldosterone-mediated potassium excretion, driving simultaneous fatal hyperkalemia and hypermagnesemia.
+- **PROOF:** FAERS #10071712: Concurrent multivitamin intake with benazepril HCl, hydralazine, amlodipine, aspirin, and Prolia during ischemic colitis and acute renal failure produced dual fatal electrolyte toxicity (hyperkalemia and hypermagnesemia). ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10071712))
+
+### `NUTR-116` — antiandrogen_spironolactone_electrolyte_toxicity (`PRIMARY`)
+- **DON'T:** DO NOT escalate or permit unmonitored supratherapeutic dosing of spironolactone in estradiol-based feminizing hormone regimens without strict prescription limits and serial serum potassium surveillance.
+- **WHEN:** Off-label or high-dose spironolactone co-administered with estradiol for acquired feminization, particularly when adherence or dosing exceeds monitored clinical thresholds (drug abuse).
+- **WHY:** Excessive spironolactone saturates mineralocorticoid receptors in renal cortical collecting ducts, abolishing ENaC sodium reabsorption and the lumen-negative voltage gradient required for ROMK potassium secretion, causing silent hyperkalemia that degenerates into ventricular tachycardia, arrest, and brain death.
+- **PROOF:** FAERS #10075869: Spironolactone and estradiol used for acquired feminization in a context of drug abuse caused gynecomastia, severe hyperkalemia, ventricular tachycardia, cardiac arrest, and brain death. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10075869))
+
+### `NUTR-117` — nsaid_arb_hemorrhagic_renal_collapse (`PRIMARY`)
+- **DON'T:** NEVER co-prescribe chronic systemic NSAIDs (naproxen) with an angiotensin II receptor blocker (losartan) and metformin without gastroprotection and immediate sick-day/bleeding cessation rules.
+- **WHEN:** Cardiometabolic patients maintained on losartan, metformin, and nifedipine who take ongoing naproxen for musculoskeletal pain without ulcer prophylaxis.
+- **WHY:** Naproxen erodes gastroduodenal mucosa causing upper GI hemorrhage and hypovolemic shock, while simultaneous NSAID afferent arteriolar vasoconstriction (prostaglandin loss) and ARB efferent dilation collapse glomerular filtration, causing acute renal failure and lethal hyperkalemia.
+- **PROOF:** FAERS #10080842: Combined naproxen (for back pain), losartan, metformin, nifedipine, simvastatin, and co-codamol resulted in duodenal ulcer, gastric hemorrhage, hematemesis, hemorrhagic shock, acute renal failure, and fatal hyperkalemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10080842))
+
+### `NUTR-118` — sepsis_acidosis_multidrug_hyperkalemia (`PRIMARY`)
+- **DON'T:** DO NOT combine systemic diclofenac, dexamethasone, and heparin in patients with active or evolving sepsis without aggressive lactate, acid-base, and serum potassium monitoring.
+- **WHEN:** Patients experiencing systemic infection or sepsis treated concurrently with an NSAID (diclofenac), corticosteroid (dexamethasone), anticoagulant (heparin), and tramadol.
+- **WHY:** Dexamethasone masks early inflammatory signs while sepsis triggers lactic and metabolic acidosis that shifts intracellular potassium outward; simultaneously, diclofenac impairs renal perfusion and heparin suppresses adrenal aldosterone synthesis, driving fatal hyperkalemia and cardiac arrest.
+- **PROOF:** FAERS #10085941: Co-administration of diclofenac, dexamethasone, heparin, tramadol, and pheniramine culminated in sepsis, thrombocytopenia, metabolic acidosis, lactic acidosis, hyperkalemia, and fatal cardiac arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10085941))
+
+### `NUTR-119` — myeloma_gi_obstruction_arb_aki (`PRIMARY`)
+- **DON'T:** NEVER continue ARB-thiazide combination antihypertensives (azilsartan/chlorthalidone, Edarbyclor) during acute gastrointestinal obstruction in multiple myeloma patients on active immunomodulatory/proteasome therapy.
+- **WHEN:** Plasma cell myeloma patients receiving lenalidomide, bortezomib, and dexamethasone who develop mechanical or functional gastrointestinal obstruction while taking Edarbyclor, amlodipine, and clonidine.
+- **WHY:** Gastrointestinal obstruction sequesters intravascular volume into the gut lumen, while myeloma paraproteinemia and anti-myeloma cytotoxicity stress renal tubules; ongoing azilsartan blockade prevents compensatory efferent arteriolar constriction, precipitating acute renal failure, hyperkalemia, and arrest.
+- **PROOF:** FAERS #10090492: Edarbyclor, amlodipine, and clonidine continued alongside Revlimid (lenalidomide), bortezomib, and Decadron (dexamethasone) in plasma cell myeloma with gastrointestinal obstruction led to acute renal failure, hyperkalemia, and cardiac arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10090492))
+
+### `NUTR-120` — vegfr_tki_nephrotic_fluid_shift (`PRIMARY`)
+- **DON'T:** DO NOT continue VEGFR tyrosine kinase inhibitor therapy (axitinib) once nephrotic-range proteinuria, peripheral edema, or pleural effusion appears without urgent renal-function and potassium reassessment.
+- **WHEN:** Renal cell carcinoma patients receiving axitinib who develop new-onset proteinuria, peripheral edema, or pleural effusion with dyspnea.
+- **WHY:** VEGFR blockade disrupts glomerular endothelial and podocyte integrity, triggering nephrotic proteinuria and hypoalbuminemic third-spacing into peripheral tissues and pleural cavities; contracted effective arterial volume starves renal distal potassium excretion, culminating in hyperkalemia.
+- **PROOF:** FAERS #10102117: Monotherapy with axitinib for renal cell carcinoma resulted in nephrotic syndrome, proteinuria, peripheral edema, pleural effusion, dyspnea, and fatal hyperkalemia. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10102117))
+
+### `NUTR-121` — immunosuppression_ebv_lymphoproliferative_hyperkalemia (`PRIMARY`)
+- **DON'T:** NEVER stack overlapping cytotoxic and B/T-cell-depleting immunosuppressants (methotrexate, azathioprine, cyclophosphamide, and rituximab) in autoimmune disease without EBV viral-load surveillance and tumor-lysis potassium prophylaxis.
+- **WHEN:** Autoimmune patients (such as Sjogren's syndrome) exposed to cumulative multi-agent immunosuppression combining methotrexate, azathioprine, cyclophosphamide, and rituximab.
+- **WHY:** Deep multi-pathway immune ablation destroys T-cell surveillance over latent Epstein-Barr virus, unleashing aggressive EBV-driven B-cell lymphomas (MALT and DLBCL) and multi-organ failure; rapid malignant cell turnover and renal shutdown release lethal intracellular potassium causing cardiac arrest.
+- **PROOF:** FAERS #10102749: Stacked methotrexate, azathioprine, cyclophosphamide, rituximab, and immunoglobulins for Sjogren's syndrome resulted in Epstein-Barr virus infection, extranodal MALT lymphoma, diffuse large B-cell lymphoma, multi-organ failure, hyperkalemia, and cardiac arrest. ([source](https://api.fda.gov/drug/event.json?search=safetyreportid:10102749))
 
 ### `NUTR-001` — acid_base_ketone_metabolism (`ENCYC`)
 - **DON'T:** NEVER conflate uncontrolled ketone elevation in diabetes, alcohol misuse, medication/toxin exposure, or starvation with benign physiological ketosis.

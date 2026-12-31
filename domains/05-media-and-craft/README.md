@@ -2,7 +2,7 @@
 
 > Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid
 
-**962 verified constraints** across **10 domains** · [← Back to Root](../../README.md)
+**1,008 verified constraints** across **10 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Constraints | Focus |
 | --- | --- | ---: | --- |
@@ -13,6 +13,6 @@
 | **Music Production & Audio Mastering** | [`music-audio.md`](music-audio.md) | **98** | Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals |
 | **Film, Photography & Data Viz** | [`film-photography-viz.md`](film-photography-viz.md) | **151** | 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts |
 | **Writing, Storytelling & Craft** | [`writing-storytelling.md`](writing-storytelling.md) | **102** | Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees |
-| **Archival Decay & Conservation** | [`archival-preservation.md`](archival-preservation.md) | **78** | Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot |
-| **Localization, Unicode & Culture** | [`localization-culture.md`](localization-culture.md) | **87** | Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms |
+| **Archival Decay & Conservation** | [`archival-preservation.md`](archival-preservation.md) | **103** | Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot |
+| **Localization, Unicode & Culture** | [`localization-culture.md`](localization-culture.md) | **108** | Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms |
 | **Philanthropy, NGOs & Foreign Aid** | [`philanthropy-aid.md`](philanthropy-aid.md) | **60** | PlayPump, Scared Straight backfire, free-goods market crush & overhead myths |

@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`66` constraints)
+# Venture Capital, Boards & M&A (`84` constraints)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `VC-001` — bankruptcy_asset_carveouts (`PRIMARY`)
 - **DON'T:** Do not assume a day-one Chapter 11 stalking-horse Asset Purchase Agreement will absorb every subsidiary in the filing debtor group.
@@ -130,6 +130,114 @@
 - **WHEN:** VC-backed company dilution litigation filed in a non-Delaware court such as Texas by common stockholders where later amended-and-restated shareholders agreements added a Delaware forum-selection clause.
 - **WHY:** Appellate courts will reverse trial-court dismissals if the alleged dilution transactions fall outside the contractual scope of the Delaware forum-selection clause, leaving VC funds exposed to out-of-state litigation (particularly where earlier holders signed only prior agreements).
 - **PROOF:** Sheldon v. Pinto Technology Ventures, L.P. (Tex. App. Sept. 10, 2015) — reversed dismissal of common stockholders' (~5% and ~2.4% essentially eliminated) dilution suit against VC funds under amended IDev Technologies shareholders agreements' Delaware forum-selection clause. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-067` — ma_officer_exculpation (`PRIMARY`)
+- **DON'T:** DO NOT assume a corporate charter exculpatory provision shields corporate officers from enhanced-scrutiny liability in an M&A sale process.
+- **WHEN:** When corporate officers participate in negotiating or executing a merger sale process challenged under enhanced scrutiny in Delaware.
+- **WHY:** Even when a certificate-of-incorporation exculpatory provision insulates directors from monetary liability on enhanced-scrutiny sale-process claims lacking improper motive, officers cannot invoke the charter exculpatory provision and remain exposed past summary judgment.
+- **PROOF:** Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): granted summary judgment to Occam Networks directors under the charter Exculpatory Provision on sale-process claims, but held "The remaining defendants were officers who cannot invoke the Exculpatory Provision." ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-068` — revlon_motive_proof (`PRIMARY`)
+- **DON'T:** NEVER rely solely on proving sale-process decisions fell outside the range of reasonableness to hold exculpated directors personally liable.
+- **WHEN:** When challenging a merger sale process at summary judgment under enhanced scrutiny against directors protected by a charter exculpatory provision.
+- **WHY:** Under Rule 56, even if the discovery record supports an inference that board decisions during the sale process fell outside the range of reasonableness, failure to develop evidence supporting an inference of improper motive leaves at most a duty-of-care breach insulated by the charter's exculpatory provision.
+- **PROOF:** Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): despite finding the record supported an inference that Occam Networks' sale-process decisions fell outside the range of reasonableness under enhanced scrutiny, granted summary judgment to director defendants because plaintiffs failed to show improper motive. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-069` — proxy_disclosure_exculpation (`PRIMARY`)
+- **DON'T:** DO NOT treat a charter exculpatory provision as summary-judgment immunity against merger proxy claims alleging known misleading disclosures or omissions.
+- **WHEN:** When issuing a merger proxy statement for a stockholder vote where the discovery record supports an inference of materially misleading disclosures or omissions known to defendants.
+- **WHY:** Invoking an exculpatory provision in the certificate of incorporation fails to win summary judgment on proxy disclosure claims when the Rule 56 record supports an inference of materially misleading disclosures and material omissions that the defendants knew about.
+- **PROOF:** Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): denied summary judgment on Occam Networks Proxy Statement disclosure claims despite directors invoking the Exculpatory Provision because the record supported an inference of material misstatements/omissions and defendants' knowledge. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-070` — close_corp_pro_rata_appraisal (`PRIMARY`)
+- **DON'T:** DO NOT assume a dissenting minority holder in a close-corporation cash-out merger can obtain statutory fair value above its pro rata share of the business's net selling price.
+- **WHEN:** When a minority shareholder of a closely held Massachusetts corporation dissents from a cash-out merger and seeks fair-value appraisal under G.L. c. 156D, § 13.30(d).
+- **WHY:** Under Massachusetts Business Corporation Act § 13.30(d), courts can appraise a dissenting 1% minority estate's shares strictly at the pro rata percentage of the net selling price of the business as "fair value," defeating claims for a higher standalone valuation.
+- **PROOF:** Spenlinhauer v. Spencer Press, Inc. (Mass. App. Ct., Agnes, J.): affirmed appraising a 1% minority estate interest in a close-corporation cash-out merger as the pro rata percentage of the business's net selling price under G.L. c. 156D, § 13.30(d). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-071` — appraisal_prior_trial_evidence (`PRIMARY`)
+- **DON'T:** NEVER assume a statutory fair-value appraisal proceeding bars the judge from relying on valuation evidence heard in an earlier jury trial between the same parties.
+- **WHEN:** When litigating a Massachusetts statutory merger appraisal under G.L. c. 156D, § 13.30 following or alongside a jury trial on other claims between the minority and majority owners.
+- **WHY:** A trial judge complies with both G.L. c. 156D, § 13.30 and the minority shareholder's constitutional rights by relying on evidence heard during an earlier jury trial on related claims, provided the court gives the parties an opportunity to offer new evidence.
+- **PROOF:** Spenlinhauer v. Spencer Press, Inc. (Mass. App. Ct., Agnes, J.): upheld the appraisal judge's reliance on evidence heard during a prior jury trial involving other claims between the Spencer Press brothers and the 1% estate after affording an opportunity to offer new evidence. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-072` — appraisal_statute_precedent_continuity (`PRIMARY`)
+- **DON'T:** DO NOT argue that recodification under the Massachusetts Business Corporation Act displaces pre-existing fair-value appraisal case law.
+- **WHEN:** When contesting or modeling statutory "fair value" in a Massachusetts merger dissent action brought under G.L. c. 156D, § 13.30.
+- **WHY:** Massachusetts appellate precedent holds that case law governing the determination of "fair value" under the predecessor corporate statute continues to apply to "fair value" determinations under G.L. c. 156D, § 13.30, foreclosing arguments that the 2003 Act reset valuation doctrine.
+- **PROOF:** Spenlinhauer v. Spencer Press, Inc. (Mass. App. Ct., Agnes, J.): explicitly held that case law governing "fair value" under the predecessor statute to St. 2003, c. 127 applies to the determination of "fair value" under G.L. c. 156D, § 13.30. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-073` — short_form_remedy_exclusivity (`PRIMARY`)
+- **DON'T:** DO NOT assume state insurance-commissioner approval and statutory appraisal notices make state-court appraisal the exclusive remedy in a short-form subsidiary freeze-out.
+- **WHEN:** When a parent insurer acquires remaining minority shares of a New Jersey subsidiary via short-form merger under N.J. Stat. Ann. §§ 17:27B-1 to -6 and §§ 14A:11-1 to -11.
+- **WHY:** Even after the New Jersey Insurance Commissioner approves the Plan of Acquisition and the parent sends statutory appraisal notices, New Jersey law does not treat appraisal as necessarily the minority stockholder's exclusive remedy, leaving the acquirer exposed to collateral valuation suits.
+- **PROOF:** Mullen v. Academy Life Insurance (Per Curiam): reversed summary judgment for parent Academy Life, holding that appraisal under N.J. Stat. Ann. §§ 14A:11-1 to -11 is not necessarily a minority stockholder's exclusive remedy despite Commissioner approval of the $8.00/share Pension Life plan. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-074` — appraisal_federal_diversity_bar (`PRIMARY`)
+- **DON'T:** NEVER construe a state corporate appraisal statute to strip federal courts of diversity jurisdiction over an out-of-state minority stockholder's merger challenge.
+- **WHEN:** When an out-of-state minority stockholder files a federal diversity action contesting the freeze-out share price in a state-regulated short-form merger.
+- **WHY:** Construing a state appraisal statute (such as N.J. Stat. Ann. §§ 14A:11-1 to -11 designating state Superior Court appraisal) to foreclose federal diversity jurisdiction is reversible error, allowing diverse minority holders to litigate merger terms outside the state appraisal forum.
+- **PROOF:** Mullen v. Academy Life Insurance (Per Curiam): reversed the District Court's dismissal of a Missouri stockholder's diversity suit against New Jersey-incorporated Pension Life / Academy Life, holding the New Jersey appraisal statute cannot foreclose federal diversity jurisdiction. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-075` — bank_exchange_ultra_vires_freezeout (`PRIMARY`)
+- **DON'T:** DO NOT rely on a state bank commissioner's administrative approval to validate a minority freeze-out plan of exchange that exceeds the governing reorganization statute.
+- **WHEN:** When converting and merging a state savings and loan into a state bank and freezing out minority stockholders via a Plan of Exchange under Ark. Code Ann. § 23-48-601 et seq.
+- **WHY:** Administrative approval by the Bank Commissioner cannot save a bank conversion and minority freeze-out reorganization where a reviewing circuit court determines the plan of exchange is ultra vires of Ark. Code Ann. § 23-48-601 et seq., resulting in appellate reversal of the Commissioner.
+- **PROOF:** Ford v. Keith, 996 S.W.2d 20, 338 Ark. 487 (Ark. 1999): reversed the Arkansas Bank Commissioner after the Pulaski County Circuit Court found the S&L-to-bank conversion, merger, and minority freeze-out plan of exchange affecting 66,001 minority shares was ultra vires of Ark. Code Ann. § 23-48-601 et seq. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-076` — short_form_appraisal_demand_letter (`PRIMARY`)
+- **DON'T:** DO NOT assume delivering a timely written objection letter to the surviving corporation automatically perfects a statutory demand for appraisal in a Delaware short-form merger.
+- **WHEN:** When a minority stockholder cashed out in a Delaware short-form merger under 8 Del. C. § 253 sends a timely letter to the surviving corporation to seek appraisal.
+- **WHY:** Timeliness alone does not satisfy Delaware's statutory appraisal-demand formalities under 8 Del. C. § 253; the Court of Chancery can reject a timely stockholder letter as legally inadequate to constitute a valid demand for appraisal, forfeiting appraisal participation unless overturned.
+- **PROOF:** Bell v. Kirby Lumber Corp., 413 A.2d 137 (Del. 1980) (referencing 395 A.2d 730 (1978)): notes that the Vice-Chancellor rejected minority stockholder Alfred Folweiler's timely letter to Kirby following Santa Fe's 8 Del. C. § 253 short-form merger as inadequate to constitute an appraisal demand. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-077` — section_16b_merger_closing_deferral (`PRIMARY`)
+- **DON'T:** NEVER base a § 16(b) short-swing profit recovery claim on an alleged secret deferral of a merger vote and closing while significant conditions precedent remain unsatisfied.
+- **WHEN:** When bringing a post-merger derivative action under 15 U.S.C. § 78p(b) against a pre-merger target blockholder alleging an agreed delay of the target shareholders' meeting and closing.
+- **WHY:** Even if disputed facts exist regarding a secret deferral agreement between the acquirer and the blockholder to shield the blockholder from § 16(b) liability, no statutory "sale" occurs for § 16(b) purposes while significant conditions precedent remain unmet, resulting in summary judgment for the blockholder.
+- **PROOF:** Colan v. Cutler-Hammer, Inc., 812 F.2d 357 (7th Cir. 1987) (affirming summary judgment for Koppers Company on Eaton Corporation derivative § 16(b) claim) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-078` — delaware_class_settlement_claim_valuation (`PRIMARY`)
+- **DON'T:** NEVER structure a Delaware Chancery Rule 23(e) M&A class settlement to extinguish arguably meritorious federal claims for minimal class relief on meritless state claims.
+- **WHEN:** When settling a Delaware shareholder class action arising from an acquisition while parallel federal securities claims with at least arguable merit and significant value are pending.
+- **WHY:** Under Chancery Rule 23(e), the Court evaluates the merit and value of the compromised state claims against the released federal claims; releasing arguably meritorious, valuable federal claims in exchange for a minimal settlement of state claims that hold little or no merit is unfair in the Court's business judgment and defeats settlement approval.
+- **PROOF:** In re MCA, Inc. Shareholders Litigation, 598 A.2d 687, 689–690 (Del. Ch. 1991) (rejecting proposed Matsushita–MCA settlement barring California federal claims) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-079` — ma_class_settlement_federal_opt_out (`PRIMARY`)
+- **DON'T:** DO NOT omit an opt-out right or explicit federal-claim carve-out in a Chancery Rule 23(e) settlement on the assumption that settling plaintiffs' consent binds federal litigants.
+- **WHEN:** When Delaware settling plaintiffs and corporate or acquirer defendants jointly urge Chancery Rule 23(e) approval of a class settlement that bars claims asserted by non-party plaintiffs in a pending federal action.
+- **WHY:** Non-party federal plaintiffs have standing as objectors to challenge the bar; if the settlement fails to grant an opt-out opportunity or exclude the federal claims while offering minimal value for meritless state claims, the Court of Chancery will refuse to approve the settlement in that form.
+- **PROOF:** In re MCA, Inc. Shareholders Litigation, 598 A.2d 687 (Del. Ch. 1991) (sustaining California federal plaintiffs' objection seeking opt-out or exclusion of federal claims) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-080` — two_step_freezeout_section_14e_damages (`PRIMARY`)
+- **DON'T:** NEVER rely on a state securities regulator's merger-price fairness determination to obtain summary judgment dismissing a frozen-out shareholder's federal § 14(e) claim for lack of injury.
+- **WHEN:** When defending a two-step tender-offer and freeze-out merger under Exchange Act § 14(e) (15 U.S.C. § 78n(e)) after a state regulator such as the California Corporations Commissioner has adjudicated the merger price fair.
+- **WHY:** While collateral estoppel prevents the frozen-out shareholder from challenging the regulator's fairness finding itself, a fair-price ruling does not foreclose the plaintiff from proving actual damages going beyond a fair merger price under § 14(e), requiring reversal of summary judgment on injury.
+- **PROOF:** Plaine v. McCabe (9th Cir.) (reversing in part summary judgment for Natomas Company and Magma Power Company after $42/share tender offer yielding 83% and freeze-out merger) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-081` — freezeout_collateral_estoppel_pleading (`PRIMARY`)
+- **DON'T:** DO NOT attempt to relitigate the fairness of a freeze-out merger price in federal § 14(e) litigation once a state corporations commissioner has already ruled the price fair.
+- **WHEN:** When a minority shareholder cashed out in a two-step tender-offer freeze-out merger brings federal § 14(e) claims following an adverse state regulatory fairness decision.
+- **WHY:** Collateral estoppel binds the plaintiff in federal court on the fairness finding itself, so direct attacks on merger-price fairness fail as precluded; viable recovery under § 14(e) must instead establish actual damages exceeding a fair merger price.
+- **PROOF:** Plaine v. McCabe (9th Cir.) (affirming collateral estoppel as to the California Corporations Commissioner's fairness finding while remanding on § 14(e) damages beyond fair price) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-082` — closely_held_llc_freezeout_liability (`PRIMARY`)
+- **DON'T:** NEVER execute a freeze-out of a co-owner in a closely held LLC who holds an employment role assuming exposure is limited to a single corporate governance claim.
+- **WHEN:** When co-owners of a closely held LLC (under Massachusetts close-entity law) terminate or squeeze out a founding member who also has an employment agreement.
+- **WHY:** A freeze-out involving termination of a co-owner's role triggers overlapping liability for freeze-out and breach of fiduciary duty, breach of the employment contract and the implied covenant of good faith and fair dealing, and interference with an advantageous relationship.
+- **PROOF:** Pointer v. Castellani (Mass. SJC) (affirming Superior Court Business Litigation Session liability judgment against Fletcher Granite Company, LLC co-owners across all three theories) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-083` — closely_held_llc_freezeout_remedies (`PRIMARY`)
+- **DON'T:** DO NOT assume a closely held LLC freeze-out judgment restricts the plaintiff's recovery to employment-contract damages without broader equitable relief.
+- **WHEN:** When assessing downside remedy exposure after a liability finding for a co-owner freeze-out in a closely held Massachusetts LLC under Brodie v. Jordan.
+- **WHY:** Under Brodie v. Jordan, 447 Mass. 866 (2006), a successful freeze-out plaintiff is entitled to a determination of damages or other equitable remedy tailored to the freeze-out itself, independent of separate employment-contract or tortious-interference recoveries.
+- **PROOF:** Pointer v. Castellani (Mass. SJC) (declining to revisit Brodie v. Jordan, 447 Mass. 866 (2006), and remanding for determination of damages or other equitable remedy on freeze-out claim) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VC-084` — freezeout_bench_trial_appellate_standard (`PRIMARY`)
+- **DON'T:** NEVER rely on an appellate reweighing of disputed evidence to overturn a closely held entity freeze-out bench-trial judgment when two permissible views exist.
+- **WHEN:** When appealing adverse factual findings from a jury-waived business-litigation trial on close-entity freeze-out and fiduciary-duty claims.
+- **WHY:** Appellate review under Demoulas v. Demoulas Super Mkts., Inc. bars setting aside bench-trial findings unless clearly erroneous, placing the burden on the appellant; whenever the evidentiary record supports two permissible views, the factfinder's choice cannot be clearly erroneous.
+- **PROOF:** Pointer v. Castellani (Mass. SJC) (affirming 47-page decision after 23-day bench trial and 750+ exhibits under Demoulas v. Demoulas Super Mkts., Inc., 424 Mass. 501, 509–510 (1997)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `VC-002` — board_governance (`ENCYC`)
 - **DON'T:** DO NOT profit from a fiduciary role or enter a transaction with a conflict of duty without explicit informed consent from the principal.

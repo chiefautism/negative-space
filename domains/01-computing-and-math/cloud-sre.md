@@ -1,4 +1,4 @@
-# Cloud Infrastructure & SRE Outages (`84` constraints)
+# Cloud Infrastructure & SRE Outages (`120` constraints)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -341,7 +341,7 @@
 - **WHY:** Empirical network research shows single zombie machines flood in excess of 20 HTTP GET requests per second while legitimate user rates are much lower, so permissive limits fail to separate floods from normal traffic; moreover, omitting a complementary throttling pattern increases throttling errors.
 - **PROOF:** Network interface controller HTTP GET rate-limiting research (>20 req/s zombie machine flood rate) ([source](https://en.wikipedia.org/wiki/Rate_limiting))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (64)
 
 ### `SRE-021` — cloud_api_control_plane (`PRIMARY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.
@@ -498,6 +498,222 @@
 - **WHEN:** Creating or managing Kubernetes Deployments with recurring rollouts in clusters where an unset spec.revisionHistoryLimit keeps unlimited revisions
 - **WHY:** When spec.revisionHistoryLimit is left unspecified and defaults to keeping all revisions, every Deployment rollout leaves behind its prior ReplicaSet with no automatic garbage-collection mechanism, resulting in unbounded creation and accumulation of dozens of stale ReplicaSets.
 - **PROOF:** kubernetes/kubernetes#23597: omitting deployment.spec.revisionHistoryLimit defaulted to keeping all ReplicaSets across normal rollouts, accumulating dozens of uncleaned ReplicaSets. ([source](https://github.com/kubernetes/kubernetes/issues/23597))
+
+### `SRE-085` — container_kernel_networking (`PRIMARY`)
+- **DON'T:** NEVER run Docker 0.10.0 container workloads on Ubuntu 12.04 with Linux kernel 3.8.0-25-generic without upgrading the kernel or runtime.
+- **WHEN:** When attaching to or logging into containers on Ubuntu 12.04 running kernel 3.8.0-25-generic with Docker 0.10.0, even when check-config.sh reports all checks passing.
+- **WHY:** Container network namespace teardown leaks loopback references, causing kernel logs "unregister_netdevice: waiting for lo to become free. Usage count = 3", unkillable Ctrl-C sessions, and task "docker" hanging >120s in D-state inside __mutex_lock_slowpath / copy_net_ns before crashing the kernel.
+- **PROOF:** moby/moby#5618 (Docker 0.10.0 / go1.2.1 on Ubuntu 12.04 kernel 3.8.0-25-generic: task docker:1024 blocked >120s with lo usage count = 3). ([source](https://github.com/moby/moby/issues/5618))
+
+### `SRE-086` — dockerfile_syntax_parsing (`PRIMARY`)
+- **DON'T:** NEVER paste raw multi-line shell scripts with inline comments, empty lines, or Windows backslashes directly into a backslash-continued Dockerfile RUN instruction.
+- **WHEN:** When authoring multi-line RUN commands in Dockerfiles without heredoc notation, especially when combining commands into one layer or targeting Windows containers.
+- **WHY:** The Dockerfile parser handles empty lines, comment lines, and backslash escapes before the shell sees the command, so comment lines do not behave like regular shell comments, empty lines must be avoided, and default backslash escaping breaks Windows scripts unless the escape= directive is overridden.
+- **PROOF:** moby/moby#34423 (citing PR #33719 on empty lines, PR #34333 on Dockerfile comment parsing vs shell behavior, and PR #22268 on Windows escape handling). ([source](https://github.com/moby/moby/issues/34423))
+
+### `SRE-087` — docker_build_caching (`PRIMARY`)
+- **DON'T:** NEVER pass only the final target image to --cache-from when running a multi-stage docker build expecting intermediate builder stages to use cache.
+- **WHEN:** When building a multi-stage Dockerfile (such as FROM busybox as builder followed by COPY --from=builder) with docker build --cache-from <final_image>.
+- **WHY:** Passing --cache-from disables local build cache lookup, and because the final image lacks the intermediate pre-stage layers, every pre-stage instruction misses cache and rebuilds from scratch unless each pre-stage is separately tagged and explicitly added to --cache-from.
+- **PROOF:** moby/moby#34715 (multi-stage busybox builder reproduces Step 2/5 cache miss and re-execution when --cache-from test:latest is passed, citing #32612). ([source](https://github.com/moby/moby/issues/34715))
+
+### `SRE-088` — container_build_capabilities (`PRIMARY`)
+- **DON'T:** NEVER put installation or setup steps requiring mknod, FUSE (e.g., encfs), or privileged kernel capabilities inside a standard Dockerfile RUN instruction.
+- **WHEN:** When building a container image with docker build that requires creating device nodes or mounting FUSE filesystems during image creation.
+- **WHY:** Unlike docker run --privileged, docker build has no privileged flag or capability-removal override, causing mknod and privileged filesystem setup to fail inside RUN steps and forcing manual docker run --privileged commits into a separate base image.
+- **PROOF:** moby/moby#1916 (installing FUSE for encfs fails during Dockerfile build because mknod is unsupported without privileged execution). ([source](https://github.com/moby/moby/issues/1916))
+
+### `SRE-089` — docker_swarm_security_capabilities (`PRIMARY`)
+- **DON'T:** NEVER migrate hardware-accessing containers (such as ARM GPIO workloads writing to /dev/mem) from standalone docker run or classic Swarm to Swarm mode expecting --cap-add support.
+- **WHEN:** When deploying IoT or hardware-interfacing services via docker service create in Docker Swarm mode on ARM or Linux nodes.
+- **WHY:** Swarm mode omits the --cap-add flag and elevated privilege mechanism present in regular/classic Swarm, blocking service tasks from acquiring the capabilities needed to write to /dev/mem or access GPIO pins.
+- **PROOF:** moby/moby#25885 (Swarm mode lacks --cap-add required to write to /dev/mem for GPIO pin access on ARM devices). ([source](https://github.com/moby/moby/issues/25885))
+
+### `SRE-090` — docker_swarm_scheduling_ha (`PRIMARY`)
+- **DON'T:** NEVER assume a single docker service create with multiple replicas provides high availability across Swarm nodes without explicit per-node anti-affinity constraints.
+- **WHEN:** When deploying replicated services via docker service create in Docker Swarm to survive single-server failures or planned node shutdowns.
+- **WHY:** Swarm mode lacks a --max-replicas-per-node constraint on docker service create, so the scheduler can place multiple replicas onto the same node and a single server outage takes the service offline unless split into separate constrained services.
+- **PROOF:** moby/moby#26259 (operator forced to split one service into 3 separate services with per-node allocation constraints because docker service create cannot cap replicas per node). ([source](https://github.com/moby/moby/issues/26259))
+
+### `SRE-091` — dockerfile_copy_semantics (`PRIMARY`)
+- **DON'T:** NEVER use wildcard globs like COPY files/* /dest/ in a Dockerfile if you expect subdirectories inside the source directory to retain their folder structure.
+- **WHEN:** When copying a source directory containing both top-level files and nested subdirectories using a glob pattern in a Dockerfile COPY instruction.
+- **WHY:** Dockerfile COPY glob expansion descends into matched subdirectories and flattens their files directly into the destination directory (placing files/dir/dirfile1 at /test/dirfile1), silently destroying the expected directory hierarchy inside the image.
+- **PROOF:** moby/moby#15858 (COPY files/* /test/ on Docker 1.8.0/1.8.1 copied files/dir/dirfile1..3 directly into /test/ alongside file1..3). ([source](https://github.com/moby/moby/issues/15858))
+
+### `SRE-092` — container_dns_resolution (`PRIMARY`)
+- **DON'T:** NEVER rely on default Docker DNS auto-detection on Ubuntu hosts running dnsmasq inside networks that block external DNS, nor leave manual daemon config fixes unmanaged across Docker updates.
+- **WHEN:** When running Docker on Linux hosts using local loopback DNS stubs (127.0.0.1 or 127.0.1.1 in /etc/resolv.conf, such as Ubuntu 12.04–16.04 with dnsmasq) in networks blocking 8.8.8.8.
+- **WHY:** Docker discards loopback nameservers in /etc/resolv.conf and silently hardcodes Google's 8.8.8.8 inside containers instead of discovering the host's real upstream DNS (e.g., 10.1.1.3 via nmcli), breaking all container DNS resolution; additionally, Docker package updates overwrite manual daemon config workarounds.
+- **PROOF:** moby/moby#23910 (Ubuntu 16.04 with /etc/resolv.conf 127.0.1.1 and nmcli IP4.DNS 10.1.1.3 causes docker run busybox nslookup google.com to query 8.8.8.8 and fail; Docker updates overwrite daemon config). ([source](https://github.com/moby/moby/issues/23910))
+
+### `SRE-093` — docker_build_context_filtering (`PRIMARY`)
+- **DON'T:** NEVER use directory wildcard exception patterns like !*/*.txt in a .dockerignore allowlist after a broad * exclusion rule.
+- **WHEN:** When writing an allowlist-style .dockerignore (starting with * followed by ! negation patterns) to include files inside wildcarded subdirectories.
+- **WHY:** The .dockerignore parser does not support wildcard directory globs in exception rules, so !*/*.txt silently fails to re-include nested files such as ./recipes/cake.txt while explicit directory rules like !photos/*.jpeg succeed, omitting required files from the build context.
+- **PROOF:** moby/moby#30018 (with * and !*/*.txt in .dockerignore, ./recipes/cake.txt is missing from the COPY . ./ image while !hi.txt and !photos/*.jpeg are preserved). ([source](https://github.com/moby/moby/issues/30018))
+
+### `SRE-094` — docker_desktop_networking (`PRIMARY`)
+- **DON'T:** NEVER assume containers running on Docker for Mac can reach non-containerized host services via a docker0 bridge gateway IP as on Linux.
+- **WHEN:** When running Docker 1.11.1+ on macOS (darwin/amd64 client with the 4.4.9-moby Linux VM server) and attempting container-to-host connections to local services like Redis.
+- **WHY:** Docker for Mac executes the daemon inside a Linux VM rather than directly on the macOS host kernel, so no docker0 bridge exists between containers and macOS host processes and bridge-gateway routing patterns that work on Ubuntu fail completely.
+- **PROOF:** moby/moby#22753 (Docker 1.11.1 darwin/amd64 client against 4.4.9-moby Alpine Linux VM has no docker0 interface and cannot connect to local Redis on the Mac host). ([source](https://github.com/moby/moby/issues/22753))
+
+### `SRE-095` — docker_build_concurrency (`PRIMARY`)
+- **DON'T:** NEVER run parallel docker build invocations concurrently against a single dockerd daemon on CI build servers instead of serializing them.
+- **WHEN:** Running multiple docker build steps concurrently against a shared dockerd daemon on Docker 1.1.2 through 1.4.0 build servers.
+- **WHY:** Concurrent docker build jobs contend on the single daemon so total elapsed completion time scales super-linearly beyond n * single_build_time (321.406s for 20 concurrent builds vs ~168s sequential at 8.411s each), turning 20-minute CI builds into multi-hour runs.
+- **PROOF:** moby/moby#9656 and dnephin/dockerd-load-test benchmarks on Docker 1.3.3/1.4.0: 1 build takes 8.411s, 2 builds 19.825s, 3 builds 30.438s, 4 builds 41.650s, 5 builds 54.865s, 10 builds 115.551s, and 20 concurrent builds take 321.406s. ([source](https://github.com/moby/moby/issues/9656))
+
+### `SRE-096` — docker_swarm_kernel_tuning (`PRIMARY`)
+- **DON'T:** DO NOT migrate or deploy workloads requiring custom ulimits, sysctls, or seccomp profiles onto Docker Swarm via docker service create.
+- **WHEN:** Deploying stateful or high-descriptor workloads such as ELK 5 onto Docker Swarm mode where container startup requires custom --ulimit, --sysctl, or --security-opt flags.
+- **WHY:** docker service create omits the kernel and container runtime flags available in standalone docker run (--security-opt, --sysctl, --ulimit, and --container-args), leaving no Swarm service mechanism to raise file-descriptor or memlock limits or relax seccomp and blocking service deployment.
+- **PROOF:** moby/moby#25209 documenting ELK 5 deployment blocked on Swarm mode because docker service create lacks --security-opt seccomp=unconfined, --ulimit memlock=-1, --ulimit nofile=102400, and --sysctl. ([source](https://github.com/moby/moby/issues/25209))
+
+### `SRE-097` — dockerfile_copy_chown_interpolation (`PRIMARY`)
+- **DON'T:** NEVER pass Dockerfile ARG or ENV variables (such as $owner) into COPY --chown or ADD --chown flags.
+- **WHEN:** Building Docker images on Docker 17.09.0-ce (API 1.32) where a Dockerfile attempts to parameterize file ownership via ARG owner and COPY --chown=$owner or ADD --chown=$owner.
+- **WHY:** The Dockerfile builder does not interpolate ARG or ENV variables inside the --chown flag and instead performs UID/GID lookup on the literal "$owner" string, immediately failing docker build with a missing-user error.
+- **PROOF:** moby/moby#35018 on Docker 17.09.0-ce (API 1.32): ADD --chown=$owner . /tmp/build/platform3 fails with "unable to convert uid/gid chown string to host mapping: can't find uid for user $owner: no such user: $owner". ([source](https://github.com/moby/moby/issues/35018))
+
+### `SRE-098` — docker_volume_uid_portability (`PRIMARY`)
+- **DON'T:** DO NOT hardcode a fixed numeric UID in COPY --chown (e.g., --chown=1000) for build containers that write artifacts back to a host-mounted Docker volume.
+- **WHEN:** Running non-root build containers (such as dropping privileges via gosu in ENTRYPOINT) that share generated artifacts with heterogeneous host machines via a mounted Docker volume.
+- **WHY:** Files created on the mounted volume inherit the container's hardcoded numeric UID (such as 1000) on the host filesystem, making artifacts inaccessible on any host lacking a matching UID 1000 user, while Dockerfile COPY --chown cannot dynamically accept host UIDs through ARG.
+- **PROOF:** moby/moby#35018: pairing a gosu non-root base image and COPY --chown=1000 with a host-mapped Docker volume forces host machines to have UID 1000 to access generated build files, while dynamic ARG owner parameterization is rejected by docker build. ([source](https://github.com/moby/moby/issues/35018))
+
+### `SRE-099` — systemd_resolved_dhcp_churn (`PRIMARY`)
+- **DON'T:** DO NOT rely on systemd-resolved to auto-recover DNS after WAN DHCP lease drops or IP/route flaps without restarting the service.
+- **WHEN:** Running systemd-resolved (v242+) with static upstream DNS= servers and empty FallbackDNS= on a host whose WAN interface loses its DHCP lease or changes IPs/routes.
+- **WHY:** Following WAN IP/route changes, systemd-resolved logs 'Using degraded feature set (UDP)' and 'Using degraded feature set (TCP)' for configured upstream servers and remains wedged on stale network state, breaking all DNS resolution (observed for 10 hours) until systemctl restart systemd-resolved clears it.
+- **PROOF:** systemd/systemd#13432 (Debian testing, systemd 242: WAN DHCP lease loss caused 'Using degraded feature set (UDP)' and '(TCP)' for 1.1.1.1 and 1.0.0.1, wedging DNS for 10 hours until systemctl restart systemd-resolved). ([source](https://github.com/systemd/systemd/issues/13432))
+
+### `SRE-100` — dns_stub_lan_proxying (`PRIMARY`)
+- **DON'T:** NEVER forward LAN DNS traffic into systemd-resolved's 127.0.0.53 stub listener with an empty FallbackDNS= and no daemon health-restart hook.
+- **WHEN:** Exposing systemd-resolved's local stub 127.0.0.53:53 to a LAN via a socat forwarder bound only to a LAN device unit while FallbackDNS= is cleared in resolved.conf.
+- **WHY:** A single local systemd-resolved degraded-feature-set wedge after a WAN route/DHCP glitch turns into a silent, multi-hour LAN-wide DNS blackout because the proxy service stays alive (bound only to the LAN interface) and keeps forwarding client queries into a dead 127.0.0.53:53 stub with no fallback resolvers.
+- **PROOF:** systemd/systemd#13432 (home-dns-proxy.service using socat to forward UDP port 53 to 127.0.0.53:53 with FallbackDNS= empty suffered a 10-hour DNS outage until systemd-resolved was manually restarted). ([source](https://github.com/systemd/systemd/issues/13432))
+
+### `SRE-101` — vpn_dns_leak_resolved (`PRIMARY`)
+- **DON'T:** DO NOT assume configuring a VPN as the default IP gateway and pushing DNS via VPN DHCP prevents ISP DNS leaks under systemd-resolved.
+- **WHEN:** Connecting a Linux host where systemd-resolved (e.g., systemd 232) controls /etc/resolv.conf to a VPN configured as the default gateway that pushes DNS servers via DHCP.
+- **WHY:** Even though all IP packet traffic routes over the VPN tunnel, systemd-resolved continues sending DNS queries to the underlying ISP DNS server rather than the VPN-pushed DNS server, causing polluted, censored, or leaked resolution while operators assume full VPN isolation.
+- **PROOF:** systemd/systemd#6076 (Ubuntu 17.04, systemd 232: setting VPN as default gateway with DHCP-pushed DNS still routed domain name resolution to the ISP's polluted DNS server via systemd-resolved). ([source](https://github.com/systemd/systemd/issues/6076))
+
+### `SRE-102` — remote_filesystem_mount_units (`PRIMARY`)
+- **DON'T:** DO NOT replace retry-capable mount scripts with bare systemd .mount units for transient-error-prone remote filesystems like Lustre.
+- **WHEN:** Migrating custom SysV init mount retry scripts to native systemd .mount units (systemd <= 231) for clustered/remote filesystems such as Lustre that fail sporadically on initial mount attempts.
+- **WHY:** Systemd .mount units provide TimeoutSec= to bound blocking mounts rather than a retry loop; when a transient remote filesystem glitch causes the mount command to return an error immediately, systemd marks the unit failed without retrying even though a retry would succeed.
+- **PROOF:** systemd/systemd#4468 (Lustre remote filesystem mounts failing immediately on transient errors under systemd <= 231 .mount units where TimeoutSec cannot replace SysV init retry loops). ([source](https://github.com/systemd/systemd/issues/4468))
+
+### `SRE-103` — systemd_mount_unit_synchronization (`PRIMARY`)
+- **DON'T:** DO NOT trust a zero exit status from manual mount(8) when a stale or failed systemd .mount unit exists for that mountpoint.
+- **WHEN:** Running mount manually on a systemd host after hardware/power transitions (such as hibernation, undocking/redocking USB storage, or fstab device-timeout failures) left a .mount unit bound to an inactive .device unit.
+- **WHY:** The kernel mounts the filesystem and mount(8) exits 0, but systemd sees the mountpoint's generated .mount unit is BindsTo an inactive .device unit and silently unmounts the filesystem immediately afterward, leaving the mountpoint empty until systemctl daemon-reload is run.
+- **PROOF:** systemd/systemd#1741 (sudo mount /mnt/attorney/ succeeded in kernel EXT4-fs logs at 20:28:20, then systemd[1] logged 'Unit is bound to inactive unit dev-disk-by\\x2dlabel-attorney.device. Stopping, too.' and unmounted it until systemctl daemon-reload). ([source](https://github.com/systemd/systemd/issues/1741))
+
+### `SRE-104` — luks_crypttab_shutdown_unmount (`PRIMARY`)
+- **DON'T:** DO NOT upgrade cryptsetup to 2.0.0–2.0.2 alongside systemd 237–238 without validating clean LUKS deactivation during shutdown.
+- **WHEN:** Building or deploying systemd 237.0 or 238.0 linked against cryptsetup 2.0.0–2.0.2 on systems with LUKS1 encrypted volumes configured in /etc/crypttab (e.g., luks,timeout=180).
+- **WHY:** During system shutdown, systemd-cryptsetup@<name>.service fails with 'Failed to deactivate: Device or resource busy' and exits with code 1 for every mounted /etc/crypttab LUKS device, preventing clean cryptographic teardown of encrypted block devices.
+- **PROOF:** systemd/systemd#8472 (Manjaro/Arch with systemd 237.0/238.0 built against cryptsetup 2.0.0–2.0.2 logged 'Failed to deactivate: Device or resource busy' and exit status 1 for every /etc/crypttab LUKS device on shutdown, whereas cryptsetup 1.7.5 succeeded cleanly). ([source](https://github.com/systemd/systemd/issues/8472))
+
+### `SRE-105` — power_management_hibernation (`PRIMARY`)
+- **DON'T:** NEVER set HibernateDelaySec= in systemd 253+ assuming low-battery emergency hibernation remains active as a safety net.
+- **WHEN:** Configuring suspend-then-hibernate with any explicit HibernateDelaySec= timeout on hosts running systemd v253 or later.
+- **WHY:** Setting HibernateDelaySec= to any value disables systemd's automated battery-drain estimate and low-battery hibernation trigger; if the configured delay exceeds remaining battery capacity during suspend, the system drains completely to power-off and loses state instead of hibernating.
+- **PROOF:** systemd/systemd#26498 (citing systemd v253 release notes: setting HibernateDelaySec= to any value disables automated battery-drain estimation and automated low-battery hibernation). ([source](https://github.com/systemd/systemd/issues/26498))
+
+### `SRE-106` — ifupdown_systemd_resolved_interop (`PRIMARY`)
+- **DON'T:** DO NOT revert an Ubuntu 18.04+ server from Netplan to /etc/network/interfaces static dns-nameservers while leaving resolvconf pointing at systemd-resolved's 127.0.0.53 stub.
+- **WHEN:** Configuring static IPv4 networking via legacy ifupdown (/etc/network/interfaces with dns-nameservers) instead of Netplan on a host where resolvconf points /etc/resolv.conf at 127.0.0.53.
+- **WHY:** By bypassing Netplan/systemd-networkd, ifupdown's dns-nameservers entries are not registered as active per-link resolvers in systemd-resolved, so queries hitting the 127.0.0.53 stub fail globally with SERVFAIL and 'No appropriate name servers or networks for name found'.
+- **PROOF:** systemd/systemd#10298 (Ubuntu 18.04 server, systemd 237-3ubuntu10.3: replacing Netplan with /etc/network/interfaces dns-nameservers 1.0.0.1 left /etc/resolv.conf on 127.0.0.53, breaking ping, nslookup with SERVFAIL, and systemd-resolve with 'No appropriate name servers or networks for name found'). ([source](https://github.com/systemd/systemd/issues/10298))
+
+### `SRE-107` — systemd_live_reexec_regressions (`PRIMARY`)
+- **DON'T:** DO NOT assume an in-place systemd package upgrade without a reboot leaves sleep/suspend behavior intact until the next reboot.
+- **WHEN:** Upgrading systemd in place (e.g., 255 to 256 on Linux 6.9.x/6.10-rc6) on a live host without rebooting, where package upgrades re-execute PID 1 immediately.
+- **WHY:** Because systemd restarts itself in place on package upgrade without a system reboot, new PID 1 behavior takes effect immediately against running user tasks and can keep runnable processes in TASK_ON_RQ_QUEUED (p->on_rq == TASK_ON_RQ_QUEUED), causing >50% of suspend transitions to abort after the 20s kernel freezer timeout.
+- **PROOF:** systemd/systemd#33626 (Arch Linux, kernel 6.9.x/6.10.0-rc6: upgrading systemd 255 -> 256 without rebooting caused 2/4 systemctl suspend attempts to fail after 20.009s with 'Freezing user space processes failed' on task 'jay' stuck in TASK_ON_RQ_QUEUED, while downgrading to 255 succeeded 4/4 times). ([source](https://github.com/systemd/systemd/issues/33626))
+
+### `SRE-108` — coredump_compression_resource_exhaustion (`PRIMARY`)
+- **DON'T:** NEVER configure systemd-coredump to use high-level XZ (xz -9) compression on memory-constrained or crash-looping production hosts.
+- **WHEN:** Capturing multi-gigabyte process coredumps (~2 GB) via systemd-coredump on production hosts with bounded RAM or strict crash-recovery SLAs.
+- **WHY:** Compressing a ~2.07 GB coredump with xz -9 takes 182.56 seconds (~85x slower than zstd's 2.14s and ~118x slower than lz4's 1.55s) and spikes to 691,460 kB (~691 MB) max RSS (>160x zstd's 4.26 MB RSS), saturating CPU and risking secondary OOM kills during crash storms for only marginal size savings over zstd (33 MB vs 55 MB).
+- **PROOF:** systemd/systemd#8097 (Empirical benchmark on 2,066,980 kB coredumps: xz -9 took 182.56s and 691,460 kB max RSS vs zstd default at 2.14s and 4,260 kB max RSS, and lz4 at 1.55s and 7,084 kB max RSS). ([source](https://github.com/systemd/systemd/issues/8097))
+
+### `SRE-109` — coredump_decompression_overhead (`PRIMARY`)
+- **DON'T:** DO NOT default to XZ-compressed coredumps when incident responders must decompress multi-gigabyte dumps rapidly inside constrained triage containers.
+- **WHEN:** Decompressing multi-gigabyte systemd-coredump artifacts during live incident triage under tight container memory limits or MTTR constraints.
+- **WHY:** Decompressing an xz -9 ~2.07 GB coredump takes 5.67 seconds and 67,696 kB max RSS (while gzip takes 8.36s), whereas zstd decompresses in 1.16s using only 3,256 kB RSS (~20x less memory than xz -9 and less than half lz4's 7,012 kB RSS), slowing post-mortem pipelines and inflating triage worker memory footprints.
+- **PROOF:** systemd/systemd#8097 (Decompression benchmark on ~2.07 GB coredumps: xz -9 took 5.67s and 67,696 kB max RSS, gzip took 8.36s, lz4 took 1.03s and 7,012 kB RSS, while zstd took 1.16s and 3,256 kB RSS). ([source](https://github.com/systemd/systemd/issues/8097))
+
+### `SRE-110` — uki_secureboot_boot_debugging (`PRIMARY`)
+- **DON'T:** DO NOT rely on disabling SecureBoot to pass ad-hoc kernel debug cmdline flags when booting Unified Kernel Images (UKIs) in production.
+- **WHEN:** Debugging a failing kernel boot on a UEFI host configured with Type-2 EFI Unified Kernel Images (UKIs) whose signed .cmdline suppresses verbose logs (e.g., quiet rhgb).
+- **WHY:** UKIs bind vmlinuz, initrd, and .cmdline under one SecureBoot cryptographic signature, preventing bootloaders from safely accepting arbitrary user-entered cmdline flags like debug; disabling SecureBoot to inject debug flags breaks the trust boundary and leaves OS integrity questionable even after SecureBoot is re-enabled.
+- **PROOF:** systemd/systemd#24539 (Type-2 EFI UKI SecureBoot limitation: embedded .cmdline such as 'console=ttyS0 console=tty0 quiet rhgb' cannot be replaced with 'debug' without breaking SecureBoot signature coverage or disabling SecureBoot and compromising OS integrity). ([source](https://github.com/systemd/systemd/issues/24539))
+
+### `SRE-111` — journald_audit_activation (`PRIMARY`)
+- **DON'T:** NEVER allow systemd-journald (via server_open_audit()) to enable the Linux kernel audit subsystem implicitly when auditd is disabled.
+- **WHEN:** When running systemd-journald on Linux hosts where kernel auditing is intentionally disabled for performance or managed strictly by auditd.
+- **WHY:** Calling server_open_audit() activates kernel-level auditing even if the operator never enabled auditd, imposing syscall and audit overhead across the host; journald should only attach to the audit multicast group and listen when audit is already enabled.
+- **PROOF:** systemd/systemd#959 and Red Hat Bugzilla #1227379#c25 (Steve Grubb): journald's server_open_audit() forcibly enabled kernel auditing even when admins left audit off, rather than passively listening on the audit multicast group. ([source](https://github.com/systemd/systemd/issues/959))
+
+### `SRE-112` — kernel_audit_performance (`PRIMARY`)
+- **DON'T:** DO NOT enable Linux kernel auditing even temporarily after boot on peak-performance or latency-critical production servers.
+- **WHEN:** When operating high-throughput or latency-sensitive Linux nodes that require minimal kernel syscall overhead.
+- **WHY:** Enabling the Linux kernel audit subsystem at runtime degrades system performance globally, and peak kernel performance cannot be guaranteed unless auditing remains disabled since boot and is never turned on.
+- **PROOF:** systemd/systemd#959 citing Red Hat Bugzilla #1227379#c25: "enabling audit will slow the system down. If you want the highest performance of your system, audit must be disabled since boot and never turned on." ([source](https://github.com/systemd/systemd/issues/959))
+
+### `SRE-113` — audit_log_classification (`PRIMARY`)
+- **DON'T:** NEVER ingest kernel audit events into systemd-journald or forward them to syslog without explicit provenance-aware filtering controls.
+- **WHEN:** When running multi-classification or regulated Linux systems where kernel audit logs carry higher sensitivity than general application logs.
+- **WHY:** Because journald is the only component tracking log stream provenance, unconditionally pulling audit records into journald or relaying them to syslog mixes Top Secret audit data with unclassified logs and causes unintended data reclassification.
+- **PROOF:** systemd/systemd#959 (Bugzilla #1227379#c25): journald lacked separate opt-in toggles for audit ingestion and syslog forwarding, risking mixing Top Secret audit data with unclassified logs. ([source](https://github.com/systemd/systemd/issues/959))
+
+### `SRE-114` — audit_syslog_forwarding (`PRIMARY`)
+- **DON'T:** DO NOT override the audit subsystem's default-off syslog forwarding behavior by having a downstream log daemon unconditionally relay audit events.
+- **WHEN:** When aggregating host logs into external SIEM or search pipelines such as Splunk via syslog or systemd-journald.
+- **WHY:** The Linux audit subsystem intentionally defaults syslog forwarding to off to prevent unintended log exposure and volume spikes; forcing audit events into syslog by default violates operator security boundaries and leaks sensitive audit data to broad log consumers.
+- **PROOF:** systemd/systemd#959: "The audit subsystem leaves sending event to syslog as a configuration option. It defaults to off because that is what the majority of the people wanted." ([source](https://github.com/systemd/systemd/issues/959))
+
+### `SRE-115` — networkd_netlink_timeouts (`PRIMARY`)
+- **DON'T:** NEVER assume systemd-networkd (v249–v252) recovers automatically from an RTM_NEWROUTE netlink acknowledgement timeout during Router Advertisement processing.
+- **WHEN:** When running systemd-networkd 249 or 252 on Linux hosts receiving periodic Router Advertisements (e.g., every 30s) under heavy CPU load.
+- **WHY:** Each Router Advertisement causes systemd-networkd to send an RTM_NEWROUTE request to the kernel; if CPU starvation prevents processing the acknowledgement within 25 seconds, networkd treats the timeout as fatal and transitions the link into a failed state requiring manual recovery.
+- **PROOF:** systemd/systemd#25441 observed in production on Debian testing and Google Container-Optimized OS (Linux 5.15.65+ / 6.0.0-4-cloud-amd64) and reproduced via sd-netlink.c RTM_NEWROUTE timeout injection. ([source](https://github.com/systemd/systemd/issues/25441))
+
+### `SRE-116` — networkd_foreign_route_purge (`PRIMARY`)
+- **DON'T:** NEVER enable ManageForeignRoutes=true in systemd-networkd (v249–v252) on hosts exposed to periodic Router Advertisements and CPU starvation.
+- **WHEN:** When systemd-networkd is configured with ManageForeignRoutes=true on cloud or container hosts experiencing OOM kills, CPU contention, and periodic RAs.
+- **WHY:** Once a 25-second RTM_NEWROUTE timeout forces the network interface into a failed state, ManageForeignRoutes=true promptly deletes all existing routes configured through Router Advertisements, completely severing host network reachability.
+- **PROOF:** systemd/systemd#25441: when RTM_NEWROUTE times out at 25 seconds and puts the link in a failed state, combining it with ManageForeignRoutes=true causes all RA-configured routes to be deleted, breaking networking. ([source](https://github.com/systemd/systemd/issues/25441))
+
+### `SRE-117` — systemd_watchdog_timeout_gap (`PRIMARY`)
+- **DON'T:** DO NOT rely on systemd's 3-minute service watchdog to prevent or auto-remediate systemd-networkd netlink timeout outages under CPU pressure.
+- **WHEN:** When a heavily utilized node experiences 25-to-180-second CPU scheduling blackouts while systemd-networkd has netlink requests in flight.
+- **WHY:** The sd-netlink RTM_NEWROUTE request times out at 25 seconds, putting the link into a permanent failed state long before the 180-second systemd watchdog fires to restart the daemon, leaving networkd alive with a broken link.
+- **PROOF:** systemd/systemd#25441: systemd-networkd was starved of CPU cycles for >30 seconds—short enough to miss the 3-minute watchdog, yet long enough to exceed the 25-second RTM_NEWROUTE timeout and fail the link. ([source](https://github.com/systemd/systemd/issues/25441))
+
+### `SRE-118` — control_plane_cpu_starvation (`PRIMARY`)
+- **DON'T:** NEVER co-locate unthrottled OOM/CPU-saturating workloads with unisolated systemd-networkd on networks emitting frequent (e.g., 30s) Router Advertisements.
+- **WHEN:** When running dense container or batch workloads on Linux cloud VMs where systemd-networkd competes for CPU without scheduling protection.
+- **WHY:** Periodic 30-second Router Advertisements ensure RTM_NEWROUTE requests are frequently in-flight; any >30-second CPU starvation window during OOM storms hits the 25-second netlink timeout and turns transient compute contention into a permanent network outage.
+- **PROOF:** systemd/systemd#25441 on Google Container-Optimized OS (5.15.65+) and Debian testing: 30-second RAs kept RTM_NEWROUTE requests constantly cycling so >30s CPU starvation during OOM kills guaranteed a fatal netlink timeout. ([source](https://github.com/systemd/systemd/issues/25441))
+
+### `SRE-119` — systemd_tmpfiles_purge_scope (`PRIMARY`)
+- **DON'T:** NEVER invoke sudo systemd-tmpfiles --purge without explicitly passing a target tmpfiles.d configuration file on the command line.
+- **WHEN:** When running systemd-tmpfiles (version 256+) as root to reclaim disk space or clean up temporary directories.
+- **WHY:** Invoking --purge without a specific config file runs across all tmpfiles.d/ definitions on the system; because tmpfiles.d also autocreates persistent data directories such as /home, unscoped --purge deletes user configs and data under /home instead of only temp files.
+- **PROOF:** systemd/systemd#33349 on systemd 256 (Debian Unstable, Linux 6.8.12-amd64): running "sudo systemd-tmpfiles --purge" to clean /var/tmp deleted a large portion of the user's /home directory. ([source](https://github.com/systemd/systemd/issues/33349))
+
+### `SRE-120` — systemd_tmpfiles_flag_semantics (`PRIMARY`)
+- **DON'T:** DO NOT substitute systemd-tmpfiles --purge for --clean or --remove when attempting to prune stale files in /tmp or /var/tmp.
+- **WHEN:** When manually cleaning /var/tmp or /tmp directories on systemd 256+ hosts using systemd-tmpfiles(8) CLI flags.
+- **WHY:** Unlike --clean (which enforces configured age limits) and --remove (which only clears D/R/r-marked paths lacking flock(2) locks), --purge unconditionally deletes every file and directory created by any tmpfiles.d/ entry, wiping persistent autocreated trees like /home.
+- **PROOF:** systemd/systemd#33349: user skimmed systemd-tmpfiles(8) in systemd 256 and ran --purge instead of --clean or --remove to clear /var/tmp, triggering deletion of /home configuration and data directories. ([source](https://github.com/systemd/systemd/issues/33349))
 
 ### `SRE-027` — sla_and_maintenance_contracts (`ENCYC`)
 - **DON'T:** DO NOT treat a contractual Mean Time to Recovery (MTTR) target (such as 24 hours or 7 days) as a guaranteed worst-case recovery deadline for individual outages

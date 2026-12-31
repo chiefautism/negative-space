@@ -1,4 +1,4 @@
-# GPU Kernels, HPC & ML Infra (`87` constraints)
+# GPU Kernels, HPC & ML Infra (`111` constraints)
 
 > Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -173,7 +173,7 @@
 - **WHY:** The memory management unit raises a page-fault exception that traps to the operating system kernel to install the virtual mapping and potentially load the page contents from disk backup.
 - **PROOF:** MMU page-fault exception kernel trap and disk-backing load latency ([source](https://en.wikipedia.org/wiki/Page_fault))
 
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (79)
 
 ### `HPC-038` — nccl_grouped_collective_ordering (`PRIMARY`)
 - **DON'T:** DO NOT assume NCCL command group submission order determines collective execution order or share aliased buffers across concurrent CUDA streams without distinguishing matching from execution semantics.
@@ -462,6 +462,150 @@
 - **WHEN:** Planning PyTorch GPU training or inference deployments on Windows hosts equipped with AMD GPUs based on AMD ROCm Windows documentation.
 - **WHY:** Vendor driver/SDK availability for ROCm on Windows does not imply PyTorch backend compilation or wheel distribution for Windows ROCm, leaving PyTorch unable to target AMD GPUs on Windows.
 - **PROOF:** pytorch/pytorch#106608: Even after AMD published official ROCm Windows support documentation on `docs.amd.com`, PyTorch still lacked Windows AMD GPU support (`ROCm & Windows Support` remained an open feature request). ([source](https://github.com/pytorch/pytorch/issues/106608))
+
+### `HPC-088` — cuda_plugin_registration (`PRIMARY`)
+- **DON'T:** DO NOT assume GPU visibility in tf.config.list_physical_devices('GPU') guarantees cuDNN, cuFFT, and cuBLAS are active.
+- **WHEN:** Running TensorFlow 2.14.0 (e.g., source build on WSL2 Ubuntu 22 with CUDA 11.8 and cuDNN 8.7) during startup device checks.
+- **WHY:** XLA stream_executor can fail with 'Attempting to register factory for plugin cuDNN/cuFFT/cuBLAS when one has already been registered' in cuda_dnn.cc, cuda_fft.cc, and cuda_blas.cc, leaving physical GPU enumeration intact while silently disabling cuDNN acceleration for RNN and FFNN training.
+- **PROOF:** tensorflow/tensorflow#62075 (TF 2.14.0-rc1 on GTX 1660 Ti: list_physical_devices('GPU') succeeds while cuda_dnn.cc:9342, cuda_fft.cc:609, and cuda_blas.cc:1518 emit duplicate plugin factory registration errors) ([source](https://github.com/tensorflow/tensorflow/issues/62075))
+
+### `HPC-089` — windows_dll_packaging (`PRIMARY`)
+- **DON'T:** NEVER install both tensorflow and tensorflow-gpu into the same Windows Python environment or pair CUDA 9.0 with cuDNN 8.0.
+- **WHEN:** Installing TensorFlow 1.11.0 via pip on Windows 10 (Python 3.6.6) with mismatched CUDA/cuDNN or overlapping CPU/GPU packages.
+- **WHY:** Overlapping CPU/GPU package files and incompatible native DLL dependencies break SWIG's imp.load_dynamic call on _pywrap_tensorflow_internal during import tensorflow, raising 'ImportError: DLL load failed: The specified module could not be found' even after updating PATH and VC++ Redistributables.
+- **PROOF:** tensorflow/tensorflow#22794 (pip install tensorflow followed by pip install tensorflow-gpu on Win10 Python 3.6.6 with CUDA 9.0 / cuDNN 8.0 crashes in pywrap_tensorflow_internal.py swig_import_helper) ([source](https://github.com/tensorflow/tensorflow/issues/22794))
+
+### `HPC-090` — cuda_runtime_packaging (`PRIMARY`)
+- **DON'T:** DO NOT rely on Ubuntu's apt nvidia-cuda-toolkit plus cuDNN .deb packages to provide libcudart.so.11.0 for TensorFlow 2.4+.
+- **WHEN:** Installing TensorFlow 2.4.0 via pip on Ubuntu 20.04 using distro nvidia-cuda-toolkit alongside libcudnn8/libcudnn8-dev (+cuda11.0).
+- **WHY:** Distro nvidia-cuda-toolkit does not supply CUDA 11.0 runtime libraries and libcudnn8/libcudnn8-dev omit libcudart, so TensorFlow's dso_loader.cc fails to dlopen libcudart.so.11.0, falls back to cudart_stub.cc, and reports zero physical GPUs.
+- **PROOF:** tensorflow/tensorflow#45930 (Ubuntu 20.04 + TF 2.4.0 + nvidia-cuda-toolkit + libcudnn8_8.0.5.39-1+cuda11.0 logs 'Could not load dynamic library libcudart.so.11.0' in dso_loader.cc:60) ([source](https://github.com/tensorflow/tensorflow/issues/45930))
+
+### `HPC-091` — go_binding_gpu_config (`PRIMARY`)
+- **DON'T:** DO NOT adopt TensorFlow Go bindings for GPU workloads that require per-session GPUOptions such as memory limits or growth flags.
+- **WHEN:** Configuring NewSession in the official TensorFlow Go bindings when custom GPUOptions protobuf fields must be passed.
+- **WHY:** The GPUOptions struct is trapped inside an unimportable Go internal package and 'go generate' fails on the protobuf directory, preventing external Go callers from constructing or supplying GPUOptions to NewSession.
+- **PROOF:** tensorflow/tensorflow#22926 (GPUOptions resides in internal package and go generate fails for protobuf directory, blocking GPUOptions configuration in Go NewSession) ([source](https://github.com/tensorflow/tensorflow/issues/22926))
+
+### `HPC-092` — cudnn_initialization (`PRIMARY`)
+- **DON'T:** DO NOT debug 'UnknownError: Failed to get convolution algorithm' as an op-level kernel bug without inspecting earlier cuDNN warnings.
+- **WHEN:** Running CNN workloads like Faster R-CNN in TensorFlow 1.12 on CUDA 9.0 / cuDNN 7.4 (e.g., GTX 1080 8GB) across pip or source builds.
+- **WHY:** When cuDNN fails during initialization prior to graph execution, TensorFlow still dispatches _call_tf_sessionrun and surfaces a generic 'Failed to get convolution algorithm' UnknownError on the first conv op, masking the earlier startup warning that explains why cuDNN failed to initialize.
+- **PROOF:** tensorflow/tensorflow#24828 (TF 1.12 + CUDA 9.0 + cuDNN 7.4 on GTX 1080 running Faster R-CNN raises UnknownError in session.py:_call_tf_sessionrun pointing to suppressed prior cuDNN init warnings) ([source](https://github.com/tensorflow/tensorflow/issues/24828))
+
+### `HPC-093` — gpu_memory_allocation (`PRIMARY`)
+- **DON'T:** DO NOT instantiate TensorFlow 2 models on multi-tenant or iterative GPU hosts without capping or enabling growth on VRAM allocation.
+- **WHEN:** Creating a TensorFlow 2.1 model on a high-VRAM GPU (e.g., Tesla V100 32GB with CUDA 10.1) under default allocator settings.
+- **WHY:** TensorFlow 2 eagerly reserves nearly all available GPU memory upon model creation regardless of model size, leaving zero headroom for co-located workloads or retry loops and leaving subsequent runs vulnerable to premature OOM if VRAM is not cleanly reclaimed.
+- **PROOF:** tensorflow/tensorflow#36465 (TF 2.1.0-rc2 on Tesla V100 32GB: model creation immediately claims nearly all 32GB in nvidia-smi before fitting) ([source](https://github.com/tensorflow/tensorflow/issues/36465))
+
+### `HPC-094` — gpu_oom_recovery (`PRIMARY`)
+- **DON'T:** NEVER assume a caught or fatal batch-size OOM in TensorFlow 2 model.fit() releases GPU VRAM for subsequent training runs.
+- **WHEN:** Increasing batch size in TensorFlow 2.1 model.fit() until OOM occurs and then attempting to run another model on the same GPU.
+- **WHY:** TensorFlow 2 lacks a reliable in-process API to clear allocated GPU memory after an OOM failure; VRAM can remain marked as used in nvidia-smi even with no active GPU process listed, causing subsequent model runs to OOM much earlier until a host/device reset.
+- **PROOF:** tensorflow/tensorflow#36465 (After large-batch OOM on V100 32GB, nvidia-smi still shows VRAM consumed with no GPU process running, forcing a machine reboot to clear memory) ([source](https://github.com/tensorflow/tensorflow/issues/36465))
+
+### `HPC-095` — cuda_soname_abi (`PRIMARY`)
+- **DON'T:** DO NOT expect a newer CUDA minor release (e.g., CUDA 9.1) to satisfy a TensorFlow build linked against an earlier minor SONAME (e.g., 9.0).
+- **WHEN:** Importing tf-nightly or prebuilt GPU TensorFlow binaries on Linux hosts that have CUDA 8.0 and CUDA 9.1 installed in ldconfig without CUDA 9.0.
+- **WHY:** TensorFlow dynamically links against the exact major.minor SONAME (libcublas.so.9.0); ldconfig entries for libcublas.so.8.0 and libcublas.so.9.1 do not satisfy the dynamic linker, causing an immediate ImportError on import tensorflow.
+- **PROOF:** tensorflow/tensorflow#15604 (tf-nightly crashes with 'ImportError: libcublas.so.9.0: cannot open shared object file' despite ldconfig -v listing libcublas.so.8.0 and libcublas.so.9.1) ([source](https://github.com/tensorflow/tensorflow/issues/15604))
+
+### `HPC-096` — cuda_driver_installation (`PRIMARY`)
+- **DON'T:** DO NOT install the NVIDIA driver bundled inside a CUDA toolkit archive when managing host GPU drivers via apt-get.
+- **WHEN:** Provisioning Ubuntu LTS GPU hosts (e.g., GCE instances with 410+ apt drivers) with a CUDA 10.0.130 tarball installation.
+- **WHY:** Installing the bundled CUDA toolkit driver on top of apt-managed NVIDIA drivers risks overwriting or desynchronizing kernel modules and userspace libraries, which is why TensorFlow's CUDA 10 build instructions explicitly require skipping the driver during .tgz installation.
+- **PROOF:** tensorflow/tensorflow#22706 (Official TF CUDA 10 bring-up notes: 'Install 410+ driver using apt-get' and 'CUDA 10.0.130 from .tgz install (do not install the driver)') ([source](https://github.com/tensorflow/tensorflow/issues/22706))
+
+### `HPC-097` — cuda_toolchain_compatibility (`PRIMARY`)
+- **DON'T:** DO NOT assume official pip TensorFlow releases support new CUDA major versions or arbitrary GPU Compute Capabilities out of the box.
+- **WHEN:** Deploying on newly released CUDA/cuDNN/TensorRT stacks (e.g., CUDA 10 / TensorRT 5 on TF 1.11–1.12) or GPUs outside standard SM targets.
+- **WHY:** Official TensorFlow pip wheels lag major CUDA releases (CUDA 10 was deferred from TF 1.12 to TF 1.13) and bake in only fixed Compute Capabilities (3.7, 5.2, 6.0, 6.1, 7.0), forcing teams on newer toolchains or TensorRT versions to compile from source via Bazel.
+- **PROOF:** tensorflow/tensorflow#22706 (CUDA 10 deferred to TF 1.13 official builds; TF 1.12 binaries restricted to Compute Capabilities 3.7, 5.2, 6.0, 6.1, 7.0 and TensorRT 5 unsupported) ([source](https://github.com/tensorflow/tensorflow/issues/22706))
+
+### `HPC-098` — python_c_extension_abi (`PRIMARY`)
+- **DON'T:** NEVER copy or alias a compiled TensorFlow wheel across Python minor versions as a shortcut for missing Linux release binaries.
+- **WHEN:** Shipping or installing Linux TensorFlow binaries built for Python 3.5 into a Python 3.6 runtime environment.
+- **WHY:** Compiled C-extension modules such as tensorflow.python.framework.fast_tensor_util hardcode their compile-time Python ABI version, causing importlib._bootstrap to emit RuntimeWarning mismatches between compiletime 3.5 and runtime 3.6 upon import tensorflow.
+- **PROOF:** tensorflow/tensorflow#14182 (Linux Python 3.6 import warns 'compiletime version 3.5 of module tensorflow.python.framework.fast_tensor_util does not match runtime version 3.6' due to copied 3.5 binary) ([source](https://github.com/tensorflow/tensorflow/issues/14182))
+
+### `HPC-099` — gpu_batch_evaluation_oom (`PRIMARY`)
+- **DON'T:** NEVER pass an entire test split in a single feed_dict to Tensor.eval() on GPU instead of running mini-batch evaluation.
+- **WHEN:** Evaluating a convolutional neural network (e.g., MNIST CNN on an 8GB/4GB-class GTX 980) with accuracy.eval(feed_dict={x: mnist.test.images}).
+- **WHY:** Feeding all 10,000 test examples simultaneously forces TensorFlow to allocate full-split intermediate feature maps (such as [10000, 18, 18, 32] activations) concurrently in GPU VRAM, triggering ResourceExhaustedError OOM even on a tiny MNIST network.
+- **PROOF:** tensorflow/tensorflow#136 (GTX 980 + CUDA 7.0 + cuDNN v2 raises 'ResourceExhaustedError: OOM when allocating tensor with shapedim { size: 10000 } dim { size: 18 } dim { size: 18 } dim { size: 32 }' during mnist.test.images eval) ([source](https://github.com/tensorflow/tensorflow/issues/136))
+
+### `HPC-100` — cuda_cudnn_memory_init (`PRIMARY`)
+- **DON'T:** NEVER assume CUDNN_STATUS_INTERNAL_ERROR in cuda_dnn.cc indicates host RAM exhaustion or skip setting gpu_options.allow_growth = True before launching TensorFlow GPU sessions
+- **WHEN:** Running TensorFlow 1.13 GPU (tf-nightly-gpu 1.13.0-dev20181219) with CUDA 10 and cuDNN 7.4.1 on an 8 GB RTX 2070 GPU
+- **WHY:** TensorFlow's default GPU session allocation consumes device VRAM upfront despite 20+ GB free host RAM and 64 GB swap, causing cudnnCreate to fail with CUDNN_STATUS_INTERNAL_ERROR at tensorflow/stream_executor/cuda/cuda_dnn.cc:334; enabling gpu_options.allow_growth = True resolves the failure for custom graphs (and CUDA_VISIBLE_DEVICES='-1' falls back to CPU), though tensorflow/models/official/mnist/ still triggers the same error even with allow_growth = True.
+- **PROOF:** tensorflow/tensorflow#24496 (tf-nightly-gpu 1.13.0-dev20181219, CUDA 10, cuDNN 7.4.1, RTX 2070 8GB, 32GB RAM / 64GB swap: cuda_dnn.cc:334 CUDNN_STATUS_INTERNAL_ERROR resolved in custom model by gpu_options.allow_growth = True or CUDA_VISIBLE_DEVICES = '-1', while tensorflow/models/official/mnist/ still failed) ([source](https://github.com/tensorflow/tensorflow/issues/24496))
+
+### `HPC-101` — triton_dot_transpose_layout_encoding (`PRIMARY`)
+- **DON'T:** DO NOT replace tl.dot(q, k, trans_b=True) with tl.dot(q, tl.trans(k)) in Triton kernels that feed the result into floating-point comparisons.
+- **WHEN:** In Triton attention kernels (such as FlashAttention forward) when using a transposed second operand in tl.dot before a downstream comparison.
+- **WHY:** Passing an explicit tl.trans(k) into tl.dot alters the TritonGPU layout encoding relative to trans_b=True, causing downstream triton_gpu.cmpf ops to fail MLIR verification because cmpf requires identical layout encodings across all operands.
+- **PROOF:** triton-lang/triton#1956 ("error: 'triton_gpu.cmpf' op requires the same encoding for all operands") ([source](https://github.com/triton-lang/triton/issues/1956))
+
+### `HPC-102` — triton_axis_info_divisibility (`PRIMARY`)
+- **DON'T:** NEVER assume tl.multiple_of or Triton AxisInfo divisibility guarantees every element in a tensor is a multiple of that value.
+- **WHEN:** When placing tl.multiple_of compiler hints on multi-dimensional pointer/offset tensors in Triton kernels or relying on Triton matmul docs.
+- **WHY:** Per AxisInfo.h, Triton's divisibility metadata maps dimension d to the largest power-of-two dividing only the first element of all values along dimension d (e.g., [10..13, 18..21] / [20..23, 28..31] has divisibility [1, 2]), so treating it as per-element divisibility leads to unsound alignment reasoning.
+- **PROOF:** triton-lang/triton#1324 ("Fix multiple_of documentation and document max_contiguous", AxisInfo.h divisibility comment) ([source](https://github.com/triton-lang/triton/issues/1324))
+
+### `HPC-103` — triton_block_pointer_transpose (`PRIMARY`)
+- **DON'T:** NEVER apply tl.trans directly to a 2D tile loaded via tl.make_block_ptr and store it back through a block pointer.
+- **WHEN:** When loading a 2D tile with tl.load(tl.make_block_ptr(..., order=(1, 0))) and storing tl.trans(x) back to an output block pointer.
+- **WHY:** Calling tl.trans on a tensor loaded from a Triton block pointer silently produces corrupted output values that fail torch.allclose against x.transpose(-2, -1) without triggering any compile-time or runtime error.
+- **PROOF:** triton-lang/triton#2150 ("tl.trans of block pointer returns a wrong result", 64x64 block pointer reproducer) ([source](https://github.com/triton-lang/triton/issues/2150))
+
+### `HPC-104` — hopper_wgmma_pipelining_hazards (`PRIMARY`)
+- **DON'T:** NEVER pass wgmma.mma_async LHS matrix-A fragments directly from ldmatrix in registers across pipelined loop iterations without waiting for all prior wgmma groups.
+- **WHEN:** On NVIDIA Hopper (sm_90) when Triton's WGMMAPipeline lowers a pipelined loop with an empty dot prologue (e.g., ldmatrix feeding wgmma.mma_async directly via if/concat).
+- **WHY:** WGMMAPipeline.cpp sets warp_group_dot_wait pendings to properlyAsyncDots.size() - 1, which only guarantees the first wgmma.mma_async finished before the next iteration; prologue writes can overwrite input registers of later in-flight wgmma.mma_async instructions, causing a silent PTX RAW hazard.
+- **PROOF:** triton-lang/triton#9433 ("RAW hazard with pipelined wgmma and LHS in register", WGMMAPipeline.cpp#L657-L666) ([source](https://github.com/triton-lang/triton/issues/9433))
+
+### `HPC-105` — ptxas_hopper_codegen_bugs (`PRIMARY`)
+- **DON'T:** NEVER ship Hopper sm_90a kernels using non-power-of-two integer modulos or masked tl.int16 arithmetic compiled with bundled ptxas 12.9.86 without differential device validation.
+- **WHEN:** When compiling Triton kernels for H100 (sm_90a, PTX 8.8) with ptxas 12.9.86 containing explicit tl.int16 arithmetic under tl.where or non-power-of-two remainders narrowed to packed 16-bit ops.
+- **WHY:** LLVM emits two add.s16x2 ops sharing the same immediate-loaded register (%r35 = 65537), and ptxas 12.9.86 miscompiles the second instruction into VIADD.16x2 R4, R4, 0x0, silently dropping the low-half addition (corrupting 16/256 or 256/1024 outputs) while TRITON_INTERPRET=1 and ptxas 13.3.33 remain exact.
+- **PROOF:** triton-lang/triton#11581 ("ptxas 12.9.86 drops the immediate of a second add.s16x2: wrong results on H100", differential fuzzer) ([source](https://github.com/triton-lang/triton/issues/11581))
+
+### `HPC-106` — hopper_wgmma_smem_padding (`PRIMARY`)
+- **DON'T:** NEVER enable Hopper WGMMA (MMAv3) for N=8 TF32 tiles unless Triton's shared-memory allocator pads those tensors to 16 elements.
+- **WHEN:** On NVIDIA H100 (sm_90) executing tightly packed shared-memory kernels (such as PyTorch Inductor GEMM/XLA fusions) with N=8 TF32 tile dimensions.
+- **WHY:** Although the PTX ISA supports N=8 WGMMA, it requires 16-element SMEM padding. Without SMEM padding, the WGMMA descriptor reads out of bounds; isolated unit tests silently read zeroed slack SMEM, whereas dense Inductor fusions read garbage or exceed physical SMEM and crash with CUDA_ERROR_ILLEGAL_ADDRESS.
+- **PROOF:** triton-lang/triton#10629 ("CUDA_ERROR_ILLEGAL_ADDRESS on H100 for N=8 TF32 (regression from #10234)") ([source](https://github.com/triton-lang/triton/issues/10629))
+
+### `HPC-107` — triton_matmul_boundary_masking (`PRIMARY`)
+- **DON'T:** NEVER compute Triton matmul tile row/column pointers using modular wrapping (% M or % N) instead of explicit boundary masks with other=0.0.
+- **WHEN:** When implementing tiled GEMM kernels in Triton (including patterns copied from the official matmul tutorial) accumulating FP16/FP32 dot products across large K dimensions.
+- **WHY:** Modular wrapping (pid_m * BLOCK_M + arange) % M causes out-of-tile threads to load valid-but-wrong rows/columns instead of zeros; even though tl.store masks out-of-bounds writes, tl.dot accumulates and rounds wrapped partial products into the accumulator, causing FP16 error to scale linearly with K (0.125 at K=8192).
+- **PROOF:** triton-lang/triton#9839 ("Tutorial matmul: modular index wrapping causes FP16 error scaling with K (0.125 at K=8192)") ([source](https://github.com/triton-lang/triton/issues/9839))
+
+### `HPC-108` — triton_multi_gpu_device_context (`PRIMARY`)
+- **DON'T:** NEVER launch a Triton kernel on tensors residing on a non-zero GPU (e.g., cuda:1) without ensuring the active CUDA device matches the tensor's device.
+- **WHEN:** In multi-GPU PyTorch/Triton workloads when passing tensors allocated on cuda:1 or higher to a @triton.jit kernel while the active device remains cuda:0.
+- **WHY:** Triton's launch-time pointer check rejects tensors residing on a non-active secondary GPU as inaccessible, aborting execution with the misleading exception "ValueError: Pointer argument (at 0) cannot be accessed from Triton (cpu tensor?)".
+- **PROOF:** triton-lang/triton#2441 ("Tensor on cuda device 1 cannot be accessed from Triton (cpu tensor?)") ([source](https://github.com/triton-lang/triton/issues/2441))
+
+### `HPC-109` — triton_multidim_reduction_bugs (`PRIMARY`)
+- **DON'T:** NEVER assume tl.max or tl.sum on >1D singleton-axis tensors (such as [16, 1] reduced to [1]) matches 1D reduction behavior across Triton 2.2.0.
+- **WHEN:** When running tl.max() or tl.sum() reductions over tensors with rank > 1 (e.g., shape [16, 1] reduced to [1]) in Triton 2.2.0.
+- **WHY:** In Triton 2.2.0, reductions on >1D tensors silently produce wrong values (such as tl.max returning 1.004396 instead of the true max 1.745240 on a [16, 1] tensor) while 1D tensors and Triton 2.1.0 compute accurately, causing silent numerical corruption.
+- **PROOF:** triton-lang/triton#3013 ("Incorrect result of tl.max() in Triton2.2.0") ([source](https://github.com/triton-lang/triton/issues/3013))
+
+### `HPC-110` — triton_associative_scan_ordering (`PRIMARY`)
+- **DON'T:** NEVER use tl.associative_scan with a non-commutative operator (such as packed cumulative EMA) without verifying operand ordering for sequence lengths >= 128.
+- **WHEN:** When implementing non-commutative associative scans in Triton (e.g., cumulative EMA (x_a, gamma_a) (+) (x_b, gamma_b) packed in int64) on sequences of length >= 128.
+- **WHY:** tl.associative_scan applies reversed operand order combine_fn(b, a) during intra-chunk accumulation but combine_fn(a, b) during inter-chunk merging; flipping operands fixes sequence_length <= 64, whereas at length >= 128 the first 64 values pass while the second 64 are always wrong.
+- **PROOF:** triton-lang/triton#2359 ("associative_scan gives incorrect result for non-commutative operator") ([source](https://github.com/triton-lang/triton/issues/2359))
+
+### `HPC-111` — triton_int64_float32_abs_miscompile (`PRIMARY`)
+- **DON'T:** NEVER chain int64 negation, .to(tl.float32), and tl.abs() in affected Triton/Inductor kernels without validating sign-bit handling.
+- **WHEN:** When lowering fused Triton kernels that load tl.int64 values, negate them (-tmp0), convert via .to(tl.float32), and apply tl.abs().
+- **WHY:** The fused sequence -tmp0 -> tmp1.to(tl.float32) -> tl.abs(tmp2) miscompiles so that tl.abs fails to clear the negative sign on x=1 (int64), silently storing [-1.0, -1.0, -1.0, -1.0] instead of [1.0, 1.0, 1.0, 1.0].
+- **PROOF:** triton-lang/triton#1337 ("Type conversion and tl.abs produces wrong result", TorchInductor triton_fused__to_copy_abs_neg_0 repro) ([source](https://github.com/triton-lang/triton/issues/1337))
 
 ### `HPC-027` — cache_coherency (`ENCYC`)
 - **DON'T:** DO NOT place independently read-only or thread-private data inside the same cache block as data actively mutated by another processor.

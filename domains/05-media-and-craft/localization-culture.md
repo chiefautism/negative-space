@@ -1,4 +1,4 @@
-# Localization, Unicode & Culture (`87` constraints)
+# Localization, Unicode & Culture (`108` constraints)
 
 > Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -155,7 +155,7 @@
 - **WHY:** Only the first 128 Unicode code points match single-byte ASCII; all higher code points encode across two to four 8-bit code units, so byte-indexed truncation splits multi-byte sequences and corrupts characters.
 - **PROOF:** UTF-8 variable-width 1-to-4-byte encoding vs. 128-character ASCII compatibility subset. ([source](https://en.wikipedia.org/wiki/UTF-8))
 
-## Tier A — Empirical Failure Modes & Postmortems (39)
+## Tier A — Empirical Failure Modes & Postmortems (60)
 
 ### `LOC-050` — literary_register_adaptation (`PRIMARY`)
 - **DON'T:** NEVER flatten embedded liturgical or archaic language layers into uniform modern target prose when translating multi-register works.
@@ -312,6 +312,132 @@
 - **WHEN:** Adapting LLMs for specialized medical translation where consistent rendering of domain terminology is required by translators, researchers, or end users
 - **WHY:** Terminology consistency is critical in specialized domains and baseline LLMs lack sufficient grounding in domain lexicons; omitting dictionary-derived terminology from instruction-formatted fine-tuning datasets leaves translation quality and terminology consistency significantly below terminology-tuned instruction LLMs.
 - **PROOF:** Instruction-tuned Large Language Models for Machine Translation in the Medical Domain (arXiv:2408.16440v2): introducing terminology from specialized medical dictionaries into instruction-formatted fine-tuning datasets yields instruction-tuned LLMs that significantly outperform baseline LLMs on automatic metrics. ([source](http://arxiv.org/abs/2408.16440v2))
+
+### `LOC-088` — low_resource_llm_adaptation (`PRIMARY`)
+- **DON'T:** DO NOT skip Turkish continual pretraining before instruction fine-tuning when adapting multilingual LLMs for Turkish question-answering.
+- **WHEN:** Adapting open-source multilingual base LLMs to Turkish question-answering under cost, privacy, or regulatory constraints.
+- **WHY:** Without a continual pretraining stage on Turkish corpora prior to instructional fine-tuning, multilingual representations remain misaligned with Turkish syntax and semantics, producing consistently worse automatic and human-evaluated QA accuracy across tested models.
+- **PROOF:** Performance Comparison of Turkish Language Models (arXiv:2404.17010v1): empirical evaluation of 7 open-source models on Turkish QA showing continual pretraining before instruction tuning outperforms direct instruction tuning. ([source](http://arxiv.org/abs/2404.17010v1))
+
+### `LOC-089` — llm_evaluation_transfer (`PRIMARY`)
+- **DON'T:** NEVER use Turkish in-context learning (ICL) scores as a proxy to rank or select open-source LLMs for Turkish question-answering.
+- **WHEN:** Benchmarking multilingual or Turkish language models across both contextual learning and question-answering datasets.
+- **WHY:** Empirical comparison of seven language models on Turkish contextual learning and QA tasks shows that in-context learning performance does not correlate closely with question-answering performance, so gating model selection on ICL metrics mispredicts QA quality.
+- **PROOF:** Performance Comparison of Turkish Language Models (arXiv:2404.17010v1): 7-model automatic and human evaluation finding that in-context learning performances are not closely related to Turkish question-answering performances. ([source](http://arxiv.org/abs/2404.17010v1))
+
+### `LOC-090` — turkish_asr_fine_tuning (`PRIMARY`)
+- **DON'T:** DO NOT deploy Wav2Vec2-XLS-R-300M fine-tuned on small Turkish corpora like Common Voice v11.0 when Whisper-Small is viable.
+- **WHEN:** Fine-tuning pre-trained multilingual speech-to-text models on low-volume Turkish datasets for transcription including call center audio.
+- **WHY:** Under small-dataset Turkish fine-tuning on Mozilla Common Voice v11.0, Wav2Vec2-XLS-R-300M degrades to a Word Error Rate (WER) of 0.28 versus 0.16 for Whisper-Small, imposing a 12-point absolute WER penalty before encountering out-of-domain call center acoustics.
+- **PROOF:** Performance Comparison of Pre-trained Models for Speech-to-Text in Turkish: Whisper-Small and Wav2Vec2-XLS-R-300M (arXiv:2307.04765v1): fine-tuned on Mozilla Common Voice v11.0 Turkish and tested on held-out call center records, Wav2Vec2-XLS-R-300M scored 0.28 WER vs Whisper-Small's 0.16 WER. ([source](http://arxiv.org/abs/2307.04765v1))
+
+### `LOC-091` — cross_lingual_retrieval_embeddings (`PRIMARY`)
+- **DON'T:** DO NOT use Turkish embedding models trained solely for NLI or Semantic Textual Similarity (STS) directly for passage retrieval.
+- **WHEN:** Deploying Turkish dense retrieval encoders such as base TurkEmbed on asymmetric query-document search benchmarks like MS MARCO TR or Scifact TR.
+- **WHY:** NLI and STS representations optimize symmetric sentence-pair similarity rather than asymmetric query-to-passage ranking, requiring task-specific retrieval fine-tuning with multiple negatives ranking loss and Matryoshka representation learning on MS MARCO TR to achieve SOTA retrieval.
+- **PROOF:** TurkEmbed4Retrieval: Turkish Embedding Model for Retrieval Task (arXiv:2511.07595v1): base NLI/STS TurkEmbed required fine-tuning on MS MARCO TR with Matryoshka representation learning and tailored multiple negatives ranking loss to reach SOTA Turkish retrieval. ([source](http://arxiv.org/abs/2511.07595v1))
+
+### `LOC-092` — turkish_scientific_retrieval (`PRIMARY`)
+- **DON'T:** DO NOT default to Turkish ColBERT over Matryoshka- and MNR-loss-tuned dense embeddings on Turkish scientific claim retrieval.
+- **WHEN:** Evaluating or selecting Turkish retrieval architectures for claim-evidence retrieval workloads such as the Scifact TR dataset.
+- **WHY:** Turkish colBERT underperforms retrieval-specialized TurkEmbed4Retrieval (fine-tuned on MS MARCO TR with Matryoshka representation learning and tailored multiple negatives ranking loss) by 19.26% on key Scifact TR retrieval metrics.
+- **PROOF:** TurkEmbed4Retrieval: Turkish Embedding Model for Retrieval Task (arXiv:2511.07595v1): TurkEmbed4Retrieval outperforms Turkish colBERT by 19.26% on key retrieval metrics for the Scifact TR dataset. ([source](http://arxiv.org/abs/2511.07595v1))
+
+### `LOC-093` — domain_specific_legal_nlp (`PRIMARY`)
+- **DON'T:** DO NOT use general-purpose Turkish encoders or single-strategy MLM on Turkish court decisions without legal WordPiece tokenization and hybrid DAPT.
+- **WHEN:** Training or deploying encoder models for Turkish legal cloze prediction, court-decision structural segmentation, legal NER, or judgment prediction.
+- **WHY:** General-purpose Turkish tokenizers and single-objective pre-training miss domain legal vocabulary and multi-token statutory phrases, underperforming a 48K WordPiece legal encoder trained on 19 GB of legal text with mixed Whole-Word, Token Span, Word Span, and targeted Keyword Masking (84.40% Legal Cloze Top-1, 92.8% segmentation pass rate).
+- **PROOF:** HUKUKBERT: Domain-Specific Language Model for Turkish Law (arXiv:2604.04790v2): 48K WordPiece + 19 GB hybrid DAPT beats all general-purpose and existing domain-specific Turkish baselines, reaching 84.40% Top-1 on Legal Cloze and 92.8% pass rate on court-decision segmentation. ([source](http://arxiv.org/abs/2604.04790v2))
+
+### `LOC-094` — legal_benchmark_contamination (`PRIMARY`)
+- **DON'T:** NEVER evaluate a domain-adapted Turkish legal language model on natural court-decision cloze passages without proving zero overlap with the pre-training corpus.
+- **WHEN:** Constructing masked-term prediction benchmarks for legal encoders trained on large multi-gigabyte corpora of official Turkish court decisions.
+- **WHY:** Sampling test passages from the same pool of court decisions used in gigabyte-scale domain-adaptive pre-training introduces train-test contamination; synthetic benchmark construction guaranteeing passage absence by construction is required to isolate true legal generalization.
+- **PROOF:** HUKUKBERT: Domain-Specific Language Model for Turkish Law (arXiv:2604.04790v2): Legal Cloze Test is synthetically constructed so its passages are absent from the 19 GB pre-training corpus by construction, eliminating train-test contamination. ([source](http://arxiv.org/abs/2604.04790v2))
+
+### `LOC-095` — multilingual_llm_benchmarking (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate Turkish LLM conceptual competence from translated English benchmarks or overlook tokenizer and fine-tuning effects on Turkish text.
+- **WHEN:** Evaluating state-of-the-art LLMs across Turkish linguistic, academic, and culturally grounded reasoning tasks.
+- **WHY:** Native Turkish evaluation across 6,200 questions and 62 sections from the Turkish education system (TR-MMLU) reveals critical performance gaps driven by suboptimal Turkish tokenization and fine-tuning strategies that English-centric or translated evaluations fail to surface.
+- **PROOF:** Setting Standards in Turkish NLP: TR-MMLU for Large Language Model Evaluation (arXiv:2501.00593v2): 6,200-question native benchmark across 62 sections and 67 disciplines exposes critical tokenization and fine-tuning failures on Turkish-specific tasks. ([source](http://arxiv.org/abs/2501.00593v2))
+
+### `LOC-096` — native_language_identification (`PRIMARY`)
+- **DON'T:** DO NOT strip function words or rely solely on L2-English transfer heuristics when performing Native Language Identification on L2 Turkish writing.
+- **WHEN:** Classifying a writer's L1 (such as Albanian, Arabic, or Persian) from non-native Turkish essays in learner corpora like the Turkish Learner Corpus.
+- **WHY:** Most prior NLI assumptions target L2 English, whereas L2 Turkish exhibits distinct L1-specific transfer effects from Albanian, Arabic, and Persian; combining structural Part-of-Speech n-grams with retained function words in a hybrid model on cleaned learner data captures syntactic cues lost by function-word stripping.
+- **PROOF:** Turkish Native Language Identification V2 (arXiv:2307.14850v6): comparison of structural POS n-gram vs hybrid function-word models on a cleaned Turkish Learner Corpus (Albanian, Arabic, Persian L1s) demonstrating L1-specific transfer effects. ([source](http://arxiv.org/abs/2307.14850v6))
+
+### `LOC-097` — cross_cultural_hri_trust (`PRIMARY`)
+- **DON'T:** DO NOT embed culturally familiar playful deception routines into trust-sensitive or safety-critical human-robot handovers solely to boost engagement.
+- **WHEN:** Designing interactive robot handover policies inspired by cultural routines like the Turkish Ice Cream vendor trick across variable interaction durations.
+- **WHY:** A 91-participant mixed-design user study across five Turkish Ice Cream deception policies demonstrates a structured multi-dimensional trade-off: deceptive handover delays significantly increase enjoyment and engagement while simultaneously reducing perceived safety and trust.
+- **PROOF:** The Turkish Ice Cream Robot: Examining Playful Deception in Social Human-Robot Interactions (arXiv:2509.21776v1): 91-participant mixed-design study of 5 deceptive handover policies showing increased enjoyment/engagement but reduced perceived safety and trust. ([source](http://arxiv.org/abs/2509.21776v1))
+
+### `LOC-098` — bidi_source_code_security (`PRIMARY`)
+- **DON'T:** NEVER rely on visual human code review alone to verify source files that permit Unicode bidirectional text encoding.
+- **WHEN:** Reviewing first-party or supply-chain source code across compilers, editors, and repositories without bidirectional-text defenses.
+- **WHY:** Unicode text-encoding subtleties allow tokens to be logically ordered differently from how they are visually displayed, producing compiler-parsed vulnerabilities that human code reviewers cannot perceive directly.
+- **PROOF:** Trojan Source: Invisible Vulnerabilities (arXiv:2111.00169v2) demonstrates working visual-vs-logical token reordering exploits invisible to human code reviewers across 12 programming languages. ([source](http://arxiv.org/abs/2111.00169v2))
+
+### `LOC-099` — unicode_toolchain_defense (`PRIMARY`)
+- **DON'T:** DO NOT wait solely for upstream compiler upgrades before deploying controls against Unicode bidirectional source-code attacks.
+- **WHEN:** Securing active development workflows in editors, source repositories, and build pipelines against first-party and supply-chain compromise.
+- **WHY:** Because Trojan Source vulnerabilities affect most compilers, editors, and repositories simultaneously, unmitigated editors, repositories, and build pipelines remain immediate supply-chain attack vectors until multi-layer controls and compiler defenses are both deployed.
+- **PROOF:** Trojan Source: Invisible Vulnerabilities (arXiv:2111.00169v2) documents an industry-wide coordinated disclosure requiring mitigating controls in editors, repositories, and build pipelines while compilers are upgraded. ([source](http://arxiv.org/abs/2111.00169v2))
+
+### `LOC-100` — compiler_text_encoding (`PRIMARY`)
+- **DON'T:** NEVER assume statically typed, memory-safe, scripting, query, or smart-contract languages are immune to bidirectional text attacks.
+- **WHEN:** Auditing or compiling multi-language codebases containing C, C++, C#, JavaScript, Java, Rust, Go, Python, SQL, Bash, Assembly, or Solidity.
+- **WHY:** Logical-versus-visual token reordering operates at the Unicode text-encoding layer before language-specific parsing or type checking, enabling working exploits across compiled, interpreted, shell, query, assembly, and smart-contract languages.
+- **PROOF:** Trojan Source: Invisible Vulnerabilities (arXiv:2111.00169v2) presents working exploits in C, C++, C#, JavaScript, Java, Rust, Go, Python, SQL, Bash, Assembly, and Solidity. ([source](http://arxiv.org/abs/2111.00169v2))
+
+### `LOC-101` — cross_cultural_psychometrics (`PRIMARY`)
+- **DON'T:** NEVER assume validated US survey baselines transfer directly to translated versions of the same instrument in another culture.
+- **WHEN:** Comparing cross-cultural cohorts using a translated and locally validated attitudinal survey (e.g., Turkish vs. American AAPS respondents).
+- **WHY:** Even after formal translation and validation, cultural and educational differences cause statistically significant divergence on more than half of individual items, with American introductory physics students responding more expert-like on average than Turkish peers.
+- **PROOF:** Surveying Turkish high school and university student attitudes and approaches to physics problem solving (arXiv:1604.02620v1) found statistically significant differences between Turkish and US university students on over half of the AAPS items. ([source](http://arxiv.org/abs/1604.02620v1))
+
+### `LOC-102` — survey_psychometric_analysis (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on aggregate group survey averages to evaluate attitudes across localized educational cohorts.
+- **WHEN:** Analyzing translated attitudinal assessments across student grade levels, school types, or gender subgroups.
+- **WHY:** Non-significant overall group averages can conceal statistically significant item-level inversions: Turkish university students scored more expert-like overall and on metacognition than vocational high school students, yet less expert-like on formulas, difficult problems, and detecting incorrect solutions.
+- **PROOF:** Surveying Turkish high school and university student attitudes and approaches to physics problem solving (arXiv:1604.02620v1) showed opposing item-level inversions between Turkish university and vocational high school students despite non-significant overall group differences. ([source](http://arxiv.org/abs/1604.02620v1))
+
+### `LOC-103` — non_english_domain_retrieval (`PRIMARY`)
+- **DON'T:** NEVER extrapolate general Turkish embedding benchmark rankings to domain-specific Turkish legal or financial retrieval.
+- **WHEN:** Selecting dense embedding models for specialized Turkish regulatory corpora such as financial legislation.
+- **WHY:** Model rankings invert under domain shift: on TR-FinReg (5,795 articles across 173 Turkish legal instruments), Qwen3-Embedding-8B scored 87.6 nDCG@10 versus 77.2 for Bilge-embedding-1B, reversing Bilge's developer-reported general Turkish benchmark ranking by 10.4 points (95% CI 8.6 to 12.2).
+- **PROOF:** From general benchmarks to domain-specific retrieval: evaluating Bilge-embedding-1B and competing models on Turkish financial legislation (arXiv:2612.25729v1) found Qwen3-Embedding-8B led Bilge-embedding-1B by 10.4 nDCG@10 points (87.6 vs. 77.2) on TR-FinReg, reversing their general benchmark order. ([source](http://arxiv.org/abs/2612.25729v1))
+
+### `LOC-104` — turkish_lexical_vs_dense_ir (`PRIMARY`)
+- **DON'T:** DO NOT replace BM25 with a smaller non-English dense embedding model without benchmarking lexical retrieval on the target domain.
+- **WHEN:** Designing first-stage retrieval over Turkish financial legislation or terminology-heavy non-English regulatory text.
+- **WHY:** Lexical exact-match signals in specialized Turkish statutory text remain stronger than smaller dense models: on TR-FinReg article-level retrieval, classical BM25 achieved 82.7 nDCG@10 and outperformed the 1B-parameter Turkish model Bilge-embedding-1B (77.2) by 5.5 points.
+- **PROOF:** From general benchmarks to domain-specific retrieval: evaluating Bilge-embedding-1B and competing models on Turkish financial legislation (arXiv:2612.25729v1) reported BM25 scoring 82.7 nDCG@10 vs. 77.2 for Bilge-embedding-1B on TR-FinReg. ([source](http://arxiv.org/abs/2612.25729v1))
+
+### `LOC-105` — multilingual_ir_evaluation (`PRIMARY`)
+- **DON'T:** NEVER generalize embedding model superiority from structural sub-tasks like heading-to-body matching to full question retrieval.
+- **WHEN:** Evaluating Turkish or domain-specific retrievers across benchmarks that include both structural alignment and natural-language QA.
+- **WHY:** A retriever can rank first on structural heading-to-body alignment while severely underperforming on user-question retrieval; Bilge-embedding-1B ranked first on heading-to-body matching yet trailed Qwen3-Embedding-8B by 10.4 nDCG@10 points on TR-FinReg article-level question retrieval.
+- **PROOF:** From general benchmarks to domain-specific retrieval: evaluating Bilge-embedding-1B and competing models on Turkish financial legislation (arXiv:2612.25729v1) observed Bilge-embedding-1B ranking first in heading-to-body retrieval while scoring 77.2 vs. 87.6 on question-to-article retrieval. ([source](http://arxiv.org/abs/2612.25729v1))
+
+### `LOC-106` — legal_document_chunk_scoring (`PRIMARY`)
+- **DON'T:** DO NOT omit maximum-article score aggregation when adapting article-level Turkish embeddings to document-level legal retrieval.
+- **WHEN:** Retrieving full multi-article legal instruments using dense embedding models evaluated on Recall@1.
+- **WHY:** Legal instruments contain many articles of which only a subset answer a query; aggregating document relevance by taking the maximum article score consistently improved document-level Recall@1 across all ten evaluated embedding models.
+- **PROOF:** From general benchmarks to domain-specific retrieval: evaluating Bilge-embedding-1B and competing models on Turkish financial legislation (arXiv:2612.25729v1) showed taking the maximum article score improved document-level Recall@1 for all 10 tested embedding models. ([source](http://arxiv.org/abs/2612.25729v1))
+
+### `LOC-107` — legal_corpus_chunking (`PRIMARY`)
+- **DON'T:** NEVER treat higher source-article overlap from short fixed windows (e.g., 64 words) as a proxy for complete evidence retrieval.
+- **WHEN:** Choosing indexing granularity between short sliding windows and whole articles under a fixed 1024-word retrieval budget in legal QA.
+- **WHY:** Across 723 uniquely aligned TR-FinReg questions, 64-word windows achieved higher partial source-article overlap within a 1024-word budget, whereas indexing whole articles more often supplied the complete supporting text for all 11 systems (rising from 88.5% to 93.5% for Qwen3-Embedding-8B).
+- **PROOF:** From general benchmarks to domain-specific retrieval: evaluating Bilge-embedding-1B and competing models on Turkish financial legislation (arXiv:2612.25729v1) analyzed 723 uniquely aligned questions and found whole articles improved Qwen3-Embedding-8B complete coverage from 88.5% to 93.5%. ([source](http://arxiv.org/abs/2612.25729v1))
+
+### `LOC-108` — cross_lingual_reranking_pipeline (`PRIMARY`)
+- **DON'T:** DO NOT treat first-stage retriever score gaps as fixed indicators of final end-to-end retrieval separation after reranking.
+- **WHEN:** Evaluating BM25 and dense embedding models within a two-stage Turkish legal retrieval pipeline that includes a reranker.
+- **WHY:** Second-stage reranking substantially compresses initial retriever differences: on a 500-question TR-FinReg evaluation subset, reranking narrowed the score range across first-stage systems from 12.5 points down to 4.9 points.
+- **PROOF:** From general benchmarks to domain-specific retrieval: evaluating Bilge-embedding-1B and competing models on Turkish financial legislation (arXiv:2612.25729v1) measured reranking narrowing the first-stage score range from 12.5 to 4.9 points on 500 questions. ([source](http://arxiv.org/abs/2612.25729v1))
 
 ### `LOC-016` — date_time_localization (`ENCYC`)
 - **DON'T:** DO NOT serialize cross-border protocol dates using regional notations or legacy RFC 822 email strings instead of ISO 8601 / RFC 3339.

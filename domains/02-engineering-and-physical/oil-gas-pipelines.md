@@ -1,9 +1,9 @@
-# Oil & Gas, Offshore & Pipelines (`53` constraints)
+# Oil & Gas, Offshore & Pipelines (`65` constraints)
 
 > Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
 
 ### `OIL-001` — blowout_preventer_mechanics (`PRIMARY`)
 - **DON'T:** Do NOT assume a closed-in drill pipe stays straight and centered inside a subsea Blowout Preventer (BOP) when high internal-to-external differential pressure develops, nor assume standard blind shear rams can sever pipe under those conditions.
@@ -160,6 +160,78 @@
 - **WHEN:** A roustabout/backhoe contractor's employee is injured when a gas pipeline system on which he is working explodes and sues the pipe manufacturer, supply distributor, and drilling company.
 - **WHY:** Even when an injured pipeline worker joins the material manufacturer (Ciba-Geigy), supply house (Misco-United Supply), and drilling operator (Graves Drilling) under four distinct tort and warranty theories, a trial court can enter summary judgment for every defendant, forcing an all-out appeal.
 - **PROOF:** Mays v. Ciba-Geigy Corp., 233 Kan. 38, 661 P.2d 348 (Kan. 1983): trial court entered summary judgment in favor of each defendant following a gas pipeline system explosion injuring a Doc's Backhoe and Roustabout Service employee. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-054` — h2s_liability_insurance_coverage (`PRIMARY`)
+- **DON'T:** NEVER assume Workers' Compensation death benefits or Employers Liability insurance will shield an oilfield operator from intentional-tort defense costs after an H2S fatality.
+- **WHEN:** When an oilfield worker is killed by hydrogen sulfide byproduct fumes on a job lacking proper training, safety equipment, procedures, or preventive measures.
+- **WHY:** Even after the deceased worker's estate collects Workers' Compensation death benefits, it can sue the employer for Parret intentional tort and ultrahazardous activity, prompting the carrier to disclaim defense and indemnity via declaratory judgment because standard Workers' Comp and Employers Liability policies exclude intentional torts.
+- **PROOF:** CompSource Oklahoma v. L & L Construction, Inc., 207 P.3d 415 (Okla. Civ. App. 2008) (Terry L. DeBuhr killed by H2S byproducts; co-defendant A-Mac Oilfield Pipe Inspection, Inc.; estate sued under Parret v. Unicco Service Co. after receiving workers' comp death benefits, and CompSource sought declaratory judgment denying duty to defend or indemnify). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-055` — sour_gas_severance_taxation (`PRIMARY`)
+- **DON'T:** DO NOT classify reservoir hydrogen sulfide converted into elemental sulfur as an untaxed non-mineral or purely manufactured byproduct outside oil-and-gas severance tax.
+- **WHEN:** When sour gas containing dissolved/gaseous H2S is produced from soil or water and catalytically converted into disparate elemental sulfur for sale or commercial use.
+- **WHY:** Because H2S exists in situ as a gas rather than a solid mineral, its extraction falls within statutory excise taxes on producing or severing oil or gas (e.g., Fla. Stat. § 211.02(1)), and downstream catalytic conversion into sulfur—analogous to refining gasoline from crude—does not exempt the severed H2S from gas severance taxation.
+- **PROOF:** Ago, Florida Attorney General Report (May 3, 1984) (advising Fla. Dept. of Revenue that H2S gas severed from soil or water and catalytically converted to sulfur is taxable under Part I, Ch. 211, § 211.02(1), Fla. Stat.). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-056` — blowout_litigation_discovery (`PRIMARY`)
+- **DON'T:** NEVER assume internal kickback investigations or dual-capacity witnesses can be shielded from pretrial discovery during multi-party gas-well blowout litigation.
+- **WHEN:** When well operators, working-interest owners, and third-party equipment suppliers litigate catastrophic gas-well blowout causation across consolidated suits.
+- **WHY:** Appellate courts can issue writs of mandamus vacating trial-court protective orders that block discovery into internal kickback probes and dual-capacity experts, exposing vendor-operator procurement irregularities and technical evaluations to over a hundred adverse parties.
+- **PROOF:** Axelson, Inc. v. McIlhany, 798 S.W.2d 550 (Tex. 1990) (Key Well 1-11 blowout in Wheeler County, uncontrolled for >1 year; >100 parties including Apache, El Paso Exploration, Sooner Pipe & Supply, Hydril, Babcock & Wilcox, and Axelson; Texas Supreme Court conditionally granted mandamus vacating orders denying discovery of a kickback investigation and dual-capacity witnesses). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-057` — offshore_hurricane_rig_drift (`PRIMARY`)
+- **DON'T:** NEVER treat standard jack-up rig hurricane lockdown and evacuation procedures as sufficient to protect nearby offshore pipeline corridors from adrift-rig impacts.
+- **WHEN:** When a self-elevating jack-up drilling unit is stationed on the Gulf of Mexico shelf during a major hurricane near subsea transmission pipeline blocks.
+- **WHY:** Extreme storm surge and wave loading can shear a jack-up barge free of its legs just below the hull, sending a 16.1-million-pound vessel drifting roughly 100 miles across multiple OCS pipeline blocks before sinking—crossing subsea lines, causing multi-block pipeline damage claims, and leaving an unlocated submerged wreck hazard.
+- **PROOF:** In re the Complaint of ENSCO Offshore Co. (S.D. Tex. Mar. 26, 2014) (ENSCO 74 at South Marsh 149 broke free of its legs below the barge during Hurricane Ike despite hurricane procedures, drifted ~100 miles across East Cameron Blocks 300, 315, 317, and 334 over Sea Robin's pipeline, sank in High Island 241A, and was struck 6 months later by M/V SATILLA). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-058` — subsea_pipeline_allision_forensics (`PRIMARY`)
+- **DON'T:** NEVER defer post-hurricane subsea pipeline corridor surveys or wreck-drift reconstruction when an adjacent offshore drilling rig goes missing after a storm.
+- **WHEN:** When a storm-displaced offshore rig disappears across pipeline blocks and remains unlocated for months before third-party vessel allision reveals its resting site.
+- **WHY:** Without timely physical or acoustic evidence linking the missing rig's drift track to specific pipeline damage, the rig owner can move for summary judgment in a maritime limitation-of-liability action (46 U.S.C. § 30501 et seq.) arguing the pipeline operator cannot prove the rig actually allided with its line.
+- **PROOF:** In re the Complaint of ENSCO Offshore Co. (S.D. Tex. Mar. 26, 2014) (ENSCO 74 was missing for six months despite NOAA, USCG, and C & C Technologies searches until M/V SATILLA allided with it on March 6, 2009; ENSCO moved for summary judgment claiming Sea Robin Pipeline Co. could not prove ENSCO 74 allided with its pipeline in East Cameron Blocks 300, 315, 317, and 334). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-059` — pipeline_row_railroad_crossings (`PRIMARY`)
+- **DON'T:** NEVER mobilize construction of a parallel hazardous-liquids pipeline across railroad rights-of-way relying solely on revocable license agreements from an earlier line.
+- **WHEN:** When routing a new parallel pipeline (such as an anhydrous ammonia line) alongside an existing petroleum products pipeline across active railroad easements.
+- **WHY:** Revocable license agreements executed for the original pipeline do not confer vested crossing rights for a second parallel line, exposing a multi-million-dollar build to stoppage by the railroad and forcing emergency eminent-domain injunction litigation to preserve crossing access.
+- **PROOF:** Mid-America Pipe Line Co. v. Missouri Pacific Railroad (D. Kan. Feb. 8, 1969) (Mid-America crossed railroad easements under 1960 revocable license agreements for its petroleum products line, then had to litigate a K.S.A. 17-618 eminent-domain injunction across seven Kansas crossings to complete its $13,300,000 parallel anhydrous ammonia pipeline). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-060` — pipeline_water_crossing_design (`PRIMARY`)
+- **DON'T:** NEVER maintain an unburied crude-oil gathering line on bank H-braces just one foot above a creek surface instead of burying it below channel scour depth.
+- **WHEN:** When a legacy gathering pipeline spans a navigable or flood-prone creek (30–40 feet wide, 10 feet deep) upstream of wildlife refuges and reservoirs.
+- **WHY:** With only one foot of vertical freeboard and H-braces set 12 feet back from the waterline, heavy floodwaters submerge and hydrodynamically load the exposed span until it ruptures, releasing ~1,000 barrels of crude downstream into sensitive rivers, refuges, and border lakes.
+- **PROOF:** Total Petroleum, Inc. v. United States (Ct. Cl. Apr. 17, 1987) (1921 4-inch gathering line spanning Caddo Creek 1 foot above water on H-braces 12 feet inland ruptured in fall 1984 floodwaters, spilling ~1,000 barrels of crude into Washita River, Tishomingo National Wildlife Refuge, and Lake Texoma). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-061` — spill_cleanup_act_of_god_defense (`PRIMARY`)
+- **DON'T:** DO NOT rely on the Clean Water Act's "act of God" cleanup-cost reimbursement defense when floodwaters rupture a vulnerable, low-clearance aerial pipeline crossing.
+- **WHEN:** When an operator sues under 33 U.S.C. § 1321(i)(1) to recover oil-spill remediation costs following an unusually heavy flood on an aging above-water crossing.
+- **WHY:** Statutory reimbursement requires the discharge to be caused "solely" by an act of God; mounting an unburied gathering line one foot over a creek channel contributes foreseeable structural vulnerability, defeating the defense on summary judgment as a matter of law.
+- **PROOF:** Total Petroleum, Inc. v. United States (Ct. Cl. Apr. 17, 1987) (Court of Claims granted summary judgment to the United States as a matter of law, rejecting Total Petroleum's 33 U.S.C. § 1321(i)(1) act-of-God claim to recover cleanup costs for the 1,000-barrel Caddo Creek spill). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-062` — eor_residue_gas_h2s_contamination (`PRIMARY`)
+- **DON'T:** NEVER permit residential or lessor domestic tap-offs on oilfield residue gas return lines in fields slated for secondary-recovery operations.
+- **WHEN:** When secondary recovery methods (such as CO2/miscible flooding in a unitized oil field) alter produced-gas composition routed into field residue lines.
+- **WHY:** Secondary recovery can sharply elevate carbon dioxide and hydrogen sulfide concentrations in field residue gas to lethal inhalation and explosion levels, and scrubbing distributed field residue lines to domestic-grade safety is technically and economically infeasible—forcing even the operator to abandon residue gas inside its own buildings.
+- **PROOF:** Chevron U.S.A. Inc. v. Stoker, 666 S.W.2d 379 (Tex. App.—Eastland 1984) (secondary recovery in the SACROC Unit drove CO2 and H2S in field residue lines to undisputed unsafe levels risking explosion or death by inhalation; Chevron found no feasible method to make the residue system safe for domestic taps and converted its own buildings to electricity). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-063` — lease_free_gas_cutoff_injunction (`PRIMARY`)
+- **DON'T:** DO NOT rely on advisory conversion notices to lessors as a substitute for explicit lease cutoff rights when discontinuing H2S-contaminated free domestic gas.
+- **WHEN:** When oil-and-gas lessors have historically drawn free surplus gas from field residue lines and contaminant levels rise into the lethal or explosive range.
+- **WHY:** Even with undisputed evidence that continued delivery creates a serious risk of explosion or death by inhalation and years of prior warning notices, an operator lacking clean contractual disconnection protection can be hit with a temporary injunction restraining it from shutting off the hazardous supply.
+- **PROOF:** Chevron U.S.A. Inc. v. Stoker, 666 S.W.2d 379 (Tex. App.—Eastland 1984) (despite SACROC's March 1980 warnings and undisputed danger of explosion or death by inhalation from rising CO2/H2S in residue gas, lessors obtained a trial-court temporary injunction restraining Chevron from discontinuing free gas delivery). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-064` — offshore_pipeline_anti_indemnity_law (`PRIMARY`)
+- **DON'T:** NEVER assume contractor indemnity clauses on unmanned Gulf of Mexico gas transmission platforms are exempt from the Louisiana Oilfield Anti-Indemnity Act.
+- **WHEN:** When an interstate gas transmission pipeline contracts for offshore platform maintenance (such as painting and sandblasting) on platforms unrelated to drilling wells.
+- **WHY:** Even when the pipeline owns or operates zero wells and acts solely as a common-carrier transporter picking up gas at remote tailgates or offshore producers, appellate courts will reverse summary judgment exempting the contract unless detailed platform-level facts prove the work does not "pertain to a well" under Louisiana law.
+- **PROOF:** Transcontinental Gas Pipe Line Corp. v. Transportation Insurance (5th Cir. Feb. 20, 1992) (Fifth Circuit reversed summary judgment for Transco and remanded, holding the record was insufficient to rule as a matter of law that Louisiana's anti-indemnity statute did not bar indemnity in APS's painting/sandblasting contract for Transco's unmanned Gulf platforms). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OIL-065` — workover_diesel_engine_gas_ignition (`PRIMARY`)
+- **DON'T:** NEVER operate an unguarded diesel pump engine in areas where natural gas fumes can accumulate during oil-well circulation or workover operations.
+- **WHEN:** When a diesel-powered pump circulates an oil well or operates downwind/adjacent to hydrocarbon vapor release zones on a workover location.
+- **WHY:** A diesel engine can ingest concentrated ambient natural gas fumes through its air intake and trigger a flash fire injuring the workover crew—exposing both well operators and engine manufacturers to jury causation liability rather than exoneration by directed verdict.
+- **PROOF:** Wiltz v. Mobil Oil Exploration & Producing North America, Inc., 938 F.2d 47 (5th Cir. 1991) (Detroit Diesel Allison diesel engine powering a well-circulation pump near Bayou Latenatche, Louisiana ingested concentrated natural gas fumes causing a flash fire that injured the workover crew; Fifth Circuit reversed a directed verdict for DDA on legal causation). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `OIL-002` — flare_and_overpressure_relief (`ENCYC`)
 - **DON'T:** DO NOT vent flammable gas from equipment safety valves during unplanned overpressuring—or purge gas during startups and shutdowns—directly to atmosphere without routing to a flare stack, flare boom, ground flare, or flare pit.

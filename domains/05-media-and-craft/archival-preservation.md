@@ -1,9 +1,9 @@
-# Archival Decay & Conservation (`78` constraints)
+# Archival Decay & Conservation (`103` constraints)
 
 > Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
 
 ### `ARCHIVE-057` — provenance_nazi_era_screening (`PRIMARY`)
 - **DON'T:** NEVER restrict Nazi-era museum provenance screening to Jewish-owned collections or post-1938 direct state confiscations.
@@ -136,6 +136,126 @@
 - **WHEN:** When contracting to display privately owned historical artifacts or extending custody during facility storage transitions.
 - **WHY:** Without a pre-agreed contract valuation established while the artifact is intact, a disappearance over a decade later forces the custodian and claimant to rely on retrospective post-loss estimates and negotiated Court of Claims stipulations.
 - **PROOF:** Mills v. State, Court of Claims of Illinois (Jan. 17, 1983, Opinion ID 8619365): under the 1966 State Fair Farm Museum display contract, after the buggy vanished in 1972, the State and Marian Mills had to reconstruct its $2,000.00 value in 1983 using two post-loss estimates attached to a joint stipulation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-084` — sovereign_bailment_restitution (`PRIMARY`)
+- **DON'T:** NEVER execute post-war bailment agreements recognizing original-owner title over wartime-seized museum artworks while intending permanent institutional retention
+- **WHEN:** State museums and public universities hold Nazi-era or wartime-confiscated collections subject to post-war bailment agreements
+- **WHY:** Refusing a later return demand decades afterward (such as the 2008 refusal over 40+ Herzog Collection pieces) converts a wartime confiscation dispute into an actionable post-war breach-of-bailment claim that exposes state museums to foreign federal litigation and FRCP 12(b)(1) jurisdictional battles.
+- **PROOF:** De Csepel v. Republic of Hungary, Civil Action No. 10-1261 (ESH) (D.D.C. Dec. 12, 2014) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-085` — museum_eminent_domain_valuation (`PRIMARY`)
+- **DON'T:** DO NOT appraise or settle dedicated museum buildings in eminent domain proceedings using ordinary commercial fair-market-value comparables
+- **WHEN:** Condemning or defending against condemnation of purpose-adapted museum premises housing specialized collections such as armor, paintings, or ship models
+- **WHY:** Because museum structures lack a normal commercial market, courts restrict fair-market-value appraisal to the underlying land and classify the museum buildings as "special use" improvements compensable on replacement or reproduction cost less depreciation.
+- **PROOF:** City of Chicago v. George F. Harding Collection, 70 Ill. App. 2d 254, 217 N.E.2d 381 (Ill. App. Ct. 1966) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-086` — incoming_loan_receipt_drafting (`PRIMARY`)
+- **DON'T:** NEVER draft incoming museum loan receipts with open-ended duration clauses such as "for a term of One Year, or more, when they may be withdrawn upon presentation of this receipt"
+- **WHEN:** Accepting historical artifacts or family heirlooms onto long-term museum display without fixed term limits, scheduled renewals, or explicit termination notice triggers
+- **WHY:** Indefinite withdrawal-on-presentation wording leaves the accrual point of a written-contract claim ambiguous over multi-decade loans (e.g., 1934 to 1977), inviting trial courts to bar descendants' replevin suits under the statute of limitations and forcing costly appellate litigation.
+- **PROOF:** Houser v. Ohio Historical Society (Ohio Ct. App. Aug. 16, 1977) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-087` — museum_construction_surety_default (`PRIMARY`)
+- **DON'T:** NEVER decline performance-bond takeover of unfinished museum "punch list" work when a contractor defaults at 99% completion assuming delay will discharge the bond
+- **WHEN:** Serving as surety or administering closeout on a state art museum construction contract where 99% of work is paid and the contractor defaults on remaining punch-list items
+- **WHY:** Allowing the owner to hire a replacement contractor and sue years later (8 years after the 1981 default) does not automatically trigger statute of limitations, statute of repose, laches, or discharge defenses, leaving the surety liable on summary judgment for the full unpaid contractor judgment ($373,603.18) plus interest.
+- **PROOF:** State Ex Rel. State Art Museum Building Commission v. Travelers Indemnity Co., 432 S.E.2d 419 (N.C. Ct. App. 1993) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-088` — indefinite_loan_adverse_possession (`PRIMARY`)
+- **DON'T:** NEVER treat a display artifact or vehicle received on an "indefinite extended loan" as acquired by the museum through oral promises, "color of title," or adverse possession
+- **WHEN:** Exhibiting a loaned item for decades (e.g., a 1908 Delaunay Belleville displayed since 1957 from a 1956 loan) while formal title remains in the deceased lender's name
+- **WHY:** Where initial possession is permissive under an indefinite extended loan and the evidence fails to establish a completed gift, asserting an unperfected oral promise or "color of title" fails to bar the lender's estate in detinue under a 5-year statute of limitations, as the Supreme Court of Virginia reversed in Gwin.
+- **PROOF:** Gwin v. Graves, 334 S.E.2d 294 (Va. 1985) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-089` — holocaust_era_provenance_vetting (`PRIMARY`)
+- **DON'T:** NEVER accession or purchase artworks sold in 1938-1939 by German-Jewish owners to European art dealers without contemporaneously documenting voluntary, uncoerced transfer
+- **WHEN:** Evaluating acquisitions or auditing museum collections containing European works transferred out of German-Jewish ownership immediately prior to World War II
+- **WHY:** Even continuous public museum ownership for nearly 70 years (1939 to 2006 for Gauguin's Street Scene in Tahiti) does not foreclose heir ownership claims or prevent federal declaratory-judgment title litigation when the 1938 sale occurred under Nazi persecution conditions.
+- **PROOF:** Toledo Museum of Art v. Ullin, 477 F. Supp. 2d 802 (N.D. Ohio 2006) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-090` — restitution_limitations_waiver (`PRIMARY`)
+- **DON'T:** NEVER make ambiguous pre-suit representations or procedural concessions in a museum title dispute that expose the institution to a statute-of-limitations waiver claim
+- **WHEN:** Initiating or defending a federal declaratory judgment action under 28 U.S.C. §§ 2201-2202 over contested historical ownership of a museum work
+- **WHY:** Opposing claimants will invoke declaratory-judgment framing to argue exemption from laches and state personal-property conversion limitations (such as Ohio's four-year bar) while simultaneously arguing that any ambiguous museum posture waived the limitations defense.
+- **PROOF:** Toledo Museum of Art v. Ullin, 477 F. Supp. 2d 802 (N.D. Ohio 2006) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-091` — entity_dissolution_bequest_continuity (`PRIMARY`)
+- **DON'T:** NEVER dissolve or fold an affiliated museum corporate sub-entity into a parent museum foundation without updating donor registries and estate-planning notices
+- **WHEN:** Restructuring a museum-operated school or auxiliary corporation (e.g., dissolving De Young Museum Art School while operating under Fine Arts Museums Foundation)
+- **WHY:** Testators executing subsequent wills naming the dissolved corporate entity trigger residuary-beneficiary claims of a lapsed gift, risking adverse probate summary judgment unless an appellate court reverses on latent ambiguity.
+- **PROOF:** Fine Arts Museums v. First Nat., 633 So. 2d 1179 (Fla. Dist. Ct. App. 1994) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-092` — parkland_lease_expansion_approval (`PRIMARY`)
+- **DON'T:** DO NOT accept a restricted collection bequest conditioned on constructing a new museum wing on leased public parkland before clearing municipal board approval requirements
+- **WHEN:** Building a privately financed addition (such as the Robert Lehman Wing for a $100M collection) under legacy park-lease language covering "buildings erected or to be erected"
+- **WHY:** Even 100% private construction funding and broad 19th-century statutory/lease footprints (1876 enabling act and 1878 Central Park lease) do not insulate the project from litigation forcing adjudication of whether municipal Board of Estimate authorization is mandatory.
+- **PROOF:** Tuck v. Heckscher (N.Y. Nov. 18, 1971) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-093` — unclaimed_loan_vesting_statutes (`PRIMARY`)
+- **DON'T:** NEVER draft or rely on state museum unclaimed-loan title-vesting statutes without reconciling them against the state's Unclaimed Property Act and special-legislation bans
+- **WHEN:** Enacting or invoking legislation (like Nebraska LB 1276) allowing museums, historical societies, libraries, or zoos to claim title to old loans or undocumented holdings after notice
+- **WHY:** Allowing custodian museums to vest ownership in themselves after statutory notice periods conflicts with general Unclaimed Property Acts (Neb. Rev. Stat. §§ 69-1301 to 69-1329) requiring remittance to the State Treasurer for perpetual true-owner reclamation, inviting constitutional challenges as an unlawful special-class exemption.
+- **PROOF:** Nebraska Attorney General Opinion No. (1996) on LB 1276, Museum Property Act (Mar. 11, 1996) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-094` — deaccessioning_conditional_gifts (`PRIMARY`)
+- **DON'T:** NEVER petition to sell even a minor fraction of a conditionally gifted museum or university collection to cover maintenance costs when the gift instrument bars sales and mandates unified display.
+- **WHEN:** When stewarding donated collections subject to perpetual no-sale and single-collection display covenants (such as Fisk University's 101-piece Stieglitz/O'Keeffe gift), even 50 years after the gift.
+- **WHY:** Attempting to sell even two valuable works violates the express charitable gift restrictions and triggers intervention by the donor's successor foundation and the state Attorney General seeking total reversion of the entire collection.
+- **PROOF:** Georgia O'Keeffe Foundation (Museum) v. Fisk University (Tenn. Ct. App., No. M2008-00723-COA-R3-CV, 2009-07-14; 101-piece Stieglitz/O'Keeffe collection worth $60M+) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-095` — charitable_gift_litigation (`PRIMARY`)
+- **DON'T:** DO NOT seek judicial modification of museum gift restrictions via an ex parte declaratory judgment action without notifying the donor's estate successors and the state Attorney General.
+- **WHEN:** When asking a chancery or probate court for relief from charitable gift covenants on restricted institutional art collections due to unaffordable upkeep.
+- **WHY:** Filing ex parte fails to insulate the institution from challenge because donor-estate successors (e.g., the Georgia O'Keeffe Museum) and the state Attorney General can intervene post-filing and counter-claim for complete forfeiture of the gifted collection.
+- **PROOF:** Georgia O'Keeffe Foundation (Museum) v. Fisk University (Tenn. Ct. App., No. M2008-00723-COA-R3-CV, 2009-07-14; ex parte chancery action No. 05-2994 III) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-096` — museum_personnel_privacy (`PRIMARY`)
+- **DON'T:** NEVER investigate alleged misconduct by a federal or Smithsonian museum employee—such as a registrar—by collecting third-party information and disclosing charges before discussing them directly with the employee.
+- **WHEN:** When supervisors at a federal or Smithsonian museum (e.g., the Hirshhorn Museum and Sculpture Garden) initiate an employment misconduct inquiry governed by the Privacy Act, 5 U.S.C. § 552a(e)(2).
+- **WHY:** Bypassing direct initial discussion with the subject and disclosing unvetted misconduct allegations inside and outside the museum violates 5 U.S.C. § 552a(e)(2) collection obligations, exposing the museum to emotional-trauma and reputational-damage claims that survive a motion to dismiss.
+- **PROOF:** Dong v. Smithsonian Institution, 878 F.Supp. 244 (D.D.C. 1995), Civ. A. No. 94-628 (GK) (Museum Registration Specialist at Hirshhorn Museum) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-097` — exhibition_consignment_liability (`PRIMARY`)
+- **DON'T:** DO NOT take artist-owned works on consignment for temporary cultural exhibitions at non-gallery institutions (e.g., zoos or civic venues) under standard sales-consignment terms without addressing statutory art-dealer strict liability.
+- **WHEN:** When a non-gallery institution accepts artwork into custody for exhibit preparation under state art-consignment statutes (such as Ohio R.C. 1339.71–1339.78).
+- **WHY:** Even where an appellate court reverses summary judgment on statutory 'art dealer' classification for further fact-finding, ambiguous consignment custody invites trial-level strict liability for physical damage ($78,000) plus statutory attorney-fee awards ($52,000) and protracted remand litigation.
+- **PROOF:** Eboigbe v. Zoological Soc. of Cincinnati (Ohio Ct. App., 1994-07-06; wood sculpture Fulani Mother and Child damaged prior to Month in Africa exhibit) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-098` — exhibition_loan_insurance (`PRIMARY`)
+- **DON'T:** DO NOT rely on an exhibition consignment agreement's sales price figure to establish either a binding statutory damages value or a mandatory insurance-coverage floor without an explicit, separate insurance covenant.
+- **WHEN:** When an artist or lender consigns a work (e.g., listed at $350,000) to an exhibiting institution under a state art-consignment statute like Ohio R.C. 1339.72.
+- **WHY:** Courts will reject both statutory-value and breach-of-insurance claims if the consignment text does not unambiguously lock in the stated value under the statute or impose an express duty to insure for $350,000, capping recovery at post-damage proven value ($78,000 here).
+- **PROOF:** Eboigbe v. Zoological Soc. of Cincinnati (Ohio Ct. App., 1994-07-06; rejection of $350,000 value under R.C. 1339.72 and $350,000 insurance claim) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-099` — exhibition_consignment_damages (`PRIMARY`)
+- **DON'T:** DO NOT execute an exhibition-and-sale consignment agreement that omits an explicit clause barring commission deductions from casualty, loss, or physical-damage recoveries.
+- **WHEN:** When artwork placed on exhibition consignment with a percentage sales commission (here, 25%) is physically damaged in the exhibitor's custody prior to any sale.
+- **WHY:** A bench court calculating actual damages for a damaged consigned artwork can deduct the contractual sales commission (reducing the award by 25%) from the work's assessed value even though no sale ever occurred.
+- **PROOF:** Eboigbe v. Zoological Soc. of Cincinnati (Ohio Ct. App., 1994-07-06; trial court reduction of actual damages by 25% consignment commission) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-100` — museum_acquisition_brokerage (`PRIMARY`)
+- **DON'T:** DO NOT terminate an art intermediary after they have initiated negotiations with a museum curator and then consummate the sale directly with that museum assuming termination extinguishes commission liability.
+- **WHEN:** When a private art seller engages an intermediary who pitches a work to a museum curator (e.g., at the Metropolitan Museum of Art) and the seller terminates the intermediary a month before closing directly with that museum.
+- **WHY:** Under procuring-cause brokerage law (Gross v. Tillinghast, 35 R.I. 298), if the intermediary's efforts or negotiations effectively brought about the sale or produced a willing museum buyer on satisfactory terms, a custom 15% commission claim survives direct consummation.
+- **PROOF:** Berry v. French (R.I. Super. Ct., 1925-07-01; $13,000 portrait sale to Metropolitan Museum of Art after interview with curator Bryson Burroughs, citing Gross v. Tillinghast, 35 R.I. 298) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-101` — loan_documentation_provenance (`PRIMARY`)
+- **DON'T:** NEVER lend gallery-owned or institution-owned artworks to an artist or borrower for exhibition display and private storage under an oral 'return upon request' arrangement.
+- **WHEN:** When a gallery or museum permits a living artist (such as Donald Judd) to store borrowed works in a private residence between museum exhibitions.
+- **WHY:** Without written loan contracts, inventory receipts, and documented title records, the borrower's death leaves the estate executor bound by fiduciary duty to demand documented proof of ownership—blocking informal recovery of the twelve works years later.
+- **PROOF:** In Re Estate of Judd, 8 S.W.3d 436 (Tex. App.—El Paso 1999, reh'g overruled 2000-01-26; Locksley/Shea Gallery oral storage loan of 12 Donald Judd works) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-102` — interstate_loan_jurisdiction (`PRIMARY`)
+- **DON'T:** DO NOT permit an exhibition borrower storing loaned artworks to relocate the pieces across state lines without prior written authorization and an explicit forum-selection clause.
+- **WHEN:** When loaned artworks stored in one state (e.g., New York for exhibition display) are moved without the lender's knowledge to another state (Texas) where the borrower subsequently dies.
+- **WHY:** Unauthorized interstate transport traps the out-of-state owner (a Minnesota gallery here) in foreign probate declaratory-judgment litigation in the destination state, forcing costly appellate proceedings just to obtain dismissal for lack of personal jurisdiction.
+- **PROOF:** In Re Estate of Judd, 8 S.W.3d 436 (Tex. App.—El Paso 1999, reh'g overruled 2000-01-26; unauthorized movement of works from New York to Texas) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ARCHIVE-103` — estate_collection_fiduciary (`PRIMARY`)
+- **DON'T:** NEVER release artworks held in a deceased artist's or collector's estate solely on post-mortem demand letters claiming an oral loan without obtaining documented proof of title.
+- **WHEN:** When an estate executor receives a third-party gallery or museum demand (e.g., three years after death) seeking return of works found in the decedent's possession.
+- **WHY:** Surrendering estate-possessed artworks without documented proof of the claimant's ownership violates the executor's fiduciary duty to verify asset title before dispersing estate property, exposing the estate to wrongful-distribution liability.
+- **PROOF:** In Re Estate of Judd, 8 S.W.3d 436 (Tex. App.—El Paso 1999, reh'g overruled 2000-01-26; executor Flavin Judd's August 13, 1997 fiduciary demand response) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `ARCHIVE-001` — archaeological_documentation (`ENCYC`)
 - **DON'T:** DO NOT conflate archaeological provenience with provenance or omit three-dimensional findspot coordinates during excavation
@@ -281,7 +401,7 @@
 - **WHY:** Without documented provenance comparable to a legal chain of custody, the institution cannot establish moral or legal validity of title against looted-art restitution claims
 - **PROOF:** Proactive museum provenance registers for art transferred in Nazi-controlled Europe before/during WWII, illegally exported African art, and looted antiquities from Iraq and Syria ([source](https://en.wikipedia.org/wiki/Provenance))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (35)
 
 ### `ARCHIVE-042` — oais_repository_certification (`PRIMARY`)
 - **DON'T:** DO NOT treat top-down OAIS reference-model conformance certification as sufficient proof of long-term digital accessibility.
@@ -372,6 +492,36 @@
 - **WHEN:** Operating a decentralized peer-to-peer digital preservation system such as LOCKSS when exposed to potentially colluding peers.
 - **WHY:** Malign peers can conspire at the application layer to waste loyal peers' resources; without dedicated application-level attrition defenses, adversaries can impair peers more effectively through application-level resource exhaustion than through simple network-level denial of service.
 - **PROOF:** Attrition Defenses for a Peer-to-Peer Digital Preservation System (LOCKSS): abstract identifies application-level attrition attacks in which malign peers conspire to waste loyal peers' resources. ([source](http://arxiv.org/abs/cs/0405111v2))
+
+### `ARCHIVE-079` — museum_video_attribution (`PRIMARY`)
+- **DON'T:** NEVER use open-ended VLM generation without structured catalogue grounding for conservative museum-video attribution.
+- **WHEN:** Attributing uncatalogued in-gallery museum audiovisual archives under strict, abstention-aware evidence policies.
+- **WHY:** Without structured catalogue retrieval grounding, VideoLLaMA2 and Qwen2-VL fail conservative evidence thresholds completely, producing 0% attribution coverage across tested configurations.
+- **PROOF:** Catalogue-Grounded Multimodal Attribution for Museum Video under Resource and Regulatory Constraints: open-ended generation with VideoLLaMA2 and Qwen2-VL across four configurations yielded 0% coverage under conservative conditions on 18 in-gallery videos. ([source](http://arxiv.org/abs/2603.11147v4))
+
+### `ARCHIVE-080` — museum_catalogue_verification (`PRIMARY`)
+- **DON'T:** DO NOT ingest closed-set visual catalogue retrieval matches into museum archives without a verifier-gated abstention step.
+- **WHEN:** Matching in-gallery museum video clips against an institutional artwork catalogue where misattribution degrades archival metadata.
+- **WHY:** Unverified closed-set retrieval forces 100% coverage at the cost of accuracy, capping accepted title-artist correctness at 62% on 18 in-gallery videos, whereas verifier-gated hybrid abstention raises accepted correctness to 78% (at 50% coverage) by deferring ambiguous clips to curatorial review.
+- **PROOF:** Catalogue-Grounded Multimodal Attribution for Museum Video under Resource and Regulatory Constraints: closed-set retrieval reached 100% coverage with 62% accepted title-artist correctness, while verifier-gated hybrid mode achieved 78% accepted correctness at 50% coverage. ([source](http://arxiv.org/abs/2603.11147v4))
+
+### `ARCHIVE-081` — archival_film_restoration (`PRIMARY`)
+- **DON'T:** NEVER restore historical archival film using implicit video networks driven solely by pixel reconstruction losses.
+- **WHEN:** Restoring digitized archival motion pictures suffering compound degradations (scratches, dust, blur, noise, flicker, photometric aging) without clean ground-truth reference footage.
+- **WHY:** Implicit restoration networks reconstruct frames blind to damage location and severity, causing temporal inconsistency and poorly suppressed structured film artifacts; propagating a soft defect mask to condition temporal fusion and restoration is required for consistent artifact removal.
+- **PROOF:** DART: A Degradation-Aware Recurrent Transformer for Archival Film Restoration: explicit soft defect mask propagation guiding temporal fusion outperformed implicit reconstruction-only architectures on real archival benchmarks without clean reference videos. ([source](http://arxiv.org/abs/2607.21219v3))
+
+### `ARCHIVE-082` — archival_image_restoration (`PRIMARY`)
+- **DON'T:** DO NOT apply deep unfolding restoration networks with fixed or predefined degradation assumptions to locally damaged multi-degradation archival imagery.
+- **WHEN:** Restoring degraded visual assets exhibiting simultaneous unknown degradation types alongside localized structural damage.
+- **WHY:** Fixed degradation priors prevent iterative unfolding models from adapting to compound degradations and reconstructing missing local structure, degrading both degradation suppression and structural detail recovery compared to degradation-conditioned mapping paired with hierarchical visual priors.
+- **PROOF:** DVANet: Degradation-aware Visual-prior Alignment Network for Image Restoration: deep unfolding methods relying on fixed or predefined degradation info underperform on unified restoration of complex degradations and locally damaged content compared to degradation-conditioned mapping with DINOv3 visual priors. ([source](http://arxiv.org/abs/2606.19097v1))
+
+### `ARCHIVE-083` — museum_web_accessibility (`PRIMARY`)
+- **DON'T:** NEVER sign off on museum website disabled-access compliance after testing only in mainstream desktop web browsers.
+- **WHEN:** Building, auditing, or deploying public museum websites and online collection interfaces subject to accessibility requirements.
+- **WHY:** Testing exclusively on mainstream browsers leaves museum interfaces unverified against specialist assistive browsers and formal accessibility/validation standards, leaving online collections inaccessible to disabled visitors even when physical gallery access is legally compliant.
+- **PROOF:** Disabled Access for Museum Websites: survey of museum websites found most test HCI only with major browsers rather than specialist browsers or accessibility and validation standards, leaving online disabled access unmet despite physical access compliance. ([source](http://arxiv.org/abs/cs/0308005v2))
 
 ### `ARCHIVE-025` — antiquities_acquisition (`ENCYC`)
 - **DON'T:** NEVER acquire unexcavated carvings, busts, or masks attributed to poorly documented cultures based solely on textual allusions or market demand.

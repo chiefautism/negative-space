@@ -1,9 +1,9 @@
-# Corporate Accounting & Tax Audits (`71` constraints)
+# Corporate Accounting & Tax Audits (`94` constraints)
 
 > WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
 
 ### `ACCT-040` — opex_to_capex_reclassification_fraud (`PRIMARY`)
 - **DON'T:** NEVER reclassify recurring operating costs that have historically been expensed as capital expenditures to disguise declining operating performance across fiscal quarters.
@@ -196,6 +196,144 @@
 - **WHEN:** Reviewing recurring revenue or expense cutoff exceptions that passed materiality thresholds in earlier quarters or fiscal years.
 - **WHY:** An accounting policy error that stays below quantitative materiality at lower volume or steady growth silently compounds; as lease volume or mid-month billing timing shifts, the exact same unfixed policy breaches materiality and forces a formal Item 4.02 non-reliance restatement.
 - **PROOF:** Viemed Healthcare, Inc. (VMD, CIK 0001729149, SEC Form 8-K filed 2020-03-03) noted that its improper full-month billing recognition for mid-month leases caused immaterial errors across Q1-Q3 2018, FY 2018, and Q1 2019 before escalating into a material Item 4.02 restatement for Q2 and Q3 2019. ([source](https://www.sec.gov/Archives/edgar/data/1729149/000172914920000002/form8-kq42019earningsrelea.htm))
+
+### `ACCT-072` — court_of_claims_fraud_forfeiture (`PRIMARY`)
+- **DON'T:** NEVER file a divisible § 6672 payroll tax refund suit in the U.S. Court of Federal Claims if the taxpayer took fraudulent steps to obstruct IRS collection.
+- **WHEN:** When a responsible person pays a nominal divisible portion of a § 6672 payroll tax assessment and sues for a refund in the Court of Federal Claims.
+- **WHY:** Initiating a partial-payment refund suit invites a government counterclaim for the entire unpaid trust fund liability ($1,492,978.20 in Farkas) and triggers 28 U.S.C. § 2514, which forfeits the taxpayer's claim upon proof of fraudulent obstruction of IRS collection while leaving them liable on the counterclaim.
+- **PROOF:** Farkas v. United States (Court of Federal Claims, 2003-07-01): plaintiff paid $101.29 toward Q4 1992/1994 payroll taxes, the United States counterclaimed for $1,492,978.20, and the court held his claim forfeited under 28 U.S.C. § 2514 for fraudulently preventing IRS collection. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-073` — divisible_payroll_tax_refund_procedure (`PRIMARY`)
+- **DON'T:** DO NOT pay only a single quarter's one-employee trust fund tax when suing for a § 6672 refund covering multiple delinquent quarters, or assume a partial payment shields the rest from counterclaim.
+- **WHEN:** When contesting a multi-quarter 26 U.S.C. § 6672 trust fund assessment in the U.S. Court of Federal Claims under the divisible-tax partial-payment rule.
+- **WHY:** Employment trust fund taxes are divisible per quarter and per employee, requiring payment of one employee's withheld tax for each contested quarter (all four quarters of 2009 in Noffke), and filing the refund complaint immediately triggers a government counterclaim for the entire unpaid assessment balance.
+- **PROOF:** Noffke v. United States, No. 14-106T (Court of Federal Claims, 2016-12-13): Mark V. Noffke paid the trust fund portion for one employee for each of Q1, Q2, Q3, and Q4 2009 for BOOMj.com, Inc. to sue for refund, triggering a government counterclaim for all unpaid portions. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-074` — sole_proprietorship_employee_6672 (`PRIMARY`)
+- **DON'T:** NEVER assume a salaried employee or spouse in an unincorporated sole proprietorship is immune from personal 26 U.S.C. § 6672 trust fund tax assessments.
+- **WHEN:** When a sole proprietorship fails to remit withheld payroll taxes, lacks funds to pay the IRS, and a salaried employee-spouse has business involvement while knowing other creditors are paid.
+- **WHY:** Once neither the sole proprietorship nor the sole proprietor can pay delinquent payroll taxes, the IRS examines other personnel's operational involvement and can personally assess an employee under § 6672 ($70,242.92 in Keohan) if they knew trust fund taxes were owed while other creditors were paid ahead of the IRS.
+- **PROOF:** Keohan v. United States, 138 F. Supp. 2d 62 (D. Mass. 2001-03-19): IRS assessed Diane M. Keohan $70,242.92 under 26 U.S.C. § 6672 for Q4 1992 and 1993 taxes of her husband Timothy Keohan's sole proprietorship, Keohan Masonry, where she was a salaried employee who knew taxes were owed and other creditors were being paid. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-075` — trust_account_segregation_of_duties (`PRIMARY`)
+- **DON'T:** DO NOT let the same office manager who handles trust-account bank deposits receive or respond to bank NSF notices and regulatory audit inquiries.
+- **WHEN:** When a fiduciary or professional practice operates a client trust account and delegates routine banking deposits and incoming mail intake to an office manager.
+- **WHY:** If a dishonored trust-account check ($1,000 NSF in Campbell) triggers mandatory bank reporting to oversight counsel, an office manager controlling both deposits and regulatory mail can intercept investigation notices and file unauthorized replies blaming late deposits, concealing shortfalls and resulting in a definite suspension for the principal.
+- **PROOF:** In the Matter of Shawn M. Campbell, Opinion No. 28061 (Supreme Court of South Carolina, 2021-09-22): after a $1,000 NSF check in respondent's trust account, the office manager intercepted ODC investigation letters and sent unauthorized responses without respondent's knowledge, leading to a four-month definite suspension. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-076` — tax_litigation_6103_discovery (`PRIMARY`)
+- **DON'T:** DO NOT rely on civil discovery motions in a § 6672 refund suit to compel production of a co-responsible individual's personal federal tax transcripts.
+- **WHEN:** When a § 6672 plaintiff attempts to prove that payments or a settlement by a third-party co-responsible officer should reduce the plaintiff's own penalty liability.
+- **WHY:** Third-party federal tax transcripts are protected return information under 26 U.S.C. § 6103; under 26 U.S.C. § 6103(e)(9), the government satisfies disclosure by providing the corporate entity's transcripts and stating the co-responsible party's collection/liability status, causing motions to compel—even for in camera review—to be denied.
+- **PROOF:** Jenkins v. United States (Court of Federal Claims, 2009-12-14): court denied Timothy L. Jenkins's motion to compel Gary Puckrein's federal tax transcripts under 26 U.S.C. § 6103 after the government produced DDI's corporate transcripts and a § 6103(e)(9) disclosure. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-077` — trust_fund_co_officer_oic (`PRIMARY`)
+- **DON'T:** NEVER assume a co-responsible officer's IRS Offer in Compromise reducing that officer's § 6672 liability to zero eliminates or reduces your own § 6672 assessment.
+- **WHEN:** When multiple corporate officers are assessed under 26 U.S.C. § 6672 for the same unpaid corporate payroll taxes and one officer settles via an Offer in Compromise.
+- **WHY:** An Offer in Compromise that reduces one co-responsible officer's personal § 6672 liability to zero does not extinguish the underlying unpaid corporate withholding tax or bar the IRS from pursuing and levying another responsible officer for the full unpaid trust fund penalty.
+- **PROOF:** Jenkins v. United States (Court of Federal Claims, 2009-12-14): although co-officer Gary Puckrein entered an offer in compromise reducing his § 6672 liability for Dialogue Diaspora, Inc. to zero, the IRS collected the § 6672 penalty against Timothy L. Jenkins by levy. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-078` — trust_fund_reckless_disregard_willfulness (`PRIMARY`)
+- **DON'T:** DO NOT treat lack of actual intent to evade taxes as a defense to § 6672 willfulness when a responsible officer ignores obvious risks to withheld FICA remittances.
+- **WHEN:** When a corporate officer responsible for payroll tax compliance oversees a company withholding employee FICA taxes amid signs of non-remittance risk.
+- **WHY:** Under 26 U.S.C. § 6672, willfulness does not require actual knowledge or fraudulent intent; reckless disregard of a known or obvious risk that the company will fail to remit all withheld FICA taxes to the IRS is legally sufficient to uphold personal liability after trial.
+- **PROOF:** Gann v. United States, No. 10-359T (Court of Federal Claims, 2017-03-21): following a post-trial opinion, the court held the IRS properly imposed a personal § 6672 penalty on Scott B. Gann because he recklessly disregarded the possibility that Humanity Capital, Inc. would fail to remit all withheld FICA taxes. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-079` — chapter_11_nondebtor_6672_injunction (`PRIMARY`)
+- **DON'T:** NEVER rely on a corporate Chapter 11 reorganization plan or bankruptcy injunction to bar the IRS from assessing or collecting § 6672 trust fund taxes from a non-debtor officer.
+- **WHEN:** When a debtor corporation owing unpaid withheld payroll taxes files Chapter 11 to halt IRS collection and seeks plan confirmation enjoining IRS action against its non-debtor owner-president.
+- **WHY:** A bankruptcy court lacks subject-matter jurisdiction to enjoin the IRS from assessing and collecting 26 U.S.C. § 6672 trust fund taxes from a non-debtor corporate officer, causing appellate courts to vacate the injunction even when the IRS is the debtor's primary creditor and collection drove the bankruptcy.
+- **PROOF:** United States v. Prescription Home Health Care, Inc., 316 F.3d 542 (5th Cir. 2002-12-30): Fifth Circuit vacated a bankruptcy court injunction affirmed by the district court that had barred the IRS from assessing and collecting ~$250,000 in § 6672 trust fund taxes from non-debtor president and sole owner Edward Z. Pena. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-080` — chapter_7_postpetition_6672_assessment (`PRIMARY`)
+- **DON'T:** NEVER assume filing personal Chapter 7 bankruptcy prevents the IRS from later assessing § 6672 trust fund liabilities for pre-petition or straddling corporate quarters.
+- **WHEN:** When a sole corporate owner and president files personal Chapter 7 bankruptcy while the corporation owes unpaid quarterly payroll withholding taxes.
+- **WHY:** A personal Chapter 7 petition does not bar the IRS from assessing the debtor years post-petition under 26 U.S.C. § 6672 for unpaid corporate trust fund quarters spanning up to the filing date ($355,008.23 assessed nearly three years post-petition in Howard), forcing core adversary litigation under 28 U.S.C. § 157(b)(2)(B).
+- **PROOF:** Howard v. United States (In re Howard), 301 B.R. 456 (Bankr. E.D.N.C. 2003-09-18): Charles R. Howard filed Chapter 7 on June 3, 1999, yet the IRS assessed him $355,008.23 under 26 U.S.C. § 6672 on April 18, 2002 for Howard Roofing Systems, Inc.'s quarters ending June 30, 1998 through June 30, 1999. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-081` — chapter_13_debt_ceiling_6672 (`PRIMARY`)
+- **DON'T:** DO NOT file Chapter 13 personal bankruptcy assuming a disputed § 6672 IRS trust fund claim is excluded from statutory Chapter 13 eligibility debt limits.
+- **WHEN:** When an individual debtor with a large disputed IRS § 6672 assessment files Chapter 13 and objects to the IRS proof of claim.
+- **WHY:** Under 11 U.S.C. § 109(e), an IRS § 6672 responsible-person claim counts toward statutory Chapter 13 debt ceilings regardless of whether it is classified as secured or unsecured; if the debtor's claim objection is overruled, the allowed debt immediately disqualifies the debtor from Chapter 13 relief.
+- **PROOF:** In re Bourque, 153 B.R. 87 (Bankr. D. Mass. 1993-04-12): Janice T. Bourque listed a disputed $364,414.20 IRS claim and the IRS filed a $390,046.41 § 6672 proof of claim for COPYQUIK, INC.; the court noted overruling her objection would render her ineligible for Chapter 13 under 11 U.S.C. § 109(e). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-082` — trust_fund_bankruptcy_discharge (`PRIMARY`)
+- **DON'T:** NEVER rely on personal bankruptcy to discharge federal 26 U.S.C. § 6672 trust-fund penalties arising from unpaid corporate withholding and Social Security taxes.
+- **WHEN:** When a corporate managing officer or sole stockholder is assessed 100% responsible-person penalties for collected-but-unpaid employee payroll taxes.
+- **WHY:** Under Supreme Court and bankruptcy precedent, 26 U.S.C. § 6672 penalties predicated on a willful failure to pay over withheld taxes—rather than a failure initially to collect them—are legally nondischargeable in bankruptcy, leaving the individual personally liable for the full tax evaded.
+- **PROOF:** Osborn v. United States Department of Treasury-Internal Revenue Service (In re Osborn), 4 B.R. 431 (Bankr. W.D. Mo. 1979), citing United States v. Sotelo, 436 U.S. 268 (1978), holding $60,927.26 in § 6672 penalties nondischargeable. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-083` — multi_entity_6672_officer_liability (`PRIMARY`)
+- **DON'T:** NEVER assume corporate limited liability or operating across separate corporate entities shields sole stockholders and managing officers from personal 100% liability for unpaid payroll taxes under 26 U.S.C. § 6672.
+- **WHEN:** When an individual serves as sole stockholder and managing officer of one or more closely held corporations that withhold payroll and Social Security taxes without remitting them.
+- **WHY:** Section 6672 pierces the corporate form directly against any person required to collect, truthfully account for, and pay over corporate withholding and Social Security taxes, imposing a personal penalty equal to 100% of the total tax evaded across all controlled entities.
+- **PROOF:** Osborn v. United States Department of Treasury-Internal Revenue Service (In re Osborn), 4 B.R. 431 (Bankr. W.D. Mo. 1979), entering a $60,927.26 judgment against managing officer/sole stockholder Lary M. Osborn for taxes of Lamplighter Electric, Inc. and H & O Enterprises, Inc. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-084` — frivolous_trust_wage_deduction (`PRIMARY`)
+- **DON'T:** NEVER file an estates-and-trusts return claiming an individual wage earner is a Social Security "constructive trust" and deducting all W-2 wages, interest, and dividends as fiduciary fees.
+- **WHEN:** When preparing federal and state income tax returns for an individual whose wages and W-2 withholdings were issued in their personal name.
+- **WHY:** Attempting to zero out personal taxable income by characterizing the taxpayer as a Social Security Act constructive trust and deducting earned income as fiduciary fees is rejected as a frivolous tax-avoidance scheme, triggering full income restatement, statutory interest, and frivolous-return penalties.
+- **PROOF:** Bond v. Commissioner of Revenue, 691 N.W.2d 831 (Minn. 2005), affirming summary judgment against taxpayer who deducted $49,499 in Honeywell W-2 wages, interest, and dividends as fiduciary fees, assessing $2,816.53 in tax, $373.95 interest, and a $500 frivolous-return penalty. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-085` — automated_refund_audit_reversal (`PRIMARY`)
+- **DON'T:** DO NOT treat an initial state or federal tax refund payout of 100% of payroll withholdings as agency approval or audit clearance of an aggressive zero-income filing position.
+- **WHEN:** When a revenue department initially issues a requested withholding refund on a return reporting $0.00 taxable income based on an unconventional federal filing.
+- **WHY:** Taxing authorities frequently disburse initial withholding refunds before substantive audit review; subsequent audit correction reverses the refund, recalculates taxable income from third-party W-2 and dividend records, and adds statutory interest plus frivolous-return penalties.
+- **PROOF:** Bond v. Commissioner of Revenue, 691 N.W.2d 831 (Minn. 2005), where Minnesota Department of Revenue initially refunded $2,304.53 in Honeywell payroll withholdings before auditing the return and issuing a $3,690.48 assessment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-086` — irs_overpayment_setoff_partnership_941 (`PRIMARY`)
+- **DON'T:** NEVER project or promise a cash payout of personal income tax overpayments—including Tax Court adjustments, Trustee remittances, or 26 U.S.C. § 6611 interest—while unresolved partnership Form 941 payroll tax debts exist.
+- **WHEN:** When a partner or debtor accumulates personal income tax overpayments across multiple tax years or bankruptcy trustee payments while a partnership owes unpaid Form 941 withholding and Social Security taxes.
+- **WHY:** Even after Tax Court litigation establishes an income tax overpayment with statutory interest under 26 U.S.C. § 6611, the IRS is entitled to set off that entire overpayment against any other tax liabilities of the taxpayer, including unpaid Form 941 payroll taxes owed by their partnership.
+- **PROOF:** In re Horton, 95 B.R. 436 (Bankr. N.D. Tex. 1989), holding that the debtor's $25,517.89 income tax overpayment plus § 6611 interest was subject to IRS setoff for other liabilities including Form 941 taxes of the American Mail Service partnership. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-087` — chapter13_open_tax_determination (`PRIMARY`)
+- **DON'T:** DO NOT assume Chapter 13 plan confirmation caps or extinguishes IRS claims for personal income or partnership Form 941 payroll taxes when the confirmation order leaves the IRS liability amount open.
+- **WHEN:** When confirming a Chapter 13 bankruptcy plan prior to final resolution of IRS proofs of claim or pending Tax Court disputes.
+- **WHY:** Leaving the IRS liability open at plan confirmation preserves full post-confirmation adjudication under 11 U.S.C. § 505, allowing the IRS to establish partnership Form 941 withholding and Social Security liabilities and absorb subsequent trustee and tax-return overpayments via setoff.
+- **PROOF:** In re Horton, 95 B.R. 436 (Bankr. N.D. Tex. 1989), where the 1985 confirmed Chapter 13 plan left IRS liability open, resulting in a 1988 § 505 hearing over both income tax overpayments and American Mail Service Form 941 withholding/Social Security liabilities. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-088` — state_sales_withholding_bankruptcy_bar (`PRIMARY`)
+- **DON'T:** NEVER advise a corporate officer, majority shareholder, or director that state corporate sales, use, or payroll withholding tax liabilities are dischargeable in personal bankruptcy.
+- **WHEN:** When an individual officer who controlled corporate funds files personal bankruptcy after a state revenue department assesses unpaid corporate sales and withholding taxes against them personally.
+- **WHY:** Appellate courts hold that statutory responsible-officer liabilities for unremitted state sales and employee withholding taxes survive personal bankruptcy as nondischargeable tax obligations, overturning trial-level discharge rulings and increasing judgment amounts to match amended complaints.
+- **PROOF:** State, Indiana Department of Revenue v. Hogo, Inc. (Ind. Ct. App. Feb. 28, 1990), reversing a trial court's bankruptcy-discharge ruling against Hogo, Inc. president/majority stockholder Jerry Horn under Ind. Code §§ 6-2.5-9-8 and 6-3-4-8(f) and increasing judgment from $9,093.41 to $10,956.84. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-089` — unprotested_state_assessment_direct_suit (`PRIMARY`)
+- **DON'T:** DO NOT ignore a state revenue notice of assessment for corporate sales or withholding taxes on the assumption that the state must sue the corporation first or cannot pursue officers directly.
+- **WHEN:** When a state taxing authority issues a notice of assessment for unpaid corporate withholding and sales taxes to both the corporation and its managing officer.
+- **WHY:** If neither the corporation nor the officer protests or pays the assessment, the state can file separate collection lawsuits directly against the individual officer (without naming the corporation in the withholding suit) and obtain personal liability even over claimed disputes about fund control.
+- **PROOF:** State, Indiana Department of Revenue v. Hogo, Inc. (Ind. Ct. App. Feb. 28, 1990), where neither Hogo, Inc. nor president Jerry Horn protested the 1979 assessment, enabling direct Grant Circuit Court suits against the Horns without joining Hogo, Inc. and resulting in personal liability. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-090` — prebankruptcy_bank_sweep_sales_tax_trap (`PRIMARY`)
+- **DON'T:** NEVER transfer all remaining corporate assets to a secured bank creditor immediately prior to filing personal Chapter 7 in expectation of avoiding responsible-officer state sales tax liability.
+- **WHEN:** When sole shareholders and officers of a distressed retail corporation liquidate or surrender business assets to a lender before seeking personal bankruptcy relief.
+- **WHY:** Under state responsible-officer statutes such as Cal. Rev. & Tax. Code § 6829, surrendering corporate assets and ceasing operations triggers personal assessment against sole shareholders/officers for unpaid corporate sales taxes, which remains nondischargeable in a concurrent Chapter 7 filing.
+- **PROOF:** George v. California State Board of Equalization (In re George), 95 B.R. 718 (B.A.P. 9th Cir. 1989), where debtors transferred all Edgemark, Inc. assets to Feather River State Bank in March 1985 and filed Chapter 7 on May 29, 1985, receiving a same-day $10,935.28 personal § 6829 assessment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-091` — responsible_officer_sales_tax_excise_classification (`PRIMARY`)
+- **DON'T:** NEVER schedule a state responsible-officer corporate sales tax assessment as a dischargeable general unsecured debt in Chapter 7 without accounting for 11 U.S.C. § 507(a)(7)(E) excise-tax priority.
+- **WHEN:** When preparing Chapter 7 bankruptcy schedules or adversary dischargeability complaints for officers personally assessed for a corporation's unpaid retail sales taxes.
+- **WHY:** Even though the liability is imposed derivatively on officers under a state responsible-officer statute rather than directly on the retail sale, bankruptcy appellate courts classify it as an "excise tax" under 11 U.S.C. § 507(a)(7)(E), making it nondischargeable under 11 U.S.C. § 523(a)(1)(A).
+- **PROOF:** George v. California State Board of Equalization (In re George), 95 B.R. 718 (B.A.P. 9th Cir. 1989), affirming summary judgment that a $10,935.28 Cal. Rev. & Tax. Code § 6829 responsible-officer liability was an "excise tax" under § 507(a)(7)(E) and nondischargeable under § 523(a)(1)(A). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-092` — cba_trust_fund_withholding_exposure (`PRIMARY`)
+- **DON'T:** NEVER disburse worker stipends or program payments from a union or multi-employer collective-bargaining trust fund without income tax withholding on the belief that trust status exempts the payer.
+- **WHEN:** When an industry joint board or educational trust fund created under a collective bargaining agreement makes direct cash payments to covered workers.
+- **WHY:** The IRS can assess the trust fund directly for multi-year unwithheld income taxes, statutory interest, and failure-to-withhold penalties across every recipient payment, leaving the fund liable for the full uncollected tax burden.
+- **PROOF:** In re Educational Fund of the Electrical Industry v. United States, 426 F.2d 1053 (2d Cir. 1970), upholding $168,338.53 (less $45.76) in assessed withholding taxes, interest, and penalties for 1958–1961 against a Local 3 IBEW/employer joint educational trust fund. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-093` — withholding_refund_per_recipient_proof_burden (`PRIMARY`)
+- **DON'T:** DO NOT litigate a refund claim for assessed payroll withholding taxes, interest, and penalties unless you can prove for each individual recipient that the payee reported the payment and paid the income tax due.
+- **WHEN:** When a payer or trust fund seeks recovery in district court of previously paid IRS assessments for unwithheld income taxes on worker disbursements.
+- **WHY:** Courts reject aggregate refund theories once withholding was required; relief from the withholding tax assessment is strictly limited on a recipient-by-recipient basis to the exact tax attributable to payments affirmatively proven at trial to have been self-reported and paid by the payee.
+- **PROOF:** In re Educational Fund of the Electrical Industry v. United States, 426 F.2d 1053 (2d Cir. 1970), affirming dismissal of a $168,338.53 refund suit except for $45.76 attributable to a single $140 payment proven at trial to have been reported and paid by that one individual. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ACCT-094` — payroll_nonpayment_felony_7202_exposure (`PRIMARY`)
+- **DON'T:** NEVER treat unpaid federal income tax withholdings and FICA contributions as a purely civil 26 U.S.C. § 6672 penalty risk when corporate principals coordinate to withhold remittances from the IRS.
+- **WHEN:** When business owners or officers fail to pay over withheld employee income taxes and FICA contributions while impeding IRS collection or misreporting personal taxes.
+- **WHY:** Willful failure to pay over withholding taxes and FICA contributions exposes principals to federal felony prosecution under 26 U.S.C. § 7202 and conspiracy to defraud the United States under 18 U.S.C. § 371 (alongside 26 U.S.C. § 7201 evasion), resulting in multi-year federal incarceration.
+- **PROOF:** United States v. Evangelista, 122 F.3d 112 (2d Cir. 1997), affirming 18 U.S.C. § 371 and 26 U.S.C. § 7202 convictions (plus § 7201 for Sr.) with sentences of 51 months prison for Louis Evangelista, Sr. and 46 months prison for Claude Evangelista. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `ACCT-001` — audit_cutoff_forensics (`ENCYC`)
 - **DON'T:** DO NOT rely on point-in-time published balance-sheet snapshots to verify deleveraging without auditing post-publication cash borrowings and repurchases of recently "sold" assets.

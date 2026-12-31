@@ -1,4 +1,4 @@
-# Intelligence, OSINT & Counterintel (`84` constraints)
+# Intelligence, OSINT & Counterintel (`109` constraints)
 
 > Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
@@ -359,7 +359,7 @@
 - **WHY:** Observable external events expose likely message semantics; correlating traffic bursts with operational context supplies known-plaintext cribs that compromise the underlying encryption system.
 - **PROOF:** In historical cryptanalysis, traffic analysis paired with specific operational context enables analysts to make an inspired guess establishing a short "crib" that seeds a known-plaintext attack against encrypted communications. ([source](https://en.wikipedia.org/wiki/Traffic_analysis))
 
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `INTEL-046` — osint_query_suggestion_forensics (`PRIMARY`)
 - **DON'T:** DO NOT audit person-related search query suggestions using standard full-text bias metrics that ignore brief user perception.
@@ -415,6 +415,150 @@
 - **WHY:** Unprivileged power consumption traces on mobile devices leak operational and environmental state, enabling practical power side-channel attacks that estimate user geo-locations without querying privileged GPS or location APIs.
 - **PROOF:** A Study on Power Side Channels on Mobile Devices (arXiv:1512.07972v1) ([source](http://arxiv.org/abs/1512.07972v1))
 
+### `INTEL-085` — p2p_torrent_deanonymization (`PRIMARY`)
+- **DON'T:** NEVER assume BitTorrent downloads of benign or sensitive e-books remain unattributable or isolated from high-risk peer activity.
+- **WHEN:** When participating in public BitTorrent swarms indexed on sites like The Pirate Bay or announcing to public UDP trackers.
+- **WHY:** Public torrent index data and UDP tracker responses expose client IP addresses that OSINT pipelines enrich with geolocation, anonymization status, and child exploitation material (CEM) flags, allowing peer-clustering and cross-swarm co-download network analysis to link seemingly benign downloads to suspicious user profiles even when some privacy tools are used.
+- **PROOF:** Breadcrumbs in the Digital Forest: Tracing Criminals through Torrent Metadata with OSINT (2026) collected >60,000 unique IPs across 206 torrents from The Pirate Bay and UDP trackers and exposed co-download peer clusters via a sensitive e-book case study. ([source](http://arxiv.org/abs/2601.01492v1))
+
+### `INTEL-086` — p2p_osint_single_swarm_blindspot (`PRIMARY`)
+- **DON'T:** DO NOT evaluate raw BitTorrent tracker IP hits from a single torrent without cross-swarm co-download clustering and anonymization-status enrichment.
+- **WHEN:** During P2P OSINT investigations profiling suspicious downloaders across noisy public torrent tracker datasets.
+- **WHY:** Raw single-torrent IP logs cannot distinguish masked VPN or privacy-tool endpoints from direct residential peers or reveal behavioral patterns; omitting multi-step enrichment (geolocation, anonymization status, external risk flags) and cross-torrent peer-clustering misses the co-download structure that separates incidental traffic from targeted behavioral profiles.
+- **PROOF:** Breadcrumbs in the Digital Forest: Tracing Criminals through Torrent Metadata with OSINT (2026) demonstrated that a five-step OSINT pipeline over 206 torrents (>60,000 unique IPs) was required to extract peer-clustering and privacy-tool signals from noisy tracker metadata. ([source](http://arxiv.org/abs/2601.01492v1))
+
+### `INTEL-087` — ip_geolocation_ipv4_router_penalty (`PRIMARY`)
+- **DON'T:** NEVER apply a commercial IP geolocation provider's headline IPv4 accuracy score to IPv4 router infrastructure addresses.
+- **WHEN:** When geolocating intermediate network hops, traceroute targets, or IPv4 router interfaces during infrastructure mapping or OSINT attribution.
+- **WHY:** Geoprovider consistency degrades sharply and unevenly on IPv4 router subsets compared to general endpoints; in six months of RIPE Atlas latency checks, MaxMind's consistency on IPv4 router addresses fell 10.7 percentage points below its general-case performance (versus a 1.6 percentage-point drop for IPinfo), producing false geographic attribution on core routing hops.
+- **PROOF:** RIPE Atlas Measurements and Geolocation Providers: A Longitudinal Consistency Evaluation (2026) found MaxMind consistency dropped 10.7 percentage points on IPv4 router addresses while IPinfo dropped only 1.6 percentage points. ([source](http://arxiv.org/abs/2610.27318v1))
+
+### `INTEL-088` — ip_geolocation_ipv6_router_inversion (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate IPv4 router-versus-endpoint geolocation error patterns or provider rankings to IPv6 address attribution.
+- **WHEN:** When geolocating IPv6 targets or selecting a geolocation database for dual-stack OSINT and fraud-detection pipelines.
+- **WHY:** Provider consistency diverges much more widely on IPv6 (IPinfo leads the next-best provider, DB-IP, by 11.5 percentage points on IPv6 versus 5.4 percentage points on IPv4), and the router degradation pattern completely inverts—all evaluated geoproviders geolocate IPv6 routers more consistently than IPv6 non-router addresses.
+- **PROOF:** RIPE Atlas Measurements and Geolocation Providers: A Longitudinal Consistency Evaluation (2026) measured an 11.5 percentage-point IPv6 lead for IPinfo over DB-IP (vs. 5.4 pp on IPv4) and observed IPv6 routers geolocated more consistently than non-routers across all providers. ([source](http://arxiv.org/abs/2610.27318v1))
+
+### `INTEL-089` — geolocation_longitudinal_target_bias (`PRIMARY`)
+- **DON'T:** NEVER interpret daily fluctuations in unstratified longitudinal geolocation validation metrics as genuine provider database updates or regressions.
+- **WHEN:** When auditing or comparing IP geolocation providers over time using opportunistic active-measurement probes like RIPE Atlas.
+- **WHY:** Across six months of RIPE Atlas latency measurements, actual provider consistency remained largely stable over time; apparent day-to-day swings in consistency scores were predominantly caused by daily changes in the mix of measured target IPs (such as router vs. non-router ratios), confounding unstratified quality comparisons.
+- **PROOF:** RIPE Atlas Measurements and Geolocation Providers: A Longitudinal Consistency Evaluation (2026) showed over six months of data that longitudinal consistency fluctuations largely tracked daily changes in the RIPE Atlas target mix rather than underlying provider instability. ([source](http://arxiv.org/abs/2610.27318v1))
+
+### `INTEL-090` — vuln_triage_fuzzer_severity (`PRIMARY`)
+- **DON'T:** NEVER deprioritize or ignore fuzzer-exposed kernel bugs as unexploitable solely because the initial crash report shows a low-risk impact.
+- **WHEN:** When triaging continuous-fuzzing Linux kernel bug feeds (such as syzbot) for vulnerability intelligence, patch prioritization, or threat modeling.
+- **WHY:** Continuous fuzzers emit proof-of-concept reproducers without automated exploitability escalation analysis, masking underlying memory-corruption primitives; failing to analyze deeper impacts delays patches and downstream propagation on bugs that actually permit control-flow hijack or arbitrary memory write.
+- **PROOF:** SyzScope: Revealing High-Risk Security Impacts of Fuzzer-Exposed Bugs in Linux kernel (2021) analyzed over 1,000 seemingly low-risk syzbot bugs and uncovered high-risk impacts (control-flow hijack and arbitrary memory write) in 183 of them (>15%), including bugs without patches. ([source](http://arxiv.org/abs/2111.06002v1))
+
+### `INTEL-091` — crypto_payment_refund_hijack (`PRIMARY`)
+- **DON'T:** NEVER deploy or rely on standard BIP70 Bitcoin Payment Protocol flows without explicit cryptographic authentication of the customer refund address.
+- **WHEN:** When processing Bitcoin merchant payments or auditing wallet and payment-processor implementations built on the BIP70 standard.
+- **WHY:** Standard BIP70 omits authentication and secrecy guarantees for the refund address field inside payment requests, allowing an adversary to substitute an attacker-controlled refund address without giving the merchant publicly verifiable evidence of the legitimate payee, enabling refund-redirection attacks.
+- **PROOF:** Formal Modelling and Security Analysis of Bitcoin's Payment Protocol (2021) formally verified that BIP70 violates refund address authentication and secrecy security goals, confirming vulnerability to refund attacks. ([source](http://arxiv.org/abs/2103.08436v1))
+
+### `INTEL-092` — voip_audit_social_engineering_blindspot (`PRIMARY`)
+- **DON'T:** DO NOT rely on a single VoIP security framework or IT audit standard to certify voice infrastructure against real-world compromise.
+- **WHEN:** When conducting counterintelligence audits, security assessments, or threat modeling for enterprise VoIP deployments.
+- **WHY:** Comparative evaluation of proposed VoIP security frameworks and auditing standards demonstrates two structural blind spots: no individual framework covers all categories of VoIP security requirements, and none accounts for social engineering attacks despite social engineering being a primary vector against voice systems.
+- **PROOF:** Audit Analysis Models, Security Frameworks and Their Relevance for VoIP (2017) evaluated existing VoIP audit models and frameworks and found zero frameworks addressing social engineering and none covering all VoIP security requirement categories. ([source](http://arxiv.org/abs/1704.02440v1))
+
+### `INTEL-093` — key_derivation_single_factor_limit (`PRIMARY`)
+- **DON'T:** NEVER rely solely on password-based key derivation functions (PBKDFs) for client-side data encryption when MFA tokens are available, nor bind rigid multi-factor KDFs without threshold recovery.
+- **WHEN:** When designing client-side cryptographic storage or zero-knowledge key management for users with TOTP, HOTP, or hardware authentication tokens.
+- **WHY:** Standard PBKDFs exclude second-factor entropy from the derived key—leaving exfiltrated ciphertexts bounded only by password strength despite MFA login checks—while naive multi-factor key binding without threshold reconstitution permanently locks users out of client-side keys if any single authentication factor is lost.
+- **PROOF:** Multi-Factor Key Derivation Function (MFKDF) for Fast, Flexible, Secure, & Practical Key Management (2022) demonstrated that incorporating TOTP/HOTP/hardware tokens plus threshold MFKDF recovery delivers exponential security gains over PBKDFs with under 12 ms browser overhead. ([source](http://arxiv.org/abs/2208.05586v3))
+
+### `INTEL-094` — mpc_colocation_tee_isolation (`PRIMARY`)
+- **DON'T:** NEVER colocate actively-secure multi-party computation (MPC) parties inside a single datacenter for horizontal throughput without hardware TEE isolation.
+- **WHEN:** When scaling privacy-preserving analytics (such as DualEx 2PC) over billions of personal mobility, financial, or health records.
+- **WHY:** Non-colocated MPC degrades horizontally at population scale (billions of daily records), yet moving MPC parties onto shared datacenter infrastructure without Trusted Execution Environments (TEEs) and server-aided isolation breaks the non-collusion separation between parties and weakens the active-security threat model.
+- **PROOF:** CoVault: Secure, Scalable Analytics of Personal Data (2022) showed that combining server-aided MPC with TEEs was required to colocate DualEx 2PC parties in one datacenter without weakening security while scaling to 80M people (~11.85B records/day). ([source](http://arxiv.org/abs/2208.03784v4))
+
+### `INTEL-096` — composable_leakage_bounds (`PRIMARY`)
+- **DON'T:** NEVER apply an additive composition rule uniformly across both sequential and parallel side-channel leakage steps in interactive protocols
+- **WHEN:** Bounding distinguishing advantage across multi-step interactive cryptographic systems with transcript and physical leakage traces
+- **WHY:** Sequential morphism defects accumulate additively along composed continuations, whereas parallel composition obeys a product-TV bound; conflating the two composition laws misstates the total distinguishing advantage across transcripts and side-channel traces
+- **PROOF:** Observer-Quotient Security: Composable Leakage Bounds for Hidden State Continuations — real/ideal emulation theorem establishes additive sequential morphism defects versus a product-TV bound for parallel defects ([source](http://arxiv.org/abs/2607.03610v1))
+
+### `INTEL-097` — adaptive_side_channel_observers (`PRIMARY`)
+- **DON'T:** DO NOT claim composable observer-quotient security against adaptive observers using only non-adaptive emulation bounds without an explicit wrapper construction
+- **WHEN:** Evaluating interactive protocols with session identifiers, adaptive schedulers, and oracle forwarding under nonuniform environments
+- **WHY:** An adaptive observer can select subsequent leakage probes or scheduling choices conditioned on prior transcript and side-channel observations, bypassing static-observer simulator guarantees unless an explicit wrapper absorbs adaptive choice
+- **PROOF:** Observer-Quotient Security: Composable Leakage Bounds for Hidden State Continuations — proves adaptive observer choice must be absorbed by an explicit wrapper construction in observer-indexed experiments ([source](http://arxiv.org/abs/2607.03610v1))
+
+### `INTEL-098` — side_channel_refinement_floors (`PRIMARY`)
+- **DON'T:** NEVER assume finite-state side-channel refinement drives distinguishing advantage to zero without bounding the residual floor and per-step approximation defects
+- **WHEN:** Auditing timing, cache, power, EM, or profiled side-channel leakage on finite-state or LTI implementations via sensor or quotient refinement
+- **WHY:** Even when dissipativity or PL-type contraction reduces observer distinguishability, five per-step kernel/post-processing/simulator defects and an irreducible ISS residual floor rho_T(E Z_T) keep distinguishing advantage strictly nonzero
+- **PROOF:** Observer-Quotient Security: Composable Leakage Bounds for Hidden State Continuations — advantage bound explicitly retains delta_obs,t, delta_K,t, delta_post,t, delta_sim,t, eta_t, and residual floor rho_T(E Z_T) ([source](http://arxiv.org/abs/2607.03610v1))
+
+### `INTEL-099` — hidden_state_observability_kernels (`PRIMARY`)
+- **DON'T:** DO NOT model IND-CPA or deterministic encryption security purely at the abstract transcript layer when physical or profiled continuations are observable
+- **WHEN:** Deploying cryptographic primitives in environments where adversaries observe timing, cache, power, EM traces, or deterministic ciphertext entropy ledgers
+- **WHY:** Hidden implementation continuations behave as observability kernels over internal state; neglecting quotient refinement of sensor traces and entropy ledgers leaks secret state outside the ideal transcript functionality
+- **PROOF:** Observer-Quotient Security: Composable Leakage Bounds for Hidden State Continuations — instantiates observer-quotient bounds on IND-CPA timing leakage, deterministic encryption entropy ledgers, and LTI observability kernels ([source](http://arxiv.org/abs/2607.03610v1))
+
+### `INTEL-100` — llm_agent_planning_isolation (`PRIMARY`)
+- **DON'T:** NEVER interleave LLM planning phases with runtime outputs or inputs from untrusted third-party apps when formulating execution steps
+- **WHEN:** Building LLM-integrated app orchestrators that invoke third-party tools or apps to answer user queries in adversarial environments
+- **WHY:** Interleaving planning with untrusted app outputs lets indirect prompt injections or malicious app responses poison subsequent planner decisions, violating planning integrity before execution barriers can intervene
+- **PROOF:** ACE: A Security Architecture for LLM-Integrated App Systems — demonstrates planning-integrity attacks against interleaved architectures and decouples trusted abstract planning from concrete app mapping ([source](http://arxiv.org/abs/2504.20984v3))
+
+### `INTEL-101` — llm_app_isolation_bypass (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on per-app execution sandboxes like IsolateGPT without static information-flow verification over a structured abstract plan
+- **WHEN:** Hardening tool-using LLM systems against malicious apps and indirect prompt injection benchmarks such as InjecAgent and Agent Security Bench
+- **WHY:** Per-app isolation alone fails to constrain cross-step control and data dependencies; without static verification of user-specified information-flow policies on a structured plan generated from trusted data, malicious apps still cause availability breakdowns and integrity failures
+- **PROOF:** ACE: A Security Architecture for LLM-Integrated App Systems — breaks IsolateGPT with new planning-integrity, execution-integrity, and availability attacks mitigated only by ACE static plan verification ([source](http://arxiv.org/abs/2504.20984v3))
+
+### `INTEL-102` — agent_runtime_capability_barriers (`PRIMARY`)
+- **DON'T:** NEVER invoke concrete third-party apps at runtime without enforcing data and capability barriers pinned to a pre-verified abstract plan
+- **WHEN:** Mapping a trusted abstract LLM execution plan onto installed concrete apps that hold differing data access and side-effect privileges
+- **WHY:** Without runtime data and capability barriers tied to the verified abstract plan, a compromised or malicious concrete app can escalate capabilities or exfiltrate private context passed across app boundaries during execution
+- **PROOF:** ACE: A Security Architecture for LLM-Integrated App Systems — ACE enforces runtime data and capability barriers between apps to keep execution faithful to the trusted abstract plan ([source](http://arxiv.org/abs/2504.20984v3))
+
+### `INTEL-103` — smc_secure_sum_topology (`PRIMARY`)
+- **DON'T:** NEVER execute multi-party secure sum computation with unsegmented inputs and a fixed party neighbor order across protocol rounds
+- **WHEN:** Computing aggregate sums over private inputs across multiple semi-honest participants in ring or neighbor-passing SMC protocols
+- **WHY:** Passing unsegmented private inputs through a static neighbor arrangement lets semi-honest neighboring parties correlate intermediate sums across rounds and infer another participant's private data value
+- **PROOF:** Changing Neighbors k Secure Sum Protocol for Secure Multi Party Computation — requires breaking each input into segments and changing neighbor arrangement every round for zero leakage against semi-honest parties ([source](http://arxiv.org/abs/1002.2409v1))
+
+### `INTEL-104` — device_independent_non_iid_devices (`PRIMARY`)
+- **DON'T:** DO NOT assume untrusted quantum devices are independent and identically distributed (i.i.d.) or unentangled across runs in device-independent protocols
+- **WHEN:** Designing device-independent oblivious transfer or bit commitment over MiniQCrypt with trusted classical computation and untrusted quantum hardware
+- **WHY:** Untrusted quantum devices can maintain arbitrary cross-round entanglement and execute coordinated joint measurements, invalidating i.i.d.-dependent security proofs unless selector-aware non-i.i.d. repetition bounds (such as Kundu and Tan 2023) and trusted classical post-processing are enforced
+- **PROOF:** Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — models untrusted quantum devices sharing arbitrary entanglement and performing joint measurements without i.i.d. assumptions ([source](http://arxiv.org/abs/2610.01421v3))
+
+### `INTEL-105` — quantum_device_window_isolation (`PRIMARY`)
+- **DON'T:** NEVER reuse a single-use quantum device window or exceed three single-use device windows across preprocessing and one-bit device-independent oblivious transfer
+- **WHEN:** Instantiating simulation-based device-independent OT tolerating constant-rate honest faults and adaptive bidirectional quantum leakage
+- **WHY:** Reusing device windows or stretching execution across additional windows lets entangled untrusted devices correlate measurements across calls and breaks the sequential simulator construction over the Theta(ell + log^2 lambda) coordinate budget
+- **PROOF:** Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — limits one complete 1-bit OT to Theta(ell + log^2 lambda) coordinates across at most three single-use device windows including preprocessing ([source](http://arxiv.org/abs/2610.01421v3))
+
+### `INTEL-106` — quantum_leakage_budget_accounting (`PRIMARY`)
+- **DON'T:** NEVER budget the leakage parameter ell independently per device window instead of sharing one total leakage budget across preprocessing and execution windows
+- **WHEN:** Parameterizing device-independent OT for security parameter lambda under adaptive bidirectional quantum leakage between laboratories
+- **WHY:** Allocating ell separately per window multiplies cumulative bidirectional leakage across preprocessing and protocol windows beyond what the Theta(ell + log^2 lambda) coordinate error-correction and Fourier bounds can absorb
+- **PROOF:** Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — explicitly specifies that the prescribed total leakage budget ell is shared across all device windows including preprocessing ([source](http://arxiv.org/abs/2610.01421v3))
+
+### `INTEL-107` — di_ot_sender_security_components (`PRIMARY`)
+- **DON'T:** DO NOT omit global audits, code-based choice masking, field-symbol error correction, or short selectors in leakage-resilient device-independent OT
+- **WHEN:** Constructing post-quantum MiniQCrypt device-independent OT resilient to constant-rate honest faults and bidirectional inter-lab quantum leakage
+- **WHY:** Dropping any of these four components invalidates the global Fourier analysis and selector-aware Magic Square repetition bound, allowing leaked correlations or unmasked choices to break sender security or completeness
+- **PROOF:** Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — sender security relies on combining short selectors, code-based choice masking, global audit, and field-symbol error correction via global Fourier analysis ([source](http://arxiv.org/abs/2610.01421v3))
+
+### `INTEL-108` — di_mpc_composition_boundaries (`PRIMARY`)
+- **DON'T:** NEVER assume MiniQCrypt OT-compiled device-independent MPC provides adaptive-corruption security, abort-free delivery, or unbounded-call composition
+- **WHEN:** Compiling general multi-party classical functionalities from device-independent oblivious transfer in the MiniQCrypt model
+- **WHY:** The compiler guarantees security with abort only for a fixed number of parties under static corruption of proper subsets, and fails whenever a dynamically reached OT call violates the device window or shared leakage budget constraints
+- **PROOF:** Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — completeness yields DI secure computation with abort for a fixed party count against static corruption of a proper subset only while each reached OT satisfies device and budget conditions ([source](http://arxiv.org/abs/2610.01421v3))
+
+### `INTEL-109` — leakage_invariant_commitment_extraction (`PRIMARY`)
+- **DON'T:** DO NOT implement a device-independent bit-commitment extractor that modifies quantum device execution or alters physical leakage traces
+- **WHEN:** Proving simulation-based security for device-independent bit commitment and coin tossing with abort under bidirectional quantum leakage
+- **WHY:** Any extractor that perturbs quantum device execution changes the adaptive bidirectional leakage distribution seen by the adversary, breaking simulator indistinguishability; extraction must act purely by shifting a classical code coset
+- **PROOF:** Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — commitment extractor shifts a classical code coset while leaving device execution and its leakage unchanged ([source](http://arxiv.org/abs/2610.01421v3))
+
 ### `INTEL-028` — counterintelligence_mole_hunt (`ENCYC`)
 - **DON'T:** NEVER assume classified strategic weapons R&D or allied intelligence services are secure against deep penetration without sustained SIGINT monitoring.
 - **WHEN:** Protecting foundational defense R&D (e.g., nuclear weapons programs) and senior diplomatic/intelligence corps where ideological or covert foreign networks bypass standard physical screening.
@@ -463,7 +607,13 @@
 - **WHY:** Kompromat is routinely outright forged (or selectively obtained from intelligence agencies) and is primarily deployed to exert coercive influence or discredit targets in smear campaigns rather than for financial extortion.
 - **PROOF:** Soviet and post-Soviet "dark PR" / kompromat operational history. ([source](https://en.wikipedia.org/wiki/Kompromat))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (8)
+## Tier B — Behavioral, Cognitive & Social Mechanics (9)
+
+### `INTEL-095` — iot_isp_incentive_deadlock (`PRIMARY`)
+- **DON'T:** DO NOT assume either ISPs or end users will proactively secure consumer IoT devices in network-perimeter or botnet-pivot threat models.
+- **WHEN:** When modeling residential IoT compromise risk, upstream malicious-traffic filtering, or ecosystem-level IoT defense responsibilities.
+- **WHY:** Empirical stakeholder evidence reveals a mutual-inaction deadlock: securing IoT devices is neither users' nor ISPs' operational priority; users wait on government regulation and ISP traffic filtering (even expressing willingness to pay for monitoring), while ISPs lack effective filtering technology, executive buy-in, and customer communication channels.
+- **PROOF:** Internet Service Providers' and Individuals' Attitudes, Barriers, and Incentives to Secure IoT (2022), drawing on 27 Japanese ISPs, 20 interviews, 328 survey respondents, and two government-ISP workshops, confirmed neither ISPs nor individuals prioritize IoT security due to externalized barriers and missing tooling. ([source](http://arxiv.org/abs/2210.02137v1))
 
 ### `INTEL-036` — analytical_presentation (`ENCYC`)
 - **DON'T:** DO NOT render unverified oral informant descriptions as polished computer-generated imagery (CGI) for diplomatic or public persuasion.

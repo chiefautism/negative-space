@@ -1,4 +1,4 @@
-# Metallurgy, Welding & CNC Machining (`62` constraints)
+# Metallurgy, Welding & CNC Machining (`84` constraints)
 
 > Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -143,7 +143,7 @@
 - **WHY:** Moisture during welding introduces atomic (diffusible) hydrogen into the molten and solidifying metal; once absorbed, hydrogen lowers the stress required for cracks to initiate and propagate under cooling residual stress.
 - **PROOF:** Hydrogen-induced cracking (HIC) / hydrogen embrittlement from damp welding consumables. ([source](https://en.wikipedia.org/wiki/Hydrogen_embrittlement))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (56)
 
 ### `METAL-044` — co2_laser_back_reflection_resonator (`PRIMARY`)
 - **DON'T:** NEVER fire a CO2 laser perpendicular to copper or aluminium workpieces without tilting the processing head off-normal.
@@ -258,6 +258,138 @@
 - **WHEN:** Polycrystalline alpha-iron components operating under load-bearing conditions in hydrogen-containing environments where lattice dislocations interact with hydrogen-segregated grain boundaries.
 - **WHY:** Dislocation impingement and emission on a grain boundary locally transform it into an activated, more disordered atomistic structure and introduce a local stress concentration; when hydrogen atoms are segregated to that boundary, this activation greatly facilitates grain-boundary decohesion and leads to premature fracture.
 - **PROOF:** Hydrogen embrittlement controlled by reaction of dislocation with grain boundary in alpha-iron (arXiv 2018-03-01, atomistic modeling of alpha-iron grain boundaries across varying hydrogen concentrations). ([source](http://arxiv.org/abs/1803.00287v2))
+
+### `METAL-063` — stainless_galling_surface_state (`PRIMARY`)
+- **DON'T:** DO NOT run freshly machined, unoxidised 316L stainless steel in unlubricated sliding contact even at 4.2 MPa normal stress expecting low adhesive wear.
+- **WHEN:** 316L stainless steel mating surfaces under ambient sliding contact (ASTM G196 regime) without a pre-formed passive or PWR oxide layer.
+- **WHY:** Without an oxide barrier to reduce surface adhesion, 316L undergoes severe wedge growth and flow, folding multilayered prows ahead of the adhesive junction and tearing deep troughs via successive shear failure—yielding 14% galled area and 780 um Rt roughness at 4.2 MPa instead of 1.2% and 26 um when oxidised.
+- **PROOF:** "The Interaction of Galling and Oxidation in 316L Stainless Steel" (ASTM G196 testing of unoxidised vs. 850 h PWR-oxidised 316L at 4.2 MPa: 14% galled area and Rt = 780 um unoxidised vs. 1.2% and Rt = 26 um oxidised). ([source](http://arxiv.org/abs/1912.05488v1))
+
+### `METAL-064` — stainless_galling_subsurface_damage (`PRIMARY`)
+- **DON'T:** DO NOT assume sliding-induced galling damage on 316L stainless steel stays shallow or preserves a ductile austenitic subsurface microstructure.
+- **WHEN:** 316L stainless steel components undergoing wedge-flow galling under normal stresses from 4.2 MPa upward in either unoxidised or oxidised states.
+- **WHY:** Wedge-flow galling imposes intense subsurface shear directly beneath the contact interface, generating a heavily sheared nanocrystalline tribologically affected zone (TAZ) in which austenite transforms into brittle strain-induced martensite alongside successive trough shear failure.
+- **PROOF:** "The Interaction of Galling and Oxidation in 316L Stainless Steel" (characterization of ASTM G196 316L galling scars showing a nanocrystalline tribologically affected zone with strain-induced martensite beneath sheared multilayered prows). ([source](http://arxiv.org/abs/1912.05488v1))
+
+### `METAL-065` — dissimilar_metal_weld_pwht (`PRIMARY`)
+- **DON'T:** DO NOT apply post-weld heat treatment (PWHT) to a 2.25Cr-1Mo / Alloy 82 dissimilar metal weld assuming fusion-boundary chemistry and hardness remain unchanged.
+- **WHEN:** Narrow-gap gas tungsten arc welds (NG-GTAW) joining 2.25Cr-1Mo low-alloy steel pipes to stainless steel using nickel-based Alloy 82 filler during thermal PWHT.
+- **WHY:** Differences in matrix phase and alloy chemistry between 2.25Cr-1Mo steel and Alloy 82 create a large chemical potential gradient for carbon; because carbon is mobile at PWHT temperatures, it migrates across the fusion boundary and drives steep gradients in composition, hardness, and microstructure at the fusion line.
+- **PROOF:** "Microstructural evolution of a low-alloy steel / nickel superalloy dissimilar metal weld during post-weld heat treatment" (NG-GTAW 2.25Cr-1Mo to Alloy 82 fusion-line composition, hardness, and microstructure gradient measurements as-welded vs. post-PWHT). ([source](http://arxiv.org/abs/1911.12223v1))
+
+### `METAL-066` — austenitic_weld_tgciscc (`PRIMARY`)
+- **DON'T:** DO NOT rely on grain boundary character engineering (controlling GB type) to prevent or arrest transgranular chloride-induced stress corrosion cracking in arc-welded 304L.
+- **WHEN:** Arc-welded 304L austenitic stainless steel exposed to chloride-induced stress corrosion cracking environments under sustained mechanical stress.
+- **WHY:** Measurements across >300 grains show grain boundary type plays no significant role in TGCISCC behavior or susceptibility; cracks propagate both hard-to-soft (mechanically) and soft-to-hard, arresting at soft-to-hard boundaries only when mechanical stress, crystallographic orientation, and crack-tip corrosion are all insufficient.
+- **PROOF:** "Crystallographic effects on transgranular chloride-induced stress corrosion crack propagation of arc welded austenitic stainless steel" (EBSD and FEA across >300 grains along TGCISCC crack paths in arc-welded 304L). ([source](http://arxiv.org/abs/2204.14238v1))
+
+### `METAL-067` — cold_worked_stainless_sensitization (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate unstrained sensitization curves or assume degree of sensitization (DOS) varies monotonically with strain or temperature in AISI 304.
+- **WHEN:** AISI 304 austenitic stainless steel subjected to uniaxial tensile pre-strain (forming, stretching, or cold work) before thermal sensitization exposure.
+- **WHY:** Uniaxial tensile strain produces Deformation-Induced Martensite (DIM), which competes with conventional sensitization mechanisms and transforms into tempered martensite (alpha + Fe3C) at elevated temperatures—causing non-monotonous reversals between rapid sensitization and desensitization.
+- **PROOF:** "Understanding the Effect of Uniaxial Tensile Strain on the Early Stages of Sensitization in AISI 304 Austenitic Stainless Steel" (DL-EPR, XRD, and SEM study revealing non-monotonous DOS variation via DIM transformation to alpha + Fe3C). ([source](http://arxiv.org/abs/1403.1754v1))
+
+### `METAL-068` — dissimilar_alloy_ded_cracking (`PRIMARY`)
+- **DON'T:** DO NOT directly fusion-weld or DED-grade SS316L stainless steel into Cu-bearing Monel400 without inserting a Ni-enriched intermediate transition layer.
+- **WHEN:** Directed energy deposition (DED) or fusion joining of Fe-alloy SS316L directly to Cu-containing Monel400 alloys.
+- **WHY:** Severe Cu microsegregation during solidification leaves an interdendritic Cu-rich liquid film at the end of solidification that cannot support thermal contraction stresses and causes hot cracking; grading Ni concentration (such as 55/45 wt% SS316L/Ni) eliminates this terminal cracking path.
+- **PROOF:** "Circumventing cracking in grading 316L stainless steel to Monel400 through compositional modifications" (DED multi-layer SS316L-Ni-Monel400 trials and crack-free SS316L to 55/45 wt% SS316L/Ni to Monel400 FGM fabrication). ([source](http://arxiv.org/abs/2407.16050v1))
+
+### `METAL-069` — fgm_solidification_cracking_modeling (`PRIMARY`)
+- **DON'T:** DO NOT screen Fe-to-Cu functionally graded weld paths for hot cracking using equilibrium phase diagrams alone without Scheil-type microsegregation modeling.
+- **WHEN:** Designing multi-alloy functionally graded material (FGM) transition paths between Fe-based steels and Cu-containing alloys for DED or fusion processing.
+- **WHY:** Pure equilibrium models ignore non-equilibrium solute partitioning during rapid solidification, missing the interdendritic Cu-rich terminal liquid film responsible for hot cracking; a hybrid Scheil-equilibrium criterion is required to predict crack-free compositional paths.
+- **PROOF:** "Circumventing cracking in grading 316L stainless steel to Monel400 through compositional modifications" (formulation and DED validation of a hybrid Scheil-equilibrium hot cracking criterion for the SS316L-Ni-Monel400 system). ([source](http://arxiv.org/abs/2407.16050v1))
+
+### `METAL-070` — irradiated_stainless_iascc (`PRIMARY`)
+- **DON'T:** DO NOT assess intergranular stress corrosion cracking risk in irradiated 304L solely from macroscopic stress without evaluating GB normal orientation and slip transmission.
+- **WHEN:** Proton- or neutron-irradiated 304L austenitic stainless steel operating under tensile stress in Pressurized Water Reactor (PWR) environments.
+- **WHY:** 3D microstructural reconstruction and crystal-plasticity simulations show IASCC initiates preferentially on grain boundaries whose normals align with the loading axis and that exhibit low Luster-Morris slip transmission parameters—where blocked slip across the boundary concentrates local intergranular stress to trigger cracking.
+- **PROOF:** "A micromechanical analysis of intergranular stress corrosion cracking of an irradiated austenitic stainless steel" (3D serial-sectioning EBSD + FFT crystal plasticity on proton-irradiated 304L tested in PWR water). ([source](http://arxiv.org/abs/2012.10198v1))
+
+### `METAL-071` — stainless_adhesive_wear_threshold (`PRIMARY`)
+- **DON'T:** DO NOT design unlubricated 304L/316L stainless steel valve or sliding interfaces at 50 MPa compressive stress assuming adhesive galling requires near-yield contact loads.
+- **WHEN:** Cobalt-free 304L and 316L stainless steel sliding components (such as PWR valve internals) operating under compressive loads around 50 MPa or higher.
+- **WHY:** Exploiting the 2 wt% Mn difference between 304L and 316L reveals that intense interfacial shear stresses and adhesive metal transfer already activate during galling at compressive stresses as low as 50 MPa, initiating adhesive wear far below bulk yield thresholds.
+- **PROOF:** "Adhesive Transfer operates during Galling" (2 wt% Mn compositional tracing across 304L vs. 316L galling couples demonstrating large shear stresses and adhesive transfer at 50 MPa compressive stress). ([source](http://arxiv.org/abs/2205.14231v2))
+
+### `METAL-072` — explosion_welding_residual_stress (`PRIMARY`)
+- **DON'T:** NEVER deploy explosion-welded Ti/stainless-steel or Nb/stainless-steel transition joints in 2 K cryogenic service as-welded without post-weld thermal tempering.
+- **WHEN:** Bimetallic Ti+SS and Nb+SS transition elements fabricated by explosion welding for 2 K cryogenic and ultra-high-vacuum (4.6e-9 atm-cc/sec) operation.
+- **WHY:** Even when explosion-welded joints pass helium leak checks at 4.6e-9 atm-cc/sec, neutron diffraction shows they retain ~1000 MPa of locked-in residual stress across the Ti, Nb, and stainless steel; thermal tempering is mandatory to relax these internal stresses so the joint becomes serviceable.
+- **PROOF:** "Recent advances in Ti and Nb explosion welding with stainless steel for 2K operating (ILC Program)- To the proceedings of LCWS11" (neutron diffraction measurement of ~1000 MPa residual stress in leak-tight Ti+SS and Nb+SS explosion-welded joints). ([source](http://arxiv.org/abs/1201.3472v1))
+
+### `METAL-073` — hydrogen_assisted_fracture_modeling (`PRIMARY`)
+- **DON'T:** DO NOT model plastic deformation or void-driven fracture in hydrogen-exposed austenitic stainless steel using hydrogen-free critical resolved shear stress parameters.
+- **WHEN:** Austenitic stainless steel crystals or grains undergoing plastic deformation in hydrogen-charging or hydrogen-induced stress corrosion cracking regimes.
+- **WHY:** Hydrogen atoms interact directly with ensembles of moving dislocations via the Hydrogen Enhanced Localised Plasticity (HELP) mechanism, altering critical resolved shear stress and changing the mechanical properties of the material bounding embedded voids, thereby accelerating void growth prior to fracture.
+- **PROOF:** "Modelling hydrogen induced stress corrosion cracking in austenitic stainless steel" (ABAQUS crystal-plasticity UMAT incorporating HELP hydrogen-dislocation interactions validated against void-growth experimental data). ([source](http://arxiv.org/abs/1910.07915v1))
+
+### `METAL-074` — low_background_vessel_welding (`PRIMARY`)
+- **DON'T:** DO NOT weld low-radiation-background stainless steel pressure vessels using standard commercial welding rods instead of screened low-60Co consumables.
+- **WHEN:** Fabricating pressure vessels for deep-underground rare-event (dark matter or neutrinoless double-beta-decay) detectors requiring <= 1 mBq/kg 60Co activity.
+- **WHY:** Standard stainless steel stock and commercial welding consumables contain anthropogenic 60Co radioactivity that overwhelms rare-event detector sensitivity; both the vessel plate (custom or nuclear-grade stainless steel) and matching welding rods must be custom-produced and verified at <= 1 mBq/kg 60Co.
+- **PROOF:** "Low Background Stainless Steel for the Pressure Vessel in the PandaX-II Dark Matter Experiment" (PandaX-II pressure vessel fabrication using custom CISRI/TISCO low-background stainless steel and welding rods at <= 1 mBq/kg 60Co). ([source](http://arxiv.org/abs/1609.07515v1))
+
+### `METAL-075` — laser_machining_nonthermal_melting (`PRIMARY`)
+- **DON'T:** DO NOT model ultrafast laser machining of austenitic stainless steel using only lattice-heating melting criteria or ground-state interatomic potentials.
+- **WHEN:** When irradiating austenitic stainless steel (Fe0.5875Cr0.25Mn0.09Ni0.07C0.0025) on sub-picosecond timescales near ~1.4 eV/atom (Te ~ 10,000 K).
+- **WHY:** Extreme electronic excitation directly alters the interatomic potential, triggering nonthermal lattice collapse on sub-picosecond timescales before electron-phonon coupling transfers heat to the atomic lattice.
+- **PROOF:** "Stainless steel in an electronically excited state" (arXiv:2504.19798v3): hybrid DFTB/transport-MC/Boltzmann modeling identifies nonthermal lattice collapse at Te ~ 10,000 K (~1.4 eV/atom) on sub-picosecond timescales without atomic heating. ([source](http://arxiv.org/abs/2504.19798v3))
+
+### `METAL-076` — ultrafast_thermal_ablation_threshold (`PRIMARY`)
+- **DON'T:** NEVER assume austenitic stainless steel remains solid below the ~1.4 eV/atom nonthermal collapse dose during picosecond-scale laser pulses.
+- **WHEN:** When laser pulse durations reach picosecond timescales in austenitic stainless steel (Fe0.5875Cr0.25Mn0.09Ni0.07C0.0025) at absorbed doses around ~0.45 eV/atom.
+- **WHY:** Electron-phonon coupling transfers energy from excited electrons to the lattice over picosecond timescales, inducing conventional thermal melting at ~0.45 eV/atom—less than one-third the dose required for sub-picosecond nonthermal melting.
+- **PROOF:** "Stainless steel in an electronically excited state" (arXiv:2504.19798v3): thermal melting occurs at ~0.45 eV/atom via electron-phonon coupling on picosecond timescales, versus ~1.4 eV/atom for sub-picosecond nonthermal melting. ([source](http://arxiv.org/abs/2504.19798v3))
+
+### `METAL-077` — excited_electron_thermophysical_properties (`PRIMARY`)
+- **DON'T:** DO NOT use equilibrium or room-temperature constants for electronic heat capacity, thermal conductivity, and electron-phonon coupling in laser-machining simulations of stainless steel.
+- **WHEN:** When simulating intense electronic excitation in austenitic stainless steel where electronic temperature Te rises up to ~25,000 K.
+- **WHY:** Electronic heat capacity, thermal conductivity, and electron-phonon coupling vary strongly with electronic temperature up to Te ~ 25,000 K; holding them constant corrupts energy partitioning between electrons and lattice and mispredicts melting onset.
+- **PROOF:** "Stainless steel in an electronically excited state" (arXiv:2504.19798v3): quantitative mapping up to Te ~ 25,000 K demonstrates strong electron-temperature dependence in electronic heat capacity, thermal conductivity, and electron-phonon coupling. ([source](http://arxiv.org/abs/2504.19798v3))
+
+### `METAL-078` — sliding_contact_martensite_pathway (`PRIMARY`)
+- **DON'T:** NEVER assume hydrostatic compression ahead of a sliding asperity directly promotes alpha'-martensite formation in 316H austenitic stainless steel.
+- **WHEN:** Under localized sliding frictional contact on 316H stainless steel where compressive hydrostatic stress develops ahead of the moving asperity.
+- **WHY:** Hydrostatic compression ahead of the contact suppresses alpha'-martensite nucleation and favors the gamma -> epsilon transformation; alpha' only forms after lateral sliding relieves hydrostatic constraint and introduces shear strain to drive epsilon -> alpha'.
+- **PROOF:** "Spatially resolved in-situ characterisation of competing martensitic transformation pathways during nanoscratch in 316H Stainless Steel" (arXiv:2607.19239v1): in-situ synchrotron X-ray nanodiffraction and FEM show hydrostatic compression retains epsilon-martensite while lateral sliding drives sequential gamma -> epsilon -> alpha'. ([source](http://arxiv.org/abs/2607.19239v1))
+
+### `METAL-079` — unconstrained_pileup_direct_alpha_prime (`PRIMARY`)
+- **DON'T:** DO NOT extrapolate subsurface epsilon-martensite phase retention to raised pile-up material along a sliding wear track in 316H stainless steel.
+- **WHEN:** During sliding wear or scratching of 316H austenitic stainless steel where displaced material piles up unconstrained above the free surface.
+- **WHY:** Unlike constrained subsurface zones that retain epsilon-martensite under persistent hydrostatic pressure, unconstrained pile-up above the surface lacks compressive confinement and transforms directly from gamma-austenite to alpha'-martensite.
+- **PROOF:** "Spatially resolved in-situ characterisation of competing martensitic transformation pathways during nanoscratch in 316H Stainless Steel" (arXiv:2607.19239v1): spatially resolved nanodiffraction maps confirm epsilon-martensite is retained under hydrostatic constraint whereas unconstrained pile-up transforms directly to alpha'. ([source](http://arxiv.org/abs/2607.19239v1))
+
+### `METAL-080` — tribolayer_matrix_dislocation_hardening (`PRIMARY`)
+- **DON'T:** DO NOT treat alpha'-martensite formation inside a 316H stainless steel tribolayer as mechanically decoupled from the surrounding austenite matrix.
+- **WHEN:** When sliding contact or machining-induced shear drives alpha'-martensite formation in 316H austenitic stainless steel tribolayers.
+- **WHY:** Forming alpha'-martensite requires plastic accommodation in the adjacent gamma-austenite, generating elevated dislocation density around alpha' zones and altering local work-hardening and surface mechanical properties relative to the bulk.
+- **PROOF:** "Spatially resolved in-situ characterisation of competing martensitic transformation pathways during nanoscratch in 316H Stainless Steel" (arXiv:2607.19239v1): synchrotron nanodiffractometry reveals elevated dislocation density in gamma-austenite immediately adjacent to alpha'-martensite. ([source](http://arxiv.org/abs/2607.19239v1))
+
+### `METAL-081` — galling_hardfacing_alloy_selection (`PRIMARY`)
+- **DON'T:** NEVER substitute iron-based austenitic alloys for epsilon-martensite-forming cobalt-based hardfacing alloys in severe galling-critical sliding contacts.
+- **WHEN:** When selecting hardfacing or wear-resistant surface alloys for high-load sliding contacts susceptible to adhesive galling.
+- **WHY:** Iron-based austenitic tribolayers undergo sequential gamma -> epsilon -> alpha' or direct alpha' transformation accompanied by plastic dislocation accommodation in adjacent austenite, forfeiting the superior galling resistance provided by stable epsilon-martensite-forming cobalt alloys.
+- **PROOF:** "Spatially resolved in-situ characterisation of competing martensitic transformation pathways during nanoscratch in 316H Stainless Steel" (arXiv:2607.19239v1): competing gamma -> epsilon -> alpha' pathway and matrix plasticity in Fe-based alloys contrast with superior galling resistance of epsilon-forming Co-based hardfacing alloys. ([source](http://arxiv.org/abs/2607.19239v1))
+
+### `METAL-082` — tribolayer_static_macroscale_characterization (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on static post-mortem measurements of macroscale multi-asperity contacts to identify martensitic transformation pathways in austenitic steel tribolayers.
+- **WHEN:** When diagnosing frictional tribolayer phase evolution and galling mechanisms in austenitic stainless steels such as 316H.
+- **WHY:** Macroscale multi-asperity static inspections average over heterogeneous hydrostatic-compression, lateral-shear, and unconstrained pile-up zones, obscuring transient single-asperity states and the sequential gamma -> epsilon -> alpha' transition.
+- **PROOF:** "Spatially resolved in-situ characterisation of competing martensitic transformation pathways during nanoscratch in 316H Stainless Steel" (arXiv:2607.19239v1): transient phase states are shown to be inaccessible to static macroscale multi-asperity measurements, requiring in-situ synchrotron X-ray nanodiffraction. ([source](http://arxiv.org/abs/2607.19239v1))
+
+### `METAL-083` — low_cr_steel_magnetic_thermodynamics (`PRIMARY`)
+- **DON'T:** NEVER omit spin-magnetic contributions when computing mixing energies and chemical potentials for low-Cr Fe-Cr stainless steel alloys.
+- **WHEN:** When modeling chemical balance, microstructure tuning, or corrosion protection in low-Cr Fe-Cr steels alloyed with Al, Ti, V, Mn, Co, Ni, or Mo.
+- **WHY:** In low-Cr Fe-Cr alloys, the solute atom's magnetic moment combined with induced magnetic-moment changes in surrounding host atoms forms the primary physical framework governing mixing energy and chemical potentials; non-magnetic approximations mispredict alloying stability.
+- **PROOF:** "Magnetic origin of chemical balance in alloyed Fe-Cr stainless steels: first-principles and Ising model study" (arXiv:1201.4336v1): ab initio EMTO and Ising spin modeling show solute and induced host magnetic moments dominate mixing energy and chemical potentials in low-Cr Fe-Cr alloys with Al, Ti, V, Mn, Co, Ni, and Mo. ([source](http://arxiv.org/abs/1201.4336v1))
+
+### `METAL-084` — low_cr_steel_isolated_solute_spin (`PRIMARY`)
+- **DON'T:** DO NOT evaluate alloying driving forces in low-Cr Fe-Cr stainless steels from isolated solute magnetic moments while ignoring induced host-atom moment perturbations.
+- **WHEN:** When tuning solute additions (Al, Ti, V, Mn, Co, Ni, Mo) in low-Cr Fe-Cr matrices for phase stability or corrosion-resistance modeling.
+- **WHY:** Chemical potentials and mixing energies depend on the coupled spin framework formed by both the solute moment and the magnetic-moment perturbations it induces in neighboring Fe-Cr host atoms; holding host moments fixed omits a dominant energetic term.
+- **PROOF:** "Magnetic origin of chemical balance in alloyed Fe-Cr stainless steels: first-principles and Ising model study" (arXiv:1201.4336v1): EMTO + Ising calculations establish that solute moments combined with induced host-atom moment changes determine the chemical balance. ([source](http://arxiv.org/abs/1201.4336v1))
 
 ### `METAL-024` — cnc_cutting_parameters (`ENCYC`)
 - **DON'T:** DO NOT run orthogonal or chip-forming cuts with an excessively low spindle speed or excessively high feed rate.

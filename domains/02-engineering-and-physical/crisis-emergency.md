@@ -1,9 +1,9 @@
-# Emergency Response & Crowd Physics (`56` constraints)
+# Emergency Response & Crowd Physics (`144` constraints)
 
 > Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
 
 ### `CRISIS-006` — ev_battery_fire_interim_containment (`PRIMARY`)
 - **DON'T:** Do not park an EV suspected of high-voltage battery cell electrode misalignment indoors or adjacent to buildings prior to completion of the battery assembly replacement.
@@ -16,6 +16,396 @@
 - **WHEN:** Forecasting pre-storm flood impacts or setting elevation safety margins for critical chemical safeguards during extreme rainfall events.
 - **WHY:** Naive rainfall-depth heuristics fail to model broader watershed/drainage accumulation, and capping engineering margins at the 500-year level leaves critical equipment submerged when extreme storms exceed that mark by 30+ inches.
 - **PROOF:** US CSB Arkema Crosby (2017) investigation: Crosby staff estimated that 40 inches of Hurricane Harvey rain would produce only 1 to 2 feet of water on site (level with generator pads), and the facility's design margin stopped at the 500-year flood level, yet Harvey's water rose 30 inches above the 500-year mark. ([source](https://www.youtube.com/watch?v=vp7-WBJ4Vpg))
+
+### `CRISIS-080` — crowd_event_security_staffing (`PRIMARY`)
+- **DON'T:** NEVER promote or operate a high-attendance spectator event without guards and ushers positioned to immediately break up fights.
+- **WHEN:** During crowded indoor sporting or entertainment exhibitions with unsegregated seating and heightened crowd tension.
+- **WHY:** An uncontained altercation involving weapons triggers audible shouts of "fight" that spectators mishear as "fire," causing an uncontrolled crowd rush that shoves patrons off balconies and exposes the promoter (even when the building owner is directed not guilty) to tort liability.
+- **PROOF:** Shayne v. Coliseum Building Corp. (App. Ct. Ill. 1933) — $3,000 verdict against boxing promoter James C. Mullen after a 7th-round weapons altercation triggered a "fight"/"fire" stampede pushing a patron off the balcony. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-081` — venue_crowd_panic_egress (`PRIMARY`)
+- **DON'T:** DO NOT leave elevated balcony or platform seating without crowd-surge barriers and aisle control during high-density public events.
+- **WHEN:** In multi-level assembly halls or arenas where elevated seating overlooks a hard lower floor during live exhibitions.
+- **WHY:** Once panic begins—whether from an actual fire, a weapon sighting, or a misheard shout—a hurrying mass in tight seating rows generates lateral surge forces that push seated patrons directly off unguarded balcony edges onto the floor below.
+- **PROOF:** Shayne v. Coliseum Building Corp. (App. Ct. Ill. 1933) — plaintiff Solomon Shayne was shoved from his balcony chair to the floor below during a Coliseum boxing stampede. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-082` — disaster_personnel_mobilization (`PRIMARY`)
+- **DON'T:** NEVER treat a mandatory hurricane emergency recall order as optional for active fire suppression or apparatus personnel.
+- **WHEN:** When a municipal fire department invokes hurricane activation guidelines requiring designated suppression staff to report at a specified recall hour.
+- **WHY:** Failing to report for scheduled emergency activation degrades apparatus staffing during peak storm readiness and constitutes a sustained civil-service violation prejudicial to efficient department operations, resulting in upheld multi-week suspension.
+- **PROOF:** Bankston v. Department of Fire, 26 So.3d 815 (La. Ct. App. 4th Cir. 2009) — NOFD Fire Apparatus Operator Jason Bankston's discipline for missing the 7:00 p.m. Hurricane Gustav recall under NOFD Hurricane Guidelines Section 4 was affirmed (reduced from 90 to 30 days' suspension). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-083` — fire_apparatus_resource_allocation (`PRIMARY`)
+- **DON'T:** NEVER issue an administrative fire-department directive taking chartered fire companies out of service to offset an exhausted overtime budget without legislative council approval.
+- **WHEN:** When a municipal fire department faces scheduled manpower shortages (e.g., 14 or 18 firefighters short) and depleted overtime accounts ahead of a high-activity holiday weekend.
+- **WHY:** Reducing active engine or ladder companies below statutory city-charter minimums triggers judicial injunctive relief for irreparable harm because fewer companies lengthen response times, escalating fire severity, flashover probability, and civilian and firefighter casualties.
+- **PROOF:** Donnelly v. Griffin (N.Y. Sup. Ct. 1992) — court continued a CPLR 7502(c) temporary restraint blocking Buffalo Fire Commissioner Paul Shanks' May 19, 1992 directive to close up to two companies below Buffalo City Charter § 263 levels (25 engines, 13 ladders). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-084` — hazmat_odor_emergency_entry (`PRIMARY`)
+- **DON'T:** DO NOT dismiss an unexplained sharp ammonia odor in an occupied multi-unit building as a benign plumbing or plugged-vent issue without fire-department inspection.
+- **WHEN:** During early-morning or off-hours tenant reports of a strong, unlocated chemical or ammonia smell inside a multi-tenant apartment building.
+- **WHY:** Unidentified ammonia fumes in enclosed residential structures can indicate active illicit chemical manufacturing or hazardous leaks threatening all building occupants; fire and police responders require immediate warrantless access under the Fourth Amendment emergency exception rather than delaying for a warrant.
+- **PROOF:** State v. Huber, 2011 ND 23, No. 20100209 (N.D. 2011) — landlord suspected a plugged sewer vent from an early-morning ammonia smell and called the Mandan Fire Department, leading to upheld warrantless entry into a controlled-substance manufacturing apartment under the emergency exception. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-085` — evacuation_perimeter_law_enforcement (`PRIMARY`)
+- **DON'T:** NEVER make warrantless arrests near an evacuated toxic-hazard zone solely on generalized anti-looting patrol instructions without individualized probable cause.
+- **WHEN:** During nighttime preventive anti-looting patrols several miles from a hazardous-material derailment after residential evacuation orders have been issued.
+- **WHY:** An evacuation directive and anti-looting patrol mandate do not suspend Fourth Amendment arrest standards; an unlawful warrantless arrest requires suppression of all resulting evidence and forces dismissal of downstream prosecutions for insufficient evidence.
+- **PROOF:** State v. Gilworth, Case No. CRF-74-368 (Okla. Crim. App. 1975) — after a June 12, 1974 toxic-gas train derailment near I-35 in Norman, an 11:30 p.m. anti-looting patrol arrest 3 miles away on Steed Road was ruled unlawful, suppressing evidence and forcing dismissal. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-086` — responder_injury_liability_risk (`PRIMARY`)
+- **DON'T:** DO NOT rely on third-party premises-liability tort recovery to compensate firefighters injured by property hazards encountered while fighting an active fire.
+- **WHEN:** When a firefighter suffers an injurious fall or structural accident on commercial premises while responding to a fire alarm.
+- **WHY:** Under the common-law fireman's rule, professional emergency responders are barred as a matter of law from recovering civil tort damages from property owners for hazards inherent to emergency response, leading appellate courts to overturn even substantial plaintiff jury verdicts.
+- **PROOF:** Hart v. Shastri Narayan Swaroop, Inc. (Md. 2005), quoting Shastri Narayan Swaroop, Inc. v. Hart, 158 Md.App. 63, 854 A.2d 269 (2004) — intermediate appellate court reversed a $454,396.43 jury verdict for injured firefighter Jonathan D. Hart under the fireman's rule. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-087` — ignition_source_enclosure_sealing (`PRIMARY`)
+- **DON'T:** NEVER operate high-heat projection or optical equipment carrying combustible media inside a darkened booth without physical screening against phototactic insects.
+- **WHEN:** When auditorium lights are extinguished and bright projector lamps illuminate an enclosed booth containing combustible film or strip media.
+- **WHY:** Light-attracted hard-shelled insects drawn into the booth can enter the aperture plate, knock moving combustible film off its drive sprocket, and force the film directly against projection heat, consuming hundreds of feet of film in flames within two minutes even with new film and competent operators.
+- **PROOF:** West v. Seigle Theatre (La. Ct. App. 1940) — a hard-shelled bug entered the dark Monroe theatre booth and aperture plate, derailing new film off the sprocket into projector heat and burning 200 feet of film in under two minutes. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-088` — assembly_fire_stampede_dynamics (`PRIMARY`)
+- **DON'T:** DO NOT assume an enclosed-booth equipment fire extinguished within two minutes will prevent patron stampede injuries in a darkened auditorium.
+- **WHEN:** When flames flare from a projection booth or backstage equipment in a darkened, crowded theatre with balcony seating.
+- **WHY:** Even before flames exit the booth ports or cause structural damage, a single vocal alarm of "Fire!" from visible flaring triggers an immediate, self-reinforcing patron stampede toward exits in the dark, causing crush and trampling injuries independent of fire spread.
+- **PROOF:** West v. Seigle Theatre (La. Ct. App. 1940) — although the projection-booth film fire was extinguished within two minutes and may not have extended through the port, cries of "Fire!" triggered a balcony patron stampede injuring the plaintiff. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-089` — crowd_dispersal_tactics (`PRIMARY`)
+- **DON'T:** NEVER send a small police detail directly into a gathered crowd of hundreds to disperse them and execute isolated physical arrests without riot protection or containment.
+- **WHEN:** When responding at night to an uncontained gathering of several hundred people around a bonfire near an abandoned tunnel who are chanting or filming.
+- **WHY:** Attempting forced dispersal and grabbing an individual participant inside a dense, aroused crowd instantly shifts group behavior from passive gathering to collective hostility, triggering thrown debris and asphalt projectiles that severely injure officers during arrest attempts.
+- **PROOF:** Kaya v. Partington (R.I. 1996) — Providence Police Sgt. John C. Kaya and several officers tried to disperse several hundred youths around a bonfire near Benefit Street; the crowd turned violent, throwing asphalt and injuring Kaya in the face while arresting a participant. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-090` — responder_injured_on_duty_exclusivity (`PRIMARY`)
+- **DON'T:** DO NOT expect to bypass statutory injured-on-duty benefit caps by suing municipal public-safety leadership for negligent tactical crowd-control deployment.
+- **WHEN:** When a municipal police officer or emergency responder sustains work-related melee injuries while dispersing a hostile crowd and receives statutory IOD benefits.
+- **WHY:** Statutory injured-on-duty (IOD) compensation schemes operate as the exclusive remedy against the city and public-safety officials for on-duty deployment injuries, resulting in summary judgment dismissing negligence damages suits.
+- **PROOF:** Kaya v. Partington (R.I. 1996) — summary judgment for the City of Providence, Public Safety Commissioner Partington, and Police Chief Gannon was affirmed after Sgt. Kaya received IOD benefits under G.L. 1956 ch. 19, title 45. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-091` — fire_investigation_scene_handoff (`PRIMARY`)
+- **DON'T:** NEVER leave an extinguished structure-fire scene before cause-and-origin is determined without a formal transfer of scene custody to incoming fire-marshal or police investigators.
+- **WHEN:** During multi-agency post-extinguishment fire investigations spanning local volunteer departments, municipal chiefs, and state fire-marshal or state-police lab personnel arriving hours later.
+- **WHY:** If the initial incident commander leaves after a brief walkthrough without formally turning over scene custody while firefighters remain on site, defendants gain grounds to challenge subsequent warrantless cause-and-origin searches as unconstitutional under the Fourth Amendment.
+- **PROOF:** Null v. State, 690 N.E.2d 758 (Ind. Ct. App. 1998) — Arcadia Fire Chief Bangle summoned State Fire Marshal investigator Bill Tuck nearly seven hours after the 4:00 a.m. extinguishment, did not turn over the scene, and departed before cause-and-origin was determined, triggering a Fourth Amendment suppression appeal. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-092` — flammable_liquid_storage_near_ignition (`PRIMARY`)
+- **DON'T:** NEVER store kerosene or stove fuel in plastic containers on elevated boards adjacent to outdoor fireplaces where young children play.
+- **WHEN:** When keeping domestic stove fuel near open outdoor fire structures at homes with unsupervised children.
+- **WHY:** Storing a plastic kerosene container on a 6-foot board beside a 4-foot outdoor fireplace lets a child tip the container, soaking and igniting their clothing from the fireplace even with no matches nearby.
+- **PROOF:** Mendiola v. Government of the Northern Mariana Islands (N. Mar. I. Aug. 11, 1980), Findings of Fact 2–4 (5-year-11-month-old child's clothes caught fire with tipped plastic kerosene container and no matches nearby). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-093` — rural_emergency_medical_dispatch (`PRIMARY`)
+- **DON'T:** DO NOT rely on ad-hoc neighbor car rides and word-of-mouth searches inside local stores to locate clinicians during burn emergencies.
+- **WHEN:** When operating remote or small-island emergency medical response without centralized clinician dispatch.
+- **WHY:** When no direct clinic contact or dispatch exists, a caregiver must secure a neighbor's vehicle, ask bystanders where the medex was last seen, and search retail stores while burn trauma worsens.
+- **PROOF:** Mendiola v. Government of the Northern Mariana Islands (N. Mar. I. Aug. 11, 1980), Finding of Fact 5 (neighbor Harry Cruz offered car and directed father to a store where the Tinian medex was found). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-094` — medical_evacuation_erisa_liability (`PRIMARY`)
+- **DON'T:** NEVER assume ERISA preemption shields employers or global medical assistance contractors from malpractice liability during evacuations.
+- **WHEN:** When an employer or emergency assistance vendor (such as International SOS) provides medical care under an ERISA plan.
+- **WHY:** ERISA preempts only claims based on administrative benefit decisions or requiring ERISA plan interpretation; state-law medical malpractice claims against the employer and assistance contractor survive summary judgment.
+- **PROOF:** Nga Bui v. American Telephone & Telegraph Co., Lucent Technologies, Inc., and International SOS Assistance, Inc., 310 F.3d 1143 (9th Cir. 2002) (reversing summary judgment on malpractice claims against Lucent and SOS). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-095` — hazmat_responder_hazard_disclosure (`PRIMARY`)
+- **DON'T:** NEVER withhold chemical-hazard warnings from police or emergency liaisons on the assumption that the Fireman's Rule bars all claims.
+- **WHEN:** When municipal police or emergency personnel supervise evacuations or act as cleanup liaisons at hazmat wrecks.
+- **WHY:** While Santangelo v. State of New York bars claims for negligence in causing a train derailment, it does not preclude claims for negligently failing to warn on-scene responders of toxic methyl chloride hazards.
+- **PROOF:** Guadagno v. Baltimore & Ohio Railroad (N.Y. App. Div. Nov. 15, 1989), citing Santangelo v. State of New York, 71 NY2d 393, and Benjamin v. Sodus Cold Stor. Co., 149 AD2d 937 (Town of Hamburg methyl chloride derailment). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-096` — hazmat_tank_car_stabilization_liability (`PRIMARY`)
+- **DON'T:** DO NOT treat dropping a derailed hazmat tank car during post-evacuation stabilization as immunized by the firefighter's duty-of-care bar.
+- **WHEN:** When remediation crews stabilize a derailed toxic tank car later in the day while a responder acts as site liaison.
+- **WHY:** Dropping a derailed tank car and releasing methyl chloride is subsequent operational negligence distinct from causing the initial derailment, making the Fireman's Rule inapplicable as a legal defense.
+- **PROOF:** Guadagno v. Baltimore & Ohio Railroad (N.Y. App. Div. Nov. 15, 1989) (holding Fireman's Rule inapplicable to hazard caused when derailed tank car fell to the ground during stabilization, releasing methyl chloride). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-097` — multi_phase_exposure_evidentiary_preclusion (`PRIMARY`)
+- **DON'T:** DO NOT commingle Phase-1 evacuation and Phase-2 cleanup hazmat duties without phase-isolated exposure proof before litigation.
+- **WHEN:** When a responder works both an initial chemical evacuation and a later stabilization release, and disputes sole second-phase injury.
+- **WHY:** Refusing to stipulate that injury came solely from the later tank-car drop while fearing the defense will prove evacuation-phase exposure can trigger a court order barring both parties from proving evacuation exposure.
+- **PROOF:** Guadagno v. Baltimore & Ohio Railroad (N.Y. App. Div. Nov. 15, 1989) (after plaintiff refused to stipulate only the tank-car drop caused injury, trial court precluded either party from submitting proof of evacuation-phase exposure). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-098` — statutory_responder_remedy_retroactivity (`PRIMARY`)
+- **DON'T:** DO NOT rely on newly enacted statutory Fireman's Rule exceptions to cover responder injuries from disasters predating the legislation.
+- **WHEN:** When litigating or reserving liability for emergency responder exposures that occurred prior to statutory reform.
+- **WHY:** Even remedial statutes such as NY General Municipal Law § 205-e create a new cause of action and are non-retroactive absent clear legislative intent, leaving older responder claims uncovered.
+- **PROOF:** Guadagno v. Baltimore & Ohio Railroad (N.Y. App. Div. Nov. 15, 1989), citing Matter of Deutsch v. Catherwood, 31 NY2d 487 (holding General Municipal Law § 205-e inapplicable to October 31, 1981 derailment). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-099` — high_rise_vertical_smoke_shaftways (`PRIMARY`)
+- **DON'T:** NEVER assume a localized ground-floor utility fire will spare high-rise upper floors when the space contains vertical chute shafts.
+- **WHEN:** When fire breaks out in a lobby utility room housing linen and wastepaper chute shaftways in a tall hotel.
+- **WHY:** Even a minor, quickly extinguished utility-room fire with minimal structural damage vents light-to-medium smoke vertically through linen and wastepaper chute shaftways onto upper floors.
+- **PROOF:** Taieb v. Hilton Hotels Corp. (N.Y. App. Term July 18, 1986) (lobby utility-room fire in linen and wastepaper chute shaftway caused light-to-medium smoke on upper floors up to the 38th floor with minimal building damage). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-100` — unverified_high_rise_self_evacuation (`PRIMARY`)
+- **DON'T:** NEVER sprint nonstop and barefoot down dozens of high-rise stairs upon hearing sirens without checking building command or smoke severity.
+- **WHEN:** When occupying high-rise upper floors (e.g., 38th floor) with distant non-obscuring corridor smoke (~180 ft) and no evacuation order.
+- **WHY:** Self-initiated, unverified barefoot flight down 38 flights causes severe exertion trauma such as leg phlebitis even when firefighters confirm evacuation is unnecessary, and courts reverse flight-injury verdicts.
+- **PROOF:** Taieb v. Hilton Hotels Corp. (N.Y. App. Term July 18, 1986) (reversing $150,000 and $20,000 jury awards where 38th-floor guests saw smoke 180 ft away, ran barefoot down 38 flights without checking management, and developed phlebitis). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-101` — high_rise_defend_in_place_liability (`PRIMARY`)
+- **DON'T:** DO NOT order an unnecessary full high-rise evacuation over a localized fire out of fear that defending in place creates strict liability.
+- **WHEN:** When a building fire is localized and extinguished without injuring occupants and firefighters confirm no evacuation.
+- **WHY:** Hotelkeepers are not absolute insurers of guest safety; when fire command confirms evacuation is unnecessary and egress corridors remain passable, non-evacuation does not establish tort liability.
+- **PROOF:** Taieb v. Hilton Hotels Corp. (N.Y. App. Term July 18, 1986) (dismissing complaint and reversing $170,000 jury verdict after fire department confirmed hotel's decision that evacuation was unnecessary and no other guests were injured). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-102` — pyrotechnic_crowd_ritual_burn_zone (`PRIMARY`)
+- **DON'T:** NEVER enter or invite crowds into the embers of a newly toppled wooden effigy expecting event promoters to owe a tort duty for burn hazards.
+- **WHEN:** When festival attendees approach the flames immediately after a 60-foot wooden sculpture topples to toss combustibles.
+- **WHY:** Tripping near hot collapsed debris drops participants directly into active flames, and California's primary assumption of risk doctrine eliminates the promoter's duty of care even for repeat attendees.
+- **PROOF:** Beninati v. Black Rock City, LLC, 175 Cal.App.4th 650 (Cal. Ct. App. 2009) (affirming summary judgment against three-time Burning Man attendee burned after tripping into remnants of 60-ft effigy while depositing mementos). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-103` — nuclear_emergency_planning_governance (`PRIMARY`)
+- **DON'T:** NEVER attempt via municipal town-meeting vote to require voter pre-approval before local officials implement a state-approved nuclear emergency response plan.
+- **WHEN:** When a state civil defense statute (such as NH RSA 107-B:1) mandates that the state agency initiate and carry out a nuclear emergency response plan in cooperation with affected local government units.
+- **WHY:** Town-meeting articles barring selectmen or municipal departments from implementing or promoting state-approved evacuation plans exceed statutory town-meeting authority and are legally void, failing to block state-local emergency preparedness cooperation.
+- **PROOF:** Vernet v. Town of Exeter (Supreme Court of New Hampshire, Dec. 30, 1986), affirming invalidation of 1983 and 1984 Exeter town meeting articles restricting selectmen from implementing a Seabrook NERP. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-104` — medical_evacuation_erisa_liability (`PRIMARY`)
+- **DON'T:** DO NOT rely on ERISA preemption to insulate emergency medical assistance contractors or employers from state-law medical malpractice claims.
+- **WHEN:** When an emergency assistance provider (such as International SOS) or employer renders or directs clinical medical care or evacuation decisions for an employee covered under an ERISA benefit plan.
+- **WHY:** ERISA preempts only claims challenging administrative benefit decisions or requiring interpretation of the ERISA plan; claims asserting medical malpractice that do not require plan interpretation survive preemption and proceed on the merits.
+- **PROOF:** Nga Bui v. American Telephone & Telegraph Co., 310 F.3d 1143 (9th Cir. Nov. 15, 2002), reversing summary judgment on medical malpractice claims against Lucent Technologies and International SOS Assistance, Inc. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-105` — nuclear_emergency_facility_siting (`PRIMARY`)
+- **DON'T:** NEVER plan or request a regulatory exemption to locate a nuclear plant's Emergency Operations Facility (EOF) at corporate headquarters 125 air miles away.
+- **WHEN:** When establishing off-site emergency response facilities for a commercial nuclear power plant regulated by the NRC under the Energy Reorganization Act of 1974 (42 U.S.C. § 5841).
+- **WHY:** NRC regulations require a near-site EOF within prescribed distance limits to ensure public safety; siting the EOF 125 air miles away at corporate general offices far exceeds permitted distances and results in NRC denial of an exemption.
+- **PROOF:** Duke Power Co. v. U.S. Nuclear Regulatory Commission, 770 F.2d 386 (4th Cir. June 24, 1985), recording the NRC's denial of Duke's exemption request to place Oconee Nuclear Plant's EOF at Charlotte corporate offices 125 air miles away. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-106` — disaster_staffing_recall_compliance (`PRIMARY`)
+- **DON'T:** DO NOT miss a mandatory hurricane emergency activation recall on the assumption that permanent civil service status or claimed non-prejudice avoids suspension.
+- **WHEN:** When fire department hurricane guidelines (such as NOFD Hurricane Guidelines Section 4) require designated fire suppression personnel to report for duty at a set recall time.
+- **WHY:** Failing to report for an emergency storm recall breaches mandatory activation rules and establishes valid cause for formal civil service discipline and unpaid suspension (30 days in Bankston after appellate reduction from 90 days), defeating claims that a single absence did not impair efficiency.
+- **PROOF:** Bankston v. Department of Fire, 26 So.3d 815 (La. Ct. App. Nov. 18, 2009), affirming discipline and a 30-day suspension (amended from 90 days) for an NOFD Fire Apparatus Operator who failed to report for the Aug. 31, 2008 Hurricane Gustav recall. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-107` — emtala_emergency_screening_liability (`PRIMARY`)
+- **DON'T:** DO NOT assume that dismissal of an EMTALA stabilization claim defeats a parallel EMTALA medical screening claim or removes supplemental state tort claims from federal court.
+- **WHEN:** When an emergency room treats a severe trauma arrival (such as a patient with multiple gunshot wounds) and faces concurrent 42 U.S.C. § 1395dd screening, stabilization, and state-law malpractice claims.
+- **WHY:** EMTALA screening and stabilization duties are legally independent; even after a court dismisses the stabilization claim, factual disputes over the adequacy of ER screening defeat summary judgment on the screening claim and sustain federal supplemental jurisdiction over territorial/state tort claims.
+- **PROOF:** Adams-Erazo v. Hospital San Gerardo (D.P.R. July 24, 2015), denying summary judgment on plaintiffs' EMTALA screening claim and retaining Puerto Rico Civil Code arts. 1802-1803 tort claims despite prior dismissal of the EMTALA stabilization claim (Docket No. 47). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-108` — fire_scene_demolition_arson_hold (`PRIMARY`)
+- **DON'T:** DO NOT begin wrecking-ball or heavy structural demolition at a multi-building fire scene before federal arson investigators complete their on-site inspection.
+- **WHEN:** Multi-structure urban commercial fire (here the Weisgerber, Beehive, and Beach buildings) where both demolition equipment and an FBI arson team are deployed.
+- **WHY:** Mobilizing demolition equipment before investigative clearance forces an operational hold—in the March 4, 1994 Lewiston fire, Public Works summoned wrecking-ball operator A & R Construction to the scene but had to delay demolition until the FBI arson team inspected the site, and the ensuing emergency demolition actions triggered multi-defendant litigation against city officials, fire leadership, and the demolition contractor.
+- **PROOF:** S. Griffin Construction, Inc. v. City of Lewiston, 16 P.3d 278, 135 Idaho 181 (Idaho Dec. 22, 2000) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-109` — maritime_medical_evacuation_coverage (`PRIMARY`)
+- **DON'T:** NEVER rely on supplemental cruise travel-insurance policies to guarantee foreign medical evacuation beyond the nearest adequate hospital or low fixed dollar caps.
+- **WHEN:** International cruise passengers carrying excess emergency assistance policies (such as "Love Boat Care" administered via AIAS) who require urgent medical care in a foreign port like Bombay, India.
+- **WHY:** The policy capped emergency evacuation at $25,000 strictly "to the nearest hospital where appropriate medical treatment can be obtained," capped illness expenses at $10,000 and hospital admission advances at $1,000, and included a Description of Coverage caveat stating that "problems of distance, information and communications make it impossible" for the insurer or assistance provider to guarantee performance—preceding district-court summary judgment dismissal of the passenger's tort and contract claims.
+- **PROOF:** Morris v. Princess Cruises, Inc., Ninth Circuit (Jan. 10, 2001) ("Love Boat Care" policy limits and Description of Coverage caveat) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-110` — er_triage_staffing_ergonomics (`PRIMARY`)
+- **DON'T:** DO NOT reassign post-cervical-fusion emergency nurses to full-time ER triage as a sedentary accommodation when triage entails high-volume charting and wheelchair handling.
+- **WHEN:** Hospital emergency department staffing where an RN with prior work-related neck injuries and two cervical fusions is transitioned to full-time triage duty.
+- **WHY:** While ER triage avoids heavy floor-nursing lifting, completing paperwork for approximately 60 patients daily imposes intense repetitive writing loads—followed here by chronic right wrist and thumb pain and a fibromyalgia diagnosis—and the active triage environment still exposed the nurse to pushing a wheelchair, resulting in a subsequent September 16, 1998 injury.
+- **PROOF:** Satilla Regional Medical Center v. Corbett, 562 S.E.2d 751, 254 Ga. App. 576 (Ga. Ct. App. Mar. 12, 2002) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-111` — radiological_fallout_evacuation_decontamination (`PRIMARY`)
+- **DON'T:** NEVER delay Area evacuation or compromise worker decontamination procedures immediately following an underground nuclear test radioactive venting event.
+- **WHEN:** Unplanned venting of radioactive fallout from an underground nuclear test affecting workers stationed in the nearby test area (Area 12).
+- **WHY:** Botched post-venting evacuation from Area 12 and defective decontamination exposed workers to radioactive fallout contamination, leading the District Court of Nevada on June 8, 1982 to find the United States Government negligent in both its handling of the evacuation and its decontamination of the exposed workers.
+- **PROOF:** Dorothy Roberts, et al. v. United States; Louise Nunamaker v. United States, 887 F.2d 899 (9th Cir. Oct. 18, 1989) (citing June 8, 1982 D. Nev. negligence finding) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-112` — radiological_tort_dose_causation (`PRIMARY`)
+- **DON'T:** NEVER assume proof of government negligence in radiological evacuation and decontamination establishes FTCA wrongful-death liability without sufficient individual dose-causation proof.
+- **WHEN:** Federal Tort Claims Act wrongful-death suits alleging cancer (leukemia four years post-exposure) from low measured fallout doses after an adjudicated negligent evacuation.
+- **WHY:** Despite finding the Government negligent in Area 12 evacuation and worker decontamination, the district court entered judgment for the United States on January 20, 1983 because estimated maximum doses of 0.42 rem (Roberts) and 0.08 rem (Nunamaker) did not prove causation of their leukemias, and plaintiffs' subsequent 1984 motion to reopen the 1979 trial record for additional evidence was denied.
+- **PROOF:** Dorothy Roberts, et al. v. United States; Louise Nunamaker v. United States, 887 F.2d 899 (9th Cir. Oct. 18, 1989) (0.42 rem and 0.08 rem causation ruling) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-113` — disaster_assistance_site_immunity (`PRIMARY`)
+- **DON'T:** DO NOT expect premises-injury tort recovery against the State for injuries sustained at a state-designated post-hurricane disaster assistance application center.
+- **WHEN:** Post-hurricane disaster relief operations (Hurricane Gustav aftermath) where state social services direct assistance applications at a designated third-party building and parking lot.
+- **WHY:** Under the Louisiana Homeland Security and Emergency Assistance and Disaster Act (La. R.S. 29:735 A(1)), directing the public disaster-assistance application process in a designated former commercial building and parking lot constitutes immunized "emergency preparedness activities," requiring dismissal with prejudice of personal-injury claims against the State on an exception of no cause of action.
+- **PROOF:** Lyons v. Terrebonne Parish Consolidated Government, 68 So.3d 1180 (La. Ct. App. June 10, 2011) (affirming dismissal with prejudice under La. R.S. 29:735 A(1)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-114` — maritime_medevac_stretcher_liability (`PRIMARY`)
+- **DON'T:** NEVER assume shipboard medical personnel wearing crew uniforms during a helicopter medical evacuation are legally treated as carrier employees rather than independent contractors.
+- **WHEN:** Shipboard medical emergencies requiring infirmary care, stretcher immobilization by onboard nurses on physician orders, and medical helicopter evacuation to shore.
+- **WHY:** Even when an onboard physician and two nurses wear crew uniforms while preparing an 84-year-old passenger with right-leg numbness on a stretcher for helicopter evacuation to the Dominican Republic, maritime passenger ticket contracts include "Relationship with Service Providers" terms (Clause 4(b)) classifying onboard medical personnel as independent contractors to block carrier vicarious liability.
+- **PROOF:** Peterson v. Celebrity Cruises, Inc., 753 F. Supp. 2d 1245 (S.D. Fla. Nov. 30, 2010) (MS Celebrity Solstice Clause 4(b)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-115` — evacuation_contract_pleading_completeness (`PRIMARY`)
+- **DON'T:** DO NOT plead the absence of an independent-contractor disclaimer for medical evacuation staff by attaching only selected pages of a passenger ticket contract.
+- **WHEN:** Opposing a Rule 12 motion to dismiss in a maritime medical-evacuation injury suit by alleging the cruise ticket contract omitted independent-contractor language.
+- **WHY:** When the plaintiff attached only two pages of the cruise ticket contract to support his allegation that medical staff were not designated as independent contractors, the carrier countered on its motion to dismiss by submitting the complete contract containing Section 4(b) ("Relationship with Service Providers"), immediately defeating the selective-excerpt premise.
+- **PROOF:** Peterson v. Celebrity Cruises, Inc., 753 F. Supp. 2d 1245 (S.D. Fla. Nov. 30, 2010) (D.E. 4-1 two-page attachment vs. full contract Clause 4(b)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-116` — nuclear_evacuation_plan_procurement (`PRIMARY`)
+- **DON'T:** DO NOT assume statutory language requiring state emergency planning "in cooperation with affected local units of government" grants towns pre-contract hearings or vendor-selection vetoes.
+- **WHEN:** State civil defense agency contracting engineering firms to draft a 10-mile nuclear emergency evacuation plan funded via Public Utilities Commission cost assessments.
+- **WHY:** The New Hampshire Supreme Court affirmed PUC cost assessments against Public Service Company of New Hampshire under RSA chapter 107-B even though the Civil Defense Agency contracted Costello, Lomasney, de Napoli, Inc. without holding prior public hearings and without involving affected town officials in selecting or hiring the engineering firm.
+- **PROOF:** Appeal of Hollingworth (Supreme Court of New Hampshire, Dec. 10, 1982) (affirming PUC cost assessments under RSA 107-B:1, I) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-117` — nuclear_licensing_evacuation_dependency (`PRIMARY`)
+- **DON'T:** NEVER treat offsite multi-jurisdictional evacuation planning within the 10-mile plume radius as deferrable post-licensing work for a nuclear power plant.
+- **WHEN:** Construction and federal licensing of a commercial nuclear station whose 10-mile emergency planning zone spans multiple municipalities and state borders (15 NH and 7 MA towns).
+- **WHY:** Federal Nuclear Regulatory Commission rules make an approved emergency evacuation plan for all communities within the 10-mile radius a strict prerequisite to issuing an operating license, triggering statutory civil-defense planning contracts and utility cost assessments during construction before plant operation can begin.
+- **PROOF:** Appeal of Hollingworth (Supreme Court of New Hampshire, Dec. 10, 1982) (Seabrook Station 10-mile radius NRC licensing prerequisite) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-118` — transit_vertical_egress_overload (`PRIMARY`)
+- **DON'T:** NEVER shut down the sole remaining functioning escalator in a deep transit station to use it as a stationary "walker" stairway during peak rush-hour heat.
+- **WHEN:** When parallel escalators are out of service for safety violations or repairs, leaving one functioning steep unit (~107-foot vertical rise) and a single limited-capacity elevator during >90°F rush-hour egress.
+- **WHY:** Converting the last operating steep escalator into a stationary stairway forces exiting rush-hour crowds—once the sole limited-capacity elevator saturates—to climb ~107 vertical feet in >90°F heat, inducing acute exertional and cardiac overload that can cause fatal heart attacks during routine station egress.
+- **PROOF:** Smith v. Washington Metropolitan Area Transit Authority, 133 F. Supp. 2d 395 (D. Md. 2001): passenger Richard Smith suffered a fatal heart attack climbing a 107-foot stationary escalator ("walker") at Bethesda Metro Station in >90°F heat while the other two escalators were out of service and only one limited-capacity elevator operated. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-119` — multi_story_fire_entrapment_liability (`PRIMARY`)
+- **DON'T:** DO NOT assume an undetermined fire ignition cause shields multi-story facility operators from criminal homicide or reckless endangerment liability when upper-floor workers die trapped.
+- **WHEN:** When operating a multi-story warehouse or industrial building where ground-floor personnel can escape a fire while upper-floor workers face entrapment.
+- **WHY:** Under Penal Law §§ 125.15, 125.10, and 15.05, criminal recklessness and negligence hinge on whether operators consciously disregarded or failed to perceive a substantial, unjustifiable risk of fatal entrapment—not on proving how ignition started—so an undetermined fire cause does not defeat felony homicide indictments.
+- **PROOF:** People v. Deitsch (opinion by Brown, J.): six-story warehouse fire at Deitsch Textile Corporation (510 Waverly Avenue, Brooklyn) killed trapped sixth-floor worker Nathaniel Logan; appellate court reversed dismissal of manslaughter, criminally negligent homicide, and reckless endangerment counts despite no fire cause ever being determined. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-120` — transit_distress_signal_latency (`PRIMARY`)
+- **DON'T:** NEVER rely solely on an unconfirmed stop-request pull-cord buzzer as the primary occupant distress alert inside a moving, crowded transit vehicle.
+- **WHEN:** When passengers in the rear cabin of an operating transit bus face an active assault or robbery and attempt to halt the vehicle using standard stop-request pull cords.
+- **WHY:** If the stop-cord buzzer malfunctions or goes unheard amid cabin commotion, the driver receives no emergency stop cue and keeps driving block after block during an active physical attack, delaying intervention until passengers resort to audible screaming.
+- **PROOF:** Carter v. New Orleans Public Service, Inc., 335 So. 2d 105 (La. Ct. App. 1976): passenger Mary Lynn Carter pulled the bus stop cord twice during an onboard youth attack without hearing a buzzer, and the bus continued 4–5 blocks until she screamed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-121` — transit_aisle_intervention_blockage (`PRIMARY`)
+- **DON'T:** DO NOT assume a transit operator can reach rear-cabin emergencies through the center interior aisle when a vehicle is loaded with standing passengers.
+- **WHEN:** When a transit bus carries dense boarding crowds along its center aisle and an emergency or assault occurs near the rear exit bench.
+- **WHY:** Congested passengers physically block forward-to-rear movement inside the narrow aisle, forcing the operator to stop, exit through the front cab door, walk outside along the street, and re-enter via the rear exit door, adding tactical response delay.
+- **PROOF:** Carter v. New Orleans Public Service, Inc., 335 So. 2d 105 (La. Ct. App. 1976): after stopping the bus, the NOPSI driver could not reach the assaulted passengers through the crowded aisle and had to exit the front door and enter through the rear exit door. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-122` — assembly_exit_locking_hardware (`PRIMARY`)
+- **DON'T:** NEVER install or retain any locking device other than compliant panic bars on exit doors serving public assembly rooms such as lounges or restaurants.
+- **WHEN:** When operating a Class VI public assembly facility (such as a cocktail lounge or restaurant) governed by State Fire Marshal life-safety regulations.
+- **WHY:** Conventional locks, deadbolts, or latches require deliberate fine-motor manipulation that fails under smoke, darkness, and crowd surge pressing against the door leaf, trapping fleeing occupants and triggering criminal fire-code prosecution.
+- **PROOF:** People v. Koushiafes (opinion by Justice Underwood): State Fire Marshal repair order item 2 for Southwind Motel cocktail lounge and kitchen mandated panic bars on all exit doors with "no other type locking device" permitted. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-123` — egress_stairwell_combustible_storage (`PRIMARY`)
+- **DON'T:** NEVER store materials, supplies, or equipment on basement stairways inside commercial hospitality or food-service buildings.
+- **WHEN:** When managing multi-level commercial properties (motels, kitchens, cocktail lounges) where basement stairs connect utility basements to occupied floors.
+- **WHY:** Stairway storage constricts vertical passage width, creates severe trip hazards during smoky evacuations, and adds combustible fuel directly inside the vertical shaft linking basement fire hazards to upper guest and assembly levels.
+- **PROOF:** People v. Koushiafes (opinion by Justice Underwood): State Fire Marshal repair order item 3 mandated removing storage on the basement stairway at the Southwind Motel. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-124` — commercial_kitchen_grease_accumulation (`PRIMARY`)
+- **DON'T:** DO NOT allow grease to accumulate on kitchen range hoods, exhaust ducts, and filters in commercial kitchens adjoining public assembly areas.
+- **WHEN:** When operating a commercial cooking range inside a restaurant, motel, or lounge building subject to fire-prevention inspections.
+- **WHY:** Grease deposits coating range hoods, filters, and exhaust ducts ignite from routine cooking flare-ups and propagate intense, concealed fires through ventilation ductwork into structural cavities above occupied rooms.
+- **PROOF:** People v. Koushiafes (opinion by Justice Underwood): State Fire Marshal repair order item 4 mandated cleaning the grease-coated hood, ducts, and filters on the Southwind Motel kitchen range. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-125` — kitchen_fire_separation_doors (`PRIMARY`)
+- **DON'T:** NEVER fit interior doorways between commercial kitchens and adjacent occupied spaces with unrated, non-self-closing doors or plain non-wired glass.
+- **WHEN:** When an interior doorway separates a high-hazard commercial kitchen from a public dining room, cocktail lounge, or motel corridor.
+- **WHY:** Doors lacking fire-rated cores, self-closing hardware, inward kitchen swing, and wired glass fail to compartmentalize a kitchen fire, allowing heat, flame, and smoke to spill into occupied assembly zones and shattering ordinary glass under thermal shock.
+- **PROOF:** People v. Koushiafes (opinion by Justice Underwood): State Fire Marshal order item 5 required Southwind Motel kitchen-to-interior doors to be Class B labeled or solid wood core, open into the kitchen, be self-closing, and use clear wired glass viewing panels. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-126` — fire_abatement_notice_delivery (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on postal mail to serve mandatory fire-abatement repair orders on facility managers after a life-safety inspection.
+- **WHEN:** When a Fire Marshal issues binding structural or egress corrections (such as occupancy limits, panic bars, or grease-duct cleaning) following an on-site inspection.
+- **WHY:** Returned or undelivered mail leaves critical life-safety hazards active while delaying enforceable compliance deadlines and prosecution until authorities execute in-person service on the responsible manager.
+- **PROOF:** People v. Koushiafes (opinion by Justice Underwood): mailed copy of the Sept. 19, 1967 State Fire Marshal order to the Southwind Motel manager was returned undelivered, requiring personal service on Nov. 7, 1967. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-127` — crowd_control_vehicle_extraction (`PRIMARY`)
+- **DON'T:** NEVER divert attention to clear a bystander off the hood of a vehicle surrounded by a dense crowd without physically controlling the driver and steering direction.
+- **WHEN:** When crowd-control officers extract a moving or stalled vehicle from the middle of thousands of marching pedestrians onto a cleared side lane.
+- **WHY:** Leaving an unrestrained driver free to accelerate while officers escort a pedestrian toward the opposite side lets the driver steer into the dense crowd rather than the cleared exit lane, triggering crowd pushback that forces responders directly into the vehicle's wheel path.
+- **PROOF:** People v. King, 267 Cal. App. 2d 814 (Cal. Ct. App. 1968): at the June 23, 1967 Century City demonstration, while Officer Petrasich walked a demonstrator off the hood toward the west, the pickup driver steered westbound into the crowd instead of the cleared east lane, knocking Petrasich back under the wheel. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-128` — assembly_center_door_standing_space (`PRIMARY`)
+- **DON'T:** NEVER allow patrons to stand behind rear seating rows in an auditorium served by only a single center entrance door.
+- **WHEN:** When an assembly hall or theatre main floor lacks dedicated doors opposite each side aisle, forcing occupants entering the sole center door to cross behind seat rows.
+- **WHY:** Because occupants must traverse the space behind the seats to access side aisles, that zone functions legally and physically as an egress passageway; packing standing patrons there blocks lateral evacuation flow toward the aisles during an emergency.
+- **PROOF:** Waldo v. Seelig (Dewey Theatre, East 14th Street, Greater New York Charter § 762; opinion by Page, J.): distinguishing Sturgis v. Grau, rear-of-seat floor space behind a single center entrance was held a prohibited passageway because patrons had to traverse it to reach side aisles. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-129` — balcony_cross_aisle_obstruction (`PRIMARY`)
+- **DON'T:** DO NOT exempt upper-tier gallery cross-aisles behind seats from anti-standing egress rules on the theory that patrons can detour down and up main-floor stairs.
+- **WHEN:** When managing elevated theatre balconies or multi-tier assembly galleries where a rear cross-aisle is the only horizontal link between opposite sides of the tier.
+- **WHY:** Assuming evacuees can descend one staircase, cross the ground floor, and ascend another ignores horizontal egress flow and staircase choke points; obstructing the gallery rear passageway and aisles traps balcony patrons on that level.
+- **PROOF:** Waldo v. Seelig (Dewey Theatre, Greater New York Charter § 762; opinion by Page, J.): court rejected the manager's argument that the ability to cross via stairs to the main floor and back up exempted the gallery's rear cross-aisle from passageway obstruction penalties. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-130` — venue_egress_strict_liability (`PRIMARY`)
+- **DON'T:** NEVER condition venue aisle-clearance enforcement or operator liability on the manager's physical presence or prior warning from an on-site fireman.
+- **WHEN:** When enforcing fire-code prohibitions against standing patrons in aisles and passageways during live public performances.
+- **WHY:** Requiring prior inspector notice or proving the manager's personal attendance creates an enforcement vacuum while dynamic crowd overflow blocks egress routes; strict statutory accountability attaches to venue management whenever aisles or passageways are obstructed.
+- **PROOF:** Waldo v. Seelig (Dewey Theatre, Greater New York Charter §§ 762, 773, 731; opinion by Page, J.): court rejected manager's defense that he was not shown to be present in the theatre or given prior notice of standing patrons by the fireman. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-131` — multifamily_fire_alerting (`PRIMARY`)
+- **DON'T:** NEVER rely on ad-hoc occupant firefighting and manual shouts or whistles instead of immediate occupant alerting during a multifamily apartment fire.
+- **WHEN:** When an appliance or interior unit fire starts in a multi-story apartment building sharing common passageways and interior stairs.
+- **WHY:** Informal neighbor containment attempts delay evacuation warnings while flames breach the origin unit, travel through the common passageway, and climb open stairs into upper corridors, trapping sleeping third-floor residents until only window jumps remain.
+- **PROOF:** Collingwood v. General Electric Real Estate Equities, Inc., 376 S.E.2d 425, 324 N.C. 63 (N.C. 1989): neighbor containment of an electric-blanket fire failed, spreading flames up stairs into the third-floor passageway while the resident woke only to shouts and a whistle. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-132` — compartment_egress_assessment (`PRIMARY`)
+- **DON'T:** DO NOT open an upper-floor apartment exit door into a shared common passageway after seeing fire reflection outside without assessing corridor heat and smoke.
+- **WHEN:** When an upper-floor multifamily resident is alerted to a fire originating on a lower floor across a shared hallway and stairwell.
+- **WHY:** Lower-floor apartment fires spread out into common passageways and ascend interior stairs directly to upper-level corridors outside unit doors; opening the exit door breaches unit compartmentalization and cuts off interior egress, forcing severe-injury window jumps.
+- **PROOF:** Collingwood v. General Electric Real Estate Equities, Inc., 376 S.E.2d 425, 324 N.C. 63 (N.C. 1989): third-floor resident saw fire reflection from her window, ran to open her corridor door into flames spreading up the stairs, and suffered serious injuries jumping from her window. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-133` — fire_code_preemption (`PRIMARY`)
+- **DON'T:** NEVER adopt or enforce city or county building standards for fire and panic safety that are more stringent than California State Fire Marshal standards.
+- **WHEN:** When a California city or county drafts or amends local building standards for fire and panic safety under State Housing Law §§ 17922, 17958.5, and 17958.7.
+- **WHY:** California statutory preemption reserves statewide uniformity for fire and panic safety building standards; local ordinances imposing stricter construction rules exceed municipal authority under §§ 17922, 17958.5, and 17958.7 and are legally unenforceable.
+- **PROOF:** California Attorney General Opinion No. 88-904 (Sept. 14, 1989), advising State Fire Marshal James F. McMullen that cities and counties may not adopt fire and panic safety building standards stricter than State Fire Marshal standards. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-134` — fire_district_rulemaking (`PRIMARY`)
+- **DON'T:** DO NOT promulgate fire protection district prevention codes or regulations setting building standards for fire and panic safety stricter than the State Building Standards Code.
+- **WHEN:** When a special fire protection district attempts to tighten building-level fire or panic safety standards through a local fire prevention code.
+- **WHY:** Even dedicated fire protection districts lack authority to supersede the State Building Standards Code with stricter building standards for fire and panic safety, invalidating district-level code mandates during enforcement or permitting.
+- **PROOF:** California Attorney General Opinion No. 88-904 (Sept. 14, 1989), concluding that a fire protection district may not adopt a fire prevention code or regulations with fire and panic safety building standards stricter than the State Building Standards Code. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-135` — high_rise_evacuation (`PRIMARY`)
+- **DON'T:** NEVER initiate an unverified high-rise stairwell evacuation from upper floors solely upon hearing sirens and seeing fire engines outside when corridor smoke is distant and non-obscuring.
+- **WHEN:** When high-rise occupants on upper floors detect exterior fire apparatus and light-to-medium non-obscuring smoke ~180 feet down a corridor without checking with building management.
+- **WHY:** Sprinting down dozens of stairwell flights during a localized, fire-department-contained incident where defend-in-place is confirmed exposes occupants to severe exertion and vascular injuries such as phlebitis while remaining in place would cause zero harm.
+- **PROOF:** Taieb v. Hilton Hotels Corp. (N.Y. App. Term, reversing Apr. 4, 1985 judgment): 38th-floor guests evacuated without checking with management despite non-obscuring smoke 180 feet away; fire department confirmed evacuation was unnecessary and no other guests were injured. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-136` — stairwell_egress_footwear (`PRIMARY`)
+- **DON'T:** DO NOT remove or urge evacuees to discard footwear during multi-story high-rise stairwell descents in an effort to run down faster.
+- **WHEN:** When occupants are descending dozens of high-rise stairwell flights during a perceived fire emergency.
+- **WHY:** Running unshod down prolonged concrete or metal stairwells—such as a nonstop 38-flight descent—eliminates shock absorption and foot protection, directly precipitating lower-extremity vascular injuries like phlebitis without any safety benefit.
+- **PROOF:** Taieb v. Hilton Hotels Corp. (N.Y. App. Term, reversing Apr. 4, 1985 judgment): Mrs. Taieb ran down 38 flights without stopping and wore no shoes for most of the descent at her husband's urging to run faster, developing left-leg phlebitis. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-137` — vertical_shaft_smoke_spread (`PRIMARY`)
+- **DON'T:** NEVER assume a localized lobby utility-room fire will keep smoke confined below when the room houses vertical linen and wastepaper chute shaftways.
+- **WHEN:** When a minor fire ignites inside a high-rise hotel or multi-story building utility room containing linen or wastepaper chute shafts.
+- **WHY:** Vertical chute shaftways act as chimneys that distribute light-to-medium smoke across upper floors—reaching as high as the 38th floor—causing upper-floor occupants who see sirens and corridor smoke to self-evacuate in panic even when the fire causes minimal damage.
+- **PROOF:** Taieb v. Hilton Hotels Corp. (N.Y. App. Term, reversing Apr. 4, 1985 judgment): a localized fire in a lobby utility room housing linen and wastepaper chute shaftways produced light-to-medium smoke across most upper floors up to the 38th floor. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-138` — defend_in_place_liability (`PRIMARY`)
+- **DON'T:** DO NOT adjudicate or model high-rise premises operators as absolute insurers against self-evacuation injuries when defend-in-place is confirmed by responding firefighters.
+- **WHEN:** When a hotelkeeper or premises operator promptly summons the fire department, contains a localized fire, and reasonably withholds a full-building evacuation order.
+- **WHY:** Premises operators owe reasonable care under all the circumstances rather than strict insurer liability; where firefighters confirm evacuation is unnecessary and the fire is contained with minimal damage, panic-flight injuries during unverified self-evacuation do not establish negligence.
+- **PROOF:** Taieb v. Hilton Hotels Corp. (N.Y. App. Term, reversing Apr. 4, 1985 judgment): appellate court reversed a $170,000 combined jury verdict and dismissed the complaint, holding a hotelkeeper is not an absolute insurer of guest safety. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-139` — event_access_control (`PRIMARY`)
+- **DON'T:** NEVER combine area-wide public flyer promotion, alcohol service, and inconsistent door screening at a late-night public facility event.
+- **WHEN:** When hosting a late-night social gathering (e.g., 10:00 p.m. to 1:00 a.m.) at a public community or youth facility with a DJ and alcohol.
+- **WHY:** Public flyers draw 100–200 unvetted attendees beyond personal invitees while selective non-collection of cover charges bypasses entry control, allowing armed individuals and alcohol-fueled conflict to accumulate inside until an altercation triggers mass panic.
+- **PROOF:** State v. Turner, 32 So. 3d 277 (La. App. 2d Cir. 2010): a Teen Center birthday party advertised via area flyers with alcohol, a DJ, and inconsistently collected $3 cover drew 100–200 people and ended in a 1:00 a.m. fight and mass shooting. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-140` — mass_egress_security (`PRIMARY`)
+- **DON'T:** DO NOT disperse an altercation-agitated crowd of 100–200 people into an unguarded exterior exit zone at 1:00 a.m. without armed-threat standoff or exit screening.
+- **WHEN:** When a physical fight abruptly terminates a large late-night gathering at a public venue and attendees begin flooding out simultaneously.
+- **WHY:** Abruptly emptying a densely packed crowd into an unbuffered exterior dispersal area concentrates fleeing guests into a slow, high-density target zone where multiple shooters can fire indiscriminately into the exiting crowd.
+- **PROOF:** State v. Turner, 32 So. 3d 277 (La. App. 2d Cir. 2010): as the 100–200 person party dispersed following a 1:00 a.m. fight, multiple shooters fired into the crowd of exiting guests, inflicting ten gunshot wounds across four victims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-141` — tiered_crowd_egress (`PRIMARY`)
+- **DON'T:** NEVER rely on verbal phased-departure announcements alone to sequence multi-tier venue egress onto a shared stairway landing without physical holding marshals.
+- **WHEN:** When evacuating or dismissing a large seated assembly split between a main floor and an upper balcony that converge onto a common exit stairway.
+- **WHY:** Even when main-floor rows file out in order, an unrestrained surge from the balcony overrides verbal instructions and merges laterally at the landing, pushing pedestrians forward so they cannot see the top stair edge and fall down the stairway.
+- **PROOF:** Hill v. Metropolitan African Methodist Episcopal Church, 779 A.2d 906 (D.C. 2001): despite a clerical announcement directing main sanctuary exit before the balcony, a crowd rush—perhaps from the balcony—pushed plaintiff blindly down the landing stairs. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-142` — crowd_control_litigation (`PRIMARY`)
+- **DON'T:** DO NOT prosecute or evaluate crowd-control negligence claims arising from venue egress rushes on lay intuition without designating a qualified crowd-control expert.
+- **WHEN:** When pursuing or defending civil liability claims for stairway crush or pushing injuries during organized public-assembly egress.
+- **WHY:** Courts treat crowd-control standards of care for large multi-tier venue departures as beyond lay jury common knowledge; failing to designate an expert witness on crowd-control standards mandates summary judgment dismissal as a matter of law.
+- **PROOF:** Hill v. Metropolitan African Methodist Episcopal Church, 779 A.2d 906 (D.C. 2001): D.C. Court of Appeals affirmed summary judgment for both the Church and the NAACP solely because appellant failed to designate any expert on the standard of care for crowd control. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-143` — felony_pursuit_containment (`PRIMARY`)
+- **DON'T:** NEVER approach a stopped felony-pursuit vehicle on foot while occupants refuse exit commands and the vehicle remains operational and un-disabled.
+- **WHEN:** When a fleeing vehicle that engaged in >100 mph evasive maneuvers or is confirmed stolen stops on a highway and its occupants refuse to exit.
+- **WHY:** An armed officer walking up on foot gives the driver immediate kinetic leverage to restart or accelerate the vehicle directly into the officer, running them over, disabling first-line containment, and triggering wrong-way escape and lethal-force escalation.
+- **PROOF:** Smith v. State, Department of Public Safety (La. App., adopting trial court opinion): after stopping a >100 mph stolen car on I-20 whose occupants refused to exit, Trooper Odom approached with pistol drawn and was run over and thrown over the hood and roof. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRISIS-144` — highway_roadblock_tactics (`PRIMARY`)
+- **DON'T:** DO NOT deploy a highway pursuit blockade solely across main travel lanes while leaving paved or traversable highway shoulders open and unblocked.
+- **WHEN:** When intercepting a high-speed fleeing vehicle—especially one driving wrong-way on a divided interstate—downstream of an active pursuit.
+- **WHY:** A partial roadblock confined to travel lanes is defeated immediately at minimal slowdown because the fleeing driver simply steers around the blocking patrol unit onto the open shoulder, preserving wrong-way momentum toward oncoming units and civilian traffic.
+- **PROOF:** Smith v. State, Department of Public Safety (La. App., adopting trial court opinion): Trooper Norris attempted to block I-20 east of the scene after the fleeing stolen car drove east in the westbound lane, but the car went right around him on the shoulder. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `CRISIS-001` — crowd_crush_dynamics (`ENCYC`)
 - **DON'T:** NEVER allow crowd density to reach 8–10 people per square meter without immediate inflow stoppage and pressure relief
@@ -155,7 +545,7 @@
 - **WHY:** Heat or mechanical failure vents pressurized flammable gas directly into occupied rooms, turning the cooling system into a fire accelerant.
 - **PROOF:** Cocoanut Grove fire (1942): wartime Freon shortage led to methyl chloride in the AC unit, which vented and accelerated the fatal fire. ([source](https://en.wikipedia.org/wiki/Cocoanut_Grove_fire))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+## Tier A — Empirical Failure Modes & Postmortems (46)
 
 ### `CRISIS-045` — wildfire_satellite_data_assimilation (`PRIMARY`)
 - **DON'T:** NEVER ingest VIIRS or MODIS polar-orbiting active fire detection squares as direct deterministic fire-perimeter or binary fire/no-fire state inputs into coupled atmosphere-fire models like WRF-SFIRE.
@@ -210,6 +600,144 @@
 - **WHEN:** When building predictive evacuation models that estimate both whether residents evacuate and when/how far evacuees travel during a wildfire.
 - **WHY:** Empirical comparison of 2019 Kincade Fire models showed that the social vulnerabilities predicting evacuation rates across all residents differ from those governing departure delay and destination distance among actual evacuees—for instance, aggregate unemployment negatively impacted evacuee departure delay and destination distance despite being under-captured in participation-only models.
 - **PROOF:** Social Vulnerabilities and Wildfire Evacuations: A Case Study of the 2019 Kincade Fire (arXiv:2402.06639v1), showing distinct significant vulnerability factors (including aggregate unemployment) between all-resident evacuation rates and evacuee-only delay/distance models. ([source](http://arxiv.org/abs/2402.06639v1))
+
+### `CRISIS-057` — satellite_fire_assimilation (`PRIMARY`)
+- **DON'T:** NEVER inject VIIRS or MODIS active fire detection squares as direct state or boundary inputs into a wildland fire behavior simulation.
+- **WHEN:** Assimilating polar-orbiting satellite active fire detections into coupled atmosphere-fire models like WRF-SFIRE.
+- **WHY:** VIIRS and MODIS produce coarse detection squares in arbitrary locations without a global fire/no-fire map, lose coverage entirely under cloud cover, and suffer frequent false negatives, which corrupts high-resolution fire-front physics unless assimilated statistically via fire-arrival-time regularization.
+- **PROOF:** Data Assimilation of Satellite Fire Detection in Coupled Atmosphere-Fire Simulation by WRF-SFIRE (arXiv:1410.6948v1): VIIRS/MODIS detections are much coarser than fire behavior models, lack non-detection masks, fail under clouds, and require Bayesian/Tikhonov fire-arrival-time assimilation. ([source](http://arxiv.org/abs/1410.6948v1))
+
+### `CRISIS-058` — coupled_atmosphere_fire_spinup (`PRIMARY`)
+- **DON'T:** DO NOT continue a coupled atmosphere-fire forecast directly from a newly assimilated fire arrival state without re-running past atmospheric spin-up.
+- **WHEN:** Updating fire arrival times at a satellite overpass time inside a two-way coupled atmosphere-fire simulation.
+- **WHY:** Modifying the fire perimeter instantaneously leaves the coupled atmospheric wind and updraft fields unconditioned on the revised combustion history; re-running from a past timestamp using the updated fire arrival time is required to generate realistic surface heat fluxes and spin up the atmosphere to the overpass state.
+- **PROOF:** Data Assimilation of Satellite Fire Detection in Coupled Atmosphere-Fire Simulation by WRF-SFIRE (arXiv:1410.6948v1): after solving for the new fire arrival time across the domain, WRF-SFIRE must re-run from a past time to generate heat fluxes and spin up the atmospheric model until the satellite overpass time. ([source](http://arxiv.org/abs/1410.6948v1))
+
+### `CRISIS-059` — enclosure_backdraft_scaling (`PRIMARY`)
+- **DON'T:** NEVER extrapolate enclosure backdraft ignition timing linearly across gravity levels or transfer peak pressure limits across differing opening geometries.
+- **WHEN:** Modeling or predicting backdraft onset in under-ventilated enclosures across variable gravity regimes (0.1 g to 1 g) or compartment vent shapes.
+- **WHY:** Gravity strength alters ignition delay and backdraft onset nonlinearly, while the opening geometry governs the gravity current rate at which oxygen reaches the ignition block, altering ignition timing, backdraft formation, and peak pre-backdraft enclosure pressure.
+- **PROOF:** Numerical investigation of gravity effects on backdraft phenomena in an enclosure with varying geometries (arXiv:2407.20449v1): FDS simulations across 4 opening geometries and 10 gravity levels (0.1 g to 1 g) show nonlinear gravity scaling and geometry-dependent oxygen gravity currents. ([source](http://arxiv.org/abs/2407.20449v1))
+
+### `CRISIS-060` — backdraft_exit_hazard_prioritization (`PRIMARY`)
+- **DON'T:** NEVER prioritize blast impact force over thermal heat flow when assessing backdraft exit lethality, nor treat exiting smoke as a long-lead warning.
+- **WHEN:** Evaluating structural firefighter standoff hazards and precursor signs outside an under-ventilated enclosure opening prior to potential backdraft.
+- **WHY:** Outward-exiting smoke precedes backdraft ignition with only a short warning window, and when backdraft erupts through the opening, thermal heat flow severity exceeds mechanical impact force, leaving blast-only protection inadequate against fatal thermal flux.
+- **PROOF:** Numerical investigation of gravity effects on backdraft phenomena in an enclosure with varying geometries (arXiv:2407.20449v1): FDS exit-hazard analysis establishes that backdraft heat flow at the exit is more severe than impact force and smoke exit gives only a short precursor warning. ([source](http://arxiv.org/abs/2407.20449v1))
+
+### `CRISIS-061` — wildfire_ignition_likelihood (`PRIMARY`)
+- **DON'T:** NEVER estimate wildfire ignition points from MODIS or VIIRS detections by treating satellite pixel coordinates as exact noiseless fire locations.
+- **WHEN:** Inferring wildland fire ignition origins or computing satellite data likelihood on a fire spread model grid.
+- **WHY:** Evaluating detection likelihood without coupling the burn model to both a logistic regression of active-fire detection probability and a Gaussian geolocation error distribution misrepresents missed detections and spatial offset, distorting maximum-likelihood ignition point recovery.
+- **PROOF:** Data Likelihood of Active Fires Satellite Detection and Applications to Ignition Estimation and Data Assimilation (arXiv:1808.03318v1): constructs fire detection likelihood on the model grid from the burn model, logistic regression of active fire detections, and Gaussian geolocation error. ([source](http://arxiv.org/abs/1808.03318v1))
+
+### `CRISIS-062` — evacuation_fleet_dispatch (`PRIMARY`)
+- **DON'T:** NEVER assume increasing the number of vehicles dispatched to assist carless evacuees monotonically improves evacuation completion or travel efficiency.
+- **WHEN:** Designing disaster evacuation transportation plans for mixed car-owning and carless urban populations under road congestion.
+- **WHY:** Adding extra dedicated vehicles onto disaster-strained road networks without ridesharing consolidation and scale-adapted dispatch strategies can saturate capacity and degrade average travel distance and evacuation percentage relative to optimized ridesharing.
+- **PROOF:** Ridesharing Evacuation Model of Disaster Response (arXiv:2103.15156v6): mixed-integer programming validation on a Houston disaster case study revealed that increasing vehicles to help carless individuals is not necessarily the most efficient strategy. ([source](http://arxiv.org/abs/2103.15156v6))
+
+### `CRISIS-063` — evacuation_abm_social_communication (`PRIMARY`)
+- **DON'T:** NEVER reduce agent-based evacuation interactions to physical collision avoidance while omitting inter-agent communication and social connection strength.
+- **WHEN:** Building or calibrating agent-based crowd evacuation simulations to predict clearance times and route-choice dynamics.
+- **WHY:** Social psychology evidence shows evacuee decisions depend heavily on how hazard information is communicated and on group social ties; omitting explicit communication channels (spatial trails/radii, social networks, external alerts) biases environmental, procedural, and personal evacuation variables.
+- **PROOF:** Agent-based models of social behaviour and communication in evacuations: A systematic review (arXiv:2310.15761v1): systematic review of 70 ABM studies found overly simple interaction assumptions, with only 17 models simulating any form of communication. ([source](http://arxiv.org/abs/2310.15761v1))
+
+### `CRISIS-064` — monocular_3d_fire_reconstruction (`PRIMARY`)
+- **DON'T:** NEVER apply smoke-only or opaque-surface single-view 3D reconstruction methods to recover volumetric fire solver fields from monocular video.
+- **WHEN:** Reconstructing editable 3D fire states (flame, temperature, smoke density, velocity) from a single uncalibrated camera video.
+- **WHY:** Flames are emissive, translucent, and turbulent, making single-view 3D recovery severely underconstrained because depth along camera rays is unobserved; without volumetric generative priors trained on solver fields and a fire-specific differentiable renderer, unseen depth and physical fields collapse.
+- **PROOF:** Fire-Bust3r: Learning to Reconstruct and Resimulate Fire from a Single Video (arXiv:2612.01843v1): single-view baselines only reconstruct smoke and accurate 3D fire capture previously required multiple calibrated cameras until trained on 400 simulated fires (100,000 solver states). ([source](http://arxiv.org/abs/2612.01843v1))
+
+### `CRISIS-065` — fire_source_inverse_advection (`PRIMARY`)
+- **DON'T:** NEVER treat the instantaneous visible flame envelope in monocular video reconstruction as the combustion source region without inverse velocity advection.
+- **WHEN:** Recovering combustion source geometry and fire solver parameters from a single-view fire video for resimulation.
+- **WHY:** Buoyant and turbulent velocity advects flames away from their origin; estimating the source solely from instantaneous flame appearance misplaces the ignition zone unless an inverse simulation step drags the flame back along predicted velocity into the source region.
+- **PROOF:** Fire-Bust3r: Learning to Reconstruct and Resimulate Fire from a Single Video (arXiv:2612.01843v1): requires an inverse simulation step that drags the reconstructed flame back along predicted velocity into the source region before estimating solver parameters from motion and shape. ([source](http://arxiv.org/abs/2612.01843v1))
+
+### `CRISIS-066` — preschool_evacuation_drill_design (`PRIMARY`)
+- **DON'T:** NEVER rely on annual-only fire drills or unassisted stair egress assumptions when planning evacuations for multi-story nursery schools.
+- **WHEN:** Designing fire evacuation procedures, staffing ratios, and drill schedules for early-childhood education facilities.
+- **WHY:** Preschool children exhibit slow movement and frequently require physical staff assistance—especially on stairs—causing multi-story schools to suffer more evacuation issues than ground-floor facilities unless drills are run more frequently than once per year within systematic age-tailored safety education.
+- **PROOF:** The status quo of fire evacuation drills in nursery schools (arXiv:2506.16848v1): survey of 1,151 Czech nursery schools (21.5% of all registered facilities) showed slow movement and stair assistance are the top issues, and more frequent drills significantly reduced evacuation problems compared to typical annual drills. ([source](http://arxiv.org/abs/2506.16848v1))
+
+### `CRISIS-067` — centralized_evacuation_routing (`PRIMARY`)
+- **DON'T:** NEVER rely on decentralized self-selected evacuee routing when shelter capacity, uncertain evacuee distribution, and road congestion are coupled.
+- **WHEN:** Planning large-scale disaster evacuations where evacuee counts and spatial origins are uncertain prior to impact.
+- **WHY:** Uncoordinated user route choice concentrates evacuees onto locally attractive paths and shelters, compounding road congestion and shelter imbalances; adaptive robust optimization shows decentralized routing increases worst-case unmet relief demand and evacuation time dramatically relative to centralized flow coordination.
+- **PROOF:** Evacuation Planning for Disaster Preparedness: An Adaptive Robust Optimization Approach (arXiv:2608.04225v1): computational experiments demonstrated centralized route planning reduced worst-case unmet demand by up to 90.6% and evacuation time by up to 79.3% compared to decentralized user route choice. ([source](http://arxiv.org/abs/2608.04225v1))
+
+### `CRISIS-068` — relief_supply_redistribution (`PRIMARY`)
+- **DON'T:** NEVER lock disaster relief inventory to static pre-disaster prepositioning without adaptive post-disaster redistribution across shelters.
+- **WHEN:** Prepositioning relief supplies and siting shelters when overall inventory is scarce or post-disaster spatial demand is uncertain.
+- **WHY:** Shelter locations, evacuation routes, and relief prepositioning are strongly interdependent; when supplies are scarce or inflexibly sited before evacuee locations materialize, static allocation leaves shelters mismatched with realized demand unless adaptive post-disaster redistribution is coupled with routing.
+- **PROOF:** Evacuation Planning for Disaster Preparedness: An Adaptive Robust Optimization Approach (arXiv:2608.04225v1): adaptive robust experiments showed adaptive post-disaster supply redistribution is a primary driver of improved relief demand coverage whenever supplies are scarce or inflexibly prepositioned. ([source](http://arxiv.org/abs/2608.04225v1))
+
+### `CRISIS-069` — evacuation_demand_forecasting (`PRIMARY`)
+- **DON'T:** NEVER gate pre-disaster evacuation prediction pipelines exclusively on real-time mobile location tracking
+- **WHEN:** When calibrating individual evacuation propensity models under strict user-privacy or location-data restrictions
+- **WHY:** Rising privacy constraints restrict real-time mobile location access needed for calibration, stalling response planning even though pre-disaster anonymous web search sessions already encode evacuation intent at 84% accuracy.
+- **PROOF:** Predicting Evacuation Decisions using Representations of Individuals' Pre-Disaster Web Search Behavior (Japan major flood study: 84% evacuation prediction accuracy from session-based query encoder) ([source](http://arxiv.org/abs/1906.07770v1))
+
+### `CRISIS-070` — wildfire_evacuation_timing (`PRIMARY`)
+- **DON'T:** DO NOT issue late or nighttime wildfire evacuation orders expecting rapid departure compliance matching early daytime alerts
+- **WHEN:** When managing wildland-urban interface wildfire evacuations across varying alert issuance times and fire proximities
+- **WHY:** Residents closer to the fire front evacuate earlier, whereas late or nighttime evacuation orders induce measurable behavioral friction that lowers compliance rates and increases departure delays.
+- **PROOF:** Wildfire Evacuation Analysis Using Facebook Data: Evidence from Palisades and Eaton Fires (2025 Palisades and Eaton Fires high-resolution Facebook mobility analysis) ([source](http://arxiv.org/abs/2601.01052v1))
+
+### `CRISIS-071` — wildfire_spatial_equity (`PRIMARY`)
+- **DON'T:** NEVER extrapolate evacuation compliance from one wildfire zone to an adjacent neighborhood without sub-zone mobility telemetry
+- **WHEN:** When allocating evacuation enforcement and rescue resources across adjacent wildland-urban interface neighborhoods during active fires
+- **WHY:** Evacuation behavior exhibits sharp spatiotemporal heterogeneity across neighboring communities such as East versus West Altadena, causing uniform compliance assumptions to miss pockets of severe delay.
+- **PROOF:** Wildfire Evacuation Analysis Using Facebook Data: Evidence from Palisades and Eaton Fires (contrasting evacuation patterns between East and West Altadena during the 2025 Eaton Fire) ([source](http://arxiv.org/abs/2601.01052v1))
+
+### `CRISIS-072` — wildfire_vulnerability_triage (`PRIMARY`)
+- **DON'T:** DO NOT rely on aggregate evacuation compliance rates alone without screening for high Damage-Evacuation Disparity Index pockets
+- **WHEN:** When prioritizing pre-impact outreach and post-fire search-and-rescue in wildland-urban interface communities
+- **WHY:** Aggregate compliance hides localized pockets where high social vulnerability and high fire risk coincide with low evacuation compliance and severe structural damage, leaving the most exposed residents stranded.
+- **PROOF:** Wildfire Evacuation Analysis Using Facebook Data: Evidence from Palisades and Eaton Fires (Damage-Evacuation Disparity Index (DEDI) identifying high social vulnerability and fire risk communities) ([source](http://arxiv.org/abs/2601.01052v1))
+
+### `CRISIS-073` — evacuation_shelter_allocation (`PRIMARY`)
+- **DON'T:** NEVER size public emergency shelters and hotel surge capacity using a single flat trip-distance assumption for all evacuees
+- **WHEN:** When forecasting origin-destination shelter demand and staging public evacuation facilities for major wildfire events
+- **WHY:** Most wildfire evacuations terminate in residential areas, while longer-distance evacuation trips concentrate disproportionately in hotels and public facilities, distorting capacity plans that ignore destination-by-distance divergence.
+- **PROOF:** Wildfire Evacuation Analysis Using Facebook Data: Evidence from Palisades and Eaton Fires (2025 Palisades and Eaton Fires origin-destination and destination-type analysis) ([source](http://arxiv.org/abs/2601.01052v1))
+
+### `CRISIS-074` — household_evacuation_modeling (`PRIMARY`)
+- **DON'T:** NEVER model a household as a single atomic unit that evacuates and returns together during a natural disaster
+- **WHEN:** When simulating or forecasting evacuation departure and re-entry flows across multi-person households threatened by bushfires
+- **WHY:** Evacuation involves personal, household, community, and government decision layers simultaneously, causing individual members of the same household to depart and return from evacuation at different times.
+- **PROOF:** Evacuation decisions in response to natural disasters: Insights from a large-scale social media survey (2019-2020 Australian bushfires household split-timing analysis) ([source](http://arxiv.org/abs/2008.03665v2))
+
+### `CRISIS-075` — evacuation_telemetry_fusion (`PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on passive cell phone location traces to explain or validate household-level disaster evacuation behavior
+- **WHEN:** When reconstructing who evacuated, when they left, and why return-to-home timing diverged after large-scale disasters
+- **WHY:** Cell phone location pings capture aggregate movement trajectories but omit the personal, household, community, and government decision factors driving staggered departures and returns unless supplemented with survey data.
+- **PROOF:** Evacuation decisions in response to natural disasters: Insights from a large-scale social media survey (2019-2020 Australian bushfires social media survey supplementing cell location data) ([source](http://arxiv.org/abs/2008.03665v2))
+
+### `CRISIS-076` — aerial_casualty_triage (`PRIMARY`)
+- **DON'T:** NEVER deploy 3D ResNet aerial-drone action classifiers as an autonomous victim-triage gate without human verification
+- **WHEN:** When estimating human damage status from overhead UAV video across urban disaster zones containing visually ambiguous postures
+- **WHY:** While characteristic human actions achieve over 80% recall, damage statuses that share visually similar human actions collapse to roughly 50% recall, leaving about half of affected casualties undetected.
+- **PROOF:** Estimation of Human Condition at Disaster Site Using Aerial Drone Images (3D ResNet evaluation: >80% recall on characteristic actions vs ~50% recall on similar actions) ([source](http://arxiv.org/abs/2308.04535v1))
+
+### `CRISIS-077` — disaster_cv_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT accept headline >80% recall on aerial disaster-victim action classifiers as proof of uniform detection across injury classes
+- **WHEN:** When benchmarking or procuring drone-based human-condition estimation pipelines for urban search and rescue
+- **WHY:** High recall on distinctive gestures masks severe class-confusion degradation (~50% recall) among damage statuses with similar body actions, creating blind spots unless paired with operator inspection interfaces like VR.
+- **PROOF:** Estimation of Human Condition at Disaster Site Using Aerial Drone Images (urban disaster aerial dataset showing 30-point recall drop between characteristic and similar action classes) ([source](http://arxiv.org/abs/2308.04535v1))
+
+### `CRISIS-078` — crisis_media_monitoring (`PRIMARY`)
+- **DON'T:** NEVER treat mainstream news coverage from the first 72 hours of a non-political mass-casualty incident as an unbiased factual feed
+- **WHEN:** When extracting root-cause narratives or public-sentiment baselines from news streams immediately following urban disasters
+- **WHY:** Even when a tragedy has no direct link to institutional politics, news outlets rapidly inject partisan framing bias within the first 72 hours, skewing causal attribution and distorting situational awareness.
+- **PROOF:** Hold the Suspect! : An Analysis on Media Framing of Itaewon Halloween Crowd Crush (word-vector clustering of 10.9K articles from top 40 South Korean news providers in first 72h) ([source](http://arxiv.org/abs/2304.11666v1))
+
+### `CRISIS-079` — post_incident_narrative_sampling (`PRIMARY`)
+- **DON'T:** DO NOT sample crisis coverage from only one ideological media cluster when auditing post-disaster accountability and socioeconomic impact
+- **WHEN:** When monitoring media framing across national news providers during the acute 72-hour post-incident window of a crowd disaster
+- **WHY:** Ideological clusters diverge onto disjoint failure frames—conservative outlets focus on suspect identity and party responses while liberal outlets focus on government liability and low-income worker spillovers—blinding single-side monitors.
+- **PROOF:** Hold the Suspect! : An Analysis on Media Framing of Itaewon Halloween Crowd Crush (10.9K-article embedding analysis contrasting conservative vs liberal coverage clusters) ([source](http://arxiv.org/abs/2304.11666v1))
 
 ### `CRISIS-026` — crowd_crush_dynamics (`ENCYC`)
 - **DON'T:** NEVER misclassify or manage a high-density crowd crush as a "human stampede"

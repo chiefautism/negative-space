@@ -1,9 +1,9 @@
-# Veterinary, Pets & Livestock (`67` constraints)
+# Veterinary, Pets & Livestock (`159` constraints)
 
 > Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (81)
 
 ### `VET-057` — livestock_interstate_transit (`PRIMARY`)
 - **DON'T:** DO NOT assume the delivering rail carrier escapes liability for initial-carrier negligence—or sue as a beneficial owner without written bill-of-lading assignment—in interstate livestock shipments.
@@ -70,6 +70,288 @@
 - **WHEN:** When conducting hands-on veterinary inspections or handling of unanesthetized cattle in wooden auction pens or chutes.
 - **WHY:** Sudden lateral head swings by cattle generate enough crushing force against rigid timber posts to cause immediate traumatic digital amputations (distal thumb joint and entire index finger) and permanent middle-finger joint destruction.
 - **PROOF:** Thornsberry v. Thornsberry Investments, Inc. (Mo. Ct. App. 2009) — While inspecting livestock at Lebanon Livestock Auction, a cow smashed veterinarian Robert Thornsberry's left hand between her head and a wooden post, resulting in amputations of his distal left thumb joint and entire left index finger plus proximal middle-finger trauma. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-068` — brucellosis_reporting_compliance (`PRIMARY`)
+- **DON'T:** NEVER delay or omit immediate reporting of either private or official Brucella abortus agglutination test results or vaccinations to cooperating agencies and the herd owner.
+- **WHEN:** When conducting or administering private or official bovine brucellosis eradication testing or vaccination under USDA-certified state programs.
+- **WHY:** USDA Uniform Methods and Rules for Brucellosis Eradication explicitly mandate immediate reporting to both cooperating agencies and the herd owner; withholding or delaying results allows Brucella abortus to cause herd abortions and reproductive losses while stripping state defendants of summary-judgment immunity under the State Tort Claims Act.
+- **PROOF:** Wickersham v. State, 354 N.W.2d 134, 218 Neb. 175 (Neb. 1984) (reversing summary judgment for the State and Nebraska Department of Agriculture under the State Tort Claims Act where Part B of USDA Uniform Methods and Rules mandated immediate reporting). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-069` — swine_feed_insurance_coverage (`PRIMARY`)
+- **DON'T:** NEVER rely on a standard commercial general liability policy with a total pollution exclusion to cover property damage from defective or contaminated recycled swine feed ingredients.
+- **WHEN:** When supplying or procuring recycled fat or rendered byproducts blended into commercial swine feed rations.
+- **WHY:** Courts enforce total pollution exclusions broadly against feed-ingredient suppliers, classifying property damage from defective recycled fat in swine feed as arising from the dispersal of pollutants and defeating both the insurer's duty to defend and duty to indemnify.
+- **PROOF:** Restaurant Recycling, LLC v. Employer Mutual Casualty Co., No. 17-2792 (8th Cir. Apr. 29, 2019) (affirming judgment on the pleadings for insurer against supplier sued by New Fashion Pork over defective recycled fat in swine feed). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-070` — equine_surgical_consent_conversion (`PRIMARY`)
+- **DON'T:** NEVER perform an unconsented or explicitly prohibited surgical procedure on an equine joint during an otherwise authorized surgery on the same animal.
+- **WHEN:** When an equine surgeon is authorized for specific limited procedures (such as draining stifle fluid) and the owner expressly forbids other interventions on that joint.
+- **WHY:** Exceeding express surgical consent on a horse's stifle exposes the veterinarian not only to professional negligence liability, but also to tortious conversion of property when the unauthorized procedure renders a racehorse lame and unfit for racing.
+- **PROOF:** Loman v. Freeman, 890 N.E.2d 446, 229 Ill. 2d 104 (Ill. 2008) (affirming reinstatement of negligence and conversion claims against Dr. David E. Freeman after unauthorized right-stifle surgery rendered racehorse Master David Lee lame). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-071` — academic_veterinary_immunity (`PRIMARY`)
+- **DON'T:** NEVER assume statutory veterinary licensure exemptions for university teaching-hospital faculty confer civil immunity from malpractice or conversion suits by animal owners.
+- **WHEN:** When unlicensed veterinary college faculty examine, treat, or perform surgery on client-owned animals during clinical teaching duties.
+- **WHY:** Academic exemptions from state veterinary licensing statutes (such as 225 ILCS 115/4(3)) only waive licensure for institutional teaching; they provide no shield against personal civil liability in negligence or conversion when treatment injures a client's animal.
+- **PROOF:** Loman v. Freeman, 890 N.E.2d 446, 229 Ill. 2d 104 (Ill. 2008) (holding equine surgery professor exempt from state veterinary licensing under 225 ILCS 115/4(3) remained subject to civil negligence and conversion claims). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-072` — absentee_owner_neglect_liability (`PRIMARY`)
+- **DON'T:** NEVER assume an absentee animal owner who mainly pays bills is shielded from felony animal-torture prosecution or herd forfeiture by delegating daily care to a hired caretaker.
+- **WHEN:** When ownership and bill-paying for a large livestock or equine herd (such as 69 horses) are separated from onsite day-to-day caretaking.
+- **WHY:** Criminal animal-torture statutes and forfeiture provisions reach both the bill-paying owner and the non-owner primary caretaker, exposing both parties to felony bindover charges and complete herd forfeiture when husbandry deteriorates.
+- **PROOF:** People v. Henderson, 765 N.W.2d 619, 282 Mich. App. 307 (Mich. Ct. App. 2009) (reversing circuit court and reinstating three felony counts of animal torture under MCL 750.50b(2) and forfeiture order under MCL 750.50(3) against both owner Henderson and caretaker Mercier). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-073` — equine_containment_enforcement_trigger (`PRIMARY`)
+- **DON'T:** NEVER treat repeated perimeter breaches and escaping horses as routine fencing nuisances on an under-maintained equine facility.
+- **WHEN:** When managing large equine herds (e.g., 69 horses) on pastures or ranches where animals repeatedly escape outside property boundaries.
+- **WHY:** Recurring off-property horse escapes trigger Animal Control callouts and initial limited inspections that escalate into full-farm investigations, property seizure, statutory forfeiture, and felony animal-torture prosecutions once underlying care deficits are observed.
+- **PROOF:** People v. Henderson, 765 N.W.2d 619, 282 Mich. App. 307 (Mich. Ct. App. 2009) (detailing how repeated horse escapes triggered the March 13, 2007 Animal Control inspection, farm seizure, felony animal-torture charges, and forfeiture of 69 horses). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-074` — public_access_equine_barriers (`PRIMARY`)
+- **DON'T:** NEVER leave boarded horses in paddocks directly accessible to retail customers without physical barriers while relying on lack of notice of an individual horse's propensity to bite.
+- **WHEN:** When operating a dual-use facility combining public retail sales (such as a plant nursery) with horse boarding stables and paddocks.
+- **WHY:** Courts treat biting as a natural propensity of horses as a class of domestic animals; omitting feasible physical barriers between visiting customers and boarded horses creates a triable jury issue on foreseeability and notice that defeats summary judgment.
+- **PROOF:** Vendrella v. Astriab Family Ltd. Partnership, 36 A.3d 707, 133 Conn. App. 630 (Conn. App. Ct. 2012) (reversing summary judgment for Glendale Farms where manager admitted barriers between retail greenhouse customers and horses were feasible but not installed). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-075` — feed_toxicosis_debt_offset_trap (`PRIMARY`)
+- **DON'T:** NEVER withhold payment on an open commercial feed account solely on the strength of a pending toxic-feed counterclaim without securing an independent contract defense.
+- **WHEN:** When a dairy or livestock producer faces cattle illness or mortality allegedly caused by bulk feed corn contaminated with toxic fertilizer and toxic weed seeds.
+- **WHY:** Courts separate the feed supplier's open-account contract claim from the producer's negligence and breach-of-warranty toxicosis counterclaims, allowing a directed verdict for the full unpaid feed balance plus interest against individual guarantors independently of the herd-loss litigation.
+- **PROOF:** FCX, Inc. v. Caudill, 354 S.E.2d 767 (N.C. Ct. App. 1987) (entering directed verdict for $59,984.75 plus interest against dairy and personal guarantors on feed debt despite counterclaims alleging fertilizer- and weed-seed-contaminated corn killed cows). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-076` — livestock_transit_carrier_liability (`PRIMARY`)
+- **DON'T:** NEVER plead unrecoverable special damages or omit written bill-of-lading assignments from nominal consignees when suing a delivering carrier for livestock injured in interstate transit.
+- **WHEN:** When mules or livestock are injured during interstate shipment across connecting common carriers under a through bill of lading.
+- **WHY:** Although the delivering carrier is liable to the lawful bill-of-lading holder for negligence by either the initial or delivering carrier, pleading unrecoverable special damages triggers reversible error on special demurrer, and beneficial owners must prove written assignment if another party is named as nominal consignee.
+- **PROOF:** Atlanta, Birmingham & Coast Railroad v. Patterson, 73 Ga. App. 551 (Ga. Ct. App. 1946) (holding delivering carrier liable for injury to 10 of 24 mules under a through bill of lading assigned by nominal consignee, but reversing overruling of special demurrer to paragraph 6 special damages). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-077` — nonfood_animal_feed_tax_liability (`PRIMARY`)
+- **DON'T:** NEVER claim an agricultural livestock-feed sales-tax exemption for feed purchased by commercial canine kennels, equine operations, or laboratory-animal colonies.
+- **WHEN:** When purchasing commercial rations for dogs, horses, cats, chinchillas, or lab animals (rats, mice, hamsters, primates, guinea pigs) under statutes exempting feed for livestock or poultry.
+- **WHY:** Tax regulations and multi-state judicial precedent restrict livestock strictly to animals normally raised as food for human consumption; classifying non-food commercial animals as livestock results in uncollected sales-tax assessments on feed purchases.
+- **PROOF:** Missouri Attorney General Opinion No. (1986) (Apr. 28, 1986) (construing RSMo § 144.030.2(1), 12 CSR 10-3.286, and Fla., Tenn., and Ala. precedent holding dogs, horses, cats, chinchillas, and lab animals are not livestock). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-078` — rabbit_husbandry_end_use_tax_split (`PRIMARY`)
+- **DON'T:** NEVER treat feed and sales tax exemptions as uniform across rabbit-breeding enterprises without separating human-food meat production from pet-trade breeding.
+- **WHEN:** When buying feed or selling rabbits under state agricultural sales-tax laws defining livestock by human-consumption end use.
+- **WHY:** Under 12 CSR 10-3.286, rabbits raised for human food processing qualify as livestock whose feed is tax-exempt, whereas rabbits raised for retail pet sale do not qualify—exposing pet-rabbit operators to sales tax on both feed inputs and gross sales receipts.
+- **PROOF:** Missouri Attorney General Opinion No. (1986) (Apr. 28, 1986) (contrasting Example 1 meat-processing rabbit farms against Example 2 pet-shop rabbit operations under 12 CSR 10-3.286). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-079` — interstate_auction_brucellosis_testing (`PRIMARY`)
+- **DON'T:** NEVER enforce or accept without APA challenge a duplicative two-test brucellosis mandate on segregated border-crossing cattle returned immediately to their origin state.
+- **WHEN:** When a border cattle auction market receives adult non-vaccinated cattle from a neighboring state, segregates them under an origin-state official's supervision, and returns them immediately after sale.
+- **WHY:** Requiring two brucellosis tests at a border market when in-state markets require only one drives out-of-state producers away without disease-control justification; denying an exemption under those segregated conditions is arbitrary and capricious under the Administrative Procedure Act (5 U.S.C. § 702).
+- **PROOF:** Texarkana Livestock Commission v. United States Department of Agriculture, 613 F.Supp. 271 (E.D. Tex. 1985) (setting aside USDA refusal to exempt Texarkana border markets from two-test brucellosis rule for segregated Arkansas cattle under 5 U.S.C. § 702). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-080` — open_range_arsenic_toxicosis_proof (`PRIMARY`)
+- **DON'T:** NEVER allow open-range cattle to graze near municipal or informal refuse dump sites without securing source-traceable toxicosis proof before litigating arsenic losses.
+- **WHEN:** When open-range cattle graze near areas used by a town or local businesses for dumping discarded merchandise and refuse.
+- **WHY:** Allowing livestock to forage near shared dumping areas exposes cattle to lethal arsenic ingestion while arming defendants with a contributory-negligence defense, and failing to prove the exact source of the arsenic in court defeats tort recovery for herd mortality.
+- **PROOF:** Gassiott v. Gordey, 182 So. 2d 170 (La. Ct. App. 1966) (reporting trial court judgment for supermarket owner after five cows died of arsenic poisoning near Glenmora open range/dump because owners failed to carry the burden of proof on the arsenic source). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-081` — equine_pasture_carrying_capacity (`PRIMARY`)
+- **DON'T:** NEVER stock newly acquired wild horses onto a small tall-grass pasture already shared by existing equids without supplemental feeding and ongoing forage checks.
+- **WHEN:** Placing Bureau of Land Management roundup mares into a small enclosed pasture already grazed by horses, mules, and a donkey.
+- **WHY:** Multi-equid grazing exhausts initial tall grass within a few weeks, creating an acute caloric deficit that rapidly drives un-supplemented horses into severe emaciation despite appearing to have adequate pasture at placement.
+- **PROOF:** State v. Flynn (Idaho Ct. App. 1984): two BLM wild mares placed in April 1981 on a small Eagle, Idaho pasture with two mules and a donkey depleted the tall grass within weeks, leaving the younger mare emaciated by mid-June. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-082` — equine_starvation_triage_window (`PRIMARY`)
+- **DON'T:** DO NOT delay supplemental feeding and hands-on veterinary intervention for weeks after an enclosed pasture equid shows visible thinning.
+- **WHEN:** An enclosed horse exhibits noticeable weight loss and an animal-welfare investigator recommends immediate feeding.
+- **WHY:** Waiting weeks while forage remains exhausted pushes the horse past a physiological point of no return; once emaciated, even subsequent impoundment, refeeding, and daily veterinary care cannot prevent fatal decline requiring euthanasia.
+- **PROOF:** State v. Flynn (Idaho Ct. App. 1984): after a late-May thinning warning, delaying veterinary examination until June 16 and impoundment until June 18 left the younger mare beyond help; she was destroyed three weeks later despite daily medical care and food. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-083` — pasture_enclosure_neglect_liability (`PRIMARY`)
+- **DON'T:** DO NOT assume confining livestock in a fenced pasture rather than a barn stall exempts the owner from statutory 'enclosure' proper-care liability.
+- **WHEN:** Keeping horses on a fenced pasture parcel under state animal-care statutes (such as Idaho Code § 18-2109) while other animals on site also suffer neglect.
+- **WHY:** Appellate courts sustain jury findings that a small fenced pasture qualifies as a statutory 'enclosure,' and testimony regarding an owner's treatment of other animals is admissible, resulting in misdemeanor convictions, jail sentences, fines, and state care restitution.
+- **PROOF:** State v. Flynn (Idaho Ct. App. 1984): affirmed misdemeanor convictions under I.C. § 18-2109 for failing to provide proper care in an enclosure, upholding the fenced-pasture enclosure finding and admission of testimony about other animals. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-084` — interstate_cattle_quarantine_compliance (`PRIMARY`)
+- **DON'T:** NEVER import or unload cattle from out-of-state localities scheduled under a gubernatorial infectious-disease quarantine without complying with state veterinary transport rules.
+- **WHEN:** Transporting or unloading livestock across state lines from a region named in a quarantine proclamation issued by the governor, board of agriculture, and state veterinary surgeon.
+- **WHY:** Quarantine statutes (such as Missouri R.S. 1909 § 717) prohibit both importation and unloading of disease-capable livestock from scheduled localities except under promulgated regulatory rules, exposing carriers to criminal prosecution and statutory fines.
+- **PROOF:** State v. Chicago, Milwaukee & St. Paul Railroad (Mo. Ct. App. 1918): carrier convicted under section 717, R.S. 1909 and fined $1,000 for violating quarantine rules governing cattle shipped from other states into Missouri. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-085` — equine_shared_arena_turnout_supervision (`PRIMARY`)
+- **DON'T:** DO NOT leave a horse loose and unattended in a shared multi-boarder riding and grazing arena while walking away to search the barn for tack.
+- **WHEN:** Turning a horse out from a stall into a common fenced arena during stall cleaning when other boarders and guests have active pedestrian access to stalls.
+- **WHY:** An unattended loose horse roams freely across shared transit paths between the barn and other stalls, creating an immediate collision and kicking hazard for boarders and children entering the arena.
+- **PROOF:** Vigue v. Noyes (Ariz. Ct. App. 1975): a 14-year-old owner let his horse Whiskey loose into the Horseshoe Acres arena while cleaning a stall and went to the barn for a hackamore, leaving Whiskey unattended moments before Whiskey kicked a child. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-086` — equine_feed_bucket_pedestrian_hazard (`PRIMARY`)
+- **DON'T:** NEVER carry buckets of feed or seed on foot across an open arena occupied by a loose horse—especially with a young child walking at your side.
+- **WHEN:** Crossing a shared arena containing loose grazing horses to feed another stabled animal while accompanied by a small child.
+- **WHY:** Open feed buckets attract loose horses directly behind pedestrians into close quarters where small children cannot dodge sudden equine movement, turning routine stall feeding into an acute kick-injury event.
+- **PROOF:** Vigue v. Noyes (Ariz. Ct. App. 1975): Sharon Rector walked across the arena with her 4.5-year-old daughter carrying buckets of seed to feed her horse Teabag, drawing the loose horse Whiskey directly behind them prior to the kick injury. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-087` — equine_close_quarters_shooing_kick (`PRIMARY`)
+- **DON'T:** DO NOT repeatedly shoo away a loose horse that has walked up sniffing behind you while a small child is standing beside you in an open arena.
+- **WHEN:** A loose, feed-attracted horse approaches closely behind a pedestrian handler who is carrying feed and accompanied by a young child.
+- **WHY:** Shooing and yelling at an unhaltered horse at close range behind your back causes the animal to spin and turn its hindquarters, firing a defensive rear-leg kick directly into the nearby child's path.
+- **PROOF:** Vigue v. Noyes (Ariz. Ct. App. 1975): after hearing Whiskey sniffing behind her, Sharon Rector shooed him away several times and told him to go away, whereupon Whiskey turned and kicked 4.5-year-old Mary Alice Vigue, resulting in a $160,000 jury verdict. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-088` — equine_boarding_paper_rule_insufficiency (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on written boarding-contract bench rules to protect children and guests inside an arena used simultaneously for loose turnout and pedestrian chore access.
+- **WHEN:** Designing or operating a boarding stable where mini-corral stalls open directly into a shared arena used for riding, grazing turnout, and guest seating.
+- **WHY:** Contractual rules instructing children and guests to remain on an interior arena bench fail in practice because boarders must cross the arena floor with feed and children to reach stalls, leaving pedestrians exposed whenever loose horses are turned out.
+- **PROOF:** Vigue v. Noyes (Ariz. Ct. App. 1975): Horseshoe Acres included rental-agreement rules requiring children and guests to use the arena bench to avoid safety hazards, yet unrestricted stall-to-arena turnout led to a $160,000 jury verdict. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-089` — veterinary_owner_name_collision_scheduling (`PRIMARY`)
+- **DON'T:** NEVER schedule or authorize equine surgical procedures solely by owner-name matching when multiple horses are concurrently admitted at a veterinary facility.
+- **WHEN:** Managing concurrent large-animal surgical admissions where one patient is scheduled for an elective repair (e.g., hernia) and another owner's horse is admitted for gelding.
+- **WHY:** Confusing two owners' names during scheduling attaches an unrelated castration order to the wrong foal's chart, causing irreversible sterilization of a breeding/racing horse and automatic professional negligence liability.
+- **PROOF:** White v. Ohio State Univ. College of Veterinary Medicine, 2009-Ohio-7034 (Ohio Ct. Cl. 2009): veterinary staff confused the names of two owners with concurrent equine admissions and scheduled a 3-month-old foal ('Ivan') for both hernia repair and gelding, admitting negligence. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-090` — equine_bundled_sterilization_verification (`PRIMARY`)
+- **DON'T:** DO NOT perform a secondary irreversible sterilization (gelding) alongside a primary hernia repair without independently verifying the patient's identity and signed surgical consent.
+- **WHEN:** Preparing a young breeding or racing colt under anesthesia for an unrelated congenital or surgical repair at a multi-clinician teaching hospital.
+- **WHY:** Even when the primary hernia repair is executed cleanly without complication, an unverified add-on gelding permanently destroys the horse's stallion and breeding career, triggering a compensable damages claim.
+- **PROOF:** White v. Ohio State Univ. College of Veterinary Medicine, 2009-Ohio-7034 (Ohio Ct. Cl. 2009): Ivan's hernia repair succeeded with no claim made, but the concurrent negligent gelding permanently sterilized the breeding/racing horse and forced a damages trial. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-136` — organophosphate_ectoparasiticide_spraying (`PRIMARY`)
+- **DON'T:** DO NOT mix and spray cattle with an organophosphate fly-control concentrate such as Del-Tox without verified species-safe dilution and application instructions.
+- **WHEN:** Applying water-diluted organophosphate insecticides directly onto beef or dairy cattle for external fly control.
+- **WHY:** Organophosphate concentrates are inherently dangerous cholinesterase-inhibiting toxins; uninstructed water mixing and spraying caused acute organic phosphate poisoning later the same day, killing 10 steers ($2,430), causing weight loss across remaining cattle, and yielding a $5,100 bench-trial judgment.
+- **PROOF:** Shipton Supply Co., Inc. v. Bumbaca, 505 P.2d 591 (Wyo. 1973) (cattle sprayed with water-mixed Del-Tox suffered acute organic phosphate poisoning, killing 10 steers and resulting in a $5,100 trial judgment). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-137` — ectoparasiticide_distributor_liability (`PRIMARY`)
+- **DON'T:** DO NOT retail or distribute inherently dangerous livestock pesticides lacking explicit safe-use instructions on the assumption that manufacturer fault shields the dealer.
+- **WHEN:** Selling agricultural chemical concentrates such as half-gallon organophosphate fly-killers over the counter to livestock owners.
+- **WHY:** Both the retail distributor and the manufacturer face direct claims for negligent failure to instruct and breach of express and implied warranties of fitness; after sprayed cattle died of poisoning, the dealer suffered a $5,100 trial judgment and had to cross-claim against the manufacturer for indemnification.
+- **PROOF:** Shipton Supply Co., Inc. v. Bumbaca, 505 P.2d 591 (Wyo. 1973) (retailer Shipton Supply Co. was held liable in a $5,100 trial judgment alongside manufacturer William Cooper & Nephews, Inc. and cross-claimed for indemnity). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-138` — unauthorized_equine_joint_surgery (`PRIMARY`)
+- **DON'T:** DO NOT perform surgical procedures on an anatomical joint when the animal's owner has expressly restricted consent to another procedure and prohibited further intervention.
+- **WHEN:** Performing equine orthopedic surgery where the owner authorized specific procedures (left carpal surgery and right stifle fluid drainage) while expressly forbidding other right-stifle surgery.
+- **WHY:** Operating in violation of an explicit owner prohibition exceeds consent and strips clinical discretion of protection; unauthorized surgery on the right stifle rendered racehorse Master David Lee lame and unsuitable for racing and exposed the surgeon to surviving tort claims for both negligence and conversion.
+- **PROOF:** Loman v. Freeman, 229 Ill. 2d 104, 890 N.E.2d 446 (Ill. 2008) (Illinois Supreme Court affirmed reversal of dismissal of negligence and conversion claims after Dr. David E. Freeman performed unauthorized right-stifle surgery that left racehorse Master David Lee lame). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-139` — academic_veterinary_licensure_exemption (`PRIMARY`)
+- **DON'T:** DO NOT assume that a statutory veterinary-licensing exemption for university teaching faculty confers civil immunity from malpractice or conversion liability.
+- **WHEN:** Examining, treating, or operating on client-owned animals as a veterinary college professor exempt from state licensure under statutes like 225 ILCS 115/4(3).
+- **WHY:** Academic licensure exemptions merely authorize unlicensed clinical teaching within a veterinary college; they do not shield faculty veterinarians from private civil suits for negligent treatment or unauthorized surgical interference (conversion) with a client's animal.
+- **PROOF:** Loman v. Freeman, 229 Ill. 2d 104, 890 N.E.2d 446 (Ill. 2008) (university equine surgery professor exempt from Illinois licensure under 225 ILCS 115/4(3) remained subject to reinstated negligence and conversion claims over unauthorized surgery on Master David Lee). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-140` — veterinary_dtpa_misrepresentation_immunity (`PRIMARY`)
+- **DON'T:** DO NOT rely on Deceptive Trade Practices Act (DTPA) misrepresentation claims to establish veterinary liability for post-anesthetic surgical mortality.
+- **WHEN:** Litigating post-operative pet mortality after cryptorchid neutering where the owners signed an anesthetic risk authorization form and declined preoperative blood screening.
+- **WHY:** Veterinarians are immune from liability on DTPA misrepresentation claims for professional care, and when the clinic presents legally sufficient expert affidavits alongside a signed anesthetic risk waiver and documented blood-screening declination, summary judgment defeats both negligence and misrepresentation counts.
+- **PROOF:** Downing v. Gully, 915 S.W.2d 181 (Tex. App.—Fort Worth 1996) (affirmed summary judgment for Cooper Place Animal Clinic after cryptorchid Shih Tzu Rusty died post-op before recovering from anesthesia, holding Dr. Gully immune from DTPA misrepresentation liability and clinic affidavits legally sufficient). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-141` — kennel_intake_card_bypass (`PRIMARY`)
+- **DON'T:** NEVER handle, kennel, or feed a boarded dog based on secondhand coworker instructions without personally reading the dog's posted intake form.
+- **WHEN:** Working as a groomer or kennel assistant during busy boarding shifts where client intake forms are posted outside the animal's enclosure.
+- **WHY:** Secondhand verbal instructions omit critical bite-history context and emphasized precautions—such as a prior child nip/bite warning and an asterisked, underlined "Must eat separately" / "sit with Otis to eat" notation—leading staff into unguarded feeding interactions that produced a severe facial bite.
+- **PROOF:** Bonay Goldhagen v. Susan Pasmowitz, A-17-20 / 084668 (N.J. Aug. 5, 2021) (kennel assistant who admitted not reviewing the posted intake card warning that Rottweiler mix Louie had nipped/bitten a child and must eat separately suffered a severe facial bite). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-142` — shared_kennel_feeding_separation_failure (`PRIMARY`)
+- **DON'T:** DO NOT place food bowls for two boarded dogs under a "must eat separately" directive inside the same kennel enclosure even with a staff member sitting beside one dog.
+- **WHEN:** Boarding two household dogs in a busy kennel with only one available enclosure and attempting in-kennel staff presence instead of physical separation during feeding.
+- **WHY:** Sitting inside a shared enclosure beside one dog while both food bowls are on the floor fails to isolate resource-guarding or food-triggered aggression; turning away in close quarters exposed the kennel assistant to a severe facial bite from the co-housed Rottweiler mix.
+- **PROOF:** Bonay Goldhagen v. Susan Pasmowitz, A-17-20 / 084668 (N.J. Aug. 5, 2021) (when the facility had only one enclosure for Louie and Otis, an assistant placed both bowls down inside the shared kennel and sat next to Otis; turning around, Louie severely bit her face). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-143` — kennel_owner_disclosure_negligence_shield (`PRIMARY`)
+- **DON'T:** DO NOT board a dog with any prior biting or food-aggression history without orally warning facility management and writing explicit underlined feeding-separation rules on the intake form.
+- **WHEN:** Transferring custody of a dog with a prior nip/bite incident to a commercial pet-care hotel or boarding kennel.
+- **WHY:** Providing direct oral warnings to the kennel manager and staff plus emphasized written intake restrictions ("Must eat separately" underlined with an asterisk) satisfied the owner's common-law duty of care, defeating the bitten kennel worker's negligence claims on summary judgment.
+- **PROOF:** Bonay Goldhagen v. Susan Pasmowitz, No. A-3430-18T4 (N.J. Super. Ct. App. Div. June 8, 2020) and A-17-20 / 084668 (N.J. Aug. 5, 2021) (Appellate Division affirmed summary judgment for dog owner on negligence claims where owner disclosed prior nip/bite and wrote underlined separation instructions on the intake card). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-144` — open_trough_urea_molasses_poisoning (`PRIMARY`)
+- **DON'T:** DO NOT pour urea-molasses liquid protein supplement into an open tray or trough that lets cattle rapidly consume unmeasured bolus volumes.
+- **WHEN:** Supplementing dry dairy or beef cows in a lot with bulk liquid urea-molasses feed (such as pouring a gallon or more into a 6-inch-deep, 3-foot-long open tray).
+- **WHY:** Unrestricted rapid ingestion of liquid urea overwhelms ruminal microbial assimilation and rapidly hydrolyzes into lethal ammonia; two cows fell ill within one hour of eating from the open tray and died before the veterinarian arrived, with necropsy confirming a strong ammonia odor in the stomach.
+- **PROOF:** Williams v. Allied Chemical Corporation, 270 So. 2d 157 (La. Ct. App. 1972) (two dry cows died within one hour of eating Allied Chemical Urea-Molasses Liquid Feed poured into an open ice-box tray; veterinarian Dr. John Thornton's autopsy found a strong stomach odor of ammonia). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-145` — bulk_liquid_urea_distribution_liability (`PRIMARY`)
+- **DON'T:** DO NOT sell or dispense bulk liquid urea-molasses cattle feed into a buyer's own drum without controlled-intake feeding apparatus or acute-ammonia-toxicity safeguards.
+- **WHEN:** Manufacturing or retailing 55-gallon bulk quantities of non-protein-nitrogen liquid cattle protein supplement to livestock producers.
+- **WHY:** Dispensing bulk urea-molasses into customer drums without metered lick-wheel feeders or enforceable intake-control warnings permits improvised open-tray bolus feeding that kills cattle within an hour and resulted in a trial judgment holding both manufacturer and retailer liable in solido.
+- **PROOF:** Williams v. Allied Chemical Corporation, 270 So. 2d 157 (La. Ct. App. 1972) (trial court held manufacturer Allied Chemical and retailer Misla Farm Center liable in solido after 55 gallons of Urea-Molasses Liquid Feed transported in plaintiff's drum killed two cows). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-146` — eia_reactor_quarantine_and_branding (`PRIMARY`)
+- **DON'T:** DO NOT retain an equine that tests positive on an agar gel immunodiffusion (AGID) test for equine infectious anemia without regulatory confirmatory testing and 60-day euthanasia or 63A freeze-branding.
+- **WHEN:** Managing horses or other equidae under state communicable-disease regulations (e.g., Tenn. Rule 0080-2-1-.13) after a positive EIA AGID ("swamp fever") test.
+- **WHY:** State veterinary quarantine rules carry enforceable criminal penalties: confirmatory-positive equines must be either euthanized within 60 days with accredited or regulatory certification or freeze-branded on the left side of the neck with "63A" and the official reactor number, and non-compliance sustains criminal conviction.
+- **PROOF:** Griffin v. State, 595 S.W.2d 96 (Tenn. Crim. App. 1980) (affirmed $50 fine and criminal conviction for violating Commissioner of Agriculture and State Veterinarian EIA Rule 0080-2-1-.13 under T.C.A. § 44-407). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-147` — ultra_vires_livestock_condemnation (`PRIMARY`)
+- **DON'T:** DO NOT condemn or slaughter livestock under a contagious-disease eradication statute unless the animals are in fact affected with the qualifying malignant contagious disease.
+- **WHEN:** State agricultural or veterinary authorities exercising statutory summary-destruction powers (such as S. & B. Ann. Stats. § 1492a) over livestock herds.
+- **WHY:** Police-power authority to destroy private livestock without full compensation attaches strictly to animals actually diseased or noxious to public health; slaughtering healthy, strong, vigorous animals that are free from disease exceeds statutory authority and is legally tortious (citing Pearson v. Zehr and Miller v. Horton).
+- **PROOF:** Houston v. State (Cassoday, C.J.) (holding under Wis. S. & B. Ann. Stats. § 1492a that unless condemned cattle appraised at $1,710 were actually affected with a malignant contagious disease, their slaughter was without authority of law and tortious). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-148` — sovereign_immunity_wrongful_cull_suit (`PRIMARY`)
+- **DON'T:** DO NOT file a direct tort lawsuit against the State to recover damages for unlawful veterinary condemnation and slaughter of healthy cattle without express statutory consent.
+- **WHEN:** Seeking judicial tort damages directly from a state government after state inspectors erroneously destroy non-diseased cattle under a partial-indemnity disease-control statute.
+- **WHY:** Even when a demurrer admits the destroyed cattle were completely disease-free and their slaughter was unauthorized and tortious, sovereign immunity and the Eleventh Amendment bar any direct court action against the State unless the legislature has given express consent to be sued.
+- **PROOF:** Houston v. State (Cassoday, C.J.) (holding that although slaughtering healthy cattle under S. & B. Ann. Stats. § 1492a was tortious, no suit could be maintained directly against the State without its express consent, citing Louisiana v. Jumel and Chisholm v. Georgia). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-149` — veterinary_restraint_and_liability (`PRIMARY`)
+- **DON'T:** NEVER clip a large dog's nails in a veterinary clinic without immobilizing or muzzling its head, nor assume owner strict liability covers handler facial bites after custody transfer.
+- **WHEN:** During routine outpatient veterinary procedures (vaccination or nail trimming) after a pet owner has relinquished physical custody of the animal to clinic staff.
+- **WHY:** Pain or agitation during nail trimming causes a large dog to rear its head and snap directly into the restraining assistant's face regardless of prior handling experience, while transferring custody to the veterinarian shifts operational control and leaves the clinic—not the owner or owner's insurer—bearing the injury loss.
+- **PROOF:** Smith v. Roan, 605 So. 2d 10 (La. Ct. App. 1992): experienced handler (18 years with dogs) suffered an upper-lip bite when an agitated German Shepherd reared its head during nail clipping; judgment for owner Tom Roan and insurer affirmed after custody had been relinquished to Rundell Veterinary Hospital. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-150` — veterinary_venipuncture_restraint (`PRIMARY`)
+- **DON'T:** NEVER perform leg venipuncture on a large dog using only manual assistant restraint without bite-prevention controls and documented handling protocols.
+- **WHEN:** When a veterinarian and an assistant extract blood from the leg of a large dog (such as a German Shepherd) for diagnostic testing like heartworm confirmation.
+- **WHY:** Leg restraint and needle insertion provoke defensive biting that injures veterinary personnel and triggers multi-party litigation, exposing pet owners to statutory dog-bite strict liability ($25,000 judgment) while pulling the veterinarian into third-party negligence claims alleging improper animal handling as the sole proximate cause.
+- **PROOF:** Wendland v. Akers, 356 So. 2d 368 (Fla. Dist. Ct. App. 1978): assistant Janet Akers was bitten while helping Dr. N.D. Petschulat draw blood from a large German Shepherd's leg to confirm heartworms, producing a $25,000 verdict against the owners under Fla. Stat. § 767.04 and a third-party negligence complaint against the veterinarian. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-151` — open_range_toxic_grazing (`PRIMARY`)
+- **DON'T:** NEVER permit open-range cattle to graze adjacent to town refuse dumps or unsegregated sites where commercial waste is discarded without exclusion fencing.
+- **WHEN:** When livestock graze unfenced open range bordering a municipal dump or sites where businesses discard commercial waste.
+- **WHY:** Cattle readily ingest discarded arsenic-containing substances in dumped refuse, resulting in acute herd fatalities while simultaneously equipping waste dumpers with a contributory-negligence defense for allowing livestock to graze in a known dump area.
+- **PROOF:** Gassiott v. Gordey, 182 So. 2d 170 (La. Ct. App. 1966): five cows died from arsenic poisoning after grazing on open range near a Glenmora dump area where supermarket refuse was alleged to have been dumped; judgment was entered for defendant M.L. Gordey. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-152` — livestock_toxicology_causation (`PRIMARY`)
+- **DON'T:** NEVER pursue toxic-mortality tort recovery for open-range livestock without forensic source-tracing that isolates the defendant's waste from communal dump refuse.
+- **WHEN:** When investigating and litigating sudden toxic livestock deaths on shared open range near multi-user refuse disposal sites.
+- **WHY:** Even with confirmed arsenic poisoning in dead cattle, the presence of multiple potential dumpers in a communal refuse area breaks the chain of legal causation unless physical and chemical evidence ties the ingested compound exclusively to the target defendant's discarded material.
+- **PROOF:** Gassiott v. Gordey, 182 So. 2d 170 (La. Ct. App. 1966): plaintiffs lost at trial on their five-cow arsenic-poisoning claim because the district court held they failed to carry their burden of proof to identify the specific source of the deadly substances in an area used by town residents as a dump. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-153` — forage_botulism_feed_safety (`PRIMARY`)
+- **DON'T:** DO NOT feed baled Sudan hay as a sole corral ration to dairy cattle without inspecting for spoilage conditions that harbor Clostridium botulinum toxin.
+- **WHEN:** When feeding baled Sudan hay as the exclusive feed to dairy cows confined in a dry corral with no alternative pasture or forage.
+- **WHY:** Botulism bacilli inside contaminated baled hay produce potent neurotoxin that causes hypersalivation, staggering ataxia, and rapid mass mortality (35% herd loss overnight), while exposing feed dealers who recommend Sudan hay over alfalfa to breach-of-implied-warranty damages.
+- **PROOF:** Dougherty v. Lee, 74 Cal. App. 2d 132 (Cal. Ct. App. 1946): 7 of 20 corralled dairy cows died within roughly 24–36 hours (5 dead by the next morning, 3 slobbering and staggering, 2 more dying) after eating purchased baled Sudan hay; $678 implied-warranty judgment rendered against seller John E. Lee. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-154` — necropsy_toxin_evidence_isolation (`PRIMARY`)
+- **DON'T:** NEVER commingle post-mortem tissues, trough water, and opened manger scraps during sudden herd-mortality necropsies; isolate an unopened bale core separately.
+- **WHEN:** When a veterinarian conducts a field necropsy on acutely poisoned livestock to diagnose botulism and preserve evidentiary proof against a feed supplier.
+- **WHY:** Cross-contaminated specimens or opened-bale remnants exposed to barn dust cannot rule out post-delivery contamination; only segregated glass-jar sampling of stomach contents, liver, trough water, and the interior of an unopened bale enables definitive lab bioassay and survives appellate sufficiency challenges.
+- **PROOF:** Dougherty v. Lee, 74 Cal. App. 2d 132 (Cal. Ct. App. 1946): Turlock veterinarian collected stomach contents, liver tissue, trough water, and hay from the center of an unopened bale in separate glass jars for Mossman Clinical Laboratory, where guinea-pig bioassay and chemical analysis proved feed-borne botulism. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-155` — saline_brine_cattle_toxicity (`PRIMARY`)
+- **DON'T:** NEVER allow lactating or pregnant dairy cattle access to creeks or surface water polluted with oilfield salt-water brine.
+- **WHEN:** When dairy cows are pastured on acreage traversed by natural creeks receiving salt-water runoff (e.g., ~12% salinity) from oil and gas wells.
+- **WHY:** Drinking high-salinity brine induces progressive weakness, feed refusal, fetal abortions, severe lactation drop, and fatal toxicity that veterinary treatment alone cannot reverse while exposure continues, compounding losses across dead cattle, lost calves, and milk revenue.
+- **PROOF:** Gulf Oil Corp. v. Miller (Okla. Creek County milk-cow brine poisoning appeal): dairy herd drinking from Nickel Creek polluted with 12% salt from three Gulf Oil wells suffered anorexia, weakness, 8 cow deaths, $300 in lost milk, and $88 in aborted calves in a $916 verdict. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-156` — toxic_pasture_relocation_fencing (`PRIMARY`)
+- **DON'T:** DO NOT rely on moving brine-poisoned cattle to a new pasture unless perimeter fencing is strong enough to stop breakouts back to the familiar toxic creek.
+- **WHEN:** When evacuating sick or exposed cattle from a contaminated pasture into an adjacent clean paddock after initial livestock deaths have occurred.
+- **WHY:** Cattle habituated to their home pasture and watering creek repeatedly breach inadequate relocation fencing to drink from the polluted water source, converting an acute poisoning event into prolonged multi-month herd attrition.
+- **PROOF:** Gulf Oil Corp. v. Miller (Okla. Creek County milk-cow brine poisoning appeal): after 3 cows died on Feb. 11, 1943, plaintiff moved the herd to another pasture, but cows broke out, returned to the original pasture to drink from polluted Nickel Creek, and 5 additional cows died through July 1944. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-157` — dangerous_dog_containment (`PRIMARY`)
+- **DON'T:** NEVER allow dogs with known mischievous or aggressive propensities to run at large without secure confinement and ordinary care in populated areas.
+- **WHEN:** When keeping dogs with prior known mischievous or dangerous tendencies in residential or urban environments where bystanders, especially children, are present.
+- **WHY:** Failure to maintain secure physical containment allows pack or aggressive attacks that can inflict fatal mauling injuries, exposing the owner not only to civil liability but to felony criminal indictment and jury conviction for second-degree manslaughter.
+- **PROOF:** People v. Sandgren (N.Y. Ct. App. review of Bronx County Penal Law § 1052 conviction): unconfined dogs with known propensities mauled and killed 11-year-old Stanley Balaban on July 1, 1947, resulting in a jury conviction for second-degree manslaughter (later reversed on the law by the Appellate Division). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-158` — kennel_workers_compensation (`PRIMARY`)
+- **DON'T:** DO NOT operate a dog kennel with part-time or seasonal summer staff without verifying statutory workers' compensation coverage independent of an insurance agent's oral assurance.
+- **WHEN:** When an animal boarding or kennel business hires part-time or seasonal employees working 20 hours per week or less on the kennel property.
+- **WHY:** Part-time animal-care workers remain eligible for statutory workers' compensation benefits when injured on the job; relying on an agent's erroneous representation leaves the kennel owner personally uninsured for settlements and legal defense costs, requiring separate negligence litigation to recover losses.
+- **PROOF:** Todd v. Malafronte (Conn. App. Ct., Spallone, J.): Beacon Falls kennel owner hired a <=20 hr/week summer worker without workers' compensation coverage after agents advised it was unnecessary, forcing her to pay a $2,000 injury settlement and $3,000 in legal fees before winning a $5,318 verdict against the brokers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-159` — swill_feed_cross_species_poisoning (`PRIMARY`)
+- **DON'T:** NEVER feed institutional "edible garbage" procured for hogs where cattle can access it, nor assume bid-sale food waste is screened against hospital poisons.
+- **WHEN:** When sourcing institutional "edible garbage" (such as hospital food waste under bid contracts) as livestock swill feed on farms housing both hogs and cattle.
+- **WHY:** Hospital staff can negligently mix toxic substances into food-waste streams and cross-species exposure lets cattle ingest hog-intended swill, killing high-value cattle while enabling the seller to invoke exculpatory contract-of-sale clauses, assumption of risk, and contributory negligence to resist liability.
+- **PROOF:** United States v. William H. Kelly, 236 F.2d 233 (8th Cir. 1956): Veterans Administration Hospital employees in Hot Springs, S.D. placed poisonous substances in "edible garbage" sold under bid contract as hog feed, killing seven of Kelly's cattle ($2,130 FTCA trial judgment appealed on contract-bar, assumption-of-risk, and contributory-negligence defenses). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `VET-001` — aquaculture_and_aquatic_ecotoxicology (`ENCYC`)
 - **DON'T:** NEVER spray, apply, or discharge permethrin near fish, shrimp, or aquatic aquaculture systems.
@@ -209,7 +491,7 @@
 - **WHY:** Although animal influenza viruses rarely transmit efficiently to or among humans on their own, avian and swine influenza viruses carry high zoonotic potential and can recombine with human flu strains to generate pandemic viruses.
 - **PROOF:** 2009 swine flu pandemic triggered by influenza strain recombination ([source](https://en.wikipedia.org/wiki/Zoonosis))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (51)
 
 ### `VET-044` — feline_purring_pathology_triage (`PRIMARY`)
 - **DON'T:** DO NOT assume persistent feline purring indicates contentment or rule out fatal illness based solely on a playful demeanor
@@ -277,6 +559,180 @@
 - **WHY:** Waterborne iron occurs predominantly as insoluble iron(III) oxide (rust) or unstable Fe2+ that precipitates into insoluble iron(III) hydroxide; activated-carbon media cannot filter out iron or rust, requiring oxidation plus sediment filtration or verified reverse osmosis instead.
 - **PROOF:** Water filtration chemistry analysis for Bichon puppy epiphora/tear-staining showing activated carbon fails to remove iron(III) oxide and precipitated iron(III) hydroxide, whereas RO or oxidation+sediment filtration succeeds. ([source](https://pets.stackexchange.com/questions/435/how-can-i-deionize-water-to-prevent-brown-eye-stains-on-my-dog))
 
+### `VET-093` — feline_clinical_triage (`PRIMARY`)
+- **DON'T:** DO NOT treat persistent or amplified purring as definitive proof of contentment or clean health.
+- **WHEN:** When a cat purrs continuously alongside drooling, bad breath, labored breathing, airway congestion, or erratic behavior.
+- **WHY:** Purring is a multi-purpose vocalization used during acute distress, pain, and fatal Feline Infectious Peritonitis (FIP, historically called 'the purring disease'), where chronic airway congestion amplifies purring right up until final loss of consciousness before death.
+- **PROOF:** pets.SE/cats #519 ('How much purring is too much purring?'): Feline Infectious Peritonitis (FIP, 'the purring disease') presentation with chronic airway congestion and University of Sussex meow/purr communication research. ([source](https://pets.stackexchange.com/questions/519/how-much-purring-is-too-much-purring))
+
+### `VET-094` — feline_raw_nutrition (`PRIMARY`)
+- **DON'T:** DO NOT feed cats raw human-processed meats or continue a raw diet once vomiting or abnormal stool appears.
+- **WHEN:** When transitioning an obligate-carnivore house cat onto raw meat instead of cooked or commercial cat food.
+- **WHY:** Human-processed meats introduce bacteria and contaminants absent from clean butcher-sourced meat; failing to introduce raw meat gradually from a trusted source and halt immediately upon GI symptoms risks foodborne infection and acute gastroenteritis.
+- **PROOF:** pets.SE/cats #14 ('Can cats safely eat raw meat?'): Practitioner warning against human-processed raw meats due to bacterial contamination and requirement to stop immediately upon unusual stool or vomiting. ([source](https://pets.stackexchange.com/questions/14/can-cats-safely-eat-raw-meat))
+
+### `VET-095` — feline_parasite_control (`PRIMARY`)
+- **DON'T:** DO NOT put a flea collar on a cat in a home with infants or frequent hand-petting without strict collar non-contact and post-petting handwashing.
+- **WHEN:** When treating fleas on a newly rescued stray or indoor-outdoor cat in a household with babies or close human contact.
+- **WHY:** Unlike back-of-neck spot-on treatments such as Advantage II, flea collars place a potent poison continuously around the cat's neck that transfers onto human hands during routine petting and poses direct toxic exposure risks to infants.
+- **PROOF:** pets.SE/cats #19081: Rescue practitioner warning that cheaper flea collars wrap a potent poison around the cat's neck that transfers during petting and endangers household babies compared to topical back-of-neck Advantage II. ([source](https://pets.stackexchange.com/questions/19081/overly-friendly-stray-cat-wants-to-come-in-our-house))
+
+### `VET-096` — kitten_early_separation_care (`PRIMARY`)
+- **DON'T:** NEVER rehome kittens before 8 weeks of age or abruptly switch an early-separated 6-week-old kitten's food and leave it far from her nest.
+- **WHEN:** When caring for a newly acquired ~6-week-old kitten prematurely separated from her mother and littermates.
+- **WHY:** Kittens separated before 8 weeks are not yet reliably independent on solid food or litter boxes and enter a mourning period sleeping continuously in warm nests; placing unfamiliar food far away or failing to assist hydration and check 24-hour elimination risks dehydration and urinary/fecal retention.
+- **PROOF:** pets.SE/cats #23224: 6-week-old kitten mourning early separation refused to leave a furry blanket nest; required matching prior diet right beside the nest, finger-water hydration, and warm-washcloth abdominal stimulation if >24 hours without elimination. ([source](https://pets.stackexchange.com/questions/23224/is-this-normal-first-day-home-behavior-for-my-kitten-or-should-i-be-concerned))
+
+### `VET-098` — feline_medication_administration (`PRIMARY`)
+- **DON'T:** DO NOT dry-pill a cat without ensuring the cat drinks water immediately afterward.
+- **WHEN:** When administering oral tablets or capsules (such as methimazole) to a cat by hand or pill plunger.
+- **WHY:** Dry pills administered without a water chaser can lodge in the feline esophagus and cause direct chemical and mucosal esophageal damage; dosing when the cat is thirsty or hungry and ensuring immediate water intake clears the esophagus.
+- **PROOF:** pets.SE/cats #721 ('How do I give a cat a pill?'): Clinical pilling update warning that failure to follow pilling with water causes esophagus damage, alongside noting pill plungers fail on tiny tablets like methimazole. ([source](https://pets.stackexchange.com/questions/721/how-do-i-give-a-cat-a-pill))
+
+### `VET-099` — feline_restraint_handling (`PRIMARY`)
+- **DON'T:** DO NOT scruff elderly, obese, or aggressive cats for pilling, nor prolong an unsuccessful pilling struggle beyond ~15 seconds into a 5-minute ordeal.
+- **WHEN:** When a single handler attempts to give daily oral medication to a reluctant, aged, overweight, or fractious cat.
+- **WHY:** Scruffing relies on neck-skin insensitivity that becomes painful or unsafe under excess body weight, age-related fragility, or defensive aggression, while dragging out gentle restraint for 5+ minutes inflicts severe stress compared to a towel wrap, under-throat arm hold, or two-person assist.
+- **PROOF:** pets.SE/cats #721: Practitioner restraint guidelines warning against scruffing old, fat, or aggressive cats and contrasting <5-15 second holds against 5-minute prolonged restraint. ([source](https://pets.stackexchange.com/questions/721/how-do-i-give-a-cat-a-pill))
+
+### `VET-100` — feline_anorexia_triage (`PRIMARY`)
+- **DON'T:** DO NOT attribute multi-day refusal to eat or drink to grief without an urgent veterinary examination.
+- **WHEN:** When a surviving cat stops eating and drinking for 3 days following the death of a housemate cat or kitten.
+- **WHY:** Sudden anorexia and adipsia after a companion's death frequently indicate an infectious disease contracted from the deceased cat rather than bereavement alone; delaying veterinary triage while assuming grief allows dehydration, systemic weakness, and underlying contagion to escalate.
+- **PROOF:** pets.SE/cats #22105: Surviving cat refusing food and water for 3 days after a companion kitten's death required urgent veterinary triage to rule out shared infectious disease before grief-feeding. ([source](https://pets.stackexchange.com/questions/22105/my-cat-is-not-eating-or-drinking-anything-after-the-death-of-the-fellow-cat))
+
+### `VET-101` — feline_appetite_recovery (`PRIMARY`)
+- **DON'T:** DO NOT feed tuna beyond tiny short-term portions as an appetite stimulant, leave bones in cooked chicken, or force-feed without vet instructions.
+- **WHEN:** When coaxing a bereaved or recovering anorexic cat back onto solid food using high-aroma human foods or assisted feeding.
+- **WHY:** Although tuna's strong aroma overcomes anorexia, tuna contains trace mercury that bioaccumulates in feline tissues and causes heavy-metal issues in larger amounts; cooked chicken bones risk choking or GI perforation, and unguided force-feeding risks aspiration or injury.
+- **PROOF:** pets.SE/cats #22105: Caregiver appetite-recovery protocol restricting tuna to trace amounts due to mercury bioaccumulation, requiring deboned chicken, and mandating vet instruction before force-feeding. ([source](https://pets.stackexchange.com/questions/22105/my-cat-is-not-eating-or-drinking-anything-after-the-death-of-the-fellow-cat))
+
+### `VET-102` — neonatal_kitten_thermoregulation (`PRIMARY`)
+- **DON'T:** DO NOT leave orphaned young kittens damp after bathing or let water enter their noses, mouths, or ears.
+- **WHEN:** When cleaning dirt off rescued orphaned kittens only a few weeks old whose mother has died.
+- **WHY:** Young orphaned kittens rapidly lose body heat when left wet, inducing dangerous hypothermia, while water entering nostrils, mouths, or ears risks aspiration or ear complications; facial areas require dry or damp cotton swabs/cloths and immediate thorough drying.
+- **PROOF:** pets.SE/cats #20361: Orphaned-kitten washing guidance warning that leaving kittens wet causes rapid chilling ('sure way for them to get too cold') and forbidding water in nose, mouth, and ears. ([source](https://pets.stackexchange.com/questions/20361/what-to-feed-kittens-that-are-only-a-few-weeks-old-their-mother-died))
+
+### `VET-103` — neonatal_kitten_nutrition (`PRIMARY`)
+- **DON'T:** DO NOT include egg whites in emergency homemade kitten milk replacer or rely on homemade replacer beyond a few days.
+- **WHEN:** When feeding orphaned unweaned kittens lacking teeth for kibble before commercial kitten milk replacer can be sourced.
+- **WHY:** Homemade kitten milk replacer is extremely difficult to balance nutritionally and serves only as a short-term emergency bridge; prolonged feeding or improper formulation including egg whites risks severe nutritional deficiencies compared to commercial kitten milk replacer.
+- **PROOF:** pets.SE/cats #20361: Emergency Kitten Milk Replacer recipe (3 oz condensed milk, 3 oz water, 4 oz plain full-fat yogurt, 3-4 egg yolks explicitly with 'no whites') restricted to a few days until commercial KMR is obtained. ([source](https://pets.stackexchange.com/questions/20361/what-to-feed-kittens-that-are-only-a-few-weeks-old-their-mother-died))
+
+### `VET-104` — neonatal_kitten_elimination (`PRIMARY`)
+- **DON'T:** DO NOT skip manual anal-genital elimination stimulation on orphaned kittens without first accurately determining whether they are under 3 weeks old.
+- **WHEN:** When taking over care of orphaned kittens whose exact age in the first month of life is uncertain.
+- **WHY:** Kittens only develop the ability to urinate and defecate voluntarily around 3 weeks of age; younger orphans depend on maternal stimulation, so omitting 1-2 minutes of gentle warm moist-cloth rubbing on the anal and genital area prevents urination and defecation.
+- **PROOF:** pets.SE/cats #20361: Orphaned kitten care protocol tying the ~3-week age threshold to voluntary elimination and requiring 1-2 minute warm moist cotton-ball or cloth rubbing of the anal/genital area below 3 weeks. ([source](https://pets.stackexchange.com/questions/20361/what-to-feed-kittens-that-are-only-a-few-weeks-old-their-mother-died))
+
+### `VET-106` — feline_restraint_and_handling (`PRIMARY`)
+- **DON'T:** DO NOT default to scruffing before trying minimal restraint, and NEVER keep holding the scruff if the cat escalates and fights harder.
+- **WHEN:** When administering brief procedures such as oral pilling to an adult cat whose individual response to cervical restraint is unknown or adverse.
+- **WHY:** Scruffing does not induce passive immobility in all cats; scruff-reactive individuals panic and fight harder against the hold, so persisting past a brief few-second test escalates defensive aggression and increases neck-injury and bite or scratch risk instead of achieving control.
+- **PROOF:** McCurnin's Clinical Textbook for Veterinary Technicians, 8th Edition (Bassert & Thomas), cited in Pets.SE Q1003: scruffing should only follow failed minimal restraint, tested for only a few seconds, and discontinued immediately if the cat worsens. ([source](https://pets.stackexchange.com/questions/1003/is-it-ok-to-pick-my-adult-cat-up-by-the-scruff-of-the-neck))
+
+### `VET-107` — feline_restraint_and_handling (`PRIMARY`)
+- **DON'T:** DO NOT rely on scruffing as a primary restraint grip when handling an obese or significantly overweight adult cat.
+- **WHEN:** When attempting veterinary examination, handling, or pilling on an overweight adult cat with thickened subcutaneous cervical fat.
+- **WHY:** Excess subcutaneous adipose tissue eliminates the loose fold of dorsal neck skin required for a secure grip, causing the scruff hold to lose mechanical purchase and fail mid-procedure unless excessive pinching force is applied.
+- **PROOF:** McCurnin's Clinical Textbook for Veterinary Technicians, 8th Edition (Bassert & Thomas), cited in Pets.SE Q1003: overweight cats have very little loose tissue to scruff, rendering the hold ineffective. ([source](https://pets.stackexchange.com/questions/1003/is-it-ok-to-pick-my-adult-cat-up-by-the-scruff-of-the-neck))
+
+### `VET-110` — multi_cat_feeding_husbandry (`PRIMARY`)
+- **DON'T:** DO NOT enforce weight loss in a multi-cat household solely by reducing dry food in shared open bowls when a timid cat depends on them.
+- **WHEN:** When an obese food-anxious cat cohabits with a timid housemate and all cats boycott diet canned food.
+- **WHY:** Cutting shared dry rations while wet diet food is refused creates resource competition in which the food-motivated obese cat consumes the limited supply and the timid cat under-eats; the timid cat requires a dedicated feeding enclosure physically too small for the obese cat to enter.
+- **PROOF:** Pets.SE Q64 multi-cat rescue household failure: reducing communal dry food endangered a timid cat after all cats boycotted diet canned food, requiring size-exclusive feeding access for the timid cat. ([source](https://pets.stackexchange.com/questions/64/how-can-i-help-my-obese-cat-lose-weight))
+
+### `VET-117` — zoonotic_disease_biosecurity (`PRIMARY`)
+- **DON'T:** DO NOT assume human influenza strains cannot infect household pets or share close bed contact and food-handling areas while acutely ill
+- **WHEN:** An owner is sick with an unverified flu or infectious illness while caring for household pets, especially ferrets or dogs engaging in close snuggling and grooming contact
+- **WHY:** Zoonotic transmission depends on pathogen strain, sanitary conditions, and grooming habits; ferrets possess immune and physiological homology to humans that lets generally human-only flu strains infect them directly, requiring physical distancing and strict prevention of pet-food contamination whenever strain risk is uncertain.
+- **PROOF:** Pets.SE question 673 ("Can my dog get sick from my human illness?"): PetMD zoonosis risk factors and biomedical ferret influenza susceptibility to human-only strains ([source](https://pets.stackexchange.com/questions/673/can-my-dog-get-sick-from-my-human-illness))
+
+### `VET-118` — canine_reproductive_surgery (`PRIMARY`)
+- **DON'T:** NEVER extrapolate Golden Retriever neutering risk profiles for cancer and joint disease uniformly across other dog breeds such as Labrador Retrievers
+- **WHEN:** Counselling owners or deciding surgical castration/spaying risk trade-offs across different canine breeds or mixed-breed dogs
+- **WHY:** While UC-Davis researchers found markedly lower cancer and joint-disorder incidence in intact versus neutered Golden Retrievers (n=759), a parallel UC-Davis exploratory study in Labrador Retrievers failed to find those same associations, showing that breed genetics strongly modulate post-altering disease risk.
+- **PROOF:** UC-Davis Golden Retriever study (n=759, PLOS ONE) vs UC-Davis Labrador Retriever exploratory study reported via AVMA in Pets.SE question 766 ([source](https://pets.stackexchange.com/questions/766/does-neutering-have-any-negative-effect-on-the-health-of-a-dog))
+
+### `VET-119` — canine_orthopedic_and_oncologic_risk (`PRIMARY`)
+- **DON'T:** DO NOT perform routine early spay or castration before one year of age in predisposed breeds under the assumption of zero musculoskeletal or metabolic harm
+- **WHEN:** Scheduling elective gonadectomy for juvenile dogs under 12 months of age, especially large or predisposed breeds like Golden Retrievers
+- **WHY:** Early castration prematurely removes developmental sex hormones and is linked across UC-Davis (PLOS ONE), AVMA, and JAVMA literature to elevated hip dysplasia, joint disorders, obesity, urinary incontinence, and reduced longevity—with Golden Retrievers still showing elevated cancer and joint risks even when neutered later.
+- **PROOF:** UC-Davis / PLOS ONE Golden Retriever cohort (n=759), JAVMA obesity/incontinence findings, and European pre-1-year surgical risk standard cited in Pets.SE question 766 ([source](https://pets.stackexchange.com/questions/766/does-neutering-have-any-negative-effect-on-the-health-of-a-dog))
+
+### `VET-120` — companion_animal_dental_nutrition (`PRIMARY`)
+- **DON'T:** DO NOT rely on ordinary dry kibble over wet food as an effective dental-hygiene or plaque-control measure
+- **WHEN:** Formulating a pet's diet for dogs or cats—especially breeds with crowded tooth spacing—to prevent dental plaque and periodontal disease
+- **WHY:** Veterinary dietetic reviews show no clear dental advantage of generic hard dry food over soft food because dental risk depends strongly on breed-specific tooth-spacing anatomy; only specially engineered textured dry foods and small flat rawhide chews provide demonstrated plaque-removal benefit.
+- **PROOF:** The Manual of Veterinary Dietetics (Tony Buffington, Cheryl Holloway, and Sarah Abood; Elsevier 2004, ISBN 0-7216-0123-5) cited in Pets.SE question 650 ([source](https://pets.stackexchange.com/questions/650/is-dry-food-better-for-pets-teeth))
+
+### `VET-121` — canine_anal_gland_management (`PRIMARY`)
+- **DON'T:** DO NOT leave recurring butt-scooting unexpressed or rely exclusively on fiber supplements like pumpkin when anal glands fail to empty during defecation
+- **WHEN:** Small or predisposed dogs persist in scooting or slamming their hindquarters despite dietary changes such as adding pumpkin, scoot bars, or switching kibble formulas
+- **WHY:** Scooting signals painful fluid accumulation and irritation in the two internal anal scent sacs; when glands fail to express naturally during bowel movements and periodic manual expression (by a vet, groomer, or owner) is omitted, retained secretions can progress to gland blockage, impaction, and bursting-level overfill.
+- **PROOF:** Pets.SE question 549 ("How can I stop my dogs from scooting / dragging their butts?"): chronic scooting across Shih Tzu, Pug, Chihuahua/Yorkie mix, and Dachshund cases ([source](https://pets.stackexchange.com/questions/549/how-can-i-stop-my-dogs-from-scooting-dragging-their-butts))
+
+### `VET-125` — unsupervised_leave_it_failure (`PRIMARY`)
+- **DON'T:** DO NOT rely on a trained "leave it" command as your primary safeguard against coprophagia when the dog is outside alone.
+- **WHEN:** When turning a coprophagic dog out into an unmonitored yard where dried or fresh feces may be present.
+- **WHY:** Verbal cue control breaks down whenever no handler is present to observe the approach and issue the command, leaving the dog free to ingest stool unchecked.
+- **PROOF:** StackExchange Pets Q&A ("Why is my dog eating poop?", 18-vote answer) noting that "leave it" training fails outdoors without owner presence and must be backed by yard cleanup. ([source](https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop))
+
+### `VET-126` — dietary_enzyme_coprophagia (`PRIMARY`)
+- **DON'T:** DO NOT dismiss intermittent coprophagia or dirt-eating as purely behavioral without auditing a dry-food-only diet and chew outlets.
+- **WHEN:** When a dog fed exclusively dry kibble intermittently eats aged outdoor feces or dirt despite receiving standard vitamins.
+- **WHY:** Dry-food-only diets can leave dogs lacking digestive enzymes, prompting stool ingestion to compensate, while unfulfilled oral fixation defaults to feces if better chew items are absent.
+- **PROOF:** StackExchange Pets Q&A ("Why is my dog eating poop?", 27-vote case of a dry-fed dog eating aged outdoor stool and dirt, linked to missing digestive enzymes and oral fixation). ([source](https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop))
+
+### `VET-127` — stool_additive_target_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT administer oral stool-deterrent food additives expecting them to stop coprophagia unless the dog is eating its own feces.
+- **WHEN:** When selecting deterrents for a dog scavenging feces outdoors where other animals' stool may be present.
+- **WHY:** Ingestible dietary additives only alter the palatability of the treated dog's own feces, leaving foreign or unidentified stool unflavored unless directly treated with bitter topical sprays.
+- **PROOF:** StackExchange Pets Q&A ("Why is my dog eating poop?", 18-vote answer) distinguishing ingestible food additives for self-coprophagia from topical bitter apple or bitter orange sprays applied directly to stool. ([source](https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop))
+
+### `VET-129` — unsupervised_zone_training_release (`PRIMARY`)
+- **DON'T:** DO NOT release a puppy unsupervised into a large garden after meals while trying to restrict elimination to one specific zone.
+- **WHEN:** During post-meal potty outings in a large yard when attempting to establish a localized toilet area.
+- **WHY:** Without a handler keeping the puppy inside the target patch until voiding occurs, the puppy wanders across the yard and misses the immediate food-reward contingency needed to form the location habit.
+- **PROOF:** StackExchange Pets Q&A ("How to train a dog to poo in a particular part of the garden?", 17-vote training protocol) requiring the handler to stay with the puppy in the target area after meals for immediate food rewards. ([source](https://pets.stackexchange.com/questions/94/how-to-train-a-dog-to-poo-in-a-particular-part-of-the-garden))
+
+### `VET-130` — invisible_fence_inward_vulnerability (`PRIMARY`)
+- **DON'T:** NEVER treat an invisible electronic underground fence as equivalent to a physical fence for protecting your dog in a yard.
+- **WHEN:** When containing a dog in a yard exposed to stray or unfriendly dogs, wildlife, or approaching strangers.
+- **WHY:** Electronic boundaries only shock the collared resident dog trying to exit and impose zero physical barrier against outside animals or people entering the yard and harming the pet.
+- **PROOF:** StackExchange Pets Q&A ("Do invisible fences pose long term health risks to dogs?", 13-vote practitioner safety analysis) identifying lack of inward protection from people and animals as the primary safety failure. ([source](https://pets.stackexchange.com/questions/749/do-invisible-fences-pose-long-term-health-risks-to-dogs))
+
+### `VET-131` — shock_collar_contact_injury_risk (`PRIMARY`)
+- **DON'T:** DO NOT fit an electronic shock collar onto a dog without ensuring an extra pad of fur beneath the electrical contact points.
+- **WHEN:** When fitting shock-capable electronic containment or training collars against a dog's neck for ongoing wear.
+- **WHY:** Insufficient fur buffer directly under the metal contact points exposes skin to direct electrical contact hazards that even collar manufacturers warn are unsafe as-is.
+- **PROOF:** Tri-Tronics collar manual health-and-safety requirement cited in StackExchange Pets Q&A ("Do invisible fences pose long term health risks to dogs?") recommending extra fur padding under the electric contact area. ([source](https://pets.stackexchange.com/questions/749/do-invisible-fences-pose-long-term-health-risks-to-dogs))
+
+### `VET-132` — untrained_invisible_fence_shocking (`PRIMARY`)
+- **DON'T:** NEVER activate an invisible shock fence expecting the shock itself to teach the yard boundary before pre-training the dog.
+- **WHEN:** When deploying an underground electronic containment system for a dog that has not been taught perimeter boundaries.
+- **WHY:** Triggering collar shocks before the dog understands the boundary rules subjects the animal to unpredictable aversive punishment instead of enforcing an already-learned boundary cue.
+- **PROOF:** StackExchange Pets Q&A ("Do invisible fences pose long term health risks to dogs?", 13-vote practitioner warning) stating dogs must be trained to the boundary first so shocks only occur when breaking learned rules. ([source](https://pets.stackexchange.com/questions/749/do-invisible-fences-pose-long-term-health-risks-to-dogs))
+
+### `VET-133` — invisible_fence_collateral_conditioning (`PRIMARY`)
+- **DON'T:** DO NOT assume an invisible fence's shock stimulus will only suppress boundary-crossing without altering other behaviors.
+- **WHEN:** When operating a shock-based perimeter fence in environments with passersby, neighboring dogs, or triggers near the boundary line.
+- **WHY:** Shocks delivered at the boundary frequently pair with unrelated stimuli or actions occurring at the moment of correction, inadvertently conditioning fear or aversive responses to things other than leaving the yard.
+- **PROOF:** American Society of Veterinary Behavior Punishment Position Statement and "Trainer Experiences with Invisible Fences" cited in StackExchange Pets Q&A ("Do invisible fences pose long term health risks to dogs?"). ([source](https://pets.stackexchange.com/questions/749/do-invisible-fences-pose-long-term-health-risks-to-dogs))
+
+### `VET-134` — neonatal_blindness_misdiagnosis (`PRIMARY`)
+- **DON'T:** NEVER assume a rescued puppy that stares blankly, ignores movement, and paces in circles crying is globally unresponsive without a vet eye exam.
+- **WHEN:** When triaging a ~1-month-old rescued puppy that fails to track motion, stares blankly, and circles while vocalizing.
+- **WHY:** Visual blindness produces blank staring and stress-induced circling in unmapped spaces even when auditory and olfactory pathways are intact and fully responsive to sound-guided training.
+- **PROOF:** StackExchange Pets Q&A ("One month old puppy pacing in circles and crying", 70-vote veterinary diagnosis) where a 1-month-old stray assumed unresponsive was diagnosed as blind with intact hearing. ([source](https://pets.stackexchange.com/questions/29900/one-month-old-puppy-pacing-in-circles-and-crying))
+
+### `VET-135` — blind_puppy_feeding_isolation (`PRIMARY`)
+- **DON'T:** DO NOT leave food and water bowls passively at a distance expecting a newly rescued blind puppy to self-locate them before spatial mapping.
+- **WHEN:** When caring for a blind 1-month-old puppy in unfamiliar surroundings that refuses to eat or drink independently.
+- **WHY:** Until a blind puppy maps its surroundings via consistent sound cues and scent, passive floor bowls trigger disorientation and stress circling rather than self-feeding, requiring mouth-level presentation first.
+- **PROOF:** StackExchange Pets Q&A ("One month old puppy pacing in circles and crying", 70-vote recovery case) transitioning a blind pup from syringe-feeding to mouth-held bowls and sound cues before independent bowl feeding. ([source](https://pets.stackexchange.com/questions/29900/one-month-old-puppy-pacing-in-circles-and-crying))
+
 ### `VET-024` — animal_breeding_genetics (`ENCYC`)
 - **DON'T:** DO NOT mate closely related individuals repeatedly within a small or bottlenecked animal breeding population without introducing genetic diversity.
 - **WHEN:** Small captive, livestock, or conservation breeding populations recovering from a population bottleneck.
@@ -343,7 +799,7 @@
 - **WHY:** Required combinations of mutations can arise randomly inside the natural animal reservoir, enabling sudden viral replication in human cells.
 - **PROOF:** Zoonotic spillover from natural viral reservoirs (61% of 1,415 known human pathogens are zoonotic) ([source](https://en.wikipedia.org/wiki/Zoonosis))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (11)
+## Tier B — Behavioral, Cognitive & Social Mechanics (27)
 
 ### `VET-043` — feline_trauma_rehabilitation (`PRIMARY`)
 - **DON'T:** DO NOT approach or force physical interaction on a previously abused kitten during trust rehabilitation, even after rehoming
@@ -362,6 +818,102 @@
 - **WHEN:** When observing or examining an awake cat that purrs continuously, especially after trauma, during parturition, or at shelter intake.
 - **WHY:** Purring functions as an affiliative and submissive non-threat vocalization that cats also produce when injured, giving birth, or dying, and persistent purring acoustically obscures heart sounds during physical exams—causing handlers or clinicians to mistake distress for contentment or fail to obtain clear cardiac auscultation.
 - **PROOF:** Shelter medical-exam notes on a ~7-year-old neutered male cat reporting inability to hear his heart clearly due to near-constant purring, alongside Desmond Morris and Paul Leyhausen's ethological observations that cats purr when in trouble, injured, giving birth, or dying to signal affiliation or non-threat. ([source](https://pets.stackexchange.com/questions/914/why-does-my-cat-almost-constantly-purr-while-hes-awake))
+
+### `VET-091` — feline_behavior_modification (`PRIMARY`)
+- **DON'T:** NEVER use aversive punishment such as squirting water to stop a cat from jumping on counters or harassing other pets.
+- **WHEN:** When a domestic cat repeatedly climbs kitchen countertops or pesters an older dog or cat in the household.
+- **WHY:** Cats lack a dominance-based social hierarchy recognizing human authority, so water squirting only teaches them the owner is delivering unpredictable unpleasant acts while leaving unmet vertical-territory, food-scrounging, and play-energy drives intact—causing the behavior to persist whenever unsupervised.
+- **PROOF:** pets.SE/cats #67 ('How should I discipline my cat for bad behavior?'): Punishment fails because cats lack dominance hierarchies; installing kitchen cat shelves/trees, removing dirty dishes, and 30-60 min/day wand-toy play resolves the underlying drives. ([source](https://pets.stackexchange.com/questions/67/how-should-i-discipline-my-cat-for-bad-behavior))
+
+### `VET-092` — feline_trauma_rehabilitation (`PRIMARY`)
+- **DON'T:** DO NOT pursue, approach threateningly, or force physical interaction on a kitten previously subjected to physical abuse, nor rely on private self-restraint alone.
+- **WHEN:** When attempting to rehabilitate a young cat (e.g., 7 months old) showing hypervigilance and avoidance after repeated physical abuse.
+- **WHY:** Abused kittens can suffer lifelong fear conditioning, and frustration over the cat's resulting distance triggers an escalating cycle of renewed abuse; without third-party accountability and a clean-break placement to stabilize with an uninvolved caretaker, forced approach causes severe emotional backsliding.
+- **PROOF:** pets.SE/cats #21575: Owner's distance-triggered escalation of hitting and throwing a 7-month-old kitten required external accountability, clean-break foster placement, and feral-style passive hand-extension visits. ([source](https://pets.stackexchange.com/questions/21575/how-can-i-fix-my-relationship-with-my-7-month-old-cat-after-ive-constantly-abus))
+
+### `VET-097` — feline_operant_conditioning (`PRIMARY`)
+- **DON'T:** DO NOT give treats to 'apologize' to a cat after accidentally kicking her or spilling water on her.
+- **WHEN:** When a cat weaves underfoot in the dark and gets accidentally kicked, or gets startled by an accidental lap spill.
+- **WHY:** Cats cannot map a delayed treat to human remorse; pairing an accidental collision caused by leg-weaving with a treat positively reinforces weaving between moving legs at night, causing the cat to repeat the hazard and get kicked more often while excessive drama reinforces fear.
+- **PROOF:** pets.SE/cats #31678 ('How do I "apologise" to my cat?'): Behavioral analysis showing treat 'apologies' reinforce dangerous nighttime leg-weaving and increase repeat accidental kicks. ([source](https://pets.stackexchange.com/questions/31678/how-do-i-apologise-to-my-cat))
+
+### `VET-105` — feline_nocturnal_behavior_deterrence (`PRIMARY`)
+- **DON'T:** DO NOT cushion, muffle, or minimize the falling impact and noise when a cat repeatedly knocks over bedside lamps at night.
+- **WHEN:** When a newly settled indoor cat habitually rubs against and tips over bedside lamps (~35-40 cm tall) while the owner is asleep.
+- **WHY:** Removing the acoustic and physical drawback of a toppling lamp leaves the cat with zero aversive consequence, reinforcing the nighttime rubbing habit; amplifying the startle response (such as glass marbles on a metal plate) creates an immediate unpleasant consequence that extinguishes the behavior.
+- **PROOF:** Pets.SE Q23833 ("Cat is tipping over bed-side lamps during the night"): minimizing inconvenience allowed persistent nocturnal lamp tipping by a 1.5-year-old DSH rescue, whereas placing glass marbles on a metallic plate atop the lamp stopped the behavior after two incidents. ([source](https://pets.stackexchange.com/questions/23833/cat-is-tipping-over-bed-side-lamps-during-the-night))
+
+### `VET-108` — feline_weight_management_and_feeding (`PRIMARY`)
+- **DON'T:** NEVER leave an obese cat with prior starvation trauma facing an empty open food bowl between meals without visible scheduled food assurance.
+- **WHEN:** When restricting daily caloric intake for an obese rescue cat that previously experienced starvation and exhibits empty-dish anxiety.
+- **WHY:** An empty open dish triggers acute scarcity stress even immediately after eating, driving frantic compensatory gorging at the next feeding to the point of post-prandial vomiting; placing dry ration in a timed vacation feeder lets the cat see food is present and trust scheduled delivery, relieving anxiety.
+- **PROOF:** Pets.SE Q64 ("How can I help my obese cat lose weight?"): formerly starved rescue cat became stressed by an empty dish immediately post-meal and binged until vomiting at the next feeding, alleviated by timed vacation feeders. ([source](https://pets.stackexchange.com/questions/64/how-can-i-help-my-obese-cat-lose-weight))
+
+### `VET-109` — feline_weight_management_and_feeding (`PRIMARY`)
+- **DON'T:** DO NOT serve dry weight-loss rations in an open unrestricted bowl to an obese cat that rapidly overeats past satiety.
+- **WHEN:** When managing calorie restriction in an obese cat that habitually clears open bowls rapidly without self-limiting intake.
+- **WHY:** Unobstructed open-bowl access allows consumption faster than physiological satiation signals register, leading to persistent overeating; puzzle bowls (such as Tiger Diner) and food balls force physical extraction work per kibble, slowing ingestion rate until the cat perceives fullness and voluntarily leaves food behind.
+- **PROOF:** Pets.SE Q64 practitioner report across two obese cats: switching from open bowls to Tiger Diner slow-feeder bowls and feeder toys slowed intake enough that one obese cat began leaving uneaten food behind. ([source](https://pets.stackexchange.com/questions/64/how-can-i-help-my-obese-cat-lose-weight))
+
+### `VET-111` — canine_reactivity_counterconditioning (`PRIMARY`)
+- **DON'T:** DO NOT use ordinary low-value treats when cueing an incompatible behavior to interrupt fear-driven lunging on walks
+- **WHEN:** Asking a leash-reactive or exercise-restricted dog to hold an incompatible cue (such as sit and watch) in the presence of an active fear trigger
+- **WHY:** Holding an incompatible behavior only suppresses lunging when the dog's incentive to stay still outweighs its fear of the trigger; standard treats lose that motivation race, whereas ultra-high-value food (such as sausages or steak) makes lunging mean forfeiting a prized reward.
+- **PROOF:** Pets.SE question 1 ("What causes a dog to lunge at an unknown child..."): heartworm-restricted 2.5-year-old pitbull/boxer mix lunging at passing people, bikes, and a 10-year-old girl ([source](https://pets.stackexchange.com/questions/1/what-causes-a-dog-to-lunge-at-an-unknown-child-and-how-should-the-owner-respond))
+
+### `VET-112` — canine_reactivity_training (`PRIMARY`)
+- **DON'T:** NEVER rely solely on passive, unplanned food or voice distraction during random street encounters to cure trigger lunging
+- **WHEN:** Managing a dog exhibiting newly escalated lunging at pedestrians, cyclists, or children while walking on a short leash in public
+- **WHY:** Passive distraction depends on unpredictable encounters and interrupts the reaction without requiring an alternative action, delaying associative learning; lasting reduction requires an active incompatible cue short-term plus controlled desensitization and counter-conditioning with recruited helpers.
+- **PROOF:** Pets.SE question 1 ("What causes a dog to lunge at an unknown child..."): practitioner comparison of passive encounter distraction vs structured desensitization and counter-conditioning ([source](https://pets.stackexchange.com/questions/1/what-causes-a-dog-to-lunge-at-an-unknown-child-and-how-should-the-owner-respond))
+
+### `VET-113` — shelter_dog_rehabilitation (`PRIMARY`)
+- **DON'T:** DO NOT keep a newly adopted shelter dog's original name if the dog displays conditioned fear or cowering when hearing it
+- **WHEN:** Adopting an adult rescue or shelter dog with an unknown prior history that shrinks back or cowers when its given name is spoken
+- **WHY:** A dog interprets its name as a conditioned attention cue ("hey, attention") rather than personal identity; retaining a name linked to past punishment or distress repeatedly triggers the conditioned fear response on every attention cue instead of building a clean positive association.
+- **PROOF:** Pets.SE question 19658 ("Can I rename a dog I get from a shelter?"): adopted shelter dog conditioned to cower in fear upon hearing its original name ([source](https://pets.stackexchange.com/questions/19658/can-i-rename-a-dog-i-get-from-a-shelter))
+
+### `VET-114` — canine_aggression_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT disregard early canine appeasement cues or misclassify defensive growling, snarling, and snapping as isolated problem behaviors
+- **WHEN:** Evaluating or managing a dog with a history of shelter fights or dog-reactivity at distance during canine introductions or stressful encounters
+- **WHY:** Social canines avoid costly fights by deploying a stepped warning sequence—first calming signals (looking away, lip-licking, head-turning, fake sniffing, body-side presentation) and then threat warnings (staring, raised hackles, baring teeth, snarling, growling, barking, snapping)—biting only when every preceding signal fails to relieve pressure.
+- **PROOF:** Pets.SE question 158 ("How to introduce my aggressive dog to other canines?"): ethological breakdown of rescue dog Rex's conflict-avoidance signaling versus solitary-predator cats ([source](https://pets.stackexchange.com/questions/158/how-to-introduce-my-aggressive-dog-to-other-canines))
+
+### `VET-115` — canine_trauma_recovery (`PRIMARY`)
+- **DON'T:** NEVER immediately fawn over, console, or shower a dog with emotional affection right after accidentally startling or bumping it
+- **WHEN:** Immediately following an accidental impact or startle (such as kicking the dog or closing a door on its tail) once physical injury has been checked and ruled out
+- **WHY:** Dogs live in the present and often yelp from startle rather than pain, while canine psychology treats immediate nurturing as positive reinforcement for the active emotional state; consoling a distressed dog validates fear and anxiety toward the owner, whereas moving on normally and rewarding only after calmness restores trust.
+- **PROOF:** Pets.SE question 1147 ("How can I gain back my dog's trust after accidentally kicking him?"): 4-year-old dog cowering and avoiding owner for 2 days after an accidental yard-football kick ([source](https://pets.stackexchange.com/questions/1147/how-can-i-gain-back-my-dogs-trust-after-accidentally-kicking-him))
+
+### `VET-116` — canine_noise_phobia (`PRIMARY`)
+- **DON'T:** DO NOT soothe a panicking dog with a gentle comforting voice or grant forbidden privileges like couch access during thunderstorms or fireworks
+- **WHEN:** Handling a dog (especially a puppy, where conditioning effects are strongest) showing acute panic signs—shaking, panting, drooling, or floor-scratching—during loud noises
+- **WHY:** Using a gentle reassuring voice or relaxing normal house boundaries while the dog is afraid confirms that the noise warrants fear and reinforces panic behavior; acting normally, engaging the dog in routine play until distracted, and then placing it in its basket trains calm self-soothing.
+- **PROOF:** Pets.SE question 38 ("What can I do to ease my dogs' fear of loud noises?"): practitioner behavioral protocol for Black Labrador and American Eskimo noise-panic episodes ([source](https://pets.stackexchange.com/questions/38/what-can-i-do-to-ease-my-dogs-fear-of-loud-noises))
+
+### `VET-122` — canine_newborn_integration (`PRIMARY`)
+- **DON'T:** DO NOT bring a newborn directly to an unacclimated dog upon arriving home or greet the dog while holding the baby
+- **WHEN:** Introducing a newborn human infant into a household with an established "only-child" dog, particularly a mellow dog prone to excitement in novel situations
+- **WHY:** Simultaneous exposure to strange baby cries, unfamiliar infant scents, routine disruption, and divided owner attention provokes alarm and overexcitement near the newborn; HSUS guidelines require pre-acclimating to cry recordings, introducing a scented blanket first, greeting the dog alone before bringing out the baby, and pacing held visits in short bursts.
+- **PROOF:** Humane Society of the United States (HSUS) newborn-to-dog integration guidelines cited in Pets.SE question 75 for a 12-year-old only-child Pug ([source](https://pets.stackexchange.com/questions/75/how-do-i-introduce-our-dog-to-a-brand-new-baby))
+
+### `VET-123` — coprophagia_punishment_feedback (`PRIMARY`)
+- **DON'T:** NEVER excessively punish a dog for making fecal or urine messes inside the house as a housebreaking correction.
+- **WHEN:** During indoor housebreaking or when correcting a dog that has soiled inside the home.
+- **WHY:** Excessive punishment elevates chronic anxiety and stress, which triggers stress-induced coprophagia (feces-eating) rather than clean elimination habits.
+- **PROOF:** StackExchange Pets practitioner analysis ("Why is my dog eating poop?", 18-vote answer) identifying excessive punishment for indoor messes as a direct trigger for stress-induced coprophagia. ([source](https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop))
+
+### `VET-124` — coprophagia_attention_reinforcement (`PRIMARY`)
+- **DON'T:** DO NOT react with scolding or high-engagement negative attention when catching an attention-seeking dog eating feces.
+- **WHEN:** When a dog exhibits coprophagia in front of its handler and attention-seeking is a behavioral driver.
+- **WHY:** To an attention-seeking dog, negative attention still satisfies the desire for social engagement, reinforcing and repeating the feces-eating behavior.
+- **PROOF:** StackExchange Pets Q&A ("Why is my dog eating poop?", 18-vote answer) warning that negative attention still functions as attention for coprophagic dogs. ([source](https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop))
+
+### `VET-128` — elimination_zone_punishment_backfire (`PRIMARY`)
+- **DON'T:** NEVER punish a puppy or dog for defecating outside the designated toilet patch during early garden-zone training.
+- **WHEN:** During initial outdoor spatial toilet training when accidents occur outside the target area of a garden.
+- **WHY:** Early-stage punishment confuses the dog into linking the aversive correction with the act of going to the bathroom rather than the wrong location, severely complicating housebreaking.
+- **PROOF:** StackExchange Pets Q&A ("How to train a dog to poo in a particular part of the garden?", 17-vote answer) warning that early punishment makes the dog associate punishment with toileting itself. ([source](https://pets.stackexchange.com/questions/94/how-to-train-a-dog-to-poo-in-a-particular-part-of-the-garden))
 
 ### `VET-035` — canine_cardiopulmonary (`ENCYC`)
 - **DON'T:** DO NOT evaluate heartworm disease pathology exclusively within the cardiac chambers while neglecting the pulmonary arterial vasculature.

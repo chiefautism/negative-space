@@ -1,9 +1,9 @@
-# Wildfire, Forestry & Hydrology (`67` constraints)
+# Wildfire, Forestry & Hydrology (`97` constraints)
 
 > Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
 
 ### `HYDRO-011` — embankment_dam_spillway_capacity (`PRIMARY`)
 - **DON'T:** Do NOT allow reservoir water to overtop an unprotected earthen embankment dam (never build or operate an earthen dam without spillways sized to keep reservoir level below the embankment crest).
@@ -94,6 +94,108 @@
 - **WHEN:** When a swimmer or diver strikes a submerged rock in a dam-impounded lake whose water level is lowered by a leaking dam yet remains above the natural low-water mark.
 - **WHY:** Even where dam co-owners know the dam is leaking, know the water level is lower than normal, and know the public swims and dives from their shoreline, summary judgment dismissing statutory repair, common-law maintenance, and failure-to-warn counts can be granted and affirmed.
 - **PROOF:** Fish v. Homestead Woolen Mills, Inc. (N.H. 1991): plaintiff suffered a permanent spinal injury diving into Swanzey Lake while the leaking dam held water above the natural low-water mark, and summary judgment for the dam co-owners on all counts was affirmed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-081` — prescribed_fire_ftca_emotional_damages (`PRIMARY`)
+- **DON'T:** DO NOT claim or budget for emotional distress damages under the FTCA when a federal prescribed fire escapes onto neighboring private property.
+- **WHEN:** Litigating property damage or personal losses under the Federal Tort Claims Act (28 U.S.C. §§ 2671-2680) after a federal agency prescribed burn (e.g., BLM) escapes onto occupied land.
+- **WHY:** Federal courts adjudicating FTCA claims for escaped prescribed burns hold as a matter of law that plaintiffs cannot recover emotional distress damages stemming from the fire's escape onto their property, leaving emotional-harm claims barred on summary adjudication.
+- **PROOF:** Robinson v. United States, 175 F. Supp. 2d 1215 (E.D. Cal. Nov. 20, 2001) (No. Civ. S-00-1628FCDPAN) — court granted Government summary adjudication barring emotional distress damages after BLM's July 2, 1999 Lowden Ranch prescribed fire escaped. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-082` — prescribed_fire_property_valuation (`PRIMARY`)
+- **DON'T:** DO NOT value destroyed personal property at peculiar or sentimental value in FTCA suits arising from an escaped federal prescribed burn.
+- **WHEN:** Calculating recoverable damages for personal property damaged or destroyed by an escaped federal prescribed fire under the Federal Tort Claims Act.
+- **WHY:** Courts reject peculiar or sentimental valuation in favor of objective market value as a matter of law, capping recovery at fair market worth regardless of the owner's personal attachment to items lost in the prescribed-fire escape.
+- **PROOF:** Robinson v. United States, 175 F. Supp. 2d 1215 (E.D. Cal. Nov. 20, 2001) — court denied plaintiffs' cross-motion for sentimental or peculiar valuation and held market value is the proper measure for personal property lost in the BLM Lowden Ranch prescribed fire. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-083` — outdoor_burning_waste_prohibition (`PRIMARY`)
+- **DON'T:** DO NOT conduct outdoor burning of non-wood or mixed domestic waste such as crossties, fiberglass, tires, or PVC pipe where local waste collection is authorized.
+- **WHEN:** Managing debris disposal or open burning on land within a jurisdiction where local government provides or authorizes domestic waste collection, absent an explicit agency order, permit, or regulatory exception.
+- **WHY:** Without explicit authorization from the state environmental agency's executive director or a narrow regulatory exception (such as 30 TAC §§ 111.205-111.213), burning treated timber crossties, fiberglass, tires, or PVC triggers criminal prosecution for unlawful outdoor burning under 30 TAC § 111.201.
+- **PROOF:** State v. Rhine, 297 S.W.3d 301 (Tex. Crim. App. Sept. 23, 2009) (No. PD-0912-08) — defendant criminally charged under 30 TAC § 111.201 for burning crossties, fiberglass, tires, and PVC pipe where local waste collection was provided without TCEQ authorization. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-084` — outdoor_burning_nondelegation_defense (`PRIMARY`)
+- **DON'T:** NEVER rely on a constitutional non-delegation or separation-of-powers challenge to quash criminal charges under state environmental agency outdoor-burning rules.
+- **WHEN:** Defending against criminal enforcement of state air-quality or outdoor-burning regulations promulgated by an executive agency under a statutory health-and-safety mandate.
+- **WHY:** Appellate courts uphold statutory delegations empowering environmental agencies like the TCEQ to prohibit or control outdoor waste burning (e.g., Tex. Health & Safety Code § 382.018(a)), reversing trial-court orders that quash informations on separation-of-powers grounds.
+- **PROOF:** State v. Rhine, 297 S.W.3d 301 (Tex. Crim. App. Sept. 23, 2009) (affirming 255 S.W.3d 745) — Texas Court of Criminal Appeals held Tex. Health & Safety Code § 382.018(a)'s delegation of outdoor-burning control to TCEQ is constitutional and rejected the motion to quash. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-085` — well_water_cgl_pollution_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on standard commercial general liability (CGL) insurance policies to cover liability when hauled or land-applied septage and mixed waste seep into a water well.
+- **WHEN:** Hauling, storing, or disposing of septic waste combined with grease-trap, floor-pit, or car-wash waste near agricultural or residential water wells under CGL policies containing standard pollution exclusions.
+- **WHY:** Courts hold that a reasonable insured understands decomposing septage seeping into a water supply is a "contaminant" and therefore a "pollutant," triggering the CGL pollution exclusion and eliminating insurer coverage via summary judgment.
+- **PROOF:** Frederick W. Preisler v. Kuettel's Septic Service, LLC, 2014 WI 135 (Wis. Sup. Ct. Dec. 30, 2014) — Wisconsin Supreme Court affirmed summary judgment for Rural Mutual, Regent, and General Casualty denying coverage after septage contaminated a farm/household well drilled in 1972. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-086` — water_contamination_appellate_forfeiture (`PRIMARY`)
+- **DON'T:** DO NOT omit alternative dismissal grounds won by co-defendant insurers from a petition for supreme court review in water-contamination coverage litigation.
+- **WHEN:** Appealing an intermediate appellate decision in multi-insurer groundwater contamination litigation where different carriers obtained dismissal on separate alternative grounds.
+- **WHY:** State supreme courts strictly enforce statutory petition-scoping rules (such as Wis. Stat. § 809.62) and decline to consider any issue or dismissal not raised in the petition for review, permanently locking in dismissal of those carriers regardless of the main ruling.
+- **PROOF:** Frederick W. Preisler v. Kuettel's Septic Service, LLC, 2014 WI 135 (Wis. Sup. Ct. Dec. 30, 2014) — petitioners failed to petition for review of alternative-ground dismissals of Hastings Mutual and Secura, so the court refused to consider those claims under Wis. Stat. § 809.62. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-087` — municipal_well_spillage_proof_burden (`PRIMARY`)
+- **DON'T:** DO NOT plead or try a Colorado municipal well-water petroleum contamination claim on the bare fact of tank-removal spillage and downstream injury without establishing negligence or another viable liability basis.
+- **WHEN:** Pursuing tort recovery in Colorado when removal of underground kerosene or petroleum storage tanks adjacent to municipal water wells spills product into the public water supply.
+- **WHY:** Under settled Colorado Supreme Court precedent, the mere happening of an accident or proof that an injury occurred does not by itself establish a defendant's negligence or liability, exposing bare spill-and-injury complaints to a motion to dismiss for failure to state a claim.
+- **PROOF:** Smillie v. Continental Oil Company, 127 F. Supp. 508 (D. Colo. Dec. 13, 1954) (Civ. A. No. 4617) — Granby Dairy sued after Continental Oil spilled kerosene into Town of Granby municipal wells during tank removal; court applied Colorado's rule that accident and injury alone do not establish negligence or liability. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-088` — wildfire_arson_diversion_denial (`PRIMARY`)
+- **DON'T:** DO NOT assume diagnosed psychiatric illness or substance addiction will qualify an offender for pretrial mental health diversion after igniting dried rural vegetation during wildfire season.
+- **WHEN:** Evaluating pretrial mental health diversion eligibility for forest-land arson charges (e.g., Cal. Penal Code § 451(c)) involving intentional ignition of dried vegetation with an accelerant in a populated rural area during late-summer fire season.
+- **WHY:** Given acute wildfire risk, combining an accelerant and open flame on dried rural vegetation during late-summer fire season creates an overwhelming probability of widespread property destruction and loss of life, leading courts to prioritize community safety and impose criminal conviction with jail and formal probation instead of diversion.
+- **PROOF:** People v. Pacheco, 2d Crim. No. B311538 (Cal. Ct. App. Feb. 15, 2022) — appellate court affirmed denial of pretrial mental health diversion and upheld 330-day jail/probation sentence for schizophrenic, methamphetamine-intoxicated defendant who ignited dried vegetation with a lighter and accelerant in Ventura County. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-089` — phase_one_esa_pollution_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT assume a CGL or professional liability policy's pollution exclusion only bars coverage when the insured physically discharges pollutants rather than negligently missing buried tanks in a site assessment.
+- **WHEN:** Performing Phase I Environmental Site Assessments (ESAs) for buyers seeking CERCLA innocent landowner defense status while relying on general or professional liability insurance containing a pollution exclusion.
+- **WHY:** Even when the underlying claim alleges negligent failure to discover construction debris and buried fuel tanks rather than active dumping, federal appellate courts apply the pollution exclusion to bar the insurer's duty to defend because the claimed harm arises out of pollutants on the assessed property.
+- **PROOF:** James River Insurance v. Ground Down Engineering, Inc., 540 F.3d 1270 (11th Cir. Aug. 20, 2008) (No. 07-13207) — Eleventh Circuit vacated denial and ordered summary judgment for insurer, holding pollution exclusion relieved duty to defend engineer sued for missing fuel tanks and debris in a Phase I ESA. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-090` — surface_contamination_permanent_injury_damages (`PRIMARY`)
+- **DON'T:** NEVER seek only cost-of-repair jury findings in a Texas surface-estate contamination or well-reentry damage suit without also proving diminution in the land's market value.
+- **WHEN:** Litigating negligent damage to rural grazing or surface land from oil-and-gas well operations or re-entry in Texas where the court may classify the resulting land injury as permanent rather than temporary.
+- **WHY:** Under Texas law, if the trial court determines the surface injury is permanent, the sole legally valid measure of damages is diminution in market value; a jury finding of zero diminution voids a large repair-cost verdict and compels a take-nothing judgment for the defendant.
+- **PROOF:** Mieth v. Ranchquest, Inc., 177 S.W.3d 296 (Tex. App.—Houston [1st Dist.] Mar. 17, 2005) (No. 01-02-00461-CV) — despite 100% negligence liability and jury findings of $200,000 repair costs, $88,000 fees, and $10,000 exemplary damages on a 973-acre tract, zero diminution in value produced a take-nothing judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-091` — sewer_effluent_well_inverse_condemnation (`PRIMARY`)
+- **DON'T:** NEVER allow a publicly assumed sewer collection system to deteriorate from untreated nondomestic waste and unmaintained lines until escaping effluent contaminates nearby residential water wells.
+- **WHEN:** Operating or maintaining municipal or county sewer collection lines and manholes adjacent to private residential groundwater wells, especially after receiving notice of state or federal pollution-law violations.
+- **WHY:** Allowing nondomestic waste and deferred maintenance to clog lines and release untreated effluent into private wells deprives owners of the ordinary and beneficial use of their property, constituting a compensable constitutional "taking" even without physical appropriation of the land.
+- **PROOF:** Moore v. Chesterfield County, 268 S.C. 460 (S.C. May 3, 1977) — South Carolina Supreme Court affirmed overruling County's demurrer under S.C. Const. art. I, § 13 after neglected Windsor Park sewer lines clogged with nondomestic waste and contaminated residential well water for 8 months. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-092` — groundwater_contamination_limitations (`PRIMARY`)
+- **DON'T:** NEVER rely solely on negligence causes of action when suing a former bulk fuel terminal owner for residual soil and groundwater contamination past the 3-year limitations period.
+- **WHEN:** Downstream condominium owners or HOAs sue an original industrial landowner after third-party developers redevelop a former bulk fuel distribution terminal site.
+- **WHY:** Even where a court holds that the 10-year construction-defect statute of repose does not shield the original polluting landowner, negligence claims remain independently barred by the 3-year statute of limitations and can also fail for lack of a duty of care owed by the original owner to subsequent residential purchasers.
+- **PROOF:** The Estuary Owners Assn. v. Shell Oil Co., No. A145516 (Cal. Ct. App. July 26, 2017): Court of Appeal affirmed summary judgment for Shell Oil on negligence claims under the 3-year statute of limitations and lack of duty of care, even while holding the 10-year construction statute of repose inapplicable. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-093` — industrial_site_nuisance_repose (`PRIMARY`)
+- **DON'T:** DO NOT assume transferring a contaminated bulk fuel distribution terminal to subsequent developers and waiting out the 10-year construction statute of repose extinguishes nuisance liability.
+- **WHEN:** An original fuel-terminal operator sells a site with alleged soil and groundwater contamination to developers who later construct and sell residential condominiums.
+- **WHY:** The 10-year construction statute of repose does not apply to shield the original owner's pre-development site contamination from nuisance claims; even after plaintiffs settle with developers and negligence claims are dismissed on limitations grounds, nuisance causes of action against the original owner survive summary judgment.
+- **PROOF:** The Estuary Owners Assn. v. Shell Oil Co., No. A145516 (Cal. Ct. App. July 26, 2017): Court of Appeal held the trial court erred in applying the 10-year statute of repose to Shell Oil and reversed summary judgment as to the nuisance causes of action. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-094` — drought_river_effluent_assimilation (`PRIMARY`)
+- **DON'T:** NEVER bypass wastewater treatment or maintain normal-flow sewage discharges into a receiving river during a multi-year drought on the assumption that historical river dilution capacity still holds.
+- **WHEN:** A municipal sewage-disposal plant discharges into a river adjacent to residences (within a few hundred feet) during multi-year summer drought when streamflow falls below effluent volume.
+- **WHY:** When drought reduces river volume below the capacity needed to carry away effluent, the sewage-to-water ratio spikes; operating the plant improperly or shutting down treatment to dump raw sewage concentrates untreated waste in the depleted channel, producing severe water contamination, unbearable stench forcing residents to vacate their homes, and massive insect swarms.
+- **PROOF:** Jeakins v. City of El Dorado (Kan. Jan. 25, 1936): During the 1933-1934 Butler County drought, Walnut River flow became insufficient to carry effluent and the city periodically shut down treatment and dumped raw untreated sewage, forcing nearby residents from their home and causing insect outbreaks. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-095` — aquifer_leaching_ash_disposal (`PRIMARY`)
+- **DON'T:** NEVER deposit electrical-generation fly ash in an abandoned gravel pit on the assumption that fly ash qualifies as inert fill safe above groundwater.
+- **WHEN:** A power utility disposes of coal/generation fly ash in an unlined or abandoned gravel pit exposed to rainfall over an underground aquifer.
+- **WHY:** Precipitation percolating through fly ash in permeable gravel-pit strata mobilizes and leaches constituents downward into the underlying underground aquifer, causing groundwater contamination that fails Type III inert-material licensing, violates solid waste statutes, and triggers cease-and-desist and mandatory groundwater remediation orders.
+- **PROOF:** Traverse City Light & Power Board v. Home Insurance Co., 209 Mich. App. 112, 530 N.W.2d 150 (1995): Michigan DNR denied a Type III inert-materials license in 1987 and issued a 1988 cease-and-desist and groundwater remediation order after testing showed fly ash in the Samuelson gravel pit could leach with precipitation into the underground aquifer. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-096` — unpermitted_waste_testing_lag (`PRIMARY`)
+- **DON'T:** NEVER operate an industrial fly-ash disposal pit for years before running groundwater and leachability tests required for an inert-waste license.
+- **WHEN:** A utility dumps generation waste into an abandoned quarry or gravel pit from 1975 onward and only initiates Type III inert-material licensing and groundwater testing years later.
+- **WHY:** Deferring leachability and groundwater monitoring until a post-hoc license application allows over a decade of cumulative ash deposition above the water table; when licensing tests confirm precipitation-driven aquifer leaching risk, the regulator denies the license and issues immediate cease-and-desist and groundwater remediation orders under the Solid Waste Management Act.
+- **PROOF:** Traverse City Light & Power Board v. Home Insurance Co., 209 Mich. App. 112, 530 N.W.2d 150 (1995): Plaintiff dumped fly ash at the Samuelson gravel pit from 1975 to 1987, tested ash and groundwater in the early 1980s for a Type III license, and received a 1987 license denial plus a 1988 DNR cease-and-desist and remediation order. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `HYDRO-097` — groundwater_remediation_pollution_exclusion (`PRIMARY`)
+- **DON'T:** DO NOT rely on CGL "occurrence" insurance policies containing a standard pollution exclusion to indemnify groundwater remediation liabilities from multi-year gravel-pit ash disposal.
+- **WHEN:** An electric utility seeks coverage under consecutive 3-year CGL occurrence policies (1975-1981) for state-mandated remediation of groundwater contaminated by fly-ash disposal.
+- **WHY:** The standard CGL pollution exclusion bars coverage for property damage arising out of the discharge, dispersal, release, or escape of smoke, soot, waste materials, contaminants, or pollutants into or upon land or water; even if a trial court grants summary disposition for the insured, an appellate court reverses coverage under that exclusion.
+- **PROOF:** Traverse City Light & Power Board v. Home Insurance Co., 209 Mich. App. 112, 530 N.W.2d 150 (1995): Michigan Court of Appeals reversed the trial court's summary disposition order favoring the utility where the 1975-1981 CGL occurrence policies excluded property damage from discharging or releasing waste materials or pollutants into land or water. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `HYDRO-001` — aquifer_hydrogeology (`ENCYC`)
 - **DON'T:** NEVER extract groundwater at pumping rates exceeding an aquifer's equilibrium safe yield (long-term recharge rate).
@@ -233,7 +335,7 @@
 - **WHY:** Remaining in continuous unburned grass feeds the oncoming flame front directly over the crew, whereas burning out a fuel-depleted pocket and lying face down in the black removes local combustion fuel so the main flame front divides around the pocket.
 - **PROOF:** 1949 Mann Gulch fire: Foreman Wagner Dodge survived unharmed by lighting an emergency escape fire and lying face down in the black while the main fire split and passed around him, whereas crews fleeing uphill in unburned fuel were fatally burned (save two who reached a rock-ridge crack). ([source](https://en.wikipedia.org/wiki/Mann_Gulch_fire))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `HYDRO-057` — urban_flood_bgi_optimization (`PRIMARY`)
 - **DON'T:** NEVER optimize urban Blue-Green Infrastructure placement and sizing against a single extreme rainstorm return period such as T=100 years.
@@ -300,6 +402,84 @@
 - **WHEN:** When simulating portfolio-scale flood losses across multiple gauges, assets, or regions within an interconnected river basin.
 - **WHY:** Interannual climate variability drives synchronous spatiotemporal flood clustering across sites; simulating multivariate flood frequency, intensity, and duration independently per site erases cascading cross-site correlations, overstates diversification benefits, and underestimates correlated portfolio tail losses.
 - **PROOF:** "An Attention-Based Stochastic Simulator for Multisite Extremes to Evaluate Nonstationary, Cascading Flood Risk" (arXiv:2509.14162v3) demonstrated across >100 Mississippi River Basin sites that large-scale climate drivers produce spatiotemporally coherent, cascading flood clusters that challenge asset diversification. ([source](http://arxiv.org/abs/2509.14162v3))
+
+### `HYDRO-068` — wdn_hydraulic_estimation (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on pure physics-based hydraulic simulation for Water Distribution Network pressure estimation when telemetry is incomplete.
+- **WHEN:** Reconstructing pressure and flow states across large-scale Water Distribution Networks under partial observability and parameter uncertainty.
+- **WHY:** Pure mathematical hydraulic simulations require extensive manual configuration and fail to produce accurate network-wide state estimates when sensor observations are sparse and system parameters carry high real-world uncertainty.
+- **PROOF:** Graph Neural Networks for Pressure Estimation in Water Distribution Systems (arXiv:2311.10579v1): pure physics models break down under partial observability and uncertainty, whereas hybrid GNN estimation achieves 1.94 mH2O MAE and 7% MAPE on a large-scale Dutch WDN. ([source](http://arxiv.org/abs/2311.10579v1))
+
+### `HYDRO-069` — wdn_gnn_generalization (`PRIMARY`)
+- **DON'T:** NEVER train GNN-based water network pressure estimators on fixed sensor placements or narrow historical temporal demand patterns alone.
+- **WHEN:** Training data-driven hydraulic estimators for deployment on unseen Water Distribution Networks or networks subject to sensor relocations.
+- **WHY:** Models trained with static sensor layouts and fixed temporal schedules fail to generalize when sensors unexpectedly move, control parameters vary outside training regimes, or real-world temporal uncertainty hits; training with randomized sensor placement and uncoupled control-parameter variation is required to preserve accuracy.
+- **PROOF:** Graph Neural Networks for Pressure Estimation in Water Distribution Systems (arXiv:2311.10579v1): random sensor placement, control-parameter perturbation without fixed temporal patterns, and multi-graph pre-training are required to handle unseen WDNs and sensor shifts, cutting error up to ~52%. ([source](http://arxiv.org/abs/2311.10579v1))
+
+### `HYDRO-070` — wdn_topological_resilience (`PRIMARY`)
+- **DON'T:** NEVER equate random-failure tolerance with structural resilience in Water Distribution Networks without auditing topological bridges and cut sets.
+- **WHEN:** Evaluating operational vulnerability and demand-node isolation risk in spatially organized sparse planar Water Distribution Networks.
+- **WHY:** Sparse planar water distribution graphs can survive random node or link failures yet suffer catastrophic isolation of demand nodes from water sources under targeted disruption of bridges and cut sets; optimization models must explicitly quantify loop redundancy via meshed-ness and structural robustness via spectral algebraic connectivity.
+- **PROOF:** A complex network approach to robustness and vulnerability of spatially organized water distribution networks (arXiv:1008.1770v2): spectral graph analysis demonstrates distinct vulnerability profiles between random failures and targeted attacks on bridges and cut sets. ([source](http://arxiv.org/abs/1008.1770v2))
+
+### `HYDRO-071` — residential_water_metering (`PRIMARY`)
+- **DON'T:** DO NOT deploy dedicated per-appliance flow sensors across households as the baseline architecture for domestic water end-use monitoring.
+- **WHEN:** Scaling continuous appliance-level water consumption tracking across residential dwellings to support water conservation programs.
+- **WHY:** Instrumenting each individual domestic appliance with separate physical sensors incurs prohibitive upfront hardware and installation costs, making multi-sensor per-appliance monitoring economically unviable compared to ML disaggregation of total household smart-meter flow.
+- **PROOF:** Non-intrusive Water Usage Classification Considering Limited Training Data (arXiv:2301.03457v1): multiple per-appliance sensors are not cost-effective due to high initial cost, necessitating non-intrusive aggregate meter disaggregation. ([source](http://arxiv.org/abs/2301.03457v1))
+
+### `HYDRO-072` — water_usage_disaggregation (`PRIMARY`)
+- **DON'T:** NEVER train household water disaggregation classifiers assuming non-overlapping appliance runs or cross-region dataset transferability.
+- **WHEN:** Disaggregating single and concurrent domestic appliance water events from aggregate smart-meter time series with scarce local labeled data.
+- **WHY:** Multiple appliances frequently run concurrently with overlapping and intermittent flow patterns that obscure individual events, while single households lack large labeled datasets and regional usage profiles and meter resolutions diverge—requiring synthetic time series parameterized by local regional characteristics and a small seed of real regional labels.
+- **PROOF:** Non-intrusive Water Usage Classification Considering Limited Training Data (arXiv:2301.03457v1): overlapping intermittent flows and regional variance defeat standard ML models without region-conditioned synthetic data generation. ([source](http://arxiv.org/abs/2301.03457v1))
+
+### `HYDRO-073` — transient_groundwater_age (`PRIMARY`)
+- **DON'T:** NEVER apply steady-state advection-dispersion water age equations to groundwater systems undergoing transient climatic or pumping shifts.
+- **WHEN:** Diagnosing groundwater renewal, contaminant mixing, or hydro-dispersive parameters in surface and subsurface hydrology under changing flow regimes.
+- **WHY:** Water age transport reduces to a standard advection-dispersion equation only under steady-state flow; when climate variability, hydrologic shifts, or human extraction alter flow regimes, transient water age frequency distributions diverge from stationary formulations and require an extended transport operator.
+- **PROOF:** Transient Water Age Distributions in Environmental Flow Systems: The Time-Marching Laplace Transform Solution Technique (arXiv:1109.3133v2): steady-state advection-dispersion equivalence breaks down when flow regimes vary over time. ([source](http://arxiv.org/abs/1109.3133v2))
+
+### `HYDRO-074` — hydrological_age_numerics (`PRIMARY`)
+- **DON'T:** DO NOT solve transient 3-D environmental water age distributions by directly discretizing the extra water-age coordinate over long time horizons.
+- **WHEN:** Simulating time-dependent water age or generalized component exposure time distributions in realistic 3-D groundwater flow domains over extended periods.
+- **WHY:** Incorporating water age as an explicit additional coordinate yields an extended transport operator whose extra dimensionality makes direct numerical integration nearly intractable for real 3-D domains over long horizons; applying a Laplace Transform along the age coordinate paired with standard time-marching eliminates that computational wall.
+- **PROOF:** Transient Water Age Distributions in Environmental Flow Systems: The Time-Marching Laplace Transform Solution Technique (arXiv:1109.3133v2): direct solutions of the extended age operator fail in 3-D long-horizon domains unless transformed via Laplace-domain time-marching. ([source](http://arxiv.org/abs/1109.3133v2))
+
+### `HYDRO-075` — urban_dma_forecasting (`PRIMARY`)
+- **DON'T:** NEVER rely exclusively on a target District Metered Area's own historical flow stream for short-term urban water consumption forecasting.
+- **WHEN:** Forecasting short-term water demand in urban Water Distribution Networks partitioned into District Metered Areas with potential sensor faults or unmetered zones.
+- **WHY:** Relying solely on local DMA history misses broader network context and collapses whenever local flow sensors malfunction with erroneous readings or when a DMA is unmonitored due to computational constraints; feeding correlated peer DMAs' consumption patterns into deep learning models sustains accurate forecasts even without local DMA data.
+- **PROOF:** Urban Water Consumption Forecasting Using Deep Learning and Correlated District Metered Areas (arXiv:2501.00158v1): correlated-DMA deep learning forecasts accurately even when local DMA telemetry is faulty or absent and improves accuracy when combined with local data. ([source](http://arxiv.org/abs/2501.00158v1))
+
+### `HYDRO-076` — solar_water_photodegradation (`PRIMARY`)
+- **DON'T:** DO NOT use heterogeneous unpatterned polymeric microlenses for solar-driven water purification when ordered microlens arrays can be patterned.
+- **WHEN:** Designing surface-microlens-enhanced photodegradation reactors or functionalized transparent containers to remove micropollutants from contaminated water.
+- **WHY:** At identical total incident power per unit surface area, random unpatterned microlenses achieve only half the photodegradation efficiency of ordered microlens arrays because ordered arrays align focal points on a shared plane, creating coupled high local concentrations of active species that accelerate micropollutant breakdown (30%-170% faster in functionalized bottles).
+- **PROOF:** Surface microlenses for much more efficient photodegradation in water treatment (arXiv:2204.01842v1): ordered microlens arrays double photodegradation efficiency compared to heterogeneous unpatterned microlenses at equal total power. ([source](http://arxiv.org/abs/2204.01842v1))
+
+### `HYDRO-077` — wdn_energy_market_control (`PRIMARY`)
+- **DON'T:** NEVER deploy deterministic pump and demand schedules for drinking water distribution networks coupled to deregulated day-ahead electricity markets.
+- **WHEN:** Controlling drinking water distribution network operations under simultaneous consumer water demand uncertainty and volatile day-ahead electricity prices.
+- **WHY:** Deterministic scheduling ignores the joint volatility of deregulated electricity prices and fluctuating consumer demand, exposing utilities to either severe energy-cost spikes or failures to maintain uninterrupted drinking water supply—requiring scenario-based stochastic model predictive control.
+- **PROOF:** Uncertainty-aware demand management of water distribution networks in deregulated energy markets (arXiv:1904.10548v1): volatile day-ahead power pricing and uncertain water demand break deterministic WDN control unless handled by stochastic MPC. ([source](http://arxiv.org/abs/1904.10548v1))
+
+### `HYDRO-078` — wdn_stochastic_mpc_compute (`PRIMARY`)
+- **DON'T:** DO NOT run unparallelized serial optimization solvers for scenario-based stochastic MPC in real-time water distribution network operations.
+- **WHEN:** Executing scenario-based stochastic model predictive control across large drinking water distribution networks within operational dispatch cycles.
+- **WHY:** Evaluating multi-scenario stochastic MPC over water demand and electricity price uncertainties incurs prohibitive computational overhead that stalls real-time control loops unless offloaded to massively parallel GPU algorithms such as the accelerated proximal gradient method.
+- **PROOF:** Uncertainty-aware demand management of water distribution networks in deregulated energy markets (arXiv:1904.10548v1): scenario-based stochastic MPC is computationally bottlenecked without GPU parallelization via accelerated proximal gradient. ([source](http://arxiv.org/abs/1904.10548v1))
+
+### `HYDRO-079` — water_channel_debris_detection (`PRIMARY`)
+- **DON'T:** DO NOT deploy standard object detectors without small-object attention mechanisms for floating trash detection in urban water channels.
+- **WHEN:** When monitoring urban rivers, canals, and agricultural feeder waterways for illegally dumped floating solid waste via surface imagery.
+- **WHY:** Floating trash in urban canals is frequently disfigured, partially submerged, decomposed into small fragments, and clumped with other debris that obscures object shape, causing standard object detectors to miss small targets and allowing undetected blockages to trigger sewerage backups, urban flooding, and agricultural soil degradation.
+- **PROOF:** Attention Neural Network for Trash Detection on Water Channels (arXiv:2007.04639v1) ([source](http://arxiv.org/abs/2007.04639v1))
+
+### `HYDRO-080` — experimental_water_characterization (`PRIMARY`)
+- **DON'T:** NEVER attribute anomalous phase, structural, or static magnetic-field effects to pure water without first eliminating dissolved solutes and nanobubbles.
+- **WHEN:** When conducting or evaluating laboratory water-physics and water-chemistry experiments investigating non-standard water phases or field effects.
+- **WHY:** Dissolved solutes and persistent nanobubbles contaminate and confound careful laboratory measurements, creating spurious anomalies that mimic real physical phenomena and trap researchers in non-reproducible pathological science—as documented in polywater, Pollack's fourth phase of water, and static magnetic-field water claims.
+- **PROOF:** Pathological Water Science -- Four Examples and What They Have in Common (arXiv:2010.07287v1) ([source](http://arxiv.org/abs/2010.07287v1))
 
 ### `HYDRO-028` — coastal_hypoxia_hydrology (`ENCYC`)
 - **DON'T:** DO NOT clear watershed forests upstream of nutrient-loaded rivers draining into enclosed lakes or coastal estuaries.

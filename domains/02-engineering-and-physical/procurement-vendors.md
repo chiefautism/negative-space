@@ -1,9 +1,9 @@
-# Procurement & Vendor Management (`53` constraints)
+# Procurement & Vendor Management (`69` constraints)
 
 > Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
 
 ### `PROC-001` — contract_supplement_qa (`PRIMARY`)
 - **DON'T:** Do not accept or distribute contract-manufactured "extreme" pre-workout blends without independent finished-lot chromatographic screening (LC-MS/GC-MS) for undeclared synthetic amines like DMAA.
@@ -118,6 +118,102 @@
 - **WHEN:** Disappointed bidder seeks to enjoin a government procurement (e.g., an Army RFTS hardware selection) after failing test requirements and the district court announces at trial start that the injunction request is consolidated with the trial on the merits under Rule 65(a)(2).
 - **WHY:** Failing to object on the record forfeits preliminary-injunction review standards on appeal; even when both parties subsequently cite preliminary-injunction appellate standards in their briefs, the circuit court treats the appeal as taken from a full-fledged trial on the merits.
 - **PROOF:** Wesson v. United States, 1st Cir. (1986-02-04) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-054` — consequential_damages_exclusion (`PRIMARY`)
+- **DON'T:** NEVER assume vendor missed milestone delivery dates unlock recovery of project delay costs when the supply contract excludes incidental and consequential damages.
+- **WHEN:** Procuring custom or phased capital equipment with fixed delivery milestones under a contract governed by the UCC that contains a consequential and incidental damages exclusion.
+- **WHY:** Under the UCC, contractual clauses excluding incidental and consequential damages remain enforceable even when a supplier breaches explicit phased delivery schedules; downstream project-delay expenses incurred by the buyer are classified as barred consequential or incidental damages unless expressly carved out as direct or liquidated damages.
+- **PROOF:** McNally Wellman Co. v. New York State Electric & Gas Corp., 63 F.3d 1188, 27 UCC Rep.Serv.2d 289 (2d Cir. 1995): NYSEG contracted on June 17, 1988 for six dam spillway gates with explicit delivery dates (Nov 28, 1988; June 3, 1989; Sept 1, 1989); after delivery delays, summary judgment for the supplier was affirmed under New York UCC because the contract's exclusion of incidental and consequential damages barred NYSEG's delay-cost counterclaims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-055` — purchase_order_integration (`PRIMARY`)
+- **DON'T:** NEVER treat a buyer purchase order as a fully integrated contract that blocks shrinkwrap or form license terms shipped later with software or goods.
+- **WHEN:** Issuing a purchase order to a vendor or authorized dealer without an explicit integration clause and an express written rejection of post-PO shrinkwrap, diskette, or shipped form terms.
+- **WHY:** When a buyer's purchase order is not an integrated final agreement, courts incorporate the vendor's standard form license and remedy-limitation clauses delivered with the media or goods into the binding contract, stripping the buyer of unstated warranty and damages remedies.
+- **PROOF:** M.A. Mortenson Co. v. Timberline Software Corp., 970 P.2d 803, 93 Wash. App. 819 (Wash. Ct. App. 1999): the Washington Court of Appeals affirmed summary judgment for the vendor, holding that Mortenson's purchase order was not an integrated contract and that the form license agreement shipped with the software diskettes—including its limitation-of-remedies clause—became an enforceable part of the contract. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-056` — software_remedy_limitation (`PRIMARY`)
+- **DON'T:** NEVER submit a high-stakes bid or production commitment after observing an error in vendor-supplied software on the assumption that vendor warranties will cover the loss.
+- **WHEN:** Using third-party commercial estimating or procurement software licensed with form limitation-of-remedies terms after the tool exhibits anomalous output or runtime errors.
+- **WHY:** Commercial software limitation-of-remedies clauses are routinely upheld as non-unconscionable in B2B transactions, leaving the buyer bearing 100% of catastrophic downstream bidding or procurement shortfalls even when the vendor's software error triggered the miscalculation.
+- **PROOF:** M.A. Mortenson Co. v. Timberline Software Corp., 970 P.2d 803, 93 Wash. App. 819 (Wash. Ct. App. 1999): contractor Mortenson encountered an error in Timberline's bid-preparation software, submitted the generated bid anyway, suffered a $2,000,000 underbid shortfall, and lost on summary judgment because the shipped license's limitation-of-remedies clause was held enforceable and not unconscionable. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-057` — implied_warranty_economic_loss (`PRIMARY`)
+- **DON'T:** NEVER rely on statutory products-liability seller immunity to defeat a buyer's UCC implied warranty of merchantability claim when only economic loss is claimed.
+- **WHEN:** Supplying or installing third-party manufactured parts for commercial buyers where a defect causes repair, replacement, or downtime costs without personal injury or collateral property damage.
+- **WHY:** Statutory products-liability immunities for non-manufacturing sellers or installers are scoped to tort claims involving personal injury or property damage; when the buyer sues strictly for economic loss (the cost of the defective part and labor), the claim stays in contract under the UCC and bypasses statutory tort immunity.
+- **PROOF:** Des Moines Flying Service, Inc. v. Aerial Services Inc., Iowa Supreme Court (Cady, C.J.): after DMFS billed $69,655.58 including $19,323.63 each for two replacement Piper Cheyenne II windshields plus $6,300 labor, the Iowa Supreme Court reversed the lower courts and held that statutory products-liability immunity applies only to personal injury or property damage claims, not pure economic-loss claims under UCC implied warranty of merchantability. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-058` — dealer_invoice_disclaimers (`PRIMARY`)
+- **DON'T:** NEVER omit written warranty disclaimers from maintenance or parts invoices when acting as an authorized dealer installing mandatory OEM sole-source parts.
+- **WHEN:** Acting as an authorized dealer or maintenance vendor installing sole-source OEM parts whose manufacturer warranty is time-capped and narrower than UCC implied warranties.
+- **WHY:** Even when regulatory or type-design rules force the dealer to install a single OEM part number with a short manufacturer warranty, failing to include conspicuous UCC warranty disclaimers on the dealer's own invoice leaves the dealer directly liable for implied warranty of merchantability claims for economic loss.
+- **PROOF:** Des Moines Flying Service, Inc. v. Aerial Services Inc., Iowa Supreme Court (Cady, C.J.): DMFS installed Piper-specified PPG windshields (the only part approved without a PMA alternative) under a Piper limited warranty (6 months post-purchase, max 24 months post-shipment), omitted any warranties or disclaimers on its $69,655.58 invoice, and faced a reinstated UCC implied warranty of merchantability suit for economic loss. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-059` — contract_vs_tort_negligence (`PRIMARY`)
+- **DON'T:** NEVER rely on parallel tort negligence claims to recover equipment repair or replacement costs from a vendor when the vendor's duty arises from a supply contract.
+- **WHEN:** Pursuing remedies against an equipment manufacturer or vendor for defective industrial machinery where the parties' obligations are defined by a sales contract.
+- **WHY:** Because the supplier's duty to deliver conforming equipment is governed specifically by contract rather than a general tort duty of care, negligence claims are dismissed, forcing the buyer to prove UCC breach of warranty within contractual disclaimers and warranty limitation periods.
+- **PROOF:** Gillette Dairy, Inc. v. Mallard Manufacturing Corp., 707 F.2d 351, 36 U.C.C. Rep. Serv. 860 (8th Cir. 1983): in a dispute over a defective conveyor system yielding a $40,805 repair-and-replacement jury verdict, the district court barred the buyer's negligence claim because the manufacturer's duty was specifically governed by contract, confining relief to breach of warranty. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-060` — cover_damages_resale_offset (`PRIMARY`)
+- **DON'T:** NEVER assume a breaching seller can credit a buyer-trader's resale profits from late goods against UCC 2-712 cover damages after drawing on the buyer's letter of credit.
+- **WHEN:** Calculating UCC 2-712(2) cover damages after a seller breaches delivery deadlines, the buyer covers elsewhere, and the seller nonetheless presents and collects on the buyer's letter of credit.
+- **WHY:** Under UCC 2-712(2), "expenses saved in consequence of the seller's breach" are strictly limited to costs that would have arisen had there been no breach; when a seller's draw on a letter of credit compels the buyer to retain and resell late nonconforming goods to a fourth party, any resulting resale profit is not an expense saved and does not offset cover damages.
+- **PROOF:** Fertico Belgium S.A. v. Phosphate Chemicals Export Ass'n (N.Y. Ct. App., Bellacosa, J.): Phoschem missed Nov 20 and Nov 30, 1978 fertilizer delivery deadlines for 35,000 tons, forcing Fertico to cover from Unifert for Altawreed; Phoschem presented and collected on Fertico's letter of credit anyway, and the NY Court of Appeals held Phoschem received zero credit under UCC 2-712(2) from Fertico's resale profit to Janssens. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-061` — cover_consequential_offset (`PRIMARY`)
+- **DON'T:** NEVER claim additional consequential damages under UCC 2-712(2) from a breaching supplier when your downstream customer paid increased compensation offsetting those breach costs.
+- **WHEN:** Seeking UCC 2-712(2) consequential damages in a back-to-back supply chain after covering a supplier's late delivery and renegotiating price or compensation with the end buyer.
+- **WHY:** Consequential damages under UCC 2-712(2) compensate only unrecouped breach-induced losses; if the buyer's third-party customer absorbs or reimburses the extra costs through increased contract compensation, claiming those same costs from the breaching supplier fails as an impermissible double recovery.
+- **PROOF:** Fertico Belgium S.A. v. Phosphate Chemicals Export Ass'n (N.Y. Ct. App., Bellacosa, J.): while allowing Fertico to recover increased cover costs for substitute Unifert fertilizer without crediting Janssens resale profits, the NY Court of Appeals barred Fertico from recovering other consequential damages because downstream buyer Altawreed provided increased compensation offsetting the additional breach-induced costs. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-062` — letter_of_credit_delivery_gating (`PRIMARY`)
+- **DON'T:** NEVER issue an irrevocable letter of credit for time-critical back-to-back procurement without strict latest-shipment documentary cutoffs that block payment after supplier delay.
+- **WHEN:** Funding time-sensitive commodity or back-to-back resale purchases via a buyer letter of credit where substitute cover will be required immediately upon missed delivery dates.
+- **WHY:** Because a letter of credit is honored upon compliant documentary presentation independent of underlying contract performance, an overly permissive LC allows a breaching seller to collect payment even after the buyer has already covered elsewhere, trapping the buyer with unwanted nonconforming inventory that must be liquidated.
+- **PROOF:** Fertico Belgium S.A. v. Phosphate Chemicals Export Ass'n (N.Y. Ct. App., Bellacosa, J.): despite Phoschem knowing Fertico required delivery by Nov 20 and Nov 30, 1978 and breaching those deadlines—forcing Fertico to cover from Unifert—Phoschem presented Fertico's letter of credit and had it honored, leaving Fertico no commercially reasonable alternative but to retain and resell the unwanted fertilizer. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-063` — equipment_lease_liability_caps (`PRIMARY`)
+- **DON'T:** NEVER sign an equipment lease capping lessor liability at payments made while disclaiming implied warranties and consequential damages without verifying the OEM factory warranty.
+- **WHEN:** Leasing mission-critical industrial machinery (such as gas compressors) under standard lessor agreements that pass through an OEM factory warranty while disclaiming lessor warranties.
+- **WHY:** Courts enforce combined liability caps (limiting recovery to lease payments made), consequential-damages waivers, and Paragraph 17-style implied warranty disclaimers on partial summary judgment; if equipment malfunctions early in the lease term, operational downtime and consequential losses are unrecoverable and direct recovery is capped at minimal prior rent paid.
+- **PROOF:** Cole Energy Development Co. v. Ingersoll-Rand Co., 678 F. Supp. 208 (C.D. Ill. 1988): under identical ESH and KOA gas compressor leases, Paragraph 18 capped lessor liability at payments made and barred consequential damages for negligence or malfunction while Paragraph 17 disclaimed implied warranties beyond delivering the factory warranty; the court granted partial summary judgment enforcing these clauses. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-064` — contract_formation_damages_caps (`PRIMARY`)
+- **DON'T:** NEVER execute plant or capital-equipment modifications across fragmented quotes and work orders without expressly superseding prior vendor contracts containing damages-limitation clauses.
+- **WHEN:** Engaging an OEM or engineering vendor for recurring equipment modifications or retrofits where earlier proposals or master agreements included limitation-of-damages language.
+- **WHY:** Ambiguity across exchanged procurement documents may survive initial dispositive motions, but once discovery ties the work to any underlying contract document containing a damages-limitation clause, that cap binds both the buyer and its property-insurer subrogee, eliminating most failure damages on summary judgment.
+- **PROOF:** Agri-Mark, Inc. v. Niro, Inc., 233 F. Supp. 2d 200 (D. Mass. 2002): after two failures of an industrial milk evaporator modified by Niro, early summary judgment failed due to uncertainty over which contract existed, but once discovery established documents comprising an underlying contract, the court enforced its damages-limitation clause on summary judgment against both Agri-Mark and subrogee Travelers Indemnity Co. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-065` — magnuson_moss_parts_only_warranty (`PRIMARY`)
+- **DON'T:** NEVER assume a parts-only limited warranty that shifts freight, installation, and labor costs onto the buyer shields a manufacturer from actual damages and Magnuson-Moss attorney fees.
+- **WHEN:** Issuing written limited warranties on products subject to the Magnuson-Moss Warranty Act where the warrantor restricts its obligation to supplying replacement parts at the buyer's labor and shipping expense.
+- **WHY:** When a warranted system fails to function and the warrantor's parts-only remedy fails to cure the defect, the warrantor remains liable for actual damages and statutory fee-shifting under 15 U.S.C.A. § 2303 et seq. (which can exceed the underlying actual damages award), though routine warranty breach alone does not support punitive damages.
+- **PROOF:** Fedders Corp. v. Boatright, 493 So. 2d 301 (Miss. 1986): Fedders' Year 1 limited warranty covered only furnishing a new or rebuilt heat-pump part while requiring the owner to pay all delivery, installation, and labor costs; the Mississippi Supreme Court affirmed $3,000 actual damages plus $5,000 attorney fees and $310.74 trial expenses under the Magnuson-Moss Act (15 U.S.C.A. § 2303 et seq.), reversing only $20,000 in punitive damages. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-066` — ucc_warranty_statute_of_limitations (`PRIMARY`)
+- **DON'T:** NEVER assume a shorter tort personal-injury statute of limitations extinguishes a buyer's or end-user's UCC express or implied warranty claim arising from sold goods.
+- **WHEN:** Assessing long-tail warranty exposure or moving to dismiss personal-injury lawsuits pleaded as UCC Article 2 express or implied warranty breaches after the tort limitations period expires.
+- **WHY:** In jurisdictions that apply the UCC statute of limitations to personal-injury claims framed as breaches of UCC product warranties (§§ 2-313 to -315), the longer UCC accrual and limitations window keeps vendor exposure alive even after tort personal-injury deadlines have lapsed.
+- **PROOF:** Badilla v. Wal-Mart Stores East, Inc. (Badilla II), 2015-NMSC-029, 357 P.3d 936, discussed in No. 31,162 (N.M. Ct. App. Sept. 15, 2016): the New Mexico Supreme Court resolved the limitations conflict for personal injury claims arising from the sale of goods and product warranties in favor of the UCC period (NMSA 1978, §§ 55-2-313 to -315), holding the plaintiff's claims were not time-barred. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-067` — packaging_puffery_fitness_warranty (`PRIMARY`)
+- **DON'T:** NEVER rely on generic packaging claims combined with silent self-inspection to establish UCC warranty liability for specialized occupational hazards.
+- **WHEN:** Procuring off-the-shelf PPE or gear for specialized heavy-duty occupational tasks via self-service retail inspection without communicating the specific intended use to the seller.
+- **WHY:** Broad retail packaging terms ("iron tough," "rugged leather," "light to medium industrial use") do not guarantee fitness for demanding specialized trades when the buyer inspects the goods before purchase and never informs the seller of the particular purpose or relies on seller expertise, resulting in summary judgment for the vendor.
+- **PROOF:** Badilla v. Wal-Mart Stores East, Inc., No. 31,162 (N.M. Ct. App. Sept. 15, 2016): a tree trimmer bought boots packaged as "iron tough," "rugged leather," "men's work boots," and "designed for light to medium industrial use" after inspecting them without any conversation with store personnel about suitability; the New Mexico Court of Appeals affirmed summary judgment for Wal-Mart on the UCC warranty claims. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-068` — implied_warranty_tort_apportionment (`PRIMARY`)
+- **DON'T:** NEVER assume a Texas UCC Article 2 breach of implied warranty claim for injury or death is exempt from Chapter 33 fault apportionment.
+- **WHEN:** When litigating or allocating vendor liability under Texas UCC Article 2 breach of implied warranty for death or personal injury (Tex. Civ. Prac. & Rem. Code § 33.002(a)(1)).
+- **WHY:** The Texas Supreme Court rejected the view that UCC Article 2 creates a self-contained remedial framework for transacting parties and held that seeking death or personal injury damages on an implied warranty claim is a tort action subject to Chapter 33 proportionate responsibility apportionment.
+- **PROOF:** JCW Electronics, Inc. v. Garza, No. 05-1042 (Tex. Sup. Ct., argued Oct. 18, 2007), reversing 176 S.W.3d 618, 633 and distinguishing Garcia v. Tex. Instruments, Inc., 610 S.W.2d 456, 461 (Tex. 1980). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `PROC-069` — secured_credit_guarantor_notice (`PRIMARY`)
+- **DON'T:** NEVER sell repossessed collateral and sue a non-owner guarantor for a deficiency balance without first giving the guarantor foreclosure-sale notice.
+- **WHEN:** When a secured creditor enforces a UCC Article 9 security interest (D.C. Code §§ 28:9-105(1)(d), 28:9-504(3)) and seeks a deficiency judgment against a guarantor who does not own the collateral.
+- **WHY:** Under UCC Article 9 (D.C. Code § 28:9-105(1)(d)), a guarantor who holds no ownership interest in the collateral is still legally a 'debtor' entitled to prior notice of a foreclosure sale under § 28:9-504(3); failing to notify the guarantor defeats enforcement of the guaranty for the deficiency balance.
+- **PROOF:** HEW Federal Credit Union v. Battle (D.C. Ct. App.): HEW sold a repossessed 1988 Porsche for $12,000 without prior notice to guarantor Sharon Battle and lost its $23,683.34 deficiency claim on summary judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ## Tier A — Empirical Failure Modes & Postmortems (31)
 

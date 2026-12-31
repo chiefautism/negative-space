@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`102` constraints)
+# Game Theory & Mechanism Design (`124` constraints)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
 
 ### `GAME-002` — algorithmic_game_theory (`PRIMARY`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -286,6 +286,138 @@
 - **WHEN:** Solving for receiver-optimal sequential equilibria when senders have strictly concave increasing utility u(a), the receiver has linearly decreasing utility in a, and action space A on the positive real line is continuous.
 - **WHY:** By sender risk aversion (Jensen's inequality), the certainty-equivalent action a'''' yielding the same expected sender utility as randomizing over a' and a'' lies strictly below the expected action a'''; shifting all probability mass onto deterministic a'''' preserves sender incentives while strictly increasing the risk-neutral receiver's payoff.
 - **PROOF:** Sequential-equilibrium contradiction showing any mixed response (sigma_R^m(a') > 0, sigma_R^m(a'') > 0) is strictly dominated for a risk-neutral receiver by pure action a'''' < a''' preserving sender expected utility u(a''''). ([source](https://economics.stackexchange.com/questions/326/when-should-a-receiver-randomize-across-actions-in-a-signaling-game))
+
+### `GAME-103` — distressed_debt_trade_confirmation (`PRIMARY`)
+- **DON'T:** NEVER execute an LSTA distressed trade confirmation "subject to credit documentation" before verifying the obligor SPV is not dissolved
+- **WHEN:** When orally agreeing to buy distressed loan interests (e.g., Enron-linked SPV debt) and confirming under LSTA standard non-reliance terms
+- **WHY:** LSTA standard terms require each party to represent it independently ascertained the obligor's condition regardless of information held by the counterparty, while making the trade "subject to credit documentation" ties closing to loan docs; discovering the obligor SPV (Choctaw Investors B.V.) was dissolved only after doc delivery stalls negotiations, defeats summary judgment on the trade, and exposes secondary claims to dismissal.
+- **PROOF:** Credit Suisse First Boston v. Utrecht-America Finance Co. (N.Y. Sup. Ct., App. Div. reversing Feb. 3, 2010 order of Bransten, J.) — buyer's summary judgment denied and second and fourth causes of action dismissed after discovering post-confirmation that Enron SPV Choctaw Investors B.V. had been dissolved. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-104` — commitment_letter_binding_clauses (`PRIMARY`)
+- **DON'T:** NEVER sign a loan commitment letter stating acceptance "shall become a binding agreement" while assuming open terms allow walking away
+- **WHEN:** When sophisticated business entities advised by counsel execute a preliminary financing commitment letter leaving some terms to later negotiation
+- **WHY:** Under S.D.N.Y. precedent, express operative language declaring that receipt of an accepted counterpart creates a binding agreement to lend and borrow binds both parties even though terms are only partially stated for subsequent elaboration, and courts treat claims by counselled, equally knowledgeable entities that they misunderstood the binding clause as implausible.
+- **PROOF:** Teachers Insurance & Annuity Ass'n v. Coaxial Communications of Central Ohio, Inc., 799 F. Supp. 16 (S.D.N.Y. 1992) — $55,000,000 commitment letter held binding on both parties despite terms only partially set forth for later negotiation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-105` — board_approval_condition_precedent (`PRIMARY`)
+- **DON'T:** NEVER treat a principal's handshake or LOI as a binding deal when the agenda or LOI requires "Board approval of all parties"
+- **WHEN:** When negotiating a corporate franchise, equity participation, or M&A structure via meeting agendas, letters of intent, and executive handshakes
+- **WHY:** Express language in a circulated agenda or LOI stating that terms are formulated "for Board approval of all parties"—especially when paired with a board resolution withholding authority from the counterparty's president to commit the corporation—negates contractual intent as a matter of law, resulting in summary judgment that no contract was formed despite a handshake.
+- **PROOF:** Rennick v. O.P.T.I.O.N. Care, Inc. (9th Cir., Kleinfeld, J.) — summary judgment affirmed holding no contract formed from July 3, 1990 handshake and LOI where circulated agenda required "Board approval of all parties" and board had restricted president's authority. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-106` — preliminary_memo_promissory_estoppel (`PRIMARY`)
+- **DON'T:** NEVER assume defeating a preliminary deal memo as an unenforceable "agreement to agree" shields you from promissory estoppel breakup liability
+- **WHEN:** When walking away from a signed preliminary acquisition or joint-venture memorandum after the prospective buyer has relied on the deal framework
+- **WHY:** Even when a court grants summary judgment dismissing a breach-of-contract claim because the preliminary memorandum is merely an unenforceable "agreement to agree," the spurned counterparty's separate promissory estoppel claim survives summary judgment if reliance was induced, exposing the exiting party to remand and trial liability.
+- **PROOF:** Arcadian Phosphates, Inc. v. Arcadian Corp., 884 F.2d 69 (2d Cir. 1989) — Second Circuit affirmed summary judgment for seller on breach of contract over the fertilizer-business sale memorandum, but reversed and remanded summary judgment on promissory estoppel. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-107` — loi_exclusivity_carveout_trap (`PRIMARY`)
+- **DON'T:** NEVER place a nonsolicitation or exclusivity clause inside a "non-binding" LOI assuming a general non-binding clause elsewhere voids it
+- **WHEN:** When drafting a real-estate or asset-acquisition letter of intent that bars soliciting competing offers while disclaiming a final sale obligation
+- **WHY:** Courts can treat a specific interim promise to refrain from soliciting or accepting other offers for a defined period as an enforceable obligation even though another clause in the LOI states that only a fully executed purchase and sale agreement creates binding obligations, exposing a seller who shops the property to breach litigation and claims for consequential damages such as increased tax liability.
+- **PROOF:** Logan v. D.W. Sivers Co., 343 Or. 339, 169 P.3d 1255 (2007) — Oregon Court of Appeals held LOI nonsolicitation clause enforceable despite non-binding disclaimer elsewhere and allowed jury consideration of plaintiff's increased tax liability; Oregon Supreme Court affirmed in part and reversed in part. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-108` — overdetailed_loi_enforceability_risk (`PRIMARY`)
+- **DON'T:** NEVER draft a 12-page detailed LOI with an express covenant of good faith in Illinois-law deals unless you accept contract-binding risk
+- **WHEN:** When negotiating real estate or commercial acquisitions under Illinois law using comprehensive pre-formal-contract letters of intent
+- **WHY:** Illinois precedent sends mixed signals and holds preliminary letters enforceable in contract whenever the ultimate contract will be substantially based on the letter's terms and intent to be bound is shown (Weil, Freiburg & Thomas, P.C. v. Sara Lee Corp.); packing exhaustive terms and an express good-faith covenant into a multi-page LOI immediately raises red flags and invites surviving breach-of-contract and good-faith counts.
+- **PROOF:** Berco Investments, Inc. v. Earle M. Jorgensen Co., 861 F. Supp. 705 (N.D. Ill. 1994) — 12-plus single-spaced page LOI with an express good-faith covenant triggered contract and good-faith claims under Illinois's mixed preliminary-agreement precedent (Weil, Freiburg & Thomas, P.C. v. Sara Lee Corp.). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-109` — oral_good_faith_negotiation_duty (`PRIMARY`)
+- **DON'T:** NEVER assume unresolved material terms in an oral deal shield you from damages for breaking off negotiations toward a written contract
+- **WHEN:** When negotiating a complex project (e.g., building construction) orally without yet achieving a meeting of the minds on all material terms
+- **WHY:** Even if unresolved material terms prevent finding an enforceable final construction contract, an appellate court can sustain a damages judgment by recharacterizing the parties' oral agreement and conduct as an enforceable oral preliminary commitment to negotiate in good faith toward a written contract.
+- **PROOF:** United House of Prayer for All People v. Therrien Waddell, Inc., No. 13-CV-912 (D.C. Mar. 26, 2015) — D.C. Court of Appeals upheld damages judgment despite appellant's argument of no meeting of the minds on several material terms, concluding the parties formed a binding oral preliminary commitment to negotiate in good faith toward a written agreement. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-110` — nonwaiver_settlement_clawback_risk (`PRIMARY`)
+- **DON'T:** NEVER rely on a settlement contribution funded under a "Partial Funding and Non-Waiver Agreement" as final when insurer notice was delayed
+- **WHEN:** When co-funding an underlying tort settlement alongside liability insurers that preserve coverage defenses via a non-waiver agreement
+- **WHY:** A Partial Funding and Non-Waiver Agreement preserves the insurer's late-notice defense after the underlying claimant is paid; if notice is adjudicated late as a matter of law, the insurer can obtain summary judgment both denying policy liability and prevailing on a counterclaim to claw back its entire settlement contribution.
+- **PROOF:** Sybron Transition Corp. v. Security Insurance Co. of Hartford, 107 F.3d 1250 (7th Cir. 1997) — Hartford contributed $500,000 toward a $1.3M mesothelioma settlement under a Partial Funding and Non-Waiver Agreement, then won summary judgment denying coverage for late notice and recouping its $500,000 contribution. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-111` — multi_insurer_notice_sequencing (`PRIMARY`)
+- **DON'T:** DO NOT notify only one historical carrier upon suit and delay notifying co-insurers on overlapping exposure years until the defending insurer asks
+- **WHEN:** When defending long-tail claims spanning multiple policy periods across several primary or excess liability insurers
+- **WHY:** Deferring notice to a co-insurer while another carrier manages the defense—here waiting from August 1989 until May 1991 at the defending carrier's request—causes notice to be held late as a matter of law, forfeiting coverage for the deferred carrier's policy years and enabling settlement clawback.
+- **PROOF:** Sybron Transition Corp. v. Security Insurance Co. of Hartford, 107 F.3d 1250 (7th Cir. 1997) — Sybron notified Security in August 1989 but delayed notifying Hartford until May 1991 at Security's request; Seventh Circuit affirmed summary judgment that notice to Hartford was late as a matter of law. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-112` — rival_bidder_loi_interference (`PRIMARY`)
+- **DON'T:** NEVER assume an LOI with a distressed seller gives you viable interference, G.L. c. 93A, or constructive-trust leverage over a rival buyer
+- **WHEN:** When competing to acquire assets from a financially distressed seller under creditor pressure (e.g., FDIC debt workout) after signing an LOI
+- **WHY:** When a distressed seller pivots and sells its assets to a competing acquirer despite an earlier LOI, Massachusetts courts can dispose of tortious-interference, statutory unfair-competition (G.L. c. 93A), and constructive-trust claims against the winning rival buyer on summary judgment, leaving the jilted LOI signer without third-party recovery.
+- **PROOF:** Hunneman Real Estate Corp. v. Norwood Realty, Inc. (Mass. App. Ct., Jacobs, J.) — after FDIC-pressured seller signed Jan. 5, 1995 LOI with Hunneman and later sold assets to Carlson/Meredith, summary judgment dismissed all G.L. c. 93A, tortious-interference, and constructive-trust claims against the rival acquirers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-113` — stipulated_settlement_reasonableness_reversal (`PRIMARY`)
+- **DON'T:** NEVER treat a trial court's approval of a plaintiff-insured stipulated settlement as secure merely because the insurer reserved rights and misrepresented limits
+- **WHEN:** When negotiating a stipulated settlement with an insured defended under a reservation of rights where the insurer declined policy-limits settlement
+- **WHY:** An insurer can intervene to challenge the settlement's reasonableness, and appellate courts can reverse the district court's reasonableness finding and resulting judgment even where the insurer defended under a reservation of rights without filing a declaratory coverage action, declined policy limits, and misrepresented policy limits—prolonging litigation across multiple appeals.
+- **PROOF:** Draggin' Y Cattle Co. v. Junkermier, Clark, Campanella, Stevens, P.C. (Mont., Baker, J.) — Montana Supreme Court reversed and remanded the District Court's reasonableness finding on a stipulated settlement on the case's fourth appeal despite New York Marine's reservation of rights, failure to seek declaratory relief, refusal to settle at limits, and misrepresentation of policy limits. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-114` — incomplete_specs_bid_trap (`PRIMARY`)
+- **DON'T:** DO NOT commit to obtaining and submitting binding construction bids for counterparty approval when the counterparty controls and can alter prototype plans without a frozen working-drawing delivery condition precedent.
+- **WHEN:** Negotiating build-to-suit leases or development agreements where the builder must source third-party bids using plans furnished and locally modified by the counterparty.
+- **WHY:** If the counterparty alters a standard prototype plan (such as a franchise B-76 floor plan) without delivering a complete working set of drawings, the builder cannot generate accurate bids, triggering an execution deadlock and summary judgment litigation over non-performance.
+- **PROOF:** Chadd v. Midwest Franchise Corp., 412 N.W.2d 453, 226 Neb. 502 (Neb. 1987) — Chadds executed a lease requiring them to erect a Bonanza restaurant and obtain bids from plans furnished by Midwest, which altered the standard B-76 floor plan while Chadd alleged he was unable to obtain a complete working set of drawings required for an accurate bid. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-115` — informal_spec_defect_notice (`PRIMARY`)
+- **DON'T:** DO NOT rely on repeated informal notifications to counterparty principals about missing architectural drawings to excuse bid delays when the written lease assigns bid submission to you unconditionally.
+- **WHEN:** Executing construction-contingent leases where plans originate from a third-party franchisor and are locally altered by the counterparty after signing.
+- **WHY:** Without an explicit written condition precedent halting the bid and construction timeline until complete working drawings are delivered and acknowledged, informal complaints to counterparty executives fail to shift contractual risk and expose the builder to summary judgment.
+- **PROOF:** Chadd v. Midwest Franchise Corp., 412 N.W.2d 453, 226 Neb. 502 (Neb. 1987) — Chadd notified Midwest principals Larry Miller and Charles Shada on several occasions that he could not obtain a complete working set of drawings for an accurate bid, yet still ended up in a contract dispute decided against him on summary judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-116` — notice_and_cure_breach_gate (`PRIMARY`)
+- **DON'T:** NEVER treat a missed production milestone deadline as an actionable breach when the agreement specifies that non-performance is not a breach until written notice is delivered and a 30-day cure window expires.
+- **WHEN:** Managing creative or joint-venture agreements with fixed delivery timelines (such as delivering master recordings within 10 weeks) paired with a formal notice-and-cure clause.
+- **WHY:** Under a mandatory notice-and-cure gate, delay beyond the nominal deadline does not legally constitute a breach until formal written notice is received and the cure period lapses uncured; holding back written notice grants the counterparty a free, open-ended extension.
+- **PROOF:** St. James Entertainment LLC v. Crofts (Order by District Judge Richard W. Story) — Paragraph 10 required Seals and Crofts to deliver at least 45 minutes of master recordings within 10 weeks of the first recording session, but Paragraph 19 stipulated that failure to perform material obligations is not a breach unless St. James gives Crofts written notice and the failure goes uncorrected for 30 days after receipt. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-117` — outside_pursuits_carveout_leakage (`PRIMARY`)
+- **DON'T:** NEVER grant co-venturers an unqualified right to pursue other business opportunities or competing creative productions in an agreement that relies on their time-sensitive personal deliverables.
+- **WHEN:** Structuring LLC or production joint ventures where key talent must deliver core assets (such as re-recorded master tracks) within a tight multi-week production window.
+- **WHY:** An unrestricted outside-pursuits clause expressly authorizes partners to allocate time and effort to competing ventures and productions, legally insulating resource diversion and stripping the financing partner of exclusivity leverage when delivery stalls.
+- **PROOF:** St. James Entertainment LLC v. Crofts (Order by District Judge Richard W. Story) — Agreement required Seals and Crofts to deliver 45 minutes of master recordings within 10 weeks for SCHR Productions, LLC while expressly entitling each member to pursue other investments, business opportunities, or musical pursuits (including production of other music). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-118` — board_seat_vs_binding_authority (`PRIMARY`)
+- **DON'T:** NEVER assume a seat on an LLC Board of Managers gives operational veto power when a separate signatory clause vests sole authority to bind the company on commercial contracts in counterparty members.
+- **WHEN:** Forming multi-member production or operating LLCs where creative contributors sit on the managing board alongside capital or distribution partners.
+- **WHY:** Nominal board control over business affairs is hollowed out if binding-authority clauses restrict third-party contracting (promotion, manufacturing, distribution) exclusively to the counterparty faction, leaving the creative member unable to block or steer downstream deals.
+- **PROOF:** St. James Entertainment LLC v. Crofts (Order by District Judge Richard W. Story) — SCHR Productions, LLC affairs were run exclusively by a Board of Managers including Hale, Seals, and Crofts, yet Paragraph 6 stipulated only St. James and Hale had authority to bind the Company on contracts reasonably necessary for promotion, manufacturing, or distribution of the Album. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-119` — loi_counsel_approval_veto (`PRIMARY`)
+- **DON'T:** NEVER treat a Letter of Intent that leaves material deal issues unresolved and conditions a future definitive agreement on counsel approval as a binding obligation to close.
+- **WHEN:** Negotiating M&A or stock-purchase Letters of Intent with a fixed window to execute a final definitive agreement subject to approval of counsel for both parties.
+- **WHY:** Unresolved material terms combined with an express 'subject to counsel approval' condition prevent mutual assent from forming; once the target execution deadline expires without a signed definitive agreement, sellers have no duty to sell and defeat enforcement on summary judgment.
+- **PROOF:** Knight v. Sharif (Circuit Judge Johnson) — April 19, 1986 LOI for GAF stock left several important issues unresolved and provided for a final definitive agreement within 30 days subject to approval of counsel for both parties; after deadlines expired unsigned, Sharif's demand to compel the stock sale failed on summary judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-120` — conditional_escrow_earnest_money_trap (`PRIMARY`)
+- **DON'T:** NEVER rely on placing funds in trust as conditional earnest money under an LOI to lock in a counterparty past the execution deadline when the deposit only converts upon signing a final agreement.
+- **WHEN:** Putting up substantial trust funds (such as $250,000 with seller's counsel) under a follow-on LOI where earnest-money status is conditioned on executing a definitive agreement by a drop-dead date.
+- **WHY:** Because the deposit only becomes earnest money in the event a final agreement is executed on or before the deadline, failure to execute by that date prevents the condition precedent from occurring, leaving the buyer with zero contractual compulsion over the sellers.
+- **PROOF:** Knight v. Sharif (Circuit Judge Johnson) — Under the May 19, 1986 second LOI, Sharif placed ~$250,000 in trust with GAF shareholders' counsel James Knight to become earnest money in the event a final agreement was executed on or before June 20, 1986; when June 20 expired unsigned, Sharif lost his contract enforcement claim on summary judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-121` — loi_rollover_without_term_closure (`PRIMARY`)
+- **DON'T:** NEVER roll an expired LOI into a second short-fuse LOI backed by a conditional trust deposit without first resolving the open material issues that caused the initial deadline to fail.
+- **WHEN:** Re-negotiating a lapsed preliminary acquisition LOI after missing the initial 30-day target date for a definitive agreement while key stock-sale terms remain open.
+- **WHY:** Extending the calendar deadline and posting conditional trust funds without closing the unresolved issues merely reproduces the original deadlock under a second drop-dead clock, immobilizing buyer capital while preserving the sellers' walk-away option.
+- **PROOF:** Knight v. Sharif (Circuit Judge Johnson) — After missing the May 19, 1986 30-day deadline on an incomplete April 19 LOI, the parties executed a second LOI on May 19 with a June 20, 1986 deadline and ~$250,000 placed in trust, which likewise expired without a definitive agreement being executed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-122` — retaliatory_counsel_interference_claim (`PRIMARY`)
+- **DON'T:** NEVER file a tortious-interference-with-contract counterclaim against opposing counsel after an LOI conditioned on counsel approval expires without a definitive agreement.
+- **WHEN:** Litigating a failed M&A or stock-purchase LOI where opposing counsel held trust funds or had contract-approval authority and the final agreement deadline lapsed unsigned.
+- **WHY:** Tortious interference requires an underlying enforceable contract and wrongful third-party conduct; suing the counterparty's lawyer when no definitive agreement ever existed exposes the claimant to Rule 11 sanctions litigation on top of losing the contract claim.
+- **PROOF:** Knight v. Sharif (Circuit Judge Johnson) — After the June 20, 1986 LOI deadline lapsed, Sharif filed a counterclaim against GAF shareholders' counsel James Knight alleging tortious interference with contract; the appellate court affirmed summary judgment on the contract dispute and vacated and remanded in part the denial of Knight's Rule 11 sanctions motion. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-123` — uncertain_sublease_option_unenforceable (`PRIMARY`)
+- **DON'T:** NEVER accept a purchase option inside a sublease without locking down definite essential sale terms, because material uncertainty renders the option void when you attempt to exercise it.
+- **WHEN:** Negotiating commercial subleases that include an option for the sublessee to purchase the lessee's interest in the lease and leasehold improvements.
+- **WHY:** If the option provision omits or leaves uncertain essential transaction terms, the lessee can simply decline to sell when the sublessee tries to exercise, and courts will affirm dismissal of specific-performance claims for indefiniteness.
+- **PROOF:** Alaska Fur Gallery, Inc. v. Tok Hwang, Supreme Court No. S-16132, Opinion No. 7164 (Alaska Mar. 31, 2017) — Sublessee entered into an agreement containing an option to purchase the lessee's interest in the lease and leasehold improvements; when the sublessee attempted to exercise, the lessee declined to sell and the option was held too uncertain to enforce. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-124` — agreement_to_negotiate_fallback_illusion (`PRIMARY`)
+- **DON'T:** DO NOT assume a court will salvage an indefinite purchase option as an enforceable agreement to negotiate in good faith once the counterparty refuses to sell.
+- **WHEN:** Relying on an imprecise option clause or preliminary purchase language in a lease or commercial contract as a backstop to force good-faith buyout talks.
+- **WHY:** When an option lacks definite terms, the same fatal uncertainty defeats both direct enforcement of the option and any fallback claim that the clause creates a binding agreement to negotiate, leaving the counterparty with an unconstrained walk-away.
+- **PROOF:** Alaska Fur Gallery, Inc. v. Tok Hwang, Supreme Court No. S-16132, Opinion No. 7164 (Alaska Mar. 31, 2017) — Superior court held and the Alaska Supreme Court affirmed that the sublessee's purchase option provision was 'too uncertain to enforce either as an option or as an agreement to negotiate.' ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `GAME-001` — agency_theory (`ENCYC`)
 - **DON'T:** DO NOT grant unchecked operational discretion to an agent whose interests conflict with the principal's when the agent holds private information about its actions and intentions.

@@ -1,9 +1,9 @@
-# Business & Chapter 11 Bankruptcies (`98` constraints)
+# Business & Chapter 11 Bankruptcies (`121` constraints)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
 
 ### `BIZ-002` — ar_hardware_unit_economics (`PRIMARY`)
 - **DON'T:** DO NOT ship optical see-through AR headsets for production use before solving real/virtual lightfield blending, framerate lock, thermal dissipation, and dark-on-light occlusion.
@@ -292,6 +292,144 @@
 - **WHEN:** When an insolvent judgment debtor transfers title to an asset still registered in the debtor's name to a spouse in exchange for a promise to finish paying an unspecified balance without actual payment.
 - **WHY:** Under Tennessee fair-consideration law (Acts 1909, ch. 125, § 3), a conveyance is voidable as fraudulent unless supported by a fair equivalent actually exchanged in good faith; where the spouse pays nothing and fails to prove the balance due, she has parted with no value.
 - **PROOF:** Testerman v. Hart, 12 Tenn. App. 494 (Tenn. Ct. App. 1931) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-099` — automatic_stay_derivative_claims (`PRIMARY`)
+- **DON'T:** NEVER file independent state-law class actions against alleged co-conspirators or transferees of a bankrupt SIPA debtor after bankruptcy proceedings commence.
+- **WHEN:** When a debtor is in SIPA or bankruptcy liquidation and investors seek to sue alleged co-conspirators or net-withdrawal recipients directly in another forum.
+- **WHY:** Claims arising from the debtor's scheme that are duplicative or derivative of claims belonging to the estate trustee fall under the automatic stay; commencing separate state-law suits violates the stay order, renders those lawsuits void at the outset, and triggers preliminary injunctions halting the litigation.
+- **PROOF:** Fox v. Picard (S.D.N.Y., affirming Bankruptcy Court Lifland, B.J. in BLMIS SIPA proceeding; Florida Actions against Picower defendants held void at the outset) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-100` — sipa_settlement_bar_injunction (`PRIMARY`)
+- **DON'T:** DO NOT assume defrauded customers can preserve separate state-law recovery suits against a settling third party once the bankruptcy or SIPA trustee settles with that party.
+- **WHEN:** When a bankruptcy or SIPA trustee negotiates a global estate settlement recovering net withdrawals or assets from an alleged co-conspirator for the benefit of all customers.
+- **WHY:** Upon approving the trustee's settlement (such as returning $5B to the BLMIS estate plus ~$2.2B forfeiture), the bankruptcy court can issue a final injunction permanently precluding all third-party claims that were duplicative, derivative, or could have been brought by the trustee, extinguishing parallel customer class actions.
+- **PROOF:** Fox v. Picard (S.D.N.Y., affirming approval of Picard-Picower $5 billion settlement and final injunction in BLMIS SIPA proceeding) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-101` — preference_period_lis_pendens (`PRIMARY`)
+- **DON'T:** NEVER record a notice of lis pendens within 90 days before a debtor's bankruptcy petition in an effort to cure or protect an unperfected mortgage interest.
+- **WHEN:** When a lender holds an unperfected or defective real-property security interest and records a notice of lis pendens against the debtor's property inside the 90-day pre-petition window.
+- **WHY:** Recording a notice of lis pendens within the 90-day statutory preference period constitutes an avoidable transfer under 11 U.S.C. § 547; the Chapter 7 trustee can avoid and set aside the lis pendens on summary judgment, leaving the lender's interest unperfected and inferior to the trustee's strong-arm rights under § 544(a)(1)-(3).
+- **PROOF:** Simon v. JP Morgan Chase Bank, N.A. (In Re Lebbos), 455 B.R. 607 (Bankr. E.D. Mich. Aug. 23, 2011) (granting Trustee's § 547 summary judgment on $160,000 WaMu loan) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-102` — derivative_safe_harbor_mutuality (`PRIMARY`)
+- **DON'T:** NEVER rely on derivative safe harbors under 11 U.S.C. §§ 560 and 561 or ISDA Master Agreement setoff clauses to override § 553(a)'s strict mutuality requirement.
+- **WHEN:** When a financial counterparty or depository bank holds a Chapter 11 debtor's deposit account while also holding guarantor or ISDA derivative claims involving affiliated entities.
+- **WHY:** The 2005 Bankruptcy Code amendments to § 560 and enactment of § 561 do not displace 11 U.S.C. § 553(a)'s bedrock precept that setoff requires strict mutuality between the debt owed to the debtor and the obligation owed by the debtor; contractual setoff language in derivative agreements cannot create valid non-mutual setoff rights.
+- **PROOF:** In Re Lehman Bros. Holdings, Inc., 433 B.R. 101 (Bankr. S.D.N.Y. May 5, 2010) (rejecting Swedbank AB's §§ 560/561 setoff defense regarding LBHI's Stockholm deposit account and ISDA guaranties) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-103` — post_petition_deposit_freeze (`PRIMARY`)
+- **DON'T:** DO NOT freeze or withhold post-petition funds in a Chapter 11 debtor's general deposit account under an asserted non-mutual derivative or guaranty setoff claim.
+- **WHEN:** When post-petition funds accumulate in a Chapter 11 debtor's general bank account and the depository bank seeks to retain them against pre-petition ISDA or guaranty exposures lacking § 553(a) mutuality.
+- **WHY:** Without valid mutual setoff rights under 11 U.S.C. § 553(a), withholding a debtor's post-petition deposit account funds violates the automatic stay under § 362 and triggers a bankruptcy court enforcement and turnover order under §§ 105(a) and 362 compelling immediate payment to the estate.
+- **PROOF:** In Re Lehman Bros. Holdings, Inc., 433 B.R. 101 (Bankr. S.D.N.Y. May 5, 2010) (granting Debtors' §§ 105(a) and 362 motion compelling payment of post-petition funds by Swedbank AB) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-104` — admiralty_foreclosure_automatic_stay (`PRIMARY`)
+- **DON'T:** NEVER proceed with a preferred ship mortgage foreclosure sale after the vessel owners file Chapter 11, even if a U.S. Marshal already arrested and attached the vessel pre-petition.
+- **WHEN:** When a maritime lender institutes in rem and in personam foreclosure and obtains pre-petition U.S. Marshal attachment of a commercial vessel, and the debtor business subsequently files Chapter 11.
+- **WHY:** A pre-petition admiralty arrest and attachment of the collateral does not exempt the pending foreclosure action from the Bankruptcy Code's automatic stay; upon the Chapter 11 filing, the district court stays the foreclosure proceedings pending adjudication in bankruptcy court.
+- **PROOF:** Coastal Production Credit Ass'n v. the Oil Screw "Santee", 51 B.R. 1018 (S.D. Ga. Aug. 2, 1985) (staying foreclosure after Feb. 15 U.S. Marshal attachment and Feb. 19 Chapter 11 filing) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-105` — insurer_coverage_action_stay (`PRIMARY`)
+- **DON'T:** NEVER continue prosecuting a pre-petition declaratory judgment action over insurance policy coverage against a corporate debtor outside the bankruptcy court once Chapter 11 is filed.
+- **WHEN:** When an insurer has a pending state or federal district court coverage lawsuit initiated before the insured manufacturer files Chapter 11 due to mass-tort or product-liability claims.
+- **WHY:** The debtor's Chapter 11 petition immediately triggers the automatic stay under 11 U.S.C. § 362(a)(1) even as to coverage litigation commenced years pre-petition, halting the non-bankruptcy declaratory suit and forcing the insurer to file an adversary proceeding in the bankruptcy court.
+- **PROOF:** Commercial Union Insurance v. Johns-Manville Corp. (In Re Johns-Manville Corp.), 31 B.R. 965 (S.D.N.Y. Apr. 21, 1983) (coverage action filed Jan. 4, 1980 stayed by J-M's 1982 Chapter 11 filing) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-106` — conditional_stay_relief_foreclosure (`PRIMARY`)
+- **DON'T:** NEVER conduct a foreclosure sale or rely on foreclosure-acquired title under a bankruptcy stay-modification order without strictly satisfying every specified circumstance in that order.
+- **WHEN:** When a secured creditor obtains an order modifying the 11 U.S.C. § 362 automatic stay that authorizes foreclosure of real property only under specified terms or circumstances.
+- **WHY:** A bankruptcy court's conditional stay modification lifts the § 362 stay only within its express terms; any foreclosure sale conducted outside those specified circumstances violates the automatic stay, rendering the foreclosure sale legally void and defeating the purchaser's fee-simple title.
+- **PROOF:** Stephens v. Hemyari (Tex. App.—Dallas, citing 216 S.W.3d 526, 529) (reversing summary judgment and rendering judgment that foreclosure sale under conditional stay modification was void) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-107` — repeat_filer_stay_expiration (`PRIMARY`)
+- **DON'T:** NEVER assume merely filing a stay-extension motion within 30 days preserves the automatic stay for an individual repeat filer under Chapter 7, 11, or 13.
+- **WHEN:** When an individual debtor (including a sole proprietor or personal guarantor) files a Chapter 7, 11, or 13 case within one year after a prior bankruptcy case was dismissed.
+- **WHY:** Under 11 U.S.C. § 362(c)(3)(A)-(B), the automatic stay regarding debts, secured property, and leases terminates on the 30th day after the new petition date unless a party in interest both moves to extend AND completes notice and a hearing before the 30-day period expires while demonstrating good faith.
+- **PROOF:** In Re Chaney, 362 B.R. 690 (Bankr. E.D. Va. Jan. 17, 2007) (quoting 11 U.S.C. § 362(c)(3)(A)-(B) mandatory 30-day hearing completion deadline) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-108` — corporate_stay_nondebtor_defendants (`PRIMARY`)
+- **DON'T:** NEVER assume a corporate debtor's bankruptcy stay pauses appellate rulings or excuses untimely motions to reopen and amend as to non-debtor individual executive defendants.
+- **WHEN:** When a corporate defendant in parallel securities-fraud litigation enters bankruptcy while claims against former executives and individual defendants remain pending on appeal.
+- **WHY:** The debtor corporation's bankruptcy stay suspends appellate disposition only as to the corporate debtor, not as to individual non-debtor defendants; appellate courts still affirm dismissal or refusal to permit untimely amended complaints directly against the individual defendants.
+- **PROOF:** In Re: Hertz Global Holdings, Inc. Securities Litigation, No. 19-3532 (3d Cir. Oct. 13, 2020) (affirming refusal to reopen/amend as untimely only as to individual defendants due to Hertz's bankruptcy) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-109` — affiliated_adversary_principal_stay (`PRIMARY`)
+- **DON'T:** NEVER file a third-party "single business enterprise" claim against an individual principal inside an affiliated corporate bankruptcy's adversary proceeding without verifying the principal is not in an active personal bankruptcy.
+- **WHEN:** When a creditor sued by a corporate liquidating trustee in an affiliated corporate bankruptcy seeks to join the company's principal via a third-party complaint while the principal has an active Chapter 7 case.
+- **WHY:** Asserting a third-party action directly against an individual who is a debtor in a pending Chapter 7 case without stay relief violates the § 362 automatic stay in the individual's case and initiates a core proceeding under 28 U.S.C. §§ 1334(b) and 157(b)(2) for willful stay-violation damages.
+- **PROOF:** In re Adkins (Bankr. N.D. Tex. May 12, 2014 hearing; R.L. Adkins Corp. Case No. 11-10241 / Morton Adversary No. 13-01057; McLoba Partners third-party action against Chapter 7 debtor Adkins) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-110` — post_petition_execution_disbursement (`PRIMARY`)
+- **DON'T:** NEVER accept or negotiate a court-clerk execution disbursement check after receiving notice of the debtor's bankruptcy filing, even if the sheriff collected the funds pre-petition.
+- **WHEN:** When a judgment creditor's pre-petition execution yielded funds held by a sheriff or court clerk within 90 days of filing, and the clerk disburses the check post-petition after bankruptcy notice.
+- **WHY:** Negotiating the clerk's execution check post-petition after notice of the bankruptcy—particularly where pre-petition money orders from the debtor's wholly owned business were within 90 days and scheduled as exempt—exposes the creditor and its counsel to adversary claims for stay-violation punitive damages (§ 362), exempt-property recovery (§ 522(h)/(i)), and preference avoidance (§§ 547(b), 550).
+- **PROOF:** Schwartz v. Pitman-Moore, Inc. (In Re Schwartz), 54 B.R. 321 (Bankr. W.D. Wis. Oct. 8, 1985) (clerk disbursed $940 execution check Feb. 26 after Jan. 30 Chapter 7 petition and notice) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-111` — cba_arbitration_stay_reversal (`PRIMARY`)
+- **DON'T:** NEVER assume a bankruptcy court automatic-stay order insulating a Chapter 11 debtor from union collective-bargaining arbitration or wet-leasing injunction suits will survive district court review.
+- **WHEN:** When a Chapter 11 trustee relies on bankruptcy court stay orders to block a union from arbitrating collective-bargaining labor protective provisions or suing to enjoin operational workarounds like wet-leasing aircraft and crews.
+- **WHY:** District courts exercising appellate review can reverse bankruptcy court orders that stay union CBA arbitration and CBA-enforcement injunction actions, exposing the Chapter 11 estate's operational restructuring tactics (such as wet-leasing) to non-bankruptcy labor litigation and arbitration.
+- **PROOF:** In re Ionosphere Clubs, Inc. and Eastern Airlines, Inc., 922 F.2d 984 (2d Cir. Dec. 21, 1990) (noting April 10, 1990 S.D.N.Y. order reversing two bankruptcy court orders staying ALPA arbitration and wet-leasing suit) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-112` — preference_contemporaneous_exchange (`PRIMARY`)
+- **DON'T:** DO NOT rely on the 11 U.S.C. § 547(c)(1) contemporaneous-exchange exception to defeat a bankruptcy trustee's preference-avoidance counterclaim on a delayed purchase-money vehicle lien.
+- **WHEN:** When a secured lender seeks to defend a vehicle security interest perfected after the debtor took possession on closing day against a 11 U.S.C. § 547 preference counterclaim.
+- **WHY:** Even if lower courts treat a loan closing and subsequent title-service perfection as a contemporaneous exchange under § 547(c)(1), appellate precedent reverses that application as a matter of law and exposes the lien to preference avoidance.
+- **PROOF:** Union Bank & Trust Co., Erie v. Baker (In re Tressler), 771 F.2d 791 (3d Cir. Sept. 4, 1985): Third Circuit reversed both the bankruptcy court and district court, which had applied § 547(c)(1) to grant § 362 stay relief and dismiss the Chapter 13 trustee's § 547 preference counterclaim. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-113` — collateral_perfection_chain (`PRIMARY`)
+- **DON'T:** NEVER surrender vehicle possession to a borrower at loan closing while delegating lien perfection to an unmonitored multi-hop dealer, third-party title service, and state DMV mail chain.
+- **WHEN:** When financing a debtor's vehicle purchase where the borrower takes same-day possession under a note and security agreement before the state certificate of title is issued.
+- **WHY:** Dealer mailing delays (4 days post-closing) and intermediary title-service handling (8 days post-closing to receipt before forwarding to the state DOT) create a perfection lag that leaves the security interest vulnerable to trustee preference avoidance.
+- **PROOF:** Union Bank & Trust Co., Erie v. Baker (In re Tressler), 771 F.2d 791 (3d Cir. Sept. 4, 1985): Debtors took possession of the car on Feb. 9, 1984 ($10,343.87 loan); dealer mailed documents Feb. 13; P.A.A. Services received them Feb. 17 before forwarding to PennDOT, resulting in reversal of stay relief under § 547. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-114` — stay_relief_preference_exposure (`PRIMARY`)
+- **DON'T:** DO NOT file a 11 U.S.C. § 362 motion for relief from the automatic stay on a post-possession perfected loan without first auditing the perfection timeline for 11 U.S.C. § 547 preference exposure.
+- **WHEN:** When a lender holds a security agreement executed contemporaneously with a loan and debtor possession, but title/lien perfection occurred days later through third-party intermediaries.
+- **WHY:** Moving for § 362 stay relief invites the bankruptcy trustee to assert a § 547 preference-avoidance counterclaim; even if the bankruptcy and district courts dismiss the counterclaim under § 547(c)(1), the Third Circuit reverses and reinstates the preference challenge.
+- **PROOF:** Union Bank & Trust Co., Erie v. Baker (In re Tressler), 771 F.2d 791 (3d Cir. Sept. 4, 1985): Union Bank's § 362 stay-relief action prompted the Chapter 13 trustee's § 547 preference counterclaim, and the Third Circuit reversed the lower courts' dismissal of that counterclaim. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-115` — repeat_filer_estate_stay (`PRIMARY`)
+- **DON'T:** NEVER assume property of the bankruptcy estate remains protected by the automatic stay past day 30 when refiling within one year of a prior dismissed case without a § 362(c)(3)(B) extension.
+- **WHEN:** When a debtor files a Chapter 7, 11, or 13 petition within one year of having a prior bankruptcy case dismissed and no party in interest obtains a stay continuation under 11 U.S.C. § 362(c)(3)(B).
+- **WHY:** Although the majority view reads 11 U.S.C. § 362(c)(3)(A)'s termination "with respect to the debtor" as leaving property of the estate protected, courts following the minority view terminate the automatic stay in its entirety after 30 days, exposing estate property to creditor action.
+- **PROOF:** Smith v. Maine Bureau of Revenue Servs. (D. Me.): District Court affirmed Bankruptcy Court's adoption of the minority view of 11 U.S.C. § 362(c)(3)(A), holding the automatic stay terminated in its entirety—including as to estate property—after the repeat Dec. 28, 2016 Chapter 13 filing following a Nov. 2016 dismissal. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-116` — plan_confirmation_stay_lapse (`PRIMARY`)
+- **DON'T:** DO NOT rely on subsequent confirmation of a Chapter 13 plan to restore or moot an automatic stay that already terminated 30 days post-petition under 11 U.S.C. § 362(c)(3)(A).
+- **WHEN:** When a repeat-filer debtor obtains Chapter 13 plan confirmation after the 30-day § 362(c)(3)(A) window lapsed and a creditor has sought stay-termination clarification under 11 U.S.C. § 362(j).
+- **WHY:** Plan confirmation does not cure a pre-confirmation § 362(c)(3)(A) stay lapse or moot a creditor's § 362(j) motion, allowing the court to confirm post-confirmation that the stay terminated as to estate property and leaving the estate exposed to enforcement.
+- **PROOF:** Smith v. Maine Bureau of Revenue Servs. (D. Me.): Despite confirming the debtor's Chapter 13 plan on Mar. 22, 2017, the Bankruptcy Court adjudicated MRS's Feb. 16, 2017 § 362(j) request regarding its ~$52,000 claim and confirmed stay termination, which the District Court affirmed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-117` — post_petition_judgment_recording (`PRIMARY`)
+- **DON'T:** NEVER obtain or record a memorandum of judgment after the judgment debtor has filed a bankruptcy petition, even within 24 hours of filing and on a valid pre-petition judgment.
+- **WHEN:** When a creditor holds a pre-petition state-court money judgment and attempts to obtain or record a memorandum of judgment on or after the debtor's bankruptcy petition date.
+- **WHY:** Obtaining and recording a memorandum of judgment post-petition violates the automatic stay under 11 U.S.C. § 362(a)(4), and the bankruptcy court declares the resulting memorandum of judgment void ab initio.
+- **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): L.D.S., L.L.C. obtained a $30,000 judgment on Apr. 29, 2004, debtors filed Chapter 7 on June 30, 2004, and LDS obtained and recorded a memorandum of judgment on July 1, 2004; the court held it violated § 362(a)(4) and voided it ab initio. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-118` — retroactive_stay_annulment (`PRIMARY`)
+- **DON'T:** DO NOT count on a lack of willfulness or post-petition ignorance to obtain retroactive annulment of the automatic stay under 11 U.S.C. § 362(d) for a post-petition lien recording.
+- **WHEN:** When a creditor non-willfully records a memorandum of judgment after the debtor's bankruptcy petition and moves for retroactive stay annulment under 11 U.S.C. § 362(d) to save its lien.
+- **WHY:** Lack of willfulness only insulates a creditor from statutory damages; it does not entitle the creditor to retroactive stay annulment under § 362(d), leaving the court free to deny annulment and void the post-petition judgment lien ab initio.
+- **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): Although the court found LDS's stay violation was not willful, it expressly denied LDS's request to annul the stay retroactively under § 362(d) and voided LDS's memorandum of judgment ab initio. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-119` — corporate_creditor_stay_damages (`PRIMARY`)
+- **DON'T:** NEVER seek statutory damages, attorney's fees, or costs under 11 U.S.C. § 362(h) [now § 362(k)] when the movant enforcing the automatic stay is a bank, trustee, or other non-individual entity.
+- **WHEN:** When a corporate creditor, national banking association, or institutional trustee prosecutes a competing creditor's post-petition violation of 11 U.S.C. § 362(a)(4).
+- **WHY:** Section 362(h) [now § 362(k)] limits recovery of damages, attorney's fees, and costs to an injured "individual"; non-individual institutional entities lack statutory eligibility for monetary relief even when they succeed in voiding the offending lien.
+- **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): U.S. Bank National Association, as Trustee, prevailed in voiding LDS's judgment lien under § 362(a)(4), but the court denied § 362(h) damages, fees, and costs in part because "U.S. Bank is not an individual." ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-120` — unwillful_stay_violation_sanctions (`PRIMARY`)
+- **DON'T:** DO NOT budget for or expect fee-shifting or damages under 11 U.S.C. § 362(h) [now § 362(k)] upon proving a competing creditor's § 362(a)(4) stay violation unless you also prove the violation was willful.
+- **WHEN:** When moving for declaratory voidance and monetary sanctions against a creditor that recorded a judgment lien one day post-petition without proven knowledge or willful intent.
+- **WHY:** Although an unwillful post-petition recording still violates § 362(a)(4) and voids the lien ab initio, § 362(h) monetary recovery (damages, fees, and costs) independently requires willfulness and is denied in full when willfulness is absent.
+- **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): The court granted U.S. Bank's motion voiding LDS's July 1, 2004 memorandum of judgment under § 362(a)(4), yet denied all damages, fees, and costs under § 362(h) because "the stay violation was not willful." ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `BIZ-121` — adversary_proceeding_waiver (`PRIMARY`)
+- **DON'T:** DO NOT pursue a declaratory judgment or lien-validity ruling over an automatic-stay violation via a Rule 9014 contested-matter motion without an explicit Rule 7001(2), (7), and (9) waiver stipulation.
+- **WHEN:** When a party seeks declaratory relief and lien invalidation arising from a § 362(a)(4) stay violation by contested-matter motion rather than an adversary complaint.
+- **WHY:** Federal Rule of Bankruptcy Procedure 7001(2), (7), and (9) entitles opposing parties to formal adversary-proceeding procedures for lien validity, equitable relief, and declaratory judgments, barring Rule 9014 motion adjudication absent an explicit waiver stipulation.
+- **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): U.S. Bank sought a declaratory judgment under § 362(a)(4), and the court proceeded by Rule 9014 motion only because counsel stipulated to waive adjudication as an adversary proceeding under Fed. R. Bankr. P. 7001(2), (7), and (9). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `BIZ-001` — accounting_fraud_and_internal_controls (`ENCYC`)
 - **DON'T:** NEVER falsify balance-sheet entries or overstate corporate assets to artificially inflate reported earnings and prop up a public company's stock price.

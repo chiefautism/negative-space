@@ -1,9 +1,9 @@
-# Cryptographic Protocols, ZK & MPC (`98` constraints)
+# Cryptographic Protocols, ZK & MPC (`148` constraints)
 
 > Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (81)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (85)
 
 ### `CRYPTO-006` — cluster_smc_secret_splitting (`PRIMARY`)
 - **DON'T:** Do not allow any single peer hospital in an SMC cluster—or the central server—to receive another hospital's unsplit model weights during federated aggregation.
@@ -238,6 +238,30 @@
 - **WHEN:** Deriving stored password verifiers that could be exposed in a database or firmware breach.
 - **WHY:** Fast hashes without intentional memory or CPU cost allow GPUs and specialized hardware to evaluate massive candidate rates, making offline brute-force cracking practical.
 - **PROOF:** CWE-916; Use of Password Hash With Insufficient Computational Effort (GPU brute-force acceleration analysis) ([source](https://cwe.mitre.org/data/definitions/916.html))
+
+### `CRYPTO-121` — barrett_modular_reduction (`PRIMARY`)
+- **DON'T:** NEVER assume a single conditional subtraction suffices in Barrett modular reduction when d / 2^L + 2^X / p >= 1.
+- **WHEN:** Implementing or calling 32-bit Barrett modular multiplication/accumulation (such as concrete_ntt::prime32::Plan::mul_accumulate) with 31-bit primes.
+- **WHY:** Barrett reduction only guarantees a quasi-reduced output c + epsilon * p in [0, 3p - 1) where epsilon is in {0, 1, 2}; with only one conditional subtraction, boundary inputs return a value off by 2 * (2^31 - p) (wrapped modulo 2^32), silently corrupting NTT outputs.
+- **PROOF:** zama-ai/tfhe-rs#2037: concrete_ntt::prime32::Plan::mul_accumulate with p = 0x7fe0_1001, polynomial_size = 1024, and value = 0x6e63593a panics with 360086499 != 364272609 (difference 4186110 = 2 * (0x8000_0000 - 0x7fe0_1001)). ([source](https://github.com/zama-ai/tfhe-rs/issues/2037))
+
+### `CRYPTO-122` — ntt_fixed_width_arithmetic (`PRIMARY`)
+- **DON'T:** NEVER size a 32-bit Barrett intermediate product for a 31-bit prime while expecting single-subtraction reduction.
+- **WHEN:** Designing fixed-width 32-bit modular arithmetic for 31-bit NTT primes where step 1 shifts by X and intermediate width is L.
+- **WHY:** Ensuring one conditional subtraction suffices requires d / 2^L + 2^X / p < 1, which increases the intermediate multiplication beyond 32 bits for a 31-bit prime; staying within 32 bits leaves insufficient bits in the intermediate result to even see that two subtractions are needed.
+- **PROOF:** zama-ai/tfhe-rs#2037: inequality d / 2^L + 2^X / p < 1 demonstrates that 31-bit primes push single-subtraction multiplication past 32 bits and leave too few intermediate bits to detect two subtractions. ([source](https://github.com/zama-ai/tfhe-rs/issues/2037))
+
+### `CRYPTO-124` — c_ffi_memory_ownership (`PRIMARY`)
+- **DON'T:** NEVER call config_builder_destroy and config_destroy after passing those handles to config_builder_build and generate_keys in the TFHE-rs C API.
+- **WHEN:** Using the TFHE-rs C FFI lifecycle (config_builder_default -> config_builder_build -> generate_keys) and freeing handles during cleanup.
+- **WHY:** TFHE-rs C API handles (Config, ConfigBuilder, DynamicBuffer, and keys) do not manage ownership atomically or safely across build/keygen calls and explicit *_destroy calls, so destroying builder and config after config_builder_build and generate_keys triggers a fatal heap double-free.
+- **PROOF:** zama-ai/tfhe-rs#2708: minimal C repro calling config_builder_default, config_builder_build, generate_keys, and then *_destroy on keys, config, and builder crashes with malloc: Double free of object 0x12a605980. ([source](https://github.com/zama-ai/tfhe-rs/issues/2708))
+
+### `CRYPTO-125` — c_ffi_key_generation (`PRIMARY`)
+- **DON'T:** NEVER reuse the same Config* handle across multiple generate_keys calls in the TFHE-rs C API.
+- **WHEN:** Generating multiple ClientKey/ServerKey pairs in C from a single Config* produced by config_builder_default and config_builder_build.
+- **WHY:** Passing an already-used Config* to a second generate_keys call operates on a consumed or invalidated Config state rather than an immutable descriptor, causing Rust FFI key generation to panic at tfhe/src/high_level_api/keys/inner.rs:237:9 with a spurious MessageModulus parameter error.
+- **PROOF:** zama-ai/tfhe-rs#2708: calling generate_keys(config, &second_client_key, &second_server_key) after an initial generate_keys(config, ...) panics at tfhe/src/high_level_api/keys/inner.rs:237:9 with MessageModulus is 2 or 4 error. ([source](https://github.com/zama-ai/tfhe-rs/issues/2708))
 
 ### `CRYPTO-001` — block_cipher_modes (`ENCYC`)
 - **DON'T:** NEVER apply a raw block cipher primitive directly to payloads larger than a single fixed block.
@@ -491,7 +515,7 @@
 - **WHY:** The transformation requires verifier random coins to be public throughout the protocol; private verifier randomness breaks soundness or zero-knowledge when replaced by a deterministic hash.
 - **PROOF:** Fiat–Shamir heuristic (Fiat and Shamir, 1986) ([source](https://en.wikipedia.org/wiki/Fiat%E2%80%93Shamir_transformation))
 
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (63)
 
 ### `CRYPTO-049` — cve_dataset_acronym_contamination (`PRIMARY`)
 - **DON'T:** DO NOT build MCP vulnerability datasets or automated threat feeds using unfiltered CVE keyword searches without explicit acronym disambiguation.
@@ -594,3 +618,279 @@
 - **WHEN:** Enforcing differential privacy guarantees to bound unequal membership inference attack success rates across population subgroups in accuracy-critical models.
 - **WHY:** Although differential privacy formally bounds disparate vulnerability to membership inference attacks across subgroups, imposing those privacy bounds can significantly reduce overall model accuracy.
 - **PROOF:** Disparate Vulnerability to Membership Inference Attacks (theoretical and empirical analysis of differential privacy vs. model accuracy and disparate vulnerability) ([source](http://arxiv.org/abs/1906.00389v4))
+
+### `CRYPTO-099` — x509_subject_alt_name_cli (`PRIMARY`)
+- **DON'T:** DO NOT rely on openssl req interactive Common Name prompts or -subj alone to issue browser-trusted TLS certificates.
+- **WHEN:** When generating self-signed certificates or CSRs with openssl req for Firefox or Chrome TLS endpoints.
+- **WHY:** Firefox and Chrome require the X.509 subjectAltName (SAN) extension and reject certificates with only a CN, while openssl req lacks an interactive SAN prompt and omits SAN unless explicitly injected via -reqexts, -extensions, and an augmented -config.
+- **PROOF:** openssl/openssl#3311 (openssl req: Interactively specify subjectAltName (SAN)) ([source](https://github.com/openssl/openssl/issues/3311))
+
+### `CRYPTO-100` — openssl3_libctx_lock_contention (`PRIMARY`)
+- **DON'T:** NEVER migrate a high-concurrency multi-threaded AES/SHA server from OpenSSL 1.0.2 to 3.0.0 without benchmarking ossl_lib_ctx lock contention.
+- **WHEN:** When running parallel cryptographic operations (such as AES and SHA) across many threads on multi-core Linux or Windows hosts.
+- **WHY:** OpenSSL 3.0 routes hot cryptographic lookups through ossl_lib_ctx_ge_data and CRYPTO_THREAD_read_lock/write_lock/unlock, causing threads to collide in pthread wait states and serializing parallel workloads—raising 32-core Linux CPU load from ~800% to ~3000% and triggering overload killers.
+- **PROOF:** openssl/openssl#17064 (Massive performance degradation in OpenSsl 3.0 if used in a heavy multi threaded server application) ([source](https://github.com/openssl/openssl/issues/17064))
+
+### `CRYPTO-101` — pkcs12_bag_attributes_cli (`PRIMARY`)
+- **DON'T:** DO NOT expect the openssl pkcs12 CLI tool to populate arbitrary PKCS#12 bag attributes beyond friendlyName.
+- **WHEN:** When packaging keys and certificates into PKCS#12 bundles that require custom bag attributes via CLI automation.
+- **WHY:** Although the PKCS#12 format supports arbitrary attributes on its bags, OpenSSL's pkcs12 command-line utility only supports setting the friendlyName attribute via -name and -caname and provides no option to attach arbitrary bag attributes.
+- **PROOF:** openssl/openssl#6684 (PKCS12: allow adding arbitrary bag attributes) ([source](https://github.com/openssl/openssl/issues/6684))
+
+### `CRYPTO-102` — openssl_x509_stdin_cli (`PRIMARY`)
+- **DON'T:** DO NOT pipe certificates into openssl x509 stdin without -in in automated pipelines that treat stderr warnings as failures.
+- **WHEN:** When inspecting piped PEM certificates (e.g., from HashiCorp Vault) with openssl x509 -noout -dates without passing -in or -new.
+- **WHY:** OpenSSL prints an unsuppressible 'Warning: Reading certificate from stdin since no -in or -new option is given' to stderr when -in is omitted (while lacking standard '-in -' support), forcing callers to either discard all stderr via /dev/null or fail strict stderr checks.
+- **PROOF:** openssl/openssl#22893 (Gratuitous warnings for x509 when reading from stdin; apps/x509.c) ([source](https://github.com/openssl/openssl/issues/22893))
+
+### `CRYPTO-103` — openssl_3_0_17_x509_store_concurrency (`PRIMARY`)
+- **DON'T:** DO NOT deploy OpenSSL 3.0.17 on servers handling concurrent TLS connections without reverting or patching the x509 storage regression.
+- **WHEN:** When a TLS server running OpenSSL 3.0.17 accepts and processes multiple concurrent TLS connections.
+- **WHY:** A regression introduced in OpenSSL 3.0.17 corrupts or mishandles concurrent access to x509 storage on the server side, causing segmentation faults under parallel TLS handshakes as observed in Debian and MariaDB.
+- **PROOF:** openssl/openssl#28171 (concurrent TLS connection segfault in x509 storage; Debian bug #1110254; MariaDB MDEV-37361) ([source](https://github.com/openssl/openssl/issues/28171))
+
+### `CRYPTO-104` — x509_crl_check_all_flag_semantics (`PRIMARY`)
+- **DON'T:** NEVER set X509_V_FLAG_CRL_CHECK_ALL alone assuming it is a no-op without X509_V_FLAG_CRL_CHECK in OpenSSL 3.6.0+.
+- **WHEN:** When configuring X.509 certificate verification flags in C callers or language bindings (such as Ruby openssl) targeting OpenSSL 3.6.0 or newer.
+- **WHY:** Commit b1b4b154fd389ac6254d49cfb11aee36c1c51b84 in OpenSSL 3.6.0 silently reversed the documented <3.6.0 behavior (and diverged from the man page) so X509_V_FLAG_CRL_CHECK_ALL enforces full-chain CRL checks even without X509_V_FLAG_CRL_CHECK, breaking bindings like Ruby (ruby/openssl#949) that relied on it being ignored.
+- **PROOF:** openssl/openssl#28752 (commit b1b4b154fd389ac6254d49cfb11aee36c1c51b84; ruby/openssl#949) ([source](https://github.com/openssl/openssl/issues/28752))
+
+### `CRYPTO-105` — android_armv8_static_pic_relocation (`PRIMARY`)
+- **DON'T:** DO NOT link a non-PIC static libcrypto.a built for Android armv8 into a shared library (.so) using ld.lld.
+- **WHEN:** When cross-compiling OpenSSL 1.1.1d statically for Android-armv8 and linking libcrypto.a into a downstream .so with lld.
+- **WHY:** The ARMv8 assembly objects (chacha-armv8.o, poly1305-armv8.o, sha1-armv8.o) emit non-PIC R_AARCH64_PREL64 relocations against OPENSSL_armcap_P in armcap.o, causing ld.lld to abort shared-object linking with 'recompile with -fPIC'.
+- **PROOF:** openssl/openssl#10842 (Invalid relocations when linking a static libcrypto to a shared object on Android armv8) ([source](https://github.com/openssl/openssl/issues/10842))
+
+### `CRYPTO-106` — pem_footer_newline_parsing (`PRIMARY`)
+- **DON'T:** DO NOT omit the single newline immediately before -----END CERTIFICATE----- or treat PEM 'short header' errors as always indicating a truncated BEGIN header.
+- **WHEN:** When constructing or normalizing multi-line PEM strings passed to OpenSSL 1.1.1b (e.g., via Node.js TLS/crypto APIs).
+- **WHY:** OpenSSL's get_header_and_data requires exactly one '\n' character between the final line of base64 data and '-----END CERTIFICATE-----'; violating this footer boundary causes parsing to fail with the misleading error 'PEM routines:get_header_and_data:short header'.
+- **PROOF:** openssl/openssl#8815 (error:0908F070:PEM routines:get_header_and_data:short header) ([source](https://github.com/openssl/openssl/issues/8815))
+
+### `CRYPTO-107` — x509_addext_duplicate_basic_constraints (`PRIMARY`)
+- **DON'T:** NEVER combine -addext 'basicConstraints = critical,CA:FALSE' with -addext 'keyUsage = ...,keyCertSign' in openssl req -x509 without inspecting the output.
+- **WHEN:** When generating self-signed X.509 certificates on OpenSSL 1.1.1g using -addext CLI flags instead of an extensions config file.
+- **WHY:** Using keyCertSign in -addext causes OpenSSL 1.1.1g to implicitly emit a 'Basic Constraints: critical CA:TRUE' extension while also appending the explicit 'CA:FALSE' extension rather than replacing it, yielding an invalid certificate with contradictory Basic Constraints.
+- **PROOF:** openssl/openssl#12940 (-addext ends up adding both CA:TRUE and CA:FALSE) ([source](https://github.com/openssl/openssl/issues/12940))
+
+### `CRYPTO-108` — tls13_post_handshake_session_tickets (`PRIMARY`)
+- **DON'T:** DO NOT implement unidirectional client-to-server protocols over OpenSSL 1.1.1 TLS 1.3 where the client never calls SSL_read.
+- **WHEN:** When a TLS 1.3 client connects, writes data, and closes without ever calling SSL_read against an OpenSSL 1.1.1 server (e.g., via memory BIOs).
+- **WHY:** An OpenSSL 1.1.1 server in TLS 1.3 mode automatically transmits post-handshake session tickets after the handshake even if the application never sends server data; because the client never reads these server bytes, the connection enters the unsafe TCP teardown pattern where an arbitrary amount of client-sent data can be lost.
+- **PROOF:** openssl/openssl#7948 (OpenSSL 1.1.1 TLS 1.3 session tickets; python-trio/trio#819; refs #6342, #6904, #6944) ([source](https://github.com/openssl/openssl/issues/7948))
+
+### `CRYPTO-109` — tls_sni_context_switching (`PRIMARY`)
+- **DON'T:** DO NOT call SSL_set_SSL_CTX during SNI hostname negotiation if post-SNI TLS extensions (such as Certificate Transparency) must inspect ClientHello support.
+- **WHEN:** When an OpenSSL server switches SSL_CTX via SSL_set_SSL_CTX inside an SNI callback (e.g., nginx virtual host selection) and later negotiates TLS extensions checked against ClientHello.
+- **WHY:** SSL_set_SSL_CTX replaces ssl->cert (ssl/ssl_lib.c), which also stores the ClientHello extension list in ssl->cert->cli_ext; overwriting ssl->cert erases cli_ext so subsequent extension checks in ssl/t1_ext.c find no client support and fail to negotiate post-SNI extensions like Certificate Transparency.
+- **PROOF:** openssl/openssl#2180 ("Calling SSL_set_SSL_CTX loses supported client TLS extensions"), citing nginx ngx_http_request.c SNI switching and Certificate Transparency failure in grahamedgecombe/nginx-ct#13. ([source](https://github.com/openssl/openssl/issues/2180))
+
+### `CRYPTO-110` — fhe_parameter_validation (`PRIMARY`)
+- **DON'T:** NEVER pass CarryModulus(0) to MaxNoiseLevel::from_msg_carry_modulus or MaxDegree::from_msg_carry_modulus
+- **WHEN:** Constructing shortint noise or degree bounds from custom MessageModulus and CarryModulus values in tfhe-rs
+- **WHY:** The helper computes carry_modulus * msg_modulus - 1 without validating carry_modulus > 0, causing an arithmetic underflow panic in debug builds and silent wraparound to u64::MAX in release builds with overflow checks disabled.
+- **PROOF:** zama-ai/tfhe-rs#3831 (commit b572f61f): MessageModulus(2) with CarryModulus(0) panics with arithmetic overflow in debug builds and returns u64::MAX (18446744073709551615) in release builds. ([source](https://github.com/zama-ai/tfhe-rs/issues/3831))
+
+### `CRYPTO-111` — fhe_parameter_validation (`PRIMARY`)
+- **DON'T:** NEVER pass MessageModulus(1) to MaxNoiseLevel::from_msg_carry_modulus or WOPBS-to-PBS parameter synthesis
+- **WHEN:** Computing MaxNoiseLevel directly or synthesizing PBS parameters from WOPBS-only parameter sets in tfhe-rs
+- **WHY:** The formula divides by (msg_modulus.0 - 1) without enforcing msg_modulus > 1, hitting an unchecked division-by-zero panic whenever MessageModulus(1) is supplied directly or via internal WOPBS parameter synthesis.
+- **PROOF:** zama-ai/tfhe-rs#3814 (tfhe v1.7.0, commit 45617766): MaxNoiseLevel::from_msg_carry_modulus(MessageModulus(1), CarryModulus(2)) panics with division by zero. ([source](https://github.com/zama-ai/tfhe-rs/issues/3814))
+
+### `CRYPTO-112` — fhe_wopbs_lut_generation (`PRIMARY`)
+- **DON'T:** NEVER reuse a WopbsKey radix LUT generated from an input ciphertext after smart_mul alters its block degrees
+- **WHEN:** Running degree-changing radix integer operations like smart_mul before keyswitch_to_wopbs_params and wopbs in tfhe-rs
+- **WHY:** generate_lut_radix tailors the lookup table to the input ciphertext's current degree metadata; when smart_mul increases or mutates the ciphertext degrees afterward, the precomputed LUT no longer matches the ciphertext encoding and decrypts to wrong outputs.
+- **PROOF:** zama-ai/tfhe-rs#1016: Generating lut_1 and lut_2 with generate_lut_radix(&ct, ...) before server_key.smart_mul(&mut ct, &mut ct_2) causes wopbs decryption to mismatch lut_1_map[&8] and lut_2_map[&8]. ([source](https://github.com/zama-ai/tfhe-rs/issues/1016))
+
+### `CRYPTO-113` — fhe_compact_public_key_encryption (`PRIMARY`)
+- **DON'T:** NEVER pass encryption_modulus == 0 to shortint::CompactPublicKey::encrypt_iter_with_modulus
+- **WHEN:** Encrypting a message iterator with an explicit custom modulus via shortint::CompactPublicKey in tfhe-rs
+- **WHY:** The function validates only the upper bound against message_modulus * carry_modulus and omits encryption_modulus > 0: non-empty iterators panic on message % 0, while empty iterators skip the closure and evaluate Degree::new(0 - 1), panicking in debug or wrapping to u64::MAX in release.
+- **PROOF:** zama-ai/tfhe-rs#3847 (tfhe v1.7.0, commit 49273355): encrypt_iter_with_modulus(once(0), 0) panics with remainder-by-zero, whereas encrypt_iter_with_modulus(empty_iter, 0) silently sets degree == u64::MAX in release. ([source](https://github.com/zama-ai/tfhe-rs/issues/3847))
+
+### `CRYPTO-114` — fhe_radix_block_decomposition (`PRIMARY`)
+- **DON'T:** NEVER pass bits_per_block == 0 to BlockDecomposer::new or BlockRecomposer::recompose_unsigned
+- **WHEN:** Decomposing plaintexts into radix blocks or recomposing decrypted blocks via tfhe::integer::block_decomposition
+- **WHY:** Zero-width block sizing is not rejected on construction: size_hint() panics with division by zero, next() loops endlessly emitting 0 without consuming source bits, and recompose_unsigned silently discards all supplied blocks and returns 0.
+- **PROOF:** zama-ai/tfhe-rs#3813 (commit 45617766): BlockDecomposer::new(0x1234_u64, 0) panics on size_hint() and emits infinite 0 blocks, while BlockRecomposer::<u64>::recompose_unsigned([1, 2, 3].into_iter(), 0) returns 0. ([source](https://github.com/zama-ai/tfhe-rs/issues/3813))
+
+### `CRYPTO-115` — fhe_radix_block_decomposition (`PRIMARY`)
+- **DON'T:** NEVER configure bits_per_block >= 32 in BlockDecomposer/BlockRecomposer or message_modulus >= 2^32 in gen_keys_radix
+- **WHEN:** Constructing custom ClassicPBSParameters for radix encryption or invoking block decomposition helpers in tfhe-rs
+- **WHY:** Mask construction shifts a fixed u32 width via checked_shl(bits_per_block).unwrap(); passing bits_per_block == 32 or encrypting under a custom ClassicPBSParameters with message_modulus = 1_u64 << 32 overflows the 32-bit shift and panics.
+- **PROOF:** zama-ai/tfhe-rs#3813 (commit 45617766): BlockDecomposer::new(..., 32), BlockRecomposer::recompose_unsigned(..., 32), and gen_keys_radix with message_modulus = 1_u64 << 32 all panic on checked_shl(...).unwrap(). ([source](https://github.com/zama-ai/tfhe-rs/issues/3813))
+
+### `CRYPTO-116` — fhe_radix_block_decomposition (`PRIMARY`)
+- **DON'T:** NEVER rely on BlockDecomposer::size_hint() for exact buffer preallocation, loop bounds, or termination checks
+- **WHEN:** Iterating partial-width radix blocks or using BlockDecomposer::with_early_stop_at_zero in tfhe-rs
+- **WHY:** BlockDecomposer violates Rust's Iterator::size_hint contract in both directions: it understates upper bounds on partial trailing blocks (reporting Some(0) before the last block) and overstates lower bounds as 1 on already-exhausted early-stop iterators.
+- **PROOF:** zama-ai/tfhe-rs#3830 (tfhe v1.7.0, commit b572f61f): BlockDecomposer::new(u64_value, 31) reports (1, Some(2)) then (0, Some(0)) before yielding a 3rd block, while with_early_stop_at_zero(0_u64, 4) reports (1, Some(16)) before returning None. ([source](https://github.com/zama-ai/tfhe-rs/issues/3830))
+
+### `CRYPTO-117` — fhe_encrypted_strings (`PRIMARY`)
+- **DON'T:** NEVER pass 3-bit message modulus parameters like PARAM_MESSAGE_3_CARRY_3_KS_PBS_GAUSSIAN_2M128 to tfhe::strings::ClientKey::new
+- **WHEN:** Encrypting ASCII strings with the lower-level tfhe::strings::ClientKey::encrypt_ascii API in tfhe-rs
+- **WHY:** tfhe::strings::ClientKey::new omits bit-width validation, but encrypt_ascii asserts 8 % message_modulus.ilog2() == 0 to compute blocks per byte; for MessageModulus(8) (ilog2 == 3), 8 % 3 evaluates to 2 and panics at runtime.
+- **PROOF:** zama-ai/tfhe-rs#3846 (tfhe v1.7.0, commit 49273355): tfhe::strings::ClientKey::new accepts PARAM_MESSAGE_3_CARRY_3_KS_PBS_GAUSSIAN_2M128 and then panics in encrypt_ascii("A", None) at assert_eq!(8 % message_modulus.ilog2(), 0). ([source](https://github.com/zama-ai/tfhe-rs/issues/3846))
+
+### `CRYPTO-118` — fhe_many_lut_pbs_encoding (`PRIMARY`)
+- **DON'T:** NEVER use fill_many_lut_accumulator on non-native ciphertext moduli without encoding LUT plaintexts in the native torus
+- **WHEN:** Running many-LUT PBS on non-native ciphertext moduli such as 2^63 with NTT-based blind rotation in tfhe-rs
+- **WHY:** Unlike fill_accumulator_with_encoding which forces CiphertextModulus::new_native(), fill_many_lut_accumulator encodes LUT outputs under accumulator.ciphertext_modulus(), causing plaintext scaling mismatches during blind rotation and sample extraction on non-native moduli.
+- **PROOF:** zama-ai/tfhe-rs#3559: On a KS32 PBS path with ciphertext modulus 2^63 and an NTT-based blind rotation backend, single-LUT PBS succeeded while many-LUT PBS failed until fill_many_lut_accumulator used CiphertextModulus::new_native(). ([source](https://github.com/zama-ai/tfhe-rs/issues/3559))
+
+### `CRYPTO-119` — fhe_deterministic_keygen_fft (`PRIMARY`)
+- **DON'T:** NEVER assume DeterministicSeeder guarantees deterministic Fourier bootstrapping keys or reproducible noise across CPU runs in tfhe-rs
+- **WHEN:** Generating ServerKey bootstrapping keys with DeterministicSeeder and ShortintEngine::replace_thread_local for debugging or accelerator verification
+- **WHY:** Fft algorithm selection benchmarks candidates over a 10ms wall-clock window rather than deterministically, so timing jitter (especially on lower-clock CPUs) picks different FFT plans, changing Fourier BSK coefficients and injected noise enough to alter integer bits.
+- **PROOF:** zama-ai/tfhe-rs#1765: Using DeterministicSeeder with ShortintEngine::replace_thread_local produced differing Fourier bootstrapping keys for identical seeds in ~1 in 10 runs on 2.1-2.3 GHz Intel Xeon and ~1 in 10,000 runs on AMD EPYC, occasionally flipping integer bits. ([source](https://github.com/zama-ai/tfhe-rs/issues/1765))
+
+### `CRYPTO-120` — fhe_parallel_compact_encryption (`PRIMARY`)
+- **DON'T:** NEVER execute CompactFheBool::encrypt or CompactFheBool operations inside a rayon parallel iterator
+- **WHEN:** Encrypting or operating on CompactFheBool across worker threads with rayon::par_iter using CompactPublicKey in tfhe-rs
+- **WHY:** CompactFheBool triggers overlapping mutable borrows on the thread-local RefCell encapsulating ShortintEngine during rayon work-stealing execution, causing runtime BorrowMutError panics in both debug and release profiles unlike FheBool or CompressedFheBool.
+- **PROOF:** zama-ai/tfhe-rs#993 (tfhe 0.5.3): Executing CompactFheBool::encrypt inside v.par_iter().for_each(...) panics at shortint/engine/mod.rs:216:63 with already borrowed: BorrowMutError in both debug and release builds. ([source](https://github.com/zama-ai/tfhe-rs/issues/993))
+
+### `CRYPTO-123` — cryptographic_paper_implementation (`PRIMARY`)
+- **DON'T:** DO NOT implement Barrett modular reduction from arXiv:2103.16400 without restoring the 0 <= epsilon <= 2 quasi-reduction bound.
+- **WHEN:** Translating NTT and FHE modular arithmetic algorithms from modern implementation papers into low-level prime-field primitives.
+- **WHY:** arXiv:2103.16400 omits the second conditional subtraction bound documented in Barrett's original paper (0 to 3M - 1) and IACR ePrint 2015/785 (c + epsilon * n with 0 <= epsilon <= 2), causing faithful implementations of its pseudocode to misreduce large 31-bit operands.
+- **PROOF:** zama-ai/tfhe-rs#2037: traces the concrete_ntt single-subtraction bug to arXiv:2103.16400 omitting the [0, 3M - 1) / 0 <= epsilon <= 2 bound from Barrett's paper and IACR ePrint 2015/785. ([source](https://github.com/zama-ai/tfhe-rs/issues/2037))
+
+### `CRYPTO-126` — ckks_functional_bootstrapping (`PRIMARY`)
+- **DON'T:** NEVER pass postScaling as a uint64_t or apply it via MultByIntegerInPlace(ct, uint64_t) in EvalFBT, EvalMVB, or EvalHomDecoding for 64-bit multiprecision sign evaluation.
+- **WHEN:** Running AKP25 Algorithms 2 and 3 multiprecision sign on 64-bit inputs (B=64) with digit size d >= 2 where the scale factor exceeds 2^(d-1).
+- **WHY:** In the sign loop, floor steps multiply by postScaling = scaleTHI * 2^(i*d) and the final step by scaleStepTHI * 2^(B-d); for B=64, d=2 with scaleTHI=16 gives 2^66 and d=4 with scaleTHI=32 gives 2^65, overflowing uint64_t instead of reducing a BigInteger factor modulo each remaining RNS tower.
+- **PROOF:** openfheorg/openfhe-development#1463: EvalFBT and EvalMVB take uint64_t postScaling and call MultByIntegerInPlace(ciphertext, uint64_t), overflowing 2^64 on 64-bit multiprecision sign with digit size d >= 2. ([source](https://github.com/openfheorg/openfhe-development/issues/1463))
+
+### `CRYPTO-127` — rns_prime_generation (`PRIMARY`)
+- **DON'T:** DO NOT validate only the requested nBits input against MAX_MODULUS_SIZE in FirstPrime<NativeInteger> without bound-checking the generated prime's bit length.
+- **WHEN:** Generating RNS primes q ≡ 1 (mod m) via FirstPrime<NativeInteger>(nBits, m) when nBits equals MAX_MODULUS_SIZE or m is large enough that no prime exists in [2^nBits, 2^MAX_MODULUS_SIZE).
+- **WHY:** FirstPrime returns the first prime q ≡ 1 (mod m) with q >= 2^nBits, which has at least nBits + 1 bits and can exceed MAX_MODULUS_SIZE without error; moduli above MAX_MODULUS_SIZE fall outside the Barrett reduction domain and silently corrupt roots of unity and NTT tables.
+- **PROOF:** openfheorg/openfhe-development#1453: FirstPrime<NativeInteger>(60, 512) with NATIVE_SIZE=64 and MAX_MODULUS_SIZE=60 returns without exception with q.GetMSB() == 61. ([source](https://github.com/openfheorg/openfhe-development/issues/1453))
+
+### `CRYPTO-128` — bfv_representation_format (`PRIMARY`)
+- **DON'T:** NEVER pass the un-relinearized output of EvalMultNoRelin directly into BFV EvalAdd or EvalSub alongside a regular ciphertext without aligning polynomial format.
+- **WHEN:** Evaluating BFV leveled circuits using EvalMultNoRelin followed by EvalAdd or EvalSub with a fresh ciphertext under HYBRID or BV key switching.
+- **WHY:** BFV EvalMult without a relinearization key leaves EvalMultNoRelin's output in COEFFICIENT format while fresh ciphertexts are in EVALUATION format; EvalAdd and EvalSub add elements without aligning formats, producing mixed-domain garbage that subsequent Relinearize cannot repair.
+- **PROOF:** openfheorg/openfhe-development#1447: EvalAdd(EvalMultNoRelin(ct, ct), ct) on {1, 2, 3} with t=65537 decrypts silently to {-4592, 6368, 9709}, and EvalAdd(ct, ct3) decrypts to {17262, -31176, -28924}. ([source](https://github.com/openfheorg/openfhe-development/issues/1447))
+
+### `CRYPTO-129` — bfv_hps_decryption (`PRIMARY`)
+- **DON'T:** DO NOT accumulate fractional and integer terms in binary64 (double) inside DCRTPoly::ScaleAndRound(t) for BFV HPS-family decryption.
+- **WHEN:** Decrypting BFV ciphertexts under HPS-family techniques (including default HPSPOVERQLEVELED) at deep chains (e.g., depth 39, ScalingModSize 46), large t (2^50–2^52), or near the noise threshold.
+- **WHY:** DCRTPolyImpl::ScaleAndRound(t, ...) sums scaled RNS terms in IEEE 754 binary64 with an error bound that does not hold and adds the integer part to the double, causing silent off-by-one errors on fresh encryptions and failures starting at 0.985 of the assumed noise threshold.
+- **PROOF:** openfheorg/openfhe-development#1412 (OpenFHE v1.6.1): HPSPOVERQLEVELED fresh encryption at t=65537, depth=39, ScalingModSize=46 produces off-by-one decryption in ~25% of runs, and almost every encryption fails at t ≈ 2^50–2^52. ([source](https://github.com/openfheorg/openfhe-development/issues/1412))
+
+### `CRYPTO-130` — bgv_modulus_chain_bounds (`PRIMARY`)
+- **DON'T:** NEVER run BGV FIXEDAUTO parameter generation without checking every prime emitted by the NextPrime chain against the MAX_MODULUS_SIZE (60-bit) cap.
+- **WHEN:** Generating BGV contexts on 64-bit builds (MAX_MODULUS_SIZE64=60) with FIXEDAUTO, HYBRID key switching, t near 2^32, EvalAddCount(1)/KeySwitchCount(0), and multiplicative depth >= 24.
+- **WHY:** An unbounded NextPrime chain combined with parameter under-estimation can step past 60 bits and emit a 61-bit ciphertext modulus outside the Barrett reduction domain, causing every coefficient of a fresh CoefPacked encryption to decrypt wrongly and MakePackedPlaintext to call std::terminate.
+- **PROOF:** openfheorg/openfhe-development#1418 (OpenFHE v1.6.1): BGV FIXEDAUTO with t=4293918721 (2^32 - 2^20 + 1), HYBRID, EvalAddCount(1), KeySwitchCount(0), and depth >= 24 returns a 61-bit modulus, breaking CoefPacked decryption and terminating MakePackedPlaintext. ([source](https://github.com/openfheorg/openfhe-development/issues/1418))
+
+### `CRYPTO-131` — bgv_parameter_generation (`PRIMARY`)
+- **DON'T:** NEVER store or pass a plaintext modulus t >= 2^32 in 32-bit variables inside BGV FIXEDMANUAL/FIXEDAUTO parameter generation or FindAuxPrimeStep.
+- **WHEN:** Configuring BGV with FIXEDMANUAL or FIXEDAUTO scaling and plaintext modulus t >= 2^32 (and never widen only a subset of the 32-bit sites under HYBRID).
+- **WHY:** Storing t in 32-bit variables truncates it to t mod 2^32, so ciphertext primes are chosen congruent to 1 mod (t mod 2^32) instead of 1 mod t; every slot of Decrypt(Encrypt(v)) fails silently, multiples of 2^32 falsely throw 'plaintextModulus cannot be zero', and partial widening hangs HYBRID at t=2^33.
+- **PROOF:** openfheorg/openfhe-development#1416 (OpenFHE v1.3.1 and v1.6.1): BGV FIXEDMANUAL/FIXEDAUTO with t >= 2^32 silently decrypts every slot wrongly, and widening only two of the three 32-bit sites hangs HYBRID context generation at t=2^33. ([source](https://github.com/openfheorg/openfhe-development/issues/1416))
+
+### `CRYPTO-132` — plaintext_encoding_decoding (`PRIMARY`)
+- **DON'T:** DO NOT center decoded plaintext values modulo t using signed int64_t half = int64_t(mod) / 2 in packed or coefficient-packed decoders.
+- **WHEN:** Decoding packed or coefficient-packed plaintexts with uint64_t PlaintextModulus t > INT64_MAX (above 2^63 - 1), reachable under NATIVE_SIZE=128 builds.
+- **WHY:** Casting an unsigned PlaintextModulus above INT64_MAX to int64_t wraps half to a negative number, causing the decoder to treat every residue as above t/2 and subtract t unconditionally, silently returning corrupted values instead of performing comparison and subtraction in unsigned arithmetic first.
+- **PROOF:** openfheorg/openfhe-development#1451: packedencoding.cpp and coefpackedencoding.cpp compute int64_t half = int64_t(mod) / 2, causing {0, 1, -1, ...} with t > 2^63 and a 79-bit CRT modulus (NATIVE_SIZE=128) to decode as {95, 96, -96, ...}. ([source](https://github.com/openfheorg/openfhe-development/issues/1451))
+
+### `CRYPTO-133` — key_switching_and_relinearization (`PRIMARY`)
+- **DON'T:** NEVER pass a ciphertext with more than 2 elements to public KeySwitch or KeySwitchInPlace with a general KeySwitchGen(sk, sk2) key.
+- **WHEN:** Switching a non-relinearized ciphertext (3+ elements, e.g., from EvalMultNoRelin) from secret key sk to sk2 in BFV, BGV, or CKKS.
+- **WHY:** KeySwitchInPlace (HYBRID and BV) only switches the last ciphertext element, adds it to c0 and c1, and resizes to 2 elements (intended solely for internal ComposedEvalMult with the s^2 relinearization key); under any other key, c1 remains unswitched under sk, silently producing wrong plaintexts in BFV/BGV or failing CKKS bounds.
+- **PROOF:** openfheorg/openfhe-development#1448: KeySwitch(EvalMultNoRelin(ct, ct), KeySwitchGen(sk, sk2)) on {1, 2, 3} decrypts under sk2 to {10354, -11527, -392} in BFV, {-4101, -26126, -3435} in BGV, and throws approximation error in CKKS. ([source](https://github.com/openfheorg/openfhe-development/issues/1448))
+
+### `CRYPTO-134` — ciphertext_degree_validation (`PRIMARY`)
+- **DON'T:** NEVER feed a 3-part non-relinearized ciphertext into EvalMult, EvalSquare, ComposedEvalMult, EvalFastRotation (BGV/BFV), or BFV EvalRotate/EvalAtIndex.
+- **WHEN:** Evaluating homomorphic multiplications, squares, rotations, or hoisted rotations on un-relinearized 3-part ciphertexts (e.g., from EvalMultNoRelin) in BGV, BFV, or CKKS EvalFastRotation.
+- **WHY:** Unlike Relinearize, EvalMultAndRelinearize, and BGV/CKKS EvalAutomorphism, these paths omit checking that the input has 2 parts, key-switch only one component with a single key, and drop the rest—silently emitting a valid-looking 2-part ciphertext that decrypts to unrelated values without throwing.
+- **PROOF:** openfheorg/openfhe-development#1409 (OpenFHE v1.6.1 and dev 4dccf552): passing EvalMultNoRelin output with maxRelinSkDeg=3 to EvalMult, EvalSquare, ComposedEvalMult, EvalFastRotation, or BFV EvalRotate/EvalAtIndex silently returns wrong plaintexts. ([source](https://github.com/openfheorg/openfhe-development/issues/1409))
+
+### `CRYPTO-135` — bfv_low_limb_decryption (`PRIMARY`)
+- **DON'T:** DO NOT route NativeIntegerT::MultiplyAndRound(t, x, q0) through binary64 (double) on low-limb BFV decryption paths.
+- **WHEN:** Decrypting BFV ciphertexts with fewer limbs than the chain (e.g., after Compress) when plaintext modulus t >= 2^44 (especially t > 2^53) or near the noise threshold.
+- **WHY:** The low-limb decryption path computes round(t * x / q0) via NativeIntegerT::MultiplyAndRound in 53-bit significand double arithmetic; floating-point rounding errors corrupt every slot of fresh encryptions once t > 2^53 and cause failures below the noise threshold (0.999 at t ≈ 2^44, 0.85 at t ≈ 2^50, 0.3 at t ≈ 2^52).
+- **PROOF:** openfheorg/openfhe-development#1417 (extending #1406 / Discourse 2379 on OpenFHE v1.6.1): BFV Decrypt after Compress fails in every slot of a fresh encryption for t > 2^53 and fails at 0.3 of the noise threshold for t ≈ 2^52. ([source](https://github.com/openfheorg/openfhe-development/issues/1417))
+
+### `CRYPTO-136` — ckks_bootstrapping (`PRIMARY`)
+- **DON'T:** DO NOT use single-iteration ModRaise-first standard CKKS bootstrapping with UNIFORM_TERNARY, FLEXIBLEAUTO, scalingModSize=50, and multiplicativeDepth >= 25 on OpenFHE v1.6.0.
+- **WHEN:** Running 1-iteration standard CKKS bootstrap on OpenFHE v1.6.0 with UNIFORM_TERNARY secret key, FLEXIBLEAUTO, levelBudget={3,3}, scalingModSize=50, and multiplicativeDepth >= 25.
+- **WHY:** A v1.6.0 regression in this parameter regime injects ~0.2–0.5 approximation error instead of ~1e-4, causing public cc->Decrypt/Decode() to abort with 'approximation error is too high' (while SPARSE_TERNARY, 2-iteration UNIFORM_TERNARY, scalingModSize=59, or multiplicativeDepth=20 remain unaffected).
+- **PROOF:** openfheorg/openfhe-development#1364: clean build of OpenFHE v1.6.0 (6206d24f) produces ~0.2–0.5 decode error and throws in Decode() under 1-iteration UNIFORM_TERNARY, FLEXIBLEAUTO, levelBudget={3,3}, scalingModSize=50, multDepth >= 25, whereas v1.5.1 succeeds. ([source](https://github.com/openfheorg/openfhe-development/issues/1364))
+
+### `CRYPTO-137` — strassen_matrix_multiplication (`PRIMARY`)
+- **DON'T:** NEVER invoke MatrixStrassen::Mult or its operator* on non-square or mismatched-dimension matrices without enforcing squareness and dimension-equality checks first.
+- **WHEN:** Multiplying compatible non-square matrices (such as 4×2 by 2×4) or unequal-dimension matrices using OpenFHE MatrixStrassen<Element>::Mult.
+- **WHY:** MatrixStrassen::Mult sizes its working buffers solely from the left operand's row count while linearized matrices store rows × cols elements, causing distributeFrom1ProcRecCAPS to read past the end of the input vector and corrupt output or abort on past-the-end iterator dereference.
+- **PROOF:** openfheorg/openfhe-development#1437 (dev 4d5df6b2): multiplying a 4×2 matrix by a 2×4 matrix via MatrixStrassen::Mult silently returns a 4×4 matrix with all 16 entries wrong in Release and aborts under -D_GLIBCXX_DEBUG. ([source](https://github.com/openfheorg/openfhe-development/issues/1437))
+
+### `CRYPTO-138` — bfv_plaintext_ops_and_openmp (`PRIMARY`)
+- **DON'T:** DO NOT multiply, add, or subtract a BFV EvalMultNoRelin output with a packed plaintext before converting to EVALUATION format, especially under WITH_OPENMP=ON builds.
+- **WHEN:** Combining an un-relinearized BFV product (EvalMultNoRelin) with a packed plaintext via EvalAdd, EvalSub, or EvalMult in OpenFHE v1.6.1 with default WITH_OPENMP=ON.
+- **WHY:** EvalMultNoRelin outputs a COEFFICIENT-format ciphertext while plaintexts use EVALUATION format: EvalAdd/EvalSub silently corrupt 8/8 slots (even after Relinearize), and EvalMult(ct_no_relin, plaintext) throws a format-mismatch exception inside an OpenMP parallel region, causing uncatchable process termination.
+- **PROOF:** openfheorg/openfhe-development#1408 (OpenFHE v1.6.1, WITH_OPENMP=ON): EvalAdd/EvalSub of EvalMultNoRelin output and plaintext corrupts 8/8 checked slots across all 4 mult techniques, and EvalMult(EvalMultNoRelin(a,b), plaintext) aborts past try/catch even with OMP_NUM_THREADS=1. ([source](https://github.com/openfheorg/openfhe-development/issues/1408))
+
+### `CRYPTO-139` — bfv_default_parameterization (`PRIMARY`)
+- **DON'T:** DO NOT ship OpenFHE BFV with default HPSPOVERQLEVELED and BV key switching without verifying full-depth decryption for your exact (t, depth) pair.
+- **WHEN:** OpenFHE BFV (v1.3.1 through v1.6.1 and dev) using default HPSPOVERQLEVELED multiplication, BV key switching, 128-bit security, and affected (t, depth) parameters.
+- **WHY:** LeveledSHEBFVRNS::RelinearizeCore underestimates noise when dropping levels before relinearization, causing EvalMult at the final level to silently overflow the noise budget and decrypt wrong in every slot.
+- **PROOF:** openfheorg/openfhe-development#1407: 20 of 20 runs fail on the last squaring for t=786433 at depth=6, t=7340033 at depth=3, and t=65537 at depth=2 (N=1024). ([source](https://github.com/openfheorg/openfhe-development/issues/1407))
+
+### `CRYPTO-140` — bfv_rns_relinearization (`PRIMARY`)
+- **DON'T:** NEVER select RNS levels to drop in BFV relinearization using FindLevelsToDrop(..., isKeySwitch = false) instead of the key-switching criterion.
+- **WHEN:** Implementing or modifying leveled RNS BFV relinearization (such as LeveledSHEBFVRNS::RelinearizeCore) paired with BV key switching.
+- **WHY:** Passing isKeySwitch = false applies the multiplication-only criterion and omits the BV key-switching noise added at the lower modulus level, so the dropped modulus leaves insufficient noise margin and corrupts every slot.
+- **PROOF:** openfheorg/openfhe-development#1407: LeveledSHEBFVRNS::RelinearizeCore calls FindLevelsToDrop(..., isKeySwitch = false), unlike EvalFastRotationPrecompute which already uses the key-switching criterion. ([source](https://github.com/openfheorg/openfhe-development/issues/1407))
+
+### `CRYPTO-141` — fhe_depth_testing (`PRIMARY`)
+- **DON'T:** DO NOT validate a leveled BFV configuration using only shallow or intermediate-depth EvalMult tests instead of full-depth squaring and product chains.
+- **WHEN:** Testing leveled BFV schemes with level-dropping relinearization (e.g., HPSPOVERQLEVELED with BV key switching) across multiplicative depths >= 2.
+- **WHY:** Omitted BV key-switching noise from premature level dropping accumulates along the chain and may only cross the decryption failure boundary at the terminal multiplication while earlier levels still decrypt accurately.
+- **PROOF:** openfheorg/openfhe-development#1407: in bfv-default-relin-chain.cpp at t=786433 and depth=6, silent corruption triggers specifically on the last squaring (20/20 runs wrong). ([source](https://github.com/openfheorg/openfhe-development/issues/1407))
+
+### `CRYPTO-142` — ckks_fhew_scheme_switching (`PRIMARY`)
+- **DON'T:** DO NOT run EvalCKKStoFHEW() under FIXEDAUTO or FIXEDMANUAL scaling with a 20-bit scaling modulus when exact or unbiased integer transfer is required.
+- **WHEN:** OpenFHE CKKS-to-FHEW scheme switching configured with FIXEDAUTO or FIXEDMANUAL rescaling and a small (20-bit) scaling modulus.
+- **WHY:** Under FIXEDAUTO or FIXEDMANUAL with a 20-bit scaling modulus, scheme switching loses precision / under-scales during the CKKS-to-FHEW transition, biasing decoded FHEW outputs ~4.7% downward in every slot.
+- **PROOF:** openfheorg/openfhe-development#1404: encrypting 10, adding the ciphertext to itself, and switching via EvalCKKStoFHEW() yields 19 in every slot instead of 20 (~4.7% too small). ([source](https://github.com/openfheorg/openfhe-development/issues/1404))
+
+### `CRYPTO-143` — bfv_behz_base_conversion (`PRIMARY`)
+- **DON'T:** NEVER combine BFV BEHZ multiplication with a plaintext modulus t large enough to enlarge m_sk ~9-10 bits past the ciphertext primes q_j.
+- **WHEN:** OpenFHE BFV with SetMultiplicationTechnique(BEHZ), NATIVE_SIZE=64, SetScalingModSize(40), and t >= 2^35 (deterministic at t ≈ 2^36), even under HEStd_128_classic.
+- **WHY:** BEHZ precomputation enlarges auxiliary modulus m_sk beyond the q_j primes, causing FastBaseConvSK to pass unreduced m_sk into ModSubFast(m_sk, q_j) so 64-bit unsigned subtraction wraps and outputs garbage ciphertexts without error.
+- **PROOF:** openfheorg/openfhe-development#1414: with 40-bit primes and t ≈ 2^36 (v1.3.1, v1.6.1, dev), Decrypt(EvalMultNoRelin(Enc(0), Enc(0))) is nonzero in every slot at both N=2048 and HEStd_128_classic. ([source](https://github.com/openfheorg/openfhe-development/issues/1414))
+
+### `CRYPTO-144` — rns_modular_arithmetic (`PRIMARY`)
+- **DON'T:** NEVER call ModSubFast(x, q_j) in RNS base-conversion routines when x is an enlarged auxiliary modulus like m_sk not guaranteed strictly below q_j.
+- **WHEN:** Implementing RNS fast base conversion (such as FastBaseConvSK) in 64-bit word arithmetic where an auxiliary modulus can exceed individual ciphertext CRT primes q_j.
+- **WHY:** ModSubFast skips modular reduction and assumes operands are strictly < q_j; when BEHZ enlarges m_sk past q_j, subtracting without reducing m_sk mod q_j underflows the 64-bit word and silently wraps.
+- **PROOF:** openfheorg/openfhe-development#1414: reducing m_sk mod q_j and calling ModSub instead of ModSubFast(m_sk, q_j) in FastBaseConvSK eliminates the wrap while remaining bit-identical when non-wrapping. ([source](https://github.com/openfheorg/openfhe-development/issues/1414))
+
+### `CRYPTO-145` — bfv_behz_multiplication (`PRIMARY`)
+- **DON'T:** DO NOT assume EvalMultNoRelin bypasses BEHZ base-conversion wraparound or that a single passing run at t ~ 2^35 rules out m_sk corruption.
+- **WHEN:** Evaluating BFV BEHZ multiplication (EvalMult, EvalMultNoRelin, EvalSquare) near the m_sk enlargement boundary (e.g., 40-bit primes with t ~ 2^35).
+- **WHY:** The FastBaseConvSK ModSubFast wraparound occurs inside the BEHZ tensor-product base conversion independent of relinearization, and at ~9 bits of m_sk excess it corrupts only some randomized runs intermittently.
+- **PROOF:** openfheorg/openfhe-development#1414: reproducer uses EvalMultNoRelin(Enc(0), Enc(0)) and observes intermittent wrong runs at t ~ 2^35 (m_sk 9 bits longer) before deterministic failure at t ≈ 2^36. ([source](https://github.com/openfheorg/openfhe-development/issues/1414))
+
+### `CRYPTO-146` — bfv_behz_decryption (`PRIMARY`)
+- **DON'T:** NEVER use OpenFHE BFV with BEHZ and plaintext modulus t > 2^37, even for fresh Encrypt/Decrypt calls with zero homomorphic multiplications.
+- **WHEN:** OpenFHE BFV (v1.6.1 and dev) configured with SetMultiplicationTechnique(BEHZ), NATIVE_SIZE=64, and t > 2^37 (accepted up to 2^42-2^45 depending on depth).
+- **WHY:** BEHZ decryption computes and reduces modulo t * gamma (gamma = 2^26) in 64-bit signed/unsigned words; once t > 2^37, t * 2^26 exceeds 2^63 and silently overflows 64-bit arithmetic in Decrypt without raising an error.
+- **PROOF:** openfheorg/openfhe-development#1413: fresh Encrypt->Decrypt fails rarely just above 2^37 and fails for every fresh encryption from ~1.01 * 2^37 onward while GenCryptoContext accepts t up to ~2^44 at depth 2. ([source](https://github.com/openfheorg/openfhe-development/issues/1413))
+
+### `CRYPTO-147` — fhe_parameter_validation (`PRIMARY`)
+- **DON'T:** DO NOT leave RNS arithmetic word-width preconditions like t * 2^26 < 2^58 as unchecked source comments instead of rejecting invalid parameters in GenCryptoContext.
+- **WHEN:** Authoring RNS/FHE context builders that rely on fixed 64-bit integer bounds (NATIVE_SIZE=64) during encryption, evaluation, or decryption.
+- **WHY:** Because BEHZ decryption silently reduces modulo t * 2^26 in 64-bit words, leaving the comment-only bound unchecked allows callers to instantiate seemingly valid contexts up to t ~ 2^44 that deterministically corrupt plaintexts.
+- **PROOF:** openfheorg/openfhe-development#1413: code comments state the precondition t * 2^26 < 2^58, yet GenCryptoContext accepts t up to 2^42-2^45 with BEHZ, requiring an explicit check rejecting t >= 2^37. ([source](https://github.com/openfheorg/openfhe-development/issues/1413))
+
+### `CRYPTO-148` — bfv_technique_portability (`PRIMARY`)
+- **DON'T:** NEVER extrapolate validated 46-bit plaintext modulus bounds from HPS or HPSPOVERQ BFV onto BEHZ configurations.
+- **WHEN:** Switching BFV SetMultiplicationTechnique from HPS/HPSPOVERQ/HPSPOVERQLEVELED to BEHZ while retaining large plaintext moduli (37 to 46 bits).
+- **WHY:** Unlike HPS variants tested up to 46-bit plaintext moduli, BEHZ multiplies t by gamma = 2^26 inside 64-bit decryption arithmetic, creating a silent overflow wall at t > 2^37 even though the shared parameter API accepts much larger t.
+- **PROOF:** openfheorg/openfhe-development#1413: OpenFHE tests 46-bit plaintext moduli for other BFV techniques and accepts BEHZ up to 2^42-2^45, yet BEHZ Decrypt breaks immediately above t = 2^37. ([source](https://github.com/openfheorg/openfhe-development/issues/1413))

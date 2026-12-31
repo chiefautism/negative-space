@@ -2,14 +2,14 @@
 
 > Macroeconomics, governance, intelligence/OSINT, game theory, poker/risk, chess/esports, military strategy & formal logic
 
-**754 verified constraints** across **8 domains** · [← Back to Root](../../README.md)
+**812 verified constraints** across **8 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Constraints | Focus |
 | --- | --- | ---: | --- |
-| **Macroeconomics & Public Policy** | [`macroeconomics-policy.md`](macroeconomics-policy.md) | **83** | Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique |
+| **Macroeconomics & Public Policy** | [`macroeconomics-policy.md`](macroeconomics-policy.md) | **94** | Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique |
 | **Governance, Diplomacy & Institutions** | [`diplomacy-governance.md`](diplomacy-governance.md) | **87** | Emergency-power capture, kleptocracy, sovereign defaults & voting traps |
-| **Intelligence, OSINT & Counterintel** | [`intelligence-osint.md`](intelligence-osint.md) | **84** | Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse |
-| **Game Theory & Mechanism Design** | [`game-theory-strategy.md`](game-theory-strategy.md) | **102** | Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship |
+| **Intelligence, OSINT & Counterintel** | [`intelligence-osint.md`](intelligence-osint.md) | **109** | Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse |
+| **Game Theory & Mechanism Design** | [`game-theory-strategy.md`](game-theory-strategy.md) | **124** | Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship |
 | **Poker, Betting & Tail Risk** | [`poker-decision-risk.md`](poker-decision-risk.md) | **114** | Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting |
 | **Chess, Esports & Competitive Play** | [`chess-esports.md`](chess-esports.md) | **92** | Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep |
 | **Military Strategy & History** | [`military-geopolitics.md`](military-geopolitics.md) | **96** | Victory disease, mission creep, overextension & historical collapses |

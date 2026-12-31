@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`69` constraints)
+# Naval Architecture & Shipping (`88` constraints)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
 
 ### `SHIP-041` — maritime_wrongful_death_damages (`PRIMARY`)
 - **DON'T:** NEVER rely on loss-of-society damages for surviving nondependent parents or siblings in a maritime wrongful-death suit on state territorial waters.
@@ -106,6 +106,120 @@
 - **WHEN:** When litigating cargo jettison or delay losses from a stranding under bills incorporating the Canadian Water Carriage of Goods Act, 1936 or US COGSA (46 U.S.C. §§ 1300–1315).
 - **WHY:** Article IV, sub. 1 shields both the carrier and the ship from liability for loss or damage arising from unseaworthiness unless the cargo claimant establishes that it was caused by want of due diligence on the carrier's part to make the ship seaworthy and properly manned, equipped, and supplied.
 - **PROOF:** Waterman v. Aakre, 122 F.2d 469 (2d Cir. 1941) — quoting Canadian Water Carriage of Goods Act, 1936 Art. IV, sub. 1 (identical in material respects to 46 U.S.C.A. §§ 1300–1315) in Bay of Fundy stranding cargo litigation. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-070` — fairway_starboard_passing_overtake (`PRIMARY`)
+- **DON'T:** NEVER execute a sharp starboard turn while passing an oncoming vessel starboard-to-starboard at 0.30 nautical miles in a fairway at night while simultaneously overtaking a third vessel on your starboard side.
+- **WHEN:** Navigating outbound at 18 knots on the port side of a fairway at night while overtaking another vessel off your starboard side and passing an 11-12 knot inbound vessel starboard-to-starboard at 0.30 nm separation.
+- **WHY:** Executing a sharp starboard turn once committed to a close-quarters (0.30 nm) starboard-to-starboard passage in a constrained fairway with an overtaken vessel occupying the starboard lane drives your bow across the oncoming vessel's track, causing multi-impact collisions and adverse admiralty liability.
+- **PROOF:** Acacia Vera Navigation Co., Ltd. v. Kezia, Ltd. (5th Cir., Nos. 95-20130, 95-20210, Mar. 27, 1996): outbound M/V Blue Cloud (18 kt) overtaking an unidentified tanker off its starboard side made a sharp starboard turn during a 0.30 nm starboard-to-starboard pass with inbound M/V Omina (11-12 kt), colliding twice and suffering an adverse limitation-of-liability judgment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-071` — in_rem_salvage_exclusivity (`PRIMARY`)
+- **DON'T:** DO NOT assume that discovering an abandoned deep-water shipwreck, filing an in rem admiralty action, and receiving initial court permission to salvage guarantees exclusive title against a rival salvor who recovers artifacts.
+- **WHEN:** Conducting undersea salvage on a sunken, abandoned ocean liner (~300 feet deep, ~60 miles offshore, encroaching on an international Traffic Separation Scheme) under an in rem salvage filing where a competing salvor operates.
+- **WHY:** Neither initial discovery, commencing an in rem admiralty suit for salvage rights and title, nor obtaining an initial judicial order permitting salvage operations automatically prevents a federal court from awarding title to retrieved artifacts to a rival salvor that actually recovers them.
+- **PROOF:** Martha's Vineyard Scuba Headquarters, Inc. v. The Unidentified, Wrecked and Abandoned Steam Vessel, Etc., 833 F.2d 1059 (1st Cir. 1987): despite Mavis discovering the 1909 S.S. Republic wreck (~300 ft deep encroaching on a TSS), filing in rem in 1982, and getting 1983 salvage permission, rival Marshallton, Inc. recovered artifacts and won title affirmed on appeal. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-072` — non_seafarer_wrongful_death_preemption (`PRIMARY`)
+- **DON'T:** DO NOT rely on federal judge-declared maritime wrongful-death law (Moragne) to preempt or exclude state survival and wrongful-death remedies when a non-seafarer is killed on navigable waters.
+- **WHEN:** Defending a fatal recreational watercraft or marine product-liability wrongful-death claim occurring on navigable waters where no federal statute specifies the appropriate relief and the decedent was not a seaman, longshore worker, or maritime trade worker.
+- **WHY:** The federal maritime wrongful-death action recognized in Moragne v. States Marine Lines, Inc. does not displace state wrongful-death and survival statutes for non-seafarers killed in navigable waters, leaving manufacturers and vessel defendants exposed to state statutory tort remedies.
+- **PROOF:** Yamaha Motor Corp., U.S.A. v. Calhoun, 516 U.S. 199 (1996): unanimous Supreme Court held state survival and wrongful-death statutes remained applicable against a jet ski manufacturer after a 12-year-old vacationer died in navigable waters off a Puerto Rico beachfront resort. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-073` — towing_hawser_length_in_fog (`PRIMARY`)
+- **DON'T:** DO NOT leave an unmanned barge tow on a lengthened 1,200-foot towing hawser without shortening it before entering fog in confined coastal bays such as the Chesapeake Bay.
+- **WHEN:** Towing an unmanned laden barge in coastal bay shipping lanes after lengthening the towing hawser from 1,000 feet to 1,200 feet upon bay entry and subsequently encountering fog.
+- **WHY:** Maintaining an unshortened 1,200-foot hawser in fog separates the unmanned barge far astern of the tug in low visibility, creating an unexpected collision hazard for oncoming vessels and exposing the tug and its owner to sole fault for damages to both the barge and the colliding ship.
+- **PROOF:** White Stack Towing Corp. v. Bethlehem Steel Co. (4th Cir., June 1, 1960): Tug Fort Moultrie lengthened its hawser on unmanned coal barge Bethcoal No. 1 from 1,000 ft to 1,200 ft upon entering Chesapeake Bay and did not shorten it before fog; after M/S Bornholm collided with the barge in fog, the district court held the tug solely at fault. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-074` — unmanned_barge_in_rem_liability (`PRIMARY`)
+- **DON'T:** DO NOT expect an oncoming vessel's last-second slow-ahead and hard-left helm order upon sighting a towed barge in fog to shift proximate or contributory fault away from a negligent tug.
+- **WHEN:** Litigating a fog collision between an oncoming powered ship and an unmanned towed barge whose tug negligently operated the flotilla with an unshortened 1,200-foot hawser.
+- **WHY:** When a tug's negligent tow operation causes an unmanned barge to suddenly appear ahead of an oncoming ship in fog, the court can dismiss cross-libels between the ship and the unmanned barge, reject fault-shifting based on the ship's emergency last-moment maneuver, and impose 100% of both vessels' damages on the tug.
+- **PROOF:** White Stack Towing Corp. v. Bethlehem Steel Co. (4th Cir., June 1, 1960): although tug owner White Stack argued M/S Bornholm's pilot's slow-ahead and hard-left orders moments before impact caused or contributed to hitting unmanned barge Bethcoal No. 1, the district court dismissed libels between ship and barge and held the tug solely liable. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-075` — slip_entry_bow_tug_castoff (`PRIMARY`)
+- **DON'T:** NEVER cast off an assisting bow tug from the port bow of a steamer moving partially under its own power inside a narrow pier slip flanked by moored barges.
+- **WHEN:** Shifting a steamship partially under its own power into a pier slip with assisting tugs and a docking pilot aboard while barges are moored along the north pier of the slip.
+- **WHY:** Casting off a bow tug inside a confined slip alongside moored craft leaves insufficient clearance if vessel or tug handling errs, wedging the detached tug between the steamer's hull and the pier-moored barge and crushing/sinking the barge within roughly an hour.
+- **PROOF:** Pennsylvania Railroad v. Beatrice (2d Cir., Feb. 15, 1960; aff'g 161 F. Supp. 136): during a Brooklyn berth shift of S.S. Beatrice moving partially under its own power, Tug Lester J. Gillen cast off from Beatrice's port bow inside the slip, became wedged between Beatrice and moored Barge No. 416, and sank the barge in just over an hour. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-076` — pilotage_clause_indemnification_boomerang (`PRIMARY`)
+- **DON'T:** DO NOT assume hiring a towing company's licensed tug master as docking pilot insulates the assisted shipowner from third-party casualty liability when a pilotage clause governs the towage contract.
+- **WHEN:** Contracting a towing company's licensed tug master to board and act as docking pilot for a vessel moving partially under its own power under a contract containing a pilotage clause.
+- **WHY:** Even where the towing company is impleaded and held jointly and severally liable alongside the shipowner for third-party damages caused by the docking pilot's and crews' negligence, the pilotage clause entitles the towing company to cross-claim indemnification from the assisted shipowner for any damages the towing company pays.
+- **PROOF:** Pennsylvania Railroad v. Beatrice (2d Cir., Feb. 15, 1960; aff'g 161 F. Supp. 136): Dalzell Towing Co.'s docking pilot Capt. Mattisen negligently contributed to sinking a moored barge while piloting S.S. Beatrice, yet Dalzell was granted indemnification on its cross-claim against shipowner A.H. Bull Steamship Co. under the contract's pilotage clause. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-077` — admiralty_joint_several_secondary_recovery (`PRIMARY`)
+- **DON'T:** DO NOT treat a one-third primary fault split across three concurrently negligent vessel interests as a hard ceiling on your payout in admiralty collision litigation.
+- **WHEN:** Three distinct maritime interests—such as an assisted shipowner, an assisting tug owner, and a docking-pilot towing company—commit concurrent negligent acts (docking pilot negligence plus independent crew negligence on both vessels) that sink a third party's barge.
+- **WHY:** Admiralty decrees imposing equal primary liability shares (one-third each) can simultaneously impose joint and several liability across all three respondents, authorizing the injured libelant to enforce an insolvent respondent's uncollected share directly against the remaining solvent respondents.
+- **PROOF:** Pennsylvania Railroad v. Beatrice (2d Cir., Feb. 15, 1960; aff'g 161 F. Supp. 136): Judge Levet apportioned primary liability one-third each among Beatrice/Bull, Gillen/Gillen's Sons, and Dalzell, but held all three jointly and severally liable with a right for the libelant to collect any unpaid share from the other respondents. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-078` — naval_collision_limitation_cap (`PRIMARY`)
+- **DON'T:** DO NOT budget or litigate collision recovery against a commercial vessel owner assuming damages above the vessel's value are recoverable—even for a U.S. Navy destroyer damaged in formation.
+- **WHEN:** Pursuing admiralty collision damages against a commercial vessel owner following a collision in international waters near harbor approaches where the owner petitions for limitation of liability to the vessel's value.
+- **WHY:** Once a commercial shipowner's admiralty petition for limitation of liability is allowed, total recovery for collision damages—even by the United States for a naval destroyer steaming in formation—is legally capped at the adjudicated value of the commercial vessel ($410,000).
+- **PROOF:** United States v. S.S. Malden, 224 F. Supp. 705 (E.D. Va. 1963): after a July 10, 1959 collision in international waters near the Norfolk Harbor entrance between USS Gearing (DD-710) steaming in naval formation and S.S. Malden, S.S. Malden's owners' petition for limitation of liability was allowed, capping liability at $410,000. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-079` — narrow_channel_hydrodynamics (`PRIMARY`)
+- **DON'T:** NEVER hug the far-to-starboard bank of a narrow ship channel at speed during a port-to-port passing with an oncoming vessel.
+- **WHEN:** Navigating a vessel at 10-12 knots through a ~400-foot-wide ship channel under Inland Rules during an agreed one-whistle passing with an 11-knot oncoming ship.
+- **WHY:** Running too close to the channel edge makes the vessel acutely susceptible to the oncoming ship's bow wave, triggering sudden loss of steering control and a port sheer across the centerline into the passing vessel's midship, resulting in joint collision fault.
+- **PROOF:** Stolt Achievement, Ltd. v. Lindholm (5th Cir. 2006) — dredge B.E. LINDHOLM accelerating to 10-12 knots along the far starboard side of the 400-ft Houston Ship Channel lost control from STOLT ACHIEVEMENT's bow wave, sheered to port across the centerline, and struck STOLT ACHIEVEMENT midship. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-080` — barge_mooring_towing_safety (`PRIMARY`)
+- **DON'T:** NEVER allow a tug to begin towing a loaded barge away before confirming all mooring lines to an adjacent working barge are cast off and deckhands are clear.
+- **WHEN:** Unmooring a filled hopper barge positioned alongside an active derrick barge at the end of an offshore or river bulk-ore transfer shift.
+- **WHY:** Premature tug movement pulls slack mooring lines abruptly taut across the working barge deck, trapping deckhands' feet or legs in the line and exposing both the barge employer (Jones Act) and tug operator (general maritime law) to severe personal-injury liability.
+- **PROOF:** Simeon v. T. Smith & Son, Inc. (5th Cir. 1988) — M/V TAKO BANDIT prematurely towed a filled hopper barge away from derrick barge PENNY, catching deckhand Jules Simeon's foot and leg in a mooring line (58% employer negligence, 32% tug negligence, 10% contributory). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-081` — jones_act_vs_seaworthiness (`PRIMARY`)
+- **DON'T:** DO NOT assume a jury finding that a barge is physically seaworthy shields the maritime employer from majority Jones Act negligence liability.
+- **WHEN:** Evaluating tort exposure or defending multi-vessel cargo-transfer operations where a crewmember is injured during line release with a third-party tug.
+- **WHY:** Jones Act operational negligence and vessel unseaworthiness are independent legal grounds; even when the barge's physical hull and gear are judged seaworthy, unsafe crew supervision or line-release coordination with an adjacent tug still yields majority employer fault.
+- **PROOF:** Simeon v. T. Smith & Son, Inc. (5th Cir. 1988) — jury explicitly found derrick barge PENNY seaworthy yet still assessed 58% Jones Act negligence against owner T. Smith & Son, Inc. over a premature mooring-line towing injury. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-082` — admiralty_jurisdiction_pier (`PRIMARY`)
+- **DON'T:** DO NOT assume an injury suffered during vessel container-loading operations on a shore-side pier qualifies for federal admiralty jurisdiction.
+- **WHEN:** Litigating negligence or unseaworthiness claims without diversity of citizenship for a marine clerk struck by land-based cargo vehicles on a pier prior to shipboard crane hoisting.
+- **WHY:** Because straddle carriers moving container vans from the pier front to the water's edge operate on land rather than navigable water, a federal district court lacking diversity jurisdiction can dismiss both the negligence and unseaworthiness claims at the threshold for want of admiralty jurisdiction.
+- **PROOF:** Marvin W. Gebhard v. S.S. Hawaiian Legislator (9th Cir. 1970, 425 F.2d 1303) — District Court dismissed negligence and unseaworthiness claims for want of admiralty jurisdiction (no diversity) when a marine clerk directing straddle carriers on a Wilmington, CA pier had his leg crushed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-083` — container_terminal_safety (`PRIMARY`)
+- **DON'T:** NEVER dispatch straddle carriers whose design blocks pedestrian sightlines onto an unlit pier at night while clerks spot containers beneath a crane.
+- **WHEN:** Staging container vans from truck drop-offs to a shipboard loading crane at night using straddle carriers directed into position by foot-bound marine clerks.
+- **WHY:** Combining vehicle geometry that obstructs the driver's view of pedestrians with unlit pier aprons and unlit carriers prevents operators from seeing ground spotters beneath the crane hook zone, causing severe crush injuries.
+- **PROOF:** Marvin W. Gebhard v. S.S. Hawaiian Legislator (9th Cir. 1970, 425 F.2d 1303) — marine clerk directing container-moving straddle carriers under a shipboard crane on a Wilmington, CA pier was run over and had his leg crushed amid allegations of no pier or carrier lights and blocked driver sightlines. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-084` — vessel_boarding_safety (`PRIMARY`)
+- **DON'T:** NEVER clamber hand-over-hand up mooring fasts to board a moored barge or scow at high tide when tugs may strike the hull during tow makeup.
+- **WHEN:** Boarding an unmanned scow at night when high tide raises the deck ~6 feet above the pier edge without a gangway or ladder and towboats are making up tows.
+- **WHY:** When a tug strikes the moored scow while a crewman is mid-climb with a foot still on the double mooring fast, the impact hurls him onto a deck lacking inboard coaming and entangles him in the lines—and a trial court may still dismiss his unseaworthiness and negligence suit.
+- **PROOF:** Pedersen v. Morris & Cummings Dredging Co. (2d Cir. 1960) — scowman returning at 2 a.m. climbed the double 6-inch after fast onto Scow No. 22 (~6 ft above Pier 62 at high tide) and was thrown onto an uncoamed deck and caught in the lines when a tug struck the scow; District Court dismissed his libel. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-085` — maritime_wrongful_death_damages (`PRIMARY`)
+- **DON'T:** DO NOT rely on state wrongful death damages—child companionship, consortium, and full future earnings—remaining unchallenged after a Limitation of Liability filing.
+- **WHEN:** Calculating or litigating wrongful death recoveries for maritime fatalities (including juveniles and spouses) originally filed as negligence actions in state court.
+- **WHY:** Vessel owners and demise charterers can petition for federal Exoneration from or Limitation of Liability and assert general maritime law and federal statutes like DOHSA (46 U.S.C. § 761), which permit a much smaller quantum of damages than expansive state wrongful death statutes.
+- **PROOF:** In Re Complaint of American Commercial Lines, Inc. (E.D. Ky. 1973, 366 F. Supp. 134) — after state-court negligence suits invoked Kentucky Wrongful Death Statutes (K.R.S. 411.130, 411.135, 411.145) for juvenile and spouse fatalities, barge lines sought Limitation of Liability to apply general maritime law and DOHSA (46 U.S.C. § 761). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-086` — vessel_watertight_integrity (`PRIMARY`)
+- **DON'T:** NEVER leave portholes or overhead decks above interior crew stairways non-watertight, even when routine maintenance reflects no provable negligence.
+- **WHEN:** Operating vessels with portholes and weather decks positioned directly above interior crew access stairways such as lounge-to-galley steps.
+- **WHY:** Water seeping through non-watertight portholes and decks accumulates on interior steps, causing severe slip-and-fall spinal injuries and exposing the vessel owner to strict unseaworthiness liability even where a jury expressly finds zero negligence.
+- **PROOF:** McAllister v. Magnolia Petroleum Co. (U.S. 1958) — jury returned special verdicts that non-watertight portholes and deck above the lounge-to-galley stairs allowed water to accumulate and caused a seaman's fall and ruptured discs, even though the defects were not due to owner negligence. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-087` — maritime_limitations_pleading (`PRIMARY`)
+- **DON'T:** DO NOT wait up to the three-year Jones Act deadline to file a joined general maritime unseaworthiness claim in a state court with a shorter two-year statute of limitations.
+- **WHEN:** Bringing a seaman's personal-injury suit in state court that joins general maritime unseaworthiness with Jones Act negligence more than two years after the incident.
+- **WHY:** Filing beyond a forum state's two-year personal-injury limitations window gives defendants a threshold statute-of-limitations and laches defense against the joined unseaworthiness count—the very count that survives a finding of no Jones Act negligence—forcing protracted appellate litigation.
+- **PROOF:** McAllister v. Magnolia Petroleum Co. (U.S. 1958) — seaman injured Oct 19, 1950 waited until Aug 27, 1953 to file joined Jones Act and unseaworthiness claims in Dallas County, Texas, triggering a two-year state statute-of-limitations and laches bar defense litigated to the U.S. Supreme Court. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SHIP-088` — seaman_injury_diagnostics (`PRIMARY`)
+- **DON'T:** DO NOT treat persistent post-fall crew back pain and stiffness with only intermittent general care until total work incapacity forces hospitalization.
+- **WHEN:** Managing crewmembers who log an onboard stairway slip-and-fall and exhibit recurring back pain and stiffness after voyage termination.
+- **WHY:** Intermittent general medical visits can fail to arrest or detect ruptured intervertebral discs for years until complete duty incapacity occurs, worsening permanent spinal injury while simultaneously eroding state-court filing windows for unseaworthiness claims.
+- **PROOF:** McAllister v. Magnolia Petroleum Co. (U.S. 1958) — crewman fell Oct 19, 1950 on logged wet stairs and received intermittent medical attention for over two years before an orthopedic specialist diagnosed ruptured vertebral discs in Mar 1953 and he entered a Marine Hospital in Jul 1953. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
 ### `SHIP-001` — ballast_water_biosecurity (`ENCYC`)
 - **DON'T:** DO NOT discharge untreated coastal ballast water taken from one region into a different port of call during cargo loading.

@@ -1,9 +1,9 @@
-# Restaurants, Retail & Franchising (`42` constraints)
+# Restaurants, Retail & Franchising (`65` constraints)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
 
 ### `RETAIL-002` — grab_and_go_rte_poultry_safety (`PRIMARY`)
 - **DON'T:** Do NOT sell breaded or spiced chicken sandwiches labeled "Keep Refrigerated" for Ready-to-Eat grab-and-go cafe display unless every poultry patty is verified fully cooked prior to assembly.
@@ -137,6 +137,78 @@
 - **WHY:** Determining whether Schedule B estate property was sold and whether Bankruptcy Code contract-assumption provisions were satisfied under a plan-confirmation order constitutes a core proceeding concerning plan confirmation, estate-asset liquidation, and debtor-creditor adjustment under 28 U.S.C. § 157(b)(2)(L) and (O), empowering the bankruptcy judge to enter final judgment.
 - **PROOF:** Brown's Chicken & Pasta, Inc. v. Brown's Chicken & Pasta, Inc. (Bankr. N.D. Ill. Dec. 16, 2013) (holding Schedule B equipment sale and franchise-agreement assumption interpretation under the March 15, 2011 confirmation order are core proceedings under 28 U.S.C. § 157(b)(2)(L) and (O), distinguishing Stern v. Marshall). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `RETAIL-054` — franchise_noncompete_enforcement (`PRIMARY`)
+- **DON'T:** NEVER open or operate a competing same-cuisine restaurant in the vicinity of your former franchise or other system locations when bound by a post-term restrictive covenant.
+- **WHEN:** When a former fast-food franchisee opens an independent competing establishment near the prior franchised unit or nearby sister franchises covered by a restrictive covenant.
+- **WHY:** Federal courts enforce such restrictive covenants via preliminary injunction to halt competing operations pending trial, stranding buildout and lease capital subject only to an FRCP Rule 65(c) injunction bond.
+- **PROOF:** Golden Krust Patties, Inc. v. Bullock (E.D.N.Y. July 16, 2013), granting a preliminary injunction in substantial part barring a former Elmont, New York franchisee from operating a competing Caribbean-style fast-food restaurant in the vicinity of the former franchise and other Golden Krust locations, conditioned on a $20,000 FRCP Rule 65(c) bond. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-055` — franchisor_vicarious_premises_liability (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on the franchisee's direct employment of restaurant workers to win summary judgment for a franchisor on patron negligence claims.
+- **WHEN:** When a franchisor leases the restaurant building and premises to a franchisee under standard franchise operational requirements and a patron sues for premises maintenance or negligent training and supervision.
+- **WHY:** Even when it is undisputed that all restaurant staff are employed exclusively by the franchisee, the combination of premises leasing and franchise operational controls can create genuine issues of material fact that defeat FRCP Rule 56 summary judgment.
+- **PROOF:** Butler v. McDonald's Corp., 110 F.Supp.2d 62 (D.R.I. Aug. 24, 2000), denying McDonald's Corp.'s FRCP Rule 56 summary judgment motion on a minor patron's claims for negligent premises maintenance and employee training/supervision even though it was undisputed all staff were employed by franchisee James Cooper. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-056` — franchise_personal_guarantee_liability (`PRIMARY`)
+- **DON'T:** NEVER sign a personal guarantee on corporate franchise agreements assuming franchisor breach-of-duty allegations will shield personal liability for unpaid balances after termination.
+- **WHEN:** When a franchisee owner personally guarantees a corporate franchisee's obligations and the franchisor terminates the franchise agreements and sues for balances due.
+- **WHY:** A personal guarantee strips away corporate limited-liability protection, and asserting that the franchisor breached express or implied contractual duties upon termination fails to defeat summary judgment for the balances owed.
+- **PROOF:** Wendy's International, Inc. v. Ronald Saverin, No. 08-4245 (6th Cir. July 9, 2009), affirming summary judgment holding a Wendy's franchisee owner personally liable on his personal guarantee for balances due after franchise termination in Illinois and Missouri despite his claims that Wendy's breached express and implied contractual obligations. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-057` — franchise_no_switching_antitrust_litigation (`PRIMARY`)
+- **DON'T:** DO NOT expect Sherman Act §§ 1–2, state blacklisting, or tortious-interference claims to invalidate a 6-month intra-brand manager no-switching clause on summary judgment.
+- **WHEN:** When a terminated fast-food restaurant manager sues a franchisor and franchisee over a franchise-agreement clause barring other system locations from hiring the manager for six months.
+- **WHY:** In federal district precedent addressing intra-brand franchise restrictions, Sherman Act §§ 1–2, statutory blacklisting (NRS § 613.210), and tortious-interference claims failed against both franchisor and franchisee on summary judgment.
+- **PROOF:** Williams v. I.B. Fischer Nevada, 794 F.Supp. 1026 (D. Nev. Feb. 14, 1992), denying a Jack-in-the-Box manager's partial summary judgment motion and granting summary judgment to franchisor Foodmaker, Inc. and franchisee Fischer on Sherman Act §§ 1–2, NRS § 613.210 blacklisting, and tortious-interference claims challenging a 6-month manager no-switching clause. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-058` — hotel_food_poisoning_damages_apportionment (`PRIMARY`)
+- **DON'T:** NEVER expect an appellate court to overturn a low food-poisoning pain-and-suffering verdict as disproportionate to medical expenses when pre-existing illness is in evidence.
+- **WHEN:** When a hotel-restaurant patron proves food-poisoning medical expenses at trial but receives a minimal pain-and-suffering award and appeals on inadequacy grounds.
+- **WHY:** Evidence of prior illnesses, disease, and suffering allows the jury broad discretion to find that the hotel did not cause or only aggravated the severe phases of illness, insulating a small pain-and-suffering award alongside higher expense recovery from appellate reversal.
+- **PROOF:** Hopkins v. Gunter Hotel Corp. (Tex. Ct. App. Jan. 22, 1941), overruling plaintiff's eight assignments of error and affirming a jury verdict of $120 for pain and suffering alongside $472 for illness expenses because evidence showed Mrs. Hopkins's serious symptoms could have been caused or aggravated by prior illnesses and disease. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-059` — franchise_fraud_default_termination (`PRIMARY`)
+- **DON'T:** NEVER misrepresent your participation in negotiating a competing food-concept lease in the same mall while obtaining or operating a franchise governed by a fraud-default clause.
+- **WHEN:** When a franchise agreement makes owner fraud relating to a franchised or licensed business a default authorizing termination of the entire agreement, and the owner participates in a spouse's competing mall lease talks.
+- **WHY:** Even where a spouse fronts the competing concept in the same shopping mall, the franchise owner's active lease participation coupled with misrepresentation of that involvement breaches the fraud-default provision and supports summary-judgment termination of the entire franchise.
+- **PROOF:** Dunkin' Donuts Franchising LLC v. C3WAIN Inc. (3d Cir. Feb. 3, 2017), affirming summary judgment allowing Dunkin' to terminate C3WAIN's Freehold Raceway Mall franchise under paragraph 14.0.4 after sole shareholder Moothedath Ramachandran misrepresented his involvement in negotiating a Red Mango store lease pursued with his wife. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-060` — franchise_leasing_communications_risk (`PRIMARY`)
+- **DON'T:** NEVER copy franchisor personnel on mall-leasing correspondence pitching an unapproved dual-brand concept while disclaiming personal involvement in the competing store.
+- **WHEN:** When a sole-shareholder franchisee negotiates simultaneously with a mall leasing agent for a franchised location and a separate competing food brand in the same mall.
+- **WHY:** Copying franchisor employees on leasing emails proposing a combined dual-brand concept creates indisputable documentary evidence of the owner's involvement, eliminating any genuine factual dispute against fraud-default termination on summary judgment.
+- **PROOF:** Dunkin' Donuts Franchising LLC v. C3WAIN Inc. (3d Cir. Feb. 3, 2017), relying on App. 168—an email from the franchisee owner to the Freehold Raceway Mall leasing agent copying several Dunkin' employees and describing a 'Youthtopia' Dunkin / Red Mango concept—in affirming summary judgment on fraud-default termination. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-061` — food_court_lease_net_sales_drafting (`PRIMARY`)
+- **DON'T:** NEVER draft a commercial food-court lease with a Net Sales rent-reduction threshold without explicitly addressing whether franchisor advertising and license fees are deductible.
+- **WHEN:** When a mall landlord grants a restaurant franchisee a multi-year food-court lease containing a rent reduction triggered if continuous 12-month Net Sales fall below a fixed dollar floor.
+- **WHY:** Absent explicit lease language prohibiting the deduction, a franchisee can subtract franchisor advertising and license fees from gross receipts mid-lease to push Net Sales below the contractual threshold and enforce a rent reduction.
+- **PROOF:** Goldmex, Inc. v. Glendale I Mall Associates, LLC, No. B265076 (Cal. Ct. App. Sept. 8, 2016), affirming judgment for La Salsa Fresh Mexican Grill franchisee Goldmex enforcing a rent reduction after deducting franchisor advertising and license fees pushed its continuous 12-month Net Sales below the 10-year lease's $800,000 threshold. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-062` — commercial_lease_course_of_dealing_waiver (`PRIMARY`)
+- **DON'T:** DO NOT assume a restaurant tenant's prior habit of not deducting franchisor fees from Net Sales waives its contractual right to deduct them later for rent relief.
+- **WHEN:** When a mall food-court landlord challenges a franchisee's mid-lease rent-reduction notice on the ground that the franchisee did not previously subtract franchisor advertising and license fees in earlier Net Sales calculations.
+- **WHY:** Prior Net Sales reporting without subtracting franchisor fees does not bar the franchisee from subsequently deducting advertising and license fees under the lease terms to drop below the rent-reduction threshold, leading courts to affirm judgment for the tenant.
+- **PROOF:** Goldmex, Inc. v. Glendale I Mall Associates, LLC, No. B265076 (Cal. Ct. App. Sept. 8, 2016), affirming judgment permitting a Glendale Galleria food-court franchisee to deduct franchisor advertising and license fees mid-lease to fall under an $800,000 Net Sales threshold even though the tenant had not previously subtracted those fees. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-063` — food_liability_implied_warranty (`PRIMARY`)
+- **DON'T:** NEVER assume that defeating a patron's negligence claim on summary judgment shields a hospitality or casino operator from unfit-food liability.
+- **WHEN:** When defending a restaurant, hotel, or casino against patron foodborne-illness or unfit-food lawsuits under Mississippi law.
+- **WHY:** Breach of implied warranty of merchantability operates independently of negligence; in an en banc ruling, the Mississippi Supreme Court affirmed summary judgment for the casino on negligence while reversing summary judgment and remanding the breach-of-implied-warranty claim for further proceedings.
+- **PROOF:** Joe McGinty and Diane McGinty v. Grand Casinos of Mississippi, Inc.- Biloxi, No. 2012-CT-01777-SCT (Miss. June 14, 2018) (en banc) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-064` — foodborne_illness_causation_proof (`PRIMARY`)
+- **DON'T:** NEVER expect strict liability, warranty, deceptive-trade, or negligence food-poisoning claims to survive without reliable expert cause-in-fact proof.
+- **WHEN:** When litigating or defending alleged restaurant food-poisoning claims subject to Texas Rule of Civil Procedure 166a(i) no-evidence summary judgment.
+- **WHY:** Under Texas cause-in-fact doctrine (Marathon Corp. v. Pitzner), a patron must produce legally sufficient evidence that the illness would not have occurred but for eating at the restaurant; once the trial court strikes the patron's expert causation evidence for lack of reliability, all four liability theories fail together on no-evidence summary judgment.
+- **PROOF:** Liana S. Smith v. Landry's Crab Shack, Inc. d/b/a Joe's Crab Shack, 183 S.W.3d 512 (Tex. App.—Houston [14th Dist.] 2006, No. 14-04-00354-CV) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RETAIL-065` — franchise_termination_property_conversion (`PRIMARY`)
+- **DON'T:** NEVER assume defeating a terminated restaurant franchisee's detrimental-reliance theory insulates the franchisor from tort conversion damages over franchisee property.
+- **WHEN:** When a restaurant franchisor terminates franchise agreements and exercises control over property belonging to franchisee entities.
+- **WHY:** In litigation arising from the termination of Copeland's of New Orleans franchises in Lafayette and Orlando, the jury rejected the franchisees' detrimental-reliance claims yet found the franchisor liable for converting franchisee property, awarding $123,189 to BCM, LLC and $119,830 to Nawlins Kajun Foods, LLC (appealed by the parties; appellate disposition omitted from excerpt).
+- **PROOF:** Walter A. Glod, Jr., M.D. v. W. Gregory Baker, et al., 998 So. 2d 308 (La. Ct. App. 3d Cir. 2008, No. CA 08-355) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
 ### `RETAIL-001` — franchising_compliance (`ENCYC`)
 - **DON'T:** DO NOT roll out a domestic franchise agreement template internationally without auditing host-country franchise and commercial statutes.
 - **WHEN:** Cross-border franchise expansion into any of the 36 countries with explicit franchise laws or countries with indirect statutory controls.
@@ -149,7 +221,73 @@
 - **WHY:** Raw stock counts and top-line sales conceal over-ordering relative to actual sell-through; only dividing cost of goods sold by average inventory exposes excessive inventory buildup relative to sales velocity.
 - **PROOF:** Standard inventory turnover accounting identity (COGS / average inventory). ([source](https://en.wikipedia.org/wiki/Inventory_turnover))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+## Tier A — Empirical Failure Modes & Postmortems (29)
+
+### `RETAIL-043` — restaurant_survival_modeling (`PRIMARY`)
+- **DON'T:** NEVER use a single pooled Cox proportional-hazards model to rule out neighborhood covariates in early-stage restaurant survival analysis
+- **WHEN:** Modeling operating duration and closure risk for right-censored cohorts of newly opened restaurants across heterogeneous urban districts
+- **WHY:** A single common regression structure pools distinct latent subpopulations together, washing out neighborhood characteristics that are statistically insignificant overall yet actively drive closure in the highest-failure latent component captured by a SCAD-penalized finite mixture AFT model.
+- **PROOF:** Component-specific variable selection in restaurant survival analysis using a penalized finite mixture of accelerated failure-time models (5,773 Busan restaurants opened 2021-2022, followed to June 2025) ([source](http://arxiv.org/abs/2612.12798v1))
+
+### `RETAIL-044` — restaurant_underwriting_sizing (`PRIMARY`)
+- **DON'T:** DO NOT apply a uniform establishment-size survival premium across all newly opened restaurant cohorts when underwriting closure risk
+- **WHEN:** Evaluating establishment-level survival factors for early-stage restaurant openings over a multi-year right-censored horizon
+- **WHY:** Under a 3-component SCAD-penalized finite mixture AFT model, active variable sets are nested across latent components: business size lengthens operating duration in only two components with markedly different magnitudes, so uniform sizing assumptions misprice risk in the third component.
+- **PROOF:** Component-specific variable selection in restaurant survival analysis using a penalized finite mixture of accelerated failure-time models (three-component SCAD finite mixture AFT nested active sets on 5,773 Busan restaurants) ([source](http://arxiv.org/abs/2612.12798v1))
+
+### `RETAIL-045` — retail_distress_forecasting (`PRIMARY`)
+- **DON'T:** NEVER model brick-and-mortar retail chain bankruptcy risk using only internal annual-report ratios while omitting U.S. inflation rates
+- **WHEN:** Building early-warning failure models for large physical retail chains at least one year prior to potential insolvency
+- **WHY:** External macroeconomic shocks—specifically annual average U.S. inflation rates—jointly predict chain distress alongside internal revenue-based financial ratios; dropping macroeconomic inflation or revenue ratios forfeits nontrivial early-warning lead time of at least one year before collapse.
+- **PROOF:** Prediction of retail chain failure: examples of recent U.S. retail failures (2013-2022 panel covering Bed Bath & Beyond, J.C. Penney, Rite Aid, and Sears Holdings) ([source](http://arxiv.org/abs/2403.09899v1))
+
+### `RETAIL-046` — retail_genai_deployment (`PRIMARY`)
+- **DON'T:** NEVER project uniform sales uplift across e-commerce GenAI workflows or deploy GenAI where baseline firm practices leave zero marginal friction
+- **WHEN:** Rolling out generative AI across customer service, product matching, advertising, and seller-services workflows in online retail
+- **WHY:** GenAI productivity depends strictly on its marginal contribution over existing baseline practices: across seven randomized field experiments on millions of users, three workflows yielded no detectable impact while four positive workflows ranged up to +16.3% sales (~$5/consumer/year).
+- **PROOF:** Generative AI and Sales Productivity: Field Experiments in Online Retail (2023-2024 randomized field experiments across 7 workflows at a cross-border online retail platform) ([source](http://arxiv.org/abs/2510.12049v6))
+
+### `RETAIL-047` — retail_genai_kpi_targeting (`PRIMARY`)
+- **DON'T:** DO NOT evaluate or optimize online retail GenAI shopping tools around average cart value expansion instead of purchase conversion rate
+- **WHEN:** Measuring short-term sales productivity and post-purchase impact of consumer-facing GenAI integrations in online retail
+- **WHY:** Field experiments across millions of users show GenAI lifts sales primarily through higher conversion rates—by reducing search, information, communication, and personalization frictions without raising return rates or hurting ratings—rather than increasing basket sizes.
+- **PROOF:** Generative AI and Sales Productivity: Field Experiments in Online Retail (causal evidence across millions of users and products showing conversion-driven gains without cart-size expansion or return-rate deterioration) ([source](http://arxiv.org/abs/2510.12049v6))
+
+### `RETAIL-048` — retail_genai_experience_segmentation (`PRIMARY`)
+- **DON'T:** NEVER assess online retail GenAI ROI solely on pooled shopper averages without stratifying by consumer shopping experience
+- **WHEN:** Testing or scaling GenAI product-matching and shopping-assistance features across heterogeneous online retail customer bases
+- **WHY:** Demand-side heterogeneity concentrates GenAI sales gains disproportionately among less experienced consumers who face steeper search and communication frictions, causing aggregate metrics to mask where value is generated and misallocate personalization spend.
+- **PROOF:** Generative AI and Sales Productivity: Field Experiments in Online Retail (2023-2024 multi-million-user randomized experiments documenting stronger GenAI treatment effects for less experienced consumers) ([source](http://arxiv.org/abs/2510.12049v6))
+
+### `RETAIL-049` — perishable_markdown_cannibalization (`PRIMARY`)
+- **DON'T:** NEVER optimize perishable order quantities or dynamic markdown schedules without modeling regular-to-markdown demand cannibalization
+- **WHEN:** Jointly setting initial replenishment orders and dynamic discount pricing for perishable food goods under demand uncertainty
+- **WHY:** Discounted items cannibalize full-price demand; decoupling ordering from markdowns or ignoring cross-price cannibalization in stochastic dynamic programming miscalibrates both stock levels and discount timing, eroding either margin or spoilage control.
+- **PROOF:** Dynamic Markdown Strategies for Perishable Products: Waste Reduction versus Profitability (stochastic dynamic programming joint ordering-markdown model) ([source](http://arxiv.org/abs/2608.23046v1))
+
+### `RETAIL-050` — perishable_markdown_cadence (`PRIMARY`)
+- **DON'T:** DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
+- **WHEN:** Managing perishable retail inventory where freshness sensitivity and demand uncertainty create unsold-stock waste risk
+- **WHY:** Waiting for a late single markdown forfeits both high-freshness revenue and waste reduction; stochastic dynamic programming experiments show multiple early, inventory-conditioned successive price reductions simultaneously increase revenue and cut waste across quality-seeking and price-sensitive buyers.
+- **PROOF:** Dynamic Markdown Strategies for Perishable Products: Waste Reduction versus Profitability (numerical experiments comparing single vs. multiple early successive markdown policies) ([source](http://arxiv.org/abs/2608.23046v1))
+
+### `RETAIL-051` — franchise_vertical_integration (`PRIMARY`)
+- **DON'T:** NEVER increase company-owned outlet vertical integration on the assumption that rising brand equity demands tighter corporate ownership
+- **WHEN:** Determining company-owned versus franchised outlet mix in a growing franchise network as brand equity strengthens
+- **WHY:** Contrary to transaction cost theory, the resource-based view, and the ownership redirection hypothesis, Bayesian Panel VAR estimates show higher brand equity exerts a powerful lagging inverse effect that reduces downstream vertical integration by mitigating channel governance problems.
+- **PROOF:** The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR analysis challenging ownership redirection and transaction cost predictions) ([source](http://arxiv.org/abs/2508.06824v1))
+
+### `RETAIL-052` — franchise_capital_allocation (`PRIMARY`)
+- **DON'T:** DO NOT expect abundant corporate financial resources to convert high-brand-equity franchise systems toward company-owned outlet buybacks
+- **WHEN:** Allocating capital across corporate-owned versus franchised outlets in financially well-resourced franchise systems
+- **WHY:** Boundary-condition panel VAR analyses show greater financial resources amplify—rather than offset—the negative effect of brand equity on downstream vertical integration, driving relatively less company ownership as brand equity rises.
+- **PROOF:** The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR boundary condition showing financial resources amplify the inverse brand-equity effect) ([source](http://arxiv.org/abs/2508.06824v1))
+
+### `RETAIL-053` — franchise_sector_governance (`PRIMARY`)
+- **DON'T:** NEVER apply domestic service-franchise vertical-integration rules verbatim to retail-focused or internationally expanding franchises
+- **WHEN:** Setting corporate-ownership governance targets across retail-focused or cross-border international franchise networks
+- **WHY:** Boundary-condition analyses demonstrate that brand equity's dampening effect on downstream vertical integration is systematically weaker in retail-focused franchises than in service-focused systems and weaker in systems with international presence.
+- **PROOF:** The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR boundary-condition heterogeneity across retail vs. service and international franchises) ([source](http://arxiv.org/abs/2508.06824v1))
 
 ### `RETAIL-005` — Big-Box Retail / Cross-Border Market Expansion (`ENCYC`)
 - **DON'T:** DO NOT execute a rapid, mass-scale international store rollout by bulk-acquiring legacy store leases and opening over 100 locations within two years before validating local assortment and pricing economics.

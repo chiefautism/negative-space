@@ -1,9 +1,9 @@
-# Database Internals & Storage (`207` constraints)
+# Database Internals & Storage (`239` constraints)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (139)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (146)
 
 ### `DB-002` — agentic_filesystem_crash_testing (`PRIMARY`)
 - **DON'T:** Do not apply traditional file-system crash-consistency checkers blindly to LLM agent workloads without mapping system calls to agent runtime tool-call semantics.
@@ -581,6 +581,48 @@
 - **WHY:** A revision-guarded kv transaction can commit, return ok, and remain visible to reads for >=690ms while still relying on un-fsynced data on disk; when all nodes are killed and restarted simultaneously, the committed write vanishes (nil), allowing later writers to violate serializability.
 - **PROOF:** etcd-io/etcd#14143 (Jepsen/LazyFS test on 5-node etcd 3.5.3: CAS append [:append 233 4] succeeded and was readable for >=690ms, then disappeared to nil after full-cluster kill/restart, breaking serializability). ([source](https://github.com/etcd-io/etcd/issues/14143))
 
+### `DB-225` — extension_privilege_check_crash (`PRIMARY`)
+- **DON'T:** NEVER deploy supabase/postgres:17.6.1.106 on aarch64 if reserved roles (authenticated, anon) can invoke functions whose EXECUTE privilege was revoked.
+- **WHEN:** Running supabase/postgres:17.6.1.106 (PostgreSQL 17.6 on aarch64-unknown-linux-gnu) with supautils.hint_roles and supautils.reserved_roles active and calling a revoked function after SET ROLE authenticated or anon.
+- **WHY:** Instead of raising SQLSTATE 42501 permission denied for function, supautils' permission-denied hint path for reserved roles crashes with signal 11 (Segmentation fault) inside the backend process. The postmaster immediately terminates all other active server processes and forces the entire cluster into automatic crash recovery (FATAL: the database system is in recovery mode).
+- **PROOF:** supabase/postgres#2112 (PostgreSQL 17.6 aarch64 backend PID terminated by signal 11 on SELECT public.repro() as authenticated; also observed in #2366 causing PostgREST PGRST002) ([source](https://github.com/supabase/postgres/issues/2112))
+
+### `DB-226` — pgtap_dynamic_execute_crash (`PRIMARY`)
+- **DON'T:** NEVER assert privilege denials on revoked SECURITY DEFINER functions using pgTAP throws_ok or throws_like on supabase/postgres:17.6.1.106 (aarch64).
+- **WHEN:** Running pgTAP 1.3.3 test suites under SET LOCAL ROLE <role> on public.ecr.aws/supabase/postgres:17.6.1.106 (PG 17.6 aarch64) against a SECURITY DEFINER function with EXECUTE revoked.
+- **WHY:** Even when a direct SELECT against the revoked SECURITY DEFINER function cleanly returns 42501 insufficient_privilege, invoking it through pgTAP's dynamic-EXECUTE/SPI path inside throws_ok() or throws_like() triggers a backend signal 11 segmentation fault in the EXECUTE privilege-check path, killing the connection and forcing postmaster restart and cluster-wide recovery.
+- **PROOF:** supabase/postgres#2124 (deterministic SEGFAULT across 3+ pgTAP 1.3.3 runs on PostgreSQL 17.6 aarch64) ([source](https://github.com/supabase/postgres/issues/2124))
+
+### `DB-228` — schema_ddl_privilege_escalation (`PRIMARY`)
+- **DON'T:** NEVER leave CREATE privileges on the public schema granted to authenticated or anon roles when any SECURITY DEFINER functions exist.
+- **WHEN:** Initializing self-hosted Postgres schemas (e.g., via unhardened 00-initial-schema.sql) exposed to PostgREST RPCs or SQL injection paths.
+- **WHY:** Even a SQL injection inside a SECURITY INVOKER RPC lets the authenticated role create a trojan function and CREATE OPERATOR public.+ (integer, integer) containing ALTER ROLE authenticated SUPERUSER. When any SECURITY DEFINER function later executes the + operator, it resolves public.+ and silently elevates authenticated to SUPERUSER.
+- **PROOF:** supabase/postgres#487 (PoC escalating authenticated to SUPERUSER via CREATE OPERATOR public.+ in 00-initial-schema.sql) ([source](https://github.com/supabase/postgres/issues/487))
+
+### `DB-229` — security_definer_operator_hijacking (`PRIMARY`)
+- **DON'T:** NEVER rely on unqualified operators such as + inside SECURITY DEFINER functions without pinning search_path or using OPERATOR(pg_catalog.+).
+- **WHEN:** Authoring SECURITY DEFINER functions in PostgreSQL clusters where untrusted roles can define operators in a schema included in search_path.
+- **WHY:** PostgreSQL resolves unqualified operators dynamically via search_path, so if a lower-privileged role creates public.+ backed by a function executing ALTER ROLE authenticated SUPERUSER, calling + inside a SECURITY DEFINER body executes the attacker's operator function with definer privileges instead of pg_catalog.+.
+- **PROOF:** supabase/postgres#487 (PoC contrasting vulnerable unqualified + against explicit OPERATOR(pg_catalog.+)) ([source](https://github.com/supabase/postgres/issues/487))
+
+### `DB-232` — pg17_role_membership_grant_crash (`PRIMARY`)
+- **DON'T:** NEVER execute a second role-membership GRANT with an explicit grantor for an owned role created by a NOINHERIT CREATEROLE executor on supabase/postgres:17.6.1.140 or 17.6.1.141 (arm64).
+- **WHEN:** Running PostgreSQL 17 (supabase/postgres:17.6.1.140 or 17.6.1.141 on linux/arm64) directly authenticated as a non-superuser NOINHERIT CREATEROLE role that already owns a created role.
+- **WHY:** PostgreSQL 17 automatically records a creator membership edge for (owner, executor) under the bootstrap administrator upon role creation; when the executor subsequently connects directly (session_user = current_user) and requests a second membership edge for the same pair with itself as explicit grantor, the backend terminates with signal 11.
+- **PROOF:** supabase/postgres#2325 (reproduced identically with signal 11 on public.ecr.aws/supabase/postgres:17.6.1.140 and 17.6.1.141) ([source](https://github.com/supabase/postgres/issues/2325))
+
+### `DB-233` — timezone_database_build_skew (`PRIMARY`)
+- **DON'T:** NEVER trust AT TIME ZONE conversions in supabase/postgres:17.6.1.136 through 17.6.1.173 for regions with post-2025b tzdata rule changes.
+- **WHEN:** Evaluating AT TIME ZONE queries in public.ecr.aws/supabase/postgres:17.6.1.136-17.6.1.173 for zones updated in tzdata 2026b-2026d (e.g., America/Vancouver, America/Edmonton, America/Inuvik, Africa/Casablanca).
+- **WHY:** The Postgres binary is compiled with --with-system-tzdata pointing at a stale Nix store tzdata-2025b directory even though the Alpine container installs tzdata-2026d in /usr/share/zoneinfo. Postgres emits no warnings and silently computes timestamps off by 1 hour (e.g., 20:00 vs 19:00 UTC for Vancouver on 2027-01-15) while OS date in the same container returns the right time.
+- **PROOF:** supabase/postgres#2465 (1-hour silent skew on America/Vancouver, Edmonton, Inuvik, and Africa/Casablanca in 17.6.1.136 and 17.6.1.173) ([source](https://github.com/supabase/postgres/issues/2465))
+
+### `DB-235` — plpgsql_security_definer_crash (`PRIMARY`)
+- **DON'T:** NEVER call a SECURITY DEFINER function lacking EXECUTE privilege after SET LOCAL ROLE inside a PL/pgSQL DO/EXCEPTION block on supabase/postgres:17.6.1.109 (x86_64)
+- **WHEN:** Running supabase/postgres:17.6.1.109 on x86_64 and testing role-restricted SECURITY DEFINER execution within a PL/pgSQL DO block that catches `insufficient_privilege` (42501).
+- **WHY:** Instead of raising a catchable SQLSTATE 42501 permission-denied error, the PL/pgSQL DO/exception frame combined with SET LOCAL ROLE and a denied SECURITY DEFINER call triggers a deterministic NULL-pointer dereference in `.postgres-wrapped`, crashing the backend and forcing postmaster crash-recovery that resets all active sessions.
+- **PROOF:** supabase/postgres#2279: Two production occurrences on supabase/postgres:17.6.1.109 x86_64 hit identical segfault at 0 (error 4, offset ip - base ≈ 0x5013d7) inside .postgres-wrapped when testing `set local role anon` + `perform public.f()` inside `exception when insufficient_privilege`. ([source](https://github.com/supabase/postgres/issues/2279))
+
 ### `DB-001` — acid_vs_base_architecture (`ENCYC`)
 - **DON'T:** DO NOT expect immediate consistency from BASE NoSQL stores or partial-state availability from ACID SQL databases.
 - **WHEN:** When querying or failing transactions across ACID SQL engines versus BASE NoSQL engines.
@@ -839,7 +881,7 @@
 - **WHY:** Crash and transaction recovery depend on the append-only auxiliary log already residing on stable storage; if database files are altered prior to durable log writes, a crash before log flush leaves unrecoverable partial or lost updates.
 - **PROOF:** Write-ahead logging (WAL) ordering invariant: changes are first recorded in an append-only disk-resident log on stable storage before database writes. ([source](https://en.wikipedia.org/wiki/Write-ahead_logging))
 
-## Tier A — Empirical Failure Modes & Postmortems (68)
+## Tier A — Empirical Failure Modes & Postmortems (93)
 
 ### `DB-084` — consensus_cluster_sizing (`PRIMARY`)
 - **DON'T:** Do not deploy an even number of nodes (such as 4 nodes) in a majority-quorum consensus cluster like etcd or ZooKeeper.
@@ -1248,3 +1290,153 @@
 - **WHEN:** Running ETCDCTL_API=3 etcdctl watch (or default v3 watch streams) against an etcd server that becomes unresponsive (e.g. SIGSTOP) without closing the socket.
 - **WHY:** When the server process is frozen via SIGSTOP or suffers complete silent connectivity loss without failing the stream, the watch blocks indefinitely instead of timing out, preventing callers from propagating errors and retrying against healthy endpoints.
 - **PROOF:** etcd-io/etcd#8980: Running ETCDCTL_API=3 etcdctl watch --prefix "" and sending SIGSTOP to etcd causes the watch to block forever instead of failing after a timeout. ([source](https://github.com/etcd-io/etcd/issues/8980))
+
+### `DB-208` — cluster_pubsub_scaling (`PRIMARY`)
+- **DON'T:** DO NOT scale Redis Cluster horizontally expecting higher Pub/Sub publish throughput across more cluster nodes.
+- **WHEN:** Using Redis Cluster Pub/Sub across multi-node clusters where clients publish and subscribe on arbitrary cluster nodes.
+- **WHY:** Redis Cluster broadcasts every PUBLISH to every other node in the cluster, bounding total Pub/Sub throughput by network bisection_bandwidth / (node_count * message_size); adding nodes or enlarging messages scales RPS negatively down toward hundreds of RPS.
+- **PROOF:** redis/redis#2672 ("Redis Cluster PubSub - Scalability Issues"): cluster-wide broadcast reduces throughput to 12.5K RPS (10 nodes, 1KB msgs, 1 Gbps) and 500 RPS (50 nodes, 5KB msgs) vs >100K RPS on a single Redis instance. ([source](https://github.com/redis/redis/issues/2672))
+
+### `DB-209` — sentinel_networking_epoll (`PRIMARY`)
+- **DON'T:** NEVER point Redis Sentinel at a Kubernetes ClusterIP service endpoint that can surface socket EPOLLERR without resetting errored connections.
+- **WHEN:** Running Redis Sentinel (e.g., Redis 6.0.7 in Kubernetes redis-ha deployments) connected to a ClusterIP announce endpoint on port 6379.
+- **WHY:** When ClusterIP-backed sockets enter an error state, epoll_pwait immediately emits EPOLLERR on those file descriptors and Sentinel retries recvfrom() returning -1 EAGAIN over 100 times per second in a tight non-blocking loop, saturating CPU at 100% even across Redis restarts.
+- **PROOF:** redis/redis#9956: strace showed repeating epoll_pwait returning EPOLLERR on sockets 10 and 11 (pointing to redis-cluster-announce ClusterIP:6379) followed by recvfrom() = -1 EAGAIN >100x/sec, pinning Sentinel at 100% CPU. ([source](https://github.com/redis/redis/issues/9956))
+
+### `DB-210` — cluster_nat_discovery (`PRIMARY`)
+- **DON'T:** DO NOT deploy Redis Cluster nodes inside Docker containers across separate hosts without explicit announce-ip and announce-port overrides.
+- **WHEN:** Running multi-host containerized Redis Cluster deployments where container-internal network addresses differ from host-routable endpoints.
+- **WHY:** Without announce-ip and announce-port configuration, each Dockerized Redis Cluster node advertises its private internal Docker container address to peer nodes, which is unroutable and unreachable from cluster nodes on other hosts.
+- **PROOF:** redis/redis#2527 ("Redis cluster should support announce-ip & announce-port"): cross-host Dockerized Redis Cluster nodes advertise internal Docker IP addresses unreachable from other hosts. ([source](https://github.com/redis/redis/issues/2527))
+
+### `DB-211` — module_abi_arm64_crash (`PRIMARY`)
+- **DON'T:** DO NOT upgrade to Redis 8.6.3 with redisearch.so enabled on ARM64 hosts without verifying CPU instruction compatibility of the loaded module.
+- **WHEN:** Starting Redis 8.6.3 on 64-bit ARM (ARM CNTVCT @ 54 ticks/us) with /usr/local/lib/redis/modules/redisearch.so loaded at boot.
+- **WHY:** During module initialization, TracingRedisModule_Init invokes tracing_redismodule::try_init and tracing_core::callsite::register_dispatch, executing an invalid/illegal instruction (invalidFunctionWasCalled) that raises signal 4 (SIGILL, si_code 1) and aborts startup.
+- **PROOF:** redis/redis#15175 ("[CRASH] redis 8.6.3 fails to start"): ARM64 startup crashes with signal 4 (si_code 1) at TracingRedisModule_Init -> tracing_redismodule::try_init -> tracing_core::callsite::register_dispatch in redisearch.so. ([source](https://github.com/redis/redis/issues/15175))
+
+### `DB-212` — platform_rosetta_crash (`PRIMARY`)
+- **DON'T:** DO NOT run x86_64 Redis 6.0.9 binaries under Rosetta 2 translation on Apple Silicon M1 machines.
+- **WHEN:** Starting an x86_64-compiled redis-server 6.0.9 binary (Darwin 20.1.0 x86_64) as a non-root user on Apple Silicon M1.
+- **WHY:** During initial Lua subsystem execution (luaD_call), freeing memory via tiny_free_no_lock enters _platform_memset$VARIANT$Rosetta and accesses an invalid memory address (0x306018000), crashing immediately at startup with SIGSEGV (signal 11, si_code 2).
+- **PROOF:** redis/redis#8062: Redis 6.0.9 Darwin x86_64 binary crashed at uptime 0s with signal 11 (si_code 2) accessing 0x306018000 in _platform_memset$VARIANT$Rosetta via tiny_free_no_lock <- luaD_call. ([source](https://github.com/redis/redis/issues/8062))
+
+### `DB-213` — connection_auth_handshake (`PRIMARY`)
+- **DON'T:** DO NOT pass a single password token to HELLO AUTH or assume HELLO can substitute for CLIENT SETINFO in one connect command.
+- **WHEN:** Establishing authenticated Redis 7.2+ RESP3 connections while declaring client library/name metadata or starting a MULTI pipeline.
+- **WHY:** Unlike standalone AUTH, HELLO strictly requires both username and password arguments (passing only one raises ERR Syntax error in HELLO option 'AUTH'), and HELLO does not support CLIENT SETINFO while MULTI requires prior auth—forcing at least 3 separate connect commands.
+- **PROOF:** redis/redis#12598: `hello 3 AUTH human` fails with `(error) ERR Syntax error in HELLO option 'AUTH'`, and Redis 7.2 `HELLO` omits `CLIENT SETINFO`, requiring at least 3 handshake commands. ([source](https://github.com/redis/redis/issues/12598))
+
+### `DB-214` — streams_consumer_trimming (`PRIMARY`)
+- **DON'T:** DO NOT rely on plain XTRIM to prune Redis Streams when multiple consumer groups require guaranteed delivery before message deletion.
+- **WHEN:** Operating Redis Streams with multiple consumer groups where unacknowledged entries must persist while stream memory stays bounded.
+- **WHY:** XTRIM has no built-in mode to delete only entries acknowledged by all consumer groups; naive count-based trimming risks deleting entries still unacknowledged by lagging groups, while skipping trimming lets the stream grow unbounded unless custom Lua logic checks group state.
+- **PROOF:** redis/redis#5774 ("Feature Request: XTRIM option that deletes all messages already acknowledged by all groups"): operators must write custom Lua scripts to avoid unbounded stream growth or premature deletion of unacknowledged messages. ([source](https://github.com/redis/redis/issues/5774))
+
+### `DB-215` — streams_retention_replay (`PRIMARY`)
+- **DON'T:** DO NOT use XADD MAXLEN alone to guarantee a time-based replay window back to a prior database backup snapshot.
+- **WHEN:** Using Redis Streams with XREAD to replay post-backup events into freshly restored environments under variable daily ingestion rates.
+- **WHY:** Because XADD MAXLEN enforces only an entry-count cap and lacks native MAXAGE/MINVAL timestamp pruning, high-traffic days saturate the count limit quickly and evict entries newer than the backup snapshot, silently breaking backup-to-live replay completeness.
+- **PROOF:** redis/redis#4450 ("Streams feature request: MAXAGE optional argument for XADD"): count-only MAXLEN fails to guarantee retention back to the last backup image across variable daily message volumes. ([source](https://github.com/redis/redis/issues/4450))
+
+### `DB-216` — hash_field_expiration (`PRIMARY`)
+- **DON'T:** NEVER invoke EXPIRE key field <seconds> expecting per-field TTL eviction inside a Redis Hash object.
+- **WHEN:** Storing per-item expiring values inside a single Redis Hash key using HSET key field value alongside EXPIRE.
+- **WHY:** Redis EXPIRE operates exclusively on top-level keys (`EXPIRE key seconds`) rather than hash field arguments; passing a field name fails command syntax, and setting EXPIRE on the hash key evicts the entire hash container instead of individual fields.
+- **PROOF:** redis/redis#1042 ("Allow to set an expiration on hash field"): EXPIRE only accepts and applies an expiration time to the top-level key object, not individual hash fields. ([source](https://github.com/redis/redis/issues/1042))
+
+### `DB-217` — lua_script_cache_management (`PRIMARY`)
+- **DON'T:** DO NOT deploy versioned Lua scripts into Redis without persisting every loaded SHA1 digest externally.
+- **WHEN:** Upgrading or rotating Lua scripts in a long-lived Redis instance where obsolete scripts must later be audited or purged.
+- **WHY:** Redis only exposes SCRIPT EXISTS <sha1> for caller-provided hashes and provides no SCRIPT LIST or SCRIPT GET command to enumerate cached SHA1 digests or inspect their script bodies, leaving unrecorded old scripts undiscoverable for selective removal.
+- **PROOF:** redis/redis#3846 ("SCRIPT LIST command desirable"): without knowing a script's SHA1 ahead of time, there is no command to list cached SHA1 digests or retrieve loaded script bodies for targeted deletion. ([source](https://github.com/redis/redis/issues/3846))
+
+### `DB-218` — sorted_set_scheduling_queues (`PRIMARY`)
+- **DON'T:** DO NOT build a Redis Sorted Set delayed-job queue expecting blocking pop semantics comparable to BLPOP on Lists.
+- **WHEN:** Implementing Unix-timestamp scheduling queues with ZADD and a ZRANGEBYSCORE + ZREMRANGEBYRANK Lua script when queues may be empty or hold only future-due scores.
+- **WHY:** Redis Sorted Sets lack a blocking score-threshold pop command (zwatch), so whenever no element has score <= current_time, workers cannot block server-side and must fall back to client-side sleep() polling loops that either add scheduling latency or waste round trips.
+- **PROOF:** redis/redis#2801 ("request for a command to turn sorted sets into scheduling queues with blocking pop support"): ZRANGEBYSCORE + ZREMRANGEBYRANK Lua pops force clients into sleep() polling loops when empty or waiting for future scores. ([source](https://github.com/redis/redis/issues/2801))
+
+### `DB-219` — lua_script_transactions (`PRIMARY`)
+- **DON'T:** NEVER execute Lua scripts via EVALSHA inside a MULTI transaction block.
+- **WHEN:** Running atomic multi-command transactions in Redis using MULTI/EXEC with cached Lua scripts.
+- **WHY:** Because traditional Redis Lua scripts are ephemeral client extensions rather than persistent, replicated server state, they can disappear by contract and cause EVALSHA inside MULTI to fail when the script is missing.
+- **PROOF:** redis/redis#8693 explicitly states that 'Using EVALSHA inside MULTI is inherently risky' because Lua scripts are 'Not managed by Redis' and 'By contract, may disappear and need to be re-loaded by the client'. ([source](https://github.com/redis/redis/issues/8693))
+
+### `DB-220` — lua_script_parameterization (`PRIMARY`)
+- **DON'T:** NEVER interpolate dynamic keys or argument values into Lua script strings on the client before calling EVAL.
+- **WHEN:** Invoking parameterized Redis Lua logic from application clients where key names or runtime inputs vary per request.
+- **WHY:** Rendering script text on the client instead of passing parameters through KEYS and ARGV creates distinct script bodies per request, forcing inefficient repeated EVAL calls or fragile EVALSHA/EVAL fallback logic instead of reusable server-side parameterization.
+- **PROOF:** redis/redis#8693 notes that 'EVAL inadvertently promotes the wrong pattern of rendering scripts on the client side instead of using KEYS and ARGV' and forces clients into inefficient EVAL-only execution or complex EVALSHA fallback logic. ([source](https://github.com/redis/redis/issues/8693))
+
+### `DB-221` — lua_script_persistence (`PRIMARY`)
+- **DON'T:** DO NOT treat EVAL-loaded Lua scripts as durable, replicated stored procedures that clients never need to reload.
+- **WHEN:** Extending Redis with server-side application logic via traditional Lua scripts instead of persistent Redis Functions.
+- **WHY:** Traditional Redis Lua scripts are treated as client-side code rather than server-managed state, so by contract they are neither guaranteed persistent nor replicated and may vanish, breaking callers that omit EVALSHA-to-EVAL reload fallback.
+- **PROOF:** redis/redis#8693 contrasts Lua scripts with Redis Functions, documenting that Lua scripts are 'Not managed by Redis', 'By contract, may disappear and need to be re-loaded by the client', and 'cannot be considered a way to extend Redis, like stored procedures'. ([source](https://github.com/redis/redis/issues/8693))
+
+### `DB-222` — lua_script_observability (`PRIMARY`)
+- **DON'T:** DO NOT rely on EVALSHA digests alone to identify and trace Redis Lua script executions during live MONITOR debugging.
+- **WHEN:** Inspecting live command traffic with Redis MONITOR to diagnose production script behavior or performance issues.
+- **WHY:** EVALSHA transmits and exposes opaque SHA hashes rather than named procedures, producing meaningless hashes in MONITOR sessions that prevent operators from readily identifying which server-side logic is executing.
+- **PROOF:** redis/redis#8693 documents that with EVAL/EVALSHA, 'Meaningless SHAs are harder to identify and debug, e.g. in a MONITOR session'. ([source](https://github.com/redis/redis/issues/8693))
+
+### `DB-223` — managed_postgres_role_bootstrapping (`PRIMARY`)
+- **DON'T:** NEVER run stock Supabase init-db or migration scripts unmodified against an AWS RDS PostgreSQL instance.
+- **WHEN:** Self-hosting Supabase middleware decoupled onto AWS RDS PostgreSQL (e.g., RDS Postgres 15.2) using the default RDS postgres primary user.
+- **WHY:** AWS RDS restricts the default postgres master role from holding SUPERUSER or REPLICATION privileges, so init scripts executing ALTER USER supabase_admin WITH SUPERUSER CREATEDB CREATEROLE REPLICATION BYPASSRLS fail with "ERROR: must be superuser to alter superuser roles or change superuser attribute", and extensions like pgjwt cannot install via normal superuser paths and require AWS Trusted Language Extensions.
+- **PROOF:** supabase/postgres#657 (AWS RDS PostgreSQL 15.2 init-db failure during Helicone docker-compose setup) ([source](https://github.com/supabase/postgres/issues/657))
+
+### `DB-224` — container_init_socket_authentication (`PRIMARY`)
+- **DON'T:** NEVER override POSTGRES_USER to a non-postgres username when launching the supabase/postgres Docker image.
+- **WHEN:** Starting a fresh supabase/postgres container with -e POSTGRES_USER=<custom> and -e POSTGRES_DB=<custom> during container initialization.
+- **WHY:** Container bootstrap scripts run as the OS user postgres and connect over the local Unix socket /var/run/postgresql/.s.PGSQL.5432, where pg_hba.conf line 83 enforces "local all all peer". Because the requested database user does not match the authenticated OS user postgres, Postgres rejects the connection with FATAL: Peer authentication failed and the container exits with status 2.
+- **PROOF:** supabase/postgres#679 (FATAL: Peer authentication failed for user "custom", exit status 2) ([source](https://github.com/supabase/postgres/issues/679))
+
+### `DB-227` — extension_key_script_boot_failure (`PRIMARY`)
+- **DON'T:** NEVER boot supabase/postgres:15.8.1.039 or 17.0.1.035-orioledb with a custom config_file unless pgsodium_getkey exists or vault.getkey_script is overridden.
+- **WHEN:** Starting supabase/postgres:15.8.1.039 or 17.0.1.035-orioledb against an existing data directory via postgres -c config_file=/etc/postgresql/postgresql.conf.
+- **WHY:** During server startup, pgsodium loads its primary server secret key and immediately checks for /usr/share/postgresql/extension/pgsodium_getkey. When that script is absent from the image or unconfigured via vault.getkey_script, PostgreSQL aborts startup with FATAL: The getkey script "/usr/share/postgresql/extension/pgsodium_getkey" does not exist.
+- **PROOF:** supabase/postgres#1445 (FATAL pgsodium_getkey missing on 15.8.1.039 and 17.0.1.035-orioledb while 15.8.1.034 booted) ([source](https://github.com/supabase/postgres/issues/1445))
+
+### `DB-230` — tls_certificate_hostname_validation (`PRIMARY`)
+- **DON'T:** NEVER provision PostgreSQL SSL root certificates that identify the server solely via the legacy Common Name (CN) field without SANs.
+- **WHEN:** Connecting modern Go (golang 1.6+) PostgreSQL clients over TLS/SSL to hosted Postgres instances.
+- **WHY:** The Common Name field was deprecated in RFC 2818 in favor of Subject Alternative Names; modern Go TLS stacks reject certificates that rely exclusively on the legacy CN field, causing SSL handshakes to fail for Go database drivers.
+- **PROOF:** supabase/postgres#73 (Golang 1.6+ SSL connection failures against Supabase Postgres root cert relying on RFC 2818-deprecated CN) ([source](https://github.com/supabase/postgres/issues/73))
+
+### `DB-231` — dev_prod_collation_parity (`PRIMARY`)
+- **DON'T:** NEVER assume CREATE COLLATION with provider = icu will succeed in hosted Supabase production merely because local supabase start tests pass.
+- **WHEN:** Developing and testing PostgreSQL migrations locally via supabase start on macOS/Docker and deploying them to hosted Supabase instances.
+- **WHY:** The local development Postgres build enables ICU support while hosted production Postgres was built with ICU disabled, so deterministic=false ICU collations such as "CREATE COLLATION test_icu (provider = icu, locale = 'und-u-ks-level2', deterministic = false)" pass local test suites and fail on production deployment.
+- **PROOF:** supabase/postgres#489 (CREATE COLLATION provider = icu succeeds locally and errors in hosted production) ([source](https://github.com/supabase/postgres/issues/489))
+
+### `DB-234` — timezone_build_verification (`PRIMARY`)
+- **DON'T:** NEVER verify a containerized Postgres server's active timezone rules by querying pg_timezone_names or inspecting OS /usr/share/zoneinfo and apk list -I tzdata.
+- **WHEN:** Auditing timezone currency inside Nix-built/Alpine-packaged Postgres images such as public.ecr.aws/supabase/postgres:17.6.1.136-17.6.1.173.
+- **WHY:** pg_timezone_names is a view over the compiled --with-system-tzdata directory (Nix tzdata-2025b) and therefore cannot expose its own staleness, whereas apk list -I tzdata and /usr/share/zoneinfo report Alpine's newer tzdata-2026d that Postgres ignores; only inspecting pg_config --configure reveals the compiled Nix tzdata path.
+- **PROOF:** supabase/postgres#2465 (pg_config --configure shows tzdata-2025b while apk list -I tzdata reports tzdata-2026d-r0 in 17.6.1.173) ([source](https://github.com/supabase/postgres/issues/2465))
+
+### `DB-236` — cross_arch_build_parity (`PRIMARY`)
+- **DON'T:** DO NOT rely on local supabase start CLI-bundled images or aarch64 builds to rule out PL/pgSQL SET LOCAL ROLE backend segfaults on x86_64 production images
+- **WHEN:** Validating privilege-denial handling or PL/pgSQL exception paths in local CI before deploying SQL migrations or functions to a self-hosted x86_64 supabase/postgres production container.
+- **WHY:** Build- and architecture-specific differences between the CLI-bundled CI image, aarch64 builds, and x86_64 `.postgres-wrapped` binaries mask backend NULL-dereference faults in subtransaction/exception contexts, letting a query that cleanly raises 42501 in CI crash the production postmaster.
+- **PROOF:** supabase/postgres#2279: The exact `DO` block with `SET LOCAL ROLE` + denied `SECURITY DEFINER` call returned a clean `42501` on the CLI-bundled base image (`supabase start` CI) and on `17.6.1.063` (aarch64), while deterministically segfaulting in `17.6.1.109` (x86_64). ([source](https://github.com/supabase/postgres/issues/2279))
+
+### `DB-237` — postgis_extension_schema_conflict (`PRIMARY`)
+- **DON'T:** NEVER plan to enable both postgis_topology and postgis_tiger_geocoder within the same Supabase Postgres database instance
+- **WHEN:** Provisioning spatial extensions on supabase/postgres (15.1.1.79 Debian or 15.6.1.96-nix-staged) where an application requires both topology modeling and TIGER geocoding in one database.
+- **WHY:** Each dependent extension requires the base `postgis` extension to be installed in its own dedicated schema (`topology` for `postgis_topology` and `tiger` for `postgis_tiger_geocoder`); because `postgis` cannot simultaneously reside in two different schemas in one database, enabling both extensions creates an unresolvable schema conflict.
+- **PROOF:** supabase/postgres#1060: Confirmed on both Debian-packaged `15.1.1.79` and `15.6.1.96-nix-staged` that `postgis_topology` and `postgis_tiger_geocoder` cannot coexist in the same Supabase instance due to schema conflicts. ([source](https://github.com/supabase/postgres/issues/1060))
+
+### `DB-238` — postgis_dependent_extension_schema (`PRIMARY`)
+- **DON'T:** DO NOT install base postgis into a mismatched schema if you intend to enable postgis_topology or postgis_tiger_geocoder in that Supabase Postgres instance
+- **WHEN:** Initializing extensions on supabase/postgres (15.1.1.79 or 15.6.1.96-nix-staged) before enabling `postgis_topology` or `postgis_tiger_geocoder`.
+- **WHY:** Unlike standard installations where `postgis` lives in `public` or `extensions`, these dependent extensions fail to resolve or install unless `postgis` was explicitly installed into the matching `topology` or `tiger` schema beforehand.
+- **PROOF:** supabase/postgres#1060: Testing on 15.1.1.79 and 15.6.1.96-nix-staged established that `postgis_topology` only installs and works when `postgis` is in the `topology` schema, and `postgis_tiger_geocoder` only works when `postgis` is in the `tiger` schema. ([source](https://github.com/supabase/postgres/issues/1060))
+
+### `DB-239` — container_pgdata_override (`PRIMARY`)
+- **DON'T:** DO NOT override PGDATA via Docker environment variables to relocate the data directory or avoid mount-point root subdirectories in supabase/postgres containers
+- **WHEN:** Deploying `supabase/postgres` Docker images (observed on `17.4.1.036` and across versions) with `-e PGDATA=/custom/path` or a `/pgdata` subdirectory under `/var/lib/postgresql/data`, expecting upstream `postgres:latest` behavior.
+- **WHY:** The `supabase/postgres` container entrypoint ignores user-supplied `PGDATA` environment overrides and hardcodes `/var/lib/postgresql/data` as the data directory, causing immediate `FATAL` initialization/startup failures whenever the cluster is expected at another path or nested subdirectory.
+- **PROOF:** supabase/postgres#1611: Running `supabase/postgres:17.4.1.036` with `-e PGDATA=/data` fails with `FATAL: data directory "/var/lib/postgresql/data" does not exist`, and `-e PGDATA=/var/lib/postgresql/data/pgdata` fails with `FATAL: "/var/lib/postgresql/data" is not a valid data directory`. ([source](https://github.com/supabase/postgres/issues/1611))

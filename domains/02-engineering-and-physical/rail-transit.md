@@ -1,9 +1,9 @@
-# Railways, Signaling & Freight (`65` constraints)
+# Railways, Signaling & Freight (`101` constraints)
 
 > Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (77)
 
 ### `RAIL-037` — shoving_movement_point_protection (`PRIMARY`)
 - **DON'T:** NEVER execute a shoving movement in yard or wye trackage without a crew member positioned on or at the leading end of the movement.
@@ -179,6 +179,156 @@
 - **WHY:** FELA abolishes contributory negligence as an absolute bar and limits damage reduction strictly to the proportion of negligence personally attributable to the plaintiff; conflating a co-worker's negligence with the plaintiff's own fault corrupts the apportionment ratio and triggers appellate reversal and remand.
 - **PROOF:** Donald J. Ennis v. Seaboard Coast Line Railroad Co., 451 F.2d 568 (5th Cir. Nov. 30, 1971): district court found plaintiff and his co-worker both failed to observe the terra cotta pipe; Fifth Circuit reversed and remanded because the trial court may have improperly allocated chargeable negligence between plaintiff and railroad under 45 U.S.C. Sec. 51 et seq. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `RAIL-077` — locomotive_tender_stability (`PRIMARY`)
+- **DON'T:** NEVER operate an uncoupled locomotive and tender backward over uneven track without tank splashers and front-truck side bearings.
+- **WHEN:** Running a water-carrying tender in reverse, unattached to trailing cars, over rough track with decayed ties and loose dirt subgrade.
+- **WHY:** Without internal tank splashers (baffles) to damp fluid motion and front-truck side bearings to limit roll, lateral water sloshing couples with rough-track excitation to make the tender rock and sway violently until it derails and crushes the cab crew.
+- **PROOF:** Kane v. Missouri Pacific Railway Co. (Supreme Court of Missouri, 1913-06-02): brakeman permanently crippled when unattached engine and tender running backwards derailed due to missing front-truck side bearings, absent tank splashers, and rough track with decayed ties. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-078` — track_maintenance_speed_limits (`PRIMARY`)
+- **DON'T:** NEVER allow delayed passenger trains to run at high speed to make up time over battered rails, rotten cross-ties, and deficient ballast.
+- **WHEN:** Operating a behind-schedule passenger train on a corridor with worn rail heads, decayed timber ties, and insufficient ballast volume or quality.
+- **WHY:** High-speed dynamic wheel-rail forces overwhelm the degraded lateral and vertical restraint of rotten ties and inadequate ballast, causing the battered rail structure to yield or shift beneath the coaches and throw the train from the track.
+- **PROOF:** Southern Kansas Railway Co. v. Walsh (Supreme Court of Kansas, 1891-01-15): late passenger train running at high speed between Moline and Independence derailed over battered rails, rotten cross-ties, and deficient ballast, inflicting severe head, rib, clavicle, and lung injuries ($5,246 verdict). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-079` — rolling_stock_gauge_compatibility (`PRIMARY`)
+- **DON'T:** NEVER mount a heavily loaded broad-gauge car body onto 3-foot narrow-gauge trucks for mixed-consist line-haul operation.
+- **WHEN:** Marshalling freight consists on a 3-foot narrow-gauge railroad using converted broad-gauge rolling stock placed behind the locomotive.
+- **WHY:** The wide, heavily loaded car body raises the center of gravity far above what a 3-foot wheelset stance can stabilize and prevents the car from adjusting naturally to curves and track irregularities, causing top-heavy overturning and derailment.
+- **PROOF:** Minnier v. Sedalia, Warsaw & Southwestern Railway Co. (Supreme Court of Missouri, 1902-02-19): heavily loaded broad-gauge car mounted on 3-foot narrow-gauge trucks derailed, broke through a bridge/trestle, and pulled the locomotive over, killing the engineer ($5,000 judgment). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-080` — consist_braking_bridge_safety (`PRIMARY`)
+- **DON'T:** DO NOT dispatch top-heavy or compromised consists over routes with bridges and trestles without a full complement of competent brakemen.
+- **WHEN:** Operating a mixed freight and passenger train requiring manual or crew-assisted braking across track segments approaching bridges or trestles.
+- **WHY:** An insufficient or inexperienced braking crew cannot arrest a derailing car before momentum carries it onto a bridge or trestle, where the derailed, top-heavy car punches through the deck and drags coupled locomotives and cars off the structure.
+- **PROOF:** Minnier v. Sedalia, Warsaw & Southwestern Railway Co. (Supreme Court of Missouri, 1902-02-19): because of insufficient and incompetent brakemen, a derailed top-heavy car could not be stopped before reaching a trestle/bridge, breaking through and dragging the locomotive to the engineer's death. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-081` — steep_grade_train_braking (`PRIMARY`)
+- **DON'T:** NEVER haul heavy freight loads down steep grades using cars that lack continuous engineer-controlled brakes and rely solely on hand brakes.
+- **WHEN:** Descending steep mountain or logging grades with heavy loaded cars where braking authority is split between the locomotive and manual car-top brakemen.
+- **WHY:** If train speed accelerates beyond manual hand-brake capacity early in the descent, brakemen and firemen can jump to save themselves, stripping the consist of all trailing braking power and leaving the engineer trapped on a runaway locomotive.
+- **PROOF:** Craig v. Lumber Co. (Supreme Court of North Carolina, 1923-06-08): log-loaded cars had no engineer-controlled brakes; within 200 yards on a steep grade the train ran away, both brakemen and fireman jumped, and the engine overturned, crushing engineer George Craig to death. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-082` — wheel_rail_adhesion_sanding (`PRIMARY`)
+- **DON'T:** DO NOT rely on gravity-fed locomotive sand domes as a primary speed-check fallback on steep grades without guaranteed unobstructed delivery.
+- **WHEN:** Checking runaway acceleration on steep descending grades by actuating manual sand levers from a locomotive sand dome.
+- **WHY:** Even when the dome holds ample sand, flow through the delivery pipes can stall mid-descent, causing sudden loss of wheel-rail friction so the locomotive accelerates uncontrollably until jumping the rails.
+- **PROOF:** Craig v. Lumber Co. (Supreme Court of North Carolina, 1923-06-08): despite plenty of sand in the dome, sand delivery stopped after 11 rails while engineer Craig worked the lever; the runaway engine traveled 27 more rails before jumping the track and overturning. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-083` — mainline_switch_protection (`PRIMARY`)
+- **DON'T:** NEVER leave a main-line yard turnout switch unlocked and unattended while relying solely on a passive switch target to warn approaching trains.
+- **WHEN:** Operating passenger trains at line speed approaching a yard turnout switch roughly half a mile outside a terminal without a switch tender or interlocking warning.
+- **WHY:** An open, unlocked facing-point switch breaks main-line rail continuity, and at passenger approach speeds an engineer cannot discern a misaligned target in time to bring the train to a halt within remaining sight distance, forcing a high-energy turnout derailment.
+- **PROOF:** Basham v. Chicago Great Western Railway Co. (Supreme Court of Iowa, 1915-11-26): main-line yard switch 0.5 miles from Oelwein left unlocked and open with only a target warning; 22-year veteran engineer Spellman could not stop in time and died when the passenger engine derailed and overturned. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-084` — shoving_moves_clearance (`PRIMARY`)
+- **DON'T:** NEVER shove railcars ahead of an engine around a blind curve into tight-clearance buildings or adjacent tracks with a worker riding the lead car.
+- **WHEN:** Performing night switching moves pushing a cut of cars around a curved lead into an industrial plant alongside occupied adjacent tracks.
+- **WHY:** The curve and leading cars block the locomotive engineer's forward sightline completely, so any track obstruction or misalignment derails the front car without warning and pins the point-protecting crewman between the derailed car and equipment on the adjacent track.
+- **PROOF:** Grande v. Erie Railroad (Ohio Court of Appeals, 1959-12-22): during an 8:45 PM blind shoving move into Youngstown Sheet and Tube's hot bed building, the lead car derailed and pinned the point-protecting groundman against an adjacent-track car ($125,000 jury verdict). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-085` — turnout_frog_curve_geometry (`PRIMARY`)
+- **DON'T:** NEVER operate trains across a defective turnout frog positioned near tight-radius reverse curves with insufficient outer-rail superelevation.
+- **WHEN:** Routing trains through a yard or industrial turnout containing a worn or defective frog coupled with short-radius reverse curvature.
+- **WHY:** Insufficient outer-rail superelevation on tight reverse curves drives heavy wheel-flange lateral thrust against the defective frog point, allowing the flange to mount and run across the frog point and drop the wheels onto the ties immediately beyond it.
+- **PROOF:** Jones v. Willcox (Supreme Court of South Carolina, 1908-02-10): logging train derailed killing engineer James A. Jones; post-wreck inspection found flange-like marks across the frog point and wheel marks on cross-ties immediately beyond the frog ($7,500 judgment). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-086` — subgrade_drainage_bearing (`PRIMARY`)
+- **DON'T:** DO NOT run trains over soft, boggy trackbeds where saturated soil pumps mud and standing water onto cross-ties under axle load.
+- **WHEN:** Operating rolling stock over poorly drained roadbed sections during wet conditions where ballast and soil containment have failed.
+- **WHY:** Fluidized, saturated subgrade loses bearing stiffness and yields unevenly beneath dynamic axle loads, pumping mud onto the ties and creating localized cross-level dips and gauge instability that throw cars off the rails.
+- **PROOF:** Jones v. Willcox (Supreme Court of South Carolina, 1908-02-10): witness arriving 20-30 minutes after fatal derailment observed mud and water slushing up onto the cross-ties precisely where wheel marks left the rails. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-087` — track_gauge_spreading_consist (`PRIMARY`)
+- **DON'T:** NEVER assume straight, level track and slow 12 mph speeds prevent gauge-spreading derailments when cross-ties are unsound and loaded box cars trail empty flat cars.
+- **WHEN:** Operating a mixed freight train at low speed (12 mph) on straight, level track in dry weather with front empty flat cars followed by rear loaded box cars over decayed ties.
+- **WHY:** Unsound cross-ties fail to hold spike and rail-base lateral restraint even under modest buff/draft forces from heavy trailing box cars pushing lighter empty flat cars, allowing the gauge to widen and overturn the cars.
+- **PROOF:** Duncan v. St. Louis, Iron Mountain & Southern Railway Co. (Supreme Court of Louisiana, 1899-06-12): at 12 mph in fine weather on straight, level track, insufficient sound ties let rails spread under 15-16 cars (front empty flat cars, rear loaded box cars), killing brakeman James Duncan. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-088` — carrier_liability_onboard_contractors (`PRIMARY`)
+- **DON'T:** DO NOT assume onboard third-party contractor staff are owed passenger-level highest care, nor rely on private contract clauses to immunize negligence.
+- **WHEN:** Litigating derailment injury or death claims involving third-party onboard workers (such as express messengers) operating under carrier-contractor immunity agreements.
+- **WHY:** Courts hold that third-party workers performing transportation-related duties stand in a relation analogous to railway employees (owed ordinary employee care rather than highest passenger care under Railway Co. v. Voight), while state statutes voiding liability-immunity contracts still leave ordinary negligence claims enforceable.
+- **PROOF:** Chicago & N. W. Ry. Co. v. O'Brien (Eighth Circuit, 1904-09-05): express messenger killed in Iowa derailment was not owed highest passenger care despite contractual immunity clauses being voided by Iowa statute. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-089` — derailment_forensic_reconstruction (`PRIMARY`)
+- **DON'T:** NEVER treat the physical severity or condition of post-derailment wreckage alone as reliable evidence of pre-derailment train speed.
+- **WHEN:** Reconstructing train velocity at the moment of derailment in safety investigations or litigation without objective speed-recorder or witness timing data.
+- **WHY:** Post-impact car deformation and scatter depend heavily on terrain, car mass, coupling geometry, and secondary collisions, leaving no valid standard of comparison to map wreckage condition directly to pre-derailment speed.
+- **PROOF:** Chicago & N. W. Ry. Co. v. O'Brien (Eighth Circuit, 1904-09-05): appellate court held little or no evidentiary value can be attached to the condition of the wreck as proof of train speed because there is no standard of comparison. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-090` — curve_overspeed_rail_fracture (`PRIMARY`)
+- **DON'T:** NEVER exceed posted speed limits on sharp downhill curves with minimal (1-inch) superelevation, even if rail integrity appears intact.
+- **WHEN:** Operating a train descending a steep grade into a sharp curve super-elevated to only one inch.
+- **WHY:** Excess velocity on a sharply curved downgrade with low superelevation creates uncompensated outward centrifugal force that either fractures a multi-foot rail section under lateral wheel thrust or forces wheel climb, confounding post-wreck cause-versus-effect analysis.
+- **PROOF:** Southern Ry. Co. v. Roberts (Supreme Court of Alabama, 1979-12-21, 380 So. 2d 774): train exceeding speed limit derailed on a sharp downhill 1-inch super-elevated curve near Old Fort, NC alongside a 7-foot broken rail section, resulting in engineer discharge and $100,000 FELA verdict. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-091` — forensic_evidence_preservation (`PRIMARY`)
+- **DON'T:** NEVER destroy or discard a fractured rail section after internal testing following a derailment when employee or manufacturer claims remain unresolved.
+- **WHEN:** Investigating a derailment involving a broken rail (such as a 7-foot fractured rail section) where FELA injury suits or third-party manufacturer defect claims are foreseeable.
+- **WHY:** Destroying the physical rail after unilateral testing prevents independent verification of whether rail fracture was cause or effect, collapsing third-party contribution claims against the rail manufacturer and handing opposing counsel a devastating spoliation argument before the jury.
+- **PROOF:** Southern Ry. Co. v. Roberts (Supreme Court of Alabama, 1979-12-21, 380 So. 2d 774): Southern Railway destroyed the 7-foot broken rail after testing; U.S. Steel won summary judgment on Southern's third-party complaint, and Roberts won a $100,000 jury verdict after counsel highlighted the rail's destruction. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-092` — incline_haulage_runaway_arrest (`PRIMARY`)
+- **DON'T:** NEVER rely solely on an active haulage holding device (such as a barney) at an incline crest without stationary safety blocks or runaway arrestors.
+- **WHEN:** Operating railcars over steep mountain inclines or tipple slopes where cars pass over a knuckle crest above downslope crew stations.
+- **WHY:** If a loaded car detaches just over the knuckle, the holding device itself can break loose with the car, accelerating uncontrolled down the slope to demolish bottom-end tipple structures and kill receiving crew; Kentucky Statutes § 2726 subsec. 11 explicitly mandates independent safety blocks.
+- **PROOF:** Wright v. Elkhorn Consolidation Coal & Coke Co. (Ky. Ct. App., 1918-12-10): a coal car and its barney holding device broke loose at the incline knuckle, demolishing the bottom tipple and killing dumper Adam Wright; Ky. Stat. § 2726 subsec. 11 mandated safety blocks on slopes and inclined planes. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-093` — maintenance_vehicle_headway (`PRIMARY`)
+- **DON'T:** NEVER enforce a fixed-distance headway rule for maintenance-of-way hand-cars or allow trailing cars within 15–30 feet of a leading car.
+- **WHEN:** Operating multiple hand-cars in convoy during track-relaying work across changing grades, speeds, and disturbed track conditions.
+- **WHY:** Safe separation is not a fixed constant (such as 'four telegraph-poles') because stopping distance varies with speed, grade, and track condition; following within 15–30 feet eliminates braking margin when the leading car derails, causing a secondary collision among track workers.
+- **PROOF:** Atchison, Topeka & Santa Fe Railroad v. Chance (Kan. Sup. Ct., 1896-06-06): court rejected a fixed 'four telegraph-poles' hand-car spacing rule as non-universal and noted the hindmost hand-car was 15 to 30 feet behind the middle hand-car when the latter derailed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-094` — rail_joint_substructure_stability (`PRIMARY`)
+- **DON'T:** NEVER leave loose rail joints over decayed cross-ties along grade-crossing approaches where locomotive axle loads depress the joint.
+- **WHEN:** Operating main-line locomotives across street grade crossings and 300-foot approach zones bearing heavy steam or traction axle loads.
+- **WHY:** Rotten cross-ties cannot support rails firmly, allowing loose rail joints to deflect downward under passing locomotive wheels; this cyclic joint pumping induces violent side-to-side locomotive sway across the crossing approach until the engine derails.
+- **PROOF:** Jackson v. Atwood (Ind. Sup. Ct., 1923-06-29): at Division and Rowley streets in Evansville and 300 feet on each side, rotten cross-ties and loose rail joints allowed rails to go down under locomotive weight, swaying the engine side-to-side until derailment killed fireman Edward Atwood ($25,000 verdict). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-095` — rolling_stock_wheel_profile (`PRIMARY`)
+- **DON'T:** NEVER couple a railcar with narrower wheel rims than the rest of the consist, especially over newly laid track sections.
+- **WHEN:** Assembling freight consists operated over 4-foot-gauge or lightly laid iron rail lines that include newly constructed track segments.
+- **WHY:** Narrower wheel rims reduce lateral tread bearing margin on the railhead, making that specific car disproportionately prone to dropping off the rail and repeatedly derailing on newer track geometry.
+- **PROOF:** Hemphill v. . Lumber Co. (N.C. Sup. Ct., 1906-05-22): a car with narrower wheel rims than the other cars in a 4-foot-gauge lumber train repeatedly came off the track on the newer section of the road prior to the fatal derailment. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-096` — reverse_shoving_coupler_mismatch (`PRIMARY`)
+- **DON'T:** NEVER bridge mismatched car coupler heights with a crooked bent link while backing a loaded train at 8–15 mph.
+- **WHEN:** Running loaded freight or logging trains in reverse with a brakeman stationed on the exposed leading car farthest from the engine.
+- **WHY:** Coupling mismatched car heights with an improvised crooked link creates a severe risk of link fracture and car break-in-two, forcing a brakeman to ride the exposed lead car end directly above potential derailment or uncoupling hazards.
+- **PROOF:** Hemphill v. . Lumber Co. (N.C. Sup. Ct., 1906-05-22): unequal car heights required a crooked bent coupling link, forcing brakeman Hemphill to ride the front end of the backing train farthest from the engine to watch for link failure when the consist wrecked. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-097` — curve_gauge_spread_ties (`PRIMARY`)
+- **DON'T:** NEVER dispatch trains over curved track where cross-ties are too rotten to retain spikes against lateral rail spread.
+- **WHEN:** Operating steam-hauled loaded trains through curves even at 8–15 mph after prior foreman inspections identify decayed cross-ties.
+- **WHY:** Lateral wheel-flange forces on a curve push the rails outward; when rotten cross-ties cannot hold spikes, the track gauge spreads under load and derails the train—which under North Carolina precedent also triggers a legal presumption of operator negligence.
+- **PROOF:** Hemphill v. . Lumber Co. (N.C. Sup. Ct., 1906-05-22): despite prior foreman inspection confirming crossties were too rotten to hold spikes and rails, the train derailed at a curve where the track spread, triggering North Carolina's presumption of negligence for derailments. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-098` — carbody_structural_marshaling (`PRIMARY`)
+- **DON'T:** NEVER marshal wooden-underframe box-cars with defective longitudinal sill beams adjacent to occupied open flat-cars during switching.
+- **WHEN:** Switching mixed freight consists (such as 20-car trains of box-cars and flat-cars) from main lines onto spurs with crew riding flat-cars.
+- **WHY:** Longitudinal buff and draft forces during switching overload weakened front-to-rear wooden framework beams, causing sudden total carbody collapse that precipitates superstructure and cargo directly onto the coupled flat-car deck and crushes crew.
+- **PROOF:** Trice v. Southern Pacific Co. (Cal. Sup. Ct., 1916-12-18): while switching a 20-car freight train onto a spur at Thalheim, a wooden box-car with defective front-to-rear wooden framework beams collapsed completely, dumping structure and cargo onto the coupled flat-car ahead and killing brakeman Asa Philip McFarling. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-099` — ballast_rail_fatigue_bridges (`PRIMARY`)
+- **DON'T:** NEVER operate passenger coaches over unballasted track laid with undersized, work-hardened ('crystallized') worn rails and decayed bridge fastenings.
+- **WHEN:** Running common-carrier passenger service over aging timber bridges and unballasted roadbed subjected to coach axle loads.
+- **WHY:** Absence of ballast removes lateral and vertical roadbed confinement while decayed ties and unstable bridge-timber fastenings yield under load, causing brittle, worn, work-hardened light rails to fail catastrophically beneath passenger coaches.
+- **PROOF:** Graham v. Corvallis & E. R. Co. (Or. Sup. Ct., 1914-07-14): passenger injury suit arising west of Chitwood, Oregon, alleging unballasted roadbed, overly light/old/worn crystallized and hardened rails, decayed ties, and unstably fastened bridge timbers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-100` — track_geometry_sag_curves (`PRIMARY`)
+- **DON'T:** NEVER route a steep 5–6% downgrade directly into a sharp curve at the bottom of a sag before a steep opposing switchback upgrade.
+- **WHEN:** Operating loaded trains on switchback grades where engineers must carry momentum (~12 mph) through the sag curve to climb the next grade.
+- **WHY:** The opposing upgrade forces engineers to enter the sharp sag-bottom curve at high momentum instead of braking, concentrating peak centrifugal and flange-spreading lateral forces on the curved rails until the rails spread and overturn the locomotive.
+- **PROOF:** Morgan v. Rainier Beach Lumber Co. (Wash. Sup. Ct., 1909-01-05): loaded log train descended a 5–6% grade for ~600 feet into a sharp curve before a steep climb to the second switchback switch, forcing ~12 mph momentum through the curve where rails spread and overturned the locomotive, crushing the engineer's leg. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RAIL-101` — repeat_derailment_lockout (`PRIMARY`)
+- **DON'T:** NEVER continue dispatching loaded trains over a curve after repeated prior derailments there and an explicit crew defect complaint within the prior week.
+- **WHEN:** Operating locomotives and loaded cars over curved trackage with unrepaired track defects following prior engine and car derailments at the same spot.
+- **WHY:** Unremediated gauge and tie weakness at a curve that has already derailed an engine and cars worsens with every pass, guaranteeing repeat rail spread under heavy locomotive axle loads and severe crushing injuries when the locomotive overturns.
+- **PROOF:** Morgan v. Rainier Beach Lumber Co. (Wash. Sup. Ct., 1909-01-05): another engineer's locomotive had previously derailed at the same curve, a car had derailed there and elsewhere less than a week earlier, and the injured engineer had complained to the foreman under a week before the rails spread under his engine. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
 ### `RAIL-001` — air_brake_failsafe_logic (`ENCYC`)
 - **DON'T:** NEVER design or configure a railway air brake system so that positive air-line pressure is required to apply the brakes rather than to release them.
 - **WHEN:** Multi-car railway rolling stock operating with compressed-air continuous braking.
@@ -317,7 +467,73 @@
 - **WHY:** Without adequate manual hand brakes tied down, unbraked rolling stock rolls onto the active main line, resulting in derailment or collision with another train.
 - **PROOF:** Runaway train wrecks from unattended rolling stock rolling onto main lines ([source](https://en.wikipedia.org/wiki/Runaway_train))
 
-## Tier A — Empirical Failure Modes & Postmortems (10)
+## Tier A — Empirical Failure Modes & Postmortems (21)
+
+### `RAIL-066` — broken_rail_derailment_prevention (`PRIMARY`)
+- **DON'T:** NEVER rely on reactive train deceleration after rail-break initiation to prevent derailments on heavy-haul lines.
+- **WHEN:** When operating heavy-haul freight trains over track sections containing cracks, large defects, or defective welds.
+- **WHY:** Many rail breaks fracture directly as a heavy-haul train passes over a pre-existing crack, large defect, or defective weld, leaving insufficient distance and time for the train to slow down before derailing; mitigation requires pre-passage risk prediction and live monitoring such as ultrasonic broken rail detection.
+- **PROOF:** Rail break and derailment prediction using Probabilistic Graphical Modelling (South African Iron Ore line study) ([source](http://arxiv.org/abs/2208.11940v1))
+
+### `RAIL-067` — rail_track_perception_evaluation (`PRIMARY`)
+- **DON'T:** NEVER evaluate automated rail track perception solely with instance-coupled, pixel-threshold line detection metrics.
+- **WHEN:** When benchmarking vision-based rail track detection models for automated train operation across real-world scenarios.
+- **WHY:** Conventional line detection metrics entangle geometric track localization accuracy with instance-level grouping and fail to normalize error against physical track scale; segment-based metrics like LineAP are needed to decouple geometric accuracy from grouping using a track-width-based distance threshold approximating a fixed real-world distance.
+- **PROOF:** Railway Artificial Intelligence Learning Benchmark (RAIL-BENCH): A Benchmark Suite for Perception in the Railway Domain (LineAP metric) ([source](http://arxiv.org/abs/2604.22507v2))
+
+### `RAIL-068` — workshop_permit_safety_governance (`PRIMARY`)
+- **DON'T:** NEVER manage hazardous Permit-to-Work (PTW) authorizations and incident tracking via fragmented manual paper workflows in large railway workshops.
+- **WHEN:** When governing rolling-stock maintenance across high-headcount railway workshops with frequent mechanical hazards.
+- **WHY:** Fragmented manual workflows delay hazardous-work permit approvals (~35% slower than digitized IS 17893:2022 PTW workflows), degrade incident reporting response times (~40% slower), and leave incomplete documentation and workforce validation gaps amid high rates of lacerations (28.7%) and abrasions (21%).
+- **PROOF:** Integrated Digital Management System for Railway Workshops (Indian Railway workshops safety evaluation: 28.7% lacerations, 21% abrasions, IS 17893:2022) ([source](http://arxiv.org/abs/2605.00840v1))
+
+### `RAIL-069` — double_track_breakage_current_sensing (`PRIMARY`)
+- **DON'T:** DO NOT attempt to isolate broken rails on double-track sections without measuring all eight rail currents across both emitting and receiving ends.
+- **WHEN:** When electronically verifying double-track integrity before railway traffic starts and discriminating which track and rail failed.
+- **WHY:** Breakage detection and discrimination between tracks and between internal, external, or dual-rail fractures depend on evaluating current imbalances across all eight end-node currents (one per rail at emitting and receiving ends); omitting any boundary current eliminates the differential signature needed to localize the damaged rail.
+- **PROOF:** Advanced monitoring of rail breakage in double-track railway lines by means of PCA techniques (eight-current emitting/receiving node architecture) ([source](http://arxiv.org/abs/2402.02613v1))
+
+### `RAIL-070` — pca_rail_break_zone_localization (`PRIMARY`)
+- **DON'T:** NEVER rely on single-fault PCA third-phase zone localization when multiple concurrent rail breakages occur in a track section.
+- **WHEN:** When running three-phase PCA current-imbalance classifiers across an 8 km double-track monitoring section with more than one active break.
+- **WHY:** The PCA localization pipeline only identifies breakage presence and damaged track/rail in phases one and two; its third phase, which estimates the most likely longitudinal zone along the section, is strictly valid only if there is a single breakage and loses spatial validity under simultaneous breaks.
+- **PROOF:** Advanced monitoring of rail breakage in double-track railway lines by means of PCA techniques (three-phase single-breakage zone constraint) ([source](http://arxiv.org/abs/2402.02613v1))
+
+### `RAIL-071` — pca_rail_break_training_coverage (`PRIMARY`)
+- **DON'T:** DO NOT deploy PCA-based rail-breakage zone classifiers trained solely on sparse opportunistic live-track fault recordings.
+- **WHEN:** When formulating rail-breakage localization along double-track sections as a supervised Principal Component Analysis classification problem.
+- **WHY:** PCA classification requires a substantial number of labeled current measurements for every breakage pattern and localization zone; because real-world broken-rail fault samples are scarce across all patterns, classifiers fail to generalize without controlled multi-zone hardware-simulator measurements (e.g., an 8 km double-track simulator).
+- **PROOF:** Advanced monitoring of rail breakage in double-track railway lines by means of PCA techniques (8 km double-track hardware simulator validation) ([source](http://arxiv.org/abs/2402.02613v1))
+
+### `RAIL-072` — disruption_route_switching_coordination (`PRIMARY`)
+- **DON'T:** NEVER deploy automated railway disruption rescheduling that optimizes only high-level timetables while omitting track-switching coordination.
+- **WHEN:** When dynamically rerouting trains during stochastic disruptions such as blocked tracks, blocked trains, engine failures, or speed slowdowns.
+- **WHY:** High-level timetable optimization without executable track-switching action sequences pushes switch-level conflict resolution onto human operators under disrupted conditions, increasing manual decision load and operational safety risks; planners must output conflict-free timestamped schedules paired with switching actions.
+- **PROOF:** A Temporal Planning Framework for Disruption Aware Dynamic Route Optimization in Heterogeneous Railway Systems (PDDL 2.1 temporal planning across 1,000 track points) ([source](http://arxiv.org/abs/2606.14582v2))
+
+### `RAIL-073` — heterogeneous_multi_gauge_rerouting (`PRIMARY`)
+- **DON'T:** DO NOT treat track segments as gauge-agnostic or unconstrained during dynamic rerouting in heterogeneous multi-gauge railway systems.
+- **WHEN:** When optimizing routes across networks mixing multiple track gauges, varying train speeds, stopping patterns, and shared single-track segments.
+- **WHY:** Omitting explicit infrastructure gauge-compatibility and single-track switching constraints causes route optimizers to emit physically incompatible paths or opposing-train switch conflicts under stochastic disruptions, forcing manual intervention to prevent unsafe movements.
+- **PROOF:** A Temporal Planning Framework for Disruption Aware Dynamic Route Optimization in Heterogeneous Railway Systems (200-instance, 120-train benchmark) ([source](http://arxiv.org/abs/2606.14582v2))
+
+### `RAIL-074` — node_empty_railcar_dispatch (`PRIMARY`)
+- **DON'T:** NEVER dispatch empty railcars at railway transport nodes using only raw car-location telemetry from station information systems.
+- **WHEN:** When average freight shipment sizes shrink and railcar fleets are fragmented across multiple independent operating companies.
+- **WHY:** Raw location feeds omit railcar-owner application restrictions, station operating workloads, and tight departure windows for transfer, clean-up, and industrial trains; ignoring those constraints causes suboptimal car-group assignments that increase dispatcher workload and total railcar dwell time at the node.
+- **PROOF:** Mathematical Model of Optimal Empty Rail Car Distribution at Railway Transport Nodes (OJSC Magnitogorsk Metallurgical Works, ~2,000 multi-owner railcars) ([source](http://arxiv.org/abs/1505.03109v1))
+
+### `RAIL-075` — lidar_road_to_rail_domain_adaptation (`PRIMARY`)
+- **DON'T:** DO NOT transfer automotive LiDAR 3D object detectors directly into railway perception without railway-specific domain adaptation and synthetic benchmarks.
+- **WHEN:** When developing and validating 2D/3D LiDAR object detection for automatic train operation amid scarce real-world annotated railway data.
+- **WHY:** Automotive-trained 3D detectors face a road-to-rail distribution shift while the railway sector lacks extensive real-world annotated benchmarks for validation; bridging the gap requires railway-tailored synthetic 3D datasets (such as SynDRA-BBox) paired with semi-supervised domain adaptation.
+- **PROOF:** Towards Railway Domain Adaptation for LiDAR-based 3D Detection: Road-to-Rail and Sim-to-Real via SynDRA-BBox ([source](http://arxiv.org/abs/2507.16413v1))
+
+### `RAIL-076` — network_delay_forecasting (`PRIMARY`)
+- **DON'T:** NEVER apply road-traffic forecasting formulations directly to network-scale railway delay prediction without modeling train spacing, station congestion, and heterogeneous rolling stock.
+- **WHEN:** When predicting real-time train travel times and delays relative to a theoretical circulation plan across a large rail network (e.g., >3,000 peak-hour trains over ~70-minute horizons).
+- **WHY:** Railway delays propagate across the network and are amplified by interactions between trains, train spacing, station congestion, heterogeneous rolling stock, and the network's physical limitations, unlike independent road-traffic flows.
+- **PROOF:** Transformers à Grande Vitesse (arXiv:2105.08526v2), empirical analysis of >3,000 peak-hour trains over a 70-minute average prediction horizon. ([source](http://arxiv.org/abs/2105.08526v2))
 
 ### `RAIL-024` — braking_safety_systems (`ENCYC`)
 - **DON'T:** NEVER rely on a dead man's control to prevent unattended rolling stock movement when the underlying brake system is degraded or non-functional.

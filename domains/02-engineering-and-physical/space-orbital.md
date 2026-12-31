@@ -1,4 +1,4 @@
-# Orbital Mechanics & Spacecraft (`78` constraints)
+# Orbital Mechanics & Spacecraft (`92` constraints)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
@@ -371,7 +371,7 @@
 - **WHY:** An explosion in one oxygen tank breaches its paired tank and vents all Service Module oxygen to vacuum, simultaneously killing electrical power, propulsion, and Command Module life support and forcing a mission abort.
 - **PROOF:** Apollo 13 (April 11–17, 1970), where a single oxygen tank explosion vented both Service Module oxygen tanks to space, disabling SM propulsion, electrical power, and life support and forcing Command Module shutdown. ([source](https://en.wikipedia.org/wiki/Apollo_13))
 
-## Tier A — Empirical Failure Modes & Postmortems (17)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `SPACE-051` — spacecraft_ground_handling (`PRIMARY`)
 - **DON'T:** NEVER rotate or reposition an integrated spacecraft on a factory turnover fixture without a documented pre-move fastener verification.
@@ -444,6 +444,90 @@
 - **WHEN:** During powered ascent of a multi-booster launch vehicle experiencing a growing SRB casing leak and diverging chamber pressures.
 - **WHY:** As the breach enlarges, diverging SRB chamber pressures generate axial thrust mismatch (certified only to 85 klbf steady state on Shuttle SRBs) that combines with lateral vent force to saturate TVC gimbals against their hard stops and cause uncontrollable rotation.
 - **PROOF:** Rogers Commission Report SRB chamber-pressure divergence plot and 85 klbf steady-state thrust mismatch certification limit (Challenger outboard-breach analysis) ([source](https://space.stackexchange.com/questions/44239/challenger-hypothetical-what-if-the-srb-breach-faced-outboard))
+
+### `SPACE-079` — orbital_debris_policy_modeling (`PRIMARY`)
+- **DON'T:** NEVER model LEO debris evolution or 25-year PMD policies assuming static launch allocations without endogenous orbital-shell substitution.
+- **WHEN:** When projecting multi-shell LEO debris populations under fragmentation shocks, falling launch costs, or new disposal mandates.
+- **WHY:** Commercial, civil government, and defense operators reallocate new launches across orbital shells as relative shell characteristics, launch prices, and peer congestion shift, inducing materially different debris distributions than models without behavioral substitution channels.
+- **PROOF:** An integrated debris environment assessment model (arXiv:2205.05205v1), combining 2007-2020 launch and environment data with a Particle-in-a-Box model and two-stage budgeting shell-choice model ([source](http://arxiv.org/abs/2205.05205v1))
+
+### `SPACE-080` — constellation_astronomical_interference (`PRIMARY`)
+- **DON'T:** NEVER rely on geographically remote observatory sites or LEO space-telescope placement to escape satellite constellation optical and radio interference.
+- **WHEN:** When siting optical or radio astronomy facilities, planetary defense surveys, or space-based telescopes operating in low Earth orbit.
+- **WHY:** LEO constellations have global coverage that leaves no location on Earth uncontaminated, reflecting sunlight onto optical instruments and radiating into radio observatory bands across both ground-based facilities and LEO-hosted space telescopes.
+- **PROOF:** Call to Protect the Dark and Quiet Sky from Harmful Interference by Satellite Constellations (arXiv:2412.08244v2) ([source](http://arxiv.org/abs/2412.08244v2))
+
+### `SPACE-081` — orbital_capacity_stability (`PRIMARY`)
+- **DON'T:** NEVER evaluate LEO orbital capacity solely from aggregate launch volume without computing shell-distribution equilibrium stability and perturbation bounds.
+- **WHEN:** When assessing multi-shell LEO congestion across active satellites, derelict spacecraft, and debris near Kessler instability thresholds.
+- **WHY:** In three-species source-sink dynamics (MOCAT-3), the launch-rate distribution across shells alters equilibrium stability and shrinks the maximum debris perturbation the orbit can absorb before transitioning into runaway Kessler syndrome.
+- **PROOF:** A Dynamical Systems Analysis of the Effects of the Launch Rate Distribution on the Stability of a Source-Sink Orbital Debris Model (arXiv:2212.01000v1, MOCAT-3) ([source](http://arxiv.org/abs/2212.01000v1))
+
+### `SPACE-082` — satellite_cybersecurity_risk (`PRIMARY`)
+- **DON'T:** NEVER rely on static, time-invariant cybersecurity risk scores to schedule critical satellite maneuvers or allocate spacecraft defensive resources.
+- **WHEN:** When performing mission security risk assessments across changing orbital regimes, tightening power margins, and degrading space weather conditions.
+- **WHY:** Satellite exposure shifts continuously with orbital position, power budget constraints, and space environment deterioration, causing identical cyber exploits to inflict far greater mission damage during critical maneuvers than during routine operations.
+- **PROOF:** Temporal Risk on Satellites (arXiv:2608.20575v1) ([source](http://arxiv.org/abs/2608.20575v1))
+
+### `SPACE-083` — orbital_debris_economics (`PRIMARY`)
+- **DON'T:** NEVER assume internalizing external collision costs via launch fees or slot pricing alone prevents runaway Kessler syndrome in Earth orbit.
+- **WHEN:** When designing market-based orbital congestion pricing or regulatory internalization mechanisms under endogenous satellite launch incentives.
+- **WHY:** Dynamic physico-economic modeling demonstrates that even when operators internalize the marginal collision risk each launch imposes on all other satellites, autocatalytic debris generation can still drive the orbital environment into runaway Kessler collapse.
+- **PROOF:** The Economics of Orbit Use: Open Access, External Costs, and Runaway Debris Growth (arXiv:2202.07442v2) ([source](http://arxiv.org/abs/2202.07442v2))
+
+### `SPACE-084` — kessler_onset_calibration (`PRIMARY`)
+- **DON'T:** NEVER treat a deterministic Kessler syndrome onset date as robust without sweeping sensitivity across autocatalytic debris growth parameters.
+- **WHEN:** When forecasting orbital usability horizons or setting multi-decade debris remediation deadlines with coupled economic-physical models.
+- **WHY:** Once economic launch incentives are coupled to endogenous collision risk, the predicted onset of runaway debris growth spans 2040 to 2184 in baseline calibration depending heavily on small calibration differences in autocatalytic debris growth parameters.
+- **PROOF:** The Economics of Orbit Use: Open Access, External Costs, and Runaway Debris Growth (arXiv:2202.07442v2), showing calibrated onset spanning 2040 to 2184 ([source](http://arxiv.org/abs/2202.07442v2))
+
+### `SPACE-085` — orbital_collision_risk_features (`PRIMARY`)
+- **DON'T:** NEVER prioritize radar cross-section size or instantaneous orbital velocity over apogee and orbital period when triaging systemic Kessler risk.
+- **WHEN:** When analyzing Space-Track Two-Line Element (TLE) catalogs and historical collision records to rank orbital debris threats by altitude regime.
+- **WHY:** Correlation mining of 2004-2023 Space-Track TLE and collision data shows apogee and orbital period correlate most strongly with Kessler risk due to high-orbit navigational constraints, whereas velocity and RCS size show negligible direct correlation with collision incidence.
+- **PROOF:** Chain Reactions in Space: Analyzing the Impact of Satellite Collisions and Debris Accumulation (arXiv:2512.22429v1) ([source](http://arxiv.org/abs/2512.22429v1))
+
+### `SPACE-086` — active_debris_removal_control (`PRIMARY`)
+- **DON'T:** NEVER deploy non-robust nominal attitude controllers on CubeSat tugs docked to decommissioned satellites with flexible appendages.
+- **WHEN:** When stabilizing and detumbling uncooperative derelict satellites using attached CubeSats equipped with staged ion electrospray engines.
+- **WHY:** Coupling CubeSat actuators to an uncooperative target with multiple flexile appendages introduces severe dynamic inertia and structural uncertainty, requiring robust control synthesis such as mu-synthesis to maintain attitude stability.
+- **PROOF:** Control of Decommissioned Satellites and Space Debris Using CubeSats with Ion Electrospray Engines (arXiv:2608.30215v1) ([source](http://arxiv.org/abs/2608.30215v1))
+
+### `SPACE-087` — sub_catastrophic_debris_threshold (`PRIMARY`)
+- **DON'T:** NEVER treat 1 cm-scale orbital debris as non-catastrophic to active spacecraft or spent upper stages during shielding and conjunction planning.
+- **WHEN:** When evaluating orbital collision lethality, debris catalog completeness, and optical survey detection limits for satellites and upper stages.
+- **WHY:** Even a small 1 cm hypervelocity debris particle carries sufficient kinetic energy to trigger catastrophic breakup of a parent spacecraft or upper stage into hundreds of newly trackable fragments.
+- **PROOF:** Space Debris -- Optical Measurements (arXiv:2012.12549v1) ([source](http://arxiv.org/abs/2012.12549v1))
+
+### `SPACE-088` — spacecraft_seu_detection (`PRIMARY`)
+- **DON'T:** NEVER rely solely on reactive post-event SEU detection that lags bit-flip occurrence by hours in flight-critical spacecraft memory.
+- **WHEN:** When operating semiconductor memory aboard space vehicles exposed to ionizing space radiation environments.
+- **WHY:** Standard SEU detection only flags upsets several hours after occurrence, leaving corrupted flight memory unmitigated across that latency window unless proactive orbital-position prediction (such as CREMER) anticipates upsets in advance.
+- **PROOF:** A Machine Learning Approach to Predicting Single Event Upsets (arXiv:2310.05878v1, CREMER) ([source](http://arxiv.org/abs/2310.05878v1))
+
+### `SPACE-089` — cmos_interconnect_radiation_hardening (`PRIMARY`)
+- **DON'T:** NEVER substitute tungsten (W) for copper (Cu) in CMOS local interconnects when assuming neutrons below 4 MeV are below the SEU threshold.
+- **WHEN:** When designing or qualifying CMOS semiconductor memory exposed to 1-14 MeV neutron radiation environments in aerospace electronics.
+- **WHY:** Geant4 rectangular parallelepiped simulations show that tungsten local metallization reacts with neutrons below 4 MeV to generate secondary alpha particles that trigger SEUs, whereas copper structures do not exhibit this sub-4 MeV secondary-alpha upset mechanism.
+- **PROOF:** The effect of heavy metal in CMOS on neutron induced single event upset simulated with Geant4 (arXiv:1505.00852v1) ([source](http://arxiv.org/abs/1505.00852v1))
+
+### `SPACE-090` — radiation_hardened_dnn_inference (`PRIMARY`)
+- **DON'T:** NEVER rely exclusively on software-level DNN robustness training to protect onboard neural inference from hardware single event upsets.
+- **WHEN:** When deploying floating-point deep neural networks (such as ResNet) on safety- or security-sensitive processors exposed to SEU bit flips.
+- **WHY:** Hardware SEU-induced parameter perturbations (SIPP) flip sensitive floating-point weight bits unevenly across network layers and depths, degrading ResNet accuracy by 28% unless targeted hardware/bit-level SRAM remedies (0.24-bit overhead per parameter, reducing loss to 0.27%) are applied.
+- **PROOF:** When Single Event Upset Meets Deep Neural Networks: Observations, Explorations, and Remedies (arXiv:1909.04697v1) ([source](http://arxiv.org/abs/1909.04697v1))
+
+### `SPACE-091` — space_debris_radar_waveforms (`PRIMARY`)
+- **DON'T:** DO NOT deploy nested Barker-coded pulsed waveforms instead of amplitude-modulated chirps for orbital space debris radar detection with digital matched filtering.
+- **WHEN:** When operating a pulsed space-debris tracking radar (e.g., 10 ns amplitude-modulated pulse synthesis) against high-velocity orbital targets producing strong Doppler shifts and requiring fine range separation.
+- **WHY:** Under digital matched filtering, nested Barker codes exhibit worse Doppler-shift resilience, coarser range resolution, and a higher peak-to-sidelobe ratio than amplitude-modulated chirps, causing Doppler-induced correlation loss and high range sidelobes that degrade or mask weak debris returns.
+- **PROOF:** Design of pulsed waveforms for space debris detection with ATLAS (arXiv:2107.02311v1): experimental receiver tests and simulations at 10 ns pulse resolution confirmed amplitude-modulated chirps outperform nested Barker codes in Doppler resilience, range resolution, and peak-to-sidelobe ratio. ([source](http://arxiv.org/abs/2107.02311v1))
+
+### `SPACE-092` — laser_ranging_interferometry_radiation (`PRIMARY`)
+- **DON'T:** NEVER treat raw LEO inter-satellite Laser Ranging Interferometer (LRI) phase measurements as immune to radiation transients or omit template-based SEU subtraction before Earth mass-distribution recovery.
+- **WHEN:** When processing near-infrared inter-satellite phase observables from a low-Earth-orbit Laser Ranging Processor (LRP) for precision gravity/mass-distribution missions like GRACE Follow-On.
+- **WHY:** Radiation-induced Single Event Upsets (SEUs) inside the LRP phase measurement pipeline inject discrete phase disturbances into the ranging data (29 events observed over four years of GRACE-FO LRI operation); leaving them unmodeled corrupts inter-satellite distance variations unless LRP phase-processing dynamics are simulated and SEU parameters are fitted via templates and subtracted.
+- **PROOF:** Disturbances from Single Event Upsets in the GRACE Follow-On Laser Ranging Interferometer (arXiv:2302.07681v1): 29 radiation-induced SEU phase disturbances identified and characterized over four years of GRACE-FO LRI operations using LRP simulation and template-based fitting. ([source](http://arxiv.org/abs/2302.07681v1))
 
 ### `SPACE-046` — aerospace_export_compliance (`ENCYC`)
 - **DON'T:** NEVER transfer satellite or launch-vehicle failure-investigation technical data to foreign launch operators without prior government export-control authorization.
