@@ -1,4 +1,4 @@
-# Learning, Athletics, Academia & Cognition — Negative-Space Constraints (`49` verified)
+# Learning, Academia & Cognitive Performance — Negative-Space Constraints (`49` verified)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger, planning fallacy & advisor traps  
 > **Compressed constraints:** `49` | **Back to:** [README.md](../README.md)

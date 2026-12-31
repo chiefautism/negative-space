@@ -1,7 +1,7 @@
-# Compilers, Undefined Behavior & Formal Verification — Negative-Space Constraints (`58` verified)
+# Compilers, Undefined Behavior & Formal Verification — Negative-Space Constraints (`61` verified)
 
 > Strict aliasing, Rustonomicon UB, memory ordering, floating-point & spec loopholes  
-> **Compressed constraints:** `58` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `61` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
 
@@ -287,7 +287,7 @@
 - **WHY IT BREAKS:** Unlike implementation-defined behavior (which defers to ABI/platform docs), UB imposes zero requirements on the language implementation, legally permitting arbitrary miscompilation or "nasal demons" across compilers, flags, or runs.
 - **PROOF:** C specification Undefined Behavior ("nasal demons", comp.std.c) contrasted with unspecified behavior and ABI/translator-governed implementation-defined behavior. ([source](https://en.wikipedia.org/wiki/Undefined_behavior))
 
-## Tier A — Repeated Empirical Failure Modes & Postmortems (11)
+## Tier A — Repeated Empirical Failure Modes & Postmortems (14)
 
 ### `COMP-048` — algorithms_and_invariants
 - **DON'T:** DO NOT default to binary search over linear search on small arrays, or over hash tables for pure exact-match lookups.
@@ -319,38 +319,56 @@
 - **WHY IT BREAKS:** Although random inputs hit missing lookup-table entries only once in ~9 billion divides, structured mathematical workloads can repeatedly hit those parameter regions, turning a rare defect into systemic failure and forced chip recalls.
 - **PROOF:** Pentium FDIV bug (1994): Byte magazine 1-in-9-billion random-divide estimate vs. Thomas R. Nicely's discovery and Intel's December 1994 $475 million full recall. ([source](https://en.wikipedia.org/wiki/Pentium_FDIV_bug))
 
-### `COMP-053` — memory_management
+### `COMP-053` — language_design
+- **DON'T:** Do not design or demand C++ to abolish all undefined behavior, implementation-defined behavior, and portability differences to emulate one fixed virtual machine (e.g., 32-bit x86 Linux) forever.
+- **WHEN (Context/Regime):** When proposing C++ language semantics intended to guarantee identical low-level execution across every platform.
+- **WHY IT BREAKS:** Unlike fully virtualized languages, C++ is built to expose underlying hardware rather than completely abstract it away; forcing C++ to lock into one legacy hardware model breaks its core systems-programming purpose and hardware portability.
+- **PROOF:** Chandler Carruth at CppCon 2016 ("Garbage In, Garbage Out") recounts debating Dan's demand for zero UB/implementation-defined behavior matching an old 32-bit x86 Linux machine forever, noting C++ exposes hardware rather than abstracting it completely away. ([source](https://www.youtube.com/watch?v=yG1OZ69H_-o))
+
+### `COMP-054` — memory_management
 - **DON'T:** NEVER drop or overwrite all reachable references to manually allocated memory before releasing it.
 - **WHEN (Context/Regime):** Long-running programs using manual memory management where allocated objects lose all pointers from running code before deallocation.
 - **WHY IT BREAKS:** Once stored memory becomes unreachable by running code without being freed, the program can no longer reclaim it, progressively exhausting available system memory and causing software aging failures.
 - **PROOF:** Unreachable-memory leak mechanism causing progressive system memory exhaustion and software aging. ([source](https://en.wikipedia.org/wiki/Memory_leak))
 
-### `COMP-054` — resource_management
+### `COMP-055` — resource_management
 - **DON'T:** NEVER rely on a garbage collector to release non-memory operating system or external handles.
 - **WHEN (Context/Regime):** Allocating network sockets, database handles, windows, file descriptors, or device descriptors in a garbage-collected runtime without deterministic close/destructor mechanisms.
 - **WHY IT BREAKS:** Garbage collection only tracks and reclaims unreferenced memory, leaving non-memory OS handles open until external destructors or explicit release routines run, leading to descriptor/handle exhaustion.
 - **PROOF:** Garbage collection non-memory resource limitation (network sockets, database handles, windows, file descriptors, device descriptors) requiring explicit destructors. ([source](https://en.wikipedia.org/wiki/Garbage_collection_%28computer_science%29))
 
-### `COMP-055` — rust_concurrency_memory_model
+### `COMP-056` — rust_concurrency_memory_model
 - **DON'T:** DO NOT assume Safe Rust prevents general race conditions (resource races or deadlocks), and NEVER rely on thread execution timing in `unsafe` code without controlling the scheduler/preemption.
 - **WHEN (Context/Regime):** Running multithreaded Rust under a normal OS scheduler where preemption is not controlled by the program.
 - **WHY IT BREAKS:** Preventing general race conditions is mathematically impossible without controlling preemption; while Safe Rust keeps resource races memory-safe, pairing an uncontrolled interleaving with `unsafe` code invariants (or omitting `Arc`/lifetime bounds) violates memory safety.
 - **PROOF:** Rustonomicon `races.md` distinction between data races and general race conditions (noting RTIC preemption control vs. standard OS schedulers and `Arc<AtomicUsize>` lifetime requirements in `thread::spawn`). ([source](https://github.com/rust-lang/nomicon/blob/master/src/races.md))
 
-### `COMP-056` — rust_type_casts
+### `COMP-057` — rust_type_casts
 - **DON'T:** NEVER cast a raw slice pointer (`*const [T] as *const [U]`) expecting Rust to rescale the slice length metadata to match the byte size of the new element type.
 - **WHEN (Context/Regime):** Using `as` to cast raw slice pointers between element types of different sizes (`*const [u16] as *const [u8]`).
 - **WHY IT BREAKS:** Raw slice `as` casts preserve the element count metadata verbatim without adjusting for element width, silently truncating the viewed memory span when narrowing element size (or overshooting it when widening).
 - **PROOF:** Rustonomicon `casts.md` raw slice cast example (`*const [u16] as *const [u8]` yields a slice covering only half the original memory). ([source](https://github.com/rust-lang/nomicon/blob/master/src/casts.md))
 
-### `COMP-057` — rust_type_casts
+### `COMP-058` — rust_type_casts
 - **DON'T:** DO NOT assume `as` casts signal runtime corner-case failures or obey transitivity (`e as U1 as U2` implies `e as U2`), or treat safe integer-to-raw-pointer casts as safe to use.
 - **WHEN (Context/Regime):** Chaining `expr as Type` casts across numeric or raw-pointer types, or casting integers to raw pointers in safe Rust.
 - **WHY IT BREAKS:** True `as` casts are silently infallible at runtime—giving no indication on subtle corner cases—and non-transitive at the type level (`e as U2` may be rejected or differ from `e as U1 as U2`), while integer-to-pointer casts compile in safe code and fail catastrophically once dereferenced in `unsafe`.
 - **PROOF:** Rustonomicon `casts.md` "Safety of casting" and "Transitivity" rules (`7u8 as bool` rejected statically, runtime casts infallible, `e as U1 as U2` non-transitive). ([source](https://github.com/rust-lang/nomicon/blob/master/src/casts.md))
 
-### `COMP-058` — security_operations_and_patching
+### `COMP-059` — security_operations_and_patching
 - **DON'T:** DO NOT assume releasing an urgent cryptographic patch rapidly eliminates internet-facing exposure across servers and embedded devices.
 - **WHEN (Context/Regime):** Managing public HTTPS servers (Apache httpd, Nginx), wireless infrastructure, or internet-connected devices after a critical TLS patch such as OpenSSL's 7 April 2014 fix.
 - **WHY IT BREAKS:** Administrator patching delays leave huge exposed tails for years: 309,197 public web servers remained vulnerable in June 2014, ~180,000 devices in Jan 2017, 144,000 in July 2017, and 91,063 devices (81% HTTPS) in July 2019.
 - **PROOF:** Shodan scans (Jan 2017–July 2019) and 2014 TLS surveys tracking unpatched CVE-2014-0160 (Heartbleed) hosts over five years post-disclosure. ([source](https://en.wikipedia.org/wiki/Heartbleed))
+
+### `COMP-060` — undefined_behavior
+- **DON'T:** Do not use hyperbolic "nasal demons" metaphors—claiming library Undefined Behavior will magically delete hard-drive files or emit arbitrary syscalls—when debating UB with developers.
+- **WHEN (Context/Regime):** When educating C++ users or discussing the impact of Undefined Behavior in production libraries.
+- **WHY IT BREAKS:** Compilers will not magically cause a program to make system calls it never contained; hyperbolic straw-man claims provoke defensive pushback ("when we're arguing, we're losing") and obscure practical explanations of how UB and compiler contracts actually operate.
+- **PROOF:** Chandler Carruth at CppCon 2016 ("Garbage In, Garbage Out: Arguing about Undefined Behavior...") warns that "nasal demons" and "remove files from the hard drive" straw men derail discussions into losing Twitter arguments with game programmers. ([source](https://www.youtube.com/watch?v=yG1OZ69H_-o))
+
+### `COMP-061` — undefined_behavior
+- **DON'T:** Do not dismiss Undefined Behavior sanitizers and contract-checking tools on the assumption that platform owners can just define every hardware behavior directly.
+- **WHEN (Context/Regime):** When building software on a known target platform and deciding whether to invest in sanitizers and static/dynamic UB tooling.
+- **WHY IT BREAKS:** Focusing purely on low-level hardware semantics ignores programming-language contracts; without sanitizers and contract-checking tools, out-of-contract programmer mistakes remain undetected regardless of how well the hardware platform is defined.
+- **PROOF:** Chandler Carruth at CppCon 2016 ("Garbage In, Garbage Out") critiques game developer Jonathan Blow's claim that platforms do not need UB sanitizers if they define hardware behavior, explaining it loses sight of the programming language level. ([source](https://www.youtube.com/watch?v=yG1OZ69H_-o))

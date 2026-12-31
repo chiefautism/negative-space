@@ -1,7 +1,7 @@
-# Poker, Betting, Auctions & Decision Under Risk — Negative-Space Constraints (`39` verified)
+# Poker, Betting, Auctions & Decision Under Risk — Negative-Space Constraints (`42` verified)
 
 > Tilt, Martingale ruin, reverse implied odds, non-ergodicity, resulting & Dutch books  
-> **Compressed constraints:** `39` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `42` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
@@ -169,7 +169,7 @@
 - **WHY IT BREAKS:** Static payouts leave the bookmaker holding unhedged directional exposure to the event outcome instead of locking in guaranteed risk-free vigorish across balanced offsetting stakes.
 - **PROOF:** Bookmaker line-adjustment risk management practice for offsetting wagers ([source](https://en.wikipedia.org/wiki/Vigorish))
 
-## Tier B — Behavioral, Cognitive & Social Failure Mechanics (12)
+## Tier B — Behavioral, Cognitive & Social Failure Mechanics (15)
 
 ### `RISK-028` — ambiguity_aversion
 - **DON'T:** DO NOT choose a prospect with lower utility solely because its risk probabilities are transparent and calculable over an ambiguous alternative with unknown probabilities.
@@ -201,43 +201,61 @@
 - **WHY IT BREAKS:** Outcome bias corrupts evaluation by condemning identical decision behavior more harshly after a bad chance outcome than a good one, distorting learning separately from hindsight memory distortion.
 - **PROOF:** Outcome bias / outcome effect empirical decision-evaluation findings. ([source](https://en.wikipedia.org/wiki/Outcome_bias))
 
-### `RISK-033` — decision_theory
+### `RISK-033` — decision_quality_vs_outcome_evaluation
+- **DON'T:** Do NOT judge the soundness of a decision solely by its realized outcome ('resulting').
+- **WHEN (Context/Regime):** Conducting post-mortems on high-stakes decisions after an unexpected win or loss.
+- **WHY IT BREAKS:** Every decision sits at the root of a branching outcome tree where luck mediates results; an interception was just one branch of a clock-preserving pass play, so tying decision quality directly to outcome punishes good process after unlucky losses and reinforces flawed process after lucky wins.
+- **PROOF:** Annie Duke, 'Thinking in Bets' visual summary (Parts 1–2), analyzing Pete Carroll's 2015 Super Bowl goal-line pass call against the Patriots that ended in an interception instead of handing off to Marshawn Lynch. ([source](https://www.youtube.com/watch?v=H49lFODYp7g))
+
+### `RISK-034` — decision_theory
 - **DON'T:** DO NOT use subjective expected utility theory (Savage axioms) to predict human choices across known-risk versus ambiguous-risk prospects.
 - **WHEN (Context/Regime):** Behavioral modeling or mechanism design where agents choose between quantifiable risks and unknown, incalculable risks.
 - **WHY IT BREAKS:** Observed human ambiguity aversion produces choice reversals directly inconsistent with Savage's subjective expected utility axioms whenever transparent likelihoods compete against unquantified uncertainty.
 - **PROOF:** Ellsberg paradox (Ellsberg 1961; Keynes 1921). ([source](https://en.wikipedia.org/wiki/Ellsberg_paradox))
 
-### `RISK-034` — expected_utility_theory
+### `RISK-035` — expected_utility_theory
 - **DON'T:** DO NOT assume human choice preferences remain invariant when two lotteries are altered by equal proportions, especially under immediate decision pressure.
 - **WHEN (Context/Regime):** Evaluating or predicting immediate human choices across lottery pairs scaled or shifted by equal proportions.
 - **WHY IT BREAKS:** Human decision-makers rarely maintain consistent rationality when required to decide immediately, systematically violating the independence axiom of expected utility theory and reversing predicted lottery rankings.
 - **PROOF:** Maurice Allais's 1953 choice problem (Allais paradox). ([source](https://en.wikipedia.org/wiki/Allais_paradox))
 
-### `RISK-035` — exploitative_vs_gto_play
+### `RISK-036` — exploitative_vs_gto_play
 - **DON'T:** Do not take suboptimal lines with marginal hands under the pretext of "balancing your range" in low-stakes live games against bad, unaware opponents.
 - **WHEN (Context/Regime):** Playing low-stakes live poker (especially with a small bankroll) against unobservant, weak opponents who do not track your frequencies.
 - **WHY IT BREAKS:** Range balancing protects against observant opponents exploiting predictable lines; against unaware players, taking bad lines to "balance" surrenders immediate EV without any counter-exploitation benefit because you lack the deeper understanding of why and when balance applies.
 - **PROOF:** Speaker in "Don't Make This BIG Poker Mistake in 2017 (Part 1)": describes players "with practically no bankroll who play live poker with players who are really bad and not that aware say that they need to balance the range and use that as a justification for just taking really horrible lines at the table" after hearing top players use the term on Twitch or poker vlogs. ([source](https://www.youtube.com/watch?v=gWE_z1H2bZc))
 
-### `RISK-036` — gambling_psychology
+### `RISK-037` — gambling_psychology
 - **DON'T:** DO NOT bet that an independent, equally probable outcome is more likely to occur next simply because it has appeared less frequently than expected in recent trials.
 - **WHEN (Context/Regime):** Sequential independent random events (e.g., fair dice rolls, roulette spins) following extreme streaks such as 26 consecutive identical outcomes.
 - **WHY IT BREAKS:** Independent trials are memoryless (e.g., a fair die's probability of rolling '4' remains fixed at 1/6); while regression toward the mean occurs over long sequences, it never alters the conditional probability of the next individual event.
 - **PROOF:** 1913 Monte Carlo Casino roulette incident (26 consecutive black spins, 'Monte Carlo fallacy'). ([source](https://en.wikipedia.org/wiki/Gambler%27s_fallacy))
 
-### `RISK-037` — sports_analytics
+### `RISK-038` — probabilistic_decision_framing
+- **DON'T:** Do NOT frame uncertain choices as 100% binary certainties instead of explicit confidence-weighted bets (e.g., 75% confidence vs. 25% failure risk).
+- **WHEN (Context/Regime):** Committing to decisions under incomplete information where failure remains possible.
+- **WHY IT BREAKS:** Binary certainty blinds you to minority failure branches during pre-decision planning, worsening decision quality upfront and triggering destructive self-blame if the non-zero downside branch materializes.
+- **PROOF:** Annie Duke, 'Thinking in Bets' visual summary (Part 2), demonstrating how quantifying 75% confidence explicitly surfaces the 25% failure branch. ([source](https://www.youtube.com/watch?v=H49lFODYp7g))
+
+### `RISK-039` — retrospective_calibration
+- **DON'T:** Do NOT reconstruct past decisions backwards from the single realized result as if that outcome were inevitable (hindsight bias).
+- **WHEN (Context/Regime):** Reviewing past strategic calls or explaining why a known outcome occurred.
+- **WHY IT BREAKS:** Backward-looking storytelling mentally prunes all alternative branches that held real ex-ante probability, falsely inflating perceived predictability and corrupting future risk calibration.
+- **PROOF:** Annie Duke, 'Thinking in Bets' visual summary (Part 2), explaining how hindsight bias 'chops off all of the other branches on this tree' once one outcome lands. ([source](https://www.youtube.com/watch?v=H49lFODYp7g))
+
+### `RISK-040` — sports_analytics
 - **DON'T:** DO NOT assume a large, universal 'hot hand' performance boost across all athletes or across dynamic variable-location plays like live basketball field goals.
 - **WHEN (Context/Regime):** Sizing sports bets or evaluating athlete streaks in variable-context play versus fixed-location tasks.
 - **WHY IT BREAKS:** Statistical studies show conflicting evidence for the hot hand; even where detected, it appears in only a small subset of players, exhibits a small effect size, and may apply strictly to identical-location sequences (free throws, three-point contests) rather than field goals.
 - **PROOF:** Basketball hot-hand statistical studies (contrasting free throws/three-point contests with general field goals). ([source](https://en.wikipedia.org/wiki/Hot_hand))
 
-### `RISK-038` — tail_risk
+### `RISK-041` — tail_risk
 - **DON'T:** DO NOT define or model a Black Swan event as an objective, observer-invariant property across all participants.
 - **WHEN (Context/Regime):** Assessing surprise risk or adversarial threats involving asymmetric information between planners and targets.
 - **WHY IT BREAKS:** Black Swan status is strictly observer-relative ('in the eye of the beholder'): an event that is an unforeseeable catastrophic shock to outside observers can be fully anticipated and engineered by insiders or perpetrators.
 - **PROOF:** Nassim Nicholas Taleb's 9/11 attacks analysis (Black Swan for targets and observers, not for its planners and perpetrators). ([source](https://en.wikipedia.org/wiki/Black_swan_theory))
 
-### `RISK-039` — tail_risk
+### `RISK-042` — tail_risk
 - **DON'T:** DO NOT dismiss extreme outliers based on regular historical patterns or rationalize unexpected catastrophes post hoc as having been predictable.
 - **WHEN (Context/Regime):** Forecasting under uncertainty or conducting post-incident reviews after major unexpected shocks.
 - **WHY IT BREAKS:** Individual and collective psychological biases blind observers to uncertainty and trigger inappropriate hindsight rationalization, masking the structural dominance of rare high-magnitude outliers over routine events.

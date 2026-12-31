@@ -1,9 +1,9 @@
-# Supply Chain, Aviation, Maritime & Logistics — Negative-Space Constraints (`45` verified)
+# Supply Chain, Aviation, Maritime & Logistics — Negative-Space Constraints (`47` verified)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
-> **Compressed constraints:** `45` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `47` | **Back to:** [README.md](../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
 
 ### `OPS-001` — aerospace_engineering
 - **DON'T:** DO NOT use flammable materials in an aircraft's concealed or structural assemblies.
@@ -155,31 +155,43 @@
 - **WHY IT BREAKS:** Unrehearsed manual prose provides no practiced motor memory or pre-calibrated triage shortcuts under extreme time compression, forcing crews to improvise trade-offs mid-crisis when sequential checklists cannot be finished in the available altitude.
 - **PROOF:** NTSB US1549 findings: 'Since the incident occurred at such a low altitude right after takeoff, they didn't have time to complete all of the steps... The report also discusses in section 1.17.3.2 the ditching training the pilots received. There was guidance in the manual, but no specific scenarios included in their simulator training.' ([source](https://aviation.stackexchange.com/a/2707))
 
-### `OPS-026` — maritime_command_and_law
+### `OPS-026` — frozen_cold_chain_pathogen_persistence
+- **DON'T:** Do NOT rely on "Keep Frozen / Perishable" cold-chain storage of assembled sandwiches to mitigate Listeria monocytogenes contamination from outsourced bakery components.
+- **WHEN (Context/Regime):** Manufacturing and distributing individually wrapped frozen breakfast sandwiches in multi-unit wholesale cases for retail or cafe chains.
+- **WHY IT BREAKS:** Freezing halts bacterial proliferation during storage and transit but does not kill Listeria monocytogenes; viable pathogens survive frozen distribution and pose an acute Class I listeriosis risk if thawed or unevenly warmed at the point of service.
+- **PROOF:** FDA Food Recall H-0247-2027 (Class I): SK Food Group recalled 24-count cases of "Keep Frozen / Perishable" Aroma Joe's Sausage Egg and Cheddar Cheese on Buttermilk Biscuit (Item #7093747, UPC 1024683900379) after the supplier recalled the biscuits for potential Listeria monocytogenes contamination. ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0247-2027))
+
+### `OPS-027` — maritime_command_and_law
 - **DON'T:** DO NOT abandon a sinking or listing passenger vessel as commanding officer while passengers remain on board.
 - **WHEN (Context/Regime):** During emergency evacuation of a damaged passenger ship where hundreds of passengers remain stranded aboard (e.g., ~300 passengers left on Costa Concordia).
 - **WHY IT BREAKS:** Premature departure of the master collapses onboard evacuation leadership, forcing external air/sea assets to improvise rescues for stranded passengers and triggering severe criminal liability (16-year manslaughter sentence).
 - **PROOF:** 'actions of its captain, Francesco Schettino, who left the ship prematurely. He left about 300 passengers on board the sinking vessel, most of whom were rescued by helicopter or motorboats in the area. Schettino was found guilty of manslaughter and sentenced to 16 years in prison.' ([source](https://en.wikipedia.org/wiki/Costa_Concordia_disaster))
 
-### `OPS-027` — maritime_navigation
+### `OPS-028` — maritime_navigation
 - **DON'T:** DO NOT deviate a large passenger vessel from its planned navigation route near rocky coastlines to perform an unapproved close-shore 'sail-by salute'.
 - **WHEN (Context/Regime):** Navigating deep-draft passenger cruise ships near island coastlines with submerged rock formations.
 - **WHY IT BREAKS:** Abandoning the pre-vetted safe route brings the hull over shallow coastal rock hazards; a single hull strike floods compartments, induces severe listing onto uneven underwater ledges, kills passengers and crew (32 deaths), and turns a $612M ship into a constructive total loss.
 - **PROOF:** 'Costa Concordia was on the first leg of a cruise around the Mediterranean Sea when the cruise ship deviated from her planned route at Isola del Giglio, Italy, in order to perform a sail-by salute, and as a consequence struck a rock formation on the sea floor... 32 people died... total cost of the disaster... is estimated at $2 billion.' ([source](https://en.wikipedia.org/wiki/Costa_Concordia_disaster))
 
-### `OPS-028` — maritime_operations
+### `OPS-029` — maritime_operations
 - **DON'T:** DO NOT route an aging cargo vessel along a corridor intersecting an active tropical storm under the assumption that departure storm strength will persist across a multi-day transit.
 - **WHEN (Context/Regime):** Multi-day ocean voyages (e.g., a 40-year-old Ro-Ro/Lo-Lo cargo vessel) departing near a tropical storm's projected path.
 - **WHY IT BREAKS:** A tropical storm can intensify into a Category 4 hurricane during the voyage, subjecting the vessel near the eyewall to 20–40 ft swells and >80 kn winds that breach hull integrity, flood compartments, and capsize or sink the ship.
 - **PROOF:** SS El Faro departed Jacksonville on Sept 29, 2015 when Joaquin was a tropical storm several hundred miles east, encountered Category 4 eyewall swells of 20–40 ft and winds over 80 kn two days later, and sank on Oct 1 with all 33 crew. ([source](https://en.wikipedia.org/wiki/SS_El_Faro))
 
-### `OPS-029` — maritime_safety
+### `OPS-030` — maritime_safety
 - **DON'T:** DO NOT treat an initial crew report of contained flooding as a stable condition when a vessel is already severely listing inside hurricane-force seas.
 - **WHEN (Context/Regime):** Storm-damaged cargo vessels experiencing heavy water ingress and severe heel (e.g., a 15-degree list) while still exposed to eyewall swells and >80 kn winds.
 - **WHY IT BREAKS:** Continuous extreme wave impacts and wind loads on an already listing, flooded hull overwhelm temporary damage control and rapidly cause total loss of stability and communications.
 - **PROOF:** Around 7:30 a.m. on Oct 1, 2015, SS El Faro had taken on water and was listing 15 degrees; Captain Davidson's final report stated the crew had contained the flooding, yet shore communications ceased shortly afterward and the vessel sank. ([source](https://en.wikipedia.org/wiki/SS_El_Faro))
 
-### `OPS-030` — network_and_grid_operations
+### `OPS-031` — multilateral_supply_chain_clearing
+- **DON'T:** Do not apply standard two-sided double-auction rules directly to multilateral supply-chain markets involving buyers, multiple sellers, transporters, and mediators without redefining competition as external competition and multilateral trade reduction.
+- **WHEN (Context/Regime):** Clearing markets where each valid trade requires coordinating more than two agent roles (e.g., buyers, heterogeneous sellers, transporters, and mediators).
+- **WHY IT BREAKS:** Two-sided double-auction pricing assumes every trade set has strictly one buyer and one seller; applying it without external competition and multi-category trade reduction breaks strong budget balance or truthfulness across multi-party trade chains.
+- **PROOF:** arXiv:1911.08094v2 ("Strongly Budget Balanced Auctions for Multi-Sided Markets") generalizes Segal-Halevi et al. (2016) from buyer-seller pairs to arbitrary multi-category trade sets using external competition, multilateral trade reduction, and multiple ascending prices to preserve obvious truthfulness and strong budget balance. ([source](http://arxiv.org/abs/1911.08094v2))
+
+### `OPS-032` — network_and_grid_operations
 - **DON'T:** DO NOT run interconnected network nodes near or above full capacity when single points of failure shift load onto neighboring elements.
 - **WHEN (Context/Regime):** In coupled power transmission, transportation, logistics, or computing networks operating near saturation without reserve capacity headroom.
 - **WHY IT BREAKS:** When one component fails, its workload automatically redistributes onto adjacent nodes; without spare capacity margin, those neighbors exceed their failure thresholds and trip in turn, driving a positive-feedback cascade across the entire interconnected system.
@@ -187,67 +199,67 @@
 
 ## Tier A — Repeated Empirical Failure Modes & Postmortems (11)
 
-### `OPS-031` — aviation_accident_reconstruction
+### `OPS-033` — aviation_accident_reconstruction
 - **DON'T:** DO NOT treat news-media flight-path graphics or raw single-arc satellite ping sketches as valid crash trajectory solutions.
 - **WHEN (Context/Regime):** When reconstructing missing-aircraft trajectories from sparse satellite ping rings (e.g., Inmarsat distance arcs) during search-and-rescue or accident investigation.
 - **WHY IT BREAKS:** A single timing ping defines only a geometric range arc, not a track; media graphics extrapolate artistically without solving the coupled physics and signal inverse problem (satellite orbital/daylight-temperature variations, signal-processing latency, Doppler frequency shift, aircraft load/fuel burn, and autopilot mode transitions such as heading vs. track or magnetic vs. true).
 - **PROOF:** MH370 Inmarsat analysis notes: 'Diagrams in news organisations graphics published in March and April 2014 vary widely in what they show and appear to be artistic impressions. These should not be relied on in any way.' Valid path reconstruction required fusing timing, Doppler frequency, orbital/thermal drift, equipment delays, aircraft performance, and autopilot modes. ([source](https://aviation.stackexchange.com/a/2516))
 
-### `OPS-032` — aviation_accidents
+### `OPS-034` — aviation_accidents
 - **DON'T:** DO NOT withhold a 'minimum fuel' or abnormal-system advisory from ATC when weather, icing, or vector delays threaten fuel reserves.
 - **WHEN (Context/Regime):** IFR operations in icing, heavy traffic, or prolonged vectoring when fuel margins approach legal reserves or abnormal gear/system issues arise.
 - **WHY IT BREAKS:** Pilots who stay silent to avoid formal 'emergency' paperwork forfeit ATC's workload-shedding, supervisor support, and priority-vectoring mechanisms, allowing routine holding or adverse vectors to erode remaining fuel below diversion minimums.
 - **PROOF:** Declaring 'minimum fuel' during Christmas-rush icing delays triggered US ATC's unilateral emergency-handling authority—prompting an immediate handoff from Baltimore Approach to superior Dulles radar, supervisor assistance, and priority routing with zero further delays, landing 27 minutes above IFR night-diversion minimums. ([source](https://aviation.stackexchange.com/a/57754))
 
-### `OPS-033` — aviation_operations
+### `OPS-035` — aviation_operations
 - **DON'T:** DO NOT restrict crew resource management training and safety communication solely to pilots and flight engineers while excluding cabin crew.
 - **WHEN (Context/Regime):** Commercial multi-crew passenger operations coordinating abnormal or emergency situations across the flight deck and cabin.
 - **WHY IT BREAKS:** Siloing safety communication inside the flight deck creates organizational barriers that cut off flight attendants as an additional layer of anomaly observation and collaborative problem solving.
 - **PROOF:** NASA expanded "cockpit resource management" to "crew resource management" in 1979 to cover all aircraft crew, and United Airlines trained flight attendants alongside pilots, with studies showing reduced communication barriers and more effective problem solving. ([source](https://en.wikipedia.org/wiki/Crew_resource_management))
 
-### `OPS-034` — global_supply_chain_logistics
+### `OPS-036` — global_supply_chain_logistics
 - **DON'T:** DO NOT build critical intercontinental freight schedules on single-channel maritime chokepoints without two-channel bypass redundancy or disruption buffers.
 - **WHEN (Context/Regime):** Routing Europe–Asia–Middle East container traffic through canals containing single-lane segments with zero overtaking or bypass capability.
 - **WHY IT BREAKS:** A single grounding outside a two-channel section physically seals 100% of directional throughput, generating exponential queue growth (369 queued vessels in five days) and multi-billion-dollar daily cargo freezes ($9.6B/day) while salvage proceeds.
 - **PROOF:** 2021 Suez Canal obstruction: 'The obstruction occurred south of the two-channel section of the canal, so other ships could not pass... tying up goods worth an estimated US$9.6 billion per day. By 28 March, at least 369 ships were queuing to pass through the canal.' ([source](https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction))
 
-### `OPS-035` — manufacturing_operations
+### `OPS-037` — manufacturing_operations
 - **DON'T:** DO NOT adopt Just-In-Time (JIT) minimal-inventory receiving without fast, high-quality production processes and immediate worker-level abnormality correction.
 - **WHEN (Context/Regime):** Manufacturing facilities shifting from buffered inventory to on-demand Lean/JIT scheduling.
 - **WHY IT BREAKS:** Receiving goods only when needed strips away stock buffers that absorb defects and delays; if line processes are slow, low-quality, or fail to correct abnormalities immediately at the operator level, on-demand fulfillment stalls.
 - **PROOF:** Lean manufacturing depends on pairing on-demand production ("produce only what is needed, when it is needed") with immediate abnormality correction, bottom-up worker process improvement, and fast, high-quality processes capable of generating on demand. ([source](https://en.wikipedia.org/wiki/Lean_manufacturing))
 
-### `OPS-036` — maritime_logistics
+### `OPS-038` — maritime_logistics
 - **DON'T:** DO NOT rely on spill-contingency plans designed around overland road access when operating tankers in remote maritime corridors reachable only by air or sea.
 - **WHEN (Context/Regime):** Crude-oil supertanker transit through isolated coastal waters lacking road infrastructure (e.g., Prince William Sound, Alaska).
 - **WHY IT BREAKS:** Restricting all response mobilization to helicopters, planes, and boats severely bottlenecks personnel and equipment staging, rendering pre-written containment plans unworkable while spilled crude spreads across hundreds of miles of coastline.
 - **PROOF:** During the March 24, 1989 Exxon Valdez spill (>10 million US gallons), Prince William Sound's helicopter-, plane-, and boat-only access made government and industry response difficult and existing response plans hard to implement, oiling 1,300 miles of coastline. ([source](https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill))
 
-### `OPS-037` — maritime_navigation
+### `OPS-039` — maritime_navigation
 - **DON'T:** DO NOT transit narrow single-channel maritime waterways with ultra-large container ships in strong winds without accounting for crosswind drift and bank clearance.
 - **WHEN (Context/Regime):** Piloting 400 m-class (200,000+ ton) container vessels through confined single-lane canal segments during high-wind events.
 - **WHY IT BREAKS:** Strong crosswinds acting on massive hull/container sail area—compounded by technical or human errors—can push a 400 m vessel sideways across a narrow channel until both bow and stern ground firmly on opposite banks, locking the ship across the waterway until heavy multi-tug salvage (14 tugs over 6 days) frees it.
 - **PROOF:** 2021 Suez Canal obstruction: 'The 400-metre-long (1,300 ft), 224,000-ton, 20,000 TEU vessel was buffeted by strong winds... ended up wedged across the waterway with its bow and stern stuck on opposite canal banks.' ([source](https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction))
 
-### `OPS-038` — maritime_risk_and_salvage
+### `OPS-040` — maritime_risk_and_salvage
 - **DON'T:** DO NOT model maritime catastrophe exposure around hull construction cost or assume low capped per-passenger settlements will contain liability.
 - **WHEN (Context/Regime):** Underwriting, reserving capital, or structuring post-grounding settlements and salvage operations for large passenger vessels.
 - **WHY IT BREAKS:** Two-thirds of survivors reject capped low settlements (€11,000), while multi-year marine salvage (parbuckling, welding flotation sponsons, refloating, long-distance towing, and scrapping—plus salvage-crew fatalities) escalates total disaster cost past three times the original vessel construction price ($2B vs. $612M).
 - **PROOF:** 'total cost of the disaster, including victims' compensation, refloating, towing and scrapping costs, is estimated at $2 billion, more than three times the ship's $612 million construction cost. Costa Cruises offered compensation to passengers (to a limit of €11,000 per person)... however, only one third of the survivors took the offer.' Plus one salvage worker died during recovery. ([source](https://en.wikipedia.org/wiki/Costa_Concordia_disaster))
 
-### `OPS-039` — operations_management
+### `OPS-041` — operations_management
 - **DON'T:** DO NOT confine Lean optimization solely to shop-floor inventory reduction (JIT) while leaving cycle, flow, and throughput delays untouched in marketing and customer service.
 - **WHEN (Context/Regime):** Enterprise-wide Lean initiatives intended to optimize end-to-end customer value rather than isolated warehouse holding costs.
 - **WHY IT BREAKS:** Cutting inventory alone removes holding waste only on the production floor, leaving downstream cycle, flow, and throughput bottlenecks intact in marketing and customer service and degrading overall customer delivery.
 - **PROOF:** Lean manufacturing research distinguishes JIT's narrow inventory-strategy focus from Lean's requirement to reduce cycle, flow, and throughput times across the entire system, including marketing and customer service. ([source](https://en.wikipedia.org/wiki/Lean_manufacturing))
 
-### `OPS-040` — retail_supply_chain
+### `OPS-042` — retail_supply_chain
 - **DON'T:** DO NOT execute a rapid, mass-scale retail store rollout into a new country while carrying higher prices and a narrower product selection than local incumbents and your domestic stores.
 - **WHEN (Context/Regime):** Cross-border big-box retail expansion acquiring bulk legacy store leases against entrenched low-price national competitors (e.g., Walmart Canada).
 - **WHY IT BREAKS:** Simultaneous nationwide store openings lock in heavy fixed lease and operating costs across over a hundred locations before assortment and pricing are competitive, driving customers to incumbents and compounding unit deficits into multi-billion-dollar insolvency.
 - **PROOF:** Target Canada acquired Zellers leases in 2011, scaled to 133 stores between March 2013 and January 2015 with higher prices and limited selection vs. US Target and Walmart Canada, lost $2.1 billion, and shut down all stores by April 12, 2015. ([source](https://en.wikipedia.org/wiki/Target_Canada))
 
-### `OPS-041` — safety_engineering
+### `OPS-043` — safety_engineering
 - **DON'T:** DO NOT rely on a single defensive layer or homogeneous safeguard in human-operated safety systems without stacking distinct types of defenses behind it.
 - **WHEN (Context/Regime):** Designing risk-mitigation architectures for aviation, engineering, healthcare, emergency response, or IT defense-in-depth systems.
 - **WHY IT BREAKS:** Human and organizational defenses inevitably contain random weaknesses ("holes"); without distinct, independent defensive layers stacked behind the first, a single lapse lets a threat propagate directly into system failure.
@@ -255,25 +267,25 @@
 
 ## Tier B — Behavioral, Cognitive & Social Failure Mechanics (4)
 
-### `OPS-042` — aviation_human_factors
+### `OPS-044` — aviation_human_factors
 - **DON'T:** DO NOT design primary cockpit flight instruments or night-mode displays as dark markings on bright white backgrounds.
 - **WHEN (Context/Regime):** Flight-deck analog dial and digital display design operating across both harsh direct-sunlight shadows and dark night-flight conditions.
 - **WHY IT BREAKS:** Strong cockpit shadows cast across a white dial face obscure black hands and numerals in daylight, while illuminating a white background at night emits excessive ambient glow that breaks the pilot's scotopic night-vision adaptation to outside terrain and traffic.
 - **PROOF:** Cockpit instrument standardization since 1937/1939 uses white-on-black dials on dull black/matte-grey panels because inverted white faces suffer daylight shadow washout and excessive red/white electroluminescent or reflective glow at night, ruining outside dark adaptation. ([source](https://aviation.stackexchange.com/a/51875))
 
-### `OPS-043` — aviation_human_factors
+### `OPS-045` — aviation_human_factors
 - **DON'T:** DO NOT replace all-uppercase lettering with mixed-case text on compact cockpit displays and instrument labels dominated by short abbreviations.
 - **WHEN (Context/Regime):** When designing cockpit instrument bezels, glass-cockpit symbology, or terse control labels (e.g., ALT, HDG, NO STEP) constrained by small bounding boxes.
 - **WHY IT BREAKS:** Mixed-case typography gains reading speed from whole-word shape recognition in natural-language prose, which provides no benefit for short opaque abbreviations that pilots read as discrete symbols; meanwhile, reserving vertical space for ascenders and descenders forces mixed-case characters to roughly half the height of uniform-height capitals in the same panel footprint, degrading legibility at cockpit viewing distances.
 - **PROOF:** 'Capitals are fixed height and allow for twice larger letters (thus more readable) within the same amount of space... Mixed case has superior readability for natural English, but the language used in aviation is a specific lingo with heavy use of abbreviations. The word-recognition advantage you use reading this post would not initially work in reading "ALT" or "HDG".' ([source](https://aviation.stackexchange.com/a/72502))
 
-### `OPS-044` — hub_sort_labor_incentives
+### `OPS-046` — hub_sort_labor_incentives
 - **DON'T:** Do not pay hub-and-spoke night-sort workers strictly by the hour and rely on moral persuasion when network integrity requires finishing the entire shift rapidly.
 - **WHEN (Context/Regime):** Operating a time-critical central sorting operation where every nightly batch must finish before outbound dispatch deadlines and hourly wages reward slower completion.
 - **WHY IT BREAKS:** Hourly pay creates a direct financial incentive for workers to stretch the shift for extra wages; moral appeals cannot override economic reinforcement, delaying the entire downstream delivery network until incentives reward shift completion.
 - **PROOF:** Charlie Munger speech "The Psychology of Human Misjudgement": Federal Express failed to clear its nightly central package sort on time despite moral persuasion while paying night workers by the hour, and only solved the breakdown when it switched to paying by the shift. ([source](https://www.youtube.com/watch?v=pqzcCfUglws))
 
-### `OPS-045` — operations_economics
+### `OPS-047` — operations_economics
 - **DON'T:** DO NOT factor unrecoverable retrospective expenditures (sunk costs) into future repair, continuation, or capital-allocation decisions.
 - **WHEN (Context/Regime):** Forward resource-allocation or asset-maintenance choices (e.g., whether to keep repairing a vehicle or property) where prior outlays cannot be recovered.
 - **WHY IT BREAKS:** Past costs cannot be recouped regardless of future action; weighting irrecoverable spending distorts comparison of avoidable prospective costs, trapping decision-makers into throwing good money after bad assets.

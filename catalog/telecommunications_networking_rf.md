@@ -1,9 +1,9 @@
-# Telecommunications, BGP, DNS, TCP & RF — Negative-Space Constraints (`42` verified)
+# Telecommunications, BGP, DNS, TCP & RF — Negative-Space Constraints (`45` verified)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse, multipath fading & MTU traps  
-> **Compressed constraints:** `42` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `45` | **Back to:** [README.md](../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (37)
 
 ### `NET-001` — bgp_client_tls_witness_detection
 - **DON'T:** Do not leave BGP prefix-hijack impersonation detection solely to network operators and control-plane monitors for critical endpoints such as Tor relays and Bitcoin pool gateways.
@@ -101,109 +101,127 @@
 - **WHY IT BREAKS:** Any host on the local segment can transmit forged ARP replies binding the default gateway's IP address to the attacker's MAC address in victim ARP tables, causing all frames destined for that IP to route through the attacker for interception, alteration, or blackholing.
 - **PROOF:** ARP cache poisoning (ARP poison routing) used to hijack default-gateway traffic for MITM interception, modification, and DoS on L2 LANs (Wikipedia: ARP spoofing). ([source](https://en.wikipedia.org/wiki/ARP_spoofing))
 
-### `NET-017` — packet_switching_queuing
+### `NET-017` — leo_satellite_network_routing
+- **DON'T:** Do NOT run conventional shortest-path algorithms (e.g., Dijkstra) on demand to compute recovery routes after inter-satellite link (ISL) failures in large-scale LEO constellations when millisecond reroute latency is required.
+- **WHEN (Context/Regime):** Computing fast reroute recovery paths under ISL failures in large-scale LEO satellite networks with strict millisecond query budgets.
+- **WHY IT BREAKS:** Conventional graph shortest-path searches scale super-linearly per query and incur ~79.30x higher recovery latency than O(N) predecessor reconstruction from precomputed phase-based costs.
+- **PROOF:** In "Aqua: A Linear-Time Fast Reroute Framework for Satellite Networks", experiments across seven LEO constellations show Aqua's O(N) Phase-Based Fast Rerouting (PB-FRR) keeps mean query times below 2.31 ms and reduces average query time by a factor of 79.30 compared with Dijkstra. ([source](http://arxiv.org/abs/2612.16756v1))
+
+### `NET-018` — leo_satellite_network_routing
+- **DON'T:** Do NOT rely on conventional backup-path methods for LEO satellite network fast rerouting when fast precomputation/initialization time is required.
+- **WHEN (Context/Regime):** Initializing recovery routing state for large-scale LEO constellations experiencing frequent ISL topology changes or failures.
+- **WHY IT BREAKS:** Backup-path schemes precompute and store explicit alternate paths across the constellation, imposing heavy initialization overhead instead of exploiting deterministic satellite phase geometry for O(N) cost precomputation.
+- **PROOF:** In "Aqua: A Linear-Time Fast Reroute Framework for Satellite Networks", the authors note that conventional backup path methods require expensive initialization, whereas PB-FRR exploits satellite phase information to keep mean precomputation time below 15 ms across seven constellations. ([source](http://arxiv.org/abs/2612.16756v1))
+
+### `NET-019` — leo_satellite_network_routing
+- **DON'T:** Do NOT assume linear-time Phase-Based Fast Rerouting (Aqua / PB-FRR) produces exact shortest-path costs identical to Dijkstra under ISL failures.
+- **WHEN (Context/Regime):** Deploying O(N) phase-based fast rerouting (PB-FRR) in LEO satellite constellations where path-cost suboptimality budgets are tight.
+- **WHY IT BREAKS:** Reconstructing recovery paths from stored predecessors and phase-precomputed routing costs trades exact global shortest-path optimality for O(N) query speed, introducing an average 4.89% cost error vs. Dijkstra.
+- **PROOF:** In "Aqua: A Linear-Time Fast Reroute Framework for Satellite Networks", evaluation across seven constellations under varying failure ratios measured a mean relative error (MRE) averaging 4.89% relative to Dijkstra's shortest paths. ([source](http://arxiv.org/abs/2612.16756v1))
+
+### `NET-020` — packet_switching_queuing
 - **DON'T:** DO NOT serialize independent output destinations or pipelined application requests behind a single strict FIFO head-of-line queue.
 - **WHEN (Context/Regime):** When multiple independent flows, switch ports, or sequential HTTP requests share a single head-of-line queue and the leading item stalls.
 - **WHY IT BREAKS:** Any delay on the packet or request at the front of the queue (from output contention, packet reordering, or slow upstream processing) blocks every subsequent item behind it from advancing even when their target outputs are idle.
 - **PROOF:** Head-of-line (HOL) blocking in input-buffered network switches, out-of-order packet delivery streams, and HTTP pipelining. ([source](https://en.wikipedia.org/wiki/Head-of-line_blocking))
 
-### `NET-018` — queue_management_bufferbloat
+### `NET-021` — queue_management_bufferbloat
 - **DON'T:** NEVER configure routers or switches with oversized FIFO packet buffers on the assumption that deeper queues prevent loss or improve throughput.
 - **WHEN (Context/Regime):** Congested links—including very high-speed networks—queued by first-in first-out (FIFO) buffers carrying interactive flows (VoIP, audio streaming, online gaming, web browsing).
 - **WHY IT BREAKS:** Under congestion, oversized FIFO buffers accumulate long standing queues of packets instead of draining promptly, introducing severe latency and jitter while yielding zero improvement in link throughput and often reducing overall throughput.
 - **PROOF:** Bufferbloat phenomenon first described in 1985 and widely documented from 2009 onward as the leading cause of home-network online gaming lag and VoIP/web failure (Wikipedia: Bufferbloat). ([source](https://en.wikipedia.org/wiki/Bufferbloat))
 
-### `NET-019` — queue_management_bufferbloat
+### `NET-022` — queue_management_bufferbloat
 - **DON'T:** DO NOT share an unmanaged deep FIFO buffer across traffic flows that include slow-speed downstream connections alongside latency-sensitive traffic.
 - **WHEN (Context/Regime):** Routers or switches using shared FIFO queues where slow-speed links share buffer occupancy with time-critical packets.
 - **WHY IT BREAKS:** Packets bound for slow-speed connections drain slowly and occupy the head of the FIFO queue, delaying subsequent packets behind them and destroying on-time delivery for interactive traffic.
 - **PROOF:** Slow-speed connection queue blocking documented in the 1985/2009 Bufferbloat engineering literature (Wikipedia: Bufferbloat). ([source](https://en.wikipedia.org/wiki/Bufferbloat))
 
-### `NET-020` — rf_frequency_control
+### `NET-023` — rf_frequency_control
 - **DON'T:** DO NOT allow loose oscillator frequency control or improper tuning on either the reference channel or neighboring RF transmitters.
 - **WHEN (Context/Regime):** RF receivers and transmitters sharing tightly spaced adjacent frequency allocations.
 - **WHY IT BREAKS:** Frequency drift or mis-tuning in either the interfering transmitter or the reference channel shifts signal energy toward the passband edge, injecting extraneous adjacent-channel power into the victim receiver.
 - **PROOF:** Adjacent-channel interference driven by improper tuning and poor frequency control on reference or interfering RF channels (Wikipedia: Adjacent-channel interference). ([source](https://en.wikipedia.org/wiki/Adjacent-channel_interference))
 
-### `NET-021` — rf_multipath_fading
+### `NET-024` — rf_multipath_fading
 - **DON'T:** DO NOT apply a Rayleigh fading model to wireless channels that contain a dominant line-of-sight or specular component, or two dominant multipath waves.
 - **WHEN (Context/Regime):** Wireless links experiencing multipath from atmospheric ducting, ionospheric reflection, water, mountains, or buildings where one or two propagation components dominate.
 - **WHY IT BREAKS:** Rayleigh statistics assume diffuse multi-path magnitudes with no dominant wave; when one dominant component (Rician) or two dominant waves (TWDP) exist, Rayleigh mispredicts the fading envelope and fade margins.
 - **PROOF:** Empirical channel-modeling separation between Rayleigh (diffuse only), Rician (one dominant component), and Two-Wave with Diffuse Power (TWDP) multipath distributions (Wikipedia: Multipath propagation). ([source](https://en.wikipedia.org/wiki/Multipath_propagation))
 
-### `NET-022` — rf_nonlinear_intermodulation
+### `NET-025` — rf_nonlinear_intermodulation
 - **DON'T:** NEVER qualify an audio or RF signal-processing stage for multi-frequency operation using only single-sine-wave Total Harmonic Distortion (THD) tests.
 - **WHEN (Context/Regime):** Nonlinear or time-variant signal-processing hardware or algorithms carrying signals with two or more simultaneous frequencies.
 - **WHY IT BREAKS:** A solitary sine-wave stimulus only excites integer harmonic multiples (THD), hiding the nonlinear cross-modulation terms; real multi-tone inputs mix through the same nonlinearity to generate new spectral components at sum and difference frequencies and their multiples.
 - **PROOF:** Volterra and Taylor-series analysis demonstrating that single-sine inputs only reveal harmonic multiples while masking sum-and-difference intermodulation products (Wikipedia: Intermodulation). ([source](https://en.wikipedia.org/wiki/Intermodulation))
 
-### `NET-023` — rf_nonlinear_intermodulation
+### `NET-026` — rf_nonlinear_intermodulation
 - **DON'T:** DO NOT drive a multi-carrier RF transmitter or amplifier into its nonlinear region without downstream spectral suppression.
 - **WHEN (Context/Regime):** Radio transmission paths carrying two or more frequency components through nonlinear or time-variant amplification stages.
 - **WHY IT BREAKS:** Amplitude modulation across the nonlinearity creates unwanted spurious sideband emissions at sum and difference frequencies, widening occupied bandwidth, wasting spectrum, degrading audio clarity, and causing adjacent-channel interference.
 - **PROOF:** Spurious intermodulation sideband emissions expanding occupied RF bandwidth into adjacent channels (Wikipedia: Intermodulation). ([source](https://en.wikipedia.org/wiki/Intermodulation))
 
-### `NET-024` — rf_spectrum_filtering
+### `NET-027` — rf_spectrum_filtering
 - **DON'T:** DO NOT deploy FM or narrowband RF transmitters without adequate filtering of unwanted modulation products across channel boundaries.
 - **WHEN (Context/Regime):** Multi-channel FM or RF transmission systems operating on adjacent frequency channels.
 - **WHY IT BREAKS:** Incomplete attenuation of modulation sidebands allows extraneous RF power to spill directly into the neighboring channel's passband, degrading signal quality independently of physical-line crosstalk.
 - **PROOF:** Adjacent-channel interference caused by incomplete filtering of unwanted modulation products in FM radio systems (Wikipedia: Adjacent-channel interference). ([source](https://en.wikipedia.org/wiki/Adjacent-channel_interference))
 
-### `NET-025` — rf_transmission_lines
+### `NET-028` — rf_transmission_lines
 - **DON'T:** NEVER terminate an RF transmission line into an antenna or load whose impedance mismatches the line's characteristic impedance.
 - **WHEN (Context/Regime):** When coupling an RF transmitter to an antenna or load across an interconnecting transmission line without impedance matching.
 - **WHY IT BREAKS:** Any mismatch between load impedance and transmission-line characteristic impedance reflects incident wave energy back toward the source and reduces net power delivered to the load.
 - **PROOF:** Transmission-line reflection and maximum-power-transfer physics in RF transmitter-to-antenna feeds. ([source](https://en.wikipedia.org/wiki/Impedance_matching))
 
-### `NET-026` — rf_transmission_lines
+### `NET-029` — rf_transmission_lines
 - **DON'T:** DO NOT operate a lumped-element, transformer, or proportioned transmission-line impedance-matching network outside its specified design frequency band.
 - **WHEN (Context/Regime):** When operating an RF feed network at frequencies outside the passband for which its lumped resistance/capacitance/inductance, transformer, or transmission-line geometry was tuned.
 - **WHY IT BREAKS:** Practical matching structures rely on frequency-dependent reactive elements or electrical lengths; outside their specified band, input/load impedance diverges from the line's characteristic impedance and restores signal reflections.
 - **PROOF:** Passband-limited matching behavior of RF transformers, lumped RLC networks, and proportioned transmission-line sections. ([source](https://en.wikipedia.org/wiki/Impedance_matching))
 
-### `NET-027` — rf_transmission_lines
+### `NET-030` — rf_transmission_lines
 - **DON'T:** NEVER measure transmission-line standing wave ratio with an SWR meter designed for a different characteristic impedance than the feedline.
 - **WHEN (Context/Regime):** When testing 50-ohm or 75-ohm coaxial transmission lines with an SWR meter built for the opposite reference impedance.
 - **WHY IT BREAKS:** An SWR meter computes SWR from the reflection coefficient relative to its internal reference impedance; mismatching the meter's design impedance against the line's characteristic impedance invalidates the reflection calculation and yields erroneous SWR readings.
 - **PROOF:** Coaxial transmission-line SWR measurement mismatch between 50-ohm and 75-ohm SWR meters and cables. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
 
-### `NET-028` — rf_transmission_lines
+### `NET-031` — rf_transmission_lines
 - **DON'T:** DO NOT assume both a standing-wave voltage maximum (antinode) and minimum (node) exist along a transmission line shorter than one half-wavelength.
 - **WHEN (Context/Regime):** When evaluating peak-to-minimum voltage ratio (VSWR) along a transmission line whose electrical length is less than one half-wavelength at the operating frequency.
 - **WHY IT BREAKS:** A standing wave requires at least one half-wavelength to span both a full voltage maximum and minimum along the line; shorter line segments do not contain the full peak-to-trough excursion.
 - **PROOF:** Standing-wave voltage antinode-to-node spacing requirement (minimum lambda/2 electrical length) in RF transmission lines. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
 
-### `NET-029` — tcp_congestion_control
+### `NET-032` — tcp_congestion_control
 - **DON'T:** NEVER transmit TCP segments up to the receiver's flow-control sliding window without enforcing an independent end-to-end Congestion Window (CWND) with slow start and AIMD.
 - **WHEN (Context/Regime):** End-to-end TCP connections traversing shared Internet links where network-layer queues do not centrally regulate host sending rates.
 - **WHY IT BREAKS:** The receiver's flow-control sliding window only reflects endpoint buffer space, not intermediate path capacity; without CWND capping unacknowledged in-flight packets and AIMD backing off on congestion, flows overwhelm shared bottlenecks and trigger congestive collapse.
 - **PROOF:** Internet congestive collapse avoidance via TCP CWND, slow start, and Additive Increase/Multiplicative Decrease (AIMD) (Wikipedia: TCP congestion control). ([source](https://en.wikipedia.org/wiki/TCP_congestion_control))
 
-### `NET-030` — tcp_syn_flood_defense
+### `NET-033` — tcp_syn_flood_defense
 - **DON'T:** NEVER expose a TCP LISTEN socket to untrusted networks while allocating full per-connection state on initial SYN receipt without SYN cookies, SYN caches, or proxy/firewall defenses.
 - **WHEN (Context/Regime):** Publicly reachable TCP services (such as web or mail servers) in the LISTEN state receiving high-rate SYN streams, often with spoofed source IPs.
 - **WHY IT BREAKS:** The server replies with SYN-ACK and retains half-open connection state awaiting a final ACK that never arrives, exhausting the finite pending-connection backlog and forcing legitimate connection requests to be delayed or rejected.
 - **PROOF:** TCP SYN flood vulnerability documented in 1994/1996, analyzed in RFC 4987 (2007), and reported by Cloudflare in 2025 as the #2 Layer 3/4 DDoS vector at 27% of attacks (Wikipedia: SYN flood). ([source](https://en.wikipedia.org/wiki/SYN_flood))
 
-### `NET-031` — tcp_transport
+### `NET-034` — tcp_transport
 - **DON'T:** NEVER transmit 1-byte TCP/IPv4 application writes immediately as individual uncoalesced segments while prior segments remain unacknowledged on slow links.
 - **WHEN (Context/Regime):** When an interactive application (such as Telnet keypress streaming) emits 1-byte payloads without Nagle buffering over a slow link while unacknowledged packets are in flight.
 - **WHY IT BREAKS:** Wrapping each 1-byte payload in a 20-byte TCP header plus a 20-byte IPv4 header creates a 41-byte packet (40 bytes of overhead per byte of data); emitting many such micro-packets simultaneously in transit saturates slow links and triggers congestion collapse.
 - **PROOF:** RFC 896 ('Congestion Control in IP/TCP Internetworks', John Nagle, Ford Aerospace, 1984) Telnet small-packet problem and congestion collapse. ([source](https://en.wikipedia.org/wiki/Nagle%27s_algorithm))
 
-### `NET-032` — tcp_transport
+### `NET-035` — tcp_transport
 - **DON'T:** NEVER allow TCP sliding-window flow control to shrink the advertised receive window down to sub-header byte counts under slow producer/consumer pacing.
 - **WHEN (Context/Regime):** When a sending application generates data slowly, a receiving server consumes data slowly, or both, causing the server to repeatedly advertise progressively smaller TCP window sizes.
 - **WHY IT BREAKS:** Once the advertised window shrinks smaller than the packet header size, every transmitted packet incurs fixed per-packet processing and header overhead for tiny payloads, escalating packet counts and CPU/link overhead for ever less useful data until the link enters thrashing.
 - **PROOF:** TCP Silly Window Syndrome (SWS) sliding-window thrashing failure mode. ([source](https://en.wikipedia.org/wiki/Silly_window_syndrome))
 
-### `NET-033` — wireless_mac_rf
+### `NET-036` — wireless_mac_rf
 - **DON'T:** DO NOT rely solely on physical carrier sense to gate transmissions in wireless topologies with co-located transmitters and spatially separated receivers.
 - **WHEN (Context/Regime):** When transmitters S1 and S2 are within radio range of each other, while receiver R2 is out of S1's interference range during an active S1-to-R1 transmission.
 - **WHY IT BREAKS:** S2 detects S1's carrier and falsely infers that transmitting to R2 will cause co-channel interference, suppressing a valid parallel link even though R2 is physically outside S1's interference footprint.
 - **PROOF:** IEEE 802.11 exposed node problem across the four-node R1–S1–S2–R2 interference topology. ([source](https://en.wikipedia.org/wiki/Exposed_node_problem))
 
-### `NET-034` — wireless_mac_rf
+### `NET-037` — wireless_mac_rf
 - **DON'T:** NEVER assume IEEE 802.11 RTS/CTS prevents exposed-node collisions when concurrent senders are unsynchronized or use unequal packet sizes or data rates.
 - **WHEN (Context/Regime):** When an exposed wireless node hears a neighbor's RTS without hearing the corresponding CTS and initiates its own concurrent transmission without tight synchronization or matched frame durations and PHY rates.
 - **WHY IT BREAKS:** Mismatched packet sizes, data rates, or unsynchronized timing cause the second sender's data transmission to overlap with the returning CTS or ACK window, preventing the first sender from hearing its CTS or link-layer ACK.
@@ -211,49 +229,49 @@
 
 ## Tier A — Repeated Empirical Failure Modes & Postmortems (8)
 
-### `NET-035` — audio_signal_processing
+### `NET-038` — audio_signal_processing
 - **DON'T:** DO NOT apply equal percentage distortion limits to Intermodulation Distortion (IMD) and Total Harmonic Distortion (THD) in human-facing audio paths.
 - **WHEN (Context/Regime):** Audio amplification and playback equipment evaluated against human auditory perception thresholds.
 - **WHY IT BREAKS:** Because IMD produces non-harmonic sum and difference tones rather than integer multiples of the fundamental, the human auditory system perceives the same percentage of IMD as significantly more objectionable than equivalent THD.
 - **PROOF:** Psychoacoustic mismatch showing equal-percentage IMD is perceived as substantially more bothersome than harmonic distortion (Wikipedia: Intermodulation). ([source](https://en.wikipedia.org/wiki/Intermodulation))
 
-### `NET-036` — network_ingress_filtering
+### `NET-039` — network_ingress_filtering
 - **DON'T:** DO NOT omit source-address ingress filtering at network boundaries feeding Internet-facing TCP infrastructure.
 - **WHEN (Context/Regime):** Edge and transit networks capable of forwarding TCP SYN packets with forged source IP addresses.
 - **WHY IT BREAKS:** Allowing spoofed source IPs lets attackers flood LISTEN servers while scattering SYN-ACK responses to unrelated or unreachable addresses, preventing handshake completion while obscuring attack origin.
 - **PROOF:** RFC 4987 (2007) countermeasure analysis and Cloudflare 2025 DDoS telemetry identifying spoofed-source SYN floods as 27% of Layer 3/4 attacks (Wikipedia: SYN flood). ([source](https://en.wikipedia.org/wiki/SYN_flood))
 
-### `NET-037` — rf_multipath_fading
+### `NET-040` — rf_multipath_fading
 - **DON'T:** DO NOT mistake statistical fading distributions (Rayleigh, Rician, TWDP) for exact physical propagation predictions in site-specific RF deployments.
 - **WHEN (Context/Regime):** Receiver locations illuminated by two or more reflected, refracted, or ducted paths arriving with relative phase shifts.
 - **WHY IT BREAKS:** Statistical fading distributions abstract away and approximate the underlying wave-interference physics, masking localized spots where phase-shifted arrivals interfere destructively and attenuate the signal below adequate reception thresholds.
 - **PROOF:** Multipath destructive phase-shift dead zones caused by deterministic reflections off water bodies, mountains, buildings, and atmospheric ducts (Wikipedia: Multipath propagation). ([source](https://en.wikipedia.org/wiki/Multipath_propagation))
 
-### `NET-038` — rf_transmission_lines
+### `NET-041` — rf_transmission_lines
 - **DON'T:** DO NOT treat Power Standing Wave Ratio (PSWR = VSWR^2) as a physical measure of transmitted or reflected RF power.
 - **WHEN (Context/Regime):** When evaluating forward power, reflected power, or mismatch loss along a transmission line or waveguide from VSWR measurements.
 - **WHY IT BREAKS:** PSWR is merely a deprecated algebraic square of the voltage ratio (VSWR) and bears no direct physical relationship to actual power involved in transmission, causing false power-transfer calculations.
 - **PROOF:** Deprecated PSWR (= VSWR^2) metric in RF transmission-line and waveguide engineering. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
 
-### `NET-039` — tcp_congestion_control
+### `NET-042` — tcp_congestion_control
 - **DON'T:** DO NOT rely on intermediate network routers alone to prevent Internet congestive collapse without endpoint OS protocol-stack congestion backoff.
 - **WHEN (Context/Regime):** Packet-switched Internet architectures structured around the end-to-end principle.
 - **WHY IT BREAKS:** Because congestion control is fundamentally a host function rather than an in-network guarantee, endpoints that omit slow start and multiplicative decrease continuously overdrive congested paths and collapse aggregate throughput.
 - **PROOF:** End-to-end principle Internet congestion architecture implemented in host operating system TCP stacks (Wikipedia: TCP congestion control). ([source](https://en.wikipedia.org/wiki/TCP_congestion_control))
 
-### `NET-040` — tcp_syn_flood_defense
+### `NET-043` — tcp_syn_flood_defense
 - **DON'T:** DO NOT rely solely on long half-open connection timeouts or small static backlogs as primary defense on exposed TCP listeners.
 - **WHEN (Context/Regime):** TCP LISTEN endpoints handling high-rate unacknowledged SYN-ACK handshakes under flood conditions.
 - **WHY IT BREAKS:** Long retention timeouts keep half-open backlog entries pinned per spoofed SYN packet, reducing the attacker packet rate needed to keep the pending-connection queue saturated and block legitimate handshakes.
 - **PROOF:** RFC 4987 (2007) survey of TCP SYN flood countermeasures and half-open state timeout trade-offs (Wikipedia: SYN flood). ([source](https://en.wikipedia.org/wiki/SYN_flood))
 
-### `NET-041` — wireless_mac_rf
+### `NET-044` — wireless_mac_rf
 - **DON'T:** DO NOT operate shared-AP wireless stations without medium-access coordination (such as RTS/CTS) when mutually hidden nodes send sustained bursts of large packets.
 - **WHEN (Context/Regime):** When multiple nodes can reach a shared wireless access point (AP) but cannot hear each other directly, and one node continuously transfers large data packets over an extended interval.
 - **WHY IT BREAKS:** Because hidden nodes cannot carrier-sense each other, they transmit simultaneously to the AP, causing overlapping RF interference at the AP where no packet gets through and starving the competing station of goodput.
 - **PROOF:** IEEE 802.11 hidden terminal problem at shared wireless access points under asymmetric large-packet traffic. ([source](https://en.wikipedia.org/wiki/Hidden_node_problem))
 
-### `NET-042` — wireless_mac_rf
+### `NET-045` — wireless_mac_rf
 - **DON'T:** NEVER enable RTS/CTS control handshakes unconditionally on wireless links dominated by short data packets.
 - **WHEN (Context/Regime):** When average data frame payloads are short relative to RTS/CTS control frames and round-trip handshake latency.
 - **WHY IT BREAKS:** Each packet incurs extra RTS/CTS control transmissions and coordination latency whose cumulative airtime overhead exceeds the cost of simply retransmitting occasional collisions.

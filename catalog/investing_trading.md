@@ -1,7 +1,7 @@
-# Investing, Trading & Financial Risk — Negative-Space Constraints (`62` verified)
+# Investing, Trading & Financial Risk — Negative-Space Constraints (`69` verified)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options/margin/wash-sale traps  
-> **Compressed constraints:** `62` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `69` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (48)
 
@@ -293,7 +293,7 @@
 - **WHY IT BREAKS:** Even small private-syndicate Note Purchase and Security Agreements treat a Chapter 11 filing as an automatic Item 2.04 Event of Default accelerating or increasing the secured debt obligation while leaving the attached common stock warrants structurally subordinated behind secured debt recovery.
 - **PROOF:** Lenco Mobile Inc. Form 8-K (2014-09-11), "SEC 8-K Event of Default & Ch.11: LENCO MOBILE INC.  (CIK 0001100202) (2014-09-11)".04: The Sept 6, 2014 Chapter 11 filing (W.D. Wash. Case Nos. 14-16660-KAO and 14-16659-KAO) constituted an Event of Default under the July 30, 2012 First Note Purchase and Security Agreement ($2,224,278 secured promissory notes + common stock warrants) and Second Note Purchase Agreement. ([source](https://www.sec.gov/Archives/edgar/data/1100202/000114420414055308/v388928_8k.htm))
 
-## Tier A — Repeated Empirical Failure Modes & Postmortems (14)
+## Tier A — Repeated Empirical Failure Modes & Postmortems (21)
 
 ### `FIN-049` — asset_liability_management
 - **DON'T:** NEVER fund surging, flight-risk commercial deposits with long-term fixed-rate securities parked in hold-to-maturity (HTM) accounting to chase yield during a low-rate cycle.
@@ -325,55 +325,97 @@
 - **WHY IT BREAKS:** Dumping oversized directional exposure in a compressed 3-day window into an already falling market maximizes adverse market impact and slippage, locking in multi-billion-euro losses instead of staging an orderly unwind.
 - **PROOF:** Beginning January 21, 2008 during a large drop in equity indices, Société Générale closed out positions attributed to Jérôme Kerviel over three days of trading and lost approximately €4.9 billion, with Kerviel contending the losses were caused by the bank's panic selling. ([source](https://en.wikipedia.org/wiki/2008_Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale_trading_loss))
 
-### `FIN-054` — hedge_fund_capital_allocation
+### `FIN-054` — drawdown_behavior_and_forced_selling
+- **DON'T:** Do NOT sell out of positions at market bottoms or hold leverage/liquidity terms that force liquidation during drawdowns.
+- **WHEN (Context/Regime):** Experiencing severe market declines after entering near a prior market peak.
+- **WHY IT BREAKS:** Buying at a high is recoverable if you hold because subsequent cycle highs typically surpass prior highs, whereas selling at the bottom locks in permanent capital loss, knocks you off the compounding track, and prevents participation in the recovery.
+- **PROOF:** Howard Marks, 'How to Think About Risk' (Part 2), calling selling at the bottom 'the cardinal sin in investing' compared to buying at a high and holding through recovery. ([source](https://www.youtube.com/watch?v=WXQBUSryfdM))
+
+### `FIN-055` — ex_post_risk_evaluation
+- **DON'T:** Do NOT infer whether an investment was safe or risky from its realized outcome, nor assume risk can be quantified precisely even in hindsight.
+- **WHEN (Context/Regime):** Reviewing completed investments in post-mortems after observing a gain or loss.
+- **WHY IT BREAKS:** A single realized outcome cannot distinguish genuine safety from a risky bet that got lucky; because risk arises from ignorance over unobservable alternative outcomes, it remains unquantifiable both before and after the fact.
+- **PROOF:** Howard Marks, 'How to Think About Risk' (Part 2), explaining that a doubled investment could have been a safe bet or a lucky risky bet and quoting Peter Bernstein on inherent future ignorance. ([source](https://www.youtube.com/watch?v=WXQBUSryfdM))
+
+### `FIN-056` — hedge_fund_capital_allocation
 - **DON'T:** NEVER pivot a multi-strategy hedge fund's core capital allocation into a single volatile commodity futures desk on the back of a one-off supply-shock windfall.
 - **WHEN (Context/Regime):** A diversified fund (e.g., convertible arbitrage with multi-billion AUM) reallocates dominant risk budget to a single trader/commodity desk after an exogenous physical-disruption windfall.
 - **WHY IT BREAKS:** Treating a supply-shock windfall as repeatable alpha destroys portfolio diversification and concentrates firm equity in one volatile futures market, allowing a single adverse move to wipe out over two-thirds of total AUM.
 - **PROOF:** Multi-strategy hedge fund Amaranth Advisors (historically anchored in convertible arbitrage, peaking at $9.2 billion AUM) shifted its emphasis to energy trading in 2004–2005 after trader Brian Hunter made an estimated $1 billion on rising energy prices following Hurricane Katrina, then collapsed in September 2006 after losing over $6 billion on natural gas futures. ([source](https://en.wikipedia.org/wiki/Amaranth_Advisors))
 
-### `FIN-055` — leverage_and_macro_risk
+### `FIN-057` — leverage, overconfidence & forecast error
+- **DON'T:** Do NOT take on debt or financial leverage based on point-estimate return or income projections (e.g., borrowing at 5% for an expected 8% return) without explicitly modeling a forecast error rate.
+- **WHEN (Context/Regime):** Making borrowing, margin, or capital-structure decisions predicated on expected asset returns or rising future income.
+- **WHY IT BREAKS:** Omitting an error rate from expected-return projections makes leverage appear mathematically superior to equity dilution, causing overconfident actors to lever up until an inevitable projection error triggers forced insolvency and systemic fragility.
+- **PROOF:** Nassim Nicholas Taleb, EconTalk '03-May-2010 Taleb on Black Swans, Fragility, and Mistakes (Part 2)'—argues overconfidence maps 1-to-1 into debt accumulation when projections omit error rates, contrasting modern leverage with ancient Mediterranean prohibitions on debt. ([source](https://www.youtube.com/watch?v=J2g0atBzmW0))
+
+### `FIN-058` — leverage_and_macro_risk
 - **DON'T:** NEVER apply extreme fund leverage to positions exposed to regional or sovereign financial crises on the strength of multi-year historical returns and theoretical pricing models.
 - **WHEN (Context/Regime):** Operating a quantitative or arbitrage hedge fund after 2–3 years of high model-backed returns when portfolios retain leveraged exposure to emerging-market or sovereign crisis contagion.
 - **WHY IT BREAKS:** Extreme leverage compresses the equity buffer against correlated crisis shocks; a single macro regime break wipes out years of compounded returns within months and forces systemic counterparty contagion across lending banks.
 - **PROOF:** Long-Term Capital Management, whose board included Black–Scholes Nobel laureates Myron Scholes and Robert C. Merton, posted ~21%, 43%, and 41% annual returns in its first three years before losing $4.6 billion in under four months in 1998 from high leverage combined with exposure to the 1997 Asian and 1998 Russian financial crises, requiring a $3.6 billion bailout from 14 banks brokered by the Federal Reserve Bank of New York. ([source](https://en.wikipedia.org/wiki/Long-Term_Capital_Management))
 
-### `FIN-056` — leverage_futures
+### `FIN-059` — leverage_futures
 - **DON'T:** DO NOT take leveraged positions in historically volatile commodities assuming your downside is capped at the cash equity you originally posted.
 - **WHEN (Context/Regime):** When trading commodities with extreme historical price swings (such as soybeans or cocoa) using borrowed funds from a bank or brokerage.
 - **WHY IT BREAKS:** Leverage magnifies downside moves against a thin equity base; when a volatile commodity suffers a sudden 40%+ crash, position losses rapidly exceed 100% of initial capital, leaving the borrower legally on the hook for debt beyond the original cash put in.
 - **PROOF:** StackExchange Money historical volatility breakdown citing soybeans (~60% ROI in 1960–61 followed by at least three ~40% spikes and crashes in each direction over the ensuing decade) and cocoa (~900% ROI swings in the 1970s), where leveraged buyers face liability exceeding original cash invested. ([source](https://money.stackexchange.com/a/162990))
 
-### `FIN-057` — leverage_real_estate
+### `FIN-060` — leverage_real_estate
 - **DON'T:** DO NOT pyramid annual leveraged real estate purchases funded solely by prior rental cashflow and adjustable-rate mortgages without deep liquidity buffers.
 - **WHEN (Context/Regime):** When scaling residential rental holdings aggressively (e.g., buying one property per year on debt) assuming continuous occupancy and rising home prices will cover debt service and permit refinancing.
 - **WHY IT BREAKS:** Debt interest reduces absolute returns and leaves zero margin of safety: a few missed months of rent, major unexpected repairs, or a home-value drop before adjustable mortgages reset blocks refinancing; losing some properties to foreclosure cuts aggregate rental income, triggering a domino cascade of foreclosures across the remaining properties.
 - **PROOF:** StackExchange Money postmortem of the 'buy 1 house a year' debt-pyramiding pitch, identifying this cashflow-dependent mortgage chain and failed adjustable-rate refinancing cascade as a primary driver of 2008 financial crisis wipeouts. ([source](https://money.stackexchange.com/a/98359))
 
-### `FIN-058` — margin_debt
+### `FIN-061` — manager_selection_and_asymmetry
+- **DON'T:** Do NOT evaluate an investment manager by headline returns alone or pay active fees for symmetric up/down market capture (e.g., +20%/-20% or +5%/-5% against a +10%/-10% market).
+- **WHEN (Context/Regime):** Assessing active portfolio managers across bull (+10%) and bear (-10%) market environments.
+- **WHY IT BREAKS:** Symmetric return amplification or dampening reflects mere aggressiveness or passive defensiveness with zero selection skill or discernment; investors can replicate market beta or cash buffers cheaply via an index fund without paying active management fees.
+- **PROOF:** Howard Marks, 'How to Think About Risk' (Part 1), contrasting zero-skill symmetric leverage (+20%/-20%) and zero-skill defensiveness (+5%/-5%) against positive asymmetry (+15%/-10% or +10%/-5%). ([source](https://www.youtube.com/watch?v=WXQBUSryfdM))
+
+### `FIN-062` — margin_debt
 - **DON'T:** DO NOT leave even a tiny brokerage margin debit unpaid or assume a small dollar amount shields your credit score.
 - **WHEN (Context/Regime):** Holding a small negative margin balance after a bounced or declined ACH transfer locks out online brokerage payment methods.
 - **WHY IT BREAKS:** Credit reports surface the count of derogatory/default events without emphasizing dollar magnitude; an unpaid $10-$50 margin balance reported as a default flags credit negligence identically to much larger defaults and raises future borrowing costs far beyond the debt size.
 - **PROOF:** Retail trader with ~$50 TD Ameritrade margin debt after a declined bank transfer caused an ACH lockout (money.stackexchange.com/a/138031). ([source](https://money.stackexchange.com/a/138031))
 
-### `FIN-059` — options_spreads
+### `FIN-063` — options_spreads
 - **DON'T:** DO NOT enter calendar spreads (short near-term, long far-term at the same strike) on the assumption that the underlying stock will stay pinned at the strike.
 - **WHEN (Context/Regime):** Trading single-stock time spreads to profit from near-term expiration decay before writing new near-term contracts against the far-term leg.
 - **WHY IT BREAKS:** Single stocks rarely remain range-bound through expiration; a significant move away from the strike destroys the salvage value of the long far-term option and eliminates the ability to roll and write against it profitably.
 - **PROOF:** Calendar spread breakdown in money.stackexchange.com/a/130344 noting that stocks "rarely" cooperate enough to preserve far-term salvage value for subsequent overwrites. ([source](https://money.stackexchange.com/a/130344))
 
-### `FIN-060` — short_selling
+### `FIN-064` — portfolio_construction_and_opportunity_risk
+- **DON'T:** Do NOT optimize a portfolio exclusively to minimize the probability of loss while ignoring the risk of missing opportunities ('not taking enough risk').
+- **WHEN (Context/Regime):** Setting portfolio risk budgets or retreating into overly defensive holdings.
+- **WHY IT BREAKS:** Loss probability is only one of two dozen risk dimensions; avoiding all downside exposure guarantees under-participation in return-generating opportunities and erodes long-term wealth compounding.
+- **PROOF:** Howard Marks, 'How to Think About Risk' (Part 2), referencing his memo 'Risk Revisited Again' on 24–25 distinct forms of risk, including opportunity-cost risk. ([source](https://www.youtube.com/watch?v=WXQBUSryfdM))
+
+### `FIN-065` — probabilistic_sizing_and_sample_path_risk
+- **DON'T:** Do NOT treat known probability distributions or expected-value odds as certainty about what will happen on a single upcoming decision.
+- **WHEN (Context/Regime):** Allocating capital to a single trial even when the underlying outcome distribution and odds are known.
+- **WHY IT BREAKS:** Statistical probabilities govern the universe of repeated trials, whereas any real investor experiences only one realized sample outcome—so knowing exact odds never eliminates uncertainty or prevents a ~3% tail event from occurring.
+- **PROOF:** Howard Marks, 'How to Think About Risk' (Part 3), quoting Wharton professor Chris Geczy ('we live in the sample, not the universe') and illustrating two-dice odds (6/36 = 16.7% for 7 vs. 1/36 ≈ 3% for 2 or 12). ([source](https://www.youtube.com/watch?v=WXQBUSryfdM))
+
+### `FIN-066` — risk_measurement_and_pricing
+- **DON'T:** Do NOT equate price volatility with investment risk or use volatility as your primary risk metric.
+- **WHEN (Context/Regime):** Sizing investments, demanding risk compensation, or applying academic portfolio-theory risk models.
+- **WHY IT BREAKS:** Volatility is only a quantifiable symptom or indicator of risk, not risk itself (which is the probability of permanent loss); treating low volatility as safety or high volatility as permanent loss misprices real downside exposure.
+- **PROOF:** Howard Marks, 'How to Think About Risk' (Part 1), critiquing 1960s University of Chicago investment theory for adopting volatility solely because it is readily quantifiable, rather than measuring real-world probability of loss. ([source](https://www.youtube.com/watch?v=WXQBUSryfdM))
+
+### `FIN-067` — short_selling
 - **DON'T:** DO NOT hold short positions in heavily shorted stocks without pricing in sudden share recalls and float cornering.
 - **WHEN (Context/Regime):** Short-selling equities where total short interest is high relative to available float and borrowed shares remain recallable on demand.
 - **WHY IT BREAKS:** Shorted shares are borrowed under ongoing interest charges and recall terms; brokers and clearing houses give zero leeway on recalls, forcing immediate buy-ins. When coordinated buyers absorb the remaining supply, forced short covering meets an empty ask book and spikes losses to 50%-200%+ above the initial sale price.
 - **PROOF:** GameStop (GME) short squeeze (money.stackexchange.com/a/135469): retail buyers accumulated shares against heavily shorted stock, driving prices over $300 and forcing shorts to cover at 50%-200%+ losses. ([source](https://money.stackexchange.com/a/135469))
 
-### `FIN-061` — startup_equity
+### `FIN-068` — startup_equity
 - **DON'T:** DO NOT sign away voting rights on minority equity in a private startup without binding anti-dilution protections.
 - **WHEN (Context/Regime):** Holding founder or early-stage equity in a private corporation where SEC public-company protections are weaker and a 50%+1 vote authorizes new share issuances.
 - **WHY IT BREAKS:** Whoever holds 50%+1 of voting power can legally authorize selective or large new share issuances—such as structuring an issuance alongside an acquisition—to shrink a non-voting minority holder's ownership percentage toward zero without needing the minority holder's consent.
 - **PROOF:** Eduardo Saverin's Facebook stake dilution (money.stackexchange.com/a/10910): Saverin surrendered voting control and was diluted via a share issuance paired with the buyout of a Florida company. ([source](https://money.stackexchange.com/a/10910))
 
-### `FIN-062` — tax_wash_sale
+### `FIN-069` — tax_wash_sale
 - **DON'T:** DO NOT tax-loss harvest an index ETF by rotating within 30 days into another ETF with over 95% underlying holdings overlap—nor assume historical IRS leniency on mutual funds protects ETFs.
 - **WHEN (Context/Regime):** When selling a broad-market ETF at a loss (e.g., SPY) and immediately redeploying proceeds into a near-twin ETF tracking virtually the same stock basket (e.g., IVV or VTI) inside the 30-day window.
 - **WHY IT BREAKS:** Although former IRS Publication 564 stated one mutual fund was 'ordinarily' not substantially identical to another (and mutual funds cannot pass through individual stock losses), index ETFs with ~99% stock correlation sit in an unresolved IRS grey zone where >95% overlap risks wash-sale disallowance.

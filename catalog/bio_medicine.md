@@ -1,9 +1,9 @@
-# Medicine, Biotech & Clinical Trials — Negative-Space Constraints (`35` verified)
+# Medicine, Biotech & Clinical Trials — Negative-Space Constraints (`38` verified)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate-endpoint traps & safety disasters  
-> **Compressed constraints:** `35` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `38` | **Back to:** [README.md](../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (22)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `BIO-001` — adulterated_supplements_toxicology
 - **DON'T:** Do not market, distribute, or consume unapproved "dietary supplement" capsules that contain undeclared prescription PDE-5 inhibitors (sildenafil) or OTC analgesics (acetaminophen) outside NDA/ANDA and GMP controls.
@@ -71,135 +71,153 @@
 - **WHY IT BREAKS:** Base rate neglect (extension neglect) breaks Bayes' theorem by conflating P(evidence | innocent) with P(innocent | evidence), ignoring general prevalence in favor of case-specific match statistics and producing invalid imputations of guilt or liability.
 - **PROOF:** William C. Thompson and Edward Schumann (1987) analysis of the prosecutor's fallacy and defense attorney's fallacy in DNA statistical evidence in court proceedings. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-### `BIO-012` — interventional_endoscopy_oncology
+### `BIO-012` — histopathology_federated_learning
+- **DON'T:** Do not use standard Federated Averaging (FedAvg) where hospitals transmit individual local model weights directly to a central server when training on private histopathology images.
+- **WHEN (Context/Regime):** Collaboratively training federated learning models across hospitals on private patient histopathology repositories (such as TCGA).
+- **WHY IT BREAKS:** Direct central-server access to individual hospitals' model parameters or gradients risks exposing private patient training samples, whereas cluster-based SMC summation prevents the central server from accessing any individual hospital's weights.
+- **PROOF:** arXiv:2208.10919v1 ('Cluster Based Secure Multi-Party Computation in Federated Learning for Histopathology Images') notes that server access to hospital model parameters or gradients exposes private patient samples, and replaces direct FedAvg weight uploads with cluster-based SMC summation on TCGA histopathology data. ([source](http://arxiv.org/abs/2208.10919v1))
+
+### `BIO-013` — interventional_endoscopy_oncology
 - **DON'T:** Do not administer Mitomycin C via endoscopic injection into pharyngoesophageal stenosis tissue.
 - **WHEN (Context/Regime):** Patients with Esophageal Stenosis, Deglutition Disorders, Head and Neck Neoplasms, or Esophageal Neoplasms receiving endoscopic injection of Mitomycin C for pharyngoesophageal stenosis (NCT03540953).
 - **WHY IT BREAKS:** Direct endoscopic injection of Mitomycin C into pharyngoesophageal stenotic tissue caused local tissue breakdown manifested as ulcer development and intense neck pain in 100% ("all of them") of treated participants, forcing study termination (the record does not specify dosage or downstream cellular mechanism beyond local ulceration and pain).
 - **PROOF:** NCT03540953 (Endoscopic Injection of Mitomycin C for the Treatment of Pharyngoesophageal Stenosis, sponsor Fauze Maluf Filho) was terminated because "adverse events was observed in all of them, with intense neck pain and ulcer evelopment". ([source](https://clinicaltrials.gov/study/NCT03540953))
 
-### `BIO-013` — meta_analysis_confidence_intervals
+### `BIO-014` — medical_imaging_privacy_accuracy_tradeoff
+- **DON'T:** Do not default to Differential Privacy over cluster-based Secure Multi-Party Computation (SMC) in multi-hospital histopathology FL when diagnostic accuracy loss is unacceptable and higher communication overhead is tolerable.
+- **WHEN (Context/Regime):** Training federated histopathology classifiers across hospitals (e.g., TCGA) where model accuracy and patient privacy are both critical.
+- **WHY IT BREAKS:** Differential privacy degrades model accuracy compared to unperturbed aggregation while still trading off privacy budget against leakage risk; cluster-based SMC achieves higher accuracy on TCGA with no privacy leakage risk from exposed weights, trading off higher communication overhead.
+- **PROOF:** arXiv:2208.10919v1 ('Cluster Based Secure Multi-Party Computation in Federated Learning for Histopathology Images') compared cluster-based SMC against differential privacy and FedAvg on TCGA, showing higher accuracy than DP with zero individual-weight leakage risk at higher communication overhead. ([source](http://arxiv.org/abs/2208.10919v1))
+
+### `BIO-015` — meta_analysis_confidence_intervals
 - **DON'T:** Do not use asymptotic confidence intervals in place of parametric bootstrap confidence intervals for registry-informed inverse-probability-weighted (IPW) meta-analysis estimators.
 - **WHEN (Context/Regime):** When constructing confidence intervals for overall means and heterogeneity metrics in a publication-bias-adjusted IPW meta-analysis using clinical trial registry data.
 - **WHY IT BREAKS:** Asymptotic variance approximations can produce excessively wide, uninformative confidence intervals in finite-sample or selection-skewed scenarios compared to parametric bootstrapping.
 - **PROOF:** arXiv paper "Adjusting for publication bias in meta-analysis via inverse probability weighting using clinical trial registries" (2109.12526v1) finds in numerical experiments that asymptotic confidence intervals are much wider than parametric bootstrap intervals in several scenarios while bootstrap intervals maintain empirical coverage close to nominal levels. ([source](http://arxiv.org/abs/2109.12526v1))
 
-### `BIO-014` — meta_analysis_count_outcomes
+### `BIO-016` — meta_analysis_count_outcomes
 - **DON'T:** Do not pool unadjusted standard Poisson regression intervention-effect estimates from randomized clinical trials on zero-inflated count endpoints directly into a meta-analysis.
 - **WHEN (Context/Regime):** When synthesizing RCTs with excessive-zero count endpoints (e.g., weekly standard drinks or hospital length-of-stay days) and individual participant-level data are unavailable for re-fitting zero-inflated models.
 - **WHY IT BREAKS:** Standard Poisson regression misspecifies structural zero inflation, biasing each study's estimated intervention effect and propagating that bias directly into the pooled meta-analysis estimate unless corrected (e.g., via ZIBC).
 - **PROOF:** arXiv paper "A Bias Correction Method in Meta-analysis of Randomized Clinical Trials with no Adjustments for Zero-inflated Outcomes" (2009.10265v3) shows ignoring excessive zeros in Poisson regression biases both study-level and pooled meta-analytic effects, and introduces the summary-data ZIBC correction to match zero-inflated Poisson regression. ([source](http://arxiv.org/abs/2009.10265v3))
 
-### `BIO-015` — meta_analysis_heterogeneity
+### `BIO-017` — meta_analysis_heterogeneity
 - **DON'T:** Do not ignore conducted-but-unpublished trials in clinical trial registries or rely solely on complex likelihood selection models when estimating pooled effects and heterogeneity (between-study variance, I^2) under selective publication.
 - **WHEN (Context/Regime):** When conducting systematic reviews and meta-analyses where non-publication depends on study results (MNAR) and unpublished studies appear in trial registries.
 - **WHY IT BREAKS:** Selective publication induces Missing Not At Random (MNAR) distortion in both pooled treatment means and heterogeneity statistics (between-study variance and I^2), while pure likelihood selection models struggle to produce precise parameter estimates and well-behaved confidence intervals without registry information.
 - **PROOF:** arXiv paper "Adjusting for publication bias in meta-analysis via inverse probability weighting using clinical trial registries" (2109.12526v1) models publication bias as Missing Not At Random (MNAR) and shows registry-informed IPW estimating equations eliminate bias in overall mean and IPW heterogeneity estimators where likelihood selection models struggle to obtain precise estimates. ([source](http://arxiv.org/abs/2109.12526v1))
 
-### `BIO-016` — meta_analysis_publication_bias
+### `BIO-018` — meta_analysis_publication_bias
 - **DON'T:** Do not rely solely on graphical publication-bias heuristics (funnel plots, trim-and-fill) or leave Copas selection model parameters unspecified when unpublished trial records are available in clinical trial registries.
 - **WHEN (Context/Regime):** When conducting publication-bias sensitivity analysis in a clinical meta-analysis where conducted trials are prospectively registered in clinical trial registries.
 - **WHY IT BREAKS:** Graphical methods like funnel plots and trim-and-fill are less objective than selection modeling, while standard Copas sensitivity analyses leave selection parameters unspecified—making results hard to interpret and yielding larger bias and worse interval coverage than registry-informed estimation.
 - **PROOF:** arXiv paper "Using clinical trial registries to inform Copas selection model for publication bias in meta-analysis" (2005.14396v1) demonstrates in simulations and two re-analyzed meta-analyses that estimating all Copas parameters from clinical trial registry records yields smaller biases and more accurate confidence intervals than existing methods. ([source](http://arxiv.org/abs/2005.14396v1))
 
-### `BIO-017` — network_meta_analysis
+### `BIO-019` — network_meta_analysis
 - **DON'T:** Do not naively apply pairwise publication-bias adjustments to network meta-analysis (NMA) or omit unpublished clinical trial registry studies when pooling and ranking multiple active interventions.
 - **WHEN (Context/Regime):** When conducting a network meta-analysis simultaneously comparing multiple competing therapies under potential publication bias.
 - **WHY IT BREAKS:** Standard pairwise bias-correction methods break down under NMA's multi-arm data structure and pooling assumptions, and ignoring unpublished registry trials distorts relative effect estimates, confidence coverage, and therapy rankings.
 - **PROOF:** arXiv paper "Publication bias adjustment in network meta-analysis: an inverse probability weighting approach using clinical trial registries" (2402.00239v1) shows pairwise methods do not readily extend to NMA's multi-treatment structure, whereas registry-informed IPW with t-type selection functions improves effect estimates, coverage probabilities, and treatment rankings. ([source](http://arxiv.org/abs/2402.00239v1))
 
-### `BIO-018` — neuroradiology_clinical_trials
+### `BIO-020` — neuroradiology_clinical_trials
 - **DON'T:** Do not design comparative MRI perfusion studies in brain tumor patients that require administering an additional or repeated dose of gadolinium-based contrast agent without direct clinical benefit to subjects.
 - **WHEN (Context/Regime):** Head-to-head MRI perfusion contrast comparison protocols in Central Nervous System neoplasm (brain tumor) patients that expose participants to an extra gadolinium-based contrast dose solely for study comparison.
 - **WHY IT BREAKS:** Repeated use of gadolinium-based contrast triggers FDA safety concerns over cumulative contrast exposure; exposing subjects to an additional contrast dose without direct clinical benefit fails regulatory safety/risk-benefit standards and causes trial termination.
 - **PROOF:** NCT02095353 (University of Nebraska: Comparison of Contrast Agents for MRI Perfusion Analysis in Brain Tumor Patients) was terminated due to FDA safety concerns with repeated use of gadolinium-based contrast where subjects received an additional dose with no direct clinical benefit. ([source](https://clinicaltrials.gov/study/NCT02095353))
 
-### `BIO-019` — phase_iii_clinical_trials
+### `BIO-021` — phase_iii_clinical_trials
 - **DON'T:** Do not rely solely on fixed per-trial statistical hypothesis-testing thresholds to claim efficacy across a large volume of Phase III randomized clinical trials without accounting for the population distribution of trial effect sizes.
 - **WHEN (Context/Regime):** When evaluating medical product efficacy and controlling false-positive rates across a high-volume portfolio of Phase III randomized clinical trials.
 - **WHY IT BREAKS:** Standard single-trial hypothesis testing uses rigid significance thresholds and ignores the underlying population effect-size distribution, leaving no mechanism to control the total cumulative number of false positives generated across many trials.
 - **PROOF:** arXiv paper "Towards More Flexible False Positive Control in Phase III Randomized Clinical Trials" (1902.08229v1) shows standard hypothesis testing cannot adapt success thresholds or bound aggregate false positives across large trial volumes, and derives frequentist and Bayesian frameworks using clinicaltrials.gov effect-size distributions. ([source](http://arxiv.org/abs/1902.08229v1))
 
-### `BIO-020` — pragmatic_clinical_trials
+### `BIO-022` — pragmatic_clinical_trials
 - **DON'T:** Do not treat intervention and control arms as independent in a pragmatic clinical trial when the intervention alters the allocation of shared scarce clinical resources.
 - **WHEN (Context/Regime):** In pragmatic clinical trials deployed in real-world care settings where intervention and comparison patients compete for the same finite staff, monitoring, or procedural capacity.
 - **WHY IT BREAKS:** Diverting scarce resources toward the intervention group degrades care or timeliness for control-group patients (negative spillover), directly harming the control arm and inflating the apparent treatment effect.
 - **PROOF:** arXiv paper "Negative Spillover: A Potential Source of Bias in Pragmatic Clinical Trials" (2309.10978v4) documents how negative spillover from scarce resource reallocation may have caused treatment-effect overestimation in trials of patient navigation, AI-based physiological alarms, and elective induction of labor. ([source](http://arxiv.org/abs/2309.10978v4))
 
-### `BIO-021` — pulmonary_vascular_pharmacology
+### `BIO-023` — pulmonary_vascular_pharmacology
 - **DON'T:** Do not administer or test sitaxsentan (including in randomized combination with sildenafil) in patients with Pulmonary Arterial Hypertension or Pulmonary Hypertension.
 - **WHEN (Context/Regime):** Clinical treatment or prospective randomized assessment of adding sildenafil to sitaxsentan in Pulmonary Arterial Hypertension or Pulmonary Hypertension.
 - **WHY IT BREAKS:** Emerging clinical trial evidence demonstrated hepatic injury associated with sitaxsentan, creating an unacceptable hepatotoxicity safety risk that forced premature trial termination.
 - **PROOF:** NCT00795639 (Pfizer SR-PAAS: Sitaxsentan Efficacy And Safety Trial With A Randomized Prospective Assessment Of Adding Sildenafil) was prematurely terminated on Dec 9, 2010 due to new emerging evidence of hepatic injury. ([source](https://clinicaltrials.gov/study/NCT00795639))
 
-### `BIO-022` — survival_imputation_modeling
+### `BIO-024` — survival_imputation_modeling
 - **DON'T:** Do not prespecify an inflexible single-shape parametric hazard model or rely on Gaussian posterior approximations when harmonizing mismatched disease assessment schedules under uncertain hazard shapes.
 - **WHEN (Context/Regime):** When protocols must specify an endpoint-harmonization imputation model for TTE/PFS data before the true underlying hazard shape is known.
 - **WHY IT BREAKS:** A rigid prespecified hazard shape misrepresents time-varying event risks across assessment intervals, while Gaussian approximations fail to faithfully propagate component-model parameter uncertainty into downstream survival estimates.
 - **PROOF:** arXiv paper "A Flexible Multiple Imputation Approach to Reduce Assessment Schedule Bias in Clinical Trial and Real-World Progression-Free Survival Data" (2612.45143v1) resolves this by using a piecewise exponential model for time-varying hazards with fully Bayesian multiple imputation to propagate parameter uncertainty without Gaussian approximations. ([source](http://arxiv.org/abs/2612.45143v1))
 
+### `BIO-025` — undeclared_api_adulteration
+- **DON'T:** Do not put prescription selective serotonin reuptake inhibitors (fluoxetine) into over-the-counter weight-loss tablets, especially without label disclosure.
+- **WHEN (Context/Regime):** Formulating or selling daytime ("AM") appetite-suppressant or fat-burner supplement tablets to consumers without prescription oversight.
+- **WHY IT BREAKS:** Undeclared fluoxetine exposes unsuspecting consumers—including patients taking prescribed SSRIs, SNRIs, MAOIs, or triptans—to acute serotonin syndrome, QT prolongation, and severe drug-drug interactions, while making the product an illegal unapproved drug.
+- **PROOF:** FDA Food Recall H-0228-2027 (Class I): Ana Salazar Modela Tu Cuerpo recalled Lipofit Extreme Fat Burner 2.0 (60 tablets/box) because the daytime (AM) tablets contained undeclared fluoxetine not listed on the product label. ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0228-2027))
+
 ## Tier A — Repeated Empirical Failure Modes & Postmortems (11)
 
-### `BIO-023` — clinical_research_publishing
+### `BIO-026` — clinical_research_publishing
 - **DON'T:** NEVER filter scientific publication or evidence synthesis toward statistically significant findings while excluding comparable-quality null studies.
 - **WHEN (Context/Regime):** Making editorial, submission, or literature-review decisions across completed clinical or experimental studies of similar design and execution quality.
 - **WHY IT BREAKS:** Significant findings are three times more likely to be published than null results of equal quality; excluding null studies skews the published evidence base toward positive effects and creates systemic pressure on researchers to engage in data dredging to secure publishable significance.
 - **PROOF:** Metascience studies of publication bias showing papers with statistically significant results are 3x more likely to be published than null-result papers of similar quality. ([source](https://en.wikipedia.org/wiki/Publication_bias))
 
-### `BIO-024` — clinical_trial_design
+### `BIO-027` — clinical_trial_design
 - **DON'T:** DO NOT lock a multi-year Phase 3 interventional trial into a rigid protocol without pre-planned adaptive governance to revise comparator or design assumptions when clinical science shifts.
 - **WHEN (Context/Regime):** Multi-year Phase 3 prevention trials (such as Magnesium Sulfate prophylaxis in Post-ERCP Pancreatitis) conducted in therapeutic areas where standard-of-care or scientific consensus evolves faster than trial accrual and follow-up.
 - **WHY IT BREAKS:** Static Phase 3 designs assume stable background science across the entire enrollment window; when clinical evidence or guidelines advance mid-trial, the fixed comparator, eligibility criteria, or intervention protocol becomes scientifically non-compliant, forcing termination before efficacy can be resolved and stranding accrued patient-years.
 - **PROOF:** University Medicine Greifswald terminated the Phase 3 MagPEP trial evaluating Magnesium Sulfate for Post-ERCP Pancreatitis (NCT03749590) because its design fell out of compliance with the current state of science. ([source](https://clinicaltrials.gov/study/NCT03749590))
 
-### `BIO-025` — clinical_trial_operations
+### `BIO-028` — clinical_trial_operations
 - **DON'T:** DO NOT initiate an investigator-initiated Phase 3 clinical trial anchored to a single Principal Investigator without a pre-committed institutional co-PI or succession handoff.
 - **WHEN (Context/Regime):** Single-sponsor, investigator-initiated Phase 3 procedural trials hosted at an institution where regulatory and operational ownership rests on one clinician.
 - **WHY IT BREAKS:** When the sole Principal Investigator departs the institution and no colleague has prior commitment or incentive to assume sponsorship and execution, subject accrual drops to zero and the trial stalls indefinitely until forced termination.
 - **PROOF:** NCT03983941 (IPACK vs. Popliteal Sciatic Nerve Block in ACL Reconstruction, sponsored by Sujana Dontukurthy) was terminated after the PI left the institution, no subjects were enrolled since 2019, and no other PI was interested in taking it over. ([source](https://clinicaltrials.gov/study/NCT03983941))
 
-### `BIO-026` — clinical_trials
+### `BIO-029` — clinical_trials
 - **DON'T:** NEVER substitute a correlated biomarker for a true clinical endpoint on the assumption that statistical correlation guarantees treatment surrogacy.
 - **WHEN (Context/Regime):** Designing or evaluating clinical trials where the primary clinical endpoint (such as death) is rare, delayed, or undesired, and markers like qEEG, MRI, PET, cognitive scores, or biochemical assays are used instead.
 - **WHY IT BREAKS:** A correlate does not make a surrogate: correlation between a biomarker and a clinical outcome does not guarantee a causal or treatment-invariant link, so an intervention can move the surrogate marker without delivering—or while failing—the true clinical benefit.
 - **PROOF:** NIH clinical trial methodology definition and FDA regulatory warning that outcomes correlated with true clinical endpoints frequently fail as valid surrogate replacements. ([source](https://en.wikipedia.org/wiki/Surrogate_endpoint))
 
-### `BIO-027` — digital_health_trials
+### `BIO-030` — digital_health_trials
 - **DON'T:** DO NOT hinge a passive digital-monitoring implementation trial's evaluability on active, sustained patient survey completion without a non-survey primary capture mechanism.
 - **WHEN (Context/Regime):** Phase 3 / implementation studies deploying passive digital vital-sign monitoring to reduce sleep interruption and improve patient engagement and recovery.
 - **WHY IT BREAKS:** Even when physiological sensing is automated via digital vital-sign monitoring, tying trial outcomes to active patient survey compliance reintroduces an unassisted human-engagement bottleneck; poor patient engagement with survey completion, compounded by slow accrual, starves the study of evaluable outcomes and forces early termination.
 - **PROOF:** M.D. Anderson Cancer Center terminated Phase II of the PROSPER project evaluating digital vital sign monitoring to decrease sleep interruption and enhance recovery (NCT05456360) due to poor accrual and poor patient engagement with survey completion. ([source](https://clinicaltrials.gov/study/NCT05456360))
 
-### `BIO-028` — epidemiology
+### `BIO-031` — epidemiology
 - **DON'T:** NEVER evaluate longitudinal performance or survival across a cohort using only surviving entities while excluding entities that failed or exited prior to analysis.
 - **WHEN (Context/Regime):** Measuring historical performance, outcomes, or success rates across multi-period cohorts subject to attrition or failure.
 - **WHY IT BREAKS:** Concentrating solely on entities that survived selection truncates the failure tail from the dataset, producing overly optimistic performance estimates and falsely attributing coincidental survival to a special causal property.
 - **PROOF:** Survivorship bias analyses demonstrating systematically inflated performance estimates when defunct or failed entities are omitted from historical datasets. ([source](https://en.wikipedia.org/wiki/Survivorship_bias))
 
-### `BIO-029` — health_services_trials
+### `BIO-032` — health_services_trials
 - **DON'T:** DO NOT rely on treating clinicians as the sole manual gatekeeper to offer supportive-care or care-navigation trials to eligible patients at the point of care.
 - **WHEN (Context/Regime):** Multi-cancer Phase 3 health-services and supportive-care trials (such as nurse-navigator interventions across lung, breast, colorectal, and prostate cancer) where high-volume eligible populations exist in routine oncology clinics.
 - **WHY IT BREAKS:** Making point-of-care clinicians responsible for manually introducing the study creates a single-point human bottleneck; when clinicians fail to offer the trial to eligible patients, the recruitment funnel collapses to zero despite abundant eligible disease prevalence.
 - **PROOF:** The University of Wisconsin, Madison terminated its Phase 3 trial on the Effect of Cancer Nurse Navigators on Patient Outcomes across lung, breast, colorectal, and prostate cancers (NCT01902823) because clinicians were not offering the study to eligible potential subjects. ([source](https://clinicaltrials.gov/study/NCT01902823))
 
-### `BIO-030` — infection_control
+### `BIO-033` — infection_control
 - **DON'T:** NEVER move from performing autopsies or treating prior patients to examining or delivering subsequent patients—especially pregnant women—without disinfecting hands with an antiseptic solution.
 - **WHEN (Context/Regime):** Clinical and maternity ward workflows where physicians transition sequentially between autopsies, infected cases, and obstetric or general patient exams.
 - **WHY IT BREAKS:** Unwashed hands physically transfer infectious contaminants ('cadaverous particles') from cadavers or prior patients into vulnerable patients, driving severe nosocomial childbed fever outbreaks and an order-of-magnitude increase in maternal mortality.
 - **PROOF:** Ignaz Semmelweis's 1847 university maternity ward intervention, where mandatory chlorine hand disinfection after autopsies and between patients reduced childbed fever mortality ten-fold. ([source](https://en.wikipedia.org/wiki/Semmelweis_reflex))
 
-### `BIO-031` — patient_recruitment
+### `BIO-034` — patient_recruitment
 - **DON'T:** DO NOT project Phase 3 acute medical-therapy enrollment from historical patient volumes without deducting future adoption of competing surgical interventions that directly resolve the target pathology.
 - **WHEN (Context/Regime):** Phase 3 comparative-effectiveness drug trials in acute neurotrauma (e.g., hyperosmolar agents for elevated intracranial pressure) where surgical decompression is an active alternative treatment modality.
 - **WHY IT BREAKS:** Rising clinical adoption of an upstream surgical procedure (craniectomy) directly treats or bypasses the physiological state targeted by the medical arms, cannibalizing the eligible patient pool mid-trial and collapsing recruitment below protocol power requirements.
 - **PROOF:** The University of Cincinnati terminated its Phase 3 trial comparing Hypertonic Saline vs. Mannitol for Elevated Intracranial Pressure in Traumatic Brain Injury (NCT01111682) in part because more frequent use of craniectomy reduced the pool of potential subjects. ([source](https://clinicaltrials.gov/study/NCT01111682))
 
-### `BIO-032` — patient_recruitment
+### `BIO-035` — patient_recruitment
 - **DON'T:** DO NOT extrapolate multi-year Phase 3 trauma or acute-injury sample sizes from static historical incidence rates when background injury epidemiology is declining.
 - **WHEN (Context/Regime):** Multi-year Phase 3 acute-care trials in injury-driven conditions (such as Traumatic Brain Injury and elevated intracranial pressure) reliant on steady incident trauma presentations.
 - **WHY IT BREAKS:** A secular drop in head-injury incidence permanently contracts the top of the screening funnel before site-level recruitment efforts even operate; when paired with shifting procedural care, site accrual slows below the threshold needed to complete the study.
 - **PROOF:** The University of Cincinnati's Phase 3 Hypertonic Saline vs. Mannitol trial in Traumatic Brain Injury (NCT01111682) was terminated early because a significant reduction in head injuries, alongside increased craniectomy use, shrank available subjects below accrual needs. ([source](https://clinicaltrials.gov/study/NCT01111682))
 
-### `BIO-033` — portfolio_strategy
+### `BIO-036` — portfolio_strategy
 - **DON'T:** DO NOT run concurrent, un-gated Phase 3 trials for the same drug across closely adjacent sub-indications without staging enrollment behind the lead sister study's primary endpoint readout.
 - **WHEN (Context/Regime):** Late-stage Phase 3 indication-expansion programs (such as testing ustekinumab in nonradiographic axial spondyloarthritis concurrently with a related axial spondyloarthritis study) where the molecule's safety profile is already established.
 - **WHY IT BREAKS:** Because parallel sibling studies test the same drug mechanism across linked pathophysiology, missing key efficacy endpoints in one study immediately invalidates the therapeutic thesis across the entire cluster—triggering sponsor termination of the parallel Phase 3 trial regardless of clean safety, stranding simultaneous Phase 3 capital and patient exposure.
@@ -207,13 +225,13 @@
 
 ## Tier B — Behavioral, Cognitive & Social Failure Mechanics (2)
 
-### `BIO-034` — clinical_research_publishing
+### `BIO-037` — clinical_research_publishing
 - **DON'T:** NEVER withhold a well-executed study from submission merely because a null result contradicts an established finding or seems unnewsworthy.
 - **WHEN (Context/Regime):** An investigator obtains a null result in a properly designed experiment, particularly when testing a widely accepted claim.
 - **WHY IT BREAKS:** Declining to submit null results (non-response bias)—often because investigators assume they erred, lose interest, or expect peer disinterest—removes falsifying evidence from the record, leaves false positives unchallenged, and makes unpublished studies nearly impossible to recover later.
 - **PROOF:** Publication bias non-response findings showing that investigator self-censorship of null results opposing established findings systematically distorts the retrievable scientific record. ([source](https://en.wikipedia.org/wiki/Publication_bias))
 
-### `BIO-035` — medical_epistemology
+### `BIO-038` — medical_epistemology
 - **DON'T:** NEVER reject overwhelming empirical clinical mortality reductions solely because the implied mechanism contradicts established medical paradigms or practitioner status norms.
 - **WHEN (Context/Regime):** Evaluating reproducible empirical interventions whose observed effects conflict with entrenched beliefs or professional self-image (e.g., before a formal mechanistic theory is established).
 - **WHY IT BREAKS:** The Semmelweis reflex—reflexive rejection of paradigm-threatening evidence for non-medical status reasons such as refusing to believe 'a gentleman's hands' can transmit disease—blocks adoption of life-saving protocols for decades until theory catches up.

@@ -1,7 +1,7 @@
-# Personal Finance, Debt, Scams & Freelancing — Negative-Space Constraints (`53` verified)
+# Personal Finance, Debt, Scams & Freelancing — Negative-Space Constraints (`54` verified)
 
 > Predatory debt, scams, scope creep, non-payment, sequence-of-returns & career traps  
-> **Compressed constraints:** `53` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `54` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (20)
 
@@ -307,7 +307,7 @@
 - **WHY IT BREAKS:** Management evaluates contribution through observable presence during active trading hours rather than unseen off-hours work, so grinding alone at nights and weekends yields zero political credit, accelerates burnout, and leads to termination.
 - **PROOF:** Ask HN thread "What huge mistake did you make early in your career?" (id=27548204), comment by [busterarm] on working off-hours as an hourly employee at a toxic hedge fund before getting burned out and fired within a year. ([source](https://news.ycombinator.com/item?id=27548204))
 
-## Tier B — Behavioral, Cognitive & Social Failure Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Failure Mechanics (4)
 
 ### `PERS-051` — debt
 - **DON'T:** NEVER take out a loan or pay off a relative's consumer debt without first auditing and fixing their monthly income-to-expense deficit.
@@ -321,7 +321,13 @@
 - **WHY IT BREAKS:** Perpetrators deliberately cultivate fake emotional or social intimacy first so that interpersonal trust overrides normal investment skepticism, steering victims into fraudulent cryptocurrency schemes.
 - **PROOF:** Wikipedia's Pig butchering scam article documents how scammers use catfishing on dating apps and social media to cultivate fake romantic or social relationships before persuading victims to invest in fraudulent cryptocurrency schemes. ([source](https://en.wikipedia.org/wiki/Pig_butchering_scam))
 
-### `PERS-053` — scams
+### `PERS-053` — interview_to_offer_leverage
+- **DON'T:** Do not wait until offer negotiation to learn what Year-1 success looks like; never complete interviews without building a "role definition grid" of discrete, objective goals and proving past execution.
+- **WHEN (Context/Regime):** During the job interview loop prior to receiving a job offer.
+- **WHY IT BREAKS:** If you fail to extract the hiring manager's exact Year-1 deliverables (e.g., new market entry, pipeline generation, team hiring) and attach your past evidence to them during interviews, you lack the objective foundation required to justify higher compensation when an offer arrives.
+- **PROOF:** Career coach Andy in "How to Negotiate Salary After Job Offer | Show Your Value in a Counteroffer" warns that "if you are not clear about what success looks like you can't make an argument by how well you're going to achieve that and the value you're going to create," advising candidates to map the employer's discrete goals in a role definition grid during interviews. ([source](https://www.youtube.com/watch?v=SjvS20YqUJ4))
+
+### `PERS-054` — scams
 - **DON'T:** DO NOT proceed with a suspicious financial proposition merely because you cannot reverse-engineer the exact mechanism by which the counterparty could scam you.
 - **WHEN (Context/Regime):** When a high-stakes deal fails the smell test by deviating from standard legal or banking protections, yet you feel tempted to proceed because you cannot pinpoint the exact fraud vector.
 - **WHY IT BREAKS:** Counterparties frequently omit critical paper-trail or jurisdictional details; insisting on a complete causal proof of fraud before walking away exposes you to novel or adapted variants engineered specifically to defeat known checklists.

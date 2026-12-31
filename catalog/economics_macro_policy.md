@@ -1,7 +1,7 @@
-# Macroeconomics, Policy & Incentives — Negative-Space Constraints (`43` verified)
+# Macroeconomics, Policy & Incentives — Negative-Space Constraints (`46` verified)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman/Lucas traps & regulatory capture  
-> **Compressed constraints:** `43` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `46` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (14)
 
@@ -89,7 +89,7 @@
 - **WHY IT BREAKS:** Businesses below the statutory threshold are already exempt from registering and charging VAT on monetary sales, so replacing cash payments with direct barter incurs double-coincidence-of-wants search friction and multi-period valuation complexity for zero VAT reduction.
 - **PROOF:** most countries with VAT have a significant 'VAT threshold'... In the UK, for example, the threshold is currently £85,000. So an individual could provide services not exceeding that amount in any year and would not have to charge VAT. If two such individuals were to enter into a barter arrangement, there would be no VAT saving. ([source](https://economics.stackexchange.com/a/20484))
 
-## Tier A — Repeated Empirical Failure Modes & Postmortems (25)
+## Tier A — Repeated Empirical Failure Modes & Postmortems (28)
 
 ### `ECON-015` — capital_taxation
 - **DON'T:** DO NOT cut long-term capital gains tax rates expecting to raise net national savings in a fully leveraged economy.
@@ -163,79 +163,97 @@
 - **WHY IT BREAKS:** Using one nation's domestic currency as the global reserve asset subordinates global liquidity to domestic monetary conditions and forces asymmetric reserve accumulation, generating global savings and investment imbalances that contribute to systemic crises such as 2008.
 - **PROOF:** "John Maynard Keynes had anticipated this difficulty and had advocated the use of a global reserve currency called 'Bancor'. Historically, the IMF's SDRs have been the closest thing to the proposed Bancor but they have not been adopted widely enough to replace the dollar as the global reserve currency. During the 2008 financial crisis, the governor of the People's Bank of China named the reserve currency status of the US dollar as a contributing factor to global savings and investment imbalances that led to the crisis." ([source](https://en.wikipedia.org/wiki/Triffin_dilemma))
 
-### `ECON-027` — monetary-contraction
+### `ECON-027` — leverage_and_systemic_fragility
+- **DON'T:** Do NOT layer heavy debt or hyper-optimization onto complex, tightly coupled systems.
+- **WHEN (Context/Regime):** Managing economies, balance sheets, or institutions exposed to internet-era interdependence and fat-tailed shocks.
+- **WHY IT BREAKS:** Debt and over-optimization strip away slack and natural buffers; when an unforecastable fat-tailed shock hits an interdependent system, the absence of slack converts routine variance into crippling, large-scale collapse.
+- **PROOF:** Nassim Nicholas Taleb, 'Black Swans, Fragility, and Mistakes' (03-May-2010), warning that rising systemic complexification combined with 'monstrous' debt growth and over-optimization breeds extreme fragility. ([source](https://www.youtube.com/watch?v=J2g0atBzmW0))
+
+### `ECON-028` — monetary-contraction
 - **DON'T:** DO NOT allow a severe contraction in the commercial bank deposit (liability) money supply without expecting relative price distortions to break physical supply chains.
 - **WHEN (Context/Regime):** Credit-driven production and distribution economies undergoing rapid shrinkage of deposit liabilities (e.g., 20%+ contraction as in the US 1930–1933).
 - **WHY IT BREAKS:** Rapid deposit-money contraction hits goods and input prices unevenly across sectors, mispricing output relative to logistics inputs; farm-gate food prices can fall below the cost of fuel needed to transport crops to market, halting physical distribution.
 - **PROOF:** The accompanying impact on all prices causes massive disruption in the supply chain, because everything in the economy is now completely mis-priced relative to everything else. A 20% reduction in the liability money supply in the US in 1930-33 for example caused the price of food bought from farmers in some parts of the USA to be less than the cost of the fuel required to get [it to market]. ([source](https://economics.stackexchange.com/a/450))
 
-### `ECON-028` — monetary-policy
+### `ECON-029` — monetary-policy
 - **DON'T:** DO NOT hold baseline inflation near 0% if recession policy relies on cutting interest rates to discourage cash hoarding.
 - **WHEN (Context/Regime):** Central bank rate-setting entering a recession where real interest rates must turn negative or fall sharply to stimulate spending.
 - **WHY IT BREAKS:** Because nominal interest rates face a lower bound near zero, starting from 0% inflation eliminates the central bank's headroom to push real interest rates negative via nominal rate cuts, leaving households and firms unpenalized for hoarding cash during slumps.
 - **PROOF:** In recessions, you want to be able to decrease nominal interest rates in order to punish households and firms for 'holding cash' and incentivize them to spend it instead. ([source](https://economics.stackexchange.com/a/5862))
 
-### `ECON-029` — pigovian-taxation
+### `ECON-030` — pigovian-taxation
 - **DON'T:** DO NOT enact visible Pigovian taxes (such as carbon or fuel levies) assuming theoretical zero deadweight loss or promised revenue-neutral rebates will prevent political rejection.
 - **WHEN (Context/Regime):** Democratic jurisdictions introducing direct carbon or oil taxes intended to internalize externalities alongside promises of revenue-neutral household rebates or offsetting tax cuts.
 - **WHY IT BREAKS:** Taxpayers experience immediate, salient cost increases on energy and inputs while distrusting government commitments to return the proceeds revenue-neutrally, mobilizing concentrated affected groups and voters into street protests (e.g., French Yellow Jackets, Dutch farmers) or ballot-box rejections.
 - **PROOF:** In France you get yellow jacket protests in Netherlands farmers protests, in Washington voters refused carbon taxes in referendum last year... People of any political affiliations generally don’t like taxes when they are taxes on them as well. I suppose many people also are skeptical the government will make it revenue neutral later by lets say sending check to all people so their income stays th[e same]. ([source](https://economics.stackexchange.com/a/33268))
 
-### `ECON-030` — public_infrastructure
+### `ECON-031` — public_infrastructure
 - **DON'T:** DO NOT build large-scale public irrigation schemes evaluated solely on agricultural water delivery without controlling for waterborne disease vector expansion.
 - **WHEN (Context/Regime):** Planning and deploying agricultural irrigation infrastructure in regions susceptible to waterborne parasitic or infectious diseases.
 - **WHY IT BREAKS:** Expanding standing and slow-moving surface water for crops simultaneously creates breeding and transmission habitats for aquatic vectors and pathogens, producing an unexpected public-health drawback (rising prevalence of diseases such as schistosomiasis) alongside crop benefits.
 - **PROOF:** "Unexpected drawback: an unexpected detrimental effect, occurring in addition to the desired one. For example, while irrigation schemes may provide farmers with water for agriculture, they may also lead to a rise in the prevalence of waterborne diseases such as schistosomiasis." ([source](https://en.wikipedia.org/wiki/Unintended_consequences))
 
-### `ECON-031` — public_infrastructure
+### `ECON-032` — public_infrastructure
 - **DON'T:** DO NOT optimize irrigation and water-allocation projects for short-term crop yields without modeling cumulative soil salination and freshwater depletion limits.
 - **WHEN (Context/Regime):** Designing multi-year agricultural water projects intended to raise long-run regional food output.
 - **WHY IT BREAKS:** Short-term water expansion boosts immediate harvests while progressively concentrating salts in soil and exhausting finite freshwater reserves, generating a perverse result that collapses long-term agricultural yields below baseline.
 - **PROOF:** "Perverse result: an effect contrary to what was originally intended. For example, while irrigation schemes intended to increase yields may improve water availability and increase agricultural yields in the short term, they might also lead to soil salination and the depletion of freshwater resources, decreasing yields in the long term." ([source](https://en.wikipedia.org/wiki/Unintended_consequences))
 
-### `ECON-032` — regulatory_policy
+### `ECON-033` — regulatory_policy
 - **DON'T:** DO NOT enact or evaluate moral, public-interest market restrictions without auditing for covert "bootlegger" suppliers profiting from the suppression of legal competition.
 - **WHEN (Context/Regime):** Regulatory politics surrounding restricted goods, operating hours, or licensing where both public-interest advocates and illicit or protected competitors are active.
 - **WHY IT BREAKS:** Public-interest advocates ("Baptists") supply moral legitimacy that lowers politicians' cost of granting favors, while rent-seeking restricted or illegal suppliers ("Bootleggers") quietly lobby for the rules because curtailing legal supply expands their monopoly or illicit profits.
 - **PROOF:** Bruce Yandle's analysis of 20th-century US Sunday alcohol closing laws, supported publicly by evangelical Baptists on moral grounds and quietly by illegal bootleggers behind closed doors. ([source](https://en.wikipedia.org/wiki/Bootleggers_and_Baptists))
 
-### `ECON-033` — regulatory_policy
+### `ECON-034` — regulatory_policy
 - **DON'T:** DO NOT establish regulatory authorities or public programs where most or all benefits accrue to a single small interest while costs are dispersed across a large population (all taxpayers) without structural anti-capture safeguards.
 - **WHEN (Context/Regime):** Designing sector-specific regulation, licensing, or subsidy programs governing concentrated industries, professions, or localities funded or borne by dispersed taxpayers.
 - **WHY IT BREAKS:** Concentrated beneficiaries capture disproportionate returns from lobbying and co-opting the regulator or policymaker (rent-seeking), while the diffused public lacks equivalent per-capita incentive to monitor, causing the authority to serve the minor constituency over the public interest and generating a net societal loss.
 - **PROOF:** "When regulatory capture occurs, a special interest is prioritized over the general interests of the public, leading to a net loss for society... client politics 'occurs when most or all of the benefits of a program go to some single, reasonably small interest (e.g., industry, profession, or locality) but most or all of the costs will be borne by a large number of people (for example, all taxpayers)'." ([source](https://en.wikipedia.org/wiki/Regulatory_capture))
 
-### `ECON-034` — resource_and_environmental_policy
+### `ECON-035` — resource_and_environmental_policy
 - **DON'T:** DO NOT rely on technological improvements in resource-use efficiency to reduce aggregate consumption of a resource when demand is price-elastic.
 - **WHEN (Context/Regime):** Production or energy sectors where resource demand is sufficiently price-elastic and efficiency gains raise real incomes and growth.
 - **WHY IT BREAKS:** Greater efficiency reduces the resource required per unit of output, lowering the effective cost of using the resource and boosting real incomes and economic growth; under elastic demand, the resulting expansion in quantity demanded outweighs per-unit savings and increases total consumption.
 - **PROOF:** William Stanley Jevons's 1865 finding that steam-engine technological improvements increasing coal-use efficiency led to rising total coal consumption across British industries rather than a decline. ([source](https://en.wikipedia.org/wiki/Jevons_paradox))
 
-### `ECON-035` — resource_and_environmental_policy
+### `ECON-036` — resource_and_environmental_policy
 - **DON'T:** DO NOT pursue sustainability solely through resource-efficiency policies without pairing them with cost-raising conservation instruments (such as green taxes or cap-and-trade) when true social cost exceeds market price.
 - **WHEN (Context/Regime):** Commodities or fuels whose market price omits external costs (true cost exceeds market price).
 - **WHY IT BREAKS:** Without policy instruments that keep the effective cost of use flat or higher, efficiency gains further cheapen usage and trigger a demand rebound that accelerates overall resource depletion.
 - **PROOF:** Environmental economics analysis of the Jevons rebound effect warning that efficiency gains are self-defeating for sustainability where true commodity cost exceeds market price unless paired with cap-and-trade or green taxes. ([source](https://en.wikipedia.org/wiki/Jevons_paradox))
 
-### `ECON-036` — seigniorage-and-taxation
+### `ECON-037` — seigniorage-and-taxation
 - **DON'T:** DO NOT abolish all taxes and attempt to fund government spending or UBI purely through newly printed fiat money.
 - **WHEN (Context/Regime):** Any fiat monetary regime attempting zero-tax seigniorage financing of ongoing state operations or transfer programs.
 - **WHY IT BREAKS:** Eliminating taxes removes the primary statutory demand anchor for fiat currency while turning money creation into a tax levied exclusively on holding cash (leaving gold, land, and barter commodities like cigarettes untaxed); rational agents immediately dump cash for real goods, collapsing currency demand into hyperinflation and black-market barter.
 - **PROOF:** Historically speaking, governments that try to fund their operations primarily via the printing press experience not just inflation but hyper-inflation... without taxes nobody has any reason to want the government's currency. You can try to force people to use it, but that just encourages black marketeering... a policy of funding the government by printing money is equivalent to funding the government entirely with taxes on holding currency... people have an incentive to avoid holding onto money at all costs. ([source](https://economics.stackexchange.com/a/39488))
 
-### `ECON-037` — trade_and_exchange_rates
+### `ECON-038` — sovereign deficits & fiscal forecasting
+- **DON'T:** Do NOT trust government fiscal plans that treat current borrowing as temporary based on zero-error-rate projections of future growth and tax revenues.
+- **WHEN (Context/Regime):** Evaluating sovereign deficit spending or public debt sustainability justified by projected future economic growth.
+- **WHY IT BREAKS:** Governments never intend permanent deficits, yet projecting revenue without an error rate repeatedly makes borrowing look self-correcting, locking in multi-decade structural deficits that eventually force inflationary bailouts.
+- **PROOF:** Nassim Nicholas Taleb, EconTalk '03-May-2010 Taleb on Black Swans, Fragility, and Mistakes (Part 2)'—cites the French government's 39 consecutive years of deficits despite never intending a permanent deficit, noting states eventually bail out deficits via inflation. ([source](https://www.youtube.com/watch?v=J2g0atBzmW0))
+
+### `ECON-039` — systemic_risk_and_forecasting
+- **DON'T:** Do NOT apply Central Limit Theorem or thin-tailed statistical models to forecast outcomes in internet-connected, interdependent systems.
+- **WHEN (Context/Regime):** Modeling demand, market moves, or societal outcomes in networked environments where agents observe and imitate each other across regions.
+- **WHY IT BREAKS:** Interdependence ('complexification') violates the statistical independence assumption required for the Central Limit Theorem, converting distributions from thin-tailed to fat-tailed and prone to extreme events that standard models cannot predict.
+- **PROOF:** Nassim Nicholas Taleb, 'Black Swans, Fragility, and Mistakes' (03-May-2010), citing how cross-border correlated behavior (e.g., movie buyers in New York reacting to buyers in Spain) breaks independence and produces unforecastable fat tails ('Black Swans' / 'Grey Swans'). ([source](https://www.youtube.com/watch?v=J2g0atBzmW0))
+
+### `ECON-040` — trade_and_exchange_rates
 - **DON'T:** DO NOT allow large foreign-currency inflows from a booming natural-resource sector, foreign aid surge, or FDI wave to appreciate the domestic currency unchecked if you intend to preserve non-boom tradable sectors.
 - **WHEN (Context/Regime):** Open economies experiencing a rapid natural-resource export boom or a sudden large inflow of foreign currency from aid or foreign direct investment.
 - **WHY IT BREAKS:** Surging foreign-currency inflows strengthen the domestic exchange rate against foreign currencies, simultaneously raising the foreign-currency price of non-boom exports (manufacturing, agriculture) and cheapening competing imports, eroding competitiveness and contracting traditional tradable industries.
 - **PROOF:** Corden & Neary (1982) Dutch disease model and the historical contraction of the Dutch manufacturing sector following the 1959 Groningen gas field discovery (coined by The Economist, 1977). ([source](https://en.wikipedia.org/wiki/Dutch_disease))
 
-### `ECON-038` — trade_policy
+### `ECON-041` — trade_policy
 - **DON'T:** DO NOT raise sweeping protective tariffs across broad import categories during an economic downturn to shield domestic manufacturing and employment.
 - **WHEN (Context/Regime):** Formulating trade policy during a macroeconomic contraction or depression (e.g., the Smoot–Hawley Tariff Act raising duties on over 20,000 goods in June 1930).
 - **WHY IT BREAKS:** Unilateral import barriers provoke trading partners to impose retaliatory tariffs of their own, causing domestic exports and total global trade to collapse and deepening the domestic downturn rather than protecting jobs.
 - **PROOF:** "raised tariffs on over 20,000 imported goods in an effort to shield American industries from foreign competition during the onset of the Great Depression, which had started in October 1929... Intended to bolster domestic employment and manufacturing, the tariffs instead deepened the Depression because the U.S.'s trading partners retaliated with tariffs of their own, leading to U.S. exports and global trade plummeting." ([source](https://en.wikipedia.org/wiki/Smoot%E2%80%93Hawley_Tariff_Act))
 
-### `ECON-039` — trade_policy
+### `ECON-042` — trade_policy
 - **DON'T:** DO NOT override consensus warnings from senior economists on protectionist trade legislation to yield to partisan coalitions and domestic industry pressure.
 - **WHEN (Context/Regime):** Executive sign-off on broad tariff bills when domestic business leaders and political factions demand shielding from foreign competition during economic stress.
 - **WHY IT BREAKS:** Yielding to concentrated industry and party pressure ignores general-equilibrium retaliation dynamics identified by economists, locking in trade collapse and requiring subsequent reciprocal liberalization (such as the 1934 Reciprocal Trade Agreements Act) to reverse the damage.
@@ -243,25 +261,25 @@
 
 ## Tier B — Behavioral, Cognitive & Social Failure Mechanics (4)
 
-### `ECON-040` — agency_costs_and_incentive_bias
+### `ECON-043` — agency_costs_and_incentive_bias
 - **DON'T:** Do not rely on professional ethics or goodwill in fee-for-service or percentage-of-cost payment models without mechanical controls that make misbehavior difficult.
 - **WHEN (Context/Regime):** Structuring compensation for trusted advisors, contractors, or retail employees who control billable volume, cost bases, or uncounted cash flows.
 - **WHY IT BREAKS:** Incentive-caused bias subconsciously rationalizes self-serving waste, unnecessary procedures, or theft even among otherwise respectable people unless independent mechanical audit controls (like cash registers) constrain behavior.
 - **PROOF:** Charlie Munger speech "The Psychology of Human Misjudgement": Munger describes a technically skilled Lincoln, Nebraska surgeon who sent "bushel baskets full of normal gallbladders" to pathology for years due to incentive-caused bias, percentage-of-cost system abuses, and Patterson turning an unprofitable store profitable immediately after installing cash registers. ([source](https://www.youtube.com/watch?v=pqzcCfUglws))
 
-### `ECON-041` — behavioral_public_policy
+### `ECON-044` — behavioral_public_policy
 - **DON'T:** DO NOT assume fixed driver spacing and braking margins when calculating net collision reductions from vehicle safety hardware such as anti-lock braking systems (ABS).
 - **WHEN (Context/Regime):** Forecasting safety outcomes of automotive safety mandates or engineering interventions that lower drivers' perceived crash risk.
 - **WHY IT BREAKS:** Motorists compensate for feeling better protected by reducing safety margins—such as driving closer to the vehicle ahead with ABS—which erodes the engineering intervention's expected safety benefit or can increase net risk.
 - **PROOF:** "people typically adjust their behavior in response to perceived levels of risk, becoming more careful where they sense greater risk and less careful if they feel more protected. This effect is usually small in comparison to the fundamental benefits of safety interventions, but it can reduce the overall benefits or even result in increased risks. For example, it has been observed that motorists drove closer to the vehicle in front when their vehicles were fitted with anti-lock brakes." ([source](https://en.wikipedia.org/wiki/Risk_compensation))
 
-### `ECON-042` — behavioral_public_policy
+### `ECON-045` — behavioral_public_policy
 - **DON'T:** DO NOT deploy public-health barrier distribution programs (such as condom distribution for HIV prevention) while assuming baseline sexual risk-taking behavior remains invariant.
 - **WHEN (Context/Regime):** Designing and evaluating infectious-disease prevention campaigns centered on distributing protective barriers to curb HIV prevalence.
 - **WHY IT BREAKS:** Perceived protection from barrier availability can trigger behavioral disinhibition, leading participants to engage in riskier sexual behavior both with and without condoms and preventing the program from reversing population HIV prevalence.
 - **PROOF:** "There is also evidence that the risk compensation phenomenon could explain the failure of condom distribution programs to reverse HIV prevalence and that condoms may foster disinhibition, with people engaging in risky sex both with and without condoms." ([source](https://en.wikipedia.org/wiki/Risk_compensation))
 
-### `ECON-043` — behavioral_public_policy
+### `ECON-046` — behavioral_public_policy
 - **DON'T:** DO NOT engineer urban streets to maximize drivers' perceived safety and certainty if the policy objective is slowing traffic and reducing crash injury severity.
 - **WHEN (Context/Regime):** Designing mixed-use urban streetscapes and traffic-calming policy interventions.
 - **WHY IT BREAKS:** Lowering perceived risk and uncertainty prompts motorists to compensate with higher speeds and lower vigilance, whereas deliberately raising perceived risk and uncertainty via shared-space design forces slower driving and reduces both injury frequency and severity.

@@ -12,33 +12,43 @@ CATALOG = ROOT / "catalog"
 CATALOG.mkdir(parents=True, exist_ok=True)
 
 DOMAIN_META = {
-    # Exact Sciences, Computation, Security & Networking (9)
+    # Exact Sciences, Computation, Security & Networking (13)
     "math": ("MATH", "Mathematics, Statistics & Optimization", "Counterexamples, paradoxes, false-proof obstructions, numerical & statistical traps"),
     "programming": ("PROG", "Programming, Systems & Cryptography", "Outage postmortems, distributed systems, K8s, Postgres Don't-Do-This, FHE & concurrency"),
+    "databases_storage_internals": ("DB", "Database Internals, WAL, Consensus & Storage", "Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM compaction"),
+    "cloud_devops_sre_incidents": ("SRE", "Cloud Infrastructure, DevOps & SRE Outages", "CrowdStrike/Fastly/S3 outages, retry storms, blast radius, config drift & backpressure"),
     "compilers_pl_formal_verification": ("COMP", "Compilers, Undefined Behavior & Formal Verification", "Strict aliasing, Rustonomicon UB, memory ordering, floating-point & spec loopholes"),
     "security_opsec": ("SEC", "Cybersecurity, Applied Crypto Breaks & OpSec", "OWASP hard walls, padding oracles, nonce reuse, side-channels, auth/SQLi/SSRF & supply-chain"),
+    "cryptography_math_protocols": ("CRYPTO", "Cryptographic Protocols, ZK, MPC & Attacks", "Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir Frozen Heart, invalid-curve & RNG bugs"),
+    "cyber_social_engineering_fraud": ("FRAUD", "Social Engineering, BEC, SIM Swaps & Fraud", "BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks, wash trading & affinity scams"),
     "defi_web3_smart_contracts": ("DEFI", "DeFi, Smart Contracts, Bridges & MEV", "Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridge hacks"),
     "ai_ml_data": ("AIML", "AI, Machine Learning & Data Science", "Data leakage, reward hacking, benchmark Goodharting, model collapse, covariate shift & eval traps"),
     "telecommunications_networking_rf": ("NET", "Telecommunications, BGP, DNS, TCP & RF", "BGP hijacks, route leaks, bufferbloat, congestion collapse, multipath fading & MTU traps"),
     "hardware_embedded_firmware": ("FW", "Embedded Systems, Firmware, RTOS & IoT", "Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking"),
     "open_source_communities_governance": ("OSS", "Open Source, Communities & Platform Governance", "Maintainer burnout, XZ-style social engineering, license wars, bus factor & platform decay"),
 
-    # Hard Engineering, Physical World & Infrastructure (11)
+    # Hard Engineering, Physical World, Space, Maritime & Crisis (16)
     "physics_engineering": ("PHYS", "Physics & Hard Engineering", "Aerospace, civil, structural, nuclear, thermal & control-system disasters"),
+    "space_aerospace_orbital": ("SPACE", "Orbital Mechanics, Spacecraft & Launch Systems", "Kessler syndrome, Apollo/Soyuz, pogo oscillation, upside-down G-switches & mirror flaws"),
     "robotics_control_drones": ("ROBO", "Robotics, Control Theory & Autonomous Vehicles", "Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim-to-real traps"),
     "energy_hardware_ee": ("EE", "Electrical Engineering, Power, Materials & Thermal", "Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout"),
     "energy_grid_oil_renewables": ("GRID", "Power Grids, Blackouts, Dams & Energy Infra", "Duck curve, black-start, frequency collapse, Banqiao/Vajont/Oroville dams & pipeline corrosion"),
     "chemistry_lab_industrial_safety": ("CHEM", "Chemistry, Lab & Industrial Process Safety", "US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics, HF/peroxides & lab fatalities"),
+    "mining_geology_tunneling": ("GEO", "Mining, Tailings Dams, Tunneling & Geotech", "Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur puncture & subsidence"),
     "manufacturing": ("MFG", "Manufacturing, Hardware & Medical Devices", "FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps"),
     "automotive_mechanics_transport": ("AUTO", "Automotive Mechanics, EVs & NHTSA Recalls", "Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer, ignition & tire defects"),
+    "maritime_naval_shipping": ("SHIP", "Naval Architecture, Submarines & Shipping", "Free surface effect, parametric rolling, bow-door capsizing (Estonia/Herald), Vasa & squat"),
     "supply_chain_logistics": ("OPS", "Supply Chain, Aviation, Maritime & Logistics", "Cascading failures, JIT fragility, human factors, CRM & single points of failure"),
+    "supply_procurement_vendor_mgmt": ("PROC", "Procurement, Outsourcing & Vendor Management", "Boeing 787 outsourcing hollowing, vendor lock-in, change-order lowballing & counterfeit parts"),
     "real_estate_construction": ("REAL", "Real Estate, Architecture & Construction", "Structural collapses, defective materials, liens, zoning/HOA & leveraged development busts"),
     "architecture_acoustics_hvac": ("ARCH", "Building Physics, Acoustics & HVAC", "Thermal bridging, dew-point condensation, Legionella, room modes, glare & fire-code traps"),
     "urban_planning_transport": ("URBAN", "Urban Planning, Transit & Civic Infrastructure", "Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaproject traps"),
+    "crisis_emergency_disaster_response": ("CRISIS", "Emergency Response, Crowd Crushes & Fire Physics", "Crowd-crush fluid shockwaves, normalcy bias, flashover/backdraft, grease fires & triage"),
 
-    # Business, Finance, Markets, Markets & Law (12)
+    # Business, Finance, Marketplaces & Law (13)
     "business_bankruptcy": ("BIZ", "Business, Corporate Bankruptcies & Unit Economics", "SEC Chapter 11 & Item 4.02 restatements, DIP covenant traps, famous collapses & scaling deaths"),
     "fundraising_vc_ma": ("VC", "Venture Capital, Fundraising, Boards & M&A", "SAFE dilution traps, liquidation preferences, bad mergers, earnouts & board deadlocks"),
+    "ecommerce_marketplaces_networks": ("MKTPL", "E-Commerce, Marketplaces & Platform Liquidity", "Disintermediation, cold-start failure, chargeback/return fraud, FBA commingling & review bombs"),
     "sales": ("SALES", "Sales, Pricing & Negotiations", "Enterprise deal killers, incentive distortions, freemium traps, ZOPA/BATNA & price wars"),
     "marketing": ("MKT", "Marketing, Branding & Growth", "Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand effects & attribution traps"),
     "product_ux_design": ("UX", "Product Design, UX & Human Factors", "Dark patterns, feature creep, mode errors, alarm fatigue, onboarding & usability traps"),
@@ -50,25 +60,30 @@ DOMAIN_META = {
     "personal_finance_career": ("PERS", "Personal Finance, Debt, Scams & Freelancing", "Predatory debt, scams, scope creep, non-payment, sequence-of-returns & career traps"),
     "immigration_global_tax_mobility": ("TAX", "Immigration, Visas & Cross-Border Taxes", "Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & permanent establishment"),
 
-    # Strategy, Institutions, Media, Risk & Craft (10)
+    # Strategy, Logic, Institutions, Media, Localization & Craft (13)
     "economics_macro_policy": ("ECON", "Macroeconomics, Policy & Incentives", "Price controls, hyperinflation, Dutch disease, Jevons/Peltzman/Lucas traps & regulatory capture"),
     "diplomacy_governance_institutions": ("GOV", "Constitutional Governance, Diplomacy & Institutions", "Emergency-power capture, kleptocracy, sovereign defaults, voting traps & appeasement"),
     "negotiation_game_theory": ("GAME", "Game Theory, Mechanism Design & Strategy", "Dollar auction, hold-up, adverse selection, moral hazard, brinkmanship & coordination failures"),
     "poker_betting_decision_under_risk": ("RISK", "Poker, Betting, Auctions & Decision Under Risk", "Tilt, Martingale ruin, reverse implied odds, non-ergodicity, resulting & Dutch books"),
     "chess_esports_competitive_strategy": ("CHESS", "Chess, Esports & Competitive Strategy", "Zugzwang, poisoned pawns, back-rank/overloading blunders, hope chess, power creep & time trouble"),
     "military_geopolitics": ("STRAT", "Military Strategy, Intelligence & History", "Victory disease, mission creep, overextension, intel failures & historical collapses"),
+    "philosophy_epistemology_reasoning": ("LOGIC", "Logic, Epistemology & Reasoning Fallacies", "Chesterton's fence, map-territory, motte-and-bailey, McNamara fallacy & formal logic traps"),
     "pr_crisis_journalism_reputation": ("PR", "PR Crises, Journalism & Reputation Warfare", "Streisand traps, non-apologies, SLAPP backfires, fabrication scandals & crisis mismanagement"),
     "gamedev_media_creator": ("MEDIA", "Game Dev, Film Production & Virtual Economies", "Netcode cheats, virtual hyperinflation, development hell, crunch & box-office flops"),
     "music_audio_production": ("AUDIO", "Music Production, Audio Mastering & Industry Deals", "Phase cancellation, comb filtering, loudness war, tinnitus, 360 deals & sample-clearance traps"),
+    "photography_film_visual_design": ("VIS", "Cinematography, Photography, Color & Data Viz", "180-degree rule, rolling shutter, moiré, metamerism, colorblind UI & misleading axes"),
     "art_writing_craft_creativity": ("CRAFT", "Writing, Storytelling & Creative Craft", "Idiot plots, exposition dumps, flanderization, Chekhov's gun & design-by-committee"),
+    "linguistics_translation_cross_culture": ("LOC", "Localization, Unicode & Cross-Cultural Comm", "Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates, false friends & face-loss norms"),
 
-    # Life Sciences, Survival, Athletics, Learning & Social Dynamics (8)
+    # Life Sciences, Nutrition, Burnout, Survival, Athletics & Social (10)
     "bio_medicine": ("BIO", "Medicine, Biotech & Clinical Trials", "Terminated Phase 3 trials, FDA drug recalls, surrogate-endpoint traps & safety disasters"),
     "pharma_wetlab_bioprocessing": ("LAB", "Pharma Manufacturing, Wet-Lab & Bioprocessing", "Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP/483, cold chain & chirality"),
-    "agriculture_food_ecology": ("AGRI", "Food Safety, Agriculture & Ecology", "Monoculture collapse, botulism, invasive species, eutrophication & food-system disasters"),
+    "nutrition_metabolism_longevity": ("NUTR", "Nutrition, Metabolism & Drug Interactions", "Refeeding syndrome, grapefruit CYP3A4 toxicity, fat-soluble overdoses & lethal withdrawals"),
+    "agriculture_food_ecology": ("AGRI", "Food Safety, Agriculture & Ecology", "Monoculture collapse, FDA food recalls, botulism, invasive species & eutrophication"),
     "travel_survival_expeditions": ("SURV", "Extreme Environments, Survival & Expeditions", "Summit fever, HACE/HAPE, avalanche heuristic traps, hypothermia, rip currents & decompression"),
     "sports_athletics_biomechanics": ("SPORT", "Sports Science, Athletics & Biomechanics", "ACL/Achilles rupture mechanics, RED-S, second-impact concussion, weight cutting & overtraining"),
-    "education_performance": ("PERF", "Learning, Athletics, Academia & Cognition", "Munger misjudgment biases, sleep debt, Dunning-Kruger, planning fallacy & advisor traps"),
+    "mental_health_burnout_habits": ("MIND", "Burnout, Addiction Loops, Sleep & Habits", "Allostatic load, variable-ratio traps, hyperbolic discounting, rumination & decision fatigue"),
+    "education_performance": ("PERF", "Learning, Academia & Cognitive Performance", "Munger misjudgment biases, sleep debt, Dunning-Kruger, planning fallacy & advisor traps"),
     "parenting_pedagogy_child_dev": ("PED", "Parenting, Child Development & Pedagogy", "Whole-language failures, learned helplessness, fixed-mindset praise, SIDS & parentification"),
     "dating_social": ("SOCIAL", "Social Dynamics, Dating & Communication", "Attraction/trust killers, Gottman/reactance/limerence/attachment traps & social calibration"),
 }
@@ -133,6 +148,9 @@ def main():
         DATA / "raw_mined_w3D_goldmine.json",
         DATA / "raw_mined_w4A.json",
         DATA / "raw_mined_w4B.json",
+        DATA / "raw_mined_w5A.json",
+        DATA / "raw_mined_w5B.json",
+        DATA / "raw_mined_w5C.json",
     ]
     entries = []
     total_rejected_mining = 0
@@ -362,7 +380,7 @@ def main():
     ]
     (ROOT / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
-    print(f"BUILT 50-DOMAIN CORPUS: {len(cleaned)} verified constraints ({unique_urls} unique live URLs, {sum(raw_counts.values())} raw artifacts)")
+    print(f"BUILT {len(DOMAIN_META)}-DOMAIN CORPUS: {len(cleaned)} verified constraints ({unique_urls} unique live URLs, {sum(raw_counts.values())} raw artifacts)")
     print(f"  Tiers: {summary['by_tier']}")
     print(f"  Audit drops: {dict(dropped_reasons)}")
     for dom in DOMAIN_META:

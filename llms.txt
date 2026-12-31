@@ -1,6 +1,6 @@
 # negative-space
 
-> Compressed encyclopedia of 2522 verified negative constraints (WHAT NOT TO DO + exact regime/context + causal failure mechanism + grounded real-world proof) across 50 economic, scientific, engineering, legal, and social domains.
+> Compressed encyclopedia of 3355 verified negative constraints (WHAT NOT TO DO + exact regime/context + causal failure mechanism + grounded real-world proof) across 65 economic, scientific, engineering, legal, and social domains.
 
 ## Primary Machine-Readable Data
 - [data/constraints.jsonl](data/constraints.jsonl): Complete JSONL database (one JSON constraint per line)
@@ -8,54 +8,69 @@
 - [query.py](query.py): Zero-dependency CLI to search, filter, or compile a BM25 Constraint Cage (`--cage`)
 - [cage_loop.py](cage_loop.py): Automated Constraint Cage -> Synthesizer <-> Adversarial Prosecutor engine
 
-## All 50 Domain Catalogs
-- [Mathematics, Statistics & Optimization (79)](catalog/math.md): Counterexamples, paradoxes, false-proof obstructions, numerical & statistical traps
-- [Programming, Systems & Cryptography (137)](catalog/programming.md): Outage postmortems, distributed systems, K8s, Postgres Don't-Do-This, FHE & concurrency
-- [Compilers, Undefined Behavior & Formal Verification (58)](catalog/compilers_pl_formal_verification.md): Strict aliasing, Rustonomicon UB, memory ordering, floating-point & spec loopholes
-- [Cybersecurity, Applied Crypto Breaks & OpSec (114)](catalog/security_opsec.md): OWASP hard walls, padding oracles, nonce reuse, side-channels, auth/SQLi/SSRF & supply-chain
-- [DeFi, Smart Contracts, Bridges & MEV (94)](catalog/defi_web3_smart_contracts.md): Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridge hacks
-- [AI, Machine Learning & Data Science (85)](catalog/ai_ml_data.md): Data leakage, reward hacking, benchmark Goodharting, model collapse, covariate shift & eval traps
-- [Telecommunications, BGP, DNS, TCP & RF (42)](catalog/telecommunications_networking_rf.md): BGP hijacks, route leaks, bufferbloat, congestion collapse, multipath fading & MTU traps
+## All 65 Domain Catalogs
+- [Mathematics, Statistics & Optimization (80)](catalog/math.md): Counterexamples, paradoxes, false-proof obstructions, numerical & statistical traps
+- [Programming, Systems & Cryptography (143)](catalog/programming.md): Outage postmortems, distributed systems, K8s, Postgres Don't-Do-This, FHE & concurrency
+- [Database Internals, WAL, Consensus & Storage (79)](catalog/databases_storage_internals.md): Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM compaction
+- [Cloud Infrastructure, DevOps & SRE Outages (24)](catalog/cloud_devops_sre_incidents.md): CrowdStrike/Fastly/S3 outages, retry storms, blast radius, config drift & backpressure
+- [Compilers, Undefined Behavior & Formal Verification (61)](catalog/compilers_pl_formal_verification.md): Strict aliasing, Rustonomicon UB, memory ordering, floating-point & spec loopholes
+- [Cybersecurity, Applied Crypto Breaks & OpSec (120)](catalog/security_opsec.md): OWASP hard walls, padding oracles, nonce reuse, side-channels, auth/SQLi/SSRF & supply-chain
+- [Cryptographic Protocols, ZK, MPC & Attacks (44)](catalog/cryptography_math_protocols.md): Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir Frozen Heart, invalid-curve & RNG bugs
+- [Social Engineering, BEC, SIM Swaps & Fraud (44)](catalog/cyber_social_engineering_fraud.md): BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks, wash trading & affinity scams
+- [DeFi, Smart Contracts, Bridges & MEV (99)](catalog/defi_web3_smart_contracts.md): Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridge hacks
+- [AI, Machine Learning & Data Science (123)](catalog/ai_ml_data.md): Data leakage, reward hacking, benchmark Goodharting, model collapse, covariate shift & eval traps
+- [Telecommunications, BGP, DNS, TCP & RF (45)](catalog/telecommunications_networking_rf.md): BGP hijacks, route leaks, bufferbloat, congestion collapse, multipath fading & MTU traps
 - [Embedded Systems, Firmware, RTOS & IoT (17)](catalog/hardware_embedded_firmware.md): Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking
-- [Open Source, Communities & Platform Governance (40)](catalog/open_source_communities_governance.md): Maintainer burnout, XZ-style social engineering, license wars, bus factor & platform decay
+- [Open Source, Communities & Platform Governance (45)](catalog/open_source_communities_governance.md): Maintainer burnout, XZ-style social engineering, license wars, bus factor & platform decay
 - [Physics & Hard Engineering (20)](catalog/physics_engineering.md): Aerospace, civil, structural, nuclear, thermal & control-system disasters
-- [Robotics, Control Theory & Autonomous Vehicles (56)](catalog/robotics_control_drones.md): Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim-to-real traps
+- [Orbital Mechanics, Spacecraft & Launch Systems (50)](catalog/space_aerospace_orbital.md): Kessler syndrome, Apollo/Soyuz, pogo oscillation, upside-down G-switches & mirror flaws
+- [Robotics, Control Theory & Autonomous Vehicles (57)](catalog/robotics_control_drones.md): Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim-to-real traps
 - [Electrical Engineering, Power, Materials & Thermal (53)](catalog/energy_hardware_ee.md): Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
 - [Power Grids, Blackouts, Dams & Energy Infra (40)](catalog/energy_grid_oil_renewables.md): Duck curve, black-start, frequency collapse, Banqiao/Vajont/Oroville dams & pipeline corrosion
-- [Chemistry, Lab & Industrial Process Safety (43)](catalog/chemistry_lab_industrial_safety.md): US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics, HF/peroxides & lab fatalities
-- [Manufacturing, Hardware & Medical Devices (27)](catalog/manufacturing.md): FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps
+- [Chemistry, Lab & Industrial Process Safety (59)](catalog/chemistry_lab_industrial_safety.md): US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics, HF/peroxides & lab fatalities
+- [Mining, Tailings Dams, Tunneling & Geotech (40)](catalog/mining_geology_tunneling.md): Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur puncture & subsidence
+- [Manufacturing, Hardware & Medical Devices (34)](catalog/manufacturing.md): FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps
 - [Automotive Mechanics, EVs & NHTSA Recalls (50)](catalog/automotive_mechanics_transport.md): Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer, ignition & tire defects
-- [Supply Chain, Aviation, Maritime & Logistics (45)](catalog/supply_chain_logistics.md): Cascading failures, JIT fragility, human factors, CRM & single points of failure
+- [Naval Architecture, Submarines & Shipping (40)](catalog/maritime_naval_shipping.md): Free surface effect, parametric rolling, bow-door capsizing (Estonia/Herald), Vasa & squat
+- [Supply Chain, Aviation, Maritime & Logistics (47)](catalog/supply_chain_logistics.md): Cascading failures, JIT fragility, human factors, CRM & single points of failure
+- [Procurement, Outsourcing & Vendor Management (27)](catalog/supply_procurement_vendor_mgmt.md): Boeing 787 outsourcing hollowing, vendor lock-in, change-order lowballing & counterfeit parts
 - [Real Estate, Architecture & Construction (41)](catalog/real_estate_construction.md): Structural collapses, defective materials, liens, zoning/HOA & leveraged development busts
 - [Building Physics, Acoustics & HVAC (37)](catalog/architecture_acoustics_hvac.md): Thermal bridging, dew-point condensation, Legionella, room modes, glare & fire-code traps
 - [Urban Planning, Transit & Civic Infrastructure (32)](catalog/urban_planning_transport.md): Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaproject traps
+- [Emergency Response, Crowd Crushes & Fire Physics (42)](catalog/crisis_emergency_disaster_response.md): Crowd-crush fluid shockwaves, normalcy bias, flashover/backdraft, grease fires & triage
 - [Business, Corporate Bankruptcies & Unit Economics (81)](catalog/business_bankruptcy.md): SEC Chapter 11 & Item 4.02 restatements, DIP covenant traps, famous collapses & scaling deaths
-- [Venture Capital, Fundraising, Boards & M&A (46)](catalog/fundraising_vc_ma.md): SAFE dilution traps, liquidation preferences, bad mergers, earnouts & board deadlocks
-- [Sales, Pricing & Negotiations (73)](catalog/sales.md): Enterprise deal killers, incentive distortions, freemium traps, ZOPA/BATNA & price wars
-- [Marketing, Branding & Growth (36)](catalog/marketing.md): Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand effects & attribution traps
-- [Product Design, UX & Human Factors (52)](catalog/product_ux_design.md): Dark patterns, feature creep, mode errors, alarm fatigue, onboarding & usability traps
-- [Restaurants, Hospitality, Retail & Franchising (21)](catalog/hospitality_retail_restaurants.md): Franchise cannibalization, loss-leader spirals, LBO debt traps & bad geo-expansion
-- [Hiring, Management & Org Design (50)](catalog/hiring_management.md): Broken incentives, interview/hiring traps, retention killers & organizational pathologies
-- [Law, Contracts, Cap Tables & IP (58)](catalog/law_contracts.md): 83(b), IP assignment, Revlon/fiduciary duties, veil piercing, non-competes & contract traps
-- [Investing, Trading & Financial Risk (62)](catalog/investing_trading.md): Leverage blowups, liquidity cliffs, backtest overfitting, options/margin/wash-sale traps
+- [Venture Capital, Fundraising, Boards & M&A (50)](catalog/fundraising_vc_ma.md): SAFE dilution traps, liquidation preferences, bad mergers, earnouts & board deadlocks
+- [E-Commerce, Marketplaces & Platform Liquidity (42)](catalog/ecommerce_marketplaces_networks.md): Disintermediation, cold-start failure, chargeback/return fraud, FBA commingling & review bombs
+- [Sales, Pricing & Negotiations (88)](catalog/sales.md): Enterprise deal killers, incentive distortions, freemium traps, ZOPA/BATNA & price wars
+- [Marketing, Branding & Growth (42)](catalog/marketing.md): Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand effects & attribution traps
+- [Product Design, UX & Human Factors (54)](catalog/product_ux_design.md): Dark patterns, feature creep, mode errors, alarm fatigue, onboarding & usability traps
+- [Restaurants, Hospitality, Retail & Franchising (22)](catalog/hospitality_retail_restaurants.md): Franchise cannibalization, loss-leader spirals, LBO debt traps & bad geo-expansion
+- [Hiring, Management & Org Design (54)](catalog/hiring_management.md): Broken incentives, interview/hiring traps, retention killers & organizational pathologies
+- [Law, Contracts, Cap Tables & IP (63)](catalog/law_contracts.md): 83(b), IP assignment, Revlon/fiduciary duties, veil piercing, non-competes & contract traps
+- [Investing, Trading & Financial Risk (69)](catalog/investing_trading.md): Leverage blowups, liquidity cliffs, backtest overfitting, options/margin/wash-sale traps
 - [Insurance, Underwriting & Actuarial Risk (35)](catalog/insurance_actuarial_underwriting.md): Death spirals, correlated catastrophes, LMX/CDS spirals, exclusions & long-tail liability
-- [Personal Finance, Debt, Scams & Freelancing (53)](catalog/personal_finance_career.md): Predatory debt, scams, scope creep, non-payment, sequence-of-returns & career traps
+- [Personal Finance, Debt, Scams & Freelancing (54)](catalog/personal_finance_career.md): Predatory debt, scams, scope creep, non-payment, sequence-of-returns & career traps
 - [Immigration, Visas & Cross-Border Taxes (62)](catalog/immigration_global_tax_mobility.md): Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & permanent establishment
-- [Macroeconomics, Policy & Incentives (43)](catalog/economics_macro_policy.md): Price controls, hyperinflation, Dutch disease, Jevons/Peltzman/Lucas traps & regulatory capture
+- [Macroeconomics, Policy & Incentives (46)](catalog/economics_macro_policy.md): Price controls, hyperinflation, Dutch disease, Jevons/Peltzman/Lucas traps & regulatory capture
 - [Constitutional Governance, Diplomacy & Institutions (36)](catalog/diplomacy_governance_institutions.md): Emergency-power capture, kleptocracy, sovereign defaults, voting traps & appeasement
-- [Game Theory, Mechanism Design & Strategy (42)](catalog/negotiation_game_theory.md): Dollar auction, hold-up, adverse selection, moral hazard, brinkmanship & coordination failures
-- [Poker, Betting, Auctions & Decision Under Risk (39)](catalog/poker_betting_decision_under_risk.md): Tilt, Martingale ruin, reverse implied odds, non-ergodicity, resulting & Dutch books
+- [Game Theory, Mechanism Design & Strategy (59)](catalog/negotiation_game_theory.md): Dollar auction, hold-up, adverse selection, moral hazard, brinkmanship & coordination failures
+- [Poker, Betting, Auctions & Decision Under Risk (42)](catalog/poker_betting_decision_under_risk.md): Tilt, Martingale ruin, reverse implied odds, non-ergodicity, resulting & Dutch books
 - [Chess, Esports & Competitive Strategy (31)](catalog/chess_esports_competitive_strategy.md): Zugzwang, poisoned pawns, back-rank/overloading blunders, hope chess, power creep & time trouble
 - [Military Strategy, Intelligence & History (32)](catalog/military_geopolitics.md): Victory disease, mission creep, overextension, intel failures & historical collapses
+- [Logic, Epistemology & Reasoning Fallacies (46)](catalog/philosophy_epistemology_reasoning.md): Chesterton's fence, map-territory, motte-and-bailey, McNamara fallacy & formal logic traps
 - [PR Crises, Journalism & Reputation Warfare (38)](catalog/pr_crisis_journalism_reputation.md): Streisand traps, non-apologies, SLAPP backfires, fabrication scandals & crisis mismanagement
 - [Game Dev, Film Production & Virtual Economies (55)](catalog/gamedev_media_creator.md): Netcode cheats, virtual hyperinflation, development hell, crunch & box-office flops
 - [Music Production, Audio Mastering & Industry Deals (31)](catalog/music_audio_production.md): Phase cancellation, comb filtering, loudness war, tinnitus, 360 deals & sample-clearance traps
+- [Cinematography, Photography, Color & Data Viz (40)](catalog/photography_film_visual_design.md): 180-degree rule, rolling shutter, moiré, metamerism, colorblind UI & misleading axes
 - [Writing, Storytelling & Creative Craft (43)](catalog/art_writing_craft_creativity.md): Idiot plots, exposition dumps, flanderization, Chekhov's gun & design-by-committee
-- [Medicine, Biotech & Clinical Trials (35)](catalog/bio_medicine.md): Terminated Phase 3 trials, FDA drug recalls, surrogate-endpoint traps & safety disasters
-- [Pharma Manufacturing, Wet-Lab & Bioprocessing (32)](catalog/pharma_wetlab_bioprocessing.md): Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP/483, cold chain & chirality
-- [Food Safety, Agriculture & Ecology (49)](catalog/agriculture_food_ecology.md): Monoculture collapse, botulism, invasive species, eutrophication & food-system disasters
+- [Localization, Unicode & Cross-Cultural Comm (48)](catalog/linguistics_translation_cross_culture.md): Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates, false friends & face-loss norms
+- [Medicine, Biotech & Clinical Trials (38)](catalog/bio_medicine.md): Terminated Phase 3 trials, FDA drug recalls, surrogate-endpoint traps & safety disasters
+- [Pharma Manufacturing, Wet-Lab & Bioprocessing (33)](catalog/pharma_wetlab_bioprocessing.md): Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP/483, cold chain & chirality
+- [Nutrition, Metabolism & Drug Interactions (46)](catalog/nutrition_metabolism_longevity.md): Refeeding syndrome, grapefruit CYP3A4 toxicity, fat-soluble overdoses & lethal withdrawals
+- [Food Safety, Agriculture & Ecology (53)](catalog/agriculture_food_ecology.md): Monoculture collapse, FDA food recalls, botulism, invasive species & eutrophication
 - [Extreme Environments, Survival & Expeditions (56)](catalog/travel_survival_expeditions.md): Summit fever, HACE/HAPE, avalanche heuristic traps, hypothermia, rip currents & decompression
 - [Sports Science, Athletics & Biomechanics (24)](catalog/sports_athletics_biomechanics.md): ACL/Achilles rupture mechanics, RED-S, second-impact concussion, weight cutting & overtraining
-- [Learning, Athletics, Academia & Cognition (49)](catalog/education_performance.md): Munger misjudgment biases, sleep debt, Dunning-Kruger, planning fallacy & advisor traps
+- [Burnout, Addiction Loops, Sleep & Habits (42)](catalog/mental_health_burnout_habits.md): Allostatic load, variable-ratio traps, hyperbolic discounting, rumination & decision fatigue
+- [Learning, Academia & Cognitive Performance (49)](catalog/education_performance.md): Munger misjudgment biases, sleep debt, Dunning-Kruger, planning fallacy & advisor traps
 - [Parenting, Child Development & Pedagogy (51)](catalog/parenting_pedagogy_child_dev.md): Whole-language failures, learned helplessness, fixed-mindset praise, SIDS & parentification
-- [Social Dynamics, Dating & Communication (97)](catalog/dating_social.md): Attraction/trust killers, Gottman/reactance/limerence/attachment traps & social calibration
+- [Social Dynamics, Dating & Communication (107)](catalog/dating_social.md): Attraction/trust killers, Gottman/reactance/limerence/attachment traps & social calibration

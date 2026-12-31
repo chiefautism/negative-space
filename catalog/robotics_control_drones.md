@@ -1,9 +1,9 @@
-# Robotics, Control Theory & Autonomous Vehicles — Negative-Space Constraints (`56` verified)
+# Robotics, Control Theory & Autonomous Vehicles — Negative-Space Constraints (`57` verified)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim-to-real traps  
-> **Compressed constraints:** `56` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `57` | **Back to:** [README.md](../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (50)
 
 ### `ROBO-001` — actuators_and_materials
 - **DON'T:** NEVER model ferromagnetic, ferroelectric, elastomer, or shape-memory alloy components as memoryless single-valued functions.
@@ -215,85 +215,91 @@
 - **WHY IT BREAKS:** Traditional controllers depend on smooth differentially-flat polynomial references or compute-heavy online optimization, lacking the reactivity to stay within tight actuation limits across non-smooth infeasible corners and degrading tracking accuracy by over 50% compared to direct observation-to-action RL policies.
 - **PROOF:** SimpleFlight Crazyflie quadrotor study in OmniDrones and physical flight showing baseline flat/optimization controllers struggle on high-speed and infeasible zigzag trajectories (arXiv:2412.11764v4). ([source](http://arxiv.org/abs/2412.11764v4))
 
-### `ROBO-036` — safe_robot_learning
+### `ROBO-036` — real_world_robot_rl
+- **DON'T:** Do not run unconstrained online RL post-training exploration on physical manipulation robots without an offline-trained world-model safety critic and self-recovery policy.
+- **WHEN (Context/Regime):** Executing offline-to-online RL post-training exploration on physical manipulation hardware near fragile objects or spillable liquids.
+- **WHY IT BREAKS:** Unshielded online exploration inevitably enters irreversible failure states requiring human intervention (e.g., spilling water or breaking glass), halting data collection and damaging hardware or environments before policy convergence.
+- **PROOF:** "Failure-Aware RL: Reliable Offline-to-Online Reinforcement Learning with Self-Recovery for Real-World Manipulation" (arXiv:2601.07821v1) shows on FailureBench and real-world robots that integrating an offline-trained world-model safety critic and recovery policy (FARL) reduces Intervention-Requiring Failures by 73.1% while improving average task performance by 11.3%. ([source](http://arxiv.org/abs/2601.07821v1))
+
+### `ROBO-037` — safe_robot_learning
 - **DON'T:** NEVER pack all failure-avoidance requirements for unstructured environments into a single monolithic base manipulation RL policy.
 - **WHEN (Context/Regime):** Learning everyday manipulation skills in unstructured environments where all potential safety failures cannot be enumerated beforehand.
 - **WHY IT BREAKS:** Encoding every conceivable failure mode into one monolithic policy balloons optimization complexity, prevents convergence to an optimal task policy, and breaks adaptability to novel unenumerated failures compared to modular base skills paired with dedicated failure-prevention skills and risk-based selection.
 - **PROOF:** Modular base vs. failure-prevention RL skill library and risk-aware selection policy validated in simulation and real-world transfer (arXiv:2305.02807v1). ([source](http://arxiv.org/abs/2305.02807v1))
 
-### `ROBO-037` — signal_processing
+### `ROBO-038` — signal_processing
 - **DON'T:** NEVER sample a continuous signal or downsample a discrete signal without first applying a low-pass anti-aliasing filter (AAF) to strip frequencies above fs/2.
 - **WHEN (Context/Regime):** Sampling frequency fs is below twice the highest frequency component in the input signal (exceeding fs/2), or downsampling from a higher to a lower sampling rate.
 - **WHY IT BREAKS:** Components above fs/2 generate sample sequences identical to lower-frequency aliases; standard reconstruction interpolates using low-frequency components, injecting phantom low-frequency distortion or moiré artifacts absent from the original signal.
 - **PROOF:** Temporal aliasing (stroboscopic effect) and spatial aliasing (moiré patterns) prevented by pre-sampling anti-aliasing filters at the Nyquist frequency fs/2. ([source](https://en.wikipedia.org/wiki/Aliasing))
 
-### `ROBO-038` — signal_processing
+### `ROBO-039` — signal_processing
 - **DON'T:** DO NOT assume sampling at 2x signal bandwidth guarantees exact reconstruction when the signal is not strictly band-limited.
 - **WHEN (Context/Regime):** Uniform periodic sampling of any continuous signal whose Fourier transform is non-zero outside a finite frequency region, without auxiliary signal constraints (such as compressed sensing).
 - **WHY IT BREAKS:** The theorem's exact-reconstruction guarantee holds strictly for functions with a finite-support Fourier transform; out-of-band spectral energy violates that condition and prevents exact recovery from uniform samples alone.
 - **PROOF:** Nyquist–Shannon sampling theorem (first proven by Kinnosuke Ogura in 1920) finite-support Fourier transform requirement. ([source](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem))
 
-### `ROBO-039` — slam_navigation
+### `ROBO-040` — slam_navigation
 - **DON'T:** DO NOT treat a standalone localization EKF as sufficient when the robot must map an unknown environment.
 - **WHEN (Context/Regime):** Navigating an unknown outdoor or indoor environment where map construction is required alongside pose estimation.
 - **WHY IT BREAKS:** Estimating robot state x(t) is only half of the problem; a localization filter does not jointly build or update environment map geometry, which requires a full SLAM algorithm.
 - **PROOF:** Localization vs. Simultaneous Localization and Mapping (SLAM) scope separation (Robotics StackExchange #386) ([source](https://robotics.stackexchange.com/a/386))
 
-### `ROBO-040` — state_estimation
+### `ROBO-041` — state_estimation
 - **DON'T:** NEVER rely on a standard Kalman filter as a minimum-mean-squared-error optimal estimator when noise is biased or non-Gaussian.
 - **WHEN (Context/Regime):** State estimation or sensor fusion where process or measurement errors have a non-zero mean bias or non-normal probability distribution.
 - **WHY IT BREAKS:** Kalman filtering derives its MMSE optimality and Gaussian covariance-weighted update strictly from the assumption that random errors are zero-mean Gaussian; violating those assumptions breaks optimality and distorts state updates.
 - **PROOF:** Rudolf E. Kálmán's zero-mean normal (Gaussian) error optimality assumption for linear quadratic estimation. ([source](https://en.wikipedia.org/wiki/Kalman_filter))
 
-### `ROBO-041` — state_estimation
+### `ROBO-042` — state_estimation
 - **DON'T:** NEVER use a standard linear Kalman Filter to localize a mobile robot whose state couples Cartesian motion with heading and angular rate.
 - **WHEN (Context/Regime):** Fusing wheel encoders, IMU, and GPS to estimate [x, y, x_dot, y_dot, theta, theta_dot] on a differential-drive robot.
 - **WHY IT BREAKS:** Angular velocities and accelerations make the transition from x(t) to x(t+1) nonlinear, violating the linear Kalman Filter model and requiring a nonlinear estimator such as an Extended Kalman Filter (EKF).
 - **PROOF:** Outdoor differential-drive localization state transition analysis x(t) = [x, y, x_dot, y_dot, theta, theta_dot] (Robotics StackExchange #386) ([source](https://robotics.stackexchange.com/a/386))
 
-### `ROBO-042` — state_estimation
+### `ROBO-043` — state_estimation
 - **DON'T:** NEVER omit gyroscope and IMU bias states from the EKF state vector when fusing commercial inertial sensors with odometry and GPS.
 - **WHEN (Context/Regime):** Continuous robot pose estimation fusing IMU linear accelerations and gyro angular rates with wheel encoders and GPS.
 - **WHY IT BREAKS:** Unmodeled gyro and IMU biases corrupt the state propagation over time, causing the filter's pose and velocity estimates to diverge.
 - **PROOF:** EKF state-augmentation requirement for commercial-grade IMU+gyro localization (Robotics StackExchange #386) ([source](https://robotics.stackexchange.com/a/386))
 
-### `ROBO-043` — state_estimation
+### `ROBO-044` — state_estimation
 - **DON'T:** NEVER transform a state covariance matrix linearly as R * C when rotating a state vector X' = R * X between coordinate frames.
 - **WHEN (Context/Regime):** Transforming a measurement vector and its covariance matrix C from coordinate frame G1 to G2 in an EKF.
 - **WHY IT BREAKS:** Covariance is a quadratic second-moment operator, so linear state transformation X' = R * X requires congruence transformation C' = R * C * R^T; omitting the right-hand R^T produces an invalid, non-symmetric, or mis-scaled covariance matrix.
 - **PROOF:** Covariance transformation derivation C' = E(X'X'^T) - E(X')E(X'^T) = R * C * R^T (Robotics StackExchange #2557) ([source](https://robotics.stackexchange.com/a/2557))
 
-### `ROBO-044` — state_estimation
+### `ROBO-045` — state_estimation
 - **DON'T:** DO NOT rotate the Euler-angle covariance block using the same global rotation matrix used for Cartesian position.
 - **WHEN (Context/Regime):** Transforming a 6x6 covariance matrix for (x, y, z, roll, pitch, yaw) between coordinate frames G1 and G2.
 - **WHY IT BREAKS:** In robotics, position is typically defined in the global coordinate system while Euler angles are defined in the local coordinate system and behave non-intuitively under frame rotations, so applying the global position rotation matrix directly to Euler-angle variances corrupts orientation uncertainty.
 - **PROOF:** 6-DoF pose covariance frame caveat for local Euler angles vs. global position (Robotics StackExchange #2557) ([source](https://robotics.stackexchange.com/a/2557))
 
-### `ROBO-045` — state_estimation
+### `ROBO-046` — state_estimation
 - **DON'T:** DO NOT tune a multi-sensor or multi-state Kalman filter's Q and R matrices solely by setting the ratio from maximum allowed settling time.
 - **WHEN (Context/Regime):** Configuring process noise Q and measurement noise R across heterogeneous sensors or multiple states without experimental ground-truth data.
 - **WHY IT BREAKS:** Deriving the Q-to-R ratio from maximum settling time only enforces a minimum estimation responsiveness bound; it provides no principled weighting between different sensors or different states, yielding suboptimal fusion compared to characterizing noise against a fixed ground-truth state, reference sensor, or sensor datasheets.
 - **PROOF:** Kalman filter Q/R tuning via settling-time ratio limitation (Robotics StackExchange #105) ([source](https://robotics.stackexchange.com/a/105))
 
-### `ROBO-046` — structural_dynamics
+### `ROBO-047` — structural_dynamics
 - **DON'T:** NEVER subject a lightly damped mechanical, electrical, or dynamic system to periodic external forces or vibrations at or near its natural/resonant frequency.
 - **WHEN (Context/Regime):** Systems with very little damping where an oscillating external force matches or approaches the resonant frequency (just below the natural frequency).
 - **WHY IT BREAKS:** The system absorbs and stores vibrational energy at a relative maximum amplitude response, amplifying even small periodic forces into large-amplitude oscillations that cause excessive vibration or structural failure.
 - **PROOF:** Mechanical and dynamic system resonance energy-storage response under low damping ([source](https://en.wikipedia.org/wiki/Resonance))
 
-### `ROBO-047` — system_identification
+### `ROBO-048` — system_identification
 - **DON'T:** NEVER select or deploy a parametric/polynomial model whose parameter count equals or exceeds the observation count, nor select models solely by training-set fit.
 - **WHEN (Context/Regime):** Model function-class complexity is oversized relative to dataset size, or model selection criteria optimize training-set performance rather than unseen-data generalization.
 - **WHY IT BREAKS:** Excess parameters absorb residual noise as underlying structure, allowing the model to memorize the training observations completely while failing severely on unseen data or future predictions.
 - **PROOF:** Parameter-count >= observation-count memorization and polynomial overfitting in mathematical modeling. ([source](https://en.wikipedia.org/wiki/Overfitting))
 
-### `ROBO-048` — system_identification
+### `ROBO-049` — system_identification
 - **DON'T:** DO NOT fit a linear model to data governed by nonlinear relationships.
 - **WHEN (Context/Regime):** Modeling nonlinear dynamics with a linear function class lacking the nonlinear terms or parameters of the true structure.
 - **WHY IT BREAKS:** The restricted linear model cannot capture the underlying nonlinear structure (underfitting), producing systematic error and poor predictive performance.
 - **PROOF:** Underfitting of linear models applied to nonlinear data. ([source](https://en.wikipedia.org/wiki/Overfitting))
 
-### `ROBO-049` — uav_state_estimation
+### `ROBO-050` — uav_state_estimation
 - **DON'T:** NEVER feed 1 Hz GPS measurements directly into a quadcopter stabilization loop, and DO NOT run a UAV attitude/position control loop at <= 50 Hz without multi-rate sensor fusion.
 - **WHEN (Context/Regime):** Controlling an unmanned aerial vehicle using 1 Hz GPS alongside 3-axis accelerometer, gyro, magnetometer, horizon sensor, and downward ultrasound.
 - **WHY IT BREAKS:** A 1 Hz GPS update is far too slow for flight stabilization—even 50 Hz sense-calculate-output loops cannot keep a quadcopter stable—leaving the controller without timely position/orientation/altitude estimates unless software filtering (e.g., a Kalman filter) fuses all raw sensors at full loop rate.
@@ -301,31 +307,31 @@
 
 ## Tier A — Repeated Empirical Failure Modes & Postmortems (5)
 
-### `ROBO-050` — damage_aware_simulation
+### `ROBO-051` — damage_aware_simulation
 - **DON'T:** NEVER train, collect demonstrations for, or benchmark household manipulation policies in damage-blind simulators that omit mechanical, thermal, and fluid damage physics.
 - **WHEN (Context/Regime):** Sim-to-real training or safety evaluation of household manipulation policies (RL, imitation learning, or VLAs) in MuJoCo or Omniverse physics engines.
 - **WHY IT BREAKS:** Simulators without explicit conversion of contact forces, temperature changes, and liquid interactions into mechanical, thermal, and fluid damage signals reward policies that pass task-completion checks while breaking objects, causing thermal damage, or spilling fluids upon real-world transfer.
 - **PROOF:** OopsieVerse / DamageSim benchmark across OmniGibson (Nvidia Omniverse) and RoboCasa (MuJoCo) exposing physical damage in state-of-the-art VLA policies (arXiv:2606.31993v1). ([source](http://arxiv.org/abs/2606.31993v1))
 
-### `ROBO-051` — failure_diagnosis
+### `ROBO-052` — failure_diagnosis
 - **DON'T:** NEVER rely on visual observations alone without proprioceptive dynamics when diagnosing manipulation failures or localizing failure onset.
 - **WHEN (Context/Regime):** Detecting, categorizing, and identifying the earliest moment a closed-loop manipulation trajectory diverges from valid execution using Vision-Language Models (VLMs).
 - **WHY IT BREAKS:** External RGB frames lack the fine-grained temporal precision and internal state observability at action boundaries needed to detect subtle kinematic or physical deviations when they begin, delaying diagnosis until visible downstream failure occurs.
 - **PROOF:** ProTracer framework and FailTime synchronized visual-proprioceptive benchmark demonstrating failure onset localization improvements over vision-only diagnosis (arXiv:2609.21369v2). ([source](http://arxiv.org/abs/2609.21369v2))
 
-### `ROBO-052` — robot_manipulation_safety
+### `ROBO-053` — robot_manipulation_safety
 - **DON'T:** NEVER use nominal task-completion success rate as a proxy for physical safety in household robotic manipulation.
 - **WHEN (Context/Regime):** Evaluating or deploying manipulation policies and vision-language safety monitors across household policy rollouts involving object drops or collision hazards.
 - **WHY IT BREAKS:** Manipulation policies frequently achieve task goals via unsafe-success trajectories containing dropped objects or unintended collisions that binary success metrics never penalize, while zero-shot VLMs struggle to detect unsafe onset without multi-view fine-tuning.
 - **PROOF:** SafeCasa household manipulation benchmark disentangling safe-success, safe-failure, unsafe-success, and unsafe-failure trajectories (arXiv:2611.38430v1). ([source](http://arxiv.org/abs/2611.38430v1))
 
-### `ROBO-053` — sim_to_real_rl
+### `ROBO-054` — sim_to_real_rl
 - **DON'T:** NEVER rely exclusively on deterministic simulation physics paired with manual heuristic domain randomization when training sim-to-real RL manipulation policies.
 - **WHEN (Context/Regime):** Training RL manipulation policies in real-time simulators for deployment on physical robots with modeling imprecision and sensor/actuator noise.
 - **WHY IT BREAKS:** Heuristic domain randomization requires task-dependent manual tuning of bounded parameters and leaves policies brittle to unmodeled real-world variance, whereas intrinsic stochasticity of real-time simulation (RT-IS) driven by hardware utilization injects task-agnostic stochasticity matching physical robot variance.
 - **PROOF:** Real-Time Intrinsic Stochasticity (RT-IS) vs. conventional heuristic domain randomization experiments on simulated and physical manipulation robots (arXiv:2304.06056v2). ([source](http://arxiv.org/abs/2304.06056v2))
 
-### `ROBO-054` — vla_safety_evaluation
+### `ROBO-055` — vla_safety_evaluation
 - **DON'T:** NEVER restrict safety evaluation of Vision-Language-Action (VLA) manipulation policies to execution-time collisions or terminal completion while ignoring initial-state and post-completion final-state hazards.
 - **WHEN (Context/Regime):** Benchmarking or auditing closed-loop vision-language-conditioned manipulation policies across multi-stage household/tabletop tasks.
 - **WHY IT BREAKS:** Nominal task completion frequently coexists with safety violations across three distinct lifecycle phases—unresolved Initial-State Hazards prior to target contact, unsafe Execution-Time interactions, and unstable Final-State Hazards left after completion—causing single-phase checks to miss severe policy-specific failure modes.
@@ -333,13 +339,13 @@
 
 ## Tier B — Behavioral, Cognitive & Social Failure Mechanics (2)
 
-### `ROBO-055` — control_theory
+### `ROBO-056` — control_theory
 - **DON'T:** DO NOT analyze or debug a closed-loop feedback system using one-way subsystem cause-and-effect reasoning.
 - **WHEN (Context/Regime):** Any coupled loop where system outputs are routed back as inputs so subsystem A influences subsystem B while B simultaneously influences A.
 - **WHY IT BREAKS:** Mutual coupling turns linear causal chains into circular arguments where cause and effect cannot be isolated locally, invalidating predictions unless the entire feedback loop is analyzed as a whole.
 - **PROOF:** Circular causality breakdown in closed-loop feedback systems. ([source](https://en.wikipedia.org/wiki/Feedback))
 
-### `ROBO-056` — flight_control
+### `ROBO-057` — flight_control
 - **DON'T:** DO NOT treat elevator pitch commands as decoupled from airspeed during manual climb or descent stabilization.
 - **WHEN (Context/Regime):** Manually regulating climb or descent rate in fixed-wing flight via elevator and power inputs.
 - **WHY IT BREAKS:** Applying up-elevator to climb simultaneously reduces airspeed while throttle changes do not register immediately on indicated airspeed, shifting aircraft response and inducing pilots to command alternating opposing overcorrections.
