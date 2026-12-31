@@ -1,0 +1,6 @@
+# Bulky raw API cache & intermediate swarm batch files (keep compiled corpus & scripts clean)
+raw/
+data/raw_mined_*.json
+__pycache__/
+*.pyc
+.DS_Store
